@@ -14,7 +14,7 @@ An exploration query scans 60 GB. On a shared warehouse with 5 clusters, one of 
 
 The Client has a Timeout of 120,000 ms. The App Server (2 Go instances) runs the analysts' queries on a Snowflake Data Warehouse with 5 instances: 5 GB/s. The Microservice (2 instances) runs the notebooks' queries on a second Snowflake Data Warehouse with 32 instances: 32 GB/s. Both keep Concurrency per instance at 8 and Auto-suspend after at 60 s.
 
-On a normal hour it costs about $7,580 per month: $140 for the App Servers, $140 for the Microservice, $7,300 for the analysts' warehouse and $0 for the notebooks' warehouse. No exploration query arrived in that hour, so the second warehouse stayed suspended and billed nothing. The p95 is about 417 ms, with no errors.
+On a normal hour it costs about $7,580 per month: $140 for the App Servers, $140 for the Microservice, $7,300 for the analysts' warehouse and $0 for the notebooks' warehouse. That hour has no exploration query, so the second warehouse stayed suspended and billed nothing. The p95 is about 417 ms, with no errors.
 
 "9 a.m.: four times the queries for 40 s" brings about 4.6 GB/s to the analysts' warehouse: 5 GB/s scans them at about 91%. The p95 is about 632 ms, with no errors. With 4 instances, the same rush reaches a p95 of about 6.2 s; with 2, about 50 s.
 
@@ -22,7 +22,7 @@ On a normal hour it costs about $7,580 per month: $140 for the App Servers, $140
 
 The budget is judged on a normal hour. While the notebooks' warehouse works, it bills like any other: in the hidden tests the same design's monthly rate reads about $43,400 and $53,900 (a single exploration query arrives during the rush, too). Auto-suspend is what makes that a cost of the busy hours only.
 
-Why not one shared warehouse with more clusters? Every 60 GB scan holds up the analysts' queries behind it. With 5 instances, even the rush fails (p95 about 12.3 s), because the odd exploration query of a normal day lands in it. With 10 instances, the exploration test refuses about 31.9% of the queries; with 36 instances, it costs about $52,840 and the exploration test still reaches a p95 of about 8.1 s. The analysts keep a shared warehouse busy all day, so all its clusters bill all day, while a separate warehouse for the notebooks bills only while they explore.
+Why not one shared warehouse with more clusters? Every 60 GB scan holds up the analysts' queries behind it. With 5 instances, even the rush fails (p95 about 12.3 s), because the odd exploration query of the rush lands in it. With 10 instances, the exploration test refuses about 31.9% of the queries; with 36 instances, it costs about $52,840 and the exploration test still reaches a p95 of about 8.1 s. The analysts keep a shared warehouse busy all day, so all its clusters bill all day, while a separate warehouse for the notebooks bills only while they explore.
 
 For the cost challenge, the search's cheap designs swap the analysts' warehouse for another product, which the statement rules out (the company runs Snowflake), so this problem has no challenge.
 
