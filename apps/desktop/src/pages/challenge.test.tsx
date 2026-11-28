@@ -87,7 +87,8 @@ describe("Progress", () => {
     const tracks = await screen.findByTestId("progress-tracks");
     expect(tracks).toHaveTextContent("Core");
     expect(tracks).toHaveTextContent("AI systems");
-    expect(screen.getByTestId("progress-challenges")).toHaveTextContent("Cost challenges: 1 of 2");
+    expect(screen.getByTestId("progress-challenges")).toHaveTextContent("1 of 2");
+    expect(screen.getByTestId("progress-challenges")).toHaveAccessibleName("Cost challenges: 1 of 2");
     expect(screen.getByTestId("progress-streak")).toHaveTextContent("2-day streak");
   });
 });

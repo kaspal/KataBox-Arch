@@ -93,8 +93,8 @@ export function Progress() {
             <h2 id="progress-coins" className="font-semibold">
               {t("progress.challengesTitle")}
             </h2>
-            <span className="font-mono text-sm" data-testid="progress-challenges">
-              {t("progress.challenges", { solved: p.challenges_solved, total: p.challenges_total })}
+            <span className="font-mono text-sm" data-testid="progress-challenges" aria-label={t("progress.challenges", { solved: p.challenges_solved, total: p.challenges_total })}>
+              {t("progress.coinCount", { solved: p.challenges_solved, total: p.challenges_total })}
             </span>
           </div>
           <ul className="flex flex-wrap gap-1.5" aria-hidden>

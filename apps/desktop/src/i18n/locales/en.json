@@ -1283,6 +1283,7 @@
     "challengesTitle": "Cost challenges",
     "trackCount": "{{solved}} of {{total}} solved",
     "tags": "Strongest and weakest tags",
-    "tagsEmpty": "Solve a few problems to see which topics you are strongest in."
+    "tagsEmpty": "Solve a few problems to see which topics you are strongest in.",
+    "coinCount": "{{solved}} of {{total}}"
   }
 }

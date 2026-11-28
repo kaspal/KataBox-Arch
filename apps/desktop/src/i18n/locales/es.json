@@ -1283,6 +1283,7 @@
     "challengesTitle": "Retos de coste",
     "trackCount": "{{solved}} de {{total}} resueltos",
     "tags": "Etiquetas más fuertes y más débiles",
-    "tagsEmpty": "Resuelve algunos problemas para ver en qué temas eres más fuerte."
+    "tagsEmpty": "Resuelve algunos problemas para ver en qué temas eres más fuerte.",
+    "coinCount": "{{solved}} de {{total}}"
   }
 }
