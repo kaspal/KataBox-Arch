@@ -963,7 +963,10 @@
       "throughput_rps": "Rendimiento",
       "cost_month": "Coste al mes",
       "lost": "Mensajes perdidos"
-    }
+    },
+    "view": "Vista",
+    "view2d": "2D",
+    "viewIso": "Iso"
   },
   "samples": {
     "steps_one": "{{count}} paso",

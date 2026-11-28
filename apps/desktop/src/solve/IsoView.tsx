@@ -21,6 +21,8 @@ export function isoScene(
   health: Record<string, NodeHealth>,
   running: boolean,
   name: (n: { kind: string; label: string }) => string,
+  /** A player's spotlight: cards outside it are dimmed. */
+  focus?: ReadonlySet<string> | null,
 ) {
   return ({ theme }: { theme: Theme }) => {
     const sc = new Scene(theme);
@@ -61,6 +63,7 @@ export function isoScene(
         badge: load != null ? `${Math.round(load * 100)}%` : null,
         badgeCol: load != null ? loadColour(theme, load) : null,
         down: running && !!h?.down,
+        dim: !!focus && !focus.has(n.id),
         id: n.id,
       });
     }

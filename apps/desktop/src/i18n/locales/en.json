@@ -963,7 +963,10 @@
       "throughput_rps": "Throughput",
       "cost_month": "Cost per month",
       "lost": "Messages lost"
-    }
+    },
+    "view": "View",
+    "view2d": "2D",
+    "viewIso": "Iso"
   },
   "samples": {
     "steps_one": "{{count}} step",

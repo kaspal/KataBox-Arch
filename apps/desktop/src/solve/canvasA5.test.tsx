@@ -72,3 +72,16 @@ describe("Edit · 2D / Watch · Iso (D5)", () => {
     expect(live.streams).toHaveLength(d.edges.length);
   });
 });
+
+describe("the player's spotlight on the stage (A6)", () => {
+  it("dims every card outside the focus", async () => {
+    const { isoScene } = await import("@/solve/IsoView");
+    const { PAPER, toSvgString } = await import("@katabox/stage");
+    const d = starterDesign(STARTERS[1]!, "f");
+    const db = d.nodes.find((n) => n.kind === "sql")!.id;
+    const out = isoScene(d.nodes, d.edges, {}, false, (n) => n.kind, new Set([db]))({ theme: PAPER });
+    const svg = out.layers.map(toSvgString).join("");
+    expect(svg).toMatch(new RegExp(`<g data-id="${db}">`));
+    for (const n of d.nodes.filter((x) => x.kind !== "client" && x.id !== db)) expect(svg).toContain(`data-id="${n.id}" opacity="0.35"`);
+  });
+});
