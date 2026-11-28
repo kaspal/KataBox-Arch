@@ -21,7 +21,7 @@ import { useProblemMode } from "@/solve/problem/context";
 import { isActive, useRun } from "@/solve/run/runStore";
 import { toDesign, useEditor } from "@/solve/store";
 
-const PRESETS: SandboxPreset[] = ["normal", "spike", "kill_node"];
+export const PRESETS: SandboxPreset[] = ["normal", "spike", "kill_node"];
 
 function InjectMenu() {
   const { t } = useTranslation();

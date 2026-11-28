@@ -16,6 +16,13 @@ pub const UI_SETTINGS: &[&str] = &[
     "paths.active",
     // M6.4: pack problems may appear in Home's "Recommended next" (off by default).
     "packs.recommend",
+    // A4 (Settings, screen 20): which view a design opens in, connection labels, load on
+    // cards, packet density, and the Sandbox's default traffic.
+    "canvas.view",
+    "canvas.labels",
+    "canvas.load",
+    "canvas.packets",
+    "sandbox.preset",
 ];
 
 /// The largest JSON value the UI may store, in bytes.

@@ -270,6 +270,45 @@ describe("settings", () => {
   });
 });
 
+describe("settings (A4, screen 20)", () => {
+  it("picks a theme from its preview and turns motion off", async () => {
+    const { user } = renderApp("/settings");
+    await user.click(await screen.findByTestId("theme-blueprint"));
+    expect(document.documentElement.dataset.theme).toBe("blueprint");
+    expect(fake().api.setSetting).toHaveBeenCalledWith("theme", "blueprint");
+    await user.click(screen.getByRole("radio", { name: "Off" }));
+    expect(document.documentElement).toHaveClass("reduce-motion");
+    expect(document.documentElement).toHaveClass("motion-off");
+    await user.click(screen.getByRole("radio", { name: "Full" }));
+    expect(document.documentElement).not.toHaveClass("motion-off");
+  });
+
+  it("writes the canvas settings onto <html> and saves them", async () => {
+    const { user } = renderApp("/settings");
+    await user.click(await screen.findByRole("radio", { name: "Never" }));
+    await waitFor(() => expect(document.documentElement.dataset.edgeLabels).toBe("never"));
+    await user.click(screen.getByRole("switch", { name: "Load on cards" }));
+    await waitFor(() => expect(document.documentElement.dataset.cardLoad).toBe("off"));
+    await user.click(screen.getByRole("radio", { name: "Few" }));
+    await waitFor(() => expect(document.documentElement.dataset.packets).toBe("few"));
+    await user.click(screen.getByRole("radio", { name: "Watch · Iso" }));
+    expect(fake().api.setSetting).toHaveBeenCalledWith("canvas.labels", "never");
+    expect(fake().api.setSetting).toHaveBeenCalledWith("canvas.load", false);
+    expect(fake().api.setSetting).toHaveBeenCalledWith("canvas.packets", "few");
+    expect(fake().api.setSetting).toHaveBeenCalledWith("canvas.view", "watch");
+  });
+
+  it("filters the sections by the search box", async () => {
+    const { user } = renderApp("/settings");
+    await user.type(await screen.findByRole("searchbox", { name: "Search settings…" }), "packet");
+    expect(screen.getByTestId("settings-canvas")).toBeInTheDocument();
+    expect(screen.queryByTestId("settings-appearance")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("settings-about")).not.toBeInTheDocument();
+    expect(screen.getByText("Packet density")).toBeInTheDocument();
+    expect(screen.queryByText("Snap to grid")).not.toBeInTheDocument();
+  });
+});
+
 describe("live runs", () => {
   // A frame Rust encoded (see solve/run/frames.test.ts).
   const frame = () => {

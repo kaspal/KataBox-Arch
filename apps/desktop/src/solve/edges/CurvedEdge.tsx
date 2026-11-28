@@ -13,6 +13,8 @@ import {
 import { useTranslation } from "react-i18next";
 import type { Protocol } from "@/bindings";
 import { useReducedMotion } from "@/lib/motion";
+import { useRootSetting } from "@/lib/motion";
+import { EDGE_LABELS } from "@/lib/settings";
 import { cn } from "@/lib/utils";
 import { bezierAngle, bezierPoint, routeEdge, toPath, type Rect } from "@/solve/geometry/routeEdge";
 import type { EdgeSlots } from "@/solve/geometry/slots";
@@ -58,6 +60,7 @@ export const CurvedEdge = memo(function CurvedEdge({ id, source, target, data, s
   const b = useInternalNode(target);
   const setSelection = useEditor((s) => s.setSelection);
   const [hover, setHover] = useState(false);
+  const labels = useRootSetting("edgeLabels", "always", EDGE_LABELS);
   if (!a || !b || !data) return null;
   const route = routeEdge(nodeRect(a), nodeRect(b), data.slots);
   const mid = bezierPoint(route, 0.5);
@@ -74,7 +77,9 @@ export const CurvedEdge = memo(function CurvedEdge({ id, source, target, data, s
       ? null
       : t("canvas.rate", { rate: new Intl.NumberFormat(i18n.language, { notation: "compact", maximumFractionDigits: 1 }).format(rate) });
   const gap = Math.hypot(route.p3.x - route.p0.x, route.p3.y - route.p0.y);
-  const shown = chipFits(gap, rateText ? `${label} · ${rateText}` : label) || hover || selected;
+  // Settings → Canvas → Connection labels (A4): always (when the chip fits), on hover, never.
+  const fits = labels === "always" && chipFits(gap, rateText ? `${label} · ${rateText}` : label);
+  const shown = fits || (labels !== "never" && hover) || selected;
   return (
     <>
       {/* A wide invisible stroke makes the curve easy to click. */}

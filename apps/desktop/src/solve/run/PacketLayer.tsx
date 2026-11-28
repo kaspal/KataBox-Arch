@@ -15,6 +15,8 @@
 import { useEffect, useRef } from "react";
 import { useStoreApi } from "@xyflow/react";
 import { useReducedMotion } from "@/lib/motion";
+import { useRootSetting } from "@/lib/motion";
+import { PACKET_DENSITIES, type PacketDensity } from "@/lib/settings";
 import { nodeRect, type CurvedFlowEdge } from "@/solve/edges/CurvedEdge";
 import { routeEdge, type Route } from "@/solve/geometry/routeEdge";
 import { onFrame, useRun } from "@/solve/run/runStore";
@@ -65,9 +67,12 @@ export function newRing(): Ring {
 }
 
 /** The start gap that keeps dots `MIN_SPACING_PX` apart on a curve this long. */
-export function spacingGapMs(lengthPx: number): number {
-  return lengthPx > 0 ? (HOP_MS * MIN_SPACING_PX) / lengthPx : 0;
+export function spacingGapMs(lengthPx: number, density: PacketDensity = "normal"): number {
+  return lengthPx > 0 ? ((HOP_MS * MIN_SPACING_PX) / lengthPx) * DENSITY_SPACING[density] : 0;
 }
+
+/** Settings → Canvas → Packet density: the minimum spacing between packets on a connection. */
+export const DENSITY_SPACING: Record<PacketDensity, number> = { few: 2.5, normal: 1, many: 0.5 };
 
 /** A cubic Bézier's length, from a few chords (good enough for spacing). */
 export function routeLength(r: Route): number {
@@ -220,6 +225,7 @@ export function PacketLayer() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const store = useStoreApi();
   const reduced = useReducedMotion();
+  const density = useRootSetting("packets", "normal", PACKET_DENSITIES);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -261,7 +267,7 @@ export function PacketLayer() {
         return e && a && b ? routeEdge(nodeRect(a), nodeRect(b), e.data?.slots) : null;
       });
       routes.forEach((r, i) => {
-        if (i < MAX_EDGES) ring.gapMs[i] = r ? spacingGapMs(routeLength(r)) : 0;
+        if (i < MAX_EDGES) ring.gapMs[i] = r ? spacingGapMs(routeLength(r), density) : 0;
       });
     };
     // The spacing needs the routes before the first frame arrives.
@@ -314,7 +320,7 @@ export function PacketLayer() {
       offFrame();
       themeWatch.disconnect();
     };
-  }, [store, reduced]);
+  }, [store, reduced, density]);
 
   if (reduced) return null;
   // z-3: under React Flow's renderer (z-4), so chips and cards paint above the packets; above

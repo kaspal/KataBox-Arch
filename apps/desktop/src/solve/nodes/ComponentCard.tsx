@@ -7,6 +7,7 @@ import { Handle, Position, useConnection, type Node as FlowNode, type NodeProps 
 import { useTranslation } from "react-i18next";
 import type { KindSpec, Node } from "@/bindings";
 import { cn } from "@/lib/utils";
+import { useRootSetting } from "@/lib/motion";
 import { GlyphTile } from "@/solve/icons";
 import { CARD_W } from "@/solve/store";
 import { flavourName, kindName } from "@/solve/registry";
@@ -33,6 +34,8 @@ export const ComponentCard = memo(function ComponentCard({ data, selected }: Nod
   const kind = kindName(t, node.kind);
   const title = node.label.trim() || product;
   const health = useTelemetry((s) => (data.still ? undefined : s.byId[node.id]));
+  // Settings → Canvas → Load on cards (A4).
+  const cardLoad = useRootSetting("cardLoad", "on", ["on", "off"] as const) === "on";
   // The full stat for the tooltip and screen readers; a short form that fits the card (F5).
   const stat = !health
     ? null
@@ -81,7 +84,7 @@ export const ComponentCard = memo(function ComponentCard({ data, selected }: Nod
           </div>
         )}
       </div>
-      {health && !health.down && (
+      {health && !health.down && cardLoad && (
         <div className="pointer-events-none absolute inset-x-3 bottom-0 h-[3px] overflow-hidden rounded-full" aria-hidden>
           <div
             className={cn(

@@ -258,7 +258,8 @@
     "tourTitle": "¿Eres nuevo? Haz el recorrido",
     "tourBody": "«{{title}}» muestra el lienzo, una ejecución en vivo y las métricas en un minuto y medio. Siempre está en Ejemplos.",
     "tourStart": "Empezar el recorrido",
-    "tourLater": "Ahora no"
+    "tourLater": "Ahora no",
+    "lede": "Construye un sistema en el lienzo, hazle pasar tráfico real, mira cómo falla y arréglalo."
   },
   "placeholder": {
     "problems": {
@@ -280,10 +281,11 @@
       "high": "Alto"
     },
     "motion": "Movimiento",
-    "motionHint": "Reduce las animaciones en toda la app o sigue el ajuste del sistema.",
+    "motionHint": "Completo sigue el ajuste de movimiento reducido del sistema. Reducido muestra fotogramas fijos y contadores de paquetes; Desactivado además detiene todas las escenas.",
     "motionValue": {
-      "system": "Seguir al sistema",
-      "reduced": "Reducido"
+      "system": "Completo",
+      "reduced": "Reducido",
+      "off": "Desactivado"
     },
     "language": "Idioma",
     "uiLanguage": "Idioma de la app",
@@ -291,7 +293,38 @@
     "about": "Acerca de",
     "version": "Versión",
     "privacy": "KataBox Arch funciona sin conexión. Nunca envía telemetría.",
-    "trademarks": "Los nombres de productos que aparecen como variantes pertenecen a sus dueños; KataBox Arch no está afiliada a ellos."
+    "trademarks": "Los nombres de productos que aparecen como variantes pertenecen a sus dueños; KataBox Arch no está afiliada a ellos.",
+    "sections": "Secciones de ajustes",
+    "search": "Buscar en ajustes…",
+    "view": "Los sistemas se abren en",
+    "viewHint": "La vista en la que se abre un diseño.",
+    "viewValue": {
+      "edit": "Editar · 2D",
+      "watch": "Ver · Iso",
+      "remember": "Recordar por pantalla"
+    },
+    "labels": "Etiquetas de conexión",
+    "labelsValue": {
+      "always": "Siempre",
+      "hover": "Al pasar el ratón",
+      "never": "Nunca"
+    },
+    "cardLoad": "Carga en las tarjetas",
+    "cardLoadHint": "Barras y % de ocupación mientras se ejecuta.",
+    "packets": "Densidad de paquetes",
+    "packetsValue": {
+      "few": "Pocos",
+      "normal": "Normal",
+      "many": "Muchos"
+    },
+    "simulation": "Simulación",
+    "defaultTraffic": "Tráfico por defecto",
+    "defaultTrafficHint": "Lo que ejecuta el Sandbox al abrirse.",
+    "prices": "Precios",
+    "pricesValue": "precios de lista de us-east-1",
+    "pricesCited": "citados en nov. de 2026",
+    "seed": "La misma semilla en cada ejecución",
+    "seedValue": "Siempre: el único cambio en el resultado es el que tú haces."
   },
   "registry": {
     "category": {

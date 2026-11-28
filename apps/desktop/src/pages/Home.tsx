@@ -164,22 +164,34 @@ export function Home() {
   const files = useFileActions();
   const recents = useRecentFiles();
   return (
-    <Page
-      eyebrow={t("home.eyebrow")}
-      title={t("home.title")}
-      actions={
-        <>
-          <Button variant="outline" className="gap-2 bg-card" onClick={() => void files.open()}>
-            <FolderOpen aria-hidden className="size-4" />
-            {t("files.openEllipsis")}
-          </Button>
-          <Button className="gap-2" onClick={() => void files.newDesign()}>
-            <FilePlus2 aria-hidden className="size-4" />
-            {t("home.newDesign")}
-          </Button>
-        </>
-      }
-    >
+    <Page className="pt-8">
+      {/* Screen 9: the hero. The scene on the right arrives in A6 (a live loop on the stage). */}
+      <header className="grid items-center gap-8 lg:grid-cols-[1fr_1.05fr]" data-testid="home-hero">
+        <div className="flex flex-col gap-5">
+          <p className="font-display text-base text-terracotta-ink">{t("home.eyebrow")}</p>
+          <h1 className="font-display text-[52px] font-extrabold leading-[1.05] tracking-tight text-foreground">
+            {t("home.title")
+              .split(/(?<=\.)\s+/)
+              .map((line) => (
+                <span key={line} className="block">
+                  {line}{" "}
+                </span>
+              ))}
+          </h1>
+          <p className="max-w-md text-[15px] text-muted-foreground">{t("home.lede")}</p>
+          <div className="flex flex-wrap gap-3">
+            <Button className="gap-2" onClick={() => void files.newDesign()}>
+              <FilePlus2 aria-hidden className="size-4" />
+              {t("home.newDesign")}
+            </Button>
+            <Button variant="outline" className="gap-2" onClick={() => void files.open()}>
+              <FolderOpen aria-hidden className="size-4" />
+              {t("files.openEllipsis")}
+            </Button>
+          </div>
+        </div>
+        <div className="hidden aspect-[16/10] rounded-2xl border bg-card lg:block" data-testid="home-hero-scene" data-stage-placeholder aria-hidden />
+      </header>
       <TourOffer />
       <PracticeCards />
       <Suspense fallback={<Skeleton className="h-56 w-full" />}>

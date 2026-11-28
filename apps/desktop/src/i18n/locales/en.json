@@ -258,7 +258,8 @@
     "tourTitle": "New here? Take the tour",
     "tourBody": "\"{{title}}\" shows the canvas, a live run and the metrics in about a minute and a half. It stays in Samples.",
     "tourStart": "Start the tour",
-    "tourLater": "Not now"
+    "tourLater": "Not now",
+    "lede": "Build a system on the canvas, run real traffic through it, watch it fail, and fix it."
   },
   "placeholder": {
     "problems": {
@@ -280,10 +281,11 @@
       "high": "High"
     },
     "motion": "Motion",
-    "motionHint": "Reduce animations everywhere, or follow your system setting.",
+    "motionHint": "Full follows your system's reduce-motion. Reduced shows still frames and packet counters; Off also stops every scene.",
     "motionValue": {
-      "system": "Follow system",
-      "reduced": "Reduced"
+      "system": "Full",
+      "reduced": "Reduced",
+      "off": "Off"
     },
     "language": "Language",
     "uiLanguage": "App language",
@@ -291,7 +293,38 @@
     "about": "About",
     "version": "Version",
     "privacy": "KataBox Arch works offline. It sends no telemetry, ever.",
-    "trademarks": "Product names shown as component flavours belong to their owners; KataBox Arch is not affiliated with them."
+    "trademarks": "Product names shown as component flavours belong to their owners; KataBox Arch is not affiliated with them.",
+    "sections": "Settings sections",
+    "search": "Search settings…",
+    "view": "Systems open in",
+    "viewHint": "The view a design opens in.",
+    "viewValue": {
+      "edit": "Edit · 2D",
+      "watch": "Watch · Iso",
+      "remember": "Remember per screen"
+    },
+    "labels": "Connection labels",
+    "labelsValue": {
+      "always": "Always",
+      "hover": "On hover",
+      "never": "Never"
+    },
+    "cardLoad": "Load on cards",
+    "cardLoadHint": "Bars and busy % while a run plays.",
+    "packets": "Packet density",
+    "packetsValue": {
+      "few": "Few",
+      "normal": "Normal",
+      "many": "Many"
+    },
+    "simulation": "Simulation",
+    "defaultTraffic": "Default traffic",
+    "defaultTrafficHint": "What the Sandbox runs when it opens.",
+    "prices": "Prices",
+    "pricesValue": "us-east-1 list prices",
+    "pricesCited": "cited Nov 2026",
+    "seed": "Same seed every run",
+    "seedValue": "Always: a change you make is the only thing that changes the result."
   },
   "registry": {
     "category": {

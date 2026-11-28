@@ -3,7 +3,7 @@
 import { Fragment, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { CheckCircle2, CircleDashed, CircleDot, List, Package, Play, Ruler, Shuffle, Wallet } from "lucide-react";
+import { CheckCircle2, CircleDashed, CircleDot, Coins, List, Package, Play, Ruler, Shuffle } from "lucide-react";
 import type { Difficulty, ProblemSummary } from "@/bindings";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -30,7 +30,18 @@ export function useLocalized() {
 export function DifficultyBadge({ d }: { d: Difficulty }) {
   const { t } = useTranslation();
   const tone = d === "easy" ? "text-green" : d === "medium" ? "text-amber-ink" : "text-terracotta-ink";
-  return <span className={cn("text-xs font-semibold", tone)}>{t(`problems.difficulty.${d}`)}</span>;
+  const level = d === "easy" ? 1 : d === "medium" ? 2 : 3;
+  // Screen 10: a three-bar glyph next to the word (a shape, not colour alone).
+  return (
+    <span className={cn("inline-flex items-center gap-1.5 text-xs font-semibold", tone)}>
+      <span aria-hidden className="inline-flex h-2.5 items-end gap-[1.5px]">
+        {[4, 7, 10].map((h, i) => (
+          <span key={h} className={cn("w-[3px] rounded-[1px]", i < level ? "bg-current" : "bg-line")} style={{ height: h }} />
+        ))}
+      </span>
+      {t(`problems.difficulty.${d}`)}
+    </span>
+  );
 }
 
 export function StatusMark({ status }: { status: string | null }) {
@@ -95,8 +106,15 @@ export function ChallengeBadge({ p }: { p: ProblemSummary }) {
   if (!c) return null;
   const label = c.ratio <= 0.5 ? t("challenge.half") : t("challenge.minus", { pct: Math.round((1 - c.ratio) * 100) });
   return (
-    <span className={cn("inline-flex items-center gap-1 text-xs", c.solved ? "text-green" : "text-muted-foreground")} data-testid="challenge-badge">
-      <Wallet aria-hidden className="size-3.5" />
+    // Screen 10: a coin pill (the stage's "cost" mark).
+    <span
+      className={cn(
+        "inline-flex items-center gap-1 rounded-full border-[1.5px] px-2 py-px font-mono text-[11px]",
+        c.solved ? "border-green text-green" : "border-ol text-foreground",
+      )}
+      data-testid="challenge-badge"
+    >
+      <Coins aria-hidden className="size-3.5" />
       {label}
       {c.solved && <span className="sr-only">{t("challenge.solved")}</span>}
       {c.solved && <CheckCircle2 aria-hidden className="size-3" />}
@@ -204,30 +222,51 @@ export function ProblemsPage() {
             );
           })}
         </div>
-        <Input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder={t("problems.search")}
-          aria-label={t("problems.search")}
-          className="max-w-md bg-card"
-        />
-        <div className="flex flex-wrap gap-2" role="group" aria-label={t("problems.filterDifficulty")}>
-          {[null, ...DIFFICULTIES].map((d) => (
-            <Button
-              key={d ?? "all"}
-              size="sm"
-              variant={difficulty === d ? "default" : "outline"}
-              aria-pressed={difficulty === d}
-              onClick={() => setDifficulty(d)}
-            >
-              {d ? t(`problems.difficulty.${d}`) : t("problems.all")}
-            </Button>
-          ))}
-          <Button size="sm" variant={challengeOnly ? "default" : "outline"} aria-pressed={challengeOnly} className="gap-1.5" onClick={() => setChallengeOnly(!challengeOnly)} data-testid="challenge-filter">
-            <Wallet aria-hidden className="size-3.5" />
+        {/* Screen 10: search, the difficulty segments and the cost-challenge chip on one row. */}
+        <div className="flex flex-wrap items-center gap-3">
+          <Input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t("problems.search")}
+            aria-label={t("problems.search")}
+            className="h-9 max-w-xs bg-chip"
+          />
+          <div className="inline-flex overflow-hidden rounded-[10px] border border-line bg-chip" role="group" aria-label={t("problems.filterDifficulty")}>
+            {[null, ...DIFFICULTIES].map((d) => (
+              <button
+                key={d ?? "all"}
+                type="button"
+                aria-pressed={difficulty === d}
+                onClick={() => setDifficulty(d)}
+                className={cn(
+                  "h-9 border-r border-line px-3.5 text-sm font-semibold last:border-r-0",
+                  difficulty === d ? "bg-foreground text-background" : "hover:bg-accent",
+                )}
+              >
+                {d ? (
+                  <span className={cn(difficulty === d && "[&_*]:text-background [&_.bg-line]:bg-background/30")}>
+                    <DifficultyBadge d={d} />
+                  </span>
+                ) : (
+                  t("problems.all")
+                )}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            aria-pressed={challengeOnly}
+            onClick={() => setChallengeOnly(!challengeOnly)}
+            data-testid="challenge-filter"
+            className={cn(
+              "inline-flex h-8 items-center gap-1.5 rounded-full border-[1.5px] border-ol px-3 font-mono text-xs",
+              challengeOnly ? "bg-foreground text-background" : "bg-chip hover:bg-accent",
+            )}
+          >
+            <Coins aria-hidden className="size-3.5" />
             {t("challenge.filter")}
-          </Button>
+          </button>
         </div>
         {hasPacks && (
           <div className="flex flex-wrap gap-2" role="group" aria-label={t("problems.source.label")}>
@@ -241,16 +280,15 @@ export function ProblemsPage() {
         {tags.length > 0 && (
           <div className="flex flex-wrap gap-2" role="group" aria-label={t("problems.filterTopic")} data-testid="tag-cloud">
             {(allTags ? tags : tags.filter((g, i) => i < TAGS_SHOWN || g === tag)).map((g) => (
-              <Button
+              <button
                 key={g}
-                size="sm"
-                variant={tag === g ? "default" : "ghost"}
+                type="button"
                 aria-pressed={tag === g}
                 onClick={() => setTag(tag === g ? null : g)}
-                className="h-7 rounded-full px-3 text-xs"
+                className={cn("rounded-md px-1.5 font-mono text-xs", tag === g ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground")}
               >
                 #{g}
-              </Button>
+              </button>
             ))}
             {tags.length > TAGS_SHOWN && (
               <Button

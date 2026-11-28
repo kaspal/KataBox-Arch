@@ -9,20 +9,21 @@ export function Page({
   className,
 }: {
   eyebrow?: string;
-  title: string;
+  /** Omitted when the page draws its own header (Home's hero). */
+  title?: string;
   actions?: React.ReactNode;
   children?: React.ReactNode;
   className?: string;
 }) {
   return (
     <div className={cn("mx-auto flex w-full max-w-6xl flex-col gap-8 px-10 py-10", className)}>
-      <header className="flex flex-wrap items-end justify-between gap-4">
+      {title && <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          {eyebrow && <p className="mb-1 font-display text-lg italic text-terracotta-ink">{eyebrow}</p>}
-          <h1 className="font-display text-5xl font-semibold leading-tight text-primary-ink">{title}</h1>
+          {eyebrow && <p className="mb-1 font-display text-base text-terracotta-ink">{eyebrow}</p>}
+          <h1 className="font-display text-[44px] font-extrabold leading-tight tracking-tight text-foreground">{title}</h1>
         </div>
         {actions && <div className="flex items-center gap-2">{actions}</div>}
-      </header>
+      </header>}
       {children}
     </div>
   );
