@@ -388,7 +388,7 @@ export function Player({
           aria-labelledby="player-step-title"
           data-testid="caption"
         >
-          <h2 id="player-step-title" className="font-hand text-xl leading-snug">
+          <h2 id="player-step-title" className="font-display text-xl leading-snug">
             {t("player.stepTitle", { n: index + 1, title: title(step) })}
           </h2>
           <p className="mt-1 font-hand text-base leading-relaxed">{caption}</p>
