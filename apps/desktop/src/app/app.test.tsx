@@ -193,6 +193,17 @@ describe("files", () => {
     expect(await screen.findByTestId("design-name")).toHaveTextContent("URL Shortener");
   });
 
+  it("keeps a long design name readable: at least 220 px, full name on hover, save state under it (R6)", async () => {
+    act(() => useEditor.getState().newDesign("One Data Platform for Every Region and Team"));
+    renderApp("/sandbox");
+    const title = await screen.findByTestId("design-title");
+    expect(title.className).toContain("min-w-[220px]");
+    expect(title.className).toContain("flex-col");
+    const name = within(title).getByTestId("design-name");
+    expect(name).toHaveAttribute("title", "One Data Platform for Every Region and Team");
+    expect(name.nextElementSibling).toBe(within(title).getByTestId("file-name"));
+  });
+
   it("Save asks for a path the first time, then the title shows the file without the dirty marker", async () => {
     setFakeApi({ savePick: "C:/designs/new" });
     act(() => useEditor.getState().newDesign("New one"));
