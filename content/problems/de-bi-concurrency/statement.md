@@ -38,6 +38,6 @@ The simulator scales time down: a rush that lasts half an hour in real life last
 
 One test is visible. You can run it as often as you like:
 
-- **A normal working hour**: the traffic above, at peak.
+- **A normal working hour**: the analysts' traffic above, at peak; no exploration query arrives in it.
 
 Two more tests are hidden, and you see only their names: **9 a.m.: four times the queries for 40 s** and **The data science team starts exploring the full history**. Your design has to pass all three.
