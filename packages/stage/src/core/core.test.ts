@@ -233,3 +233,16 @@ describe("icons and catalogue", () => {
     expect(n).toBeLessThan(60 * 30);
   });
 });
+
+describe("step reuse", () => {
+  it("returns the same ring for the same shape call, so geometry is reused across steps", () => {
+    expect(SHAPES.hex(1.2)).toBe(SHAPES.hex(1.2));
+    expect(Object.isFrozen(SHAPES.cyl(0.9))).toBe(true);
+    clearGeometryCache();
+    const a = cachedPrism(PAPER, { x: 0, y: 0, ring: SHAPES.hex(1), h: 1, fam: "blue" });
+    const b = cachedPrism(PAPER, { x: 0, y: 0, ring: SHAPES.hex(1), h: 1, fam: "blue" });
+    expect(b).toBe(a);
+    expect(a.keep).toBe(true);
+    expect(toSvgString(a)).not.toContain("keep");
+  });
+});

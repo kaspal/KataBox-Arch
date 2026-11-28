@@ -65,19 +65,31 @@ export function isConvex(v: readonly Pt[]): boolean {
   return sign !== 0;
 }
 
+// Shapes are memoised by their arguments: the same call returns the same (frozen) ring, so
+// the geometry cache can key rings by identity and a step reuses its shapes.
+const memo = new Map<string, Ring>();
+function remember(key: string, make: () => Pt[]): Ring {
+  let r = memo.get(key);
+  if (!r) {
+    r = Object.freeze(make()) as Ring;
+    memo.set(key, r);
+  }
+  return r;
+}
+
 export const SHAPES = {
   /** Service: a rounded hexagon. */
-  hex: (r: number): Ring => rounded(ngon(6, r), r * 0.28),
+  hex: (r: number): Ring => remember(`hex:${r}`, () => rounded(ngon(6, r), r * 0.28)),
   /** Storage: a cylinder (a 28-gon reads as round). */
-  cyl: (r: number): Ring => ngon(28, r, 0),
+  cyl: (r: number): Ring => remember(`cyl:${r}`, () => ngon(28, r, 0)),
   /** Queue / stream: a rounded slab. */
-  slab: (w: number, d: number, r = 0.35): Ring => rounded(rect(w, d), r),
+  slab: (w: number, d: number, r = 0.35): Ring => remember(`slab:${w}:${d}:${r}`, () => rounded(rect(w, d), r)),
   /** Cache / ops: a rounded cube footprint. */
-  cube: (s: number): Ring => rounded(rect(s, s), s * 0.18, 3),
+  cube: (s: number): Ring => remember(`cube:${s}`, () => rounded(rect(s, s), s * 0.18, 3)),
   /** Any convex polygon, corners rounded. */
   poly: (v: readonly Pt[], r = 0): Ring => {
     if (!isConvex(v)) throw new Error("SHAPES.poly needs a convex polygon");
-    return r > 0 ? rounded(v, r) : v.slice();
+    return remember(`poly:${JSON.stringify(v)}:${r}`, () => (r > 0 ? rounded(v, r) : v.slice()));
   },
 } as const;
 

@@ -18,9 +18,19 @@ const cache = new Map<string, VNode>();
 let hits = 0,
   misses = 0;
 
+// Rings are keyed by identity (SHAPES calls are cheap to hoist; equal rings built twice just
+// miss once): stringifying a 36-point ring on every lookup cost more than the cache saved.
+const ringIds = new WeakMap<object, number>();
+let nextRing = 1;
+function ringId(r: object): number {
+  let id = ringIds.get(r);
+  if (id == null) ringIds.set(r, (id = nextRing++));
+  return id;
+}
+
 function keyOf(t: Theme, o: PrismSpec): string {
-  // The ring is part of the key by value: two rings with the same points share geometry.
-  return t.id + "|" + JSON.stringify(o);
+  const { ring, ...rest } = o;
+  return t.id + "|" + ringId(ring) + "|" + JSON.stringify(rest);
 }
 
 /** The prism's display list, cached (LRU by insertion; an evicted entry is just rebuilt). */
@@ -35,8 +45,25 @@ export function cachedPrism(t: Theme, o: PrismSpec): VNode {
   }
   misses++;
   const v = prism(t, o);
+  v.keep = true;
   cache.set(k, v);
   if (cache.size > CACHE_LIMIT) cache.delete(cache.keys().next().value as string);
+  return v;
+}
+
+// Floors and wires rarely change between steps: cache them too (same LRU bound).
+const statics = new Map<string, { nodes: VNode[]; path: Pt[] }>();
+function cachedStatic(key: string, make: () => { nodes: VNode[]; path: Pt[] }) {
+  let v = statics.get(key);
+  if (v) {
+    statics.delete(key);
+    statics.set(key, v);
+    return v;
+  }
+  v = make();
+  for (const n of v.nodes) n.keep = true;
+  statics.set(key, v);
+  if (statics.size > CACHE_LIMIT) statics.delete(statics.keys().next().value as string);
   return v;
 }
 
@@ -46,6 +73,7 @@ export function geometryCacheStats() {
 
 export function clearGeometryCache() {
   cache.clear();
+  statics.clear();
   hits = 0;
   misses = 0;
 }
@@ -70,13 +98,15 @@ export class Scene {
   }
 
   floor(spec: FloorSpec): this {
-    this.floors.push(floor(this.theme, spec));
+    const t = this.theme;
+    this.floors.push(...cachedStatic(`f|${t.id}|${spec.x0}|${spec.x1}|${spec.y0}|${spec.y1}`, () => ({ nodes: [floor(t, spec)], path: [] })).nodes);
     return this;
   }
 
   /** A grid wire between ground points; returns its screen path for packets. */
   wire(a: Pt, b: Pt, o: WireOpts = {}): Pt[] {
-    const w: Wire = isoWire(this.theme, a, b, o);
+    const t = this.theme;
+    const w: Wire = cachedStatic(`w|${t.id}|${a[0]},${a[1]}|${b[0]},${b[1]}|${JSON.stringify(o)}`, () => isoWire(t, a, b, o));
     this.wireNodes.push(...w.nodes);
     return w.path;
   }
