@@ -31,7 +31,7 @@ export function isoScene(
     }
     const xs = [...at.values()].map((p) => p[0]),
       ys = [...at.values()].map((p) => p[1]);
-    if (xs.length) sc.floor({ x0: Math.min(...xs) - 3, x1: Math.max(...xs) + 3, y0: Math.min(...ys) - 3, y1: Math.max(...ys) + 3 });
+    if (xs.length) sc.floor({ x0: Math.min(...xs) - 2, x1: Math.max(...xs) + 2, y0: Math.min(...ys) - 2, y1: Math.max(...ys) + 2 });
     const streams: Stream[] = [];
     for (const e of edges) {
       const a = at.get(e.from),
@@ -52,7 +52,7 @@ export function isoScene(
       sc.prism({
         x: p[0],
         y: p[1],
-        ring: ringFor(look, 0.85),
+        ring: ringFor(look, 1.25),
         h: look.h,
         fam: look.family,
         icon: look.icon,

@@ -122,7 +122,11 @@ export interface PacketBackend {
 export class SvgPackets implements PacketBackend {
   private pool: SVGCircleElement[] = [];
   private shown = 0;
-  constructor(private readonly layer: SVGGElement) {}
+  /** Adopts circles already in the layer (a previous pool's), so a layer never grows twice. */
+  constructor(private readonly layer: SVGGElement) {
+    for (const c of Array.from(layer.children)) if (c.tagName.toLowerCase() === "circle") this.pool.push(c as SVGCircleElement);
+    this.shown = this.pool.length;
+  }
 
   get poolSize() {
     return this.pool.length;
