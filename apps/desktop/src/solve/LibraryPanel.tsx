@@ -1,19 +1,12 @@
 // The component library (left panel): every kind as a row with its own icon tile, grouped
 // by category with collapsible headers and counts, plus zones and notes. Rows drag onto
 // the canvas; Enter adds at the viewport centre (both open the flavour picker).
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Check, ChevronDown, ChevronRight, Info, Search } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import type { Category, ComponentKind, KindSpec, MetaKind, Registry } from "@/bindings";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useGuidePage } from "@/lib/queries";
@@ -23,6 +16,7 @@ import { requestAdd, type AddRequest } from "@/solve/bridge";
 import { KIND_MIME } from "@/solve/Canvas";
 import { Glyph, GlyphTile } from "@/solve/icons";
 import { categoryName, flavourName, kindName } from "@/solve/registry";
+import { QuickLookPopover } from "@/solve/QuickLookPopover";
 
 type Row = { key: string; label: string; icon: string; category: Category | "meta"; req: AddRequest; spec?: KindSpec };
 
@@ -37,7 +31,8 @@ export function LibraryPanel({ registry }: { registry: Registry }) {
   const { t } = useTranslation();
   const [query, setQuery] = useState("");
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
-  const [quickLook, setQuickLook] = useState<KindSpec | null>(null);
+  const [quickLook, setQuickLook] = useState<{ spec: KindSpec; anchor: HTMLElement } | null>(null);
+  const asideRef = useRef<HTMLElement>(null);
 
   const groups = useMemo(() => {
     const q = normalizeForSearch(query);
@@ -79,7 +74,7 @@ export function LibraryPanel({ registry }: { registry: Registry }) {
     });
 
   return (
-    <aside aria-label={t("library.title")} className="flex h-full min-h-0 flex-col bg-background" data-testid="library">
+    <aside ref={asideRef} aria-label={t("library.title")} className="flex h-full min-h-0 flex-col bg-background" data-testid="library">
       <div className="flex items-baseline justify-between px-4 pb-2 pt-4">
         <h2 className="text-base font-semibold">{t("library.title")}</h2>
         <span className="text-xs text-muted-foreground">{t("library.hint")}</span>
@@ -143,7 +138,7 @@ export function LibraryPanel({ registry }: { registry: Registry }) {
                             <Glyph icon={r.icon} />
                           </span>
                         ) : (
-                          <GlyphTile icon={r.icon} category={r.category} />
+                          <GlyphTile icon={r.icon} category={r.category} kind={r.spec?.kind} />
                         )}
                         <span className="truncate">{r.label}</span>
                       </div>
@@ -153,7 +148,11 @@ export function LibraryPanel({ registry }: { registry: Registry }) {
                           size="icon"
                           className="size-7 text-muted-foreground opacity-60 group-hover:opacity-100 focus-visible:opacity-100"
                           aria-label={t("library.quickLook", { name: r.label })}
-                          onClick={() => setQuickLook(r.spec!)}
+                          aria-expanded={quickLook?.spec.kind === r.spec.kind}
+                          onClick={(e) => {
+                            const row = (e.currentTarget as HTMLElement).closest("li") as HTMLElement;
+                            setQuickLook(quickLook?.spec.kind === r.spec!.kind ? null : { spec: r.spec!, anchor: row });
+                          }}
                         >
                           <Info aria-hidden className="size-3.5" />
                         </Button>
@@ -166,7 +165,17 @@ export function LibraryPanel({ registry }: { registry: Registry }) {
           );
         })}
       </div>
-      <QuickLook spec={quickLook} onClose={() => setQuickLook(null)} />
+      {quickLook && (
+        <QuickLookPopover
+          spec={quickLook.spec}
+          anchor={quickLook.anchor}
+          besideRef={asideRef}
+          onClose={() => setQuickLook(null)}
+          onDragStart={(e) => startDrag(e, { kind: quickLook.spec.kind })}
+        >
+          <QuickLookEntry kind={quickLook.spec.kind} onOpen={() => setQuickLook(null)} />
+        </QuickLookPopover>
+      )}
     </aside>
   );
 }
@@ -209,40 +218,5 @@ function QuickLookEntry({ kind, onOpen }: { kind: ComponentKind; onOpen: () => v
         </Link>
       </div>
     </div>
-  );
-}
-
-/** The library's quick look at a kind (the Guide's entry, in short). */
-function QuickLook({ spec, onClose }: { spec: KindSpec | null; onClose: () => void }) {
-  const { t } = useTranslation();
-  return (
-    <Dialog open={spec !== null} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent data-testid="quick-look">
-        {spec && (
-          <>
-            <DialogHeader>
-              <div className="flex items-center gap-3">
-                <GlyphTile icon={spec.icon} category={spec.category} className="size-10 [&_svg]:size-6" />
-                <div>
-                  <DialogTitle className="font-display text-2xl">{kindName(t, spec.kind)}</DialogTitle>
-                  <DialogDescription>{categoryName(t, spec.category)}</DialogDescription>
-                </div>
-              </div>
-            </DialogHeader>
-            <div className="space-y-2 text-sm">
-              <h4 className="font-medium">{t("library.flavours")}</h4>
-              <ul className="flex flex-wrap gap-1.5">
-                {spec.flavours.map((f) => (
-                  <li key={f.flavour} className="rounded-full border bg-muted px-2.5 py-0.5 text-xs">
-                    {flavourName(t, f.flavour)}
-                  </li>
-                ))}
-              </ul>
-              <QuickLookEntry kind={spec.kind} onOpen={onClose} />
-            </div>
-          </>
-        )}
-      </DialogContent>
-    </Dialog>
   );
 }
