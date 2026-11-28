@@ -1,10 +1,33 @@
-// Progress (M8.6): solved problems per track and difficulty, cost challenges, and the streak.
+// Progress (M8.6; A4 restyle, screen 11): one card per track with its count and difficulty
+// split (A6 draws the track's platform where the placeholder sits), cost challenges as coins,
+// the strongest and weakest tags, and the streak.
 import { useTranslation } from "react-i18next";
-import { BarChart3, Flame, Wallet } from "lucide-react";
+import { BarChart3, CircleDollarSign, Flame } from "lucide-react";
+import type { ProblemSummary } from "@/bindings";
 import { EmptyState, Page } from "@/components/Page";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useProblems, useProgress } from "@/lib/queries";
-import { ProgressRing, TRACKS } from "@/pages/Problems";
+import { cn } from "@/lib/utils";
+import { DifficultyBadge, TRACKS } from "@/pages/Problems";
+
+/** Tags with at least `min` problems, by the share solved: the best three and the worst two. */
+export function tagStrengths(problems: ProblemSummary[], min = 3): { tag: string; share: number }[] {
+  const by = new Map<string, { solved: number; total: number }>();
+  for (const p of problems) {
+    for (const tag of p.tags) {
+      const e = by.get(tag) ?? { solved: 0, total: 0 };
+      e.total++;
+      if (p.status === "solved") e.solved++;
+      by.set(tag, e);
+    }
+  }
+  const ranked = [...by.entries()]
+    .filter(([, e]) => e.total >= min)
+    .map(([tag, e]) => ({ tag, share: e.solved / e.total }))
+    .sort((a, b) => b.share - a.share || a.tag.localeCompare(b.tag));
+  if (ranked.length <= 5) return ranked;
+  return [...ranked.slice(0, 3), ...ranked.slice(-2)];
+}
 
 export function Progress() {
   const { t } = useTranslation();
@@ -26,24 +49,36 @@ export function Progress() {
       </Page>
     );
   }
+  const builtIn = all.filter((x) => x.pack === null);
+  const tags = tagStrengths(builtIn);
   return (
     <Page title={t("nav.progress")}>
       <div className="grid gap-4 sm:grid-cols-3" data-testid="progress-tracks">
         {TRACKS.map((tr) => {
-          const inTrack = all.filter((x) => (x.track || "core") === tr && x.pack === null);
+          const inTrack = builtIn.filter((x) => (x.track || "core") === tr);
           if (inTrack.length === 0) return null;
+          const solved = inTrack.filter((x) => x.status === "solved").length;
           return (
-            <section key={tr} className="space-y-2 rounded-xl border bg-card p-4" aria-labelledby={`progress-${tr}`}>
-              <h2 id={`progress-${tr}`} className="font-semibold">
-                {t(`problems.track.${tr}`)}
-              </h2>
-              <ProgressRing solved={inTrack.filter((x) => x.status === "solved").length} total={inTrack.length} label={t("problems.solvedOf")} />
-              <ul className="space-y-0.5 text-xs text-muted-foreground">
+            <section key={tr} className="flex flex-col gap-3 rounded-xl border bg-card p-5" aria-labelledby={`progress-${tr}`}>
+              <div className="flex items-baseline justify-between">
+                <h2 id={`progress-${tr}`} className="font-semibold">
+                  {t(`problems.track.${tr}`)}
+                </h2>
+                <span className="font-mono text-sm" aria-label={t("progress.trackCount", { solved, total: inTrack.length })}>
+                  {solved} / {inTrack.length}
+                </span>
+              </div>
+              {/* A6: the track's platform, filling with a block per solved problem. */}
+              <div className="aspect-[16/9] rounded-lg bg-muted" data-stage-placeholder aria-hidden />
+              <ul className="flex justify-between text-xs">
                 {(["easy", "medium", "hard"] as const).map((d) => {
                   const ds = inTrack.filter((x) => x.difficulty === d);
                   return (
-                    <li key={d}>
-                      {t(`problems.difficulty.${d}`)}: {ds.filter((x) => x.status === "solved").length}/{ds.length}
+                    <li key={d} className="inline-flex items-center gap-1.5">
+                      <DifficultyBadge d={d} />
+                      <span className="font-mono">
+                        {ds.filter((x) => x.status === "solved").length}/{ds.length}
+                      </span>
                     </li>
                   );
                 })}
@@ -52,15 +87,56 @@ export function Progress() {
           );
         })}
       </div>
-      <div className="flex flex-wrap gap-6 text-sm">
-        <span className="inline-flex items-center gap-2" data-testid="progress-challenges">
-          <Wallet aria-hidden className="size-4" />
-          {t("progress.challenges", { solved: p.challenges_solved, total: p.challenges_total })}
-        </span>
-        <span className="inline-flex items-center gap-2" data-testid="progress-streak">
-          <Flame aria-hidden className="size-4" />
-          {t("progress.streak", { count: p.streak })}
-        </span>
+      <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
+        <section className="space-y-3 rounded-xl border bg-card p-5" aria-labelledby="progress-coins">
+          <div className="flex items-baseline justify-between">
+            <h2 id="progress-coins" className="font-semibold">
+              {t("progress.challengesTitle")}
+            </h2>
+            <span className="font-mono text-sm" data-testid="progress-challenges">
+              {t("progress.challenges", { solved: p.challenges_solved, total: p.challenges_total })}
+            </span>
+          </div>
+          <ul className="flex flex-wrap gap-1.5" aria-hidden>
+            {Array.from({ length: p.challenges_total }, (_, i) => (
+              <li
+                key={i}
+                className={cn(
+                  "flex size-6 items-center justify-center rounded-full border-[1.5px]",
+                  i < p.challenges_solved ? "border-ol bg-fam-yellow text-foreground" : "border-line",
+                )}
+              >
+                {i < p.challenges_solved && <CircleDollarSign className="size-3.5" />}
+              </li>
+            ))}
+          </ul>
+          <p className="inline-flex items-center gap-2 pt-1 text-sm text-muted-foreground" data-testid="progress-streak">
+            <Flame aria-hidden className="size-4" />
+            {t("progress.streak", { count: p.streak })}
+          </p>
+        </section>
+        <section className="space-y-3 rounded-xl border bg-card p-5" aria-labelledby="progress-tags" data-testid="progress-tags">
+          <h2 id="progress-tags" className="font-semibold">
+            {t("progress.tags")}
+          </h2>
+          {tags.length === 0 ? (
+            <p className="text-sm text-muted-foreground">{t("progress.tagsEmpty")}</p>
+          ) : (
+            <ul className="space-y-2">
+              {tags.map(({ tag, share }) => (
+                <li key={tag} className="space-y-1">
+                  <div className="flex justify-between font-mono text-xs">
+                    <span>#{tag}</span>
+                    <span>{Math.round(share * 100)}%</span>
+                  </div>
+                  <div className="h-1.5 overflow-hidden rounded-full bg-line" aria-hidden>
+                    <div className={cn("h-full rounded-full", share >= 0.6 ? "bg-green" : share >= 0.3 ? "bg-amber" : "bg-terracotta")} style={{ width: `${Math.max(2, share * 100)}%` }} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
       </div>
     </Page>
   );

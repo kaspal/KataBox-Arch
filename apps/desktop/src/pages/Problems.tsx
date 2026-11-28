@@ -3,7 +3,7 @@
 import { Fragment, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { CheckCircle2, CircleDashed, CircleDot, Coins, List, Package, Play, Ruler, Shuffle } from "lucide-react";
+import { CheckCircle2, CircleDashed, CircleDot, CircleDollarSign, List, Package, Play, Ruler, Shuffle } from "lucide-react";
 import type { Difficulty, ProblemSummary } from "@/bindings";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -98,6 +98,23 @@ export function ProgressRing({ solved, total, label }: { solved: number; total: 
   );
 }
 
+/** Screen 10: a set's progress beside its heading: "3 of 15", and one dot per problem
+ * (filled when solved). */
+function SetProgress({ problems }: { problems: ProblemSummary[] }) {
+  const { t } = useTranslation();
+  const solved = problems.filter((q) => q.status === "solved").length;
+  return (
+    <>
+      <span className="text-xs text-muted-foreground">{t("problems.setSolved", { solved, total: problems.length })}</span>
+      <span aria-hidden className="ml-auto flex gap-1">
+        {problems.map((q) => (
+          <span key={q.id} className={cn("h-1.5 w-3 rounded-full", q.status === "solved" ? "bg-primary" : "bg-line")} />
+        ))}
+      </span>
+    </>
+  );
+}
+
 /** M8.5: the "same SLO, half the cost" challenge's badge: "Half the cost" at 50%, else
  * "−40%" and so on. */
 export function ChallengeBadge({ p }: { p: ProblemSummary }) {
@@ -114,7 +131,7 @@ export function ChallengeBadge({ p }: { p: ProblemSummary }) {
       )}
       data-testid="challenge-badge"
     >
-      <Coins aria-hidden className="size-3.5" />
+      <CircleDollarSign aria-hidden className="size-3.5" />
       {label}
       {c.solved && <span className="sr-only">{t("challenge.solved")}</span>}
       {c.solved && <CheckCircle2 aria-hidden className="size-3" />}
@@ -264,7 +281,7 @@ export function ProblemsPage() {
               challengeOnly ? "bg-foreground text-background" : "bg-chip hover:bg-accent",
             )}
           >
-            <Coins aria-hidden className="size-3.5" />
+            <CircleDollarSign aria-hidden className="size-3.5" />
             {t("challenge.filter")}
           </button>
         </div>
@@ -312,8 +329,9 @@ export function ProblemsPage() {
           <Fragment key={p.id}>
           {/* H6: Set headings on the Core tab (built-in problems, in set order). */}
           {track === "core" && p.pack === null && (i === 0 || shown[i - 1]!.set !== p.set || shown[i - 1]!.pack !== null) && (
-            <li className="bg-muted/40 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground" data-testid="set-heading">
-              <h2>{t("problems.setHeading", { n: p.set })}</h2>
+            <li className="flex items-center gap-3 bg-muted/40 px-4 py-2" data-testid="set-heading">
+              <h2 className="font-display text-sm font-bold uppercase tracking-wide">{t("problems.setHeading", { n: p.set })}</h2>
+              <SetProgress problems={shown.filter((q) => q.pack === null && q.set === p.set)} />
             </li>
           )}
           <li>

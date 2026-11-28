@@ -844,7 +844,8 @@
       "ai": "AI systems",
       "de": "Data engineering"
     },
-    "solvedOf": "solved"
+    "solvedOf": "solved",
+    "setSolved": "{{solved}} of {{total}} solved"
   },
   "brief": {
     "teaches": "Teaches: {{what}}",
@@ -1278,6 +1279,10 @@
     "emptyBody": "Solve a problem and it shows up here.",
     "challenges": "Cost challenges: {{solved}} of {{total}}",
     "streak_one": "{{count}}-day streak",
-    "streak_other": "{{count}}-day streak"
+    "streak_other": "{{count}}-day streak",
+    "challengesTitle": "Cost challenges",
+    "trackCount": "{{solved}} of {{total}} solved",
+    "tags": "Strongest and weakest tags",
+    "tagsEmpty": "Solve a few problems to see which topics you are strongest in."
   }
 }

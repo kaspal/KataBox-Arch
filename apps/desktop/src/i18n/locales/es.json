@@ -844,7 +844,8 @@
       "ai": "Sistemas de IA",
       "de": "Ingeniería de datos"
     },
-    "solvedOf": "resueltos"
+    "solvedOf": "resueltos",
+    "setSolved": "{{solved}} de {{total}} resueltos"
   },
   "brief": {
     "teaches": "Enseña: {{what}}",
@@ -1278,6 +1279,10 @@
     "emptyBody": "Resuelve un problema y aparecerá aquí.",
     "challenges": "Retos de coste: {{solved}} de {{total}}",
     "streak_one": "Racha de {{count}} día",
-    "streak_other": "Racha de {{count}} días"
+    "streak_other": "Racha de {{count}} días",
+    "challengesTitle": "Retos de coste",
+    "trackCount": "{{solved}} de {{total}} resueltos",
+    "tags": "Etiquetas más fuertes y más débiles",
+    "tagsEmpty": "Resuelve algunos problemas para ver en qué temas eres más fuerte."
   }
 }
