@@ -11,6 +11,7 @@ A free, open-source, offline desktop app (Windows, then Linux) for practising sy
 | Path | What it is |
 | --- | --- |
 | `apps/desktop/` | Tauri 2 app. `src/` = React 19 + TypeScript UI: `app/` shell, router, palette, dialogs; `pages/`; `solve/` the canvas editor (store, library, inspector, nodes, edges, `geometry/routeEdge.ts`, `wiring.ts`); `components/ui/` shadcn; `lib/api.ts` is the only door to the generated `bindings.ts`; `i18n/locales/`; `styles/tokens.css`. `src-tauri/` = thin Rust shell (commands, dialogs, window state, close guard; `icons/katabox-arch.svg` is the icon source) |
+| `packages/stage` | The shared stage renderer (github.com/kaspal/katabox-stage), vendored at the commit in `VERSION` by `scripts/sync-stage.mjs`; never edited here (ADR 0012) |
 | `crates/ka-core` | Domain types (Design, Node, Edge, Group, Note), the component registry, the wiring table, design validation. No I/O |
 | `crates/ka-store` | SQLite via sqlx (runtime queries only): `user.db` (WAL, migrations in `migrations/`) |
 | `crates/ka-app` | App service behind the Tauri commands: `.kbarch` open/save, recent files, settings allow-list, window rules, typed `AppError` |
@@ -34,6 +35,7 @@ pnpm dev                         # run the desktop app; debug builds use <identi
 pnpm dev:web                     # the UI alone in a browser (no backend: commands fail)
 cargo run -p katabox-arch-desktop --features bindings --bin export-bindings  # regenerate bindings.ts and src/test/fixtures/registry.json
 pnpm notices                     # third-party notices into src-tauri/resources (release builds refuse the placeholder)
+node scripts/sync-stage.mjs <commit>   # vendor katabox-stage at a commit; pnpm stage:check verifies packages/stage
 ```
 
 ## Rules

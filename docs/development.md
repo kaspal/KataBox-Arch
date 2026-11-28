@@ -15,6 +15,7 @@ How to build, run and check KataBox Arch from source. The project rules (for peo
 | Path | What it is |
 | --- | --- |
 | `apps/desktop/` | The Tauri 2 app. `src/` is the React 19 + TypeScript UI (`solve/` is the canvas editor; `lib/api.ts` is the only module that calls the generated `bindings.ts`). `src-tauri/` is a thin Rust shell: commands, dialogs, window state, the close guard |
+| `packages/stage` | The stage renderer shared with KataBox ([katabox-stage](https://github.com/kaspal/katabox-stage)), vendored at the commit in `VERSION`. Change it upstream, then `node scripts/sync-stage.mjs <commit>`; `pnpm stage:check` fails if the copy was edited here |
 | `crates/ka-core` | Domain types, the component registry, the wiring rules, design validation. No I/O |
 | `crates/ka-sim` | The deterministic traffic simulator |
 | `crates/ka-judge` | The judge: tests, verdicts and scores |
@@ -50,6 +51,7 @@ pnpm test                        # UI tests (Vitest + Testing Library)
 cargo deny check licenses
 pnpm licenses:check              # npm licence allow-list
 pnpm versions:check              # the version matches across Cargo.toml, package.json and tauri.conf.json
+pnpm stage:check                 # packages/stage matches its VERSION (and the stage repo, when it sits next to this one)
 ```
 
 Other commands:
