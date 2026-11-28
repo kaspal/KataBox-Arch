@@ -318,6 +318,9 @@ struct NodeRt {
     drop_series: Vec<f64>,
     rr: usize,
     warm: u32,
+    /// F2 warehouses: scan work (GB, sampled) not yet done by the instances, as of `scan_at`.
+    scan_backlog_gb: f64,
+    scan_at: u64,
     /// S8: the share of this card's instances running a bad build or config, what they do
     /// wrong, and whether its LB health checks have ejected it for being overloaded.
     faulty: f64,
@@ -3700,9 +3703,9 @@ impl Engine {
 // --- Chaos, health checks, failover, autoscaling (M1.5) ------------------------------------
 
 impl Engine {
-    /// The cards a selector names now: by id, or by kind and cluster role; the first in the
-    /// design file's order (creation order, which a player doesn't pick by naming cards)
-    /// unless `all`.
+    /// The cards a selector names now: by id, or by kind, flavour and cluster role; the first
+    /// in the design file's order (creation order, which a player doesn't pick by naming
+    /// cards) unless `all`, or every match of the first match's flavour with `same_flavour`.
     fn resolve(&self, sel: &ka_core::scenario::Selector) -> Vec<u32> {
         use ka_core::scenario::Role as R;
         let mut hits: Vec<u32> = (0..self.c.nodes.len() as u32)
@@ -3712,6 +3715,9 @@ impl Engine {
                     return &n.id == id;
                 }
                 if sel.kind.is_some_and(|k| k != n.kind) {
+                    return false;
+                }
+                if sel.flavour.is_some_and(|f| f != n.flavour) {
                     return false;
                 }
                 let primary = match self.c.cluster_of[i as usize] {
@@ -3725,7 +3731,13 @@ impl Engine {
                 }
             })
             .collect();
-        if !sel.all {
+        if sel.same_flavour && !sel.all {
+            // Every match of the first match's flavour (F1), still in file order.
+            if let Some(&first) = hits.first() {
+                let f = self.c.nodes[first as usize].flavour;
+                hits.retain(|&i| self.c.nodes[i as usize].flavour == f);
+            }
+        } else if !sel.all {
             hits.truncate(1);
         }
         hits
@@ -3735,11 +3747,15 @@ impl Engine {
     /// the design's main data store (its first SQL cluster, else its first NoSQL one, by
     /// card id). With no Region around that primary the whole design is the zone (`*`),
     /// so leaving Regions out can't dodge a region test.
+    ///
+    /// F6: `@replica` is the Region holding the main data store's first replica (by card id)
+    /// outside the primary's Region, else the primary's own Region: the side a design that
+    /// only survives losing its primary's Region leaves exposed.
     fn resolve_zone(&self, zone: &str) -> String {
-        if zone != "@primary" {
+        if zone != "@primary" && zone != "@replica" {
             return zone.to_owned();
         }
-        let primary = [ComponentKind::Sql, ComponentKind::Nosql]
+        let main = [ComponentKind::Sql, ComponentKind::Nosql]
             .iter()
             .find_map(|k| {
                 self.c
@@ -3747,15 +3763,36 @@ impl Engine {
                     .iter()
                     .enumerate()
                     .filter(|(_, cl)| self.c.nodes[cl.members[0] as usize].kind == *k)
-                    .map(|(i, _)| self.cluster_primary[i])
+                    .min_by(|(a, _), (b, _)| {
+                        let (pa, pb) = (self.cluster_primary[*a], self.cluster_primary[*b]);
+                        self.c.nodes[pa as usize]
+                            .id
+                            .cmp(&self.c.nodes[pb as usize].id)
+                    })
+            });
+        let primary = main.map(|(i, _)| self.cluster_primary[i]);
+        let pick = if zone == "@replica" {
+            let home = primary.and_then(|p| self.c.nodes[p as usize].region);
+            main.and_then(|(_, cl)| {
+                cl.members
+                    .iter()
+                    .copied()
+                    .filter(|&m| Some(m) != primary)
+                    .filter(|&m| {
+                        let r = self.c.nodes[m as usize].region;
+                        r.is_some() && r != home
+                    })
                     .min_by(|a, b| {
                         self.c.nodes[*a as usize]
                             .id
                             .cmp(&self.c.nodes[*b as usize].id)
                     })
-            });
-        primary
-            .and_then(|p| self.c.nodes[p as usize].region)
+            })
+            .or(primary)
+        } else {
+            primary
+        };
+        pick.and_then(|p| self.c.nodes[p as usize].region)
             .map_or_else(|| "*".to_owned(), |z| self.c.zones[z as usize].id.clone())
     }
 
@@ -4218,7 +4255,8 @@ impl Engine {
     /// S6: a scan. Data scanned = the query's `gb`, pruned by a lake table's partitioning
     /// (day: what its time range needs, at least a day; hour: just its range); a table
     /// without compaction holds small files. Time = overhead + scanned ÷ scan rate + 20 ms per
-    /// file over 8 parallel readers. A warehouse's result cache answers a repeat in a tenth of
+    /// file over 8 parallel readers; a warehouse instance's scan rate is shared by its running
+    /// queries (F2). A warehouse's result cache answers a repeat in a tenth of
     /// the overhead. A batch task reading a table splits the scan over the job's tasks.
     fn scan_us(&mut self, r: u32, node: u32, scan: ka_core::scenario::Scan) -> u64 {
         let n = &self.c.nodes[node as usize];
@@ -4259,7 +4297,22 @@ impl Engine {
             return ((overhead_s / 10.0) * 1e6) as u64 + 1;
         }
         let files = scanned * 1024.0 / file_mb.max(1e-3);
-        let secs = overhead_s + scanned / spec.scan_gbps + files * SCAN_FILE_S / 8.0;
+        // F2: a warehouse's instances share their scan rate among the queries running on
+        // them: scans drain one pool at instances × scan rate (work-conserving), and a scan
+        // never runs faster than one instance's rate. BigQuery's on-demand slots are not an
+        // instance and keep the per-query rate.
+        let mut scan_s = scanned / spec.scan_gbps;
+        if n.kind == ComponentKind::Warehouse && n.flavour != ka_core::Flavour::Bigquery {
+            let now = self.now;
+            let sample = self.c.sample;
+            let rt = &mut self.nodes[node as usize];
+            let pool = rt.instances.max(1.0) * spec.scan_gbps * sample;
+            let el = now.saturating_sub(rt.scan_at) as f64 / 1e6;
+            rt.scan_backlog_gb = (rt.scan_backlog_gb - pool * el).max(0.0) + scanned;
+            rt.scan_at = now;
+            scan_s = scan_s.max(rt.scan_backlog_gb / pool);
+        }
+        let secs = overhead_s + scan_s + files * SCAN_FILE_S / 8.0;
         let w = self.c.weight;
         self.nodes[node as usize].bill_tb += scanned / 1024.0 * w;
         (secs * 1e6 * self.nodes[node as usize].stretch) as u64

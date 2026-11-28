@@ -14,7 +14,7 @@ requires = ["warehouse"]
 peak_rps = 12
 p95_ms = 2000
 availability = 0.999
-budget_usd = 7000
+budget_usd = 11500
 
 [[request_types]]
 id = "adhoc"
@@ -38,6 +38,8 @@ scan = { gb = 60, repeat_share = 0.0 }
 id = "normal"
 name = "A normal working hour"
 name_es = "Una hora normal de trabajo"
+# R1: no exploration query in the billed hour (the budget is judged on it), so every seed bills the same.
+type_multipliers = { explore = 0 }
 
 [[tests]]
 id = "rush"

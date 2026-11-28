@@ -1141,7 +1141,12 @@ cost: Cost;
 /**
  * Behaviour without a prop; None for kinds never on a request's path.
  */
-sim: SimDefaults | null }
+sim: SimDefaults | null; 
+/**
+ * Props of the kind that mean nothing for this flavour (F5: a hosted model has no GPU
+ * instances or batch slots); the Inspector hides them and the simulator ignores them.
+ */
+hidden_props?: string[] }
 export type FlavoursCompared = { flavours: Flavour[]; rows: CompareRow[] }
 /**
  * One row of the Find-the-flaw list.
@@ -1873,6 +1878,16 @@ export type Selector = { id?: string | null; kind?: ComponentKind | null;
  * For data clusters: the current primary, a replica, or any member.
  */
 role?: Role | null; 
+/**
+ * Only cards of this flavour (a provider, a product): `kind` + `flavour` picks e.g. the
+ * first Claude API key placed.
+ */
+flavour?: Flavour | null; 
+/**
+ * Every matching card with the first match's flavour (F1): a provider outage or limit
+ * cut hits every key held at that provider, not one card.
+ */
+same_flavour?: boolean; 
 /**
  * Every matching card instead of the first (in id order).
  */
