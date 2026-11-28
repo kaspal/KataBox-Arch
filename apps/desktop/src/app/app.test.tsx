@@ -239,10 +239,11 @@ describe("command palette", () => {
     await screen.findByRole("main");
     fireEvent.keyDown(window, { key: "k", ctrlKey: true });
     const input = await screen.findByPlaceholderText("Type a command, a page or a component…");
-    await user.type(input, "theme dark");
+    await user.type(input, "theme ink");
     await user.keyboard("{Enter}");
     await waitFor(() => expect(document.documentElement).toHaveClass("dark"));
-    expect(fake().api.setSetting).toHaveBeenCalledWith("theme", "dark");
+    expect(document.documentElement.dataset.theme).toBe("ink");
+    expect(fake().api.setSetting).toHaveBeenCalledWith("theme", "ink");
   });
 
   it("adds a component to the canvas from anywhere", async () => {

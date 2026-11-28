@@ -1,147 +1,352 @@
-/* Design tokens: the "paper desk" palette (spec → UI & visual design system).
- * Colours are 6-digit hex only, so `lib/static.test.ts` can check WCAG contrast for
- * every pair. Text roles: foreground, muted-foreground, primary(-ink), terracotta-ink,
- * green, amber-ink, destructive. Fill-only (never text): terracotta, amber, yellow.
- * Text sits on paper (background), sheet (card/popover), canvas, muted and accent; never
- * on the desk, which is only the frame around the sheets.
- * Adjusted from the spec for AA: amber-ink #946016 (new), dark danger #eb7a72, dark
- * primary-foreground #1a1d1b. muted/accent (hover surfaces) are ours, kept light enough
- * for every text colour. High-contrast values are ours (.hc, .dark.hc). */
+/* Design tokens: the stage palette (ADR 0012, docs/design/stage-language.md).
+ * Paper is :root (light, default); Ink and Blueprint are [data-theme] blocks (both also set
+ * .dark). Colours are 6-digit hex only, so `lib/static.test.ts` can check WCAG contrast for
+ * every pair in every theme. Text roles: foreground, muted-foreground, primary(-ink),
+ * terracotta-ink, green, amber-ink, destructive. Fill-only (never text): terracotta, amber and
+ * the family top/base/side shades. Family fills are always outlined in --ol; their mark shade
+ * is the one for glyphs and small graphics (>= 3:1). Values from the approved mockups; Paper's text
+ * shades are darkened where the reference fell under 4.5:1. Text never sits on the desk. */
 
 :root {
   color-scheme: light;
 
-  /* Surfaces */
-  --desk: #e6dbc7;
-  --background: #f8f4eb; /* paper: panels, sidebars */
-  --card: #fffcf5; /* sheet: cards, node bodies, dialogs */
-  --popover: #fffcf5;
-  --canvas: #f1f3f2;
-  --canvas-dot: #d4d8d5;
-  --muted: #f4efe4;
-  --accent: #f2ede2;
+  --radius: 0.75rem;
+  --font-size-ui: 0.875rem;
 
-  /* Text and lines */
-  --foreground: #26302b; /* ink */
-  --card-foreground: #26302b;
-  --popover-foreground: #26302b;
-  --accent-foreground: #26302b;
-  --secondary: #f4efe4;
-  --secondary-foreground: #26302b;
-  --muted-foreground: #5d635b;
-  --border: #d9d5ca; /* rule */
-  --input: #d9d5ca;
-  --ring: #35689e;
+  /* Stage surfaces and roles (the approved mockups). */
+  --bg: #f6f1e7;
+  --panel: #fffaf1;
+  --panel2: #fbf6ec;
+  --line: #e2d8c4;
+  --chip: #ffffff;
+  --ol: #26231f;
+  --accent-soft: #dbe9fb;
+  --ok: #2f9e5a;
+  --warn: #d98a0b;
+  --bad: #e5533d;
+  --stage-accent: #3b7ddd;
+  --stage-accent-ink: #ffffff;
 
-  /* Accents */
-  --primary: #35689e; /* blue */
-  --primary-foreground: #fffcf5;
-  --primary-ink: #2c5a87;
-  --terracotta: #c45832;
-  --terracotta-ink: #a84b2e;
-  --green: #3f7560;
-  --amber: #e8a44d;
+  /* App roles (shadcn names), mapped onto the stage palette. */
+  --desk: #efe7d8;
+  --background: #f6f1e7;
+  --card: #fffaf1;
+  --popover: #fffaf1;
+  --canvas: #fbf6ec;
+  --canvas-dot: #e0d5bf;
+  --muted: #fbf6ec;
+  --accent: #f1e9d9;
+  --foreground: #26231f;
+  --card-foreground: #26231f;
+  --popover-foreground: #26231f;
+  --accent-foreground: #26231f;
+  --secondary: #fbf6ec;
+  --secondary-foreground: #26231f;
+  --muted-foreground: #625c50;
+  --border: #e2d8c4;
+  --input: #e2d8c4;
+  --ring: #2a64bd;
+  --primary: #2a64bd;
+  --primary-foreground: #ffffff;
+  --primary-ink: #2a62b8;
+  --terracotta: #e07f44;
+  --terracotta-ink: #a8481c;
+  --green: #1f7340;
+  --amber: #d98a0b;
   --amber-base: #c98535;
-  --amber-ink: #946016;
-  --yellow: #d7a928;
-  --destructive: #9c2f27; /* danger */
-  --destructive-foreground: #fffcf5;
+  --amber-ink: #8a5a00;
+  --destructive: #c0392a;
+  --destructive-foreground: #ffffff;
 
-  /* Component categories: the tile is the colour at 14% on the card; the glyph uses
-   * the -glyph colour (≥ 3:1 on its tile). */
-  --cat-edge: #35689e;
-  --cat-compute: #3f7560;
-  --cat-data: #c45832;
-  --cat-async: #e8a44d;
-  --cat-ops: #26302b;
-  --cat-edge-glyph: #35689e;
-  --cat-compute-glyph: #3f7560;
-  --cat-data-glyph: #a84b2e;
-  --cat-async-glyph: #946016;
-  --cat-ops-glyph: #26302b;
+  /* Families (D3): top, base, side for fills (always outlined in --ol); mark for glyphs (>= 3:1). */
+  --fam-blue-top: #d7ebff;
+  --fam-blue-base: #9ccaf7;
+  --fam-blue-side: #5d97d6;
+  --fam-blue-mark: #3b72bd;
+  --fam-orange-top: #ffe0c7;
+  --fam-orange-base: #ffb37d;
+  --fam-orange-side: #e07f44;
+  --fam-orange-mark: #bd5a1f;
+  --fam-yellow-top: #fff0b8;
+  --fam-yellow-base: #ffd66b;
+  --fam-yellow-side: #e0a92c;
+  --fam-yellow-mark: #9c700a;
+  --fam-green-top: #d6f5dc;
+  --fam-green-base: #97dfa6;
+  --fam-green-side: #4fb367;
+  --fam-green-mark: #2b8045;
+  --fam-violet-top: #ebe3ff;
+  --fam-violet-base: #c4b1ff;
+  --fam-violet-side: #8a6fe0;
+  --fam-violet-mark: #6f52d0;
+  --fam-sand-top: #fbf6ec;
+  --fam-sand-base: #e9dfcc;
+  --fam-sand-side: #b8ab92;
+  --fam-sand-mark: #7d7259;
+  --fam-red-top: #ffd9d3;
+  --fam-red-base: #ff9b8c;
+  --fam-red-side: #d9553f;
+  --fam-red-mark: #c23f2b;
 
-  /* Canvas extras */
-  --edge-line: #5d635b;
-  /* Live packets, one colour per request type (marks on the canvas: >= 3:1). */
+  /* Component categories: the tile is the colour at 14% on the card; the glyph >= 3:1 on it. */
+  --cat-edge: #ffb37d;
+  --cat-compute: #9ccaf7;
+  --cat-data: #c4b1ff;
+  --cat-async: #97dfa6;
+  --cat-ops: #e9dfcc;
+  --cat-edge-glyph: #bd5a1f;
+  --cat-compute-glyph: #3b72bd;
+  --cat-data-glyph: #6f52d0;
+  --cat-async-glyph: #2b8045;
+  --cat-ops-glyph: #7d7259;
+
+  /* Canvas and stage. */
+  --edge-line: #6e675b;
+  --zone-line: #8c8471;
+  --note: #fff0b8;
+  --note-foreground: #26231f;
+  --note-border: #e0a92c;
+  --stage-floor: #ece3d2;
+  --stage-grid: #e0d5bf;
+  --pkt-req: #ff9a52;
+  --pkt-res: #3fbf6a;
+  --pkt-trace: #8a6fe0;
+  --pkt-bad: #e5533d;
+  --pkt-info: #3b7ddd;
   --req-1: #2f6fb5;
   --req-2: #b2541a;
   --req-3: #7a4fb0;
   --req-4: #1f7a72;
   --req-5: #b0306f;
   --req-6: #6b6b12;
-  --note: #f1e6bd;
-  --note-foreground: #26302b;
-  --note-border: #d8c78a;
-  --zone-line: #80857c;
-
-  --dev-badge: #a84b2e;
-  --dev-badge-foreground: #fffcf5;
-
-  --radius: 0.625rem;
-  --font-size-ui: 0.875rem;
+  --dev-badge: #a8481c;
+  --dev-badge-foreground: #ffffff;
 }
 
-.dark {
+[data-theme="ink"] {
   color-scheme: dark;
 
-  --desk: #1a1d1b;
-  --background: #222622;
-  --card: #2a2f2b;
-  --popover: #2a2f2b;
-  --canvas: #1e221f;
-  --canvas-dot: #333a35;
-  --muted: #252925;
-  --accent: #2c312d;
+  /* Stage surfaces and roles (the approved mockups). */
+  --bg: #141518;
+  --panel: #1c1e22;
+  --panel2: #18191d;
+  --line: #33363d;
+  --chip: #232529;
+  --ol: #efe9dc;
+  --accent-soft: #1d3150;
+  --ok: #4fe08a;
+  --warn: #ffb547;
+  --bad: #ff6b5e;
+  --stage-accent: #6aa8ff;
+  --stage-accent-ink: #0b0d10;
 
-  --foreground: #ece6d8;
-  --card-foreground: #ece6d8;
-  --popover-foreground: #ece6d8;
-  --accent-foreground: #ece6d8;
-  --secondary: #252925;
-  --secondary-foreground: #ece6d8;
-  --muted-foreground: #a4a9a5;
-  --border: #3a403b;
-  --input: #3a403b;
-  --ring: #6e9bcb;
+  /* App roles (shadcn names), mapped onto the stage palette. */
+  --desk: #0e0f11;
+  --background: #141518;
+  --card: #1c1e22;
+  --popover: #1c1e22;
+  --canvas: #18191d;
+  --canvas-dot: #2c2f35;
+  --muted: #18191d;
+  --accent: #24262b;
+  --foreground: #f3eee4;
+  --card-foreground: #f3eee4;
+  --popover-foreground: #f3eee4;
+  --accent-foreground: #f3eee4;
+  --secondary: #18191d;
+  --secondary-foreground: #f3eee4;
+  --muted-foreground: #aaa396;
+  --border: #33363d;
+  --input: #33363d;
+  --ring: #6aa8ff;
+  --primary: #6aa8ff;
+  --primary-foreground: #0b0d10;
+  --primary-ink: #6aa8ff;
+  --terracotta: #ffa25c;
+  --terracotta-ink: #ffa25c;
+  --green: #4fe08a;
+  --amber: #ffb547;
+  --amber-base: #ffb547;
+  --amber-ink: #ffb547;
+  --destructive: #ff6b5e;
+  --destructive-foreground: #0b0d10;
 
-  --primary: #6e9bcb;
-  --primary-foreground: #1a1d1b;
-  --primary-ink: #6e9bcb;
-  --terracotta: #e07f5a;
-  --terracotta-ink: #e07f5a;
-  --green: #6fa88d;
-  --amber: #f0b866;
-  --amber-base: #f0b866;
-  --amber-ink: #f0b866;
-  --yellow: #e6c05a;
-  --destructive: #eb7a72;
-  --destructive-foreground: #1a1d1b;
+  /* Families (D3): top, base, side for fills (always outlined in --ol); mark for glyphs (>= 3:1). */
+  --fam-blue-top: #a9cbff;
+  --fam-blue-base: #5d97f0;
+  --fam-blue-side: #2f5fb0;
+  --fam-blue-mark: #a9cbff;
+  --fam-orange-top: #ffc49a;
+  --fam-orange-base: #f08a4b;
+  --fam-orange-side: #a8521f;
+  --fam-orange-mark: #ffc49a;
+  --fam-yellow-top: #ffe58f;
+  --fam-yellow-base: #f0c43a;
+  --fam-yellow-side: #a2800f;
+  --fam-yellow-mark: #ffe58f;
+  --fam-green-top: #9dedb8;
+  --fam-green-base: #3fc27a;
+  --fam-green-side: #1f7f4a;
+  --fam-green-mark: #9dedb8;
+  --fam-violet-top: #d6c8ff;
+  --fam-violet-base: #9a7ff5;
+  --fam-violet-side: #5d42b8;
+  --fam-violet-mark: #d6c8ff;
+  --fam-sand-top: #ece5d6;
+  --fam-sand-base: #c3bba9;
+  --fam-sand-side: #7f7868;
+  --fam-sand-mark: #ece5d6;
+  --fam-red-top: #ffb0a6;
+  --fam-red-base: #f0624c;
+  --fam-red-side: #a8301f;
+  --fam-red-mark: #ffb0a6;
 
-  --cat-edge: #6e9bcb;
-  --cat-compute: #6fa88d;
-  --cat-data: #e07f5a;
-  --cat-async: #f0b866;
-  --cat-ops: #ece6d8;
-  --cat-edge-glyph: #6e9bcb;
-  --cat-compute-glyph: #6fa88d;
-  --cat-data-glyph: #e07f5a;
-  --cat-async-glyph: #f0b866;
-  --cat-ops-glyph: #ece6d8;
+  /* Component categories: the tile is the colour at 14% on the card; the glyph >= 3:1 on it. */
+  --cat-edge: #f08a4b;
+  --cat-compute: #5d97f0;
+  --cat-data: #9a7ff5;
+  --cat-async: #3fc27a;
+  --cat-ops: #c3bba9;
+  --cat-edge-glyph: #ffc49a;
+  --cat-compute-glyph: #a9cbff;
+  --cat-data-glyph: #d6c8ff;
+  --cat-async-glyph: #9dedb8;
+  --cat-ops-glyph: #ece5d6;
 
-  --edge-line: #a4a9a5;
+  /* Canvas and stage. */
+  --edge-line: #aaa396;
+  --zone-line: #8a8478;
+  --note: #3a3626;
+  --note-foreground: #f3eee4;
+  --note-border: #5e5638;
+  --stage-floor: #1d1f23;
+  --stage-grid: #2c2f35;
+  --pkt-req: #ffa25c;
+  --pkt-res: #4fe08a;
+  --pkt-trace: #b59cff;
+  --pkt-bad: #ff6b5e;
+  --pkt-info: #6aa8ff;
   --req-1: #7fb2ec;
   --req-2: #f0a06a;
   --req-3: #c3a3f0;
   --req-4: #6fd0c4;
   --req-5: #f08bbf;
   --req-6: #cfcf6a;
-  --note: #3a3626;
-  --note-foreground: #ece6d8;
-  --note-border: #5e5638;
-  --zone-line: #7d847e;
+  --dev-badge: #ffa25c;
+  --dev-badge-foreground: #0b0d10;
+}
 
-  --dev-badge: #e07f5a;
-  --dev-badge-foreground: #1a1d1b;
+[data-theme="blueprint"] {
+  color-scheme: dark;
+
+  /* Stage surfaces and roles (the approved mockups). */
+  --bg: #0b1730;
+  --panel: #0f1f3d;
+  --panel2: #0d1b36;
+  --line: #203a66;
+  --chip: #13264a;
+  --ol: #8fd3ff;
+  --accent-soft: #123a5c;
+  --ok: #3ee6a0;
+  --warn: #ffc24b;
+  --bad: #ff6b7a;
+  --stage-accent: #4cc9ff;
+  --stage-accent-ink: #04121f;
+
+  /* App roles (shadcn names), mapped onto the stage palette. */
+  --desk: #081227;
+  --background: #0b1730;
+  --card: #0f1f3d;
+  --popover: #0f1f3d;
+  --canvas: #0d1b36;
+  --canvas-dot: #18315c;
+  --muted: #0d1b36;
+  --accent: #16294d;
+  --foreground: #e4eeff;
+  --card-foreground: #e4eeff;
+  --popover-foreground: #e4eeff;
+  --accent-foreground: #e4eeff;
+  --secondary: #0d1b36;
+  --secondary-foreground: #e4eeff;
+  --muted-foreground: #8ea6cc;
+  --border: #203a66;
+  --input: #203a66;
+  --ring: #4cc9ff;
+  --primary: #4cc9ff;
+  --primary-foreground: #04121f;
+  --primary-ink: #4cc9ff;
+  --terracotta: #ffb15c;
+  --terracotta-ink: #ffb15c;
+  --green: #3ee6a0;
+  --amber: #ffc24b;
+  --amber-base: #ffc24b;
+  --amber-ink: #ffc24b;
+  --destructive: #ff6b7a;
+  --destructive-foreground: #04121f;
+
+  /* Families (D3): top, base, side for fills (always outlined in --ol); mark for glyphs (>= 3:1). */
+  --fam-blue-top: #2a5fae;
+  --fam-blue-base: #1c437f;
+  --fam-blue-side: #112b55;
+  --fam-blue-mark: #7fb0f0;
+  --fam-orange-top: #a8562e;
+  --fam-orange-base: #7a3c20;
+  --fam-orange-side: #4f2614;
+  --fam-orange-mark: #f2a06a;
+  --fam-yellow-top: #866819;
+  --fam-yellow-base: #715812;
+  --fam-yellow-side: #4a390b;
+  --fam-yellow-mark: #e6bf4d;
+  --fam-green-top: #1f7a57;
+  --fam-green-base: #155a40;
+  --fam-green-side: #0d3a29;
+  --fam-green-mark: #4fd69a;
+  --fam-violet-top: #5b44b8;
+  --fam-violet-base: #41308a;
+  --fam-violet-side: #2a1f5c;
+  --fam-violet-mark: #ab97f5;
+  --fam-sand-top: #2b4573;
+  --fam-sand-base: #1e3358;
+  --fam-sand-side: #13223d;
+  --fam-sand-mark: #9fb5d8;
+  --fam-red-top: #a83a45;
+  --fam-red-base: #7c2831;
+  --fam-red-side: #521a20;
+  --fam-red-mark: #ff8a95;
+
+  /* Component categories: the tile is the colour at 14% on the card; the glyph >= 3:1 on it. */
+  --cat-edge: #7a3c20;
+  --cat-compute: #1c437f;
+  --cat-data: #41308a;
+  --cat-async: #155a40;
+  --cat-ops: #1e3358;
+  --cat-edge-glyph: #f2a06a;
+  --cat-compute-glyph: #7fb0f0;
+  --cat-data-glyph: #ab97f5;
+  --cat-async-glyph: #4fd69a;
+  --cat-ops-glyph: #9fb5d8;
+
+  /* Canvas and stage. */
+  --edge-line: #8ea6cc;
+  --zone-line: #6f8bb8;
+  --note: #1f2f52;
+  --note-foreground: #e4eeff;
+  --note-border: #2c4a7e;
+  --stage-floor: #0d1d3b;
+  --stage-grid: #18315c;
+  --pkt-req: #ffb15c;
+  --pkt-res: #3ee6a0;
+  --pkt-trace: #c2b0ff;
+  --pkt-bad: #ff6b7a;
+  --pkt-info: #4cc9ff;
+  --req-1: #7fb2ec;
+  --req-2: #f0a06a;
+  --req-3: #c3a3f0;
+  --req-4: #6fd0c4;
+  --req-5: #f08bbf;
+  --req-6: #cfcf6a;
+  --dev-badge: #ffb15c;
+  --dev-badge-foreground: #04121f;
 }
 
 /* High contrast (ui.contrast = high). Placed after .dark so `.hc` and `.dark.hc` win. */

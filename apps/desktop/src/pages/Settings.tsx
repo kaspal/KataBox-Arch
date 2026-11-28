@@ -10,7 +10,7 @@ import { useAppInfo } from "@/lib/queries";
 import { useSnap } from "@/lib/settings";
 import { PacksSettings } from "@/packs/PackImport";
 
-const THEME_ICON: Record<ThemePref, typeof Sun> = { system: Monitor, light: Sun, dark: Moon };
+const THEME_ICON: Record<ThemePref, typeof Sun> = { system: Monitor, paper: Sun, ink: Moon, blueprint: Moon };
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (

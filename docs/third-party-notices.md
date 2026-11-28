@@ -10,8 +10,7 @@ bundle's generated notices (`pnpm notices`).
 
 | Component | License | Notes |
 | --- | --- | --- |
-| Cormorant Garamond (`@fontsource-variable/cormorant-garamond`) | OFL-1.1 | Display face |
-| Geist, Geist Mono (`@fontsource-variable/geist`, `@fontsource-variable/geist-mono`) | OFL-1.1 | UI and numbers |
-| Kalam (`@fontsource/kalam`) | OFL-1.1 | Sticky notes and annotations |
+| Inter (`@fontsource-variable/inter`) | OFL-1.1 | Text (ADR 0012) |
+| JetBrains Mono (`@fontsource-variable/jetbrains-mono`) | OFL-1.1 | Headings, numbers, code and notes (ADR 0012) |
 
 The fonts are bundled with the app; nothing loads from the network.
