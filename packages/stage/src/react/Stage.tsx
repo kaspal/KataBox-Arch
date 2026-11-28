@@ -42,6 +42,9 @@ export interface StageProps {
   onSvg?: (svg: SVGSVGElement | null) => void;
 }
 
+/** How far a name tag may grow against the fit (2.4 × keeps 11 px text readable at a 0.42 fit). */
+export const TAG_MAX_SCALE = 2.4;
+
 export function Stage({ scene, theme, view = "iso", step = 0, reducedMotion: forceStill, paused, className, style, pad = 16, viewBox, fitDeps, onSvg }: StageProps) {
   const svgRef = useRef<SVGSVGElement>(null);
   // One packet pool for the stage's lifetime: a new scene (every frame of a run) reuses it.
@@ -80,6 +83,10 @@ export function Stage({ scene, theme, view = "iso", step = 0, reducedMotion: for
       () => {
         const b = (body as unknown as SVGGraphicsElement).getBBox();
         svg.setAttribute("viewBox", viewBoxFor(b, pad));
+        // Name tags keep a readable size when the fit shrinks the drawing (they never shrink).
+        const r = svg.getBoundingClientRect();
+        const k = Math.min(r.width / (b.width + 2 * pad), r.height / (b.height + 2 * pad));
+        if (k > 0 && Number.isFinite(k)) svg.style.setProperty("--stg-tag", String(Math.min(TAG_MAX_SCALE, Math.max(1, 1 / k))));
       },
       deps,
     );

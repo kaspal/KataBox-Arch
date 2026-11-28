@@ -113,7 +113,9 @@ export const tagWidth = (label: string) => Math.max(28, label.length * 6.6 + 14)
 /** A name tag on a post: card fill, ink outline and text (text never sits on the floor alone). */
 export function nameTag(t: Theme, [x, y]: readonly [number, number], label: string): VNode {
   const w = tagWidth(label);
-  return h("g", { class: "stg-name" }, [
+  // Scaled about the post's foot by the stage's --stg-tag (set after the fit: readable at any zoom).
+  const style = `transform-box:view-box;transform-origin:${num(x)}px ${num(y)}px;transform:scale(var(--stg-tag,1))`;
+  return h("g", { class: "stg-name", style }, [
     h("line", { x1: x, y1: y - 4, x2: x, y2: y - 22, stroke: t.ink, "stroke-width": 1.6 }),
     h("rect", { x: x - w / 2, y: y - 40, width: w, height: 19, rx: 5, fill: t.card, stroke: t.ink, "stroke-width": 1.6 }),
     h("text", { x, y: y - 26.5, "text-anchor": "middle", "font-size": 11, "font-weight": 600, "font-family": FONT_SANS, fill: t.ink }, [], label),

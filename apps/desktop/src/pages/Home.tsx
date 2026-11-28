@@ -10,7 +10,7 @@ import { FilePlus2, FileText, FolderOpen, PlayCircle, Trash2, X } from "lucide-r
 import { Button } from "@/components/ui/button";
 import { Page } from "@/components/Page";
 import { SceneView, useLoop } from "@/scenes/SceneView";
-import { chainScene, heroScene } from "@/scenes/scenes";
+import { chainScene, heroScene, kindGlyph } from "@/scenes/scenes";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
 import { usePaths, useProblems, useProgress, useRecentFiles, useReviewsDue, useSamples } from "@/lib/queries";
@@ -92,20 +92,28 @@ function PathNext() {
   const active = useActivePath();
   const paths = usePaths();
   const label = useItemLabel();
+  const problems = useProblems();
   const path = paths.data?.find((p) => p.id === active.id);
   const item = path?.items.find((i) => !i.done);
   if (!path || !item) return null;
   const es = i18n.language.startsWith("es");
+  // Screen 9: a problem shows its system; a Guide or concept item, its kind's shape.
+  const pieces = item.kind === "problem" ? problems.data?.find((p) => p.id === item.target)?.pieces : undefined;
+  const kind = item.kind === "guide" || item.kind === "concept" ? item.target : null;
   return (
     <ItemLink
       item={item}
-      className="flex flex-col gap-1 rounded-xl border bg-card p-4 shadow-[0_1px_0_var(--desk)] hover:bg-accent/50"
+      className="flex items-center gap-4 rounded-xl border bg-card p-4 shadow-[0_1px_0_var(--desk)] hover:bg-accent/50"
       testId="home-path-next"
     >
-      <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("home.recommended")}</span>
-      <span className="font-semibold">{label(item)}</span>
-      <span className="text-xs text-muted-foreground">
-        {t("home.onPath", { name: es ? path.title_es : path.title, done: path.items.filter((i) => i.done).length, total: path.items.length })}
+      {pieces && pieces.length > 0 && <ProblemScene pieces={pieces} />}
+      {kind && <KindScene kind={kind} />}
+      <span className="flex min-w-0 flex-col gap-1">
+        <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("home.recommended")}</span>
+        <span className="font-semibold">{label(item)}</span>
+        <span className="text-xs text-muted-foreground">
+          {t("home.onPath", { name: es ? path.title_es : path.title, done: path.items.filter((i) => i.done).length, total: path.items.length })}
+        </span>
       </span>
     </ItemLink>
   );
@@ -166,6 +174,11 @@ function ProblemScene({ pieces }: { pieces: string[] }) {
   const key = pieces.join(",");
   const scene = useMemo(() => chainScene(key.split(","), ""), [key]);
   return <SceneView scene={scene} className="h-[84px] w-[110px] shrink-0" pad={6} testId="home-recommended-scene" />;
+}
+
+function KindScene({ kind }: { kind: string }) {
+  const scene = useMemo(() => kindGlyph(kind), [kind]);
+  return <SceneView scene={scene} className="h-[84px] w-[110px] shrink-0" pad={10} testId="home-recommended-scene" />;
 }
 
 /** Screen 9: the streak as a number and a week strip (one square per day, the last seven days;
