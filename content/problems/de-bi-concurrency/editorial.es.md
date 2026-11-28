@@ -14,7 +14,7 @@ Una consulta de exploración escanea 60 GB. En un almacén compartido con 5 clú
 
 El Cliente tiene un Tiempo límite de 120 000 ms. El Servidor de aplicaciones (2 instancias Go) ejecuta las consultas de los analistas en un Almacén de datos Snowflake con 5 instancias: 5 GB/s. El Microservicio (2 instancias) ejecuta las consultas de los notebooks en un segundo Almacén de datos Snowflake con 32 instancias: 32 GB/s. Los dos dejan la Concurrencia por instancia en 8 y la Suspensión automática tras en 60 s.
 
-En una hora normal cuesta unos 7580 $ al mes: 140 $ los Servidores de aplicaciones, 140 $ el Microservicio, 7300 $ el almacén de los analistas y 0 $ el de los notebooks. En esa hora no llegó ninguna consulta de exploración, así que el segundo almacén siguió suspendido y no facturó nada. El p95 es de unos 417 ms, sin errores.
+En una hora normal cuesta unos 7580 $ al mes: 140 $ los Servidores de aplicaciones, 140 $ el Microservicio, 7300 $ el almacén de los analistas y 0 $ el de los notebooks. En esa hora no llega ninguna consulta de exploración, así que el segundo almacén siguió suspendido y no facturó nada. El p95 es de unos 417 ms, sin errores.
 
 "Las 9 de la mañana: cuatro veces las consultas durante 40 s" lleva unos 4,6 GB/s al almacén de los analistas: 5 GB/s los escanean a un 91 % más o menos. El p95 es de unos 632 ms, sin errores. Con 4 instancias, la misma avalancha llega a un p95 de unos 6,2 s; con 2, a unos 50 s.
 
@@ -22,7 +22,7 @@ En una hora normal cuesta unos 7580 $ al mes: 140 $ los Servidores de aplicacion
 
 El presupuesto se mide en una hora normal. Mientras el almacén de los notebooks trabaja, factura como cualquier otro: en las pruebas ocultas el mismo diseño marca un ritmo mensual de unos 43 400 $ y 53 900 $ (durante la avalancha también llega una consulta de exploración suelta). La suspensión automática es lo que hace que ese coste sea solo el de las horas de trabajo.
 
-¿Por qué no un único almacén compartido con más clústeres? Cada escaneo de 60 GB retiene las consultas de los analistas que vienen detrás. Con 5 instancias falla incluso la avalancha (p95 de unos 12,3 s), porque le cae la consulta de exploración suelta de un día normal. Con 10 instancias, la prueba de exploración rechaza más o menos el 31,9 % de las consultas; con 36 instancias, cuesta unos 52 840 $ y la prueba de exploración aún llega a un p95 de unos 8,1 s. Los analistas mantienen ocupado todo el día un almacén compartido, así que todos sus clústeres facturan todo el día, mientras que un almacén aparte para los notebooks solo factura mientras exploran.
+¿Por qué no un único almacén compartido con más clústeres? Cada escaneo de 60 GB retiene las consultas de los analistas que vienen detrás. Con 5 instancias falla incluso la avalancha (p95 de unos 12,3 s), porque le cae la consulta de exploración suelta de la avalancha. Con 10 instancias, la prueba de exploración rechaza más o menos el 31,9 % de las consultas; con 36 instancias, cuesta unos 52 840 $ y la prueba de exploración aún llega a un p95 de unos 8,1 s. Los analistas mantienen ocupado todo el día un almacén compartido, así que todos sus clústeres facturan todo el día, mientras que un almacén aparte para los notebooks solo factura mientras exploran.
 
 Para el reto de coste, los diseños baratos que encontró la búsqueda cambian el almacén de los analistas por otro producto, algo que el enunciado descarta (la empresa usa Snowflake), así que este problema no tiene reto.
 
