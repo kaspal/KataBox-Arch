@@ -38,6 +38,6 @@ El simulador acorta el tiempo: una avalancha que en la vida real dura media hora
 
 Una prueba es visible. Puedes ejecutarla tantas veces como quieras:
 
-- **Una hora normal de trabajo**: el tráfico de arriba, en el pico.
+- **Una hora normal de trabajo**: el tráfico de los analistas de arriba, en el pico; en ella no llega ninguna consulta de exploración.
 
 Hay dos pruebas ocultas más, y solo ves sus nombres: **Las 9 de la mañana: cuatro veces las consultas durante 40 s** y **El equipo de ciencia de datos se pone a explorar todo el histórico**. Tu diseño tiene que superar las tres.
