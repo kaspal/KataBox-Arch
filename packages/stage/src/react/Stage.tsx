@@ -44,6 +44,8 @@ export interface StageProps {
 
 export function Stage({ scene, theme, view = "iso", step = 0, reducedMotion: forceStill, paused, className, style, pad = 16, viewBox, fitDeps, onSvg }: StageProps) {
   const svgRef = useRef<SVGSVGElement>(null);
+  // One packet pool for the stage's lifetime: a new scene (every frame of a run) reuses it.
+  const poolRef = useRef<SvgPackets | null>(null);
   const bodyRef = useRef<SVGGElement>(null);
   const pktRef = useRef<SVGGElement>(null);
   const [visible, setVisible] = useState(false);
@@ -93,7 +95,7 @@ export function Stage({ scene, theme, view = "iso", step = 0, reducedMotion: for
   useEffect(() => {
     const layer = pktRef.current;
     if (!layer) return;
-    const backend = new SvgPackets(layer);
+    const backend = (poolRef.current ??= new SvgPackets(layer));
     const field = new PacketField();
     field.set(out.streams ?? []);
     if (still || paused || !visible || !out.streams?.length) {

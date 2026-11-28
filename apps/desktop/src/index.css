@@ -146,8 +146,9 @@
   width: 10px;
   height: 10px;
   border-radius: 9999px;
-  border: 1.5px solid var(--card);
-  background: var(--primary);
+  /* Ports (stage language): card-coloured dots with an ink outline. */
+  border: 1.8px solid var(--ol);
+  background: var(--card);
   opacity: 0;
   transition: opacity 120ms var(--ease-out);
 }
@@ -263,4 +264,41 @@
   .print-doc dl > div {
     break-inside: avoid;
   }
+}
+
+/* A5: flow dashes along a connection while a run plays; still in reduced motion. */
+.kb-flow {
+  stroke-dasharray: 6 9;
+  animation: kb-flow 0.9s linear infinite;
+}
+@keyframes kb-flow {
+  to {
+    stroke-dashoffset: -15;
+  }
+}
+.reduce-motion .kb-flow {
+  animation: none;
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kb-flow {
+    animation: none;
+    display: none;
+  }
+}
+
+/* A5: a note's folded corner (decorative). */
+.kb-note {
+  position: relative;
+}
+.kb-note::after {
+  content: "";
+  position: absolute;
+  right: -1.5px;
+  bottom: -1.5px;
+  width: 14px;
+  height: 14px;
+  background: linear-gradient(135deg, var(--note-border) 50%, var(--canvas) 50%);
+  border-left: 1.5px solid var(--ol);
+  border-top: 1.5px solid var(--ol);
 }

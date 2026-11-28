@@ -201,3 +201,13 @@ describe("export", () => {
     expect(s).toBe('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" width="100" height="100"><title>a &lt;b&gt;</title><circle r="3"/></svg>');
   });
 });
+
+describe("packet pools across scenes", () => {
+  it("a new pool on the same layer adopts the old circles instead of adding more", () => {
+    const layer = document.createElementNS(SVG_NS, "g") as SVGGElement;
+    const f = new PacketField();
+    f.set([{ path: [[0, 0], [10, 0]], n: 20, col: "#f00", rate: 1 }]);
+    for (let k = 0; k < 50; k++) new SvgPackets(layer).draw(f.out, f.at(k / 30), "#000");
+    expect(layer.childNodes.length).toBe(20);
+  });
+});

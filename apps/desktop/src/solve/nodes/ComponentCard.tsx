@@ -8,7 +8,7 @@ import { useTranslation } from "react-i18next";
 import type { KindSpec, Node } from "@/bindings";
 import { cn } from "@/lib/utils";
 import { useRootSetting } from "@/lib/motion";
-import { GlyphTile } from "@/solve/icons";
+import { GlyphTile, familyOf } from "@/solve/icons";
 import { CARD_W } from "@/solve/store";
 import { flavourName, kindName } from "@/solve/registry";
 import { useTelemetry } from "@/solve/run/telemetry";
@@ -52,22 +52,31 @@ export const ComponentCard = memo(function ComponentCard({ data, selected }: Nod
         ? t("canvas.statShortQueued", { util: health.util, queue: health.queue })
         : t("canvas.statShortBusy", { util: health.util });
   const subtitle = node.label.trim() ? `${product} · ${kind}` : kind;
+  const fam = familyOf(node.kind, spec.category);
+  const load = health && !health.down && cardLoad ? health.util : null;
+  // Several instances read as a stacked card (screen 21).
+  const instances = typeof node.props.instances === "number" ? node.props.instances : 1;
   return (
     <div
       className={cn(
-        "kb-card relative flex items-center gap-3 rounded-xl border bg-card px-3 py-2.5 text-card-foreground",
-        selected ? "border-2 border-primary px-[11px] py-[9px]" : "border-border",
+        "kb-card relative flex items-center gap-3 rounded-[14px] border-[1.5px] border-ol bg-card px-3 py-2.5 text-card-foreground",
+        selected && "outline-[1.5px] outline-offset-[5px] outline-dashed outline-primary",
         wiring === "source" && "ring-2 ring-primary ring-offset-2 ring-offset-canvas",
         wiring === "target-ok" && "outline-2 outline-offset-4 outline-dashed outline-primary",
         wiring === "target-blocked" && "outline-2 outline-offset-4 outline-dashed outline-destructive",
         health?.overloaded && !health.down && "kb-overloaded",
         health?.down && "opacity-55 grayscale",
       )}
-      style={{ width: CARD_W }}
+      style={{
+        width: CARD_W,
+        // Solid (stage language): a hard drop in the family's side colour, two for a stack.
+        boxShadow: instances > 1 ? `0 4px 0 var(--fam-${fam}-side), 4px 8px 0 -1px var(--card), 4px 8px 0 0 var(--ol)` : `0 4px 0 var(--fam-${fam}-side)`,
+      }}
       data-testid="component-card"
       data-kind={node.kind}
+      data-family={fam}
     >
-      <GlyphTile icon={spec.icon} category={spec.category} className="size-9 [&_svg]:size-5" />
+      <GlyphTile icon={spec.icon} category={spec.category} kind={node.kind} className="size-9 [&_svg]:size-5" />
       <div className="min-w-0 flex-1 leading-tight">
         <div className="truncate font-semibold">{title}</div>
         <div className="line-clamp-2 break-words text-xs text-muted-foreground" title={subtitle}>
@@ -84,16 +93,26 @@ export const ComponentCard = memo(function ComponentCard({ data, selected }: Nod
           </div>
         )}
       </div>
-      {health && !health.down && cardLoad && (
-        <div className="pointer-events-none absolute inset-x-3 bottom-0 h-[3px] overflow-hidden rounded-full" aria-hidden>
-          <div
+      {load != null && (
+        <>
+          <div className="pointer-events-none absolute bottom-1.5 left-[60px] right-3 h-[5px] overflow-hidden rounded-full bg-line" aria-hidden data-testid="card-load">
+            <div
+              className={cn("h-full rounded-full transition-[width] duration-100", load >= 85 ? "bg-bad" : load >= 60 ? "bg-warn" : "bg-ok")}
+              style={{ width: `${load}%` }}
+            />
+          </div>
+          {/* The busy % as a badge; red with the word "hot" past 85% (never colour alone). */}
+          <span
+            aria-hidden
             className={cn(
-              "h-full rounded-full transition-[width] duration-100",
-              health.util >= 85 ? "bg-terracotta" : health.util >= 60 ? "bg-amber" : "bg-green",
+              "pointer-events-none absolute -top-2.5 right-2 rounded-full border-[1.5px] border-ol px-1.5 font-mono text-[10px] font-bold leading-4",
+              load >= 85 ? "bg-bad text-white" : "bg-chip text-foreground",
             )}
-            style={{ width: `${health.util}%` }}
-          />
-        </div>
+            data-testid="card-badge"
+          >
+            {t(load >= 85 ? "canvas.badgeHot" : "canvas.badge", { util: load })}
+          </span>
+        </>
       )}
       {SIDES.map((side) => (
         <Handle key={side} id={side} type="source" position={side} aria-label={t("canvas.connectFrom", { name: title })} />

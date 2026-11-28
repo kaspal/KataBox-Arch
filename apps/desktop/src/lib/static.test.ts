@@ -256,6 +256,11 @@ describe.each([
     expect(contrast(t["zone-line"], t.canvas), "zone-line on canvas").toBeGreaterThanOrEqual(3);
   });
 
+  it("a glyph on a family tile stands out on its top and base shades (>= 3:1)", () => {
+    for (const f of FAMILIES)
+      for (const shade of ["top", "base"]) expect(contrast(t["on-fam"], t[`fam-${f}-${shade}`]), `${f} ${shade}`).toBeGreaterThanOrEqual(3);
+  });
+
   it("outlines and every family's mark shade stand out on the page and panels (>= 3:1); fills are outlined", () => {
     for (const bg of ["bg", "panel", "background", "card"]) {
       expect(contrast(t.ol, t[bg]), `ol on ${bg}`).toBeGreaterThanOrEqual(3);

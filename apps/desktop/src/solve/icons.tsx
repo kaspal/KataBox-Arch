@@ -1,5 +1,13 @@
+import { lookOf, type Family } from "@katabox/stage";
 import { cn } from "@/lib/utils";
 import { GLYPHS } from "@/solve/glyphs";
+
+/** D3 colour roles by library category (a kind's own look wins: cache is yellow). */
+const CATEGORY_FAMILY: Record<string, Family> = { edge: "orange", compute: "blue", data: "violet", async: "green", ops: "sand" };
+
+export function familyOf(kind: string | undefined, category: string): Family {
+  return kind ? lookOf(kind).family : (CATEGORY_FAMILY[category] ?? "sand");
+}
 
 /** A component glyph (decorative: always shown next to its name). */
 export function Glyph({ icon, className }: { icon: string; className?: string }) {
@@ -19,15 +27,18 @@ export function Glyph({ icon, className }: { icon: string; className?: string })
   );
 }
 
-/** The category-tinted tile holding a glyph: the colour at 14% on the card. */
-export function GlyphTile({ icon, category, className }: { icon: string; category: string; className?: string }) {
+/** The family tile holding a glyph (stage language, A5): the family's top-to-base gradient,
+ * an ink outline, and the glyph in the colour that reads on that family (`--on-fam`). */
+export function GlyphTile({ icon, category, kind, className }: { icon: string; category: string; kind?: string; className?: string }) {
+  const fam = familyOf(kind, category);
   return (
     <span
-      className={cn("flex size-7 shrink-0 items-center justify-center rounded-md", className)}
+      className={cn("flex size-7 shrink-0 items-center justify-center rounded-[9px] border-[1.5px] border-ol", className)}
       style={{
-        background: `color-mix(in srgb, var(--cat-${category}) 14%, var(--card))`,
-        color: `var(--cat-${category}-glyph)`,
+        background: `linear-gradient(var(--fam-${fam}-top), var(--fam-${fam}-base))`,
+        color: "var(--on-fam)",
       }}
+      data-family={fam}
       aria-hidden
     >
       <Glyph icon={icon} />

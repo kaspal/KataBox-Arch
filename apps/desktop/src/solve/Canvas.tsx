@@ -34,6 +34,7 @@ import { cycle, nearestInDirection, type Direction, type Placed } from "@/solve/
 import { registerCanvasAdd, type AddRequest } from "@/solve/bridge";
 import { ComponentCard, type CardFlowNode } from "@/solve/nodes/ComponentCard";
 import { PacketLayer } from "@/solve/run/PacketLayer";
+import { EmptyCanvas } from "@/solve/EmptyCanvas";
 import { NoteNode, type NoteFlowNode } from "@/solve/nodes/NoteNode";
 import { ZoneNode, type ZoneFlowNode } from "@/solve/nodes/ZoneNode";
 import { reducedMotion } from "@/lib/motion";
@@ -573,6 +574,15 @@ function CanvasInner() {
       </ReactFlow>
       )}
 
+      {doc.nodes.length === 0 && doc.groups.length === 0 && doc.notes.length === 0 && rfReady && (
+        <EmptyCanvas
+          onStart={(d) => {
+            const box = wrapper.current?.getBoundingClientRect();
+            const centre = box ? rf.screenToFlowPosition({ x: box.left + box.width / 2, y: box.top + box.height / 2 }) : { x: 0, y: 0 };
+            store().insertDesign(d, centre);
+          }}
+        />
+      )}
       {picker?.type === "flavour" && (
         <FloatingPicker
           title={t("canvas.pickFlavour", { kind: kindName(t, picker.kind) })}

@@ -89,6 +89,9 @@
   --fam-red-side: #d9553f;
   --fam-red-mark: #c23f2b;
 
+  /* Glyphs on a family tile (A5): >= 3:1 on every family's top and base. */
+  --on-fam: #26231f;
+
   /* Component categories: the tile is the colour at 14% on the card; the glyph >= 3:1 on it. */
   --cat-edge: #ffb37d;
   --cat-compute: #9ccaf7;
@@ -126,6 +129,7 @@
 
 [data-theme="ink"] {
   color-scheme: dark;
+  --on-fam: #16171a;
 
   /* Stage surfaces and roles (the approved mockups). */
   --bg: #141518;
@@ -239,6 +243,7 @@
 
 [data-theme="blueprint"] {
   color-scheme: dark;
+  --on-fam: #eaf3ff;
 
   /* Stage surfaces and roles (the approved mockups). */
   --bg: #0b1730;
