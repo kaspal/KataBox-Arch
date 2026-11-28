@@ -8,6 +8,7 @@ import type { Frame } from "@/solve/run/frames";
 import { emitFrame, useRun } from "@/solve/run/runStore";
 import { startTelemetry } from "@/solve/run/telemetry";
 import { useEditor } from "@/solve/store";
+import { StageBench } from "@/pages/StageBench";
 
 const COLS = 10;
 const ROWS = 5;
@@ -121,5 +122,7 @@ function Bench({ registry }: { registry: Registry }) {
 
 export function DevPerf() {
   const registry = useRegistry();
-  return <main className="h-full">{registry.data ? <Bench registry={registry.data} /> : null}</main>;
+  // /dev/perf?stage: the shared stage package's G1 benchmark (A3) instead of the editor's packets.
+  const stage = typeof window !== "undefined" && window.location.hash.includes("stage");
+  return <main className="h-full">{stage ? <StageBench /> : registry.data ? <Bench registry={registry.data} /> : null}</main>;
 }
