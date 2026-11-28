@@ -1,6 +1,6 @@
 // /decide/$id: a "Which one do I need?" guide, one question at a time, ending at a Guide
 // entry. /glossary: the terms the app uses, searchable.
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams, useSearch } from "@tanstack/react-router";
 import { BookA, ChevronRight, RotateCcw, Search, Signpost } from "lucide-react";
@@ -12,6 +12,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { describeError } from "@/lib/errors";
 import { useDecideFlows, useGlossary, useRegistry } from "@/lib/queries";
 import { GlyphTile } from "@/solve/icons";
+import { SceneView } from "@/scenes/SceneView";
+import { chainScene } from "@/scenes/scenes";
 import { kindName, kindSpec } from "@/solve/registry";
 
 function Flow({ flow, registry }: { flow: DecideFlow; registry: Registry }) {
@@ -39,6 +41,9 @@ function Flow({ flow, registry }: { flow: DecideFlow; registry: Registry }) {
         <h1 className="font-display text-4xl font-semibold">{L(flow.title, flow.title_es)}</h1>
         <p className="text-muted-foreground">{L(flow.intro, flow.intro_es)}</p>
       </header>
+      {/* Screen 18: the questions and the answer side by side. */}
+      <div className="grid items-start gap-6 lg:grid-cols-2">
+      <div className="space-y-4">
       {path.length > 0 && (
         <ol className="space-y-1 text-sm" aria-label={t("decide.answers")}>
           {path.map(({ q, o }) => {
@@ -67,8 +72,10 @@ function Flow({ flow, registry }: { flow: DecideFlow; registry: Registry }) {
           </div>
         </section>
       )}
+      </div>
       {result && last && (
         <section className="space-y-3 rounded-xl border bg-card p-5" aria-labelledby="decide-r" data-testid="decide-result">
+          <AnswerScene kind={result} />
           <h2 id="decide-r" className="text-xs font-semibold tracking-wide uppercase">
             {t("decide.result")}
           </h2>
@@ -80,6 +87,7 @@ function Flow({ flow, registry }: { flow: DecideFlow; registry: Registry }) {
           <p>{L(last.why, last.why_es)}</p>
         </section>
       )}
+      </div>
       {path.length > 0 && (
         <Button variant="ghost" className="gap-2" onClick={() => setPath([])}>
           <RotateCcw aria-hidden className="size-4" />
@@ -88,6 +96,12 @@ function Flow({ flow, registry }: { flow: DecideFlow; registry: Registry }) {
       )}
     </div>
   );
+}
+
+/** The answer on the stage: traffic reaching the chosen kind (decorative; the card names it). */
+function AnswerScene({ kind }: { kind: string }) {
+  const scene = useMemo(() => chainScene(["client", "app", kind], "", { flow: true, size: 0.9 }), [kind]);
+  return <SceneView scene={scene} className="h-36 rounded-lg bg-muted" pad={10} testId="decide-answer-scene" />;
 }
 
 export function DecidePage() {
