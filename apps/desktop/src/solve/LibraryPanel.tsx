@@ -220,3 +220,45 @@ function QuickLookEntry({ kind, onOpen }: { kind: ComponentKind; onOpen: () => v
     </div>
   );
 }
+
+/** The folded library (screen 21): one draggable tile per kind, its name on hover, and a
+ * button that opens the full library. Keyboard: Enter on a tile adds it (flavour picker). */
+export function LibraryStrip({ registry, onOpen }: { registry: Registry; onOpen: () => void }) {
+  const { t } = useTranslation();
+  return (
+    <aside aria-label={t("library.title")} className="flex h-full w-14 shrink-0 flex-col items-center border-r bg-background" data-testid="library-strip">
+      <ul className="min-h-0 flex-1 space-y-1.5 overflow-y-auto py-3">
+        {registry.kinds.map((k) => {
+          const label = kindName(t, k.kind);
+          return (
+            <li key={k.kind}>
+              <div
+                role="button"
+                tabIndex={0}
+                draggable
+                title={label}
+                onDragStart={(e) => startDrag(e, { kind: k.kind })}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    requestAdd({ kind: k.kind, pick: true });
+                  }
+                }}
+                onDoubleClick={() => requestAdd({ kind: k.kind, pick: true })}
+                aria-label={t("library.add", { name: label })}
+                className="cursor-grab rounded-[10px] p-0.5 hover:bg-accent active:cursor-grabbing"
+                data-testid="library-row"
+                data-kind={k.kind}
+              >
+                <GlyphTile icon={k.icon} category={k.category} kind={k.kind} className="size-9 [&_svg]:size-5" />
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <button type="button" onClick={onOpen} className="mb-3 rounded-md px-1.5 py-1 font-mono text-[11px] text-muted-foreground hover:bg-accent hover:text-foreground" data-testid="library-open">
+        {t("library.open")}
+      </button>
+    </aside>
+  );
+}

@@ -1,7 +1,7 @@
 // The Sandbox (matches the Solve mockup, without a brief): library | canvas | inspector,
 // with the file and edit actions on top, and the live Run controls. Submit / AI review arrive
 // in M2 / M4.
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   FileInput,
@@ -30,7 +30,7 @@ import { Canvas } from "@/solve/Canvas";
 import { ExportMenu } from "@/solve/export/ExportMenu";
 import { displayName, useFileActions } from "@/solve/files";
 import { InspectorPanel } from "@/solve/InspectorPanel";
-import { LibraryPanel } from "@/solve/LibraryPanel";
+import { LibraryPanel, LibraryStrip } from "@/solve/LibraryPanel";
 import { useProblemMode } from "@/solve/problem/context";
 import { RunControls } from "@/solve/run/RunControls";
 import { Timeline } from "@/solve/run/Timeline";
@@ -229,12 +229,23 @@ function Workspace({ registry }: { registry: Registry }) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  // Screen 21: while a design is open the library folds to a strip of icon tiles; it opens
+  // again on request (and stays open), or by itself on an empty canvas.
+  const hasCards = useEditor((s) => s.doc.nodes.length > 0);
+  const [libraryOpen, setLibraryOpen] = useState(false);
+  const folded = hasCards && !libraryOpen;
   return (
-    <ResizablePanelGroup orientation="horizontal" className="min-h-0 flex-1" defaultLayout={layout} onLayoutChanged={saveLayout}>
-      <ResizablePanel id="library" defaultSize="20" minSize="14" maxSize="35">
-        <LibraryPanel registry={registry} />
-      </ResizablePanel>
-      <ResizableHandle />
+    <div className="flex min-h-0 flex-1">
+      {folded && <LibraryStrip registry={registry} onOpen={() => setLibraryOpen(true)} />}
+    <ResizablePanelGroup orientation="horizontal" className="min-h-0 flex-1" defaultLayout={folded ? undefined : layout} onLayoutChanged={folded ? undefined : saveLayout} key={folded ? "folded" : "open"}>
+      {!folded && (
+        <>
+          <ResizablePanel id="library" defaultSize="20" minSize="14" maxSize="35">
+            <LibraryPanel registry={registry} />
+          </ResizablePanel>
+          <ResizableHandle />
+        </>
+      )}
       <ResizablePanel id="canvas" defaultSize="58" minSize="30">
         <section aria-label={t("canvas.label")} className="flex h-full flex-col">
           <div className="min-h-0 flex-1">
@@ -248,6 +259,7 @@ function Workspace({ registry }: { registry: Registry }) {
         <InspectorPanel registry={registry} />
       </ResizablePanel>
     </ResizablePanelGroup>
+    </div>
   );
 }
 

@@ -140,7 +140,15 @@
     "statShortBusy": "{{util}}%",
     "statShortQueued": "{{util}}% · q{{queue}}",
     "badge": "{{util}}%",
-    "badgeHot": "{{util}}% hot"
+    "badgeHot": "{{util}}% hot",
+    "empty": {
+      "drop": "Drop a component here",
+      "title": "Start from something",
+      "client-server": "Client + server",
+      "web-db": "Web app + DB",
+      "queue-workers": "Queue + workers",
+      "keys": "or press {{slash}} to search components, {{palette}} for anything"
+    }
   },
   "wiring": {
     "reason": {
@@ -184,7 +192,8 @@
     "flavours": "Flavours",
     "watchFor": "Watch for:",
     "dragHint": "Drag the item onto the canvas to add it",
-    "openInGuide": "Open in Guide"
+    "openInGuide": "Open in Guide",
+    "open": "» open"
   },
   "inspector": {
     "title": "Inspect",

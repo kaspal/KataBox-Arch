@@ -140,7 +140,15 @@
     "statShortBusy": "{{util}} %",
     "statShortQueued": "{{util}} % · c{{queue}}",
     "badge": "{{util}} %",
-    "badgeHot": "{{util}} % saturado"
+    "badgeHot": "{{util}} % saturado",
+    "empty": {
+      "drop": "Suelta un componente aquí",
+      "title": "Empieza por algo",
+      "client-server": "Cliente + servidor",
+      "web-db": "App web + base de datos",
+      "queue-workers": "Cola + workers",
+      "keys": "o pulsa {{slash}} para buscar componentes y {{palette}} para todo lo demás"
+    }
   },
   "wiring": {
     "reason": {
@@ -184,7 +192,8 @@
     "flavours": "Variantes",
     "watchFor": "Atención:",
     "dragHint": "Arrastra el elemento al lienzo para añadirlo",
-    "openInGuide": "Abrir en la guía"
+    "openInGuide": "Abrir en la guía",
+    "open": "» abrir"
   },
   "inspector": {
     "title": "Inspeccionar",
