@@ -138,7 +138,9 @@
     "instances_other": "{{count}} instancias",
     "edgeAria": "{{protocol}} de {{from}} a {{to}}",
     "statShortBusy": "{{util}} %",
-    "statShortQueued": "{{util}} % · c{{queue}}"
+    "statShortQueued": "{{util}} % · c{{queue}}",
+    "badge": "{{util}} %",
+    "badgeHot": "{{util}} % saturado"
   },
   "wiring": {
     "reason": {

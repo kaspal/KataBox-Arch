@@ -70,7 +70,9 @@ export const CurvedEdge = memo(function CurvedEdge({ id, source, target, data, s
   const left = { x: tip.x - ARROW * Math.cos(angle - 0.45), y: tip.y - ARROW * Math.sin(angle - 0.45) };
   const right = { x: tip.x - ARROW * Math.cos(angle + 0.45), y: tip.y - ARROW * Math.sin(angle + 0.45) };
   const style = protocolStyle(data.protocol);
-  const stroke = selected ? "var(--primary)" : "var(--edge-line)";
+  // Stage language (A5): ink connections; replication dashed in the data family's mark.
+  const stroke = selected ? "var(--primary)" : data.protocol === "replicate" ? "var(--fam-violet-mark)" : "var(--ol)";
+  const running = rate !== undefined;
   const label = t(`protocol.${data.protocol}`);
   const rateText =
     rate === undefined
@@ -96,17 +98,19 @@ export const CurvedEdge = memo(function CurvedEdge({ id, source, target, data, s
         d={toPath(route)}
         fill="none"
         stroke={stroke}
-        strokeWidth={selected ? 2 : 1.5}
+        strokeWidth={selected ? 2.4 : 1.8}
         strokeDasharray={DASH[style]}
         strokeLinecap="round"
         data-testid="edge-path"
         data-protocol={data.protocol}
       />
+      {/* While a run plays, dashes flow along the connection (CSS; stopped in reduced motion). */}
+      {running && style === "solid" && <path d={toPath(route)} fill="none" stroke="var(--pkt-req)" strokeWidth={1.8} className="kb-flow" aria-hidden />}
       <path
         d={`M${left.x},${left.y} L${tip.x},${tip.y} L${right.x},${right.y}`}
         fill="none"
         stroke={stroke}
-        strokeWidth={1.5}
+        strokeWidth={2}
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -114,8 +118,8 @@ export const CurvedEdge = memo(function CurvedEdge({ id, source, target, data, s
         <button
           type="button"
           className={cn(
-            "nodrag nopan absolute rounded-full border bg-card px-2 py-0.5 font-mono text-[11px] text-muted-foreground shadow-[0_1px_0_var(--desk)]",
-            selected ? "border-primary text-foreground" : "border-border",
+            "nodrag nopan absolute rounded-full border-[1.5px] bg-chip px-2 py-0.5 font-mono text-[11px] text-foreground",
+            selected ? "border-primary" : "border-ol",
             // A short connection keeps its chip out of the way until it's needed (F5).
             !shown && "opacity-0 focus-visible:opacity-100",
           )}
