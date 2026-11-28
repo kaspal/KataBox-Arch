@@ -19,8 +19,9 @@ const MIRROR_LANG = "katabox-arch.ui_lang";
 /** High contrast: stronger text, borders and focus rings (`.hc` tokens, ≥ 7:1 text). */
 export const CONTRASTS = ["normal", "high"] as const;
 export type ContrastPref = (typeof CONTRASTS)[number];
-/** Motion: follow the system's "reduce motion", or always reduce it in the app. */
-export const MOTIONS = ["system", "reduced"] as const;
+/** Motion (A4, screen 20): Full (follows the system's "reduce motion"), Reduced (still frames;
+ * packets become counters), or Off (Reduced, and every stage scene stays still too). */
+export const MOTIONS = ["system", "reduced", "off"] as const;
 export type MotionPref = (typeof MOTIONS)[number];
 export const SETTING_CONTRAST = "ui.contrast";
 export const SETTING_MOTION = "ui.motion";
@@ -38,7 +39,8 @@ export function applyContrast(pref: ContrastPref) {
 /** `.reduce-motion` on <html> stops CSS transitions and animations (the canvas reads
  * it as well as the system setting). */
 export function applyMotion(pref: MotionPref) {
-  document.documentElement.classList.toggle("reduce-motion", pref === "reduced");
+  document.documentElement.classList.toggle("reduce-motion", pref !== "system");
+  document.documentElement.classList.toggle("motion-off", pref === "off");
 }
 
 function isTheme(v: unknown): v is ThemePref {

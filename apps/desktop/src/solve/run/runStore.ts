@@ -87,6 +87,17 @@ export function addToSeries(series: SeriesPoint[], f: Frame): SeriesPoint[] {
   return [...series, point];
 }
 
+/** Settings → Simulation → Default traffic (A4): the preset the app starts with, from the
+ * setting's first-paint mirror (`lib/settings.ts`); the Settings page updates an idle run too. */
+function startPreset(): SandboxPreset {
+  try {
+    const v = JSON.parse(localStorage.getItem("katabox-arch.setting.sandbox.preset") ?? "null") as unknown;
+    return v === "spike" || v === "kill_node" ? v : "normal";
+  } catch {
+    return "normal";
+  }
+}
+
 export const useRun = create<RunState>()((set, get) => {
   const send = (control: Parameters<typeof api.controlRun>[1]) => {
     const info = get().info;
@@ -97,7 +108,7 @@ export const useRun = create<RunState>()((set, get) => {
     info: null,
     frame: null,
     series: [],
-    preset: "normal",
+    preset: startPreset(),
     problemTest: null,
     speed: 1,
     injected: [],

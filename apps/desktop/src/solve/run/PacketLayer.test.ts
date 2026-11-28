@@ -98,3 +98,12 @@ describe("the packet ring", () => {
     expect(routeLength(straight as never)).toBeCloseTo(300, 5);
   });
 });
+
+describe("packet density (Settings → Canvas, A4)", () => {
+  it("spreads packets out for Few and packs them for Many", () => {
+    const normal = spacingGapMs(280);
+    expect(spacingGapMs(280, "few")).toBeCloseTo(normal * 2.5);
+    expect(spacingGapMs(280, "many")).toBeCloseTo(normal * 0.5);
+    expect(spacingGapMs(0, "few")).toBe(0);
+  });
+});

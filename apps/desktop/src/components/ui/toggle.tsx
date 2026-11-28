@@ -11,8 +11,9 @@ const toggleVariants = cva(
     variants: {
       variant: {
         default: "bg-transparent",
+        // Segmented (stage language): hairline items, the chosen one filled with ink.
         outline:
-          "border border-input bg-transparent shadow-xs hover:bg-accent hover:text-accent-foreground",
+          "border border-line bg-chip hover:bg-accent hover:text-accent-foreground data-[state=on]:border-foreground data-[state=on]:bg-foreground data-[state=on]:text-background data-[state=on]:hover:bg-foreground data-[state=on]:hover:text-background",
       },
       size: {
         default: "h-9 min-w-9 px-2",

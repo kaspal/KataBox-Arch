@@ -76,3 +76,41 @@ export const parseBool = (v: JsonValue | null): boolean | undefined => (typeof v
 export function useSnap() {
   return useSetting<boolean>("canvas.snap", true, parseBool, { mirror: true });
 }
+
+const oneOf =
+  <T extends string>(values: readonly T[]) =>
+  (v: JsonValue | null): T | undefined =>
+    typeof v === "string" && (values as readonly string[]).includes(v) ? (v as T) : undefined;
+
+// --- A4: Settings (screen 20) ------------------------------------------------------------
+
+/** Which view a design opens in (Edit · 2D, Watch · Iso, or the last one per screen). */
+export const CANVAS_VIEWS = ["edit", "watch", "remember"] as const;
+export type CanvasViewPref = (typeof CANVAS_VIEWS)[number];
+export function useCanvasViewPref() {
+  return useSetting<CanvasViewPref>("canvas.view", "edit", oneOf(CANVAS_VIEWS), { mirror: true });
+}
+
+/** Protocol chips on connections: always, only when the pointer is over the connection, never. */
+export const EDGE_LABELS = ["always", "hover", "never"] as const;
+export type EdgeLabelsPref = (typeof EDGE_LABELS)[number];
+export function useEdgeLabels() {
+  return useSetting<EdgeLabelsPref>("canvas.labels", "always", oneOf(EDGE_LABELS), { mirror: true });
+}
+
+/** Load bars and utilisation on cards while a run plays. */
+export function useCardLoad() {
+  return useSetting<boolean>("canvas.load", true, parseBool, { mirror: true });
+}
+
+/** How many packets the canvas draws: their spacing on a connection. */
+export const PACKET_DENSITIES = ["few", "normal", "many"] as const;
+export type PacketDensity = (typeof PACKET_DENSITIES)[number];
+export function usePacketDensity() {
+  return useSetting<PacketDensity>("canvas.packets", "normal", oneOf(PACKET_DENSITIES), { mirror: true });
+}
+
+/** The Sandbox's traffic preset when it opens (one of the run presets). */
+export function useDefaultPreset<T extends string>(presets: readonly T[]) {
+  return useSetting<T>("sandbox.preset", presets[0]!, oneOf(presets), { mirror: true });
+}

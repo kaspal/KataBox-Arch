@@ -203,7 +203,7 @@ const TEXT = [
 const CATEGORIES = ["edge", "compute", "data", "async", "ops"];
 
 // ADR 0012: Paper (:root), Ink and Blueprint; high contrast layers on top of any theme.
-const PAPER = block(":root");
+const PAPER = block(':root,\n[data-theme="paper"]');
 const INK = { ...PAPER, ...block('[data-theme="ink"]') };
 const BLUEPRINT = { ...PAPER, ...block('[data-theme="blueprint"]') };
 const PAPER_HC = { ...PAPER, ...block(".hc") };

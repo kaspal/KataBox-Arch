@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import { Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import { useCardLoad, useEdgeLabels, usePacketDensity } from "@/lib/settings";
 import { Command as CommandIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -67,12 +68,25 @@ function NavLink({ item }: { item: NavItem }) {
     <Link
       to={item.to}
       activeOptions={{ exact: item.to === "/" }}
-      className="flex items-center gap-3 rounded-lg border border-transparent px-3 py-2 text-[15px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-[current=page]:border-border aria-[current=page]:bg-card aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+      className="flex items-center gap-3 rounded-lg border border-transparent px-3 py-2 text-[15px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-[current=page]:border-line aria-[current=page]:bg-accent aria-[current=page]:font-semibold aria-[current=page]:text-foreground"
     >
       <item.icon aria-hidden className="size-[18px]" />
       {t(item.labelKey)}
     </Link>
   );
+}
+
+/** Settings → Canvas onto <html> (A4): cards, connections and packets read the attributes. */
+function useCanvasPrefsOnRoot() {
+  const [labels] = useEdgeLabels();
+  const [cardLoad] = useCardLoad();
+  const [packets] = usePacketDensity();
+  useEffect(() => {
+    const d = document.documentElement.dataset;
+    d.edgeLabels = labels;
+    d.cardLoad = cardLoad ? "on" : "off";
+    d.packets = packets;
+  }, [labels, cardLoad, packets]);
 }
 
 export function Shell() {
@@ -82,6 +96,7 @@ export function Shell() {
   const info = useAppInfo();
   const files = useFileActions();
   useWindowSync();
+  useCanvasPrefsOnRoot();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -143,9 +158,9 @@ export function Shell() {
       </a>
       <div className="flex min-w-0 flex-1 overflow-hidden rounded-2xl border bg-background shadow-[0_1px_0_var(--desk)]">
         <nav aria-label={t("nav.label")} className="flex w-56 shrink-0 flex-col border-r bg-background px-4 py-5">
-          <Link to="/" className="mb-6 flex items-baseline gap-1.5 px-2 font-display" aria-label={APP_TITLE}>
-            <span className="text-[28px] font-semibold leading-none text-primary-ink">KataBox</span>
-            <span className="text-xl italic leading-none text-terracotta-ink">Arch</span>
+          <Link to="/" className="mb-6 flex items-baseline gap-2 px-2 font-display" aria-label={APP_TITLE}>
+            <span className="text-[21px] font-extrabold leading-none text-foreground">KataBox</span>
+            <span className="text-[21px] font-extrabold leading-none text-terracotta-ink">Arch</span>
           </Link>
           <button
             type="button"
