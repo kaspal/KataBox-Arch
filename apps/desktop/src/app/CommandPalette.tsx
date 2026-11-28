@@ -23,7 +23,7 @@ import { useFileActions } from "@/solve/files";
 import { Glyph } from "@/solve/icons";
 import { kindName } from "@/solve/registry";
 
-const THEME_ICON: Record<ThemePref, typeof Sun> = { system: Monitor, light: Sun, dark: Moon };
+const THEME_ICON: Record<ThemePref, typeof Sun> = { system: Monitor, paper: Sun, ink: Moon, blueprint: Moon };
 
 export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   const { t, i18n } = useTranslation();

@@ -22,7 +22,7 @@ const ALLOW = new Set([
   "MPL-2.0", // weak, file-level copyleft (lightningcss via Tailwind, build time)
   // npm only.
   "ISC", // permissive, MIT-equivalent
-  "OFL-1.1", // bundled fonts: Cormorant Garamond, Geist, Geist Mono, Kalam (ADR 0001)
+  "OFL-1.1", // bundled fonts: Inter, JetBrains Mono (ADR 0012)
   "BlueOak-1.0.0", // permissive (dev tooling)
 ]);
 

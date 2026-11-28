@@ -33,8 +33,9 @@
   },
   "theme": {
     "system": "System",
-    "light": "Light",
-    "dark": "Dark"
+    "paper": "Paper",
+    "ink": "Ink",
+    "blueprint": "Blueprint"
   },
   "language": {
     "en": "English",

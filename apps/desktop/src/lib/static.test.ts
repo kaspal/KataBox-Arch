@@ -202,16 +202,22 @@ const TEXT = [
 ];
 const CATEGORIES = ["edge", "compute", "data", "async", "ops"];
 
-const LIGHT = block(":root");
-const DARK = { ...LIGHT, ...block(".dark") };
-const LIGHT_HC = { ...LIGHT, ...block(".hc") };
-const DARK_HC = { ...DARK, ...block(".dark.hc") };
+// ADR 0012: Paper (:root), Ink and Blueprint; high contrast layers on top of any theme.
+const PAPER = block(":root");
+const INK = { ...PAPER, ...block('[data-theme="ink"]') };
+const BLUEPRINT = { ...PAPER, ...block('[data-theme="blueprint"]') };
+const PAPER_HC = { ...PAPER, ...block(".hc") };
+const INK_HC = { ...INK, ...block(".dark.hc") };
+const BLUEPRINT_HC = { ...BLUEPRINT, ...block(".dark.hc") };
+const FAMILIES = ["blue", "orange", "yellow", "green", "violet", "sand", "red"];
 
 describe.each([
-  ["light", LIGHT],
-  ["dark", DARK],
-  ["light high contrast", LIGHT_HC],
-  ["dark high contrast", DARK_HC],
+  ["Paper", PAPER],
+  ["Ink", INK],
+  ["Blueprint", BLUEPRINT],
+  ["Paper high contrast", PAPER_HC],
+  ["Ink high contrast", INK_HC],
+  ["Blueprint high contrast", BLUEPRINT_HC],
 ])("%s theme contrast", (name, t) => {
   const hc = name.includes("high");
 
@@ -248,6 +254,13 @@ describe.each([
       expect(contrast(t[`req-${i}`], t.card), `req-${i} on cards`).toBeGreaterThanOrEqual(3);
     }
     expect(contrast(t["zone-line"], t.canvas), "zone-line on canvas").toBeGreaterThanOrEqual(3);
+  });
+
+  it("outlines and every family's mark shade stand out on the page and panels (>= 3:1); fills are outlined", () => {
+    for (const bg of ["bg", "panel", "background", "card"]) {
+      expect(contrast(t.ol, t[bg]), `ol on ${bg}`).toBeGreaterThanOrEqual(3);
+      for (const f of FAMILIES) expect(contrast(t[`fam-${f}-mark`], t[bg]), `${f} mark on ${bg}`).toBeGreaterThanOrEqual(3);
+    }
   });
 
   if (hc) {

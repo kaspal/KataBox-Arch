@@ -237,7 +237,7 @@ export function PacketLayer() {
     };
     readColors();
     const themeWatch = new MutationObserver(readColors);
-    themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme"] });
 
     const offFrame = onFrame((f) => pushFrame(ring, f, clock));
 

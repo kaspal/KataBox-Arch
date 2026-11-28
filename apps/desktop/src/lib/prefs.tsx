@@ -5,8 +5,11 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { initI18n, isUiLang, detectUiLang, type UiLangCode } from "@/i18n";
 import { api } from "@/lib/api";
 
-export const THEMES = ["system", "light", "dark"] as const;
+/** ADR 0012: Paper (light, default), Ink (dark, default dark), Blueprint (dark), or the system's
+ * choice (dark → Ink). */
+export const THEMES = ["system", "paper", "ink", "blueprint"] as const;
 export type ThemePref = (typeof THEMES)[number];
+export type ThemeName = Exclude<ThemePref, "system">;
 
 export const SETTING_THEME = "theme";
 export const SETTING_UI_LANG = "ui_lang";
@@ -42,6 +45,13 @@ function isTheme(v: unknown): v is ThemePref {
   return typeof v === "string" && (THEMES as readonly string[]).includes(v);
 }
 
+/** A stored value, including the pre-0012 `light` / `dark`, as a theme preference. */
+export function readTheme(v: unknown): ThemePref | null {
+  if (v === "light") return "paper";
+  if (v === "dark") return "ink";
+  return isTheme(v) ? v : null;
+}
+
 function readMirror(key: string): string | null {
   try {
     return localStorage.getItem(key);
@@ -63,13 +73,17 @@ const darkQuery = () =>
     ? window.matchMedia("(prefers-color-scheme: dark)")
     : null;
 
-export function resolveTheme(pref: ThemePref): "light" | "dark" {
+export function resolveTheme(pref: ThemePref): ThemeName {
   if (pref !== "system") return pref;
-  return darkQuery()?.matches ? "dark" : "light";
+  return darkQuery()?.matches ? "ink" : "paper";
 }
 
+/** `data-theme` picks the palette; `.dark` (Ink, Blueprint) drives Tailwind's dark variant. */
 export function applyTheme(pref: ThemePref) {
-  document.documentElement.classList.toggle("dark", resolveTheme(pref) === "dark");
+  const name = resolveTheme(pref);
+  const root = document.documentElement;
+  root.dataset.theme = name;
+  root.classList.toggle("dark", name !== "paper");
 }
 
 type Initial = { theme: ThemePref; lang: UiLangCode; contrast?: ContrastPref; motion?: MotionPref };
@@ -81,7 +95,7 @@ export function initialPrefs(): Required<Initial> {
   const contrast = readMirror(MIRROR_CONTRAST);
   const motion = readMirror(MIRROR_MOTION);
   return {
-    theme: isTheme(theme) ? theme : "system",
+    theme: readTheme(theme) ?? "system",
     lang: isUiLang(lang) ? lang : detectUiLang(),
     contrast: isContrast(contrast) ? contrast : "normal",
     motion: isMotion(motion) ? motion : "system",
@@ -148,9 +162,10 @@ export function PrefsProvider({
           setMotionState(m);
           writeMirror(MIRROR_MOTION, m);
         }
-        if (isTheme(t)) {
-          setThemeState(t);
-          writeMirror(MIRROR_THEME, t);
+        const th = readTheme(t);
+        if (th) {
+          setThemeState(th);
+          writeMirror(MIRROR_THEME, th);
         }
         if (isUiLang(l)) {
           setLangState(l);

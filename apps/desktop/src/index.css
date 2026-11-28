@@ -2,18 +2,17 @@
 @import "tw-animate-css";
 @import "@xyflow/react/dist/base.css";
 @import "./styles/fonts.css";
-@import "@fontsource/kalam/latin-400.css";
-@import "@fontsource/kalam/latin-700.css";
 @import "./styles/tokens.css";
 
 @custom-variant dark (&:is(.dark *));
 
 /* Tailwind utilities read the tokens. */
 @theme inline {
-  --font-sans: "Geist Variable", system-ui, sans-serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, "Cascadia Code", monospace;
-  --font-display: "Cormorant Garamond Variable", Georgia, serif;
-  --font-hand: "Kalam", "Comic Sans MS", cursive;
+  /* ADR 0012: Inter for text; JetBrains Mono for headings (display), numbers, code and notes (hand). */
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "Cascadia Code", monospace;
+  --font-display: "JetBrains Mono Variable", ui-monospace, "Cascadia Code", monospace;
+  --font-hand: "JetBrains Mono Variable", ui-monospace, "Cascadia Code", monospace;
 
   --color-desk: var(--desk);
   --color-background: var(--background);
@@ -42,11 +41,27 @@
   --color-green: var(--green);
   --color-amber: var(--amber);
   --color-amber-ink: var(--amber-ink);
-  --color-yellow: var(--yellow);
   --color-note: var(--note);
   --color-note-foreground: var(--note-foreground);
   --color-dev-badge: var(--dev-badge);
   --color-dev-badge-foreground: var(--dev-badge-foreground);
+  /* Stage tokens (ADR 0012). */
+  --color-panel: var(--panel);
+  --color-panel2: var(--panel2);
+  --color-line: var(--line);
+  --color-chip: var(--chip);
+  --color-ol: var(--ol);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-fam-blue: var(--fam-blue-base);
+  --color-fam-orange: var(--fam-orange-base);
+  --color-fam-yellow: var(--fam-yellow-base);
+  --color-fam-green: var(--fam-green-base);
+  --color-fam-violet: var(--fam-violet-base);
+  --color-fam-sand: var(--fam-sand-base);
+  --color-fam-red: var(--fam-red-base);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);

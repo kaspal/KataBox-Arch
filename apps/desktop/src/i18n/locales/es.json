@@ -33,8 +33,9 @@
   },
   "theme": {
     "system": "Sistema",
-    "light": "Claro",
-    "dark": "Oscuro"
+    "paper": "Papel",
+    "ink": "Tinta",
+    "blueprint": "Plano"
   },
   "language": {
     "en": "English",
