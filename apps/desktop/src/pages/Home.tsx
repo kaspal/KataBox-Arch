@@ -14,7 +14,7 @@ import { chainScene, heroScene, kindGlyph } from "@/scenes/scenes";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
 import { usePaths, useProblems, useProgress, useRecentFiles, useReviewsDue, useSamples } from "@/lib/queries";
-import { ItemLink, useActivePath, useItemLabel } from "@/practice/PathsPage";
+import { ItemLink, useActivePath, useItemLabel } from "@/practice/pathItems";
 import { useFileActions } from "@/solve/files";
 
 // The gallery draws designs with React Flow: load it apart from Home's own code.
