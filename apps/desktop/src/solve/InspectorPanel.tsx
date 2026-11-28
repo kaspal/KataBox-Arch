@@ -45,7 +45,7 @@ function Field({
         <span className="flex items-center gap-1">
           {action}
           {tag && (
-            <span title={tag.title} data-testid="calibration-tag" className="rounded border px-1 text-[10px] leading-4 text-muted-foreground">
+            <span title={tag.title} data-testid="calibration-tag" className="rounded-full border border-ol bg-chip px-1.5 font-mono text-[10px] leading-4 text-foreground">
               {tag.text}
             </span>
           )}

@@ -42,11 +42,12 @@ export const ZoneNode = memo(function ZoneNode({ data, selected }: NodeProps<Zon
       />
       <div
         className={cn(
-          "h-full w-full rounded-xl border-[1.5px]",
+          // Stage language (screen 21): a tinted, dashed region with a mono caption.
+          "h-full w-full rounded-2xl border-[1.5px]",
           scaling ? "border-solid" : "border-dashed",
-          selected ? "border-primary" : scaling ? "border-[var(--cat-compute)]" : "border-[var(--zone-line)]",
-          group.kind === "region" && "bg-[color-mix(in_srgb,var(--card)_35%,transparent)]",
-          scaling && "bg-[color-mix(in_srgb,var(--cat-compute)_6%,transparent)]",
+          selected ? "border-primary" : scaling ? "border-[var(--fam-blue-mark)]" : "border-[var(--zone-line)]",
+          group.kind === "region" ? "bg-[color-mix(in_srgb,var(--fam-sand-base)_22%,transparent)]" : "bg-[color-mix(in_srgb,var(--fam-sand-base)_12%,transparent)]",
+          scaling && "bg-[color-mix(in_srgb,var(--fam-blue-base)_10%,transparent)]",
         )}
         data-testid="zone"
       >
@@ -56,7 +57,7 @@ export const ZoneNode = memo(function ZoneNode({ data, selected }: NodeProps<Zon
               <Glyph icon="autoscale" className="size-3.5" />
             </span>
           )}
-          <span className="font-semibold text-foreground">{group.label.trim() || kindLabel}</span>
+          <span className="font-semibold uppercase tracking-wide text-primary-ink">{group.label.trim() || kindLabel}</span>
           {group.label.trim() && <span>· {kindLabel}</span>}
           {range && <span>· {range}</span>}
         </div>

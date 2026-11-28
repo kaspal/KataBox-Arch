@@ -286,3 +286,19 @@
     display: none;
   }
 }
+
+/* A5: a note's folded corner (decorative). */
+.kb-note {
+  position: relative;
+}
+.kb-note::after {
+  content: "";
+  position: absolute;
+  right: -1.5px;
+  bottom: -1.5px;
+  width: 14px;
+  height: 14px;
+  background: linear-gradient(135deg, var(--note-border) 50%, var(--canvas) 50%);
+  border-left: 1.5px solid var(--ol);
+  border-top: 1.5px solid var(--ol);
+}
