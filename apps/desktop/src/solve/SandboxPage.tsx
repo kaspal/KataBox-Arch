@@ -25,7 +25,11 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Toggle } from "@/components/ui/toggle";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useRegistry } from "@/lib/queries";
-import { parseLayout, useSetting, useSnap, type SandboxLayout } from "@/lib/settings";
+import { parseLayout, useCanvasViewPref, useSetting, useSnap, type SandboxLayout } from "@/lib/settings";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { IsoView } from "@/solve/IsoView";
+import { LiveStrip } from "@/solve/run/LiveStrip";
+import { useCanvasView, type CanvasView } from "@/solve/view";
 import { Canvas } from "@/solve/Canvas";
 import { ExportMenu } from "@/solve/export/ExportMenu";
 import { displayName, useFileActions } from "@/solve/files";
@@ -94,6 +98,22 @@ function SubmitButton() {
   );
 }
 
+/** Edit · 2D / Watch · Iso (D5): two views of the same design. */
+function ViewToggle() {
+  const { t } = useTranslation();
+  const view = useCanvasView((s) => s.view);
+  return (
+    <ToggleGroup type="single" variant="outline" size="sm" value={view} onValueChange={(v) => v && useCanvasView.getState().set(v as CanvasView)} aria-label={t("canvas.viewToggle")} data-testid="view-toggle">
+      <ToggleGroupItem value="edit" className="px-2.5 text-xs">
+        {t("settings.viewValue.edit")}
+      </ToggleGroupItem>
+      <ToggleGroupItem value="watch" className="px-2.5 text-xs">
+        {t("settings.viewValue.watch")}
+      </ToggleGroupItem>
+    </ToggleGroup>
+  );
+}
+
 function Toolbar() {
   const { t } = useTranslation();
   const files = useFileActions();
@@ -152,6 +172,7 @@ function Toolbar() {
         </Tooltip>
       </div>
       <div className="flex items-center gap-2">
+        <ViewToggle />
         <RunControls />
         <Later label={t("sandbox.aiReview")} tip={t("sandbox.later", { milestone: "M4" })} icon={Sparkles} />
         <SubmitButton />
@@ -232,6 +253,13 @@ function Workspace({ registry }: { registry: Registry }) {
   // Screen 21: while a design is open the library folds to a strip of icon tiles; it opens
   // again on request (and stays open), or by itself on an empty canvas.
   const hasCards = useEditor((s) => s.doc.nodes.length > 0);
+  // Edit · 2D / Watch · Iso: open in the view Settings asks for, per screen.
+  const problemMode = useProblemMode();
+  const [viewPref] = useCanvasViewPref();
+  const view = useCanvasView((s) => s.view);
+  useEffect(() => {
+    useCanvasView.getState().open(problemMode ? "problem" : "sandbox", viewPref);
+  }, [problemMode, viewPref]);
   const [libraryOpen, setLibraryOpen] = useState(false);
   const folded = hasCards && !libraryOpen;
   return (
@@ -248,9 +276,8 @@ function Workspace({ registry }: { registry: Registry }) {
       )}
       <ResizablePanel id="canvas" defaultSize="58" minSize="30">
         <section aria-label={t("canvas.label")} className="flex h-full flex-col">
-          <div className="min-h-0 flex-1">
-            <Canvas registry={registry} />
-          </div>
+          <div className="min-h-0 flex-1">{view === "watch" ? <IsoView /> : <Canvas registry={registry} />}</div>
+          <LiveStrip />
           <Timeline />
         </section>
       </ResizablePanel>

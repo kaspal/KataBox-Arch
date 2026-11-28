@@ -148,7 +148,10 @@
       "web-db": "App web + base de datos",
       "queue-workers": "Cola + workers",
       "keys": "o pulsa {{slash}} para buscar componentes y {{palette}} para todo lo demás"
-    }
+    },
+    "viewToggle": "Vista",
+    "isoAlt": "El diseño en el escenario: {{count}} componentes.",
+    "isoEmpty": "Añade componentes en Editar · 2D para verlos aquí."
   },
   "wiring": {
     "reason": {
@@ -1296,5 +1299,20 @@
     "tags": "Etiquetas más fuertes y más débiles",
     "tagsEmpty": "Resuelve algunos problemas para ver en qué temas eres más fuerte.",
     "coinCount": "{{solved}} de {{total}}"
+  },
+  "live": {
+    "title": "Resultados en vivo",
+    "checks": "Comprobaciones en vivo",
+    "p95": "latencia p95",
+    "availability": "disponibilidad",
+    "hotSpot": "Punto caliente",
+    "hotBusy": "{{name}} al {{util}} %: la tarjeta más ocupada, por encima del 85 %.",
+    "hotCalm": "{{name}} es la tarjeta más ocupada, al {{util}} %.",
+    "cost": "Coste",
+    "thisDesign": "este diseño",
+    "budget": "presupuesto",
+    "perMonth": "{{cost}} $ / mes",
+    "ok": "cumple el objetivo",
+    "miss": "no cumple el objetivo"
   }
 }

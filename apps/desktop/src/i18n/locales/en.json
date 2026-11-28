@@ -148,7 +148,10 @@
       "web-db": "Web app + DB",
       "queue-workers": "Queue + workers",
       "keys": "or press {{slash}} to search components, {{palette}} for anything"
-    }
+    },
+    "viewToggle": "View",
+    "isoAlt": "The design on the stage: {{count}} components.",
+    "isoEmpty": "Add components in Edit · 2D to watch them here."
   },
   "wiring": {
     "reason": {
@@ -1296,5 +1299,20 @@
     "tags": "Strongest and weakest tags",
     "tagsEmpty": "Solve a few problems to see which topics you are strongest in.",
     "coinCount": "{{solved}} of {{total}}"
+  },
+  "live": {
+    "title": "Live results",
+    "checks": "Live checks",
+    "p95": "p95 latency",
+    "availability": "availability",
+    "hotSpot": "Hot spot",
+    "hotBusy": "{{name}} at {{util}}%: the busiest card, past 85%.",
+    "hotCalm": "{{name}} is the busiest card, at {{util}}%.",
+    "cost": "Cost",
+    "thisDesign": "this design",
+    "budget": "budget",
+    "perMonth": "${{cost}} / mo",
+    "ok": "meets the target",
+    "miss": "misses the target"
   }
 }
