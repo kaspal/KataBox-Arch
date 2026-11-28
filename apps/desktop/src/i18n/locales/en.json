@@ -273,7 +273,12 @@
     "tourBody": "\"{{title}}\" shows the canvas, a live run and the metrics in about a minute and a half. It stays in Samples.",
     "tourStart": "Start the tour",
     "tourLater": "Not now",
-    "lede": "Build a system on the canvas, run real traffic through it, watch it fail, and fix it."
+    "lede": "Build a system on the canvas, run real traffic through it, watch it fail, and fix it.",
+    "hero": {
+      "normal": "Normal traffic · p95 48 ms",
+      "failure": "Web 2 down · p95 1.9 s",
+      "scaled": "Autoscaled to 3 · p95 52 ms"
+    }
   },
   "placeholder": {
     "problems": {

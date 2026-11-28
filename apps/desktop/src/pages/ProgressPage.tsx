@@ -1,7 +1,10 @@
 // Progress (M8.6; A4 restyle, screen 11): one card per track with its count and difficulty
 // split (A6 draws the track's platform where the placeholder sits), cost challenges as coins,
 // the strongest and weakest tags, and the streak.
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { SceneView } from "@/scenes/SceneView";
+import { platformScene } from "@/scenes/scenes";
 import { BarChart3, CircleDollarSign, Flame } from "lucide-react";
 import type { ProblemSummary } from "@/bindings";
 import { EmptyState, Page } from "@/components/Page";
@@ -27,6 +30,16 @@ export function tagStrengths(problems: ProblemSummary[], min = 3): { tag: string
     .sort((a, b) => b.share - a.share || a.tag.localeCompare(b.tag));
   if (ranked.length <= 5) return ranked;
   return [...ranked.slice(0, 3), ...ranked.slice(-2)];
+}
+
+function TrackPlatform({ problems }: { problems: ProblemSummary[] }) {
+  const key = problems.map((p) => `${p.difficulty[0]}${p.status === "solved" ? 1 : 0}`).join("");
+  const scene = useMemo(
+    () => platformScene(problems.map((p) => ({ solved: p.status === "solved", difficulty: p.difficulty })), ""),
+    // The platform only changes when a problem's solved state does (key).
+    [key],
+  );
+  return <SceneView scene={scene} className="aspect-[16/9] rounded-lg bg-muted" pad={10} testId="track-platform" />;
 }
 
 export function Progress() {
@@ -68,8 +81,8 @@ export function Progress() {
                   {solved} / {inTrack.length}
                 </span>
               </div>
-              {/* A6: the track's platform, filling with a block per solved problem. */}
-              <div className="aspect-[16/9] rounded-lg bg-muted" data-stage-placeholder aria-hidden />
+              {/* Screen 11: the track's platform, a block per solved problem. */}
+              <TrackPlatform problems={inTrack} />
               <ul className="flex justify-between text-xs">
                 {(["easy", "medium", "hard"] as const).map((d) => {
                   const ds = inTrack.filter((x) => x.difficulty === d);

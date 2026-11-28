@@ -1,6 +1,6 @@
 // Home (matches the Home mockup's frame): the hero, New / Open, the first-run tour offer,
 // practice (continue, recommended, streak), the samples gallery and the recent designs.
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
@@ -9,6 +9,8 @@ import { DifficultyBadge, useLocalized } from "@/pages/Problems";
 import { FilePlus2, FileText, FolderOpen, PlayCircle, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Page } from "@/components/Page";
+import { SceneView, useLoop } from "@/scenes/SceneView";
+import { heroScene } from "@/scenes/scenes";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
 import { usePaths, useProblems, useProgress, useRecentFiles, useReviewsDue, useSamples } from "@/lib/queries";
@@ -159,6 +161,22 @@ function PracticeCards() {
   );
 }
 
+/** Screen 9: traffic, a failure, autoscaling: a 9 s loop on the stage (still in reduced motion). */
+function HeroScene() {
+  const { t } = useTranslation();
+  const step = useLoop(3, 3000);
+  const alts = useMemo(() => [t("home.hero.normal"), t("home.hero.failure"), t("home.hero.scaled")] as const, [t]);
+  const scene = useMemo(() => heroScene(step, alts), [step, alts]);
+  return (
+    <div className="relative hidden aspect-[16/10] overflow-hidden rounded-2xl border bg-card lg:block" data-testid="home-hero-scene">
+      <span className="absolute left-4 top-3 z-10 rounded-full border-[1.5px] border-ol bg-chip px-2.5 py-0.5 font-mono text-xs" aria-live="polite">
+        {alts[step]}
+      </span>
+      <SceneView scene={scene} className="h-full w-full" pad={24} />
+    </div>
+  );
+}
+
 export function Home() {
   const { t, i18n } = useTranslation();
   const files = useFileActions();
@@ -190,7 +208,7 @@ export function Home() {
             </Button>
           </div>
         </div>
-        <div className="hidden aspect-[16/10] rounded-2xl border bg-card lg:block" data-testid="home-hero-scene" data-stage-placeholder aria-hidden />
+        <HeroScene />
       </header>
       <TourOffer />
       <PracticeCards />

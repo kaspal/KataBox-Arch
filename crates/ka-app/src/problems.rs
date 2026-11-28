@@ -33,6 +33,53 @@ pub struct ProblemSummary {
     pub track: String,
     /// The "same SLO, half the cost" challenge, when the problem has one (M8.5).
     pub challenge: Option<ChallengeState>,
+    /// A6 (screen 10): the reference design's key pieces, up to three kinds, drawn as tiny
+    /// shapes on the problem's row: data and messaging first, then compute; clients, DNS and
+    /// load balancers are left out (every design has them).
+    pub pieces: Vec<ka_core::ComponentKind>,
+}
+
+/// The kinds a row shows for a reference design (see `ProblemSummary::pieces`).
+pub fn key_pieces(reference: &str) -> Vec<ka_core::ComponentKind> {
+    use ka_core::ComponentKind as K;
+    let Ok(design) = serde_json::from_str::<Design>(reference) else {
+        return Vec::new();
+    };
+    let rank = |k: K| -> u8 {
+        match k {
+            K::Client | K::Dns | K::Lb => 9,
+            K::Sql
+            | K::Nosql
+            | K::Cache
+            | K::Object
+            | K::Search
+            | K::Vector
+            | K::Warehouse
+            | K::Lakehouse
+            | K::Tsdb
+            | K::Graph => 0,
+            K::Queue | K::Stream | K::Pubsub | K::Dlq | K::Streamproc | K::Mqtt | K::Connector => 1,
+            K::Infer
+            | K::Batch
+            | K::Media
+            | K::Worker
+            | K::Ws
+            | K::Idp
+            | K::External
+            | K::Coord => 2,
+            _ => 3,
+        }
+    };
+    let mut kinds: Vec<K> = Vec::new();
+    for n in &design.nodes {
+        if rank(n.kind) < 9 && !kinds.contains(&n.kind) {
+            kinds.push(n.kind);
+        }
+    }
+    // Stable by rank: the design's own order breaks ties.
+    kinds.sort_by_key(|k| rank(*k));
+    kinds.truncate(3);
+    kinds
 }
 
 /// M8.5: a problem's challenge: its budget (a share of the reference's cost, and dollars),
@@ -261,6 +308,7 @@ impl App {
                 solved: challenge.is_some_and(|c| c.solved_at.is_some()),
                 attempts: challenge.map_or(0, |c| c.attempts),
             }),
+            pieces: key_pieces(&row.reference),
         }
     }
 
@@ -588,6 +636,20 @@ mod tests {
 
     use super::*;
     use crate::live::FrameSink;
+
+    #[test]
+    fn key_pieces_rank_data_then_messaging_then_compute() {
+        let d = r#"{"schema_version":4,"id":"x","name":"x","problem_id":null,"nodes":[
+            {"id":"c","kind":"client","flavour":"web","label":"","position":{"x":0,"y":0},"props":{},"group_id":null},
+            {"id":"a","kind":"app","flavour":"go","label":"","position":{"x":0,"y":0},"props":{},"group_id":null},
+            {"id":"q","kind":"queue","flavour":"sqs","label":"","position":{"x":0,"y":0},"props":{},"group_id":null},
+            {"id":"r","kind":"cache","flavour":"redis","label":"","position":{"x":0,"y":0},"props":{},"group_id":null},
+            {"id":"p","kind":"sql","flavour":"postgresql","label":"","position":{"x":0,"y":0},"props":{},"group_id":null}],
+            "edges":[],"groups":[],"notes":[],"viewport":{"x":0,"y":0,"zoom":1}}"#;
+        use ka_core::ComponentKind as K;
+        assert_eq!(key_pieces(d), vec![K::Cache, K::Sql, K::Queue]);
+        assert!(key_pieces("not json").is_empty());
+    }
     use crate::runs::{ProblemTest, RunRequest};
     use crate::testutil::temp_dir;
     use crate::{AppPaths, SandboxPreset};

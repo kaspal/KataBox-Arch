@@ -273,7 +273,12 @@
     "tourBody": "«{{title}}» muestra el lienzo, una ejecución en vivo y las métricas en un minuto y medio. Siempre está en Ejemplos.",
     "tourStart": "Empezar el recorrido",
     "tourLater": "Ahora no",
-    "lede": "Construye un sistema en el lienzo, hazle pasar tráfico real, mira cómo falla y arréglalo."
+    "lede": "Construye un sistema en el lienzo, hazle pasar tráfico real, mira cómo falla y arréglalo.",
+    "hero": {
+      "normal": "Tráfico normal · p95 48 ms",
+      "failure": "Web 2 caída · p95 1,9 s",
+      "scaled": "Escalado a 3 · p95 52 ms"
+    }
   },
   "placeholder": {
     "problems": {

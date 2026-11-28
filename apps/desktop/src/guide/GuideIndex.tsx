@@ -1,7 +1,7 @@
 // /guide: the Component Guide index (guide-index mockup). Entries grouped by category, a
 // search over names and one-liners, the "Start here" six, and a read mark on each entry.
 import { PrintMenu } from "@/print/PrintMenu";
-import { useState } from "react";
+import { memo, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import { BookOpen, Check, Search } from "lucide-react";
@@ -12,14 +12,23 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { describeError } from "@/lib/errors";
 import { useDecideFlows, useGuide, useRegistry } from "@/lib/queries";
 import { GlyphTile } from "@/solve/icons";
+import { SceneView } from "@/scenes/SceneView";
+import { chainScene, kindGlyph } from "@/scenes/scenes";
+import { cn } from "@/lib/utils";
 import { categoryName, kindName, kindSpec } from "@/solve/registry";
 
 /** The six pieces almost every design uses (plan M3.4). */
 export const START_HERE: ComponentKind[] = ["lb", "app", "cache", "sql", "queue", "cdn"];
+const startHereScene = chainScene(["client", "cdn", "lb", "app", "cache", "sql"], "", { flow: true, size: 0.8 });
 
-function Tile({ g, registry }: { g: GuideSummary; registry: Registry }) {
+/** A kind's own shape (screen 12), decorative next to its name. */
+export const KindShape = memo(function KindShape({ kind, className = "size-11" }: { kind: string; className?: string }) {
+  const scene = useMemo(() => kindGlyph(kind), [kind]);
+  return <SceneView scene={scene} className={cn("shrink-0", className)} pad={4} />;
+});
+
+function Tile({ g }: { g: GuideSummary; registry: Registry }) {
   const { t, i18n } = useTranslation();
-  const spec = kindSpec(registry, g.kind);
   const name = kindName(t, g.kind);
   return (
     <li>
@@ -29,7 +38,7 @@ function Tile({ g, registry }: { g: GuideSummary; registry: Registry }) {
         className="flex items-center gap-3 rounded-xl border bg-card p-3 transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-ring"
         data-testid="guide-tile"
       >
-        <GlyphTile icon={spec.icon} category={spec.category} className="size-10 [&_svg]:size-5" />
+        <KindShape kind={g.kind} />
         <span className="min-w-0 flex-1">
           <span className="block font-semibold leading-tight">{name}</span>
           <span className="block text-xs text-muted-foreground">{i18n.language.startsWith("es") ? g.one_liner_es : g.one_liner}</span>
@@ -97,14 +106,14 @@ export function GuideIndex() {
         {t("guide.subtitle", { read, total: all.length })}
       </p>
       {!needle && (
-        <section className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-xl border bg-card p-4" aria-labelledby="start-here" data-testid="start-here">
-          <div>
+        <section className="grid items-center gap-x-6 gap-y-3 rounded-xl border bg-card p-4 lg:grid-cols-[1fr_1.1fr]" aria-labelledby="start-here" data-testid="start-here">
+          <div className="space-y-3">
             <h2 id="start-here" className="font-display text-xl">
               {t("guide.startHere")}
             </h2>
             <p className="text-sm font-semibold">{t("guide.startHereBody")}</p>
           </div>
-          <ul className="flex flex-wrap gap-2">
+          <ul className="flex flex-wrap gap-2 lg:col-start-1">
             {START_HERE.map((k) => {
               const spec = kindSpec(reg, k);
               const g = all.find((x) => x.kind === k);
@@ -119,6 +128,8 @@ export function GuideIndex() {
               );
             })}
           </ul>
+          {/* Screen 12: the six pieces wired as one system, on the stage. */}
+          <SceneView scene={startHereScene} className="h-40 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-48" pad={12} testId="start-here-scene" />
         </section>
       )}
       {!needle && (flows.data ?? []).length > 0 && (
