@@ -1637,7 +1637,13 @@ track: string;
 /**
  * The "same SLO, half the cost" challenge, when the problem has one (M8.5).
  */
-challenge: ChallengeState | null }
+challenge: ChallengeState | null; 
+/**
+ * A6 (screen 10): the reference design's key pieces, up to three kinds, drawn as tiny
+ * shapes on the problem's row: data and messaging first, then compute; clients, DNS and
+ * load balancers are left out (every design has them).
+ */
+pieces: ComponentKind[] }
 export type ProblemTest = { problem_id: string; test_id: string }
 export type Progress = { easy: DifficultyCount; medium: DifficultyCount; hard: DifficultyCount; streak: number; 
 /**

@@ -72,3 +72,44 @@ describe("Edit · 2D / Watch · Iso (D5)", () => {
     expect(live.streams).toHaveLength(d.edges.length);
   });
 });
+
+describe("the player's spotlight on the stage (A6)", () => {
+  it("dims every card outside the focus", async () => {
+    const { isoScene } = await import("@/solve/IsoView");
+    const { PAPER, toSvgString } = await import("@katabox/stage");
+    const d = starterDesign(STARTERS[1]!, "f");
+    const db = d.nodes.find((n) => n.kind === "sql")!.id;
+    const out = isoScene(d.nodes, d.edges, {}, false, (n) => n.kind, new Set([db]))({ theme: PAPER });
+    const svg = out.layers.map(toSvgString).join("");
+    expect(svg).toMatch(new RegExp(`<g data-id="${db}">`));
+    for (const n of d.nodes.filter((x) => x.kind !== "client" && x.id !== db)) expect(svg).toContain(`data-id="${n.id}" opacity="0.35"`);
+  });
+});
+
+describe("Watch · Iso on a large design (R2, R4)", () => {
+  const grid = (cols: number, rows: number, dx: number, dy: number) =>
+    Array.from({ length: cols * rows }, (_, i) => ({ id: `n${i}`, position: { x: (i % cols) * dx, y: Math.floor(i / cols) * dy } }));
+
+  it("spaces columns and rows evenly, whatever the 2D gaps, keeping order", async () => {
+    const { isoLayout, ISO_GAP } = await import("@/solve/IsoView");
+    const at = isoLayout(grid(6, 3, 300, 90));
+    const p = (i: number) => at.get(`n${i}`)!;
+    expect(p(1)[0] - p(0)[0]).toBeCloseTo(ISO_GAP);
+    expect(p(6)[1] - p(0)[1]).toBeCloseTo(ISO_GAP);
+    expect(p(5)[0]).toBeGreaterThan(p(4)[0]);
+    // One row: the other axis keeps the 2D proportions.
+    const row = isoLayout(grid(3, 1, 200, 0));
+    expect(row.get("n1")![0] - row.get("n0")![0]).toBeCloseTo(ISO_GAP);
+  });
+
+  it("names every card on a tag (long names end in …) and keeps faces to the icon", async () => {
+    const { isoScene } = await import("@/solve/IsoView");
+    const { PAPER, toSvgString } = await import("@katabox/stage");
+    const nodes = grid(6, 3, 300, 90).map((n, i) => ({ ...n, kind: i === 0 ? "client" : "app", label: i === 1 ? "A very long application server" : `card ${i}` }));
+    const svg = isoScene(nodes, [], {}, false, (n) => n.label)({ theme: PAPER }).layers.map(toSvgString).join("");
+    expect(svg.match(/class="stg-name"/g)).toHaveLength(nodes.length);
+    expect(svg).toContain(">A very long a…</text>");
+    expect(svg).toContain(">card 17</text>");
+    expect(svg).not.toContain("JetBrains Mono,ui-monospace,monospace\" fill=\"#26231f\">card");
+  });
+});

@@ -18,6 +18,7 @@ export const FAKE_BRIEF: ProblemBrief = {
     pack: null,
     track: "core",
     challenge: null,
+    pieces: ["cache", "sql"],
   },
   nfr: { peak_rps: 12000, read_ratio: 0.95, p95_ms: 80, availability: 0.999, budget_usd: 2500 },
   p99_ms: 120,

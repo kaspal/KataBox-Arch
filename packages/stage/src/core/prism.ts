@@ -7,7 +7,7 @@ import { P, SQ, U } from "./projection";
 import { gradId, loadColour, shadowId, type Family, type Theme } from "./theme";
 import { mix } from "./color";
 import { isRound, type Ring } from "./outline";
-import { face, FONT_MONO } from "./faces";
+import { face, FONT_MONO, FONT_SANS } from "./faces";
 
 export interface PrismSpec {
   x: number;
@@ -20,6 +20,8 @@ export interface PrismSpec {
   icon?: string;
   iconSize?: number;
   label?: string;
+  /** A name tag on a post above the top (readable at any shape size; the badge and ✕ sit beside it). */
+  tag?: string | null;
   text?: string;
   fs?: number;
   /** A thin outline (crowds, out-of-range cells). */
@@ -82,11 +84,11 @@ function litOf(a: Pt, b: Pt, c: Pt): number {
   return Math.max(0, Math.min(1, (-nx / L) * 0.55 + (ny / L) * 0.85 + 0.15));
 }
 
-export function badge(t: Theme, [x, y]: readonly [number, number], label: string, col?: string | null): VNode {
+export function badge(t: Theme, [x, y]: readonly [number, number], label: string, col?: string | null, post = true): VNode {
   const w = Math.max(20, label.length * 7.2 + 12);
   const filled = !!col && col !== "#fff";
   return h("g", { class: "stg-badge" }, [
-    h("line", { x1: x, y1: y - 4, x2: x, y2: y - 22, stroke: t.ink, "stroke-width": 1.6 }),
+    ...(post ? [h("line", { x1: x, y1: y - 4, x2: x, y2: y - 22, stroke: t.ink, "stroke-width": 1.6 })] : []),
     h("rect", { x: x - w / 2, y: y - 40, width: w, height: 19, rx: 9.5, fill: col || "#fff", stroke: t.ink, "stroke-width": 1.6 }),
     h(
       "text",
@@ -103,6 +105,27 @@ export function badge(t: Theme, [x, y]: readonly [number, number], label: string
       label,
     ),
   ]);
+}
+
+/** The tag's width (Inter 11 px, approximate advance). */
+export const tagWidth = (label: string) => Math.max(28, label.length * 6.6 + 14);
+
+/** A name tag on a post: card fill, ink outline and text (text never sits on the floor alone). */
+export function nameTag(t: Theme, [x, y]: readonly [number, number], label: string, beside: VNode[] = []): VNode {
+  const w = tagWidth(label);
+  // Scaled about the post's foot by the stage's --stg-tag (set after the fit: readable at any zoom).
+  const style = `transform-box:view-box;transform-origin:${num(x)}px ${num(y)}px;transform:scale(var(--stg-tag,1))`;
+  return h("g", { class: "stg-name", style }, [
+    h("line", { x1: x, y1: y - 4, x2: x, y2: y - 22, stroke: t.ink, "stroke-width": 1.6 }),
+    h("rect", { x: x - w / 2, y: y - 40, width: w, height: 19, rx: 5, fill: t.card, stroke: t.ink, "stroke-width": 1.6 }),
+    h("text", { x, y: y - 26.5, "text-anchor": "middle", "font-size": 11, "font-weight": 600, "font-family": FONT_SANS, fill: t.ink }, [], label),
+    ...beside,
+  ]);
+}
+
+/** Badge or ✕ to the right of a name tag, on the same row (no second post). */
+function besideTag(n: VNode, dx: number): VNode {
+  return h("g", { transform: `translate(${num(dx)} 0)` }, [n]);
 }
 
 export function downMark(t: Theme, [x, y]: readonly [number, number]): VNode {
@@ -192,8 +215,21 @@ export function prism(t: Theme, o: PrismSpec): VNode {
   if (fg) kids.push(fg);
 
   const top = P(o.x, o.y, z + hh);
-  if (o.badge) kids.push(badge(t, top, o.badge, o.badgeCol));
-  if (o.down) kids.push(downMark(t, top));
+  if (o.tag) {
+    // The badge and the ✕ ride in the tag's group, so they scale with it.
+    const beside: VNode[] = [];
+    let dx = tagWidth(o.tag) / 2 + 4;
+    if (o.badge) {
+      const bw = Math.max(20, o.badge.length * 7.2 + 12);
+      beside.push(besideTag(badge(t, top, o.badge, o.badgeCol, false), dx + bw / 2));
+      dx += bw + 4;
+    }
+    if (o.down) beside.push(besideTag(downMark(t, [top[0], top[1] + 3.5]), dx + 11));
+    kids.push(nameTag(t, top, o.tag, beside));
+  } else {
+    if (o.badge) kids.push(badge(t, top, o.badge, o.badgeCol));
+    if (o.down) kids.push(downMark(t, top));
+  }
 
   const attrs: Record<string, string | number> = {};
   if (o.cls) attrs.class = o.cls;

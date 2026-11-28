@@ -1,6 +1,6 @@
 // /samples: the gallery. Each card shows its first design as a still picture (review A4: no
 // engine runs here; the single live preview on Home arrives with the samples, M3.3).
-import { useLayoutEffect, useRef, useState } from "react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import { PlayCircle } from "lucide-react";
@@ -9,29 +9,19 @@ import { EmptyState, Page } from "@/components/Page";
 import { Skeleton } from "@/components/ui/skeleton";
 import { describeError } from "@/lib/errors";
 import { useRegistry, useSamples } from "@/lib/queries";
-import { DesignView, designBounds, fitBox } from "@/solve/compare/DesignView";
+import { SceneView } from "@/scenes/SceneView";
+import { isoScene } from "@/solve/IsoView";
+import { kindName } from "@/solve/registry";
 
 /** A still picture of a design, fitted to its box. */
-export function DesignThumb({ design, registry, label }: { design: Design; registry: Registry; label: string }) {
-  const box = useRef<HTMLDivElement>(null);
-  const [size, setSize] = useState({ w: 0, h: 0 });
-  useLayoutEffect(() => {
-    const el = box.current;
-    if (!el) return;
-    const read = () => setSize({ w: el.clientWidth, h: el.clientHeight });
-    read();
-    const ro = new ResizeObserver(read);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-  const fit = fitBox(designBounds(design), size, 12, 0.12);
-  const vp = { ...fit, zoom: Math.min(0.6, fit.zoom) };
-  return (
-    <div ref={box} className="pointer-events-none h-40 overflow-hidden rounded-md border bg-canvas" aria-hidden>
-      {size.w > 0 && <DesignView design={design} registry={registry} viewport={vp} interactive={false} still label={label} />}
-    </div>
-  );
+/** A6 (screen 13): a sample's design as an Iso thumbnail on the stage (decorative; the card's
+ * title says what it is). */
+export function DesignThumb({ design }: { design: Design; registry?: Registry; label?: string }) {
+  const { t } = useTranslation();
+  const scene = useMemo(() => isoScene(design.nodes, design.edges, {}, false, (n) => n.label.trim() || kindName(t, n.kind as never)), [design, t]);
+  return <SceneView scene={scene} className="pointer-events-none h-40 overflow-hidden rounded-md border bg-canvas" pad={12} testId="design-thumb" />;
 }
+
 
 function SampleCard({ s, registry }: { s: SampleSummary; registry: Registry }) {
   const { t, i18n } = useTranslation();

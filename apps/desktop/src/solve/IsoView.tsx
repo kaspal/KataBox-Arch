@@ -1,19 +1,61 @@
 // Watch · Iso (A5): the design on the stage, read-only, from the editor's document and the
 // run's telemetry (D7: it reads frames and the design, nothing else). Each card is its kind's
-// shape at its 2D position (S2 ⇄ UV keep screen positions), with a load bar and a % badge
+// shape in the design's arrangement (spaced evenly: R2), named on a tag, with a load bar and a % badge
 // while a run plays, a ✕ when down, and packets along every connection.
 import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Stage } from "@katabox/stage/react";
-import { SHAPES, Scene, UV, layersOf, loadColour, lookOf, ringFor, type Pt, type Stream, type Theme, type ThemeId } from "@katabox/stage";
+import { P, SHAPES, Scene, UV, g, layersOf, loadColour, lookOf, nameTag, ringFor, type Pt, type Stream, type Theme, type ThemeId } from "@katabox/stage";
 import { useReducedMotion } from "@/lib/motion";
 import { kindName } from "@/solve/registry";
 import { isActive, useRun } from "@/solve/run/runStore";
 import { useTelemetry, type NodeHealth } from "@/solve/run/telemetry";
 import { CARD_H, CARD_W, useEditor } from "@/solve/store";
 
-/** A card's centre in 2D (px) → layout units: S2(u, v) = [26u, 30v]. */
-const layout = (x: number, y: number): [number, number] => [(x + CARD_W / 2) / 26, (y + CARD_H / 2) / 30];
+/** Spacing between neighbouring cards on the stage, in layout units (R2). */
+export const ISO_GAP = 4.4;
+/** Shape size on the stage: large enough to read on a 17-card design (R2). */
+const ISO_SHAPE = 1.35;
+/** Longest name on a tag; longer names end in "…". */
+const TAG_MAX = 14;
+
+const median = (xs: number[]) => {
+  if (!xs.length) return null;
+  const s = [...xs].sort((a, b) => a - b);
+  return s[Math.floor(s.length / 2)]!;
+};
+
+/**
+ * Card centres → layout units (R2). The 2D canvas is wider than tall and its cards sit close
+ * vertically, so a straight px → unit map left the shapes tiny and crowded on a large design.
+ * Columns and rows are each scaled so their median neighbour gap is ISO_GAP: the drawing keeps
+ * the design's arrangement and order, and the fit then shows the shapes at a readable size.
+ */
+export function isoLayout(nodes: readonly { id: string; position: { x: number; y: number } }[]): Map<string, [number, number]> {
+  const cs = nodes.map((n) => ({ id: n.id, x: n.position.x + CARD_W / 2, y: n.position.y + CARD_H / 2 }));
+  // Column gap: distinct x positions (cards within ~half a card width share a column).
+  const xs = [...cs.map((c) => c.x)].sort((a, b) => a - b);
+  const cols: number[] = [];
+  for (const x of xs) if (!cols.length || x - cols[cols.length - 1]! > CARD_W * 0.6) cols.push(x);
+  const gx = median(cols.slice(1).map((x, i) => x - cols[i]!));
+  // Row gap: each card's nearest neighbour in its own column.
+  const dys: number[] = [];
+  for (const a of cs) {
+    let best = Infinity;
+    for (const b of cs) if (a !== b && Math.abs(a.x - b.x) < CARD_W * 0.6) best = Math.min(best, Math.abs(a.y - b.y));
+    if (best > 0 && Number.isFinite(best)) dys.push(best);
+  }
+  const gy = median(dys);
+  let su = gx ? ISO_GAP / gx : null,
+    sv = gy ? ISO_GAP / gy : null;
+  // One row or one column: keep the 2D proportions for the missing axis (26 px : 30 px per unit).
+  if (su == null && sv == null) [su, sv] = [1 / 26, 1 / 30];
+  else if (su == null) su = (sv! * 30) / 26;
+  else if (sv == null) sv = (su * 26) / 30;
+  return new Map(cs.map((c) => [c.id, [c.x * su!, c.y * sv!]]));
+}
+
+const tagOf = (s: string) => (s.length > TAG_MAX ? s.slice(0, TAG_MAX - 1).trimEnd() + "…" : s);
 
 export function isoScene(
   nodes: { id: string; kind: string; label: string; position: { x: number; y: number } }[],
@@ -21,14 +63,13 @@ export function isoScene(
   health: Record<string, NodeHealth>,
   running: boolean,
   name: (n: { kind: string; label: string }) => string,
+  /** A player's spotlight: cards outside it are dimmed. */
+  focus?: ReadonlySet<string> | null,
 ) {
   return ({ theme }: { theme: Theme }) => {
     const sc = new Scene(theme);
     const at = new Map<string, Pt>();
-    for (const n of nodes) {
-      const [u, v] = layout(n.position.x, n.position.y);
-      at.set(n.id, UV(u, v) as Pt);
-    }
+    for (const [id, [u, v]] of isoLayout(nodes)) at.set(id, UV(u, v) as Pt);
     const xs = [...at.values()].map((p) => p[0]),
       ys = [...at.values()].map((p) => p[1]);
     if (xs.length) sc.floor({ x0: Math.min(...xs) - 2, x1: Math.max(...xs) + 2, y0: Math.min(...ys) - 2, y1: Math.max(...ys) + 2 });
@@ -47,20 +88,27 @@ export function isoScene(
       const load = running && h && !h.down ? h.util / 100 : null;
       if (look.shape === "crowd") {
         sc.crowd(p[0], p[1], 10);
+        // The tag rises above the crowd's people.
+        const [px, py] = P(p[0], p[1], 0.22);
+        const tag = nameTag(theme, [px, py - 22], tagOf(name(n)));
+        sc.overlay(focus && !focus.has(n.id) ? g({ opacity: 0.35 }, [tag]) : tag);
         continue;
       }
       sc.prism({
         x: p[0],
         y: p[1],
-        ring: ringFor(look, 1.25),
+        ring: ringFor(look, ISO_SHAPE),
         h: look.h,
         fam: look.family,
+        // R4: icon only on the face; the name goes on a tag on a post (readable at any size).
         icon: look.icon,
-        label: name(n).slice(0, 14),
+        iconSize: 0.6,
+        tag: tagOf(name(n)),
         fill: load,
         badge: load != null ? `${Math.round(load * 100)}%` : null,
         badgeCol: load != null ? loadColour(theme, load) : null,
         down: running && !!h?.down,
+        dim: !!focus && !focus.has(n.id),
         id: n.id,
       });
     }

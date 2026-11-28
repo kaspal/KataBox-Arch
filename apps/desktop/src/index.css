@@ -8,11 +8,11 @@
 
 /* Tailwind utilities read the tokens. */
 @theme inline {
-  /* ADR 0012: Inter for text; JetBrains Mono for headings (display), numbers, code and notes (hand). */
+  /* ADR 0012 (D2): Inter for text, notes and step captions (hand); JetBrains Mono for headings (display), numbers and code. */
   --font-sans: "Inter Variable", system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, "Cascadia Code", monospace;
   --font-display: "JetBrains Mono Variable", ui-monospace, "Cascadia Code", monospace;
-  --font-hand: "JetBrains Mono Variable", ui-monospace, "Cascadia Code", monospace;
+  --font-hand: "Inter Variable", system-ui, sans-serif;
 
   --color-desk: var(--desk);
   --color-background: var(--background);

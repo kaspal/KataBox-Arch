@@ -1,6 +1,6 @@
 // The problem catalogue: search, difficulty and topic filters, status and best score, plus
 // "Continue" (the last attempted, unsolved problem) and "Random problem" (an unsolved one).
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, memo, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { CheckCircle2, CircleDashed, CircleDot, CircleDollarSign, List, Package, Play, Ruler, Shuffle } from "lucide-react";
@@ -12,6 +12,8 @@ import { EmptyState, Page } from "@/components/Page";
 import { describeError } from "@/lib/errors";
 import { useEstimateStatuses, useProblems, useProgress } from "@/lib/queries";
 import { cn } from "@/lib/utils";
+import { SceneView } from "@/scenes/SceneView";
+import { kindsGlyph } from "@/scenes/scenes";
 import { ImportPackButton } from "@/packs/PackImport";
 
 const DIFFICULTIES: Difficulty[] = ["easy", "medium", "hard"];
@@ -97,6 +99,14 @@ export function ProgressRing({ solved, total, label }: { solved: number; total: 
     </span>
   );
 }
+
+/** Screen 10: the reference's key pieces as tiny shapes (a cylinder means storage, a slab a
+ * queue): decorative, the row's words say what the problem teaches. */
+const PiecesGlyph = memo(function PiecesGlyph({ pieces }: { pieces: string[] }) {
+  const key = pieces.join(",");
+  const scene = useMemo(() => kindsGlyph(key ? key.split(",") : []), [key]);
+  return pieces.length ? <SceneView scene={scene} className="h-9 w-[5.5rem]" pad={6} testId="pieces-glyph" /> : <span />;
+});
 
 /** Screen 10: a set's progress beside its heading: "3 of 15", and one dot per problem
  * (filled when solved). */
@@ -338,10 +348,11 @@ export function ProblemsPage() {
             <Link
               to="/problems/$id"
               params={{ id: p.id }}
-              className="grid grid-cols-[3.5rem_1fr_auto] items-center gap-4 px-4 py-3 hover:bg-accent/50"
+              className="grid grid-cols-[3.5rem_5.5rem_1fr_auto] items-center gap-4 px-4 py-3 hover:bg-accent/50"
               data-testid="problem-row"
             >
               <span className="font-mono text-sm text-muted-foreground">{problemNumber(p)}</span>
+              <PiecesGlyph pieces={p.pieces} />
               <span className="min-w-0">
                 <span className="block truncate font-semibold">{loc.title(p)}</span>
                 <span className="block truncate text-xs text-muted-foreground">{loc.teaches(p)}</span>

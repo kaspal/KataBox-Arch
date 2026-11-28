@@ -19,6 +19,7 @@ import { describeError } from "@/lib/errors";
 import { queryKeys, useConcept, useGuidePage, useProblems, useRegistry } from "@/lib/queries";
 import { DifficultyBadge, useLocalized } from "@/pages/Problems";
 import { GlyphTile } from "@/solve/icons";
+import { KindShape } from "@/guide/GuideIndex";
 import { categoryName, flavourName, kindName, kindSpec } from "@/solve/registry";
 import { simLabel, simValue } from "@/guide/values";
 import { QuizBlock } from "@/practice/QuizBlock";
@@ -121,7 +122,7 @@ function Entry({ page, registry }: { page: GuidePage; registry: Registry }) {
       </nav>
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex items-center gap-4">
-          <GlyphTile icon={spec.icon} category={spec.category} className="size-16 rounded-2xl [&_svg]:size-8" />
+          <KindShape kind={spec.kind} className="size-20" />
           <div>
             <h1 className="font-display text-5xl font-semibold">{name}</h1>
             <p className="text-lg text-muted-foreground">{L(e.one_liner, e.one_liner_es)}</p>

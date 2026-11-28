@@ -34,8 +34,11 @@ describe("the sample gallery and the player", () => {
     const [design1, opts1] = vi.mocked(fake().api.startRun).mock.calls[0];
     expect(design1.id).toBe("hello-one");
     expect(opts1).toMatchObject({ preset: "spike", problem: null, startS: 18, speed: 1 });
+    // A6: players open in Iso; the spotlight dims there too (the 2D view keeps its classes).
+    expect(screen.getByTestId("player-iso")).toBeInTheDocument();
+    await user.click(screen.getByRole("radio", { name: "2D" }));
     // The spotlight: the client dims, the focused server doesn't.
-    const cards = within(screen.getByTestId("player-canvas")).getAllByTestId("component-card");
+    const cards = within(await screen.findByTestId("player-canvas")).getAllByTestId("component-card");
     expect(cards).toHaveLength(2);
     expect(cards[0].closest(".react-flow__node")).toHaveClass("kb-dim");
     expect(cards[1].closest(".react-flow__node")).not.toHaveClass("kb-dim");

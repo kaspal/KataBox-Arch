@@ -1,6 +1,6 @@
 // Home (matches the Home mockup's frame): the hero, New / Open, the first-run tour offer,
 // practice (continue, recommended, streak), the samples gallery and the recent designs.
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
@@ -9,6 +9,8 @@ import { DifficultyBadge, useLocalized } from "@/pages/Problems";
 import { FilePlus2, FileText, FolderOpen, PlayCircle, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Page } from "@/components/Page";
+import { SceneView, useLoop } from "@/scenes/SceneView";
+import { chainScene, heroScene, kindGlyph } from "@/scenes/scenes";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
 import { usePaths, useProblems, useProgress, useRecentFiles, useReviewsDue, useSamples } from "@/lib/queries";
@@ -90,20 +92,28 @@ function PathNext() {
   const active = useActivePath();
   const paths = usePaths();
   const label = useItemLabel();
+  const problems = useProblems();
   const path = paths.data?.find((p) => p.id === active.id);
   const item = path?.items.find((i) => !i.done);
   if (!path || !item) return null;
   const es = i18n.language.startsWith("es");
+  // Screen 9: a problem shows its system; a Guide or concept item, its kind's shape.
+  const pieces = item.kind === "problem" ? problems.data?.find((p) => p.id === item.target)?.pieces : undefined;
+  const kind = item.kind === "guide" || item.kind === "concept" ? item.target : null;
   return (
     <ItemLink
       item={item}
-      className="flex flex-col gap-1 rounded-xl border bg-card p-4 shadow-[0_1px_0_var(--desk)] hover:bg-accent/50"
+      className="flex items-center gap-4 rounded-xl border bg-card p-4 shadow-[0_1px_0_var(--desk)] hover:bg-accent/50"
       testId="home-path-next"
     >
-      <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("home.recommended")}</span>
-      <span className="font-semibold">{label(item)}</span>
-      <span className="text-xs text-muted-foreground">
-        {t("home.onPath", { name: es ? path.title_es : path.title, done: path.items.filter((i) => i.done).length, total: path.items.length })}
+      {pieces && pieces.length > 0 && <ProblemScene pieces={pieces} />}
+      {kind && <KindScene kind={kind} />}
+      <span className="flex min-w-0 flex-col gap-1">
+        <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("home.recommended")}</span>
+        <span className="font-semibold">{label(item)}</span>
+        <span className="text-xs text-muted-foreground">
+          {t("home.onPath", { name: es ? path.title_es : path.title, done: path.items.filter((i) => i.done).length, total: path.items.length })}
+        </span>
       </span>
     </ItemLink>
   );
@@ -124,19 +134,22 @@ function PracticeCards() {
   const next = following ? undefined : find(progress.data?.recommended);
   const due = (useReviewsDue().data?.length ?? 0) > 0;
   if (!cont && !next && !following && !due) return null;
-  const card = (p: ProblemSummary, label: string, testId: string) => (
+  const card = (p: ProblemSummary, label: string, testId: string, scene = false) => (
     <Link
       to="/problems/$id"
       params={{ id: p.id }}
-      className="flex flex-col gap-1 rounded-xl border bg-card p-4 shadow-[0_1px_0_var(--desk)] hover:bg-accent/50"
+      className="flex items-center gap-4 rounded-xl border bg-card p-4 shadow-[0_1px_0_var(--desk)] hover:bg-accent/50"
       data-testid={testId}
     >
-      <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{label}</span>
-      <span className="font-semibold">
-        #{p.number} {loc.title(p)}
+      {scene && p.pieces.length > 0 && <ProblemScene pieces={p.pieces} />}
+      <span className="flex min-w-0 flex-col gap-1">
+        <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{label}</span>
+        <span className="font-semibold">
+          #{p.number} {loc.title(p)}
+        </span>
+        <span className="text-xs text-muted-foreground">{loc.teaches(p)}</span>
+        <DifficultyBadge d={p.difficulty} />
       </span>
-      <span className="text-xs text-muted-foreground">{loc.teaches(p)}</span>
-      <DifficultyBadge d={p.difficulty} />
     </Link>
   );
   return (
@@ -148,14 +161,64 @@ function PracticeCards() {
         <DueForReview />
         {cont && card(cont, t("home.continue"), "home-continue")}
         {following && <PathNext />}
-        {next && next.id !== cont?.id && card(next, t("home.recommended"), "home-recommended")}
+        {next && next.id !== cont?.id && card(next, t("home.recommended"), "home-recommended", true)}
+        {progress.data && <StreakCard streak={progress.data.streak} />}
       </div>
-      {progress.data && (
-        <p className="text-sm text-muted-foreground" data-testid="home-streak">
-          {t("home.streak", { count: progress.data.streak })}
-        </p>
-      )}
     </section>
+  );
+}
+
+/** Screen 9: "Recommended next" shows the problem's system (its reference's key pieces) as a
+ * tiny scene. Decorative: the card's words name the problem. */
+function ProblemScene({ pieces }: { pieces: string[] }) {
+  const key = pieces.join(",");
+  const scene = useMemo(() => chainScene(key.split(","), ""), [key]);
+  return <SceneView scene={scene} className="h-[84px] w-[110px] shrink-0" pad={6} testId="home-recommended-scene" />;
+}
+
+function KindScene({ kind }: { kind: string }) {
+  const scene = useMemo(() => kindGlyph(kind), [kind]);
+  return <SceneView scene={scene} className="h-[84px] w-[110px] shrink-0" pad={10} testId="home-recommended-scene" />;
+}
+
+/** Screen 9: the streak as a number and a week strip (one square per day, the last seven days;
+ * filled while the streak covers them). The number says it in words for screen readers. */
+function StreakCard({ streak }: { streak: number }) {
+  const { t } = useTranslation();
+  const lit = Math.min(7, Math.max(0, streak));
+  return (
+    <div className="flex flex-col items-center justify-center gap-2 rounded-xl border bg-card p-4 text-center shadow-[0_1px_0_var(--desk)]" data-testid="home-streak">
+      <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("home.streakTitle")}</span>
+      <span className="sr-only">{t("home.streak", { count: streak })}</span>
+      <span aria-hidden className="font-mono text-[34px] font-extrabold leading-none tabular-nums">
+        {streak}
+      </span>
+      <span aria-hidden className="flex gap-1.5" data-testid="streak-week">
+        {Array.from({ length: 7 }, (_, i) => (
+          <span
+            key={i}
+            data-on={i >= 7 - lit}
+            className="size-4 rounded-[5px] border-[1.5px] border-ol bg-muted data-[on=true]:bg-terracotta"
+          />
+        ))}
+      </span>
+    </div>
+  );
+}
+
+/** Screen 9: traffic, a failure, autoscaling: a 9 s loop on the stage (still in reduced motion). */
+function HeroScene() {
+  const { t } = useTranslation();
+  const step = useLoop(3, 3000);
+  const alts = useMemo(() => [t("home.hero.normal"), t("home.hero.failure"), t("home.hero.scaled")] as const, [t]);
+  const scene = useMemo(() => heroScene(step, alts), [step, alts]);
+  return (
+    <div className="relative hidden aspect-[16/10] overflow-hidden rounded-2xl border bg-card lg:block" data-testid="home-hero-scene">
+      <span className="absolute left-4 top-3 z-10 rounded-full border-[1.5px] border-ol bg-chip px-2.5 py-0.5 font-mono text-xs" aria-live="polite">
+        {alts[step]}
+      </span>
+      <SceneView scene={scene} className="h-full w-full" pad={24} />
+    </div>
   );
 }
 
@@ -190,7 +253,7 @@ export function Home() {
             </Button>
           </div>
         </div>
-        <div className="hidden aspect-[16/10] rounded-2xl border bg-card lg:block" data-testid="home-hero-scene" data-stage-placeholder aria-hidden />
+        <HeroScene />
       </header>
       <TourOffer />
       <PracticeCards />

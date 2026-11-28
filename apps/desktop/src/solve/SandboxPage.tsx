@@ -125,11 +125,12 @@ function Toolbar() {
   const [snap, setSnap] = useSnap();
   return (
     <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b bg-background px-4">
-      <div className="flex min-w-0 items-center gap-3">
-        <h1 className="truncate font-display text-2xl font-semibold leading-none" data-testid="design-name">
+      {/* R6: the name keeps at least 220 px, with the save state under it (not beside it). */}
+      <div className="flex min-w-[220px] flex-1 flex-col justify-center gap-1" data-testid="design-title">
+        <h1 className="truncate font-display text-xl font-semibold leading-none" title={name} data-testid="design-name">
           {name}
         </h1>
-        <span className="truncate font-mono text-xs text-muted-foreground" data-testid="file-name">
+        <span className="truncate font-mono text-xs leading-none text-muted-foreground" data-testid="file-name">
           {path ? displayName(path, name) : t("files.notSaved")}
           {dirty && (
             <span className="ml-1 text-terracotta-ink" aria-label={t("files.unsavedChanges")}>
@@ -138,7 +139,7 @@ function Toolbar() {
           )}
         </span>
       </div>
-      <div className="flex items-center gap-1" role="toolbar" aria-label={t("sandbox.toolbar")}>
+      <div className="flex shrink-0 items-center gap-1" role="toolbar" aria-label={t("sandbox.toolbar")}>
         <IconAction label={t("files.new")} shortcut="Ctrl+N" onClick={() => void files.newDesign()}>
           <FilePlus2 aria-hidden className="size-4" />
         </IconAction>
@@ -171,7 +172,7 @@ function Toolbar() {
           <TooltipContent>{t("canvas.snapHint")}</TooltipContent>
         </Tooltip>
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex shrink-0 items-center gap-2">
         <ViewToggle />
         <RunControls />
         <Later label={t("sandbox.aiReview")} tip={t("sandbox.later", { milestone: "M4" })} icon={Sparkles} />

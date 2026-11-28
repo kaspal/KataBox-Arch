@@ -7,7 +7,7 @@
 //   it while open and stops it on the way out).
 // - Back / Next / the step dots move between steps; "Replay step" plays the step again;
 //   "Try it yourself" hands the step's design to the caller (the Sandbox forks it).
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { Viewport } from "@xyflow/react";
 import { ChevronLeft, ChevronRight, LayoutGrid, RotateCcw } from "lucide-react";
@@ -18,8 +18,12 @@ import { useReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { DesignView, designBounds, fitBox, type Box } from "@/solve/compare/DesignView";
 import { PacketLayer } from "@/solve/run/PacketLayer";
-import { useRun } from "@/solve/run/runStore";
-import { startTelemetry } from "@/solve/run/telemetry";
+import { isActive, useRun } from "@/solve/run/runStore";
+import { startTelemetry, useTelemetry } from "@/solve/run/telemetry";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { SceneView } from "@/scenes/SceneView";
+import { isoScene } from "@/solve/IsoView";
+import { kindName } from "@/solve/registry";
 import { CARD_H, CARD_W } from "@/solve/store";
 
 export type Story = {
@@ -196,6 +200,20 @@ export function stepViewport(step: StoryStep, design: Design, size: { w: number;
   return frame(designBounds(design) ?? box, false);
 }
 
+/** The player's design on the stage, its spotlight dimming everything else (A6). */
+function PlayerIso({ design, focus }: { design: Design; focus?: string[] | null }) {
+  const { t } = useTranslation();
+  const status = useRun((s) => s.status);
+  const health = useTelemetry((s) => s.byId);
+  const running = isActive(status) || status === "finished";
+  const lit = useMemo(() => (focus && focus.length > 0 ? new Set(focus) : null), [focus]);
+  const scene = useMemo(() => {
+    const s = isoScene(design.nodes, design.edges, health, running, (n) => n.label.trim() || kindName(t, n.kind as never), lit);
+    return (a: { theme: import("@katabox/stage").Theme }) => ({ ...s(a), alt: t("canvas.isoAlt", { count: design.nodes.length }) });
+  }, [design, health, running, lit, t]);
+  return <SceneView scene={scene} label={t("canvas.isoAlt", { count: design.nodes.length })} className="h-full w-full" pad={48} testId="player-iso" />;
+}
+
 function Callout({ step }: { step: StoryStep }) {
   const { t, i18n } = useTranslation();
   const c = step.callout;
@@ -256,6 +274,8 @@ export function Player({
   const step = story.steps[index];
   const design = story.snapshots[step.snapshot];
   const pane = useRef<HTMLDivElement>(null);
+  // A6: players (samples, concept cards, replays) open in Watch · Iso; 2D is one click away.
+  const [iso, setIso] = useState(true);
   const size = useSize(pane);
   const [vp, setVp] = useState<Viewport>({ x: 0, y: 0, zoom: 1 });
   const vpRef = useRef(vp);
@@ -343,23 +363,32 @@ export function Player({
     <div className="flex h-full min-h-0 flex-col" data-testid="player">
       <header className="flex items-center justify-between gap-4 border-b px-4 py-3">
         <div className="flex min-w-0 items-center gap-2">{header}</div>
+        <ToggleGroup type="single" variant="outline" size="sm" value={iso ? "iso" : "2d"} onValueChange={(v) => v && setIso(v === "iso")} aria-label={t("player.view")} className="ml-auto">
+          <ToggleGroupItem value="2d" className="px-2.5 text-xs">
+            {t("player.view2d")}
+          </ToggleGroupItem>
+          <ToggleGroupItem value="iso" className="px-2.5 text-xs">
+            {t("player.viewIso")}
+          </ToggleGroupItem>
+        </ToggleGroup>
         <div className="shrink-0 font-mono text-xs text-muted-foreground" aria-live="polite" data-testid="step-counter">
           {t("player.stepOf", { n: index + 1, total: story.steps.length })}
         </div>
       </header>
       <div ref={pane} className="relative min-h-0 flex-1 bg-canvas">
-        {design && (
+        {design && !iso && (
           <DesignView design={design} registry={registry} viewport={vp} onViewportChange={setView} focus={step.focus} label={title(step)} testId="player-canvas">
             <PacketLayer />
           </DesignView>
         )}
+        {design && iso && <PlayerIso design={design} focus={step.focus} />}
         <Callout step={step} />
         <section
           className="absolute bottom-4 left-4 max-w-lg rounded-xl border bg-card p-4 shadow-sm"
           aria-labelledby="player-step-title"
           data-testid="caption"
         >
-          <h2 id="player-step-title" className="font-hand text-xl leading-snug">
+          <h2 id="player-step-title" className="font-display text-xl leading-snug">
             {t("player.stepTitle", { n: index + 1, title: title(step) })}
           </h2>
           <p className="mt-1 font-hand text-base leading-relaxed">{caption}</p>
