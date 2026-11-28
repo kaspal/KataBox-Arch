@@ -267,6 +267,7 @@
     "dueBody": "Missed quiz questions, back for a quick review.",
     "streak_one": "{{count}}-day streak",
     "streak_other": "{{count}}-day streak",
+    "streakTitle": "Streak",
     "watch": "Watch how it works",
     "allSamples": "All samples",
     "tourTitle": "New here? Take the tour",

@@ -3,17 +3,18 @@
 // else the first card while the gallery is on screen. It plays the sample's first traffic
 // for 6 seconds, then starts over. The others are still pictures. Nothing animates with
 // reduced motion, and the live preview stops while the window is hidden.
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
-import type { Registry, SampleSummary, SandboxPreset } from "@/bindings";
+import type { SampleSummary, SandboxPreset } from "@/bindings";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useReducedMotion } from "@/lib/motion";
 import { useRegistry, useSamples } from "@/lib/queries";
-import { DesignView, designBounds, fitBox } from "@/solve/compare/DesignView";
-import { PacketLayer } from "@/solve/run/PacketLayer";
-import { useRun } from "@/solve/run/runStore";
-import { startTelemetry } from "@/solve/run/telemetry";
+import { SceneView } from "@/scenes/SceneView";
+import { isoScene } from "@/solve/IsoView";
+import { kindName } from "@/solve/registry";
+import { isActive, useRun } from "@/solve/run/runStore";
+import { startTelemetry, useTelemetry } from "@/solve/run/telemetry";
 import { DesignThumb } from "@/tour/SamplesPage";
 
 /** How long a preview loop lasts (wall-clock ms). */
@@ -41,14 +42,17 @@ function useWindowVisible() {
   return visible;
 }
 
-/** The live preview: the first design playing its first traffic, looped. */
-function LivePreview({ s, registry }: { s: SampleSummary; registry: Registry }) {
-  const box = useRef<HTMLDivElement>(null);
-  const [size, setSize] = useState({ w: 0, h: 0 });
-  useLayoutEffect(() => {
-    const el = box.current;
-    if (el) setSize({ w: el.clientWidth, h: el.clientHeight });
-  }, []);
+/** The live preview: the first design playing its first traffic, looped, on the stage in Iso
+ * like the still thumbnails (R5). */
+function LivePreview({ s }: { s: SampleSummary }) {
+  const { t } = useTranslation();
+  const status = useRun((r) => r.status);
+  const health = useTelemetry((r) => r.byId);
+  const running = isActive(status) || status === "finished";
+  const scene = useMemo(
+    () => isoScene(s.preview.nodes, s.preview.edges, health, running, (n) => n.label.trim() || kindName(t, n.kind as never)),
+    [s.preview, health, running, t],
+  );
   useEffect(() => {
     const saved = useRun.getState();
     const { preset, problemTest, speed } = saved;
@@ -72,16 +76,7 @@ function LivePreview({ s, registry }: { s: SampleSummary; registry: Registry }) 
       useRun.setState({ preset, problemTest, speed });
     };
   }, [s]);
-  const fit = fitBox(designBounds(s.preview), size, 12, 0.12);
-  return (
-    <div ref={box} className="pointer-events-none h-40 overflow-hidden rounded-md border bg-canvas" aria-hidden data-testid="live-preview">
-      {size.w > 0 && (
-        <DesignView design={s.preview} registry={registry} viewport={{ ...fit, zoom: Math.min(0.6, fit.zoom) }} interactive={false} label={s.title}>
-          <PacketLayer />
-        </DesignView>
-      )}
-    </div>
-  );
+  return <SceneView scene={scene} className="pointer-events-none h-40 overflow-hidden rounded-md border bg-canvas" pad={12} testId="live-preview" />;
 }
 
 export function HomeSamples() {
@@ -123,7 +118,7 @@ export function HomeSamples() {
                   onBlur={() => setPointed((p) => (p === s.id ? null : p))}
                   data-testid="home-sample"
                 >
-                  {live === s.id ? <LivePreview s={s} registry={registry.data} /> : <DesignThumb design={s.preview} registry={registry.data} label={title} />}
+                  {live === s.id ? <LivePreview s={s} /> : <DesignThumb design={s.preview} registry={registry.data} label={title} />}
                   <div className="space-y-1 px-1">
                     <div className="flex items-baseline justify-between gap-2">
                       <h3 className="font-semibold leading-snug">{title}</h3>

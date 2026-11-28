@@ -63,7 +63,16 @@ describe("the problem catalogue", () => {
 
   it("Home offers the recommended next problem", async () => {
     renderApp("/");
-    expect(await screen.findByTestId("home-recommended")).toHaveTextContent("URL Shortener");
+    const rec = await screen.findByTestId("home-recommended");
+    expect(rec).toHaveTextContent("URL Shortener");
+    // R5 (screen 9): the problem's system as a tiny scene, and the streak with its week strip.
+    expect(within(rec).getByTestId("home-recommended-scene")).toBeInTheDocument();
+    const streak = await screen.findByTestId("home-streak");
+    expect(streak).toHaveTextContent("Streak");
+    expect(streak).toHaveTextContent("0-day streak");
+    const week = within(streak).getByTestId("streak-week");
+    expect(week.children).toHaveLength(7);
+    expect(week.querySelectorAll('[data-on="true"]')).toHaveLength(0);
   });
 });
 

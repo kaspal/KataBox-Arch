@@ -10,7 +10,7 @@ import { FilePlus2, FileText, FolderOpen, PlayCircle, Trash2, X } from "lucide-r
 import { Button } from "@/components/ui/button";
 import { Page } from "@/components/Page";
 import { SceneView, useLoop } from "@/scenes/SceneView";
-import { heroScene } from "@/scenes/scenes";
+import { chainScene, heroScene } from "@/scenes/scenes";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
 import { usePaths, useProblems, useProgress, useRecentFiles, useReviewsDue, useSamples } from "@/lib/queries";
@@ -126,19 +126,22 @@ function PracticeCards() {
   const next = following ? undefined : find(progress.data?.recommended);
   const due = (useReviewsDue().data?.length ?? 0) > 0;
   if (!cont && !next && !following && !due) return null;
-  const card = (p: ProblemSummary, label: string, testId: string) => (
+  const card = (p: ProblemSummary, label: string, testId: string, scene = false) => (
     <Link
       to="/problems/$id"
       params={{ id: p.id }}
-      className="flex flex-col gap-1 rounded-xl border bg-card p-4 shadow-[0_1px_0_var(--desk)] hover:bg-accent/50"
+      className="flex items-center gap-4 rounded-xl border bg-card p-4 shadow-[0_1px_0_var(--desk)] hover:bg-accent/50"
       data-testid={testId}
     >
-      <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{label}</span>
-      <span className="font-semibold">
-        #{p.number} {loc.title(p)}
+      {scene && p.pieces.length > 0 && <ProblemScene pieces={p.pieces} />}
+      <span className="flex min-w-0 flex-col gap-1">
+        <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{label}</span>
+        <span className="font-semibold">
+          #{p.number} {loc.title(p)}
+        </span>
+        <span className="text-xs text-muted-foreground">{loc.teaches(p)}</span>
+        <DifficultyBadge d={p.difficulty} />
       </span>
-      <span className="text-xs text-muted-foreground">{loc.teaches(p)}</span>
-      <DifficultyBadge d={p.difficulty} />
     </Link>
   );
   return (
@@ -150,14 +153,43 @@ function PracticeCards() {
         <DueForReview />
         {cont && card(cont, t("home.continue"), "home-continue")}
         {following && <PathNext />}
-        {next && next.id !== cont?.id && card(next, t("home.recommended"), "home-recommended")}
+        {next && next.id !== cont?.id && card(next, t("home.recommended"), "home-recommended", true)}
+        {progress.data && <StreakCard streak={progress.data.streak} />}
       </div>
-      {progress.data && (
-        <p className="text-sm text-muted-foreground" data-testid="home-streak">
-          {t("home.streak", { count: progress.data.streak })}
-        </p>
-      )}
     </section>
+  );
+}
+
+/** Screen 9: "Recommended next" shows the problem's system (its reference's key pieces) as a
+ * tiny scene. Decorative: the card's words name the problem. */
+function ProblemScene({ pieces }: { pieces: string[] }) {
+  const key = pieces.join(",");
+  const scene = useMemo(() => chainScene(key.split(","), ""), [key]);
+  return <SceneView scene={scene} className="h-[84px] w-[110px] shrink-0" pad={6} testId="home-recommended-scene" />;
+}
+
+/** Screen 9: the streak as a number and a week strip (one square per day, the last seven days;
+ * filled while the streak covers them). The number says it in words for screen readers. */
+function StreakCard({ streak }: { streak: number }) {
+  const { t } = useTranslation();
+  const lit = Math.min(7, Math.max(0, streak));
+  return (
+    <div className="flex flex-col items-center justify-center gap-2 rounded-xl border bg-card p-4 text-center shadow-[0_1px_0_var(--desk)]" data-testid="home-streak">
+      <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("home.streakTitle")}</span>
+      <span className="sr-only">{t("home.streak", { count: streak })}</span>
+      <span aria-hidden className="font-mono text-[34px] font-extrabold leading-none tabular-nums">
+        {streak}
+      </span>
+      <span aria-hidden className="flex gap-1.5" data-testid="streak-week">
+        {Array.from({ length: 7 }, (_, i) => (
+          <span
+            key={i}
+            data-on={i >= 7 - lit}
+            className="size-4 rounded-[5px] border-[1.5px] border-ol bg-muted data-[on=true]:bg-terracotta"
+          />
+        ))}
+      </span>
+    </div>
   );
 }
 
