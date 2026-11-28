@@ -111,7 +111,7 @@ export function badge(t: Theme, [x, y]: readonly [number, number], label: string
 export const tagWidth = (label: string) => Math.max(28, label.length * 6.6 + 14);
 
 /** A name tag on a post: card fill, ink outline and text (text never sits on the floor alone). */
-export function nameTag(t: Theme, [x, y]: readonly [number, number], label: string): VNode {
+export function nameTag(t: Theme, [x, y]: readonly [number, number], label: string, beside: VNode[] = []): VNode {
   const w = tagWidth(label);
   // Scaled about the post's foot by the stage's --stg-tag (set after the fit: readable at any zoom).
   const style = `transform-box:view-box;transform-origin:${num(x)}px ${num(y)}px;transform:scale(var(--stg-tag,1))`;
@@ -119,6 +119,7 @@ export function nameTag(t: Theme, [x, y]: readonly [number, number], label: stri
     h("line", { x1: x, y1: y - 4, x2: x, y2: y - 22, stroke: t.ink, "stroke-width": 1.6 }),
     h("rect", { x: x - w / 2, y: y - 40, width: w, height: 19, rx: 5, fill: t.card, stroke: t.ink, "stroke-width": 1.6 }),
     h("text", { x, y: y - 26.5, "text-anchor": "middle", "font-size": 11, "font-weight": 600, "font-family": FONT_SANS, fill: t.ink }, [], label),
+    ...beside,
   ]);
 }
 
@@ -215,14 +216,16 @@ export function prism(t: Theme, o: PrismSpec): VNode {
 
   const top = P(o.x, o.y, z + hh);
   if (o.tag) {
-    kids.push(nameTag(t, top, o.tag));
+    // The badge and the ✕ ride in the tag's group, so they scale with it.
+    const beside: VNode[] = [];
     let dx = tagWidth(o.tag) / 2 + 4;
     if (o.badge) {
       const bw = Math.max(20, o.badge.length * 7.2 + 12);
-      kids.push(besideTag(badge(t, top, o.badge, o.badgeCol, false), dx + bw / 2));
+      beside.push(besideTag(badge(t, top, o.badge, o.badgeCol, false), dx + bw / 2));
       dx += bw + 4;
     }
-    if (o.down) kids.push(besideTag(downMark(t, [top[0], top[1] + 3.5]), dx + 11));
+    if (o.down) beside.push(besideTag(downMark(t, [top[0], top[1] + 3.5]), dx + 11));
+    kids.push(nameTag(t, top, o.tag, beside));
   } else {
     if (o.badge) kids.push(badge(t, top, o.badge, o.badgeCol));
     if (o.down) kids.push(downMark(t, top));
