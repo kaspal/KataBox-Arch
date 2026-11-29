@@ -290,16 +290,6 @@
     },
     "estimateTitle": "Cálculo de guardanapo"
   },
-  "placeholder": {
-    "problems": {
-      "title": "Os problemas chegam na M2",
-      "body": "Uma lista no estilo LeetCode de desafios de system design, cada um avaliado contra testes de tráfego ocultos."
-    },
-    "progress": {
-      "title": "Nada para mostrar ainda",
-      "body": "Problemas resolvidos, melhores pontuações e sua sequência aparecerão aqui quando os Problemas chegarem."
-    }
-  },
   "settings": {
     "appearance": "Aparência",
     "theme": "Tema",
@@ -873,7 +863,7 @@
     "fewerTags": "Menos tags",
     "setHeading": "Conjunto {{n}}",
     "fromPack": "Do pacote {{name}}",
-    "tracks": "Trilhas",
+    "tracks": "Áreas",
     "track": {
       "core": "Essencial",
       "ai": "Sistemas de IA",
@@ -989,9 +979,9 @@
     "steps_one": "{{count}} passo",
     "steps_other": "{{count}} passos",
     "tour": "O tour da primeira execução",
-    "unavailable": "As amostras não estão disponíveis",
-    "none": "Ainda não há amostras",
-    "noneBody": "O app foi compilado sem as amostras.",
+    "unavailable": "Os exemplos não estão disponíveis",
+    "none": "Ainda não há exemplos",
+    "noneBody": "O app foi compilado sem os exemplos.",
     "copyName": "{{title}} (minha cópia)",
     "check": "Teste seus conhecimentos",
     "checkTitle": "Revisão da lição",
@@ -1487,7 +1477,7 @@
   "badges": {
     "title": "Conquistas",
     "count": "{{earned}} de {{total}} conquistadas",
-    "track": "Trilha {{track}}",
+    "track": "Área {{track}}",
     "group": {
       "challenges": "Desafios de custo",
       "replays": "Replays de incidentes",

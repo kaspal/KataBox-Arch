@@ -290,16 +290,6 @@
     },
     "estimateTitle": "Back of the envelope"
   },
-  "placeholder": {
-    "problems": {
-      "title": "Problems arrive in M2",
-      "body": "A LeetCode-style list of system design challenges, each judged against hidden traffic tests."
-    },
-    "progress": {
-      "title": "Nothing to show yet",
-      "body": "Solved problems, best scores and your streak will appear here once Problems arrive."
-    }
-  },
   "settings": {
     "appearance": "Appearance",
     "theme": "Theme",

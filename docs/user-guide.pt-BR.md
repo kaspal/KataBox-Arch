@@ -42,7 +42,7 @@ O Início é a sua mesa. De cima para baixo:
 
 ## Problemas
 
-**Problemas** lista 85 problemas embutidos em três trilhas. **Essencial** tem 45, em três conjuntos: do #1 ao #15 (Conjunto 1, de URL Shortener a Online Judge), do #16 ao #30 (Conjunto 2, de Image Thumbnails a Order-Matching Exchange) e do #31 ao #45 (Conjunto 3, de Weather API Proxy a Payment Fraud Scoring). **Sistemas de IA** e **Engenharia de dados** têm 20 cada. Os títulos e enunciados dos problemas aparecem em inglês. Cada linha mostra o número, o título, o que o problema ensina, a dificuldade, o seu status (**Resolvido**, **Tentado** ou **Não iniciado**), a sua melhor pontuação e quantos exercícios de estimativa você fez para ele.
+**Problemas** lista 85 problemas embutidos em três áreas. **Essencial** tem 45, em três conjuntos: do #1 ao #15 (Conjunto 1, de URL Shortener a Online Judge), do #16 ao #30 (Conjunto 2, de Image Thumbnails a Order-Matching Exchange) e do #31 ao #45 (Conjunto 3, de Weather API Proxy a Payment Fraud Scoring). **Sistemas de IA** e **Engenharia de dados** têm 20 cada. Os títulos e enunciados dos problemas aparecem em inglês. Cada linha mostra o número, o título, o que o problema ensina, a dificuldade, o seu status (**Resolvido**, **Tentado** ou **Não iniciado**), a sua melhor pontuação e quantos exercícios de estimativa você fez para ele.
 
 Para filtrar a lista:
 
@@ -370,7 +370,7 @@ As conquistas são calculadas neste computador a partir do seu progresso, toda v
 
 | Conquista | Primeiro passo | Metade | Completo |
 | --- | --- | --- | --- |
-| **Trilha Essencial**, **Trilha Sistemas de IA**, **Trilha Engenharia de dados** | 1 problema resolvido | metade da trilha | a trilha inteira |
+| **Área Essencial**, **Área Sistemas de IA**, **Área Engenharia de dados** | 1 problema resolvido | metade da área | a área inteira |
 | **Desafios de custo** | 1 desafio aprovado | metade deles | todos |
 | **Replays de incidentes** | 1 replay corrigido | metade deles | todos |
 | **Lições** | 1 lição reproduzida até o fim | metade delas | todas |

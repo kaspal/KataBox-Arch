@@ -290,16 +290,6 @@
     },
     "estimateTitle": "Cálculo rápido"
   },
-  "placeholder": {
-    "problems": {
-      "title": "Los problemas llegan en M2",
-      "body": "Una lista al estilo LeetCode de retos de diseño de sistemas, cada uno juzgado con pruebas de tráfico ocultas."
-    },
-    "progress": {
-      "title": "Todavía no hay nada que mostrar",
-      "body": "Los problemas resueltos, las mejores puntuaciones y tu racha aparecerán aquí cuando lleguen los problemas."
-    }
-  },
   "settings": {
     "appearance": "Apariencia",
     "theme": "Tema",
@@ -873,7 +863,7 @@
     "fewerTags": "Menos temas",
     "setHeading": "Serie {{n}}",
     "fromPack": "Del paquete {{name}}",
-    "tracks": "Itinerarios",
+    "tracks": "Áreas",
     "track": {
       "core": "Básico",
       "ai": "Sistemas de IA",
@@ -1311,7 +1301,7 @@
     "pdfFailedTitle": "No se pudo crear el PDF",
     "pdfFailedBody": "Puedes guardar una página HTML lista para imprimir y pasarla a PDF desde un navegador.",
     "formula": "Regla práctica",
-    "pathItems": "Lo que cubre la ruta",
+    "pathItems": "Lo que cubre el itinerario",
     "wholeGuide": "Imprimir la Guía"
   },
   "challenge": {
@@ -1434,7 +1424,7 @@
     "scoring": "Puntuando…",
     "quit": "Salir",
     "score": "Puntuación",
-    "debriefTitle": "Repaso",
+    "debriefTitle": "Balance",
     "good": "Bien",
     "toWork": "Por mejorar",
     "again": "Intentarlo de nuevo",
@@ -1487,10 +1477,10 @@
   "badges": {
     "title": "Insignias",
     "count": "{{earned}} de {{total}} conseguidas",
-    "track": "Ruta {{track}}",
+    "track": "Área {{track}}",
     "group": {
       "challenges": "Retos de coste",
-      "replays": "Repeticiones de incidentes",
+      "replays": "Repeticiones de caídas",
       "lessons": "Lecciones",
       "estimation": "Estimación",
       "interviews": "Entrevistas"

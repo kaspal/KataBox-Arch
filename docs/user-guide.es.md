@@ -118,7 +118,7 @@ El modo entrevista convierte un problema en una entrevista de prueba con tiempo.
 1. **Empieza.** En el Enunciado del problema, pulsa **Practícalo como una entrevista**. Se abre la página «Entrevista: <título>», con un reloj de 45 minutos en la esquina.
 2. **Pregunta por los requisitos.** En **1. Pregunta por los requisitos** ves once preguntas que podrías hacerle al entrevistador, como «¿Cuánto tráfico hay en el pico?» o «¿Qué colores debe usar la aplicación?». **Preguntar** muestra la respuesta, sacada del enunciado. Las preguntas que dan forma al diseño suman puntos; las demás restan un poco, como el tiempo que les dedicarías en una entrevista real.
 3. **Diseña y ejecuta.** **Empezar a diseñar** te lleva al lienzo del problema. Una barra **Modo entrevista** arriba muestra el reloj y **Terminar y puntuar**. Monta y ejecuta el diseño como siempre. **Salir** termina la entrevista sin puntuación.
-4. **Lee el repaso.** **Terminar y puntuar** juzga el diseño en todas las pruebas, también las ocultas, y abre el **Repaso**: una **Puntuación** sobre 100 y una línea por punto, marcada como **Bien** o **Por mejorar** (preguntas que no hiciste, preguntas sin relación con el diseño, pruebas fallidas, coste frente al presupuesto, piezas clave que faltan y el tiempo usado). **Intentarlo de nuevo** empieza una entrevista nueva del mismo problema; **Volver al problema** sale.
+4. **Lee el balance.** **Terminar y puntuar** juzga el diseño en todas las pruebas, también las ocultas, y abre el **Balance**: una **Puntuación** sobre 100 y una línea por punto, marcada como **Bien** o **Por mejorar** (preguntas que no hiciste, preguntas sin relación con el diseño, pruebas fallidas, coste frente al presupuesto, piezas clave que faltan y el tiempo usado). **Intentarlo de nuevo** empieza una entrevista nueva del mismo problema; **Volver al problema** sale.
 
 La rúbrica:
 
@@ -371,7 +371,7 @@ Las insignias se calculan en este ordenador a partir de tu progreso cada vez que
 
 | Insignia | Primer paso | A mitad | Completo |
 | --- | --- | --- | --- |
-| **Ruta Básico**, **Ruta Sistemas de IA**, **Ruta Ingeniería de datos** | 1 problema resuelto | la mitad del bloque | el bloque entero |
+| **Área Básico**, **Área Sistemas de IA**, **Área Ingeniería de datos** | 1 problema resuelto | la mitad del bloque | el bloque entero |
 | **Retos de coste** | 1 reto superado | la mitad | todos |
 | **Repeticiones de incidentes** | 1 repetición arreglada | la mitad | todas |
 | **Lecciones** | 1 lección reproducida hasta el final | la mitad | todas |
