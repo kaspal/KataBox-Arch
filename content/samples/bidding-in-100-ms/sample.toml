@@ -2,16 +2,20 @@ id = "bidding-in-100-ms"
 number = 26
 title = "Bidding in 100 ms"
 title_es = "Pujar en 100 ms"
+title_pt = "Lances em 100 ms"
 summary = "An auction that waits for every bidder is as slow as the slowest one. A call timeout closes each auction on time with the bids it has."
 summary_es = "Una subasta que espera a todos los pujadores es tan lenta como el más lento. Un timeout de llamada cierra cada subasta a tiempo con las pujas que tiene."
+summary_pt = "Um leilão que espera todos os licitantes é tão lento quanto o mais lento deles. Um timeout de chamada fecha cada leilão no prazo com os lances que tiver."
 problem = "rtb"
 
 [[step]]
 snapshot = "naive.kbarch"
 title = "Waiting for every bid"
 title_es = "Esperar todas las pujas"
+title_pt = "Esperando todos os lances"
 caption = "Each auction reads a profile from Redis, then asks the bidders and waits for their answer. Four App Servers with 256 slots each hold an auction for that whole wait. In a normal hour p95 is about 76 ms, under the 100 ms target."
 caption_es = "Cada subasta lee un perfil de Redis, luego pregunta a los pujadores y espera su respuesta. Cuatro App Servers con 256 huecos cada uno retienen la subasta durante toda la espera. En una hora normal la p95 ronda los 76 ms, por debajo del objetivo de 100 ms."
+caption_pt = "Cada leilão lê um perfil do Redis, depois consulta os licitantes e espera a resposta deles. Quatro App Servers com 256 slots cada ocupam um slot por leilão durante toda essa espera. Em uma hora normal a p95 fica em cerca de 76 ms, abaixo da meta de 100 ms."
 focus = ["app", "profiles"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", after = 76, target = 100 }
@@ -20,8 +24,10 @@ callout = { metric = "p95_ms", after = 76, target = 100 }
 snapshot = "naive.kbarch"
 title = "A big bidder slows down"
 title_es = "Un pujador grande se vuelve lento"
+title_pt = "Um grande licitante fica lento"
 caption = "At 20 seconds the bidders answer 80 ms slower, for 30 seconds. With no deadline, every auction waits for them and keeps its slot longer. The 1,024 slots run out, auctions queue and fail: about 28% of the whole run, with p95 near 1.1 s."
 caption_es = "A los 20 segundos los pujadores responden 80 ms más tarde, durante 30 segundos. Sin plazo, cada subasta los espera y retiene su hueco más tiempo. Los 1024 huecos se agotan, las subastas se encolan y fallan: cerca del 28 % de toda la ejecución, con la p95 cerca de 1,1 s."
+caption_pt = "Aos 20 segundos os licitantes respondem 80 ms mais devagar, por 30 segundos. Sem prazo, cada leilão espera por eles e mantém seu slot por mais tempo. Os 1.024 slots se esgotam, os leilões fazem fila e falham: cerca de 28% de toda a execução, com a p95 perto de 1,1 s."
 focus = ["app"]
 run = { test = "slow-bidder", start_s = 16 }
 callout = { metric = "error_rate", after = 0.283, target = 0.001 }
@@ -30,8 +36,10 @@ callout = { metric = "error_rate", after = 0.283, target = 0.001 }
 snapshot = "servers.kbarch"
 title = "More servers are not the fix"
 title_es = "Más servidores no lo arreglan"
+title_pt = "Mais servidores não são a solução"
 caption = "Eight App Servers give 2,048 slots, at the same price as the reference. Fewer auctions fail, about 6.4%, but each one still waits for the slowest bidder, so p95 stays near 1.1 s, far past the 100 ms target."
 caption_es = "Ocho App Servers dan 2048 huecos, al mismo precio que la referencia. Fallan menos subastas, cerca del 6,4 %, pero cada una sigue esperando al pujador más lento, así que la p95 se queda cerca de 1,1 s, muy por encima del objetivo de 100 ms."
+caption_pt = "Oito App Servers dão 2.048 slots, pelo mesmo preço da referência. Menos leilões falham, cerca de 6,4%, mas cada um ainda espera o licitante mais lento, então a p95 fica perto de 1,1 s, muito acima da meta de 100 ms."
 focus = ["app"]
 run = { test = "slow-bidder", start_s = 16 }
 callout = { metric = "error_rate", before = 0.283, after = 0.0643, target = 0.001 }
@@ -40,8 +48,10 @@ callout = { metric = "error_rate", before = 0.283, after = 0.0643, target = 0.00
 snapshot = "reference.kbarch"
 title = "Close on a deadline"
 title_es = "Cerrar en plazo"
+title_pt = "Fechar no prazo"
 caption = "Now the App Servers have a call timeout of 70 ms: a bid that arrives later is dropped, and the auction closes with the bids it has. The slot is free again at once. With the same slow bidder, nothing fails and p95 is about 86 ms."
 caption_es = "Ahora los App Servers tienen un timeout de llamada de 70 ms: una puja que llega más tarde se descarta y la subasta se cierra con las pujas que tiene. El hueco queda libre al momento. Con el mismo pujador lento no falla nada y la p95 ronda los 86 ms."
+caption_pt = "Agora os App Servers têm um timeout de chamada de 70 ms: um lance que chega depois é descartado, e o leilão fecha com os lances que tiver. O slot fica livre de novo na hora. Com o mesmo licitante lento, nada falha e a p95 fica em cerca de 86 ms."
 focus = ["app"]
 run = { test = "slow-bidder", start_s = 16 }
 callout = { metric = "p95_ms", before = 1100, after = 85.5, target = 100 }
@@ -50,8 +60,10 @@ callout = { metric = "p95_ms", before = 1100, after = 85.5, target = 100 }
 snapshot = "reference.kbarch"
 title = "Prime time"
 title_es = "Horario de máxima audiencia"
+title_pt = "Horário nobre"
 caption = "From 15 seconds, twice as many auctions arrive for 30 seconds. Every auction ends by its deadline, so the 2,048 slots cover the peak: p95 stays near 76 ms, with no errors."
 caption_es = "A partir de los 15 segundos llegan el doble de subastas durante 30 segundos. Cada subasta termina dentro de su plazo, así que los 2048 huecos cubren el pico: la p95 se queda cerca de 76 ms, sin errores."
+caption_pt = "A partir de 15 segundos, chega o dobro de leilões por 30 segundos. Cada leilão termina dentro do prazo, então os 2.048 slots cobrem o pico: a p95 fica perto de 76 ms, sem erros."
 focus = ["lb", "app"]
 run = { test = "prime-time", start_s = 11 }
 callout = { metric = "p95_ms", after = 76, target = 100 }
@@ -59,17 +71,23 @@ callout = { metric = "p95_ms", after = 76, target = 100 }
 [[quiz]]
 q = "When one big bidder answered 80 ms slower, why did auctions start to fail?"
 q_es = "Cuando un gran pujador respondió 80 ms más lento, ¿por qué empezaron a fallar las subastas?"
+q_pt = "Quando um grande licitante respondeu 80 ms mais devagar, por que os leilões começaram a falhar?"
 options = ["Redis could not read the profiles fast enough", "The bidders refused the extra auctions they were sent", "Each auction kept its slot while it waited, so the slots ran out and auctions queued", "The App Servers dropped every bid that arrived late"]
 options_es = ["Redis no podía leer los perfiles lo bastante rápido", "Los pujadores rechazaron las subastas de más que se les enviaban", "Cada subasta retenía su hueco mientras esperaba, así que los huecos se agotaron y las subastas hicieron cola", "Los App Servers descartaron todas las pujas que llegaban tarde"]
+options_pt = ["O Redis não conseguiu ler os perfis rápido o suficiente", "Os licitantes recusaram os leilões extras que receberam", "Cada leilão manteve seu slot enquanto esperava, então os slots se esgotaram e os leilões fizeram fila", "Os App Servers descartaram todo lance que chegou atrasado"]
 answer = 2
 why = "With no deadline every auction waits for the slowest bidder and holds its slot that whole time, so the 1,024 slots run out and auctions queue and fail."
 why_es = "Sin plazo, cada subasta espera al pujador más lento y retiene su hueco todo ese tiempo, así que los 1.024 huecos se agotan y las subastas hacen cola y fallan."
+why_pt = "Sem prazo, cada leilão espera o licitante mais lento e ocupa seu slot durante todo esse tempo, então os 1.024 slots se esgotam e os leilões fazem fila e falham."
 
 [[quiz]]
 q = "Why does a 70 ms call timeout fix what eight App Servers could not?"
 q_es = "¿Por qué un timeout de llamada de 70 ms arregla lo que ocho App Servers no podían?"
+q_pt = "Por que um timeout de chamada de 70 ms resolve o que oito App Servers não conseguiram?"
 options = ["The auction closes with the bids it has, so its slot is free again at once", "It makes the slow bidder answer faster", "It doubles the number of slots on each App Server", "It retries the slow bidder until its bid arrives"]
 options_es = ["La subasta se cierra con las pujas que tiene, así que su hueco queda libre al instante", "Hace que el pujador lento responda más rápido", "Duplica el número de huecos de cada App Server", "Reintenta al pujador lento hasta que llega su puja"]
+options_pt = ["O leilão fecha com os lances que tiver, então seu slot fica livre de novo na hora", "Ele faz o licitante lento responder mais rápido", "Ele dobra o número de slots em cada App Server", "Ele faz novas tentativas com o licitante lento até o lance chegar"]
 answer = 0
 why = "More servers add slots, but each auction still waits for the slowest bidder; a deadline drops late bids, ends the auction on time and frees its slot."
 why_es = "Más servidores añaden huecos, pero cada subasta sigue esperando al pujador más lento; un plazo descarta las pujas tardías, cierra la subasta a tiempo y libera su hueco."
+why_pt = "Mais servidores acrescentam slots, mas cada leilão ainda espera o licitante mais lento; um prazo descarta os lances atrasados, encerra o leilão a tempo e libera seu slot."

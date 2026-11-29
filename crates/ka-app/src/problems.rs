@@ -1128,7 +1128,14 @@ error_rate = 0.001
         let peak = answers.iter().find(|a| a.ask == A::PeakRps).unwrap();
         let def: ProblemDef = toml::from_str(PROBLEM).unwrap();
         assert_eq!(peak.value, Some(def.nfr.peak_rps));
-        assert!(answers.iter().find(|a| a.ask == A::Colours).unwrap().value.is_none());
+        assert!(
+            answers
+                .iter()
+                .find(|a| a.ask == A::Colours)
+                .unwrap()
+                .value
+                .is_none()
+        );
         let (problem, ref_cost) = app.problem_for_judging("demo").await.unwrap();
         let judgement = judge_design(&problem, &design(), app.registry(), ref_cost);
         let asked = vec![A::PeakRps, A::LatencyTarget, A::Colours];

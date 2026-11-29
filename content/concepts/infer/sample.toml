@@ -2,16 +2,20 @@ id = "infer"
 number = 26
 title = "Model inference"
 title_es = "Inferencia de modelos"
+title_pt = "Inferência de modelos"
 summary = "A machine-learning model behind an API. Answers take seconds, and hosted models limit how many tokens you send per minute."
 summary_es = "Un modelo de aprendizaje automático detrás de una API. Las respuestas tardan segundos, y los modelos alojados limitan cuántos tokens envías por minuto."
+summary_pt = "Um modelo de machine learning atrás de uma API. As respostas levam segundos, e os modelos hospedados limitam quantos tokens você envia por minuto."
 problem = "ai-chatbot"
 
 [[step]]
 snapshot = "one-provider.kbarch"
 title = "Seconds, not milliseconds"
 title_es = "Segundos, no milisegundos"
+title_pt = "Segundos, não milissegundos"
 caption = "The app sends each chat to the Claude API. The model reads the prompt, then writes the answer one token at a time, about 300 tokens on average, so a reply takes seconds: p95 is about 7.5 s."
 caption_es = "La app envía cada chat a la Claude API. El modelo lee el prompt y luego escribe la respuesta token a token, unos 300 tokens de media, así que una respuesta tarda segundos: la p95 ronda los 7,5 s."
+caption_pt = "A app envia cada chat para a Claude API. O modelo lê o prompt e depois escreve a resposta um token por vez, cerca de 300 tokens em média, então uma resposta leva segundos: a p95 é de cerca de 7,5 s."
 focus = ["app", "claude"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", after = 7510, target = 12000 }
@@ -20,8 +24,10 @@ callout = { metric = "p95_ms", after = 7510, target = 12000 }
 snapshot = "one-provider.kbarch"
 title = "The token limit is cut"
 title_es = "Recortan el límite de tokens"
+title_pt = "O limite de tokens é cortado"
 caption = "At 20 seconds the provider cuts the account to 50,000 tokens a minute for 40 seconds. Requests past the limit get a rate-limit error. With one provider and no retries, about 28% of the run fails."
 caption_es = "A los 20 segundos el proveedor recorta la cuenta a 50 000 tokens por minuto durante 40 segundos. Las peticiones que pasan del límite reciben un error de límite. Con un solo proveedor y sin reintentos, falla cerca del 28 % de la ejecución."
+caption_pt = "Aos 20 segundos o provedor corta a conta para 50.000 tokens por minuto por 40 segundos. As requisições acima do limite recebem um erro de rate limit. Com um só provedor e sem novas tentativas, cerca de 28% da execução falha."
 focus = ["claude"]
 run = { test = "rate-cut", start_s = 16 }
 callout = { metric = "error_rate", after = 0.283, target = 0.02 }
@@ -30,8 +36,10 @@ callout = { metric = "error_rate", after = 0.283, target = 0.02 }
 snapshot = "two-providers.kbarch"
 title = "Retries and a second provider"
 title_es = "Reintentos y un segundo proveedor"
+title_pt = "Novas tentativas e um segundo provedor"
 caption = "The reference adds Bedrock as a second provider, and the client retries with backoff and jitter. A request Claude refuses can be answered by Bedrock, and errors fall to about 0.7% of the run."
 caption_es = "La referencia añade Bedrock como segundo proveedor, y el cliente reintenta con espera y jitter. Una petición que Claude rechaza la puede responder Bedrock, y los errores bajan a cerca del 0,7 % de la ejecución."
+caption_pt = "A referência adiciona o Bedrock como segundo provedor, e o cliente faz novas tentativas com backoff e jitter. Uma requisição que o Claude recusa pode ser respondida pelo Bedrock, e os erros caem para cerca de 0,7% da execução."
 focus = ["claude", "bedrock"]
 run = { test = "rate-cut", start_s = 16 }
 callout = { metric = "error_rate", before = 0.283, after = 0.0066, target = 0.02 }

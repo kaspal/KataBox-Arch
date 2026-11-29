@@ -2,16 +2,20 @@ id = "tracing"
 number = 41
 title = "Distributed tracing"
 title_es = "Trazas distribuidas"
+title_pt = "Tracing distribuído"
 summary = "Follows one request through every service it touches and shows where the time went."
 summary_es = "Sigue una petición por cada servicio que toca y muestra en qué se fue el tiempo."
+summary_pt = "Segue uma requisição por todos os serviços que ela toca e mostra para onde foi o tempo."
 problem = "checkout"
 
 [[step]]
 snapshot = "none.kbarch"
 title = "A shop with a payment call"
 title_es = "Una tienda con una llamada de pago"
+title_pt = "Uma loja com uma chamada de pagamento"
 caption = "Shoppers browse through the Shop API, and each order also waits on an outside payment provider. On a normal day p95 is about 500 ms, under the 800 ms target."
 caption_es = "Los compradores navegan a través de la Shop API, y cada pedido espera además a un proveedor de pagos externo. En un día normal la p95 ronda los 500 ms, por debajo del objetivo de 800 ms."
+caption_pt = "Os clientes navegam pela Shop API, e cada pedido também espera um provedor de pagamento externo. Num dia normal a p95 fica em uns 500 ms, abaixo da meta de 800 ms."
 focus = ["lb", "api"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", after = 498, target = 800 }
@@ -20,8 +24,10 @@ callout = { metric = "p95_ms", after = 498, target = 800 }
 snapshot = "jaeger.kbarch"
 title = "Jaeger records the spans"
 title_es = "Jaeger registra los spans"
+title_pt = "O Jaeger registra os spans"
 caption = "Each service records a span for its part of a request: what it did and how long it took. Jaeger keeps a sample of them, 10% by default, and joins each request's spans into one timeline. It is off the request path, so p95 stays about 500 ms; it adds $80 a month."
 caption_es = "Cada servicio registra un span por su parte de una petición: qué hizo y cuánto tardó. Jaeger guarda una muestra, el 10 % por defecto, y une los spans de cada petición en una línea de tiempo. Está fuera de la ruta de las peticiones, así que la p95 sigue en unos 500 ms; añade 80 $ al mes."
+caption_pt = "Cada serviço registra um span da sua parte de uma requisição: o que fez e quanto tempo levou. O Jaeger guarda uma amostra deles, 10% por padrão, e junta os spans de cada requisição numa única linha do tempo. Ele fica fora do caminho das requisições, então a p95 continua em uns 500 ms; ele soma $80 por mês."
 focus = ["traces", "api"]
 run = { test = "normal" }
 callout = { metric = "cost_month", before = 989, after = 1069 }
@@ -30,8 +36,10 @@ callout = { metric = "cost_month", before = 989, after = 1069 }
 snapshot = "jaeger.kbarch"
 title = "Where did the time go?"
 title_es = "¿En qué se fue el tiempo?"
+title_pt = "Para onde foi o tempo?"
 caption = "From 15 s the payment provider takes 2.5 s longer, for 30 seconds. p95 jumps to about 3.1 s and about 40% of requests fail. Metrics show that it happened; a trace of a slow order shows why: most of its time is spent waiting on the payment call."
 caption_es = "Desde los 15 s el proveedor de pagos tarda 2,5 s más, durante 30 segundos. La p95 salta a unos 3,1 s y falla cerca del 40 % de las peticiones. Las métricas muestran que ha pasado; una traza de un pedido lento muestra por qué: casi todo su tiempo se va en esperar la llamada de pago."
+caption_pt = "A partir dos 15 s o provedor de pagamento demora 2,5 s a mais, durante 30 segundos. A p95 salta para uns 3,1 s e cerca de 40% das requisições falham. As métricas mostram que aconteceu; o trace de um pedido lento mostra por quê: a maior parte do seu tempo é gasta esperando a chamada de pagamento."
 focus = ["traces", "api"]
 run = { test = "slow-payments", start_s = 12 }
 callout = { metric = "p95_ms", after = 3080, target = 800 }

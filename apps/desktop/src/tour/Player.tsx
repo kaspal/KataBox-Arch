@@ -7,6 +7,7 @@
 //   it while open and stops it on the way out).
 // - Back / Next / the step dots move between steps; "Replay step" plays the step again;
 //   "Try it yourself" hands the step's design to the caller (the Sandbox forks it).
+import { contentLang, pick } from "@/lib/lang";
 import { GlossaryText } from "@/components/GlossaryText";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -269,7 +270,6 @@ export function Player({
   const { t, i18n } = useTranslation();
   const report = useReportError();
   const reduced = useReducedMotion();
-  const es = i18n.language.startsWith("es");
   const [index, setIndex] = useState(0);
   const [replays, setReplays] = useState(0);
   const step = story.steps[index];
@@ -285,7 +285,8 @@ export function Player({
     setVp(v);
   }, []);
   const last = story.steps.length - 1;
-  const title = (s: StoryStep) => (es ? s.title_es : s.title);
+  const lang = contentLang(i18n.language);
+  const title = (s: StoryStep) => pick(lang, s.title, s.title_es, s.title_pt);
   const reachedEnd = useRef(false);
   useEffect(() => {
     if (index === last && !reachedEnd.current) {
@@ -356,7 +357,7 @@ export function Player({
     return () => window.removeEventListener("keydown", onKey);
   }, [go, index]);
 
-  const caption = es ? step.caption_es : step.caption;
+  const caption = pick(lang, step.caption, step.caption_es, step.caption_pt);
   const next = index < last ? story.steps[index + 1] : null;
   const dots = story.steps.map((s, i) => ({ i, label: t("player.goTo", { n: i + 1, title: title(s) }) }));
 

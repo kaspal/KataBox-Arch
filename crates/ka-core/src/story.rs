@@ -77,8 +77,13 @@ pub struct StoryStep {
     pub snapshot: String,
     pub title: String,
     pub title_es: String,
+    /// I4: Brazilian Portuguese (optional; English shows where it's missing).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub title_pt: Option<String>,
     pub caption: String,
     pub caption_es: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub caption_pt: Option<String>,
     /// Node ids in the spotlight; the rest dims. Empty: nothing dims.
     #[serde(default)]
     pub focus: Vec<String>,
@@ -101,8 +106,12 @@ pub struct SampleDef {
     pub number: u32,
     pub title: String,
     pub title_es: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub title_pt: Option<String>,
     pub summary: String,
     pub summary_es: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub summary_pt: Option<String>,
     /// The problem whose tests the steps play (`run.test`), if any.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub problem: Option<String>,

@@ -2,16 +2,20 @@ id = "delivering-video"
 number = 17
 title = "Delivering video"
 title_es = "Entregar vídeo"
+title_pt = "Entregando vídeo"
 summary = "Three video servers can't carry a season premiere. A CDN in front of object storage serves the segments from the edge, and workers transcode uploads away from the viewers."
 summary_es = "Tres servidores de vídeo no pueden con el estreno de una temporada. Una CDN delante del almacenamiento de objetos sirve los segmentos desde el borde, y unos workers transcodifican las subidas lejos de los espectadores."
+summary_pt = "Três servidores de vídeo não aguentam a estreia de uma temporada. Uma CDN na frente do armazenamento de objetos serve os segmentos da borda, e workers transcodificam os uploads longe dos espectadores."
 problem = "video-streaming"
 
 [[step]]
 snapshot = "naive.kbarch"
 title = "Servers in the middle"
 title_es = "Servidores en medio"
+title_pt = "Servidores no meio"
 caption = "Three Video servers read every segment from S3 and send it to the player. Uploads are written to S3 and queued, and the Transcoders turn them into renditions later, away from the viewers. On a normal evening p95 is about 18 ms."
 caption_es = "Tres Video servers leen cada segmento de S3 y lo envían al reproductor. Las subidas se escriben en S3 y se encolan, y los Transcoders las convierten en versiones más tarde, lejos de los espectadores. En una tarde normal la p95 ronda los 18 ms."
+caption_pt = "Três Video servers leem cada segmento do S3 e o enviam ao player. Os uploads são gravados no S3 e postos na fila, e os Transcoders os transformam em versões depois, longe dos espectadores. Em uma noite normal a p95 fica em cerca de 18 ms."
 focus = ["api", "segments"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", after = 17.5, target = 80 }
@@ -20,8 +24,10 @@ callout = { metric = "p95_ms", after = 17.5, target = 80 }
 snapshot = "naive.kbarch"
 title = "A season premiere"
 title_es = "El estreno de una temporada"
+title_pt = "A estreia de uma temporada"
 caption = "At 15 seconds ten times as many viewers press play, for 20 seconds. Every segment still passes through the same three Video servers. They run out of slots, requests queue up, and about 24% of the run fails."
 caption_es = "A los 15 segundos diez veces más espectadores pulsan reproducir, durante 20 segundos. Cada segmento sigue pasando por los mismos tres Video servers. Se quedan sin huecos, las peticiones se acumulan y falla cerca del 24 % de la ejecución."
+caption_pt = "Aos 15 segundos dez vezes mais espectadores apertam play, por 20 segundos. Cada segmento ainda passa pelos mesmos três Video servers. Eles ficam sem slots, as requisições fazem fila, e cerca de 24% da execução falha."
 focus = ["api"]
 run = { test = "premiere", start_s = 11 }
 callout = { metric = "error_rate", after = 0.236, target = 0.001 }
@@ -30,8 +36,10 @@ callout = { metric = "error_rate", after = 0.236, target = 0.001 }
 snapshot = "reference.kbarch"
 title = "Serve from the edge"
 title_es = "Servir desde el borde"
+title_pt = "Servir da borda"
 caption = "Now players ask a CloudFront CDN, which keeps copies of segments close to them, and only its misses reach S3. A segment never changes, and premiere viewers all want the same few. Nothing fails, and p95 is about 7 ms."
 caption_es = "Ahora los reproductores piden a una CDN CloudFront, que guarda copias de los segmentos cerca de ellos, y solo sus fallos llegan a S3. Un segmento nunca cambia, y en el estreno todos quieren los mismos pocos. No falla nada, y la p95 ronda los 7 ms."
+caption_pt = "Agora os players pedem a uma CDN CloudFront, que guarda cópias dos segmentos perto deles, e só as falhas de cache chegam ao S3. Um segmento nunca muda, e os espectadores da estreia querem todos os mesmos poucos. Nada falha, e a p95 fica em cerca de 7 ms."
 focus = ["cdn", "segments"]
 run = { test = "premiere", start_s = 11 }
 callout = { metric = "error_rate", before = 0.236, after = 0, target = 0.001 }
@@ -40,8 +48,10 @@ callout = { metric = "error_rate", before = 0.236, after = 0, target = 0.001 }
 snapshot = "short-ttl.kbarch"
 title = "Keep segments for long"
 title_es = "Guarda los segmentos mucho tiempo"
+title_pt = "Guardar segmentos por muito tempo"
 caption = "The CDN keeps each segment for a day, its TTL. Cut that to 5 seconds and copies expire before they are used again: far more plays go back to S3, and even on a normal evening p95 rises from about 7 ms to about 74 ms."
 caption_es = "La CDN guarda cada segmento durante un día, su TTL. Si se reduce a 5 segundos, las copias caducan antes de volver a usarse: muchas más reproducciones vuelven a S3, e incluso en una tarde normal la p95 pasa de unos 7 ms a unos 74 ms."
+caption_pt = "A CDN guarda cada segmento por um dia, seu TTL. Corte isso para 5 segundos e as cópias expiram antes de serem usadas de novo: muito mais reproduções voltam ao S3, e mesmo em uma noite normal a p95 sobe de cerca de 7 ms para cerca de 74 ms."
 focus = ["cdn", "segments"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", before = 7.34, after = 74.5 }
@@ -50,8 +60,10 @@ callout = { metric = "p95_ms", before = 7.34, after = 74.5 }
 snapshot = "reference.kbarch"
 title = "Everyone uploads at once"
 title_es = "Todos suben a la vez"
+title_pt = "Todo mundo envia ao mesmo tempo"
 caption = "Back to a TTL of a day. Uploads arrive six times as fast. The Upload API only stores each video in S3 and adds it to the queue; the Transcoders work through it at their own pace. No request fails."
 caption_es = "De vuelta a un TTL de un día. Las subidas llegan seis veces más deprisa. La Upload API solo guarda cada vídeo en S3 y lo añade a la cola; los Transcoders la van vaciando a su ritmo. No falla ninguna petición."
+caption_pt = "De volta a um TTL de um dia. Os uploads chegam seis vezes mais rápido. A Upload API só armazena cada vídeo no S3 e o adiciona à fila; os Transcoders trabalham nela no seu próprio ritmo. Nenhuma requisição falha."
 focus = ["api", "queue", "transcoders"]
 run = { test = "uploads" }
 callout = { metric = "error_rate", after = 0, target = 0.001 }
@@ -59,17 +71,23 @@ callout = { metric = "error_rate", after = 0, target = 0.001 }
 [[quiz]]
 q = "During the season premiere, why do about 24% of requests fail?"
 q_es = "Durante el estreno de la temporada, ¿por qué falla cerca del 24 % de las peticiones?"
+q_pt = "Durante a estreia da temporada, por que cerca de 24% das requisições falham?"
 options = ["Every segment still passes through the same three Video servers, which run out of slots", "S3 refuses to serve the same segment to many viewers", "The Transcoders fall behind and segments are missing", "Uploads take the Video servers' slots away from viewers"]
 options_es = ["Cada segmento sigue pasando por los mismos tres Video servers, que se quedan sin huecos", "S3 se niega a servir el mismo segmento a muchos espectadores", "Los Transcoders se retrasan y faltan segmentos", "Las subidas quitan huecos de los Video servers a los espectadores"]
+options_pt = ["Cada segmento ainda passa pelos mesmos três Video servers, que ficam sem slots", "O S3 se recusa a servir o mesmo segmento a muitos espectadores", "Os Transcoders ficam para trás e faltam segmentos", "Os uploads tiram os slots dos Video servers dos espectadores"]
 answer = 0
 why = "Ten times the viewers all go through three servers in the middle; their slots fill, requests queue up and some fail."
 why_es = "Diez veces más espectadores pasan todos por tres servidores en medio; sus huecos se llenan, las peticiones se acumulan y algunas fallan."
+why_pt = "Dez vezes mais espectadores passam todos por três servidores no meio; os slots deles se enchem, as requisições fazem fila e algumas falham."
 
 [[quiz]]
 q = "Why does cutting the CDN's TTL from a day to 5 seconds raise p95 even on a normal evening?"
 q_es = "¿Por qué reducir el TTL de la CDN de un día a 5 segundos sube la p95 incluso en una tarde normal?"
+q_pt = "Por que cortar o TTL da CDN de um dia para 5 segundos aumenta a p95 mesmo em uma noite normal?"
 options = ["Segments change often, so short TTLs force a re-encode", "The CDN checks every copy with the Video servers first", "Copies expire before they are used again, so far more plays go back to S3", "A short TTL makes the Transcoders work on every play"]
 options_es = ["Los segmentos cambian a menudo, así que un TTL corto obliga a recodificar", "La CDN comprueba primero cada copia con los Video servers", "Las copias caducan antes de volver a usarse, así que muchas más reproducciones vuelven a S3", "Un TTL corto hace trabajar a los Transcoders en cada reproducción"]
+options_pt = ["Os segmentos mudam com frequência, então TTLs curtos forçam uma nova codificação", "A CDN confere cada cópia com os Video servers primeiro", "As cópias expiram antes de serem usadas de novo, então muito mais reproduções voltam ao S3", "Um TTL curto faz os Transcoders trabalharem em cada reprodução"]
 answer = 2
 why = "A segment never changes, so a long TTL is safe; with a 5 second TTL the edge copies expire before the next viewer asks, and those plays miss and reach S3."
 why_es = "Un segmento nunca cambia, así que un TTL largo es seguro; con un TTL de 5 segundos las copias del borde caducan antes de que las pida el siguiente espectador, y esas reproducciones fallan y llegan a S3."
+why_pt = "Um segmento nunca muda, então um TTL longo é seguro; com um TTL de 5 segundos as cópias na borda expiram antes de o próximo espectador pedir, e essas reproduções falham no cache e chegam ao S3."

@@ -2,16 +2,20 @@ id = "url-shortener-at-scale"
 number = 2
 title = "URL Shortener at scale"
 title_es = "Acortador de URLs a escala"
+title_pt = "Encurtador de URL em escala"
 summary = "A link goes viral and the database melts. A cache, more servers and a replica with failover hold the line."
 summary_es = "Un enlace se hace viral y la base de datos se funde. Una caché, más servidores y una réplica con failover aguantan."
+summary_pt = "Um link viraliza e o banco de dados derrete. Um cache, mais servidores e uma réplica com failover seguram a linha."
 problem = "url-shortener"
 
 [[step]]
 snapshot = "naive.kbarch"
 title = "Every click hits the database"
 title_es = "Cada clic llega a la base de datos"
+title_pt = "Cada clique bate no banco de dados"
 caption = "12,000 requests a second, 95% of them redirects. Four App Servers ask PostgreSQL for every short link. On a normal day that works: p95 is about 29 ms, well under the 80 ms target."
 caption_es = "12 000 peticiones por segundo, el 95 % redirecciones. Cuatro App Servers preguntan a PostgreSQL por cada enlace corto. En un día normal funciona: la p95 ronda los 29 ms, muy por debajo del objetivo de 80 ms."
+caption_pt = "12.000 requisições por segundo, 95% delas redirecionamentos. Quatro App Servers pedem ao PostgreSQL cada link curto. Em um dia normal isso funciona: a p95 fica em cerca de 29 ms, bem abaixo da meta de 80 ms."
 focus = ["app", "db"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", after = 28.8, target = 80 }
@@ -20,8 +24,10 @@ callout = { metric = "p95_ms", after = 28.8, target = 80 }
 snapshot = "naive.kbarch"
 title = "A link goes viral"
 title_es = "Un enlace se hace viral"
+title_pt = "Um link viraliza"
 caption = "At 20 seconds traffic quadruples for 15 seconds. Every click still lands on the one database, it saturates, App Server threads pile up behind it, and requests start failing: about 39% of the whole run."
 caption_es = "A los 20 segundos el tráfico se cuadruplica durante 15 segundos. Cada clic sigue cayendo en la única base de datos, que se satura; los hilos de los App Servers se acumulan detrás y las peticiones empiezan a fallar: cerca del 39 % de toda la ejecución."
+caption_pt = "Aos 20 segundos, o tráfego quadruplica por 15 segundos. Cada clique ainda cai no único banco de dados, ele satura, as threads dos App Servers se acumulam atrás dele, e as requisições começam a falhar: cerca de 39% da execução inteira."
 focus = ["db"]
 run = { test = "viral", start_s = 16 }
 callout = { metric = "error_rate", after = 0.389, target = 0.001 }
@@ -30,8 +36,10 @@ callout = { metric = "error_rate", after = 0.389, target = 0.001 }
 snapshot = "cache.kbarch"
 title = "Put a cache in front"
 title_es = "Pon una caché delante"
+title_pt = "Coloque um cache na frente"
 caption = "A few popular links get most of the clicks, so Redis can answer them from memory and PostgreSQL only sees the misses. Errors fall to about 21%, but four App Servers can't carry four times the traffic."
 caption_es = "Unos pocos enlaces populares se llevan la mayoría de los clics, así que Redis los responde desde memoria y PostgreSQL solo ve los fallos de caché. Los errores bajan a cerca del 21 %, pero cuatro App Servers no pueden con cuatro veces el tráfico."
+caption_pt = "Alguns links populares recebem a maior parte dos cliques, então o Redis pode respondê-los da memória e o PostgreSQL só vê as falhas de cache. Os erros caem para cerca de 21%, mas quatro App Servers não aguentam quatro vezes o tráfego."
 focus = ["app", "cache"]
 run = { test = "viral", start_s = 16 }
 callout = { metric = "error_rate", before = 0.389, after = 0.212, target = 0.001 }
@@ -40,8 +48,10 @@ callout = { metric = "error_rate", before = 0.389, after = 0.212, target = 0.001
 snapshot = "reference.kbarch"
 title = "Enough servers for the spike"
 title_es = "Servidores suficientes para el pico"
+title_pt = "Servidores suficientes para o pico"
 caption = "Eight App Servers share the spike, the cache keeps the reads away from the database, and nothing is dropped. This design also adds a replica, for the next surprise."
 caption_es = "Ocho App Servers se reparten el pico, la caché mantiene las lecturas lejos de la base de datos y no se descarta nada. Este diseño también añade una réplica, para la próxima sorpresa."
+caption_pt = "Oito App Servers dividem o pico, o cache mantém as leituras longe do banco de dados, e nada é descartado. Este design também adiciona uma réplica, para a próxima surpresa."
 focus = ["app", "cache"]
 run = { test = "viral", start_s = 16 }
 callout = { metric = "error_rate", before = 0.212, after = 0, target = 0.001 }
@@ -50,8 +60,10 @@ callout = { metric = "error_rate", before = 0.212, after = 0, target = 0.001 }
 snapshot = "reference.kbarch"
 title = "The primary dies"
 title_es = "Se cae la principal"
+title_pt = "O primário morre"
 caption = "At 30 seconds the PostgreSQL primary dies. Health checks notice within a few seconds, and after its failover time the replica is promoted. Only the requests caught in that window fail: about 1% of the run, inside the 2% this test allows."
 caption_es = "A los 30 segundos se cae la PostgreSQL principal. Las comprobaciones de salud lo detectan en pocos segundos y, pasado su tiempo de failover, la réplica pasa a ser la principal. Solo fallan las peticiones atrapadas en ese intervalo: cerca del 1 % de la ejecución, dentro del 2 % que permite esta prueba."
+caption_pt = "Aos 30 segundos, o primário do PostgreSQL morre. Os health checks percebem em poucos segundos, e após o seu tempo de failover a réplica é promovida. Só falham as requisições pegas nessa janela: cerca de 1% da execução, dentro dos 2% que este teste permite."
 focus = ["db", "db-replica"]
 run = { test = "primary-dies", start_s = 26 }
 callout = { metric = "error_rate", after = 0.0105, target = 0.02 }
@@ -59,17 +71,23 @@ callout = { metric = "error_rate", after = 0.0105, target = 0.02 }
 [[quiz]]
 q = "After Redis was added, why did about 21% of requests still fail during the viral spike?"
 q_es = "Tras añadir Redis, ¿por qué seguía fallando cerca del 21 % de las peticiones durante el pico viral?"
+q_pt = "Depois que o Redis foi adicionado, por que cerca de 21% das requisições ainda falharam durante o pico viral?"
 options = ["Redis could not hold the popular links in memory", "Four App Servers could not carry four times the traffic", "PostgreSQL still answered every redirect", "The cache sent every miss to the replica, which saturated"]
 options_es = ["Redis no podía guardar los enlaces populares en memoria", "Cuatro App Servers no podían con cuatro veces el tráfico", "PostgreSQL seguía respondiendo a cada redirección", "La caché mandaba cada fallo a la réplica, que se saturó"]
+options_pt = ["O Redis não conseguia guardar os links populares na memória", "Quatro App Servers não aguentavam quatro vezes o tráfego", "O PostgreSQL ainda respondia a cada redirecionamento", "O cache mandava cada falha de cache para a réplica, que saturou"]
 answer = 1
 why = "The cache took the reads off the database, but the App Servers became the limit; eight of them share the spike and nothing is dropped."
 why_es = "La caché quitó las lecturas a la base de datos, pero los App Servers pasaron a ser el límite; ocho de ellos se reparten el pico y no se pierde nada."
+why_pt = "O cache tirou as leituras do banco de dados, mas os App Servers viraram o limite; oito deles dividem o pico e nada é descartado."
 
 [[quiz]]
 q = "When the PostgreSQL primary dies, which requests fail?"
 q_es = "Cuando muere el primario de PostgreSQL, ¿qué peticiones fallan?"
+q_pt = "Quando o primário do PostgreSQL morre, quais requisições falham?"
 options = ["Every request until the primary is restarted", "Only requests for links that are not in the cache, for the rest of the run", "Only the requests caught between the failure and the replica's promotion", "None, because the replica already answers every write"]
 options_es = ["Todas las peticiones hasta que se reinicia el primario", "Solo las peticiones de enlaces que no están en caché, durante el resto de la ejecución", "Solo las peticiones atrapadas entre el fallo y la promoción de la réplica", "Ninguna, porque la réplica ya responde a todas las escrituras"]
+options_pt = ["Todas as requisições até o primário ser reiniciado", "Só as requisições de links que não estão no cache, pelo resto da execução", "Só as requisições pegas entre a falha e a promoção da réplica", "Nenhuma, porque a réplica já responde a cada escrita"]
 answer = 2
 why = "Health checks notice the failure and the replica is promoted after its failover time; only requests in that window fail, about 1% of the run."
 why_es = "Los health checks detectan el fallo y la réplica se promueve tras su tiempo de failover; solo fallan las peticiones de esa ventana, cerca del 1 % de la ejecución."
+why_pt = "Os health checks percebem a falha e a réplica é promovida após o seu tempo de failover; só as requisições nessa janela falham, cerca de 1% da execução."

@@ -2,16 +2,20 @@ id = "warehouse"
 number = 31
 title = "Data Warehouse"
 title_es = "Almacén de datos"
+title_pt = "Data warehouse"
 summary = "Answers analytics queries by scanning columns; each cluster's scan rate is shared by the queries running on it, so clusters are sized for the busiest hour."
 summary_es = "Responde consultas analíticas escaneando columnas; la velocidad de escaneo de cada clúster se reparte entre las consultas que corren en él, así que los clústeres se dimensionan para la hora más ocupada."
+summary_pt = "Responde consultas analíticas varrendo colunas; a taxa de varredura de cada cluster é dividida entre as consultas que rodam nele, então os clusters são dimensionados para a hora mais movimentada."
 problem = "de-bi-concurrency"
 
 [[step]]
 snapshot = "one-cluster.kbarch"
 title = "One cluster falls behind"
 title_es = "Un clúster se queda atrás"
+title_pt = "Um cluster fica para trás"
 caption = "Analysts send 12 queries a second to Snowflake, each scanning about 0.1 GB of columns. One cluster scans 1 GB a second, shared by every query running on it, so it falls behind: queries queue, and p95 is about 11 seconds."
 caption_es = "Los analistas envían 12 consultas por segundo a Snowflake, y cada una escanea unos 0,1 GB de columnas. Un clúster escanea 1 GB por segundo, repartido entre todas las consultas que corren en él, así que se queda atrás: las consultas hacen cola y la p95 ronda los 11 segundos."
+caption_pt = "Os analistas enviam 12 consultas por segundo ao Snowflake, cada uma varrendo cerca de 0,1 GB de colunas. Um cluster varre 1 GB por segundo, dividido entre todas as consultas que rodam nele, então ele fica para trás: as consultas entram na fila, e a p95 fica em uns 11 segundos."
 focus = ["wh"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", after = 11400, target = 2000 }
@@ -20,8 +24,10 @@ callout = { metric = "p95_ms", after = 11400, target = 2000 }
 snapshot = "two-clusters.kbarch"
 title = "A second cluster"
 title_es = "Un segundo clúster"
+title_pt = "Um segundo cluster"
 caption = "With two clusters the warehouse scans 2 GB a second, more than the queries bring. Nothing waits in the queue any more: a query costs its fixed start-up plus its scan, and p95 falls to about 500 ms."
 caption_es = "Con dos clústeres el almacén escanea 2 GB por segundo, más de lo que traen las consultas. Ya nada espera en la cola: una consulta cuesta su arranque fijo más su escaneo, y la p95 baja a unos 500 ms."
+caption_pt = "Com dois clusters o warehouse varre 2 GB por segundo, mais do que as consultas trazem. Nada mais espera na fila: uma consulta custa sua inicialização fixa mais a sua varredura, e a p95 cai para uns 500 ms."
 focus = ["wh"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", before = 11400, after = 498, target = 2000 }
@@ -30,8 +36,10 @@ callout = { metric = "p95_ms", before = 11400, after = 498, target = 2000 }
 snapshot = "two-clusters.kbarch"
 title = "The 9 a.m. rush"
 title_es = "La avalancha de las 9"
+title_pt = "O pico das 9 da manhã"
 caption = "At 9 a.m. four times as many queries arrive for 40 seconds. Two clusters can't scan that much: the queue grows every second, and each analyst waits behind everyone ahead of them. p95 climbs to about 54 seconds."
 caption_es = "A las 9 de la mañana llegan cuatro veces más consultas durante 40 segundos. Dos clústeres no pueden escanear tanto: la cola crece cada segundo y cada analista espera detrás de todos los que van delante. La p95 sube a unos 54 segundos."
+caption_pt = "Às 9 da manhã chegam quatro vezes mais consultas durante 40 segundos. Dois clusters não conseguem varrer tanto: a fila cresce a cada segundo, e cada analista espera atrás de todos que estão na frente. A p95 sobe para uns 54 segundos."
 focus = ["wh"]
 run = { test = "rush", start_s = 6 }
 callout = { metric = "p95_ms", after = 54400, target = 2000 }
@@ -40,8 +48,10 @@ callout = { metric = "p95_ms", after = 54400, target = 2000 }
 snapshot = "split.kbarch"
 title = "Sized for the rush"
 title_es = "Dimensionado para la avalancha"
+title_pt = "Dimensionado para o pico"
 caption = "Now the analysts' warehouse has five clusters, and the notebooks' rare 60 GB queries run on a warehouse of their own that is billed only while it works. The same rush scans in time, and p95 is about 630 ms."
 caption_es = "Ahora el almacén de los analistas tiene cinco clústeres, y las raras consultas de 60 GB de los notebooks van a un almacén propio que solo se factura mientras trabaja. La misma avalancha se escanea a tiempo, y la p95 ronda los 630 ms."
+caption_pt = "Agora o warehouse dos analistas tem cinco clusters, e as raras consultas de 60 GB dos notebooks rodam num warehouse próprio, cobrado só enquanto trabalha. O mesmo pico é varrido a tempo, e a p95 fica em uns 630 ms."
 focus = ["wh_bi", "wh_heavy"]
 run = { test = "rush", start_s = 6 }
 callout = { metric = "p95_ms", before = 54400, after = 632, target = 2000 }

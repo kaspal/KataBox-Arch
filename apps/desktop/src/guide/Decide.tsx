@@ -1,5 +1,6 @@
 // /decide/$id: a "Which one do I need?" guide, one question at a time, ending at a Guide
 // entry. /glossary: the terms the app uses, searchable.
+import { contentLang, pick } from "@/lib/lang";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams, useSearch } from "@tanstack/react-router";
@@ -18,8 +19,8 @@ import { kindName, kindSpec } from "@/solve/registry";
 
 function Flow({ flow, registry }: { flow: DecideFlow; registry: Registry }) {
   const { t, i18n } = useTranslation();
-  const es = i18n.language.startsWith("es");
-  const L = (en: string, esv: string) => (es ? esv : en);
+  const lang = contentLang(i18n.language);
+  const L = (en: string, esv: string, pt?: string | null) => pick(lang, en, esv, pt);
   // The answers given so far (question id, option), in order.
   const [path, setPath] = useState<{ q: string; o: DecideOption }[]>([]);
   const last = path.at(-1)?.o;
@@ -35,11 +36,11 @@ function Flow({ flow, registry }: { flow: DecideFlow; registry: Registry }) {
         <span aria-hidden className="mx-2 text-muted-foreground">
           /
         </span>
-        <span>{L(flow.title, flow.title_es)}</span>
+        <span>{L(flow.title, flow.title_es, flow.title_pt)}</span>
       </nav>
       <header className="space-y-1">
-        <h1 className="font-display text-4xl font-semibold">{L(flow.title, flow.title_es)}</h1>
-        <p className="text-muted-foreground">{L(flow.intro, flow.intro_es)}</p>
+        <h1 className="font-display text-4xl font-semibold">{L(flow.title, flow.title_es, flow.title_pt)}</h1>
+        <p className="text-muted-foreground">{L(flow.intro, flow.intro_es, flow.intro_pt)}</p>
       </header>
       {/* Screen 18: the questions and the answer side by side. */}
       <div className="grid items-start gap-6 lg:grid-cols-2">
@@ -50,8 +51,8 @@ function Flow({ flow, registry }: { flow: DecideFlow; registry: Registry }) {
             const qq = flow.questions.find((x) => x.id === q);
             return (
               <li key={q} className="flex flex-wrap gap-x-2 text-muted-foreground">
-                <span>{qq ? L(qq.text, qq.text_es) : q}</span>
-                <span className="font-semibold text-foreground">{L(o.label, o.label_es)}</span>
+                <span>{qq ? L(qq.text, qq.text_es, qq.text_pt) : q}</span>
+                <span className="font-semibold text-foreground">{L(o.label, o.label_es, o.label_pt)}</span>
               </li>
             );
           })}
@@ -60,12 +61,12 @@ function Flow({ flow, registry }: { flow: DecideFlow; registry: Registry }) {
       {question && (
         <section className="space-y-3 rounded-xl border bg-card p-5" aria-labelledby="decide-q" data-testid="decide-question">
           <h2 id="decide-q" className="text-xl font-semibold">
-            {L(question.text, question.text_es)}
+            {L(question.text, question.text_es, question.text_pt)}
           </h2>
           <div className="flex flex-col gap-2">
             {question.options.map((o) => (
               <Button key={o.label} variant="outline" className="h-auto justify-between py-3 text-left whitespace-normal" onClick={() => setPath((p) => [...p, { q: question.id, o }])}>
-                {L(o.label, o.label_es)}
+                {L(o.label, o.label_es, o.label_pt)}
                 <ChevronRight aria-hidden className="size-4 shrink-0" />
               </Button>
             ))}
@@ -84,7 +85,7 @@ function Flow({ flow, registry }: { flow: DecideFlow; registry: Registry }) {
             <span className="font-display text-2xl font-semibold">{kindName(t, result)}</span>
             <ChevronRight aria-hidden className="ml-auto size-5" />
           </Link>
-          <p>{L(last.why, last.why_es)}</p>
+          <p>{L(last.why, last.why_es, last.why_pt)}</p>
         </section>
       )}
       </div>
@@ -132,7 +133,6 @@ export function GlossaryPage() {
   const { t, i18n } = useTranslation();
   const glossary = useGlossary();
   const [q, setQ] = useState("");
-  const es = i18n.language.startsWith("es");
   const { term: target } = useSearch({ from: "/glossary" });
   // A link from a term in the prose: bring that term into view and move focus to it.
   useEffect(() => {
@@ -157,7 +157,7 @@ export function GlossaryPage() {
   }
   const needle = q.trim().toLowerCase();
   const terms = [...glossary.data]
-    .map((g) => ({ g, term: es ? g.term_es : g.term, def: es ? g.definition_es : g.definition }))
+    .map((g) => ({ g, term: pick(contentLang(i18n.language), g.term, g.term_es, g.term_pt), def: pick(contentLang(i18n.language), g.definition, g.definition_es, g.definition_pt) }))
     .filter((x) => !needle || `${x.term} ${x.def} ${x.g.term}`.toLowerCase().includes(needle))
     .sort((a, b) => a.term.localeCompare(b.term, i18n.language));
   return (

@@ -2,16 +2,20 @@ id = "flash-sale"
 number = 5
 title = "Flash Sale"
 title_es = "Venta relámpago"
+title_pt = "Promoção relâmpago"
 summary = "When the sale opens, traffic jumps 25 times. A CDN takes the page views and a deep queue levels the orders."
 summary_es = "Cuando se abre la venta, el tráfico se multiplica por 25. Una CDN se queda con las visitas a la página y una cola profunda nivela los pedidos."
+summary_pt = "Quando a promoção abre, o tráfego salta 25 vezes. Uma CDN fica com as visualizações de página e uma fila profunda nivela os pedidos."
 problem = "flash-sale"
 
 [[step]]
 snapshot = "naive.kbarch"
 title = "Before the sale"
 title_es = "Antes de la venta"
+title_pt = "Antes da promoção"
 caption = "People browse the event page and a few buy early. Orders go through a RabbitMQ queue to workers that write to PostgreSQL. p95 is about 18 ms."
 caption_es = "La gente mira la página del evento y unos pocos compran pronto. Los pedidos pasan por una cola de RabbitMQ hacia workers que escriben en PostgreSQL. La p95 ronda los 18 ms."
+caption_pt = "As pessoas navegam pela página do evento e algumas compram cedo. Os pedidos passam por uma fila RabbitMQ até workers que gravam no PostgreSQL. A p95 fica em cerca de 18 ms."
 focus = ["api", "orders", "workers"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", after = 17.5, target = 100 }
@@ -20,8 +24,10 @@ callout = { metric = "p95_ms", after = 17.5, target = 100 }
 snapshot = "naive.kbarch"
 title = "The sale opens"
 title_es = "Se abre la venta"
+title_pt = "A promoção abre"
 caption = "At 5 seconds traffic jumps 25 times for 10 seconds. Page views and orders all hit the API, the queue fills to its limit, and about 17% of the run's requests fail."
 caption_es = "A los 5 segundos el tráfico se multiplica por 25 durante 10 segundos. Las visitas y los pedidos llegan todos a la API, la cola se llena hasta su límite y falla cerca del 17 % de las peticiones de la ejecución."
+caption_pt = "Aos 5 segundos o tráfego salta 25 vezes por 10 segundos. Visualizações de página e pedidos batem todos na API, a fila enche até o limite, e cerca de 17% das requisições da execução falham."
 focus = ["api", "orders"]
 run = { test = "open", start_s = 2 }
 callout = { metric = "error_rate", after = 0.174, target = 0.001 }
@@ -30,8 +36,10 @@ callout = { metric = "error_rate", after = 0.174, target = 0.001 }
 snapshot = "reference.kbarch"
 title = "A CDN and a deep queue"
 title_es = "Una CDN y una cola profunda"
+title_pt = "Uma CDN e uma fila profunda"
 caption = "CloudFront serves the event page from the edge, so page views hardly ever reach the API. SQS holds every order until the workers get to it. Nothing is dropped; buyers just wait a little for confirmation."
 caption_es = "CloudFront sirve la página del evento desde el borde, así que las visitas casi nunca llegan a la API. SQS guarda cada pedido hasta que los workers lo atienden. No se descarta nada; los compradores solo esperan un poco la confirmación."
+caption_pt = "O CloudFront serve a página do evento da borda, então as visualizações de página quase nunca chegam à API. O SQS guarda cada pedido até os workers chegarem nele. Nada é descartado; os compradores só esperam um pouco pela confirmação."
 focus = ["cdn", "api", "orders"]
 run = { test = "open", start_s = 2 }
 callout = { metric = "error_rate", before = 0.174, after = 0, target = 0.001 }
@@ -40,8 +48,10 @@ callout = { metric = "error_rate", before = 0.174, after = 0, target = 0.001 }
 snapshot = "reference.kbarch"
 title = "The payment provider slows down"
 title_es = "El proveedor de pagos se ralentiza"
+title_pt = "O provedor de pagamentos fica lento"
 caption = "From 10 seconds, every payment takes three seconds longer for half a minute. Workers take longer per order, but the queue keeps the orders safe and no request fails."
 caption_es = "Desde el segundo 10, cada pago tarda tres segundos más durante medio minuto. Los workers tardan más por pedido, pero la cola mantiene los pedidos a salvo y no falla ninguna petición."
+caption_pt = "A partir de 10 segundos, cada pagamento leva três segundos a mais por meio minuto. Os workers demoram mais por pedido, mas a fila mantém os pedidos seguros e nenhuma requisição falha."
 focus = ["workers", "orders"]
 run = { test = "slow-payments", start_s = 8 }
 callout = { metric = "error_rate", after = 0, target = 0.001 }
@@ -49,17 +59,23 @@ callout = { metric = "error_rate", after = 0, target = 0.001 }
 [[quiz]]
 q = "When the sale opened, why did about 17% of the requests fail?"
 q_es = "Cuando se abrió la venta, ¿por qué falló cerca del 17 % de las peticiones?"
+q_pt = "Quando a promoção abriu, por que cerca de 17% das requisições falharam?"
 options = ["Page views and orders all hit the API, and the queue filled to its limit", "PostgreSQL lost the orders written during the sale", "The workers stopped taking orders from RabbitMQ", "The event page was served from the edge and went stale"]
 options_es = ["Las visitas y los pedidos llegaban todos a la API, y la cola se llenó hasta su límite", "PostgreSQL perdió los pedidos escritos durante la venta", "Los workers dejaron de coger pedidos de RabbitMQ", "La página del evento se servía desde el borde y quedó desfasada"]
+options_pt = ["Visualizações de página e pedidos bateram todos na API, e a fila encheu até o limite", "O PostgreSQL perdeu os pedidos gravados durante a promoção", "Os workers pararam de pegar pedidos do RabbitMQ", "A página do evento foi servida da borda e ficou desatualizada"]
 answer = 0
 why = "Traffic jumped 25 times and everything went through the API to a queue with a limit; once it was full, requests were refused."
 why_es = "El tráfico se multiplicó por 25 y todo pasaba por la API hacia una cola con límite; en cuanto se llenó, las peticiones se rechazaron."
+why_pt = "O tráfego saltou 25 vezes e tudo passou pela API até uma fila com limite; quando ela encheu, as requisições foram recusadas."
 
 [[quiz]]
 q = "With CloudFront and a deep SQS queue, what do buyers give up so that no order is dropped?"
 q_es = "Con CloudFront y una cola SQS profunda, ¿a qué renuncian los compradores para que no se pierda ningún pedido?"
+q_pt = "Com o CloudFront e uma fila SQS profunda, do que os compradores abrem mão para que nenhum pedido seja descartado?"
 options = ["They can no longer see the event page during the sale", "Some orders are written twice to PostgreSQL", "Payments are skipped until the sale is over", "They wait a little longer for confirmation"]
 options_es = ["Ya no pueden ver la página del evento durante la venta", "Algunos pedidos se escriben dos veces en PostgreSQL", "Los pagos se saltan hasta que acaba la venta", "Esperan un poco más la confirmación"]
+options_pt = ["Eles não conseguem mais ver a página do evento durante a promoção", "Alguns pedidos são gravados duas vezes no PostgreSQL", "Os pagamentos são pulados até a promoção acabar", "Eles esperam um pouco mais pela confirmação"]
 answer = 3
 why = "SQS holds every order until the workers get to it, so the peak is levelled out over time: nothing is dropped, but confirmation comes a little later."
 why_es = "SQS guarda cada pedido hasta que los workers llegan a él, así que el pico se reparte en el tiempo: no se pierde nada, pero la confirmación llega un poco más tarde."
+why_pt = "O SQS guarda cada pedido até os workers chegarem nele, então o pico é nivelado ao longo do tempo: nada é descartado, mas a confirmação chega um pouco depois."

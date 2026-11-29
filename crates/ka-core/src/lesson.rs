@@ -19,8 +19,12 @@ pub struct DraftStep {
     pub snapshot: String,
     pub title: String,
     pub title_es: String,
+    #[serde(default)]
+    pub title_pt: Option<String>,
     pub caption: String,
     pub caption_es: String,
+    #[serde(default)]
+    pub caption_pt: Option<String>,
     #[serde(default)]
     pub focus: Vec<String>,
     #[serde(default)]
@@ -42,6 +46,10 @@ pub struct LessonDraft {
     pub title_es: String,
     pub summary: String,
     pub summary_es: String,
+    #[serde(default)]
+    pub title_pt: Option<String>,
+    #[serde(default)]
+    pub summary_pt: Option<String>,
     #[serde(default)]
     pub problem: Option<String>,
     pub steps: Vec<DraftStep>,

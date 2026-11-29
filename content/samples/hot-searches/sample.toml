@@ -2,16 +2,20 @@ id = "hot-searches"
 number = 24
 title = "One popular search"
 title_es = "Una búsqueda popular"
+title_pt = "Uma busca popular"
 summary = "One popular hotel search always lands on the same search shard, so more shards don't save it. A cache in front answers it from memory, and a conditional write sells the last room once."
 summary_es = "Una búsqueda de hotel popular cae siempre en el mismo shard de búsqueda, así que más shards no la salvan. Una caché delante la responde desde memoria, y una escritura condicional vende la última habitación una sola vez."
+summary_pt = "Uma busca de hotel popular sempre cai no mesmo shard de busca, então mais shards não a salvam. Um cache na frente a responde da memória, e uma escrita condicional vende o último quarto uma só vez."
 problem = "hotel-booking"
 
 [[step]]
 snapshot = "nocache.kbarch"
 title = "Every search to Elasticsearch"
 title_es = "Cada búsqueda a Elasticsearch"
+title_pt = "Toda busca vai ao Elasticsearch"
 caption = "Without a cache, every search goes to Elasticsearch. The most popular search always lands on the same one of the 4 shards, which saturates, and the App Servers fill up waiting on it. About 62% of requests fail."
 caption_es = "Sin caché, cada búsqueda va a Elasticsearch. La búsqueda más popular cae siempre en el mismo de los 4 shards, que se satura, y los App Servers se llenan esperándolo. Falla cerca del 62 % de las peticiones."
+caption_pt = "Sem cache, toda busca vai ao Elasticsearch. A busca mais popular sempre cai no mesmo dos 4 shards, que satura, e os App Servers enchem esperando por ele. Cerca de 62% das requisições falham."
 focus = ["app", "search"]
 run = { test = "normal" }
 callout = { metric = "error_rate", after = 0.622, target = 0.01 }
@@ -20,8 +24,10 @@ callout = { metric = "error_rate", after = 0.622, target = 0.01 }
 snapshot = "shards.kbarch"
 title = "Twenty shards"
 title_es = "Veinte shards"
+title_pt = "Vinte shards"
 caption = "Five times the shards spread the many different searches, but one popular search still goes to one shard. About 1% of requests still fail, and the bill rises to about $3,070 a month, over the $1,800 budget."
 caption_es = "Cinco veces más shards reparten las muchas búsquedas distintas, pero una búsqueda popular sigue yendo a un solo shard. Aún falla cerca del 1 % de las peticiones, y la factura sube a unos 3070 $ al mes, por encima del presupuesto de 1800 $."
+caption_pt = "Cinco vezes mais shards espalham as muitas buscas diferentes, mas uma busca popular ainda vai para um único shard. Cerca de 1% das requisições ainda falha, e a conta sobe para cerca de $3.070 por mês, acima do orçamento de $1.800."
 focus = ["search"]
 run = { test = "normal" }
 callout = { metric = "cost_month", before = 1070, after = 3070, target = 1800 }
@@ -30,8 +36,10 @@ callout = { metric = "cost_month", before = 1070, after = 3070, target = 1800 }
 snapshot = "reference.kbarch"
 title = "A cache in front"
 title_es = "Una caché delante"
+title_pt = "Um cache na frente"
 caption = "Back to 4 shards, with a Redis Cache in front: the App Servers look there first and keep each result for 5 minutes. Popular searches never reach Elasticsearch, so no shard gets a hot spot. No request fails, at about $1,110 a month."
 caption_es = "De vuelta a 4 shards, con una caché Redis delante: los App Servers miran ahí primero y guardan cada resultado 5 minutos. Las búsquedas populares nunca llegan a Elasticsearch, así que ningún shard se satura. No falla ninguna petición, por unos 1110 $ al mes."
+caption_pt = "De volta a 4 shards, com um Redis Cache na frente: os App Servers olham ali primeiro e guardam cada resultado por 5 minutos. As buscas populares nunca chegam ao Elasticsearch, então nenhum shard vira ponto quente. Nenhuma requisição falha, por cerca de $1.110 por mês."
 focus = ["app", "cache", "search"]
 run = { test = "normal" }
 callout = { metric = "cost_month", before = 3070, after = 1110, target = 1800 }
@@ -40,8 +48,10 @@ callout = { metric = "cost_month", before = 3070, after = 1110, target = 1800 }
 snapshot = "reference.kbarch"
 title = "Holiday bookings open"
 title_es = "Se abren las reservas de vacaciones"
+title_pt = "Abrem as reservas de feriado"
 caption = "From 15 seconds traffic triples for 30 seconds. The extra searches are mostly the same popular ones, so Redis absorbs them: p95 stays near 26 ms, with no errors."
 caption_es = "Desde el segundo 15 el tráfico se triplica durante 30 segundos. Las búsquedas de más son sobre todo las mismas populares, así que Redis las absorbe: la p95 se queda cerca de 26 ms, sin errores."
+caption_pt = "A partir de 15 segundos, o tráfego triplica por 30 segundos. As buscas extras são quase todas as mesmas populares, então o Redis as absorve: a p95 fica perto de 26 ms, sem erros."
 focus = ["app", "cache", "search"]
 run = { test = "holiday", start_s = 11 }
 callout = { metric = "p95_ms", after = 26.1, target = 200 }
@@ -50,8 +60,10 @@ callout = { metric = "p95_ms", after = 26.1, target = 200 }
 snapshot = "reference.kbarch"
 title = "Everyone wants the last room"
 title_es = "Todos quieren la última habitación"
+title_pt = "Todo mundo quer o último quarto"
 caption = "Bookings rise 8 times and many race for the same 10 rooms. PostgreSQL uses a conditional write, with no lock held: it checks the room and books it in one step, so each room is sold once. p95 is about 32 ms."
 caption_es = "Las reservas se multiplican por 8 y muchas compiten por las mismas 10 habitaciones. PostgreSQL usa una escritura condicional, sin bloqueos: comprueba la habitación y la reserva en un solo paso, así que cada una se vende una vez. La p95 ronda los 32 ms."
+caption_pt = "As reservas sobem 8 vezes e muitas disputam os mesmos 10 quartos. O PostgreSQL usa uma escrita condicional, sem manter bloqueio: ele confere o quarto e o reserva em um só passo, então cada quarto é vendido uma vez. A p95 fica em cerca de 32 ms."
 focus = ["app", "db"]
 run = { test = "last-room" }
 callout = { metric = "p95_ms", after = 31.8, target = 200 }
@@ -59,17 +71,23 @@ callout = { metric = "p95_ms", after = 31.8, target = 200 }
 [[quiz]]
 q = "Why did twenty shards not save the most popular search?"
 q_es = "¿Por qué veinte shards no salvaron la búsqueda más popular?"
+q_pt = "Por que vinte shards não salvaram a busca mais popular?"
 options = ["Elasticsearch cannot use more than 4 shards at a time", "The App Servers sent every search to every shard", "One popular search still always lands on the same shard", "The extra shards were added only for bookings"]
 options_es = ["Elasticsearch no puede usar más de 4 shards a la vez", "Los App Servers mandaban cada búsqueda a todos los shards", "Una búsqueda popular sigue cayendo siempre en el mismo shard", "Los shards de más se añadieron solo para las reservas"]
+options_pt = ["O Elasticsearch não pode usar mais de 4 shards ao mesmo tempo", "Os App Servers mandavam cada busca para todos os shards", "Uma busca popular ainda cai sempre no mesmo shard", "Os shards extras foram adicionados só para as reservas"]
 answer = 2
 why = "More shards spread the many different searches, but the same search always lands on one shard, so that shard stays the hot spot and the bill goes over budget."
 why_es = "Más shards reparten las muchas búsquedas distintas, pero la misma búsqueda cae siempre en un shard, así que ese shard sigue siendo el punto caliente y la factura supera el presupuesto."
+why_pt = "Mais shards espalham as muitas buscas diferentes, mas a mesma busca sempre cai em um shard, então esse shard continua sendo o ponto quente e a conta passa do orçamento."
 
 [[quiz]]
 q = "When many people race for the same last rooms, how does PostgreSQL sell each room only once?"
 q_es = "Cuando mucha gente compite por las mismas últimas habitaciones, ¿cómo vende PostgreSQL cada habitación una sola vez?"
+q_pt = "Quando muitas pessoas disputam os mesmos últimos quartos, como o PostgreSQL vende cada quarto só uma vez?"
 options = ["It holds a lock on the room for the whole booking", "A conditional write checks the room and books it in one step", "Redis keeps the rooms and books them from memory", "It queues the bookings and sells them one at a time"]
 options_es = ["Mantiene un bloqueo sobre la habitación durante toda la reserva", "Una escritura condicional comprueba la habitación y la reserva en un solo paso", "Redis guarda las habitaciones y las reserva desde memoria", "Pone las reservas en cola y las vende de una en una"]
+options_pt = ["Ele mantém um bloqueio no quarto durante toda a reserva", "Uma escrita condicional confere o quarto e o reserva em um só passo", "O Redis guarda os quartos e os reserva da memória", "Ele coloca as reservas em fila e as vende uma de cada vez"]
 answer = 1
 why = "The conditional write checks the room and books it in the same step, with no lock held, so each room is sold once."
 why_es = "La escritura condicional comprueba la habitación y la reserva en el mismo paso, sin mantener ningún bloqueo, así que cada habitación se vende una sola vez."
+why_pt = "A escrita condicional confere o quarto e o reserva no mesmo passo, sem manter bloqueio, então cada quarto é vendido uma vez."

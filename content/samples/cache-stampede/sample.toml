@@ -2,16 +2,20 @@ id = "cache-stampede"
 number = 16
 title = "Cache stampede"
 title_es = "Estampida en la caché"
+title_pt = "Cache stampede"
 summary = "A weather provider takes 200 calls a second, and 20,000 requests arrive. A long enough TTL and a cache that never comes back empty keep the herd of misses away from it."
 summary_es = "Un proveedor del tiempo acepta 200 llamadas por segundo, y llegan 20 000 peticiones. Un TTL lo bastante largo y una caché que nunca vuelve vacía mantienen la avalancha de fallos lejos de él."
+summary_pt = "Um provedor de previsão do tempo aceita 200 chamadas por segundo, e chegam 20.000 requisições. Um TTL longo o bastante e um cache que nunca volta vazio mantêm a manada de falhas de cache longe dele."
 problem = "weather-proxy"
 
 [[step]]
 snapshot = "naive.kbarch"
 title = "A long TTL"
 title_es = "Un TTL largo"
+title_pt = "Um TTL longo"
 caption = "The App Servers keep each city's forecast in Redis for 600 seconds, its TTL (time to live). Only an expired city goes to the provider, which allows 200 calls a second. On a normal day p95 is about 19 ms, with no errors."
 caption_es = "Los App Servers guardan la previsión de cada ciudad en Redis durante 600 segundos, su TTL (tiempo de vida). Solo una ciudad caducada va al proveedor, que admite 200 llamadas por segundo. En un día normal la p95 ronda los 19 ms, sin errores."
+caption_pt = "Os App Servers guardam a previsão de cada cidade no Redis por 600 segundos, seu TTL (time to live). Só uma cidade expirada vai ao provedor, que permite 200 chamadas por segundo. Em um dia normal a p95 fica em cerca de 19 ms, sem erros."
 focus = ["app", "cache"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", after = 18.6, target = 100 }
@@ -20,8 +24,10 @@ callout = { metric = "p95_ms", after = 18.6, target = 100 }
 snapshot = "short-ttl.kbarch"
 title = "A TTL too short"
 title_es = "Un TTL demasiado corto"
+title_pt = "Um TTL curto demais"
 caption = "With a TTL of 60 seconds, every city expires ten times as often. The refreshes alone ask the provider for more than it allows, it refuses the rest, and those requests fail: about 45% of the run, on a normal day."
 caption_es = "Con un TTL de 60 segundos, cada ciudad caduca diez veces más a menudo. Solo las renovaciones ya piden al proveedor más de lo que admite, rechaza el resto y esas peticiones fallan: cerca del 45 % de la ejecución, en un día normal."
+caption_pt = "Com um TTL de 60 segundos, cada cidade expira dez vezes mais. Só as atualizações já pedem ao provedor mais do que ele permite, ele recusa o resto, e essas requisições falham: cerca de 45% da execução, em um dia normal."
 focus = ["app", "cache"]
 run = { test = "normal" }
 callout = { metric = "error_rate", before = 0, after = 0.451, target = 0.01 }
@@ -30,8 +36,10 @@ callout = { metric = "error_rate", before = 0, after = 0.451, target = 0.01 }
 snapshot = "naive.kbarch"
 title = "The cache comes back empty"
 title_es = "La caché vuelve vacía"
+title_pt = "O cache volta vazio"
 caption = "Back to 600 seconds. At 20 seconds Redis restarts for 5 seconds and comes back with nothing in it. Every request misses at once and stampedes to the provider, which refuses almost all of them: about 59% errors."
 caption_es = "De vuelta a 600 segundos. A los 20 segundos Redis se reinicia durante 5 segundos y vuelve sin nada dentro. Todas las peticiones fallan a la vez y corren en estampida hacia el proveedor, que rechaza casi todas: cerca del 59 % de errores."
+caption_pt = "De volta a 600 segundos. Aos 20 segundos o Redis reinicia por 5 segundos e volta sem nada. Todas as requisições falham no cache ao mesmo tempo e correm em manada ao provedor, que recusa quase todas: cerca de 59% de erros."
 focus = ["cache"]
 run = { test = "restart", start_s = 16 }
 callout = { metric = "error_rate", after = 0.593, target = 0.03 }
@@ -40,8 +48,10 @@ callout = { metric = "error_rate", after = 0.593, target = 0.03 }
 snapshot = "reference.kbarch"
 title = "Keep a warm copy"
 title_es = "Guarda una copia caliente"
+title_pt = "Manter uma cópia aquecida"
 caption = "Now a second Redis keeps a copy of the first. When the first restarts, the copy takes over, and the restarted node refills from it instead of from the provider. Only the requests before the switch fail: about 1.7%, inside the 3% this test allows."
 caption_es = "Ahora un segundo Redis guarda una copia del primero. Cuando el primero se reinicia, la copia toma el relevo, y el nodo reiniciado se rellena desde ella en vez de desde el proveedor. Solo fallan las peticiones anteriores al cambio: cerca del 1,7 %, dentro del 3 % que permite esta prueba."
+caption_pt = "Agora um segundo Redis mantém uma cópia do primeiro. Quando o primeiro reinicia, a cópia assume, e o nó reiniciado se preenche a partir dela em vez do provedor. Só as requisições antes da troca falham: cerca de 1,7%, dentro dos 3% que este teste permite."
 focus = ["cache-a", "cache-b"]
 run = { test = "restart", start_s = 16 }
 callout = { metric = "error_rate", before = 0.593, after = 0.0165, target = 0.03 }
@@ -49,17 +59,23 @@ callout = { metric = "error_rate", before = 0.593, after = 0.0165, target = 0.03
 [[quiz]]
 q = "Why did a 60-second TTL make about 45% of requests fail on a normal day?"
 q_es = "¿Por qué un TTL de 60 segundos hizo fallar cerca del 45 % de las peticiones en un día normal?"
+q_pt = "Por que um TTL de 60 segundos fez cerca de 45% das requisições falharem em um dia normal?"
 options = ["Redis ran out of memory and evicted every city", "Every city expired ten times as often, and the refreshes alone asked the provider for more than it allows", "Shorter TTLs make each Redis read slower than a provider call", "The App Servers stopped using the cache once entries began to expire"]
 options_es = ["Redis se quedó sin memoria y expulsó todas las ciudades", "Cada ciudad caducaba diez veces más a menudo, y solo las renovaciones pedían al proveedor más de lo que permite", "Los TTL más cortos hacen que cada lectura de Redis sea más lenta que una llamada al proveedor", "Los App Servers dejaron de usar la caché en cuanto las entradas empezaron a caducar"]
+options_pt = ["O Redis ficou sem memória e removeu todas as cidades", "Cada cidade expirou dez vezes mais, e só as atualizações já pediam ao provedor mais do que ele permite", "TTLs mais curtos deixam cada leitura do Redis mais lenta que uma chamada ao provedor", "Os App Servers pararam de usar o cache quando as entradas começaram a expirar"]
 answer = 1
 why = "Each expiry sends a refresh to the provider; with a TTL ten times shorter those refreshes exceed its 200 calls a second, and the refused calls fail."
 why_es = "Cada caducidad manda una renovación al proveedor; con un TTL diez veces más corto, esas renovaciones superan sus 200 llamadas por segundo, y las llamadas rechazadas fallan."
+why_pt = "Cada expiração envia uma atualização ao provedor; com um TTL dez vezes mais curto essas atualizações passam das 200 chamadas por segundo, e as chamadas recusadas falham."
 
 [[quiz]]
 q = "How does the second Redis keep the restart from becoming a stampede?"
 q_es = "¿Cómo evita el segundo Redis que el reinicio se convierta en una estampida?"
+q_pt = "Como o segundo Redis impede que o reinício vire um stampede?"
 options = ["It queues the misses and sends them to the provider one at a time", "It doubles the provider's limit while the first node is down", "It answers misses with a default forecast until the provider recovers", "It keeps a copy, takes over, and the restarted node refills from it instead of from the provider"]
 options_es = ["Encola los fallos y los envía al proveedor de uno en uno", "Duplica el límite del proveedor mientras el primer nodo está caído", "Responde a los fallos con una previsión por defecto hasta que el proveedor se recupera", "Guarda una copia, toma el relevo, y el nodo reiniciado se rellena desde ella en vez de desde el proveedor"]
+options_pt = ["Ele coloca as falhas de cache em fila e as envia ao provedor uma por vez", "Ele dobra o limite do provedor enquanto o primeiro nó está fora", "Ele responde às falhas de cache com uma previsão padrão até o provedor se recuperar", "Ele mantém uma cópia, assume, e o nó reiniciado se preenche a partir dela em vez do provedor"]
 answer = 3
 why = "The cache never comes back empty: the copy answers while the first node restarts, so the herd of misses never reaches the provider."
 why_es = "La caché nunca vuelve vacía: la copia responde mientras el primer nodo se reinicia, así que la manada de fallos nunca llega al proveedor."
+why_pt = "O cache nunca volta vazio: a cópia responde enquanto o primeiro nó reinicia, então a manada de falhas de cache nunca chega ao provedor."

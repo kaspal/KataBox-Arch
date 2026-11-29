@@ -1,6 +1,7 @@
 // Quick-check quizzes (M5.5): three questions at the end of each Guide entry and pattern.
 // Answers are judged in Rust, which only then reveals the right option and why; a missed
 // question comes back for review (tomorrow, then at growing intervals).
+import { contentLang, pick as pickText, pickList } from "@/lib/lang";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
@@ -21,12 +22,12 @@ function dueLabel(due: string, lang: string): string {
 /** One question: pick an option, see whether it was right and why. */
 export function QuizQuestionCard({ item, number, onAnswered }: { item: QuizItem; number?: number; onAnswered?: (r: QuizResult) => void }) {
   const { t, i18n } = useTranslation();
-  const es = i18n.language.startsWith("es");
   const report = useReportError();
   const qc = useQueryClient();
   const [picked, setPicked] = useState<number | null>(null);
   const [result, setResult] = useState<QuizResult | null>(null);
-  const options = es ? item.options_es : item.options;
+  const lang = contentLang(i18n.language);
+  const options = pickList(lang, item.options, item.options_es, item.options_pt);
   const pick = async (i: number) => {
     if (result) return;
     setPicked(i);
@@ -44,11 +45,11 @@ export function QuizQuestionCard({ item, number, onAnswered }: { item: QuizItem;
   return (
     <fieldset className="space-y-2 rounded-lg border bg-card p-4" aria-labelledby={head} data-testid="quiz-question">
       <legend id={head} className="sr-only">
-        {es ? item.q_es : item.q}
+        {pickText(lang, item.q, item.q_es, item.q_pt)}
       </legend>
       <p className="text-sm font-semibold" aria-hidden>
         {number !== undefined && <span className="mr-1 font-mono text-muted-foreground">{number}.</span>}
-        {es ? item.q_es : item.q}
+        {pickText(lang, item.q, item.q_es, item.q_pt)}
       </p>
       <div className="grid gap-1.5">
         {options.map((o, i) => {
@@ -77,7 +78,7 @@ export function QuizQuestionCard({ item, number, onAnswered }: { item: QuizItem;
       {result && (
         <div className="space-y-1 text-sm" role="status" aria-live="polite" data-testid="quiz-feedback">
           <p className={result.correct ? "font-semibold text-green" : "font-semibold text-terracotta-ink"}>{result.correct ? t("quiz.correct") : t("quiz.incorrect")}</p>
-          <p className="text-muted-foreground">{es ? result.why_es : result.why}</p>
+          <p className="text-muted-foreground">{pickText(lang, result.why, result.why_es, result.why_pt)}</p>
           {result.due_on && <p className="text-xs text-muted-foreground">{t("quiz.backOn", { date: dueLabel(result.due_on, i18n.language) })}</p>}
         </div>
       )}

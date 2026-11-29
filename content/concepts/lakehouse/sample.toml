@@ -2,16 +2,20 @@ id = "lakehouse"
 number = 32
 title = "Lakehouse Table"
 title_es = "Tabla lakehouse"
+title_pt = "Tabela lakehouse"
 summary = "Data files in object storage plus metadata that makes them a table; the table computes nothing, but its layout decides how much every reader scans."
 summary_es = "Ficheros de datos en almacenamiento de objetos más metadatos que los convierten en una tabla; la tabla no calcula nada, pero su organización decide cuánto escanea cada lector."
+summary_pt = "Arquivos de dados em armazenamento de objetos, mais metadados que os tornam uma tabela; a tabela não calcula nada, mas sua organização decide quanto cada leitor varre."
 problem = "de-log-partitioning"
 
 [[step]]
 snapshot = "unpartitioned.kbarch"
 title = "Every search reads the year"
 title_es = "Cada búsqueda lee el año"
+title_pt = "Toda busca lê o ano"
 caption = "A year of logs sits in an Iceberg table, Parquet files in object storage. Engineers search the last day through BigQuery, but the table has no partitions, so every search scans all 365 days. Searches run past their 60-second timeout, and about 90% fail."
 caption_es = "Un año de logs está en una tabla Iceberg, ficheros Parquet en almacenamiento de objetos. Los ingenieros buscan en el último día a través de BigQuery, pero la tabla no tiene particiones, así que cada búsqueda escanea los 365 días. Las búsquedas superan su timeout de 60 segundos y falla cerca del 90 %."
+caption_pt = "Um ano de logs fica numa tabela Iceberg, arquivos Parquet em armazenamento de objetos. Os engenheiros buscam o último dia pelo BigQuery, mas a tabela não tem partições, então cada busca varre todos os 365 dias. As buscas passam do timeout de 60 segundos, e cerca de 90% falham."
 focus = ["bigquery", "logs"]
 run = { test = "normal" }
 callout = { metric = "error_rate", after = 0.901, target = 0.01 }
@@ -20,8 +24,10 @@ callout = { metric = "error_rate", after = 0.901, target = 0.01 }
 snapshot = "by-day.kbarch"
 title = "Partitioned by day"
 title_es = "Particionada por día"
+title_pt = "Particionada por dia"
 caption = "The same table, partitioned by day. A search for the last day now reads one partition and skips the rest, so nothing fails and p95 is about 420 ms. BigQuery bills by the terabyte scanned: about $19,100 a month instead of $563,000."
 caption_es = "La misma tabla, particionada por día. Una búsqueda en el último día lee ahora una partición y se salta las demás, así que no falla nada y la p95 ronda los 420 ms. BigQuery cobra por terabyte escaneado: unos 19 100 $ al mes en lugar de 563 000 $."
+caption_pt = "A mesma tabela, particionada por dia. Uma busca pelo último dia agora lê uma partição e pula as outras, então nada falha e a p95 é de cerca de 420 ms. O BigQuery cobra por terabyte varrido: cerca de $19.100 por mês em vez de $563.000."
 focus = ["bigquery", "logs"]
 run = { test = "normal" }
 callout = { metric = "cost_month", before = 563000, after = 19100, target = 35000 }
@@ -30,8 +36,10 @@ callout = { metric = "cost_month", before = 563000, after = 19100, target = 3500
 snapshot = "by-day.kbarch"
 title = "Year-long queries still scan"
 title_es = "Las consultas del año siguen escaneando"
+title_pt = "Consultas do ano inteiro ainda varrem"
 caption = "Partitions help only queries that filter on the partition column. During an audit, fifteen times the usual year-long queries arrive, and each still reads every day. Nothing fails, but p95 rises to about 37 seconds while they scan."
 caption_es = "Las particiones solo ayudan a las consultas que filtran por la columna de partición. Durante una auditoría llegan quince veces las consultas del año entero de siempre, y cada una sigue leyendo todos los días. No falla nada, pero la p95 sube a unos 37 segundos mientras escanean."
+caption_pt = "As partições só ajudam consultas que filtram pela coluna de partição. Durante uma auditoria chegam quinze vezes as consultas habituais do ano inteiro, e cada uma ainda lê todos os dias. Nada falha, mas a p95 sobe para cerca de 37 segundos enquanto elas varrem."
 focus = ["bigquery", "logs"]
 run = { test = "audit" }
 callout = { metric = "p95_ms", after = 37400 }

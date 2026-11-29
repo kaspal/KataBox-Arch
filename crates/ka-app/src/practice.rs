@@ -224,6 +224,8 @@ impl App {
             q_es: q.q_es.clone(),
             options: q.options.clone(),
             options_es: q.options_es.clone(),
+            q_pt: q.q_pt.clone(),
+            options_pt: q.options_pt.clone(),
         }
     }
 
@@ -298,6 +300,7 @@ impl App {
             answer: q.answer,
             why: q.why.clone(),
             why_es: q.why_es.clone(),
+            why_pt: q.why_pt.clone(),
             due_on: next.map(|c| c.due.iso()),
         })
     }
@@ -849,6 +852,8 @@ error_rate = 0.01
             tour: false,
             steps: Vec::new(),
             quiz: Vec::new(),
+            title_pt: None,
+            summary_pt: None,
         };
         let dir = temp_dir("lesson-path");
         let content = dir.join("content.db");

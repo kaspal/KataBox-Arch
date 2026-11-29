@@ -11,13 +11,19 @@ use serde::{Deserialize, Serialize};
 pub struct QuizQuestion {
     pub q: String,
     pub q_es: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub q_pt: Option<String>,
     /// Three or four options; `answer` is the index of the right one.
     pub options: Vec<String>,
     pub options_es: Vec<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub options_pt: Vec<String>,
     pub answer: u32,
     /// Why the answer is right (shown after answering).
     pub why: String,
     pub why_es: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub why_pt: Option<String>,
 }
 
 /// Questions per Guide entry and per pattern.
@@ -45,6 +51,9 @@ pub struct QuizItem {
     pub q_es: String,
     pub options: Vec<String>,
     pub options_es: Vec<String>,
+    /// I4: Brazilian Portuguese, when the content has it.
+    pub q_pt: Option<String>,
+    pub options_pt: Vec<String>,
 }
 
 /// What answering returns.
@@ -55,6 +64,7 @@ pub struct QuizResult {
     pub answer: u32,
     pub why: String,
     pub why_es: String,
+    pub why_pt: Option<String>,
     /// When the question comes back for review (`YYYY-MM-DD`); None if it won't.
     pub due_on: Option<String>,
 }
@@ -98,7 +108,9 @@ pub fn check_len(questions: &[QuizQuestion], len: usize) -> Vec<String> {
         if !(3..=4).contains(&q.options.len()) {
             out.push(format!("question {n}: needs 3 or 4 options"));
         }
-        if q.options.len() != q.options_es.len() {
+        if q.options.len() != q.options_es.len()
+            || (!q.options_pt.is_empty() && q.options_pt.len() != q.options.len())
+        {
             out.push(format!("question {n}: options differ between languages"));
         }
         if q.answer as usize >= q.options.len() {
@@ -133,6 +145,9 @@ mod tests {
             answer,
             why: "Because.".into(),
             why_es: "Porque.".into(),
+            q_pt: None,
+            options_pt: Vec::new(),
+            why_pt: None,
         }
     }
 

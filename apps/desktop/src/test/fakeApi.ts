@@ -270,19 +270,19 @@ export function createFakeApi(opts: FakeOptions = {}) {
       missing_pieces: ["cache"],
     })),
     quiz: vi.fn(async (page: string) =>
-      FAKE_QUIZ.map((q, i) => ({ id: `${page}:${i + 1}`, q: q.q, q_es: q.q_es, options: q.options, options_es: q.options_es })),
+      FAKE_QUIZ.map((q, i) => ({ id: `${page}:${i + 1}`, q: q.q, q_es: q.q_es, options: q.options, options_es: q.options_es, q_pt: null, options_pt: [] })),
     ),
     answerQuiz: vi.fn(async (questionId: string, choice: number) => {
       const q = FAKE_QUIZ[Number(questionId.split(":").pop()) - 1];
       if (!q) throw err("not_found");
       const correct = choice === q.answer;
       if (!correct) due.add(questionId);
-      return { correct, answer: q.answer, why: q.why, why_es: q.why_es, due_on: correct ? null : "2026-11-23" };
+      return { correct, answer: q.answer, why: q.why, why_es: q.why_es, why_pt: null, due_on: correct ? null : "2026-11-23" };
     }),
     reviewsDue: vi.fn(async () =>
       [...due].map((id) => {
         const q = FAKE_QUIZ[Number(id.split(":").pop()) - 1]!;
-        return { id, q: q.q, q_es: q.q_es, options: q.options, options_es: q.options_es };
+        return { id, q: q.q, q_es: q.q_es, options: q.options, options_es: q.options_es, q_pt: null, options_pt: [] };
       }),
     ),
     listFlaws: vi.fn(async (): Promise<FlawSummary[]> => [

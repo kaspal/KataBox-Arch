@@ -119,6 +119,8 @@ impl App {
                     tour: false,
                     steps: d.steps.clone(),
                     quiz: Vec::new(),
+                    title_pt: None,
+                    summary_pt: None,
                 },
                 snapshots,
             },

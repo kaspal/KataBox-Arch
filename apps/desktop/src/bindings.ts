@@ -1167,7 +1167,7 @@ active_only?: boolean }
  * Points out of a maximum.
  */
 export type Criterion = { points: number; max: number }
-export type DecideFlow = { id: string; number: number; title: string; title_es: string; intro: string; intro_es: string; 
+export type DecideFlow = { id: string; number: number; title: string; title_es: string; title_pt?: string | null; intro: string; intro_es: string; intro_pt?: string | null; 
 /**
  * The first question's id.
  */
@@ -1179,12 +1179,12 @@ questions: DecideQuestion[] }
 /**
  * One answer: it leads to another question, or ends at a component kind.
  */
-export type DecideOption = { label: string; label_es: string; next?: string | null; result?: ComponentKind | null; 
+export type DecideOption = { label: string; label_es: string; label_pt?: string | null; next?: string | null; result?: ComponentKind | null; 
 /**
  * Why this answer leads there (shown with a result).
  */
-why: string; why_es: string }
-export type DecideQuestion = { id: string; text: string; text_es: string; options: DecideOption[] }
+why: string; why_es: string; why_pt?: string | null }
+export type DecideQuestion = { id: string; text: string; text_es: string; text_pt?: string | null; options: DecideOption[] }
 export type Design = { schema_version: number; id: string; name: string; 
 /**
  * The problem this design solves; `None` in the Sandbox.
@@ -1209,7 +1209,7 @@ export type DraftStep = { design: Design;
  * The snapshot's file name (`naive.kbarch`). Steps with the same name share one file, so
  * they must carry the same design.
  */
-snapshot: string; title: string; title_es: string; caption: string; caption_es: string; focus?: string[]; camera?: Camera | null; run?: StepRun | null; callout?: Callout | null }
+snapshot: string; title: string; title_es: string; title_pt?: string | null; caption: string; caption_es: string; caption_pt?: string | null; focus?: string[]; camera?: Camera | null; run?: StepRun | null; callout?: Callout | null }
 /**
  * A drill as the UI gets it before answering: no answer, no formula, no solution.
  */
@@ -1279,7 +1279,7 @@ export type FlavoursCompared = { flavours: Flavour[]; rows: CompareRow[] }
  * One row of the Find-the-flaw list.
  */
 export type FlawSummary = { id: string; number: number; title: string; title_es: string; kinds: ComponentKind[]; solved: boolean }
-export type GlossaryTerm = { id: string; term: string; term_es: string; definition: string; definition_es: string; 
+export type GlossaryTerm = { id: string; term: string; term_es: string; term_pt?: string | null; definition: string; definition_es: string; definition_pt?: string | null; 
 /**
  * A Guide entry that explains it further.
  */
@@ -1464,7 +1464,7 @@ export type LessonCheck = { issues: string[]; callouts: CalloutCheck[] }
 /**
  * A lesson being recorded: the sample's header and its steps, in order.
  */
-export type LessonDraft = { id: string; number: number; title: string; title_es: string; summary: string; summary_es: string; problem?: string | null; steps: DraftStep[]; 
+export type LessonDraft = { id: string; number: number; title: string; title_es: string; summary: string; summary_es: string; title_pt?: string | null; summary_pt?: string | null; problem?: string | null; steps: DraftStep[]; 
 /**
  * The lesson check (I1); the recorder carries it through Load and Export unchanged.
  */
@@ -1860,23 +1860,27 @@ export type QuizItem = {
 /**
  * `guide:<kind>:<n>` or `pattern:<id>:<n>` (n = 1..=3).
  */
-id: string; q: string; q_es: string; options: string[]; options_es: string[] }
+id: string; q: string; q_es: string; options: string[]; options_es: string[]; 
+/**
+ * I4: Brazilian Portuguese, when the content has it.
+ */
+q_pt: string | null; options_pt: string[] }
 /**
  * One question as written in content.
  */
-export type QuizQuestion = { q: string; q_es: string; 
+export type QuizQuestion = { q: string; q_es: string; q_pt?: string | null; 
 /**
  * Three or four options; `answer` is the index of the right one.
  */
-options: string[]; options_es: string[]; answer: number; 
+options: string[]; options_es: string[]; options_pt: string[]; answer: number; 
 /**
  * Why the answer is right (shown after answering).
  */
-why: string; why_es: string }
+why: string; why_es: string; why_pt?: string | null }
 /**
  * What answering returns.
  */
-export type QuizResult = { correct: boolean; answer: number; why: string; why_es: string; 
+export type QuizResult = { correct: boolean; answer: number; why: string; why_es: string; why_pt: string | null; 
 /**
  * When the question comes back for review (`YYYY-MM-DD`); None if it won't.
  */
@@ -2001,7 +2005,7 @@ export type SampleDef = { id: string;
 /**
  * Gallery order.
  */
-number: number; title: string; title_es: string; summary: string; summary_es: string; 
+number: number; title: string; title_es: string; title_pt?: string | null; summary: string; summary_es: string; summary_pt?: string | null; 
 /**
  * The problem whose tests the steps play (`run.test`), if any.
  */
@@ -2022,7 +2026,11 @@ quiz: QuizQuestion[] }
 /**
  * A gallery card: the text, and the first step's design and traffic for the preview.
  */
-export type SampleSummary = { id: string; number: number; title: string; title_es: string; summary: string; summary_es: string; tour: boolean; steps: number; problem: string | null; preview: Design; preview_run: StepRun | null }
+export type SampleSummary = { id: string; number: number; title: string; title_es: string; summary: string; summary_es: string; 
+/**
+ * I4: Brazilian Portuguese, when the lesson has it.
+ */
+title_pt: string | null; summary_pt: string | null; tour: boolean; steps: number; problem: string | null; preview: Design; preview_run: StepRun | null }
 /**
  * The traffic presets of the Sandbox's Run menu.
  */
@@ -2179,7 +2187,11 @@ export type StoryStep = {
 /**
  * A `.kbarch` file in the story's folder.
  */
-snapshot: string; title: string; title_es: string; caption: string; caption_es: string; 
+snapshot: string; title: string; title_es: string; 
+/**
+ * I4: Brazilian Portuguese (optional; English shows where it's missing).
+ */
+title_pt?: string | null; caption: string; caption_es: string; caption_pt?: string | null; 
 /**
  * Node ids in the spotlight; the rest dims. Empty: nothing dims.
  */

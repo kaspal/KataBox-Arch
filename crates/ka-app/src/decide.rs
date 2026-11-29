@@ -47,6 +47,8 @@ mod tests {
             intro_es: "i".into(),
             start: "q".into(),
             questions: vec![],
+            title_pt: None,
+            intro_pt: None,
         };
         let term = GlossaryTerm {
             id: "ttl".into(),
@@ -55,6 +57,8 @@ mod tests {
             definition: "How long".into(),
             definition_es: "Cuánto".into(),
             see: Some(ka_core::ComponentKind::Cache),
+            term_pt: None,
+            definition_pt: None,
         };
         let row = |id: &str, json: String| ka_store::JsonRow {
             id: id.into(),

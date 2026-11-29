@@ -1,5 +1,6 @@
 // /samples: the gallery. Each card shows its first design as a still picture (review A4: no
 // engine runs here; the single live preview on Home arrives with the samples, M3.3).
+import { contentLang, pick } from "@/lib/lang";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
@@ -25,8 +26,8 @@ export function DesignThumb({ design }: { design: Design; registry?: Registry; l
 
 function SampleCard({ s, registry }: { s: SampleSummary; registry: Registry }) {
   const { t, i18n } = useTranslation();
-  const es = i18n.language.startsWith("es");
-  const title = es ? s.title_es : s.title;
+  const lang = contentLang(i18n.language);
+  const title = pick(lang, s.title, s.title_es, s.title_pt);
   return (
     <li>
       <Link
@@ -41,7 +42,7 @@ function SampleCard({ s, registry }: { s: SampleSummary; registry: Registry }) {
             <h2 className="font-semibold">{title}</h2>
             <span className="shrink-0 font-mono text-xs text-muted-foreground">{t("samples.steps", { count: s.steps })}</span>
           </div>
-          <p className="text-sm text-muted-foreground">{es ? s.summary_es : s.summary}</p>
+          <p className="text-sm text-muted-foreground">{pick(lang, s.summary, s.summary_es, s.summary_pt)}</p>
           {s.tour && <p className="text-xs font-semibold text-primary">{t("samples.tour")}</p>}
         </div>
       </Link>

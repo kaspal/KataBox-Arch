@@ -2,16 +2,20 @@ id = "matching-orders"
 number = 25
 title = "Matching orders, one writer at a time"
 title_es = "Casar órdenes, un solo escritor a la vez"
+title_pt = "Casando ordens, um escritor por vez"
 summary = "A durable log feeds one writer per partition and an in-memory order book. A second matcher card keeps matching when one dies, and enough partitions carry the market open."
 summary_es = "Un log duradero alimenta a un solo escritor por partición y un libro de órdenes en memoria. Una segunda tarjeta de matchers sigue casando cuando una cae, y suficientes particiones aguantan la apertura del mercado."
+summary_pt = "Um log durável alimenta um escritor por partição e um livro de ordens em memória. Um segundo cartão de matcher continua casando quando um morre, e partições suficientes aguentam a abertura do mercado."
 problem = "exchange"
 
 [[step]]
 snapshot = "naive.kbarch"
 title = "A log in front of the book"
 title_es = "Un log delante del libro"
+title_pt = "Um log na frente do livro"
 caption = "The Order gateway appends each order to the Order log, a durable Kafka stream. Each partition hands out one order at a time, a single writer for its symbols, and the Matchers update the Order books in Redis memory. p95 is about 19 ms."
 caption_es = "El Order gateway añade cada orden al Order log, un stream duradero de Kafka. Cada partición entrega una orden cada vez, un solo escritor para sus símbolos, y los Matchers actualizan los Order books en la memoria de Redis. La p95 ronda los 19 ms."
+caption_pt = "O Order gateway anexa cada ordem ao Order log, um stream durável do Kafka. Cada partição entrega uma ordem de cada vez, um único escritor para os seus símbolos, e os Matchers atualizam os Order books na memória do Redis. A p95 fica em cerca de 19 ms."
 focus = ["stream", "m", "book"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", after = 19, target = 30 }
@@ -20,8 +24,10 @@ callout = { metric = "p95_ms", after = 19, target = 30 }
 snapshot = "naive.kbarch"
 title = "The only matcher dies"
 title_es = "Cae el único matcher"
+title_pt = "O único matcher morre"
 caption = "At 20 seconds the Matchers card dies for good. Nothing is matched from then on, and about 67% of the orders count as errors. But none is lost: the durable log keeps every order until a matcher reads it."
 caption_es = "A los 20 segundos la tarjeta Matchers cae para siempre. Desde entonces no se casa nada, y cerca del 67 % de las órdenes cuentan como errores. Pero no se pierde ninguna: el log duradero guarda cada orden hasta que un matcher la lee."
+caption_pt = "Aos 20 segundos, o cartão Matchers morre de vez. Nada é casado a partir daí, e cerca de 67% das ordens contam como erros. Mas nenhuma se perde: o log durável guarda cada ordem até que um matcher a leia."
 focus = ["stream", "m"]
 run = { test = "matcher-dies", start_s = 16 }
 callout = { metric = "error_rate", after = 0.668, target = 0.001 }
@@ -30,8 +36,10 @@ callout = { metric = "error_rate", after = 0.668, target = 0.001 }
 snapshot = "backup.kbarch"
 title = "A second matcher card"
 title_es = "Una segunda tarjeta de matchers"
+title_pt = "Um segundo cartão de matcher"
 caption = "Now two matcher cards read the same log, and each partition still has one writer at a time. When Matchers A dies, Matchers B takes every new order at once. No order fails, and p95 stays near 19 ms."
 caption_es = "Ahora dos tarjetas de matchers leen el mismo log, y cada partición sigue teniendo un solo escritor cada vez. Cuando cae Matchers A, Matchers B recoge al momento cada orden nueva. No falla ninguna orden, y la p95 se queda cerca de 19 ms."
+caption_pt = "Agora dois cartões de matcher leem o mesmo log, e cada partição continua com um escritor por vez. Quando Matchers A morre, Matchers B assume todas as novas ordens na hora. Nenhuma ordem falha, e a p95 fica perto de 19 ms."
 focus = ["stream", "m", "m_b"]
 run = { test = "matcher-dies", start_s = 16 }
 callout = { metric = "error_rate", before = 0.668, after = 0, target = 0.001 }
@@ -40,8 +48,10 @@ callout = { metric = "error_rate", before = 0.668, after = 0, target = 0.001 }
 snapshot = "reference.kbarch"
 title = "The market opens"
 title_es = "Abre el mercado"
+title_pt = "O mercado abre"
 caption = "At 20 seconds orders quadruple for 10 seconds. With 48 partitions there are only 48 writers, and about 16% of the orders failed. The reference has 128 partitions and 6 gateway instances, and no order fails."
 caption_es = "A los 20 segundos las órdenes se cuadruplican durante 10 segundos. Con 48 particiones solo hay 48 escritores, y fallaba cerca del 16 % de las órdenes. La referencia tiene 128 particiones y 6 instancias de gateway, y no falla ninguna orden."
+caption_pt = "Aos 20 segundos, as ordens quadruplicam por 10 segundos. Com 48 partições há só 48 escritores, e cerca de 16% das ordens falharam. A referência tem 128 partições e 6 instâncias de gateway, e nenhuma ordem falha."
 focus = ["gw", "stream"]
 run = { test = "market-open", start_s = 16 }
 callout = { metric = "error_rate", before = 0.159, after = 0, target = 0.001 }
@@ -49,17 +59,23 @@ callout = { metric = "error_rate", before = 0.159, after = 0, target = 0.001 }
 [[quiz]]
 q = "When the only Matchers card died, about 67% of orders counted as errors. Why was none of them lost?"
 q_es = "Cuando caía la única tarjeta Matchers, cerca del 67 % de las órdenes contaban como errores. ¿Por qué no se perdía ninguna?"
+q_pt = "Quando o único cartão Matchers morreu, cerca de 67% das ordens contaram como erros. Por que nenhuma delas se perdeu?"
 options = ["The durable log keeps every order until a matcher reads it", "The Order gateway retried each order until it was matched", "The Order books in Redis stored the unmatched orders", "The Order gateway rejected new orders once matching stopped"]
 options_es = ["El log duradero guarda cada orden hasta que un matcher la lee", "El Order gateway reintentaba cada orden hasta que se casaba", "Los Order books en Redis guardaban las órdenes sin casar", "El Order gateway rechazaba las órdenes nuevas en cuanto se dejaba de casar"]
+options_pt = ["O log durável guarda cada ordem até que um matcher a leia", "O Order gateway fazia novas tentativas com cada ordem até ela ser casada", "Os Order books no Redis guardavam as ordens não casadas", "O Order gateway rejeitava novas ordens quando o casamento parava"]
 answer = 0
 why = "The gateway appends each order to the durable Kafka log first, so an order that nobody matched is still there, waiting for a matcher."
 why_es = "El gateway añade primero cada orden al log duradero de Kafka, así que una orden que nadie ha casado sigue ahí, esperando a un matcher."
+why_pt = "O gateway anexa cada ordem primeiro ao log durável do Kafka, então uma ordem que ninguém casou continua lá, esperando um matcher."
 
 [[quiz]]
 q = "At market open, why did 48 partitions fail about 16% of orders while 128 passed?"
 q_es = "En la apertura del mercado, ¿por qué con 48 particiones fallaba cerca del 16 % de las órdenes y con 128 no?"
+q_pt = "Na abertura do mercado, por que 48 partições fizeram cerca de 16% das ordens falharem enquanto 128 passaram?"
 options = ["Each partition keeps a copy of the whole order book", "More partitions let two matchers write the same symbol at once", "With fewer partitions the log stops being durable under load", "Each partition has one writer, so the partition count caps how many orders are matched at once"]
 options_es = ["Cada partición guarda una copia del libro de órdenes entero", "Más particiones permiten que dos matchers escriban el mismo símbolo a la vez", "Con menos particiones el log deja de ser duradero bajo carga", "Cada partición tiene un solo escritor, así que el número de particiones limita cuántas órdenes se casan a la vez"]
+options_pt = ["Cada partição guarda uma cópia do livro de ordens inteiro", "Mais partições deixam dois matchers escreverem o mesmo símbolo ao mesmo tempo", "Com menos partições o log deixa de ser durável sob carga", "Cada partição tem um escritor, então o número de partições limita quantas ordens são casadas ao mesmo tempo"]
 answer = 3
 why = "One writer per partition keeps each symbol's orders in order, but it also means 48 partitions are only 48 writers. The reference adds partitions, and gateway instances, to carry the open."
 why_es = "Un solo escritor por partición mantiene en orden las órdenes de cada símbolo, pero también significa que 48 particiones son solo 48 escritores. La referencia añade particiones, e instancias de gateway, para aguantar la apertura."
+why_pt = "Um escritor por partição mantém as ordens de cada símbolo em ordem, mas também significa que 48 partições são só 48 escritores. A referência adiciona partições, e instâncias de gateway, para aguentar a abertura."

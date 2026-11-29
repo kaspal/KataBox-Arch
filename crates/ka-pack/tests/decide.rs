@@ -87,6 +87,8 @@ fn glossary_terms_must_be_used_in_the_content() {
         definition: "d".into(),
         definition_es: "d".into(),
         see: None,
+        term_pt: None,
+        definition_pt: None,
     };
     let issues = validate_glossary(
         &[t("p95", "p95"), t("zz", "Zebra sharding")],

@@ -82,8 +82,14 @@ pub fn sample_toml(def: &SampleDef) -> String {
     let _ = writeln!(s, "number = {}", def.number);
     let _ = writeln!(s, "title = {}", q(&def.title));
     let _ = writeln!(s, "title_es = {}", q(&def.title_es));
+    if let Some(v) = &def.title_pt {
+        let _ = writeln!(s, "title_pt = {}", q(v));
+    }
     let _ = writeln!(s, "summary = {}", q(&def.summary));
     let _ = writeln!(s, "summary_es = {}", q(&def.summary_es));
+    if let Some(v) = &def.summary_pt {
+        let _ = writeln!(s, "summary_pt = {}", q(v));
+    }
     if let Some(p) = &def.problem {
         let _ = writeln!(s, "problem = {}", q(p));
     }
@@ -95,8 +101,14 @@ pub fn sample_toml(def: &SampleDef) -> String {
         let _ = writeln!(s, "snapshot = {}", q(&st.snapshot));
         let _ = writeln!(s, "title = {}", q(&st.title));
         let _ = writeln!(s, "title_es = {}", q(&st.title_es));
+        if let Some(v) = &st.title_pt {
+            let _ = writeln!(s, "title_pt = {}", q(v));
+        }
         let _ = writeln!(s, "caption = {}", q(&st.caption));
         let _ = writeln!(s, "caption_es = {}", q(&st.caption_es));
+        if let Some(v) = &st.caption_pt {
+            let _ = writeln!(s, "caption_pt = {}", q(v));
+        }
         if !st.focus.is_empty() {
             let ids: Vec<String> = st.focus.iter().map(|f| q(f)).collect();
             let _ = writeln!(s, "focus = [{}]", ids.join(", "));
@@ -130,11 +142,20 @@ pub fn sample_toml(def: &SampleDef) -> String {
         let _ = writeln!(s, "\n[[quiz]]");
         let _ = writeln!(s, "q = {}", q(&qq.q));
         let _ = writeln!(s, "q_es = {}", q(&qq.q_es));
+        if let Some(v) = &qq.q_pt {
+            let _ = writeln!(s, "q_pt = {}", q(v));
+        }
         let _ = writeln!(s, "options = [{}]", list(&qq.options));
         let _ = writeln!(s, "options_es = [{}]", list(&qq.options_es));
+        if !qq.options_pt.is_empty() {
+            let _ = writeln!(s, "options_pt = [{}]", list(&qq.options_pt));
+        }
         let _ = writeln!(s, "answer = {}", qq.answer);
         let _ = writeln!(s, "why = {}", q(&qq.why));
         let _ = writeln!(s, "why_es = {}", q(&qq.why_es));
+        if let Some(v) = &qq.why_pt {
+            let _ = writeln!(s, "why_pt = {}", q(v));
+        }
     }
     s
 }
@@ -190,8 +211,10 @@ pub fn draft_to_sample(
             snapshot: st.snapshot.clone(),
             title: st.title.clone(),
             title_es: st.title_es.clone(),
+            title_pt: st.title_pt.clone(),
             caption: st.caption.clone(),
             caption_es: st.caption_es.clone(),
+            caption_pt: st.caption_pt.clone(),
             focus: st.focus.clone(),
             camera: st.camera,
             run: st.run.clone(),
@@ -203,8 +226,10 @@ pub fn draft_to_sample(
         number: draft.number,
         title: draft.title.clone(),
         title_es: draft.title_es.clone(),
+        title_pt: draft.title_pt.clone(),
         summary: draft.summary.clone(),
         summary_es: draft.summary_es.clone(),
+        summary_pt: draft.summary_pt.clone(),
         problem: draft.problem.clone(),
         tour: false,
         steps,
@@ -416,6 +441,8 @@ pub fn sample_to_draft(def: &SampleDef, snapshots: &BTreeMap<String, Design>) ->
         title_es: def.title_es.clone(),
         summary: def.summary.clone(),
         summary_es: def.summary_es.clone(),
+        title_pt: def.title_pt.clone(),
+        summary_pt: def.summary_pt.clone(),
         problem: def.problem.clone(),
         steps: def
             .steps
@@ -425,8 +452,10 @@ pub fn sample_to_draft(def: &SampleDef, snapshots: &BTreeMap<String, Design>) ->
                 snapshot: st.snapshot.clone(),
                 title: st.title.clone(),
                 title_es: st.title_es.clone(),
+                title_pt: st.title_pt.clone(),
                 caption: st.caption.clone(),
                 caption_es: st.caption_es.clone(),
+                caption_pt: st.caption_pt.clone(),
                 focus: st.focus.clone(),
                 camera: st.camera,
                 run: st.run.clone(),

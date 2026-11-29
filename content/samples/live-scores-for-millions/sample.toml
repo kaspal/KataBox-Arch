@@ -2,16 +2,20 @@ id = "live-scores-for-millions"
 number = 18
 title = "Live scores for millions"
 title_es = "Resultados en directo para millones"
+title_pt = "Placar ao vivo para milhões"
 summary = "Five million fans keep a WebSocket open, and every score update is pushed to all of them. Gateways sized for bursts and for losing one, and clients that reconnect with jitter, keep everyone connected."
 summary_es = "Cinco millones de aficionados mantienen un WebSocket abierto, y cada actualización del marcador se envía a todos. Gateways dimensionados para los picos y para perder uno, y clientes que se reconectan con jitter, mantienen a todo el mundo conectado."
+summary_pt = "Cinco milhões de torcedores mantêm um WebSocket aberto, e cada atualização do placar é enviada a todos eles. Gateways dimensionados para picos e para perder um deles, e clientes que se reconectam com jitter, mantêm todo mundo conectado."
 problem = "live-scores"
 
 [[step]]
 snapshot = "naive.kbarch"
 title = "Millions of open sockets"
 title_es = "Millones de sockets abiertos"
+title_pt = "Milhões de sockets abertos"
 caption = "Each fan keeps a WebSocket open to one of three Socket.IO gateway cards behind the AWS ALB. Every score update is fanned out: pushed down every open connection. Match pages come from Redis, and p95 is about 1 ms."
 caption_es = "Cada aficionado mantiene un WebSocket abierto con una de las tres tarjetas de gateway Socket.IO detrás del AWS ALB. Cada actualización del marcador se reparte: se envía por todas las conexiones abiertas. Las páginas de partido salen de Redis, y la p95 ronda 1 ms."
+caption_pt = "Cada torcedor mantém um WebSocket aberto com um dos três cartões de gateway Socket.IO atrás do AWS ALB. Cada atualização do placar passa por fan-out: é enviada por todas as conexões abertas. As páginas das partidas vêm do Redis, e a p95 fica em cerca de 1 ms."
 focus = ["lb", "ws-1"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", after = 0.994, target = 1000 }
@@ -20,8 +24,10 @@ callout = { metric = "p95_ms", after = 0.994, target = 1000 }
 snapshot = "naive.kbarch"
 title = "A goal in the last minute"
 title_es = "Un gol en el último minuto"
+title_pt = "Um gol no último minuto"
 caption = "At 20 seconds the updates jump tenfold for 10 seconds. The gateways can push 600,000 messages a second and the burst needs 1,000,000. A backlog builds and takes seconds to drain: about 11% of requests fail."
 caption_es = "A los 20 segundos las actualizaciones se multiplican por diez durante 10 segundos. Los gateways pueden enviar 600 000 mensajes por segundo y el pico necesita 1 000 000. Se forma una cola que tarda segundos en vaciarse: falla cerca del 11 % de las peticiones."
+caption_pt = "Aos 20 segundos, as atualizações saltam dez vezes por 10 segundos. Os gateways conseguem enviar 600.000 mensagens por segundo e o pico precisa de 1.000.000. Forma-se um acúmulo que leva segundos para escoar: cerca de 11% das requisições falham."
 focus = ["ws-1", "ws-2", "ws-3"]
 run = { test = "late-goal", start_s = 16 }
 callout = { metric = "error_rate", after = 0.107, target = 0.01 }
@@ -30,8 +36,10 @@ callout = { metric = "error_rate", after = 0.107, target = 0.01 }
 snapshot = "reference.kbarch"
 title = "Headroom for the burst"
 title_es = "Margen para el pico"
+title_pt = "Folga para o pico"
 caption = "Now there are four gateway cards, each pushing up to 200,000 messages a second per instance: 1,600,000 in all. The same goal fits inside that, nothing queues, and no request fails."
 caption_es = "Ahora hay cuatro tarjetas de gateway, y cada instancia envía hasta 200 000 mensajes por segundo: 1 600 000 en total. El mismo gol cabe de sobra, nada se encola y no falla ninguna petición."
+caption_pt = "Agora há quatro cartões de gateway, cada um enviando até 200.000 mensagens por segundo por instância: 1.600.000 no total. O mesmo gol cabe nisso, nada forma fila, e nenhuma requisição falha."
 focus = ["ws-1", "ws-4"]
 run = { test = "late-goal", start_s = 16 }
 callout = { metric = "error_rate", before = 0.107, after = 0, target = 0.01 }
@@ -40,8 +48,10 @@ callout = { metric = "error_rate", before = 0.107, after = 0, target = 0.01 }
 snapshot = "no-jitter.kbarch"
 title = "Everyone reconnects at once"
 title_es = "Todos se reconectan a la vez"
+title_pt = "Todo mundo se reconecta ao mesmo tempo"
 caption = "Same gateways, but the Client has no reconnect jitter. At 20 seconds the first gateway card dies, and all its fans retry in the same instant. The survivors have room for them but can't accept them that fast: about 98% of requests fail."
 caption_es = "Los mismos gateways, pero el Client no tiene jitter de reconexión. A los 20 segundos cae la primera tarjeta de gateway y todos sus aficionados reintentan en el mismo instante. Los supervivientes tienen sitio, pero no pueden aceptarlos tan rápido: falla cerca del 98 % de las peticiones."
+caption_pt = "Os mesmos gateways, mas o Client não tem jitter na reconexão. Aos 20 segundos o primeiro cartão de gateway morre, e todos os seus torcedores tentam de novo no mesmo instante. Os sobreviventes têm espaço para eles, mas não conseguem aceitá-los tão rápido: cerca de 98% das requisições falham."
 focus = ["client", "ws-1"]
 run = { test = "gateway-lost", start_s = 16 }
 callout = { metric = "error_rate", after = 0.978, target = 0.01 }
@@ -50,8 +60,10 @@ callout = { metric = "error_rate", after = 0.978, target = 0.01 }
 snapshot = "reference.kbarch"
 title = "Reconnect with jitter"
 title_es = "Reconectar con jitter"
+title_pt = "Reconexão com jitter"
 caption = "With jitter, each client waits a random 0 to 20 seconds before reconnecting. The same fans now arrive as a steady stream the surviving gateways can accept, and no request fails."
 caption_es = "Con jitter, cada cliente espera un tiempo aleatorio de 0 a 20 segundos antes de reconectarse. Los mismos aficionados llegan ahora como un flujo constante que los gateways supervivientes pueden aceptar, y no falla ninguna petición."
+caption_pt = "Com jitter, cada cliente espera um tempo aleatório de 0 a 20 segundos antes de se reconectar. Os mesmos torcedores agora chegam como um fluxo constante que os gateways sobreviventes conseguem aceitar, e nenhuma requisição falha."
 focus = ["client", "ws-1"]
 run = { test = "gateway-lost", start_s = 16 }
 callout = { metric = "error_rate", before = 0.978, after = 0, target = 0.01 }
@@ -59,17 +71,23 @@ callout = { metric = "error_rate", before = 0.978, after = 0, target = 0.01 }
 [[quiz]]
 q = "When a last-minute goal makes the updates jump tenfold, why do requests fail?"
 q_es = "Cuando un gol en el último minuto multiplica por diez las actualizaciones, ¿por qué fallan peticiones?"
+q_pt = "Quando um gol no último minuto faz as atualizações saltarem dez vezes, por que as requisições falham?"
 options = ["Redis cannot serve the match pages fast enough", "The AWS ALB closes the oldest WebSockets", "Fans open a second WebSocket for each update", "The burst needs 1,000,000 messages a second and the gateways push 600,000, so a backlog builds"]
 options_es = ["Redis no puede servir las páginas del partido a tiempo", "El AWS ALB cierra los WebSockets más antiguos", "Los aficionados abren un segundo WebSocket por cada actualización", "El pico necesita 1 000 000 de mensajes por segundo y los gateways envían 600 000, así que se forma un atasco"]
+options_pt = ["O Redis não consegue servir as páginas das partidas rápido o bastante", "O AWS ALB fecha os WebSockets mais antigos", "Os torcedores abrem um segundo WebSocket para cada atualização", "O pico precisa de 1.000.000 mensagens por segundo e os gateways enviam 600.000, então se forma um acúmulo"]
 answer = 3
 why = "Every update is pushed down every open connection; when the burst needs more messages a second than the gateways can push, a backlog builds and takes seconds to drain."
 why_es = "Cada actualización se envía por cada conexión abierta; cuando el pico necesita más mensajes por segundo de los que pueden enviar los gateways, se forma un atasco que tarda segundos en vaciarse."
+why_pt = "Cada atualização é enviada por todas as conexões abertas; quando o pico precisa de mais mensagens por segundo do que os gateways conseguem enviar, forma-se um acúmulo que leva segundos para escoar."
 
 [[quiz]]
 q = "A gateway card dies and the survivors have room for its fans. Why does reconnect jitter matter?"
 q_es = "Se cae una tarjeta de gateway y las que quedan tienen sitio para sus aficionados. ¿Por qué importa el jitter al reconectar?"
+q_pt = "Um cartão de gateway morre e os sobreviventes têm espaço para os seus torcedores. Por que o jitter na reconexão importa?"
 options = ["Jitter sends the fans back to the card that died", "Spreading retries over 0 to 20 seconds turns them into a steady stream the gateways can accept", "Jitter lowers how many messages each fan receives", "Without jitter the fans never try to reconnect"]
 options_es = ["El jitter devuelve a los aficionados a la tarjeta que se cayó", "Repartir los reintentos entre 0 y 20 segundos los convierte en un flujo constante que los gateways pueden aceptar", "El jitter reduce cuántos mensajes recibe cada aficionado", "Sin jitter los aficionados nunca intentan reconectarse"]
+options_pt = ["O jitter manda os torcedores de volta para o cartão que morreu", "Espalhar as novas tentativas por 0 a 20 segundos as transforma em um fluxo constante que os gateways conseguem aceitar", "O jitter reduz quantas mensagens cada torcedor recebe", "Sem jitter os torcedores nunca tentam se reconectar"]
 answer = 1
 why = "Without jitter all the fans retry in the same instant, faster than the survivors can accept them; a random wait spreads them out, and no request fails."
 why_es = "Sin jitter todos los aficionados reintentan en el mismo instante, más deprisa de lo que las supervivientes pueden aceptarlos; una espera aleatoria los reparte, y no falla ninguna petición."
+why_pt = "Sem jitter, todos os torcedores tentam de novo no mesmo instante, mais rápido do que os sobreviventes conseguem aceitá-los; uma espera aleatória os espalha, e nenhuma requisição falha."

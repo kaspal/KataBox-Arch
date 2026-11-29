@@ -2,16 +2,20 @@ id = "suggestions-in-50-ms"
 number = 30
 title = "Suggestions in 50 ms"
 title_es = "Sugerencias en 50 ms"
+title_pt = "Sugestões em 50 ms"
 summary = "Asking the search index on every keystroke piles the popular prefixes onto one shard. Caching the ready-made top suggestions for each prefix answers almost every keystroke from memory."
 summary_es = "Preguntar al índice de búsqueda en cada pulsación amontona los prefijos populares en un solo shard. Cachear las mejores sugerencias ya calculadas de cada prefijo responde casi todas las pulsaciones desde memoria."
+summary_pt = "Consultar o índice de busca a cada tecla empilha os prefixos populares em um shard. Guardar em cache as melhores sugestões prontas para cada prefixo responde quase toda tecla da memória."
 problem = "typeahead"
 
 [[step]]
 snapshot = "naive.kbarch"
 title = "Every keystroke hits the index"
 title_es = "Cada pulsación llega al índice"
+title_pt = "Cada tecla bate no índice"
 caption = "6,000 keystrokes a second, each one a query to Elasticsearch. Twelve shards look generous, but a popular prefix always lands on the same shard. That shard saturates, the App Servers wait behind it, and about 42% of requests fail."
 caption_es = "6000 pulsaciones por segundo, cada una una consulta a Elasticsearch. Doce shards parecen de sobra, pero un prefijo popular siempre cae en el mismo shard. Ese shard se satura, los App Servers esperan detrás y fallan cerca del 42 % de las peticiones."
+caption_pt = "6.000 teclas por segundo, cada uma uma consulta ao Elasticsearch. Doze shards parecem generosos, mas um prefixo popular sempre cai no mesmo shard. Esse shard satura, os App Servers esperam atrás dele, e cerca de 42% das requisições falham."
 focus = ["app", "index"]
 run = { test = "normal" }
 callout = { metric = "error_rate", after = 0.42, target = 0.001 }
@@ -20,8 +24,10 @@ callout = { metric = "error_rate", after = 0.42, target = 0.001 }
 snapshot = "reference.kbarch"
 title = "Cache the top suggestions"
 title_es = "Cachea las mejores sugerencias"
+title_pt = "Guarde em cache as melhores sugestões"
 caption = "The top suggestions for a prefix barely change within an hour, so the App Servers keep each answer in a Redis cache of prefixes for an hour. Hits never reach the index, and p95 falls from about 620 ms to about 18 ms."
 caption_es = "Las mejores sugerencias de un prefijo apenas cambian en una hora, así que los App Servers guardan cada respuesta en una caché Redis de prefijos durante una hora. Los aciertos nunca llegan al índice, y la p95 baja de unos 620 ms a unos 18 ms."
+caption_pt = "As melhores sugestões de um prefixo quase não mudam em uma hora, então os App Servers guardam cada resposta em um cache Redis de prefixos por uma hora. Os acertos nunca chegam ao índice, e a p95 cai de cerca de 620 ms para cerca de 18 ms."
 focus = ["app", "prefixes"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", before = 620, after = 17.9, target = 60 }
@@ -30,8 +36,10 @@ callout = { metric = "p95_ms", before = 620, after = 17.9, target = 60 }
 snapshot = "reference.kbarch"
 title = "Everyone types the same thing"
 title_es = "Todos escriben lo mismo"
+title_pt = "Todo mundo digita a mesma coisa"
 caption = "At 20 seconds traffic triples and the hot prefixes get even hotter. That is the best case for the cache: more of the keystrokes are hits, the index only sees the rare prefixes, and p95 stays near 18 ms."
 caption_es = "A los 20 segundos el tráfico se triplica y los prefijos populares se vuelven aún más populares. Es el mejor caso para la caché: más pulsaciones aciertan, el índice solo ve los prefijos raros y la p95 se queda cerca de 18 ms."
+caption_pt = "Aos 20 segundos, o tráfego triplica e os prefixos quentes ficam ainda mais quentes. Esse é o melhor caso para o cache: mais teclas são acertos, o índice só vê os prefixos raros, e a p95 fica perto de 18 ms."
 focus = ["prefixes", "index"]
 run = { test = "trending", start_s = 16 }
 callout = { metric = "p95_ms", after = 17.9, target = 60 }
@@ -40,8 +48,10 @@ callout = { metric = "p95_ms", after = 17.9, target = 60 }
 snapshot = "reference.kbarch"
 title = "The index rebuilds"
 title_es = "El índice se reconstruye"
+title_pt = "O índice é reconstruído"
 caption = "From 10 seconds every Elasticsearch query takes 200 ms longer, for 40 seconds. Only the few cache misses feel it. The keystrokes answered from Redis never wait for the index, so p95 stays near 18 ms."
 caption_es = "Desde los 10 segundos cada consulta a Elasticsearch tarda 200 ms más, durante 40 segundos. Solo lo notan los pocos fallos de caché. Las pulsaciones que responde Redis nunca esperan al índice, así que la p95 se queda cerca de 18 ms."
+caption_pt = "A partir de 10 segundos, cada consulta ao Elasticsearch demora 200 ms a mais, por 40 segundos. Só as poucas falhas de cache sentem isso. As teclas respondidas pelo Redis nunca esperam pelo índice, então a p95 fica perto de 18 ms."
 focus = ["prefixes", "index"]
 run = { test = "reindex", start_s = 6 }
 callout = { metric = "p95_ms", after = 17.9, target = 60 }
@@ -49,17 +59,23 @@ callout = { metric = "p95_ms", after = 17.9, target = 60 }
 [[quiz]]
 q = "With twelve Elasticsearch shards, why did about 42% of requests fail?"
 q_es = "Con doce shards de Elasticsearch, ¿por qué falló cerca del 42 % de las peticiones?"
+q_pt = "Com doze shards no Elasticsearch, por que cerca de 42% das requisições falharam?"
 options = ["Twelve shards were too few to hold the whole index", "The App Servers sent each keystroke to all twelve shards", "A popular prefix always lands on the same shard, which saturated", "Elasticsearch rejects queries shorter than three letters"]
 options_es = ["Doce shards eran pocos para guardar todo el índice", "Los App Servers enviaban cada pulsación a los doce shards", "Un prefijo popular siempre cae en el mismo shard, que se saturó", "Elasticsearch rechaza las consultas de menos de tres letras"]
+options_pt = ["Doze shards eram poucos para guardar o índice inteiro", "Os App Servers mandavam cada tecla para os doze shards", "Um prefixo popular sempre cai no mesmo shard, que saturou", "O Elasticsearch rejeita consultas com menos de três letras"]
 answer = 2
 why = "Hot prefixes all hash to one shard, so that shard saturates while the others sit idle, and the App Servers wait behind it."
 why_es = "Los prefijos calientes caen todos en un mismo shard, así que ese shard se satura mientras los demás están ociosos, y los App Servers esperan detrás de él."
+why_pt = "Os prefixos quentes caem todos, pelo hash, em um shard, então esse shard satura enquanto os outros ficam ociosos, e os App Servers esperam atrás dele."
 
 [[quiz]]
 q = "Why is a traffic surge on the hot prefixes the best case for the prefix cache?"
 q_es = "¿Por qué un pico de tráfico en los prefijos calientes es el mejor caso para la caché de prefijos?"
+q_pt = "Por que um pico de tráfego nos prefixos quentes é o melhor caso para o cache de prefixos?"
 options = ["Redis adds shards automatically when traffic grows", "The cache refreshes every entry more often under load", "Elasticsearch answers faster when fewer prefixes are hot", "More of the keystrokes are hits, so the index only sees the rare prefixes"]
 options_es = ["Redis añade shards automáticamente cuando crece el tráfico", "La caché renueva cada entrada más a menudo con carga", "Elasticsearch responde más rápido cuando hay menos prefijos calientes", "Más pulsaciones son aciertos, así que el índice solo ve los prefijos raros"]
+options_pt = ["O Redis adiciona shards automaticamente quando o tráfego cresce", "O cache atualiza cada entrada com mais frequência sob carga", "O Elasticsearch responde mais rápido quando menos prefixos estão quentes", "Mais teclas são acertos, então o índice só vê os prefixos raros"]
 answer = 3
 why = "The hotter a prefix, the more often its cached answer is reused, so the extra traffic is served from memory and never reaches the index."
 why_es = "Cuanto más caliente es un prefijo, más veces se reutiliza su respuesta en caché, así que el tráfico extra se sirve desde memoria y nunca llega al índice."
+why_pt = "Quanto mais quente um prefixo, mais vezes a sua resposta em cache é reutilizada, então o tráfego extra é servido da memória e nunca chega ao índice."

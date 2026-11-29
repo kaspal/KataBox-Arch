@@ -2,42 +2,48 @@ id = "queue-stream-pubsub"
 number = 2
 title = "Queue, stream or pub/sub?"
 title_es = "¿Cola, stream o pub/sub?"
+title_pt = "Fila, stream ou pub/sub?"
 intro = "All three move messages from one part of the system to another without making the sender wait. They differ in who gets each message and whether it is kept."
 intro_es = "Los tres llevan mensajes de una parte del sistema a otra sin hacer esperar a quien envía. Se diferencian en quién recibe cada mensaje y en si se guarda."
+intro_pt = "Os três levam mensagens de uma parte do sistema para outra sem fazer quem envia esperar. Eles diferem em quem recebe cada mensagem e em se ela é guardada."
 start = "who"
 
 [[question]]
 id = "who"
 text = "Who needs each message?"
 text_es = "¿Quién necesita cada mensaje?"
+text_pt = "Quem precisa de cada mensagem?"
 options = [
-  { label = "One worker should handle it", label_es = "Debe procesarlo un solo worker", next = "task", why = "One consumer per message points to a queue or a partitioned stream.", why_es = "Un consumidor por mensaje apunta a una cola o a un stream con particiones." },
-  { label = "Several different services each need a copy", label_es = "Varios servicios distintos necesitan una copia cada uno", next = "replay", why = "Many readers of the same message point to a stream or pub/sub.", why_es = "Muchos lectores del mismo mensaje apuntan a un stream o a pub/sub." },
+  { label = "One worker should handle it", label_es = "Debe procesarlo un solo worker", label_pt = "Um só worker deve processá-la", next = "task", why = "One consumer per message points to a queue or a partitioned stream.", why_es = "Un consumidor por mensaje apunta a una cola o a un stream con particiones.", why_pt = "Um consumidor por mensagem aponta para uma fila ou para um stream com partições." },
+  { label = "Several different services each need a copy", label_es = "Varios servicios distintos necesitan una copia cada uno", label_pt = "Vários serviços diferentes precisam de uma cópia cada um", next = "replay", why = "Many readers of the same message point to a stream or pub/sub.", why_es = "Muchos lectores del mismo mensaje apuntan a un stream o a pub/sub.", why_pt = "Muitos leitores da mesma mensagem apontam para um stream ou para pub/sub." },
 ]
 
 [[question]]
 id = "task"
 text = "What is a message, here?"
 text_es = "¿Qué es aquí un mensaje?"
+text_pt = "O que é uma mensagem, aqui?"
 options = [
-  { label = "A job that may fail and must be retried on its own", label_es = "Un trabajo que puede fallar y hay que reintentar por separado", result = "queue", why = "A queue gives each message its own acknowledgement and retries, and turns bursts into a backlog the workers drain. Add a dead-letter queue for the ones that keep failing.", why_es = "Una cola da a cada mensaje su propia confirmación y sus reintentos, y convierte las ráfagas en una cola pendiente que los workers vacían. Añade una cola de mensajes fallidos para los que siguen fallando." },
-  { label = "One of a high, steady flow of small events that must stay in order per key", label_es = "Uno de un flujo alto y constante de eventos pequeños que deben mantener el orden por clave", result = "stream", why = "A stream keeps order within a partition and handles a high volume. Choose the partition key so that order holds where you need it.", why_es = "Un stream mantiene el orden dentro de una partición y aguanta un volumen alto. Elige la clave de partición para que el orden se cumpla donde lo necesitas." },
+  { label = "A job that may fail and must be retried on its own", label_es = "Un trabajo que puede fallar y hay que reintentar por separado", label_pt = "Um trabalho que pode falhar e precisa de nova tentativa por conta própria", result = "queue", why = "A queue gives each message its own acknowledgement and retries, and turns bursts into a backlog the workers drain. Add a dead-letter queue for the ones that keep failing.", why_es = "Una cola da a cada mensaje su propia confirmación y sus reintentos, y convierte las ráfagas en una cola pendiente que los workers vacían. Añade una cola de mensajes fallidos para los que siguen fallando.", why_pt = "Uma fila dá a cada mensagem sua própria confirmação e suas novas tentativas, e transforma rajadas em um backlog que os workers esvaziam. Adicione uma fila de mensagens mortas (DLQ) para as que continuam falhando." },
+  { label = "One of a high, steady flow of small events that must stay in order per key", label_es = "Uno de un flujo alto y constante de eventos pequeños que deben mantener el orden por clave", label_pt = "Um de um fluxo alto e constante de eventos pequenos que precisam manter a ordem por chave", result = "stream", why = "A stream keeps order within a partition and handles a high volume. Choose the partition key so that order holds where you need it.", why_es = "Un stream mantiene el orden dentro de una partición y aguanta un volumen alto. Elige la clave de partición para que el orden se cumpla donde lo necesitas.", why_pt = "Um stream mantém a ordem dentro de uma partição e aguenta um volume alto. Escolha a chave de partição para que a ordem valha onde você precisa." },
 ]
 
 [[question]]
 id = "replay"
 text = "Will a reader need to re-read old messages, or catch up after being down?"
 text_es = "¿Necesitará algún lector volver a leer mensajes antiguos, o ponerse al día tras una caída?"
+text_pt = "Algum leitor vai precisar reler mensagens antigas, ou se atualizar depois de ficar fora do ar?"
 options = [
-  { label = "Yes, history matters", label_es = "Sí, el historial importa", result = "stream", why = "A stream keeps a durable log. Each reader tracks its own position and can go back or catch up at its own pace.", why_es = "Un stream guarda un registro duradero. Cada lector lleva su propia posición y puede volver atrás o ponerse al día a su ritmo." },
-  { label = "No, only new messages matter", label_es = "No, solo importan los mensajes nuevos", next = "live", why = "Without replay, a lighter option may do.", why_es = "Sin necesidad de releer, puede bastar una opción más ligera." },
+  { label = "Yes, history matters", label_es = "Sí, el historial importa", label_pt = "Sim, o histórico importa", result = "stream", why = "A stream keeps a durable log. Each reader tracks its own position and can go back or catch up at its own pace.", why_es = "Un stream guarda un registro duradero. Cada lector lleva su propia posición y puede volver atrás o ponerse al día a su ritmo.", why_pt = "Um stream guarda um log durável. Cada leitor acompanha sua própria posição e pode voltar ou se atualizar no seu ritmo." },
+  { label = "No, only new messages matter", label_es = "No, solo importan los mensajes nuevos", label_pt = "Não, só as mensagens novas importam", next = "live", why = "Without replay, a lighter option may do.", why_es = "Sin necesidad de releer, puede bastar una opción más ligera.", why_pt = "Sem precisar reler, uma opção mais leve pode bastar." },
 ]
 
 [[question]]
 id = "live"
 text = "Must every subscriber hear about each message right away?"
 text_es = "¿Debe enterarse cada suscriptor de cada mensaje al momento?"
+text_pt = "Todo assinante precisa saber de cada mensagem na hora?"
 options = [
-  { label = "Yes, for example chat servers passing messages to each other", label_es = "Sí, por ejemplo servidores de chat que se pasan mensajes", result = "pubsub", why = "Pub/sub pushes a copy to every subscriber, and the publisher does not need to know who listens. The load multiplies by the number of subscribers.", why_es = "Pub/sub envía una copia a cada suscriptor, y quien publica no necesita saber quién escucha. La carga se multiplica por el número de suscriptores." },
-  { label = "No, some subscribers are slow and must not lose messages in a burst", label_es = "No, algunos suscriptores son lentos y no deben perder mensajes en una ráfaga", result = "stream", why = "Pub/sub buffers little or nothing. A stream holds the messages, so a slow reader falls behind without losing them.", why_es = "Pub/sub guarda poco o nada. Un stream conserva los mensajes, así que un lector lento se retrasa sin perderlos." },
+  { label = "Yes, for example chat servers passing messages to each other", label_es = "Sí, por ejemplo servidores de chat que se pasan mensajes", label_pt = "Sim, por exemplo servidores de chat passando mensagens entre si", result = "pubsub", why = "Pub/sub pushes a copy to every subscriber, and the publisher does not need to know who listens. The load multiplies by the number of subscribers.", why_es = "Pub/sub envía una copia a cada suscriptor, y quien publica no necesita saber quién escucha. La carga se multiplica por el número de suscriptores.", why_pt = "O pub/sub envia uma cópia para cada assinante, e quem publica não precisa saber quem escuta. A carga se multiplica pelo número de assinantes." },
+  { label = "No, some subscribers are slow and must not lose messages in a burst", label_es = "No, algunos suscriptores son lentos y no deben perder mensajes en una ráfaga", label_pt = "Não, alguns assinantes são lentos e não podem perder mensagens em uma rajada", result = "stream", why = "Pub/sub buffers little or nothing. A stream holds the messages, so a slow reader falls behind without losing them.", why_es = "Pub/sub guarda poco o nada. Un stream conserva los mensajes, así que un lector lento se retrasa sin perderlos.", why_pt = "O pub/sub guarda pouco ou nada. Um stream retém as mensagens, então um leitor lento fica para trás sem perdê-las." },
 ]

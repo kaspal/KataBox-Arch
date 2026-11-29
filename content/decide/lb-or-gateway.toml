@@ -2,43 +2,49 @@ id = "lb-or-gateway"
 number = 4
 title = "Load balancer or API gateway?"
 title_es = "¿Balanceador de carga o API Gateway?"
+title_pt = "Balanceador de carga ou API gateway?"
 intro = "Both stand in front of your servers and pass requests on. A load balancer spreads traffic over copies of the same thing. An API gateway is one front door for many APIs, with checks on every call."
 intro_es = "Los dos están delante de tus servidores y pasan las peticiones. Un balanceador de carga reparte el tráfico entre copias de lo mismo. Un API Gateway es una sola puerta para muchas API, con comprobaciones en cada llamada."
+intro_pt = "Os dois ficam na frente dos seus servidores e repassam as requisições. Um balanceador de carga distribui o tráfego entre cópias da mesma coisa. Um API gateway é uma única porta de entrada para muitas APIs, com verificações em cada chamada."
 start = "behind"
 
 [[question]]
 id = "behind"
 text = "What sits behind the front door?"
 text_es = "¿Qué hay detrás de la puerta de entrada?"
+text_pt = "O que fica atrás da porta de entrada?"
 options = [
-  { label = "Copies of the same app server", label_es = "Copias del mismo servidor de aplicaciones", next = "checks", why = "Spreading the load is the first need. The next question asks whether anything else is.", why_es = "Repartir la carga es la primera necesidad. La siguiente pregunta es si hace falta algo más." },
-  { label = "Several different services behind one API", label_es = "Varios servicios distintos detrás de una API", next = "callers", why = "Routing to different services is gateway work, but only if the callers need it.", why_es = "Enrutar a servicios distintos es trabajo de un gateway, pero solo si quien llama lo necesita." },
+  { label = "Copies of the same app server", label_es = "Copias del mismo servidor de aplicaciones", label_pt = "Cópias do mesmo servidor de aplicação", next = "checks", why = "Spreading the load is the first need. The next question asks whether anything else is.", why_es = "Repartir la carga es la primera necesidad. La siguiente pregunta es si hace falta algo más.", why_pt = "Distribuir a carga é a primeira necessidade. A próxima pergunta é se é preciso mais alguma coisa." },
+  { label = "Several different services behind one API", label_es = "Varios servicios distintos detrás de una API", label_pt = "Vários serviços diferentes atrás de uma API", next = "callers", why = "Routing to different services is gateway work, but only if the callers need it.", why_es = "Enrutar a servicios distintos es trabajo de un gateway, pero solo si quien llama lo necesita.", why_pt = "Rotear para serviços diferentes é trabalho de gateway, mas só se quem chama precisar disso." },
 ]
 
 [[question]]
 id = "checks"
 text = "Does every request need checks before it reaches the app?"
 text_es = "¿Necesita cada petición comprobaciones antes de llegar a la aplicación?"
+text_pt = "Toda requisição precisa de verificações antes de chegar à aplicação?"
 options = [
-  { label = "No, only spread the load and skip dead servers", label_es = "No, solo repartir la carga y esquivar los servidores caídos", result = "lb", why = "A load balancer does that, adds very little time, and lets you add servers without changing the clients.", why_es = "Un balanceador de carga hace eso, añade muy poco tiempo y te deja añadir servidores sin cambiar los clientes." },
-  { label = "Only a cap on how fast each caller may send", label_es = "Solo un tope a lo rápido que puede enviar cada cliente", result = "ratelimit", why = "A rate limiter in front stops one caller from starving the rest. Keep a load balancer behind it for the servers.", why_es = "Un limitador de tasa delante impide que un cliente deje sin servicio al resto. Mantén un balanceador detrás para los servidores." },
-  { label = "Yes: authentication, quotas, versioning", label_es = "Sí: autenticación, cuotas, versiones", result = "gateway", why = "A gateway keeps these shared concerns in one place, so the app does not repeat them.", why_es = "Un gateway reúne estas funciones comunes en un solo sitio, para que la aplicación no las repita." },
+  { label = "No, only spread the load and skip dead servers", label_es = "No, solo repartir la carga y esquivar los servidores caídos", label_pt = "Não, só distribuir a carga e pular os servidores fora do ar", result = "lb", why = "A load balancer does that, adds very little time, and lets you add servers without changing the clients.", why_es = "Un balanceador de carga hace eso, añade muy poco tiempo y te deja añadir servidores sin cambiar los clientes.", why_pt = "Um balanceador de carga faz isso, acrescenta muito pouco tempo e deixa você adicionar servidores sem mudar os clientes." },
+  { label = "Only a cap on how fast each caller may send", label_es = "Solo un tope a lo rápido que puede enviar cada cliente", label_pt = "Só um limite de quão rápido cada cliente pode enviar", result = "ratelimit", why = "A rate limiter in front stops one caller from starving the rest. Keep a load balancer behind it for the servers.", why_es = "Un limitador de tasa delante impide que un cliente deje sin servicio al resto. Mantén un balanceador detrás para los servidores.", why_pt = "Um limitador de taxa na frente impede que um cliente deixe os outros sem atendimento. Mantenha um balanceador de carga atrás dele para os servidores." },
+  { label = "Yes: authentication, quotas, versioning", label_es = "Sí: autenticación, cuotas, versiones", label_pt = "Sim: autenticação, cotas, versionamento", result = "gateway", why = "A gateway keeps these shared concerns in one place, so the app does not repeat them.", why_es = "Un gateway reúne estas funciones comunes en un solo sitio, para que la aplicación no las repita.", why_pt = "Um gateway reúne essas funções comuns em um só lugar, para que a aplicação não as repita." },
 ]
 
 [[question]]
 id = "callers"
 text = "Who calls these services?"
 text_es = "¿Quién llama a estos servicios?"
+text_pt = "Quem chama esses serviços?"
 options = [
-  { label = "Clients outside, such as apps or other developers", label_es = "Clientes de fuera, como aplicaciones u otros desarrolladores", next = "budget", why = "Outside callers usually need one stable API with keys, but the latency budget matters too.", why_es = "Quien llama desde fuera suele necesitar una API estable con claves, pero el margen de latencia también importa." },
-  { label = "Only your own services, inside the system", label_es = "Solo tus propios servicios, dentro del sistema", result = "lb", why = "Internal traffic from service to service rarely needs a gateway. A load balancer in front of each service is enough.", why_es = "El tráfico interno entre servicios rara vez necesita un gateway. Basta con un balanceador delante de cada servicio." },
+  { label = "Clients outside, such as apps or other developers", label_es = "Clientes de fuera, como aplicaciones u otros desarrolladores", label_pt = "Clientes de fora, como apps ou outros desenvolvedores", next = "budget", why = "Outside callers usually need one stable API with keys, but the latency budget matters too.", why_es = "Quien llama desde fuera suele necesitar una API estable con claves, pero el margen de latencia también importa.", why_pt = "Quem chama de fora geralmente precisa de uma API estável com chaves, mas o orçamento de latência também importa." },
+  { label = "Only your own services, inside the system", label_es = "Solo tus propios servicios, dentro del sistema", label_pt = "Só os seus próprios serviços, dentro do sistema", result = "lb", why = "Internal traffic from service to service rarely needs a gateway. A load balancer in front of each service is enough.", why_es = "El tráfico interno entre servicios rara vez necesita un gateway. Basta con un balanceador delante de cada servicio.", why_pt = "O tráfego interno de serviço para serviço raramente precisa de um gateway. Um balanceador de carga na frente de cada serviço basta." },
 ]
 
 [[question]]
 id = "budget"
 text = "Is the latency budget very tight?"
 text_es = "¿Es el margen de latencia muy justo?"
+text_pt = "O orçamento de latência é muito apertado?"
 options = [
-  { label = "No, a few extra milliseconds are fine", label_es = "No, unos milisegundos más no importan", result = "gateway", why = "A gateway gives outside clients one stable API while the services behind it change. Size it so that it does not become the bottleneck.", why_es = "Un gateway da a los clientes de fuera una API estable mientras cambian los servicios de detrás. Dimensiónalo para que no sea el cuello de botella." },
-  { label = "Yes, every millisecond counts", label_es = "Sí, cada milisegundo cuenta", result = "lb", why = "A load balancer adds far less time than a gateway. Do the checks in the services instead.", why_es = "Un balanceador añade mucho menos tiempo que un gateway. Haz las comprobaciones en los propios servicios." },
+  { label = "No, a few extra milliseconds are fine", label_es = "No, unos milisegundos más no importan", label_pt = "Não, alguns milissegundos a mais não têm problema", result = "gateway", why = "A gateway gives outside clients one stable API while the services behind it change. Size it so that it does not become the bottleneck.", why_es = "Un gateway da a los clientes de fuera una API estable mientras cambian los servicios de detrás. Dimensiónalo para que no sea el cuello de botella.", why_pt = "Um gateway dá aos clientes de fora uma API estável enquanto os serviços por trás dele mudam. Dimensione-o para que não vire o gargalo." },
+  { label = "Yes, every millisecond counts", label_es = "Sí, cada milisegundo cuenta", label_pt = "Sim, cada milissegundo conta", result = "lb", why = "A load balancer adds far less time than a gateway. Do the checks in the services instead.", why_es = "Un balanceador añade mucho menos tiempo que un gateway. Haz las comprobaciones en los propios servicios.", why_pt = "Um balanceador de carga acrescenta bem menos tempo que um gateway. Faça as verificações nos próprios serviços." },
 ]

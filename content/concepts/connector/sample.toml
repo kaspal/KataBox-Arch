@@ -2,16 +2,20 @@ id = "connector"
 number = 38
 title = "Data connector"
 title_es = "Conector de datos"
+title_pt = "Conector de dados"
 summary = "Copies every change from a database's log to another store, so the app writes only once. The copy always trails the source a little; tasks in parallel keep the lag short."
 summary_es = "Copia cada cambio del registro de una base de datos a otro almacén, así que la aplicación escribe una sola vez. La copia siempre va un poco por detrás del origen; las tareas en paralelo mantienen corto el retraso."
+summary_pt = "Copia cada mudança do log de um banco de dados para outro armazenamento, então a aplicação escreve uma vez só. A cópia sempre fica um pouco atrás da origem; tarefas em paralelo mantêm o atraso curto."
 problem = "de-cdc-to-warehouse"
 
 [[step]]
 snapshot = "four-tasks.kbarch"
 title = "Changes copied from the log"
 title_es = "Cambios copiados del registro"
+title_pt = "Mudanças copiadas do log"
 caption = "The App Servers write orders to PostgreSQL only. Change data capture publishes each committed change to Kafka, and Kafka Connect loads it into Snowflake. With its default four tasks, Snowflake trails PostgreSQL by about 14 s at p95."
 caption_es = "Los App Servers escriben los pedidos solo en PostgreSQL. La captura de cambios publica cada cambio confirmado en Kafka, y Kafka Connect lo carga en Snowflake. Con sus cuatro tareas por defecto, Snowflake va unos 14 s por detrás de PostgreSQL en la p95."
+caption_pt = "Os App Servers escrevem os pedidos só no PostgreSQL. A captura de dados de mudança publica cada mudança confirmada no Kafka, e o Kafka Connect a carrega no Snowflake. Com suas quatro tarefas padrão, o Snowflake fica cerca de 14 s atrás do PostgreSQL na p95."
 focus = ["orders", "changes", "loader"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", after = 13900 }
@@ -20,8 +24,10 @@ callout = { metric = "p95_ms", after = 13900 }
 snapshot = "four-tasks.kbarch"
 title = "A flash sale piles up changes"
 title_es = "Una venta flash acumula cambios"
+title_pt = "Uma venda relâmpago acumula mudanças"
 caption = "A flash sale triples the changes for 30 seconds. Four tasks can't load them as fast as they arrive, so they wait in Kafka. Nothing is lost, but Snowflake falls about 66 s behind at p95, past the 15 s target."
 caption_es = "Una venta flash triplica los cambios durante 30 segundos. Cuatro tareas no pueden cargarlos tan rápido como llegan, así que esperan en Kafka. No se pierde nada, pero Snowflake se queda unos 66 s por detrás en la p95, por encima del objetivo de 15 s."
+caption_pt = "Uma venda relâmpago triplica as mudanças por 30 segundos. Quatro tarefas não conseguem carregá-las tão rápido quanto chegam, então elas esperam no Kafka. Nada se perde, mas o Snowflake fica cerca de 66 s atrás na p95, acima da meta de 15 s."
 focus = ["changes", "loader", "dwh"]
 run = { test = "write-burst", start_s = 16 }
 callout = { metric = "p95_ms", after = 66400, target = 15000 }
@@ -30,8 +36,10 @@ callout = { metric = "p95_ms", after = 66400, target = 15000 }
 snapshot = "more-tasks.kbarch"
 title = "More tasks in parallel"
 title_es = "Más tareas en paralelo"
+title_pt = "Mais tarefas em paralelo"
 caption = "Kafka Connect with two instances of 12 tasks loads 24 changes at once, one per Kafka partition. The flash sale passes with Snowflake about 740 ms behind at p95."
 caption_es = "Kafka Connect con dos instancias de 12 tareas carga 24 cambios a la vez, uno por partición de Kafka. La venta flash pasa con Snowflake unos 740 ms por detrás en la p95."
+caption_pt = "O Kafka Connect com duas instâncias de 12 tarefas carrega 24 mudanças de uma vez, uma por partição do Kafka. A venda relâmpago passa com o Snowflake cerca de 740 ms atrás na p95."
 focus = ["changes", "loader", "dwh"]
 run = { test = "write-burst", start_s = 16 }
 callout = { metric = "p95_ms", before = 66400, after = 741, target = 15000 }

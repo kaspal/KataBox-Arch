@@ -2,16 +2,20 @@ id = "finding-the-nearest-driver"
 number = 32
 title = "Finding the nearest driver"
 title_es = "Encontrar el conductor más cercano"
+title_pt = "Encontrando o motorista mais próximo"
 summary = "Every driver keeps reporting their location, and one PostgreSQL cannot take that stream in a surge. Spreading the pings over Cassandra partitions, with nearby drivers kept in Redis, holds it."
 summary_es = "Cada conductor envía su ubicación sin parar, y una sola PostgreSQL no aguanta ese flujo en un pico. Repartir los avisos entre particiones de Cassandra, con los conductores cercanos en Redis, lo aguanta."
+summary_pt = "Cada motorista fica informando sua localização, e um único PostgreSQL não aguenta esse fluxo em um pico. Espalhar os pings por partições do Cassandra, com os motoristas próximos guardados no Redis, segura o tranco."
 problem = "ride-sharing"
 
 [[step]]
 snapshot = "naive.kbarch"
 title = "A stream of locations"
 title_es = "Un flujo de ubicaciones"
+title_pt = "Um fluxo de localizações"
 caption = "98% of the 15,000 requests a second are drivers reporting where they are. The Location API writes each one to PostgreSQL, while ride requests read a Redis index of nearby drivers. On a normal day p95 is about 31 ms."
 caption_es = "El 98 % de las 15 000 peticiones por segundo son conductores diciendo dónde están. La Location API escribe cada una en PostgreSQL, mientras las peticiones de viaje leen un índice Redis de conductores cercanos. En un día normal la p95 ronda los 31 ms."
+caption_pt = "98% das 15.000 requisições por segundo são motoristas informando onde estão. A Location API grava cada uma no PostgreSQL, enquanto os pedidos de corrida leem um índice Redis de motoristas próximos. Em um dia normal a p95 fica em cerca de 31 ms."
 focus = ["app", "db", "index"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", after = 31.2, target = 60 }
@@ -20,8 +24,10 @@ callout = { metric = "p95_ms", after = 31.2, target = 60 }
 snapshot = "naive.kbarch"
 title = "A city-wide surge"
 title_es = "Un pico en toda la ciudad"
+title_pt = "Um pico na cidade inteira"
 caption = "At 15 seconds traffic triples for 25 seconds. Every ping is a write to the one PostgreSQL, its connections run out, the Location API's slots pile up behind it, and about 44% of the whole run fails."
 caption_es = "A los 15 segundos el tráfico se triplica durante 25 segundos. Cada aviso es una escritura en la única PostgreSQL, sus conexiones se agotan, los huecos de la Location API se acumulan detrás y falla cerca del 44 % de toda la ejecución."
+caption_pt = "Aos 15 segundos o tráfego triplica por 25 segundos. Cada ping é uma escrita no único PostgreSQL, suas conexões se esgotam, os slots da Location API se acumulam atrás dele, e cerca de 44% de toda a execução falha."
 focus = ["app", "db"]
 run = { test = "surge", start_s = 11 }
 callout = { metric = "error_rate", after = 0.442, target = 0.001 }
@@ -30,8 +36,10 @@ callout = { metric = "error_rate", after = 0.442, target = 0.001 }
 snapshot = "reference.kbarch"
 title = "Partition the pings"
 title_es = "Particiona los avisos"
+title_pt = "Particione os pings"
 caption = "Now pings go to Cassandra with 16 partitions. Each driver's key always lands on the same partition, so the writes split sixteen ways. The same surge passes with no errors and p95 near 23 ms, for about $4,609 a month instead of $869."
 caption_es = "Ahora los avisos van a Cassandra con 16 particiones. La clave de cada conductor cae siempre en la misma partición, así que las escrituras se reparten entre dieciséis. El mismo pico pasa sin errores y con la p95 cerca de 23 ms, por unos 4609 $ al mes en vez de 869 $."
+caption_pt = "Agora os pings vão para o Cassandra com 16 partições. A chave de cada motorista sempre cai na mesma partição, então as escritas se dividem em dezesseis. O mesmo pico passa sem erros e com a p95 perto de 23 ms, por cerca de $4.609 por mês em vez de $869."
 focus = ["app", "locations"]
 run = { test = "surge", start_s = 11 }
 callout = { metric = "error_rate", before = 0.442, after = 0, target = 0.001 }
@@ -40,8 +48,10 @@ callout = { metric = "error_rate", before = 0.442, after = 0, target = 0.001 }
 snapshot = "reference.kbarch"
 title = "Everyone at the stadium"
 title_es = "Todos en el estadio"
+title_pt = "Todo mundo no estádio"
 caption = "After a match, a few drivers send far more pings than the rest, so one partition gets more than its share. With 16 partitions even the hot one keeps up: errors stay near 0.03%, under the 0.1% target."
 caption_es = "Tras un partido, unos pocos conductores envían muchos más avisos que el resto, así que una partición recibe más de lo que le toca. Con 16 particiones incluso la caliente da abasto: los errores se quedan cerca del 0,03 %, por debajo del objetivo del 0,1 %."
+caption_pt = "Depois de um jogo, alguns motoristas enviam muito mais pings que o resto, então uma partição recebe mais que sua parte. Com 16 partições até a mais quente dá conta: os erros ficam perto de 0,03%, abaixo da meta de 0,1%."
 focus = ["locations"]
 run = { test = "hot-area" }
 callout = { metric = "error_rate", after = 0.0003, target = 0.001 }
@@ -49,17 +59,23 @@ callout = { metric = "error_rate", after = 0.0003, target = 0.001 }
 [[quiz]]
 q = "During the city-wide surge, why did about 44% of the run fail?"
 q_es = "Durante el pico en toda la ciudad, ¿por qué fallaba cerca del 44 % de la ejecución?"
+q_pt = "Durante o pico na cidade inteira, por que cerca de 44% da execução falhou?"
 options = ["The Redis index of nearby drivers ran out of memory", "Ride requests crowded out the location pings at the Location API", "Drivers' phones sent pings with the wrong keys", "Every ping was a write to one PostgreSQL, whose connections ran out"]
 options_es = ["El índice Redis de conductores cercanos se quedaba sin memoria", "Las peticiones de viaje desplazaban a los avisos de ubicación en la Location API", "Los móviles de los conductores enviaban avisos con claves erróneas", "Cada aviso era una escritura en una única PostgreSQL, cuyas conexiones se agotaban"]
+options_pt = ["O índice Redis de motoristas próximos ficou sem memória", "Os pedidos de corrida tiraram espaço dos pings de localização na Location API", "Os celulares dos motoristas enviaram pings com as chaves erradas", "Cada ping era uma escrita em um único PostgreSQL, cujas conexões se esgotaram"]
 answer = 3
 why = "98% of the traffic is location pings, all writing to one database. When its connections ran out, the Location API's slots piled up behind it."
 why_es = "El 98 % del tráfico son avisos de ubicación, y todos escriben en una sola base de datos. Cuando se agotaban sus conexiones, los huecos de la Location API se acumulaban detrás."
+why_pt = "98% do tráfego são pings de localização, todos gravando em um único banco de dados. Quando as conexões dele se esgotaram, os slots da Location API se acumularam atrás dele."
 
 [[quiz]]
 q = "Why does moving the pings to Cassandra with 16 partitions hold the surge?"
 q_es = "¿Por qué pasar los avisos a Cassandra con 16 particiones aguanta el pico?"
+q_pt = "Por que mover os pings para o Cassandra com 16 partições segura o pico?"
 options = ["Cassandra keeps only the latest ping per driver and drops the rest", "Each driver's key always lands on the same partition, so writes split sixteen ways", "Cassandra answers ride requests, so Redis no longer has to", "The 16 partitions each hold a full copy of every ping"]
 options_es = ["Cassandra guarda solo el último aviso de cada conductor y descarta el resto", "La clave de cada conductor cae siempre en la misma partición, así que las escrituras se reparten entre dieciséis", "Cassandra responde a las peticiones de viaje, así que Redis ya no tiene que hacerlo", "Cada una de las 16 particiones guarda una copia completa de cada aviso"]
+options_pt = ["O Cassandra guarda só o ping mais recente de cada motorista e descarta o resto", "A chave de cada motorista sempre cai na mesma partição, então as escritas se dividem em dezesseis", "O Cassandra responde aos pedidos de corrida, então o Redis não precisa mais", "Cada uma das 16 partições guarda uma cópia completa de cada ping"]
 answer = 1
 why = "Partitioning by driver key spreads the write stream over sixteen partitions. It costs more per month, and a hot area loads one partition more, but even that one keeps up."
 why_es = "Particionar por la clave del conductor reparte el flujo de escrituras entre dieciséis particiones. Cuesta más al mes, y una zona caliente carga más una partición, pero incluso esa da abasto."
+why_pt = "Particionar pela chave do motorista espalha o fluxo de escritas por dezesseis partições. Custa mais por mês, e uma área quente carrega mais uma partição, mas até essa dá conta."

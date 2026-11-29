@@ -2,16 +2,20 @@ id = "rag-end-to-end"
 number = 20
 title = "RAG, end to end"
 title_es = "RAG, de principio a fin"
+title_pt = "RAG, de ponta a ponta"
 summary = "Every question is embedded, searched in a vector index and answered by a chat model. The search looks cheap, but a single shard runs out of slots in a surge; shards and a replica keep it answering."
 summary_es = "Cada pregunta se convierte en un embedding, se busca en un índice vectorial y la responde un modelo de chat. La búsqueda parece barata, pero un solo shard se queda sin huecos en un pico; los shards y una réplica la mantienen respondiendo."
+summary_pt = "Cada pergunta vira um embedding, é buscada em um índice vetorial e respondida por um modelo de chat. A busca parece barata, mas um único shard fica sem vagas em um pico; shards e uma réplica a mantêm respondendo."
 problem = "ai-rag-qa"
 
 [[step]]
 snapshot = "naive.kbarch"
 title = "Three calls per question"
 title_es = "Tres llamadas por pregunta"
+title_pt = "Três chamadas por pergunta"
 caption = "Each question makes three calls in a row: Triton turns it into an embedding, a list of numbers; Qdrant finds the 100 nearest passages; vLLM writes the answer. It costs about $10,800 a month, most of it the chat GPUs."
 caption_es = "Cada pregunta hace tres llamadas seguidas: Triton la convierte en un embedding, una lista de números; Qdrant encuentra los 100 pasajes más cercanos; vLLM escribe la respuesta. Cuesta unos 10 800 $ al mes, sobre todo por las GPU del chat."
+caption_pt = "Cada pergunta faz três chamadas em sequência: o Triton a transforma em um embedding, uma lista de números; o Qdrant encontra as 100 passagens mais próximas; o vLLM escreve a resposta. Custa cerca de $10.800 por mês, a maior parte nas GPUs de chat."
 focus = ["embed", "vec", "chat"]
 run = { test = "normal" }
 callout = { metric = "cost_month", after = 10800, target = 20000 }
@@ -20,8 +24,10 @@ callout = { metric = "cost_month", after = 10800, target = 20000 }
 snapshot = "naive.kbarch"
 title = "Questions double"
 title_es = "Las preguntas se duplican"
+title_pt = "As perguntas dobram"
 caption = "At 15 seconds the questions double for 30 seconds. One search is fast, but the single Qdrant shard runs only 16 at a time. Its queue fills and questions are refused before they reach the model: about 23% fail."
 caption_es = "A los 15 segundos las preguntas se duplican durante 30 segundos. Una búsqueda es rápida, pero el único shard de Qdrant solo atiende 16 a la vez. Su cola se llena y se rechazan preguntas antes de llegar al modelo: falla cerca del 23 %."
+caption_pt = "Aos 15 segundos, as perguntas dobram por 30 segundos. Uma busca é rápida, mas o único shard do Qdrant roda só 16 de cada vez. A sua fila enche e as perguntas são recusadas antes de chegar ao modelo: cerca de 23% falham."
 focus = ["vec"]
 run = { test = "surge", start_s = 11 }
 callout = { metric = "error_rate", after = 0.23, target = 0.01 }
@@ -30,8 +36,10 @@ callout = { metric = "error_rate", after = 0.23, target = 0.01 }
 snapshot = "shards.kbarch"
 title = "Two shards"
 title_es = "Dos shards"
+title_pt = "Dois shards"
 caption = "The index is split into two shards. A search takes about as long, but now 32 run at a time. The surge fits: almost no question fails, and p95 for the whole answer is about 5.9 s."
 caption_es = "El índice se divide en dos shards. Una búsqueda tarda casi lo mismo, pero ahora se atienden 32 a la vez. El pico cabe: casi ninguna pregunta falla, y la p95 de la respuesta completa ronda los 5,9 s."
+caption_pt = "O índice é dividido em dois shards. Uma busca demora mais ou menos o mesmo, mas agora 32 rodam de cada vez. O pico cabe: quase nenhuma pergunta falha, e a p95 da resposta inteira fica em cerca de 5,9 s."
 focus = ["vec"]
 run = { test = "surge", start_s = 11 }
 callout = { metric = "error_rate", before = 0.23, after = 0.0001, target = 0.01 }
@@ -40,8 +48,10 @@ callout = { metric = "error_rate", before = 0.23, after = 0.0001, target = 0.01 
 snapshot = "reference.kbarch"
 title = "A replica for launch day"
 title_es = "Una réplica para el lanzamiento"
+title_pt = "Uma réplica para o dia do lançamento"
 caption = "At one and a half times the peak, a Qdrant node dies at 20 seconds for 30 seconds. With one node, about 49% of questions failed. A replica takes every search, and only the questions caught before health checks notice fail: about 1.7%."
 caption_es = "A una vez y media el pico, un nodo de Qdrant cae a los 20 segundos durante 30 segundos. Con un solo nodo fallaba cerca del 49 % de las preguntas. Una réplica recibe todas las búsquedas y solo fallan las atrapadas antes de que las comprobaciones de salud lo noten: cerca del 1,7 %."
+caption_pt = "Com uma vez e meia o pico, um nó do Qdrant morre aos 20 segundos por 30 segundos. Com um nó, cerca de 49% das perguntas falharam. Uma réplica assume todas as buscas, e só falham as perguntas pegas antes de os health checks perceberem: cerca de 1,7%."
 focus = ["vec-a", "vec-b"]
 run = { test = "node-lost", start_s = 16 }
 callout = { metric = "error_rate", before = 0.493, after = 0.0166, target = 0.03 }
@@ -49,17 +59,23 @@ callout = { metric = "error_rate", before = 0.493, after = 0.0166, target = 0.03
 [[quiz]]
 q = "When questions doubled, why did about 23% fail?"
 q_es = "Cuando se duplicaron las preguntas, ¿por qué falló cerca del 23 %?"
+q_pt = "Quando as perguntas dobraram, por que cerca de 23% falharam?"
 options = ["vLLM ran out of GPUs and refused the answers", "The single Qdrant shard runs only 16 searches at a time, and its queue filled", "Triton could not turn the questions into embeddings", "Each search became much slower with more questions"]
 options_es = ["vLLM se quedó sin GPU y rechazó las respuestas", "El único shard de Qdrant ejecuta solo 16 búsquedas a la vez, y su cola se llenó", "Triton no podía convertir las preguntas en embeddings", "Cada búsqueda se volvió mucho más lenta con más preguntas"]
+options_pt = ["O vLLM ficou sem GPUs e recusou as respostas", "O único shard do Qdrant roda só 16 buscas de cada vez, e a sua fila encheu", "O Triton não conseguiu transformar as perguntas em embeddings", "Cada busca ficou muito mais lenta com mais perguntas"]
 answer = 1
 why = "One search is fast, but the shard caps how many run at once; in the surge its queue filled and questions were refused before reaching the model."
 why_es = "Una búsqueda es rápida, pero el shard limita cuántas se ejecutan a la vez; en el pico su cola se llenó y las preguntas se rechazaron antes de llegar al modelo."
+why_pt = "Uma busca é rápida, mas o shard limita quantas rodam ao mesmo tempo; no pico a sua fila encheu e as perguntas foram recusadas antes de chegar ao modelo."
 
 [[quiz]]
 q = "What did splitting the index into two shards change?"
 q_es = "¿Qué cambió al dividir el índice en dos shards?"
+q_pt = "O que mudou ao dividir o índice em dois shards?"
 options = ["Each search became about twice as fast", "Fewer passages are returned for each question", "Twice as many searches run at a time, while each takes about as long", "Questions skip the search when the model is busy"]
 options_es = ["Cada búsqueda se volvió unas dos veces más rápida", "Se devuelven menos pasajes por pregunta", "Se ejecutan el doble de búsquedas a la vez, y cada una tarda más o menos lo mismo", "Las preguntas se saltan la búsqueda cuando el modelo está ocupado"]
+options_pt = ["Cada busca ficou cerca de duas vezes mais rápida", "Menos passagens são retornadas para cada pergunta", "O dobro de buscas roda de cada vez, enquanto cada uma demora mais ou menos o mesmo", "As perguntas pulam a busca quando o modelo está ocupado"]
 answer = 2
 why = "The limit was how many searches run at once, not how fast each one is: two shards run 32 at a time instead of 16, so the surge fits."
 why_es = "El límite era cuántas búsquedas se ejecutan a la vez, no lo rápida que es cada una: dos shards ejecutan 32 a la vez en lugar de 16, así que el pico cabe."
+why_pt = "O limite era quantas buscas rodam ao mesmo tempo, não a velocidade de cada uma: dois shards rodam 32 de cada vez em vez de 16, então o pico cabe."
