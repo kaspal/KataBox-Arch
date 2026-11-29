@@ -1402,5 +1402,71 @@
       "after": "after",
       "before": "before"
     }
+  },
+  "interview": {
+    "title": "Interview mode",
+    "titleFor": "Interview: {{title}}",
+    "practise": "Practise it as an interview",
+    "timeLeft": "{{time}} left",
+    "overTime": "{{time}} over time",
+    "step1": "1. Ask about the requirements",
+    "step1Intro": "Pick the questions you would ask the interviewer before you design anything. Each one is answered from the brief. Asking about what matters scores; questions that don't change the design cost a little time.",
+    "askIt": "Ask",
+    "toDesign": "Start designing",
+    "designing": "The design step is on the problem's page; finish and score from the bar at the top.",
+    "backToCanvas": "Back to the canvas",
+    "designHint": "Design and run it, then score.",
+    "finish": "Finish and score",
+    "scoring": "Scoring…",
+    "quit": "Quit",
+    "score": "Score",
+    "debriefTitle": "Debrief",
+    "good": "Good",
+    "toWork": "To work on",
+    "again": "Try again",
+    "backToProblem": "Back to the problem",
+    "aiLater": "A written AI review will be able to discuss this design later; the score never depends on it.",
+    "ask": {
+      "peak_rps": "How much traffic at peak?",
+      "read_mix": "How many reads for each write?",
+      "latency_target": "How fast must a request be?",
+      "availability": "How much downtime is acceptable?",
+      "budget": "What can it cost a month?",
+      "request_types": "What kinds of requests are there?",
+      "externals": "Does it call outside providers?",
+      "language": "Which programming language must the services use?",
+      "colours": "What colours should the app use?",
+      "team_size": "How many engineers are on the team?",
+      "cloud_console": "Which cloud console will the team use?"
+    },
+    "answer": {
+      "peakRps": "{{v}} requests a second at peak.",
+      "readMix": "{{v}} of requests are reads.",
+      "latency": "p95 under {{v}} ms.",
+      "availability": "{{v}} availability.",
+      "budget": "${{v}} a month.",
+      "provider": "{{name}} (about {{ms}} ms a call)",
+      "noProviders": "None.",
+      "notRelevant": "It doesn't change the design here."
+    },
+    "rubric": {
+      "requirements": "Requirements covered",
+      "slos": "SLOs met (tests passed)",
+      "cost": "Cost against the budget",
+      "pieces": "Key pieces present"
+    },
+    "debrief": {
+      "allAsked": "You asked about everything that shapes the design.",
+      "missed": "Not asked: {{list}}.",
+      "offTopic": "Asked but beside the point: {{list}}.",
+      "allTests_one": "The design passed its test.",
+      "allTests_other": "The design passed all {{count}} tests.",
+      "failed": "Failed: {{list}}.",
+      "inBudget": "${{cost}} a month, within the ${{budget}} budget.",
+      "overBudget": "${{cost}} a month, over the ${{budget}} budget.",
+      "allPieces": "It has the problem's key pieces.",
+      "missingPieces": "Missing key pieces: {{list}}.",
+      "time": "Time used: {{time}} of {{limit}} minutes."
+    }
   }
 }

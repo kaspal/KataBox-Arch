@@ -1,6 +1,7 @@
 // The Sandbox (matches the Solve mockup, without a brief): library | canvas | inspector,
 // with the file and edit actions on top, and the live Run controls. Submit / AI review arrive
 // in M2 / M4.
+import { InterviewBar } from "@/interview/InterviewBar";
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -307,10 +308,12 @@ function Recorder() {
 
 export function SandboxPage() {
   const registry = useRegistry();
+  const problemId = useProblemMode()?.id ?? null;
   return (
     <div className="relative flex h-full min-h-0 flex-col" data-testid="sandbox">
       <Recorder />
       <Toolbar />
+      {problemId && <InterviewBar problemId={problemId} />}
       {registry.data ? (
         <Workspace registry={registry.data} />
       ) : (

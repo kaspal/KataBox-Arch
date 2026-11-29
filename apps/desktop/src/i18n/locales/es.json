@@ -1402,5 +1402,71 @@
       "after": "después",
       "before": "antes"
     }
+  },
+  "interview": {
+    "title": "Modo entrevista",
+    "titleFor": "Entrevista: {{title}}",
+    "practise": "Practícalo como una entrevista",
+    "timeLeft": "Quedan {{time}}",
+    "overTime": "{{time}} de más",
+    "step1": "1. Pregunta por los requisitos",
+    "step1Intro": "Elige las preguntas que le harías al entrevistador antes de diseñar nada. Cada una se responde con el enunciado. Preguntar por lo que importa suma; las preguntas que no cambian el diseño cuestan un poco de tiempo.",
+    "askIt": "Preguntar",
+    "toDesign": "Empezar a diseñar",
+    "designing": "El diseño se hace en la página del problema; termina y puntúa desde la barra de arriba.",
+    "backToCanvas": "Volver al lienzo",
+    "designHint": "Diséñalo y ejecútalo, y luego puntúa.",
+    "finish": "Terminar y puntuar",
+    "scoring": "Puntuando…",
+    "quit": "Salir",
+    "score": "Puntuación",
+    "debriefTitle": "Repaso",
+    "good": "Bien",
+    "toWork": "Por mejorar",
+    "again": "Intentarlo de nuevo",
+    "backToProblem": "Volver al problema",
+    "aiLater": "Más adelante, una revisión escrita por IA podrá comentar este diseño; la puntuación nunca depende de ella.",
+    "ask": {
+      "peak_rps": "¿Cuánto tráfico hay en el pico?",
+      "read_mix": "¿Cuántas lecturas hay por cada escritura?",
+      "latency_target": "¿Lo rápida que debe ser una petición?",
+      "availability": "¿Cuánto tiempo de caída es aceptable?",
+      "budget": "¿Cuánto puede costar al mes?",
+      "request_types": "¿Qué tipos de peticiones hay?",
+      "externals": "¿Llama a proveedores externos?",
+      "language": "¿Qué lenguaje de programación deben usar los servicios?",
+      "colours": "¿Qué colores debe usar la aplicación?",
+      "team_size": "¿Cuántos ingenieros tiene el equipo?",
+      "cloud_console": "¿Qué consola de la nube usará el equipo?"
+    },
+    "answer": {
+      "peakRps": "{{v}} peticiones por segundo en el pico.",
+      "readMix": "El {{v}} de las peticiones son lecturas.",
+      "latency": "p95 por debajo de {{v}} ms.",
+      "availability": "Disponibilidad del {{v}}.",
+      "budget": "{{v}} $ al mes.",
+      "provider": "{{name}} (unos {{ms}} ms por llamada)",
+      "noProviders": "Ninguno.",
+      "notRelevant": "Aquí no cambia el diseño."
+    },
+    "rubric": {
+      "requirements": "Requisitos cubiertos",
+      "slos": "SLO cumplidos (pruebas superadas)",
+      "cost": "Coste frente al presupuesto",
+      "pieces": "Piezas clave presentes"
+    },
+    "debrief": {
+      "allAsked": "Preguntaste por todo lo que da forma al diseño.",
+      "missed": "Sin preguntar: {{list}}.",
+      "offTopic": "Preguntado pero sin relación con el diseño: {{list}}.",
+      "allTests_one": "El diseño superó su prueba.",
+      "allTests_other": "El diseño superó las {{count}} pruebas.",
+      "failed": "Fallidas: {{list}}.",
+      "inBudget": "{{cost}} $ al mes, dentro del presupuesto de {{budget}} $.",
+      "overBudget": "{{cost}} $ al mes, por encima del presupuesto de {{budget}} $.",
+      "allPieces": "Tiene las piezas clave del problema.",
+      "missingPieces": "Faltan piezas clave: {{list}}.",
+      "time": "Tiempo usado: {{time}} de {{limit}} minutos."
+    }
   }
 }

@@ -88,6 +88,11 @@ const routeTree = rootRoute.addChildren([
   }),
   createRoute({
     getParentRoute: () => rootRoute,
+    path: "/interview/$id",
+    component: lazyRouteComponent(() => import("@/interview/InterviewPage"), "InterviewPage"),
+  }),
+  createRoute({
+    getParentRoute: () => rootRoute,
     path: "/estimate",
     validateSearch: (s: Record<string, unknown>): { problem?: string } =>
       typeof s.problem === "string" && /^[a-z0-9-]{1,64}$/.test(s.problem) ? { problem: s.problem } : {},

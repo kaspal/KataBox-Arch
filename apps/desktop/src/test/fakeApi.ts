@@ -1,7 +1,7 @@
 // An in-memory backend with the same shape as `api`, for UI tests. The registry is the
 // fixture Rust exports (`src/test/fixtures/registry.json`), so tests see the real data.
 import { vi } from "vitest";
-import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult } from "@/bindings";
+import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult } from "@/bindings";
 import { FAKE_BRIEF, FAKE_REFERENCE, fakeJudgement } from "@/test/fakeProblems";
 import { fakeFrames } from "@/test/fakeFrames";
 import { FAKE_SAMPLE, FAKE_SAMPLE_SUMMARY } from "@/test/fakeSamples";
@@ -250,6 +250,25 @@ export function createFakeApi(opts: FakeOptions = {}) {
     ]),
     setConceptPlayed: vi.fn(async () => {}),
     setSamplePlayed: vi.fn(async () => {}),
+    interviewAnswers: vi.fn(async (): Promise<InterviewAnswer[]> => [
+      { ask: "peak_rps", value: 12000, unit: "rps", items: [] },
+      { ask: "language", value: null, unit: null, items: [] },
+      { ask: "request_types", value: null, unit: null, items: [{ name: "Redirect", name_es: "Redirección", value: 0.95 }] },
+    ]),
+    interviewDebrief: vi.fn(async (_id: string, _design: Design, asked: InterviewAsk[]): Promise<InterviewRubric> => ({
+      total: 70,
+      requirements: { points: asked.length * 3, max: 25 },
+      slos: { points: 35, max: 35 },
+      cost: { points: 10, max: 20 },
+      pieces: { points: 10, max: 20 },
+      missed: ["budget"],
+      off_topic: asked.filter((a) => a === "language"),
+      failed_tests: [],
+      tests_total: 3,
+      cost_month: 1400,
+      budget: 1000,
+      missing_pieces: ["cache"],
+    })),
     quiz: vi.fn(async (page: string) =>
       FAKE_QUIZ.map((q, i) => ({ id: `${page}:${i + 1}`, q: q.q, q_es: q.q_es, options: q.options, options_es: q.options_es })),
     ),

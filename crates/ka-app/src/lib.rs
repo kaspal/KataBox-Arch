@@ -7,6 +7,7 @@ pub mod decide;
 pub mod error;
 pub mod frames;
 pub mod guide;
+pub mod interview;
 pub mod kbarch;
 pub mod live;
 pub mod outages;

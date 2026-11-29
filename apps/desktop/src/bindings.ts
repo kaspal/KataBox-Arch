@@ -194,6 +194,29 @@ async submitDesign(id: string, design: Design, localDay: string) : Promise<Resul
 }
 },
 /**
+ * I3: the brief's answers to an interview's requirement questions.
+ */
+async interviewAnswers(id: string) : Promise<Result<InterviewAnswer[], AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("interview_answers", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * I3: score an interview. The design is judged as Submit judges it, but nothing is recorded
+ * as a submission.
+ */
+async interviewDebrief(id: string, design: Design, asked: InterviewAsk[]) : Promise<Result<InterviewRubric, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("interview_debrief", { id, design, asked }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * M8.5: judge a "same SLO, half the cost" try (the problem's tests, the challenge budget)
  * and record it. Open once the problem is solved.
  */
@@ -704,6 +727,14 @@ async uninstallPack(id: string) : Promise<Result<null, AppError>> {
 
 /** user-defined types **/
 
+/**
+ * One line of a list answer (a request type, an external provider).
+ */
+export type AnswerItem = { name: string; name_es: string; 
+/**
+ * A share (0–1) for request types; a median in ms for providers.
+ */
+value: number }
 export type AppError = { code: AppErrorCode; 
 /**
  * English text: for logs, the developer console and as a fallback.
@@ -1132,6 +1163,10 @@ meters?: Meters;
  * Bill instance time only while the card is busy (auto-suspending warehouses).
  */
 active_only?: boolean }
+/**
+ * Points out of a maximum.
+ */
+export type Criterion = { points: number; max: number }
 export type DecideFlow = { id: string; number: number; title: string; title_es: string; intro: string; intro_es: string; 
 /**
  * The first question's id.
@@ -1196,6 +1231,10 @@ solution: string; solution_es: string; inputs: Partial<{ [key in string]: number
  */
 export type EstimateStatus = { problem_id: string; drill_id: string; tries: number; done: boolean }
 export type ExternalBrief = { name: string; median_ms: number; p99_ms: number; rate_limit: number | null }
+/**
+ * A test the design failed, by name.
+ */
+export type FailedTest = { id: string; name: string; name_es: string; hidden: boolean }
 /**
  * Why the first card failed.
  */
@@ -1302,6 +1341,24 @@ export type GuidePage = { entry: GuideEntry; md_en: string; md_es: string; read:
  * An index card: the one-line definition and whether it was read.
  */
 export type GuideSummary = { kind: ComponentKind; one_liner: string; one_liner_es: string; read: boolean }
+/**
+ * What the brief answers. `value`/`unit` for a number, `items` for a list; neither for a
+ * question that doesn't change the design ("it doesn't matter here").
+ */
+export type InterviewAnswer = { ask: InterviewAsk; value: number | null; unit: string | null; items: AnswerItem[] }
+/**
+ * A question the candidate may ask. The UI names them (`interview.ask.<id>`); which ones
+ * matter stays here until the debrief.
+ */
+export type InterviewAsk = "peak_rps" | "read_mix" | "latency_target" | "availability" | "budget" | "request_types" | "externals" | "language" | "colours" | "team_size" | "cloud_console"
+/**
+ * The rubric and what the debrief says.
+ */
+export type InterviewRubric = { total: number; requirements: Criterion; slos: Criterion; cost: Criterion; pieces: Criterion; 
+/**
+ * Questions that matter and weren't asked; off-topic questions that were.
+ */
+missed: InterviewAsk[]; off_topic: InterviewAsk[]; failed_tests: FailedTest[]; tests_total: number; cost_month: number; budget: number; missing_pieces: ComponentKind[] }
 export type IssueCode = 
 /**
  * An id is empty, too long, or uses characters outside `[A-Za-z0-9_-]`.

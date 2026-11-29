@@ -795,6 +795,38 @@ async fn submit_design(
     app.record_submission(&design, judgement, &local_day).await
 }
 
+/// I3: the brief's answers to an interview's requirement questions.
+#[tauri::command]
+#[specta::specta]
+async fn interview_answers(
+    state: State<'_, AppState>,
+    id: String,
+) -> Res<Vec<ka_core::interview::InterviewAnswer>> {
+    state.app()?.interview_answers(&id).await
+}
+
+/// I3: score an interview. The design is judged as Submit judges it, but nothing is recorded
+/// as a submission.
+#[tauri::command]
+#[specta::specta]
+async fn interview_debrief(
+    state: State<'_, AppState>,
+    id: String,
+    design: Design,
+    asked: Vec<ka_core::interview::InterviewAsk>,
+) -> Res<ka_core::interview::InterviewRubric> {
+    let app = state.app()?;
+    let (problem, ref_cost) = app.problem_for_judging(&id).await?;
+    let registry = app.registry().clone();
+    let judged = design.clone();
+    let judgement = tauri::async_runtime::spawn_blocking(move || {
+        ka_app::problems::judge_design(&problem, &judged, &registry, ref_cost)
+    })
+    .await
+    .map_err(|e| AppError::new(AppErrorCode::Internal, e.to_string()))?;
+    app.interview_rubric(&id, &design, asked, &judgement).await
+}
+
 /// M8.5: judge a "same SLO, half the cost" try (the problem's tests, the challenge budget)
 /// and record it. Open once the problem is solved.
 #[tauri::command]
@@ -943,6 +975,8 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         unlock_hint,
         save_draft,
         submit_design,
+        interview_answers,
+        interview_debrief,
         submit_challenge,
         submissions,
         progress,

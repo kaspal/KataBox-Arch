@@ -1116,4 +1116,31 @@ error_rate = 0.001
                 .is_ok()
         );
     }
+
+    /// I3: the brief answers the requirement questions from the definition; the debrief scores
+    /// a judged design and leaves an `interview` read mark, never a submission.
+    #[tokio::test]
+    async fn an_interview_answers_and_scores() {
+        use ka_core::interview::InterviewAsk as A;
+        let app = app().await;
+        let answers = app.interview_answers("demo").await.unwrap();
+        assert_eq!(answers.len(), A::ALL.len());
+        let peak = answers.iter().find(|a| a.ask == A::PeakRps).unwrap();
+        let def: ProblemDef = toml::from_str(PROBLEM).unwrap();
+        assert_eq!(peak.value, Some(def.nfr.peak_rps));
+        assert!(answers.iter().find(|a| a.ask == A::Colours).unwrap().value.is_none());
+        let (problem, ref_cost) = app.problem_for_judging("demo").await.unwrap();
+        let judgement = judge_design(&problem, &design(), app.registry(), ref_cost);
+        let asked = vec![A::PeakRps, A::LatencyTarget, A::Colours];
+        let r = app
+            .interview_rubric("demo", &design(), asked, &judgement)
+            .await
+            .unwrap();
+        // The reference design itself: every key piece is there.
+        assert_eq!(r.pieces.points, r.pieces.max);
+        assert_eq!(r.off_topic, [A::Colours]);
+        assert_eq!(r.tests_total as usize, judgement.tests.len());
+        assert_eq!(app.user.reads("interview").await.unwrap(), ["demo"]);
+        assert!(app.submissions("demo").await.unwrap().is_empty());
+    }
 }
