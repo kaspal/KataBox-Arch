@@ -19,6 +19,7 @@ import { flavourName, kindName } from "@/solve/registry";
 import { LiveStrip } from "@/solve/run/LiveStrip";
 import { PacketLayer } from "@/solve/run/PacketLayer";
 import { isActive, useRun } from "@/solve/run/runStore";
+import { startTelemetry } from "@/solve/run/telemetry";
 import { Timeline } from "@/solve/run/Timeline";
 import { useEditor } from "@/solve/store";
 import { kbarch_bytes } from "@web/wasm/ka_web";
@@ -80,6 +81,8 @@ export function ViewerApp() {
   const [preset, setPreset] = useState<SandboxPreset>("normal");
   const [vp, setVp] = useState<Viewport>({ x: 0, y: 0, zoom: 1 });
   const list = samples as SampleEntry[];
+  // Card load and health follow the run's frames, as on the desktop canvas.
+  useEffect(() => startTelemetry(), []);
   const lang = contentLang(i18n.language);
 
   const show = useCallback((d: Design) => {
