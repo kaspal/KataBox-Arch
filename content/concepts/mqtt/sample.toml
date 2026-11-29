@@ -12,7 +12,7 @@ title = "Sized for messages, not connections"
 title_es = "Dimensionado por mensajes, no por conexiones"
 caption = "25,000 devices each hold an open MQTT connection to EMQX. Its two nodes here allow 10,000 connections each, so 5,000 devices are refused. They retry every second, and each refused try counts as an error: about 67% of all attempts fail."
 caption_es = "25 000 dispositivos mantienen cada uno una conexión MQTT abierta con EMQX. Aquí sus dos nodos admiten 10 000 conexiones cada uno, así que 5000 dispositivos se rechazan. Reintentan cada segundo, y cada intento rechazado cuenta como error: falla cerca del 67 % de todos los intentos."
-focus = ["devices", "broker"]
+focus = ["broker"]
 run = { test = "normal" }
 callout = { metric = "error_rate", after = 0.67, target = 0.01 }
 
@@ -22,7 +22,7 @@ title = "Room for every device"
 title_es = "Sitio para cada dispositivo"
 caption = "With room for a million connections per node, all 25,000 devices stay connected and nothing is refused. Size a broker for its connection count first, then check its message rate."
 caption_es = "Con sitio para un millón de conexiones por nodo, los 25 000 dispositivos siguen conectados y no se rechaza nada. Dimensiona un broker primero por su número de conexiones y luego comprueba su ritmo de mensajes."
-focus = ["devices", "broker"]
+focus = ["broker"]
 run = { test = "normal" }
 callout = { metric = "error_rate", before = 0.67, after = 0, target = 0.01 }
 
