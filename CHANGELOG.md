@@ -20,7 +20,7 @@ The first release. It holds everything below; the items first in each list are n
 - **Estimation trainer:** a log slider, the ratio to the right answer, a magnitude bar and the worked solution;
   an estimate card on Home and estimates on Progress.
 - **Interview mode:** a timed run through requirements, a design and a debrief scored on a fixed rubric.
-- **Brazilian Portuguese** (pt-BR) for the app, the lessons, quizzes, decision guides and glossary (Guide prose and
+- **Brazilian Portuguese** (pt-BR) for the app, the lessons and their checks, concept cards, decision guides and the glossary (Guide prose and
   problem statements are still in English).
 - **Badges** per track, cost challenge, replay, lesson, estimate and interview, worked out from your progress.
 - **Open in KataBox:** related KataBox topics and problems open directly in KataBox.
