@@ -1,0 +1,51 @@
+{
+  "schema_version": 4,
+  "id": "concept-media-five",
+  "name": "Media: five SFU servers",
+  "problem_id": null,
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Participants",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {
+        "rps": 20000
+      },
+      "group_id": null
+    },
+    {
+      "id": "sfu",
+      "kind": "media",
+      "flavour": "livekit",
+      "label": "",
+      "position": {
+        "x": 0,
+        "y": 170
+      },
+      "props": {
+        "instances": 5
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "client",
+      "to": "sfu",
+      "protocol": "http"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

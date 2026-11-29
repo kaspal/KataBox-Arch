@@ -35,6 +35,8 @@ pub enum PathItemKind {
     Flaw,
     Replay,
     Quiz,
+    /// A lesson (a sample in `content/samples/`), done once played to its last step.
+    Sample,
 }
 
 /// A parsed item: its kind and target (`quiz` targets are `guide:<kind>` or
@@ -50,6 +52,7 @@ pub fn parse_item(item: &str) -> Option<(PathItemKind, &str)> {
         "flaw" => PathItemKind::Flaw,
         "replay" => PathItemKind::Replay,
         "quiz" => PathItemKind::Quiz,
+        "sample" => PathItemKind::Sample,
         _ => return None,
     };
     (!target.is_empty()).then_some((kind, target))

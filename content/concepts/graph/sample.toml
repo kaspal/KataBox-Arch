@@ -1,0 +1,37 @@
+id = "graph"
+number = 35
+title = "Graph database"
+title_es = "Base de datos de grafos"
+summary = "Stores things and the links between them, and walks those links in one query: here, a road network for planning routes."
+summary_es = "Guarda cosas y los vínculos entre ellas, y recorre esos vínculos en una consulta: aquí, una red de carreteras para planificar rutas."
+problem = "maps-eta"
+
+[[step]]
+snapshot = "roads.kbarch"
+title = "A route is a walk through roads"
+title_es = "Una ruta es un paseo por carreteras"
+caption = "Each route starts at a junction in Neo4j and follows its links: six hops, three roads at each, about 1,100 links in all. Following a link is cheap, because each road's links sit next to it. On a normal afternoon p95 is about 96 ms, under the 250 ms target."
+caption_es = "Cada ruta empieza en un cruce en Neo4j y sigue sus vínculos: seis saltos, tres carreteras en cada uno, unos 1100 vínculos en total. Seguir un vínculo es barato, porque los vínculos de cada carretera están junto a ella. En una tarde normal la p95 ronda los 96 ms, por debajo del objetivo de 250 ms."
+focus = ["router", "roads"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", after = 96.3, target = 250 }
+
+[[step]]
+snapshot = "roads.kbarch"
+title = "Rush hour"
+title_es = "Hora punta"
+caption = "At rush hour 2.5 times as many requests arrive for 30 seconds. The walks stay quick, and p95 only moves to about 102 ms, still under the 250 ms target."
+caption_es = "En hora punta llegan 2,5 veces más peticiones durante 30 segundos. Los recorridos siguen siendo rápidos, y la p95 solo pasa a unos 102 ms, aún por debajo del objetivo de 250 ms."
+focus = ["router", "roads"]
+run = { test = "rush-hour", start_s = 12 }
+callout = { metric = "p95_ms", after = 102, target = 250 }
+
+[[step]]
+snapshot = "one-instance.kbarch"
+title = "One instance is enough"
+title_es = "Basta una instancia"
+caption = "With one Neo4j instance instead of three, the walks still keep up at rush hour and p95 doesn't move, for $368 less a month. Here the graph isn't the bottleneck. A deeper walk would change that: each extra hop multiplies the links visited."
+caption_es = "Con una instancia de Neo4j en lugar de tres, los recorridos siguen al día en hora punta y la p95 no se mueve, por 368 $ menos al mes. Aquí el grafo no es el cuello de botella. Un recorrido más profundo lo cambiaría: cada salto de más multiplica los vínculos visitados."
+focus = ["roads"]
+run = { test = "rush-hour", start_s = 12 }
+callout = { metric = "cost_month", before = 13956, after = 13588 }

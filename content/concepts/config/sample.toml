@@ -1,0 +1,26 @@
+id = "config"
+number = 42
+title = "Config service"
+title_es = "Servicio de configuración"
+summary = "Pushes settings and feature flags to your apps, and decides how fast a change spreads. It sits beside the request path, not on it."
+summary_es = "Envía ajustes y feature flags a tus aplicaciones, y decide lo rápido que se extiende un cambio. Está junto a la ruta de las peticiones, no en ella."
+
+[[step]]
+snapshot = "none.kbarch"
+title = "Settings baked into the build"
+title_es = "Ajustes metidos en la compilación"
+caption = "Four App Servers behind an AWS ALB, with their settings shipped inside the build. Turning a feature off means a new build and a deploy. On a normal day p95 is near 29 ms."
+caption_es = "Cuatro App Servers detrás de un AWS ALB, con sus ajustes dentro de la compilación. Desactivar una función obliga a una compilación nueva y a desplegar. En un día normal la p95 ronda los 29 ms."
+focus = ["lb", "app"]
+run = { preset = "normal" }
+callout = { metric = "p95_ms", after = 28.8 }
+
+[[step]]
+snapshot = "launchdarkly.kbarch"
+title = "Flags from a config service"
+title_es = "Flags desde un servicio de configuración"
+caption = "The App Servers read settings and feature flags from LaunchDarkly and keep a local copy, so requests never wait on it: p95 stays near 29 ms, for $20 a month. This run pushes no change; the outage “The global config push” shows a bad one."
+caption_es = "Los App Servers leen ajustes y feature flags de LaunchDarkly y guardan una copia local, así que las peticiones nunca lo esperan: la p95 sigue cerca de 29 ms, por 20 $ al mes. Esta ejecución no envía ningún cambio; la caída «El cambio de configuración global» muestra uno malo."
+focus = ["flags", "app"]
+run = { preset = "normal" }
+callout = { metric = "cost_month", before = 565, after = 585 }

@@ -28,6 +28,8 @@ pub struct Practice {
     pub paths: Vec<ka_core::paths::PathDef>,
     /// What a path may point at: the concept cards and patterns that exist (folder names).
     pub concept_ids: BTreeSet<String>,
+    /// The lessons (`samples/<id>/` folder names).
+    pub sample_ids: BTreeSet<String>,
     pub pattern_ids: BTreeSet<String>,
     /// KataBox cross-links (M6.7): the snapshot of KataBox ids, and the links.
     pub katabox: ka_core::crosslinks::KataboxIds,
@@ -95,6 +97,7 @@ pub fn validate_paths(p: &Practice, problems: &[ProblemDir], registry: &Registry
                 None => false,
                 Some((K::Guide, k)) => kind_exists(k),
                 Some((K::Concept, k)) => p.concept_ids.contains(k),
+                Some((K::Sample, id)) => p.sample_ids.contains(id),
                 Some((K::Pattern, id)) => p.pattern_ids.contains(id),
                 Some((K::Problem, id)) => problem_exists(id),
                 Some((K::Estimate, id)) => p.estimation.iter().any(|(pid, _)| pid == id),
@@ -379,6 +382,7 @@ pub fn load_practice(root: &Path, registry: &Registry) -> Result<Practice, Vec<I
         outages: crate::outages::load_outages(root, registry)?,
         paths: load_paths(root)?,
         concept_ids: folder_names(&root.join("concepts")),
+        sample_ids: folder_names(&root.join("samples")),
         pattern_ids: folder_names(&root.join("patterns")),
     })
 }

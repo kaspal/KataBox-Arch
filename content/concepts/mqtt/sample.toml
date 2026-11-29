@@ -1,0 +1,37 @@
+id = "mqtt"
+number = 37
+title = "IoT broker"
+title_es = "Broker IoT"
+summary = "Keeps many devices connected and passes their small messages by topic. Open connections are a capacity of their own, separate from messages per second."
+summary_es = "Mantiene conectados muchos dispositivos y pasa sus mensajes pequeños por tema. Las conexiones abiertas son una capacidad propia, distinta de los mensajes por segundo."
+problem = "de-iot-telemetry"
+
+[[step]]
+snapshot = "tight.kbarch"
+title = "Sized for messages, not connections"
+title_es = "Dimensionado por mensajes, no por conexiones"
+caption = "25,000 devices each hold an open MQTT connection to EMQX. Its two nodes here allow 10,000 connections each, so 5,000 devices are refused. They retry every second, and each refused try counts as an error: about 67% of all attempts fail."
+caption_es = "25 000 dispositivos mantienen cada uno una conexión MQTT abierta con EMQX. Aquí sus dos nodos admiten 10 000 conexiones cada uno, así que 5000 dispositivos se rechazan. Reintentan cada segundo, y cada intento rechazado cuenta como error: falla cerca del 67 % de todos los intentos."
+focus = ["devices", "broker"]
+run = { test = "normal" }
+callout = { metric = "error_rate", after = 0.67, target = 0.01 }
+
+[[step]]
+snapshot = "roomy.kbarch"
+title = "Room for every device"
+title_es = "Sitio para cada dispositivo"
+caption = "With room for a million connections per node, all 25,000 devices stay connected and nothing is refused. Size a broker for its connection count first, then check its message rate."
+caption_es = "Con sitio para un millón de conexiones por nodo, los 25 000 dispositivos siguen conectados y no se rechaza nada. Dimensiona un broker primero por su número de conexiones y luego comprueba su ritmo de mensajes."
+focus = ["devices", "broker"]
+run = { test = "normal" }
+callout = { metric = "error_rate", before = 0.67, after = 0, target = 0.01 }
+
+[[step]]
+snapshot = "iot-core.kbarch"
+title = "A managed broker bills differently"
+title_es = "Un broker gestionado factura distinto"
+caption = "AWS IoT Core has no nodes to size. It bills per million messages and per million connection-minutes, so a quiet device that stays connected still costs money. For this fleet the month comes to $52 less."
+caption_es = "AWS IoT Core no tiene nodos que dimensionar. Cobra por millón de mensajes y por millón de minutos de conexión, así que un dispositivo callado que sigue conectado también cuesta dinero. Para esta flota el mes sale 52 $ más barato."
+focus = ["broker"]
+run = { test = "normal" }
+callout = { metric = "cost_month", before = 1405, after = 1353 }

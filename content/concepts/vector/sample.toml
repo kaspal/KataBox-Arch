@@ -1,0 +1,37 @@
+id = "vector"
+number = 30
+title = "Vector Database"
+title_es = "Base de datos vectorial"
+summary = "Stores embeddings and returns the items nearest to a query; search time depends on how many vectors each shard holds."
+summary_es = "Guarda embeddings y devuelve los elementos más cercanos a una consulta; el tiempo de búsqueda depende de cuántos vectores tiene cada shard."
+problem = "ai-recsys-retrieval"
+
+[[step]]
+snapshot = "one-shard.kbarch"
+title = "Nearest neighbours"
+title_es = "Los vecinos más cercanos"
+caption = "Each item has an embedding: a list of numbers placed so that similar items sit close together. For \"you may also like\", the API asks Qdrant for the 50 items nearest to this one, then a model re-ranks them. With 5 million vectors on one shard, p95 is about 70 ms."
+caption_es = "Cada artículo tiene un embedding: una lista de números colocada para que los artículos parecidos queden cerca. Para «también te puede gustar», la API pide a Qdrant los 50 artículos más cercanos a este, y luego un modelo los reordena. Con 5 millones de vectores en un shard, la p95 ronda los 70 ms."
+focus = ["api", "items"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", after = 70.2, target = 150 }
+
+[[step]]
+snapshot = "one-shard.kbarch"
+title = "One shard can't keep up"
+title_es = "Un shard no da abasto"
+caption = "A sale triples the traffic. Every query searches the index of all 5 million vectors on the one shard, and that shard can't serve them all: queries wait, then fail. About half of the run's requests fail."
+caption_es = "Una rebaja triplica el tráfico. Cada consulta busca en el índice de los 5 millones de vectores del único shard, y ese shard no puede atenderlas todas: las consultas esperan y luego fallan. Falla cerca de la mitad de las peticiones de la ejecución."
+focus = ["items"]
+run = { test = "sale" }
+callout = { metric = "error_rate", after = 0.498, target = 0.01 }
+
+[[step]]
+snapshot = "two-shards.kbarch"
+title = "Two shards share the search"
+title_es = "Dos shards se reparten la búsqueda"
+caption = "Now each of two shards holds half the vectors. A query goes to both and waits for the slower one, but each search covers fewer vectors and the shards share the load. During the same sale nothing fails, and p95 is about 62 ms."
+caption_es = "Ahora cada uno de dos shards guarda la mitad de los vectores. Una consulta va a los dos y espera al más lento, pero cada búsqueda recorre menos vectores y los shards se reparten la carga. Durante la misma rebaja no falla nada, y la p95 ronda los 62 ms."
+focus = ["items"]
+run = { test = "sale" }
+callout = { metric = "error_rate", before = 0.498, after = 0, target = 0.01 }

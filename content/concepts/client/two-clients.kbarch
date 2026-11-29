@@ -1,0 +1,89 @@
+{
+  "schema_version": 4,
+  "id": "concept-client-two",
+  "name": "Client: web and mobile",
+  "problem_id": null,
+  "nodes": [
+    {
+      "id": "web",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Browsers",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {
+        "rps": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "mobile",
+      "kind": "client",
+      "flavour": "mobile",
+      "label": "Mobile app",
+      "position": {
+        "x": 260,
+        "y": 0
+      },
+      "props": {
+        "rps": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "",
+      "position": {
+        "x": 130,
+        "y": 170
+      },
+      "props": {
+        "instances": 2
+      },
+      "group_id": null
+    },
+    {
+      "id": "db",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "",
+      "position": {
+        "x": 130,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "web",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "mobile",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e2",
+      "from": "app",
+      "to": "db",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

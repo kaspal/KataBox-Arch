@@ -412,6 +412,17 @@ async setConceptPlayed(kind: ComponentKind) : Promise<Result<null, AppError>> {
 }
 },
 /**
+ * A lesson (sample) was played to its last step.
+ */
+async setSamplePlayed(id: string) : Promise<Result<null, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("set_sample_played", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * A Guide entry's or pattern's quiz (`guide:<kind>` / `pattern:<id>`), without answers.
  */
 async quiz(page: string) : Promise<Result<QuizItem[], AppError>> {
@@ -1633,7 +1644,11 @@ export type PathItem = { kind: PathItemKind; target: string;
  * the UI from the component kind.
  */
 title: string | null; title_es: string | null; done: boolean }
-export type PathItemKind = "guide" | "concept" | "pattern" | "problem" | "estimate" | "flaw" | "replay" | "quiz"
+export type PathItemKind = "guide" | "concept" | "pattern" | "problem" | "estimate" | "flaw" | "replay" | "quiz" | 
+/**
+ * A lesson (a sample in `content/samples/`), done once played to its last step.
+ */
+"sample"
 export type PathView = { id: string; number: number; title: string; title_es: string; blurb: string; blurb_es: string; items: PathItem[] }
 export type PatternEntry = { id: string; 
 /**

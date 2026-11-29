@@ -1,0 +1,37 @@
+id = "ws"
+number = 22
+title = "WebSocket gateway"
+title_es = "Pasarela WebSocket"
+summary = "Holds a connection open to every client so the server can push updates the moment they happen. Losing one gateway calls for reconnects spread out over time."
+summary_es = "Mantiene una conexión abierta con cada cliente para que el servidor pueda enviar novedades en cuanto ocurren. Perder una pasarela exige reconexiones repartidas en el tiempo."
+problem = "live-scores"
+
+[[step]]
+snapshot = "jitter.kbarch"
+title = "Connections held open"
+title_es = "Conexiones abiertas"
+caption = "Five million fans each keep a WebSocket open to one of four Socket.IO gateway cards. The connection is already there, so every score update is pushed down it at once, with no asking. Match pages come from Redis, and p95 stays near 1 ms."
+caption_es = "Cinco millones de aficionados mantienen cada uno un WebSocket abierto con una de las cuatro tarjetas de pasarela Socket.IO. La conexión ya está ahí, así que cada actualización del marcador se envía por ella al instante, sin que nadie pregunte. Las páginas de partido salen de Redis, y la p95 se queda cerca de 1 ms."
+focus = ["lb", "ws-1"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", after = 0.994, target = 1000 }
+
+[[step]]
+snapshot = "no-jitter.kbarch"
+title = "A reconnect storm"
+title_es = "Una tormenta de reconexiones"
+caption = "At 20 seconds the first gateway card dies. The Client has no reconnect jitter, so all its fans retry in the same second. The other gateways have room for them, but each accepts only so many new connections a second: about 98% of requests fail."
+caption_es = "A los 20 segundos cae la primera tarjeta de pasarela. El Client no tiene jitter de reconexión, así que todos sus aficionados reintentan en el mismo segundo. Las otras pasarelas tienen sitio, pero cada una acepta solo cierto número de conexiones nuevas por segundo: falla cerca del 98 % de las peticiones."
+focus = ["client", "ws-1"]
+run = { test = "gateway-lost", start_s = 16 }
+callout = { metric = "error_rate", after = 0.978, target = 0.01 }
+
+[[step]]
+snapshot = "jitter.kbarch"
+title = "Reconnects spread out"
+title_es = "Reconexiones repartidas"
+caption = "With reconnect jitter, each fan waits a random 0 to 20 seconds before reconnecting. The same fans now arrive as a steady stream the surviving gateways can accept, and no request fails."
+caption_es = "Con jitter de reconexión, cada aficionado espera un tiempo aleatorio de 0 a 20 segundos antes de reconectarse. Los mismos aficionados llegan ahora como un flujo constante que las pasarelas supervivientes pueden aceptar, y no falla ninguna petición."
+focus = ["client", "ws-1"]
+run = { test = "gateway-lost", start_s = 16 }
+callout = { metric = "error_rate", before = 0.978, after = 0, target = 0.01 }

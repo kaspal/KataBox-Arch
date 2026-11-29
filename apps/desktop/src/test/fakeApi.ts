@@ -243,9 +243,13 @@ export function createFakeApi(opts: FakeOptions = {}) {
           { kind: "flaw", target: "cache-no-ttl", title: "A cache that never forgets", title_es: "Una caché que nunca olvida", done: false },
         ],
       },
-      { id: "async-systems", number: 2, title: "Async systems", title_es: "Sistemas asíncronos", blurb: "Queues.", blurb_es: "Colas.", items: [{ kind: "guide", target: "queue", title: null, title_es: null, done: false }] },
+      { id: "async-systems", number: 2, title: "Async systems", title_es: "Sistemas asíncronos", blurb: "Queues.", blurb_es: "Colas.", items: [
+          { kind: "guide", target: "queue", title: null, title_es: null, done: false },
+          { kind: "sample", target: "hello-traffic", title: "Hello, Traffic", title_es: "Hola, tráfico", done: true },
+        ] },
     ]),
     setConceptPlayed: vi.fn(async () => {}),
+    setSamplePlayed: vi.fn(async () => {}),
     quiz: vi.fn(async (page: string) =>
       FAKE_QUIZ.map((q, i) => ({ id: `${page}:${i + 1}`, q: q.q, q_es: q.q_es, options: q.options, options_es: q.options_es })),
     ),

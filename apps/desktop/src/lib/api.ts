@@ -203,6 +203,8 @@ export const api = {
   uninstallPack: (id: string): Promise<null> => call(commands.uninstallPack(id)),
   /** A concept card was played to its end. */
   setConceptPlayed: (kind: ComponentKind): Promise<void> => call(commands.setConceptPlayed(kind)).then(() => undefined),
+  /** A lesson played to its last step (learning paths and lesson progress). */
+  setSamplePlayed: (id: string): Promise<void> => call(commands.setSamplePlayed(id)).then(() => undefined),
   /** The pattern library, in order, each with its template. */
   listPatterns: (): Promise<PatternSummary[]> => call(commands.listPatterns()),
   pattern: (id: string): Promise<PatternPage> => call(commands.pattern(id)),

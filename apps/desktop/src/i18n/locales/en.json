@@ -1108,7 +1108,8 @@
       "estimate": "Estimate: {{name}}",
       "flaw": "Find the flaw: {{name}}",
       "replay": "Outage replay: {{name}}",
-      "quiz": "Quiz: {{name}}"
+      "quiz": "Quiz: {{name}}",
+      "sample": "Lesson: {{name}}"
     }
   },
   "flaws": {

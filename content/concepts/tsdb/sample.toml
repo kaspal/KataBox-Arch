@@ -1,0 +1,37 @@
+id = "tsdb"
+number = 33
+title = "Time-Series Database"
+title_es = "Base de datos de series temporales"
+summary = "Built for a steady flood of small timestamped points; sized by points per second and by the number of distinct series it must index."
+summary_es = "Hecha para un flujo constante de pequeños puntos con marca de tiempo; se dimensiona por puntos por segundo y por el número de series distintas que debe indexar."
+problem = "de-iot-telemetry"
+
+[[step]]
+snapshot = "one-node.kbarch"
+title = "A flood of small points"
+title_es = "Un flujo de puntos pequeños"
+caption = "25,000 devices report readings, about 2,500 points a second, into InfluxDB. Each device and metric is one series: 250,000 in all, each with an entry in the index. One node is well inside its limits, and p95 is about 52 ms."
+caption_es = "25 000 dispositivos envían lecturas, unos 2500 puntos por segundo, a InfluxDB. Cada dispositivo y métrica es una serie: 250 000 en total, cada una con una entrada en el índice. Un nodo está muy dentro de sus límites, y la p95 ronda los 52 ms."
+focus = ["ingest", "tsdb"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", after = 52.1, target = 2000 }
+
+[[step]]
+snapshot = "one-node.kbarch"
+title = "A cardinality explosion"
+title_es = "Una explosión de cardinalidad"
+caption = "At 20 s a new label multiplies the series ten times for 20 seconds. Past its limit of a million series the node first slows writes, then refuses new series outright. About 33% of the run's points fail."
+caption_es = "A los 20 s una etiqueta nueva multiplica por diez las series durante 20 segundos. Pasado su límite de un millón de series, el nodo primero ralentiza las escrituras y después rechaza directamente las series nuevas. Falla cerca del 33 % de los puntos de la ejecución."
+focus = ["tsdb"]
+run = { test = "cardinality", start_s = 16 }
+callout = { metric = "error_rate", after = 0.327, target = 0.01 }
+
+[[step]]
+snapshot = "three-nodes.kbarch"
+title = "Series spread over three nodes"
+title_es = "Series repartidas en tres nodos"
+caption = "With three nodes, each indexes a third of the series. The same explosion now fits under every node's limit, and no point fails. The fix costs nodes: about $832 a month instead of $464."
+caption_es = "Con tres nodos, cada uno indexa un tercio de las series. La misma explosión cabe ahora bajo el límite de cada nodo, y no falla ningún punto. El arreglo cuesta nodos: unos 832 $ al mes en lugar de 464 $."
+focus = ["tsdb"]
+run = { test = "cardinality", start_s = 16 }
+callout = { metric = "error_rate", before = 0.327, after = 0, target = 0.01 }

@@ -332,6 +332,27 @@ impl App {
         Ok(out)
     }
 
+    /// Record that a lesson (sample) was played to its last step (a learning-path item, and
+    /// lesson progress). Unknown ids are refused.
+    pub async fn set_sample_played(&self, id: &str) -> Result<()> {
+        if self
+            .content()?
+            .sample(id)
+            .await
+            .map_err(AppError::from)?
+            .is_none()
+        {
+            return Err(AppError::new(
+                AppErrorCode::NotFound,
+                format!("sample {id}"),
+            ));
+        }
+        self.user
+            .set_read("sample", id, true)
+            .await
+            .map_err(AppError::from)
+    }
+
     /// Record that a concept card was played to its end (a learning-path item).
     pub async fn set_concept_played(&self, kind: ka_core::ComponentKind) -> Result<()> {
         self.user
@@ -355,6 +376,15 @@ impl App {
         let guides = read("guide").await?;
         let patterns_read = read("pattern").await?;
         let concepts = read("concept").await?;
+        let samples_played = read("sample").await?;
+        let samples = self.content()?.samples().await.map_err(AppError::from)?;
+        let sample_title = |id: &str| {
+            samples
+                .iter()
+                .find(|s| s.id == id)
+                .and_then(|s| serde_json::from_str::<ka_core::story::SampleDef>(&s.def).ok())
+                .map(|d| (d.title, d.title_es))
+        };
         let quizzes = read("quiz").await?;
         let statuses = self.user.problem_statuses().await.map_err(AppError::from)?;
         let solved = |pid: &str| {
@@ -385,6 +415,10 @@ impl App {
                         let (title, done) = match kind {
                             PathItemKind::Guide => (None, guides.iter().any(|g| g == target)),
                             PathItemKind::Concept => (None, concepts.iter().any(|c| c == target)),
+                            PathItemKind::Sample => (
+                                sample_title(target),
+                                samples_played.iter().any(|s| s == target),
+                            ),
                             PathItemKind::Pattern => (
                                 patterns
                                     .iter()
@@ -776,6 +810,70 @@ error_rate = 0.01
         assert_eq!(
             views[0].items[3].title, None,
             "a flaw that isn't in the content"
+        );
+    }
+
+    #[tokio::test]
+    async fn a_lesson_on_a_path_is_done_once_played_to_the_end() {
+        let path = PathDef {
+            id: "foundations".into(),
+            number: 1,
+            title: "F".into(),
+            title_es: "F".into(),
+            blurb: "b".into(),
+            blurb_es: "b".into(),
+            items: vec!["sample:hello".into(), "guide:cache".into(), "guide:lb".into()],
+        };
+        let def = ka_core::story::SampleDef {
+            id: "hello".into(),
+            number: 1,
+            title: "Hello".into(),
+            title_es: "Hola".into(),
+            summary: "s".into(),
+            summary_es: "s".into(),
+            problem: None,
+            tour: false,
+            steps: Vec::new(),
+        };
+        let dir = temp_dir("lesson-path");
+        let content = dir.join("content.db");
+        ka_store::write_content(
+            &content,
+            &ka_store::ContentData {
+                docs: vec![ka_store::DocRow {
+                    kind: "path".into(),
+                    id: "foundations".into(),
+                    json: serde_json::to_string(&path).unwrap(),
+                }],
+                samples: vec![ka_store::SampleRow {
+                    id: "hello".into(),
+                    number: 1,
+                    def: serde_json::to_string(&def).unwrap(),
+                    snapshots: Default::default(),
+                }],
+                ..Default::default()
+            },
+        )
+        .await
+        .unwrap();
+        let app = App::open(AppPaths {
+            user_db: dir.join("user.db"),
+            dev_data: true,
+            content_db: Some(content),
+            packs_dir: None,
+        })
+        .await
+        .unwrap();
+        let item = |views: &[PathView]| views[0].items[0].clone();
+        let before = item(&app.paths().await.unwrap());
+        assert_eq!(before.kind, PathItemKind::Sample);
+        assert_eq!(before.title.as_deref(), Some("Hello"));
+        assert!(!before.done);
+        app.set_sample_played("hello").await.unwrap();
+        assert!(item(&app.paths().await.unwrap()).done);
+        assert_eq!(
+            app.set_sample_played("nope").await.unwrap_err().code,
+            AppErrorCode::NotFound
         );
     }
 }

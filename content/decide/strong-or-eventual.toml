@@ -1,0 +1,46 @@
+id = "strong-or-eventual"
+number = 7
+title = "Strong or eventual consistency?"
+title_es = "¿Consistencia fuerte o eventual?"
+intro = "With strong consistency every read sees the latest write. With eventual consistency copies may lag for a moment and catch up later. Strong is simpler to reason about; eventual is easier to spread over many servers and regions. Ask what breaks if a read is a little old."
+intro_es = "Con consistencia fuerte, cada lectura ve la última escritura. Con consistencia eventual, las copias pueden ir un momento por detrás y ponerse al día después. La fuerte es más fácil de razonar; la eventual es más fácil de repartir entre muchos servidores y regiones. Pregúntate qué se rompe si una lectura es un poco antigua."
+start = "harm"
+
+[[question]]
+id = "harm"
+text = "What goes wrong if a reader sees a value a moment old?"
+text_es = "¿Qué sale mal si alguien lee un valor de hace un momento?"
+options = [
+  { label = "Money or stock goes wrong: a double spend, an oversold seat", label_es = "El dinero o el stock: un doble gasto, un asiento vendido dos veces", next = "scope", why = "These reads must be strong. How far the guarantee has to reach decides the store.", why_es = "Estas lecturas deben ser fuertes. Hasta dónde debe llegar la garantía decide el almacén." },
+  { label = "Two servers could both think they hold a lock or are the leader", label_es = "Dos servidores podrían creer a la vez que tienen un bloqueo o que son el líder", result = "coord", why = "A coordination service agrees on one answer by consensus among its nodes. Use it for locks, leaders and shared config, not for bulk data.", why_es = "Un servicio de coordinación acuerda una sola respuesta por consenso entre sus nodos. Úsalo para bloqueos, líderes y configuración compartida, no para datos en volumen." },
+  { label = "Little: a like count, a profile photo, a feed", label_es = "Poco: un contador de me gusta, una foto de perfil, un feed", next = "load", why = "A moment of lag is fine here, so eventual consistency is allowed. Whether you need it depends on the load.", why_es = "Aquí un momento de retraso no importa, así que la consistencia eventual vale. Si la necesitas depende de la carga." },
+]
+
+[[question]]
+id = "scope"
+text = "Where must reads and writes agree?"
+text_es = "¿Dónde deben coincidir lecturas y escrituras?"
+options = [
+  { label = "Inside one key: a balance, a seat, a counter", label_es = "Dentro de una clave: un saldo, un asiento, un contador", result = "nosql", why = "Many NoSQL stores offer strong reads and conditional writes on a single key, and keep their scale. Check that every change really touches only one key.", why_es = "Muchos almacenes NoSQL ofrecen lecturas fuertes y escrituras condicionales sobre una sola clave, sin perder escala. Comprueba que cada cambio toca de verdad una sola clave." },
+  { label = "Across several records that change together", label_es = "Entre varios registros que cambian a la vez", result = "sql", why = "A relational database changes several records in one transaction: all or nothing, and every read after it sees the result.", why_es = "Una base de datos relacional cambia varios registros en una sola transacción: todo o nada, y cada lectura posterior ve el resultado." },
+  { label = "Across regions, for users all over the world", label_es = "Entre regiones, para usuarios de todo el mundo", next = "regions", why = "Agreement across regions costs a round trip between them on every write. Where writes are accepted decides how much.", why_es = "Ponerse de acuerdo entre regiones cuesta un viaje de ida y vuelta entre ellas en cada escritura. Dónde se aceptan las escrituras decide cuánto." },
+]
+
+[[question]]
+id = "regions"
+text = "Must more than one region accept writes?"
+text_es = "¿Deben aceptar escrituras varias regiones?"
+options = [
+  { label = "No, one home region can take every write", label_es = "No, una región principal puede recibir todas las escrituras", result = "sql", why = "Write to the primary in one region and read from it where it matters. Replicas in other regions serve reads that can lag a little.", why_es = "Escribe en la principal de una región y lee de ella donde importa. Las réplicas de otras regiones sirven las lecturas que pueden ir un poco por detrás." },
+  { label = "Yes, and the regions must still agree on every write", label_es = "Sí, y las regiones deben coincidir igualmente en cada escritura", result = "sql", why = "A distributed SQL database agrees across regions by consensus. Every write waits for a majority of regions, so expect writes to take as long as the trip between them.", why_es = "Una base de datos SQL distribuida se pone de acuerdo entre regiones por consenso. Cada escritura espera a la mayoría de las regiones, así que tarda lo que el viaje entre ellas." },
+]
+
+[[question]]
+id = "load"
+text = "What load does this data carry?"
+text_es = "¿Qué carga soportan estos datos?"
+options = [
+  { label = "Modest: one database handles it", label_es = "Moderada: una base de datos la aguanta", result = "sql", why = "One database gives strong reads for free. Eventual consistency is a price paid for scale, not a goal; take it only when you need the scale.", why_es = "Una base de datos da lecturas fuertes sin coste extra. La consistencia eventual es un precio que se paga por la escala, no un objetivo; acéptala solo cuando necesites la escala." },
+  { label = "Heavy writes, spread over many servers or regions", label_es = "Muchas escrituras, repartidas entre muchos servidores o regiones", result = "nosql", why = "A NoSQL store with replicas that catch up later keeps accepting writes even when a copy is slow or cut off. Decide how two conflicting writes are resolved.", why_es = "Un almacén NoSQL con réplicas que se ponen al día después sigue aceptando escrituras aunque una copia vaya lenta o quede aislada. Decide cómo se resuelven dos escrituras en conflicto." },
+  { label = "Heavy reads of the same popular keys", label_es = "Muchas lecturas de las mismas claves populares", result = "cache", why = "A cache serves the hot keys from memory, a little behind the database. Its TTL is how stale a read may be.", why_es = "Una caché sirve las claves calientes desde memoria, un poco por detrás de la base de datos. Su TTL es lo obsoleta que puede ser una lectura." },
+]

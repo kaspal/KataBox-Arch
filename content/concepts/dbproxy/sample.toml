@@ -1,0 +1,37 @@
+id = "dbproxy"
+number = 34
+title = "Connection Pooler"
+title_es = "Pool de conexiones"
+summary = "A small, fixed pool of database connections shared by many app instances, so scaling out the app tier doesn't run the database out of connections."
+summary_es = "Un grupo pequeño y fijo de conexiones a la base de datos compartido por muchas instancias de la aplicación, para que escalar la capa de aplicación no deje a la base de datos sin conexiones."
+problem = "shopping-cart"
+
+[[step]]
+snapshot = "direct.kbarch"
+title = "Every thread holds a connection"
+title_es = "Cada hilo tiene una conexión"
+caption = "Shoppers reach Spring Boot App Servers that talk to PostgreSQL directly. Each instance has 200 threads, and each thread keeps its own database connection: four instances hold 800, well under PostgreSQL's limit of 1,700. On a normal afternoon nothing fails."
+caption_es = "Los compradores llegan a App Servers de Spring Boot que hablan directamente con PostgreSQL. Cada instancia tiene 200 hilos, y cada hilo mantiene su propia conexión a la base de datos: cuatro instancias suman 800, muy por debajo del límite de 1700 de PostgreSQL. En una tarde normal no falla nada."
+focus = ["app", "db"]
+run = { test = "normal" }
+callout = { metric = "error_rate", after = 0, target = 0.01 }
+
+[[step]]
+snapshot = "direct.kbarch"
+title = "Scaling out hits the cap"
+title_es = "Escalar choca con el límite"
+caption = "The sale ramps traffic up to five times the peak, and autoscaling adds App Servers to carry it. Each new instance brings 200 more connections. Past eight instances the total passes 1,700, PostgreSQL refuses the new ones, and about 4% of the whole run fails."
+caption_es = "Las rebajas multiplican el tráfico hasta cinco veces el pico, y el autoescalado añade App Servers para soportarlo. Cada instancia nueva trae 200 conexiones más. Pasadas ocho instancias el total supera las 1700, PostgreSQL rechaza las nuevas y falla cerca del 4 % de toda la ejecución."
+focus = ["app", "db"]
+run = { test = "sale", start_s = 110 }
+callout = { metric = "error_rate", after = 0.0401, target = 0.01 }
+
+[[step]]
+snapshot = "pooled.kbarch"
+title = "A fixed pool in between"
+title_es = "Un grupo fijo en medio"
+caption = "PgBouncer, a connection pooler, now sits between the App Servers and PostgreSQL. It keeps 800 real connections and lends one to a request only for its transaction. The group scales out the same way, PostgreSQL still sees 800 connections, and no request fails."
+caption_es = "PgBouncer, un pool de conexiones, se sitúa ahora entre los App Servers y PostgreSQL. Mantiene 800 conexiones reales y presta una a cada petición solo durante su transacción. El grupo escala igual, PostgreSQL sigue viendo 800 conexiones y no falla ninguna petición."
+focus = ["app", "pool", "db"]
+run = { test = "sale", start_s = 110 }
+callout = { metric = "error_rate", before = 0.0401, after = 0, target = 0.01 }

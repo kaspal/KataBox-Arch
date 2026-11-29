@@ -1108,7 +1108,8 @@
       "estimate": "Estima: {{name}}",
       "flaw": "Encuentra el fallo: {{name}}",
       "replay": "Repetición de una caída: {{name}}",
-      "quiz": "Cuestionario: {{name}}"
+      "quiz": "Cuestionario: {{name}}",
+      "sample": "Lección: {{name}}"
     }
   },
   "flaws": {

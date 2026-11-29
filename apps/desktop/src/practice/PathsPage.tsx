@@ -40,6 +40,8 @@ export function useItemLabel() {
         return t("paths.item.guide", { name: kindName(t, item.target as never) });
       case "concept":
         return t("paths.item.concept", { name: kindName(t, item.target as never) });
+      case "sample":
+        return t("paths.item.sample", { name: content });
       case "pattern":
         return t("paths.item.pattern", { name: content });
       case "problem":
@@ -79,6 +81,12 @@ export function ItemLink({ item, children, className, testId }: { item: PathItem
     case "problem":
       return (
         <Link to="/problems/$id" params={{ id: item.target }} {...common}>
+          {children}
+        </Link>
+      );
+    case "sample":
+      return (
+        <Link to="/samples/$id" params={{ id: item.target }} {...common}>
           {children}
         </Link>
       );

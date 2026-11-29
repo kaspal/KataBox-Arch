@@ -1,0 +1,37 @@
+id = "batch"
+number = 27
+title = "Batch Compute"
+title_es = "Cómputo por lotes"
+summary = "A cluster that splits one big job into many tasks and runs them in parallel; the job is done only when its last task is."
+summary_es = "Un clúster que divide un trabajo grande en muchas tareas y las ejecuta en paralelo; el trabajo termina solo cuando termina su última tarea."
+problem = "de-skewed-join"
+
+[[step]]
+snapshot = "six.kbarch"
+title = "Many tasks in parallel"
+title_es = "Muchas tareas en paralelo"
+caption = "Spark splits tonight's join into 2,000 tasks, one per seller, and runs them on six nodes with four executors each. Snowflake takes the results and is billed only while it is awake, so the month costs about $1,080, nodes included."
+caption_es = "Spark divide el join de esta noche en 2000 tareas, una por vendedor, y las ejecuta en seis nodos con cuatro ejecutores cada uno. Snowflake recibe los resultados y solo se factura mientras está despierto, así que el mes cuesta unos 1080 $, nodos incluidos."
+focus = ["spark", "wh"]
+run = { test = "normal" }
+callout = { metric = "cost_month", after = 1080, target = 1880 }
+
+[[step]]
+snapshot = "twelve.kbarch"
+title = "More nodes, same last task"
+title_es = "Más nodos, la misma última tarea"
+caption = "Twelve nodes run the small tasks sooner, but one seller holds far more orders than the rest: its task is huge and runs on one executor. The job waits for it, so Snowflake's share barely moves while the bill rises to about $1,410."
+caption_es = "Doce nodos terminan antes las tareas pequeñas, pero un vendedor tiene muchos más pedidos que el resto: su tarea es enorme y corre en un solo ejecutor. El trabajo la espera, así que la parte de Snowflake apenas cambia mientras la factura sube a unos 1410 $."
+focus = ["spark"]
+run = { test = "normal" }
+callout = { metric = "cost_month", before = 1080, after = 1410, target = 1880 }
+
+[[step]]
+snapshot = "salted.kbarch"
+title = "Salting splits the giant"
+title_es = "El salting divide la gigante"
+caption = "Back on six nodes, salting splits each of the biggest tasks into 16 pieces that several executors share. No single task sets the job's length any more, the job ends sooner, Snowflake sleeps sooner, and the month costs about $857."
+caption_es = "De vuelta a seis nodos, el salting divide cada una de las tareas más grandes en 16 trozos que comparten varios ejecutores. Ya ninguna tarea sola marca la duración del trabajo, que acaba antes, Snowflake se duerme antes y el mes cuesta unos 857 $."
+focus = ["spark", "wh"]
+run = { test = "normal" }
+callout = { metric = "cost_month", before = 1410, after = 857, target = 1880 }
