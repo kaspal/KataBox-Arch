@@ -1460,8 +1460,8 @@
     },
     "debrief": {
       "allAsked": "Preguntaste por todo lo que da forma al diseño.",
-      "missed": "Sin preguntar: {{list}}.",
-      "offTopic": "Preguntado pero sin relación con el diseño: {{list}}.",
+      "missed": "Sin preguntar: {{list}}",
+      "offTopic": "Preguntado pero sin relación con el diseño: {{list}}",
       "allTests_one": "El diseño superó su prueba.",
       "allTests_other": "El diseño superó las {{count}} pruebas.",
       "failed": "Fallidas: {{list}}.",

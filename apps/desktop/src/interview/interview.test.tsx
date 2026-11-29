@@ -45,8 +45,8 @@ describe("interview mode (I3)", () => {
     expect(within(debrief).getByTestId("interview-total")).toHaveTextContent("70/100");
     expect(within(debrief).getByRole("progressbar", { name: "SLOs met (tests passed)" })).toHaveAttribute("aria-valuenow", "35");
     const lines = within(debrief).getByTestId("interview-lines");
-    expect(lines).toHaveTextContent("Not asked: What can it cost a month?.");
-    expect(lines).toHaveTextContent("Asked but beside the point: Which programming language must the services use?.");
+    expect(lines).toHaveTextContent("Not asked: What can it cost a month?");
+    expect(lines).toHaveTextContent("Asked but beside the point: Which programming language must the services use?");
     expect(lines).toHaveTextContent("The design passed all 3 tests.");
     expect(lines).toHaveTextContent("$1,400 a month, over the $1,000 budget.");
     expect(lines).toHaveTextContent("Missing key pieces: Cache.");

@@ -1460,8 +1460,8 @@
     },
     "debrief": {
       "allAsked": "You asked about everything that shapes the design.",
-      "missed": "Not asked: {{list}}.",
-      "offTopic": "Asked but beside the point: {{list}}.",
+      "missed": "Not asked: {{list}}",
+      "offTopic": "Asked but beside the point: {{list}}",
       "allTests_one": "The design passed its test.",
       "allTests_other": "The design passed all {{count}} tests.",
       "failed": "Failed: {{list}}.",
