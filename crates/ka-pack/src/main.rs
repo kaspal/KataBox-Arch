@@ -25,7 +25,11 @@ const USAGE: &str = "usage:
   ka-pack try --problems a,b [seconds]   judge the designs only, cards per test (tuning drafts; not a check)
   ka-pack migrate [--content DIR]   rewrite every .kbarch in the current format
   ka-pack challenge [--problems a,b] [--write] [--evals N]   search half-cost proofs (M8.5)
-  ka-pack seeds [--problems a,b] [--verbose] [n=20]   reference and naive on n seeds per test (H8); --verbose prints failing seeds";
+  ka-pack seeds [--problems a,b] [--verbose] [n=20]   reference and naive on n seeds per test (H8); --verbose prints failing seeds
+  ka-pack sample-seeds [--problems sample-a,sample-b] [n=20]   every sample callout with a target, on n seeds: same side of the target
+  ka-pack sample-measure [--problems sample-a,sample-b]   every sample step's run measured (for writing captions and callouts)
+  ka-pack sample-check --problems sample-a,sample-b   structural checks and callouts of these samples only
+  ka-pack sample-format --problems sample-a,sample-b   rewrite these samples in the house style (as the recorder exports)";
 
 struct Args {
     content: PathBuf,
@@ -324,6 +328,107 @@ fn main() -> ExitCode {
             }
             println!("{} problem(s), {weak} weak", problems.len());
             ExitCode::SUCCESS
+        }
+        "sample-check" | "sample-format" => {
+            let Some(names) = &args.problems else {
+                eprintln!("{cmd} needs --problems sample-a,sample-b
+{USAGE}");
+                return ExitCode::FAILURE;
+            };
+            if cmd == "sample-format" {
+                return match ka_pack::recorder::format_named(&args.content, names, &registry) {
+                    Ok(()) => {
+                        println!("formatted {} sample(s)", names.len());
+                        ExitCode::SUCCESS
+                    }
+                    Err(e) => {
+                        eprintln!("{e}");
+                        ExitCode::FAILURE
+                    }
+                };
+            }
+            match ka_pack::recorder::check_named(&args.content, names, &registry) {
+                Ok((lines, issues)) => {
+                    for l in lines {
+                        println!("{l}");
+                    }
+                    if issues.is_empty() {
+                        println!("0 issues");
+                        ExitCode::SUCCESS
+                    } else {
+                        for i in &issues {
+                            eprintln!("  {i}");
+                        }
+                        eprintln!("{} issue(s)", issues.len());
+                        ExitCode::FAILURE
+                    }
+                }
+                Err(e) => {
+                    eprintln!("{e}");
+                    ExitCode::FAILURE
+                }
+            }
+        }
+        "sample-measure" => {
+            match ka_pack::recorder::measure_samples(&args.content, args.problems.as_deref(), &registry) {
+                Ok(lines) => {
+                    for l in lines {
+                        println!("{l}");
+                    }
+                    ExitCode::SUCCESS
+                }
+                Err(e) => {
+                    eprintln!("{e}");
+                    ExitCode::FAILURE
+                }
+            }
+        }
+        "sample-seeds" => {
+            let n: usize = args
+                .rest
+                .iter()
+                .find_map(|a| a.strip_prefix("n=").and_then(|v| v.parse().ok()))
+                .unwrap_or(20);
+            match ka_pack::recorder::seed_checks(
+                &args.content,
+                args.problems.as_deref(),
+                n,
+                &registry,
+            ) {
+                Ok(rows) => {
+                    let mut weak = 0;
+                    for c in &rows {
+                        let ok = c.same_side == c.n;
+                        if !ok {
+                            weak += 1;
+                        }
+                        println!(
+                            "{} step {} {}: {:?} written {} target {} same side {}/{} (simulated {:.4}–{:.4}){}",
+                            c.sample,
+                            c.step,
+                            c.which,
+                            c.metric,
+                            c.written,
+                            c.target,
+                            c.same_side,
+                            c.n,
+                            c.min,
+                            c.max,
+                            if ok { "" } else { "  WEAK" }
+                        );
+                    }
+                    println!("{} callout(s) with a target, {weak} weak", rows.len());
+                    if weak == 0 {
+                        ExitCode::SUCCESS
+                    } else {
+                        ExitCode::FAILURE
+                    }
+                }
+                Err(e) => {
+                    eprintln!("{e}");
+                    ExitCode::FAILURE
+                }
+            }
         }
         "try" => {
             let Some(only) = &args.problems else {

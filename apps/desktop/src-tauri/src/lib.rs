@@ -659,6 +659,94 @@ async fn sample(state: State<'_, AppState>, id: String) -> Res<Sample> {
     state.app()?.sample(&id).await
 }
 
+// L0 · Lesson recorder (a developer tool). It writes into the repo's `content/` folder, so
+// it exists only in debug builds; a release build answers every call with `dev_only`.
+
+/// The repo's content folder (debug builds only).
+fn lesson_content() -> Res<std::path::PathBuf> {
+    #[cfg(debug_assertions)]
+    {
+        Ok(std::path::PathBuf::from(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../content"
+        )))
+    }
+    #[cfg(not(debug_assertions))]
+    {
+        Err(AppError::new(
+            AppErrorCode::DevOnly,
+            "the lesson recorder is a development tool",
+        ))
+    }
+}
+
+fn lesson_err(e: String) -> AppError {
+    AppError::new(AppErrorCode::LessonInvalid, e)
+}
+
+async fn blocking<T: Send + 'static>(f: impl FnOnce() -> Res<T> + Send + 'static) -> Res<T> {
+    tauri::async_runtime::spawn_blocking(f)
+        .await
+        .map_err(|e| AppError::new(AppErrorCode::Internal, e.to_string()))?
+}
+
+/// Every callout metric of a step's run on this design, measured as `validate --run` does.
+#[tauri::command]
+#[specta::specta]
+async fn lesson_measure(
+    state: State<'_, AppState>,
+    design: ka_core::Design,
+    run: ka_core::story::StepRun,
+    problem: Option<String>,
+) -> Res<ka_core::lesson::StepMeasure> {
+    lesson_content()?;
+    let app = state.app()?;
+    let def = match &problem {
+        Some(id) => Some(app.problem_def(id).await?),
+        None => None,
+    };
+    let registry = app.registry().clone();
+    blocking(move || {
+        ka_pack::recorder::measure_step(&design, &run, def.as_ref(), &registry).map_err(lesson_err)
+    })
+    .await
+}
+
+/// Write a recorded lesson as `content/samples/<id>/`.
+#[tauri::command]
+#[specta::specta]
+async fn lesson_export(
+    state: State<'_, AppState>,
+    draft: ka_core::lesson::LessonDraft,
+) -> Res<ka_core::lesson::LessonExport> {
+    let dir = lesson_content()?;
+    let registry = state.app()?.registry().clone();
+    blocking(move || ka_pack::recorder::export_lesson(&dir, &draft, &registry).map_err(lesson_err))
+        .await
+}
+
+/// `validate --run` for one written lesson: issues, and each callout's written vs measured.
+#[tauri::command]
+#[specta::specta]
+async fn lesson_verify(
+    state: State<'_, AppState>,
+    id: String,
+) -> Res<ka_core::lesson::LessonCheck> {
+    let dir = lesson_content()?;
+    let registry = state.app()?.registry().clone();
+    blocking(move || ka_pack::recorder::verify_lesson(&dir, &id, &registry).map_err(lesson_err))
+        .await
+}
+
+/// An existing lesson from the content folder, as a draft to edit and export again.
+#[tauri::command]
+#[specta::specta]
+async fn lesson_load(state: State<'_, AppState>, id: String) -> Res<ka_core::lesson::LessonDraft> {
+    let dir = lesson_content()?;
+    let registry = state.app()?.registry().clone();
+    blocking(move || ka_pack::recorder::load_draft(&dir, &id, &registry).map_err(lesson_err)).await
+}
+
 /// A problem's brief: hidden tests by name only, hints up to the unlocked tier.
 #[tauri::command]
 #[specta::specta]
@@ -853,6 +941,10 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         progress,
         list_samples,
         sample,
+        lesson_measure,
+        lesson_export,
+        lesson_verify,
+        lesson_load,
         decide_flows,
         glossary,
         numbers,

@@ -19,6 +19,7 @@ pub mod outages;
 pub mod patterns;
 pub mod practice;
 pub mod problems;
+pub mod recorder;
 pub mod run;
 pub mod samples;
 pub mod scaffold;

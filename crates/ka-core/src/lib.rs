@@ -13,6 +13,7 @@ pub mod detmath;
 pub mod estimate;
 pub mod flaw;
 pub mod guide;
+pub mod lesson;
 pub mod mermaid;
 pub mod numbers;
 pub mod outage;

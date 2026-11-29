@@ -7,6 +7,11 @@ import {
   commands,
   type AppError,
   type AppInfo,
+  type LessonCheck,
+  type LessonDraft,
+  type LessonExport,
+  type StepMeasure,
+  type StepRun,
   type BreakingPoint,
   type ChaosEvent,
   type ProblemBrief,
@@ -208,6 +213,12 @@ export const api = {
   listSamples: (): Promise<SampleSummary[]> => call(commands.listSamples()),
   /** One sample for the player: steps and design snapshots. */
   sample: (id: string): Promise<Sample> => call(commands.sample(id)),
+  // L0 lesson recorder (debug builds only; release answers `dev_only`).
+  lessonMeasure: (design: Design, run: StepRun, problem: string | null): Promise<StepMeasure> =>
+    call(commands.lessonMeasure(design, run, problem)),
+  lessonExport: (draft: LessonDraft): Promise<LessonExport> => call(commands.lessonExport(draft)),
+  lessonVerify: (id: string): Promise<LessonCheck> => call(commands.lessonVerify(id)),
+  lessonLoad: (id: string): Promise<LessonDraft> => call(commands.lessonLoad(id)),
 
   setWindowTitle: (title: string): Promise<null> => call(commands.setWindowTitle(title)),
   setDirty: (dirty: boolean): Promise<null> => call(commands.setDirty(dirty)),

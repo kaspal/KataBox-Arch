@@ -68,6 +68,10 @@ pub enum AppErrorCode {
     PdfFailed,
     /// Printing to PDF took too long.
     PdfTimeout,
+    /// A developer tool (the lesson recorder) was asked for in a release build.
+    DevOnly,
+    /// The lesson recorder couldn't write or check a lesson (the message says why).
+    LessonInvalid,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, thiserror::Error)]
