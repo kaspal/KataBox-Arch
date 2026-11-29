@@ -12,7 +12,7 @@ title = "One stream for everything"
 title_es = "Un solo stream para todo"
 caption = "A kappa design keeps one streaming code path: to fix old results you replay the retained log, instead of running a separate batch layer as lambda does. Here Airflow replays into the live Kafka Stream. On a normal hour p95 is about 37 ms."
 caption_es = "Un diseño kappa mantiene un solo camino de código en streaming: para corregir resultados antiguos se reproduce el log retenido, en lugar de mantener una capa batch aparte como hace lambda. Aquí Airflow reprocesa en el mismo Stream de Kafka en vivo. En una hora normal la p95 ronda los 37 ms."
-focus = ["replay", "kafka", "flink-a"]
+focus = ["kafka", "flink-a"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", after = 36.5, target = 5000 }
 
@@ -32,7 +32,7 @@ title = "A replay of its own"
 title_es = "Un reproceso aparte"
 caption = "Now Airflow replays into its own Kafka Stream, read by its own Flink card running the fixed code: in real Kafka, a second consumer group on the same topic. The replay's queue grows, but live events never wait behind it: p95 stays at about 37 ms."
 caption_es = "Ahora Airflow reprocesa en su propio Stream de Kafka, que lee su propia tarjeta de Flink con el código corregido: en Kafka real, un segundo grupo de consumidores sobre el mismo topic. La cola del reproceso crece, pero los eventos en vivo nunca esperan detrás: la p95 se queda en unos 37 ms."
-focus = ["replay", "kafka-replay", "flink-replay"]
+focus = ["kafka-replay", "flink-replay"]
 run = { test = "rush" }
 callout = { metric = "p95_ms", before = 49300, after = 36.5, target = 5000 }
 

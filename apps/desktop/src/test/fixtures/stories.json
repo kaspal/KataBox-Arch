@@ -1,5 +1,885 @@
 [
   {
+    "id": "a-request-end-to-end",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "client",
+          "lb",
+          "app"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "app",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "db",
+            "x": 0.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "lb",
+          "app"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "app",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "db",
+            "x": 0.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "client",
+          "cdn",
+          "site"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 130.0,
+            "y": 0.0
+          },
+          {
+            "id": "cdn",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "lb",
+            "x": 260.0,
+            "y": 170.0
+          },
+          {
+            "id": "site",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "app",
+            "x": 260.0,
+            "y": 340.0
+          },
+          {
+            "id": "db",
+            "x": 130.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "cdn",
+          "site",
+          "app"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 130.0,
+            "y": 0.0
+          },
+          {
+            "id": "cdn",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "lb",
+            "x": 260.0,
+            "y": 170.0
+          },
+          {
+            "id": "site",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "app",
+            "x": 260.0,
+            "y": 340.0
+          },
+          {
+            "id": "db",
+            "x": 130.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "cdn",
+          "site"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 130.0,
+            "y": 0.0
+          },
+          {
+            "id": "cdn",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "lb",
+            "x": 260.0,
+            "y": 170.0
+          },
+          {
+            "id": "site",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "app",
+            "x": 260.0,
+            "y": 340.0
+          },
+          {
+            "id": "db",
+            "x": 130.0,
+            "y": 510.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "agents-and-their-tools",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "agents",
+          "model"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "queue",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "agents",
+            "x": 608.0,
+            "y": 112.0
+          },
+          {
+            "id": "model",
+            "x": 608.0,
+            "y": 224.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "queue",
+          "agents"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "queue",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "agents",
+            "x": 608.0,
+            "y": 112.0
+          },
+          {
+            "id": "model",
+            "x": 608.0,
+            "y": 224.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "agents"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "queue",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "agents",
+            "x": 608.0,
+            "y": 112.0
+          },
+          {
+            "id": "model",
+            "x": 608.0,
+            "y": 224.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "queue",
+          "agents"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "queue",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "agents",
+            "x": 608.0,
+            "y": 112.0
+          },
+          {
+            "id": "model",
+            "x": 608.0,
+            "y": 224.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "queue",
+          "agents"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "queue",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "agents",
+            "x": 608.0,
+            "y": 112.0
+          },
+          {
+            "id": "model",
+            "x": 608.0,
+            "y": 224.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "batch-or-stream",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "kafka",
+          "flink-a"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "kafka",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "flink-a",
+            "x": 912.0,
+            "y": 112.0
+          },
+          {
+            "id": "flink-b",
+            "x": 912.0,
+            "y": 224.0
+          },
+          {
+            "id": "replay",
+            "x": 0.0,
+            "y": 112.0
+          },
+          {
+            "id": "pg",
+            "x": 1216.0,
+            "y": 0.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "kafka",
+          "flink-a",
+          "flink-b"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "kafka",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "flink-a",
+            "x": 912.0,
+            "y": 112.0
+          },
+          {
+            "id": "flink-b",
+            "x": 912.0,
+            "y": 224.0
+          },
+          {
+            "id": "replay",
+            "x": 0.0,
+            "y": 112.0
+          },
+          {
+            "id": "pg",
+            "x": 1216.0,
+            "y": 0.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "kafka-replay",
+          "flink-replay"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "kafka-live",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "flink-live-a",
+            "x": 912.0,
+            "y": 112.0
+          },
+          {
+            "id": "flink-live-b",
+            "x": 912.0,
+            "y": 224.0
+          },
+          {
+            "id": "replay",
+            "x": 0.0,
+            "y": 112.0
+          },
+          {
+            "id": "kafka-replay",
+            "x": 912.0,
+            "y": 336.0
+          },
+          {
+            "id": "flink-replay",
+            "x": 912.0,
+            "y": 448.0
+          },
+          {
+            "id": "pg",
+            "x": 1216.0,
+            "y": 0.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "kafka-live",
+          "flink-live-a",
+          "flink-live-b"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "kafka-live",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "flink-live-a",
+            "x": 912.0,
+            "y": 112.0
+          },
+          {
+            "id": "flink-live-b",
+            "x": 912.0,
+            "y": 224.0
+          },
+          {
+            "id": "replay",
+            "x": 0.0,
+            "y": 112.0
+          },
+          {
+            "id": "kafka-replay",
+            "x": 912.0,
+            "y": 336.0
+          },
+          {
+            "id": "flink-replay",
+            "x": 912.0,
+            "y": 448.0
+          },
+          {
+            "id": "pg",
+            "x": 1216.0,
+            "y": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bidding-in-100-ms",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "app",
+          "profiles"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "profiles",
+            "x": 1216.0,
+            "y": 0.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "app"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "profiles",
+            "x": 1216.0,
+            "y": 0.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "app"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "profiles",
+            "x": 1216.0,
+            "y": 0.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "app"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "profiles",
+            "x": 1216.0,
+            "y": 0.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "lb",
+          "app"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "profiles",
+            "x": 1216.0,
+            "y": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cache-stampede",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "app",
+          "cache"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "cache",
+            "x": 1216.0,
+            "y": 0.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "app",
+          "cache"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "cache",
+            "x": 1216.0,
+            "y": 0.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "cache"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "cache",
+            "x": 1216.0,
+            "y": 0.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "cache-a",
+          "cache-b"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "cache-a",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "cache-b",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "chat-websockets",
     "kind": "sample",
     "steps": [
@@ -94,6 +974,1803 @@
           {
             "id": "bus",
             "x": 130.0,
+            "y": 510.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "closer-to-the-user",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "client",
+          "tiles"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "tiles",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 112.0
+          },
+          {
+            "id": "router",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "roads",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "cdn",
+          "tiles"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "cdn",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "tiles",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 112.0
+          },
+          {
+            "id": "router",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "roads",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "router"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "cdn",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "tiles",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 112.0
+          },
+          {
+            "id": "router",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "roads",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "router"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "cdn",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "tiles",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 112.0
+          },
+          {
+            "id": "router",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "roads",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "router"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "cdn",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "tiles",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 112.0
+          },
+          {
+            "id": "router",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "roads",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "crawling-politely",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "sched",
+          "queue",
+          "crawlers"
+        ],
+        "nodes": [
+          {
+            "id": "sched",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "queue",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "crawlers",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "pages",
+            "x": 0.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "queue",
+          "crawlers"
+        ],
+        "nodes": [
+          {
+            "id": "sched",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "queue",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "crawlers",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "pages",
+            "x": 0.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "crawlers",
+          "seen"
+        ],
+        "nodes": [
+          {
+            "id": "sched",
+            "x": 130.0,
+            "y": 0.0
+          },
+          {
+            "id": "queue",
+            "x": 130.0,
+            "y": 170.0
+          },
+          {
+            "id": "crawlers",
+            "x": 130.0,
+            "y": 340.0
+          },
+          {
+            "id": "seen",
+            "x": 0.0,
+            "y": 510.0
+          },
+          {
+            "id": "pages",
+            "x": 260.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "crawlers",
+          "seen",
+          "pages"
+        ],
+        "nodes": [
+          {
+            "id": "sched",
+            "x": 130.0,
+            "y": 0.0
+          },
+          {
+            "id": "queue",
+            "x": 130.0,
+            "y": 170.0
+          },
+          {
+            "id": "crawlers",
+            "x": 130.0,
+            "y": 340.0
+          },
+          {
+            "id": "seen",
+            "x": 0.0,
+            "y": 510.0
+          },
+          {
+            "id": "pages",
+            "x": 260.0,
+            "y": 510.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "database-changes-to-the-warehouse",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "orders",
+          "changes",
+          "loader"
+        ],
+        "nodes": [
+          {
+            "id": "shoppers",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "orders",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "changes",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "loader",
+            "x": 912.0,
+            "y": 112.0
+          },
+          {
+            "id": "dwh",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "changes",
+          "loader",
+          "dwh"
+        ],
+        "nodes": [
+          {
+            "id": "shoppers",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "orders",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "changes",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "loader",
+            "x": 912.0,
+            "y": 112.0
+          },
+          {
+            "id": "dwh",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "changes",
+          "loader",
+          "dwh"
+        ],
+        "nodes": [
+          {
+            "id": "shoppers",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "orders",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "changes",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "loader",
+            "x": 912.0,
+            "y": 112.0
+          },
+          {
+            "id": "dwh",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "loader",
+          "dwh"
+        ],
+        "nodes": [
+          {
+            "id": "shoppers",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "orders",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "changes",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "loader",
+            "x": 912.0,
+            "y": 112.0
+          },
+          {
+            "id": "dwh",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "delivering-video",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "api",
+          "segments"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 130.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 130.0,
+            "y": 170.0
+          },
+          {
+            "id": "api",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "queue",
+            "x": 260.0,
+            "y": 340.0
+          },
+          {
+            "id": "segments",
+            "x": 0.0,
+            "y": 510.0
+          },
+          {
+            "id": "transcoders",
+            "x": 260.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "api"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 130.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 130.0,
+            "y": 170.0
+          },
+          {
+            "id": "api",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "queue",
+            "x": 260.0,
+            "y": 340.0
+          },
+          {
+            "id": "segments",
+            "x": 0.0,
+            "y": 510.0
+          },
+          {
+            "id": "transcoders",
+            "x": 260.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "cdn",
+          "segments"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 130.0,
+            "y": 0.0
+          },
+          {
+            "id": "cdn",
+            "x": 130.0,
+            "y": 170.0
+          },
+          {
+            "id": "segments",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "lb",
+            "x": 260.0,
+            "y": 340.0
+          },
+          {
+            "id": "api",
+            "x": 0.0,
+            "y": 510.0
+          },
+          {
+            "id": "queue",
+            "x": 260.0,
+            "y": 510.0
+          },
+          {
+            "id": "transcoders",
+            "x": 130.0,
+            "y": 680.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "cdn",
+          "segments"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 130.0,
+            "y": 0.0
+          },
+          {
+            "id": "cdn",
+            "x": 130.0,
+            "y": 170.0
+          },
+          {
+            "id": "segments",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "lb",
+            "x": 260.0,
+            "y": 340.0
+          },
+          {
+            "id": "api",
+            "x": 0.0,
+            "y": 510.0
+          },
+          {
+            "id": "queue",
+            "x": 260.0,
+            "y": 510.0
+          },
+          {
+            "id": "transcoders",
+            "x": 130.0,
+            "y": 680.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "api",
+          "queue",
+          "transcoders"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 130.0,
+            "y": 0.0
+          },
+          {
+            "id": "cdn",
+            "x": 130.0,
+            "y": 170.0
+          },
+          {
+            "id": "segments",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "lb",
+            "x": 260.0,
+            "y": 340.0
+          },
+          {
+            "id": "api",
+            "x": 0.0,
+            "y": 510.0
+          },
+          {
+            "id": "queue",
+            "x": 260.0,
+            "y": 510.0
+          },
+          {
+            "id": "transcoders",
+            "x": 130.0,
+            "y": 680.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "editing-together",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "sync",
+          "bus"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 260.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 260.0,
+            "y": 170.0
+          },
+          {
+            "id": "sync",
+            "x": 260.0,
+            "y": 340.0
+          },
+          {
+            "id": "bus",
+            "x": 130.0,
+            "y": 510.0
+          },
+          {
+            "id": "db",
+            "x": 390.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "lb",
+          "sync"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 260.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 260.0,
+            "y": 170.0
+          },
+          {
+            "id": "sync",
+            "x": 260.0,
+            "y": 340.0
+          },
+          {
+            "id": "bus",
+            "x": 130.0,
+            "y": 510.0
+          },
+          {
+            "id": "db",
+            "x": 390.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "sync_a",
+          "sync_b",
+          "bus"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 260.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 260.0,
+            "y": 170.0
+          },
+          {
+            "id": "sync_a",
+            "x": 130.0,
+            "y": 340.0
+          },
+          {
+            "id": "sync_b",
+            "x": 390.0,
+            "y": 340.0
+          },
+          {
+            "id": "bus",
+            "x": 260.0,
+            "y": 510.0
+          },
+          {
+            "id": "db",
+            "x": 650.0,
+            "y": 510.0
+          },
+          {
+            "id": "db_r",
+            "x": 650.0,
+            "y": 680.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "sync_a",
+          "sync_b",
+          "bus"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 260.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 260.0,
+            "y": 170.0
+          },
+          {
+            "id": "sync_a",
+            "x": 130.0,
+            "y": 340.0
+          },
+          {
+            "id": "sync_b",
+            "x": 390.0,
+            "y": 340.0
+          },
+          {
+            "id": "bus",
+            "x": 260.0,
+            "y": 510.0
+          },
+          {
+            "id": "db",
+            "x": 650.0,
+            "y": 510.0
+          },
+          {
+            "id": "db_r",
+            "x": 650.0,
+            "y": 680.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "failover-and-dns-ttls",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "lb",
+          "app_a",
+          "app_b"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 390.0,
+            "y": 0.0
+          },
+          {
+            "id": "dns",
+            "x": 390.0,
+            "y": 170.0
+          },
+          {
+            "id": "lb",
+            "x": 390.0,
+            "y": 408.0
+          },
+          {
+            "id": "app_a",
+            "x": 260.0,
+            "y": 612.0
+          },
+          {
+            "id": "db_a",
+            "x": 260.0,
+            "y": 782.0
+          },
+          {
+            "id": "app_b",
+            "x": 520.0,
+            "y": 612.0
+          },
+          {
+            "id": "db_b",
+            "x": 520.0,
+            "y": 782.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "dns",
+          "lb_us",
+          "lb_eu"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 780.0,
+            "y": 0.0
+          },
+          {
+            "id": "dns",
+            "x": 780.0,
+            "y": 170.0
+          },
+          {
+            "id": "lb_us",
+            "x": 260.0,
+            "y": 408.0
+          },
+          {
+            "id": "app_us",
+            "x": 260.0,
+            "y": 578.0
+          },
+          {
+            "id": "db_us",
+            "x": 260.0,
+            "y": 918.0
+          },
+          {
+            "id": "lb_eu",
+            "x": 780.0,
+            "y": 408.0
+          },
+          {
+            "id": "app_eu",
+            "x": 780.0,
+            "y": 578.0
+          },
+          {
+            "id": "db_eu",
+            "x": 780.0,
+            "y": 918.0
+          },
+          {
+            "id": "lb_ap",
+            "x": 1300.0,
+            "y": 408.0
+          },
+          {
+            "id": "app_ap",
+            "x": 1300.0,
+            "y": 578.0
+          },
+          {
+            "id": "db_ap",
+            "x": 1300.0,
+            "y": 918.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "dns",
+          "lb_us",
+          "lb_eu"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 780.0,
+            "y": 0.0
+          },
+          {
+            "id": "dns",
+            "x": 780.0,
+            "y": 170.0
+          },
+          {
+            "id": "lb_us",
+            "x": 260.0,
+            "y": 408.0
+          },
+          {
+            "id": "app_us",
+            "x": 260.0,
+            "y": 578.0
+          },
+          {
+            "id": "db_us",
+            "x": 260.0,
+            "y": 918.0
+          },
+          {
+            "id": "lb_eu",
+            "x": 780.0,
+            "y": 408.0
+          },
+          {
+            "id": "app_eu",
+            "x": 780.0,
+            "y": 578.0
+          },
+          {
+            "id": "db_eu",
+            "x": 780.0,
+            "y": 918.0
+          },
+          {
+            "id": "lb_ap",
+            "x": 1300.0,
+            "y": 408.0
+          },
+          {
+            "id": "app_ap",
+            "x": 1300.0,
+            "y": 578.0
+          },
+          {
+            "id": "db_ap",
+            "x": 1300.0,
+            "y": 918.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "lb_eu",
+          "app_eu",
+          "db_eu"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 780.0,
+            "y": 0.0
+          },
+          {
+            "id": "dns",
+            "x": 780.0,
+            "y": 170.0
+          },
+          {
+            "id": "lb_us",
+            "x": 260.0,
+            "y": 408.0
+          },
+          {
+            "id": "app_us",
+            "x": 260.0,
+            "y": 578.0
+          },
+          {
+            "id": "db_us",
+            "x": 260.0,
+            "y": 918.0
+          },
+          {
+            "id": "lb_eu",
+            "x": 780.0,
+            "y": 408.0
+          },
+          {
+            "id": "app_eu",
+            "x": 780.0,
+            "y": 578.0
+          },
+          {
+            "id": "db_eu",
+            "x": 780.0,
+            "y": 918.0
+          },
+          {
+            "id": "lb_ap",
+            "x": 1300.0,
+            "y": 408.0
+          },
+          {
+            "id": "app_ap",
+            "x": 1300.0,
+            "y": 578.0
+          },
+          {
+            "id": "db_ap",
+            "x": 1300.0,
+            "y": 918.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "db_us",
+          "db_eu"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 780.0,
+            "y": 0.0
+          },
+          {
+            "id": "dns",
+            "x": 780.0,
+            "y": 170.0
+          },
+          {
+            "id": "lb_us",
+            "x": 260.0,
+            "y": 408.0
+          },
+          {
+            "id": "app_us",
+            "x": 260.0,
+            "y": 578.0
+          },
+          {
+            "id": "db_us",
+            "x": 260.0,
+            "y": 918.0
+          },
+          {
+            "id": "lb_eu",
+            "x": 780.0,
+            "y": 408.0
+          },
+          {
+            "id": "app_eu",
+            "x": 780.0,
+            "y": 578.0
+          },
+          {
+            "id": "db_eu",
+            "x": 780.0,
+            "y": 918.0
+          },
+          {
+            "id": "lb_ap",
+            "x": 1300.0,
+            "y": 408.0
+          },
+          {
+            "id": "app_ap",
+            "x": 1300.0,
+            "y": 578.0
+          },
+          {
+            "id": "db_ap",
+            "x": 1300.0,
+            "y": 918.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "files-on-every-device",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "api",
+          "blobs",
+          "meta"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 390.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 390.0,
+            "y": 170.0
+          },
+          {
+            "id": "api",
+            "x": 390.0,
+            "y": 340.0
+          },
+          {
+            "id": "blobs",
+            "x": 260.0,
+            "y": 578.0
+          },
+          {
+            "id": "meta",
+            "x": 520.0,
+            "y": 578.0
+          },
+          {
+            "id": "queue",
+            "x": 390.0,
+            "y": 782.0
+          },
+          {
+            "id": "notifier",
+            "x": 390.0,
+            "y": 952.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "api",
+          "blobs"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 390.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 390.0,
+            "y": 170.0
+          },
+          {
+            "id": "api",
+            "x": 390.0,
+            "y": 340.0
+          },
+          {
+            "id": "blobs",
+            "x": 260.0,
+            "y": 578.0
+          },
+          {
+            "id": "meta",
+            "x": 520.0,
+            "y": 578.0
+          },
+          {
+            "id": "queue",
+            "x": 390.0,
+            "y": 782.0
+          },
+          {
+            "id": "notifier",
+            "x": 390.0,
+            "y": 952.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "api",
+          "dedup",
+          "blobs"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 390.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 390.0,
+            "y": 170.0
+          },
+          {
+            "id": "api",
+            "x": 390.0,
+            "y": 340.0
+          },
+          {
+            "id": "dedup",
+            "x": 0.0,
+            "y": 510.0
+          },
+          {
+            "id": "blobs",
+            "x": 260.0,
+            "y": 578.0
+          },
+          {
+            "id": "meta",
+            "x": 520.0,
+            "y": 578.0
+          },
+          {
+            "id": "queue",
+            "x": 390.0,
+            "y": 782.0
+          },
+          {
+            "id": "notifier",
+            "x": 390.0,
+            "y": 952.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "dedup",
+          "blobs",
+          "meta"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 390.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 390.0,
+            "y": 170.0
+          },
+          {
+            "id": "api",
+            "x": 390.0,
+            "y": 340.0
+          },
+          {
+            "id": "dedup",
+            "x": 130.0,
+            "y": 510.0
+          },
+          {
+            "id": "blobs",
+            "x": 390.0,
+            "y": 578.0
+          },
+          {
+            "id": "meta",
+            "x": 650.0,
+            "y": 510.0
+          },
+          {
+            "id": "meta_r",
+            "x": 910.0,
+            "y": 510.0
+          },
+          {
+            "id": "queue",
+            "x": 390.0,
+            "y": 782.0
+          },
+          {
+            "id": "notifier",
+            "x": 390.0,
+            "y": 952.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "find-the-slow-service",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "api"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 260.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 260.0,
+            "y": 340.0
+          },
+          {
+            "id": "api",
+            "x": 260.0,
+            "y": 510.0
+          },
+          {
+            "id": "cache",
+            "x": 0.0,
+            "y": 680.0
+          },
+          {
+            "id": "db",
+            "x": 260.0,
+            "y": 782.0
+          },
+          {
+            "id": "db_r",
+            "x": 520.0,
+            "y": 782.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "api"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 260.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 260.0,
+            "y": 340.0
+          },
+          {
+            "id": "api",
+            "x": 260.0,
+            "y": 510.0
+          },
+          {
+            "id": "cache",
+            "x": 0.0,
+            "y": 680.0
+          },
+          {
+            "id": "db",
+            "x": 260.0,
+            "y": 782.0
+          },
+          {
+            "id": "db_r",
+            "x": 520.0,
+            "y": 782.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "api"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 260.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 260.0,
+            "y": 340.0
+          },
+          {
+            "id": "api",
+            "x": 260.0,
+            "y": 510.0
+          },
+          {
+            "id": "cache",
+            "x": 0.0,
+            "y": 680.0
+          },
+          {
+            "id": "db",
+            "x": 260.0,
+            "y": 782.0
+          },
+          {
+            "id": "db_r",
+            "x": 520.0,
+            "y": 782.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "api"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 260.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 260.0,
+            "y": 340.0
+          },
+          {
+            "id": "api",
+            "x": 260.0,
+            "y": 510.0
+          },
+          {
+            "id": "cache",
+            "x": 0.0,
+            "y": 680.0
+          },
+          {
+            "id": "db",
+            "x": 260.0,
+            "y": 782.0
+          },
+          {
+            "id": "db_r",
+            "x": 520.0,
+            "y": 782.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "api",
+          "queue",
+          "payers"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 390.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 390.0,
+            "y": 340.0
+          },
+          {
+            "id": "api",
+            "x": 390.0,
+            "y": 510.0
+          },
+          {
+            "id": "cache",
+            "x": 130.0,
+            "y": 680.0
+          },
+          {
+            "id": "db",
+            "x": 390.0,
+            "y": 782.0
+          },
+          {
+            "id": "db_r",
+            "x": 390.0,
+            "y": 952.0
+          },
+          {
+            "id": "queue",
+            "x": 650.0,
+            "y": 680.0
+          },
+          {
+            "id": "dlq",
+            "x": 910.0,
+            "y": 680.0
+          },
+          {
+            "id": "payers",
+            "x": 650.0,
+            "y": 884.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "finding-the-nearest-driver",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "app",
+          "db",
+          "index"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 130.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 130.0,
+            "y": 170.0
+          },
+          {
+            "id": "app",
+            "x": 130.0,
+            "y": 340.0
+          },
+          {
+            "id": "db",
+            "x": 0.0,
+            "y": 510.0
+          },
+          {
+            "id": "index",
+            "x": 260.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "app",
+          "db"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 130.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 130.0,
+            "y": 170.0
+          },
+          {
+            "id": "app",
+            "x": 130.0,
+            "y": 340.0
+          },
+          {
+            "id": "db",
+            "x": 0.0,
+            "y": 510.0
+          },
+          {
+            "id": "index",
+            "x": 260.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "app",
+          "locations"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 130.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 130.0,
+            "y": 170.0
+          },
+          {
+            "id": "app",
+            "x": 130.0,
+            "y": 340.0
+          },
+          {
+            "id": "locations",
+            "x": 0.0,
+            "y": 510.0
+          },
+          {
+            "id": "index",
+            "x": 260.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "locations"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 130.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 130.0,
+            "y": 170.0
+          },
+          {
+            "id": "app",
+            "x": 130.0,
+            "y": 340.0
+          },
+          {
+            "id": "locations",
+            "x": 0.0,
+            "y": 510.0
+          },
+          {
+            "id": "index",
+            "x": 260.0,
             "y": 510.0
           }
         ]
@@ -289,6 +2966,429 @@
     ]
   },
   {
+    "id": "forgetting-a-user",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "erasers",
+          "lake"
+        ],
+        "nodes": [
+          {
+            "id": "users",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "erasures",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "erasers",
+            "x": 608.0,
+            "y": 112.0
+          },
+          {
+            "id": "lake",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "wh",
+            "x": 1216.0,
+            "y": 112.0
+          },
+          {
+            "id": "profiles",
+            "x": 1216.0,
+            "y": 224.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "erasers",
+          "lake"
+        ],
+        "nodes": [
+          {
+            "id": "users",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "erasures",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "erasers",
+            "x": 608.0,
+            "y": 112.0
+          },
+          {
+            "id": "lake",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "wh",
+            "x": 1216.0,
+            "y": 112.0
+          },
+          {
+            "id": "profiles",
+            "x": 1216.0,
+            "y": 224.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "erasers",
+          "lake"
+        ],
+        "nodes": [
+          {
+            "id": "users",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "erasures",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "erasers",
+            "x": 608.0,
+            "y": 112.0
+          },
+          {
+            "id": "lake",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "wh",
+            "x": 1216.0,
+            "y": 112.0
+          },
+          {
+            "id": "profiles",
+            "x": 1216.0,
+            "y": 224.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "erasers",
+          "wh"
+        ],
+        "nodes": [
+          {
+            "id": "users",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "erasures",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "erasers",
+            "x": 608.0,
+            "y": 112.0
+          },
+          {
+            "id": "lake",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "wh",
+            "x": 1216.0,
+            "y": 112.0
+          },
+          {
+            "id": "profiles",
+            "x": 1216.0,
+            "y": 224.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "dead",
+          "wh"
+        ],
+        "nodes": [
+          {
+            "id": "users",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "erasures",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "dead",
+            "x": 912.0,
+            "y": 112.0
+          },
+          {
+            "id": "erasers",
+            "x": 608.0,
+            "y": 112.0
+          },
+          {
+            "id": "lake",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "wh",
+            "x": 1216.0,
+            "y": 112.0
+          },
+          {
+            "id": "profiles",
+            "x": 1216.0,
+            "y": 224.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fraud-checks-on-the-money-path",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "api",
+          "features",
+          "model"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "features",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "model",
+            "x": 608.0,
+            "y": 112.0
+          },
+          {
+            "id": "events",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "agg",
+            "x": 912.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "api",
+          "model"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "features",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "model",
+            "x": 608.0,
+            "y": 112.0
+          },
+          {
+            "id": "events",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "agg",
+            "x": 912.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "api",
+          "model"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "features",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "model",
+            "x": 608.0,
+            "y": 112.0
+          },
+          {
+            "id": "events",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "agg",
+            "x": 912.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "api",
+          "model"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "features",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "model",
+            "x": 608.0,
+            "y": 112.0
+          },
+          {
+            "id": "events",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "agg",
+            "x": 912.0,
+            "y": 112.0
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "hello-traffic",
     "kind": "sample",
     "steps": [
@@ -383,6 +3483,1110 @@
             "id": "app2",
             "x": 260.0,
             "y": 340.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hot-searches",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "app",
+          "search"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "search",
+            "x": 1216.0,
+            "y": 112.0
+          },
+          {
+            "id": "db",
+            "x": 1216.0,
+            "y": 224.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "search"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "search",
+            "x": 1216.0,
+            "y": 112.0
+          },
+          {
+            "id": "db",
+            "x": 1216.0,
+            "y": 224.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "app",
+          "cache",
+          "search"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "cache",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "search",
+            "x": 1216.0,
+            "y": 112.0
+          },
+          {
+            "id": "db",
+            "x": 1216.0,
+            "y": 224.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "app",
+          "cache",
+          "search"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "cache",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "search",
+            "x": 1216.0,
+            "y": 112.0
+          },
+          {
+            "id": "db",
+            "x": 1216.0,
+            "y": 224.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "app",
+          "db"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "cache",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "search",
+            "x": 1216.0,
+            "y": 112.0
+          },
+          {
+            "id": "db",
+            "x": 1216.0,
+            "y": 224.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "keeping-search-in-sync",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "db",
+          "cdc",
+          "indexer"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 390.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 390.0,
+            "y": 170.0
+          },
+          {
+            "id": "api",
+            "x": 390.0,
+            "y": 340.0
+          },
+          {
+            "id": "cache",
+            "x": 130.0,
+            "y": 510.0
+          },
+          {
+            "id": "search",
+            "x": 390.0,
+            "y": 612.0
+          },
+          {
+            "id": "db",
+            "x": 650.0,
+            "y": 510.0
+          },
+          {
+            "id": "cdc",
+            "x": 910.0,
+            "y": 646.0
+          },
+          {
+            "id": "indexer",
+            "x": 650.0,
+            "y": 782.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "cdc",
+          "indexer"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 390.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 390.0,
+            "y": 170.0
+          },
+          {
+            "id": "api",
+            "x": 390.0,
+            "y": 340.0
+          },
+          {
+            "id": "cache",
+            "x": 130.0,
+            "y": 510.0
+          },
+          {
+            "id": "search",
+            "x": 390.0,
+            "y": 612.0
+          },
+          {
+            "id": "db",
+            "x": 650.0,
+            "y": 510.0
+          },
+          {
+            "id": "cdc",
+            "x": 910.0,
+            "y": 646.0
+          },
+          {
+            "id": "indexer",
+            "x": 650.0,
+            "y": 782.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "cache",
+          "search",
+          "cdc"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 390.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 390.0,
+            "y": 170.0
+          },
+          {
+            "id": "api",
+            "x": 390.0,
+            "y": 340.0
+          },
+          {
+            "id": "cache",
+            "x": 130.0,
+            "y": 510.0
+          },
+          {
+            "id": "search",
+            "x": 390.0,
+            "y": 612.0
+          },
+          {
+            "id": "db",
+            "x": 650.0,
+            "y": 510.0
+          },
+          {
+            "id": "cdc",
+            "x": 910.0,
+            "y": 646.0
+          },
+          {
+            "id": "indexer",
+            "x": 650.0,
+            "y": 782.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "api",
+          "cache",
+          "search"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 390.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 390.0,
+            "y": 170.0
+          },
+          {
+            "id": "api",
+            "x": 390.0,
+            "y": 340.0
+          },
+          {
+            "id": "cache",
+            "x": 130.0,
+            "y": 510.0
+          },
+          {
+            "id": "search",
+            "x": 390.0,
+            "y": 612.0
+          },
+          {
+            "id": "db",
+            "x": 650.0,
+            "y": 510.0
+          },
+          {
+            "id": "cdc",
+            "x": 910.0,
+            "y": 646.0
+          },
+          {
+            "id": "indexer",
+            "x": 650.0,
+            "y": 782.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "live-scores-for-millions",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "lb",
+          "ws-1"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "ws-1",
+            "x": 304.0,
+            "y": 112.0
+          },
+          {
+            "id": "ws-2",
+            "x": 304.0,
+            "y": 224.0
+          },
+          {
+            "id": "ws-3",
+            "x": 304.0,
+            "y": 336.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "cache",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "db",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "ws-1",
+          "ws-2",
+          "ws-3"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "ws-1",
+            "x": 304.0,
+            "y": 112.0
+          },
+          {
+            "id": "ws-2",
+            "x": 304.0,
+            "y": 224.0
+          },
+          {
+            "id": "ws-3",
+            "x": 304.0,
+            "y": 336.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "cache",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "db",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "ws-1",
+          "ws-4"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "ws-1",
+            "x": 304.0,
+            "y": 112.0
+          },
+          {
+            "id": "ws-2",
+            "x": 304.0,
+            "y": 224.0
+          },
+          {
+            "id": "ws-3",
+            "x": 304.0,
+            "y": 336.0
+          },
+          {
+            "id": "ws-4",
+            "x": 304.0,
+            "y": 448.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "cache",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "db",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "client",
+          "ws-1"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "ws-1",
+            "x": 304.0,
+            "y": 112.0
+          },
+          {
+            "id": "ws-2",
+            "x": 304.0,
+            "y": 224.0
+          },
+          {
+            "id": "ws-3",
+            "x": 304.0,
+            "y": 336.0
+          },
+          {
+            "id": "ws-4",
+            "x": 304.0,
+            "y": 448.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "cache",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "db",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "client",
+          "ws-1"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "ws-1",
+            "x": 304.0,
+            "y": 112.0
+          },
+          {
+            "id": "ws-2",
+            "x": 304.0,
+            "y": 224.0
+          },
+          {
+            "id": "ws-3",
+            "x": 304.0,
+            "y": 336.0
+          },
+          {
+            "id": "ws-4",
+            "x": 304.0,
+            "y": 448.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "cache",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "db",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "matching-orders",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "stream",
+          "m",
+          "book"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 390.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 390.0,
+            "y": 170.0
+          },
+          {
+            "id": "gw",
+            "x": 390.0,
+            "y": 340.0
+          },
+          {
+            "id": "stream",
+            "x": 390.0,
+            "y": 510.0
+          },
+          {
+            "id": "m",
+            "x": 390.0,
+            "y": 680.0
+          },
+          {
+            "id": "book",
+            "x": 390.0,
+            "y": 850.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "stream",
+          "m"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 390.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 390.0,
+            "y": 170.0
+          },
+          {
+            "id": "gw",
+            "x": 390.0,
+            "y": 340.0
+          },
+          {
+            "id": "stream",
+            "x": 390.0,
+            "y": 510.0
+          },
+          {
+            "id": "m",
+            "x": 390.0,
+            "y": 680.0
+          },
+          {
+            "id": "book",
+            "x": 390.0,
+            "y": 850.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "stream",
+          "m",
+          "m_b"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 390.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 390.0,
+            "y": 170.0
+          },
+          {
+            "id": "gw",
+            "x": 390.0,
+            "y": 340.0
+          },
+          {
+            "id": "stream",
+            "x": 390.0,
+            "y": 510.0
+          },
+          {
+            "id": "m",
+            "x": 260.0,
+            "y": 680.0
+          },
+          {
+            "id": "m_b",
+            "x": 520.0,
+            "y": 680.0
+          },
+          {
+            "id": "book",
+            "x": 390.0,
+            "y": 850.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "gw",
+          "stream"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 390.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 390.0,
+            "y": 170.0
+          },
+          {
+            "id": "gw",
+            "x": 390.0,
+            "y": 340.0
+          },
+          {
+            "id": "stream",
+            "x": 390.0,
+            "y": 510.0
+          },
+          {
+            "id": "m_a",
+            "x": 260.0,
+            "y": 680.0
+          },
+          {
+            "id": "m_b",
+            "x": 520.0,
+            "y": 680.0
+          },
+          {
+            "id": "book",
+            "x": 390.0,
+            "y": 850.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "never-lose-a-transfer",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "api",
+          "ledger",
+          "changes"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 390.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 390.0,
+            "y": 170.0
+          },
+          {
+            "id": "api",
+            "x": 390.0,
+            "y": 340.0
+          },
+          {
+            "id": "ledger",
+            "x": 390.0,
+            "y": 510.0
+          },
+          {
+            "id": "changes",
+            "x": 260.0,
+            "y": 680.0
+          },
+          {
+            "id": "projector",
+            "x": 260.0,
+            "y": 850.0
+          },
+          {
+            "id": "balances",
+            "x": 520.0,
+            "y": 850.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "ledger"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 390.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 390.0,
+            "y": 170.0
+          },
+          {
+            "id": "api",
+            "x": 390.0,
+            "y": 340.0
+          },
+          {
+            "id": "ledger",
+            "x": 390.0,
+            "y": 510.0
+          },
+          {
+            "id": "changes",
+            "x": 260.0,
+            "y": 680.0
+          },
+          {
+            "id": "projector",
+            "x": 260.0,
+            "y": 850.0
+          },
+          {
+            "id": "balances",
+            "x": 520.0,
+            "y": 850.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "ledger",
+          "ledger_r",
+          "changes"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 390.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 390.0,
+            "y": 170.0
+          },
+          {
+            "id": "api",
+            "x": 390.0,
+            "y": 340.0
+          },
+          {
+            "id": "ledger",
+            "x": 260.0,
+            "y": 510.0
+          },
+          {
+            "id": "ledger_r",
+            "x": 520.0,
+            "y": 510.0
+          },
+          {
+            "id": "changes",
+            "x": 260.0,
+            "y": 680.0
+          },
+          {
+            "id": "projector",
+            "x": 260.0,
+            "y": 850.0
+          },
+          {
+            "id": "balances",
+            "x": 520.0,
+            "y": 850.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "ledger",
+          "ledger_r",
+          "changes"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 390.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 390.0,
+            "y": 170.0
+          },
+          {
+            "id": "api",
+            "x": 390.0,
+            "y": 340.0
+          },
+          {
+            "id": "ledger",
+            "x": 260.0,
+            "y": 510.0
+          },
+          {
+            "id": "ledger_r",
+            "x": 520.0,
+            "y": 510.0
+          },
+          {
+            "id": "changes",
+            "x": 260.0,
+            "y": 680.0
+          },
+          {
+            "id": "projector",
+            "x": 260.0,
+            "y": 850.0
+          },
+          {
+            "id": "balances",
+            "x": 520.0,
+            "y": 850.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "changes",
+          "projector"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 390.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 390.0,
+            "y": 170.0
+          },
+          {
+            "id": "api",
+            "x": 390.0,
+            "y": 340.0
+          },
+          {
+            "id": "ledger",
+            "x": 260.0,
+            "y": 510.0
+          },
+          {
+            "id": "ledger_r",
+            "x": 520.0,
+            "y": 510.0
+          },
+          {
+            "id": "changes",
+            "x": 260.0,
+            "y": 680.0
+          },
+          {
+            "id": "projector",
+            "x": 260.0,
+            "y": 850.0
+          },
+          {
+            "id": "balances",
+            "x": 520.0,
+            "y": 850.0
           }
         ]
       }
@@ -570,6 +4774,1761 @@
             "id": "fanout",
             "x": 780.0,
             "y": 510.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "one-hot-thread",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "app",
+          "db"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "db",
+            "x": 1216.0,
+            "y": 0.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "db"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "db",
+            "x": 1216.0,
+            "y": 0.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "db"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "db",
+            "x": 1216.0,
+            "y": 0.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "app",
+          "cache",
+          "db"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "cache",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "db",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "cache",
+          "db"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "cache",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "db",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "queues-that-never-lose-a-job",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "queue",
+          "senders"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "queue",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "senders",
+            "x": 0.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "queue",
+          "senders"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "queue",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "senders",
+            "x": 0.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "queue",
+          "dlq"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "queue",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "dlq",
+            "x": 260.0,
+            "y": 340.0
+          },
+          {
+            "id": "senders",
+            "x": 0.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "queue",
+          "dlq"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 130.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 130.0,
+            "y": 170.0
+          },
+          {
+            "id": "queue",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "dlq",
+            "x": 260.0,
+            "y": 340.0
+          },
+          {
+            "id": "senders",
+            "x": 130.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "queue",
+          "senders"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 130.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 130.0,
+            "y": 170.0
+          },
+          {
+            "id": "queue",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "dlq",
+            "x": 260.0,
+            "y": 340.0
+          },
+          {
+            "id": "senders",
+            "x": 130.0,
+            "y": 510.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rag-end-to-end",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "embed",
+          "vec",
+          "chat"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "embed",
+            "x": 608.0,
+            "y": 112.0
+          },
+          {
+            "id": "vec",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "chat",
+            "x": 608.0,
+            "y": 224.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "vec"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "embed",
+            "x": 608.0,
+            "y": 112.0
+          },
+          {
+            "id": "vec",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "chat",
+            "x": 608.0,
+            "y": 224.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "vec"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "embed",
+            "x": 608.0,
+            "y": 112.0
+          },
+          {
+            "id": "vec",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "chat",
+            "x": 608.0,
+            "y": 224.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "vec-a",
+          "vec-b"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "embed",
+            "x": 608.0,
+            "y": 112.0
+          },
+          {
+            "id": "vec-a",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "vec-b",
+            "x": 1216.0,
+            "y": 112.0
+          },
+          {
+            "id": "chat",
+            "x": 608.0,
+            "y": 224.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "retries-that-outlast-an-outage",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "q_all",
+          "senders"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 260.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 260.0,
+            "y": 170.0
+          },
+          {
+            "id": "q_all",
+            "x": 260.0,
+            "y": 340.0
+          },
+          {
+            "id": "senders",
+            "x": 260.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "q_all",
+          "senders"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 260.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 260.0,
+            "y": 170.0
+          },
+          {
+            "id": "q_all",
+            "x": 260.0,
+            "y": 340.0
+          },
+          {
+            "id": "senders",
+            "x": 260.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "q_all"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 260.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 260.0,
+            "y": 170.0
+          },
+          {
+            "id": "q_all",
+            "x": 260.0,
+            "y": 340.0
+          },
+          {
+            "id": "senders",
+            "x": 260.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "q_all",
+          "senders"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 260.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 260.0,
+            "y": 170.0
+          },
+          {
+            "id": "q_all",
+            "x": 260.0,
+            "y": 340.0
+          },
+          {
+            "id": "senders",
+            "x": 260.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "q_all",
+          "senders",
+          "dlq"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 260.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 260.0,
+            "y": 170.0
+          },
+          {
+            "id": "q_all",
+            "x": 260.0,
+            "y": 340.0
+          },
+          {
+            "id": "dlq",
+            "x": 520.0,
+            "y": 340.0
+          },
+          {
+            "id": "senders",
+            "x": 260.0,
+            "y": 510.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "running-your-own-model",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "gpu-a",
+          "gpu-b"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "gpu-a",
+            "x": 608.0,
+            "y": 112.0
+          },
+          {
+            "id": "gpu-b",
+            "x": 608.0,
+            "y": 224.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "gpu-a",
+          "gpu-b"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "gpu-a",
+            "x": 608.0,
+            "y": 112.0
+          },
+          {
+            "id": "gpu-b",
+            "x": 608.0,
+            "y": 224.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "gpu-a",
+          "gpu-b",
+          "gpu-c"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "gpu-a",
+            "x": 608.0,
+            "y": 112.0
+          },
+          {
+            "id": "gpu-b",
+            "x": 608.0,
+            "y": 224.0
+          },
+          {
+            "id": "gpu-c",
+            "x": 608.0,
+            "y": 336.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "gpu-a",
+          "gpu-b",
+          "gpu-c"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "gpu-a",
+            "x": 608.0,
+            "y": 112.0
+          },
+          {
+            "id": "gpu-b",
+            "x": 608.0,
+            "y": 224.0
+          },
+          {
+            "id": "gpu-c",
+            "x": 608.0,
+            "y": 336.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "gpu-a"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "gpu-a",
+            "x": 608.0,
+            "y": 112.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sharding-and-the-hot-key",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "app",
+          "db"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "app",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "db",
+            "x": 0.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "db"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "app",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "db",
+            "x": 0.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "db"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "app",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "db",
+            "x": 0.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "app",
+          "board"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 130.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 130.0,
+            "y": 170.0
+          },
+          {
+            "id": "app",
+            "x": 130.0,
+            "y": 340.0
+          },
+          {
+            "id": "board",
+            "x": 0.0,
+            "y": 510.0
+          },
+          {
+            "id": "board-replica",
+            "x": 260.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "board",
+          "board-replica"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 130.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 130.0,
+            "y": 170.0
+          },
+          {
+            "id": "app",
+            "x": 130.0,
+            "y": 340.0
+          },
+          {
+            "id": "board",
+            "x": 0.0,
+            "y": 510.0
+          },
+          {
+            "id": "board-replica",
+            "x": 260.0,
+            "y": 510.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shipping-a-flag-safely",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "api",
+          "db",
+          "db_r"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 260.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 260.0,
+            "y": 170.0
+          },
+          {
+            "id": "api",
+            "x": 260.0,
+            "y": 340.0
+          },
+          {
+            "id": "db",
+            "x": 130.0,
+            "y": 510.0
+          },
+          {
+            "id": "db_r",
+            "x": 390.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "api",
+          "cache"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 260.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 260.0,
+            "y": 170.0
+          },
+          {
+            "id": "api",
+            "x": 260.0,
+            "y": 340.0
+          },
+          {
+            "id": "cache",
+            "x": 0.0,
+            "y": 510.0
+          },
+          {
+            "id": "db",
+            "x": 260.0,
+            "y": 680.0
+          },
+          {
+            "id": "db_r",
+            "x": 520.0,
+            "y": 680.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "cache",
+          "db"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 260.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 260.0,
+            "y": 170.0
+          },
+          {
+            "id": "api",
+            "x": 260.0,
+            "y": 340.0
+          },
+          {
+            "id": "cache",
+            "x": 0.0,
+            "y": 510.0
+          },
+          {
+            "id": "db",
+            "x": 260.0,
+            "y": 680.0
+          },
+          {
+            "id": "db_r",
+            "x": 520.0,
+            "y": 680.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "cache",
+          "db"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 260.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 260.0,
+            "y": 170.0
+          },
+          {
+            "id": "api",
+            "x": 260.0,
+            "y": 340.0
+          },
+          {
+            "id": "cache",
+            "x": 0.0,
+            "y": 510.0
+          },
+          {
+            "id": "db",
+            "x": 260.0,
+            "y": 680.0
+          },
+          {
+            "id": "db_r",
+            "x": 520.0,
+            "y": 680.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "suggestions-in-50-ms",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "app",
+          "index"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "app",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "index",
+            "x": 0.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "app",
+          "prefixes"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 130.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 130.0,
+            "y": 170.0
+          },
+          {
+            "id": "app",
+            "x": 130.0,
+            "y": 340.0
+          },
+          {
+            "id": "prefixes",
+            "x": 0.0,
+            "y": 510.0
+          },
+          {
+            "id": "index",
+            "x": 260.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "prefixes",
+          "index"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 130.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 130.0,
+            "y": 170.0
+          },
+          {
+            "id": "app",
+            "x": 130.0,
+            "y": 340.0
+          },
+          {
+            "id": "prefixes",
+            "x": 0.0,
+            "y": 510.0
+          },
+          {
+            "id": "index",
+            "x": 260.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "prefixes",
+          "index"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 130.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 130.0,
+            "y": 170.0
+          },
+          {
+            "id": "app",
+            "x": 130.0,
+            "y": 340.0
+          },
+          {
+            "id": "prefixes",
+            "x": 0.0,
+            "y": 510.0
+          },
+          {
+            "id": "index",
+            "x": 260.0,
+            "y": 510.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the-skewed-join",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "spark",
+          "wh"
+        ],
+        "nodes": [
+          {
+            "id": "spark",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "s3",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "wh",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": false,
+        "camera": null,
+        "focus": [
+          "spark"
+        ],
+        "nodes": [
+          {
+            "id": "spark",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "s3",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "wh",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "spark",
+          "wh"
+        ],
+        "nodes": [
+          {
+            "id": "spark",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "s3",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "wh",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "spark",
+          "wh"
+        ],
+        "nodes": [
+          {
+            "id": "spark",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "s3",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "wh",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "token-buckets",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "lb",
+          "app"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "app",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "db",
+            "x": 0.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "lb",
+          "app"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "app",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "db",
+            "x": 0.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "limiter",
+          "app"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "limiter",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "app",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "db",
+            "x": 0.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "limiter"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "limiter",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "app",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "db",
+            "x": 0.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "limiter"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "limiter",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "app",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "db",
+            "x": 0.0,
+            "y": 510.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "token-budget-per-team",
+    "kind": "sample",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "app",
+          "model"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "gw-a",
+            "x": 304.0,
+            "y": 112.0
+          },
+          {
+            "id": "gw-b",
+            "x": 304.0,
+            "y": 224.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "model",
+            "x": 608.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "model"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "gw-a",
+            "x": 304.0,
+            "y": 112.0
+          },
+          {
+            "id": "gw-b",
+            "x": 304.0,
+            "y": 224.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "model",
+            "x": 608.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "limiter",
+          "model"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "gw-a",
+            "x": 304.0,
+            "y": 112.0
+          },
+          {
+            "id": "gw-b",
+            "x": 304.0,
+            "y": 224.0
+          },
+          {
+            "id": "limiter",
+            "x": 304.0,
+            "y": 336.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "model",
+            "x": 608.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "gw-a",
+          "gw-b"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "gw-a",
+            "x": 304.0,
+            "y": 112.0
+          },
+          {
+            "id": "gw-b",
+            "x": 304.0,
+            "y": 224.0
+          },
+          {
+            "id": "limiter",
+            "x": 304.0,
+            "y": 336.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "model",
+            "x": 608.0,
+            "y": 112.0
           }
         ]
       }
@@ -895,6 +6854,86 @@
     ]
   },
   {
+    "id": "batch",
+    "kind": "concept",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "spark",
+          "wh"
+        ],
+        "nodes": [
+          {
+            "id": "spark",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "s3",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "wh",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "spark"
+        ],
+        "nodes": [
+          {
+            "id": "spark",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "s3",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "wh",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "spark",
+          "wh"
+        ],
+        "nodes": [
+          {
+            "id": "spark",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "s3",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "wh",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "cache",
     "kind": "concept",
     "steps": [
@@ -1029,6 +7068,484 @@
     ]
   },
   {
+    "id": "client",
+    "kind": "concept",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "web"
+        ],
+        "nodes": [
+          {
+            "id": "web",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 130.0,
+            "y": 170.0
+          },
+          {
+            "id": "db",
+            "x": 130.0,
+            "y": 340.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "web",
+          "mobile"
+        ],
+        "nodes": [
+          {
+            "id": "web",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "mobile",
+            "x": 260.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 130.0,
+            "y": 170.0
+          },
+          {
+            "id": "db",
+            "x": 130.0,
+            "y": 340.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "web",
+          "mobile",
+          "app"
+        ],
+        "nodes": [
+          {
+            "id": "web",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "mobile",
+            "x": 260.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 130.0,
+            "y": 170.0
+          },
+          {
+            "id": "db",
+            "x": 130.0,
+            "y": 340.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "config",
+    "kind": "concept",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "lb",
+          "app"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "app",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "db",
+            "x": 0.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "flags",
+          "app"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "app",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "db",
+            "x": 0.0,
+            "y": 510.0
+          },
+          {
+            "id": "flags",
+            "x": 300.0,
+            "y": 340.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "connector",
+    "kind": "concept",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "orders",
+          "changes",
+          "loader"
+        ],
+        "nodes": [
+          {
+            "id": "shoppers",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "orders",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "changes",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "loader",
+            "x": 912.0,
+            "y": 112.0
+          },
+          {
+            "id": "dwh",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "changes",
+          "loader",
+          "dwh"
+        ],
+        "nodes": [
+          {
+            "id": "shoppers",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "orders",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "changes",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "loader",
+            "x": 912.0,
+            "y": 112.0
+          },
+          {
+            "id": "dwh",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "changes",
+          "loader",
+          "dwh"
+        ],
+        "nodes": [
+          {
+            "id": "shoppers",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "orders",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "changes",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "loader",
+            "x": 912.0,
+            "y": 112.0
+          },
+          {
+            "id": "dwh",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "coord",
+    "kind": "concept",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "app",
+          "etcd"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 130.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 130.0,
+            "y": 170.0
+          },
+          {
+            "id": "etcd",
+            "x": 130.0,
+            "y": 340.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "etcd"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 130.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 130.0,
+            "y": 170.0
+          },
+          {
+            "id": "etcd",
+            "x": 130.0,
+            "y": 340.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dbproxy",
+    "kind": "concept",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "app",
+          "db"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "cache",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "db",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "app",
+          "db"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "cache",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "db",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "app",
+          "pool",
+          "db"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "cache",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "pool",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "db",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "dlq",
     "kind": "concept",
     "steps": [
@@ -1094,6 +7611,312 @@
             "id": "senders",
             "x": 130.0,
             "y": 510.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dns",
+    "kind": "concept",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "dns"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 390.0,
+            "y": 0.0
+          },
+          {
+            "id": "dns",
+            "x": 390.0,
+            "y": 170.0
+          },
+          {
+            "id": "lb",
+            "x": 390.0,
+            "y": 408.0
+          },
+          {
+            "id": "app_a",
+            "x": 260.0,
+            "y": 612.0
+          },
+          {
+            "id": "db_a",
+            "x": 260.0,
+            "y": 782.0
+          },
+          {
+            "id": "app_b",
+            "x": 520.0,
+            "y": 612.0
+          },
+          {
+            "id": "db_b",
+            "x": 520.0,
+            "y": 782.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "dns",
+          "lb"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 390.0,
+            "y": 0.0
+          },
+          {
+            "id": "dns",
+            "x": 390.0,
+            "y": 170.0
+          },
+          {
+            "id": "lb",
+            "x": 390.0,
+            "y": 408.0
+          },
+          {
+            "id": "app_a",
+            "x": 260.0,
+            "y": 612.0
+          },
+          {
+            "id": "db_a",
+            "x": 260.0,
+            "y": 782.0
+          },
+          {
+            "id": "app_b",
+            "x": 520.0,
+            "y": 612.0
+          },
+          {
+            "id": "db_b",
+            "x": 520.0,
+            "y": 782.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "dns",
+          "lb_eu"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 780.0,
+            "y": 0.0
+          },
+          {
+            "id": "dns",
+            "x": 780.0,
+            "y": 170.0
+          },
+          {
+            "id": "lb_us",
+            "x": 260.0,
+            "y": 408.0
+          },
+          {
+            "id": "app_us",
+            "x": 260.0,
+            "y": 578.0
+          },
+          {
+            "id": "db_us",
+            "x": 260.0,
+            "y": 918.0
+          },
+          {
+            "id": "lb_eu",
+            "x": 780.0,
+            "y": 408.0
+          },
+          {
+            "id": "app_eu",
+            "x": 780.0,
+            "y": 578.0
+          },
+          {
+            "id": "db_eu",
+            "x": 780.0,
+            "y": 918.0
+          },
+          {
+            "id": "lb_ap",
+            "x": 1300.0,
+            "y": 408.0
+          },
+          {
+            "id": "app_ap",
+            "x": 1300.0,
+            "y": 578.0
+          },
+          {
+            "id": "db_ap",
+            "x": 1300.0,
+            "y": 918.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "external",
+    "kind": "concept",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "app",
+          "weather"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "weather",
+            "x": 912.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "cache",
+          "weather"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "cache",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "weather",
+            "x": 912.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "cache",
+          "weather"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "cache",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "weather",
+            "x": 912.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "cache-a",
+          "weather"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "cache-a",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "cache-b",
+            "x": 1216.0,
+            "y": 112.0
+          },
+          {
+            "id": "weather",
+            "x": 912.0,
+            "y": 112.0
           }
         ]
       }
@@ -1184,6 +8007,387 @@
     ]
   },
   {
+    "id": "graph",
+    "kind": "concept",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "router",
+          "roads"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "cdn",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "tiles",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 112.0
+          },
+          {
+            "id": "router",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "roads",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "router",
+          "roads"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "cdn",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "tiles",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 112.0
+          },
+          {
+            "id": "router",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "roads",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "roads"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "cdn",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "tiles",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 112.0
+          },
+          {
+            "id": "router",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "roads",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "idp",
+    "kind": "concept",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "app"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "db",
+            "x": 0.0,
+            "y": 340.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "app",
+          "idp"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "db",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "idp",
+            "x": 260.0,
+            "y": 170.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "infer",
+    "kind": "concept",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "app",
+          "claude"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "claude",
+            "x": 608.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "claude"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "claude",
+            "x": 608.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "claude",
+          "bedrock"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "claude",
+            "x": 608.0,
+            "y": 112.0
+          },
+          {
+            "id": "bedrock",
+            "x": 608.0,
+            "y": 224.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lakehouse",
+    "kind": "concept",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "bigquery",
+          "logs"
+        ],
+        "nodes": [
+          {
+            "id": "engineers",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "search-api",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "bigquery",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "logs",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "bigquery",
+          "logs"
+        ],
+        "nodes": [
+          {
+            "id": "engineers",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "search-api",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "bigquery",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "logs",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "bigquery",
+          "logs"
+        ],
+        "nodes": [
+          {
+            "id": "engineers",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "search-api",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "bigquery",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "logs",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "lb",
     "kind": "concept",
     "steps": [
@@ -1263,6 +8467,501 @@
             "id": "app2",
             "x": 260.0,
             "y": 340.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "logs",
+    "kind": "concept",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "lb",
+          "app"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "app",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "db",
+            "x": 0.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "logs",
+          "app"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "app",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "db",
+            "x": 0.0,
+            "y": 510.0
+          },
+          {
+            "id": "logs",
+            "x": 300.0,
+            "y": 255.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "logs",
+          "app",
+          "db"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "app",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "db",
+            "x": 0.0,
+            "y": 510.0
+          },
+          {
+            "id": "logs",
+            "x": 300.0,
+            "y": 255.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "media",
+    "kind": "concept",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "client",
+          "sfu"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "sfu",
+            "x": 0.0,
+            "y": 170.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "sfu"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "sfu",
+            "x": 0.0,
+            "y": 170.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "sfu"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "sfu",
+            "x": 0.0,
+            "y": 170.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metrics",
+    "kind": "concept",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "lb",
+          "app",
+          "db"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "app",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "db",
+            "x": 0.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "metrics",
+          "app"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "app",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "db",
+            "x": 0.0,
+            "y": 510.0
+          },
+          {
+            "id": "metrics",
+            "x": 300.0,
+            "y": 255.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "metrics",
+          "app"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "app",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "db",
+            "x": 0.0,
+            "y": 510.0
+          },
+          {
+            "id": "metrics",
+            "x": 300.0,
+            "y": 255.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "micro",
+    "kind": "concept",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "orders",
+          "db"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "orders",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "db",
+            "x": 0.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "orders"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "orders",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "db",
+            "x": 0.0,
+            "y": 510.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "orders"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "orders",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "db",
+            "x": 0.0,
+            "y": 510.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mqtt",
+    "kind": "concept",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "broker"
+        ],
+        "nodes": [
+          {
+            "id": "devices",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "broker",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "ingest",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "kafka",
+            "x": 912.0,
+            "y": 112.0
+          },
+          {
+            "id": "writers",
+            "x": 608.0,
+            "y": 112.0
+          },
+          {
+            "id": "tsdb",
+            "x": 1216.0,
+            "y": 0.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "broker"
+        ],
+        "nodes": [
+          {
+            "id": "devices",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "broker",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "ingest",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "kafka",
+            "x": 912.0,
+            "y": 112.0
+          },
+          {
+            "id": "writers",
+            "x": 608.0,
+            "y": 112.0
+          },
+          {
+            "id": "tsdb",
+            "x": 1216.0,
+            "y": 0.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "broker"
+        ],
+        "nodes": [
+          {
+            "id": "devices",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "broker",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "ingest",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "kafka",
+            "x": 912.0,
+            "y": 112.0
+          },
+          {
+            "id": "writers",
+            "x": 608.0,
+            "y": 112.0
+          },
+          {
+            "id": "tsdb",
+            "x": 1216.0,
+            "y": 0.0
           }
         ]
       }
@@ -2010,6 +9709,743 @@
     ]
   },
   {
+    "id": "streamproc",
+    "kind": "concept",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "kafka",
+          "flink"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "kafka",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "flink",
+            "x": 912.0,
+            "y": 112.0
+          },
+          {
+            "id": "tsdb",
+            "x": 1216.0,
+            "y": 0.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "flink"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "kafka",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "flink",
+            "x": 912.0,
+            "y": 112.0
+          },
+          {
+            "id": "tsdb",
+            "x": 1216.0,
+            "y": 0.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "kafka",
+          "flink"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "kafka",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "flink",
+            "x": 912.0,
+            "y": 112.0
+          },
+          {
+            "id": "tsdb",
+            "x": 1216.0,
+            "y": 0.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "kafka",
+          "flink"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "kafka",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "flink",
+            "x": 912.0,
+            "y": 112.0
+          },
+          {
+            "id": "tsdb",
+            "x": 1216.0,
+            "y": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tracing",
+    "kind": "concept",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "lb",
+          "api"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 260.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 260.0,
+            "y": 340.0
+          },
+          {
+            "id": "api",
+            "x": 260.0,
+            "y": 510.0
+          },
+          {
+            "id": "cache",
+            "x": 0.0,
+            "y": 680.0
+          },
+          {
+            "id": "db",
+            "x": 260.0,
+            "y": 782.0
+          },
+          {
+            "id": "db_r",
+            "x": 520.0,
+            "y": 782.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "traces",
+          "api"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 260.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 260.0,
+            "y": 340.0
+          },
+          {
+            "id": "api",
+            "x": 260.0,
+            "y": 510.0
+          },
+          {
+            "id": "cache",
+            "x": 0.0,
+            "y": 680.0
+          },
+          {
+            "id": "db",
+            "x": 260.0,
+            "y": 782.0
+          },
+          {
+            "id": "db_r",
+            "x": 520.0,
+            "y": 782.0
+          },
+          {
+            "id": "traces",
+            "x": 560.0,
+            "y": 425.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "traces",
+          "api"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 260.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 260.0,
+            "y": 340.0
+          },
+          {
+            "id": "api",
+            "x": 260.0,
+            "y": 510.0
+          },
+          {
+            "id": "cache",
+            "x": 0.0,
+            "y": 680.0
+          },
+          {
+            "id": "db",
+            "x": 260.0,
+            "y": 782.0
+          },
+          {
+            "id": "db_r",
+            "x": 520.0,
+            "y": 782.0
+          },
+          {
+            "id": "traces",
+            "x": 560.0,
+            "y": 425.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tsdb",
+    "kind": "concept",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "ingest",
+          "tsdb"
+        ],
+        "nodes": [
+          {
+            "id": "devices",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "broker",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "ingest",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "tsdb",
+            "x": 1216.0,
+            "y": 0.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "tsdb"
+        ],
+        "nodes": [
+          {
+            "id": "devices",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "broker",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "ingest",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "tsdb",
+            "x": 1216.0,
+            "y": 0.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "tsdb"
+        ],
+        "nodes": [
+          {
+            "id": "devices",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "broker",
+            "x": 912.0,
+            "y": 0.0
+          },
+          {
+            "id": "ingest",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "tsdb",
+            "x": 1216.0,
+            "y": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vector",
+    "kind": "concept",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "api",
+          "items"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "items",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "rerank",
+            "x": 608.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "items"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "items",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "rerank",
+            "x": 608.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "items"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "api",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "items",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "rerank",
+            "x": 608.0,
+            "y": 112.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "waf",
+    "kind": "concept",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "client",
+          "lb"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "app",
+            "x": 0.0,
+            "y": 510.0
+          },
+          {
+            "id": "db",
+            "x": 0.0,
+            "y": 680.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "waf"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "waf",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "lb",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "app",
+            "x": 0.0,
+            "y": 510.0
+          },
+          {
+            "id": "db",
+            "x": 0.0,
+            "y": 680.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "waf",
+          "app"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "waf",
+            "x": 0.0,
+            "y": 170.0
+          },
+          {
+            "id": "lb",
+            "x": 0.0,
+            "y": 340.0
+          },
+          {
+            "id": "app",
+            "x": 0.0,
+            "y": 510.0
+          },
+          {
+            "id": "db",
+            "x": 0.0,
+            "y": 680.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "warehouse",
+    "kind": "concept",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "wh"
+        ],
+        "nodes": [
+          {
+            "id": "analysts",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "bi",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "notebooks",
+            "x": 608.0,
+            "y": 112.0
+          },
+          {
+            "id": "wh",
+            "x": 1216.0,
+            "y": 0.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "wh"
+        ],
+        "nodes": [
+          {
+            "id": "analysts",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "bi",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "notebooks",
+            "x": 608.0,
+            "y": 112.0
+          },
+          {
+            "id": "wh",
+            "x": 1216.0,
+            "y": 0.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "wh"
+        ],
+        "nodes": [
+          {
+            "id": "analysts",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "bi",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "notebooks",
+            "x": 608.0,
+            "y": 112.0
+          },
+          {
+            "id": "wh",
+            "x": 1216.0,
+            "y": 0.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "wh_bi",
+          "wh_heavy"
+        ],
+        "nodes": [
+          {
+            "id": "analysts",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "bi",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "notebooks",
+            "x": 608.0,
+            "y": 112.0
+          },
+          {
+            "id": "wh_bi",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "wh_heavy",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "worker",
     "kind": "concept",
     "steps": [
@@ -2089,6 +10525,177 @@
             "id": "db",
             "x": 260.0,
             "y": 510.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ws",
+    "kind": "concept",
+    "steps": [
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "lb",
+          "ws-1"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "ws-1",
+            "x": 304.0,
+            "y": 112.0
+          },
+          {
+            "id": "ws-2",
+            "x": 304.0,
+            "y": 224.0
+          },
+          {
+            "id": "ws-3",
+            "x": 304.0,
+            "y": 336.0
+          },
+          {
+            "id": "ws-4",
+            "x": 304.0,
+            "y": 448.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "cache",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "db",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "client",
+          "ws-1"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "ws-1",
+            "x": 304.0,
+            "y": 112.0
+          },
+          {
+            "id": "ws-2",
+            "x": 304.0,
+            "y": 224.0
+          },
+          {
+            "id": "ws-3",
+            "x": 304.0,
+            "y": 336.0
+          },
+          {
+            "id": "ws-4",
+            "x": 304.0,
+            "y": 448.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "cache",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "db",
+            "x": 1216.0,
+            "y": 112.0
+          }
+        ]
+      },
+      {
+        "callout": true,
+        "camera": null,
+        "focus": [
+          "client",
+          "ws-1"
+        ],
+        "nodes": [
+          {
+            "id": "client",
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "id": "lb",
+            "x": 304.0,
+            "y": 0.0
+          },
+          {
+            "id": "ws-1",
+            "x": 304.0,
+            "y": 112.0
+          },
+          {
+            "id": "ws-2",
+            "x": 304.0,
+            "y": 224.0
+          },
+          {
+            "id": "ws-3",
+            "x": 304.0,
+            "y": 336.0
+          },
+          {
+            "id": "ws-4",
+            "x": 304.0,
+            "y": 448.0
+          },
+          {
+            "id": "app",
+            "x": 608.0,
+            "y": 0.0
+          },
+          {
+            "id": "cache",
+            "x": 1216.0,
+            "y": 0.0
+          },
+          {
+            "id": "db",
+            "x": 1216.0,
+            "y": 112.0
           }
         ]
       }
