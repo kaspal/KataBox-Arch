@@ -1,7 +1,12 @@
 # Proposal: links between KataBox and KataBox Arch
 
-Status: proposal (M6.7). Nothing here is built yet; it needs work in both apps, and the KataBox part is a KataBox
-task.
+Status: proposal (M6.7). **The Arch side of option A is built (0.2.0, I5):** every title in "Related in KataBox"
+is a button; Rust builds `katabox://learn/<subject>/<topic>` or `katabox://problem/<id>` from the page's own link in
+the content snapshot (only plain slugs pass), and opens it with the system handler (`ShellExecuteW` on Windows, in a
+small module allowed `unsafe` like the PDF printer; Linux answers "not supported yet"). When nothing handles the
+scheme, the box says "KataBox isn't installed" (`katabox_missing`). Still to do: KataBox registering the scheme (a
+KataBox task, an installer change needing its maintainer's sign-off), and the reverse direction (`katabox-arch://`,
+an installer change here, also needing sign-off).
 
 ## Today
 KataBox Arch shows a "Related in KataBox" box on Guide entries, patterns and problem briefs: the titles of the

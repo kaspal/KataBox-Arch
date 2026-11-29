@@ -32,6 +32,8 @@ export type FakeOptions = {
   /** What the Save As dialog picks (null = cancelled). */
   savePick?: string | null;
   devData?: boolean;
+  /** I5: KataBox isn't installed (opening a link fails). */
+  kataboxMissing?: boolean;
   /** Make startRun fail with this error code. */
   runError?: AppError["code"];
   /** What submitting a design to the fake problem returns. */
@@ -250,6 +252,9 @@ export function createFakeApi(opts: FakeOptions = {}) {
     ]),
     setConceptPlayed: vi.fn(async () => {}),
     setSamplePlayed: vi.fn(async () => {}),
+    openInKatabox: vi.fn(async (): Promise<void> => {
+      if (opts.kataboxMissing) throw err("katabox_missing");
+    }),
     interviewAnswers: vi.fn(async (): Promise<InterviewAnswer[]> => [
       { ask: "peak_rps", value: 12000, unit: "rps", items: [] },
       { ask: "language", value: null, unit: null, items: [] },

@@ -72,6 +72,8 @@ pub enum AppErrorCode {
     DevOnly,
     /// The lesson recorder couldn't write or check a lesson (the message says why).
     LessonInvalid,
+    /// I5: KataBox isn't installed (nothing handles `katabox://`), or this system can't open it.
+    KataboxMissing,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, thiserror::Error)]

@@ -79,7 +79,8 @@
     "pdf_timeout": "Printing to PDF took too long.",
     "dev_only": "The lesson recorder works only in development builds.",
     "lesson_invalid": "The lesson couldn't be exported or checked.",
-    "challenge_locked": "The cost challenge opens once the problem is solved."
+    "challenge_locked": "The cost challenge opens once the problem is solved.",
+    "katabox_missing": "KataBox isn't installed, so this can't open. Install KataBox to practise it."
   },
   "files": {
     "unsaved": {
@@ -1239,7 +1240,8 @@
       "learn": "Learn topic",
       "problem": "Problem"
     },
-    "hint": "The algorithms behind this page, to practise in KataBox."
+    "hint": "Opens the page in KataBox, if it's installed.",
+    "open": "Open “{{title}}” in KataBox"
   },
   "latency": {
     "p95": {

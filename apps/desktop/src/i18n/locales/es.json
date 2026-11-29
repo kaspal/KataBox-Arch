@@ -79,7 +79,8 @@
     "pdf_timeout": "La impresión a PDF tardó demasiado.",
     "dev_only": "El grabador de lecciones solo funciona en las compilaciones de desarrollo.",
     "lesson_invalid": "No se pudo exportar ni comprobar la lección.",
-    "challenge_locked": "El reto de coste se abre cuando el problema está resuelto."
+    "challenge_locked": "El reto de coste se abre cuando el problema está resuelto.",
+    "katabox_missing": "KataBox no está instalado, así que no se puede abrir. Instala KataBox para practicarlo."
   },
   "files": {
     "unsaved": {
@@ -1239,7 +1240,8 @@
       "learn": "Tema de Aprender",
       "problem": "Problema"
     },
-    "hint": "Los algoritmos detrás de esta página, para practicarlos en KataBox."
+    "hint": "Abre la página en KataBox, si está instalado.",
+    "open": "Abrir «{{title}}» en KataBox"
   },
   "latency": {
     "p95": {

@@ -31,6 +31,27 @@ impl App {
 
     /// KataBox Learn topics and problems related to an Arch page (`guide:<kind>`,
     /// `pattern:<id>`, `problem:<id>`), titles only (M6.7). Empty when there are none.
+    /// I5: the `katabox://` URL of one of a page's links. Only a link the page itself lists
+    /// can be opened, so the URL always comes from the content's snapshot.
+    pub async fn katabox_url(
+        &self,
+        target: &str,
+        kind: ka_core::crosslinks::KataboxKind,
+        id: &str,
+    ) -> Result<String> {
+        self.katabox_links(target)
+            .await?
+            .into_iter()
+            .find(|l| l.kind == kind && l.id == id)
+            .and_then(|l| l.url())
+            .ok_or_else(|| {
+                AppError::new(
+                    AppErrorCode::InvalidInput,
+                    format!("{target} has no KataBox link {id}"),
+                )
+            })
+    }
+
     pub async fn katabox_links(
         &self,
         target: &str,
@@ -824,6 +845,43 @@ error_rate = 0.01
             views[0].items[3].title, None,
             "a flaw that isn't in the content"
         );
+    }
+
+    /// I5: only a link the page itself lists opens, as a katabox:// URL built from its ids.
+    #[tokio::test]
+    async fn katabox_urls_come_from_the_page_links() {
+        use ka_core::crosslinks::{KataboxKind, KataboxLink};
+        let links = vec![KataboxLink {
+            kind: KataboxKind::Learn,
+            id: "linear/lru-cache".into(),
+            title: "LRU cache".into(),
+            title_es: "Caché LRU".into(),
+        }];
+        let app = app_with(
+            &temp_dir("katabox-url"),
+            vec![ka_store::DocRow {
+                kind: "crosslinks".into(),
+                id: "guide:cache".into(),
+                json: serde_json::to_string(&links).unwrap(),
+            }],
+        )
+        .await;
+        assert_eq!(
+            app.katabox_url("guide:cache", KataboxKind::Learn, "linear/lru-cache")
+                .await
+                .unwrap(),
+            "katabox://learn/linear/lru-cache"
+        );
+        for (target, kind, id) in [
+            ("guide:cache", KataboxKind::Problem, "linear/lru-cache"),
+            ("guide:cache", KataboxKind::Learn, "linear/other"),
+            ("guide:sql", KataboxKind::Learn, "linear/lru-cache"),
+        ] {
+            assert_eq!(
+                app.katabox_url(target, kind, id).await.unwrap_err().code,
+                AppErrorCode::InvalidInput
+            );
+        }
     }
 
     #[tokio::test]

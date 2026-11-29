@@ -77,6 +77,7 @@ describe("i18n resources", () => {
       challenge_locked: true,
       dev_only: true,
       lesson_invalid: true,
+      katabox_missing: true,
     } satisfies Record<AppErrorCode, true>;
     expect(Object.keys(codes).filter((c) => !has(en, `errors.${c}`))).toEqual([]);
   });

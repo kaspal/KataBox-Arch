@@ -205,6 +205,19 @@ async interviewAnswers(id: string) : Promise<Result<InterviewAnswer[], AppError>
 }
 },
 /**
+ * I5: open a page's KataBox link in KataBox (`katabox://`, option A of the cross-links
+ * proposal). The URL is built in Rust from the content's snapshot; the system opener starts
+ * KataBox if it's installed, else the answer is `katabox_missing`.
+ */
+async openInKatabox(target: string, kind: KataboxKind, id: string) : Promise<Result<null, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("open_in_katabox", { target, kind, id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * I3: score an interview. The design is judged as Submit judges it, but nothing is recorded
  * as a submission.
  */
@@ -864,7 +877,11 @@ export type AppErrorCode =
 /**
  * The lesson recorder couldn't write or check a lesson (the message says why).
  */
-"lesson_invalid"
+"lesson_invalid" | 
+/**
+ * I5: KataBox isn't installed (nothing handles `katabox://`), or this system can't open it.
+ */
+"katabox_missing"
 export type AppInfo = { version: string; dev_data: boolean }
 export type Bottleneck = { node: string; kind: ComponentKind; from_s: number; utilisation: number; reason: BottleneckReason }
 /**

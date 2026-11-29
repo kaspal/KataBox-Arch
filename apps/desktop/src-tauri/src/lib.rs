@@ -14,6 +14,10 @@
 // allowed in this module only, each block with its SAFETY note. Flagged for sign-off.
 #[allow(unsafe_code)]
 mod pdf;
+// I5: opening a `katabox://` link calls ShellExecuteW: `unsafe` in this module only, with its
+// SAFETY note. Flagged for sign-off like `pdf`.
+#[allow(unsafe_code)]
+mod opener;
 mod window_state;
 
 use std::path::PathBuf;
@@ -795,6 +799,21 @@ async fn submit_design(
     app.record_submission(&design, judgement, &local_day).await
 }
 
+/// I5: open a page's KataBox link in KataBox (`katabox://`, option A of the cross-links
+/// proposal). The URL is built in Rust from the content's snapshot; the system opener starts
+/// KataBox if it's installed, else the answer is `katabox_missing`.
+#[tauri::command]
+#[specta::specta]
+async fn open_in_katabox(
+    state: State<'_, AppState>,
+    target: String,
+    kind: ka_core::crosslinks::KataboxKind,
+    id: String,
+) -> Res<()> {
+    let url = state.app()?.katabox_url(&target, kind, &id).await?;
+    opener::open_url(&url)
+}
+
 /// I3: the brief's answers to an interview's requirement questions.
 #[tauri::command]
 #[specta::specta]
@@ -976,6 +995,7 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         save_draft,
         submit_design,
         interview_answers,
+        open_in_katabox,
         interview_debrief,
         submit_challenge,
         submissions,
