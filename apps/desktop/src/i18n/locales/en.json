@@ -80,7 +80,8 @@
     "dev_only": "The lesson recorder works only in development builds.",
     "lesson_invalid": "The lesson couldn't be exported or checked.",
     "challenge_locked": "The cost challenge opens once the problem is solved.",
-    "katabox_missing": "KataBox isn't installed, so this can't open. Install KataBox to practise it."
+    "katabox_missing": "KataBox isn't installed, so this can't open. Install KataBox to practise it.",
+    "unavailable_web": "This isn't in the web viewer: open the design in the KataBox Arch app."
   },
   "files": {
     "unsaved": {
@@ -1232,7 +1233,8 @@
     "saveSvg": "Save as SVG image…",
     "savePng": "Save as PNG image…",
     "saveWebm": "Save animation (WebM)…",
-    "webmUnsupported": "This system's web view can't record video."
+    "webmUnsupported": "This system's web view can't record video.",
+    "shareCopyFailed": "The link couldn't be copied. Select it below and copy it:"
   },
   "katabox": {
     "title": "Related in KataBox",
@@ -1492,5 +1494,25 @@
     "locked": "Not yet: {{group}}, {{tier}}, {{done}} of {{needed}}",
     "done": "earned",
     "local": "Badges are earned on this computer from what you've done. Nothing is sent anywhere."
+  },
+  "web": {
+    "viewer": "viewer",
+    "gallery": "Lessons",
+    "download": "Download .kbarch",
+    "light": "Light theme",
+    "dark": "Dark theme",
+    "view": "View",
+    "cards_one": "{{count}} card",
+    "cards_other": "{{count}} cards",
+    "error": {
+      "not_a_link": "This address doesn't hold a design.",
+      "bad_version": "This link was made by a newer KataBox Arch; open it there, or ask for the .kbarch file.",
+      "bad_encoding": "This link is damaged (cut short or changed). Ask for the link again, or for the .kbarch file.",
+      "too_large": "This design is too large for a link. Ask for the .kbarch file instead.",
+      "invalid_file": "This link doesn't hold a valid design.",
+      "newer_file_schema": "This design was saved by a newer KataBox Arch.",
+      "invalid_design": "This design has problems the simulator can't run.",
+      "too_many_nodes": "This design has more than 150 cards, more than a link may carry."
+    }
   }
 }

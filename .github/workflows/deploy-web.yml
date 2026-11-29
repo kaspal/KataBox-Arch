@@ -1,0 +1,52 @@
+name: Deploy web viewer
+
+# M13.6: builds the read-only web viewer (apps/web, the simulator compiled to wasm) and publishes
+# it to GitHub Pages. Manual only: enabling Pages is a maintainer step (maintainer-steps.md), and
+# the repository must be public, or on a plan with Pages for private repositories.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      # The same wasm-bindgen as the crate pins (crates/ka-web: =0.2.130).
+      - run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @katabox-arch/web wasm
+      # Builds, then checks the bundle (no desktop-only code; size targets).
+      - run: pnpm --filter @katabox-arch/web build
+      - run: pnpm --filter @katabox-arch/web test
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-22.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,4 @@
+/* The desktop's tokens, fonts and Tailwind setup, scanning the desktop sources the viewer uses. */
+@import "../../desktop/src/index.css";
+@source "../../desktop/src";
+@source "./";

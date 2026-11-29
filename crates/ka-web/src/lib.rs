@@ -228,6 +228,47 @@ mod tests {
         );
     }
 
+    fn fnv(bytes: &[u8]) -> u64 {
+        bytes.iter().fold(0xcbf2_9ce4_8422_2325u64, |h, b| {
+            (h ^ u64::from(*b)).wrapping_mul(0x0000_0100_0000_01b3)
+        })
+    }
+
+    /// M13.5 parity: the frames of a fixed schedule, hashed natively and written as a fixture;
+    /// the web test runs the same schedule on the built wasm and must get the same hash.
+    /// `KA_UPDATE_GOLDENS=1` rewrites it; otherwise the fixture must match.
+    #[test]
+    fn the_parity_fixture_matches_the_native_frames() {
+        let design = String::from_utf8(sample("two-servers.kbarch")).unwrap();
+        let d = read_design(design.as_bytes()).unwrap();
+        let mut v = Viewer::start(&d, "spike").unwrap();
+        v.seek(1_000_000.0);
+        let mut all = Vec::new();
+        for _ in 0..60 {
+            all.extend(v.step(33_333.0, true, 1.0));
+        }
+        let fixture = serde_json::json!({
+            "design": serde_json::to_string(&d).unwrap(),
+            "preset": "spike",
+            "seek_us": 1_000_000,
+            "steps": 60,
+            "dt_us": 33_333,
+            "fnv": format!("{:016x}", fnv(&all)),
+        });
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../apps/web/src/test/fixtures/parity.json");
+        let want = serde_json::to_string_pretty(&fixture).unwrap() + "
+";
+        if std::env::var_os("KA_UPDATE_GOLDENS").is_some() {
+            std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+            std::fs::write(&path, &want).unwrap();
+        }
+        let got = std::fs::read_to_string(&path).unwrap_or_default().replace("
+", "
+");
+        assert_eq!(got, want, "parity.json is stale: KA_UPDATE_GOLDENS=1 cargo test -p ka-web");
+    }
+
     #[test]
     fn the_viewer_plays_the_desktop_sandbox_run() {
         let d = read_design(&sample("one-server.kbarch")).unwrap();

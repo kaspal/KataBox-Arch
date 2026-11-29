@@ -22,7 +22,8 @@ How to build, run and check KataBox Arch from source. The project rules (for peo
 | `crates/ka-pack` | Content tooling: validates `content/`, builds `content.db`, reads and writes `.kbpack` packs |
 | `crates/ka-store` | SQLite (`user.db`) and its numbered migrations |
 | `crates/ka-app` | The app service behind the Tauri commands: `.kbarch` files, recent files, settings, typed errors |
-| `crates/ka-web` | The simulator compiled to WebAssembly, for a planned web viewer. Not in the default build: `cargo build --target wasm32-unknown-unknown -p ka-web` |
+| `crates/ka-web` | The simulator compiled to WebAssembly for the web viewer (registry, the strict `.kbarch` parser with caps, a Sandbox live run). Not in the default build: `cargo build --target wasm32-unknown-unknown -p ka-web` |
+| `apps/web/` | The read-only web viewer (M13): the desktop's UI by path alias with `@/lib/api` swapped for `src/webApi.ts` (wasm); opens share links. Needs `wasm32-unknown-unknown` and `wasm-bindgen-cli 0.2.130` |
 | `content/` | Problems, outage replays, the Guide, patterns and the rest of the built-in content (CC BY-SA 4.0) |
 | `docs/` | User and author documentation, ADRs |
 
@@ -32,6 +33,18 @@ How to build, run and check KataBox Arch from source. The project rules (for peo
 pnpm install
 pnpm dev        # run the desktop app
 pnpm dev:web    # the UI alone in a browser (no backend, so commands fail)
+```
+
+After `node scripts/sync-stage.mjs <commit>`, restart `pnpm dev`: Vite doesn't watch the vendored package through its
+`node_modules` link, so a running app keeps the old stage.
+
+The web viewer (`apps/web`):
+
+```sh
+pnpm --filter @katabox-arch/web wasm      # build ka-web for wasm32 and run wasm-bindgen into src/wasm (git-ignored)
+pnpm --filter @katabox-arch/web dev       # http://localhost:1430; a share link's fragment opens its design
+pnpm --filter @katabox-arch/web build     # tsc + vite, then the bundle check (no desktop-only code; size targets)
+pnpm --filter @katabox-arch/web test      # parity with the native frames, untrusted links, the viewer UI
 ```
 
 Debug builds keep their data in folders ending in `-dev` (for example `%APPDATA%\dev.katabox.arch-dev`) and show a
