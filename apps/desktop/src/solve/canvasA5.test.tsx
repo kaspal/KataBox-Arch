@@ -21,6 +21,19 @@ describe("the empty canvas (screen 15)", () => {
     await waitFor(() => expect(screen.queryByTestId("empty-canvas")).not.toBeInTheDocument());
   });
 
+  it("focuses the library search on / and still opens the palette on Ctrl K (F3)", async () => {
+    act(() => useEditor.getState().newDesign("Empty"));
+    const { user } = renderApp("/sandbox");
+    await screen.findByTestId("empty-canvas");
+    await user.keyboard("/");
+    expect(screen.getByTestId("library-search")).toHaveFocus();
+    expect(screen.getByTestId("library-search")).toHaveValue("");
+    await user.keyboard("{Escape}");
+    (document.activeElement as HTMLElement | null)?.blur();
+    await user.keyboard("{Control>}k{/Control}");
+    expect(await screen.findByRole("dialog")).toBeInTheDocument();
+  });
+
   it("builds starters from valid kinds with fresh ids each time", () => {
     for (const s of STARTERS) {
       const a = starterDesign(s, "a"),

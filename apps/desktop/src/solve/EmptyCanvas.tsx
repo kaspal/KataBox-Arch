@@ -1,7 +1,7 @@
 // The empty canvas (A5, screen 15): it says what to do. A drop target, three starter systems
 // to begin from (each a small design inserted at the centre, then edited like any other),
 // and the keys that find anything.
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Stage } from "@katabox/stage/react";
 import { SHAPES, Scene, UV, layersOf, lookOf, ringFor, type Theme, type ThemeId } from "@katabox/stage";
@@ -94,6 +94,20 @@ function theme(): ThemeId {
 export function EmptyCanvas({ onStart }: { onStart: (d: Design) => void }) {
   const { t } = useTranslation();
   const [scenes] = useState(() => STARTERS.map(thumbScene));
+  // F3: "/" (as the hint says) focuses the library's search, unless you're typing somewhere.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+      const el = e.target as HTMLElement | null;
+      if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+      const search = document.querySelector<HTMLInputElement>('[data-testid="library-search"]');
+      if (!search) return;
+      e.preventDefault();
+      search.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
   return (
     <div className="pointer-events-none absolute inset-0 z-[5] flex flex-col items-center justify-center gap-5" data-testid="empty-canvas">
       <div className="kb-drop-hint rounded-2xl border-2 border-dashed border-primary bg-accent-soft/60 px-6 py-5 font-semibold text-primary-ink">
