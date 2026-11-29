@@ -79,6 +79,8 @@ export function ViewerApp() {
   const [error, setError] = useState<string | null>(null);
   const [view, setView] = useState<"2d" | "iso">("iso");
   const [preset, setPreset] = useState<SandboxPreset>("normal");
+  // The lesson whose design is shown; "" for a shared design.
+  const [sampleId, setSampleId] = useState<string>("");
   const [vp, setVp] = useState<Viewport>({ x: 0, y: 0, zoom: 1 });
   const list = samples as SampleEntry[];
   // Card load and health follow the run's frames, as on the desktop canvas.
@@ -97,6 +99,7 @@ export function ViewerApp() {
       const s = list.find((x) => x.id === id) ?? list[0];
       if (!s) return;
       setError(null);
+      setSampleId(s.id);
       show(readDesignJson(s.design));
     },
     [list, show],
@@ -109,6 +112,7 @@ export function ViewerApp() {
         try {
           const json = await readShareLink(window.location.href);
           setError(null);
+          setSampleId("");
           show(readDesignJson(json));
         } catch (e) {
           setDesign(null);
@@ -151,12 +155,18 @@ export function ViewerApp() {
           <span className="text-muted-foreground">{t("web.gallery")}</span>
           <select
             className="h-8 rounded-md border border-line bg-chip px-2 text-sm"
+            value={sampleId}
             onChange={(e) => {
               history.replaceState(null, "", window.location.pathname);
               fromSample(e.target.value);
             }}
             data-testid="web-gallery"
           >
+            {sampleId === "" && (
+              <option value="" disabled>
+                {t("web.shared")}
+              </option>
+            )}
             {list.map((s) => (
               <option key={s.id} value={s.id}>
                 {galleryTitle(s)}

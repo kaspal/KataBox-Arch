@@ -1513,6 +1513,7 @@
       "newer_file_schema": "This design was saved by a newer KataBox Arch.",
       "invalid_design": "This design has problems the simulator can't run.",
       "too_many_nodes": "This design has more than 150 cards, more than a link may carry."
-    }
+    },
+    "shared": "Shared design"
   }
 }
