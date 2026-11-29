@@ -6,7 +6,7 @@
 
 [English](README.md)
 
-> **Estado:** versión previa (0.1.0), solo para Windows. Aún no hay instalador para descargar, así que hay que [compilarla desde el código](#compilar-desde-el-código). Linux está previsto. KataBox Arch es el proyecto hermano de [KataBox](https://github.com/kaspal/katabox), práctica de programación sin conexión.
+> **Estado:** versión previa (0.2.0), solo para Windows. Aún no hay un instalador publicado, así que hay que [compilarla desde el código](#compilar-desde-el-código). Linux está previsto. KataBox Arch es el proyecto hermano de [KataBox](https://github.com/kaspal/katabox), práctica de programación sin conexión.
 
 ## Funciones
 
@@ -17,27 +17,48 @@
 - **El simulador:** determinista, con cada petición dibujada como un paquete en movimiento y cada tarjeta mostrando su carga. Inyecta fallos mientras se ejecuta (tumbar una tarjeta, ralentizarla, vaciar una caché, triplicar el tráfico). Modela la conmutación por error, el retraso de replicación y las lecturas obsoletas, los reintentos y timeouts de los clientes, los circuit breakers, el descarte de carga y el autoescalado. **Buscar el punto de ruptura** averigua cuánto tráfico aguanta un diseño, y los costes salen de precios de lista citados.
 - **El juez:** pruebas ocultas con picos, nodos caídos y claves calientes; una puntuación sobre 100 por corrección, coste y margen de latencia; **Repetir desde el fallo** salta al momento en que falló una prueba, también las ocultas; y, una vez resuelto, **Comparar con la referencia** y un gráfico de coste frente a velocidad de tus diseños aceptados.
 - **«El mismo SLO por la mitad de coste»:** 30 problemas tienen un reto de coste que se abre al resolverlos: vuelve a pasar todas las pruebas con la mitad del presupuesto de la referencia (o entre un 20 y un 45 % menos, donde la mitad no es posible).
-- **Aprender:** la Guía de componentes (42 entradas, 18 con una tarjeta de concepto animada), 10 patrones, 4 guías de decisión, un glosario de 62 términos, una chuleta de números con 43 cifras y 5 ejemplos guiados.
-- **Practicar:** 8 itinerarios, 156 preguntas de repaso con repetición espaciada de las que fallas y 246 ejercicios de estimación a ojo de buen cubero.
+- **Lecciones:** 37 lecciones animadas que construyen un diseño paso a paso con tráfico en vivo, señalan la cifra que cambió, explican los términos mientras lees y terminan con una comprobación de dos preguntas.
+- **Aprender:** la Guía de componentes (42 entradas, todas con una tarjeta de concepto animada), 10 patrones, 8 guías de decisión, un glosario de 62 términos y una chuleta de números con 43 cifras.
+- **Practicar:** 8 itinerarios, 156 preguntas de repaso con repetición espaciada de las que fallas, 246 ejercicios de estimación a ojo de buen cubero con un entrenador que muestra cuánto te desviaste y la solución paso a paso, un modo entrevista con temporizador y balance final, e insignias.
+- **Míralo funcionar:** Editar · 2D u Ver · Iso, una escena isométrica de la ejecución con desplazamiento y zoom; temas Papel y Tinta; tras un envío, **Por qué este veredicto** y una comparación con tu ejecución anterior.
 - **Paquetes de problemas:** comparte colecciones de problemas como archivos `.kbpack`. Un paquete solo contiene texto y diseños, y cada importación se comprueba primero (sumas de verificación, tamaños, marcado) y se califica antes de instalar nada.
-- **Exportar:** imágenes PNG y SVG, un vídeo WebM de una ejecución, diagramas Mermaid y la Guía impresa en PDF o en HTML listo para imprimir.
+- **Exportar:** imágenes PNG y SVG, un vídeo WebM de una ejecución, diagramas Mermaid, la Guía impresa en PDF o en HTML listo para imprimir, y un enlace para compartir que un visor web de solo lectura reproduce en el navegador.
 - **Importa un `docker-compose.yml`** como diseño de partida.
 - **Accesibilidad:** conexiones con el teclado, alto contraste, movimiento reducido y colores que siempre van con un icono o una etiqueta.
-- **Dos idiomas de interfaz:** inglés y español, incluidos todos los problemas, pistas y entradas de la Guía.
+- **Tres idiomas de interfaz:** inglés y español, incluidos todos los problemas, pistas y entradas de la Guía, y portugués de Brasil para la app, las lecciones y las guías de decisión.
 
 ## Capturas de pantalla
 
-![Inicio: tarjetas de práctica para un repaso, el problema que continuar y el siguiente paso de un itinerario, la racha y la galería de ejemplos](docs/images/home.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-ink.png">
+  <img src="docs/images/home-paper.png" alt="Inicio en el tema Papel: una escena isométrica de un diseño bajo carga, tarjetas de práctica (un repaso, el problema que continuar, el siguiente paso de un itinerario, ejercicios de estimación) y la racha">
+</picture>
 
-![Resolviendo un problema: la biblioteca de componentes, un diseño en el lienzo con peticiones que lo recorren durante una ejecución en vivo, y el enunciado](docs/images/solve.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/solve-ink.png">
+  <img src="docs/images/solve-paper.png" alt="Resolviendo un problema en Editar · 2D: la biblioteca de componentes, un diseño en el lienzo durante una ejecución en vivo con la carga de cada tarjeta, comprobaciones y coste en vivo, y el panel de métricas">
+</picture>
 
-![Resultados tras un envío: la puntuación, un veredicto para cada prueba, también las ocultas, y el cuello de botella de una prueba fallida](docs/images/results.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/watch-iso-ink.png">
+  <img src="docs/images/watch-iso-paper.png" alt="Ver · Iso: una ejecución en vivo de la referencia de News Feed dibujada como una escena isométrica, con las peticiones moviéndose entre las tarjetas y la tarjeta más ocupada señalada">
+</picture>
 
-![Una repetición de caída en modo observar: la historia de una tormenta de reintentos, con la base de datos saturada y una tasa de errores del 87,6 %](docs/images/replay.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/lesson-ink.png">
+  <img src="docs/images/lesson-paper.png" alt="Una lección: el paso 3 de Flash Sale, con un texto, la tasa de errores antes y después del cambio y la tarjeta más ocupada mientras pasa el tráfico">
+</picture>
 
-![Una entrada de la Guía de componentes: qué hace, cuándo usarlo, las cifras del simulador para cada producto y una tarjeta de concepto](docs/images/guide.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/guide-ink.png">
+  <img src="docs/images/guide-paper.png" alt="Una entrada de la Guía de componentes: cifras clave como etiquetas, qué hace, cuándo usarlo o evitarlo, una tarjeta de concepto y los productos comparados">
+</picture>
 
-![La página de problemas: las áreas Básico, Sistemas de IA e Ingeniería de datos, con filtros de dificultad, estado y temas](docs/images/problems.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/results-ink.png">
+  <img src="docs/images/results-paper.png" alt="Resultados tras un envío: la puntuación, Por qué este veredicto con el límite superado y la tarjeta que cedió, y la comparación con la ejecución anterior">
+</picture>
+
 
 Las capturas muestran la interfaz en inglés; la app también está en español.
 

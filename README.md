@@ -6,7 +6,7 @@
 
 [Leer en español](README.es.md)
 
-> **Status:** pre-release (0.1.0), Windows only. There is no downloadable installer yet, so [build it from source](#build-from-source). Linux is planned. KataBox Arch is the sister project of [KataBox](https://github.com/kaspal/katabox), offline coding practice.
+> **Status:** pre-release (0.2.0), Windows only. There is no published installer yet, so [build it from source](#build-from-source). Linux is planned. KataBox Arch is the sister project of [KataBox](https://github.com/kaspal/katabox), offline coding practice.
 
 ## Features
 
@@ -17,27 +17,48 @@
 - **The simulator:** deterministic, with every request drawn as a moving packet and each card showing its load. Inject chaos while it runs (kill a card, slow it down, flush a cache, triple the traffic). It models failover, replication lag and stale reads, client retries and timeouts, circuit breakers, load shedding and autoscaling. **Find breaking point** finds how much traffic a design holds, and costs come from cited list prices.
 - **The judge:** hidden tests for spikes, dead nodes and hot keys; a score out of 100 for correctness, cost and latency headroom; **Replay at failure** jumps to the moment a test broke, hidden ones included; once solved, **Compare with reference** and a cost-against-speed chart of your accepted designs.
 - **"Same SLO, half the cost":** 30 problems have a cost challenge that unlocks once you solve them: pass every test again on half the reference's budget (or 20–45% less, where half can't be done).
-- **Learn:** the Component Guide (42 entries, 18 with an animated concept card), 10 patterns, 4 decision guides, a glossary of 62 terms, a numbers cheat sheet of 43 figures and 5 guided walkthrough samples.
-- **Practice:** 8 learning paths, 156 quiz questions with spaced review of the ones you miss, and 246 back-of-the-envelope estimation drills.
+- **Lessons:** 37 played lessons that build a design step by step with live traffic, call out the number that changed, explain terms as you read and end with a two-question check.
+- **Learn:** the Component Guide (42 entries, each with an animated concept card), 10 patterns, 8 decision guides, a glossary of 62 terms and a numbers cheat sheet of 43 figures.
+- **Practice:** 8 learning paths, 156 quiz questions with spaced review of the ones you miss, 246 back-of-the-envelope estimation drills with a trainer that shows how far off you were and the worked answer, an interview mode with a timer and a debrief, and badges.
+- **Watch it run:** Edit · 2D or Watch · Iso, an isometric scene of the run with pan and zoom; Paper and Ink themes; after a submit, **Why this verdict** and a comparison with your previous run.
 - **Problem packs:** share problem sets as `.kbpack` files. A pack holds only text and designs, and every import is checked first (checksums, sizes, markup) and judged before anything is installed.
-- **Export:** PNG and SVG images, a WebM video of a run, Mermaid diagrams, and the Guide printed to PDF or print-ready HTML.
+- **Export:** PNG and SVG images, a WebM video of a run, Mermaid diagrams, the Guide printed to PDF or print-ready HTML, and a share link that a read-only web viewer plays in the browser.
 - **Import a `docker-compose.yml`** as a starting design.
 - **Accessibility:** keyboard wiring, high contrast, reduced motion, and colours that always come with an icon or a label.
-- **Two interface languages:** English and Spanish, including every problem, hint and Guide entry.
+- **Three interface languages:** English and Spanish, including every problem, hint and Guide entry, and Brazilian Portuguese for the app, the lessons and the decision guides.
 
 ## Screenshots
 
-![Home: practice cards for a review, the problem to continue and the next step on a learning path, the streak and the gallery of samples](docs/images/home.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-ink.png">
+  <img src="docs/images/home-paper.png" alt="Home in the Paper theme: an isometric scene of a design under load, practice cards (a review, the problem to continue, the next step on a learning path, estimation drills) and the streak">
+</picture>
 
-![Solving a problem: the component library, a design on the canvas with requests moving through it during a live run, and the brief](docs/images/solve.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/solve-ink.png">
+  <img src="docs/images/solve-paper.png" alt="Solving a problem in Edit · 2D: the component library, a design on the canvas during a live run with each card's load, live checks and cost, and the metrics panel">
+</picture>
 
-![Results after a submit: the score, a verdict for every test including the hidden ones, and the bottleneck of a failed test](docs/images/results.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/watch-iso-ink.png">
+  <img src="docs/images/watch-iso-paper.png" alt="Watch · Iso: a live run of the News Feed reference drawn as an isometric scene, with requests moving between the cards and the busiest card called out">
+</picture>
 
-![An outage replay in watch mode: the story of a retry storm, with the database saturated and the error rate at 87.6%](docs/images/replay.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/lesson-ink.png">
+  <img src="docs/images/lesson-paper.png" alt="A lesson: step 3 of Flash Sale, with a caption, the error rate before and after the change, and the busiest card while traffic plays">
+</picture>
 
-![A Component Guide entry: what it does, when to use it, the simulator's figures for each product and a concept card](docs/images/guide.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/guide-ink.png">
+  <img src="docs/images/guide-paper.png" alt="A Component Guide entry: key numbers as chips, what it does, when to use it or skip it, a concept card and the products compared">
+</picture>
 
-![The Problems page: the Core, AI systems and Data engineering tracks, with difficulty, status and topic filters](docs/images/problems.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/results-ink.png">
+  <img src="docs/images/results-paper.png" alt="Results after a submit: the score, Why this verdict with the broken limit and the card that gave way, and the comparison with the previous run">
+</picture>
+
 
 ## How it works
 
