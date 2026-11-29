@@ -19,8 +19,12 @@ pub struct DraftStep {
     pub snapshot: String,
     pub title: String,
     pub title_es: String,
+    #[serde(default)]
+    pub title_pt: Option<String>,
     pub caption: String,
     pub caption_es: String,
+    #[serde(default)]
+    pub caption_pt: Option<String>,
     #[serde(default)]
     pub focus: Vec<String>,
     #[serde(default)]
@@ -43,8 +47,15 @@ pub struct LessonDraft {
     pub summary: String,
     pub summary_es: String,
     #[serde(default)]
+    pub title_pt: Option<String>,
+    #[serde(default)]
+    pub summary_pt: Option<String>,
+    #[serde(default)]
     pub problem: Option<String>,
     pub steps: Vec<DraftStep>,
+    /// The lesson check (I1); the recorder carries it through Load and Export unchanged.
+    #[serde(default)]
+    pub quiz: Vec<crate::quiz::QuizQuestion>,
 }
 
 /// Every callout metric of one simulated step, measured the way `validate --run` measures it.

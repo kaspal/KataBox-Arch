@@ -1116,4 +1116,69 @@ error_rate = 0.001
                 .is_ok()
         );
     }
+
+    /// I3: the brief answers the requirement questions from the definition; the debrief scores
+    /// a judged design and leaves an `interview` read mark, never a submission.
+    #[tokio::test]
+    async fn an_interview_answers_and_scores() {
+        use ka_core::interview::InterviewAsk as A;
+        let app = app().await;
+        let answers = app.interview_answers("demo").await.unwrap();
+        assert_eq!(answers.len(), A::ALL.len());
+        let peak = answers.iter().find(|a| a.ask == A::PeakRps).unwrap();
+        let def: ProblemDef = toml::from_str(PROBLEM).unwrap();
+        assert_eq!(peak.value, Some(def.nfr.peak_rps));
+        assert!(
+            answers
+                .iter()
+                .find(|a| a.ask == A::Colours)
+                .unwrap()
+                .value
+                .is_none()
+        );
+        let (problem, ref_cost) = app.problem_for_judging("demo").await.unwrap();
+        let judgement = judge_design(&problem, &design(), app.registry(), ref_cost);
+        let asked = vec![A::PeakRps, A::LatencyTarget, A::Colours];
+        let r = app
+            .interview_rubric("demo", &design(), asked, &judgement)
+            .await
+            .unwrap();
+        // The reference design itself: every key piece is there.
+        assert_eq!(r.pieces.points, r.pieces.max);
+        assert_eq!(r.off_topic, [A::Colours]);
+        assert_eq!(r.tests_total as usize, judgement.tests.len());
+        assert_eq!(app.user.reads("interview").await.unwrap(), ["demo"]);
+        assert!(app.submissions("demo").await.unwrap().is_empty());
+    }
+
+    /// I6: badges come from progress: an empty profile has none, an interview earns the first
+    /// interview badge, and the demo's track counts its one problem.
+    #[tokio::test]
+    async fn badges_come_from_progress() {
+        let app = app().await;
+        let before = app.badges().await.unwrap();
+        assert!(before.iter().all(|b| !b.earned));
+        let track = before.iter().find(|b| b.id == "track-core-1").unwrap();
+        assert_eq!((track.done, track.needed), (0, 1));
+        let (problem, ref_cost) = app.problem_for_judging("demo").await.unwrap();
+        let judgement = judge_design(&problem, &design(), app.registry(), ref_cost);
+        app.interview_rubric("demo", &design(), vec![], &judgement)
+            .await
+            .unwrap();
+        let after = app.badges().await.unwrap();
+        assert!(
+            after
+                .iter()
+                .find(|b| b.id == "interviews-1")
+                .unwrap()
+                .earned
+        );
+        assert!(
+            !after
+                .iter()
+                .find(|b| b.id == "interviews-2")
+                .unwrap()
+                .earned
+        );
+    }
 }

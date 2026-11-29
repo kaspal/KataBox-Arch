@@ -7,6 +7,11 @@ import {
   commands,
   type AppError,
   type AppInfo,
+  type Badge,
+  type InterviewAnswer,
+  type KataboxKind,
+  type InterviewAsk,
+  type InterviewRubric,
   type LessonCheck,
   type LessonDraft,
   type LessonExport,
@@ -205,6 +210,15 @@ export const api = {
   setConceptPlayed: (kind: ComponentKind): Promise<void> => call(commands.setConceptPlayed(kind)).then(() => undefined),
   /** A lesson played to its last step (learning paths and lesson progress). */
   setSamplePlayed: (id: string): Promise<void> => call(commands.setSamplePlayed(id)).then(() => undefined),
+  /** I6: badges, earned from progress (computed in Rust, never stored or sent). */
+  badges: (): Promise<Badge[]> => call(commands.badges()),
+  /** I5: open one of a page's KataBox links in KataBox (`katabox_missing` if it isn't installed). */
+  openInKatabox: (target: string, kind: KataboxKind, id: string): Promise<void> =>
+    call(commands.openInKatabox(target, kind, id)).then(() => undefined),
+  // I3 interview mode: the brief's answers, and the debrief (judged in Rust, not a submission).
+  interviewAnswers: (id: string): Promise<InterviewAnswer[]> => call(commands.interviewAnswers(id)),
+  interviewDebrief: (id: string, design: Design, asked: InterviewAsk[]): Promise<InterviewRubric> =>
+    call(commands.interviewDebrief(id, design, asked)),
   /** The pattern library, in order, each with its template. */
   listPatterns: (): Promise<PatternSummary[]> => call(commands.listPatterns()),
   pattern: (id: string): Promise<PatternPage> => call(commands.pattern(id)),

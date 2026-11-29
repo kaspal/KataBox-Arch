@@ -3,6 +3,7 @@
 // else the first card while the gallery is on screen. It plays the sample's first traffic
 // for 6 seconds, then starts over. The others are still pictures. Nothing animates with
 // reduced motion, and the live preview stops while the window is hidden.
+import { contentLang, pick } from "@/lib/lang";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
@@ -88,7 +89,6 @@ export function HomeSamples() {
   const visible = useWindowVisible();
   const reduced = useReducedMotion();
   const [pointed, setPointed] = useState<string | null>(null);
-  const es = i18n.language.startsWith("es");
   const list = samples.data ?? [];
   if (samples.error || (samples.data && list.length === 0)) return null;
   const live = reduced || !visible ? null : (pointed ?? (inView ? (list[0]?.id ?? null) : null));
@@ -107,7 +107,7 @@ export function HomeSamples() {
       ) : (
         <ul className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4">
           {list.map((s) => {
-            const title = es ? s.title_es : s.title;
+            const title = pick(contentLang(i18n.language), s.title, s.title_es, s.title_pt);
             return (
               <li key={s.id} onMouseEnter={() => setPointed(s.id)} onMouseLeave={() => setPointed((p) => (p === s.id ? null : p))}>
                 <Link
@@ -124,7 +124,7 @@ export function HomeSamples() {
                       <h3 className="font-semibold leading-snug">{title}</h3>
                       <span className="shrink-0 font-mono text-xs text-muted-foreground">{t("samples.steps", { count: s.steps })}</span>
                     </div>
-                    <p className="text-sm text-muted-foreground">{es ? s.summary_es : s.summary}</p>
+                    <p className="text-sm text-muted-foreground">{pick(contentLang(i18n.language), s.summary, s.summary_es, s.summary_pt)}</p>
                   </div>
                 </Link>
               </li>

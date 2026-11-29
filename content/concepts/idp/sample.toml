@@ -2,15 +2,19 @@ id = "idp"
 number = 23
 title = "Identity provider"
 title_es = "Proveedor de identidad"
+title_pt = "Provedor de identidade"
 summary = "Signs users in and issues the tokens your system checks on every request."
 summary_es = "Inicia la sesión de los usuarios y emite los tokens que tu sistema comprueba en cada petición."
+summary_pt = "Faz o login dos usuários e emite os tokens que o seu sistema verifica em cada requisição."
 
 [[step]]
 snapshot = "no-idp.kbarch"
 title = "No sign-in on the canvas"
 title_es = "Sin inicio de sesión en el lienzo"
+title_pt = "Sem login no canvas"
 caption = "Users send 2,000 requests a second to the App Servers, which read from PostgreSQL. Nothing on the canvas signs anyone in or checks a token. The design costs about $400 a month."
 caption_es = "Users envía 2000 peticiones por segundo a los App Servers, que leen de PostgreSQL. Nada en el lienzo inicia sesiones ni comprueba tokens. El diseño cuesta unos 400 $ al mes."
+caption_pt = "Users envia 2.000 requisições por segundo aos App Servers, que leem do PostgreSQL. Nada no canvas faz o login de ninguém nem verifica um token. O design custa cerca de $400 por mês."
 focus = ["app"]
 run = { preset = "normal" }
 callout = { metric = "cost_month", after = 400 }
@@ -19,8 +23,10 @@ callout = { metric = "cost_month", after = 400 }
 snapshot = "with-idp.kbarch"
 title = "Keycloak beside the app"
 title_es = "Keycloak junto a la app"
+title_pt = "Keycloak ao lado da app"
 caption = "Keycloak handles logins and hands out signed tokens. The app checks each token itself with cached keys, so requests don't wait on Keycloak. Sandbox traffic has no login step, so p95 doesn't move; what changes is the bill: one self-hosted server, $70 a month."
 caption_es = "Keycloak gestiona los inicios de sesión y entrega tokens firmados. La app comprueba cada token ella misma con claves en caché, así que las peticiones no esperan a Keycloak. El tráfico del Sandbox no tiene paso de login, así que la p95 no se mueve; lo que cambia es la factura: un servidor propio, 70 $ al mes."
+caption_pt = "O Keycloak cuida dos logins e entrega tokens assinados. A app verifica cada token ela mesma com chaves em cache, então as requisições não esperam pelo Keycloak. O tráfego do Sandbox não tem passo de login, então a p95 não se mexe; o que muda é a conta: um servidor auto-hospedado, $70 por mês."
 focus = ["app", "idp"]
 run = { preset = "normal" }
 callout = { metric = "cost_month", before = 400, after = 470 }

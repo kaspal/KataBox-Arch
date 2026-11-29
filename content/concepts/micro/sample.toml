@@ -2,15 +2,19 @@ id = "micro"
 number = 25
 title = "Microservice"
 title_es = "Microservicio"
+title_pt = "Microsserviço"
 summary = "A small service that owns one part of the business and its data, so it can grow on its own."
 summary_es = "Un servicio pequeño que es dueño de una parte del negocio y de sus datos, así que puede crecer por su cuenta."
+summary_pt = "Um serviço pequeno que é dono de uma parte do negócio e dos seus dados, para poder crescer sozinho."
 
 [[step]]
 snapshot = "two.kbarch"
 title = "One service, its own data"
 title_es = "Un servicio, sus propios datos"
+title_pt = "Um serviço, seus próprios dados"
 caption = "The Orders service owns orders, and it is the only one that talks to Orders DB. It behaves like an App Server: two instances, each working on a fixed number of requests at once. At 3,000 requests a second, p95 is about 40 ms."
 caption_es = "El Orders service es dueño de los pedidos, y es el único que habla con Orders DB. Se comporta como un App Server: dos instancias, cada una con un número fijo de peticiones a la vez. A 3000 peticiones por segundo, la p95 ronda los 40 ms."
+caption_pt = "O serviço Orders é dono dos pedidos e é o único que fala com o Orders DB. Ele se comporta como um App Server: duas instâncias, cada uma trabalhando em um número fixo de requisições ao mesmo tempo. A 3.000 requisições por segundo, a p95 fica em uns 40 ms."
 focus = ["orders", "db"]
 run = { preset = "normal" }
 callout = { metric = "p95_ms", after = 40.3 }
@@ -19,8 +23,10 @@ callout = { metric = "p95_ms", after = 40.3 }
 snapshot = "two.kbarch"
 title = "A busy feature"
 title_es = "Una función con mucha demanda"
+title_pt = "Uma funcionalidade movimentada"
 caption = "For 15 seconds four times as many orders arrive. Each request keeps its slot until Orders DB answers, the slots run out, and requests queue and fail: about 26% of the run."
 caption_es = "Durante 15 segundos llegan cuatro veces más pedidos. Cada petición conserva su hueco hasta que responde Orders DB, los huecos se agotan y las peticiones hacen cola y fallan: cerca del 26 % de la ejecución."
+caption_pt = "Durante 15 segundos chegam quatro vezes mais pedidos. Cada requisição mantém sua vaga até o Orders DB responder, as vagas acabam, e as requisições entram na fila e falham: cerca de 26% da execução."
 focus = ["orders"]
 run = { preset = "spike", start_s = 16 }
 callout = { metric = "error_rate", after = 0.259 }
@@ -29,8 +35,10 @@ callout = { metric = "error_rate", after = 0.259 }
 snapshot = "six.kbarch"
 title = "Scale only that service"
 title_es = "Escalar solo ese servicio"
+title_pt = "Escale só esse serviço"
 caption = "Because Orders is deployed on its own, it can grow without touching anything else. With six instances the same spike fits, and no request fails."
 caption_es = "Como Orders se despliega por separado, puede crecer sin tocar nada más. Con seis instancias el mismo pico cabe, y no falla ninguna petición."
+caption_pt = "Como o Orders tem implantação própria, ele pode crescer sem mexer em mais nada. Com seis instâncias o mesmo pico cabe, e nenhuma requisição falha."
 focus = ["orders"]
 run = { preset = "spike", start_s = 16 }
 callout = { metric = "error_rate", before = 0.259, after = 0 }

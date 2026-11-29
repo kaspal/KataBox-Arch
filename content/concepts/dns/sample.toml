@@ -2,16 +2,20 @@ id = "dns"
 number = 20
 title = "DNS"
 title_es = "DNS"
+title_pt = "DNS"
 summary = "Turns a name into the address of a server, and can steer users away from a Region that has failed."
 summary_es = "Convierte un nombre en la dirección de un servidor, y puede apartar a los usuarios de una región que ha caído."
+summary_pt = "Transforma um nome no endereço de um servidor e pode desviar os usuários de uma Region que falhou."
 problem = "region-outage"
 
 [[step]]
 snapshot = "one-region.kbarch"
 title = "A name in front of the servers"
 title_es = "Un nombre delante de los servidores"
+title_pt = "Um nome na frente dos servidores"
 caption = "Customers ask DNS where the service lives before they connect. Answers are cached, so DNS is a fast hop with practically unlimited capacity, and it costs next to nothing. Behind it, one Region, us-east, serves everything: p95 is about 32 ms."
 caption_es = "Los clientes preguntan al DNS dónde vive el servicio antes de conectarse. Las respuestas se guardan en caché, así que el DNS es un salto rápido con capacidad prácticamente ilimitada, y apenas cuesta nada. Detrás, una sola región, us-east, lo sirve todo: la p95 ronda los 32 ms."
+caption_pt = "Os clientes perguntam ao DNS onde o serviço fica antes de se conectar. As respostas ficam em cache, então o DNS é um salto rápido com capacidade praticamente ilimitada, e custa quase nada. Atrás dele, uma única Region, us-east, serve tudo: a p95 é de cerca de 32 ms."
 focus = ["dns"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", after = 31.8, target = 250 }
@@ -20,8 +24,10 @@ callout = { metric = "p95_ms", after = 31.8, target = 250 }
 snapshot = "one-region.kbarch"
 title = "One Region to hand out"
 title_es = "Una sola región que repartir"
+title_pt = "Uma só Region para entregar"
 caption = "At 30 seconds us-east goes dark for good. DNS has only this one Region to hand out, so there is nowhere else to send customers: every request from then on fails, about 75% of the run."
 caption_es = "A los 30 segundos us-east se apaga para siempre. El DNS solo tiene esta región que repartir, así que no hay otro sitio al que mandar a los clientes: desde entonces falla cada petición, cerca del 75 % de la ejecución."
+caption_pt = "Aos 30 segundos a us-east apaga de vez. O DNS só tem esta Region para entregar, então não há outro lugar para mandar os clientes: daí em diante toda requisição falha, cerca de 75% da execução."
 focus = ["dns", "lb"]
 run = { test = "region-lost", start_s = 26 }
 callout = { metric = "error_rate", after = 0.75, target = 0.08 }
@@ -30,8 +36,10 @@ callout = { metric = "error_rate", after = 0.75, target = 0.08 }
 snapshot = "three-regions.kbarch"
 title = "Steer to the Regions still up"
 title_es = "Dirigir a las regiones que siguen en pie"
+title_pt = "Desviar para as Regions que seguem no ar"
 caption = "Now DNS points at three Regions and spreads customers across them. When us-east goes dark, health checks notice and DNS sends everyone to eu-west and ap-south, already serving. Writes wait for a replica to become primary, and about 3% of the run fails."
 caption_es = "Ahora el DNS apunta a tres regiones y reparte a los clientes entre ellas. Cuando us-east se apaga, los health checks lo notan y el DNS manda a todos a eu-west y ap-south, que ya están sirviendo. Las escrituras esperan a que una réplica pase a primario, y falla cerca del 3 % de la ejecución."
+caption_pt = "Agora o DNS aponta para três Regions e distribui os clientes entre elas. Quando a us-east apaga, os health checks percebem e o DNS manda todos para eu-west e ap-south, que já estão servindo. As escritas esperam uma réplica virar primária, e cerca de 3% da execução falha."
 focus = ["dns", "lb_eu"]
 run = { test = "region-lost", start_s = 26 }
 callout = { metric = "error_rate", before = 0.75, after = 0.0302, target = 0.08 }

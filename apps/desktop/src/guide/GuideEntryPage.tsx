@@ -2,6 +2,7 @@
 // or skip it, how the simulator models it (numbers read from the registry, one column per
 // flavour), the flavours compared, pitfalls, trade-offs, practice, related kinds, an
 // interview tip and the vendor sources. `?section=sim` scrolls to "In the simulator".
+import { contentLang, pick } from "@/lib/lang";
 import { PrintMenu } from "@/print/PrintMenu";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -148,7 +149,7 @@ function Entry({ page, registry }: { page: GuidePage; registry: Registry }) {
         <section className="h-[38rem] overflow-hidden rounded-xl border bg-card" aria-label={t("guide.conceptCard")} data-testid="concept-player">
           <Player
             story={{
-              title: L(concept.data.def.title, concept.data.def.title_es),
+              title: pick(contentLang(i18n.language), concept.data.def.title, concept.data.def.title_es, concept.data.def.title_pt),
               problemId: concept.data.def.problem ?? null,
               steps: concept.data.def.steps,
               snapshots: concept.data.snapshots,

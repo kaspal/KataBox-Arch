@@ -45,7 +45,8 @@ tokio = { workspace = true, features = ["sync", "time"] }
 # nothing new is compiled or downloaded (cargo tree -d and cargo deny show no duplicates).
 [target.'cfg(windows)'.dependencies]
 webview2-com = "=0.39.1"
-windows = "=0.62.2"
+# I5: ShellExecuteW opens `katabox://` links (features of the pinned crate; nothing new).
+windows = { version = "=0.62.2", features = ["Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
 
 [features]
 updater = ["dep:tauri-plugin-updater"]

@@ -2,16 +2,20 @@ id = "sharding-and-the-hot-key"
 number = 10
 title = "Sharding and the hot key"
 title_es = "Sharding y la clave caliente"
+title_pt = "Sharding e a chave quente"
 summary = "A leaderboard on PostgreSQL falls over when a tournament ends. More shards don't help, because one hot board gets most of the reads; an in-memory store does."
 summary_es = "Una clasificación en PostgreSQL se cae cuando termina un torneo. Más shards no ayudan, porque una clasificación caliente se lleva la mayoría de las lecturas; un almacén en memoria sí."
+summary_pt = "Um ranking no PostgreSQL cai quando um torneio termina. Mais shards não ajudam, porque um ranking quente recebe a maior parte das leituras; um armazenamento em memória ajuda."
 problem = "leaderboard"
 
 [[step]]
 snapshot = "naive.kbarch"
 title = "One database for every board"
 title_es = "Una base de datos para todo"
+title_pt = "Um banco de dados para todos os rankings"
 caption = "Four App Servers read and write every leaderboard in PostgreSQL. Each top-100 read returns 32 KB, a heavy query. On a normal day it works: p95 is about 35 ms, under the 50 ms target."
 caption_es = "Cuatro App Servers leen y escriben todas las clasificaciones en PostgreSQL. Cada lectura de los 100 primeros devuelve 32 KB, una consulta pesada. En un día normal funciona: la p95 ronda los 35 ms, por debajo del objetivo de 50 ms."
+caption_pt = "Quatro App Servers leem e gravam todos os rankings no PostgreSQL. Cada leitura do top 100 retorna 32 KB, uma consulta pesada. Em um dia normal funciona: a p95 fica em cerca de 35 ms, abaixo da meta de 50 ms."
 focus = ["app", "db"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", after = 35.1, target = 50 }
@@ -20,8 +24,10 @@ callout = { metric = "p95_ms", after = 35.1, target = 50 }
 snapshot = "naive.kbarch"
 title = "The tournament ends"
 title_es = "Termina el torneo"
+title_pt = "O torneio termina"
 caption = "At 20 seconds traffic doubles and scores arrive five times as fast. The heavy reads and the flood of writes fight over PostgreSQL's 100 connections, requests queue, and about 33% of the whole run fails."
 caption_es = "A los 20 segundos el tráfico se duplica y las puntuaciones llegan cinco veces más rápido. Las lecturas pesadas y la avalancha de escrituras se disputan las 100 conexiones de PostgreSQL, las peticiones hacen cola y falla cerca del 33 % de toda la ejecución."
+caption_pt = "Aos 20 segundos, o tráfego dobra e as pontuações chegam cinco vezes mais rápido. As leituras pesadas e a enxurrada de escritas disputam as 100 conexões do PostgreSQL, as requisições formam fila, e cerca de 33% da execução inteira falha."
 focus = ["db"]
 run = { test = "tournament-end", start_s = 16 }
 callout = { metric = "error_rate", after = 0.334, target = 0.001 }
@@ -30,8 +36,10 @@ callout = { metric = "error_rate", after = 0.334, target = 0.001 }
 snapshot = "sharded.kbarch"
 title = "Four shards, one hot board"
 title_es = "Cuatro shards, una clasificación caliente"
+title_pt = "Quatro shards, um ranking quente"
 caption = "Sharding splits the data by a partition key, here the board: each board lives on one of four shards, each with its own connections. Writes spread out, but one popular board gets most reads, so its shard saturates. Errors only fall to about 20%; 8 or 16 shards give the same."
 caption_es = "El sharding reparte los datos por una clave de partición, aquí la clasificación: cada una vive en uno de cuatro shards, cada uno con sus conexiones. Las escrituras se reparten, pero una clasificación popular recibe la mayoría de las lecturas y su shard se satura. Los errores solo bajan a cerca del 20 %; con 8 o 16 shards, igual."
+caption_pt = "O sharding divide os dados por uma chave de partição, aqui o ranking: cada ranking vive em um de quatro shards, cada um com as suas próprias conexões. As escritas se espalham, mas um ranking popular recebe a maior parte das leituras, então o seu shard satura. Os erros só caem para cerca de 20%; 8 ou 16 shards dão o mesmo."
 focus = ["db"]
 run = { test = "tournament-end", start_s = 16 }
 callout = { metric = "error_rate", before = 0.334, after = 0.204, target = 0.001 }
@@ -40,8 +48,10 @@ callout = { metric = "error_rate", before = 0.334, after = 0.204, target = 0.001
 snapshot = "reference.kbarch"
 title = "Serve the hot board from memory"
 title_es = "La clasificación caliente, en memoria"
+title_pt = "Sirva o ranking quente da memória"
 caption = "Redis now holds the boards, with no expiry. It answers from memory in a fraction of a millisecond, so even the hottest board is light work. The same tournament end passes with no errors, for about $329 a month instead of $1,345."
 caption_es = "Ahora Redis guarda las clasificaciones, sin caducidad. Responde desde memoria en una fracción de milisegundo, así que hasta la clasificación más caliente es poco trabajo. El mismo final de torneo pasa sin errores, por unos 329 $ al mes en lugar de 1345 $."
+caption_pt = "Agora o Redis guarda os rankings, sem expiração. Ele responde da memória em uma fração de milissegundo, então até o ranking mais quente é trabalho leve. O mesmo fim de torneio passa sem erros, por cerca de $329 por mês em vez de $1.345."
 focus = ["app", "board"]
 run = { test = "tournament-end", start_s = 16 }
 callout = { metric = "error_rate", before = 0.204, after = 0, target = 0.001 }
@@ -50,8 +60,34 @@ callout = { metric = "error_rate", before = 0.204, after = 0, target = 0.001 }
 snapshot = "reference.kbarch"
 title = "The store restarts"
 title_es = "El almacén se reinicia"
+title_pt = "O armazenamento reinicia"
 caption = "At 25 seconds the Redis primary goes down for 10 seconds. Health checks notice, and after its 2-second failover the replica takes over. Only requests caught in that gap fail: about 2.7% of the run, inside the 8% this test allows."
 caption_es = "A los 25 segundos la Redis principal cae durante 10 segundos. Las comprobaciones de salud lo detectan y, pasado su failover de 2 segundos, la réplica toma el relevo. Solo fallan las peticiones atrapadas en ese hueco: cerca del 2,7 % de la ejecución, dentro del 8 % que permite esta prueba."
+caption_pt = "Aos 25 segundos, o primário do Redis cai por 10 segundos. Os health checks percebem, e depois do seu failover de 2 segundos a réplica assume. Só falham as requisições pegas nesse intervalo: cerca de 2,7% da execução, dentro dos 8% que este teste permite."
 focus = ["board", "board-replica"]
 run = { test = "cache-restart", start_s = 21 }
 callout = { metric = "error_rate", after = 0.0267, target = 0.08 }
+
+[[quiz]]
+q = "With four shards, why did errors only fall to about 20%, and stay there with 8 or 16?"
+q_es = "Con cuatro shards, ¿por qué los errores solo bajaban a cerca del 20 %, y seguían igual con 8 o 16?"
+q_pt = "Com quatro shards, por que os erros só caíram para cerca de 20%, e ficaram nisso com 8 ou 16?"
+options = ["Sharding spreads the reads but piles the writes on one shard", "Each shard has fewer connections than the single database had", "The App Servers cannot reach more than four shards", "One popular board gets most reads, and it lives on a single shard"]
+options_es = ["El sharding reparte las lecturas pero amontona las escrituras en un shard", "Cada shard tiene menos conexiones que la base de datos única", "Los App Servers no pueden llegar a más de cuatro shards", "Una clasificación popular recibe la mayoría de las lecturas, y vive en un solo shard"]
+options_pt = ["O sharding espalha as leituras mas empilha as escritas em um shard", "Cada shard tem menos conexões do que o banco de dados único tinha", "Os App Servers não conseguem alcançar mais de quatro shards", "Um ranking popular recebe a maior parte das leituras, e ele vive em um único shard"]
+answer = 3
+why = "Sharding by board spreads writes, but a hot key always maps to the same shard, so that shard saturates however many shards there are."
+why_es = "Hacer sharding por clasificación reparte las escrituras, pero una clave caliente cae siempre en el mismo shard, así que ese shard se satura haya los shards que haya."
+why_pt = "Fazer sharding por ranking espalha as escritas, mas uma chave quente sempre cai no mesmo shard, então esse shard satura não importa quantos shards existam."
+
+[[quiz]]
+q = "Why does Redis handle the hot board when more shards could not?"
+q_es = "¿Por qué Redis aguanta la clasificación caliente cuando más shards no podían?"
+q_pt = "Por que o Redis dá conta do ranking quente quando mais shards não davam?"
+options = ["It answers from memory in a fraction of a millisecond, so even the hottest board is light work", "It splits the hot board's reads across many replicas", "It expires the hot board often so it stays small", "It sends the heavy reads back to PostgreSQL"]
+options_es = ["Responde desde memoria en una fracción de milisegundo, así que hasta la clasificación más caliente es poco trabajo", "Reparte las lecturas de la clasificación caliente entre muchas réplicas", "Hace caducar a menudo la clasificación caliente para que siga siendo pequeña", "Devuelve las lecturas pesadas a PostgreSQL"]
+options_pt = ["Ele responde da memória em uma fração de milissegundo, então até o ranking mais quente é trabalho leve", "Ele divide as leituras do ranking quente entre muitas réplicas", "Ele expira o ranking quente com frequência para que continue pequeno", "Ele manda as leituras pesadas de volta para o PostgreSQL"]
+answer = 0
+why = "The hot key still lands in one place, but each read costs so little that one place can carry it, and the design is cheaper too."
+why_es = "La clave caliente sigue cayendo en un solo sitio, pero cada lectura cuesta tan poco que ese sitio puede con ella, y además el diseño sale más barato."
+why_pt = "A chave quente ainda cai em um só lugar, mas cada leitura custa tão pouco que um lugar consegue aguentá-la, e o design também fica mais barato."

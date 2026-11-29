@@ -2,16 +2,20 @@ id = "token-buckets"
 number = 11
 title = "Token buckets"
 title_es = "Cubetas de tokens"
+title_pt = "Token buckets"
 summary = "One misbehaving key floods an API and everyone's calls fail. A token bucket per key turns the flood away at the edge, as long as each bucket leaves room for real bursts."
 summary_es = "Una clave abusiva inunda una API y fallan las llamadas de todos. Una cubeta de tokens por clave rechaza la avalancha en el borde, siempre que cada cubeta deje sitio a las ráfagas reales."
+summary_pt = "Uma chave mal-comportada inunda uma API e as chamadas de todo mundo falham. Um token bucket por chave barra a enxurrada na borda, desde que cada bucket deixe espaço para picos reais."
 problem = "rate-limiter"
 
 [[step]]
 snapshot = "naive.kbarch"
 title = "No limit at the edge"
 title_es = "Sin límite en el borde"
+title_pt = "Sem limite na borda"
 caption = "50 customer keys share a Load Balancer, two App Servers and PostgreSQL. Nothing checks who is calling or how often. On a normal day that is fine: p95 is about 29 ms, well under the 100 ms target."
 caption_es = "50 claves de clientes comparten un Load Balancer, dos App Servers y PostgreSQL. Nada comprueba quién llama ni con qué frecuencia. En un día normal no pasa nada: la p95 ronda los 29 ms, muy por debajo del objetivo de 100 ms."
+caption_pt = "50 chaves de clientes compartilham um Load Balancer, dois App Servers e o PostgreSQL. Nada verifica quem está chamando nem com que frequência. Em um dia normal isso basta: a p95 fica em cerca de 29 ms, bem abaixo da meta de 100 ms."
 focus = ["lb", "app"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", after = 28.8, target = 100 }
@@ -20,8 +24,10 @@ callout = { metric = "p95_ms", after = 28.8, target = 100 }
 snapshot = "naive.kbarch"
 title = "One key floods the API"
 title_es = "Una clave inunda la API"
+title_pt = "Uma chave inunda a API"
 caption = "One key starts sending 300 times its usual rate. The Load Balancer forwards every call, the App Servers saturate, and the honest customers pay for it: about 22% of everyone's requests fail."
 caption_es = "Una clave empieza a enviar 300 veces su ritmo habitual. El Load Balancer reenvía todas las llamadas, los App Servers se saturan y los clientes honrados lo pagan: falla cerca del 22 % de las peticiones de todos."
+caption_pt = "Uma chave começa a enviar 300 vezes a sua taxa habitual. O Load Balancer encaminha cada chamada, os App Servers saturam, e os clientes honestos pagam por isso: cerca de 22% das requisições de todos falham."
 focus = ["lb", "app"]
 run = { test = "abuse" }
 callout = { metric = "error_rate", after = 0.217, target = 0.001 }
@@ -30,8 +36,10 @@ callout = { metric = "error_rate", after = 0.217, target = 0.001 }
 snapshot = "reference.kbarch"
 title = "A token bucket per key"
 title_es = "Una cubeta de tokens por clave"
+title_pt = "Um token bucket por chave"
 caption = "The Rate Limiter keeps a token bucket for each key: it refills at 200 tokens a second, holds up to 400, and every call spends one. The flood empties only the bad key's bucket, its extra calls are turned away at the edge, and no real call fails."
 caption_es = "El Rate Limiter guarda una cubeta de tokens por clave: se rellena a 200 tokens por segundo, guarda hasta 400 y cada llamada gasta uno. La avalancha vacía solo la cubeta de la clave abusiva, sus llamadas de más se rechazan en el borde y ninguna llamada real falla."
+caption_pt = "O Rate Limiter mantém um token bucket para cada chave: ele se reabastece a 200 tokens por segundo, guarda até 400, e cada chamada gasta um. A enxurrada esvazia só o bucket da chave ruim, as suas chamadas extras são barradas na borda, e nenhuma chamada real falha."
 focus = ["limiter", "app"]
 run = { test = "abuse" }
 callout = { metric = "error_rate", before = 0.217, after = 0, target = 0.001 }
@@ -40,8 +48,10 @@ callout = { metric = "error_rate", before = 0.217, after = 0, target = 0.001 }
 snapshot = "noburst.kbarch"
 title = "A bucket with no room"
 title_es = "Una cubeta sin sitio"
+title_pt = "Um bucket sem espaço"
 caption = "Same rate, but each bucket holds a single token. On launch day traffic doubles for 15 seconds and every customer stays under 200 calls a second on average, yet calls arrive in clumps and a clump finds the bucket empty. About 29% of the run is turned away."
 caption_es = "El mismo ritmo, pero cada cubeta guarda un solo token. El día de lanzamiento el tráfico se duplica durante 15 segundos y cada cliente se queda por debajo de 200 llamadas por segundo de media, pero las llamadas llegan en grupos y un grupo encuentra la cubeta vacía. Se rechaza cerca del 29 % de la ejecución."
+caption_pt = "A mesma taxa, mas cada bucket guarda um único token. No dia do lançamento o tráfego dobra por 15 segundos e cada cliente fica abaixo de 200 chamadas por segundo em média, mas as chamadas chegam em rajadas e uma rajada encontra o bucket vazio. Cerca de 29% da execução é barrada."
 focus = ["limiter"]
 run = { test = "launch", start_s = 16 }
 callout = { metric = "error_rate", before = 0, after = 0.285, target = 0.001 }
@@ -50,8 +60,34 @@ callout = { metric = "error_rate", before = 0, after = 0.285, target = 0.001 }
 snapshot = "reference.kbarch"
 title = "Room for bursts"
 title_es = "Sitio para las ráfagas"
+title_pt = "Espaço para picos"
 caption = "Back to buckets of 400. A clump spends tokens saved up while traffic was quiet, the bucket refills between clumps, and launch day passes with no errors. Leave headroom above a real customer's busiest moment, in both the rate and the bucket size."
 caption_es = "De vuelta a cubetas de 400. Un grupo gasta los tokens ahorrados mientras el tráfico estaba tranquilo, la cubeta se rellena entre grupos y el día de lanzamiento pasa sin errores. Deja margen por encima del momento más intenso de un cliente real, tanto en el ritmo como en el tamaño de la cubeta."
+caption_pt = "De volta a buckets de 400. Uma rajada gasta tokens guardados enquanto o tráfego estava calmo, o bucket se reabastece entre as rajadas, e o dia do lançamento passa sem erros. Deixe folga acima do momento mais movimentado de um cliente real, tanto na taxa quanto no tamanho do bucket."
 focus = ["limiter"]
 run = { test = "launch", start_s = 16 }
 callout = { metric = "error_rate", before = 0.285, after = 0, target = 0.001 }
+
+[[quiz]]
+q = "When one key sent 300 times its usual rate, why did honest customers' calls fail too?"
+q_es = "Cuando una clave enviaba 300 veces su ritmo habitual, ¿por qué fallaban también las llamadas de los clientes honrados?"
+q_pt = "Quando uma chave enviou 300 vezes a sua taxa habitual, por que as chamadas dos clientes honestos também falharam?"
+options = ["PostgreSQL blocked every key that shared the abusive key's table", "The Load Balancer rejected calls at random to protect itself", "Nothing limited the key, so its calls saturated the shared App Servers", "The other customers retried their calls and doubled the load"]
+options_es = ["PostgreSQL bloqueaba todas las claves que compartían tabla con la abusiva", "El Load Balancer rechazaba llamadas al azar para protegerse", "Nada limitaba la clave, así que sus llamadas saturaban los App Servers compartidos", "Los demás clientes reintentaban sus llamadas y duplicaban la carga"]
+options_pt = ["O PostgreSQL bloqueou toda chave que compartilhava a tabela da chave abusiva", "O Load Balancer rejeitava chamadas ao acaso para se proteger", "Nada limitava a chave, então as suas chamadas saturaram os App Servers compartilhados", "Os outros clientes tentaram de novo as suas chamadas e dobraram a carga"]
+answer = 2
+why = "With no check at the edge, the Load Balancer forwarded every call, and the flood used up capacity that every customer shares."
+why_es = "Sin ningún control en el borde, el Load Balancer reenviaba todas las llamadas, y la avalancha gastaba la capacidad que comparten todos los clientes."
+why_pt = "Sem verificação na borda, o Load Balancer encaminhou cada chamada, e a enxurrada consumiu a capacidade que todos os clientes compartilham."
+
+[[quiz]]
+q = "On launch day, why did buckets of one token turn away about 29% of the run, when every customer stayed under 200 calls a second on average?"
+q_es = "El día de lanzamiento, ¿por qué las cubetas de un token rechazaban cerca del 29 % de la ejecución, si cada cliente se quedaba por debajo de 200 llamadas por segundo de media?"
+q_pt = "No dia do lançamento, por que buckets de um token barraram cerca de 29% da execução, se cada cliente ficou abaixo de 200 chamadas por segundo em média?"
+options = ["The refill rate drops to one token a second when a bucket is that small", "Calls arrive in clumps, and a clump finds a one-token bucket empty", "One-token buckets are shared by all the keys", "The Rate Limiter counts each call twice when its bucket is full"]
+options_es = ["El ritmo de recarga baja a un token por segundo cuando la cubeta es tan pequeña", "Las llamadas llegan en grupos, y un grupo encuentra vacía una cubeta de un token", "Las cubetas de un token las comparten todas las claves", "El Rate Limiter cuenta dos veces cada llamada cuando su cubeta está llena"]
+options_pt = ["A taxa de reabastecimento cai para um token por segundo quando um bucket é tão pequeno", "As chamadas chegam em rajadas, e uma rajada encontra vazio um bucket de um token", "Buckets de um token são compartilhados por todas as chaves", "O Rate Limiter conta cada chamada duas vezes quando o seu bucket está cheio"]
+answer = 1
+why = "The rate covers the average, but the bucket size is what absorbs a burst. Buckets of 400 save tokens while traffic is quiet and spend them on the clumps."
+why_es = "El ritmo cubre la media, pero lo que absorbe una ráfaga es el tamaño de la cubeta. Las cubetas de 400 ahorran tokens mientras el tráfico está tranquilo y los gastan en los grupos."
+why_pt = "A taxa cobre a média, mas é o tamanho do bucket que absorve um pico. Buckets de 400 guardam tokens enquanto o tráfego está calmo e os gastam nas rajadas."

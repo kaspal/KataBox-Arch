@@ -7,6 +7,7 @@ import path from "node:path";
 import type { AppErrorCode } from "@/bindings";
 import en from "@/i18n/locales/en.json";
 import es from "@/i18n/locales/es.json";
+import ptBR from "@/i18n/locales/pt-BR.json";
 import { resources } from "@/i18n";
 import { describeError } from "@/lib/errors";
 import fixture from "@/test/fixtures/registry.json";
@@ -24,12 +25,22 @@ function has(res: object, key: string): boolean {
 }
 
 describe("i18n resources", () => {
-  it("English and Spanish have the same keys", () => {
+  it("English, Spanish and Brazilian Portuguese have the same keys (I4)", () => {
     expect(keys(es).sort()).toEqual(keys(en).sort());
+    expect(keys(ptBR).sort()).toEqual(keys(en).sort());
+  });
+
+  it("every translation keeps the English placeholders and $t() references", () => {
+    const value = (res: object, key: string) => key.split(".").reduce<unknown>((o, p) => (o as Record<string, unknown>)[p], res) as string;
+    const marks = (v: string) => [...v.matchAll(/\{\{\s*([^}\s]+)\s*\}\}|\$t\(([^)]+)\)/g)].map((m) => m[0].replace(/\s+/g, "")).sort();
+    for (const [lang, res] of [["es", es], ["pt-BR", ptBR]] as const) {
+      const bad = keys(en).filter((k) => JSON.stringify(marks(value(en, k))) !== JSON.stringify(marks(value(res, k))));
+      expect(bad, lang).toEqual([]);
+    }
   });
 
   it("no translation is empty", () => {
-    for (const [lang, res] of [["en", en], ["es", es]] as const) {
+    for (const [lang, res] of [["en", en], ["es", es], ["pt-BR", ptBR]] as const) {
       expect(keys(res).filter((k) => !has(res, k)), lang).toEqual([]);
     }
   });
@@ -66,6 +77,7 @@ describe("i18n resources", () => {
       challenge_locked: true,
       dev_only: true,
       lesson_invalid: true,
+      katabox_missing: true,
     } satisfies Record<AppErrorCode, true>;
     expect(Object.keys(codes).filter((c) => !has(en, `errors.${c}`))).toEqual([]);
   });

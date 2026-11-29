@@ -2,16 +2,20 @@ id = "one-hot-thread"
 number = 9
 title = "One hot thread"
 title_es = "Un hilo caliente"
+title_pt = "Um tópico quente"
 summary = "A viral thread puts its whole load on the one partition that holds it. More partitions make room at a higher price; a cache in front absorbs the hot thread for less."
 summary_es = "Un hilo viral pone toda su carga en la única partición que lo guarda. Más particiones hacen sitio a un precio mayor; una caché delante absorbe el hilo caliente por menos."
+summary_pt = "Um tópico viral coloca toda a sua carga na única partição que o guarda. Mais partições abrem espaço a um preço maior; um cache na frente absorve o tópico quente por menos."
 problem = "comments"
 
 [[step]]
 snapshot = "naive.kbarch"
 title = "Threads spread over partitions"
 title_es = "Hilos repartidos entre particiones"
+title_pt = "Tópicos espalhados pelas partições"
 caption = "Four App Servers read each thread's comments from Cassandra, split over two partitions. The thread's id decides its partition, and on a normal evening the reads spread over many threads. p95 is about 23 ms, well under the 60 ms target."
 caption_es = "Cuatro App Servers leen los comentarios de cada hilo en Cassandra, repartida en dos particiones. El id del hilo decide su partición, y en una tarde normal las lecturas se reparten entre muchos hilos. La p95 ronda los 23 ms, muy por debajo del objetivo de 60 ms."
+caption_pt = "Quatro App Servers leem os comentários de cada tópico no Cassandra, dividido em duas partições. O id do tópico decide a sua partição, e em uma noite normal as leituras se espalham por muitos tópicos. A p95 fica em cerca de 23 ms, bem abaixo da meta de 60 ms."
 focus = ["app", "db"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", after = 22.7, target = 60 }
@@ -20,8 +24,10 @@ callout = { metric = "p95_ms", after = 22.7, target = 60 }
 snapshot = "naive.kbarch"
 title = "One thread goes viral"
 title_es = "Un hilo se hace viral"
+title_pt = "Um tópico viraliza"
 caption = "At 15 seconds traffic triples and one thread takes a large share of it. That thread lives on one partition, so one machine gets its whole load plus half of everything else. Requests start failing: about 3.6% of the run, over the 1% limit."
 caption_es = "A los 15 segundos el tráfico se triplica y un hilo se lleva buena parte. Ese hilo vive en una partición, así que una máquina recibe toda su carga más la mitad de todo lo demás. Las peticiones empiezan a fallar: cerca del 3,6 % de la ejecución, por encima del límite del 1 %."
+caption_pt = "Aos 15 segundos, o tráfego triplica e um tópico fica com grande parte dele. Esse tópico vive em uma partição, então uma máquina recebe toda a sua carga mais metade de todo o resto. As requisições começam a falhar: cerca de 3,6% da execução, acima do limite de 1%."
 focus = ["db"]
 run = { test = "viral", start_s = 12 }
 callout = { metric = "error_rate", after = 0.0364, target = 0.01 }
@@ -30,8 +36,10 @@ callout = { metric = "error_rate", after = 0.0364, target = 0.01 }
 snapshot = "partitions.kbarch"
 title = "More partitions"
 title_es = "Más particiones"
+title_pt = "Mais partições"
 caption = "With four partitions the hot thread still has one home, but fewer other threads share it, and the load fits: errors fall to about 0.03%. The price is two more Cassandra partitions: the bill rises to about $1,300 a month, over the $1,200 budget."
 caption_es = "Con cuatro particiones el hilo caliente sigue teniendo un solo hogar, pero lo comparten menos hilos, y la carga cabe: los errores bajan a cerca del 0,03 %. El precio son dos particiones más de Cassandra: la factura sube a unos 1300 $ al mes, por encima del presupuesto de 1200 $."
+caption_pt = "Com quatro partições o tópico quente ainda tem uma só casa, mas menos tópicos dividem essa casa com ele, e a carga cabe: os erros caem para cerca de 0,03%. O preço são duas partições a mais no Cassandra: a conta sobe para cerca de $1.300 por mês, acima do orçamento de $1.200."
 focus = ["db"]
 run = { test = "viral", start_s = 12 }
 callout = { metric = "cost_month", before = 805, after = 1310, target = 1200 }
@@ -40,8 +48,10 @@ callout = { metric = "cost_month", before = 805, after = 1310, target = 1200 }
 snapshot = "reference.kbarch"
 title = "A cache in front"
 title_es = "Una caché delante"
+title_pt = "Um cache na frente"
 caption = "The reference puts Redis in front and needs one partition. Redis answers the hot thread from memory, so p95 stays near 19 ms with no errors, for about $604 a month. The trade-off: a read between a new comment's write and the cache refresh sees the thread slightly old."
 caption_es = "La referencia pone Redis delante y le basta una partición. Redis responde el hilo caliente desde memoria, así que la p95 se queda cerca de 19 ms sin errores, por unos 604 $ al mes. A cambio, una lectura entre la escritura de un comentario y el refresco de la caché ve el hilo un poco desfasado."
+caption_pt = "A referência coloca o Redis na frente e precisa de uma partição. O Redis responde ao tópico quente da memória, então a p95 fica perto de 19 ms sem erros, por cerca de $604 por mês. O custo-benefício: uma leitura entre a escrita de um novo comentário e a atualização do cache vê o tópico um pouco desatualizado."
 focus = ["app", "cache", "db"]
 run = { test = "viral", start_s = 12 }
 callout = { metric = "cost_month", before = 1310, after = 604, target = 1200 }
@@ -50,8 +60,34 @@ callout = { metric = "cost_month", before = 1310, after = 604, target = 1200 }
 snapshot = "reference.kbarch"
 title = "The cache is flushed"
 title_es = "Se vacía la caché"
+title_pt = "O cache é esvaziado"
 caption = "On a busy evening the cache is emptied at 20 seconds. The hot threads miss once and are back in Redis right away, and Cassandra has room for the colder misses. p95 stays near 19 ms, under the 60 ms target."
 caption_es = "En una tarde con mucho tráfico la caché se vacía a los 20 segundos. Los hilos calientes fallan una vez y vuelven enseguida a Redis, y Cassandra tiene sitio para los fallos más fríos. La p95 se queda cerca de 19 ms, por debajo del objetivo de 60 ms."
+caption_pt = "Em uma noite movimentada, o cache é esvaziado aos 20 segundos. Os tópicos quentes erram o cache uma vez e voltam ao Redis na hora, e o Cassandra tem espaço para as falhas de cache mais frias. A p95 fica perto de 19 ms, abaixo da meta de 60 ms."
 focus = ["cache", "db"]
 run = { test = "flush", start_s = 17 }
 callout = { metric = "p95_ms", after = 19, target = 60 }
+
+[[quiz]]
+q = "When one thread goes viral, why do requests start failing although there are two partitions?"
+q_es = "Cuando un hilo se hace viral, ¿por qué empiezan a fallar peticiones aunque haya dos particiones?"
+q_pt = "Quando um tópico viraliza, por que as requisições começam a falhar apesar de haver duas partições?"
+options = ["The thread lives on one partition, so one machine gets its whole load plus half of everything else", "Cassandra copies the viral thread to every partition on each read", "The App Servers stop spreading reads once traffic triples", "The thread's id changes as it grows, so its reads miss"]
+options_es = ["El hilo vive en una partición, así que una máquina recibe toda su carga más la mitad de todo lo demás", "Cassandra copia el hilo viral en todas las particiones en cada lectura", "Los App Servers dejan de repartir las lecturas cuando el tráfico se triplica", "El id del hilo cambia al crecer, así que sus lecturas fallan"]
+options_pt = ["O tópico vive em uma partição, então uma máquina recebe toda a sua carga mais metade de todo o resto", "O Cassandra copia o tópico viral para todas as partições a cada leitura", "Os App Servers param de espalhar as leituras quando o tráfego triplica", "O id do tópico muda à medida que ele cresce, então as suas leituras erram"]
+answer = 0
+why = "The thread's id decides its partition, so all of a hot thread's reads land on one machine, however many partitions there are."
+why_es = "El id del hilo decide su partición, así que todas las lecturas de un hilo caliente caen en una máquina, haya las particiones que haya."
+why_pt = "O id do tópico decide a sua partição, então todas as leituras de um tópico quente caem em uma máquina, não importa quantas partições existam."
+
+[[quiz]]
+q = "What is the trade-off of putting Redis in front instead of adding partitions?"
+q_es = "¿Cuál es el precio de poner Redis delante en vez de añadir particiones?"
+q_pt = "Qual é o custo-benefício de colocar o Redis na frente em vez de adicionar partições?"
+options = ["It costs more each month than four partitions", "Every new comment must wait for Redis to restart", "A read between a new comment's write and the cache refresh sees the thread slightly old", "The hot thread still overloads its Cassandra partition"]
+options_es = ["Cuesta más al mes que cuatro particiones", "Cada comentario nuevo tiene que esperar a que Redis se reinicie", "Una lectura entre la escritura de un comentario nuevo y el refresco de la caché ve el hilo algo antiguo", "El hilo caliente sigue sobrecargando su partición de Cassandra"]
+options_pt = ["Custa mais por mês do que quatro partições", "Cada novo comentário precisa esperar o Redis reiniciar", "Uma leitura entre a escrita de um novo comentário e a atualização do cache vê o tópico um pouco desatualizado", "O tópico quente ainda sobrecarrega a sua partição no Cassandra"]
+answer = 2
+why = "Redis answers the hot thread from memory for about $604 a month, but a reader can see the thread slightly old until the cache is refreshed."
+why_es = "Redis responde el hilo caliente desde memoria por unos 604 $ al mes, pero un lector puede ver el hilo algo antiguo hasta que se refresca la caché."
+why_pt = "O Redis responde ao tópico quente da memória por cerca de $604 por mês, mas um leitor pode ver o tópico um pouco desatualizado até o cache ser atualizado."

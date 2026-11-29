@@ -175,6 +175,9 @@ mod tests {
             answer,
             why: "Why.".into(),
             why_es: "Por qué.".into(),
+            q_pt: None,
+            options_pt: Vec::new(),
+            why_pt: None,
         };
         entry.quiz = vec![q(0), q(1), q(2)];
         let content = dir.join("content.db");

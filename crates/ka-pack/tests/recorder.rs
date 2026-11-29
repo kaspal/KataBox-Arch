@@ -166,3 +166,18 @@ fn measure_matches_the_callout_check() {
         m.get(CalloutMetric::P95Ms)
     ));
 }
+
+#[test]
+fn sample_format_keeps_the_tour_mark() {
+    let r = registry();
+    let dir = temp_content("format");
+    copy_dir(
+        &content().join("samples/hello-traffic"),
+        &dir.join("samples/hello-traffic"),
+    );
+    ka_pack::recorder::format_named(&dir, "samples", &["hello-traffic".into()], &r).unwrap();
+    let toml = std::fs::read_to_string(dir.join("samples/hello-traffic/sample.toml")).unwrap();
+    assert!(toml.contains("\ntour = true\n"), "{toml}");
+    assert!(toml.contains("[[quiz]]"));
+    let _ = std::fs::remove_dir_all(&dir);
+}

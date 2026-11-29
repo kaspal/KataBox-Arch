@@ -2,15 +2,19 @@ id = "lb"
 number = 1
 title = "Load Balancer"
 title_es = "Balanceador de carga"
+title_pt = "Balanceador de carga"
 summary = "One door in front of several servers."
 summary_es = "Una puerta delante de varios servidores."
+summary_pt = "Uma porta na frente de vários servidores."
 
 [[step]]
 snapshot = "one-server.kbarch"
 title = "One server, one crowd"
 title_es = "Un servidor, una multitud"
+title_pt = "Um servidor, uma multidão"
 caption = "5,000 requests a second go straight to one server. When traffic quadruples, its queue fills and requests are dropped."
 caption_es = "5000 peticiones por segundo van directas a un servidor. Cuando el tráfico se cuadruplica, su cola se llena y se descartan peticiones."
+caption_pt = "5.000 requisições por segundo vão direto para um servidor. Quando o tráfego quadruplica, a fila dele enche e requisições são descartadas."
 focus = ["app"]
 run = { preset = "spike", start_s = 16 }
 callout = { metric = "error_rate", after = 0.266 }
@@ -19,8 +23,10 @@ callout = { metric = "error_rate", after = 0.266 }
 snapshot = "balanced.kbarch"
 title = "Spread the load"
 title_es = "Reparte la carga"
+title_pt = "Distribua a carga"
 caption = "The load balancer sends each request to one of two servers. Each carries half of the spike, and nothing is dropped."
 caption_es = "El balanceador manda cada petición a uno de dos servidores. Cada uno lleva la mitad del pico y no se descarta nada."
+caption_pt = "O balanceador de carga manda cada requisição para um de dois servidores. Cada um carrega metade do pico, e nada é descartado."
 focus = ["lb", "app", "app2"]
 run = { preset = "spike", start_s = 16 }
 callout = { metric = "error_rate", before = 0.266, after = 0 }
@@ -29,8 +35,10 @@ callout = { metric = "error_rate", before = 0.266, after = 0 }
 snapshot = "balanced.kbarch"
 title = "Steer around a dead server"
 title_es = "Esquiva un servidor caído"
+title_pt = "Desvie de um servidor morto"
 caption = "At 20 seconds one server dies. Health checks notice within a few seconds and stop sending it traffic; only the requests sent in between fail."
 caption_es = "A los 20 segundos cae un servidor. Las comprobaciones de salud lo detectan en pocos segundos y dejan de mandarle tráfico; solo fallan las peticiones enviadas entre medias."
+caption_pt = "Aos 20 segundos um servidor morre. Os health checks percebem em poucos segundos e param de mandar tráfego para ele; só falham as requisições enviadas nesse meio-tempo."
 focus = ["lb"]
 run = { preset = "kill_node", start_s = 16 }
 callout = { metric = "error_rate", after = 0.0166 }

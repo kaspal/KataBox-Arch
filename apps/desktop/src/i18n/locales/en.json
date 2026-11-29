@@ -39,7 +39,8 @@
   },
   "language": {
     "en": "English",
-    "es": "Español"
+    "es": "Español",
+    "pt-BR": "Português (Brasil)"
   },
   "common": {
     "cancel": "Cancel",
@@ -78,7 +79,8 @@
     "pdf_timeout": "Printing to PDF took too long.",
     "dev_only": "The lesson recorder works only in development builds.",
     "lesson_invalid": "The lesson couldn't be exported or checked.",
-    "challenge_locked": "The cost challenge opens once the problem is solved."
+    "challenge_locked": "The cost challenge opens once the problem is solved.",
+    "katabox_missing": "KataBox isn't installed, so this can't open. Install KataBox to practise it."
   },
   "files": {
     "unsaved": {
@@ -281,7 +283,8 @@
       "normal": "Normal traffic · p95 48 ms",
       "failure": "Web 2 down · p95 1.9 s",
       "scaled": "Autoscaled to 3 · p95 52 ms"
-    }
+    },
+    "estimateTitle": "Back of the envelope"
   },
   "placeholder": {
     "problems": {
@@ -981,7 +984,10 @@
     "unavailable": "Samples are unavailable",
     "none": "No samples yet",
     "noneBody": "The app was built without its samples.",
-    "copyName": "{{title}} (my copy)"
+    "copyName": "{{title}} (my copy)",
+    "check": "Check yourself",
+    "checkTitle": "Lesson check",
+    "checkIntro": "Two questions on this lesson. A missed one comes back for review tomorrow, then less and less often."
   },
   "guide": {
     "title": "Component Guide",
@@ -1152,7 +1158,13 @@
       "too_high": "Too high, but the right order of magnitude.",
       "too_low": "Too low, but the right order of magnitude.",
       "way_off": "More than ten times off: check the units."
-    }
+    },
+    "ratio": "Your estimate was {{ratio}} the answer.",
+    "exact": "exact",
+    "slider": "Your estimate (log scale)",
+    "sliderEmpty": "no estimate yet",
+    "nextStep": "Next step ({{n}} of {{total}})",
+    "allSteps": "Show every step"
   },
   "numbers": {
     "title": "Numbers cheat sheet",
@@ -1228,7 +1240,8 @@
       "learn": "Learn topic",
       "problem": "Problem"
     },
-    "hint": "The algorithms behind this page, to practise in KataBox."
+    "hint": "Opens the page in KataBox, if it's installed.",
+    "open": "Open “{{title}}” in KataBox"
   },
   "latency": {
     "p95": {
@@ -1313,7 +1326,8 @@
     "trackCount": "{{solved}} of {{total}} solved",
     "tags": "Strongest and weakest tags",
     "tagsEmpty": "Solve a few problems to see which topics you are strongest in.",
-    "coinCount": "{{solved}} of {{total}}"
+    "coinCount": "{{solved}} of {{total}}",
+    "estimates": "{{done}} of {{total}} estimations done"
   },
   "live": {
     "title": "Live results",
@@ -1391,5 +1405,92 @@
       "after": "after",
       "before": "before"
     }
+  },
+  "interview": {
+    "title": "Interview mode",
+    "titleFor": "Interview: {{title}}",
+    "practise": "Practise it as an interview",
+    "timeLeft": "{{time}} left",
+    "overTime": "{{time}} over time",
+    "step1": "1. Ask about the requirements",
+    "step1Intro": "Pick the questions you would ask the interviewer before you design anything. Each one is answered from the brief. Asking about what matters scores; questions that don't change the design cost a little time.",
+    "askIt": "Ask",
+    "toDesign": "Start designing",
+    "designing": "The design step is on the problem's page; finish and score from the bar at the top.",
+    "backToCanvas": "Back to the canvas",
+    "designHint": "Design and run it, then score.",
+    "finish": "Finish and score",
+    "scoring": "Scoring…",
+    "quit": "Quit",
+    "score": "Score",
+    "debriefTitle": "Debrief",
+    "good": "Good",
+    "toWork": "To work on",
+    "again": "Try again",
+    "backToProblem": "Back to the problem",
+    "aiLater": "A written AI review will be able to discuss this design later; the score never depends on it.",
+    "ask": {
+      "peak_rps": "How much traffic at peak?",
+      "read_mix": "How many reads for each write?",
+      "latency_target": "How fast must a request be?",
+      "availability": "How much downtime is acceptable?",
+      "budget": "What can it cost a month?",
+      "request_types": "What kinds of requests are there?",
+      "externals": "Does it call outside providers?",
+      "language": "Which programming language must the services use?",
+      "colours": "What colours should the app use?",
+      "team_size": "How many engineers are on the team?",
+      "cloud_console": "Which cloud console will the team use?"
+    },
+    "answer": {
+      "peakRps": "{{v}} requests a second at peak.",
+      "readMix": "{{v}} of requests are reads.",
+      "latency": "p95 under {{v}} ms.",
+      "availability": "{{v}} availability.",
+      "budget": "${{v}} a month.",
+      "provider": "{{name}} (about {{ms}} ms a call)",
+      "noProviders": "None.",
+      "notRelevant": "It doesn't change the design here."
+    },
+    "rubric": {
+      "requirements": "Requirements covered",
+      "slos": "SLOs met (tests passed)",
+      "cost": "Cost against the budget",
+      "pieces": "Key pieces present"
+    },
+    "debrief": {
+      "allAsked": "You asked about everything that shapes the design.",
+      "missed": "Not asked: {{list}}",
+      "offTopic": "Asked but beside the point: {{list}}",
+      "allTests_one": "The design passed its test.",
+      "allTests_other": "The design passed all {{count}} tests.",
+      "failed": "Failed: {{list}}.",
+      "inBudget": "${{cost}} a month, within the ${{budget}} budget.",
+      "overBudget": "${{cost}} a month, over the ${{budget}} budget.",
+      "allPieces": "It has the problem's key pieces.",
+      "missingPieces": "Missing key pieces: {{list}}.",
+      "time": "Time used: {{time}} of {{limit}} minutes."
+    }
+  },
+  "badges": {
+    "title": "Badges",
+    "count": "{{earned}} of {{total}} earned",
+    "track": "{{track}} track",
+    "group": {
+      "challenges": "Cost challenges",
+      "replays": "Outage replays",
+      "lessons": "Lessons",
+      "estimation": "Estimation",
+      "interviews": "Interviews"
+    },
+    "tier": {
+      "1": "First step",
+      "2": "Halfway",
+      "3": "All of it"
+    },
+    "earned": "Earned: {{group}}, {{tier}}",
+    "locked": "Not yet: {{group}}, {{tier}}, {{done}} of {{needed}}",
+    "done": "earned",
+    "local": "Badges are earned on this computer from what you've done. Nothing is sent anywhere."
   }
 }

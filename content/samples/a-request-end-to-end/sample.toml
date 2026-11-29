@@ -2,16 +2,20 @@ id = "a-request-end-to-end"
 number = 7
 title = "A request, end to end"
 title_es = "Una petición, de punta a punta"
+title_pt = "Uma requisição, de ponta a ponta"
 summary = "A file request crosses a load balancer and a web server, and the server's work is where most of the milliseconds go. A CDN answers at the edge and takes a slow origin out of the path."
 summary_es = "Una petición de un fichero cruza un balanceador y un servidor web, y el trabajo del servidor es donde se va la mayor parte de los milisegundos. Una CDN responde en el borde y saca del camino a un origen lento."
+summary_pt = "Uma requisição de arquivo atravessa um balanceador de carga e um servidor web, e o trabalho do servidor é onde vai a maior parte dos milissegundos. Uma CDN responde na borda e tira do caminho uma origem lenta."
 problem = "static-site-cdn"
 
 [[step]]
 snapshot = "naive.kbarch"
 title = "Follow one request"
 title_es = "Seguir una petición"
+title_pt = "Seguir uma requisição"
 caption = "First the browser looks up the address (DNS) and opens a TLS connection, then reuses both. Each request crosses nginx to the Web server, which reads the file. Together, the hops and the server's work give a p95 of about 17 ms."
 caption_es = "Primero el navegador busca la dirección (DNS) y abre una conexión TLS, y después reutiliza ambas. Cada petición cruza nginx hasta el Web server, que lee el fichero. Entre los saltos y el trabajo del servidor, la p95 ronda los 17 ms."
+caption_pt = "Primeiro o navegador busca o endereço (DNS) e abre uma conexão TLS, depois reutiliza os dois. Cada requisição atravessa o nginx até o Web server, que lê o arquivo. Somando os saltos e o trabalho do servidor, a p95 fica em cerca de 17 ms."
 focus = ["client", "lb", "app"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", after = 16.9, target = 60 }
@@ -20,8 +24,10 @@ callout = { metric = "p95_ms", after = 16.9, target = 60 }
 snapshot = "naive.kbarch"
 title = "The server gets slow"
 title_es = "El servidor se vuelve lento"
+title_pt = "O servidor fica lento"
 caption = "From 10 seconds the Web server takes 300 ms longer for every file. Each request holds one of its threads that much longer, the threads run out, and requests queue behind them. About 47% of the whole run fails."
 caption_es = "Desde los 10 segundos el Web server tarda 300 ms más con cada fichero. Cada petición ocupa uno de sus hilos ese tiempo extra, los hilos se agotan y las peticiones hacen cola detrás. Falla cerca del 47 % de toda la ejecución."
+caption_pt = "A partir de 10 segundos, o Web server leva 300 ms a mais para cada arquivo. Cada requisição ocupa uma de suas threads por esse tempo extra, as threads se esgotam e as requisições fazem fila atrás delas. Cerca de 47% de toda a execução falha."
 focus = ["lb", "app"]
 run = { test = "slow-origin", start_s = 7 }
 callout = { metric = "error_rate", after = 0.472, target = 0.001 }
@@ -30,8 +36,10 @@ callout = { metric = "error_rate", after = 0.472, target = 0.001 }
 snapshot = "reference.kbarch"
 title = "Answer from the edge"
 title_es = "Responder desde el borde"
+title_pt = "Responder da borda"
 caption = "Now Visitors talk only to CloudFront. A hit is answered at the edge, with no load balancer, server or extra hops; a miss reads Site files from S3 once and fills the edge. On a normal day p95 drops to about 7 ms."
 caption_es = "Ahora los Visitors hablan solo con CloudFront. Un acierto se responde en el borde, sin balanceador, sin servidor y sin saltos extra; un fallo lee Site files de S3 una vez y llena el borde. En un día normal la p95 baja a unos 7 ms."
+caption_pt = "Agora os Visitors falam só com o CloudFront. Um acerto é respondido na borda, sem balanceador de carga, servidor ou saltos extras; uma falha lê Site files do S3 uma vez e preenche a borda. Em um dia normal a p95 cai para cerca de 7 ms."
 focus = ["client", "cdn", "site"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", before = 16.9, after = 7.06, target = 60 }
@@ -40,8 +48,10 @@ callout = { metric = "p95_ms", before = 16.9, after = 7.06, target = 60 }
 snapshot = "reference.kbarch"
 title = "A slow origin, out of the path"
 title_es = "Un origen lento, fuera del camino"
+title_pt = "Uma origem lenta, fora do caminho"
 caption = "The same slowdown now hits Site files and the Form handler from 10 seconds. Hits never reach them, so nothing visible changes: no requests fail, and p95 stays near 7 ms."
 caption_es = "La misma ralentización afecta ahora a Site files y al Form handler desde los 10 segundos. Los aciertos nunca llegan a ellos, así que no cambia nada visible: no falla ninguna petición, y la p95 se queda cerca de 7 ms."
+caption_pt = "A mesma lentidão agora atinge Site files e o Form handler a partir de 10 segundos. Os acertos nunca chegam a eles, então nada visível muda: nenhuma requisição falha, e a p95 fica perto de 7 ms."
 focus = ["cdn", "site", "app"]
 run = { test = "slow-origin", start_s = 7 }
 callout = { metric = "p95_ms", after = 7.06, target = 60 }
@@ -50,8 +60,34 @@ callout = { metric = "p95_ms", after = 7.06, target = 60 }
 snapshot = "reference.kbarch"
 title = "The edge forgets"
 title_es = "El borde olvida"
+title_pt = "A borda esquece"
 caption = "A deploy empties CloudFront at 20 seconds. For a while every file is a miss and goes to S3, so p95 rises to about 32 ms, still under the 60 ms target. Each miss refills the edge, and the hits come back."
 caption_es = "Un despliegue vacía CloudFront a los 20 segundos. Durante un rato cada fichero es un fallo y va a S3, así que la p95 sube a unos 32 ms, aún por debajo del objetivo de 60 ms. Cada fallo vuelve a llenar el borde, y los aciertos regresan."
+caption_pt = "Uma implantação esvazia o CloudFront aos 20 segundos. Por um tempo cada arquivo é uma falha e vai ao S3, então a p95 sobe para cerca de 32 ms, ainda abaixo da meta de 60 ms. Cada falha volta a preencher a borda, e os acertos voltam."
 focus = ["cdn", "site"]
 run = { test = "purge", start_s = 17 }
 callout = { metric = "p95_ms", after = 32.4, target = 60 }
+
+[[quiz]]
+q = "Why did about 47% of the run fail when the Web server got 300 ms slower per file?"
+q_es = "¿Por qué falló cerca del 47 % de la ejecución cuando el Web server tardaba 300 ms más por archivo?"
+q_pt = "Por que cerca de 47% da execução falhou quando o Web server ficou 300 ms mais lento por arquivo?"
+options = ["The DNS lookup and TLS handshake had to be repeated for every request", "nginx stopped forwarding requests once the server slowed down", "Each request held a server thread longer, the threads ran out and requests queued", "The files grew larger, so the network between the hops was saturated"]
+options_es = ["La búsqueda DNS y el saludo TLS se tenían que repetir en cada petición", "nginx dejó de reenviar peticiones en cuanto el servidor se volvió lento", "Cada petición retenía un hilo del servidor más tiempo, los hilos se agotaron y las peticiones se encolaron", "Los archivos crecieron, así que la red entre los saltos se saturó"]
+options_pt = ["A consulta DNS e o handshake TLS tiveram de ser repetidos em cada requisição", "O nginx parou de encaminhar requisições assim que o servidor ficou lento", "Cada requisição segurou uma thread do servidor por mais tempo, as threads se esgotaram e as requisições fizeram fila", "Os arquivos ficaram maiores, então a rede entre os saltos saturou"]
+answer = 2
+why = "A slower server holds each thread longer, so fewer requests finish per second; once the threads run out, requests queue behind them and fail."
+why_es = "Un servidor más lento retiene cada hilo más tiempo, así que terminan menos peticiones por segundo; cuando se agotan los hilos, las peticiones se encolan detrás y fallan."
+why_pt = "Um servidor mais lento segura cada thread por mais tempo, então menos requisições terminam por segundo; quando as threads se esgotam, as requisições fazem fila atrás delas e falham."
+
+[[quiz]]
+q = "With CloudFront in front, why does the same origin slowdown change nothing visible?"
+q_es = "Con CloudFront delante, ¿por qué la misma lentitud del origen no cambia nada visible?"
+q_pt = "Com o CloudFront na frente, por que a mesma lentidão da origem não muda nada visível?"
+options = ["Hits are answered at the edge and never reach the slow origin", "CloudFront retries each slow request against a second origin", "S3 is never slow, so the slowdown cannot reach Site files", "CloudFront drops the slow requests before they count as errors"]
+options_es = ["Los aciertos se responden en el borde y nunca llegan al origen lento", "CloudFront reintenta cada petición lenta contra un segundo origen", "S3 nunca es lento, así que la lentitud no puede llegar a Site files", "CloudFront descarta las peticiones lentas antes de que cuenten como errores"]
+options_pt = ["Os acertos são respondidos na borda e nunca chegam à origem lenta", "O CloudFront faz uma nova tentativa de cada requisição lenta contra uma segunda origem", "O S3 nunca fica lento, então a lentidão não pode chegar a Site files", "O CloudFront descarta as requisições lentas antes que contem como erros"]
+answer = 0
+why = "A hit is served from the edge with no load balancer, server or extra hops, so a slow origin only touches the misses."
+why_es = "Un acierto se sirve desde el borde sin balanceador, servidor ni saltos extra, así que un origen lento solo afecta a los fallos."
+why_pt = "Um acerto é servido da borda sem balanceador de carga, servidor ou saltos extras, então uma origem lenta só afeta as falhas."

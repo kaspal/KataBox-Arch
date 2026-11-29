@@ -2,16 +2,20 @@ id = "scheduler"
 number = 14
 title = "Scheduler"
 title_es = "Planificador"
+title_pt = "Agendador"
 summary = "Starts jobs on a timetable, which means many of them start at the same moment."
 summary_es = "Lanza trabajos según un horario, lo que significa que muchos empiezan en el mismo momento."
+summary_pt = "Inicia jobs seguindo um horário, o que significa que muitos deles começam no mesmo momento."
 problem = "job-scheduler"
 
 [[step]]
 snapshot = "cron.kbarch"
 title = "Jobs on a timetable"
 title_es = "Trabajos con horario"
+title_pt = "Jobs com horário marcado"
 caption = "Cron publishes jobs to a queue on their schedule, and workers run them. Most of the day the load is steady and jobs finish quickly."
 caption_es = "Cron publica los trabajos en una cola según su horario, y los workers los ejecutan. Casi todo el día la carga es estable y los trabajos terminan rápido."
+caption_pt = "O cron publica jobs em uma fila conforme o agendamento, e os workers os executam. Na maior parte do dia a carga é estável e os jobs terminam rápido."
 focus = ["sched", "queue"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", after = 275 }
@@ -20,8 +24,10 @@ callout = { metric = "p95_ms", after = 275 }
 snapshot = "cron.kbarch"
 title = "Everything at midnight"
 title_es = "Todo a medianoche"
+title_pt = "Tudo à meia-noite"
 caption = "At midnight every daily job fires at once: ten times the usual rate. The queue holds the herd and the pool scales out, so jobs wait longer but all of them run."
 caption_es = "A medianoche se lanzan a la vez todos los trabajos diarios: diez veces el ritmo habitual. La cola contiene la avalancha y el grupo escala, así que los trabajos esperan más pero se ejecutan todos."
+caption_pt = "À meia-noite todos os jobs diários disparam de uma vez: dez vezes a taxa normal. A fila segura a manada e o pool escala, então os jobs esperam mais, mas todos rodam."
 focus = ["sched", "queue", "workers"]
 run = { test = "midnight", start_s = 16 }
 callout = { metric = "p95_ms", after = 24170 }

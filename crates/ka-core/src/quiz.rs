@@ -11,17 +11,35 @@ use serde::{Deserialize, Serialize};
 pub struct QuizQuestion {
     pub q: String,
     pub q_es: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub q_pt: Option<String>,
     /// Three or four options; `answer` is the index of the right one.
     pub options: Vec<String>,
     pub options_es: Vec<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub options_pt: Vec<String>,
     pub answer: u32,
     /// Why the answer is right (shown after answering).
     pub why: String,
     pub why_es: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub why_pt: Option<String>,
 }
 
 /// Questions per Guide entry and per pattern.
 pub const QUIZ_LEN: usize = 3;
+
+/// Questions at the end of a lesson (a sample; I1).
+pub const LESSON_QUIZ_LEN: usize = 2;
+
+/// How many questions a page of this kind has (`guide`, `pattern`, `sample`).
+pub fn quiz_len(kind: &str) -> Option<usize> {
+    match kind {
+        "guide" | "pattern" => Some(QUIZ_LEN),
+        "sample" => Some(LESSON_QUIZ_LEN),
+        _ => None,
+    }
+}
 
 /// A question as the UI gets it before answering: no answer, no explanation.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -33,6 +51,9 @@ pub struct QuizItem {
     pub q_es: String,
     pub options: Vec<String>,
     pub options_es: Vec<String>,
+    /// I4: Brazilian Portuguese, when the content has it.
+    pub q_pt: Option<String>,
+    pub options_pt: Vec<String>,
 }
 
 /// What answering returns.
@@ -43,6 +64,7 @@ pub struct QuizResult {
     pub answer: u32,
     pub why: String,
     pub why_es: String,
+    pub why_pt: Option<String>,
     /// When the question comes back for review (`YYYY-MM-DD`); None if it won't.
     pub due_on: Option<String>,
 }
@@ -57,16 +79,21 @@ pub fn split_question_id(id: &str) -> Option<(&str, usize)> {
     let (page, n) = id.rsplit_once(':')?;
     let n: usize = n.parse().ok()?;
     let (kind, target) = page.split_once(':')?;
-    ((kind == "guide" || kind == "pattern") && !target.is_empty() && (1..=QUIZ_LEN).contains(&n))
-        .then_some((page, n))
+    let len = quiz_len(kind)?;
+    (!target.is_empty() && (1..=len).contains(&n)).then_some((page, n))
 }
 
 /// Problems with a page's questions (empty when they are sound).
 pub fn check(questions: &[QuizQuestion]) -> Vec<String> {
+    check_len(questions, QUIZ_LEN)
+}
+
+/// `check` for a page that has `len` questions.
+pub fn check_len(questions: &[QuizQuestion], len: usize) -> Vec<String> {
     let mut out = Vec::new();
-    if questions.len() != QUIZ_LEN {
+    if questions.len() != len {
         out.push(format!(
-            "needs exactly {QUIZ_LEN} quiz questions, has {}",
+            "needs exactly {len} quiz questions, has {}",
             questions.len()
         ));
     }
@@ -81,7 +108,9 @@ pub fn check(questions: &[QuizQuestion]) -> Vec<String> {
         if !(3..=4).contains(&q.options.len()) {
             out.push(format!("question {n}: needs 3 or 4 options"));
         }
-        if q.options.len() != q.options_es.len() {
+        if q.options.len() != q.options_es.len()
+            || (!q.options_pt.is_empty() && q.options_pt.len() != q.options.len())
+        {
             out.push(format!("question {n}: options differ between languages"));
         }
         if q.answer as usize >= q.options.len() {
@@ -116,6 +145,9 @@ mod tests {
             answer,
             why: "Because.".into(),
             why_es: "Porque.".into(),
+            q_pt: None,
+            options_pt: Vec::new(),
+            why_pt: None,
         }
     }
 

@@ -14,6 +14,10 @@
 // allowed in this module only, each block with its SAFETY note. Flagged for sign-off.
 #[allow(unsafe_code)]
 mod pdf;
+// I5: opening a `katabox://` link calls ShellExecuteW: `unsafe` in this module only, with its
+// SAFETY note. Flagged for sign-off like `pdf`.
+#[allow(unsafe_code)]
+mod opener;
 mod window_state;
 
 use std::path::PathBuf;
@@ -795,6 +799,60 @@ async fn submit_design(
     app.record_submission(&design, judgement, &local_day).await
 }
 
+/// I5: open a page's KataBox link in KataBox (`katabox://`, option A of the cross-links
+/// proposal). The URL is built in Rust from the content's snapshot; the system opener starts
+/// KataBox if it's installed, else the answer is `katabox_missing`.
+#[tauri::command]
+#[specta::specta]
+async fn open_in_katabox(
+    state: State<'_, AppState>,
+    target: String,
+    kind: ka_core::crosslinks::KataboxKind,
+    id: String,
+) -> Res<()> {
+    let url = state.app()?.katabox_url(&target, kind, &id).await?;
+    opener::open_url(&url)
+}
+
+/// I6: the badges, earned from what the user has done (nothing stored, nothing sent).
+#[tauri::command]
+#[specta::specta]
+async fn badges(state: State<'_, AppState>) -> Res<Vec<ka_core::badges::Badge>> {
+    state.app()?.badges().await
+}
+
+/// I3: the brief's answers to an interview's requirement questions.
+#[tauri::command]
+#[specta::specta]
+async fn interview_answers(
+    state: State<'_, AppState>,
+    id: String,
+) -> Res<Vec<ka_core::interview::InterviewAnswer>> {
+    state.app()?.interview_answers(&id).await
+}
+
+/// I3: score an interview. The design is judged as Submit judges it, but nothing is recorded
+/// as a submission.
+#[tauri::command]
+#[specta::specta]
+async fn interview_debrief(
+    state: State<'_, AppState>,
+    id: String,
+    design: Design,
+    asked: Vec<ka_core::interview::InterviewAsk>,
+) -> Res<ka_core::interview::InterviewRubric> {
+    let app = state.app()?;
+    let (problem, ref_cost) = app.problem_for_judging(&id).await?;
+    let registry = app.registry().clone();
+    let judged = design.clone();
+    let judgement = tauri::async_runtime::spawn_blocking(move || {
+        ka_app::problems::judge_design(&problem, &judged, &registry, ref_cost)
+    })
+    .await
+    .map_err(|e| AppError::new(AppErrorCode::Internal, e.to_string()))?;
+    app.interview_rubric(&id, &design, asked, &judgement).await
+}
+
 /// M8.5: judge a "same SLO, half the cost" try (the problem's tests, the challenge budget)
 /// and record it. Open once the problem is solved.
 #[tauri::command]
@@ -943,6 +1001,10 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         unlock_hint,
         save_draft,
         submit_design,
+        interview_answers,
+        badges,
+        open_in_katabox,
+        interview_debrief,
         submit_challenge,
         submissions,
         progress,

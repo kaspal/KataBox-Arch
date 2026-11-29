@@ -2,16 +2,20 @@ id = "autoscale"
 number = 11
 title = "Autoscaling"
 title_es = "Autoescalado"
+title_pt = "Escalonamento automático"
 summary = "Adds instances when a pool is busy and removes them when it is quiet, after a delay."
 summary_es = "Añade instancias cuando un grupo está ocupado y las quita cuando está tranquilo, tras un retraso."
+summary_pt = "Adiciona instâncias quando um grupo está ocupado e as remove quando está tranquilo, depois de um atraso."
 problem = "online-judge"
 
 [[step]]
 snapshot = "fixed.kbarch"
 title = "Contest start with a fixed pool"
 title_es = "Inicio de concurso con un grupo fijo"
+title_pt = "Início de competição com um grupo fixo"
 caption = "At the start of a contest submissions ramp up to six times the usual rate. Twelve judges are enough for a normal day, but now the queue grows and waits stretch past the limit."
 caption_es = "Al empezar un concurso los envíos suben hasta seis veces el ritmo habitual. Doce jueces bastan en un día normal, pero ahora la cola crece y las esperas superan el límite."
+caption_pt = "No início de uma competição, as submissões sobem até seis vezes o ritmo habitual. Doze juízes bastam num dia normal, mas agora a fila cresce e as esperas passam do limite."
 focus = ["judges"]
 run = { test = "contest", start_s = 20 }
 callout = { metric = "p95_ms", after = 51290, target = 30000 }
@@ -20,8 +24,10 @@ callout = { metric = "p95_ms", after = 51290, target = 30000 }
 snapshot = "scaling.kbarch"
 title = "The pool grows with the load"
 title_es = "El grupo crece con la carga"
+title_pt = "O grupo cresce com a carga"
 caption = "Wrapped in an autoscaling group, the judges are watched every few seconds. When they run hot, more instances start after the scaling delay, and the queue drains in time."
 caption_es = "Dentro de un grupo de autoescalado, los jueces se vigilan cada pocos segundos. Cuando van saturados, arrancan más instancias tras el retraso de escalado, y la cola se vacía a tiempo."
+caption_pt = "Dentro de um grupo de escalonamento automático, os juízes são observados a cada poucos segundos. Quando ficam sobrecarregados, mais instâncias sobem após o atraso de escalonamento, e a fila esvazia a tempo."
 focus = ["judges"]
 run = { test = "contest", start_s = 20 }
 callout = { metric = "p95_ms", before = 51290, after = 20630, target = 30000 }

@@ -2,43 +2,49 @@ id = "cache-or-cdn"
 number = 3
 title = "Cache or CDN?"
 title_es = "¿Caché o CDN?"
+title_pt = "Cache ou CDN?"
 intro = "Both keep copies of what is read again and again. A CDN sits at the edge, near users, and serves whole responses. A cache sits next to your app servers and holds the data they read."
 intro_es = "Las dos guardan copias de lo que se lee una y otra vez. Una CDN está en el borde, cerca de los usuarios, y sirve respuestas completas. Una caché está junto a tus servidores de aplicaciones y guarda los datos que leen."
+intro_pt = "Os dois guardam cópias do que é lido várias e várias vezes. Uma CDN fica na borda, perto dos usuários, e serve respostas inteiras. Um cache fica ao lado dos seus servidores de aplicação e guarda os dados que eles leem."
 start = "what"
 
 [[question]]
 id = "what"
 text = "What is read again and again?"
 text_es = "¿Qué se lee una y otra vez?"
+text_pt = "O que é lido várias e várias vezes?"
 options = [
-  { label = "Files: images, video, scripts, styles", label_es = "Ficheros: imágenes, vídeo, scripts, estilos", next = "where", why = "Static files are what a CDN is built for. Where the users are decides how much it helps.", why_es = "Los ficheros estáticos son para lo que está hecha una CDN. Dónde están los usuarios decide cuánto ayuda." },
-  { label = "API responses", label_es = "Respuestas de una API", next = "personal", why = "Whether a response can be shared decides where it can be kept.", why_es = "Si una respuesta se puede compartir decide dónde se puede guardar." },
-  { label = "Records the app reads from a database", label_es = "Registros que la aplicación lee de una base de datos", next = "fresh", why = "Data the app reads is kept next to the app, not at the edge.", why_es = "Los datos que lee la aplicación se guardan junto a ella, no en el borde." },
+  { label = "Files: images, video, scripts, styles", label_es = "Ficheros: imágenes, vídeo, scripts, estilos", label_pt = "Arquivos: imagens, vídeo, scripts, estilos", next = "where", why = "Static files are what a CDN is built for. Where the users are decides how much it helps.", why_es = "Los ficheros estáticos son para lo que está hecha una CDN. Dónde están los usuarios decide cuánto ayuda.", why_pt = "Arquivos estáticos são aquilo para que uma CDN foi feita. Onde estão os usuários decide o quanto ela ajuda." },
+  { label = "API responses", label_es = "Respuestas de una API", label_pt = "Respostas de uma API", next = "personal", why = "Whether a response can be shared decides where it can be kept.", why_es = "Si una respuesta se puede compartir decide dónde se puede guardar.", why_pt = "Se uma resposta pode ser compartilhada decide onde ela pode ser guardada." },
+  { label = "Records the app reads from a database", label_es = "Registros que la aplicación lee de una base de datos", label_pt = "Registros que a aplicação lê de um banco de dados", next = "fresh", why = "Data the app reads is kept next to the app, not at the edge.", why_es = "Los datos que lee la aplicación se guardan junto a ella, no en el borde.", why_pt = "Os dados que a aplicação lê ficam guardados ao lado dela, não na borda." },
 ]
 
 [[question]]
 id = "where"
 text = "Where are the users?"
 text_es = "¿Dónde están los usuarios?"
+text_pt = "Onde estão os usuários?"
 options = [
-  { label = "Spread over many places, or arriving in spikes", label_es = "Repartidos por muchos sitios, o llegando en picos", result = "cdn", why = "A CDN answers near each user and absorbs read spikes, so the origin sees only the misses.", why_es = "Una CDN responde cerca de cada usuario y absorbe los picos de lectura, así que el origen solo ve los fallos." },
-  { label = "Few, and close to the servers", label_es = "Pocos, y cerca de los servidores", result = "cdn", why = "A CDN still takes file reads off your servers, but it matters less. It is priced per request, so check that it pays for itself.", why_es = "Una CDN sigue quitando lecturas de ficheros a tus servidores, pero importa menos. Se cobra por petición, así que comprueba que compensa." },
+  { label = "Spread over many places, or arriving in spikes", label_es = "Repartidos por muchos sitios, o llegando en picos", label_pt = "Espalhados por muitos lugares, ou chegando em picos", result = "cdn", why = "A CDN answers near each user and absorbs read spikes, so the origin sees only the misses.", why_es = "Una CDN responde cerca de cada usuario y absorbe los picos de lectura, así que el origen solo ve los fallos.", why_pt = "Uma CDN responde perto de cada usuário e absorve os picos de leitura, então a origem só vê as falhas." },
+  { label = "Few, and close to the servers", label_es = "Pocos, y cerca de los servidores", label_pt = "Poucos, e perto dos servidores", result = "cdn", why = "A CDN still takes file reads off your servers, but it matters less. It is priced per request, so check that it pays for itself.", why_es = "Una CDN sigue quitando lecturas de ficheros a tus servidores, pero importa menos. Se cobra por petición, así que comprueba que compensa.", why_pt = "Uma CDN ainda tira leituras de arquivos dos seus servidores, mas isso importa menos. Ela é cobrada por requisição, então confira se ela se paga." },
 ]
 
 [[question]]
 id = "personal"
 text = "Is the response the same for everyone who asks?"
 text_es = "¿Es la respuesta la misma para todos los que la piden?"
+text_pt = "A resposta é a mesma para todos que pedem?"
 options = [
-  { label = "Yes, the same for every user for a while", label_es = "Sí, la misma para todos durante un tiempo", result = "cdn", why = "A shared response can be cached at the edge with a TTL. Decide how a change replaces the old copies.", why_es = "Una respuesta compartida se puede cachear en el borde con un TTL. Decide cómo un cambio sustituye las copias antiguas." },
-  { label = "No, it depends on who asks", label_es = "No, depende de quién la pida", next = "fresh", why = "A personal response cannot be shared at the edge. Cache the data behind it instead.", why_es = "Una respuesta personal no se puede compartir en el borde. Cachea los datos que hay detrás." },
+  { label = "Yes, the same for every user for a while", label_es = "Sí, la misma para todos durante un tiempo", label_pt = "Sim, a mesma para todos os usuários por um tempo", result = "cdn", why = "A shared response can be cached at the edge with a TTL. Decide how a change replaces the old copies.", why_es = "Una respuesta compartida se puede cachear en el borde con un TTL. Decide cómo un cambio sustituye las copias antiguas.", why_pt = "Uma resposta compartilhada pode ir para o cache na borda com um TTL. Decida como uma mudança substitui as cópias antigas." },
+  { label = "No, it depends on who asks", label_es = "No, depende de quién la pida", label_pt = "Não, depende de quem pede", next = "fresh", why = "A personal response cannot be shared at the edge. Cache the data behind it instead.", why_es = "Una respuesta personal no se puede compartir en el borde. Cachea los datos que hay detrás.", why_pt = "Uma resposta pessoal não pode ser compartilhada na borda. Em vez disso, coloque em cache os dados por trás dela." },
 ]
 
 [[question]]
 id = "fresh"
 text = "Can a read be a few seconds old?"
 text_es = "¿Puede una lectura tener unos segundos de antigüedad?"
+text_pt = "Uma leitura pode estar alguns segundos atrasada?"
 options = [
-  { label = "Yes, slightly stale data is fine", label_es = "Sí, unos datos algo obsoletos no importan", result = "cache", why = "A cache in front of the database serves the hot keys from memory. Set a TTL that matches how stale a read may be.", why_es = "Una caché delante de la base de datos sirve las claves calientes desde memoria. Pon un TTL acorde con lo obsoleta que puede ser una lectura." },
-  { label = "No, every read must see the latest write", label_es = "No, cada lectura debe ver la última escritura", result = "cache", why = "Only with care: update or delete the cached entry on every write. If you cannot, skip the cache and read the database.", why_es = "Solo con cuidado: actualiza o borra la entrada cacheada en cada escritura. Si no puedes, prescinde de la caché y lee de la base de datos." },
+  { label = "Yes, slightly stale data is fine", label_es = "Sí, unos datos algo obsoletos no importan", label_pt = "Sim, dados um pouco desatualizados não têm problema", result = "cache", why = "A cache in front of the database serves the hot keys from memory. Set a TTL that matches how stale a read may be.", why_es = "Una caché delante de la base de datos sirve las claves calientes desde memoria. Pon un TTL acorde con lo obsoleta que puede ser una lectura.", why_pt = "Um cache na frente do banco de dados serve as chaves quentes da memória. Defina um TTL de acordo com o quanto uma leitura pode estar desatualizada." },
+  { label = "No, every read must see the latest write", label_es = "No, cada lectura debe ver la última escritura", label_pt = "Não, toda leitura deve ver a última escrita", result = "cache", why = "Only with care: update or delete the cached entry on every write. If you cannot, skip the cache and read the database.", why_es = "Solo con cuidado: actualiza o borra la entrada cacheada en cada escritura. Si no puedes, prescinde de la caché y lee de la base de datos.", why_pt = "Só com cuidado: atualize ou apague a entrada do cache a cada escrita. Se não puder, dispense o cache e leia do banco de dados." },
 ]

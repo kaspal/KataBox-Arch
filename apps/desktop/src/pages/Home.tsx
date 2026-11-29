@@ -6,14 +6,14 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import type { ProblemSummary } from "@/bindings";
 import { DifficultyBadge, useLocalized } from "@/pages/Problems";
-import { FilePlus2, FileText, FolderOpen, PlayCircle, Trash2, X } from "lucide-react";
+import { FilePlus2, FileText, FolderOpen, PlayCircle, Ruler, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Page } from "@/components/Page";
 import { SceneView, useLoop } from "@/scenes/SceneView";
 import { chainScene, heroScene, kindGlyph } from "@/scenes/scenes";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
-import { usePaths, useProblems, useProgress, useRecentFiles, useReviewsDue, useSamples } from "@/lib/queries";
+import { useDrills, useEstimateStatuses, usePaths, useProblems, useProgress, useRecentFiles, useReviewsDue, useSamples } from "@/lib/queries";
 import { ItemLink, useActivePath, useItemLabel } from "@/practice/pathItems";
 import { useFileActions } from "@/solve/files";
 
@@ -133,7 +133,8 @@ function PracticeCards() {
   const following = paths.data?.find((p) => p.id === active.id)?.items.some((i) => !i.done) ?? false;
   const next = following ? undefined : find(progress.data?.recommended);
   const due = (useReviewsDue().data?.length ?? 0) > 0;
-  if (!cont && !next && !following && !due) return null;
+  const drills = useDrills();
+  if (!cont && !next && !following && !due && !drills.data?.length) return null;
   const card = (p: ProblemSummary, label: string, testId: string, scene = false) => (
     <Link
       to="/problems/$id"
@@ -163,8 +164,34 @@ function PracticeCards() {
         {following && <PathNext />}
         {next && next.id !== cont?.id && card(next, t("home.recommended"), "home-recommended", true)}
         {progress.data && <StreakCard streak={progress.data.streak} />}
+        <EstimateCard />
       </div>
     </section>
+  );
+}
+
+/** I2: the estimation trainer as a practice entry, with how many drills are done. */
+function EstimateCard() {
+  const { t } = useTranslation();
+  const drills = useDrills();
+  const statuses = useEstimateStatuses();
+  if (!drills.data?.length) return null;
+  const done = new Set((statuses.data ?? []).filter((s) => s.done).map((s) => `${s.problem_id}/${s.drill_id}`));
+  const count = drills.data.filter((d) => done.has(`${d.problem_id}/${d.id}`)).length;
+  return (
+    <Link
+      to="/estimate"
+      search={{}}
+      className="flex items-center gap-4 rounded-xl border bg-card p-4 shadow-[0_1px_0_var(--desk)] hover:bg-accent/50"
+      data-testid="home-estimate"
+    >
+      <Ruler aria-hidden className="size-8 shrink-0 text-primary" />
+      <span className="flex min-w-0 flex-col gap-1">
+        <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("home.estimateTitle")}</span>
+        <span className="font-semibold">{t("estimate.title")}</span>
+        <span className="text-xs text-muted-foreground">{t("estimate.progress", { done: count, total: drills.data.length })}</span>
+      </span>
+    </Link>
   );
 }
 

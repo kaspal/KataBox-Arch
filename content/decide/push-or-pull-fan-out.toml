@@ -2,42 +2,48 @@ id = "push-or-pull-fan-out"
 number = 6
 title = "Push or pull fan-out?"
 title_es = "¿Fan-out al escribir o al leer?"
+title_pt = "Fan-out por push ou por pull?"
 intro = "A feed shows posts from everyone a user follows. Push writes each new post into every follower's feed when it is posted. Pull builds the feed when it is read, from the authors the reader follows. One makes writes heavy, the other makes reads heavy."
 intro_es = "Un feed muestra las publicaciones de todos los que sigue un usuario. Al escribir, cada publicación nueva se copia en el feed de cada seguidor en el momento de publicarla. Al leer, el feed se construye cuando se abre, a partir de los autores que sigue el lector. Una opción hace pesadas las escrituras; la otra, las lecturas."
+intro_pt = "Um feed mostra as publicações de todos que um usuário segue. No push, cada publicação nova é gravada no feed de cada seguidor no momento em que é publicada. No pull, o feed é montado quando é lido, a partir dos autores que o leitor segue. Um deixa as escritas pesadas; o outro, as leituras."
 start = "ratio"
 
 [[question]]
 id = "ratio"
 text = "Which happens more: posting, or reading feeds?"
 text_es = "¿Qué pasa más: publicar o leer feeds?"
+text_pt = "O que acontece mais: publicar ou ler feeds?"
 options = [
-  { label = "Reads far outnumber posts", label_es = "Las lecturas superan con mucho a las publicaciones", next = "followers", why = "When feeds are read much more than written, doing the work once at write time usually pays. Who the authors are decides whether it can.", why_es = "Cuando los feeds se leen mucho más de lo que se escriben, hacer el trabajo una vez al escribir suele compensar. Quiénes son los autores decide si se puede." },
-  { label = "Posts are frequent, and most feeds are rarely opened", label_es = "Se publica mucho, y la mayoría de los feeds casi no se abren", result = "app", why = "Build each feed when it is read. Copying every post into every follower's feed would spend work and storage on feeds nobody opens.", why_es = "Construye cada feed cuando se lee. Copiar cada publicación en el feed de cada seguidor gastaría trabajo y espacio en feeds que nadie abre." },
+  { label = "Reads far outnumber posts", label_es = "Las lecturas superan con mucho a las publicaciones", label_pt = "As leituras superam de longe as publicações", next = "followers", why = "When feeds are read much more than written, doing the work once at write time usually pays. Who the authors are decides whether it can.", why_es = "Cuando los feeds se leen mucho más de lo que se escriben, hacer el trabajo una vez al escribir suele compensar. Quiénes son los autores decide si se puede.", why_pt = "Quando os feeds são muito mais lidos do que escritos, fazer o trabalho uma vez na escrita costuma compensar. Quem são os autores decide se isso é possível." },
+  { label = "Posts are frequent, and most feeds are rarely opened", label_es = "Se publica mucho, y la mayoría de los feeds casi no se abren", label_pt = "Publica-se muito, e a maioria dos feeds quase nunca é aberta", result = "app", why = "Build each feed when it is read. Copying every post into every follower's feed would spend work and storage on feeds nobody opens.", why_es = "Construye cada feed cuando se lee. Copiar cada publicación en el feed de cada seguidor gastaría trabajo y espacio en feeds que nadie abre.", why_pt = "Monte cada feed quando ele for lido. Copiar cada publicação no feed de cada seguidor gastaria trabalho e armazenamento com feeds que ninguém abre." },
 ]
 
 [[question]]
 id = "followers"
 text = "How many followers does an author have?"
 text_es = "¿Cuántos seguidores tiene un autor?"
+text_pt = "Quantos seguidores um autor tem?"
 options = [
-  { label = "A few hundred at most, for everyone", label_es = "Unos cientos como mucho, todos", next = "store", why = "With no huge accounts, one post turns into a bounded number of writes. Storage is the next check.", why_es = "Sin cuentas enormes, una publicación se convierte en un número acotado de escrituras. El espacio es lo siguiente que hay que comprobar." },
-  { label = "Most have few, but some have millions", label_es = "La mayoría tiene pocos, pero algunos tienen millones", result = "worker", why = "Mix the two: workers push posts from ordinary authors into feeds, and posts from the few huge accounts are pulled and merged in when the feed is read. One post must not become millions of writes.", why_es = "Combina las dos: los workers copian en los feeds las publicaciones de los autores normales, y las de las pocas cuentas enormes se leen y se mezclan al abrir el feed. Una publicación no debe convertirse en millones de escrituras." },
+  { label = "A few hundred at most, for everyone", label_es = "Unos cientos como mucho, todos", label_pt = "Algumas centenas no máximo, para todos", next = "store", why = "With no huge accounts, one post turns into a bounded number of writes. Storage is the next check.", why_es = "Sin cuentas enormes, una publicación se convierte en un número acotado de escrituras. El espacio es lo siguiente que hay que comprobar.", why_pt = "Sem contas enormes, uma publicação vira um número limitado de escritas. O armazenamento é a próxima verificação." },
+  { label = "Most have few, but some have millions", label_es = "La mayoría tiene pocos, pero algunos tienen millones", label_pt = "A maioria tem poucos, mas alguns têm milhões", result = "worker", why = "Mix the two: workers push posts from ordinary authors into feeds, and posts from the few huge accounts are pulled and merged in when the feed is read. One post must not become millions of writes.", why_es = "Combina las dos: los workers copian en los feeds las publicaciones de los autores normales, y las de las pocas cuentas enormes se leen y se mezclan al abrir el feed. Una publicación no debe convertirse en millones de escrituras.", why_pt = "Combine os dois: workers fazem push das publicações dos autores comuns para os feeds, e as publicações das poucas contas enormes são puxadas e mescladas quando o feed é lido. Uma publicação não pode virar milhões de escritas." },
 ]
 
 [[question]]
 id = "store"
 text = "Can you keep a copy of each post in every follower's feed?"
 text_es = "¿Puedes guardar una copia de cada publicación en el feed de cada seguidor?"
+text_pt = "Você consegue guardar uma cópia de cada publicação no feed de cada seguidor?"
 options = [
-  { label = "Yes, a feed keeps only the latest few hundred post ids", label_es = "Sí, un feed guarda solo los últimos cientos de identificadores", next = "fresh", why = "Short feeds of ids are cheap to keep in memory. How fast a post must show up decides the last part.", why_es = "Los feeds cortos de identificadores son baratos de guardar en memoria. Lo rápido que debe aparecer una publicación decide la última parte." },
-  { label = "No, feeds are long and most users are inactive", label_es = "No, los feeds son largos y la mayoría de los usuarios no está activa", result = "app", why = "Build feeds on read and cache the ones that are opened. Pushing would fill storage with feeds nobody looks at.", why_es = "Construye los feeds al leer y cachea los que se abren. Copiarlos al escribir llenaría el almacenamiento de feeds que nadie mira." },
+  { label = "Yes, a feed keeps only the latest few hundred post ids", label_es = "Sí, un feed guarda solo los últimos cientos de identificadores", label_pt = "Sim, um feed guarda só as últimas centenas de ids de publicação", next = "fresh", why = "Short feeds of ids are cheap to keep in memory. How fast a post must show up decides the last part.", why_es = "Los feeds cortos de identificadores son baratos de guardar en memoria. Lo rápido que debe aparecer una publicación decide la última parte.", why_pt = "Feeds curtos de ids são baratos de manter na memória. O quão rápido uma publicação deve aparecer decide a última parte." },
+  { label = "No, feeds are long and most users are inactive", label_es = "No, los feeds son largos y la mayoría de los usuarios no está activa", label_pt = "Não, os feeds são longos e a maioria dos usuários está inativa", result = "app", why = "Build feeds on read and cache the ones that are opened. Pushing would fill storage with feeds nobody looks at.", why_es = "Construye los feeds al leer y cachea los que se abren. Copiarlos al escribir llenaría el almacenamiento de feeds que nadie mira.", why_pt = "Monte os feeds na leitura e coloque em cache os que são abertos. O push encheria o armazenamento de feeds que ninguém olha." },
 ]
 
 [[question]]
 id = "fresh"
 text = "How soon must a post appear in the followers' feeds?"
 text_es = "¿Cuánto debe tardar una publicación en aparecer en los feeds de los seguidores?"
+text_pt = "Em quanto tempo uma publicação deve aparecer nos feeds dos seguidores?"
 options = [
-  { label = "Within a few seconds is fine", label_es = "Basta con unos segundos", result = "worker", why = "Put a fan-out job on a queue; workers write the post id into each follower's feed in a cache. Reading a feed is then one fast lookup.", why_es = "Pon un trabajo de fan-out en una cola; los workers escriben el identificador en el feed de cada seguidor en una caché. Leer un feed es entonces una consulta rápida." },
-  { label = "At once, for followers who have the app open", label_es = "Al momento, para los seguidores que tienen la aplicación abierta", result = "ws", why = "Keep the push into stored feeds, and also send the post over each open WebSocket connection, so a follower who is watching sees it without asking.", why_es = "Mantén la copia en los feeds guardados y envía además la publicación por cada conexión WebSocket abierta, así quien está mirando la ve sin pedirla." },
+  { label = "Within a few seconds is fine", label_es = "Basta con unos segundos", label_pt = "Em alguns segundos está bom", result = "worker", why = "Put a fan-out job on a queue; workers write the post id into each follower's feed in a cache. Reading a feed is then one fast lookup.", why_es = "Pon un trabajo de fan-out en una cola; los workers escriben el identificador en el feed de cada seguidor en una caché. Leer un feed es entonces una consulta rápida.", why_pt = "Coloque um trabalho de fan-out em uma fila; workers gravam o id da publicação no feed de cada seguidor em um cache. Ler um feed vira então uma consulta rápida." },
+  { label = "At once, for followers who have the app open", label_es = "Al momento, para los seguidores que tienen la aplicación abierta", label_pt = "Na hora, para os seguidores que estão com o app aberto", result = "ws", why = "Keep the push into stored feeds, and also send the post over each open WebSocket connection, so a follower who is watching sees it without asking.", why_es = "Mantén la copia en los feeds guardados y envía además la publicación por cada conexión WebSocket abierta, así quien está mirando la ve sin pedirla.", why_pt = "Mantenha o push para os feeds guardados e envie também a publicação por cada conexão WebSocket aberta, para que um seguidor que está olhando a veja sem pedir." },
 ]

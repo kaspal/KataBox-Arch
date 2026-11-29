@@ -2,16 +2,20 @@ id = "shipping-a-flag-safely"
 number = 31
 title = "Shipping a flag safely"
 title_es = "Publicar un flag con seguridad"
+title_pt = "Lançando uma flag com segurança"
 summary = "Reading every flag from the database fails at 60,000 reads a second. A cache with a 3-second lifetime makes reads fast, shows a flip within seconds and keeps flags readable when the database dies."
 summary_es = "Leer cada flag de la base de datos falla a 60 000 lecturas por segundo. Una caché con 3 segundos de vida hace las lecturas rápidas, muestra un cambio en segundos y mantiene los flags legibles cuando cae la base de datos."
+summary_pt = "Ler cada flag do banco de dados falha com 60.000 leituras por segundo. Um cache com vida de 3 segundos deixa as leituras rápidas, mostra uma mudança em segundos e mantém as flags legíveis quando o banco de dados morre."
 problem = "feature-flags"
 
 [[step]]
 snapshot = "naive.kbarch"
 title = "Every check asks the database"
 title_es = "Cada consulta pregunta a la base de datos"
+title_pt = "Cada verificação pergunta ao banco de dados"
 caption = "Services check flags 60,000 times a second, and the Flags API reads every one from PostgreSQL. The primary and its replica cannot answer that many queries, the API's slots fill up waiting, and about half of all requests fail."
 caption_es = "Los servicios consultan flags 60 000 veces por segundo, y la Flags API lee cada una de PostgreSQL. La principal y su réplica no pueden responder tantas consultas, los huecos de la API se llenan esperando y falla cerca de la mitad de las peticiones."
+caption_pt = "Os serviços verificam flags 60.000 vezes por segundo, e a Flags API lê cada uma do PostgreSQL. O primário e a sua réplica não conseguem responder a tantas consultas, as vagas da API enchem esperando, e cerca de metade de todas as requisições falha."
 focus = ["api", "db", "db_r"]
 run = { test = "normal" }
 callout = { metric = "error_rate", after = 0.496, target = 0.001 }
@@ -20,8 +24,10 @@ callout = { metric = "error_rate", after = 0.496, target = 0.001 }
 snapshot = "reference.kbarch"
 title = "A cache with a short lifetime"
 title_es = "Una caché de vida corta"
+title_pt = "Um cache com vida curta"
 caption = "Now the Flags API reads a Redis flag cache first. Each copy lives 3 seconds (its TTL), so flipping a flag, even a kill switch, reaches every service within 3 seconds. Only misses reach PostgreSQL, and p95 falls from about 204 ms to about 20 ms."
 caption_es = "Ahora la Flags API lee primero una caché Redis de flags. Cada copia vive 3 segundos (su TTL), así que cambiar un flag, incluso un interruptor de emergencia, llega a todos los servicios en 3 segundos. Solo los fallos llegan a PostgreSQL, y la p95 baja de unos 204 ms a unos 20 ms."
+caption_pt = "Agora a Flags API lê primeiro um Redis flag cache. Cada cópia vive 3 segundos (o seu TTL), então mudar uma flag, mesmo um kill switch, chega a todos os serviços em até 3 segundos. Só as falhas de cache chegam ao PostgreSQL, e a p95 cai de cerca de 204 ms para cerca de 20 ms."
 focus = ["api", "cache"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", before = 204, after = 19.8, target = 30 }
@@ -30,8 +36,10 @@ callout = { metric = "p95_ms", before = 204, after = 19.8, target = 30 }
 snapshot = "reference.kbarch"
 title = "A storm of flips"
 title_es = "Una tormenta de cambios"
+title_pt = "Uma tempestade de mudanças"
 caption = "Five times as many flags are flipped. Each flip is one write to the PostgreSQL primary, and the cache picks it up when its 3-second copy runs out. Reads do not notice: p95 stays near 20 ms, with no errors."
 caption_es = "Se cambian cinco veces más flags. Cada cambio es una escritura en la PostgreSQL principal, y la caché lo recoge cuando caduca su copia de 3 segundos. Las lecturas no lo notan: la p95 se queda cerca de 20 ms, sin errores."
+caption_pt = "Cinco vezes mais flags são mudadas. Cada mudança é uma escrita no primário do PostgreSQL, e o cache a pega quando a sua cópia de 3 segundos expira. As leituras não percebem: a p95 fica perto de 20 ms, sem erros."
 focus = ["cache", "db"]
 run = { test = "flip-storm" }
 callout = { metric = "p95_ms", after = 19.8, target = 30 }
@@ -40,8 +48,34 @@ callout = { metric = "p95_ms", after = 19.8, target = 30 }
 snapshot = "reference.kbarch"
 title = "The database goes down"
 title_es = "Se cae la base de datos"
+title_pt = "O banco de dados cai"
 caption = "At 20 seconds the PostgreSQL primary dies for 20 seconds. The cache keeps answering for the flags it holds, so only some misses and the flips fail: about 0.17% of the run, well inside the 1% this test allows."
 caption_es = "A los 20 segundos la PostgreSQL principal cae durante 20 segundos. La caché sigue respondiendo por los flags que guarda, así que solo fallan algunas lecturas que no estaban en caché y los cambios: cerca del 0,17 % de la ejecución, muy dentro del 1 % que permite esta prueba."
+caption_pt = "Aos 20 segundos, o primário do PostgreSQL morre por 20 segundos. O cache continua respondendo pelas flags que guarda, então só algumas falhas de cache e as mudanças falham: cerca de 0,17% da execução, bem dentro do 1% que este teste permite."
 focus = ["cache", "db"]
 run = { test = "db-down", start_s = 16 }
 callout = { metric = "error_rate", after = 0.0017, target = 0.01 }
+
+[[quiz]]
+q = "When every flag check went to the database, why did about half of all requests fail?"
+q_es = "Cuando cada consulta de flag iba a la base de datos, ¿por qué falló cerca de la mitad de las peticiones?"
+q_pt = "Quando cada verificação de flag ia ao banco de dados, por que cerca de metade de todas as requisições falhou?"
+options = ["Flags were flipped too often for PostgreSQL to keep up", "The services checked flags that did not exist", "The replica was serving stale flags", "PostgreSQL could not answer that many reads, and the API's slots filled up waiting"]
+options_es = ["Los flags se cambiaban demasiado a menudo para que PostgreSQL pudiera seguir", "Los servicios consultaban flags que no existían", "La réplica servía flags desfasados", "PostgreSQL no podía responder tantas lecturas, y los huecos de la API se llenaron esperando"]
+options_pt = ["As flags eram mudadas com frequência demais para o PostgreSQL acompanhar", "Os serviços verificavam flags que não existiam", "A réplica estava servindo flags desatualizadas", "O PostgreSQL não conseguia responder a tantas leituras, e as vagas da API encheram esperando"]
+answer = 3
+why = "At 60,000 checks a second the primary and its replica cannot answer every query, so the Flags API's slots fill up waiting and requests fail."
+why_es = "Con 60.000 consultas por segundo, la primaria y su réplica no pueden responder todas, así que los huecos de la Flags API se llenan esperando y las peticiones fallan."
+why_pt = "Com 60.000 verificações por segundo, o primário e a sua réplica não conseguem responder a cada consulta, então as vagas da Flags API enchem esperando e as requisições falham."
+
+[[quiz]]
+q = "What does the cache's 3-second lifetime trade away for fast reads?"
+q_es = "¿A qué renuncia la vida de 3 segundos de la caché a cambio de lecturas rápidas?"
+q_pt = "O que a vida de 3 segundos do cache sacrifica em troca de leituras rápidas?"
+options = ["A flip, even a kill switch, can take up to 3 seconds to reach every service", "Flags can no longer be flipped while the cache is up", "Every read still has to reach PostgreSQL", "Flags are lost when the database goes down"]
+options_es = ["Un cambio, incluso un kill switch, puede tardar hasta 3 segundos en llegar a todos los servicios", "Los flags ya no se pueden cambiar mientras la caché está activa", "Cada lectura sigue teniendo que llegar a PostgreSQL", "Los flags se pierden cuando cae la base de datos"]
+options_pt = ["Uma mudança, mesmo um kill switch, pode levar até 3 segundos para chegar a todos os serviços", "As flags não podem mais ser mudadas enquanto o cache está no ar", "Cada leitura ainda precisa chegar ao PostgreSQL", "As flags se perdem quando o banco de dados cai"]
+answer = 0
+why = "Each cached copy lives 3 seconds, so a flip shows up once the old copy runs out: fast reads, at the cost of a few seconds' delay."
+why_es = "Cada copia en caché vive 3 segundos, así que un cambio aparece cuando caduca la copia antigua: lecturas rápidas, a cambio de unos segundos de retraso."
+why_pt = "Cada cópia em cache vive 3 segundos, então uma mudança aparece quando a cópia antiga expira: leituras rápidas, ao custo de alguns segundos de atraso."

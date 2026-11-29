@@ -39,7 +39,8 @@
   },
   "language": {
     "en": "English",
-    "es": "Español"
+    "es": "Español",
+    "pt-BR": "Português (Brasil)"
   },
   "common": {
     "cancel": "Cancelar",
@@ -78,7 +79,8 @@
     "pdf_timeout": "La impresión a PDF tardó demasiado.",
     "dev_only": "El grabador de lecciones solo funciona en las compilaciones de desarrollo.",
     "lesson_invalid": "No se pudo exportar ni comprobar la lección.",
-    "challenge_locked": "El reto de coste se abre cuando el problema está resuelto."
+    "challenge_locked": "El reto de coste se abre cuando el problema está resuelto.",
+    "katabox_missing": "KataBox no está instalado, así que no se puede abrir. Instala KataBox para practicarlo."
   },
   "files": {
     "unsaved": {
@@ -281,7 +283,8 @@
       "normal": "Tráfico normal · p95 48 ms",
       "failure": "Web 2 caída · p95 1,9 s",
       "scaled": "Escalado a 3 · p95 52 ms"
-    }
+    },
+    "estimateTitle": "Cálculo rápido"
   },
   "placeholder": {
     "problems": {
@@ -981,7 +984,10 @@
     "unavailable": "Los ejemplos no están disponibles",
     "none": "Aún no hay ejemplos",
     "noneBody": "La aplicación se compiló sin sus ejemplos.",
-    "copyName": "{{title}} (mi copia)"
+    "copyName": "{{title}} (mi copia)",
+    "check": "Ponte a prueba",
+    "checkTitle": "Comprueba lo aprendido",
+    "checkIntro": "Dos preguntas sobre esta lección. Si fallas una, vuelve para repasar mañana, y luego cada vez con menos frecuencia."
   },
   "guide": {
     "title": "Guía de componentes",
@@ -1152,7 +1158,13 @@
       "too_high": "Demasiado alta, pero del orden correcto.",
       "too_low": "Demasiado baja, pero del orden correcto.",
       "way_off": "Más de diez veces lejos: revisa las unidades."
-    }
+    },
+    "ratio": "Tu estimación fue {{ratio}} la respuesta.",
+    "exact": "exacto",
+    "slider": "Tu estimación (escala logarítmica)",
+    "sliderEmpty": "aún sin estimación",
+    "nextStep": "Siguiente paso ({{n}} de {{total}})",
+    "allSteps": "Mostrar todos los pasos"
   },
   "numbers": {
     "title": "Chuleta de números",
@@ -1228,7 +1240,8 @@
       "learn": "Tema de Aprender",
       "problem": "Problema"
     },
-    "hint": "Los algoritmos detrás de esta página, para practicarlos en KataBox."
+    "hint": "Abre la página en KataBox, si está instalado.",
+    "open": "Abrir «{{title}}» en KataBox"
   },
   "latency": {
     "p95": {
@@ -1313,7 +1326,8 @@
     "trackCount": "{{solved}} de {{total}} resueltos",
     "tags": "Etiquetas más fuertes y más débiles",
     "tagsEmpty": "Resuelve algunos problemas para ver en qué temas eres más fuerte.",
-    "coinCount": "{{solved}} de {{total}}"
+    "coinCount": "{{solved}} de {{total}}",
+    "estimates": "{{done}} de {{total}} estimaciones hechas"
   },
   "live": {
     "title": "Resultados en vivo",
@@ -1391,5 +1405,92 @@
       "after": "después",
       "before": "antes"
     }
+  },
+  "interview": {
+    "title": "Modo entrevista",
+    "titleFor": "Entrevista: {{title}}",
+    "practise": "Practícalo como una entrevista",
+    "timeLeft": "Quedan {{time}}",
+    "overTime": "{{time}} de más",
+    "step1": "1. Pregunta por los requisitos",
+    "step1Intro": "Elige las preguntas que le harías al entrevistador antes de diseñar nada. Cada una se responde con el enunciado. Preguntar por lo que importa suma; las preguntas que no cambian el diseño cuestan un poco de tiempo.",
+    "askIt": "Preguntar",
+    "toDesign": "Empezar a diseñar",
+    "designing": "El diseño se hace en la página del problema; termina y puntúa desde la barra de arriba.",
+    "backToCanvas": "Volver al lienzo",
+    "designHint": "Diséñalo y ejecútalo, y luego puntúa.",
+    "finish": "Terminar y puntuar",
+    "scoring": "Puntuando…",
+    "quit": "Salir",
+    "score": "Puntuación",
+    "debriefTitle": "Repaso",
+    "good": "Bien",
+    "toWork": "Por mejorar",
+    "again": "Intentarlo de nuevo",
+    "backToProblem": "Volver al problema",
+    "aiLater": "Más adelante, una revisión escrita por IA podrá comentar este diseño; la puntuación nunca depende de ella.",
+    "ask": {
+      "peak_rps": "¿Cuánto tráfico hay en el pico?",
+      "read_mix": "¿Cuántas lecturas hay por cada escritura?",
+      "latency_target": "¿Lo rápida que debe ser una petición?",
+      "availability": "¿Cuánto tiempo de caída es aceptable?",
+      "budget": "¿Cuánto puede costar al mes?",
+      "request_types": "¿Qué tipos de peticiones hay?",
+      "externals": "¿Llama a proveedores externos?",
+      "language": "¿Qué lenguaje de programación deben usar los servicios?",
+      "colours": "¿Qué colores debe usar la aplicación?",
+      "team_size": "¿Cuántos ingenieros tiene el equipo?",
+      "cloud_console": "¿Qué consola de la nube usará el equipo?"
+    },
+    "answer": {
+      "peakRps": "{{v}} peticiones por segundo en el pico.",
+      "readMix": "El {{v}} de las peticiones son lecturas.",
+      "latency": "p95 por debajo de {{v}} ms.",
+      "availability": "Disponibilidad del {{v}}.",
+      "budget": "{{v}} $ al mes.",
+      "provider": "{{name}} (unos {{ms}} ms por llamada)",
+      "noProviders": "Ninguno.",
+      "notRelevant": "Aquí no cambia el diseño."
+    },
+    "rubric": {
+      "requirements": "Requisitos cubiertos",
+      "slos": "SLO cumplidos (pruebas superadas)",
+      "cost": "Coste frente al presupuesto",
+      "pieces": "Piezas clave presentes"
+    },
+    "debrief": {
+      "allAsked": "Preguntaste por todo lo que da forma al diseño.",
+      "missed": "Sin preguntar: {{list}}",
+      "offTopic": "Preguntado pero sin relación con el diseño: {{list}}",
+      "allTests_one": "El diseño superó su prueba.",
+      "allTests_other": "El diseño superó las {{count}} pruebas.",
+      "failed": "Fallidas: {{list}}.",
+      "inBudget": "{{cost}} $ al mes, dentro del presupuesto de {{budget}} $.",
+      "overBudget": "{{cost}} $ al mes, por encima del presupuesto de {{budget}} $.",
+      "allPieces": "Tiene las piezas clave del problema.",
+      "missingPieces": "Faltan piezas clave: {{list}}.",
+      "time": "Tiempo usado: {{time}} de {{limit}} minutos."
+    }
+  },
+  "badges": {
+    "title": "Insignias",
+    "count": "{{earned}} de {{total}} conseguidas",
+    "track": "Ruta {{track}}",
+    "group": {
+      "challenges": "Retos de coste",
+      "replays": "Repeticiones de incidentes",
+      "lessons": "Lecciones",
+      "estimation": "Estimación",
+      "interviews": "Entrevistas"
+    },
+    "tier": {
+      "1": "Primer paso",
+      "2": "A mitad",
+      "3": "Completo"
+    },
+    "earned": "Conseguida: {{group}}, {{tier}}",
+    "locked": "Todavía no: {{group}}, {{tier}}, {{done}} de {{needed}}",
+    "done": "conseguida",
+    "local": "Las insignias se consiguen en este ordenador a partir de lo que has hecho. No se envía nada a ningún sitio."
   }
 }

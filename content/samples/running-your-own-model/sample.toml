@@ -2,16 +2,20 @@ id = "running-your-own-model"
 number = 35
 title = "Running your own model"
 title_es = "Tu propio modelo"
+title_pt = "Rodando o seu próprio modelo"
 summary = "A chat runs on your own vLLM GPUs. Counting batch slots leaves them full when traffic doubles; sizing by what a GPU writes, with a card to spare, holds, and costs far less than a hosted API."
 summary_es = "Un chat corre en tus propias GPU con vLLM. Contar huecos del lote las deja llenas cuando el tráfico se duplica; dimensionar por lo que escribe una GPU, con una tarjeta de sobra, aguanta y cuesta mucho menos que una API alojada."
+summary_pt = "Um chat roda nas suas próprias GPUs com vLLM. Contar vagas de batch as deixa cheias quando o tráfego dobra; dimensionar pelo que uma GPU escreve, com um cartão sobrando, aguenta, e custa muito menos que uma API hospedada."
 problem = "ai-self-hosted-vllm"
 
 [[step]]
 snapshot = "naive.kbarch"
 title = "Counting batch slots"
 title_es = "Contar huecos del lote"
+title_pt = "Contando vagas de batch"
 caption = "A GPU writes many answers at once, in a batch: a fuller batch writes more tokens in total, but each answer more slowly. Two vLLM cards of 2 GPUs, 64 slots each, look like plenty. On a normal day p95 is about 9.5 s, under the 15 s target."
 caption_es = "Una GPU escribe muchas respuestas a la vez, en un lote: un lote más lleno escribe más tokens en total, pero cada respuesta más despacio. Dos tarjetas vLLM de 2 GPU, con 64 huecos cada una, parecen de sobra. En un día normal la p95 ronda los 9,5 s, por debajo del objetivo de 15 s."
+caption_pt = "Uma GPU escreve muitas respostas ao mesmo tempo, em um batch: um batch mais cheio escreve mais tokens no total, mas cada resposta mais devagar. Dois cartões vLLM de 2 GPUs, com 64 vagas cada, parecem bastante. Em um dia normal a p95 fica em cerca de 9,5 s, abaixo da meta de 15 s."
 focus = ["gpu-a", "gpu-b"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", after = 9530, target = 15000 }
@@ -20,8 +24,10 @@ callout = { metric = "p95_ms", after = 9530, target = 15000 }
 snapshot = "naive.kbarch"
 title = "Twice the traffic"
 title_es = "El doble de tráfico"
+title_pt = "O dobro do tráfego"
 caption = "At 20 seconds traffic doubles for 2 minutes. Fuller batches write every answer slower, so each one holds its slot longer, and the batches fill up to 64. New messages wait for a slot, and p95 climbs to about 29 s."
 caption_es = "A los 20 segundos el tráfico se duplica durante 2 minutos. Los lotes más llenos escriben cada respuesta más despacio, así que cada una ocupa su hueco más tiempo, y los lotes se llenan hasta 64. Los mensajes nuevos esperan un hueco y la p95 sube a unos 29 s."
+caption_pt = "Aos 20 segundos, o tráfego dobra por 2 minutos. Batches mais cheios escrevem cada resposta mais devagar, então cada uma segura a sua vaga por mais tempo, e os batches enchem até 64. Novas mensagens esperam por uma vaga, e a p95 sobe para cerca de 29 s."
 focus = ["gpu-a", "gpu-b"]
 run = { test = "double", start_s = 16 }
 callout = { metric = "p95_ms", after = 28900, target = 15000 }
@@ -30,8 +36,10 @@ callout = { metric = "p95_ms", after = 28900, target = 15000 }
 snapshot = "reference.kbarch"
 title = "Size by tokens written"
 title_es = "Dimensionar por tokens escritos"
+title_pt = "Dimensione pelos tokens escritos"
 caption = "A third card brings six GPUs. Each one gets fewer messages and keeps room in its batch, so nothing waits for a slot. The same double traffic stays at about 11 s. The month costs about $4,700 instead of $3,200."
 caption_es = "Una tercera tarjeta da seis GPU. Cada una recibe menos mensajes y conserva margen en su lote, así que nada espera un hueco. El mismo tráfico doble se queda en unos 11 s. El mes cuesta unos 4700 $ en lugar de 3200 $."
+caption_pt = "Um terceiro cartão traz seis GPUs. Cada uma recebe menos mensagens e mantém espaço no seu batch, então nada espera por uma vaga. O mesmo tráfego dobrado fica em cerca de 11 s. O mês custa cerca de $4.700 em vez de $3.200."
 focus = ["gpu-a", "gpu-b", "gpu-c"]
 run = { test = "double", start_s = 16 }
 callout = { metric = "p95_ms", before = 28900, after = 10700, target = 15000 }
@@ -40,8 +48,10 @@ callout = { metric = "p95_ms", before = 28900, after = 10700, target = 15000 }
 snapshot = "reference.kbarch"
 title = "A GPU card is lost"
 title_es = "Se pierde una tarjeta de GPU"
+title_pt = "Um cartão de GPU se perde"
 caption = "At 20 seconds the first card goes down. For a moment the App Servers still send it messages, and the client's retries reach a working card; about 0.1% fail. The four GPUs left carry the normal peak with p95 near 9.7 s."
 caption_es = "A los 20 segundos cae la primera tarjeta. Durante un momento los App Servers aún le envían mensajes, y los reintentos del cliente llegan a una tarjeta que funciona; falla cerca del 0,1 %. Las cuatro GPU que quedan llevan el pico normal con la p95 cerca de 9,7 s."
+caption_pt = "Aos 20 segundos, o primeiro cartão cai. Por um momento os App Servers ainda mandam mensagens para ele, e as novas tentativas do cliente chegam a um cartão que funciona; cerca de 0,1% falha. As quatro GPUs restantes aguentam o pico normal com a p95 perto de 9,7 s."
 focus = ["gpu-a", "gpu-b", "gpu-c"]
 run = { test = "gpu-lost", start_s = 16 }
 callout = { metric = "p95_ms", after = 9720, target = 15000 }
@@ -50,8 +60,34 @@ callout = { metric = "p95_ms", after = 9720, target = 15000 }
 snapshot = "api.kbarch"
 title = "Cost against an API"
 title_es = "El coste frente a una API"
+title_pt = "Custo contra uma API"
 caption = "The same chat sent to the Claude API instead, on a normal day. Answers come a little faster, p95 about 7.2 s, but every token is billed: about $268,000 a month against $4,700 for the six GPUs. At this steady volume, your own GPUs cost far less."
 caption_es = "El mismo chat enviado a la Claude API, en un día normal. Las respuestas llegan algo antes, con la p95 en unos 7,2 s, pero se cobra cada token: unos 268 000 $ al mes frente a 4700 $ de las seis GPU. Con este volumen constante, tus propias GPU cuestan mucho menos."
+caption_pt = "O mesmo chat enviado para a Claude API, em um dia normal. As respostas chegam um pouco mais rápido, p95 de cerca de 7,2 s, mas cada token é cobrado: cerca de $268.000 por mês contra $4.700 das seis GPUs. Com esse volume constante, as suas próprias GPUs custam muito menos."
 focus = ["gpu-a"]
 run = { test = "normal" }
 callout = { metric = "cost_month", before = 4710, after = 268000, target = 8000 }
+
+[[quiz]]
+q = "When traffic doubles, why do 64 batch slots per card stop being enough?"
+q_es = "Cuando el tráfico se duplica, ¿por qué dejan de bastar 64 huecos del lote por tarjeta?"
+q_pt = "Quando o tráfego dobra, por que 64 vagas de batch por cartão deixam de ser suficientes?"
+options = ["vLLM drops half the batch when it is more than full", "Fuller batches write every answer slower, so each holds its slot longer and the batches fill up", "Each GPU writes fewer tokens in total when its batch is fuller", "The App Servers send each message to both cards"]
+options_es = ["vLLM descarta la mitad del lote cuando está más que lleno", "Los lotes más llenos escriben cada respuesta más despacio, así que cada una ocupa su hueco más tiempo y los lotes se llenan", "Cada GPU escribe menos tokens en total cuando su lote está más lleno", "Los App Servers envían cada mensaje a las dos tarjetas"]
+options_pt = ["O vLLM descarta metade do batch quando ele passa do limite", "Batches mais cheios escrevem cada resposta mais devagar, então cada uma segura a sua vaga por mais tempo e os batches enchem", "Cada GPU escreve menos tokens no total quando o seu batch está mais cheio", "Os App Servers mandam cada mensagem para os dois cartões"]
+answer = 1
+why = "A fuller batch writes more tokens in total but each answer more slowly, so slots are held longer, the batches fill up to 64 and new messages wait."
+why_es = "Un lote más lleno escribe más tokens en total pero cada respuesta más despacio, así que los huecos se ocupan más tiempo, los lotes se llenan hasta 64 y los mensajes nuevos esperan."
+why_pt = "Um batch mais cheio escreve mais tokens no total, mas cada resposta mais devagar, então as vagas ficam ocupadas por mais tempo, os batches enchem até 64 e as novas mensagens esperam."
+
+[[quiz]]
+q = "At this steady volume, why run your own GPUs rather than send the chat to the Claude API?"
+q_es = "Con este volumen constante, ¿por qué usar tus propias GPU en vez de mandar el chat a la Claude API?"
+q_pt = "Com esse volume constante, por que rodar as suas próprias GPUs em vez de mandar o chat para a Claude API?"
+options = ["Your own GPUs answer faster than the API", "The API cannot carry double traffic", "Your own GPUs never lose a card", "Every API token is billed: about $268,000 a month against $4,700 for the six GPUs"]
+options_es = ["Tus propias GPU responden más deprisa que la API", "La API no puede con el doble de tráfico", "Tus propias GPU nunca pierden una tarjeta", "Cada token de la API se factura: unos 268 000 $ al mes frente a 4700 $ de las seis GPU"]
+options_pt = ["As suas próprias GPUs respondem mais rápido que a API", "A API não aguenta o dobro do tráfego", "As suas próprias GPUs nunca perdem um cartão", "Cada token da API é cobrado: cerca de $268.000 por mês contra $4.700 das seis GPUs"]
+answer = 3
+why = "The API answers a little faster, p95 about 7.2 s, but billing every token costs far more than the GPUs at a steady volume."
+why_es = "La API responde un poco más deprisa, con la p95 en unos 7,2 s, pero facturar cada token cuesta mucho más que las GPU con un volumen constante."
+why_pt = "A API responde um pouco mais rápido, p95 de cerca de 7,2 s, mas cobrar cada token custa muito mais que as GPUs com um volume constante."

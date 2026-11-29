@@ -2,16 +2,20 @@ id = "failover-and-dns-ttls"
 number = 8
 title = "Failover and DNS TTLs"
 title_es = "Failover y TTL de DNS"
+title_pt = "Failover e TTLs de DNS"
 summary = "A whole Region goes dark. How many requests fail depends on how fast health checks notice, how long browsers keep an old DNS answer, and how long the database takes to promote a replica."
 summary_es = "Se apaga una región entera. Cuántas peticiones fallan depende de lo rápido que lo noten los health checks, de cuánto guardan los navegadores una respuesta de DNS antigua y de cuánto tarda la base de datos en promover una réplica."
+summary_pt = "Uma Region inteira apaga. Quantas requisições falham depende de quão rápido os health checks percebem, de quanto tempo os navegadores guardam uma resposta DNS antiga e de quanto tempo o banco de dados leva para promover uma réplica."
 problem = "region-outage"
 
 [[step]]
 snapshot = "naive.kbarch"
 title = "Zones are not Regions"
 title_es = "Las zonas no son regiones"
+title_pt = "Zonas não são Regions"
 caption = "The first try runs in one Region, us-east, split over two zones. At 30 seconds the whole Region goes dark for good. Zones survive a data centre failing, not a Region: every request from then on fails, about 75% of the run."
 caption_es = "El primer intento funciona en una sola región, us-east, repartida en dos zonas. A los 30 segundos se apaga la región entera para siempre. Las zonas aguantan la caída de un centro de datos, no la de una región: desde entonces falla cada petición, cerca del 75 % de la ejecución."
+caption_pt = "A primeira tentativa roda em uma Region, us-east, dividida em duas zonas. Aos 30 segundos a Region inteira apaga de vez. Zonas sobrevivem à falha de um data center, não de uma Region: cada requisição a partir daí falha, cerca de 75% da execução."
 focus = ["lb", "app_a", "app_b"]
 run = { test = "region-lost", start_s = 26 }
 callout = { metric = "error_rate", after = 0.75, target = 0.08 }
@@ -20,8 +24,10 @@ callout = { metric = "error_rate", after = 0.75, target = 0.08 }
 snapshot = "standby.kbarch"
 title = "A standby Region, a long TTL"
 title_es = "Una región en espera, un TTL largo"
+title_pt = "Uma Region de reserva, um TTL longo"
 caption = "Now there are three Regions, and DNS uses failover routing: everyone goes to us-east while health checks find it up. They notice the outage within seconds and DNS switches to eu-west, but browsers keep the old answer for its TTL, 300 seconds. About 64% still fails."
 caption_es = "Ahora hay tres regiones, y el DNS usa enrutado de failover: todo el mundo va a us-east mientras los health checks la ven viva. Notan la caída en pocos segundos y el DNS cambia a eu-west, pero los navegadores guardan la respuesta antigua durante su TTL, 300 segundos. Sigue fallando cerca del 64 %."
+caption_pt = "Agora há três Regions, e o DNS usa roteamento de failover: todos vão para us-east enquanto os health checks a encontram de pé. Eles percebem a queda em segundos e o DNS troca para eu-west, mas os navegadores guardam a resposta antiga pelo seu TTL, 300 segundos. Cerca de 64% ainda falha."
 focus = ["dns", "lb_us", "lb_eu"]
 run = { test = "region-lost", start_s = 26 }
 callout = { metric = "error_rate", before = 0.75, after = 0.644, target = 0.08 }
@@ -30,8 +36,10 @@ callout = { metric = "error_rate", before = 0.75, after = 0.644, target = 0.08 }
 snapshot = "short-ttl.kbarch"
 title = "A shorter TTL"
 title_es = "Un TTL más corto"
+title_pt = "Um TTL mais curto"
 caption = "The same design with a TTL of 30 seconds: cached answers run out within half a minute and customers follow DNS to eu-west. Errors fall to about 26%. Writes still fail until PostgreSQL promotes a replica, and eu-west, idle until now, takes all the traffic."
 caption_es = "El mismo diseño con un TTL de 30 segundos: las respuestas guardadas caducan en medio minuto y los clientes siguen al DNS hasta eu-west. Los errores bajan a cerca del 26 %. Las escrituras siguen fallando hasta que PostgreSQL promueve una réplica, y eu-west, parada hasta ahora, se lleva todo el tráfico."
+caption_pt = "O mesmo design com um TTL de 30 segundos: as respostas em cache expiram em meio minuto e os clientes seguem o DNS até eu-west. Os erros caem para cerca de 26%. As escritas ainda falham até o PostgreSQL promover uma réplica, e eu-west, ociosa até agora, recebe todo o tráfego."
 focus = ["dns", "lb_us", "lb_eu"]
 run = { test = "region-lost", start_s = 26 }
 callout = { metric = "error_rate", before = 0.644, after = 0.263, target = 0.08 }
@@ -40,8 +48,10 @@ callout = { metric = "error_rate", before = 0.644, after = 0.263, target = 0.08 
 snapshot = "reference.kbarch"
 title = "Every Region already serving"
 title_es = "Todas las regiones ya sirven"
+title_pt = "Todas as Regions já servindo"
 caption = "The reference spreads customers over all three Regions. When us-east goes dark, the other two are already serving; once health checks notice, traffic goes only to them. Writes wait 30 seconds for a replica to become primary. About 3% of the run fails, under the test's 8%."
 caption_es = "La referencia reparte a los clientes entre las tres regiones. Cuando se apaga us-east, las otras dos ya están sirviendo; en cuanto los health checks lo notan, el tráfico va solo a ellas. Las escrituras esperan 30 segundos a que una réplica pase a primario. Falla cerca del 3 % de la ejecución, por debajo del 8 % de la prueba."
+caption_pt = "A referência distribui os clientes pelas três Regions. Quando us-east apaga, as outras duas já estão servindo; assim que os health checks percebem, o tráfego vai só para elas. As escritas esperam 30 segundos até uma réplica virar primária. Cerca de 3% da execução falha, abaixo dos 8% do teste."
 focus = ["lb_eu", "app_eu", "db_eu"]
 run = { test = "region-lost", start_s = 26 }
 callout = { metric = "error_rate", before = 0.263, after = 0.0302, target = 0.08 }
@@ -50,8 +60,34 @@ callout = { metric = "error_rate", before = 0.263, after = 0.0302, target = 0.08
 snapshot = "fast-failover.kbarch"
 title = "A shorter failover time"
 title_es = "Un failover más corto"
+title_pt = "Um tempo de failover menor"
 caption = "Failover time is how long PostgreSQL waits before promoting a replica. Cut from 30 to 10 seconds, writes come back sooner and errors fall to about 1.4%. Many of them cross between Regions to reach the new primary, so p95 rises to about 150 ms."
 caption_es = "El tiempo de failover es lo que espera PostgreSQL antes de promover una réplica. Si baja de 30 a 10 segundos, las escrituras vuelven antes y los errores bajan a cerca del 1,4 %. Muchas cruzan entre regiones para llegar al nuevo primario, así que la p95 sube a unos 150 ms."
+caption_pt = "O tempo de failover é quanto o PostgreSQL espera antes de promover uma réplica. Cortado de 30 para 10 segundos, as escritas voltam antes e os erros caem para cerca de 1,4%. Muitas delas cruzam entre Regions para chegar à nova primária, então a p95 sobe para cerca de 150 ms."
 focus = ["db_us", "db_eu"]
 run = { test = "region-lost", start_s = 26 }
 callout = { metric = "error_rate", before = 0.0302, after = 0.0136, target = 0.08 }
+
+[[quiz]]
+q = "With a standby Region and failover routing, why did about 64% still fail?"
+q_es = "Con una Region en reserva y enrutamiento de failover, ¿por qué seguía fallando cerca del 64 %?"
+q_pt = "Com uma Region de reserva e roteamento de failover, por que cerca de 64% ainda falhou?"
+options = ["Health checks took the whole run to notice the outage", "Browsers kept the old us-east answer for its 300-second TTL", "DNS sent everyone to eu-west before the outage", "The two zones in us-east kept answering with errors"]
+options_es = ["Los health checks tardaron toda la ejecución en notar la caída", "Los navegadores guardaron la respuesta antigua de us-east durante su TTL de 300 segundos", "DNS mandó a todos a eu-west antes de la caída", "Las dos zonas de us-east seguían respondiendo con errores"]
+options_pt = ["Os health checks levaram a execução inteira para perceber a queda", "Os navegadores guardaram a resposta antiga de us-east pelo seu TTL de 300 segundos", "O DNS mandou todos para eu-west antes da queda", "As duas zonas de us-east continuaram respondendo com erros"]
+answer = 1
+why = "Health checks notice within seconds and DNS switches, but browsers keep the cached answer for its TTL, so they keep going to the dark Region."
+why_es = "Los health checks lo notan en segundos y DNS cambia, pero los navegadores guardan la respuesta en caché durante su TTL, así que siguen yendo a la Region apagada."
+why_pt = "Os health checks percebem em segundos e o DNS troca, mas os navegadores guardam a resposta em cache pelo seu TTL, então continuam indo para a Region apagada."
+
+[[quiz]]
+q = "Why does the reference, with every Region already serving, fail far less than a standby Region?"
+q_es = "¿Por qué la referencia, con todas las Regions ya sirviendo, falla mucho menos que una Region en reserva?"
+q_pt = "Por que a referência, com todas as Regions já servindo, falha muito menos que uma Region de reserva?"
+options = ["It uses a longer TTL, so answers stay valid", "Its database never needs to promote a replica", "The other Regions are already serving, so traffic just goes to them once health checks notice", "It keeps us-east alive by moving it to another zone"]
+options_es = ["Usa un TTL más largo, así que las respuestas siguen siendo válidas", "Su base de datos nunca necesita promover una réplica", "Las otras Regions ya están sirviendo, así que el tráfico solo va a ellas cuando los health checks lo notan", "Mantiene us-east viva moviéndola a otra zona"]
+options_pt = ["Ela usa um TTL mais longo, então as respostas continuam válidas", "Seu banco de dados nunca precisa promover uma réplica", "As outras Regions já estão servindo, então o tráfego simplesmente vai para elas assim que os health checks percebem", "Ela mantém us-east viva movendo-a para outra zona"]
+answer = 2
+why = "Customers are already spread over all three Regions, so when us-east goes dark the other two keep serving; only writes wait for a replica to become primary."
+why_es = "Los clientes ya están repartidos entre las tres Regions, así que cuando us-east se apaga las otras dos siguen sirviendo; solo las escrituras esperan a que una réplica pase a primaria."
+why_pt = "Os clientes já estão distribuídos pelas três Regions, então quando us-east apaga as outras duas continuam servindo; só as escritas esperam uma réplica virar primária."

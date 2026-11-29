@@ -2,16 +2,20 @@ id = "closer-to-the-user"
 number = 19
 title = "Closer to the user"
 title_es = "Más cerca del usuario"
+title_pt = "Mais perto do usuário"
 summary = "Map tiles served from a CDN edge near the user load faster than tiles fetched from storage. Routes keep their latency budget when the live traffic feed dies, thanks to a short timeout and a circuit breaker."
 summary_es = "Los mosaicos del mapa servidos desde un borde de CDN cerca del usuario cargan más rápido que los que se piden al almacenamiento. Las rutas mantienen su presupuesto de latencia cuando cae el feed de tráfico en vivo, gracias a un timeout corto y un circuit breaker."
+summary_pt = "Tiles de mapa servidos de uma borda de CDN perto do usuário carregam mais rápido que tiles buscados no armazenamento. As rotas mantêm seu orçamento de latência quando o feed de trânsito ao vivo morre, graças a um timeout curto e a um circuit breaker."
 problem = "maps-eta"
 
 [[step]]
 snapshot = "no-cdn.kbarch"
 title = "Tiles from far away"
 title_es = "Mosaicos desde lejos"
+title_pt = "Tiles de longe"
 caption = "Seven requests in ten are map tiles, and here every one goes all the way to Amazon S3. The design costs about $3,700 a month, and p95 is about 135 ms."
 caption_es = "Siete de cada diez peticiones son mosaicos del mapa, y aquí cada una viaja hasta Amazon S3. El diseño cuesta unos 3700 $ al mes, y la p95 ronda los 135 ms."
+caption_pt = "Sete em cada dez requisições são tiles de mapa, e aqui cada uma vai até o Amazon S3. O design custa cerca de $3.700 por mês, e a p95 fica em cerca de 135 ms."
 focus = ["client", "tiles"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", after = 135, target = 250 }
@@ -20,8 +24,10 @@ callout = { metric = "p95_ms", after = 135, target = 250 }
 snapshot = "naive.kbarch"
 title = "A CDN at the edge"
 title_es = "Una CDN en el borde"
+title_pt = "Uma CDN na borda"
 caption = "CloudFront keeps copies of the busy tiles at edge locations near the users, so most tiles never reach S3. p95 drops to about 96 ms. CloudFront bills per request, so the month now costs about $8,300."
 caption_es = "CloudFront guarda copias de los mosaicos más pedidos en puntos de borde cerca de los usuarios, así que la mayoría nunca llega a S3. La p95 baja a unos 96 ms. CloudFront cobra por petición, así que el mes cuesta ahora unos 8300 $."
+caption_pt = "O CloudFront guarda cópias dos tiles mais acessados em pontos de borda perto dos usuários, então a maioria dos tiles nunca chega ao S3. A p95 cai para cerca de 96 ms. O CloudFront cobra por requisição, então o mês agora custa cerca de $8.300."
 focus = ["cdn", "tiles"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", before = 135, after = 96.3, target = 250 }
@@ -30,8 +36,10 @@ callout = { metric = "p95_ms", before = 135, after = 96.3, target = 250 }
 snapshot = "naive.kbarch"
 title = "The traffic feed goes down"
 title_es = "Cae el feed de tráfico"
+title_pt = "O feed de trânsito cai"
 caption = "At 20 seconds the live traffic feed stops answering for 40 seconds. Every route still waits for it before failing, holding a router slot the whole time. The slots run out and about 12% of requests fail."
 caption_es = "A los 20 segundos el feed de tráfico en vivo deja de responder durante 40 segundos. Cada ruta sigue esperándolo antes de fallar y ocupa un hueco del router todo ese tiempo. Los huecos se agotan y falla cerca del 12 % de las peticiones."
+caption_pt = "Aos 20 segundos o feed de trânsito ao vivo para de responder por 40 segundos. Cada rota ainda espera por ele antes de falhar, ocupando um slot do roteador o tempo todo. Os slots se esgotam e cerca de 12% das requisições falham."
 focus = ["router"]
 run = { test = "feed-down", start_s = 16 }
 callout = { metric = "error_rate", after = 0.123, target = 0.005 }
@@ -40,8 +48,10 @@ callout = { metric = "error_rate", after = 0.123, target = 0.005 }
 snapshot = "timeout.kbarch"
 title = "A 150 ms timeout"
 title_es = "Un timeout de 150 ms"
+title_pt = "Um timeout de 150 ms"
 caption = "The routers now give up on the feed after 150 ms and use typical road speeds instead. No request fails now. But every route still spends its 150 ms waiting while the feed is down, and p95 climbs to about 320 ms: the latency budget is spent on waiting."
 caption_es = "Ahora los routers abandonan el feed a los 150 ms y usan velocidades típicas. Ya no falla ninguna petición. Pero cada ruta sigue gastando sus 150 ms esperando mientras el feed está caído, y la p95 sube a unos 320 ms: el presupuesto de latencia se va en esperar."
+caption_pt = "Agora os roteadores desistem do feed depois de 150 ms e usam velocidades típicas das vias. Nenhuma requisição falha agora. Mas cada rota ainda gasta seus 150 ms esperando enquanto o feed está fora, e a p95 sobe para cerca de 320 ms: o orçamento de latência é gasto esperando."
 focus = ["router"]
 run = { test = "feed-down", start_s = 16 }
 callout = { metric = "error_rate", before = 0.123, after = 0, target = 0.005 }
@@ -50,8 +60,34 @@ callout = { metric = "error_rate", before = 0.123, after = 0, target = 0.005 }
 snapshot = "reference.kbarch"
 title = "A circuit breaker"
 title_es = "Un circuit breaker"
+title_pt = "Um circuit breaker"
 caption = "A circuit breaker: once half the calls to the feed fail, the routers stop calling it for a while and answer straight away with typical speeds. Two more router instances add room. p95 falls to about 73 ms."
 caption_es = "Un circuit breaker: cuando falla la mitad de las llamadas al feed, los routers dejan de llamarlo durante un tiempo y responden enseguida con velocidades típicas. Dos instancias más de router dan margen. La p95 baja a unos 73 ms."
+caption_pt = "Um circuit breaker: quando metade das chamadas ao feed falha, os roteadores param de chamá-lo por um tempo e respondem na hora com velocidades típicas. Mais duas instâncias de roteador acrescentam espaço. A p95 cai para cerca de 73 ms."
 focus = ["router"]
 run = { test = "feed-down", start_s = 16 }
 callout = { metric = "p95_ms", before = 322, after = 73 }
+
+[[quiz]]
+q = "Why did adding CloudFront bring p95 down from about 135 ms to about 96 ms?"
+q_es = "¿Por qué añadir CloudFront bajó la p95 de unos 135 ms a unos 96 ms?"
+q_pt = "Por que adicionar o CloudFront baixou a p95 de cerca de 135 ms para cerca de 96 ms?"
+options = ["CloudFront compresses tiles so Amazon S3 sends them faster", "Busy tiles are copied at edge locations near users, so most never reach S3", "CloudFront answers route requests as well as tiles", "Amazon S3 serves fewer tiles because the map has fewer zoom levels"]
+options_es = ["CloudFront comprime los mosaicos para que Amazon S3 los envíe más rápido", "Los mosaicos más pedidos se copian en puntos de borde cerca de los usuarios, así que la mayoría nunca llega a S3", "CloudFront responde tanto a las peticiones de rutas como a las de mosaicos", "Amazon S3 sirve menos mosaicos porque el mapa tiene menos niveles de zoom"]
+options_pt = ["O CloudFront comprime os tiles para que o Amazon S3 os envie mais rápido", "Os tiles mais acessados são copiados em pontos de borda perto dos usuários, então a maioria nunca chega ao S3", "O CloudFront responde às requisições de rota além dos tiles", "O Amazon S3 serve menos tiles porque o mapa tem menos níveis de zoom"]
+answer = 1
+why = "Seven requests in ten are tiles, and an edge copy near the user avoids the trip to S3. The trade-off is cost: CloudFront bills per request."
+why_es = "Siete de cada diez peticiones son mosaicos, y una copia en el borde cerca del usuario evita el viaje hasta S3. El precio es el coste: CloudFront cobra por petición."
+why_pt = "Sete em cada dez requisições são tiles, e uma cópia na borda perto do usuário evita a ida ao S3. A contrapartida é o custo: o CloudFront cobra por requisição."
+
+[[quiz]]
+q = "With a 150 ms timeout no request failed, yet p95 rose to about 320 ms. What did the circuit breaker add?"
+q_es = "Con un timeout de 150 ms no fallaba ninguna petición, pero la p95 subía a unos 320 ms. ¿Qué aportó el circuit breaker?"
+q_pt = "Com um timeout de 150 ms nenhuma requisição falhou, mas a p95 subiu para cerca de 320 ms. O que o circuit breaker acrescentou?"
+options = ["It retried the feed until it answered within 150 ms", "It cached the feed's last answer for every road", "It raised the timeout so fewer calls gave up", "It stopped calling the dead feed and answered straight away with typical speeds"]
+options_es = ["Reintentaba el feed hasta que respondía en menos de 150 ms", "Guardaba en caché la última respuesta del feed para cada carretera", "Subía el timeout para que menos llamadas se rindieran", "Dejaba de llamar al feed caído y respondía enseguida con velocidades típicas"]
+options_pt = ["Ele fez novas tentativas no feed até ele responder em 150 ms", "Ele guardou em cache a última resposta do feed para cada via", "Ele aumentou o timeout para que menos chamadas desistissem", "Ele parou de chamar o feed morto e respondeu na hora com velocidades típicas"]
+answer = 3
+why = "The timeout still spent 150 ms waiting on every route. Once half the calls fail, the breaker skips the feed for a while, so routes stop paying that wait and p95 falls to about 73 ms."
+why_es = "El timeout seguía gastando 150 ms de espera en cada ruta. Cuando falla la mitad de las llamadas, el breaker se salta el feed durante un tiempo, así que las rutas dejan de pagar esa espera y la p95 baja a unos 73 ms."
+why_pt = "O timeout ainda gastava 150 ms esperando em cada rota. Quando metade das chamadas falha, o breaker pula o feed por um tempo, então as rotas deixam de pagar essa espera e a p95 cai para cerca de 73 ms."

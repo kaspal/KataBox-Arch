@@ -31,6 +31,27 @@ impl App {
 
     /// KataBox Learn topics and problems related to an Arch page (`guide:<kind>`,
     /// `pattern:<id>`, `problem:<id>`), titles only (M6.7). Empty when there are none.
+    /// I5: the `katabox://` URL of one of a page's links. Only a link the page itself lists
+    /// can be opened, so the URL always comes from the content's snapshot.
+    pub async fn katabox_url(
+        &self,
+        target: &str,
+        kind: ka_core::crosslinks::KataboxKind,
+        id: &str,
+    ) -> Result<String> {
+        self.katabox_links(target)
+            .await?
+            .into_iter()
+            .find(|l| l.kind == kind && l.id == id)
+            .and_then(|l| l.url())
+            .ok_or_else(|| {
+                AppError::new(
+                    AppErrorCode::InvalidInput,
+                    format!("{target} has no KataBox link {id}"),
+                )
+            })
+    }
+
     pub async fn katabox_links(
         &self,
         target: &str,
@@ -176,7 +197,7 @@ impl App {
     }
 
     /// A page's quiz questions with their answers (stays in Rust). `page` is
-    /// `guide:<kind>` or `pattern:<id>`.
+    /// `guide:<kind>`, `pattern:<id>` or `sample:<id>` (a lesson check).
     async fn quiz_questions(&self, page: &str) -> Result<Vec<QuizQuestion>> {
         let not_found = || AppError::new(AppErrorCode::NotFound, format!("quiz {page}"));
         let content = self.content()?;
@@ -203,6 +224,16 @@ impl App {
                     serde_json::from_str(&row.entry).map_err(bad_content)?;
                 Ok(e.quiz)
             }
+            Some(("sample", id)) => {
+                let row = content
+                    .sample(id)
+                    .await
+                    .map_err(AppError::from)?
+                    .ok_or_else(not_found)?;
+                let def: ka_core::story::SampleDef =
+                    serde_json::from_str(&row.def).map_err(bad_content)?;
+                Ok(def.quiz)
+            }
             _ => Err(not_found()),
         }
     }
@@ -214,6 +245,8 @@ impl App {
             q_es: q.q_es.clone(),
             options: q.options.clone(),
             options_es: q.options_es.clone(),
+            q_pt: q.q_pt.clone(),
+            options_pt: q.options_pt.clone(),
         }
     }
 
@@ -288,6 +321,7 @@ impl App {
             answer: q.answer,
             why: q.why.clone(),
             why_es: q.why_es.clone(),
+            why_pt: q.why_pt.clone(),
             due_on: next.map(|c| c.due.iso()),
         })
     }
@@ -813,6 +847,43 @@ error_rate = 0.01
         );
     }
 
+    /// I5: only a link the page itself lists opens, as a katabox:// URL built from its ids.
+    #[tokio::test]
+    async fn katabox_urls_come_from_the_page_links() {
+        use ka_core::crosslinks::{KataboxKind, KataboxLink};
+        let links = vec![KataboxLink {
+            kind: KataboxKind::Learn,
+            id: "linear/lru-cache".into(),
+            title: "LRU cache".into(),
+            title_es: "Caché LRU".into(),
+        }];
+        let app = app_with(
+            &temp_dir("katabox-url"),
+            vec![ka_store::DocRow {
+                kind: "crosslinks".into(),
+                id: "guide:cache".into(),
+                json: serde_json::to_string(&links).unwrap(),
+            }],
+        )
+        .await;
+        assert_eq!(
+            app.katabox_url("guide:cache", KataboxKind::Learn, "linear/lru-cache")
+                .await
+                .unwrap(),
+            "katabox://learn/linear/lru-cache"
+        );
+        for (target, kind, id) in [
+            ("guide:cache", KataboxKind::Problem, "linear/lru-cache"),
+            ("guide:cache", KataboxKind::Learn, "linear/other"),
+            ("guide:sql", KataboxKind::Learn, "linear/lru-cache"),
+        ] {
+            assert_eq!(
+                app.katabox_url(target, kind, id).await.unwrap_err().code,
+                AppErrorCode::InvalidInput
+            );
+        }
+    }
+
     #[tokio::test]
     async fn a_lesson_on_a_path_is_done_once_played_to_the_end() {
         let path = PathDef {
@@ -822,7 +893,11 @@ error_rate = 0.01
             title_es: "F".into(),
             blurb: "b".into(),
             blurb_es: "b".into(),
-            items: vec!["sample:hello".into(), "guide:cache".into(), "guide:lb".into()],
+            items: vec![
+                "sample:hello".into(),
+                "guide:cache".into(),
+                "guide:lb".into(),
+            ],
         };
         let def = ka_core::story::SampleDef {
             id: "hello".into(),
@@ -834,6 +909,9 @@ error_rate = 0.01
             problem: None,
             tour: false,
             steps: Vec::new(),
+            quiz: Vec::new(),
+            title_pt: None,
+            summary_pt: None,
         };
         let dir = temp_dir("lesson-path");
         let content = dir.join("content.db");

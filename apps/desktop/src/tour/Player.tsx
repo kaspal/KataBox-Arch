@@ -7,6 +7,8 @@
 //   it while open and stops it on the way out).
 // - Back / Next / the step dots move between steps; "Replay step" plays the step again;
 //   "Try it yourself" hands the step's design to the caller (the Sandbox forks it).
+import { contentLang, pick } from "@/lib/lang";
+import { GlossaryText } from "@/components/GlossaryText";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { Viewport } from "@xyflow/react";
@@ -268,7 +270,6 @@ export function Player({
   const { t, i18n } = useTranslation();
   const report = useReportError();
   const reduced = useReducedMotion();
-  const es = i18n.language.startsWith("es");
   const [index, setIndex] = useState(0);
   const [replays, setReplays] = useState(0);
   const step = story.steps[index];
@@ -284,7 +285,8 @@ export function Player({
     setVp(v);
   }, []);
   const last = story.steps.length - 1;
-  const title = (s: StoryStep) => (es ? s.title_es : s.title);
+  const lang = contentLang(i18n.language);
+  const title = (s: StoryStep) => pick(lang, s.title, s.title_es, s.title_pt);
   const reachedEnd = useRef(false);
   useEffect(() => {
     if (index === last && !reachedEnd.current) {
@@ -355,7 +357,7 @@ export function Player({
     return () => window.removeEventListener("keydown", onKey);
   }, [go, index]);
 
-  const caption = es ? step.caption_es : step.caption;
+  const caption = pick(lang, step.caption, step.caption_es, step.caption_pt);
   const next = index < last ? story.steps[index + 1] : null;
   const dots = story.steps.map((s, i) => ({ i, label: t("player.goTo", { n: i + 1, title: title(s) }) }));
 
@@ -391,7 +393,9 @@ export function Player({
           <h2 id="player-step-title" className="font-display text-xl leading-snug">
             {t("player.stepTitle", { n: index + 1, title: title(step) })}
           </h2>
-          <p className="mt-1 font-hand text-base leading-relaxed">{caption}</p>
+          <p className="mt-1 font-hand text-base leading-relaxed">
+            <GlossaryText text={caption} />
+          </p>
         </section>
       </div>
       <footer className="flex flex-wrap items-center justify-between gap-3 border-t px-4 py-3">

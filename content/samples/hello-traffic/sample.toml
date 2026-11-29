@@ -2,25 +2,31 @@ id = "hello-traffic"
 number = 1
 title = "Hello, Traffic"
 title_es = "Hola, tráfico"
+title_pt = "Olá, tráfego"
 summary = "One server meets a crowd, then gets help. A first tour of the canvas, live runs and metrics."
 summary_es = "Un servidor se encuentra con una multitud y luego recibe ayuda. Un primer recorrido por el lienzo, las ejecuciones en vivo y las métricas."
+summary_pt = "Um servidor encontra uma multidão, depois recebe ajuda. Um primeiro passeio pelo canvas, pelas execuções ao vivo e pelas métricas."
 tour = true
 
 [[step]]
 snapshot = "one-server.kbarch"
 title = "Requests flow"
 title_es = "Las peticiones fluyen"
+title_pt = "As requisições fluem"
 caption = "Visitors send 5,000 requests a second to one web server. Each dot is a request travelling along a connection, and the card shows how busy the server is. At this rate it copes: p95 latency is about 15 ms."
 caption_es = "Los visitantes envían 5000 peticiones por segundo a un único servidor web. Cada punto es una petición que recorre una conexión, y la tarjeta muestra lo ocupado que está el servidor. A este ritmo aguanta: la latencia p95 ronda los 15 ms."
-run = { preset = "normal", start_s = 0 }
+caption_pt = "Os visitantes enviam 5.000 requisições por segundo a um servidor web. Cada ponto é uma requisição viajando por uma conexão, e o cartão mostra o quanto o servidor está ocupado. Nesse ritmo ele dá conta: a latência p95 fica em cerca de 15 ms."
+run = { preset = "normal" }
 callout = { metric = "p95_ms", after = 14.7 }
 
 [[step]]
 snapshot = "one-server.kbarch"
 title = "A crowd arrives"
 title_es = "Llega una multitud"
+title_pt = "Chega uma multidão"
 caption = "At 20 seconds the traffic jumps to four times as much, for 15 seconds. Every thread is busy, the queue fills, and requests that can't wait are dropped: the red crosses. Over the whole run, about a quarter of all requests fail."
 caption_es = "A los 20 segundos el tráfico se multiplica por cuatro durante 15 segundos. Todos los hilos están ocupados, la cola se llena y las peticiones que no caben se descartan: las cruces rojas. En toda la ejecución falla aproximadamente una de cada cuatro peticiones."
+caption_pt = "Aos 20 segundos o tráfego salta para quatro vezes mais, por 15 segundos. Todas as threads estão ocupadas, a fila enche, e as requisições que não podem esperar são descartadas: as cruzes vermelhas. Ao longo de toda a execução, cerca de um quarto de todas as requisições falha."
 focus = ["app"]
 run = { preset = "spike", start_s = 16 }
 callout = { metric = "error_rate", after = 0.266 }
@@ -29,8 +35,10 @@ callout = { metric = "error_rate", after = 0.266 }
 snapshot = "two-servers.kbarch"
 title = "Share the load"
 title_es = "Reparte la carga"
+title_pt = "Divida a carga"
 caption = "A load balancer in front of two servers splits the same crowd between them. Each server carries half of the spike, the queues stay short, and no request is dropped."
 caption_es = "Un balanceador de carga delante de dos servidores reparte la misma multitud entre ambos. Cada servidor lleva la mitad del pico, las colas se quedan cortas y no se descarta ninguna petición."
+caption_pt = "Um balanceador de carga na frente de dois servidores divide a mesma multidão entre eles. Cada servidor carrega metade do pico, as filas ficam curtas, e nenhuma requisição é descartada."
 focus = ["lb", "app", "app2"]
 run = { preset = "spike", start_s = 16 }
 callout = { metric = "error_rate", before = 0.266, after = 0 }
@@ -39,5 +47,31 @@ callout = { metric = "error_rate", before = 0.266, after = 0 }
 snapshot = "two-servers.kbarch"
 title = "Your turn"
 title_es = "Tu turno"
+title_pt = "Sua vez"
 caption = "That is the whole loop: drag components from the Library, wire them, press Run and watch the numbers. Problems add targets and hidden tests, and Submit grades your design. Press Try it yourself to edit this one in the Sandbox."
 caption_es = "Ese es todo el ciclo: arrastra componentes desde la Biblioteca, conéctalos, pulsa Ejecutar y mira los números. Los problemas añaden objetivos y pruebas ocultas, y Enviar califica tu diseño. Pulsa Pruébalo tú para editar este diseño en el Sandbox."
+caption_pt = "Esse é o ciclo todo: arraste componentes da Biblioteca, conecte-os, aperte Executar e acompanhe os números. Os problemas acrescentam metas e testes ocultos, e Enviar avalia seu design. Aperte Experimente você mesmo para editar este design no Sandbox."
+
+[[quiz]]
+q = "When the crowd arrived at the single server, what were the red crosses?"
+q_es = "Cuando la multitud llegaba al único servidor, ¿qué eran las cruces rojas?"
+q_pt = "Quando a multidão chegou ao servidor único, o que eram as cruzes vermelhas?"
+options = ["Requests that took longer than the p95 latency", "Connections that were cut between visitors and the server", "Requests dropped because every thread was busy and the queue was full", "Requests the server answered with an error page"]
+options_es = ["Peticiones que tardaban más que la latencia p95", "Conexiones que se cortaban entre los visitantes y el servidor", "Peticiones descartadas porque todos los hilos estaban ocupados y la cola estaba llena", "Peticiones que el servidor respondía con una página de error"]
+options_pt = ["Requisições que demoraram mais que a latência p95", "Conexões cortadas entre os visitantes e o servidor", "Requisições descartadas porque todas as threads estavam ocupadas e a fila estava cheia", "Requisições que o servidor respondeu com uma página de erro"]
+answer = 2
+why = "Traffic jumped to four times as much, so the threads were all busy and the queue filled; requests that could not wait were dropped."
+why_es = "El tráfico se multiplicaba por cuatro, así que todos los hilos estaban ocupados y la cola se llenaba; las peticiones que no cabían se descartaban."
+why_pt = "O tráfego saltou para quatro vezes mais, então as threads ficaram todas ocupadas e a fila encheu; as requisições que não podiam esperar foram descartadas."
+
+[[quiz]]
+q = "Why did a load balancer in front of two servers stop the drops?"
+q_es = "¿Por qué un balanceador de carga delante de dos servidores evitaba los descartes?"
+q_pt = "Por que um balanceador de carga na frente de dois servidores acabou com os descartes?"
+options = ["The load balancer turns away the extra requests itself", "Each server carries half of the spike, so the queues stay short", "The load balancer makes each request faster to serve", "The second server only takes over when the first one fails"]
+options_es = ["El propio balanceador rechaza las peticiones de más", "Cada servidor lleva la mitad del pico, así que las colas se quedan cortas", "El balanceador hace que cada petición se sirva más rápido", "El segundo servidor solo toma el relevo cuando falla el primero"]
+options_pt = ["O próprio balanceador de carga recusa as requisições extras", "Cada servidor carrega metade do pico, então as filas ficam curtas", "O balanceador de carga deixa cada requisição mais rápida de servir", "O segundo servidor só assume quando o primeiro falha"]
+answer = 1
+why = "The same crowd is split between two servers, so neither runs out of threads and no request is dropped."
+why_es = "La misma multitud se reparte entre dos servidores, así que a ninguno se le acaban los hilos y no se descarta ninguna petición."
+why_pt = "A mesma multidão é dividida entre dois servidores, então nenhum fica sem threads e nenhuma requisição é descartada."

@@ -2,16 +2,20 @@ id = "keeping-search-in-sync"
 number = 15
 title = "Keeping search in sync"
 title_es = "Mantener la búsqueda sincronizada"
+title_pt = "Mantendo a busca em sincronia"
 summary = "Listings are written to PostgreSQL and searched in Elasticsearch, kept in step by change data capture. The stream between them needs enough partitions to keep up with the changes."
 summary_es = "Los anuncios se escriben en PostgreSQL y se buscan en Elasticsearch, sincronizados mediante captura de cambios. El stream entre ambos necesita particiones suficientes para seguir el ritmo de los cambios."
+summary_pt = "Os anúncios são gravados no PostgreSQL e buscados no Elasticsearch, mantidos em sincronia por change data capture. O stream entre eles precisa de partições suficientes para acompanhar as mudanças."
 problem = "marketplace-search"
 
 [[step]]
 snapshot = "reference.kbarch"
 title = "Write here, search there"
 title_es = "Escribir aquí, buscar allí"
+title_pt = "Grave aqui, busque ali"
 caption = "Updates go to the Listings DB in PostgreSQL; searches go to Elasticsearch. Keeping writes and reads in separate models is called CQRS. Change data capture publishes each committed change to Kafka, and the Indexers copy it into the index. p95 is about 50 ms."
 caption_es = "Las actualizaciones van a la Listings DB en PostgreSQL; las búsquedas, a Elasticsearch. Separar escrituras y lecturas en modelos distintos se llama CQRS. La captura de cambios publica cada cambio confirmado en Kafka, y los Indexers lo copian al índice. La p95 ronda los 50 ms."
+caption_pt = "As atualizações vão para o Listings DB no PostgreSQL; as buscas vão para o Elasticsearch. Manter escritas e leituras em modelos separados se chama CQRS. O change data capture publica cada mudança confirmada no Kafka, e os Indexers a copiam para o índice. A p95 fica em cerca de 50 ms."
 focus = ["db", "cdc", "indexer"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", after = 50.1, target = 200 }
@@ -20,8 +24,10 @@ callout = { metric = "p95_ms", after = 50.1, target = 200 }
 snapshot = "partitions.kbarch"
 title = "A stream too narrow"
 title_es = "Un stream demasiado estrecho"
+title_pt = "Um stream estreito demais"
 caption = "Here Kafka has 6 partitions instead of 24, and a partition hands out one change at a time. Changes arrive faster than they leave, so each update waits longer to reach the index. Searches stay fast, but p95 climbs to about 480 ms."
 caption_es = "Aquí Kafka tiene 6 particiones en vez de 24, y cada partición entrega un cambio cada vez. Los cambios llegan más deprisa de lo que salen, así que cada actualización tarda más en llegar al índice. Las búsquedas siguen rápidas, pero la p95 sube a unos 480 ms."
+caption_pt = "Aqui o Kafka tem 6 partições em vez de 24, e uma partição entrega uma mudança de cada vez. As mudanças chegam mais rápido do que saem, então cada atualização espera mais para chegar ao índice. As buscas continuam rápidas, mas a p95 sobe para cerca de 480 ms."
 focus = ["cdc", "indexer"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", before = 50.1, after = 479 }
@@ -30,8 +36,10 @@ callout = { metric = "p95_ms", before = 50.1, after = 479 }
 snapshot = "reference.kbarch"
 title = "A reindex at peak"
 title_es = "Una reindexación en hora punta"
+title_pt = "Uma reindexação no pico"
 caption = "Back at 24 partitions. From 15 seconds every Elasticsearch call is 30 ms slower for 30 seconds. Changes take longer to index, but the stream still has room, and the Query cache hides most searches: p95 rises to about 143 ms, under the 400 ms limit."
 caption_es = "De vuelta a 24 particiones. Desde los 15 segundos cada llamada a Elasticsearch tarda 30 ms más durante 30 segundos. Los cambios tardan más en indexarse, pero el stream tiene margen, y la Query cache oculta la mayoría de las búsquedas: la p95 sube a unos 143 ms, por debajo del límite de 400 ms."
+caption_pt = "De volta a 24 partições. A partir de 15 segundos, cada chamada ao Elasticsearch fica 30 ms mais lenta por 30 segundos. As mudanças demoram mais para ser indexadas, mas o stream ainda tem folga, e o Query cache esconde a maioria das buscas: a p95 sobe para cerca de 143 ms, abaixo do limite de 400 ms."
 focus = ["cache", "search", "cdc"]
 run = { test = "reindex", start_s = 11 }
 callout = { metric = "p95_ms", after = 143, target = 400 }
@@ -40,8 +48,34 @@ callout = { metric = "p95_ms", after = 143, target = 400 }
 snapshot = "reference.kbarch"
 title = "Reads scale on their own"
 title_es = "Las lecturas escalan por su cuenta"
+title_pt = "As leituras escalam sozinhas"
 caption = "Now most shoppers search for the same few things. The read side, the Query cache in front of the index, absorbs them, and the Listings DB never sees a search. p95 drops to about 38 ms."
 caption_es = "Ahora la mayoría de compradores busca las mismas pocas cosas. El lado de lectura, la Query cache delante del índice, las absorbe, y la Listings DB nunca ve una búsqueda. La p95 baja a unos 38 ms."
+caption_pt = "Agora a maioria dos compradores busca as mesmas poucas coisas. O lado de leitura, o Query cache na frente do índice, as absorve, e o Listings DB nunca vê uma busca. A p95 cai para cerca de 38 ms."
 focus = ["api", "cache", "search"]
 run = { test = "hot-query" }
 callout = { metric = "p95_ms", after = 38, target = 200 }
+
+[[quiz]]
+q = "With 6 Kafka partitions instead of 24, why did p95 climb to about 480 ms while searches stayed fast?"
+q_es = "Con 6 particiones de Kafka en vez de 24, ¿por qué la p95 subió a unos 480 ms mientras las búsquedas seguían rápidas?"
+q_pt = "Com 6 partições no Kafka em vez de 24, por que a p95 subiu para cerca de 480 ms enquanto as buscas continuavam rápidas?"
+options = ["Elasticsearch rebuilt the index after every change", "The Query cache stopped answering searches", "PostgreSQL slowed its writes to match the stream", "Each partition hands out one change at a time, so changes waited longer to reach the index"]
+options_es = ["Elasticsearch reconstruía el índice tras cada cambio", "La Query cache dejó de responder a las búsquedas", "PostgreSQL ralentizó sus escrituras para seguir al flujo", "Cada partición entrega un cambio cada vez, así que los cambios esperaban más para llegar al índice"]
+options_pt = ["O Elasticsearch reconstruía o índice depois de cada mudança", "O Query cache parou de responder às buscas", "O PostgreSQL desacelerou suas escritas para acompanhar o stream", "Cada partição entrega uma mudança de cada vez, então as mudanças esperavam mais para chegar ao índice"]
+answer = 3
+why = "Changes arrived faster than 6 partitions could hand them out, so updates queued on their way to the index; the search side was untouched."
+why_es = "Los cambios llegaban más rápido de lo que 6 particiones podían entregarlos, así que las actualizaciones se encolaban de camino al índice; el lado de búsqueda no se vio afectado."
+why_pt = "As mudanças chegavam mais rápido do que 6 partições conseguiam entregá-las, então as atualizações formavam fila no caminho para o índice; o lado da busca não foi afetado."
+
+[[quiz]]
+q = "In CQRS, why does a surge of identical searches never reach the Listings DB?"
+q_es = "En CQRS, ¿por qué un aluvión de búsquedas idénticas nunca llega a la Listings DB?"
+q_pt = "No CQRS, por que uma enxurrada de buscas idênticas nunca chega ao Listings DB?"
+options = ["Searches go to the read side, where the Query cache in front of the index absorbs them", "Kafka drops duplicate searches before they reach PostgreSQL", "The Indexers answer searches directly from the stream", "PostgreSQL caches every search result in its own memory"]
+options_es = ["Las búsquedas van al lado de lectura, donde la Query cache delante del índice las absorbe", "Kafka descarta las búsquedas duplicadas antes de que lleguen a PostgreSQL", "Los Indexers responden a las búsquedas directamente desde el flujo", "PostgreSQL guarda cada resultado de búsqueda en su propia memoria"]
+options_pt = ["As buscas vão para o lado de leitura, onde o Query cache na frente do índice as absorve", "O Kafka descarta buscas duplicadas antes que cheguem ao PostgreSQL", "Os Indexers respondem às buscas direto do stream", "O PostgreSQL guarda cada resultado de busca na própria memória"]
+answer = 0
+why = "Writes and reads use separate models, so the read side scales on its own: repeated searches hit the Query cache and the write database never sees them."
+why_es = "Escrituras y lecturas usan modelos separados, así que el lado de lectura escala por su cuenta: las búsquedas repetidas aciertan en la Query cache y la base de datos de escritura nunca las ve."
+why_pt = "Escritas e leituras usam modelos separados, então o lado de leitura escala sozinho: buscas repetidas caem no Query cache e o banco de dados de escrita nunca as vê."

@@ -2,16 +2,20 @@ id = "serverless"
 number = 17
 title = "Serverless Function"
 title_es = "Función serverless"
+title_pt = "Função serverless"
 summary = "Runs code per request with no servers to size; new instances pay a cold start."
 summary_es = "Ejecuta código por petición sin servidores que dimensionar; las instancias nuevas pagan un arranque en frío."
+summary_pt = "Executa código por requisição sem servidores para dimensionar; instâncias novas pagam um cold start."
 problem = "url-shortener"
 
 [[step]]
 snapshot = "lambda.kbarch"
 title = "No servers to size"
 title_es = "Sin servidores que dimensionar"
+title_pt = "Nenhum servidor para dimensionar"
 caption = "The redirect logic runs as a Lambda function. On a normal day the warm instances answer each click in a few milliseconds, and there is no instance count to choose."
 caption_es = "La lógica de redirección se ejecuta como función Lambda. En un día normal las instancias calientes responden cada clic en pocos milisegundos, y no hay número de instancias que elegir."
+caption_pt = "A lógica de redirecionamento roda como uma função Lambda. Num dia normal as instâncias quentes respondem a cada clique em poucos milissegundos, e não há número de instâncias para escolher."
 focus = ["app"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", after = 59.9, target = 80 }
@@ -20,8 +24,10 @@ callout = { metric = "p95_ms", after = 59.9, target = 80 }
 snapshot = "lambda.kbarch"
 title = "A spike meets the concurrency limit"
 title_es = "Un pico choca con el límite de concurrencia"
+title_pt = "Um pico encontra o limite de concorrência"
 caption = "When a link goes viral, traffic quadruples. The platform starts new instances, each paying a cold start, until it reaches the account's limit of concurrent executions. Beyond it, invocations are throttled and those clicks fail."
 caption_es = "Cuando un enlace se hace viral, el tráfico se cuadruplica. La plataforma arranca instancias nuevas, cada una con su arranque en frío, hasta llegar al límite de ejecuciones simultáneas de la cuenta. Por encima, las invocaciones se limitan y esos clics fallan."
+caption_pt = "Quando um link viraliza, o tráfego quadruplica. A plataforma inicia instâncias novas, cada uma pagando um cold start, até chegar ao limite de execuções simultâneas da conta. Além dele, as invocações são estranguladas e esses cliques falham."
 focus = ["app"]
 run = { test = "viral", start_s = 16 }
 callout = { metric = "error_rate", after = 0.127, target = 0.001 }

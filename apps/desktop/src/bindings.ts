@@ -194,6 +194,53 @@ async submitDesign(id: string, design: Design, localDay: string) : Promise<Resul
 }
 },
 /**
+ * I3: the brief's answers to an interview's requirement questions.
+ */
+async interviewAnswers(id: string) : Promise<Result<InterviewAnswer[], AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("interview_answers", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * I6: the badges, earned from what the user has done (nothing stored, nothing sent).
+ */
+async badges() : Promise<Result<Badge[], AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("badges") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * I5: open a page's KataBox link in KataBox (`katabox://`, option A of the cross-links
+ * proposal). The URL is built in Rust from the content's snapshot; the system opener starts
+ * KataBox if it's installed, else the answer is `katabox_missing`.
+ */
+async openInKatabox(target: string, kind: KataboxKind, id: string) : Promise<Result<null, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("open_in_katabox", { target, kind, id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * I3: score an interview. The design is judged as Submit judges it, but nothing is recorded
+ * as a submission.
+ */
+async interviewDebrief(id: string, design: Design, asked: InterviewAsk[]) : Promise<Result<InterviewRubric, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("interview_debrief", { id, design, asked }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * M8.5: judge a "same SLO, half the cost" try (the problem's tests, the challenge budget)
  * and record it. Open once the problem is solved.
  */
@@ -704,6 +751,14 @@ async uninstallPack(id: string) : Promise<Result<null, AppError>> {
 
 /** user-defined types **/
 
+/**
+ * One line of a list answer (a request type, an external provider).
+ */
+export type AnswerItem = { name: string; name_es: string; 
+/**
+ * A share (0–1) for request types; a median in ms for providers.
+ */
+value: number }
 export type AppError = { code: AppErrorCode; 
 /**
  * English text: for logs, the developer console and as a fallback.
@@ -833,8 +888,32 @@ export type AppErrorCode =
 /**
  * The lesson recorder couldn't write or check a lesson (the message says why).
  */
-"lesson_invalid"
+"lesson_invalid" | 
+/**
+ * I5: KataBox isn't installed (nothing handles `katabox://`), or this system can't open it.
+ */
+"katabox_missing"
 export type AppInfo = { version: string; dev_data: boolean }
+/**
+ * One badge: earned, or how far along.
+ */
+export type Badge = { 
+/**
+ * Stable id: `<group>[-<track>]-<tier>` (`track-core-2`, `lessons-1`).
+ */
+id: string; group: BadgeGroup; track: string | null; 
+/**
+ * 1 bronze, 2 silver, 3 gold.
+ */
+tier: number; done: number; needed: number; earned: boolean }
+/**
+ * What a badge counts.
+ */
+export type BadgeGroup = 
+/**
+ * Problems solved in a track (`core`, `ai`, `de`): the badge's `track` says which.
+ */
+"track" | "challenges" | "replays" | "lessons" | "estimation" | "interviews"
 export type Bottleneck = { node: string; kind: ComponentKind; from_s: number; utilisation: number; reason: BottleneckReason }
 /**
  * Why the bottleneck card is the bottleneck.
@@ -1132,7 +1211,11 @@ meters?: Meters;
  * Bill instance time only while the card is busy (auto-suspending warehouses).
  */
 active_only?: boolean }
-export type DecideFlow = { id: string; number: number; title: string; title_es: string; intro: string; intro_es: string; 
+/**
+ * Points out of a maximum.
+ */
+export type Criterion = { points: number; max: number }
+export type DecideFlow = { id: string; number: number; title: string; title_es: string; title_pt?: string | null; intro: string; intro_es: string; intro_pt?: string | null; 
 /**
  * The first question's id.
  */
@@ -1144,12 +1227,12 @@ questions: DecideQuestion[] }
 /**
  * One answer: it leads to another question, or ends at a component kind.
  */
-export type DecideOption = { label: string; label_es: string; next?: string | null; result?: ComponentKind | null; 
+export type DecideOption = { label: string; label_es: string; label_pt?: string | null; next?: string | null; result?: ComponentKind | null; 
 /**
  * Why this answer leads there (shown with a result).
  */
-why: string; why_es: string }
-export type DecideQuestion = { id: string; text: string; text_es: string; options: DecideOption[] }
+why: string; why_es: string; why_pt?: string | null }
+export type DecideQuestion = { id: string; text: string; text_es: string; text_pt?: string | null; options: DecideOption[] }
 export type Design = { schema_version: number; id: string; name: string; 
 /**
  * The problem this design solves; `None` in the Sandbox.
@@ -1174,7 +1257,7 @@ export type DraftStep = { design: Design;
  * The snapshot's file name (`naive.kbarch`). Steps with the same name share one file, so
  * they must carry the same design.
  */
-snapshot: string; title: string; title_es: string; caption: string; caption_es: string; focus?: string[]; camera?: Camera | null; run?: StepRun | null; callout?: Callout | null }
+snapshot: string; title: string; title_es: string; title_pt?: string | null; caption: string; caption_es: string; caption_pt?: string | null; focus?: string[]; camera?: Camera | null; run?: StepRun | null; callout?: Callout | null }
 /**
  * A drill as the UI gets it before answering: no answer, no formula, no solution.
  */
@@ -1196,6 +1279,10 @@ solution: string; solution_es: string; inputs: Partial<{ [key in string]: number
  */
 export type EstimateStatus = { problem_id: string; drill_id: string; tries: number; done: boolean }
 export type ExternalBrief = { name: string; median_ms: number; p99_ms: number; rate_limit: number | null }
+/**
+ * A test the design failed, by name.
+ */
+export type FailedTest = { id: string; name: string; name_es: string; hidden: boolean }
 /**
  * Why the first card failed.
  */
@@ -1240,7 +1327,7 @@ export type FlavoursCompared = { flavours: Flavour[]; rows: CompareRow[] }
  * One row of the Find-the-flaw list.
  */
 export type FlawSummary = { id: string; number: number; title: string; title_es: string; kinds: ComponentKind[]; solved: boolean }
-export type GlossaryTerm = { id: string; term: string; term_es: string; definition: string; definition_es: string; 
+export type GlossaryTerm = { id: string; term: string; term_es: string; term_pt?: string | null; definition: string; definition_es: string; definition_pt?: string | null; 
 /**
  * A Guide entry that explains it further.
  */
@@ -1302,6 +1389,24 @@ export type GuidePage = { entry: GuideEntry; md_en: string; md_es: string; read:
  * An index card: the one-line definition and whether it was read.
  */
 export type GuideSummary = { kind: ComponentKind; one_liner: string; one_liner_es: string; read: boolean }
+/**
+ * What the brief answers. `value`/`unit` for a number, `items` for a list; neither for a
+ * question that doesn't change the design ("it doesn't matter here").
+ */
+export type InterviewAnswer = { ask: InterviewAsk; value: number | null; unit: string | null; items: AnswerItem[] }
+/**
+ * A question the candidate may ask. The UI names them (`interview.ask.<id>`); which ones
+ * matter stays here until the debrief.
+ */
+export type InterviewAsk = "peak_rps" | "read_mix" | "latency_target" | "availability" | "budget" | "request_types" | "externals" | "language" | "colours" | "team_size" | "cloud_console"
+/**
+ * The rubric and what the debrief says.
+ */
+export type InterviewRubric = { total: number; requirements: Criterion; slos: Criterion; cost: Criterion; pieces: Criterion; 
+/**
+ * Questions that matter and weren't asked; off-topic questions that were.
+ */
+missed: InterviewAsk[]; off_topic: InterviewAsk[]; failed_tests: FailedTest[]; tests_total: number; cost_month: number; budget: number; missing_pieces: ComponentKind[] }
 export type IssueCode = 
 /**
  * An id is empty, too long, or uses characters outside `[A-Za-z0-9_-]`.
@@ -1407,7 +1512,11 @@ export type LessonCheck = { issues: string[]; callouts: CalloutCheck[] }
 /**
  * A lesson being recorded: the sample's header and its steps, in order.
  */
-export type LessonDraft = { id: string; number: number; title: string; title_es: string; summary: string; summary_es: string; problem?: string | null; steps: DraftStep[] }
+export type LessonDraft = { id: string; number: number; title: string; title_es: string; summary: string; summary_es: string; title_pt?: string | null; summary_pt?: string | null; problem?: string | null; steps: DraftStep[]; 
+/**
+ * The lesson check (I1); the recorder carries it through Load and Export unchanged.
+ */
+quiz?: QuizQuestion[] }
 /**
  * The files an export wrote, relative to the content folder.
  */
@@ -1799,23 +1908,27 @@ export type QuizItem = {
 /**
  * `guide:<kind>:<n>` or `pattern:<id>:<n>` (n = 1..=3).
  */
-id: string; q: string; q_es: string; options: string[]; options_es: string[] }
+id: string; q: string; q_es: string; options: string[]; options_es: string[]; 
+/**
+ * I4: Brazilian Portuguese, when the content has it.
+ */
+q_pt: string | null; options_pt: string[] }
 /**
  * One question as written in content.
  */
-export type QuizQuestion = { q: string; q_es: string; 
+export type QuizQuestion = { q: string; q_es: string; q_pt?: string | null; 
 /**
  * Three or four options; `answer` is the index of the right one.
  */
-options: string[]; options_es: string[]; answer: number; 
+options: string[]; options_es: string[]; options_pt: string[]; answer: number; 
 /**
  * Why the answer is right (shown after answering).
  */
-why: string; why_es: string }
+why: string; why_es: string; why_pt?: string | null }
 /**
  * What answering returns.
  */
-export type QuizResult = { correct: boolean; answer: number; why: string; why_es: string; 
+export type QuizResult = { correct: boolean; answer: number; why: string; why_es: string; why_pt: string | null; 
 /**
  * When the question comes back for review (`YYYY-MM-DD`); None if it won't.
  */
@@ -1940,7 +2053,7 @@ export type SampleDef = { id: string;
 /**
  * Gallery order.
  */
-number: number; title: string; title_es: string; summary: string; summary_es: string; 
+number: number; title: string; title_es: string; title_pt?: string | null; summary: string; summary_es: string; summary_pt?: string | null; 
 /**
  * The problem whose tests the steps play (`run.test`), if any.
  */
@@ -1952,11 +2065,20 @@ tour?: boolean;
 /**
  * `[[step]]` tables in the TOML.
  */
-steps: StoryStep[] }
+steps: StoryStep[]; 
+/**
+ * I1 (ADR 0013): the lesson check, two multiple-choice questions after the last step
+ * (`[[quiz]]`, the Guide's quiz format). Samples have them; concept cards don't.
+ */
+quiz: QuizQuestion[] }
 /**
  * A gallery card: the text, and the first step's design and traffic for the preview.
  */
-export type SampleSummary = { id: string; number: number; title: string; title_es: string; summary: string; summary_es: string; tour: boolean; steps: number; problem: string | null; preview: Design; preview_run: StepRun | null }
+export type SampleSummary = { id: string; number: number; title: string; title_es: string; summary: string; summary_es: string; 
+/**
+ * I4: Brazilian Portuguese, when the lesson has it.
+ */
+title_pt: string | null; summary_pt: string | null; tour: boolean; steps: number; problem: string | null; preview: Design; preview_run: StepRun | null }
 /**
  * The traffic presets of the Sandbox's Run menu.
  */
@@ -2113,7 +2235,11 @@ export type StoryStep = {
 /**
  * A `.kbarch` file in the story's folder.
  */
-snapshot: string; title: string; title_es: string; caption: string; caption_es: string; 
+snapshot: string; title: string; title_es: string; 
+/**
+ * I4: Brazilian Portuguese (optional; English shows where it's missing).
+ */
+title_pt?: string | null; caption: string; caption_es: string; caption_pt?: string | null; 
 /**
  * Node ids in the spotlight; the rest dims. Empty: nothing dims.
  */

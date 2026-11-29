@@ -2,16 +2,20 @@ id = "the-skewed-join"
 number = 37
 title = "The skewed join"
 title_es = "El join sesgado"
+title_pt = "O join desbalanceado"
 summary = "One seller's orders make a single giant task, and the nightly join waits on it. Salting splits the hot key into pieces, so the job spreads evenly and survives losing its spot executors."
 summary_es = "Los pedidos de un vendedor forman una sola tarea gigante, y el join nocturno la espera. El salting divide la clave caliente en trozos, así que el trabajo se reparte por igual y sobrevive a perder sus ejecutores spot."
+summary_pt = "Os pedidos de um vendedor formam uma única tarefa gigante, e o join noturno espera por ela. O salting divide a chave quente em pedaços, então o job se espalha por igual e sobrevive à perda dos seus executores spot."
 problem = "de-skewed-join"
 
 [[step]]
 snapshot = "naive.kbarch"
 title = "One giant task"
 title_es = "Una tarea gigante"
+title_pt = "Uma tarefa gigante"
 caption = "The join runs one task per seller, and the biggest seller's task dwarfs the rest. One executor works on it while the others finish early and wait. Speculative execution and spare nodes can't split it. Snowflake stays awake for the report: about $1,080 a month."
 caption_es = "El join lanza una tarea por vendedor, y la del vendedor más grande es enorme al lado de las demás. Un ejecutor trabaja en ella mientras los otros acaban pronto y esperan. La ejecución especulativa y los nodos de sobra no la dividen. Snowflake sigue despierto para el informe: unos 1080 $ al mes."
+caption_pt = "O join roda uma tarefa por vendedor, e a tarefa do maior vendedor é muito maior que as outras. Um executor trabalha nela enquanto os outros terminam cedo e esperam. A execução especulativa e os nós de sobra não conseguem dividi-la. O Snowflake fica acordado para o relatório: cerca de $1.080 por mês."
 focus = ["spark", "wh"]
 run = { test = "normal" }
 callout = { metric = "cost_month", after = 1080, target = 1880 }
@@ -20,8 +24,10 @@ callout = { metric = "cost_month", after = 1080, target = 1880 }
 snapshot = "naive.kbarch"
 title = "Spot executors taken back"
 title_es = "Te quitan los ejecutores spot"
+title_pt = "Executores spot retomados"
 caption = "Late in the night every spot executor is taken back for 15 minutes. The giant task was still running, so it starts again from zero when they return. One task sets the whole job's length, and the job ends after the 480 s deadline."
 caption_es = "Al final de la noche te quitan todos los ejecutores spot durante 15 minutos. La tarea gigante seguía en marcha, así que vuelve a empezar desde cero cuando regresan. Una sola tarea marca la duración de todo el trabajo, que acaba después del plazo de 480 s."
+caption_pt = "Tarde da noite, todos os executores spot são retomados por 15 minutos. A tarefa gigante ainda estava rodando, então ela recomeça do zero quando eles voltam. Uma tarefa define a duração do job inteiro, e o job termina depois do prazo de 480 s."
 focus = ["spark"]
 run = { test = "spot-late", start_s = 266 }
 
@@ -29,8 +35,10 @@ run = { test = "spot-late", start_s = 266 }
 snapshot = "salted.kbarch"
 title = "Salt the hot key"
 title_es = "Añadir sal a la clave caliente"
+title_pt = "Salgue a chave quente"
 caption = "Salting adds a random value to the hot key, splitting each of the biggest tasks into 16 pieces that many executors share. The job spreads evenly and ends before the reclaim. Snowflake sleeps sooner: about $857 a month instead of $1,030."
 caption_es = "El salting añade un valor aleatorio a la clave caliente y divide cada una de las tareas más grandes en 16 trozos que se reparten muchos ejecutores. El trabajo se reparte por igual y acaba antes de que te quiten los ejecutores. Snowflake se duerme antes: unos 857 $ al mes en lugar de 1030 $."
+caption_pt = "O salting adiciona um valor aleatório à chave quente, dividindo cada uma das maiores tarefas em 16 pedaços que muitos executores compartilham. O job se espalha por igual e termina antes da retomada. O Snowflake dorme mais cedo: cerca de $857 por mês em vez de $1.030."
 focus = ["spark", "wh"]
 run = { test = "spot-late", start_s = 266 }
 callout = { metric = "cost_month", before = 1030, after = 857, target = 1880 }
@@ -39,8 +47,34 @@ callout = { metric = "cost_month", before = 1030, after = 857, target = 1880 }
 snapshot = "salted.kbarch"
 title = "Taken back early"
 title_es = "Te los quitan pronto"
+title_pt = "Retomados cedo"
 caption = "Now every spot executor is taken back for two hours, early in the night. The salted pieces are small, so the reclaim costs only the pieces that were running, and the job still meets the 480 s deadline. The month costs about $990."
 caption_es = "Ahora te quitan todos los ejecutores spot durante dos horas, al principio de la noche. Los trozos son pequeños, así que solo se pierden los que estaban en marcha, y el trabajo sigue cumpliendo el plazo de 480 s. El mes cuesta unos 990 $."
+caption_pt = "Agora todos os executores spot são retomados por duas horas, no começo da noite. Os pedaços com salting são pequenos, então a retomada custa só os pedaços que estavam rodando, e o job ainda cumpre o prazo de 480 s. O mês custa cerca de $990."
 focus = ["spark", "wh"]
 run = { test = "spot-early", start_s = 56 }
 callout = { metric = "cost_month", after = 990, target = 1880 }
+
+[[quiz]]
+q = "When the spot executors are taken back late in the night, why does the whole job miss its deadline?"
+q_es = "Cuando te quitan los ejecutores spot al final de la noche, ¿por qué todo el trabajo incumple su plazo?"
+q_pt = "Quando os executores spot são retomados tarde da noite, por que o job inteiro perde o prazo?"
+options = ["Snowflake stops accepting writes while executors are away", "Speculative execution copies every task and doubles the work", "The giant task restarts from zero, and that one task sets the whole job's length", "The small tasks are lost and run again one by one"]
+options_es = ["Snowflake deja de aceptar escrituras mientras no están los ejecutores", "La ejecución especulativa copia cada tarea y duplica el trabajo", "La tarea gigante vuelve a empezar de cero, y esa sola tarea marca la duración de todo el trabajo", "Las tareas pequeñas se pierden y se repiten una a una"]
+options_pt = ["O Snowflake para de aceitar escritas enquanto os executores estão fora", "A execução especulativa copia cada tarefa e dobra o trabalho", "A tarefa gigante recomeça do zero, e essa única tarefa define a duração do job inteiro", "As tarefas pequenas se perdem e rodam de novo uma por uma"]
+answer = 2
+why = "The join runs one task per seller and the biggest one dwarfs the rest; losing it late means starting it over, and the job cannot end before it does."
+why_es = "El join ejecuta una tarea por vendedor y la mayor eclipsa a las demás; perderla tarde obliga a empezarla de nuevo, y el trabajo no puede terminar antes que ella."
+why_pt = "O join roda uma tarefa por vendedor e a maior é muito maior que as outras; perdê-la tarde significa recomeçá-la, e o job não pode terminar antes dela."
+
+[[quiz]]
+q = "Why does a salted job survive even a two-hour reclaim early in the night?"
+q_es = "¿Por qué un trabajo con sal aguanta incluso que te quiten los ejecutores dos horas al principio de la noche?"
+q_pt = "Por que um job com salting sobrevive até a uma retomada de duas horas no começo da noite?"
+options = ["The pieces are small, so a reclaim costs only the pieces that were running", "Salting moves the hot key onto on-demand executors", "Salting skips the biggest seller until the report is done", "Snowflake finishes the join while the executors are away"]
+options_es = ["Los trozos son pequeños, así que perder los ejecutores solo cuesta los trozos que estaban en marcha", "El salting lleva la clave caliente a ejecutores bajo demanda", "El salting se salta al vendedor más grande hasta que acaba el informe", "Snowflake termina el join mientras no están los ejecutores"]
+options_pt = ["Os pedaços são pequenos, então uma retomada custa só os pedaços que estavam rodando", "O salting move a chave quente para executores sob demanda", "O salting pula o maior vendedor até o relatório ficar pronto", "O Snowflake termina o join enquanto os executores estão fora"]
+answer = 0
+why = "Salting splits each of the biggest tasks into 16 pieces that many executors share, so losing executors redoes only small pieces and the job still meets the 480 s deadline."
+why_es = "El salting divide cada una de las tareas más grandes en 16 trozos que comparten muchos ejecutores, así que perder ejecutores solo repite trozos pequeños y el trabajo sigue cumpliendo el plazo de 480 s."
+why_pt = "O salting divide cada uma das maiores tarefas em 16 pedaços que muitos executores compartilham, então perder executores refaz só pedaços pequenos e o job ainda cumpre o prazo de 480 s."

@@ -111,6 +111,10 @@ one snapshot, dims everything but its `focus` cards, plays a test of the sample'
 optional `before` (the same run on the previous step's design) and `target`. Captions are short and concrete, and
 every number in them is measured.
 
+Every lesson ends with a **lesson check**: exactly two `[[quiz]]` tables after the last step, in the Guide's quiz
+format (ADR 0013). The questions test the lesson's point and use only numbers the captions state. Concept cards
+(the same format, in `content/concepts/<kind>/`) have no quiz.
+
 **Lesson recorder** (development builds): turn on Settings → Developer → Lesson recorder, and a panel opens on the
 Sandbox and problem pages.
 1. Set up the canvas (open the problem's naive or reference design, or build one), select the cards to focus, and

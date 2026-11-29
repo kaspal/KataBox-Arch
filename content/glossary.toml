@@ -5,489 +5,613 @@
 id = "p95"
 term = "p95"
 term_es = "p95"
+term_pt = "p95"
 definition = "The 95th percentile latency: 95 in every 100 requests are at least this fast, and the slowest 5 are slower. Targets use it because an average hides the slow tail."
 definition_es = "La latencia del percentil 95: 95 de cada 100 peticiones son al menos así de rápidas, y las 5 más lentas tardan más. Los objetivos la usan porque la media oculta la cola lenta."
+definition_pt = "A latência do percentil 95: 95 de cada 100 requisições são pelo menos tão rápidas quanto ela, e as 5 mais lentas demoram mais. As metas a usam porque a média esconde a cauda lenta."
 see = "metrics"
 
 [[term]]
 id = "latency"
 term = "Latency"
 term_es = "Latencia"
+term_pt = "Latência"
 definition = "How long one request takes, from the moment it is sent until the answer arrives. It includes the time spent waiting in queues, not only the work."
 definition_es = "Lo que tarda una petición, desde que se envía hasta que llega la respuesta. Incluye el tiempo de espera en colas, no solo el trabajo."
+definition_pt = "Quanto tempo uma requisição leva, do momento em que é enviada até a resposta chegar. Inclui o tempo de espera em filas, não só o trabalho."
 
 [[term]]
 id = "throughput"
 term = "Throughput"
 term_es = "Rendimiento"
+term_pt = "Vazão"
 definition = "How much work a system finishes per unit of time, such as requests per second. Pushing throughput close to capacity makes latency climb."
 definition_es = "Cuánto trabajo termina un sistema por unidad de tiempo, como peticiones por segundo. Acercar el rendimiento a la capacidad hace subir la latencia."
+definition_pt = "Quanto trabalho um sistema conclui por unidade de tempo, como requisições por segundo. Levar a vazão para perto da capacidade faz a latência subir."
 see = "app"
 
 [[term]]
 id = "availability"
 term = "Availability"
 term_es = "Disponibilidad"
+term_pt = "Disponibilidade"
 definition = "The share of requests, or of time, in which the system answers correctly. It is usually written as a number of nines."
 definition_es = "La fracción de peticiones, o de tiempo, en la que el sistema responde bien. Se suele expresar como un número de nueves."
+definition_pt = "A fração de requisições, ou de tempo, em que o sistema responde corretamente. Costuma ser expressa como um número de noves."
 
 [[term]]
 id = "slo"
 term = "SLO"
 term_es = "SLO"
+term_pt = "SLO"
 definition = "A service level objective: a target the system must meet, such as a p95 latency or an availability. Each problem grades your design against its SLOs."
 definition_es = "Un objetivo de nivel de servicio (service level objective): una meta que el sistema debe cumplir, como una latencia p95 o una disponibilidad. Cada problema evalúa tu diseño frente a sus SLO."
+definition_pt = "Um objetivo de nível de serviço (service level objective): uma meta que o sistema precisa cumprir, como uma latência p95 ou uma disponibilidade. Cada problema avalia o seu design em relação aos SLOs dele."
 
 [[term]]
 id = "idempotent"
 term = "Idempotent"
 term_es = "Idempotente"
+term_pt = "Idempotente"
 definition = "An operation is idempotent when doing it twice has the same effect as doing it once. Consumers must be idempotent wherever a message can arrive more than once."
 definition_es = "Una operación es idempotente cuando hacerla dos veces tiene el mismo efecto que hacerla una. Los consumidores deben ser idempotentes siempre que un mensaje pueda llegar más de una vez."
+definition_pt = "Uma operação é idempotente quando fazê-la duas vezes tem o mesmo efeito que fazê-la uma vez. Os consumidores precisam ser idempotentes sempre que uma mensagem puder chegar mais de uma vez."
 see = "queue"
 
 [[term]]
 id = "at-least-once"
 term = "At least once"
 term_es = "Al menos una vez"
+term_pt = "Pelo menos uma vez"
 definition = "A delivery promise: no message is lost, but some may arrive twice after a retry. It is the usual promise of queues and streams."
 definition_es = "Una garantía de entrega: no se pierde ningún mensaje, pero alguno puede llegar dos veces tras un reintento. Es la garantía habitual de colas y streams."
+definition_pt = "Uma garantia de entrega: nenhuma mensagem se perde, mas alguma pode chegar duas vezes após uma nova tentativa. É a garantia habitual de filas e streams."
 see = "queue"
 
 [[term]]
 id = "backpressure"
 term = "Backpressure"
 term_es = "Contrapresión"
+term_pt = "Contrapressão (backpressure)"
 definition = "A slow stage pushes back on the stage before it, by refusing or delaying new work, instead of piling up work it cannot finish."
 definition_es = "Una etapa lenta frena a la anterior, rechazando o retrasando trabajo nuevo, en lugar de acumular trabajo que no puede terminar."
+definition_pt = "Uma etapa lenta segura a etapa anterior, recusando ou atrasando trabalho novo, em vez de acumular trabalho que não consegue terminar."
 
 [[term]]
 id = "backlog"
 term = "Backlog"
 term_es = "Cola pendiente"
+term_pt = "Backlog"
 definition = "Work that has arrived but is not done yet, such as messages waiting in a queue. On a stream, how far the readers are behind is often called consumer lag."
 definition_es = "Trabajo que ha llegado pero aún no se ha hecho, como los mensajes que esperan en una cola. En un stream, lo retrasados que van los lectores se suele llamar consumer lag."
+definition_pt = "Trabalho que já chegou mas ainda não foi feito, como as mensagens esperando em uma fila. Em um stream, o quanto os leitores estão atrasados costuma ser chamado de consumer lag."
 see = "queue"
 
 [[term]]
 id = "load-levelling"
 term = "Load levelling"
 term_es = "Nivelación de carga"
+term_pt = "Nivelamento de carga"
 definition = "Putting a queue between a bursty source and the workers, so the workers take the work at a steady pace and a burst becomes a backlog instead of errors."
 definition_es = "Poner una cola entre una fuente con ráfagas y los workers, para que estos tomen el trabajo a un ritmo constante y una ráfaga se convierta en cola pendiente en lugar de errores."
+definition_pt = "Colocar uma fila entre uma fonte com rajadas e os workers, para que os workers peguem o trabalho em um ritmo constante e uma rajada vire backlog em vez de erros."
 see = "queue"
 
 [[term]]
 id = "backoff"
 term = "Backoff"
 term_es = "Espera entre reintentos (backoff)"
+term_pt = "Espera entre novas tentativas (backoff)"
 definition = "Waiting longer before each new retry, often doubling the wait. It gives a failing dependency time to recover instead of hitting it again at once."
 definition_es = "Esperar más antes de cada nuevo reintento, a menudo el doble. Da tiempo a una dependencia que falla para recuperarse en lugar de volver a golpearla al momento."
+definition_pt = "Esperar mais antes de cada nova tentativa, muitas vezes dobrando a espera. Dá a uma dependência com falha tempo para se recuperar, em vez de atingi-la de novo na hora."
 see = "queue"
 
 [[term]]
 id = "dead-letter-queue"
 term = "Dead-letter queue"
 term_es = "Cola de mensajes fallidos"
+term_pt = "Fila de mensagens mortas (DLQ)"
 definition = "A side queue for messages that failed every retry. They wait there to be inspected or replayed instead of being lost or blocking the main queue."
 definition_es = "Una cola aparte para los mensajes que fallaron todos los reintentos. Esperan ahí a que alguien los revise o los reprocese, en lugar de perderse o bloquear la cola principal."
+definition_pt = "Uma fila à parte para as mensagens que falharam em todas as novas tentativas. Elas esperam ali para ser examinadas ou reprocessadas, em vez de se perderem ou bloquearem a fila principal."
 see = "dlq"
 
 [[term]]
 id = "visibility-timeout"
 term = "Visibility timeout"
 term_es = "Tiempo de espera de visibilidad"
+term_pt = "Timeout de visibilidade"
 definition = "While a consumer works on a message, the queue hides it from the others. If the consumer has not confirmed it when this time runs out, the message comes back for another try."
 definition_es = "Mientras un consumidor trabaja en un mensaje, la cola lo oculta a los demás. Si el consumidor no lo ha confirmado cuando se agota este tiempo, el mensaje vuelve para otro intento."
+definition_pt = "Enquanto um consumidor trabalha em uma mensagem, a fila a esconde dos outros. Se o consumidor não a tiver confirmado quando esse tempo acabar, a mensagem volta para outra tentativa."
 see = "queue"
 
 [[term]]
 id = "partition"
 term = "Partition"
 term_es = "Partición"
+term_pt = "Partição"
 definition = "One slice of a data store or stream. A key always lands on the same partition, so order and load are decided per partition."
 definition_es = "Una parte de un almacén de datos o de un stream. Una clave cae siempre en la misma partición, así que el orden y la carga se deciden por partición."
+definition_pt = "Uma fatia de um armazenamento de dados ou de um stream. Uma chave sempre cai na mesma partição, então a ordem e a carga são decididas por partição."
 see = "stream"
 
 [[term]]
 id = "hot-partition"
 term = "Hot partition"
 term_es = "Partición caliente"
+term_pt = "Partição quente"
 definition = "A partition that gets far more traffic than the others, often because of one busy key. It becomes the bottleneck while the rest sit idle."
 definition_es = "Una partición que recibe mucho más tráfico que las demás, a menudo por una clave muy activa. Se convierte en el cuello de botella mientras el resto está ocioso."
+definition_pt = "Uma partição que recebe muito mais tráfego que as outras, muitas vezes por causa de uma chave muito movimentada. Ela vira o gargalo enquanto o resto fica ocioso."
 see = "nosql"
 
 [[term]]
 id = "hot-key"
 term = "Hot key"
 term_es = "Clave caliente"
+term_pt = "Chave quente"
 definition = "A single key that gets a large share of the reads or writes, such as a celebrity's profile. More partitions do not help, because the key always lands on the same one."
 definition_es = "Una sola clave que se lleva gran parte de las lecturas o escrituras, como el perfil de un famoso. Más particiones no ayudan, porque la clave cae siempre en la misma."
+definition_pt = "Uma única chave que recebe grande parte das leituras ou escritas, como o perfil de uma celebridade. Mais partições não ajudam, porque a chave sempre cai na mesma."
 see = "nosql"
 
 [[term]]
 id = "sharding"
 term = "Sharding"
 term_es = "Sharding"
+term_pt = "Sharding"
 definition = "Splitting data by key across several databases, each owning a slice. It spreads writes, but queries that span shards get harder."
 definition_es = "Repartir los datos por clave entre varias bases de datos, cada una dueña de una parte (particionado). Reparte las escrituras, pero las consultas que cruzan particiones se complican."
+definition_pt = "Dividir os dados por chave entre vários bancos de dados, cada um dono de uma fatia. Distribui as escritas, mas as consultas que atravessam shards ficam mais difíceis."
 see = "sql"
 
 [[term]]
 id = "read-replica"
 term = "Read replica"
 term_es = "Réplica de lectura"
+term_pt = "Réplica de leitura"
 definition = "A copy of a database that follows the primary and serves reads. It takes read load off the primary and can take over if the primary dies."
 definition_es = "Una copia de una base de datos que sigue a la principal y sirve lecturas. Quita carga de lectura a la principal y puede sustituirla si cae."
+definition_pt = "Uma cópia de um banco de dados que acompanha o primário e serve leituras. Tira carga de leitura do primário e pode assumir o lugar dele se ele cair."
 see = "sql"
 
 [[term]]
 id = "replication-lag"
 term = "Replication lag"
 term_es = "Retraso de replicación"
+term_pt = "Atraso de replicação"
 definition = "The delay between a write on the primary and its arrival on a replica. A read from a replica during that delay returns the old value."
 definition_es = "El retraso entre una escritura en la principal y su llegada a una réplica. Una lectura de la réplica durante ese retraso devuelve el valor antiguo."
+definition_pt = "O atraso entre uma escrita no primário e a chegada dela a uma réplica. Uma leitura da réplica durante esse atraso devolve o valor antigo."
 see = "sql"
 
 [[term]]
 id = "eventual-consistency"
 term = "Eventual consistency"
 term_es = "Consistencia eventual"
+term_pt = "Consistência eventual"
 definition = "Copies of the data agree in the end, but a read right after a write may still see the old value for a short while."
 definition_es = "Las copias de los datos acaban coincidiendo, pero una lectura justo después de una escritura puede ver aún el valor antiguo durante un rato."
+definition_pt = "As cópias dos dados acabam concordando, mas uma leitura logo depois de uma escrita ainda pode ver o valor antigo por um tempinho."
 see = "nosql"
 
 [[term]]
 id = "stale-read"
 term = "Stale read"
 term_es = "Lectura obsoleta"
+term_pt = "Leitura desatualizada"
 definition = "A read that returns a value older than the latest write, from a cache, a CDN or a replica that has not caught up yet."
 definition_es = "Una lectura que devuelve un valor más antiguo que la última escritura, desde una caché, una CDN o una réplica que aún no se ha puesto al día."
+definition_pt = "Uma leitura que devolve um valor mais antigo que a última escrita, vindo de um cache, de uma CDN ou de uma réplica que ainda não se atualizou."
 see = "cache"
 
 [[term]]
 id = "failover"
 term = "Failover"
 term_es = "Failover"
+term_pt = "Failover"
 definition = "Moving the work to a standby when the active server dies, such as promoting a replica to primary. Requests can fail until it completes."
 definition_es = "Pasar el trabajo a un servidor de reserva cuando el activo cae (conmutación por error), por ejemplo ascender una réplica a principal. Las peticiones pueden fallar hasta que termina."
+definition_pt = "Passar o trabalho para um servidor de reserva quando o ativo cai, como promover uma réplica a primário. As requisições podem falhar até ele terminar."
 see = "sql"
 
 [[term]]
 id = "single-point-of-failure"
 term = "Single point of failure"
 term_es = "Punto único de fallo"
+term_pt = "Ponto único de falha"
 definition = "One part whose failure takes the whole system down with it. Adding a second copy, with a way to switch to it, removes it."
 definition_es = "Una pieza cuyo fallo tumba todo el sistema con ella. Se elimina añadiendo una segunda copia y una forma de pasar a ella."
+definition_pt = "Uma peça cuja falha derruba o sistema inteiro junto com ela. Ele é eliminado adicionando uma segunda cópia, com uma forma de passar para ela."
 see = "lb"
 
 [[term]]
 id = "health-check"
 term = "Health check"
 term_es = "Comprobación de salud"
+term_pt = "Health check"
 definition = "A regular probe that asks each server whether it is alive and ready. Servers that fail it are taken out of rotation until they pass again."
 definition_es = "Una sonda periódica que pregunta a cada servidor si está vivo y listo. Los que no la pasan salen de la rotación hasta que vuelven a pasarla."
+definition_pt = "Uma sondagem periódica que pergunta a cada servidor se ele está vivo e pronto. Os servidores que falham nela saem da rotação até passarem de novo."
 see = "lb"
 
 [[term]]
 id = "circuit-breaker"
 term = "Circuit breaker"
 term_es = "Circuit breaker"
+term_pt = "Circuit breaker"
 definition = "A switch around calls to a dependency. After enough failures it stops calling and fails fast for a while, then lets a few calls through to test recovery."
 definition_es = "Un interruptor alrededor de las llamadas a una dependencia. Tras suficientes fallos deja de llamar y falla rápido durante un rato, y luego deja pasar unas pocas llamadas para probar si se ha recuperado."
+definition_pt = "Um interruptor em volta das chamadas a uma dependência. Depois de falhas suficientes, ele para de chamar e falha rápido por um tempo, e depois deixa passar algumas chamadas para testar se houve recuperação."
 
 [[term]]
 id = "autoscaling"
 term = "Autoscaling"
 term_es = "Autoescalado"
+term_pt = "Autoscaling"
 definition = "Adding or removing instances as the load changes, between a minimum and a maximum. New instances take a while to arrive, so a sudden spike still hurts."
 definition_es = "Añadir o quitar instancias según cambia la carga, entre un mínimo y un máximo. Las instancias nuevas tardan en llegar, así que un pico repentino sigue haciendo daño."
+definition_pt = "Adicionar ou remover instâncias conforme a carga muda, entre um mínimo e um máximo. Instâncias novas demoram a chegar, então um pico repentino ainda machuca."
 see = "autoscale"
 
 [[term]]
 id = "cold-start"
 term = "Cold start"
 term_es = "Arranque en frío"
+term_pt = "Partida a frio (cold start)"
 definition = "The extra wait while a new instance boots before it can serve its first request. Serverless functions pay it when concurrency climbs."
 definition_es = "La espera extra mientras arranca una instancia nueva antes de atender su primera petición. Las funciones serverless la pagan cuando sube la concurrencia."
+definition_pt = "A espera extra enquanto uma instância nova inicializa antes de poder atender sua primeira requisição. As funções serverless pagam por ela quando a concorrência sobe."
 see = "serverless"
 
 [[term]]
 id = "fan-out"
 term = "Fan-out"
 term_es = "Fan-out"
+term_pt = "Fan-out"
 definition = "One event turning into many copies or tasks, such as a post delivered to every follower's feed. The load multiplies by the number of targets."
 definition_es = "Un evento que se convierte en muchas copias o tareas (difusión), como una publicación que llega al feed de cada seguidor. La carga se multiplica por el número de destinos."
+definition_pt = "Um evento que vira muitas cópias ou tarefas, como uma publicação entregue no feed de cada seguidor. A carga se multiplica pelo número de destinos."
 see = "pubsub"
 
 [[term]]
 id = "hit-rate"
 term = "Hit rate"
 term_es = "Tasa de aciertos"
+term_pt = "Taxa de acerto"
 definition = "The share of reads a cache or CDN answers from its own copy. Every miss goes on to the database or the origin."
 definition_es = "La fracción de lecturas que una caché o una CDN responde con su propia copia. Cada fallo sigue hacia la base de datos o el origen."
+definition_pt = "A fração de leituras que um cache ou uma CDN responde com a própria cópia. Cada falha segue para o banco de dados ou para a origem."
 see = "cache"
 
 [[term]]
 id = "ttl"
 term = "TTL"
 term_es = "TTL"
+term_pt = "TTL"
 definition = "Time to live: how long a cached copy is kept before it expires. A longer TTL gives more hits and older data."
 definition_es = "Tiempo de vida (time to live): cuánto se guarda una copia cacheada antes de caducar. Un TTL más largo da más aciertos y datos más antiguos."
+definition_pt = "Tempo de vida (time to live): por quanto tempo uma cópia em cache é guardada antes de expirar. Um TTL mais longo dá mais acertos e dados mais antigos."
 see = "cache"
 
 [[term]]
 id = "cache-stampede"
 term = "Cache stampede"
 term_es = "Estampida de caché"
+term_pt = "Estouro de cache (cache stampede)"
 definition = "A popular entry expires and many requests miss at the same moment, so they all hit the database together."
 definition_es = "Una entrada popular caduca y muchas peticiones fallan a la vez, así que todas van juntas a la base de datos."
+definition_pt = "Uma entrada popular expira e muitas requisições falham no cache ao mesmo tempo, então todas vão juntas ao banco de dados."
 see = "cache"
 
 [[term]]
 id = "cache-aside"
 term = "Cache-aside"
 term_es = "Cache-aside"
+term_pt = "Cache-aside"
 definition = "The app reads the cache first; on a miss it reads the database and stores the answer in the cache for the next read."
 definition_es = "La aplicación lee primero la caché; si falla, lee la base de datos y guarda la respuesta en la caché para la siguiente lectura."
+definition_pt = "A aplicação lê primeiro o cache; se falhar, lê o banco de dados e guarda a resposta no cache para a próxima leitura."
 see = "cache"
 
 [[term]]
 id = "write-through"
 term = "Write through"
 term_es = "Escritura a través de la caché (write-through)"
+term_pt = "Escrita através do cache (write-through)"
 definition = "Every write updates the cache as well as the database, so the cache does not serve the old value after a change."
 definition_es = "Cada escritura actualiza la caché además de la base de datos, para que la caché no sirva el valor antiguo tras un cambio."
+definition_pt = "Toda escrita atualiza o cache além do banco de dados, para que o cache não sirva o valor antigo depois de uma mudança."
 see = "cache"
 
 [[term]]
 id = "origin"
 term = "Origin"
 term_es = "Origen"
+term_pt = "Origem"
 definition = "The servers or storage that hold the real content behind a CDN. The CDN fetches from the origin on a miss."
 definition_es = "Los servidores o el almacenamiento con el contenido real detrás de una CDN. La CDN pide al origen cuando falla."
+definition_pt = "Os servidores ou o armazenamento com o conteúdo real por trás de uma CDN. A CDN busca na origem quando falha."
 see = "cdn"
 
 [[term]]
 id = "signed-url"
 term = "Signed URL"
 term_es = "URL firmada"
+term_pt = "URL assinada"
 definition = "A link that grants access to one stored file for a limited time. Clients use it to upload or download straight from object storage, without passing the bytes through your app."
 definition_es = "Un enlace que da acceso a un fichero guardado durante un tiempo limitado. Los clientes lo usan para subir o descargar directamente del almacenamiento de objetos, sin pasar los bytes por tu aplicación."
+definition_pt = "Um link que dá acesso a um arquivo guardado por um tempo limitado. Os clientes o usam para enviar ou baixar direto do armazenamento de objetos, sem passar os bytes pela sua aplicação."
 see = "object"
 
 [[term]]
 id = "rate-limit"
 term = "Rate limit"
 term_es = "Límite de tasa"
+term_pt = "Limite de taxa"
 definition = "A cap on how many requests one caller may send in a period. Requests above it are refused early, so one caller cannot starve the rest."
 definition_es = "Un tope a cuántas peticiones puede enviar un cliente en un periodo. Las que lo superan se rechazan pronto, para que un cliente no deje sin servicio al resto."
+definition_pt = "Um teto de quantas requisições um cliente pode enviar em um período. As que passam dele são recusadas cedo, para que um cliente não deixe os outros sem atendimento."
 see = "ratelimit"
 
 [[term]]
 id = "token-bucket"
 term = "Token bucket"
 term_es = "Cubeta de tokens"
+term_pt = "Balde de tokens (token bucket)"
 definition = "A rate limit where each key has a bucket that refills with tokens at a steady rate. Each request spends one token, and the bucket size sets how big a burst may be."
 definition_es = "Un límite de tasa en el que cada clave tiene una cubeta que se rellena de tokens a un ritmo constante. Cada petición gasta un token, y el tamaño de la cubeta marca lo grande que puede ser una ráfaga."
+definition_pt = "Um limite de taxa em que cada chave tem um balde que se enche de tokens em um ritmo constante. Cada requisição gasta um token, e o tamanho do balde define o quão grande uma rajada pode ser."
 see = "ratelimit"
 
 [[term]]
 id = "shedding"
 term = "Shedding"
 term_es = "Descarte de carga"
+term_pt = "Descarte de carga (shedding)"
 definition = "Refusing some requests on purpose when there is more load than capacity, so the rest are still served on time."
 definition_es = "Rechazar a propósito algunas peticiones cuando hay más carga que capacidad, para que el resto se siga atendiendo a tiempo."
+definition_pt = "Recusar de propósito algumas requisições quando há mais carga que capacidade, para que o resto continue sendo atendido a tempo."
 see = "ratelimit"
 
 [[term]]
 id = "change-data-capture"
 term = "Change data capture"
 term_es = "Captura de cambios (change data capture)"
+term_pt = "Captura de mudanças (change data capture)"
 definition = "Reading a database's own change log and turning each change into an event for other systems, without changing the app's writes."
 definition_es = "Leer el registro de cambios de la propia base de datos y convertir cada cambio en un evento para otros sistemas, sin tocar las escrituras de la aplicación."
+definition_pt = "Ler o log de mudanças do próprio banco de dados e transformar cada mudança em um evento para outros sistemas, sem mexer nas escritas da aplicação."
 see = "stream"
 
 [[term]]
 id = "outbox"
 term = "Outbox"
 term_es = "Outbox"
+term_pt = "Outbox"
 definition = "Writing an event to a table in the same transaction as the data change, then having a relay publish it. The data and the event can no longer disagree."
 definition_es = "Escribir un evento en una tabla dentro de la misma transacción que el cambio de datos, y que luego un proceso aparte lo publique. Así los datos y el evento ya no pueden discrepar."
+definition_pt = "Gravar um evento em uma tabela na mesma transação da mudança de dados e depois deixar um processo à parte publicá-lo. Assim os dados e o evento não podem mais divergir."
 see = "sql"
 
 [[term]]
 id = "saga"
 term = "Saga"
 term_es = "Saga"
+term_pt = "Saga"
 definition = "A long operation split into steps across services, each with an undo step. If one step fails, the earlier ones are undone in reverse order."
 definition_es = "Una operación larga dividida en pasos entre servicios, cada uno con un paso para deshacerlo. Si un paso falla, los anteriores se deshacen en orden inverso."
+definition_pt = "Uma operação longa dividida em passos entre serviços, cada um com um passo para desfazê-lo. Se um passo falha, os anteriores são desfeitos em ordem inversa."
 see = "micro"
 
 [[term]]
 id = "cqrs"
 term = "CQRS"
 term_es = "CQRS"
+term_pt = "CQRS"
 definition = "Command query responsibility segregation: writes go to one model and reads come from a separate model built for them. The read side lags a little behind."
 definition_es = "Separación de responsabilidades entre comandos y consultas: las escrituras van a un modelo y las lecturas salen de otro modelo pensado para ellas. El lado de lectura va un poco por detrás."
+definition_pt = "Segregação de responsabilidade entre comandos e consultas: as escritas vão para um modelo e as leituras saem de outro modelo feito para elas. O lado de leitura fica um pouco para trás."
 see = "stream"
 
 [[term]]
 id = "time-to-first-token"
 term = "Time to first token"
 term_es = "Tiempo hasta el primer token"
+term_pt = "Tempo até o primeiro token"
 definition = "How long a language model takes to send back the first token of its answer (TTFT). It covers the wait in the queue and reading the prompt, so a chat feels slow when it is high even if the rest streams quickly."
 definition_es = "Lo que tarda un modelo de lenguaje en devolver el primer token de su respuesta (TTFT). Incluye la espera en la cola y la lectura del prompt, así que un chat se siente lento si es alto aunque el resto llegue rápido."
+definition_pt = "Quanto tempo um modelo de linguagem leva para devolver o primeiro token da resposta (TTFT). Inclui a espera na fila e a leitura do prompt, então um chat parece lento quando ele é alto, mesmo que o resto chegue rápido."
 see = "infer"
 
 [[term]]
 id = "tokens"
 term = "Tokens"
 term_es = "Tokens"
+term_pt = "Tokens"
 definition = "The pieces of text a language model reads and writes, often a short word or part of one. Prompts, answers, prices and rate limits are all measured in tokens."
 definition_es = "Los trozos de texto que un modelo de lenguaje lee y escribe, a menudo una palabra corta o parte de una. Los prompts, las respuestas, los precios y los límites de uso se miden en tokens."
+definition_pt = "Os pedaços de texto que um modelo de linguagem lê e escreve, muitas vezes uma palavra curta ou parte de uma. Prompts, respostas, preços e limites de taxa são todos medidos em tokens."
 see = "infer"
 
 [[term]]
 id = "tokens-per-minute"
 term = "Tokens per minute"
 term_es = "Tokens por minuto"
+term_pt = "Tokens por minuto"
 definition = "A hosted model's account limits: tokens per minute (TPM) and requests per minute (RPM). Past either one, the provider rejects calls with a rate-limit error until the minute rolls over."
 definition_es = "Los límites de una cuenta de un modelo alojado: tokens por minuto (TPM) y peticiones por minuto (RPM). Al pasar cualquiera de los dos, el proveedor rechaza llamadas con un error de límite de uso hasta que cambia el minuto."
+definition_pt = "Os limites da conta de um modelo hospedado: tokens por minuto (TPM) e requisições por minuto (RPM). Passando de qualquer um dos dois, o provedor rejeita chamadas com um erro de limite de taxa até virar o minuto."
 see = "infer"
 
 [[term]]
 id = "continuous-batching"
 term = "Continuous batching"
 term_es = "Batching continuo"
+term_pt = "Batching contínuo"
 definition = "A way to serve a model in which new requests join the batch already running on the GPU instead of waiting for it to finish. Each request gets a slice of every step, so one GPU serves many streams at once."
 definition_es = "Una forma de servir un modelo en la que las peticiones nuevas se suman al lote que ya corre en la GPU en lugar de esperar a que termine. Cada petición recibe una parte de cada paso, así que una GPU atiende muchos flujos a la vez."
+definition_pt = "Uma forma de servir um modelo em que as requisições novas entram no lote que já está rodando na GPU, em vez de esperar que ele termine. Cada requisição recebe uma fatia de cada passo, então uma GPU atende muitos fluxos ao mesmo tempo."
 see = "infer"
 
 [[term]]
 id = "embedding"
 term = "Embedding"
 term_es = "Embedding"
+term_pt = "Embedding"
 definition = "A list of numbers that a model produces for a text, an image or a product, placed so that similar things end up close together. Searching by meaning compares embeddings instead of words."
 definition_es = "Una lista de números que un modelo produce para un texto, una imagen o un producto, colocada de forma que las cosas parecidas quedan cerca. Buscar por significado compara embeddings en lugar de palabras."
+definition_pt = "Uma lista de números que um modelo produz para um texto, uma imagem ou um produto, posicionada de modo que coisas parecidas fiquem próximas. Buscar por significado compara embeddings em vez de palavras."
 see = "vector"
 
 [[term]]
 id = "hnsw"
 term = "HNSW"
 term_es = "HNSW"
+term_pt = "HNSW"
 definition = "A graph index for approximate nearest neighbour (ANN) search: the query walks the graph towards the closest vectors instead of comparing itself with every one. It is fast, but now and then it misses a true nearest neighbour."
 definition_es = "Un índice en forma de grafo para la búsqueda aproximada de vecinos más cercanos (ANN): la consulta recorre el grafo hacia los vectores más próximos en lugar de compararse con todos. Es rápido, pero de vez en cuando se le escapa el verdadero vecino más cercano."
+definition_pt = "Um índice em forma de grafo para busca aproximada de vizinhos mais próximos (ANN): a consulta percorre o grafo em direção aos vetores mais próximos em vez de se comparar com todos. É rápido, mas de vez em quando deixa escapar o verdadeiro vizinho mais próximo."
 see = "vector"
 
 [[term]]
 id = "retrieval-for-ai-answers"
 term = "Retrieval for AI answers"
 term_es = "Recuperación para respuestas de IA"
+term_pt = "Recuperação para respostas de IA"
 definition = "Finding the documents that match a question, usually with a vector search, and adding them to the model's prompt so it answers from them. It is often called RAG, retrieval-augmented generation."
 definition_es = "Encontrar los documentos que encajan con una pregunta, normalmente con una búsqueda vectorial, y añadirlos al prompt del modelo para que responda a partir de ellos. Se suele llamar RAG, generación aumentada por recuperación."
+definition_pt = "Encontrar os documentos que combinam com uma pergunta, normalmente com uma busca vetorial, e adicioná-los ao prompt do modelo para que ele responda a partir deles. Costuma ser chamado de RAG, geração aumentada por recuperação."
 see = "vector"
 
 [[term]]
 id = "watermark"
 term = "Watermark"
 term_es = "Marca de agua"
+term_pt = "Watermark"
 definition = "A stream processor's estimate of how far event time has got: once the watermark passes the end of a window, the window closes and its result is sent. Waiting longer catches more late events but delays every result."
 definition_es = "La estimación que hace un procesador de streams de hasta dónde ha llegado el tiempo de los eventos: cuando la marca de agua pasa el final de una ventana, la ventana se cierra y se envía su resultado. Esperar más recoge más eventos tardíos, pero retrasa todos los resultados."
+definition_pt = "A estimativa de um processador de streams de até onde o tempo dos eventos chegou: quando a watermark passa do fim de uma janela, a janela se fecha e o resultado dela é enviado. Esperar mais pega mais eventos atrasados, mas atrasa todos os resultados."
 see = "streamproc"
 
 [[term]]
 id = "late-event"
 term = "Late event"
 term_es = "Evento tardío"
+term_pt = "Evento atrasado"
 definition = "An event that reaches the stream processor after the watermark has already closed its window, for example from a phone that was offline. It is dropped or sent to a side output, so the window's count comes out short."
 definition_es = "Un evento que llega al procesador de streams después de que la marca de agua haya cerrado su ventana, por ejemplo desde un móvil que estuvo sin conexión. Se descarta o se envía a una salida aparte, así que el recuento de la ventana se queda corto."
+definition_pt = "Um evento que chega ao processador de streams depois que a watermark já fechou a janela dele, por exemplo de um celular que estava offline. Ele é descartado ou enviado para uma saída à parte, então a contagem da janela sai menor."
 see = "streamproc"
 
 [[term]]
 id = "checkpoint"
 term = "Checkpoint"
 term_es = "Checkpoint"
+term_pt = "Checkpoint"
 definition = "A saved copy of a job's progress and state, written every so often. After a crash the job restarts from the last checkpoint instead of from the beginning, and redoes only the work since then."
 definition_es = "Una copia guardada del progreso y el estado de un trabajo, escrita cada cierto tiempo. Tras un fallo el trabajo se reanuda desde el último checkpoint en lugar de desde el principio, y solo rehace el trabajo posterior."
+definition_pt = "Uma cópia salva do progresso e do estado de um trabalho, gravada de tempos em tempos. Depois de uma falha, o trabalho recomeça do último checkpoint em vez do início, e refaz só o trabalho posterior."
 see = "streamproc"
 
 [[term]]
 id = "exactly-once"
 term = "Exactly-once"
 term_es = "Exactamente una vez"
+term_pt = "Exatamente uma vez"
 definition = "A promise that each event affects the result exactly one time, even after a crash and a retry. The simulator does not simulate it: instead it counts the duplicates that at-least-once delivery lets through."
 definition_es = "Una garantía de que cada evento afecta al resultado exactamente una vez, incluso tras un fallo y un reintento. El simulador no la simula: en su lugar cuenta los duplicados que deja pasar la entrega al menos una vez."
+definition_pt = "Uma garantia de que cada evento afeta o resultado exatamente uma vez, mesmo depois de uma falha e uma nova tentativa. O simulador não a simula: em vez disso, conta as duplicatas que a entrega pelo menos uma vez deixa passar."
 see = "streamproc"
 
 [[term]]
 id = "quorum"
 term = "Quorum"
 term_es = "Quórum"
+term_pt = "Quórum"
 definition = "A majority of the replicas in a group, such as two of three. A write that a quorum has stored survives the loss of any minority, and any two quorums share at least one replica."
 definition_es = "Una mayoría de las réplicas de un grupo, como dos de tres. Una escritura que un quórum ha guardado sobrevive a la pérdida de cualquier minoría, y dos quórums cualesquiera comparten al menos una réplica."
+definition_pt = "Uma maioria das réplicas de um grupo, como duas de três. Uma escrita que um quórum guardou sobrevive à perda de qualquer minoria, e quaisquer dois quóruns compartilham pelo menos uma réplica."
 see = "coord"
 
 [[term]]
 id = "fencing-token"
 term = "Fencing token"
 term_es = "Token de cercado"
+term_pt = "Fencing token"
 definition = "A number that goes up with every lock grant; the datastore checks it on each write and rejects any older than one it has already seen. It stops split-brain, two holders that both believe they own the lock, from corrupting data."
 definition_es = "Un número que aumenta con cada concesión de un bloqueo; el almacén lo comprueba en cada escritura y rechaza cualquiera más antiguo que uno ya visto. Evita que un cerebro dividido (split-brain), dos titulares que creen tener el bloqueo, corrompa los datos."
+definition_pt = "Um número que aumenta a cada concessão de um lock; o armazenamento de dados o confere em cada escrita e rejeita qualquer um mais antigo que um já visto. Ele impede que um split-brain, dois detentores que acham que são donos do lock, corrompa os dados."
 see = "coord"
 
 [[term]]
 id = "retry-storm"
 term = "Retry storm"
 term_es = "Tormenta de reintentos"
+term_pt = "Tempestade de novas tentativas"
 definition = "A burst of traffic made of clients retrying failed requests, which adds load to a system that is already struggling. It can keep the system down after the original cause has gone, which is called a metastable failure."
 definition_es = "Un pico de tráfico formado por clientes que reintentan peticiones fallidas, lo que añade carga a un sistema que ya va justo. Puede mantener el sistema caído después de que la causa original haya desaparecido, lo que se llama un fallo metaestable."
+definition_pt = "Uma rajada de tráfego formada por clientes fazendo novas tentativas de requisições que falharam, o que soma carga a um sistema que já está sofrendo. Ela pode manter o sistema fora do ar depois que a causa original sumiu, o que se chama de falha metaestável."
 see = "queue"
 
 [[term]]
 id = "staged-rollout"
 term = "Staged rollout"
 term_es = "Despliegue escalonado"
+term_pt = "Implantação escalonada"
 definition = "Sending a change to one group of servers at a time and waiting a while before the next. It limits the blast radius: the share of users a bad change can hurt before someone stops it."
 definition_es = "Enviar un cambio a un grupo de servidores cada vez y esperar un rato antes del siguiente. Limita el radio de impacto: la parte de los usuarios a la que un cambio malo puede afectar antes de que alguien lo detenga."
+definition_pt = "Enviar uma mudança para um grupo de servidores por vez e esperar um pouco antes do próximo. Limita o raio de impacto: a parcela de usuários que uma mudança ruim pode prejudicar antes que alguém a interrompa."
 see = "config"
 
 [[term]]
 id = "isolation"
 term = "Isolation"
 term_es = "Aislamiento"
+term_pt = "Isolamento"
 definition = "Giving a part of the system its own queue, pool or servers, so that when it slows down or fails it fills its own compartment instead of dragging the rest down. The pattern is also called a bulkhead."
 definition_es = "Dar a una parte del sistema su propia cola, su propio pool o sus propios servidores, para que cuando se ralentice o falle llene su propio compartimento en lugar de arrastrar al resto. El patrón también se llama mamparo (bulkhead)."
+definition_pt = "Dar a uma parte do sistema sua própria fila, seu próprio pool ou seus próprios servidores, para que, quando ela ficar lenta ou falhar, encha o próprio compartimento em vez de arrastar o resto junto. O padrão também se chama bulkhead (antepara)."
 see = "queue"
 
 [[term]]
 id = "partition-pruning"
 term = "Partition pruning"
 term_es = "Poda de particiones"
+term_pt = "Poda de partições"
 definition = "Skipping the partitions of a table that a query's filter rules out, such as every day but the one asked for. It is often the biggest saving in a warehouse, because the cost of a query follows the bytes it scans."
 definition_es = "Saltarse las particiones de una tabla que el filtro de una consulta descarta, como todos los días menos el pedido. Suele ser el mayor ahorro en un almacén de datos, porque el coste de una consulta sigue a los bytes que recorre."
+definition_pt = "Pular as partições de uma tabela que o filtro de uma consulta descarta, como todos os dias menos o pedido. Costuma ser a maior economia em um data warehouse, porque o custo de uma consulta acompanha os bytes que ela varre."
 see = "warehouse"
 
 [[term]]
 id = "compaction"
 term = "Compaction"
 term_es = "Compactación"
+term_pt = "Compactação"
 definition = "A background job that rewrites many small files or old log entries into fewer, larger ones. It keeps reads fast and storage tidy, at the cost of extra work while it runs."
 definition_es = "Un trabajo en segundo plano que reescribe muchos archivos pequeños o entradas antiguas del log en menos archivos, más grandes. Mantiene rápidas las lecturas y ordenado el almacenamiento, a cambio de trabajo extra mientras se ejecuta."
+definition_pt = "Um trabalho em segundo plano que reescreve muitos arquivos pequenos ou entradas antigas do log em menos arquivos, maiores. Mantém as leituras rápidas e o armazenamento organizado, ao custo de trabalho extra enquanto roda."
 see = "lakehouse"
 
 [[term]]
 id = "small-files"
 term = "Small files"
 term_es = "Archivos pequeños"
+term_pt = "Arquivos pequenos"
 definition = "The problem of a table split into many tiny files, usually by frequent streaming writes. Every file adds a fixed cost to open and list, so queries slow down until compaction merges them."
 definition_es = "El problema de una tabla repartida en muchos archivos diminutos, normalmente por escrituras de streaming frecuentes. Cada archivo añade un coste fijo de apertura y listado, así que las consultas se ralentizan hasta que la compactación los une."
+definition_pt = "O problema de uma tabela dividida em muitos arquivos minúsculos, normalmente por escritas de streaming frequentes. Cada arquivo acrescenta um custo fixo para abrir e listar, então as consultas ficam lentas até a compactação juntá-los."
 see = "lakehouse"
 
 [[term]]
 id = "cardinality"
 term = "Cardinality"
 term_es = "Cardinalidad"
+term_pt = "Cardinalidade"
 definition = "The number of distinct series in a time-series database: every different combination of a metric name and its labels counts as one. A label such as a user id can multiply it into millions and run the database out of memory."
 definition_es = "El número de series distintas en una base de datos de series temporales: cada combinación diferente de un nombre de métrica y sus etiquetas cuenta como una. Una etiqueta como el id de usuario puede multiplicarla hasta millones y dejar a la base sin memoria."
+definition_pt = "O número de séries distintas em um banco de dados de séries temporais: cada combinação diferente de um nome de métrica e seus rótulos conta como uma. Um rótulo como o id de usuário pode multiplicá-la até milhões e deixar o banco de dados sem memória."
 see = "tsdb"

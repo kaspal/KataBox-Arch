@@ -2,16 +2,20 @@ id = "news-feed-fan-out"
 number = 3
 title = "News Feed: fan-out"
 title_es = "Feed de noticias: fan-out"
+title_pt = "News Feed: fan-out"
 summary = "Building every feed from the database when it is opened is slow. Building feeds ahead of time, as posts arrive, is fast."
 summary_es = "Construir cada feed desde la base de datos al abrirlo es lento. Construirlos por adelantado, a medida que llegan las publicaciones, es rápido."
+summary_pt = "Montar cada feed a partir do banco de dados quando ele é aberto é lento. Montar os feeds com antecedência, à medida que os posts chegam, é rápido."
 problem = "news-feed"
 
 [[step]]
 snapshot = "naive.kbarch"
 title = "Feeds built on read"
 title_es = "Feeds construidos al leer"
+title_pt = "Feeds montados na leitura"
 caption = "Each time someone opens the app, the App Servers assemble the feed from PostgreSQL. On a normal day p95 is about 84 ms, just under the 100 ms target."
 caption_es = "Cada vez que alguien abre la aplicación, los App Servers montan el feed desde PostgreSQL. En un día normal la p95 ronda los 84 ms, justo por debajo del objetivo de 100 ms."
+caption_pt = "Cada vez que alguém abre o app, os App Servers montam o feed a partir do PostgreSQL. Em um dia normal a p95 fica em cerca de 84 ms, logo abaixo da meta de 100 ms."
 focus = ["app", "db"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", after = 83.9, target = 100 }
@@ -20,8 +24,10 @@ callout = { metric = "p95_ms", after = 83.9, target = 100 }
 snapshot = "naive.kbarch"
 title = "Everyone opens the app at once"
 title_es = "Todo el mundo abre la aplicación a la vez"
+title_pt = "Todo mundo abre o app ao mesmo tempo"
 caption = "At 20 seconds three times as many people open their feeds. Every one of them is a heavy query on the same database, and p95 climbs to about 350 ms."
 caption_es = "A los 20 segundos el triple de personas abre su feed. Cada una es una consulta pesada a la misma base de datos, y la p95 sube a unos 350 ms."
+caption_pt = "Aos 20 segundos, três vezes mais pessoas abrem os seus feeds. Cada uma delas é uma consulta pesada no mesmo banco de dados, e a p95 sobe para cerca de 350 ms."
 focus = ["db"]
 run = { test = "read-storm", start_s = 16 }
 callout = { metric = "p95_ms", after = 349, target = 100 }
@@ -30,8 +36,10 @@ callout = { metric = "p95_ms", after = 349, target = 100 }
 snapshot = "reference.kbarch"
 title = "Fan out on write"
 title_es = "Fan-out al escribir"
+title_pt = "Fan-out na escrita"
 caption = "Now a new post goes to Kafka, and workers copy it into each follower's feed in Redis. Opening the app is a single read from memory, so the same storm stays at about 23 ms."
 caption_es = "Ahora cada publicación nueva va a Kafka, y los workers la copian en el feed de cada seguidor en Redis. Abrir la aplicación es una sola lectura en memoria, así que la misma avalancha se queda en unos 23 ms."
+caption_pt = "Agora um novo post vai para o Kafka, e workers o copiam para o feed de cada seguidor no Redis. Abrir o app é uma única leitura da memória, então a mesma tempestade fica em cerca de 23 ms."
 focus = ["stream", "fanout", "feeds"]
 run = { test = "read-storm", start_s = 16 }
 callout = { metric = "p95_ms", before = 349, after = 22.7, target = 100 }
@@ -40,8 +48,34 @@ callout = { metric = "p95_ms", before = 349, after = 22.7, target = 100 }
 snapshot = "reference.kbarch"
 title = "Breaking news"
 title_es = "Última hora"
+title_pt = "Notícia urgente"
 caption = "Four times as many posts arrive. The stream holds them while the workers catch up, and readers never wait for the fan-out: p95 stays near 25 ms."
 caption_es = "Llegan cuatro veces más publicaciones. El stream las retiene mientras los workers se ponen al día, y los lectores nunca esperan al fan-out: la p95 se queda cerca de 25 ms."
+caption_pt = "Chegam quatro vezes mais posts. O stream os guarda enquanto os workers se atualizam, e os leitores nunca esperam pelo fan-out: a p95 fica perto de 25 ms."
 focus = ["app", "stream", "fanout"]
 run = { test = "breaking-news" }
 callout = { metric = "p95_ms", after = 25.1, target = 100 }
+
+[[quiz]]
+q = "When three times as many people opened their feeds, why did p95 climb to about 350 ms?"
+q_es = "Cuando tres veces más gente abrió su feed, ¿por qué la p95 subió a unos 350 ms?"
+q_pt = "Quando três vezes mais pessoas abriram os seus feeds, por que a p95 subiu para cerca de 350 ms?"
+options = ["The App Servers ran out of memory to hold the feeds", "Every feed open was a heavy query on the same PostgreSQL database", "Kafka could not deliver the new posts fast enough", "Redis evicted the feeds that had been built ahead of time"]
+options_es = ["Los App Servers se quedaron sin memoria para guardar los feeds", "Cada apertura de feed era una consulta pesada sobre la misma base de datos PostgreSQL", "Kafka no podía entregar los posts nuevos con suficiente rapidez", "Redis expulsó los feeds que se habían construido por adelantado"]
+options_pt = ["Os App Servers ficaram sem memória para guardar os feeds", "Cada abertura de feed era uma consulta pesada no mesmo banco de dados PostgreSQL", "O Kafka não conseguia entregar os novos posts rápido o bastante", "O Redis despejou os feeds que tinham sido montados com antecedência"]
+answer = 1
+why = "With feeds built on read, every open assembles the feed from the database, so the read storm lands entirely on PostgreSQL."
+why_es = "Con los feeds construidos al leer, cada apertura monta el feed desde la base de datos, así que la tormenta de lecturas cae entera sobre PostgreSQL."
+why_pt = "Com feeds montados na leitura, cada abertura monta o feed a partir do banco de dados, então a tempestade de leituras cai inteira sobre o PostgreSQL."
+
+[[quiz]]
+q = "With fan-out on write, why does p95 stay near 25 ms when four times as many posts arrive?"
+q_es = "Con fan-out en escritura, ¿por qué la p95 se queda cerca de 25 ms cuando llegan cuatro veces más posts?"
+q_pt = "Com fan-out na escrita, por que a p95 fica perto de 25 ms quando chegam quatro vezes mais posts?"
+options = ["The workers skip followers who are not online", "PostgreSQL builds the feeds faster when there are more posts", "The stream holds the posts while the workers catch up, and readers never wait for the fan-out", "Redis merges the extra posts into a single entry per follower"]
+options_es = ["Los workers se saltan a los seguidores que no están conectados", "PostgreSQL construye los feeds más rápido cuando hay más posts", "El flujo guarda los posts mientras los workers se ponen al día, y los lectores nunca esperan al fan-out", "Redis fusiona los posts extra en una sola entrada por seguidor"]
+options_pt = ["Os workers pulam os seguidores que não estão online", "O PostgreSQL monta os feeds mais rápido quando há mais posts", "O stream guarda os posts enquanto os workers se atualizam, e os leitores nunca esperam pelo fan-out", "O Redis junta os posts extras em uma única entrada por seguidor"]
+answer = 2
+why = "Opening the app is one read from Redis; the fan-out work happens behind Kafka, so a burst of posts delays it without slowing readers."
+why_es = "Abrir la app es una sola lectura de Redis; el trabajo de fan-out ocurre detrás de Kafka, así que una ráfaga de posts lo retrasa sin ralentizar a los lectores."
+why_pt = "Abrir o app é uma leitura do Redis; o trabalho de fan-out acontece atrás do Kafka, então uma rajada de posts o atrasa sem deixar os leitores mais lentos."

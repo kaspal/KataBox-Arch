@@ -19,6 +19,9 @@ pub struct SampleSummary {
     pub title_es: String,
     pub summary: String,
     pub summary_es: String,
+    /// I4: Brazilian Portuguese, when the lesson has it.
+    pub title_pt: Option<String>,
+    pub summary_pt: Option<String>,
     pub tour: bool,
     pub steps: u32,
     pub problem: Option<String>,
@@ -73,6 +76,8 @@ impl App {
                 title_es: s.def.title_es.clone(),
                 summary: s.def.summary.clone(),
                 summary_es: s.def.summary_es.clone(),
+                title_pt: s.def.title_pt.clone(),
+                summary_pt: s.def.summary_pt.clone(),
                 tour: s.def.tour,
                 steps: s.def.steps.len() as u32,
                 problem: s.def.problem.clone(),

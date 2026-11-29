@@ -2,15 +2,19 @@ id = "app"
 number = 2
 title = "App Server"
 title_es = "Servidor de aplicaciones"
+title_pt = "Servidor de aplicação"
 summary = "Runs your code; each request holds a thread until everything it called answers."
 summary_es = "Ejecuta tu código; cada petición ocupa un hilo hasta que responde todo lo que llamó."
+summary_pt = "Executa o seu código; cada requisição ocupa uma thread até que tudo o que ela chamou responda."
 
 [[step]]
 snapshot = "fast-db.kbarch"
 title = "Requests in, answers out"
 title_es = "Entran peticiones, salen respuestas"
+title_pt = "Entram requisições, saem respostas"
 caption = "Two App Server instances take 3,000 requests a second and ask PostgreSQL for each one. The database answers fast, so threads free up quickly."
 caption_es = "Dos instancias de App Server reciben 3000 peticiones por segundo y preguntan a PostgreSQL por cada una. La base de datos responde rápido, así que los hilos se liberan enseguida."
+caption_pt = "Duas instâncias de App Server recebem 3.000 requisições por segundo e consultam o PostgreSQL para cada uma. O banco de dados responde rápido, então as threads se liberam logo."
 focus = ["app"]
 run = { preset = "normal" }
 callout = { metric = "p95_ms", after = 27.1 }
@@ -19,8 +23,10 @@ callout = { metric = "p95_ms", after = 27.1 }
 snapshot = "slow-db.kbarch"
 title = "A slow dependency"
 title_es = "Una dependencia lenta"
+title_pt = "Uma dependência lenta"
 caption = "Now each query takes 40 ms. Every request keeps its thread while it waits, the threads run out, and requests queue in front of the App Server even though it is barely computing."
 caption_es = "Ahora cada consulta tarda 40 ms. Cada petición conserva su hilo mientras espera, los hilos se agotan y las peticiones hacen cola delante del App Server aunque apenas esté calculando."
+caption_pt = "Agora cada consulta leva 40 ms. Cada requisição mantém sua thread enquanto espera, as threads se esgotam e as requisições fazem fila na frente do App Server, mesmo que ele quase não esteja calculando."
 focus = ["app", "db"]
 run = { preset = "normal" }
 callout = { metric = "p95_ms", before = 27.1, after = 671 }

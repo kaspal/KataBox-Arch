@@ -1,7 +1,7 @@
 // An in-memory backend with the same shape as `api`, for UI tests. The registry is the
 // fixture Rust exports (`src/test/fixtures/registry.json`), so tests see the real data.
 import { vi } from "vitest";
-import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult } from "@/bindings";
+import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult } from "@/bindings";
 import { FAKE_BRIEF, FAKE_REFERENCE, fakeJudgement } from "@/test/fakeProblems";
 import { fakeFrames } from "@/test/fakeFrames";
 import { FAKE_SAMPLE, FAKE_SAMPLE_SUMMARY } from "@/test/fakeSamples";
@@ -32,6 +32,8 @@ export type FakeOptions = {
   /** What the Save As dialog picks (null = cancelled). */
   savePick?: string | null;
   devData?: boolean;
+  /** I5: KataBox isn't installed (opening a link fails). */
+  kataboxMissing?: boolean;
   /** Make startRun fail with this error code. */
   runError?: AppError["code"];
   /** What submitting a design to the fake problem returns. */
@@ -250,20 +252,48 @@ export function createFakeApi(opts: FakeOptions = {}) {
     ]),
     setConceptPlayed: vi.fn(async () => {}),
     setSamplePlayed: vi.fn(async () => {}),
+    badges: vi.fn(async (): Promise<Badge[]> => [
+      { id: "track-core-1", group: "track", track: "core", tier: 1, done: 1, needed: 1, earned: true },
+      { id: "track-core-2", group: "track", track: "core", tier: 2, done: 1, needed: 30, earned: false },
+      { id: "lessons-1", group: "lessons", track: null, tier: 1, done: 0, needed: 1, earned: false },
+      { id: "interviews-1", group: "interviews", track: null, tier: 1, done: 1, needed: 1, earned: true },
+    ]),
+    openInKatabox: vi.fn(async (): Promise<void> => {
+      if (opts.kataboxMissing) throw err("katabox_missing");
+    }),
+    interviewAnswers: vi.fn(async (): Promise<InterviewAnswer[]> => [
+      { ask: "peak_rps", value: 12000, unit: "rps", items: [] },
+      { ask: "language", value: null, unit: null, items: [] },
+      { ask: "request_types", value: null, unit: null, items: [{ name: "Redirect", name_es: "Redirección", value: 0.95 }] },
+    ]),
+    interviewDebrief: vi.fn(async (_id: string, _design: Design, asked: InterviewAsk[]): Promise<InterviewRubric> => ({
+      total: 70,
+      requirements: { points: asked.length * 3, max: 25 },
+      slos: { points: 35, max: 35 },
+      cost: { points: 10, max: 20 },
+      pieces: { points: 10, max: 20 },
+      missed: ["budget"],
+      off_topic: asked.filter((a) => a === "language"),
+      failed_tests: [],
+      tests_total: 3,
+      cost_month: 1400,
+      budget: 1000,
+      missing_pieces: ["cache"],
+    })),
     quiz: vi.fn(async (page: string) =>
-      FAKE_QUIZ.map((q, i) => ({ id: `${page}:${i + 1}`, q: q.q, q_es: q.q_es, options: q.options, options_es: q.options_es })),
+      FAKE_QUIZ.map((q, i) => ({ id: `${page}:${i + 1}`, q: q.q, q_es: q.q_es, options: q.options, options_es: q.options_es, q_pt: null, options_pt: [] })),
     ),
     answerQuiz: vi.fn(async (questionId: string, choice: number) => {
       const q = FAKE_QUIZ[Number(questionId.split(":").pop()) - 1];
       if (!q) throw err("not_found");
       const correct = choice === q.answer;
       if (!correct) due.add(questionId);
-      return { correct, answer: q.answer, why: q.why, why_es: q.why_es, due_on: correct ? null : "2026-11-23" };
+      return { correct, answer: q.answer, why: q.why, why_es: q.why_es, why_pt: null, due_on: correct ? null : "2026-11-23" };
     }),
     reviewsDue: vi.fn(async () =>
       [...due].map((id) => {
         const q = FAKE_QUIZ[Number(id.split(":").pop()) - 1]!;
-        return { id, q: q.q, q_es: q.q_es, options: q.options, options_es: q.options_es };
+        return { id, q: q.q, q_es: q.q_es, options: q.options, options_es: q.options_es, q_pt: null, options_pt: [] };
       }),
     ),
     listFlaws: vi.fn(async (): Promise<FlawSummary[]> => [
@@ -315,6 +345,11 @@ export function createFakeApi(opts: FakeOptions = {}) {
     }),
     listSamples: vi.fn(async () => [structuredClone(FAKE_SAMPLE_SUMMARY)]),
     sample: vi.fn(async (id: string) => {
+      // A one-step lesson, to move between lessons in tests.
+      if (id === "hello-short") {
+        const s = structuredClone(FAKE_SAMPLE);
+        return { ...s, def: { ...s.def, id, title: "Hello, short", steps: s.def.steps.slice(0, 1) } };
+      }
       if (id !== FAKE_SAMPLE.def.id) throw err("not_found");
       return structuredClone(FAKE_SAMPLE);
     }),

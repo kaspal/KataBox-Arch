@@ -38,6 +38,7 @@ export const FAKE_SAMPLE: Sample = {
     summary_es: "Un servidor se encuentra con una multitud.",
     problem: "url-shortener",
     tour: true,
+    quiz: [],
     steps: [
       {
         snapshot: "one.kbarch",
@@ -72,6 +73,8 @@ export const FAKE_SAMPLE_SUMMARY: SampleSummary = {
   title_es: "Hola, tráfico",
   summary: "One server meets a crowd.",
   summary_es: "Un servidor se encuentra con una multitud.",
+  title_pt: null,
+  summary_pt: null,
   tour: true,
   steps: 2,
   problem: "url-shortener",

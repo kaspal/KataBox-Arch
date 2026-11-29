@@ -2,16 +2,20 @@ id = "mqtt"
 number = 37
 title = "IoT broker"
 title_es = "Broker IoT"
+title_pt = "Broker IoT"
 summary = "Keeps many devices connected and passes their small messages by topic. Open connections are a capacity of their own, separate from messages per second."
 summary_es = "Mantiene conectados muchos dispositivos y pasa sus mensajes pequeños por tema. Las conexiones abiertas son una capacidad propia, distinta de los mensajes por segundo."
+summary_pt = "Mantém muitos dispositivos conectados e repassa suas mensagens pequenas por tópico. Conexões abertas são uma capacidade à parte, separada das mensagens por segundo."
 problem = "de-iot-telemetry"
 
 [[step]]
 snapshot = "tight.kbarch"
 title = "Sized for messages, not connections"
 title_es = "Dimensionado por mensajes, no por conexiones"
+title_pt = "Dimensionado para mensagens, não para conexões"
 caption = "25,000 devices each hold an open MQTT connection to EMQX. Its two nodes here allow 10,000 connections each, so 5,000 devices are refused. They retry every second, and each refused try counts as an error: about 67% of all attempts fail."
 caption_es = "25 000 dispositivos mantienen cada uno una conexión MQTT abierta con EMQX. Aquí sus dos nodos admiten 10 000 conexiones cada uno, así que 5000 dispositivos se rechazan. Reintentan cada segundo, y cada intento rechazado cuenta como error: falla cerca del 67 % de todos los intentos."
+caption_pt = "25.000 dispositivos mantêm, cada um, uma conexão MQTT aberta com o EMQX. Seus dois nós aqui aceitam 10.000 conexões cada, então 5.000 dispositivos são recusados. Eles tentam de novo a cada segundo, e cada tentativa recusada conta como erro: cerca de 67% de todas as tentativas falham."
 focus = ["broker"]
 run = { test = "normal" }
 callout = { metric = "error_rate", after = 0.67, target = 0.01 }
@@ -20,8 +24,10 @@ callout = { metric = "error_rate", after = 0.67, target = 0.01 }
 snapshot = "roomy.kbarch"
 title = "Room for every device"
 title_es = "Sitio para cada dispositivo"
+title_pt = "Espaço para cada dispositivo"
 caption = "With room for a million connections per node, all 25,000 devices stay connected and nothing is refused. Size a broker for its connection count first, then check its message rate."
 caption_es = "Con sitio para un millón de conexiones por nodo, los 25 000 dispositivos siguen conectados y no se rechaza nada. Dimensiona un broker primero por su número de conexiones y luego comprueba su ritmo de mensajes."
+caption_pt = "Com espaço para um milhão de conexões por nó, todos os 25.000 dispositivos ficam conectados e nada é recusado. Dimensione um broker primeiro pelo número de conexões, depois confira a taxa de mensagens."
 focus = ["broker"]
 run = { test = "normal" }
 callout = { metric = "error_rate", before = 0.67, after = 0, target = 0.01 }
@@ -30,8 +36,10 @@ callout = { metric = "error_rate", before = 0.67, after = 0, target = 0.01 }
 snapshot = "iot-core.kbarch"
 title = "A managed broker bills differently"
 title_es = "Un broker gestionado factura distinto"
+title_pt = "Um broker gerenciado cobra de outro jeito"
 caption = "AWS IoT Core has no nodes to size. It bills per million messages and per million connection-minutes, so a quiet device that stays connected still costs money. For this fleet the month comes to $52 less."
 caption_es = "AWS IoT Core no tiene nodos que dimensionar. Cobra por millón de mensajes y por millón de minutos de conexión, así que un dispositivo callado que sigue conectado también cuesta dinero. Para esta flota el mes sale 52 $ más barato."
+caption_pt = "O AWS IoT Core não tem nós para dimensionar. Ele cobra por milhão de mensagens e por milhão de minutos de conexão, então um dispositivo quieto que continua conectado ainda custa dinheiro. Para esta frota o mês sai $52 mais barato."
 focus = ["broker"]
 run = { test = "normal" }
 callout = { metric = "cost_month", before = 1405, after = 1353 }

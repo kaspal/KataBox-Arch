@@ -2,16 +2,20 @@ id = "agents-and-their-tools"
 number = 34
 title = "Agents and their tools"
 title_es = "Agentes y sus herramientas"
+title_pt = "Agentes e suas ferramentas"
 summary = "An agent task is a chain of model and tool calls, and each one holds a worker slot. A time limit on every call and workers sized for the longest chains keep one slow tool from stalling everything."
 summary_es = "Una tarea de agente es una cadena de llamadas al modelo y a herramientas, y cada una ocupa un hueco de worker. Un tiempo límite en cada llamada y workers dimensionados para las cadenas más largas evitan que una herramienta lenta lo pare todo."
+summary_pt = "Uma tarefa de agente é uma cadeia de chamadas ao modelo e a ferramentas, e cada uma ocupa um slot de worker. Um limite de tempo em cada chamada e workers dimensionados para as cadeias mais longas impedem que uma ferramenta lenta trave tudo."
 problem = "ai-agent-tools"
 
 [[step]]
 snapshot = "naive.kbarch"
 title = "A chain of calls"
 title_es = "Una cadena de llamadas"
+title_pt = "Uma cadeia de chamadas"
 caption = "Each task is a chain of calls: the Claude API, the orders tool, sometimes the tracking tool, then the model again. The Celery Worker holds one of its 24 slots for the whole chain. On a normal day p95 is about 12 s, under the 25 s target."
 caption_es = "Cada tarea es una cadena de llamadas: la Claude API, la herramienta de pedidos, a veces la de seguimiento y otra vez el modelo. El Celery Worker ocupa uno de sus 24 huecos durante toda la cadena. En un día normal la p95 ronda los 12 s, por debajo del objetivo de 25 s."
+caption_pt = "Cada tarefa é uma cadeia de chamadas: a Claude API, a ferramenta de pedidos, às vezes a ferramenta de rastreio, depois o modelo de novo. O Celery Worker ocupa um de seus 24 slots durante toda a cadeia. Em um dia normal a p95 fica em cerca de 12 s, abaixo da meta de 25 s."
 focus = ["agents", "model"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", after = 12100, target = 25000 }
@@ -20,8 +24,10 @@ callout = { metric = "p95_ms", after = 12100, target = 25000 }
 snapshot = "naive.kbarch"
 title = "One tool slows down"
 title_es = "Una herramienta se vuelve lenta"
+title_pt = "Uma ferramenta fica lenta"
 caption = "At 20 seconds the carrier's tracking API starts taking 40 s a call. With no time limit, every task waits for it and keeps its slot. The 24 slots fill, new tasks wait in the Queue behind them, and p95 climbs to about 66 s."
 caption_es = "A los 20 segundos la API de seguimiento del transportista empieza a tardar 40 s por llamada. Sin tiempo límite, cada tarea la espera y conserva su hueco. Los 24 huecos se llenan, las tareas nuevas esperan en la cola detrás, y la p95 sube a unos 66 s."
+caption_pt = "Aos 20 segundos a API de rastreio da transportadora começa a levar 40 s por chamada. Sem limite de tempo, cada tarefa espera por ela e mantém seu slot. Os 24 slots se enchem, novas tarefas esperam na Queue atrás delas, e a p95 sobe para cerca de 66 s."
 focus = ["queue", "agents"]
 run = { test = "slow-tool", start_s = 16 }
 callout = { metric = "p95_ms", after = 66400, target = 25000 }
@@ -30,8 +36,10 @@ callout = { metric = "p95_ms", after = 66400, target = 25000 }
 snapshot = "timeout.kbarch"
 title = "A time limit on every call"
 title_es = "Un tiempo límite en cada llamada"
+title_pt = "Um limite de tempo em cada chamada"
 caption = "Now the Worker gives every call a timeout: after 8,000 ms it stops waiting. Tracking is optional, so the agent answers from the order record and frees the slot. The same slowdown ends with p95 at about 19 s."
 caption_es = "Ahora el Worker pone un timeout a cada llamada: a los 8000 ms deja de esperar. El seguimiento es opcional, así que el agente responde con los datos del pedido y libera el hueco. La misma ralentización termina con la p95 en unos 19 s."
+caption_pt = "Agora o Worker dá a cada chamada um timeout: depois de 8.000 ms ele para de esperar. O rastreio é opcional, então o agente responde com o registro do pedido e libera o slot. A mesma lentidão termina com a p95 em cerca de 19 s."
 focus = ["agents"]
 run = { test = "slow-tool", start_s = 16 }
 callout = { metric = "p95_ms", before = 66400, after = 19100 }
@@ -40,8 +48,10 @@ callout = { metric = "p95_ms", before = 66400, after = 19100 }
 snapshot = "timeout.kbarch"
 title = "Returns week"
 title_es = "Semana de devoluciones"
+title_pt = "Semana de devoluções"
 caption = "Five times the refunds arrive. A refund is a longer chain, four model calls instead of two, so each task holds its slot longer. A timeout bounds a task but adds no slots: the Queue grows, and p95 is about 38 s."
 caption_es = "Llegan cinco veces más reembolsos. Un reembolso es una cadena más larga, cuatro llamadas al modelo en vez de dos, así que cada tarea ocupa su hueco más tiempo. Un timeout acota una tarea pero no añade huecos: la cola crece y la p95 ronda los 38 s."
+caption_pt = "Chegam cinco vezes mais reembolsos. Um reembolso é uma cadeia mais longa, quatro chamadas ao modelo em vez de duas, então cada tarefa ocupa seu slot por mais tempo. Um timeout limita uma tarefa, mas não acrescenta slots: a Queue cresce, e a p95 fica em cerca de 38 s."
 focus = ["queue", "agents"]
 run = { test = "refunds" }
 callout = { metric = "p95_ms", after = 38100, target = 25000 }
@@ -50,8 +60,34 @@ callout = { metric = "p95_ms", after = 38100, target = 25000 }
 snapshot = "reference.kbarch"
 title = "Room for the longest chains"
 title_es = "Margen para las cadenas más largas"
+title_pt = "Espaço para as cadeias mais longas"
 caption = "The reference budgets for the longest chains: the Worker gets 5 instances, 40 slots, and the Queue may retry a task 6 times. Every step of an agent holds a slot, so the room matters. Returns week now holds at about 16 s."
 caption_es = "La referencia se dimensiona para las cadenas más largas: el Worker tiene 5 instancias, 40 huecos, y la cola puede reintentar una tarea 6 veces. Cada paso de un agente ocupa un hueco, así que el margen importa. La semana de devoluciones se queda ahora en unos 16 s."
+caption_pt = "A referência dimensiona para as cadeias mais longas: o Worker ganha 5 instâncias, 40 slots, e a Queue pode fazer nova tentativa de uma tarefa 6 vezes. Cada passo de um agente ocupa um slot, então o espaço importa. A semana de devoluções agora se mantém em cerca de 16 s."
 focus = ["queue", "agents"]
 run = { test = "refunds" }
 callout = { metric = "p95_ms", before = 38100, after = 15600, target = 25000 }
+
+[[quiz]]
+q = "When the tracking tool starts taking 40 s a call, why does p95 climb for every task?"
+q_es = "Cuando la herramienta de seguimiento empieza a tardar 40 s por llamada, ¿por qué sube la p95 de todas las tareas?"
+q_pt = "Quando a ferramenta de rastreio começa a levar 40 s por chamada, por que a p95 sobe para todas as tarefas?"
+options = ["The Claude API slows down to match the slowest tool", "The Queue drops tasks that take longer than the target", "With no time limit, tasks keep their slots while they wait, the 24 slots fill and new tasks queue", "The orders tool is called again for every tracking retry"]
+options_es = ["La Claude API se ralentiza al ritmo de la herramienta más lenta", "La cola descarta las tareas que tardan más que el objetivo", "Sin tiempo límite, las tareas conservan su hueco mientras esperan, los 24 huecos se llenan y las nuevas se encolan", "La herramienta de pedidos se vuelve a llamar en cada reintento del seguimiento"]
+options_pt = ["A Claude API fica lenta para acompanhar a ferramenta mais lenta", "A Queue descarta tarefas que levam mais que a meta", "Sem limite de tempo, as tarefas mantêm seus slots enquanto esperam, os 24 slots se enchem e novas tarefas fazem fila", "A ferramenta de pedidos é chamada de novo a cada nova tentativa do rastreio"]
+answer = 2
+why = "A task holds its worker slot for the whole chain, so tasks stuck waiting on the slow tool fill all 24 slots and every new task waits in the Queue behind them."
+why_es = "Una tarea ocupa su hueco de worker durante toda la cadena, así que las tareas atascadas esperando a la herramienta lenta llenan los 24 huecos y cada tarea nueva espera en la cola detrás."
+why_pt = "Uma tarefa ocupa seu slot de worker durante toda a cadeia, então as tarefas presas esperando a ferramenta lenta enchem os 24 slots e cada nova tarefa espera na Queue atrás delas."
+
+[[quiz]]
+q = "In returns week the timeout is in place, yet p95 rises to about 38 s. What fixes it?"
+q_es = "En la semana de devoluciones el timeout está puesto, y aun así la p95 sube a unos 38 s. ¿Qué lo arregla?"
+q_pt = "Na semana de devoluções o timeout está ativo, mas a p95 sobe para cerca de 38 s. O que resolve?"
+options = ["More worker slots, sized for the longest chains", "A shorter timeout on every model call", "Dropping the tracking tool from refunds", "Sending refunds to the Queue without retries"]
+options_es = ["Más huecos de worker, dimensionados para las cadenas más largas", "Un timeout más corto en cada llamada al modelo", "Quitar la herramienta de seguimiento de los reembolsos", "Mandar los reembolsos a la cola sin reintentos"]
+options_pt = ["Mais slots de worker, dimensionados para as cadeias mais longas", "Um timeout mais curto em cada chamada ao modelo", "Tirar a ferramenta de rastreio dos reembolsos", "Enviar os reembolsos para a Queue sem novas tentativas"]
+answer = 0
+why = "A timeout bounds a task but adds no slots; longer refund chains hold slots longer, so the Worker needs room for them: 5 instances and 40 slots bring p95 to about 16 s."
+why_es = "Un timeout acota una tarea pero no añade huecos; las cadenas de reembolso, más largas, ocupan los huecos más tiempo, así que el Worker necesita margen para ellas: 5 instancias y 40 huecos dejan la p95 en unos 16 s."
+why_pt = "Um timeout limita uma tarefa, mas não acrescenta slots; cadeias de reembolso mais longas ocupam slots por mais tempo, então o Worker precisa de espaço para elas: 5 instâncias e 40 slots levam a p95 a cerca de 16 s."

@@ -2,16 +2,20 @@ id = "database-changes-to-the-warehouse"
 number = 23
 title = "Database changes to the warehouse"
 title_es = "Cambios de la base de datos al almacén"
+title_pt = "Mudanças do banco de dados para o warehouse"
 summary = "Change data capture streams every order change into the warehouse. A burst or a slow warehouse makes changes arrive late unless every stage has enough loads in flight."
 summary_es = "La captura de cambios lleva cada cambio de un pedido al almacén de datos. Un pico o un almacén lento hacen que los cambios lleguen tarde, salvo que cada etapa tenga suficientes cargas en curso."
+summary_pt = "A captura de dados de mudança envia cada mudança de pedido para o warehouse. Um pico ou um warehouse lento fazem as mudanças chegarem atrasadas, a menos que cada etapa tenha cargas suficientes em andamento."
 problem = "de-cdc-to-warehouse"
 
 [[step]]
 snapshot = "naive.kbarch"
 title = "Change data capture"
 title_es = "Captura de cambios"
+title_pt = "Captura de dados de mudança"
 caption = "Change data capture: PostgreSQL publishes every committed change from its log to Kafka, and Flink loads each one into Snowflake. No nightly export, no rereading the table. On a normal day a change reaches the warehouse in about 0.8 s at p95."
 caption_es = "Captura de cambios: PostgreSQL publica en Kafka cada cambio confirmado de su log, y Flink carga cada uno en Snowflake. Sin exportación nocturna ni releer la tabla. En un día normal un cambio llega al almacén con una p95 de unos 0,8 s."
+caption_pt = "Captura de dados de mudança: o PostgreSQL publica cada mudança confirmada do seu log no Kafka, e o Flink carrega cada uma no Snowflake. Sem exportação noturna, sem reler a tabela. Em um dia normal uma mudança chega ao warehouse em cerca de 0,8 s na p95."
 focus = ["orders", "changes", "loader"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", after = 802, target = 15000 }
@@ -20,8 +24,10 @@ callout = { metric = "p95_ms", after = 802, target = 15000 }
 snapshot = "naive.kbarch"
 title = "A flash sale"
 title_es = "Una venta flash"
+title_pt = "Uma promoção relâmpago"
 caption = "At 20 seconds changes triple for 30 seconds. Kafka's 6 partitions let only 6 warehouse writes run at once, so changes pile up in the stream. None is lost, but they arrive late: p95 freshness reaches about 24 s, over the 15 s limit."
 caption_es = "A los 20 segundos los cambios se triplican durante 30 segundos. Las 6 particiones de Kafka solo dejan 6 escrituras en el almacén a la vez, así que los cambios se acumulan en el stream. No se pierde ninguno, pero llegan tarde: la frescura p95 llega a unos 24 s, por encima del límite de 15 s."
+caption_pt = "Aos 20 segundos as mudanças triplicam por 30 segundos. As 6 partições do Kafka deixam só 6 escritas no warehouse rodarem ao mesmo tempo, então as mudanças se acumulam no stream. Nenhuma se perde, mas chegam atrasadas: o frescor na p95 chega a cerca de 24 s, acima do limite de 15 s."
 focus = ["changes", "loader", "dwh"]
 run = { test = "write-burst", start_s = 16 }
 callout = { metric = "p95_ms", after = 23700, target = 15000 }
@@ -30,8 +36,10 @@ callout = { metric = "p95_ms", after = 23700, target = 15000 }
 snapshot = "reference.kbarch"
 title = "More loads in flight"
 title_es = "Más cargas en curso"
+title_pt = "Mais cargas em andamento"
 caption = "24 partitions, 24 Flink slots and 3 Snowflake instances: 24 writes in flight at every stage, because the smallest one sets the pace. The same sale now fits, and p95 freshness stays near 0.7 s."
 caption_es = "24 particiones, 24 slots de Flink y 3 instancias de Snowflake: 24 escrituras en curso en cada etapa, porque la más pequeña marca el ritmo. La misma venta cabe ahora, y la frescura p95 se queda cerca de 0,7 s."
+caption_pt = "24 partições, 24 slots do Flink e 3 instâncias do Snowflake: 24 escritas em andamento em cada etapa, porque a menor dita o ritmo. A mesma promoção agora cabe, e o frescor na p95 fica perto de 0,7 s."
 focus = ["changes", "loader", "dwh"]
 run = { test = "write-burst", start_s = 16 }
 callout = { metric = "p95_ms", before = 23700, after = 684, target = 15000 }
@@ -40,8 +48,34 @@ callout = { metric = "p95_ms", before = 23700, after = 684, target = 15000 }
 snapshot = "reference.kbarch"
 title = "The warehouse slows down"
 title_es = "El almacén se ralentiza"
+title_pt = "O warehouse fica lento"
 caption = "From 20 seconds every Snowflake write takes 1.5 s longer for half a minute. The 24 writes in flight still keep up with the changes, Kafka holds the few that wait, and p95 freshness rises only to about 2.4 s."
 caption_es = "Desde el segundo 20, cada escritura en Snowflake tarda 1,5 s más durante medio minuto. Las 24 escrituras en curso siguen el ritmo de los cambios, Kafka guarda los pocos que esperan, y la frescura p95 solo sube a unos 2,4 s."
+caption_pt = "A partir de 20 segundos, cada escrita no Snowflake leva 1,5 s a mais por meio minuto. As 24 escritas em andamento ainda acompanham as mudanças, o Kafka guarda as poucas que esperam, e o frescor na p95 sobe só para cerca de 2,4 s."
 focus = ["loader", "dwh"]
 run = { test = "slow-warehouse", start_s = 16 }
 callout = { metric = "p95_ms", after = 2380, target = 15000 }
+
+[[quiz]]
+q = "During the flash sale no change was lost, so why did p95 freshness reach about 24 s?"
+q_es = "Durante la venta flash no se perdió ningún cambio, entonces ¿por qué la frescura p95 llegó a unos 24 s?"
+q_pt = "Durante a promoção relâmpago nenhuma mudança se perdeu, então por que o frescor na p95 chegou a cerca de 24 s?"
+options = ["PostgreSQL stopped writing to its log until the sale ended", "Flink reread the whole table after each burst of changes", "Snowflake rejected the extra writes and Flink resent them later", "Kafka's 6 partitions let only 6 warehouse writes run at once, so changes piled up in the stream"]
+options_es = ["PostgreSQL dejó de escribir en su log hasta que terminó la venta", "Flink releía la tabla entera tras cada ráfaga de cambios", "Snowflake rechazó las escrituras extra y Flink las reenvió más tarde", "Las 6 particiones de Kafka solo permitían 6 escrituras al almacén a la vez, así que los cambios se acumularon en el flujo"]
+options_pt = ["O PostgreSQL parou de escrever no seu log até a promoção acabar", "O Flink releu a tabela inteira depois de cada pico de mudanças", "O Snowflake rejeitou as escritas extras e o Flink as reenviou depois", "As 6 partições do Kafka deixavam só 6 escritas no warehouse rodarem ao mesmo tempo, então as mudanças se acumularam no stream"]
+answer = 3
+why = "With only 6 writes in flight, the tripled changes arrived faster than they left; Kafka held them, so they arrived late rather than lost."
+why_es = "Con solo 6 escrituras en curso, los cambios triplicados llegaban más rápido de lo que salían; Kafka los guardó, así que llegaron tarde en vez de perderse."
+why_pt = "Com só 6 escritas em andamento, as mudanças triplicadas chegavam mais rápido do que saíam; o Kafka as guardou, então elas chegaram atrasadas em vez de se perderem."
+
+[[quiz]]
+q = "Why does the fix raise partitions, Flink slots and Snowflake instances together?"
+q_es = "¿Por qué la solución sube a la vez las particiones, las ranuras de Flink y las instancias de Snowflake?"
+q_pt = "Por que a correção aumenta partições, slots do Flink e instâncias do Snowflake juntos?"
+options = ["The smallest stage sets the pace, so every stage needs the same writes in flight", "Snowflake bills per instance, so matching them keeps the cost flat", "Kafka refuses to start with more partitions than Flink slots", "More instances make each single write to Snowflake faster"]
+options_es = ["La etapa más pequeña marca el ritmo, así que todas las etapas necesitan las mismas escrituras en curso", "Snowflake cobra por instancia, así que igualarlas mantiene el coste estable", "Kafka se niega a arrancar con más particiones que ranuras de Flink", "Más instancias hacen más rápida cada escritura individual en Snowflake"]
+options_pt = ["A menor etapa dita o ritmo, então cada etapa precisa das mesmas escritas em andamento", "O Snowflake cobra por instância, então igualá-las mantém o custo estável", "O Kafka se recusa a iniciar com mais partições que slots do Flink", "Mais instâncias deixam cada escrita no Snowflake mais rápida"]
+answer = 0
+why = "The pipeline moves only as fast as its narrowest stage, so 24 writes in flight are needed at every stage for the sale to fit."
+why_es = "La tubería solo avanza tan rápido como su etapa más estrecha, así que hacen falta 24 escrituras en curso en cada etapa para que quepa la venta."
+why_pt = "O pipeline só anda tão rápido quanto sua etapa mais estreita, então são necessárias 24 escritas em andamento em cada etapa para a promoção caber."

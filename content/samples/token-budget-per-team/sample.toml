@@ -2,16 +2,20 @@ id = "token-budget-per-team"
 number = 21
 title = "A token budget for every team"
 title_es = "Un presupuesto de tokens para cada equipo"
+title_pt = "Um orçamento de tokens para cada time"
 summary = "Ten teams share one LLM provider account through a gateway. When one team floods it, everyone's calls fail; a token limit per team at the gateway keeps the account for the others."
 summary_es = "Diez equipos comparten una cuenta de un proveedor de LLM a través de una pasarela. Cuando un equipo la inunda, fallan las llamadas de todos; un límite de tokens por equipo en la pasarela guarda la cuenta para los demás."
+summary_pt = "Dez times compartilham uma conta de um provedor de LLM por meio de um gateway. Quando um time o inunda, as chamadas de todo mundo falham; um limite de tokens por time no gateway preserva a conta para os outros."
 problem = "ai-llm-gateway"
 
 [[step]]
 snapshot = "naive.kbarch"
 title = "One account, ten teams"
 title_es = "Una cuenta, diez equipos"
+title_pt = "Uma conta, dez times"
 caption = "Ten teams call the Claude API through two LiteLLM gateways. The provider allows 400,000 tokens a minute for the whole account. Tokens are almost the entire bill: about $32,000 a month."
 caption_es = "Diez equipos llaman a Claude API a través de dos pasarelas LiteLLM. El proveedor permite 400 000 tokens por minuto para toda la cuenta. Los tokens son casi toda la factura: unos 32 000 $ al mes."
+caption_pt = "Dez times chamam a Claude API por meio de dois gateways LiteLLM. O provedor permite 400.000 tokens por minuto para a conta inteira. Os tokens são quase a conta toda: cerca de $32.000 por mês."
 focus = ["app", "model"]
 run = { test = "normal" }
 callout = { metric = "cost_month", after = 32100, target = 54000 }
@@ -20,8 +24,10 @@ callout = { metric = "cost_month", after = 32100, target = 54000 }
 snapshot = "naive.kbarch"
 title = "One team floods"
 title_es = "Un equipo inunda"
+title_pt = "Um time inunda"
 caption = "One team's script sends 40 times its usual traffic. Nothing stops it before the provider, so the account's minute of tokens runs out, and the provider refuses calls from every team, not only the noisy one: about 42% fail."
 caption_es = "El script de un equipo envía 40 veces su tráfico habitual. Nada lo frena antes del proveedor, así que el minuto de tokens de la cuenta se agota y el proveedor rechaza llamadas de todos los equipos, no solo del ruidoso: falla cerca del 42 %."
+caption_pt = "O script de um time envia 40 vezes o seu tráfego habitual. Nada o para antes do provedor, então o minuto de tokens da conta se esgota, e o provedor recusa chamadas de todos os times, não só do barulhento: cerca de 42% falham."
 focus = ["model"]
 run = { test = "flood" }
 callout = { metric = "error_rate", after = 0.425, target = 0.01 }
@@ -30,8 +36,10 @@ callout = { metric = "error_rate", after = 0.425, target = 0.01 }
 snapshot = "reference.kbarch"
 title = "A token budget per team"
 title_es = "Un presupuesto de tokens por equipo"
+title_pt = "Um orçamento de tokens por time"
 caption = "A shared Rate Limiter gives each team's key a bucket of 917 tokens a second, its share of the account. The flooding team gets refused at its own limit, the others never notice, and no request fails. The month priced at this rate drops from about $83,500 to $40,000."
 caption_es = "Un Rate Limiter compartido da a la clave de cada equipo un cubo de 917 tokens por segundo, su parte de la cuenta. El equipo que inunda recibe rechazos en su propio límite, los demás ni lo notan, y no falla ninguna petición. El mes a este ritmo baja de unos 83 500 $ a 40 000 $."
+caption_pt = "Um Rate Limiter compartilhado dá à chave de cada time um bucket de 917 tokens por segundo, a sua parte da conta. O time que inunda é recusado no seu próprio limite, os outros nem percebem, e nenhuma requisição falha. O mês calculado com essa taxa cai de cerca de $83.500 para $40.000."
 focus = ["limiter", "model"]
 run = { test = "flood" }
 callout = { metric = "error_rate", before = 0.425, after = 0, target = 0.01 }
@@ -40,8 +48,34 @@ callout = { metric = "error_rate", before = 0.425, after = 0, target = 0.01 }
 snapshot = "reference.kbarch"
 title = "A gateway node is lost"
 title_es = "Se pierde un nodo de la pasarela"
+title_pt = "Um nó de gateway se perde"
 caption = "At 20 seconds the first LiteLLM gateway stops for 20 seconds. Calls fail for a moment, until the load balancer stops sending traffic there; then the second gateway carries everything. About 2.7% fail, inside the 5% this test allows."
 caption_es = "A los 20 segundos la primera pasarela LiteLLM se detiene durante 20 segundos. Las llamadas fallan un momento, hasta que el balanceador deja de enviarle tráfico; después la segunda pasarela lo lleva todo. Falla cerca del 2,7 %, dentro del 5 % que permite esta prueba."
+caption_pt = "Aos 20 segundos, o primeiro gateway LiteLLM para por 20 segundos. As chamadas falham por um momento, até o balanceador de carga parar de mandar tráfego para lá; depois o segundo gateway aguenta tudo. Cerca de 2,7% falham, dentro dos 5% que este teste permite."
 focus = ["gw-a", "gw-b"]
 run = { test = "gateway-lost", start_s = 16 }
 callout = { metric = "error_rate", after = 0.0267, target = 0.05 }
+
+[[quiz]]
+q = "When one team's script flooded the gateway, why did calls from every team fail?"
+q_es = "Cuando el script de un equipo inundó el gateway, ¿por qué fallaron las llamadas de todos los equipos?"
+q_pt = "Quando o script de um time inundou o gateway, por que as chamadas de todos os times falharam?"
+options = ["The LiteLLM gateways crashed under the load", "The provider blocked the noisy team's key and the others shared it", "The provider's token limit is for the whole account, so once it ran out it refused everyone", "The other teams retried and flooded the account too"]
+options_es = ["Los gateways de LiteLLM se cayeron por la carga", "El proveedor bloqueó la clave del equipo ruidoso y los demás la compartían", "El límite de tokens del proveedor es para toda la cuenta, así que al agotarse rechazó a todos", "Los demás equipos reintentaron e inundaron también la cuenta"]
+options_pt = ["Os gateways LiteLLM caíram sob a carga", "O provedor bloqueou a chave do time barulhento e os outros a compartilhavam", "O limite de tokens do provedor vale para a conta inteira, então quando se esgotou ele recusou todo mundo", "Os outros times tentaram de novo e também inundaram a conta"]
+answer = 2
+why = "Nothing stopped the flood before the provider, so it used up the account's minute of tokens, and the provider refuses calls from every team, not only the noisy one."
+why_es = "Nada frenó la avalancha antes del proveedor, así que gastó el minuto de tokens de la cuenta, y el proveedor rechaza las llamadas de todos los equipos, no solo las del ruidoso."
+why_pt = "Nada parou a enxurrada antes do provedor, então ela consumiu o minuto de tokens da conta, e o provedor recusa chamadas de todos os times, não só do barulhento."
+
+[[quiz]]
+q = "How does a token budget per team at the gateway protect the other teams?"
+q_es = "¿Cómo protege a los demás equipos un presupuesto de tokens por equipo en el gateway?"
+q_pt = "Como um orçamento de tokens por time no gateway protege os outros times?"
+options = ["It raises the provider's limit for the whole account", "Each team's key gets its share of tokens, so the flooding team is refused at its own limit", "It sends the flooding team's calls to a second provider", "It queues the extra calls until the next month"]
+options_es = ["Sube el límite del proveedor para toda la cuenta", "La clave de cada equipo recibe su parte de tokens, así que el equipo que inunda se rechaza en su propio límite", "Manda las llamadas del equipo que inunda a un segundo proveedor", "Pone en cola las llamadas de más hasta el mes siguiente"]
+options_pt = ["Ele aumenta o limite do provedor para a conta inteira", "A chave de cada time recebe a sua parte dos tokens, então o time que inunda é recusado no seu próprio limite", "Ele manda as chamadas do time que inunda para um segundo provedor", "Ele coloca as chamadas extras em fila até o mês seguinte"]
+answer = 1
+why = "The Rate Limiter gives each team's key a bucket sized to its share of the account, so a flood is refused at that team's limit and the others never notice."
+why_es = "El Rate Limiter da a la clave de cada equipo un cubo del tamaño de su parte de la cuenta, así que una avalancha se rechaza en el límite de ese equipo y los demás ni lo notan."
+why_pt = "O Rate Limiter dá à chave de cada time um bucket do tamanho da sua parte da conta, então uma enxurrada é recusada no limite desse time e os outros nem percebem."

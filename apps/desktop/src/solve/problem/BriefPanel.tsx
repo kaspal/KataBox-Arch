@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { Calculator, CheckCircle2, ChevronDown, Lightbulb, Lock, Ruler, Wallet } from "lucide-react";
+import { Calculator, CheckCircle2, ChevronDown, Lightbulb, Lock, Mic, Ruler, Wallet } from "lucide-react";
 import type { ProblemBrief } from "@/bindings";
 import { useReportError } from "@/app/dialogs";
 import { Markdown } from "@/components/Markdown";
@@ -155,6 +155,17 @@ export function BriefPanel({ brief }: { brief: ProblemBrief }) {
       </Section>
       <ChallengeBanner brief={brief} />
       <EstimateFirst problemId={p.id} />
+      {!p.id.includes("--") && (
+        <Link
+          to="/interview/$id"
+          params={{ id: p.id }}
+          className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-primary hover:underline"
+          data-testid="interview-link"
+        >
+          <Mic aria-hidden className="size-3.5" />
+          {t("interview.practise")}
+        </Link>
+      )}
       <Section title={t("brief.traffic")}>
         <ul className="space-y-1 text-sm">
           {brief.request_types.map((r) => (

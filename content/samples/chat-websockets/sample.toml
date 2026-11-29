@@ -2,16 +2,20 @@ id = "chat-websockets"
 number = 4
 title = "Chat with WebSockets"
 title_es = "Chat con WebSockets"
+title_pt = "Chat com WebSockets"
 summary = "Long-lived connections need gateways, and gateways need a way to talk to each other. Pub/sub joins them so one can fail."
 summary_es = "Las conexiones de larga duración necesitan gateways, y los gateways necesitan hablar entre sí. Pub/sub los une para que uno pueda fallar."
+summary_pt = "Conexões de longa duração precisam de gateways, e os gateways precisam de um jeito de falar entre si. O pub/sub os une para que um possa falhar."
 problem = "chat"
 
 [[step]]
 snapshot = "naive.kbarch"
 title = "One pool of gateways"
 title_es = "Un único grupo de gateways"
+title_pt = "Um pool de gateways"
 caption = "Phones keep a WebSocket open to a gateway. A message goes out through Redis pub/sub and comes back to the gateway that holds the recipient. On a normal evening p95 is about 26 ms."
 caption_es = "Los móviles mantienen un WebSocket abierto con un gateway. Un mensaje sale por Redis pub/sub y vuelve al gateway que tiene al destinatario. En una tarde normal la p95 ronda los 26 ms."
+caption_pt = "Os celulares mantêm um WebSocket aberto com um gateway. Uma mensagem sai pelo Redis pub/sub e volta ao gateway que tem o destinatário. Em uma noite normal a p95 fica em cerca de 26 ms."
 focus = ["gw", "bus"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", after = 26.1, target = 150 }
@@ -20,8 +24,10 @@ callout = { metric = "p95_ms", after = 26.1, target = 150 }
 snapshot = "naive.kbarch"
 title = "A gateway dies"
 title_es = "Se cae un gateway"
+title_pt = "Um gateway morre"
 caption = "At 20 seconds the gateway pool goes down. Every connection was on it, so from then on every message fails: about two thirds of the run."
 caption_es = "A los 20 segundos se cae el grupo de gateways. Todas las conexiones estaban en él, así que desde ese momento falla cada mensaje: cerca de dos tercios de la ejecución."
+caption_pt = "Aos 20 segundos o pool de gateways cai. Todas as conexões estavam nele, então a partir daí toda mensagem falha: cerca de dois terços da execução."
 focus = ["gw"]
 run = { test = "gateway-dies", start_s = 16 }
 callout = { metric = "error_rate", after = 0.668, target = 0.02 }
@@ -30,8 +36,34 @@ callout = { metric = "error_rate", after = 0.668, target = 0.02 }
 snapshot = "reference.kbarch"
 title = "Two pools, joined by pub/sub"
 title_es = "Dos grupos, unidos por pub/sub"
+title_pt = "Dois pools, unidos por pub/sub"
 caption = "Now there are two gateway pools behind the load balancer, both subscribed to the same pub/sub. When one dies, health checks send its users to the other, and only the messages caught in between fail: under 2%."
 caption_es = "Ahora hay dos grupos de gateways detrás del balanceador, suscritos al mismo pub/sub. Cuando uno cae, las comprobaciones de salud mandan a sus usuarios al otro, y solo fallan los mensajes atrapados entre medias: menos del 2 %."
+caption_pt = "Agora há dois pools de gateways atrás do balanceador de carga, ambos inscritos no mesmo pub/sub. Quando um morre, os health checks mandam seus usuários para o outro, e só falham as mensagens pegas no meio: menos de 2%."
 focus = ["gw-a", "gw-b", "bus"]
 run = { test = "gateway-dies", start_s = 16 }
 callout = { metric = "error_rate", before = 0.668, after = 0.0167, target = 0.02 }
+
+[[quiz]]
+q = "Why does every message fail once the gateway pool goes down?"
+q_es = "¿Por qué falla cada mensaje en cuanto se cae el grupo de gateways?"
+q_pt = "Por que toda mensagem falha quando o pool de gateways cai?"
+options = ["Redis pub/sub deletes the messages it cannot deliver at once", "The load balancer stops sending health checks", "Phones switch from WebSockets to plain HTTP", "Every connection was on that one pool, so no gateway is left to hold them"]
+options_es = ["Redis pub/sub borra los mensajes que no puede entregar al momento", "El balanceador deja de enviar comprobaciones de salud", "Los móviles pasan de WebSockets a HTTP normal", "Todas las conexiones estaban en ese único grupo, así que no queda ningún gateway que las tenga"]
+options_pt = ["O Redis pub/sub apaga as mensagens que não consegue entregar na hora", "O balanceador de carga para de enviar health checks", "Os celulares trocam WebSockets por HTTP simples", "Todas as conexões estavam naquele único pool, então não sobra gateway para mantê-las"]
+answer = 3
+why = "With a single pool there is nowhere else for the open connections to go, so from the moment it dies every message fails."
+why_es = "Con un único grupo las conexiones abiertas no tienen adónde ir, así que desde que cae falla cada mensaje."
+why_pt = "Com um único pool, as conexões abertas não têm para onde ir, então a partir do momento em que ele morre toda mensagem falha."
+
+[[quiz]]
+q = "With two gateway pools, what lets a message reach a recipient connected to the other pool?"
+q_es = "Con dos grupos de gateways, ¿qué permite que un mensaje llegue a un destinatario conectado al otro grupo?"
+q_pt = "Com dois pools de gateways, o que permite que uma mensagem chegue a um destinatário conectado ao outro pool?"
+options = ["The load balancer copies every message to both pools", "Both pools subscribe to the same pub/sub, which brings it back to the gateway holding the recipient", "Each phone keeps one WebSocket open to each pool", "The gateways forward messages to each other over health checks"]
+options_es = ["El balanceador copia cada mensaje en los dos grupos", "Los dos grupos están suscritos al mismo pub/sub, que lo devuelve al gateway que tiene al destinatario", "Cada móvil mantiene un WebSocket abierto con cada grupo", "Los gateways se reenvían los mensajes a través de las comprobaciones de salud"]
+options_pt = ["O balanceador de carga copia cada mensagem para os dois pools", "Os dois pools se inscrevem no mesmo pub/sub, que a leva de volta ao gateway que tem o destinatário", "Cada celular mantém um WebSocket aberto com cada pool", "Os gateways encaminham mensagens entre si pelos health checks"]
+answer = 1
+why = "A message goes out through pub/sub and comes back to whichever gateway holds the recipient, so the pools are joined and one can fail while the other carries its users."
+why_es = "Un mensaje sale por pub/sub y vuelve al gateway que tenga al destinatario, así que los grupos quedan unidos y uno puede caer mientras el otro lleva a sus usuarios."
+why_pt = "Uma mensagem sai pelo pub/sub e volta a qualquer gateway que tenha o destinatário, então os pools ficam unidos e um pode falhar enquanto o outro leva seus usuários."

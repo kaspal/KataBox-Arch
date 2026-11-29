@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
-import { screen, waitFor, within } from "@testing-library/react";
-import { useFakeApi } from "@/test/mockApi";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { setFakeApi, useFakeApi } from "@/test/mockApi";
 import { renderApp } from "@/test/renderApp";
 import { unnamed } from "@/test/a11y";
-import { fillText } from "@/practice/EstimateDrill";
+import { fillText, ratioText, roundNice, solutionSteps } from "@/practice/EstimateDrill";
 
 vi.mock("@/lib/api", async () => (await import("@/test/mockApi")).apiModule);
 
@@ -44,5 +44,47 @@ describe("estimation drills", () => {
     expect(await screen.findAllByTestId("estimate-drill")).toHaveLength(2);
     expect(screen.getByTestId("estimate-progress")).toHaveTextContent("0 of 2 drills done");
     expect(unnamed(document.body)).toEqual([]);
+  });
+
+  it("I2: a log slider sets the estimate; the verdict shows the factor, the scale and the steps one by one", async () => {
+    const { user } = renderApp("/estimate");
+    const drill = (await screen.findAllByTestId("estimate-drill"))[0]!;
+    const slider = within(drill).getByTestId("estimate-slider");
+    expect(slider).toHaveAttribute("aria-label", "Your estimate (log scale)");
+    // 10^4.3 ≈ 19,953 → two significant figures.
+    fireEvent.change(slider, { target: { value: "4.3" } });
+    expect(within(drill).getByRole("textbox", { name: "Your answer" })).toHaveValue("20000");
+    expect(slider).toHaveAttribute("aria-valuetext", expect.stringContaining("20,000"));
+    await user.click(within(drill).getByRole("button", { name: "Check" }));
+    const result = await within(drill).findByTestId("estimate-result");
+    expect(within(result).getByTestId("estimate-ratio")).toHaveTextContent("Your estimate was ×2 the answer.");
+    expect(within(result).getByTestId("estimate-magnitude")).toBeInTheDocument();
+    const steps = within(result).getByTestId("estimate-solution");
+    expect(within(steps).getAllByRole("listitem").length).toBeGreaterThanOrEqual(1);
+  });
+
+  it("I2: worked answers split into steps; factors read as ×N or 1/N", () => {
+    expect(solutionSteps("864,000,000 ÷ 86,400 = 10,000. × 3 at peak gives 30,000. That fits one region.")).toEqual([
+      "864,000,000 ÷ 86,400 = 10,000.",
+      "× 3 at peak gives 30,000.",
+      "That fits one region.",
+    ]);
+    expect(ratioText(20000, 10000, "en")).toBe("×2");
+    expect(ratioText(2500, 10000, "en")).toBe("1/4");
+    expect(roundNice(19952.6)).toBe(20000);
+    expect(roundNice(0.1234)).toBe(0.12);
+  });
+
+  it("I2: the trainer is a practice entry on Home and its count is on Progress", async () => {
+    setFakeApi({ settings: { "tour.offered": true } });
+    renderApp("/");
+    const card = await screen.findByTestId("home-estimate");
+    expect(card).toHaveTextContent("0 of 2 drills done");
+    expect(card).toHaveAttribute("href", expect.stringContaining("/estimate"));
+  });
+
+  it("I2: Progress counts estimations done", async () => {
+    renderApp("/progress");
+    expect(await screen.findByTestId("progress-estimates")).toHaveTextContent("0 of 2 estimations done");
   });
 });

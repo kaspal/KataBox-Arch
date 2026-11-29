@@ -60,6 +60,30 @@ pub struct KataboxLink {
     pub title_es: String,
 }
 
+impl KataboxLink {
+    /// I5 (docs/katabox-crosslinks-proposal.md, option A): the `katabox://` URL that opens this
+    /// page in KataBox: `katabox://learn/<subject>/<topic>` or `katabox://problem/<id>`. Built
+    /// only from snapshot ids, and only when they are plain slugs (no other characters can reach
+    /// the system opener).
+    pub fn url(&self) -> Option<String> {
+        let slug = |s: &str| {
+            !s.is_empty()
+                && s.len() <= 64
+                && s.bytes()
+                    .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
+        };
+        match self.kind {
+            KataboxKind::Learn => {
+                let (subject, topic) = self.id.split_once('/')?;
+                (slug(subject) && slug(topic)).then(|| format!("katabox://learn/{subject}/{topic}"))
+            }
+            KataboxKind::Problem => {
+                slug(&self.id).then(|| format!("katabox://problem/{}", self.id))
+            }
+        }
+    }
+}
+
 impl KataboxIds {
     /// `learn:<subject>/<topic>` or `problem:<id>`, if it is in the snapshot.
     pub fn resolve(&self, target: &str) -> Option<KataboxLink> {
@@ -80,6 +104,32 @@ impl KataboxIds {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn deep_links_are_built_from_plain_slugs_only() {
+        let link = |kind, id: &str| KataboxLink {
+            kind,
+            id: id.into(),
+            title: "t".into(),
+            title_es: "t".into(),
+        };
+        assert_eq!(
+            link(KataboxKind::Learn, "linear/lru-cache")
+                .url()
+                .as_deref(),
+            Some("katabox://learn/linear/lru-cache")
+        );
+        assert_eq!(
+            link(KataboxKind::Problem, "print-queue").url().as_deref(),
+            Some("katabox://problem/print-queue")
+        );
+        for bad in [
+            "linear", "a/b/c", "../x", "a/b c", "A/b", "a/b&calc", "a/b%20",
+        ] {
+            assert_eq!(link(KataboxKind::Learn, bad).url(), None, "{bad}");
+        }
+        assert_eq!(link(KataboxKind::Problem, "x\" & y").url(), None);
+    }
 
     #[test]
     fn targets_resolve_by_kind_and_id() {

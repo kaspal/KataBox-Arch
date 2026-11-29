@@ -2,44 +2,50 @@ id = "sql-or-nosql"
 number = 1
 title = "SQL or NoSQL?"
 title_es = "¿SQL o NoSQL?"
+title_pt = "SQL ou NoSQL?"
 intro = "Start from how the data is read and written, not from what is fashionable. Most designs begin with one relational database and change only when a clear limit appears."
 intro_es = "Parte de cómo se leen y escriben los datos, no de lo que está de moda. La mayoría de los diseños empiezan con una base de datos relacional y solo cambian cuando aparece un límite claro."
+intro_pt = "Parta de como os dados são lidos e escritos, não do que está na moda. A maioria dos designs começa com um banco de dados relacional e só muda quando aparece um limite claro."
 start = "find"
 
 [[question]]
 id = "find"
 text = "How will people look the data up?"
 text_es = "¿Cómo se van a buscar los datos?"
+text_pt = "Como as pessoas vão buscar os dados?"
 options = [
-  { label = "By words or phrases inside the text", label_es = "Por palabras o frases dentro del texto", result = "search", why = "Free-text search needs an index built for words, with ranking. Keep the records in a database and feed a copy to the search index.", why_es = "La búsqueda de texto libre necesita un índice pensado para palabras, con relevancia. Guarda los registros en una base de datos y pasa una copia al índice de búsqueda." },
-  { label = "With joins and filters that are not all known yet", label_es = "Con joins y filtros que aún no se conocen todos", result = "sql", why = "A relational database answers new questions over the same tables. A NoSQL store needs its tables shaped around the queries up front.", why_es = "Una base de datos relacional responde preguntas nuevas sobre las mismas tablas. Un almacén NoSQL necesita las tablas diseñadas en función de las consultas desde el principio." },
-  { label = "Almost always by one known key", label_es = "Casi siempre por una clave conocida", next = "together", why = "Access by key suits both kinds, so the next questions decide.", why_es = "El acceso por clave encaja con los dos tipos, así que deciden las siguientes preguntas." },
+  { label = "By words or phrases inside the text", label_es = "Por palabras o frases dentro del texto", label_pt = "Por palavras ou frases dentro do texto", result = "search", why = "Free-text search needs an index built for words, with ranking. Keep the records in a database and feed a copy to the search index.", why_es = "La búsqueda de texto libre necesita un índice pensado para palabras, con relevancia. Guarda los registros en una base de datos y pasa una copia al índice de búsqueda.", why_pt = "A busca de texto livre precisa de um índice feito para palavras, com ranking. Guarde os registros em um banco de dados e mande uma cópia para o índice de busca." },
+  { label = "With joins and filters that are not all known yet", label_es = "Con joins y filtros que aún no se conocen todos", label_pt = "Com joins e filtros que ainda não são todos conhecidos", result = "sql", why = "A relational database answers new questions over the same tables. A NoSQL store needs its tables shaped around the queries up front.", why_es = "Una base de datos relacional responde preguntas nuevas sobre las mismas tablas. Un almacén NoSQL necesita las tablas diseñadas en función de las consultas desde el principio.", why_pt = "Um banco de dados relacional responde perguntas novas sobre as mesmas tabelas. Um armazenamento NoSQL precisa que as tabelas sejam moldadas em torno das consultas desde o início." },
+  { label = "Almost always by one known key", label_es = "Casi siempre por una clave conocida", label_pt = "Quase sempre por uma chave conhecida", next = "together", why = "Access by key suits both kinds, so the next questions decide.", why_es = "El acceso por clave encaja con los dos tipos, así que deciden las siguientes preguntas.", why_pt = "O acesso por chave serve para os dois tipos, então as próximas perguntas decidem." },
 ]
 
 [[question]]
 id = "together"
 text = "Must several records change together, or not at all?"
 text_es = "¿Deben cambiar varios registros a la vez, o ninguno?"
+text_pt = "Vários registros precisam mudar juntos, ou nenhum?"
 options = [
-  { label = "Yes, for example money moving between two accounts", label_es = "Sí, por ejemplo dinero que pasa de una cuenta a otra", result = "sql", why = "Transactions across records are what a relational database does best. NoSQL stores limit them or leave them out.", why_es = "Las transacciones entre registros son lo que mejor hace una base de datos relacional. Los almacenes NoSQL las limitan o no las tienen." },
-  { label = "No, each record stands on its own", label_es = "No, cada registro va por su cuenta", next = "load", why = "Without transactions across records, the load decides.", why_es = "Sin transacciones entre registros, lo que decide es la carga." },
+  { label = "Yes, for example money moving between two accounts", label_es = "Sí, por ejemplo dinero que pasa de una cuenta a otra", label_pt = "Sim, por exemplo dinheiro passando de uma conta para outra", result = "sql", why = "Transactions across records are what a relational database does best. NoSQL stores limit them or leave them out.", why_es = "Las transacciones entre registros son lo que mejor hace una base de datos relacional. Los almacenes NoSQL las limitan o no las tienen.", why_pt = "Transações entre registros são o que um banco de dados relacional faz de melhor. Os armazenamentos NoSQL as limitam ou não as têm." },
+  { label = "No, each record stands on its own", label_es = "No, cada registro va por su cuenta", label_pt = "Não, cada registro é independente", next = "load", why = "Without transactions across records, the load decides.", why_es = "Sin transacciones entre registros, lo que decide es la carga.", why_pt = "Sem transações entre registros, quem decide é a carga." },
 ]
 
 [[question]]
 id = "load"
 text = "What will push the database hardest?"
 text_es = "¿Qué va a exigir más a la base de datos?"
+text_pt = "O que vai exigir mais do banco de dados?"
 options = [
-  { label = "Writes: heavy, growing, more than one server can take", label_es = "Las escrituras: muchas, crecientes, más de las que aguanta un servidor", result = "nosql", why = "A NoSQL store spreads writes over many partitions by key. Pick a partition key that spreads the load evenly.", why_es = "Un almacén NoSQL reparte las escrituras entre muchas particiones por clave. Elige una clave de partición que reparta la carga de forma uniforme." },
-  { label = "Reads of the same popular keys", label_es = "Las lecturas de las mismas claves populares", next = "fresh", why = "Repeated reads of a hot set can often be served without a new database.", why_es = "Las lecturas repetidas de un conjunto caliente a menudo se pueden servir sin una base de datos nueva." },
-  { label = "Neither: the load is modest", label_es = "Ninguna: la carga es moderada", result = "sql", why = "One relational database handles it comfortably and keeps every query open to you. Change only when a limit shows up.", why_es = "Una base de datos relacional lo aguanta con holgura y te deja hacer cualquier consulta. Cambia solo cuando aparezca un límite." },
+  { label = "Writes: heavy, growing, more than one server can take", label_es = "Las escrituras: muchas, crecientes, más de las que aguanta un servidor", label_pt = "As escritas: muitas, crescentes, mais do que um servidor aguenta", result = "nosql", why = "A NoSQL store spreads writes over many partitions by key. Pick a partition key that spreads the load evenly.", why_es = "Un almacén NoSQL reparte las escrituras entre muchas particiones por clave. Elige una clave de partición que reparta la carga de forma uniforme.", why_pt = "Um armazenamento NoSQL distribui as escritas entre muitas partições por chave. Escolha uma chave de partição que distribua a carga de forma uniforme." },
+  { label = "Reads of the same popular keys", label_es = "Las lecturas de las mismas claves populares", label_pt = "As leituras das mesmas chaves populares", next = "fresh", why = "Repeated reads of a hot set can often be served without a new database.", why_es = "Las lecturas repetidas de un conjunto caliente a menudo se pueden servir sin una base de datos nueva.", why_pt = "Leituras repetidas de um conjunto quente muitas vezes podem ser servidas sem um banco de dados novo." },
+  { label = "Neither: the load is modest", label_es = "Ninguna: la carga es moderada", label_pt = "Nenhum dos dois: a carga é moderada", result = "sql", why = "One relational database handles it comfortably and keeps every query open to you. Change only when a limit shows up.", why_es = "Una base de datos relacional lo aguanta con holgura y te deja hacer cualquier consulta. Cambia solo cuando aparezca un límite.", why_pt = "Um banco de dados relacional dá conta com folga e deixa você fazer qualquer consulta. Mude só quando aparecer um limite." },
 ]
 
 [[question]]
 id = "fresh"
 text = "Can a read be a few seconds old?"
 text_es = "¿Puede una lectura tener unos segundos de antigüedad?"
+text_pt = "Uma leitura pode estar alguns segundos atrasada?"
 options = [
-  { label = "Yes, slightly stale data is fine", label_es = "Sí, unos datos algo obsoletos no importan", result = "cache", why = "Keep the database you have and put a cache in front of it. The hot keys are served from memory and the database sees only the misses.", why_es = "Mantén la base de datos que tienes y pon una caché delante. Las claves calientes se sirven desde memoria y la base de datos solo ve los fallos." },
-  { label = "No, every read must see the latest write", label_es = "No, cada lectura debe ver la última escritura", result = "sql", why = "Read from the primary of a relational database, and size it for the reads. A cache or replicas could return old values.", why_es = "Lee de la principal de una base de datos relacional y dimensiónala para las lecturas. Una caché o unas réplicas podrían devolver valores antiguos." },
+  { label = "Yes, slightly stale data is fine", label_es = "Sí, unos datos algo obsoletos no importan", label_pt = "Sim, dados um pouco desatualizados não têm problema", result = "cache", why = "Keep the database you have and put a cache in front of it. The hot keys are served from memory and the database sees only the misses.", why_es = "Mantén la base de datos que tienes y pon una caché delante. Las claves calientes se sirven desde memoria y la base de datos solo ve los fallos.", why_pt = "Mantenha o banco de dados que você tem e coloque um cache na frente dele. As chaves quentes são servidas da memória e o banco de dados só vê as falhas." },
+  { label = "No, every read must see the latest write", label_es = "No, cada lectura debe ver la última escritura", label_pt = "Não, toda leitura deve ver a última escrita", result = "sql", why = "Read from the primary of a relational database, and size it for the reads. A cache or replicas could return old values.", why_es = "Lee de la principal de una base de datos relacional y dimensiónala para las lecturas. Una caché o unas réplicas podrían devolver valores antiguos.", why_pt = "Leia do primário de um banco de dados relacional e dimensione-o para as leituras. Um cache ou réplicas poderiam devolver valores antigos." },
 ]

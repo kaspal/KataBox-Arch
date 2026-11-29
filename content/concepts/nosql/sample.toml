@@ -2,16 +2,20 @@ id = "nosql"
 number = 12
 title = "NoSQL Database"
 title_es = "Base de datos NoSQL"
+title_pt = "Banco de dados NoSQL"
 summary = "Spreads data over partitions by key, so writes scale out by adding partitions."
 summary_es = "Reparte los datos en particiones por clave, así que las escrituras escalan añadiendo particiones."
+summary_pt = "Espalha os dados por partições pela chave, então as escritas escalam adicionando partições."
 problem = "ride-sharing"
 
 [[step]]
 snapshot = "one-primary.kbarch"
 title = "Every ping hits one primary"
 title_es = "Cada ping llega a una sola principal"
+title_pt = "Todo ping vai para um único primário"
 caption = "Drivers send their location every few seconds. When a city-wide surge triples the pings, a single PostgreSQL primary can't take that many writes, and requests fail."
 caption_es = "Los conductores envían su ubicación cada pocos segundos. Cuando una subida en toda la ciudad triplica los pings, una sola PostgreSQL principal no aguanta tantas escrituras y las peticiones fallan."
+caption_pt = "Os motoristas enviam sua localização a cada poucos segundos. Quando um pico na cidade inteira triplica os pings, um único primário PostgreSQL não aguenta tantas escritas, e as requisições falham."
 focus = ["db"]
 run = { test = "surge", start_s = 12 }
 callout = { metric = "error_rate", after = 0.442, target = 0.001 }
@@ -20,8 +24,10 @@ callout = { metric = "error_rate", after = 0.442, target = 0.001 }
 snapshot = "partitioned.kbarch"
 title = "Sixteen partitions share the writes"
 title_es = "Dieciséis particiones se reparten las escrituras"
+title_pt = "Dezesseis partições dividem as escritas"
 caption = "In Cassandra each driver's key lands on one of sixteen partitions, and each partition takes its share of the writes on its own. The same surge passes."
 caption_es = "En Cassandra la clave de cada conductor cae en una de dieciséis particiones, y cada partición atiende su parte de las escrituras por su cuenta. La misma subida pasa."
+caption_pt = "No Cassandra a chave de cada motorista cai em uma de dezesseis partições, e cada partição recebe sua parte das escritas sozinha. O mesmo pico passa."
 focus = ["locations"]
 run = { test = "surge", start_s = 12 }
 callout = { metric = "error_rate", before = 0.442, after = 0, target = 0.001 }

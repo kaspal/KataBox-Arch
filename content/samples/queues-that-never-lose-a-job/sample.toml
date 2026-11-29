@@ -2,16 +2,20 @@ id = "queues-that-never-lose-a-job"
 number = 13
 title = "Queues that never lose a job"
 title_es = "Colas que nunca pierden un trabajo"
+title_pt = "Filas que nunca perdem um job"
 summary = "When the email provider goes down, three retries run out and thousands of notifications are lost. A dead-letter queue keeps what fails, and a longer retry schedule delivers it."
 summary_es = "Cuando se cae el proveedor de correo, tres reintentos se agotan y se pierden miles de notificaciones. Una cola de mensajes fallidos guarda lo que falla, y un calendario de reintentos más largo lo entrega."
+summary_pt = "Quando o provedor de e-mail cai, três novas tentativas se esgotam e milhares de notificações se perdem. Uma fila de mensagens mortas (DLQ) guarda o que falha, e um calendário de novas tentativas mais longo o entrega."
 problem = "notifications"
 
 [[step]]
 snapshot = "naive.kbarch"
 title = "An outbox and three retries"
 title_es = "Una cola de salida y tres reintentos"
+title_pt = "Um outbox e três novas tentativas"
 caption = "The Notify API puts each push, email and SMS in an SQS queue, and 32 Celery Senders deliver them. A failed send is retried up to 3 times. On a normal day p95 is about 540 ms, well under the 3-second target."
 caption_es = "La Notify API pone cada push, correo y SMS en una cola SQS, y 32 Celery Senders los entregan. Un envío fallido se reintenta hasta 3 veces. En un día normal la p95 ronda los 540 ms, muy por debajo del objetivo de 3 segundos."
+caption_pt = "A Notify API coloca cada push, e-mail e SMS em uma fila SQS, e 32 Celery Senders os entregam. Um envio que falha recebe até 3 novas tentativas. Em um dia normal a p95 fica em cerca de 540 ms, bem abaixo da meta de 3 segundos."
 focus = ["queue", "senders"]
 run = { test = "normal" }
 callout = { metric = "p95_ms", after = 540, target = 3000 }
@@ -20,8 +24,10 @@ callout = { metric = "p95_ms", after = 540, target = 3000 }
 snapshot = "naive.kbarch"
 title = "The email provider goes down"
 title_es = "Se cae el proveedor de correo"
+title_pt = "O provedor de e-mail cai"
 caption = "At 15 seconds email stops for 40 seconds. Each email fails, waits 1, 2 and 4 seconds between tries, and after its third retry the queue throws it away. About 4,600 notifications are lost for good."
 caption_es = "A los 15 segundos el correo se detiene durante 40 segundos. Cada correo falla, espera 1, 2 y 4 segundos entre intentos y, tras su tercer reintento, la cola lo descarta. Se pierden para siempre unas 4600 notificaciones."
+caption_pt = "Aos 15 segundos, o e-mail para por 40 segundos. Cada e-mail falha, espera 1, 2 e 4 segundos entre as tentativas, e depois da terceira nova tentativa a fila o joga fora. Cerca de 4.600 notificações se perdem para sempre."
 focus = ["queue", "senders"]
 run = { test = "email-outage", start_s = 11 }
 callout = { metric = "lost", after = 4580 }
@@ -30,8 +36,10 @@ callout = { metric = "lost", after = 4580 }
 snapshot = "dlq.kbarch"
 title = "Keep what fails"
 title_es = "Guardar lo que falla"
+title_pt = "Guarde o que falha"
 caption = "Now the queue has a Dead-letter Queue: a place where a message goes after its last failed try, instead of being thrown away. The three retries still run out during the outage, but no email is lost. The failed ones wait there to be replayed later."
 caption_es = "Ahora la cola tiene una Dead-letter Queue: un sitio al que va un mensaje tras su último intento fallido, en lugar de descartarse. Los tres reintentos se siguen agotando durante la caída, pero no se pierde ningún correo. Los fallidos esperan ahí para reenviarse más tarde."
+caption_pt = "Agora a fila tem uma Dead-letter Queue: um lugar para onde uma mensagem vai depois da sua última tentativa que falhou, em vez de ser jogada fora. As três novas tentativas ainda se esgotam durante a queda, mas nenhum e-mail se perde. Os que falharam esperam ali para ser reenviados depois."
 focus = ["queue", "dlq"]
 run = { test = "email-outage", start_s = 11 }
 callout = { metric = "lost", before = 4580, after = 0 }
@@ -40,8 +48,10 @@ callout = { metric = "lost", before = 4580, after = 0 }
 snapshot = "reference.kbarch"
 title = "Retry past the outage"
 title_es = "Reintentar más allá de la caída"
+title_pt = "Tente de novo além da queda"
 caption = "With 10 retries the waits grow to 32 seconds and outlast the outage, so emails go out once the provider is back instead of waiting in the Dead-letter Queue. Those late deliveries raise p95 to about 32 seconds, inside the 60 seconds this test allows."
 caption_es = "Con 10 reintentos las esperas crecen hasta 32 segundos y superan la caída, así que los correos salen cuando vuelve el proveedor en lugar de esperar en la Dead-letter Queue. Esas entregas tardías suben la p95 a unos 32 segundos, dentro de los 60 que permite esta prueba."
+caption_pt = "Com 10 novas tentativas, as esperas crescem até 32 segundos e duram mais que a queda, então os e-mails saem quando o provedor volta, em vez de esperar na Dead-letter Queue. Essas entregas atrasadas sobem a p95 para cerca de 32 segundos, dentro dos 60 segundos que este teste permite."
 focus = ["queue", "dlq"]
 run = { test = "email-outage", start_s = 11 }
 callout = { metric = "p95_ms", before = 23700, after = 31900, target = 60000 }
@@ -50,8 +60,34 @@ callout = { metric = "p95_ms", before = 23700, after = 31900, target = 60000 }
 snapshot = "reference.kbarch"
 title = "A marketing blast"
 title_es = "Un envío masivo de marketing"
+title_pt = "Um disparo de marketing"
 caption = "Five times the traffic for 10 seconds. The queue absorbs the spike while the 1,024 sender slots work through it, and p95 stays near 1.2 seconds, well inside the 15 seconds this test allows."
 caption_es = "Cinco veces el tráfico durante 10 segundos. La cola absorbe el pico mientras los 1024 huecos de envío lo despachan, y la p95 se queda cerca de 1,2 segundos, muy dentro de los 15 que permite esta prueba."
+caption_pt = "Cinco vezes o tráfego por 10 segundos. A fila absorve o pico enquanto as 1.024 vagas de envio dão conta dele, e a p95 fica perto de 1,2 segundo, bem dentro dos 15 segundos que este teste permite."
 focus = ["queue", "senders"]
 run = { test = "burst", start_s = 16 }
 callout = { metric = "p95_ms", after = 1170, target = 15000 }
+
+[[quiz]]
+q = "During the email outage, why were about 4,600 notifications lost for good?"
+q_es = "Durante la caída del correo, ¿por qué se perdían para siempre unas 4600 notificaciones?"
+q_pt = "Durante a queda do e-mail, por que cerca de 4.600 notificações se perderam para sempre?"
+options = ["The SQS queue filled up and refused new messages", "After the third retry the queue threw each email away", "The Celery Senders crashed and lost the emails they held", "The Notify API stopped writing emails to the queue"]
+options_es = ["La cola SQS se llenaba y rechazaba los mensajes nuevos", "Tras el tercer reintento la cola descartaba cada correo", "Los Celery Senders caían y perdían los correos que tenían", "La Notify API dejaba de escribir correos en la cola"]
+options_pt = ["A fila SQS encheu e recusou novas mensagens", "Depois da terceira nova tentativa, a fila jogava cada e-mail fora", "Os Celery Senders caíram e perderam os e-mails que tinham", "A Notify API parou de gravar e-mails na fila"]
+answer = 1
+why = "The waits of 1, 2 and 4 seconds ran out long before the 40-second outage ended, and a message with no retries left was discarded."
+why_es = "Las esperas de 1, 2 y 4 segundos se agotaban mucho antes de que terminara la caída de 40 segundos, y un mensaje sin reintentos se descartaba."
+why_pt = "As esperas de 1, 2 e 4 segundos se esgotaram muito antes de a queda de 40 segundos acabar, e uma mensagem sem novas tentativas restantes era descartada."
+
+[[quiz]]
+q = "With 10 retries the emails go out once the provider is back. What is the trade-off?"
+q_es = "Con 10 reintentos los correos salen cuando vuelve el proveedor. ¿Qué se paga a cambio?"
+q_pt = "Com 10 novas tentativas, os e-mails saem quando o provedor volta. Qual é o custo-benefício?"
+options = ["Some emails are sent twice to the same user", "The Dead-letter Queue is no longer needed", "Late deliveries raise p95 to about 32 seconds", "The senders need many more instances to cope"]
+options_es = ["Algunos correos se envían dos veces al mismo usuario", "La Dead-letter Queue deja de hacer falta", "Las entregas tardías suben la p95 a unos 32 segundos", "Los senders necesitan muchas más instancias para aguantar"]
+options_pt = ["Alguns e-mails são enviados duas vezes ao mesmo usuário", "A Dead-letter Queue deixa de ser necessária", "As entregas atrasadas sobem a p95 para cerca de 32 segundos", "Os senders precisam de muito mais instâncias para dar conta"]
+answer = 2
+why = "Waits that grow to 32 seconds outlast the outage, so emails are delivered instead of parked, but late. That stays inside the 60 seconds the test allows."
+why_es = "Las esperas que crecen hasta 32 segundos superan la caída, así que los correos se entregan en lugar de quedarse aparcados, pero tarde. Eso queda dentro de los 60 segundos que permite la prueba."
+why_pt = "Esperas que crescem até 32 segundos duram mais que a queda, então os e-mails são entregues em vez de estacionados, mas atrasados. Isso fica dentro dos 60 segundos que o teste permite."

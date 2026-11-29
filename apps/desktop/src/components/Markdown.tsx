@@ -3,6 +3,7 @@
 // checks it). The first use of each glossary term links to the glossary, with its
 // definition in a tooltip on hover or keyboard focus. Text from a problem pack (M6.4,
 // `trust="pack"`) shows images as their alt text: a pack can't make the page load anything.
+import { contentLang, pick } from "@/lib/lang";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
@@ -32,7 +33,7 @@ const base: Components = {
   a: ({ children }) => <span className="underline decoration-dotted">{children}</span>,
 };
 
-function GlossaryTerm({ id, definition, children }: { id: string; definition: string; children: React.ReactNode }) {
+export function GlossaryTerm({ id, definition, children }: { id: string; definition: string; children: React.ReactNode }) {
   return (
     <TooltipProvider delayDuration={300}>
       <Tooltip>
@@ -66,11 +67,10 @@ export function Markdown({
 }) {
   const { i18n } = useTranslation();
   const terms = useGlossary();
-  const es = i18n.language.startsWith("es");
   const { plugins, components } = useMemo(() => {
     const list = glossary ? (terms.data ?? []) : [];
-    const needles: GlossaryNeedle[] = list.map((g) => ({ id: g.id, text: es ? g.term_es : g.term }));
-    const defs = new Map(list.map((g) => [g.id, es ? g.definition_es : g.definition]));
+    const needles: GlossaryNeedle[] = list.map((g) => ({ id: g.id, text: pick(contentLang(i18n.language), g.term, g.term_es, g.term_pt) }));
+    const defs = new Map(list.map((g) => [g.id, pick(contentLang(i18n.language), g.definition, g.definition_es, g.definition_pt)]));
     const comps: Components = {
       ...base,
       ...(trust === "pack"
@@ -89,7 +89,7 @@ export function Markdown({
       },
     };
     return { plugins: needles.length > 0 ? [remarkGfm, remarkGlossary(needles)] : [remarkGfm], components: comps };
-  }, [glossary, terms.data, es, trust]);
+  }, [glossary, terms.data, i18n.language, trust]);
   return (
     <div className={cn("space-y-3 text-sm", className)} data-testid="markdown">
       <ReactMarkdown remarkPlugins={plugins} skipHtml components={components}>
