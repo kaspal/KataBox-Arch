@@ -1,7 +1,7 @@
 // An in-memory backend with the same shape as `api`, for UI tests. The registry is the
 // fixture Rust exports (`src/test/fixtures/registry.json`), so tests see the real data.
 import { vi } from "vitest";
-import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult } from "@/bindings";
+import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult } from "@/bindings";
 import { FAKE_BRIEF, FAKE_REFERENCE, fakeJudgement } from "@/test/fakeProblems";
 import { fakeFrames } from "@/test/fakeFrames";
 import { FAKE_SAMPLE, FAKE_SAMPLE_SUMMARY } from "@/test/fakeSamples";
@@ -252,6 +252,12 @@ export function createFakeApi(opts: FakeOptions = {}) {
     ]),
     setConceptPlayed: vi.fn(async () => {}),
     setSamplePlayed: vi.fn(async () => {}),
+    badges: vi.fn(async (): Promise<Badge[]> => [
+      { id: "track-core-1", group: "track", track: "core", tier: 1, done: 1, needed: 1, earned: true },
+      { id: "track-core-2", group: "track", track: "core", tier: 2, done: 1, needed: 30, earned: false },
+      { id: "lessons-1", group: "lessons", track: null, tier: 1, done: 0, needed: 1, earned: false },
+      { id: "interviews-1", group: "interviews", track: null, tier: 1, done: 1, needed: 1, earned: true },
+    ]),
     openInKatabox: vi.fn(async (): Promise<void> => {
       if (opts.kataboxMissing) throw err("katabox_missing");
     }),

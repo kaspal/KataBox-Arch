@@ -1471,5 +1471,26 @@
       "missingPieces": "Faltan piezas clave: {{list}}.",
       "time": "Tiempo usado: {{time}} de {{limit}} minutos."
     }
+  },
+  "badges": {
+    "title": "Insignias",
+    "count": "{{earned}} de {{total}} conseguidas",
+    "track": "Ruta {{track}}",
+    "group": {
+      "challenges": "Retos de coste",
+      "replays": "Repeticiones de incidentes",
+      "lessons": "Lecciones",
+      "estimation": "Estimación",
+      "interviews": "Entrevistas"
+    },
+    "tier": {
+      "1": "Primer paso",
+      "2": "A mitad",
+      "3": "Completo"
+    },
+    "earned": "Conseguida: {{group}}, {{tier}}",
+    "locked": "Todavía no: {{group}}, {{tier}}, {{done}} de {{needed}}",
+    "done": "conseguida",
+    "local": "Las insignias se consiguen en este ordenador a partir de lo que has hecho. No se envía nada a ningún sitio."
   }
 }

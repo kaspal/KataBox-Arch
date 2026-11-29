@@ -1471,5 +1471,26 @@
       "missingPieces": "Missing key pieces: {{list}}.",
       "time": "Time used: {{time}} of {{limit}} minutes."
     }
+  },
+  "badges": {
+    "title": "Badges",
+    "count": "{{earned}} of {{total}} earned",
+    "track": "{{track}} track",
+    "group": {
+      "challenges": "Cost challenges",
+      "replays": "Outage replays",
+      "lessons": "Lessons",
+      "estimation": "Estimation",
+      "interviews": "Interviews"
+    },
+    "tier": {
+      "1": "First step",
+      "2": "Halfway",
+      "3": "All of it"
+    },
+    "earned": "Earned: {{group}}, {{tier}}",
+    "locked": "Not yet: {{group}}, {{tier}}, {{done}} of {{needed}}",
+    "done": "earned",
+    "local": "Badges are earned on this computer from what you've done. Nothing is sent anywhere."
   }
 }

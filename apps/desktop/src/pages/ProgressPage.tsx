@@ -11,6 +11,7 @@ import { EmptyState, Page } from "@/components/Page";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useDrills, useEstimateStatuses, useProblems, useProgress } from "@/lib/queries";
 import { cn } from "@/lib/utils";
+import { BadgesSection } from "@/pages/Badges";
 import { DifficultyBadge, TRACKS } from "@/pages/Problems";
 
 /** Tags with at least `min` problems, by the share solved: the best three and the worst two. */
@@ -168,6 +169,7 @@ export function Progress() {
           )}
         </section>
       </div>
+      <BadgesSection />
     </Page>
   );
 }

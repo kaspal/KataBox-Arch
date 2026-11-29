@@ -205,6 +205,17 @@ async interviewAnswers(id: string) : Promise<Result<InterviewAnswer[], AppError>
 }
 },
 /**
+ * I6: the badges, earned from what the user has done (nothing stored, nothing sent).
+ */
+async badges() : Promise<Result<Badge[], AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("badges") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * I5: open a page's KataBox link in KataBox (`katabox://`, option A of the cross-links
  * proposal). The URL is built in Rust from the content's snapshot; the system opener starts
  * KataBox if it's installed, else the answer is `katabox_missing`.
@@ -883,6 +894,26 @@ export type AppErrorCode =
  */
 "katabox_missing"
 export type AppInfo = { version: string; dev_data: boolean }
+/**
+ * One badge: earned, or how far along.
+ */
+export type Badge = { 
+/**
+ * Stable id: `<group>[-<track>]-<tier>` (`track-core-2`, `lessons-1`).
+ */
+id: string; group: BadgeGroup; track: string | null; 
+/**
+ * 1 bronze, 2 silver, 3 gold.
+ */
+tier: number; done: number; needed: number; earned: boolean }
+/**
+ * What a badge counts.
+ */
+export type BadgeGroup = 
+/**
+ * Problems solved in a track (`core`, `ai`, `de`): the badge's `track` says which.
+ */
+"track" | "challenges" | "replays" | "lessons" | "estimation" | "interviews"
 export type Bottleneck = { node: string; kind: ComponentKind; from_s: number; utilisation: number; reason: BottleneckReason }
 /**
  * Why the bottleneck card is the bottleneck.

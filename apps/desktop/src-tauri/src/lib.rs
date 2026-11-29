@@ -814,6 +814,13 @@ async fn open_in_katabox(
     opener::open_url(&url)
 }
 
+/// I6: the badges, earned from what the user has done (nothing stored, nothing sent).
+#[tauri::command]
+#[specta::specta]
+async fn badges(state: State<'_, AppState>) -> Res<Vec<ka_core::badges::Badge>> {
+    state.app()?.badges().await
+}
+
 /// I3: the brief's answers to an interview's requirement questions.
 #[tauri::command]
 #[specta::specta]
@@ -995,6 +1002,7 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         save_draft,
         submit_design,
         interview_answers,
+        badges,
         open_in_katabox,
         interview_debrief,
         submit_challenge,
