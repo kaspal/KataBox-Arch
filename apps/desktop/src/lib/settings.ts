@@ -115,6 +115,14 @@ export function useDefaultPreset<T extends string>(presets: readonly T[]) {
   return useSetting<T>("sandbox.preset", presets[0]!, oneOf(presets), { mirror: true });
 }
 
+/** A8.5: the Sandbox run length, in seconds. */
+export const RUN_LENGTHS = ["60", "120", "300"] as const;
+export type RunLength = (typeof RUN_LENGTHS)[number];
+
+export function useRunLength() {
+  return useSetting<RunLength>("sandbox.duration", "60", oneOf(RUN_LENGTHS), { mirror: true });
+}
+
 // --- L0: developer tools ----------------------------------------------------------------
 
 /** The lesson recorder on the Sandbox and problem pages (debug builds only; off by default). */

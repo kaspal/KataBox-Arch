@@ -111,7 +111,8 @@
     "submit": "Submit",
     "later": "Arrives in {{milestone}}",
     "submitProblem": "Open a problem to submit a design",
-    "judging": "Judging…"
+    "judging": "Judging…",
+    "more": "More: files and editing"
   },
   "canvas": {
     "label": "Canvas",
@@ -156,7 +157,9 @@
     },
     "viewToggle": "View",
     "isoAlt": "The design on the stage: {{count}} components.",
-    "isoEmpty": "Add components in Edit · 2D to watch them here."
+    "isoEmpty": "Add components in Edit · 2D to watch them here.",
+    "zoomReset": "Reset the view",
+    "isoZoom": "Zoom the stage"
   },
   "wiring": {
     "reason": {
@@ -353,7 +356,10 @@
     "seedValue": "Always: a change you make is the only thing that changes the result.",
     "developer": "Developer",
     "lessonRecorder": "Lesson recorder",
-    "lessonRecorderHint": "Record lessons on the Sandbox and problem pages and write them to content/samples (development builds only)."
+    "lessonRecorderHint": "Record lessons on the Sandbox and problem pages and write them to content/samples (development builds only).",
+    "runLength": "Run length",
+    "runLengthHint": "Sandbox runs only; problem tests keep their own length.",
+    "runLengthValue": "{{s}} s"
   },
   "registry": {
     "category": {
@@ -976,7 +982,8 @@
     },
     "view": "View",
     "view2d": "2D",
-    "viewIso": "Iso"
+    "viewIso": "Iso",
+    "busiest": "Busiest: {{name}}"
   },
   "samples": {
     "steps_one": "{{count}} step",
@@ -1021,8 +1028,8 @@
     "interviewTip": "Interview tip",
     "sources": "Sources",
     "sourcesUnchecked": "Vendor documentation to open in your browser. The links haven't been checked yet.",
-    "yes": "yes",
-    "no": "no",
+    "yes": "Yes",
+    "no": "No",
     "simField": {
       "servers_per_instance": "Parallel work per node",
       "service_ms": "Service time",
@@ -1072,7 +1079,8 @@
     "result": "Reach for",
     "restart": "Start again",
     "notFound": "No such guide",
-    "notFoundBody": "This decision guide doesn't exist."
+    "notFoundBody": "This decision guide doesn't exist.",
+    "problemsUsing": "Problems that use it"
   },
   "glossary": {
     "title": "Glossary",
@@ -1515,5 +1523,29 @@
       "too_many_nodes": "This design has more than 150 cards, more than a link may carry."
     },
     "shared": "Shared design"
+  },
+  "why": {
+    "title": "Why this verdict",
+    "failed": "Failed",
+    "p95": "p95 {{got}}, over the {{limit}} limit",
+    "p99": "p99 {{got}}, over the {{limit}} limit",
+    "errors": "{{got}} of requests failed, over the {{limit}} limit",
+    "availability": "available {{got}} of the time, under {{limit}}",
+    "lost": "{{got}} messages lost",
+    "card": "{{name}} gave way from {{at}} s.",
+    "show": "Show the moment ({{at}} s)",
+    "compareTitle": "Compared with your previous run",
+    "test": "Test",
+    "before": "Previous run",
+    "after": "This run",
+    "to": "then",
+    "cardDiff": "What changed",
+    "noChange": "The same design.",
+    "change": {
+      "added": "Added",
+      "removed": "Removed",
+      "changed": "Changed"
+    },
+    "costWaterfall": "Where the cost moved (per month)"
   }
 }

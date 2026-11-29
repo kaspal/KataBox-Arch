@@ -111,7 +111,8 @@
     "submit": "Enviar",
     "later": "Chega em {{milestone}}",
     "submitProblem": "Abra um problema para enviar um design",
-    "judging": "Avaliando…"
+    "judging": "Avaliando…",
+    "more": "Mais: arquivos e edição"
   },
   "canvas": {
     "label": "Canvas",
@@ -156,7 +157,9 @@
     },
     "viewToggle": "Visualização",
     "isoAlt": "O design no palco: {{count}} componentes.",
-    "isoEmpty": "Adicione componentes em Editar · 2D para vê-los aqui."
+    "isoEmpty": "Adicione componentes em Editar · 2D para vê-los aqui.",
+    "zoomReset": "Redefinir a visão",
+    "isoZoom": "Ampliar o palco"
   },
   "wiring": {
     "reason": {
@@ -353,7 +356,10 @@
     "seedValue": "Sempre: uma alteração que você faz é a única coisa que muda o resultado.",
     "developer": "Desenvolvedor",
     "lessonRecorder": "Gravador de lições",
-    "lessonRecorderHint": "Grave lições nas páginas do Sandbox e dos problemas e escreva-as em content/samples (somente builds de desenvolvimento)."
+    "lessonRecorderHint": "Grave lições nas páginas do Sandbox e dos problemas e escreva-as em content/samples (somente builds de desenvolvimento).",
+    "runLength": "Duração da execução",
+    "runLengthHint": "Só no Sandbox; os testes dos problemas mantêm a própria duração.",
+    "runLengthValue": "{{s}} s"
   },
   "registry": {
     "category": {
@@ -976,7 +982,8 @@
     },
     "view": "Visão",
     "view2d": "2D",
-    "viewIso": "Iso"
+    "viewIso": "Iso",
+    "busiest": "Mais ocupado: {{name}}"
   },
   "samples": {
     "steps_one": "{{count}} passo",
@@ -1021,8 +1028,8 @@
     "interviewTip": "Dica de entrevista",
     "sources": "Fontes",
     "sourcesUnchecked": "Documentação do fornecedor para abrir no seu navegador. Os links ainda não foram verificados.",
-    "yes": "sim",
-    "no": "não",
+    "yes": "Sim",
+    "no": "Não",
     "simField": {
       "servers_per_instance": "Trabalho paralelo por nó",
       "service_ms": "Tempo de serviço",
@@ -1072,7 +1079,8 @@
     "result": "Use",
     "restart": "Recomeçar",
     "notFound": "Guia não encontrado",
-    "notFoundBody": "Este guia de decisão não existe."
+    "notFoundBody": "Este guia de decisão não existe.",
+    "problemsUsing": "Problemas que o usam"
   },
   "glossary": {
     "title": "Glossário",
@@ -1515,5 +1523,29 @@
       "too_many_nodes": "Este design tem mais de 150 cartões, mais do que cabe em um link."
     },
     "shared": "Design compartilhado"
+  },
+  "why": {
+    "title": "Por que este veredito",
+    "failed": "Falhou",
+    "p95": "p95 de {{got}}, acima do limite de {{limit}}",
+    "p99": "p99 de {{got}}, acima do limite de {{limit}}",
+    "errors": "{{got}} das requisições falharam, acima do limite de {{limit}}",
+    "availability": "disponível {{got}} do tempo, abaixo de {{limit}}",
+    "lost": "{{got}} mensagens perdidas",
+    "card": "{{name}} cedeu a partir de {{at}} s.",
+    "show": "Ver o momento ({{at}} s)",
+    "compareTitle": "Comparado com a sua execução anterior",
+    "test": "Teste",
+    "before": "Execução anterior",
+    "after": "Esta execução",
+    "to": "depois",
+    "cardDiff": "O que mudou",
+    "noChange": "O mesmo design.",
+    "change": {
+      "added": "Adicionado",
+      "removed": "Removido",
+      "changed": "Alterado"
+    },
+    "costWaterfall": "Onde o custo mudou (por mês)"
   }
 }

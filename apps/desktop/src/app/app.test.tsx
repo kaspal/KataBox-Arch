@@ -29,6 +29,21 @@ const design: Design = {
   viewport: { x: 0, y: 0, zoom: 1 },
 };
 
+describe("A8.5 run length", () => {
+  it("Settings picks the Sandbox run length, and Sandbox runs use it", async () => {
+    setFakeApi({ settings: { "sandbox.duration": "120" } });
+    const { user } = renderApp("/sandbox");
+    await screen.findByTestId("library");
+    await waitFor(() => expect(useRun.getState().durationS).toBe(120));
+    act(() => useEditor.getState().load(design, null));
+    await act(() => useRun.getState().start(design));
+    const opts = vi.mocked(fake().api.startRun).mock.calls.at(-1)![1];
+    expect(opts.durationS).toBe(120);
+    act(() => useRun.getState().stop());
+    void user;
+  });
+});
+
 describe("pages", () => {
   it.each(["/", "/problems", "/guide", "/samples", "/progress", "/settings"])(
     "%s renders with named controls and a main landmark",
@@ -335,7 +350,7 @@ describe("live runs", () => {
     const [sent, options] = vi.mocked(fake().api.startRun).mock.calls[0];
     expect(sent.nodes.map((n) => n.id)).toEqual(["c1", "a1"]);
     expect(sent.schema_version).toBe(4);
-    expect(options).toEqual({ preset: "normal", problem: null, speed: 1, chaos: [], startS: 0 });
+    expect(options).toEqual({ preset: "normal", problem: null, speed: 1, chaos: [], startS: 0, durationS: 60 });
     expect(screen.getByRole("tab", { name: "Metrics" })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByText("Run the design to see live metrics.")).toBeInTheDocument();
     act(() => fake().pushFrame(frame()));

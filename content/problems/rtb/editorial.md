@@ -8,11 +8,11 @@ The hidden tests take that room away. When a big bidder slows down, every bidder
 
 ## The reference design
 
-An AWS ALB spreads the auctions over 8 Go App Servers, each with a Concurrency per instance of 256 and a Call timeout of 70 ms. They read profiles from a Redis Cache with 16 GB of memory. This costs about $780 per month: $560 for the App Servers, $195 for Redis and $25 for the ALB. In a normal hour the p95 is about 76 ms and the p99 about 82 ms, with no errors, and the App Servers are about 39% busy.
+An AWS ALB spreads the auctions over 8 Go App Servers, each with a Concurrency per instance of 256 and a Call timeout of 60 ms. They read profiles from a Redis Cache with 16 GB of memory. This costs about $780 per month: $560 for the App Servers, $195 for Redis and $25 for the ALB. In a normal hour the p95 is about 69 ms and the p99 about 76 ms, with no errors, and the App Servers are about 39% busy.
 
-"A big bidder slows down" adds 80 ms to the bidders from 20 seconds in, for 30 seconds. The p95 rises to about 86 ms and the p99 to about 93 ms, with no errors: bids later than 70 ms are dropped, the auction closes on time with the bids it has, and the slot is free again. Because the bidder step is optional, a dropped bid is not an error.
+"A big bidder slows down" adds 80 ms to the bidders from 20 seconds in, for 30 seconds. The p95 rises to about 76 ms and the p99 to about 82 ms, with no errors: bids later than 60 ms are dropped, the auction closes on time with the bids it has, and the slot is free again. Because the bidder step is optional, a dropped bid is not an error.
 
-"Prime time" doubles the traffic from 15 seconds in, for 30 seconds. 2,048 slots cover it: the p95 stays at about 76 ms, with no errors.
+"Prime time" doubles the traffic from 15 seconds in, for 30 seconds. 2,048 slots cover it: the p95 stays at about 69 ms, with no errors.
 
 For the cost challenge, a proof design comes in at 72% of the reference's cost, under the 75% target. It keeps the same shape and the same Call timeout, with fewer App Server instances and a much smaller Redis.
 

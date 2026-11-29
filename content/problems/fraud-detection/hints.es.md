@@ -8,4 +8,4 @@ Una llamada a un modelo en línea necesita un presupuesto de latencia. La puntua
 
 ## 3
 
-Servidores de socio → un AWS ALB → 6 instancias de API Go con un Tiempo límite de llamada de 40 ms. La API lee las características de una caché Redis (Memoria de 16 GB) y llama a una tarjeta de Inferencia de modelos NVIDIA Triton con 2 instancias y el Tipo de modelo en Clasificador. Para los eventos, la API publica en un stream Apache Kafka con 24 Particiones, que consume Apache Flink con 2 instancias y escribe las características en el mismo Redis.
+Servidores de socio → un AWS ALB → 6 instancias de API Go con un Tiempo límite de llamada de 30 ms. La API lee las características de una caché Redis (Memoria de 16 GB) y llama a una tarjeta de Inferencia de modelos NVIDIA Triton con 2 instancias y el Tipo de modelo en Clasificador. Para los eventos, la API publica en un stream Apache Kafka con 24 Particiones, que consume Apache Flink con 2 instancias y escribe las características en el mismo Redis.

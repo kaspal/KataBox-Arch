@@ -251,6 +251,32 @@ function Callout({ step }: { step: StoryStep }) {
   );
 }
 
+/** Screen 17: a second metric card while traffic plays: the busiest card in the spotlight. */
+function LoadCard({ step, design }: { step: StoryStep; design: Design | undefined }) {
+  const { t } = useTranslation();
+  const health = useTelemetry((s) => s.byId);
+  if (!design || !step.run) return null;
+  const ids = step.focus && step.focus.length ? step.focus : design.nodes.map((n) => n.id);
+  let best: { id: string; util: number } | null = null;
+  for (const id of ids) {
+    const h = health[id];
+    if (h && !h.down && (!best || h.util > best.util)) best = { id, util: h.util };
+  }
+  if (!best) return null;
+  const node = design.nodes.find((n) => n.id === best!.id);
+  const name = node ? node.label.trim() || kindName(t, node.kind) : best.id;
+  return (
+    <aside
+      className={cn("absolute right-4 w-56 rounded-xl border bg-card p-4 shadow-sm", step.callout ? "top-44" : "top-4")}
+      data-testid="load-card"
+      aria-live="off"
+    >
+      <div className="text-sm text-muted-foreground">{t("player.busiest", { name })}</div>
+      <div className="font-mono text-3xl tabular-nums">{best.util}%</div>
+    </aside>
+  );
+}
+
 export function Player({
   story,
   registry,
@@ -385,6 +411,7 @@ export function Player({
         )}
         {design && iso && <PlayerIso design={design} focus={step.focus} />}
         <Callout step={step} />
+        <LoadCard step={step} design={design} />
         <section
           className="absolute bottom-4 left-4 max-w-lg rounded-xl border bg-card p-4 shadow-sm"
           aria-labelledby="player-step-title"

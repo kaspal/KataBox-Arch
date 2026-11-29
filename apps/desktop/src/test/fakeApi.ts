@@ -11,7 +11,7 @@ import fixture from "@/test/fixtures/registry.json";
 
 export const REGISTRY = fixture.registry as unknown as Registry;
 
-const UI_SETTINGS = ["theme", "ui_lang", "ui.contrast", "ui.motion", "sandbox.layout", "canvas.snap", "tour.offered", "paths.active", "packs.recommend", "dev.lessonRecorder"];
+const UI_SETTINGS = ["theme", "ui_lang", "ui.contrast", "ui.motion", "sandbox.layout", "canvas.snap", "tour.offered", "paths.active", "packs.recommend", "dev.lessonRecorder", "sandbox.duration"];
 
 const err = (code: AppError["code"], message: string = code): AppError => ({ code, message });
 
@@ -252,6 +252,10 @@ export function createFakeApi(opts: FakeOptions = {}) {
     ]),
     setConceptPlayed: vi.fn(async () => {}),
     setSamplePlayed: vi.fn(async () => {}),
+    // A8.3: $100 a month per instance of each card.
+    designCosts: vi.fn(async (_id: string, design: Design) =>
+      design.nodes.map((n) => ({ id: n.id, kind: n.kind, cost_month: 100 * (typeof n.props.instances === "number" ? n.props.instances : 1) })),
+    ),
     badges: vi.fn(async (): Promise<Badge[]> => [
       { id: "track-core-1", group: "track", track: "core", tier: 1, done: 1, needed: 1, earned: true },
       { id: "track-core-2", group: "track", track: "core", tier: 2, done: 1, needed: 30, earned: false },

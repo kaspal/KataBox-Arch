@@ -8,4 +8,4 @@ Pick models whose fixed start-up time is small: the hosted APIs' first token tak
 
 ## 3
 
-A Mobile client connects over a WebSocket edge to a Socket.IO WebSocket Gateway (2 instances), which passes turns to 2 Go App Servers. The App Servers call three Model Inference cards: an NVIDIA Triton with the Model type "Embeddings" for speech to text, a vLLM on GPU with 4 instances for the language model, and an NVIDIA Triton with the Model type "Classifier" and a Prompt speed of 50,000 tokens/s for text to speech.
+A Mobile client connects over a WebSocket edge to a Socket.IO WebSocket Gateway (2 instances), which passes turns to 2 Go App Servers. The App Servers call three Model Inference cards: an NVIDIA Triton with the Model type "Embeddings" and a Prompt speed of 50,000 tokens/s for speech to text, a vLLM on GPU with 4 instances and a Prompt speed of 10,000 tokens/s for the language model, and an NVIDIA Triton with the Model type "Classifier" and a Prompt speed of 50,000 tokens/s for text to speech.

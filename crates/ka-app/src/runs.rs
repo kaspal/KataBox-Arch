@@ -42,6 +42,9 @@ pub struct RunRequest {
     pub speed: f64,
     pub chaos: Vec<ka_core::scenario::ChaosEvent>,
     pub start_s: f64,
+    /// A8.5: a Sandbox run's length (60, 120 or 300 s; others are refused). Problem tests keep
+    /// their own length, so this never touches a verdict.
+    pub duration_s: Option<f64>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
@@ -114,7 +117,16 @@ impl App {
             speed,
             chaos,
             start_s,
+            duration_s,
         } = request;
+        if let Some(d) = duration_s
+            && !ka_sim::sandbox::SANDBOX_DURATIONS_S.contains(&d)
+        {
+            return Err(AppError::new(
+                AppErrorCode::InvalidInput,
+                format!("run length {d} s isn't one of 60, 120, 300"),
+            ));
+        }
         if !start_s.is_finite() || start_s < 0.0 || chaos.len() > 64 {
             return Err(AppError::new(
                 AppErrorCode::InvalidInput,
@@ -131,7 +143,10 @@ impl App {
         // The scenario, its seed, and the chaos the timeline may show.
         let (mut scenario, seed, mut shown, opts) = match &problem {
             None => {
-                let s = sandbox_scenario(design, &self.registry, preset).map_err(sim_error)?;
+                let mut s = sandbox_scenario(design, &self.registry, preset).map_err(sim_error)?;
+                if let Some(d) = duration_s {
+                    s.duration_s = d;
+                }
                 let shown = s.chaos.clone();
                 (s, SANDBOX_SEED, shown, SimOptions::default())
             }
@@ -253,6 +268,7 @@ mod tests {
             speed,
             chaos: Vec::new(),
             start_s: 0.0,
+            duration_s: None,
         }
     }
 
@@ -265,6 +281,30 @@ mod tests {
         })
         .await
         .unwrap()
+    }
+
+    /// A8.5: a Sandbox run may last 60, 120 or 300 s; other lengths are refused.
+    #[tokio::test]
+    async fn a_sandbox_run_takes_its_length_from_the_request() {
+        let app = app().await;
+        let design = crate::kbarch::tests::sample();
+        let (tx, _rx) = channel();
+        let mut r = req(SandboxPreset::Spike, 8.0);
+        r.duration_s = Some(120.0);
+        let info = app
+            .start_run(&design, r, Collect(tx.clone()))
+            .await
+            .unwrap();
+        assert_eq!(info.duration_s, 120.0);
+        let mut bad = req(SandboxPreset::Normal, 1.0);
+        bad.duration_s = Some(90.0);
+        assert_eq!(
+            app.start_run(&design, bad, Collect(tx))
+                .await
+                .unwrap_err()
+                .code,
+            AppErrorCode::InvalidInput
+        );
     }
 
     #[tokio::test]
@@ -344,6 +384,7 @@ mod tests {
                     speed: 1.0,
                     chaos: vec![kill.clone()],
                     start_s: 12.0,
+                    duration_s: None,
                 },
                 Collect(tx),
             )

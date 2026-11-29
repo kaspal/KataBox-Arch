@@ -112,4 +112,38 @@ describe("Watch · Iso on a large design (R2, R4)", () => {
     expect(svg).toContain(">card 17</text>");
     expect(svg).not.toContain("JetBrains Mono,ui-monospace,monospace\" fill=\"#26231f\">card");
   });
+
+  it("A8.2: a dense design tags only the cards that matter (hovered, selected, hot)", async () => {
+    const { isoScene, isHot, DENSE_CARDS } = await import("@/solve/IsoView");
+    const { PAPER, toSvgString } = await import("@katabox/stage");
+    const nodes = grid(5, 3, 300, 90).map((n, i) => ({ ...n, kind: i === 0 ? "client" : "app", label: `card ${i}` }));
+    expect(nodes.length).toBeGreaterThanOrEqual(DENSE_CARDS);
+    const keep = new Set(["n3", "n7"]);
+    const svg = isoScene(nodes, [], {}, false, (n) => n.label, null, (id) => keep.has(id))({ theme: PAPER }).layers.map(toSvgString).join("");
+    // The client crowd keeps its tag; of the prisms only the two kept ones have one.
+    expect(svg.match(/class="stg-name"/g)).toHaveLength(1 + keep.size);
+    expect(svg).toContain(">card 3</text>");
+    expect(svg).not.toContain(">card 4</text>");
+    expect(isHot({ util: 90, queue: 0, down: false, overloaded: false })).toBe(true);
+    expect(isHot({ util: 40, queue: 0, down: true, overloaded: false })).toBe(true);
+    expect(isHot({ util: 40, queue: 0, down: false, overloaded: false })).toBe(false);
+  });
+});
+
+describe("A8.2 · Watch · Iso pan and zoom", () => {
+  it("zooms with the buttons and resets", async () => {
+    const { renderWithProviders } = await import("@/test/renderApp");
+    const { IsoView } = await import("@/solve/IsoView");
+    const { fireEvent, within } = await import("@testing-library/react");
+    act(() => useEditor.getState().load(starterDesign(STARTERS[0]!), null));
+    renderWithProviders(<IsoView />);
+    const view = await screen.findByTestId("iso-view");
+    const zoom = within(view).getByTestId("iso-zoom");
+    expect(zoom).toHaveAttribute("data-zoom", "1.00");
+    fireEvent.click(within(view).getByRole("button", { name: "Zoom in" }));
+    expect(zoom).toHaveAttribute("data-zoom", "1.25");
+    fireEvent.click(within(view).getByRole("button", { name: "Reset the view" }));
+    expect(zoom).toHaveAttribute("data-zoom", "1.00");
+    await waitFor(() => expect(within(view).getByRole("button", { name: "Reset the view" })).toBeDisabled());
+  });
 });

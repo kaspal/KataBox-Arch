@@ -5,6 +5,7 @@ import { setFakeApi, useFakeApi } from "@/test/mockApi";
 import { renderApp } from "@/test/renderApp";
 import { unnamed } from "@/test/a11y";
 import { useEditor } from "@/solve/store";
+import { usePulse, useRunHistory } from "@/solve/problem/runHistory";
 import { isActive, useRun } from "@/solve/run/runStore";
 
 vi.mock("@/lib/api", async () => (await import("@/test/mockApi")).apiModule);
@@ -279,5 +280,57 @@ describe("opening a draft (H6)", () => {
     renderApp("/problems/url-shortener");
     await screen.findByTestId("brief");
     await waitFor(() => expect(useEditor.getState().fitRequest).toBe(before + 1));
+  });
+
+  it("A8.3: Why this verdict names each failed check and shows its moment, pulsing the card", async () => {
+    setFakeApi({ verdict: "slo_breach" });
+    const { user } = renderApp("/problems/url-shortener");
+    await screen.findByTestId("brief");
+    await user.click(screen.getByRole("button", { name: "Submit" }));
+    const results = await screen.findByTestId("results");
+    const why = within(results).getByTestId("why-verdict");
+    const items = within(why).getAllByTestId("why-item");
+    expect(items).toHaveLength(1);
+    expect(items[0]).toHaveTextContent("Link goes viral");
+    expect(items[0]).toHaveTextContent("p99 900 ms, over the 120 ms limit");
+    expect(items[0]).toHaveTextContent("3.4% of requests failed, over the 0.1% limit");
+    expect(items[0]).toHaveTextContent("SQL Database gave way from 22 s.");
+    await user.click(within(items[0]!).getByTestId("why-show"));
+    // The dialog closes, the run starts at the moment, and the card pulses.
+    await waitFor(() => expect(screen.queryByTestId("results")).toBeNull());
+    expect(usePulse.getState().id).toBe("db");
+    expect(vi.mocked(fake().api.startRun).mock.calls.at(-1)![1]).toMatchObject({ startS: 20, problem: { test_id: "viral" } });
+  });
+
+  it("A8.3: a second run compares with the first: tests side by side, card diff, cost waterfall", async () => {
+    setFakeApi({ verdict: "slo_breach" });
+    useRunHistory.setState({ byProblem: {} });
+    const { user } = renderApp("/problems/url-shortener");
+    await screen.findByTestId("brief");
+    const two: Design = {
+      schema_version: 4,
+      id: "d",
+      name: "Mine",
+      problem_id: "url-shortener",
+      nodes: [
+        { id: "c", kind: "client", flavour: "web", label: "", position: { x: 0, y: 0 }, props: {}, group_id: null },
+        { id: "a", kind: "app", flavour: "go", label: "API", position: { x: 300, y: 0 }, props: {}, group_id: null },
+      ],
+      edges: [{ id: "e", from: "c", to: "a", protocol: "http" }],
+      groups: [],
+      notes: [],
+      viewport: { x: 0, y: 0, zoom: 1 },
+    } as Design;
+    act(() => useEditor.getState().load(two, null));
+    await user.click(screen.getByRole("button", { name: "Submit" }));
+    await user.click(within(await screen.findByTestId("results")).getAllByRole("button", { name: "Close" }).at(-1)!);
+    // Change the design: five instances of the API.
+    act(() => useEditor.getState().setProp("a", "instances", 5));
+    await user.click(screen.getByRole("button", { name: "Submit" }));
+    const compare = await within(await screen.findByTestId("results")).findByTestId("run-compare");
+    expect(within(compare).getAllByTestId("compare-row")).toHaveLength(2);
+    expect(within(compare).getByTestId("card-diff")).toHaveTextContent("instances:");
+    const waterfall = await within(compare).findByTestId("cost-waterfall");
+    expect(within(waterfall).getAllByTestId("cost-step").length).toBeGreaterThan(0);
   });
 });

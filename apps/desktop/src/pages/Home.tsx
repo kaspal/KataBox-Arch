@@ -197,10 +197,10 @@ function EstimateCard() {
 
 /** Screen 9: "Recommended next" shows the problem's system (its reference's key pieces) as a
  * tiny scene. Decorative: the card's words name the problem. */
-function ProblemScene({ pieces }: { pieces: string[] }) {
+export function ProblemScene({ pieces, className }: { pieces: string[]; className?: string }) {
   const key = pieces.join(",");
   const scene = useMemo(() => chainScene(key.split(","), ""), [key]);
-  return <SceneView scene={scene} className="h-[84px] w-[110px] shrink-0" pad={6} testId="home-recommended-scene" />;
+  return <SceneView scene={scene} className={className ?? "h-[84px] w-[110px] shrink-0"} pad={6} testId="home-recommended-scene" />;
 }
 
 function KindScene({ kind }: { kind: string }) {

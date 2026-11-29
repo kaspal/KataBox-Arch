@@ -16,6 +16,7 @@ import { describeError } from "@/lib/errors";
 import { queryKeys, useProblemBrief } from "@/lib/queries";
 import { ProblemContext } from "@/solve/problem/context";
 import { ResultsDialog } from "@/solve/problem/ResultsDialog";
+import { usePulse, useRunHistory } from "@/solve/problem/runHistory";
 import { useRun } from "@/solve/run/runStore";
 import { SandboxPage } from "@/solve/SandboxPage";
 import { docJson, newId, SCHEMA_VERSION, toDesign, useEditor } from "@/solve/store";
@@ -98,7 +99,10 @@ export function ProblemPage() {
   const submit = async () => {
     setSubmitting(true);
     try {
-      const r = await api.submitDesign(id, toDesign(useEditor.getState()), localDay());
+      const judged = toDesign(useEditor.getState());
+      const r = await api.submitDesign(id, judged, localDay());
+      // A8.3: the run compare looks back one judged run.
+      useRunHistory.getState().record(id, { design: judged, judgement: r.judgement });
       setResult(r);
       await Promise.all([
         qc.invalidateQueries({ queryKey: queryKeys.brief(id) }),
@@ -117,7 +121,10 @@ export function ProblemPage() {
     setResult(null);
     const run = useRun.getState();
     run.setProblemTest({ problem_id: id, test_id: test.id });
-    if (test.bottleneck) useEditor.getState().setSelection([test.bottleneck.node]);
+    if (test.bottleneck) {
+      useEditor.getState().setSelection([test.bottleneck.node]);
+      usePulse.getState().pulse(test.bottleneck.node);
+    }
     run.start(toDesign(useEditor.getState()), { startS: test.replay_at_s ?? 0 }).catch(report);
   };
 

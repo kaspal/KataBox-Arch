@@ -405,6 +405,8 @@ struct StartRun {
     chaos: Vec<ka_core::scenario::ChaosEvent>,
     /// Where playback starts, in simulated seconds.
     start_s: f64,
+    /// A8.5: the Sandbox run's length (60, 120 or 300 s); problem tests keep theirs.
+    duration_s: Option<f64>,
     /// A `Channel` from `@tauri-apps/api/core`, serialized as its id.
     #[specta(type = String)]
     on_frame: JavaScriptChannelId,
@@ -439,6 +441,7 @@ async fn start_run(
             speed: request.speed,
             chaos: request.chaos,
             start_s: request.start_s,
+            duration_s: request.duration_s,
         },
         sink,
     )
@@ -821,6 +824,25 @@ async fn badges(state: State<'_, AppState>) -> Res<Vec<ka_core::badges::Badge>> 
     state.app()?.badges().await
 }
 
+/// A8.3: each card's monthly cost on the problem's first test (the run the judged cost comes
+/// from), for the results' cost waterfall.
+#[tauri::command]
+#[specta::specta]
+async fn design_costs(
+    state: State<'_, AppState>,
+    id: String,
+    design: Design,
+) -> Res<Vec<ka_app::compare::CardCost>> {
+    let app = state.app()?;
+    let problem = app.costs_problem(&id).await?;
+    let registry = app.registry().clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        ka_app::compare::card_costs(&problem, &design, &registry)
+    })
+    .await
+    .map_err(|e| AppError::new(AppErrorCode::Internal, e.to_string()))?
+}
+
 /// I3: the brief's answers to an interview's requirement questions.
 #[tauri::command]
 #[specta::specta]
@@ -1002,6 +1024,7 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         save_draft,
         submit_design,
         interview_answers,
+        design_costs,
         badges,
         open_in_katabox,
         interview_debrief,

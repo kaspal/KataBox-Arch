@@ -1,5 +1,8 @@
 // /decide/$id: a "Which one do I need?" guide, one question at a time, ending at a Guide
 // entry. /glossary: the terms the app uses, searchable.
+import { ProblemScene } from "@/pages/Home";
+import { useLocalized } from "@/pages/Problems";
+import { useProblems } from "@/lib/queries";
 import { contentLang, pick } from "@/lib/lang";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -86,6 +89,7 @@ function Flow({ flow, registry }: { flow: DecideFlow; registry: Registry }) {
             <ChevronRight aria-hidden className="ml-auto size-5" />
           </Link>
           <p>{L(last.why, last.why_es, last.why_pt)}</p>
+          <ProblemsUsing kind={result} />
         </section>
       )}
       </div>
@@ -95,6 +99,30 @@ function Flow({ flow, registry }: { flow: DecideFlow; registry: Registry }) {
           {t("decide.restart")}
         </Button>
       )}
+    </div>
+  );
+}
+
+/** Screen 18: problems whose reference design relies on the answer (its key pieces). */
+function ProblemsUsing({ kind }: { kind: string }) {
+  const { t } = useTranslation();
+  const problems = useProblems();
+  const loc = useLocalized();
+  const list = (problems.data ?? []).filter((p) => !p.pack && p.pieces.includes(kind as never)).slice(0, 5);
+  if (list.length === 0) return null;
+  return (
+    <div className="space-y-1" data-testid="decide-problems">
+      <h3 className="text-xs font-semibold tracking-wide uppercase text-muted-foreground">{t("decide.problemsUsing")}</h3>
+      <ul className="flex flex-wrap gap-2">
+        {list.map((p) => (
+          <li key={p.id}>
+            <Link to="/problems/$id" params={{ id: p.id }} className="inline-flex items-center gap-2 rounded-full border bg-background py-1 pr-3 pl-1 text-sm hover:border-primary">
+              <ProblemScene pieces={p.pieces} className="h-7 w-9 shrink-0" />
+              {loc.title(p)}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

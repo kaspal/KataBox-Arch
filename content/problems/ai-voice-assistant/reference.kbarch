@@ -52,7 +52,8 @@
         "y": 224
       },
       "props": {
-        "instances": 4
+        "instances": 4,
+        "prefill_tps": 10000
       },
       "group_id": null
     },
@@ -66,7 +67,8 @@
         "y": 112
       },
       "props": {
-        "model_type": "embed"
+        "model_type": "embed",
+        "prefill_tps": 50000
       },
       "group_id": null
     },

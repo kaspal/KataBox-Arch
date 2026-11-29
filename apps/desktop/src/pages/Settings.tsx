@@ -21,6 +21,9 @@ import {
   useEdgeLabels,
   useLessonRecorder,
   usePacketDensity,
+  useRunLength,
+  RUN_LENGTHS,
+  type RunLength,
   useSnap,
   type CanvasViewPref,
   type EdgeLabelsPref,
@@ -139,6 +142,7 @@ export function Settings() {
   const [density, setDensity] = usePacketDensity();
   const [preset, setPreset] = useDefaultPreset(PRESETS);
   const [recorder, setRecorder] = useLessonRecorder();
+  const [runLength, setRunLength] = useRunLength();
   const [query, setQuery] = useState("");
   const themeOrder: ThemePref[] = useMemo(() => [...THEMES.filter((x) => x !== "system"), "system"], []);
   const title = (s: SectionId) => (s === "packs" ? t("packs.title") : t(`settings.${s}`));
@@ -241,6 +245,18 @@ export function Settings() {
                     ))}
                   </SelectContent>
                 </Select>
+              </Row>
+              <Row label={t("settings.runLength")} hint={t("settings.runLengthHint")}>
+                <Segmented
+                  label={t("settings.runLength")}
+                  value={runLength}
+                  values={RUN_LENGTHS}
+                  onChange={(v: RunLength) => {
+                    setRunLength(v);
+                    useRun.getState().setDurationS(Number(v));
+                  }}
+                  text={(v) => t("settings.runLengthValue", { s: v })}
+                />
               </Row>
               <Row label={t("settings.prices")}>
                 <span className="rounded-full border border-ol px-2.5 py-0.5 font-mono text-xs">{t("settings.pricesValue")}</span>
