@@ -257,16 +257,22 @@ mod tests {
         });
         let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("../../apps/web/src/test/fixtures/parity.json");
-        let want = serde_json::to_string_pretty(&fixture).unwrap() + "
+        let want = serde_json::to_string_pretty(&fixture).unwrap()
+            + "
 ";
         if std::env::var_os("KA_UPDATE_GOLDENS").is_some() {
             std::fs::create_dir_all(path.parent().unwrap()).unwrap();
             std::fs::write(&path, &want).unwrap();
         }
-        let got = std::fs::read_to_string(&path).unwrap_or_default().replace("
+        let got = std::fs::read_to_string(&path).unwrap_or_default().replace(
+            "
 ", "
-");
-        assert_eq!(got, want, "parity.json is stale: KA_UPDATE_GOLDENS=1 cargo test -p ka-web");
+",
+        );
+        assert_eq!(
+            got, want,
+            "parity.json is stale: KA_UPDATE_GOLDENS=1 cargo test -p ka-web"
+        );
     }
 
     #[test]

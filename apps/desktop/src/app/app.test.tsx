@@ -29,6 +29,21 @@ const design: Design = {
   viewport: { x: 0, y: 0, zoom: 1 },
 };
 
+describe("A8.5 run length", () => {
+  it("Settings picks the Sandbox run length, and Sandbox runs use it", async () => {
+    setFakeApi({ settings: { "sandbox.duration": "120" } });
+    const { user } = renderApp("/sandbox");
+    await screen.findByTestId("library");
+    await waitFor(() => expect(useRun.getState().durationS).toBe(120));
+    act(() => useEditor.getState().load(design, null));
+    await act(() => useRun.getState().start(design));
+    const opts = vi.mocked(fake().api.startRun).mock.calls.at(-1)![1];
+    expect(opts.durationS).toBe(120);
+    act(() => useRun.getState().stop());
+    void user;
+  });
+});
+
 describe("pages", () => {
   it.each(["/", "/problems", "/guide", "/samples", "/progress", "/settings"])(
     "%s renders with named controls and a main landmark",

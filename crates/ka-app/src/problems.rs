@@ -904,6 +904,7 @@ error_rate = 0.001
             speed: 1.0,
             chaos: Vec::new(),
             start_s: 3.0,
+            duration_s: None,
         };
         let info = app
             .start_run(&design(), req("dbdies"), Collect(tx.clone()))

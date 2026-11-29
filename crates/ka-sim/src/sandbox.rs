@@ -9,6 +9,9 @@ use serde::{Deserialize, Serialize};
 /// How long a Sandbox run lasts, in simulated seconds.
 pub const SANDBOX_DURATION_S: f64 = 60.0;
 
+/// A8.5: the Sandbox run lengths a user may pick (the presets' events stay at 20–35 s).
+pub const SANDBOX_DURATIONS_S: [f64; 3] = [60.0, 120.0, 300.0];
+
 /// The Sandbox's fixed seed (the desktop's live runs and the web viewer use the same one, so a
 /// shared design plays the same everywhere).
 pub const SANDBOX_SEED: u64 = 1;

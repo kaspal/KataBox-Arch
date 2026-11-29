@@ -23,6 +23,8 @@ pub const UI_SETTINGS: &[&str] = &[
     "canvas.load",
     "canvas.packets",
     "sandbox.preset",
+    // A8.5: the Sandbox run length (60, 120 or 300 s).
+    "sandbox.duration",
     // L0: the lesson recorder on the Sandbox and problem pages (a developer setting, off by
     // default; only debug builds show it).
     "dev.lessonRecorder",

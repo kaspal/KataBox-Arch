@@ -10,6 +10,7 @@ import {
   FolderOpen,
   Grid3x3,
   Loader2,
+  MoreHorizontal,
   Redo2,
   Save,
   SaveAll,
@@ -21,12 +22,21 @@ import { useStore } from "zustand";
 import { useReportError } from "@/app/dialogs";
 import type { Registry } from "@/bindings";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Toggle } from "@/components/ui/toggle";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useRegistry } from "@/lib/queries";
-import { parseLayout, useCanvasViewPref, useLessonRecorder, useSetting, useSnap, type SandboxLayout } from "@/lib/settings";
+import { parseLayout, useCanvasViewPref, useLessonRecorder, useRunLength, useSetting, useSnap, type SandboxLayout } from "@/lib/settings";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { IsoView } from "@/solve/IsoView";
 import { LiveStrip } from "@/solve/run/LiveStrip";
@@ -141,6 +151,55 @@ function Toolbar() {
         </span>
       </div>
       <div className="flex shrink-0 items-center gap-1" role="toolbar" aria-label={t("sandbox.toolbar")}>
+        {/* A8.1: below 1600 px the file and edit icons fold into one menu, so Submit always fits. */}
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" size="icon" className="size-8 min-[1600px]:hidden" aria-label={t("sandbox.more")} data-testid="toolbar-more">
+              <MoreHorizontal aria-hidden className="size-4" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="start" className="w-60">
+            <DropdownMenuItem onSelect={() => void files.newDesign()} className="gap-2">
+              <FilePlus2 aria-hidden className="size-4" />
+              {t("files.new")}
+              <DropdownMenuShortcut>Ctrl+N</DropdownMenuShortcut>
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => void files.open()} className="gap-2">
+              <FolderOpen aria-hidden className="size-4" />
+              {t("files.open")}
+              <DropdownMenuShortcut>Ctrl+O</DropdownMenuShortcut>
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => void files.importCompose()} className="gap-2">
+              <FileInput aria-hidden className="size-4" />
+              {t("compose.import")}
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => void files.save()} className="gap-2">
+              <Save aria-hidden className="size-4" />
+              {t("files.save")}
+              <DropdownMenuShortcut>Ctrl+S</DropdownMenuShortcut>
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => void files.saveAs()} className="gap-2">
+              <SaveAll aria-hidden className="size-4" />
+              {t("files.saveAs")}
+              <DropdownMenuShortcut>Ctrl+Shift+S</DropdownMenuShortcut>
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onSelect={undo} disabled={!canUndo} className="gap-2">
+              <Undo2 aria-hidden className="size-4" />
+              {t("edit.undo")}
+              <DropdownMenuShortcut>Ctrl+Z</DropdownMenuShortcut>
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={redo} disabled={!canRedo} className="gap-2">
+              <Redo2 aria-hidden className="size-4" />
+              {t("edit.redo")}
+              <DropdownMenuShortcut>Ctrl+Y</DropdownMenuShortcut>
+            </DropdownMenuItem>
+            <DropdownMenuCheckboxItem checked={snap} onCheckedChange={(v) => setSnap(v === true)}>
+              {t("canvas.snap")}
+            </DropdownMenuCheckboxItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+        <div className="hidden items-center gap-1 min-[1600px]:flex" data-testid="toolbar-icons">
         <IconAction label={t("files.new")} shortcut="Ctrl+N" onClick={() => void files.newDesign()}>
           <FilePlus2 aria-hidden className="size-4" />
         </IconAction>
@@ -156,7 +215,9 @@ function Toolbar() {
         <IconAction label={t("files.saveAs")} shortcut="Ctrl+Shift+S" onClick={() => void files.saveAs()}>
           <SaveAll aria-hidden className="size-4" />
         </IconAction>
+        </div>
         <ExportMenu />
+        <div className="hidden items-center gap-1 min-[1600px]:flex">
         <span className="mx-1 h-5 w-px bg-border" aria-hidden />
         <IconAction label={t("edit.undo")} shortcut="Ctrl+Z" onClick={undo} disabled={!canUndo}>
           <Undo2 aria-hidden className="size-4" />
@@ -172,6 +233,7 @@ function Toolbar() {
           </TooltipTrigger>
           <TooltipContent>{t("canvas.snapHint")}</TooltipContent>
         </Tooltip>
+        </div>
       </div>
       <div className="flex shrink-0 items-center gap-2">
         <ViewToggle />
@@ -225,6 +287,9 @@ function Workspace({ registry }: { registry: Registry }) {
   const { t } = useTranslation();
   useRunFollowsEdits();
   useEffect(() => startTelemetry(), []);
+  // A8.5: Sandbox runs last as long as Settings says.
+  const [runLength] = useRunLength();
+  useEffect(() => useRun.getState().setDurationS(Number(runLength)), [runLength]);
   const [layout, setLayout] = useSetting<SandboxLayout>("sandbox.layout", {}, parseLayout, { mirror: true });
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const saveLayout = useCallback(

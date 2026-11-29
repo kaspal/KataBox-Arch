@@ -21,6 +21,9 @@ type RunState = {
   /** Completed seconds so far (for the sparkline), in time order. */
   series: SeriesPoint[];
   preset: SandboxPreset;
+  /** A8.5: the Sandbox run length (seconds), from Settings. */
+  durationS: number;
+  setDurationS: (s: number) => void;
   /** On a problem's page: the test runs use (set by the page; null in the Sandbox). */
   problemTest: ProblemTest | null;
   speed: number;
@@ -108,6 +111,8 @@ export const useRun = create<RunState>()((set, get) => {
     info: null,
     frame: null,
     series: [],
+    durationS: 60,
+    setDurationS: (durationS) => set({ durationS }),
     preset: startPreset(),
     problemTest: null,
     speed: 1,
@@ -119,7 +124,7 @@ export const useRun = create<RunState>()((set, get) => {
       const injected = opts.keepInjected ? get().injected : [];
       set({ status: "starting", startedKey: simKey(design), injected });
       try {
-        const options = { preset: get().preset, problem: get().problemTest, speed: get().speed, chaos: injected, startS: opts.startS ?? 0 };
+        const options = { preset: get().preset, problem: get().problemTest, speed: get().speed, chaos: injected, startS: opts.startS ?? 0, durationS: get().problemTest ? null : get().durationS };
         const info = await api.startRun(design, options, (buf) => {
           if (mine !== token) return;
           let f: Frame;

@@ -405,6 +405,8 @@ struct StartRun {
     chaos: Vec<ka_core::scenario::ChaosEvent>,
     /// Where playback starts, in simulated seconds.
     start_s: f64,
+    /// A8.5: the Sandbox run's length (60, 120 or 300 s); problem tests keep theirs.
+    duration_s: Option<f64>,
     /// A `Channel` from `@tauri-apps/api/core`, serialized as its id.
     #[specta(type = String)]
     on_frame: JavaScriptChannelId,
@@ -439,6 +441,7 @@ async fn start_run(
             speed: request.speed,
             chaos: request.chaos,
             start_s: request.start_s,
+            duration_s: request.duration_s,
         },
         sink,
     )

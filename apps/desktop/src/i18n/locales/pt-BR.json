@@ -111,7 +111,8 @@
     "submit": "Enviar",
     "later": "Chega em {{milestone}}",
     "submitProblem": "Abra um problema para enviar um design",
-    "judging": "Avaliando…"
+    "judging": "Avaliando…",
+    "more": "Mais: arquivos e edição"
   },
   "canvas": {
     "label": "Canvas",
@@ -353,7 +354,10 @@
     "seedValue": "Sempre: uma alteração que você faz é a única coisa que muda o resultado.",
     "developer": "Desenvolvedor",
     "lessonRecorder": "Gravador de lições",
-    "lessonRecorderHint": "Grave lições nas páginas do Sandbox e dos problemas e escreva-as em content/samples (somente builds de desenvolvimento)."
+    "lessonRecorderHint": "Grave lições nas páginas do Sandbox e dos problemas e escreva-as em content/samples (somente builds de desenvolvimento).",
+    "runLength": "Duração da execução",
+    "runLengthHint": "Só no Sandbox; os testes dos problemas mantêm a própria duração.",
+    "runLengthValue": "{{s}} s"
   },
   "registry": {
     "category": {

@@ -111,7 +111,8 @@
     "submit": "Submit",
     "later": "Arrives in {{milestone}}",
     "submitProblem": "Open a problem to submit a design",
-    "judging": "Judging…"
+    "judging": "Judging…",
+    "more": "More: files and editing"
   },
   "canvas": {
     "label": "Canvas",
@@ -353,7 +354,10 @@
     "seedValue": "Always: a change you make is the only thing that changes the result.",
     "developer": "Developer",
     "lessonRecorder": "Lesson recorder",
-    "lessonRecorderHint": "Record lessons on the Sandbox and problem pages and write them to content/samples (development builds only)."
+    "lessonRecorderHint": "Record lessons on the Sandbox and problem pages and write them to content/samples (development builds only).",
+    "runLength": "Run length",
+    "runLengthHint": "Sandbox runs only; problem tests keep their own length.",
+    "runLengthValue": "{{s}} s"
   },
   "registry": {
     "category": {

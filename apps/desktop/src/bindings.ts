@@ -2211,6 +2211,10 @@ chaos: ChaosEvent[];
  */
 start_s: number; 
 /**
+ * A8.5: the Sandbox run's length (60, 120 or 300 s); problem tests keep theirs.
+ */
+duration_s: number | null; 
+/**
  * A `Channel` from `@tauri-apps/api/core`, serialized as its id.
  */
 on_frame: string }

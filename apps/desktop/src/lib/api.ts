@@ -94,6 +94,8 @@ export type RunOptions = {
   speed: number;
   chaos: ChaosEvent[];
   startS: number;
+  /** A8.5: the Sandbox run's length in seconds (60, 120 or 300); problem tests ignore it. */
+  durationS?: number | null;
 };
 
 /** The event Rust emits when a close was held back by unsaved changes. */
@@ -132,6 +134,7 @@ export const api = {
         speed: opts.speed,
         chaos: opts.chaos,
         start_s: opts.startS,
+        duration_s: opts.durationS ?? null,
         on_frame: channel as unknown as string,
       }),
     );
