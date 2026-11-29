@@ -35,6 +35,14 @@ items = [
   "problem:pastebin",
   "problem:comments",
   "problem:promo-codes",
+  "sample:a-request-end-to-end",
+  "concept:client",
+  "concept:dns",
+  "sample:closer-to-the-user",
+  "sample:suggestions-in-50-ms",
+  "concept:external",
+  "concept:idp",
+  "sample:find-the-slow-service",
 ]
 
 [[path]]
@@ -74,6 +82,12 @@ items = [
   "problem:password-reset",
   "problem:matchmaking",
   "problem:audit-log",
+  "sample:queues-that-never-lose-a-job",
+  "sample:retries-that-outlast-an-outage",
+  "concept:micro",
+  "sample:never-lose-a-transfer",
+  "concept:connector",
+  "sample:crawling-politely",
 ]
 
 [[path]]
@@ -108,6 +122,14 @@ items = [
   "problem:hotel-booking",
   "problem:shopping-cart",
   "problem:web-search",
+  "concept:dbproxy",
+  "sample:sharding-and-the-hot-key",
+  "sample:one-hot-thread",
+  "sample:hot-searches",
+  "concept:graph",
+  "sample:keeping-search-in-sync",
+  "sample:files-on-every-device",
+  "concept:coord",
 ]
 
 [[path]]
@@ -143,6 +165,13 @@ items = [
   "problem:maps-eta",
   "problem:fraud-detection",
   "replay:retry-storm",
+  "sample:failover-and-dns-ttls",
+  "sample:token-buckets",
+  "concept:waf",
+  "sample:cache-stampede",
+  "concept:metrics",
+  "sample:shipping-a-flag-safely",
+  "concept:config",
 ]
 
 [[path]]
@@ -171,6 +200,13 @@ items = [
   "guide:ws",
   "problem:live-scores",
   "problem:live-streaming",
+  "concept:ws",
+  "sample:live-scores-for-millions",
+  "sample:editing-together",
+  "concept:mqtt",
+  "sample:finding-the-nearest-driver",
+  "concept:media",
+  "sample:matching-orders",
 ]
 
 [[path]]
@@ -202,6 +238,11 @@ items = [
   "replay:failover-data-loss",
   "replay:global-config-push",
   "replay:backlog-recovery",
+  "concept:logs",
+  "concept:tracing",
+  "sample:delivering-video",
+  "sample:bidding-in-100-ms",
+  "sample:fraud-checks-on-the-money-path",
 ]
 
 [[path]]
@@ -234,6 +275,12 @@ items = [
   "problem:ai-batch-inference-100m",
   "problem:ai-gpu-job-scheduler",
   "problem:ai-answer-engine",
+  "concept:infer",
+  "sample:rag-end-to-end",
+  "concept:vector",
+  "sample:token-budget-per-team",
+  "sample:agents-and-their-tools",
+  "sample:running-your-own-model",
 ]
 
 [[path]]
@@ -267,4 +314,13 @@ items = [
   "problem:de-anomaly-detection",
   "problem:de-kappa-reprocessing",
   "problem:de-warehouse-outage",
+  "concept:batch",
+  "sample:batch-or-stream",
+  "concept:streamproc",
+  "sample:database-changes-to-the-warehouse",
+  "concept:warehouse",
+  "concept:lakehouse",
+  "concept:tsdb",
+  "sample:forgetting-a-user",
+  "sample:the-skewed-join",
 ]

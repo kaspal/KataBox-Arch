@@ -1,0 +1,36 @@
+id = "client"
+number = 19
+title = "Client"
+title_es = "Cliente"
+summary = "Where every request starts. In the Sandbox, the client cards' rps set the load."
+summary_es = "Donde empieza cada petición. En el Sandbox, los rps de las tarjetas de cliente fijan la carga."
+
+[[step]]
+snapshot = "one-client.kbarch"
+title = "Where requests start"
+title_es = "Donde empiezan las peticiones"
+caption = "Every request starts at a client card. Here Browsers send 2,000 requests a second at random moments, like real users, to the App Servers, which ask PostgreSQL. The client does no work of its own: it sends and waits."
+caption_es = "Cada petición empieza en una tarjeta de cliente. Aquí Browsers envía 2000 peticiones por segundo en momentos aleatorios, como usuarios reales, a los App Servers, que preguntan a PostgreSQL. El cliente no hace trabajo propio: envía y espera."
+focus = ["web"]
+run = { preset = "normal" }
+callout = { metric = "throughput_rps", after = 2000 }
+
+[[step]]
+snapshot = "two-clients.kbarch"
+title = "Web and mobile users"
+title_es = "Usuarios web y móviles"
+caption = "A second client card, Mobile app, sends another 2,000 a second along its own wire. In the Sandbox the clients' rps add up, so the App Servers now carry about 4,000 requests a second, and p95 stays near 27 ms."
+caption_es = "Una segunda tarjeta de cliente, Mobile app, envía otras 2000 por segundo por su propio cable. En el Sandbox los rps de los clientes se suman, así que los App Servers llevan ahora unas 4000 peticiones por segundo, y la p95 se queda cerca de 27 ms."
+focus = ["web", "mobile"]
+run = { preset = "normal" }
+callout = { metric = "throughput_rps", before = 2000, after = 4000 }
+
+[[step]]
+snapshot = "two-clients.kbarch"
+title = "Four times the traffic"
+title_es = "Cuatro veces el tráfico"
+caption = "The Spike preset multiplies both clients' rate by four for 15 seconds. Two App Server instances can't keep up: requests queue, and those that get no answer in time count as errors, about 23% of the run."
+caption_es = "El preset Spike multiplica por cuatro el ritmo de los dos clientes durante 15 segundos. Dos instancias de App Server no dan abasto: las peticiones hacen cola, y las que no reciben respuesta a tiempo cuentan como errores, cerca del 23 % de la ejecución."
+focus = ["web", "mobile", "app"]
+run = { preset = "spike", start_s = 16 }
+callout = { metric = "error_rate", after = 0.234 }

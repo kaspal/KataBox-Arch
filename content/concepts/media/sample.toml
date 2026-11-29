@@ -1,0 +1,36 @@
+id = "media"
+number = 28
+title = "Media Server"
+title_es = "Servidor de medios"
+summary = "Sits in the middle of live audio and video, forwarding or transcoding streams; each server holds only so many streams at once."
+summary_es = "Se sitúa en medio del audio y el vídeo en directo, reenviando o transcodificando flujos; cada servidor admite solo cierto número de flujos a la vez."
+
+[[step]]
+snapshot = "sfu-2.kbarch"
+title = "Forward, don't re-encode"
+title_es = "Reenviar sin recodificar"
+caption = "Participants in a video call send their streams to LiveKit, an SFU (selective forwarding unit): it receives each stream once and forwards it to the others, with no re-encoding. In the Sandbox each dot is one piece of that work. Two servers carry 20,000 a second, and p95 is about 45 ms."
+caption_es = "Los participantes de una videollamada envían sus flujos a LiveKit, una SFU (unidad de reenvío selectivo): recibe cada flujo una vez y lo reenvía a los demás, sin recodificar. En el Sandbox cada punto es una parte de ese trabajo. Dos servidores soportan 20 000 por segundo, y la p95 ronda los 45 ms."
+focus = ["client", "sfu"]
+run = { preset = "normal" }
+callout = { metric = "p95_ms", after = 44.5 }
+
+[[step]]
+snapshot = "sfu-2.kbarch"
+title = "Each server has a ceiling"
+title_es = "Cada servidor tiene un techo"
+caption = "For 15 seconds four times as much arrives. Each server forwards at most 500 streams at once, so two servers fill up: the rest wait, then fail. About 25% of the run's requests fail."
+caption_es = "Durante 15 segundos llega cuatro veces más. Cada servidor reenvía como mucho 500 flujos a la vez, así que dos servidores se llenan: el resto espera y luego falla. Falla cerca del 25 % de las peticiones de la ejecución."
+focus = ["sfu"]
+run = { preset = "spike", start_s = 16 }
+callout = { metric = "error_rate", after = 0.252 }
+
+[[step]]
+snapshot = "sfu-5.kbarch"
+title = "More servers for the peak"
+title_es = "Más servidores para el pico"
+caption = "Five servers hold 2,500 streams at once and carry the same spike: nothing fails, and p95 stays near 45 ms. Each LiveKit server costs $70 a month, so the five cost $350."
+caption_es = "Cinco servidores admiten 2500 flujos a la vez y soportan el mismo pico: no falla nada, y la p95 sigue cerca de 45 ms. Cada servidor de LiveKit cuesta 70 $ al mes, así que los cinco cuestan 350 $."
+focus = ["sfu"]
+run = { preset = "spike", start_s = 16 }
+callout = { metric = "error_rate", before = 0.252, after = 0 }

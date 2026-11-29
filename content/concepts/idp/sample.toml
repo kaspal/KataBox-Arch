@@ -1,0 +1,26 @@
+id = "idp"
+number = 23
+title = "Identity provider"
+title_es = "Proveedor de identidad"
+summary = "Signs users in and issues the tokens your system checks on every request."
+summary_es = "Inicia la sesión de los usuarios y emite los tokens que tu sistema comprueba en cada petición."
+
+[[step]]
+snapshot = "no-idp.kbarch"
+title = "No sign-in on the canvas"
+title_es = "Sin inicio de sesión en el lienzo"
+caption = "Users send 2,000 requests a second to the App Servers, which read from PostgreSQL. Nothing on the canvas signs anyone in or checks a token. The design costs about $400 a month."
+caption_es = "Users envía 2000 peticiones por segundo a los App Servers, que leen de PostgreSQL. Nada en el lienzo inicia sesiones ni comprueba tokens. El diseño cuesta unos 400 $ al mes."
+focus = ["app"]
+run = { preset = "normal" }
+callout = { metric = "cost_month", after = 400 }
+
+[[step]]
+snapshot = "with-idp.kbarch"
+title = "Keycloak beside the app"
+title_es = "Keycloak junto a la app"
+caption = "Keycloak handles logins and hands out signed tokens. The app checks each token itself with cached keys, so requests don't wait on Keycloak. Sandbox traffic has no login step, so p95 doesn't move; what changes is the bill: one self-hosted server, $70 a month."
+caption_es = "Keycloak gestiona los inicios de sesión y entrega tokens firmados. La app comprueba cada token ella misma con claves en caché, así que las peticiones no esperan a Keycloak. El tráfico del Sandbox no tiene paso de login, así que la p95 no se mueve; lo que cambia es la factura: un servidor propio, 70 $ al mes."
+focus = ["app", "idp"]
+run = { preset = "normal" }
+callout = { metric = "cost_month", before = 400, after = 470 }

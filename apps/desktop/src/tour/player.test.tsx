@@ -52,6 +52,8 @@ describe("the sample gallery and the player", () => {
     expect(design2.id).toBe("hello-two");
     expect(opts2).toMatchObject({ problem: { problem_id: "url-shortener", test_id: "normal" }, startS: 0, speed: 2 });
     expect(screen.getByRole("button", { name: "The end" })).toBeDisabled();
+    // Reaching the last step marks the lesson played (learning paths, progress).
+    await waitFor(() => expect(fake().api.setSamplePlayed).toHaveBeenCalledWith("hello-traffic"));
 
     // Back with the dots or the keyboard; Replay starts the step's run again.
     await user.click(screen.getByRole("button", { name: "Step 1: One server" }));

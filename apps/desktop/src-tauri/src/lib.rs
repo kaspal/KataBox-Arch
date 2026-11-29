@@ -581,6 +581,13 @@ async fn learning_paths(state: State<'_, AppState>) -> Res<Vec<ka_core::paths::P
     state.app()?.paths().await
 }
 
+/// A lesson (sample) was played to its last step.
+#[tauri::command]
+#[specta::specta]
+async fn set_sample_played(state: State<'_, AppState>, id: String) -> Res<()> {
+    state.app()?.set_sample_played(&id).await
+}
+
 /// A concept card was played to its end (a learning-path item).
 #[tauri::command]
 #[specta::specta]
@@ -956,6 +963,7 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         outage_story,
         learning_paths,
         set_concept_played,
+        set_sample_played,
         quiz,
         answer_quiz,
         reviews_due,

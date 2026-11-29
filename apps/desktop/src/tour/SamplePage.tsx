@@ -1,13 +1,15 @@
 // /samples/$id: one sample in the walkthrough player. "Try it yourself" copies the step's
 // design (new ids, no problem) into the Sandbox.
 import { useTranslation } from "react-i18next";
+import { useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate, useParams } from "@tanstack/react-router";
 import { ChevronLeft, PlayCircle } from "lucide-react";
 import type { Design } from "@/bindings";
 import { EmptyState, Page } from "@/components/Page";
 import { Skeleton } from "@/components/ui/skeleton";
+import { api } from "@/lib/api";
 import { describeError } from "@/lib/errors";
-import { useRegistry, useSample } from "@/lib/queries";
+import { queryKeys, useRegistry, useSample } from "@/lib/queries";
 import { useEditor } from "@/solve/store";
 import { forkDesign } from "@/tour/fork";
 import { Player } from "@/tour/Player";
@@ -18,6 +20,7 @@ export function SamplePage() {
   const sample = useSample(id);
   const registry = useRegistry();
   const navigate = useNavigate();
+  const qc = useQueryClient();
   const es = i18n.language.startsWith("es");
 
   if (sample.error) {
@@ -42,6 +45,10 @@ export function SamplePage() {
         story={{ title, problemId: def.problem ?? null, steps: def.steps, snapshots: sample.data.snapshots }}
         registry={registry.data}
         onTry={tryIt}
+        onLastStep={() => {
+          // Played to the end: the lesson counts as done (learning paths, progress).
+          void api.setSamplePlayed(id).then(() => qc.invalidateQueries({ queryKey: queryKeys.paths }));
+        }}
         header={
           <>
             <Link to="/samples" className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">

@@ -1,0 +1,36 @@
+id = "waf"
+number = 21
+title = "Web application firewall"
+title_es = "Firewall de aplicaciones web"
+summary = "Reads every web request before your code does and blocks known attacks, for a small delay and a price per request."
+summary_es = "Lee cada petición web antes que tu código y bloquea ataques conocidos, a cambio de un pequeño retraso y un precio por petición."
+
+[[step]]
+snapshot = "no-waf.kbarch"
+title = "Requests straight in"
+title_es = "Peticiones directas"
+caption = "Visitors send 3,000 requests a second to the AWS ALB, which passes them to the App Servers. Nothing reads them for attack patterns on the way. p95 is about 29 ms, and the design costs about $425 a month."
+caption_es = "Visitors envía 3000 peticiones por segundo al AWS ALB, que las pasa a los App Servers. Nada las revisa en busca de patrones de ataque por el camino. La p95 ronda los 29 ms, y el diseño cuesta unos 425 $ al mes."
+focus = ["client", "lb"]
+run = { preset = "normal" }
+callout = { metric = "p95_ms", after = 28.8 }
+
+[[step]]
+snapshot = "with-waf.kbarch"
+title = "Every request checked"
+title_es = "Cada petición revisada"
+caption = "AWS WAF now checks every request against its rules before the load balancer sees it. Attacks aren't simulated, so the same requests get through, about 2 ms later at p95. The price is per request: at this rate it adds about $4,800 a month."
+caption_es = "Ahora AWS WAF revisa cada petición con sus reglas antes de que la vea el balanceador. Los ataques no se simulan, así que pasan las mismas peticiones, unos 2 ms más tarde en la p95. El precio es por petición: a este ritmo añade unos 4800 $ al mes."
+focus = ["waf"]
+run = { preset = "normal" }
+callout = { metric = "cost_month", before = 425, after = 5190 }
+
+[[step]]
+snapshot = "with-waf.kbarch"
+title = "Not a flood guard"
+title_es = "No frena avalanchas"
+caption = "Four times the traffic for 15 seconds. The WAF passes it all on: it looks for attack patterns, it doesn't limit how much comes in. The two App Server instances can't keep up, and about 12% of the run fails. To shed a flood, use a Rate Limiter."
+caption_es = "Cuatro veces el tráfico durante 15 segundos. El WAF lo deja pasar todo: busca patrones de ataque, no limita cuánto entra. Las dos instancias de App Server no dan abasto, y falla cerca del 12 % de la ejecución. Para frenar una avalancha, usa un Rate Limiter."
+focus = ["waf", "app"]
+run = { preset = "spike", start_s = 16 }
+callout = { metric = "error_rate", after = 0.123 }

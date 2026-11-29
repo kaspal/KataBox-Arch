@@ -1,0 +1,36 @@
+id = "logs"
+number = 40
+title = "Logs"
+title_es = "Logs"
+summary = "A searchable record of what each service did, event by event, shipped from every server to one place."
+summary_es = "Un registro con búsqueda de lo que hizo cada servicio, evento a evento, enviado desde cada servidor a un solo sitio."
+
+[[step]]
+snapshot = "none.kbarch"
+title = "Lines on every server"
+title_es = "Líneas en cada servidor"
+caption = "Four App Servers behind an AWS ALB, each writing its log lines to its own disk. On a normal day p95 is near 29 ms. Finding out what happened to one request means logging in to each machine."
+caption_es = "Cuatro App Servers detrás de un AWS ALB, cada uno escribiendo sus líneas de log en su propio disco. En un día normal la p95 ronda los 29 ms. Saber qué le pasó a una petición obliga a entrar en cada máquina."
+focus = ["lb", "app"]
+run = { preset = "normal" }
+callout = { metric = "p95_ms", after = 28.8 }
+
+[[step]]
+snapshot = "elk.kbarch"
+title = "One place to search"
+title_es = "Un solo sitio donde buscar"
+caption = "The ELK stack ships the lines from the load balancer and the App Servers to one store you can search. It is off the request path, so p95 stays near 29 ms; it adds $150 a month."
+caption_es = "El stack ELK envía las líneas del balanceador y de los App Servers a un almacén donde puedes buscar. Está fuera de la ruta de las peticiones, así que la p95 sigue cerca de 29 ms; añade 150 $ al mes."
+focus = ["logs", "app"]
+run = { preset = "normal" }
+callout = { metric = "cost_month", before = 565, after = 715 }
+
+[[step]]
+snapshot = "elk.kbarch"
+title = "The database dies"
+title_es = "Cae la base de datos"
+caption = "At 20 s PostgreSQL dies and stays down, and every request after that fails: about 67% of the run. A metric shows the errors jump. The logs would hold a line for each failed query, with its error: that is where you learn what broke."
+caption_es = "A los 20 s PostgreSQL cae y no vuelve, y cada petición desde entonces falla: cerca del 67 % de la ejecución. Una métrica muestra el salto de errores. Los logs tendrían una línea por cada consulta fallida, con su error: ahí es donde averiguas qué se rompió."
+focus = ["logs", "app", "db"]
+run = { preset = "kill_node", start_s = 16 }
+callout = { metric = "error_rate", after = 0.666 }

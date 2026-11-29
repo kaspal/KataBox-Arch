@@ -1,0 +1,47 @@
+id = "external"
+number = 24
+title = "Third-party API"
+title_es = "API de terceros"
+summary = "A service someone else runs, like a weather API. You don't size it; you choose how often, and from where, you call it."
+summary_es = "Un servicio que gestiona otro, como una API del tiempo. No lo dimensionas tú; eliges cuántas veces lo llamas y desde dónde."
+problem = "weather-proxy"
+
+[[step]]
+snapshot = "direct.kbarch"
+title = "Every request calls the provider"
+title_es = "Cada petición llama al proveedor"
+caption = "The App Servers call the Weather API for every forecast. It's someone else's service: the problem sets its latency and a rate limit of 200 calls a second for the account. At 20,000 requests a second, calls past the limit are refused, and about 99% of requests fail."
+caption_es = "Los App Servers llaman a la Weather API para cada previsión. Es un servicio de otro: el problema fija su latencia y un límite de 200 llamadas por segundo para la cuenta. A 20 000 peticiones por segundo, las llamadas que pasan del límite se rechazan, y falla cerca del 99 % de las peticiones."
+focus = ["app", "weather"]
+run = { test = "normal" }
+callout = { metric = "error_rate", after = 0.99, target = 0.01 }
+
+[[step]]
+snapshot = "cached.kbarch"
+title = "Ask it less often"
+title_es = "Preguntarle menos"
+caption = "Redis keeps each forecast for ten minutes, so only the misses call the Weather API. Those fit under its rate limit: nothing is refused, no request fails, and p95 falls to about 19 ms."
+caption_es = "Redis guarda cada previsión diez minutos, así que solo los fallos llaman a la Weather API. Esos caben bajo su límite: no se rechaza nada, no falla ninguna petición y la p95 baja a unos 19 ms."
+focus = ["cache", "weather"]
+run = { test = "normal" }
+callout = { metric = "error_rate", before = 0.99, after = 0, target = 0.01 }
+
+[[step]]
+snapshot = "cached.kbarch"
+title = "The provider goes down"
+title_es = "El proveedor se cae"
+caption = "At 20 seconds the Weather API stops answering for 40 seconds. Every forecast that misses the cache, or whose ten minutes run out, fails along with it. The provider's outage reaches the users: about 27% of the run fails."
+caption_es = "A los 20 segundos la Weather API deja de responder durante 40 segundos. Cada previsión que no está en la caché, o cuyos diez minutos se acaban, falla con ella. La caída del proveedor llega a los usuarios: falla cerca del 27 % de la ejecución."
+focus = ["cache", "weather"]
+run = { test = "outage", start_s = 16 }
+callout = { metric = "error_rate", after = 0.267, target = 0.01 }
+
+[[step]]
+snapshot = "stale.kbarch"
+title = "Keep it off the user's path"
+title_es = "Fuera del camino del usuario"
+caption = "The reference serves a forecast for up to an hour after it expires and waits at most 200 ms for the API. While the provider is down, users get the last forecast instead of an error, and no request fails."
+caption_es = "La referencia sirve una previsión hasta una hora después de caducar y espera como mucho 200 ms a la API. Mientras el proveedor está caído, los usuarios reciben la última previsión en lugar de un error, y no falla ninguna petición."
+focus = ["cache-a", "weather"]
+run = { test = "outage", start_s = 16 }
+callout = { metric = "error_rate", before = 0.267, after = 0, target = 0.01 }

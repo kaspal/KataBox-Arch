@@ -21,6 +21,10 @@ describe("learning paths", () => {
     expect(items[2]).toHaveAttribute("href", expect.stringContaining("/problems/flaw--cache-no-ttl"));
     expect(within(first).getByTestId("path-progress")).toHaveTextContent("0 of 3 done");
     expect(within(first).getByRole("progressbar", { name: "Progress on Foundations" })).toHaveAttribute("aria-valuenow", "0");
+    // A lesson item opens the lesson.
+    const lesson = within(paths[1]!).getAllByTestId("path-item")[1]!;
+    expect(lesson).toHaveTextContent("Lesson: Hello, Traffic");
+    expect(lesson).toHaveAttribute("href", expect.stringContaining("/samples/hello-traffic"));
     await user.click(within(first).getByRole("button", { name: "Follow this path" }));
     expect(fake().api.setSetting).toHaveBeenCalledWith("paths.active", "foundations");
     expect(await within(first).findByTestId("path-following")).toHaveTextContent("Following");

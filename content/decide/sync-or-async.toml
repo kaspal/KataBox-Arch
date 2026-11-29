@@ -1,0 +1,44 @@
+id = "sync-or-async"
+number = 5
+title = "Sync or async?"
+title_es = "¿Síncrono o asíncrono?"
+intro = "A direct call makes the caller wait for the answer. A queue takes the work, answers at once, and lets workers do it later. Start from what the caller needs back, not from what looks more scalable."
+intro_es = "Una llamada directa hace esperar a quien llama hasta tener la respuesta. Una cola recoge el trabajo, responde al momento y deja que los workers lo hagan después. Parte de lo que necesita recibir quien llama, no de lo que parece más escalable."
+start = "wait"
+
+[[question]]
+id = "wait"
+text = "Does the caller need the result before it can go on?"
+text_es = "¿Necesita quien llama el resultado antes de poder seguir?"
+options = [
+  { label = "Yes, the result is the response, such as loading a page", label_es = "Sí, el resultado es la respuesta, como al cargar una página", next = "quick", why = "If the answer is what the caller came for, it has to wait for it. How long the work takes decides the rest.", why_es = "Si la respuesta es lo que quien llama vino a buscar, tiene que esperarla. Cuánto tarda el trabajo decide el resto." },
+  { label = "No, it only needs to know the job was accepted, such as sending an email", label_es = "No, solo necesita saber que el trabajo se aceptó, como al enviar un correo", next = "fail", why = "Work nobody waits for can leave the request. What happens when it fails decides how.", why_es = "El trabajo que nadie espera puede salir de la petición. Lo que pasa cuando falla decide cómo." },
+  { label = "No, and several other services must react to the same event", label_es = "No, y varios servicios distintos deben reaccionar al mismo evento", result = "pubsub", why = "Publish the event once and let each service subscribe, so the sender does not call them one by one. If a reader must catch up after being down, use a stream instead.", why_es = "Publica el evento una vez y deja que cada servicio se suscriba, así quien envía no los llama uno a uno. Si un lector debe ponerse al día tras una caída, usa un stream." },
+]
+
+[[question]]
+id = "quick"
+text = "How long does the work take?"
+text_es = "¿Cuánto tarda el trabajo?"
+options = [
+  { label = "Milliseconds: a lookup or a small write", label_es = "Milisegundos: una consulta o una escritura pequeña", result = "app", why = "A direct call is the simplest design: one request, one answer, and errors show up at once. Add copies behind a load balancer as the load grows.", why_es = "Una llamada directa es el diseño más simple: una petición, una respuesta, y los errores aparecen al momento. Añade copias detrás de un balanceador a medida que crece la carga." },
+  { label = "Seconds or more: a report, a video, a model call", label_es = "Segundos o más: un informe, un vídeo, una llamada a un modelo", next = "later", why = "Long work held inside a request ties up a server and runs into timeouts. Whether the user can come back later decides.", why_es = "Un trabajo largo dentro de una petición ocupa un servidor y choca con los tiempos de espera. Decide si el usuario puede volver más tarde." },
+]
+
+[[question]]
+id = "later"
+text = "Can the user get the result a little later?"
+text_es = "¿Puede el usuario recibir el resultado un poco más tarde?"
+options = [
+  { label = "Yes, show progress and tell them when it is done", label_es = "Sí, mostrar el progreso y avisar cuando esté listo", result = "queue", why = "Accept the request, put a job on a queue and answer at once. Workers do the work at their own pace, and the user is told when it is ready.", why_es = "Acepta la petición, pon un trabajo en una cola y responde al momento. Los workers lo hacen a su ritmo y se avisa al usuario cuando está listo." },
+  { label = "No, they wait with the screen open, and a late result is useless", label_es = "No, esperan con la pantalla abierta, y un resultado tardío no sirve", result = "app", why = "Keep the direct call, but give it a timeout and enough servers for the slow requests, so they do not queue up behind each other.", why_es = "Mantén la llamada directa, pero con un tiempo de espera máximo y servidores suficientes para las peticiones lentas, para que no se acumulen unas detrás de otras." },
+]
+
+[[question]]
+id = "fail"
+text = "What happens when the work fails, or arrives in a burst?"
+text_es = "¿Qué pasa cuando el trabajo falla, o llega en una ráfaga?"
+options = [
+  { label = "It must be retried until it succeeds, and a burst must not drop jobs", label_es = "Hay que reintentarlo hasta que salga, y una ráfaga no debe perder trabajos", result = "queue", why = "A queue keeps each job until a worker confirms it, retries the ones that fail and turns a burst into a backlog. Add a dead-letter queue for jobs that keep failing.", why_es = "Una cola guarda cada trabajo hasta que un worker lo confirma, reintenta los que fallan y convierte una ráfaga en trabajo pendiente. Añade una cola de mensajes fallidos para los que siguen fallando." },
+  { label = "It is rare and cheap, and a failure can be shown to the user at once", label_es = "Es poco frecuente y barato, y un fallo se puede mostrar al usuario al momento", result = "app", why = "Do it in the request. A queue is one more part to run and watch; add it when retries or bursts start to matter.", why_es = "Hazlo dentro de la petición. Una cola es una pieza más que operar y vigilar; añádela cuando los reintentos o las ráfagas empiecen a importar." },
+]

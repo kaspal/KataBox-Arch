@@ -1,0 +1,26 @@
+id = "coord"
+number = 29
+title = "Coordination Service"
+title_es = "Servicio de coordinación"
+summary = "A small store that a group of machines trusts to give one answer, kept on several members that agree by majority."
+summary_es = "Un almacén pequeño en el que un grupo de máquinas confía para obtener una sola respuesta, guardado en varios miembros que se ponen de acuerdo por mayoría."
+
+[[step]]
+snapshot = "one-member.kbarch"
+title = "A few facts everyone trusts"
+title_es = "Unos pocos datos en los que todos confían"
+caption = "The App Servers read and write a few small keys in etcd: who leads, who holds a lock, a little shared config. Every answer comes from one place, so nobody disagrees. Here etcd is one member, and p95 is about 19 ms."
+caption_es = "Los App Servers leen y escriben unas pocas claves pequeñas en etcd: quién es el líder, quién tiene un bloqueo, un poco de configuración compartida. Cada respuesta sale de un solo sitio, así que nadie discrepa. Aquí etcd es un solo miembro, y la p95 ronda los 19 ms."
+focus = ["app", "etcd"]
+run = { preset = "normal" }
+callout = { metric = "p95_ms", after = 18.6 }
+
+[[step]]
+snapshot = "three-members.kbarch"
+title = "Three members, one answer"
+title_es = "Tres miembros, una respuesta"
+caption = "One member is one machine to lose. Three keep the same data by consensus: a write counts once a majority has it, so losing one member still leaves an answer. p95 stays near 19 ms; the price is two more machines, about $350 a month instead of $210."
+caption_es = "Un miembro es una sola máquina que perder. Tres guardan los mismos datos por consenso: una escritura cuenta cuando la tiene una mayoría, así que perder un miembro aún deja una respuesta. La p95 sigue cerca de 19 ms; el precio son dos máquinas más, unos 350 $ al mes en lugar de 210 $."
+focus = ["etcd"]
+run = { preset = "normal" }
+callout = { metric = "cost_month", before = 210, after = 350 }

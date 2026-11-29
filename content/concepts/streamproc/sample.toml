@@ -1,0 +1,47 @@
+id = "streamproc"
+number = 36
+title = "Stream processor"
+title_es = "Procesador de streams"
+summary = "A job that reads a stream without stopping and turns events into running counts. Its windows set how fresh the counts are; its slots and the stream's partitions set how much it can take."
+summary_es = "Un trabajo que lee un stream sin parar y convierte los eventos en recuentos continuos. Sus ventanas fijan lo frescos que son; sus huecos y las particiones del stream fijan cuánto puede asumir."
+problem = "de-realtime-metrics"
+
+[[step]]
+snapshot = "thirty-second.kbarch"
+title = "Counting in 30-second windows"
+title_es = "Contar en ventanas de 30 segundos"
+caption = "The App Servers publish each app event to Kafka, and Apache Flink counts them per 30-second window. A count leaves only when its window closes, plus a 5 s watermark for late events, so p95 sits near 33 s, under the 45 s target."
+caption_es = "Los App Servers publican cada evento de la app en Kafka, y Apache Flink los cuenta por ventanas de 30 segundos. Un recuento solo sale cuando se cierra su ventana, más una marca de agua de 5 s para los eventos tardíos, así que la p95 ronda los 33 s, por debajo del objetivo de 45 s."
+focus = ["kafka", "flink"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", after = 33200, target = 45000 }
+
+[[step]]
+snapshot = "ten-second.kbarch"
+title = "Shorter windows, fresher counts"
+title_es = "Ventanas más cortas, recuentos más frescos"
+caption = "With 10-second windows the same counts leave sooner, and p95 falls to about 14 s. A window adds its length to every result's delay, so pick the shortest window the question allows."
+caption_es = "Con ventanas de 10 segundos los mismos recuentos salen antes, y la p95 baja a unos 14 s. Una ventana suma su longitud al retraso de cada resultado, así que elige la ventana más corta que permita la pregunta."
+focus = ["flink"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", before = 33200, after = 14200, target = 45000 }
+
+[[step]]
+snapshot = "thirty-second.kbarch"
+title = "Launch day outgrows 12 slots"
+title_es = "El día de lanzamiento desborda 12 huecos"
+caption = "On launch day three times the events arrive for 40 seconds. Flink has 12 slots, and each of Kafka's 12 partitions is read by one slot only. The job falls behind, its backlog overflows, and about 14% of the run's events fail."
+caption_es = "El día de lanzamiento llegan tres veces más eventos durante 40 segundos. Flink tiene 12 huecos, y cada una de las 12 particiones de Kafka la lee un solo hueco. El trabajo se queda atrás, su cola pendiente se desborda y falla cerca del 14 % de los eventos de la ejecución."
+focus = ["kafka", "flink"]
+run = { test = "launch", start_s = 16 }
+callout = { metric = "error_rate", after = 0.136, target = 0.001 }
+
+[[step]]
+snapshot = "more-slots.kbarch"
+title = "More partitions, more slots"
+title_es = "Más particiones, más huecos"
+caption = "With 32 partitions and eight Flink instances of four slots each, all 32 slots work at once, and launch day passes with no errors. Add slots and partitions together: extra slots on too few partitions would sit idle."
+caption_es = "Con 32 particiones y ocho instancias de Flink de cuatro huecos cada una, los 32 huecos trabajan a la vez, y el día de lanzamiento pasa sin errores. Añade huecos y particiones a la vez: los huecos de más sobre pocas particiones se quedarían parados."
+focus = ["kafka", "flink"]
+run = { test = "launch", start_s = 16 }
+callout = { metric = "error_rate", before = 0.136, after = 0, target = 0.001 }

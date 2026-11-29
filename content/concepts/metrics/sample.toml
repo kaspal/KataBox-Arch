@@ -1,0 +1,36 @@
+id = "metrics"
+number = 39
+title = "Metrics"
+title_es = "Métricas"
+summary = "Numbers measured over time, such as latency and error rate, that tell you how healthy the system is. They sit beside the request path, never on it."
+summary_es = "Números medidos a lo largo del tiempo, como la latencia y la tasa de errores, que te dicen lo sano que está el sistema. Están junto a la ruta de las peticiones, nunca en ella."
+
+[[step]]
+snapshot = "none.kbarch"
+title = "A service with no metrics"
+title_es = "Un servicio sin métricas"
+caption = "Visitors send 4,000 requests a second through an AWS ALB to four App Servers and PostgreSQL. It runs well, with p95 near 29 ms, but nothing records how it runs, so users would be the first to notice a slowdown."
+caption_es = "Los visitantes envían 4000 peticiones por segundo a través de un AWS ALB a cuatro App Servers y PostgreSQL. Funciona bien, con la p95 cerca de 29 ms, pero nada registra cómo funciona, así que los usuarios serían los primeros en notar una ralentización."
+focus = ["lb", "app", "db"]
+run = { preset = "normal" }
+callout = { metric = "p95_ms", after = 28.8 }
+
+[[step]]
+snapshot = "prometheus.kbarch"
+title = "Prometheus gathers the numbers"
+title_es = "Prometheus recoge los números"
+caption = "Prometheus collects request rates, errors and latency from the load balancer and the App Servers every few seconds, and Grafana draws them. It is off the request path, so p95 stays near 29 ms. Only the bill changes, by $100 a month."
+caption_es = "Prometheus recoge cada pocos segundos las peticiones, los errores y la latencia del balanceador y de los App Servers, y Grafana los dibuja. Está fuera de la ruta de las peticiones, así que la p95 sigue cerca de 29 ms. Solo cambia la factura, en 100 $ al mes."
+focus = ["metrics", "app"]
+run = { preset = "normal" }
+callout = { metric = "cost_month", before = 565, after = 665 }
+
+[[step]]
+snapshot = "prometheus.kbarch"
+title = "A spike shows on the graph"
+title_es = "Un pico se ve en la gráfica"
+caption = "From 20 s to 35 s traffic quadruples. The App Servers fall behind, p95 for the run climbs to about 160 ms and about 1.5% of requests fail. That climb is what a latency graph shows and an alert fires on: metrics say that something is wrong, logs and traces say why."
+caption_es = "De los 20 s a los 35 s el tráfico se cuadruplica. Los App Servers se quedan atrás, la p95 de la ejecución sube a unos 160 ms y falla cerca del 1,5 % de las peticiones. Esa subida es lo que muestra una gráfica de latencia y lo que dispara una alerta: las métricas dicen que algo va mal; los logs y las trazas, por qué."
+focus = ["metrics", "app"]
+run = { preset = "spike", start_s = 16 }
+callout = { metric = "p95_ms", after = 158 }
