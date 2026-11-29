@@ -74,7 +74,7 @@ pub(crate) fn sim_error(e: SimError) -> AppError {
 
 /// Sandbox runs use one fixed seed, so the same design always plays the same way and an
 /// edited design restarts comparably (plan ★13).
-pub const SANDBOX_SEED: u64 = 1;
+pub use ka_sim::sandbox::SANDBOX_SEED;
 
 /// The Sandbox's breaking point for `design`: its normal mix, grown until it fails the
 /// Sandbox limits (p95 200 ms, 1% errors). Pure and possibly a few seconds long: the command
