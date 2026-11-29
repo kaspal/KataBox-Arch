@@ -20,9 +20,11 @@ There is no cost challenge for this problem. The best cheaper design found still
 
 A common first try is the same edge and App Servers with no cache, and Cassandra with 2 partitions, sized for a normal evening: each partition is about 34% busy. It costs about $805, more than the reference, and passes "A normal evening" with a p95 of about 22.7 ms.
 
-The viral test breaks it: about 3.6% of the requests are dropped, and the p95 climbs to about 62 ms, over the 60 ms limit. The viral thread lives on one partition, because the key decides the partition. That partition gets the thread's ~5,800 requests a second plus half of everything else, about 12,000 a second, while the other partition gets about 6,000. Adding partitions doesn't help: they split the other threads more finely, but one key still has one home. The flush test passes, since there is no cache to flush.
+The viral test breaks it: about 3.6% of the requests are dropped, and the p95 climbs to about 62 ms, over the 60 ms limit. The viral thread lives on one partition, because the key decides the partition. That partition gets the thread's ~5,800 requests a second plus half of everything else, about 12,000 a second, while the other partition gets about 6,000. The flush test passes, since there is no cache to flush.
 
-The point is this: a cache absorbs a hot key, because one Redis node answers it from memory, and partitioning can't spread a single key. The cached design is also cheaper, because the store only sees the misses.
+More partitions do help here, at a price. The viral thread still has one home, but fewer other threads share it. With 4 partitions that home gets the thread's ~5,800 requests a second plus a quarter of everything else, and it fits: in the viral test the errors fall to about 0.03% and the p95 to about 23 ms. But Cassandra now costs $1,000, and the design about $1,305 a month, over the $1,200 budget and more than twice the reference. Not every count works either: with 3 partitions this run dropped about 9% of the requests.
+
+The point is this: partitioning never splits a single key. It only moves the other keys away from it, and you pay for every partition. If one thread alone were more than a partition can take, no number of partitions would help. A cache absorbs the hot key instead, because one Redis node answers it from memory, and the store only sees the misses. That is why the cached design is also the cheaper one.
 
 ## What the simulator leaves out
 
@@ -30,6 +32,6 @@ Cassandra replicas and consistency levels are not simulated: replication_factor 
 
 ## Things to try
 
-- Remove the Redis Cache, raise Cassandra to 4 partitions and run the viral test. Watch whether the hot partition gets any cooler.
+- Remove the Redis Cache, raise Cassandra to 4 partitions and run the viral test. Compare the errors and the bill with the reference.
 - Lower the cache's TTL to 10 s and run the visible test. Compare how busy Cassandra gets with the reference.
 - Halve the cache's memory a few times, running the flush test after each step. Watch the hit rate and how busy Cassandra gets.

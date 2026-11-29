@@ -20,9 +20,11 @@ Este problema no tiene reto de coste. El mejor diseño más barato que se encont
 
 Un primer intento habitual es el mismo borde y los mismos App Servers sin caché, y Cassandra con 2 particiones, dimensionada para una tarde normal: cada partición está ocupada en torno a un 34 %. Cuesta unos 805 $, más que la referencia, y supera «Una tarde normal» con un p95 de unos 22,7 ms.
 
-La prueba viral lo rompe: se descartan cerca de un 3,6 % de las peticiones, y el p95 sube a unos 62 ms, por encima del límite de 60 ms. El hilo viral vive en una partición, porque la clave decide la partición. Esa partición recibe las ~5800 peticiones por segundo del hilo más la mitad de todo lo demás, unas 12 000 por segundo, mientras que la otra recibe unas 6000. Añadir particiones no ayuda: reparten más finamente los demás hilos, pero una clave sigue teniendo una sola casa. La prueba del vaciado se supera, porque no hay caché que vaciar.
+La prueba viral lo rompe: se descartan cerca de un 3,6 % de las peticiones, y el p95 sube a unos 62 ms, por encima del límite de 60 ms. El hilo viral vive en una partición, porque la clave decide la partición. Esa partición recibe las ~5800 peticiones por segundo del hilo más la mitad de todo lo demás, unas 12 000 por segundo, mientras que la otra recibe unas 6000. La prueba del vaciado se supera, porque no hay caché que vaciar.
 
-La idea es esta: una caché absorbe una clave caliente, porque un nodo de Redis la responde desde memoria, y particionar no puede repartir una sola clave. Además, el diseño con caché es más barato, porque el almacén solo ve los fallos de caché.
+Aquí más particiones sí ayudan, pero cuestan. El hilo viral sigue teniendo una sola casa, pero la comparten menos hilos. Con 4 particiones esa casa recibe las ~5800 peticiones por segundo del hilo más una cuarta parte de todo lo demás, y cabe: en la prueba viral los errores bajan a cerca del 0,03 % y el p95 a unos 23 ms. Pero Cassandra pasa a costar 1000 $, y el diseño unos 1305 $ al mes, por encima del presupuesto de 1200 $ y más del doble que la referencia. Además, no vale cualquier número: con 3 particiones esta ejecución descartó cerca del 9 % de las peticiones.
+
+La idea es esta: particionar nunca divide una sola clave. Solo aparta de ella las demás claves, y pagas cada partición. Si un solo hilo pidiera más de lo que aguanta una partición, ningún número de particiones bastaría. Una caché, en cambio, absorbe la clave caliente, porque un nodo de Redis la responde desde memoria, y el almacén solo ve los fallos de caché. Por eso el diseño con caché es también el más barato.
 
 ## Lo que el simulador deja fuera
 
@@ -30,6 +32,6 @@ No se simulan las réplicas de Cassandra ni los niveles de consistencia: replica
 
 ## Para probar
 
-- Quita la Redis Cache, sube Cassandra a 4 particiones y ejecuta la prueba viral. Mira si la partición caliente se enfría algo.
+- Quita la Redis Cache, sube Cassandra a 4 particiones y ejecuta la prueba viral. Compara los errores y la factura con la referencia.
 - Baja el TTL de la caché a 10 s y ejecuta la prueba visible. Compara lo ocupada que está Cassandra con la referencia.
 - Reduce a la mitad la memoria de la caché varias veces y ejecuta la prueba del vaciado tras cada paso. Mira la tasa de aciertos y lo ocupada que está Cassandra.
