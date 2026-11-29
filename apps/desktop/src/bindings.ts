@@ -205,6 +205,18 @@ async interviewAnswers(id: string) : Promise<Result<InterviewAnswer[], AppError>
 }
 },
 /**
+ * A8.3: each card's monthly cost on the problem's first test (the run the judged cost comes
+ * from), for the results' cost waterfall.
+ */
+async designCosts(id: string, design: Design) : Promise<Result<CardCost[], AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("design_costs", { id, design }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * I6: the badges, earned from what the user has done (nothing stored, nothing sent).
  */
 async badges() : Promise<Result<Badge[], AppError>> {
@@ -1029,6 +1041,7 @@ export type CalloutMetric = "p95_ms" |
  * Where the camera looks: a point in flow coordinates, centred in the view, and a zoom.
  */
 export type Camera = { x: number; y: number; zoom: number }
+export type CardCost = { id: string; kind: ComponentKind; cost_month: number }
 /**
  * The five library categories, each with its colour token (`--cat-<id>`).
  */

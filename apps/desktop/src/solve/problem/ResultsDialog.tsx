@@ -1,6 +1,8 @@
 // Results of a submission: the verdict, the score parts, each test (hidden ones too, by name
 // and numbers), the bottleneck of a failing test with "Replay at failure", and a placeholder
 // for the AI review (M4). Every verdict colour comes with an icon and words.
+import { RunCompare, WhyVerdict } from "@/solve/problem/WhyVerdict";
+import { useRunHistory, type JudgedRun } from "@/solve/problem/runHistory";
 import { openAnimation } from "@/solve/export/animationStore";
 import { webmType } from "@/solve/export/animation";
 import { useTranslation } from "react-i18next";
@@ -141,6 +143,8 @@ function TestRow({ test, onReplay, onExport }: { test: TestResult; onReplay: (t:
   );
 }
 
+const NO_RUNS: JudgedRun[] = [];
+
 export function ResultsDialog({
   result,
   onClose,
@@ -155,6 +159,7 @@ export function ResultsDialog({
   const es = i18n.language.startsWith("es");
   const j = result?.judgement;
   const mode = useProblemMode();
+  const history = useRunHistory((s) => (mode ? (s.byProblem[mode.id] ?? NO_RUNS) : NO_RUNS));
   // A failed test exports Replay's window as a video (M7b.2); hidden tests only this way.
   const canExport = webmType() !== null;
   const exportReplay = (test: TestResult) => {
@@ -211,6 +216,8 @@ export function ResultsDialog({
                 </p>
               )}
             </section>
+            <WhyVerdict judgement={j} onShow={onReplay} />
+            {history.length === 2 && mode && <RunCompare problemId={mode.id} previous={history[0]!} current={history[1]!} />}
             <ul className="space-y-2">
               {j.tests.map((x) => (
                 <TestRow key={x.id} test={x} onReplay={onReplay} onExport={canExport ? exportReplay : undefined} />

@@ -8,6 +8,7 @@ import {
   type AppError,
   type AppInfo,
   type Badge,
+  type CardCost,
   type InterviewAnswer,
   type KataboxKind,
   type InterviewAsk,
@@ -213,6 +214,8 @@ export const api = {
   setConceptPlayed: (kind: ComponentKind): Promise<void> => call(commands.setConceptPlayed(kind)).then(() => undefined),
   /** A lesson played to its last step (learning paths and lesson progress). */
   setSamplePlayed: (id: string): Promise<void> => call(commands.setSamplePlayed(id)).then(() => undefined),
+  /** A8.3: each card's monthly cost on the problem's first test (the cost waterfall). */
+  designCosts: (id: string, design: Design): Promise<CardCost[]> => call(commands.designCosts(id, design)),
   /** I6: badges, earned from progress (computed in Rust, never stored or sent). */
   badges: (): Promise<Badge[]> => call(commands.badges()),
   /** I5: open one of a page's KataBox links in KataBox (`katabox_missing` if it isn't installed). */

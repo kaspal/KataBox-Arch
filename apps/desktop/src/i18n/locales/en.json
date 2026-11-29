@@ -1521,5 +1521,29 @@
       "too_many_nodes": "This design has more than 150 cards, more than a link may carry."
     },
     "shared": "Shared design"
+  },
+  "why": {
+    "title": "Why this verdict",
+    "failed": "Failed",
+    "p95": "p95 {{got}}, over the {{limit}} limit",
+    "p99": "p99 {{got}}, over the {{limit}} limit",
+    "errors": "{{got}} of requests failed, over the {{limit}} limit",
+    "availability": "available {{got}} of the time, under {{limit}}",
+    "lost": "{{got}} messages lost",
+    "card": "{{name}} gave way from {{at}} s.",
+    "show": "Show the moment ({{at}} s)",
+    "compareTitle": "Compared with your previous run",
+    "test": "Test",
+    "before": "Previous run",
+    "after": "This run",
+    "to": "then",
+    "cardDiff": "What changed",
+    "noChange": "The same design.",
+    "change": {
+      "added": "Added",
+      "removed": "Removed",
+      "changed": "Changed"
+    },
+    "costWaterfall": "Where the cost moved (per month)"
   }
 }

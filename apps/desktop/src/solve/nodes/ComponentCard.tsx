@@ -2,6 +2,7 @@
 // icon tile, the product (flavour) name, the kind, and one stat line: "—" until a run
 // starts, then its live utilisation and queue, with a bar along the bottom edge whose colour
 // follows the number (green, amber, terracotta); overloaded cards shake, dead ones grey out.
+import { usePulse } from "@/solve/problem/runHistory";
 import { memo } from "react";
 import { Handle, Position, useConnection, type Node as FlowNode, type NodeProps } from "@xyflow/react";
 import { useTranslation } from "react-i18next";
@@ -52,6 +53,8 @@ export const ComponentCard = memo(function ComponentCard({ data, selected }: Nod
         ? t("canvas.statShortQueued", { util: health.util, queue: health.queue })
         : t("canvas.statShortBusy", { util: health.util });
   const subtitle = node.label.trim() ? `${product} · ${kind}` : kind;
+  // A8.3: "Why this verdict" points at the card that gave way.
+  const pulsing = usePulse((s) => s.id === node.id);
   const fam = familyOf(node.kind, spec.category);
   const load = health && !health.down && cardLoad ? health.util : null;
   // Several instances read as a stacked card (screen 21).
@@ -65,6 +68,7 @@ export const ComponentCard = memo(function ComponentCard({ data, selected }: Nod
         wiring === "target-ok" && "outline-2 outline-offset-4 outline-dashed outline-primary",
         wiring === "target-blocked" && "outline-2 outline-offset-4 outline-dashed outline-destructive",
         health?.overloaded && !health.down && "kb-overloaded",
+        pulsing && "kb-pulse",
         health?.down && "opacity-55 grayscale",
       )}
       style={{

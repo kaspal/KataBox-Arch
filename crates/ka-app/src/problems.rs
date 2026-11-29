@@ -1182,4 +1182,20 @@ error_rate = 0.001
                 .earned
         );
     }
+
+    /// A8.3: card costs add up to the judged cost (same test, same seed).
+    #[tokio::test]
+    async fn card_costs_add_up_to_the_judged_cost() {
+        let app = app().await;
+        let (problem, ref_cost) = app.problem_for_judging("demo").await.unwrap();
+        let judged = judge_design(&problem, &design(), app.registry(), ref_cost);
+        let costs = crate::compare::card_costs(&problem, &design(), app.registry()).unwrap();
+        assert_eq!(costs.len(), design().nodes.len());
+        let sum: f64 = costs.iter().map(|c| c.cost_month).sum();
+        assert!(
+            (sum - judged.cost_month).abs() < 0.01,
+            "{sum} vs {}",
+            judged.cost_month
+        );
+    }
 }

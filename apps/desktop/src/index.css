@@ -137,8 +137,23 @@
 .reduce-motion .kb-overloaded {
   animation: none;
 }
+/* A8.3: the card "Why this verdict" points at: three beats of a red ring; a steady ring with
+   reduced motion. */
+.kb-pulse {
+  box-shadow: 0 0 0 3px var(--destructive) !important;
+  animation: kb-pulse 0.8s ease-in-out 3;
+}
+@keyframes kb-pulse {
+  50% {
+    box-shadow: 0 0 0 9px color-mix(in oklab, var(--destructive) 25%, transparent);
+  }
+}
+.reduce-motion .kb-pulse {
+  animation: none;
+}
 @media (prefers-reduced-motion: reduce) {
-  .kb-overloaded {
+  .kb-overloaded,
+  .kb-pulse {
     animation: none;
   }
 }

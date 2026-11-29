@@ -1521,5 +1521,29 @@
       "too_many_nodes": "Este design tem mais de 150 cartões, mais do que cabe em um link."
     },
     "shared": "Design compartilhado"
+  },
+  "why": {
+    "title": "Por que este veredito",
+    "failed": "Falhou",
+    "p95": "p95 de {{got}}, acima do limite de {{limit}}",
+    "p99": "p99 de {{got}}, acima do limite de {{limit}}",
+    "errors": "{{got}} das requisições falharam, acima do limite de {{limit}}",
+    "availability": "disponível {{got}} do tempo, abaixo de {{limit}}",
+    "lost": "{{got}} mensagens perdidas",
+    "card": "{{name}} cedeu a partir de {{at}} s.",
+    "show": "Ver o momento ({{at}} s)",
+    "compareTitle": "Comparado com a sua execução anterior",
+    "test": "Teste",
+    "before": "Execução anterior",
+    "after": "Esta execução",
+    "to": "depois",
+    "cardDiff": "O que mudou",
+    "noChange": "O mesmo design.",
+    "change": {
+      "added": "Adicionado",
+      "removed": "Removido",
+      "changed": "Alterado"
+    },
+    "costWaterfall": "Onde o custo mudou (por mês)"
   }
 }

@@ -3,6 +3,7 @@
 //! lives here and in `ka-core`, with tests.
 
 pub mod badges;
+pub mod compare;
 pub mod compose;
 pub mod decide;
 pub mod error;
