@@ -4,7 +4,7 @@ Cada hilo es una clave. ¿Dónde vive esa clave en tu almacén de datos, y qué 
 
 ## 2
 
-Un almacén particionado elige la partición por la clave, así que todas las lecturas de un hilo caen en una partición. Más particiones reparten muchos hilos, pero nunca dividen un hilo. Algo que responda una clave popular desde memoria, antes del almacén, le quita esa carga a la partición. Asegúrate de que el almacén pueda seguir con los fallos de caché si alguna vez se pierde esa copia.
+Un almacén particionado elige la partición por la clave, así que todas las lecturas de un hilo caen en una partición. Más particiones sacan otros hilos de esa partición, pero nunca dividen un hilo, y cada una suma a la factura. Algo que responda una clave popular desde memoria, antes del almacén, le quita esa carga a la partición. Asegúrate de que el almacén pueda seguir con los fallos de caché si alguna vez se pierde esa copia.
 
 ## 3
 

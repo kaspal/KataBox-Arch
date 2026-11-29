@@ -251,12 +251,12 @@ function Callout({ step }: { step: StoryStep }) {
   );
 }
 
-/** Screen 17: a second metric card while traffic plays: the busiest card in the spotlight. */
+/** Screen 17: a second metric card while traffic plays: the busiest card, dimmed ones included (F6). */
 function LoadCard({ step, design }: { step: StoryStep; design: Design | undefined }) {
   const { t } = useTranslation();
   const health = useTelemetry((s) => s.byId);
   if (!design || !step.run) return null;
-  const ids = step.focus && step.focus.length ? step.focus : design.nodes.map((n) => n.id);
+  const ids = design.nodes.map((n) => n.id);
   let best: { id: string; util: number } | null = null;
   for (const id of ids) {
     const h = health[id];

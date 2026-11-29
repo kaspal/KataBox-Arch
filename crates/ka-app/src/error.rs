@@ -72,8 +72,10 @@ pub enum AppErrorCode {
     DevOnly,
     /// The lesson recorder couldn't write or check a lesson (the message says why).
     LessonInvalid,
-    /// I5: KataBox isn't installed (nothing handles `katabox://`), or this system can't open it.
+    /// I5: KataBox isn't installed (nothing handles `katabox://`).
     KataboxMissing,
+    /// F8: this system can't open KataBox links yet (only Windows can).
+    OpenUnsupported,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, thiserror::Error)]
@@ -120,6 +122,15 @@ mod tests {
         assert_eq!(
             serde_json::to_value(&e).unwrap(),
             serde_json::json!({"code": "newer_file_schema", "message": "x"})
+        );
+    }
+
+    #[test]
+    fn open_unsupported_has_its_own_code() {
+        let e = AppError::new(AppErrorCode::OpenUnsupported, "x");
+        assert_eq!(
+            serde_json::to_value(&e).unwrap()["code"],
+            "open_unsupported"
         );
     }
 

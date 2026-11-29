@@ -116,8 +116,8 @@ function ProblemsUsing({ kind }: { kind: string }) {
       <ul className="flex flex-wrap gap-2">
         {list.map((p) => (
           <li key={p.id}>
-            <Link to="/problems/$id" params={{ id: p.id }} className="inline-flex items-center gap-2 rounded-full border bg-background py-1 pr-3 pl-1 text-sm hover:border-primary">
-              <ProblemScene pieces={p.pieces} className="h-7 w-9 shrink-0" />
+            <Link to="/problems/$id" params={{ id: p.id }} className="inline-flex items-center gap-2 rounded-xl border bg-background py-1 pr-3 pl-1 text-sm hover:border-primary">
+              <ProblemScene pieces={p.pieces} className="h-11 w-28 shrink-0" />
               {loc.title(p)}
             </Link>
           </li>

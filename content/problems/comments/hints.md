@@ -4,7 +4,7 @@ Each thread is one key. Where does that key live in your data store, and what ha
 
 ## 2
 
-A partitioned store picks the partition by the key, so all the reads of one thread land on one partition. More partitions spread many threads, but they never split one thread. Something that answers a popular key from memory, before the store, takes that load off the partition. Make sure the store can still take the misses if that copy is ever lost.
+A partitioned store picks the partition by the key, so all the reads of one thread land on one partition. More partitions move other threads off that partition, but they never split one thread, and each one adds to the bill. Something that answers a popular key from memory, before the store, takes that load off the partition. Make sure the store can still take the misses if that copy is ever lost.
 
 ## 3
 

@@ -13,12 +13,12 @@ snapshot = "naive.kbarch"
 title = "Feeds built on read"
 title_es = "Feeds construidos al leer"
 title_pt = "Feeds montados na leitura"
-caption = "Each time someone opens the app, the App Servers assemble the feed from PostgreSQL. On a normal day p95 is about 84 ms, just under the 100 ms target."
-caption_es = "Cada vez que alguien abre la aplicación, los App Servers montan el feed desde PostgreSQL. En un día normal la p95 ronda los 84 ms, justo por debajo del objetivo de 100 ms."
-caption_pt = "Cada vez que alguém abre o app, os App Servers montam o feed a partir do PostgreSQL. Em um dia normal a p95 fica em cerca de 84 ms, logo abaixo da meta de 100 ms."
+caption = "Each time someone opens the app, the App Servers assemble the feed from PostgreSQL. On a normal day p95 is about 84 ms here, close to the 100 ms target with little room to spare: a busier minute can push it over."
+caption_es = "Cada vez que alguien abre la aplicación, los App Servers montan el feed desde PostgreSQL. En un día normal la p95 ronda aquí los 84 ms, cerca del objetivo de 100 ms y con poco margen: un minuto más cargado puede pasarlo."
+caption_pt = "Cada vez que alguém abre o app, os App Servers montam o feed a partir do PostgreSQL. Em um dia normal a p95 fica aqui em cerca de 84 ms, perto da meta de 100 ms e com pouca folga: um minuto mais movimentado pode passar dela."
 focus = ["app", "db"]
 run = { test = "normal" }
-callout = { metric = "p95_ms", after = 83.9, target = 100 }
+callout = { metric = "p95_ms", after = 83.9 }
 
 [[step]]
 snapshot = "naive.kbarch"

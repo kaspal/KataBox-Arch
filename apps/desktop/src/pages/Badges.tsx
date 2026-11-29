@@ -19,10 +19,15 @@ const ICON: Record<BadgeGroup, typeof Award> = {
 
 const TIER_FILL = ["", "bg-fam-orange", "bg-chip", "bg-fam-yellow"];
 
+function useGroupName() {
+  const { t } = useTranslation();
+  return (b: Badge) => (b.group === "track" ? t("badges.track", { track: t(`problems.track.${b.track as "core" | "ai" | "de"}`) }) : t(`badges.group.${b.group}`));
+}
+
 function BadgeTile({ b }: { b: Badge }) {
   const { t } = useTranslation();
   const Icon = ICON[b.group];
-  const group = b.group === "track" ? t("badges.track", { track: t(`problems.track.${b.track as "core" | "ai" | "de"}`) }) : t(`badges.group.${b.group}`);
+  const group = useGroupName()(b);
   const tier = t(`badges.tier.${b.tier as 1 | 2 | 3}`);
   const label = b.earned
     ? t("badges.earned", { group, tier })
@@ -53,9 +58,31 @@ function BadgeTile({ b }: { b: Badge }) {
   );
 }
 
+type Family = { key: string; badges: Badge[] };
+
+/** Badges by family (group, and track for track badges), tiers in order; families with the most earned first. */
+export function families(all: Badge[]): Family[] {
+  const by = new Map<string, Badge[]>();
+  for (const b of all) {
+    const key = b.group === "track" ? `track-${b.track}` : b.group;
+    by.set(key, [...(by.get(key) ?? []), b]);
+  }
+  const out = [...by.entries()].map(([key, badges]) => {
+    return {
+      key,
+      badges: [...badges].sort((a, b) => a.tier - b.tier),
+      earned: badges.filter((b) => b.earned).length,
+      progress: Math.max(...badges.map((b) => (b.earned ? 1 : b.done / b.needed))),
+    };
+  });
+  out.sort((a, b) => b.earned - a.earned || b.progress - a.progress);
+  return out.map(({ key, badges }) => ({ key, badges }));
+}
+
 export function BadgesSection() {
   const { t } = useTranslation();
   const badges = useQuery({ queryKey: ["badges"], queryFn: () => api.badges() });
+  const groupName = useGroupName();
   if (!badges.data || badges.data.length === 0) return null;
   const earned = badges.data.filter((b) => b.earned).length;
   return (
@@ -69,14 +96,18 @@ export function BadgesSection() {
           {t("badges.count", { earned, total: badges.data.length })}
         </span>
       </div>
-      <ul className="grid grid-cols-[repeat(auto-fill,minmax(210px,1fr))] gap-2">
-        {/* Earned first, then the closest ones. */}
-        {[...badges.data]
-          .sort((a, b) => Number(b.earned) - Number(a.earned) || b.done / b.needed - a.done / a.needed)
-          .map((b) => (
-            <BadgeTile key={b.id} b={b} />
-          ))}
-      </ul>
+      {/* F7: one row per family (a track, cost challenges, replays…), families with earned badges first. */}
+      <div className="space-y-3">
+        {families(badges.data).map((f) => (
+          <section key={f.key} aria-label={groupName(f.badges[0]!)} data-testid="badge-family">
+            <ul className="grid grid-cols-[repeat(auto-fill,minmax(210px,1fr))] gap-2">
+              {f.badges.map((b) => (
+                <BadgeTile key={b.id} b={b} />
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
       <p className="text-xs text-muted-foreground">{t("badges.local")}</p>
     </section>
   );

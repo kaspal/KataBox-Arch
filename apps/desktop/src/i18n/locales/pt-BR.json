@@ -81,7 +81,8 @@
     "lesson_invalid": "Não foi possível exportar ou verificar a lição.",
     "challenge_locked": "O desafio de custo abre quando o problema for resolvido.",
     "katabox_missing": "O KataBox não está instalado, então isto não pode ser aberto. Instale o KataBox para praticar.",
-    "unavailable_web": "Isto não está no visualizador web: abra o design no aplicativo KataBox Arch."
+    "unavailable_web": "Isto não está no visualizador web: abra o design no aplicativo KataBox Arch.",
+    "open_unsupported": "Abrir o KataBox ainda não é possível neste sistema."
   },
   "files": {
     "unsaved": {
@@ -289,16 +290,6 @@
       "scaled": "Autoscaling para 3 · p95 52 ms"
     },
     "estimateTitle": "Cálculo de guardanapo"
-  },
-  "placeholder": {
-    "problems": {
-      "title": "Os problemas chegam na M2",
-      "body": "Uma lista no estilo LeetCode de desafios de system design, cada um avaliado contra testes de tráfego ocultos."
-    },
-    "progress": {
-      "title": "Nada para mostrar ainda",
-      "body": "Problemas resolvidos, melhores pontuações e sua sequência aparecerão aqui quando os Problemas chegarem."
-    }
   },
   "settings": {
     "appearance": "Aparência",
@@ -873,7 +864,7 @@
     "fewerTags": "Menos tags",
     "setHeading": "Conjunto {{n}}",
     "fromPack": "Do pacote {{name}}",
-    "tracks": "Trilhas",
+    "tracks": "Áreas",
     "track": {
       "core": "Essencial",
       "ai": "Sistemas de IA",
@@ -989,9 +980,9 @@
     "steps_one": "{{count}} passo",
     "steps_other": "{{count}} passos",
     "tour": "O tour da primeira execução",
-    "unavailable": "As amostras não estão disponíveis",
-    "none": "Ainda não há amostras",
-    "noneBody": "O app foi compilado sem as amostras.",
+    "unavailable": "Os exemplos não estão disponíveis",
+    "none": "Ainda não há exemplos",
+    "noneBody": "O app foi compilado sem os exemplos.",
     "copyName": "{{title}} (minha cópia)",
     "check": "Teste seus conhecimentos",
     "checkTitle": "Revisão da lição",
@@ -1101,7 +1092,7 @@
     "next": "Próxima pergunta",
     "finish": "Concluir",
     "nothingDue": "Nada para revisar hoje",
-    "nothingDueBody": "As perguntas que você errar nos quizzes do Guia e dos padrões voltam aqui quando chegar a hora.",
+    "nothingDueBody": "As perguntas que você errar nos quizzes do Guia e dos padrões e nas verificações das lições voltam aqui quando chegar a hora.",
     "sessionDone": "Revisão concluída",
     "sessionDoneBody_one": "Você passou por {{count}} pergunta.",
     "sessionDoneBody_other": "Você passou por {{count}} perguntas."
@@ -1173,7 +1164,8 @@
     "slider": "Sua estimativa (escala logarítmica)",
     "sliderEmpty": "ainda sem estimativa",
     "nextStep": "Próximo passo ({{n}} de {{total}})",
-    "allSteps": "Mostrar todos os passos"
+    "allSteps": "Mostrar todos os passos",
+    "unavailable": "A estimativa não está disponível"
   },
   "numbers": {
     "title": "Colinha de números",
@@ -1470,22 +1462,23 @@
     },
     "debrief": {
       "allAsked": "Você perguntou sobre tudo o que molda o design.",
-      "missed": "Não perguntado: {{list}}",
-      "offTopic": "Perguntado, mas fora de questão: {{list}}",
+      "missed": "Não perguntado:",
+      "offTopic": "Perguntado, mas fora de questão:",
       "allTests_one": "O design passou no teste.",
       "allTests_other": "O design passou em todos os {{count}} testes.",
-      "failed": "Falhou: {{list}}.",
+      "failed": "Testes que falharam:",
       "inBudget": "${{cost}} por mês, dentro do orçamento de ${{budget}}.",
       "overBudget": "${{cost}} por mês, acima do orçamento de ${{budget}}.",
       "allPieces": "Ele tem as peças-chave do problema.",
       "missingPieces": "Faltam peças-chave: {{list}}.",
       "time": "Tempo usado: {{time}} de {{limit}} minutos."
-    }
+    },
+    "unavailable": "O modo entrevista não está disponível"
   },
   "badges": {
     "title": "Conquistas",
     "count": "{{earned}} de {{total}} conquistadas",
-    "track": "Trilha {{track}}",
+    "track": "Área {{track}}",
     "group": {
       "challenges": "Desafios de custo",
       "replays": "Replays de incidentes",

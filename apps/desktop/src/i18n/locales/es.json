@@ -81,7 +81,8 @@
     "lesson_invalid": "No se pudo exportar ni comprobar la lección.",
     "challenge_locked": "El reto de coste se abre cuando el problema está resuelto.",
     "katabox_missing": "KataBox no está instalado, así que no se puede abrir. Instala KataBox para practicarlo.",
-    "unavailable_web": "Esto no está en el visor web: abre el diseño en la aplicación KataBox Arch."
+    "unavailable_web": "Esto no está en el visor web: abre el diseño en la aplicación KataBox Arch.",
+    "open_unsupported": "Abrir KataBox aún no es posible en este sistema."
   },
   "files": {
     "unsaved": {
@@ -289,16 +290,6 @@
       "scaled": "Escalado a 3 · p95 52 ms"
     },
     "estimateTitle": "Cálculo rápido"
-  },
-  "placeholder": {
-    "problems": {
-      "title": "Los problemas llegan en M2",
-      "body": "Una lista al estilo LeetCode de retos de diseño de sistemas, cada uno juzgado con pruebas de tráfico ocultas."
-    },
-    "progress": {
-      "title": "Todavía no hay nada que mostrar",
-      "body": "Los problemas resueltos, las mejores puntuaciones y tu racha aparecerán aquí cuando lleguen los problemas."
-    }
   },
   "settings": {
     "appearance": "Apariencia",
@@ -873,7 +864,7 @@
     "fewerTags": "Menos temas",
     "setHeading": "Serie {{n}}",
     "fromPack": "Del paquete {{name}}",
-    "tracks": "Itinerarios",
+    "tracks": "Áreas",
     "track": {
       "core": "Básico",
       "ai": "Sistemas de IA",
@@ -1101,7 +1092,7 @@
     "next": "Siguiente pregunta",
     "finish": "Terminar",
     "nothingDue": "Nada que repasar hoy",
-    "nothingDueBody": "Las preguntas que falles en los cuestionarios de la Guía y de los patrones vuelven aquí cuando toca.",
+    "nothingDueBody": "Las preguntas que falles en los cuestionarios de la Guía y de los patrones y en las comprobaciones de las lecciones vuelven aquí cuando toca.",
     "sessionDone": "Repaso terminado",
     "sessionDoneBody_one": "Has repasado {{count}} pregunta.",
     "sessionDoneBody_other": "Has repasado {{count}} preguntas."
@@ -1173,7 +1164,8 @@
     "slider": "Tu estimación (escala logarítmica)",
     "sliderEmpty": "aún sin estimación",
     "nextStep": "Siguiente paso ({{n}} de {{total}})",
-    "allSteps": "Mostrar todos los pasos"
+    "allSteps": "Mostrar todos los pasos",
+    "unavailable": "La estimación no está disponible"
   },
   "numbers": {
     "title": "Chuleta de números",
@@ -1310,7 +1302,7 @@
     "pdfFailedTitle": "No se pudo crear el PDF",
     "pdfFailedBody": "Puedes guardar una página HTML lista para imprimir y pasarla a PDF desde un navegador.",
     "formula": "Regla práctica",
-    "pathItems": "Lo que cubre la ruta",
+    "pathItems": "Lo que cubre el itinerario",
     "wholeGuide": "Imprimir la Guía"
   },
   "challenge": {
@@ -1433,7 +1425,7 @@
     "scoring": "Puntuando…",
     "quit": "Salir",
     "score": "Puntuación",
-    "debriefTitle": "Repaso",
+    "debriefTitle": "Balance",
     "good": "Bien",
     "toWork": "Por mejorar",
     "again": "Intentarlo de nuevo",
@@ -1470,25 +1462,26 @@
     },
     "debrief": {
       "allAsked": "Preguntaste por todo lo que da forma al diseño.",
-      "missed": "Sin preguntar: {{list}}",
-      "offTopic": "Preguntado pero sin relación con el diseño: {{list}}",
+      "missed": "Sin preguntar:",
+      "offTopic": "Preguntado pero sin relación con el diseño:",
       "allTests_one": "El diseño superó su prueba.",
       "allTests_other": "El diseño superó las {{count}} pruebas.",
-      "failed": "Fallidas: {{list}}.",
+      "failed": "Pruebas fallidas:",
       "inBudget": "{{cost}} $ al mes, dentro del presupuesto de {{budget}} $.",
       "overBudget": "{{cost}} $ al mes, por encima del presupuesto de {{budget}} $.",
       "allPieces": "Tiene las piezas clave del problema.",
       "missingPieces": "Faltan piezas clave: {{list}}.",
       "time": "Tiempo usado: {{time}} de {{limit}} minutos."
-    }
+    },
+    "unavailable": "El modo entrevista no está disponible"
   },
   "badges": {
     "title": "Insignias",
     "count": "{{earned}} de {{total}} conseguidas",
-    "track": "Ruta {{track}}",
+    "track": "Área {{track}}",
     "group": {
       "challenges": "Retos de coste",
-      "replays": "Repeticiones de incidentes",
+      "replays": "Repeticiones de caídas",
       "lessons": "Lecciones",
       "estimation": "Estimación",
       "interviews": "Entrevistas"

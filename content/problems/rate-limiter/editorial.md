@@ -16,10 +16,10 @@ On "Every customer's launch day (×2 for 15 s)", each customer peaks near 119 re
 
 The usual first try puts a Load Balancer in front of 2 Go App Servers and PostgreSQL. It passes a normal day. During the flood, the Load Balancer forwards every call, the App Servers saturate, and about 22% of everyone's requests fail. The honest customers pay for one key's behaviour.
 
-The opposite mistake is a tight limit. A Rate Limiter at 100 requests/s per key looks safe on a normal day, since 59 is below 100. On launch day each customer needs about 119, so the limiter starts shedding legitimate calls, and each of those counts as an error. Leave headroom above a real customer's busiest moment, not their average.
+The opposite mistake is a tight limit with a small burst. A Rate Limiter at 100 requests/s per key looks safe on a normal day, since 59 is below 100. On launch day each customer needs about 119, 19 a second over the limit. The burst is what decides the outcome. Each bucket holds up to the burst in spare tokens, and it is full when the spike starts. Over the 15 seconds a customer goes about 285 calls over the limit. With the default burst of 100 the bucket runs dry, the limiter sheds legitimate calls, and about 4.4% of the run fails, each shed call counting as an error. A burst of 300 still fails, at about 0.36%. A burst of 400 holds the whole spike: 0.004% errors, under the 0.1% limit. That only works because the spike is short; at 19 calls a second over, 400 tokens last about 21 seconds. Leave headroom above a real customer's busiest moment, not their average, either in the limit or in a burst that covers the whole spike.
 
 ## Things to try
 
-- Lower the per-key limit to 100 and run launch day. Then try 150.
-- Set the burst to 0 and see whether short spikes from real customers start to fail.
+- Lower the per-key limit to 100 and run launch day. Then lower the burst to 100 and run it again.
+- Set the burst to 1 and run a normal day. Requests don't arrive evenly spaced, so even a limit far above 59 starts shedding real calls.
 - Replace the Rate Limiter with a Load Balancer and add App Servers until the flood passes. Compare the cost.

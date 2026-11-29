@@ -5,8 +5,8 @@ What KataBox Arch doesn't do yet, or does in a simplified way. The simulator's o
 it matters.
 
 ## Not built yet
-- **AI review, Explain my design and the mock interview** arrive in M4. The buttons say so; the AI will never change
-  a score.
+- **AI review and Explain my design** arrive in M4. The buttons say so; the AI will never change a score. (Interview
+  mode is built: it is timed and scored on a fixed rubric, with no AI.)
 - **GIF export** is planned; WebM video, images (SVG, PNG) and Mermaid work.
 - **PDF printing** works on Windows only for now. On Linux, use **Save print-ready HTML** and print it from a browser.
 - **The print layout** leaves out the concept cards, the simulator tables and the quizzes (they need the app).
@@ -17,13 +17,15 @@ it matters.
 - **Exported images name their fonts but don't embed them;** another computer shows them in its own fallback fonts.
 - **The in-app problem editor** is planned; authors use `ka-pack new`, `try`, `validate` and `pack`
   ([pack-authoring.md](pack-authoring.md)).
-- **The Progress page** is a placeholder; progress shows on Home, the Problems list, the Guide and pattern counts and the drill pages.
 - **Linux builds** are configured but not yet built or tested (they need a Linux host).
 
-## Guide: known gaps
-- **Concept cards** exist for 18 of the 25 component kinds. Microservice, Client, DNS, WAF, Metrics, Logs and Tracing
-  have none: in the simulator these kinds are a hop, a traffic source or a design note, so a card would only repeat
-  the Guide text. Their Guide entries are complete.
+## Languages and sharing
+- **Brazilian Portuguese** covers the app, the lessons and their checks, the concept cards, the decision guides and the glossary. Guide
+  prose, problem statements, hints and editorials are shown in English when the app is in Portuguese.
+- **The web viewer** that opens share links is built but goes live only once the project's GitHub Pages site is
+  turned on; until then a copied link opens a "not found" page.
+- **The run comparison** in Results looks back one submit on the same problem and is kept only until the app closes.
+- **Run length** (60, 120 or 300 s) applies to Sandbox runs; problem tests keep their own length.
 
 ## Simplified on purpose
 - **docker-compose import** reads `services`, `image`, `deploy.replicas`, `depends_on`, `links` and merge keys

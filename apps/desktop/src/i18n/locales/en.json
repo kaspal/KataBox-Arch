@@ -81,7 +81,8 @@
     "lesson_invalid": "The lesson couldn't be exported or checked.",
     "challenge_locked": "The cost challenge opens once the problem is solved.",
     "katabox_missing": "KataBox isn't installed, so this can't open. Install KataBox to practise it.",
-    "unavailable_web": "This isn't in the web viewer: open the design in the KataBox Arch app."
+    "unavailable_web": "This isn't in the web viewer: open the design in the KataBox Arch app.",
+    "open_unsupported": "Opening KataBox isn't supported on this system yet."
   },
   "files": {
     "unsaved": {
@@ -289,16 +290,6 @@
       "scaled": "Autoscaled to 3 · p95 52 ms"
     },
     "estimateTitle": "Back of the envelope"
-  },
-  "placeholder": {
-    "problems": {
-      "title": "Problems arrive in M2",
-      "body": "A LeetCode-style list of system design challenges, each judged against hidden traffic tests."
-    },
-    "progress": {
-      "title": "Nothing to show yet",
-      "body": "Solved problems, best scores and your streak will appear here once Problems arrive."
-    }
   },
   "settings": {
     "appearance": "Appearance",
@@ -1101,7 +1092,7 @@
     "next": "Next question",
     "finish": "Finish",
     "nothingDue": "Nothing to review today",
-    "nothingDueBody": "Questions you miss in the Guide and pattern quizzes come back here when they're due.",
+    "nothingDueBody": "Questions you miss in the Guide and pattern quizzes and in lesson checks come back here when they're due.",
     "sessionDone": "Review done",
     "sessionDoneBody_one": "You went through {{count}} question.",
     "sessionDoneBody_other": "You went through {{count}} questions."
@@ -1173,7 +1164,8 @@
     "slider": "Your estimate (log scale)",
     "sliderEmpty": "no estimate yet",
     "nextStep": "Next step ({{n}} of {{total}})",
-    "allSteps": "Show every step"
+    "allSteps": "Show every step",
+    "unavailable": "Estimation is unavailable"
   },
   "numbers": {
     "title": "Numbers cheat sheet",
@@ -1470,17 +1462,18 @@
     },
     "debrief": {
       "allAsked": "You asked about everything that shapes the design.",
-      "missed": "Not asked: {{list}}",
-      "offTopic": "Asked but beside the point: {{list}}",
+      "missed": "Not asked:",
+      "offTopic": "Asked but beside the point:",
       "allTests_one": "The design passed its test.",
       "allTests_other": "The design passed all {{count}} tests.",
-      "failed": "Failed: {{list}}.",
+      "failed": "Failed tests:",
       "inBudget": "${{cost}} a month, within the ${{budget}} budget.",
       "overBudget": "${{cost}} a month, over the ${{budget}} budget.",
       "allPieces": "It has the problem's key pieces.",
       "missingPieces": "Missing key pieces: {{list}}.",
       "time": "Time used: {{time}} of {{limit}} minutes."
-    }
+    },
+    "unavailable": "Interview mode is unavailable"
   },
   "badges": {
     "title": "Badges",

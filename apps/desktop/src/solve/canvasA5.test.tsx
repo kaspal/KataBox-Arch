@@ -21,6 +21,19 @@ describe("the empty canvas (screen 15)", () => {
     await waitFor(() => expect(screen.queryByTestId("empty-canvas")).not.toBeInTheDocument());
   });
 
+  it("focuses the library search on / and still opens the palette on Ctrl K (F3)", async () => {
+    act(() => useEditor.getState().newDesign("Empty"));
+    const { user } = renderApp("/sandbox");
+    await screen.findByTestId("empty-canvas");
+    await user.keyboard("/");
+    expect(screen.getByTestId("library-search")).toHaveFocus();
+    expect(screen.getByTestId("library-search")).toHaveValue("");
+    await user.keyboard("{Escape}");
+    (document.activeElement as HTMLElement | null)?.blur();
+    await user.keyboard("{Control>}k{/Control}");
+    expect(await screen.findByRole("dialog")).toBeInTheDocument();
+  });
+
   it("builds starters from valid kinds with fresh ids each time", () => {
     for (const s of STARTERS) {
       const a = starterDesign(s, "a"),
@@ -127,6 +140,43 @@ describe("Watch · Iso on a large design (R2, R4)", () => {
     expect(isHot({ util: 90, queue: 0, down: false, overloaded: false })).toBe(true);
     expect(isHot({ util: 40, queue: 0, down: true, overloaded: false })).toBe(true);
     expect(isHot({ util: 40, queue: 0, down: false, overloaded: false })).toBe(false);
+  });
+});
+
+describe("F5 · Iso tags never overlap", () => {
+  it("leaves out a tag that would cover another, keeping pinned ones, at any card count", async () => {
+    const { declutter } = await import("@/solve/IsoView");
+    const nodes = [
+      { id: "a", kind: "app", label: "Orders API" },
+      { id: "b", kind: "sql", label: "Orders DB" },
+      { id: "c", kind: "cache", label: "Far away" },
+    ];
+    const at = new Map<string, [number, number]>([
+      ["a", [0, 0]],
+      ["b", [0.2, 0.1]],
+      ["c", [9, 9]],
+    ]);
+    const name = (n: { label: string }) => n.label;
+    const free = declutter(nodes, at as never, {}, false, name);
+    expect(free.has("c")).toBe(true);
+    expect([free.has("a"), free.has("b")].filter(Boolean)).toHaveLength(1);
+    const pinned = declutter(nodes, at as never, {}, false, name, null, (id) => id === "b");
+    expect(pinned.has("b")).toBe(true);
+    expect(pinned.has("a")).toBe(false);
+  });
+
+  it("sizes tags as the stage will: a small view grows them, so more are left out", async () => {
+    const { declutter, tagScale } = await import("@/solve/IsoView");
+    const nodes = [0, 1, 2, 3].map((i) => ({ id: `n${i}`, kind: "app", label: `Service ${i}` }));
+    const at = new Map(nodes.map((n, i) => [n.id, [i * 2.2, 0] as [number, number]]));
+    const xs = [...at.values()].map((p) => p[0]),
+      ys = [...at.values()].map((p) => p[1]);
+    const big = tagScale(xs, ys, { width: 4000, height: 3000 });
+    const small = tagScale(xs, ys, { width: 300, height: 200 });
+    expect(big).toBe(1);
+    expect(small).toBeGreaterThan(1);
+    const name = (n: { label: string }) => n.label;
+    expect(declutter(nodes, at as never, {}, false, name, null, null, small).size).toBeLessThan(declutter(nodes, at as never, {}, false, name, null, null, big).size);
   });
 });
 

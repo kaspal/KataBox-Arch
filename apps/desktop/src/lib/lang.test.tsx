@@ -6,6 +6,7 @@ import { setFakeApi, useFakeApi } from "@/test/mockApi";
 import { renderApp } from "@/test/renderApp";
 import { detectUiLang, UI_LANGS } from "@/i18n";
 import { contentLang, pick, pickList } from "./lang";
+import { FAKE_SAMPLE } from "@/test/fakeSamples";
 
 vi.mock("@/lib/api", async () => (await import("@/test/mockApi")).apiModule);
 useFakeApi();
@@ -40,5 +41,12 @@ describe("content language (I4)", () => {
     // The fake lesson has no Portuguese: its caption shows in English.
     expect(await screen.findByText("Requests leave the client and reach the server.")).toBeInTheDocument();
     expect(document.documentElement.lang).toBe("pt-BR");
+  });
+
+  it("names a lesson by its Portuguese title where it has one", async () => {
+    const api = setFakeApi({ settings: { ui_lang: "pt-BR", "tour.offered": true } });
+    vi.mocked(api.api.sample).mockResolvedValue({ ...FAKE_SAMPLE, def: { ...FAKE_SAMPLE.def, title_pt: "Olá, tráfego" } });
+    renderApp("/samples/hello-traffic");
+    expect(await screen.findByRole("heading", { name: "Olá, tráfego" })).toBeInTheDocument();
   });
 });

@@ -6,7 +6,36 @@ All notable changes to KataBox Arch are recorded in this file. The format follow
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-29
+
+The first release. It holds everything below; the items first in each list are new since the 0.1.0 builds.
+
 ### Added
+- **37 lessons** (Samples): short played stories that build a design step by step, each with live traffic, a
+  number called out per step and a two-question check at the end. They cover caching, queues, hot keys, retries,
+  failover, idempotent payments, rate limits, search, fan-out, model serving and more.
+- **42 concept cards** (one per component kind) and **4 more decision guides** (8 in all, from SQL or NoSQL to
+  push or pull fan-out). A decision guide's answer lists the problems that use it.
+- **A glossary** inside captions: underlined terms explain themselves on hover or focus.
+- **Estimation trainer:** a log slider, the ratio to the right answer, a magnitude bar and the worked solution;
+  an estimate card on Home and estimates on Progress.
+- **Interview mode:** a timed run through requirements, a design and a debrief scored on a fixed rubric.
+- **Brazilian Portuguese** (pt-BR) for the app, the lessons and their checks, concept cards, decision guides and the glossary (Guide prose and
+  problem statements are still in English).
+- **Badges** per track, cost challenge, replay, lesson, estimate and interview, worked out from your progress.
+- **Open in KataBox** (Windows): related KataBox topics and problems open directly in KataBox.
+- **Web viewer:** a copied share link opens in a read-only web page that plays the design in the browser (the
+  same simulator, compiled to WebAssembly), in 2D or Iso, with a gallery of the lessons' designs. Copy share link
+  is on. The page goes live once the project's GitHub Pages site is turned on.
+- **Paper and Ink themes** and a shared stage renderer: **Watch · Iso** plays a run on an isometric scene, with
+  pan and zoom and tags only where they matter on large designs. Home, the Guide, the lessons and the decision
+  guides use the same scenes.
+- **Results:** "Why this verdict" names each failed test's broken limit and the card that gave way, with "Show the
+  moment"; "Compared with your previous run" shows verdicts per test, what changed and where the monthly cost
+  moved.
+- **Guide entries:** key numbers as chips, ✓/✕ in comparison tables, each practice problem's system as a picture,
+  and "Try it yourself" on concept cards.
+- **Run length** setting for the Sandbox (60, 120 or 300 s).
 - **17 new component kinds** (25 → 42): WebSocket gateway, identity provider, third-party API, model inference,
   batch compute, media server, coordination service, vector store, warehouse, lakehouse, time-series DB, graph DB,
   connection pooler, stream processor, MQTT broker, connector and feature-flag config, plus 45 new product flavours
@@ -28,7 +57,7 @@ All notable changes to KataBox Arch are recorded in this file. The format follow
 - **Data engineering track:** 20 problems (ETL, CDC, lakehouse compaction, late events, deduplication, skewed
   joins, GDPR deletes, data residency, reprocessing and more). A data-engineering learning path.
 - **Copy share link** (Export menu): a design travels compressed in the link itself; designs too large for a link
-  are refused with advice to share the file. The web viewer that opens these links is not built yet.
+  are refused with advice to share the file.
 - **Simulator:** stale answers reach requests waiting on the same miss; replicated caches resync after a restart;
   conditional writes; poison messages; rate limiters that fail open or closed; bulk/live priority on queues and
   streams; synchronous and quorum SQL replication; writes lost in an async failover; a batch API mode for model
@@ -148,6 +177,9 @@ All notable changes to KataBox Arch are recorded in this file. The format follow
     English and Spanish.
 
 ### Changed
+- The Solve toolbar folds its file and edit buttons into a "⋯" menu below 1600 px wide; Submit always shows.
+- AI Voice Assistant, Fraud Detection and Real-Time Bidding references now pass their hidden tests with a wider
+  margin (≤ 85% of the limit on every seed); their costs, budgets and verdicts are unchanged.
 - **A warehouse's instances share their scan rate** among the queries running at once (BigQuery on demand
   excepted). DE 2, 3, 9, 10, 14 and 17 were re-sized for it; DE 2 and DE 9 gained a cost challenge.
 - **Chaos tests can target a provider:** a model provider's outage or limit cut in AI 1 hits every key held with
@@ -176,7 +208,11 @@ All notable changes to KataBox Arch are recorded in this file. The format follow
   - The Inspector tags these figures as "ballpark" or "cited", in place of the old "placeholders" note.
 
 ### Fixed
+- The Paths page loads as its own chunk again (Home no longer pulls it into the main bundle).
 - Inside a problem, the run's test picker could be empty after a remount, and Run then played a Sandbox preset.
 - Saving a design failed after the format moved to version 2 (the editor still wrote version 1).
 - A layout loop that re-measured the canvas every frame whenever zones or notes were on screen.
 - React Flow's "parent container needs a width and a height" warning when opening the Sandbox.
+
+[Unreleased]: https://github.com/kaspal/KataBox-Arch/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/kaspal/KataBox-Arch/releases/tag/v0.2.0

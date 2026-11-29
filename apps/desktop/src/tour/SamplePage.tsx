@@ -1,5 +1,6 @@
 // /samples/$id: one sample in the walkthrough player. "Try it yourself" copies the step's
 // design (new ids, no problem) into the Sandbox.
+import { contentLang, pick } from "@/lib/lang";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
@@ -30,7 +31,6 @@ function Lesson({ id }: { id: string }) {
   const navigate = useNavigate();
   const qc = useQueryClient();
   const [ended, setEnded] = useState(false);
-  const es = i18n.language.startsWith("es");
 
   if (sample.error) {
     return (
@@ -43,7 +43,7 @@ function Lesson({ id }: { id: string }) {
     return <Skeleton className="m-4 h-[calc(100%-2rem)]" />;
   }
   const def = sample.data.def;
-  const title = es ? def.title_es : def.title;
+  const title = pick(contentLang(i18n.language), def.title, def.title_es, def.title_pt);
   const tryIt = (d: Design) => {
     useEditor.getState().load(forkDesign(d, t("samples.copyName", { title })), null);
     void navigate({ to: "/sandbox" });

@@ -46,6 +46,8 @@ describe("screens 16–18 (A8.4)", () => {
     const result = await screen.findByTestId("decide-result");
     const using = await within(result).findByTestId("decide-problems");
     expect(within(using).getByRole("link", { name: /URL Shortener/ })).toBeInTheDocument();
+    // F6: each chip's glyph is at least 44 px tall (h-11).
+    expect(within(using).getAllByRole("link")[0]!.querySelector(".h-11")).not.toBeNull();
   });
 
   it("17: while traffic plays, a second card shows the busiest card in the spotlight", async () => {
@@ -54,6 +56,9 @@ describe("screens 16–18 (A8.4)", () => {
     expect(screen.queryByTestId("load-card")).toBeNull();
     act(() => useTelemetry.setState({ byId: { app: { util: 72, queue: 0, down: false, overloaded: false }, client: { util: 5, queue: 0, down: false, overloaded: false } } }));
     expect(await screen.findByTestId("load-card")).toHaveTextContent("72%");
+    // F6: a dimmed card (outside the step's focus) counts too.
+    act(() => useTelemetry.setState({ byId: { app: { util: 72, queue: 0, down: false, overloaded: false }, client: { util: 95, queue: 0, down: false, overloaded: false } } }));
+    expect(await screen.findByTestId("load-card")).toHaveTextContent("95%");
     act(() => useTelemetry.setState({ byId: {} }));
   });
 });

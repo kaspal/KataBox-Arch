@@ -1,0 +1,479 @@
+# Guia do usuário do KataBox Arch
+
+O KataBox Arch é um aplicativo de desktop para praticar system design. Você coloca componentes de produtos reais (PostgreSQL, Redis, Kafka, NGINX e muitos outros) em um canvas livre, conecta esses componentes e executa uma simulação de tráfego que anima cada requisição. Quando você trabalha em um problema, o app avalia o seu design em relação às metas do problema.
+
+Tudo roda no seu computador, offline. Este guia descreve a versão 0.2.0 e usa os nomes de botões e abas do app em português do Brasil. Ele também está disponível em [inglês](user-guide.md) e em [espanhol](user-guide.es.md).
+
+## Primeiros passos
+
+1. **Abra o app.** Você chega ao **Início**. Na primeira vez, o Início oferece um tour: **Começar o tour** reproduz "Olá, tráfego", uma lição curta que mostra o canvas, uma execução ao vivo e as métricas em cerca de um minuto e meio. **Agora não** esconde a oferta; o tour continua em **Exemplos**.
+2. **Assista a uma lição.** Abra **Exemplos** na barra da esquerda e escolha uma, por exemplo "Encurtador de URL em escala". Avance com o botão de próximo passo, que diz qual é o passo seguinte. Cada passo carrega um design, aplica tráfego e destaca o número que mudou. Em qualquer passo, **Experimente você mesmo** copia o design daquele passo para o Sandbox, para você alterá-lo.
+3. **Resolva seu primeiro problema.** Abra **Problemas** e escolha **#1 URL Shortener** (Fácil). O canvas abre com a aba **Enunciado** à direita. Leia as metas e monte um primeiro design: arraste um **Cliente**, um **Balanceador de carga**, um **Servidor de aplicação** e um **Banco de dados SQL** da **Biblioteca** para o canvas e conecte-os nessa ordem.
+4. **Execute.** Escolha um teste no seletor de testes e pressione **Executar**. Veja as requisições fluírem e depois abra a aba **Métricas**.
+5. **Envie.** Pressione **Enviar**. Os **Resultados** mostram um veredito para cada teste, inclusive os ocultos, e uma pontuação de 0 a 100. Se um teste falhou, **Por que este veredito** diz qual limite foi rompido, e **Repetir no momento da falha** mostra o momento em que tudo deu errado. Corrija o design (as dicas ajudam) e envie de novo.
+
+## Como se localizar
+
+A barra da esquerda tem as páginas principais: **Início**, **Problemas**, **Sandbox**, **Guia**, **Exemplos**, **Progresso** e, embaixo, **Configurações**.
+
+Algumas páginas não estão na barra. Você chega a elas por outras páginas ou pela paleta de comandos:
+
+- **Padrões** e **Glossário**: links no topo do Guia.
+- **Qual eu preciso?** (guias de decisão): na página do Guia.
+- **Revisão**, **Trilhas de aprendizado**, **Colinha de números**, **Exercícios de estimativa**, **Encontre a falha** e **Replays de incidentes**: na paleta de comandos.
+- **Modo entrevista**: a partir do Enunciado de um problema (veja Modo entrevista).
+- **Conquistas**: no fim da página Progresso.
+
+**A paleta de comandos.** Pressione **Ctrl+K** em qualquer lugar. Digite parte de um nome para ir a uma página, criar, abrir ou salvar um design, abrir um arquivo recente, abrir uma entrada do Guia ou um padrão, adicionar um componente ao canvas, ou mudar o tema ou o idioma. A busca ignora acentos e pontuação.
+
+## Início
+
+O Início é a sua mesa. De cima para baixo:
+
+- **Novo design** e **Abrir…** começam um design em branco ou abrem um arquivo `.kbarch`.
+- **Praticar** mostra estes cartões quando se aplicam:
+  - **Para revisar**: quantas perguntas de quiz que você errou estão para revisão hoje (veja Revisão).
+  - **Continuar**: o último problema em que você trabalhou.
+  - **Próximo recomendado**: se você segue uma trilha de aprendizado, o próximo passo não concluído dela, com o seu avanço ("2 de 9 concluídos"). Se não, o próximo problema que você ainda não resolveu.
+  - **Sequência**: quantos dias seguidos você praticou, com uma faixa dos últimos sete dias.
+  - **Cálculo de guardanapo**: abre os **Exercícios de estimativa**, com quantos você já fez ("12 de 246 exercícios feitos").
+- **Veja como funciona**: uma galeria de lições, com **Todos os exemplos** para ver a lista completa.
+- **Designs recentes**: os arquivos que você abriu ou salvou. **Abrir** reabre um; **Esquecer** o remove da lista (o arquivo em si não é tocado). Um arquivo que foi movido ou excluído mostra "Arquivo não encontrado".
+
+## Problemas
+
+**Problemas** lista 85 problemas embutidos em três áreas. **Essencial** tem 45, em três conjuntos: do #1 ao #15 (Conjunto 1, de URL Shortener a Online Judge), do #16 ao #30 (Conjunto 2, de Image Thumbnails a Order-Matching Exchange) e do #31 ao #45 (Conjunto 3, de Weather API Proxy a Payment Fraud Scoring). **Sistemas de IA** e **Engenharia de dados** têm 20 cada. Os títulos e enunciados dos problemas aparecem em inglês. Cada linha mostra o número, o título, o que o problema ensina, a dificuldade, o seu status (**Resolvido**, **Tentado** ou **Não iniciado**), a sua melhor pontuação e quantos exercícios de estimativa você fez para ele.
+
+Para filtrar a lista:
+
+- **Buscar problemas** procura nos títulos, no que eles ensinam e nos temas, em inglês e em espanhol.
+- Os botões de dificuldade: **Todos**, **Fácil**, **Médio**, **Difícil**.
+- As tags de tema (por exemplo `#caching`): clique em uma para filtrar e clique de novo para limpar.
+- **Origem** (**Todos**, **Embutidos**, **Pacotes**) aparece quando você instala um pacote de problemas. Os problemas de um pacote têm um selo: "Do pacote <nome>".
+
+No topo da página:
+
+- **Continuar: <título>** reabre o último problema em que você trabalhou.
+- **Problema aleatório** abre um problema que você ainda não resolveu.
+- **Importar pacote…** adiciona um pacote de problemas (veja Pacotes de problemas).
+
+**Desafios de custo.** Alguns problemas têm uma segunda meta, "mesmo SLO, metade do custo" (ou outra fração): passar
+em todos os testes com um orçamento mensal menor que o da referência. O desafio abre quando você resolve o problema;
+o filtro **Desafio de custo** lista os problemas que têm um, e **Enviar como desafio de custo** avalia o seu design
+em relação a ele. Cada desafio é comprovado por um design que o cumpre, e só são oferecidas metas de 80% do custo da
+referência ou menos.
+
+Os **Replays de incidentes** (na paleta de comandos e na trilha Incident response) são 20 tipos conhecidos de
+incidente, contados de forma simples: veja o design original falhar e depois use **Corrigir** para que ele passe no
+incidente, num dia normal e no tremor secundário. Cada replay é uma composição de uma falha comum, não o registro do
+incidente de uma empresa.
+
+## Resolvendo um problema
+
+Um problema abre com o mesmo layout do Sandbox, com uma aba **Enunciado** no painel lateral. O seu design é salvo automaticamente como rascunho enquanto você trabalha, então você pode sair e voltar. Você não precisa salvar um arquivo, a menos que queira um.
+
+### O enunciado
+
+A aba **Enunciado** reúne tudo o que o problema diz:
+
+- **A descrição**: o que você está construindo e o que importa.
+- **Metas**: **Tráfego de pico**, **Latência p95**, **Latência p99** (só nos problemas que a definem), **Disponibilidade** e **Orçamento** por mês. O link da **Colinha de números** fica ao lado.
+- **Estime primeiro**: os exercícios de estimativa do problema, recolhidos até você abrir, com uma contagem como "1 de 2 estimados". Eles nunca afetam a sua pontuação.
+- **Pratique como uma entrevista**: inicia o modo entrevista neste problema (só nos problemas embutidos; veja Modo entrevista).
+- **Tráfego**: os tipos de requisição e a parcela de cada um na carga.
+- **Provedores externos**, nos problemas que chamam um (por exemplo, um provedor de pagamentos): a latência mediana e p99 e o limite de requisições.
+- **Testes**: cada teste com nome e duração. Alguns são marcados como **oculto**: você vê o nome, mas não o tráfego nem as falhas, até resolver o problema.
+- **Relacionado no KataBox**: temas do Learn e problemas do KataBox que praticam os algoritmos por trás deste. O KataBox é um app separado. Clique em um título para abrir aquela página no KataBox, se ele estiver instalado (no Windows). Se não estiver, o quadro diz "O KataBox não está instalado, então isto não pode ser aberto.". Em outros sistemas ele diz "Abrir o KataBox ainda não é possível neste sistema.".
+- **Dicas**: três por problema, liberadas uma de cada vez com **Mostrar a dica 1**, **Mostrar a dica 2** e **Mostrar a dica 3**. Cada uma revela um pouco mais.
+- **Solução comentada**: a solução explicada. Ela aparece quando você resolve o problema.
+
+### Executar e Enviar
+
+**Executar** reproduz um teste ao vivo no canvas. Escolha o teste no seletor ao lado de Executar. O seletor lista os testes visíveis; os ocultos só aparecem ali quando você os repete a partir dos Resultados.
+
+**Enviar** avalia o design em todos os testes, inclusive os ocultos. Enquanto trabalha, o botão diz **Avaliando…**. Depois os **Resultados** abrem:
+
+- Um resumo, como "3 de 4 testes aprovados; o design custa US$ 1.840 por mês."
+- **Pontuação**, dividida em **Correção**, **Custo** (o seu contra o da referência) e **Folga de latência**, mais a sua melhor pontuação neste problema.
+- **Por que este veredito**, quando um teste falha: para cada teste que falhou, o limite rompido e por quanto ("p95 de 1,2 s, acima do limite de 300 ms"), e o cartão que cedeu e quando ("PostgreSQL cedeu a partir de 34 s."). **Ver o momento** inicia o replay daquele teste nesse ponto, e o cartão que cedeu pisca por um instante.
+- Cada teste com o veredito, o p95 (e o p99 quando o problema define um), a taxa de erro e a disponibilidade e, para um teste que falhou, o gargalo: por exemplo "PostgreSQL saturou a partir de 34 s." ou "Redis ficou fora do ar a partir de 30 s.".
+- **Repetir no momento da falha** inicia a execução ao vivo daquele teste cerca de dois segundos antes de o gargalo aparecer, com o cartão que falhou selecionado. Funciona também com os testes ocultos.
+- **Comparado com a sua execução anterior**, a partir do seu segundo envio do mesmo problema: o veredito de cada teste na **Execução anterior** e **Esta execução**, **O que mudou** no design (cartões adicionados, removidos ou alterados) e **Onde o custo mudou (por mês)**, uma cascata do custo mensal antigo até o novo. A execução anterior fica só na memória, enquanto o app estiver aberto.
+- **Travou?** mostra a sua última dica, ou libera a próxima.
+- Quando o problema está resolvido, **Comparar com a referência** também fica aqui.
+
+Na primeira vez que você passa em todos os testes, os Resultados dizem "Resolvido! A solução comentada agora está na aba Enunciado.".
+
+### Depois de resolver
+
+O Enunciado ganha uma seção **Comparar**:
+
+- **Comparar com a referência** abre o seu design ao lado do design de referência. **Lado a lado** mostra os dois em painéis que dão zoom e se movem juntos; **Sobreposto** desenha a referência em tom claro atrás do seu.
+- Um gráfico mostra os seus envios aceitos por custo mensal e latência p95, ao lado da referência. Embaixo à esquerda é melhor: mais barato e mais rápido.
+
+### Modo entrevista
+
+O modo entrevista transforma um problema em uma entrevista simulada com tempo. Ele não usa IA: a pontuação vem do mesmo avaliador do Enviar e de uma rubrica fixa, então o mesmo design e as mesmas perguntas recebem sempre a mesma pontuação.
+
+1. **Comece.** No Enunciado do problema, pressione **Pratique como uma entrevista**. A página "Entrevista: <título>" abre, com um relógio de 45 minutos no canto.
+2. **Pergunte sobre os requisitos.** Em **1. Pergunte sobre os requisitos** você vê onze perguntas que poderia fazer ao entrevistador, como "Quanto tráfego no pico?" ou "Quais cores o app deve usar?". **Perguntar** mostra a resposta, tirada do enunciado. Perguntas que moldam o design valem pontos; as outras custam um pouco, como o tempo gasto com elas custaria em uma entrevista real.
+3. **Projete e execute.** **Começar a projetar** leva você ao canvas do problema. Uma barra **Modo entrevista** no topo mostra o relógio e **Concluir e pontuar**. Monte e execute o design como sempre. **Sair** encerra a entrevista sem pontuação.
+4. **Leia o balanço.** **Concluir e pontuar** avalia o design em todos os testes, inclusive os ocultos, e abre o **Balanço**: uma **Pontuação** de 0 a 100 e uma linha por item, marcada como **Bom** ou **A melhorar** (perguntas que você não fez, perguntas fora de questão, testes que falharam, custo contra o orçamento, peças-chave que faltam e o tempo usado). **Tentar de novo** começa uma nova entrevista do mesmo problema; **Voltar ao problema** sai.
+
+A rubrica:
+
+| Parte | Pontos | Como se ganha |
+| --- | --- | --- |
+| Requisitos cobertos | 25 | Na proporção das perguntas que moldam o design que você fez, menos 3 para cada pergunta fora de questão (nunca abaixo de 0). |
+| SLOs atendidos (testes aprovados) | 35 | Na proporção dos testes aprovados. |
+| Custo contra o orçamento | 20 | Os 20 dentro do orçamento, 10 até 1,5 vez o orçamento, nenhum além disso. |
+| Peças-chave presentes | 20 | Na proporção dos componentes-chave do design de referência que o seu design usa. |
+
+O relógio continua correndo depois dos 45 minutos e fica vermelho; o balanço mostra o tempo usado, mas o tempo não muda a pontuação. Uma entrevista não é registrada como envio, então nunca muda a sua melhor pontuação nem se o problema está resolvido. Cada problema em que você conclui uma entrevista conta para a conquista de Entrevistas.
+
+## Como a avaliação funciona
+
+O avaliador é determinístico: o mesmo design sempre recebe o mesmo veredito e a mesma pontuação, em qualquer máquina. Cada teste roda com a sua própria seed fixa, então nenhuma execução tem sorte ou azar.
+
+Antes de qualquer teste rodar, o design é verificado: as regras de conexão, um caminho para cada tipo de requisição e qualquer componente que o problema exija. Se faltar algo, o resultado inteiro é **Design inválido**, com os motivos listados, e a pontuação é 0.
+
+Depois, cada teste recebe um veredito. Vale o primeiro que se aplicar:
+
+1. **Design inválido**: o design viola uma regra.
+2. **Requisições descartadas**: requisições demais falharam, ou mensagens se perderam.
+3. **SLO violado**: latência p95 acima da meta, disponibilidade abaixo da meta, ou leituras desatualizadas demais.
+4. **Acima do orçamento**: o custo mensal (medido no primeiro teste) passa do orçamento.
+5. **Aceito**: tudo se manteve.
+
+O problema está resolvido quando todos os testes são **Aceito**.
+
+A pontuação vai até 100:
+
+| Parte | Pontos | Como se ganha |
+| --- | --- | --- |
+| Correção | 70 | Na proporção dos testes aceitos: 3 de 4 dá 52. |
+| Custo | 20 | Nota máxima se você não custar mais que a referência; menos quanto mais você gastar acima dela. Multiplicado pela parcela de testes aceitos. |
+| Folga de latência | 10 | Quanto os seus testes aceitos ficam abaixo da meta de p95. Metade da meta ou menos rende os 10. |
+
+Um design que não passa em nada não ganha pontos de custo nem de latência, então um design barato e quebrado não pontua.
+
+Os **testes ocultos** representam o que dá errado em produção: um pico, um nó que cai, uma chave muito acessada. Os Resultados mostram nome, veredito e métricas deles, nunca o tráfego nem o cronograma de falhas.
+
+## O Sandbox
+
+O **Sandbox** é um canvas livre, sem problema associado. Ele tem três áreas: a **Biblioteca** à esquerda, o canvas no meio e o painel lateral à direita, com as abas **Inspecionar** e **Métricas** (e **Enunciado** quando você está resolvendo um problema).
+
+### Adicionando componentes
+
+A **Biblioteca** agrupa os componentes em **Clientes e borda**, **Computação**, **Dados**, **Assíncrono** e **Operações**, seguidos de **Zonas e notas**. **Buscar componentes** filtra a lista.
+
+- Arraste um item para o canvas, ou selecione-o com o teclado e pressione **Enter** para adicioná-lo no meio da visão.
+- Se um componente existe em vários produtos, um seletor pergunta "Qual Cache?" (por exemplo **Redis** ou **Memcached**). Você pode trocar o produto depois no inspetor.
+- Cada item tem um botão **Sobre** com uma descrição curta, as variantes, no que ficar de olho e **Abrir no Guia**.
+- Um canvas vazio diz **Comece por algo** e oferece três designs pequenos para começar: **Cliente + servidor**, **App web + BD** e **Fila + workers**. Cada um é adicionado ao canvas e editado como qualquer outro.
+- Quando o design já tem cartões, a Biblioteca se recolhe em uma faixa estreita de ícones. Arraste um ícone, ou pressione **Enter** sobre ele, para adicionar aquele componente; **» abrir** mostra a Biblioteca completa de novo.
+
+### Conexões
+
+Arraste de um cartão para outro para conectá-los. O app verifica as regras de conexão enquanto você arrasta e explica uma recusa, por exemplo:
+
+- "Um cliente não pode acessar um armazenamento de dados diretamente. Coloque um serviço no meio."
+- "As mensagens só saem de uma fila ou stream por meio de um serviço consumidor."
+- "Armazenamentos de dados respondem a consultas; eles não iniciam chamadas."
+
+Quando dois cartões podem ser ligados de mais de uma forma, o seletor **Conectar com** pede o protocolo: **HTTP**, **gRPC**, **WebSocket**, **Consulta**, **Publicar**, **Consumir** ou **Replicar**.
+
+Pelo teclado: selecione um cartão e pressione **C**. Escolha o destino com as setas ou **Tab** e pressione **Enter**. **Esc** cancela.
+
+### O inspetor
+
+Selecione um cartão, uma conexão ou uma zona para editar na aba **Inspecionar**. Em um cartão você pode mudar o **Rótulo**, a **Variante** (o produto) e as **Propriedades**: instâncias, tempo de serviço, réplicas de leitura, TTL, memória e assim por diante, conforme o tipo.
+
+Algumas propriedades têm uma marca:
+
+- **citado**: um padrão calibrado tirado de uma fonte citada.
+- **estimativa**: um padrão calibrado, um número conservador cuja fonte ainda está sendo confirmada.
+
+Valores sem marca são escolhas de design para você definir. Uma propriedade que você alterou mostra um botão que a devolve ao padrão. **Saiba mais** abre a entrada do componente no Guia, na seção "No simulador".
+
+Sem nada selecionado, o inspetor mostra o **Nome do design** e a contagem de componentes, conexões, zonas e notas.
+
+### Zonas e notas
+
+- Os quadros **Região** e **Zona de disponibilidade** agrupam cartões. Os cartões dentro de uma zona se movem com ela, e uma zona de disponibilidade pode ficar dentro de uma região.
+- **Escalonamento automático** (no grupo Computação) adiciona um quadro **Grupo de autoscaling**. Os cartões de computação dentro dele escalam entre o **Mínimo de instâncias** e o **Máximo de instâncias**, adicionando instâncias quando a utilização fica acima da **Utilização-meta**. Defina a **Política de escalonamento** no inspetor.
+- **Nota adesiva**: clique duas vezes para escrever.
+
+### Edição
+
+- **Desfazer** (Ctrl+Z) e **Refazer** (Ctrl+Y ou Ctrl+Shift+Z) ficam na barra de ferramentas.
+- **Delete** ou **Backspace** remove a seleção.
+- **Alinhar à grade** alinha os cartões a uma grade de 8 px. Segure **Alt** enquanto arrasta para posicionar um cartão livremente. Você também pode definir o alinhamento nas Configurações.
+- Os botões de zoom e **Ajustar o design** ficam no canto do canvas, com um minimapa.
+- Quando a janela tem menos de 1600 px de largura, os botões de arquivo e de edição (**Novo design**, **Abrir design**, **Importar docker-compose…**, **Salvar**, **Salvar como…**, **Desfazer**, **Refazer** e **Alinhar à grade**) se recolhem em um único menu **⋯**, para que **Enviar** sempre caiba. O menu **Exportar** continua na barra.
+
+### Editar · 2D e Assistir · Iso
+
+O seletor na barra de ferramentas alterna entre duas visualizações do mesmo design:
+
+- **Editar · 2D** é o canvas onde você monta e edita.
+- **Assistir · Iso** mostra o design somente para leitura, como formas em um palco isométrico. Durante uma execução, cada cartão mostra a carga com uma barra e uma porcentagem de ocupação, um ✕ quando está fora do ar, e as requisições andando pelas conexões. Arraste para mover e use a roda do mouse para dar zoom, ou os botões **Aproximar**, **Afastar** e **Redefinir a visão** no canto. Em um design com 12 cartões ou mais, só mantêm a etiqueta com o nome os cartões em que você passa o mouse ou que seleciona, e os que estão fora do ar ou com 85% ou mais de ocupação, para que as etiquetas não se amontoem.
+
+**Os sistemas abrem em** (Configurações › Aparência) escolhe a visualização em que um design abre.
+
+## Execuções ao vivo
+
+Uma execução ao vivo anima cada requisição pelo seu design, em tempo simulado.
+
+**Iniciar uma execução.** No Sandbox, escolha o **Tráfego** (**Tráfego normal**, **Pico ×4** ou **Derrubar um nó aos 20 s**) e pressione **Executar**. Em um problema, escolha um teste. Quando a execução termina, **Executar de novo** a inicia outra vez. Uma execução no Sandbox dura 60 segundos, a menos que você mude a **Duração da execução** em Configurações › Simulação; os testes dos problemas mantêm a própria duração.
+
+**A linha do tempo**, embaixo do canvas, tem **Pausar** e **Retomar**, o relógio simulado ("12.0 s de 60 s"), uma barra de navegação e a **Velocidade** (de 0,25× a 8×). Losangos na barra marcam falhas, com uma dica como "Um cartão cai aos 20 s". Arrastar a barra pula para aquele momento e pausa ali; como a execução é determinística, você vê exatamente o que aconteceu.
+
+**Injetar falhas.** Durante uma execução, selecione um cartão e abra **Injetar**:
+
+- **Derrubar**
+- **Deixar lento (+200 ms por 10 s)**
+- **Esvaziar (limpar o cache)**, para um cartão de Cache ou CDN
+- **Triplicar o tráfego por 10 s** (não precisa de cartão selecionado)
+
+**Parar** encerra a execução. Se você editar o design durante uma execução, o app começa uma nova execução do design editado com a mesma seed e o mesmo tráfego.
+
+**Os resultados ao vivo** ficam em uma faixa embaixo do canvas durante a execução: **Verificações ao vivo** (latência p95 e disponibilidade, cada uma marcada em relação à meta quando há um problema), o **Ponto quente** (o cartão mais ocupado) e o **Custo** deste design contra o orçamento.
+
+**A aba Métricas** mostra **Latência p95**, **Vazão**, **Taxa de erro** e **Custo mensal** do último segundo simulado, além de uma linha com a evolução do p95 e os **Componentes mais ocupados**. Alguns designs mostram também **Latência p99**, **Disponibilidade**, **Leituras desatualizadas** ou **Novas tentativas**. Com tráfego pesado, o simulador acompanha só uma parte das requisições e escala as contagens de volta; a aba avisa quando isso acontece.
+
+**Encontrar o ponto de ruptura** aumenta o tráfego em execuções de 20 segundos até o design quebrar, ou seja, p95 acima de 200 ms ou mais de 1% de erros. Ele informa quanto o design aguenta ("Aguenta cerca de 9.600 req/s (2,4× o tráfego dos clientes)") e qual cartão cede primeiro. Se você mudar o design depois, execute de novo.
+
+## Arquivos e exportação
+
+Os designs são salvos como arquivos `.kbarch`. As ações de arquivo ficam na barra de ferramentas (ou no menu **⋯** dela), na paleta de comandos e no teclado:
+
+- **Novo design** (Ctrl+N), **Abrir design** (Ctrl+O), **Salvar** (Ctrl+S), **Salvar como…** (Ctrl+Shift+S).
+- O nome do arquivo fica embaixo do nome do design; um ponto indica alterações não salvas.
+- Se você fechar a janela ou abrir outro design com alterações não salvas, o app pergunta **Salvar suas alterações?** com **Salvar**, **Não salvar** e **Cancelar**.
+
+**Importar docker-compose…** (barra de ferramentas ou paleta de comandos) transforma um `docker-compose.yml` em um novo design, ainda não salvo:
+
+- Os serviços viram cartões de acordo com a imagem: PostgreSQL, MySQL/MariaDB, Redis/Valkey, Memcached, NGINX, HAProxy, Kafka/Redpanda, RabbitMQ, Elasticsearch, OpenSearch, MongoDB e Cassandra/Scylla. Qualquer outra coisa vira um Servidor de aplicação, e o resumo diz quais foram supostos.
+- `deploy.replicas` define as instâncias do cartão (no máximo 64; um número maior é limitado e listado).
+- `depends_on` e `links` viram conexões, com um protocolo que as regras de conexão permitem. Uma dependência que as regras não permitem, ou uma para um serviço que não está no arquivo, é listada em vez de desenhada.
+- Arquivos com mais de 1 MB, com mais de 200 serviços ou com YAML feito para explodir (aliases ou níveis demais) são recusados.
+
+O menu **Exportar** na barra de ferramentas transforma o design em:
+
+- **Copiar como Mermaid** e **Salvar como Mermaid…**: um diagrama Mermaid que você pode colar em documentos Markdown.
+- **Copiar link de compartilhamento**: um link que contém o design inteiro (veja abaixo).
+- **Salvar como imagem SVG…** e **Salvar como imagem PNG…**: uma imagem do design.
+- **Salvar animação (WebM)…**: um vídeo da execução, com as requisições em movimento, a carga de cada cartão e uma
+  linha com o tempo, o p95, a vazão e os erros. Escolha um início e uma duração (até 60 s); a gravação é em tempo real,
+  então mantenha a janela aberta. Mostra o tráfego do Sandbox, ou o teste do problema que Executar está reproduzindo.
+- Nos **Resultados**, um teste que falhou tem **Exportar replay** ao lado de Repetir: o mesmo vídeo da parte que o
+  replay mostra, inclusive em testes ocultos (nada antes do início do replay é mostrado).
+
+**Links de compartilhamento e o visualizador web.** **Copiar link de compartilhamento** coloca um link na área de transferência. O design vai comprimido dentro do próprio link, depois do `#`, então nunca é enviado a lugar nenhum. Um design grande demais para um link é recusado com "Este design é grande demais para um link. Compartilhe o arquivo .kbarch.". O link abre no visualizador web do KataBox Arch, uma página somente leitura que mostra o design em 2D ou Iso e o executa com os tráfegos predefinidos do Sandbox, usando o mesmo simulador dentro do navegador. Ela também tem **Baixar .kbarch** e uma galeria com os designs das lições. O visualizador abre designs de até 150 cartões. Os links funcionam quando o site do visualizador estiver publicado; até lá eles não levam a lugar nenhum, e o jeito de passar um design adiante é compartilhar o arquivo `.kbarch`.
+
+## Aprendendo: o Guia, os padrões e o glossário
+
+### O Guia de componentes
+
+O **Guia** tem uma entrada para cada um dos 42 tipos de componente, com uma contagem de quantas você leu. **Comece aqui** lista as seis peças que quase todo design usa. Busque com palavras como "cache", "fan-out" ou "replicação". O texto das entradas aparece em inglês por enquanto.
+
+Uma entrada cobre **O que faz**, **Use quando**, **Dispense quando**, **No simulador** (os números do próprio simulador para cada produto), **O que não é simulado**, **Armadilhas comuns**, **Trade-offs**, **Os produtos comparados**, **Pratique** (problemas que o usam), **Funciona com**, uma **Dica de entrevista** e **Fontes**. **Marcar como lido** registra a entrada como lida.
+
+Toda entrada tem um **Cartão de conceito**: uma lição curta sobre aquele componente, iniciada com **Reproduzir o cartão de conceito**. Ele funciona como as lições (veja Lições), e **Experimente você mesmo** copia o design do passo para o Sandbox.
+
+Cada entrada termina com uma **Verificação rápida** de três perguntas. Uma pergunta errada volta para revisão (veja Revisão).
+
+**Relacionado no KataBox**, nas entradas, nos padrões e nos problemas, lista temas e problemas do KataBox; clique em um para abri-lo no KataBox (veja O enunciado).
+
+Você também chega ao Guia pelo canvas: **Abrir no Guia** no painel Sobre da Biblioteca e **Saiba mais** no inspetor.
+
+**Imprimir** (no Guia, em cada entrada e padrão e em cada trilha de aprendizado) salva uma cópia em papel: **Salvar como PDF…** (Windows) ou **Salvar HTML pronto para impressão…** (em qualquer sistema; abra-o em um navegador para imprimir). O Guia inteiro é impresso com uma entrada por página e depois o glossário; um padrão inclui a imagem do modelo; uma trilha lista o que ela cobre, com as entradas do Guia e os padrões. Se não for possível gerar um PDF, o app oferece o HTML no lugar.
+
+### Padrões
+
+Os **Padrões** são formatos comprovados para problemas comuns: Backpressure, Cache-aside, Circuit breaker, CQRS, Fan-out, Transactional outbox, Rate limiting, Read replicas, Saga e Sharding (os nomes e textos aparecem em inglês por enquanto). Cada um explica **O problema** e **Como funciona**, mostra **O modelo** e termina com uma verificação rápida. **Inserir no Sandbox** adiciona os cartões do modelo ao design que você está editando, no meio da visão; um desfazer os remove.
+
+### Guias de decisão
+
+Em **Qual eu preciso?**, na página do Guia, você encontra oito fluxos curtos de perguntas: Cache ou CDN?, Balanceador de carga ou API gateway?, Monolito ou serviços?, Fan-out por push ou por pull?, Fila, stream ou pub/sub?, SQL ou NoSQL?, Consistência forte ou eventual? e Síncrono ou assíncrono? Responda uma pergunta de cada vez e o guia termina no componente a usar (**Use**), com um link para a entrada dele no Guia e os **Problemas que o usam**. **Recomeçar** reinicia o guia.
+
+### Glossário
+
+O **Glossário** define os termos que o app usa, como p95, e você pode buscar nele. Nos enunciados, dicas, soluções comentadas, entradas do Guia, padrões e legendas das lições, o primeiro uso de cada termo do glossário aparece sublinhado com pontos: passe o mouse sobre ele (ou chegue até ele pelo teclado) para ver a definição, ou clique para abrir o Glossário naquele termo.
+
+## Praticando: exemplos, exercícios e trilhas
+
+### Lições (a página Exemplos)
+
+**Exemplos** reúne 37 lições: histórias curtas que montam um design passo a passo. Elas tratam de cache, filas, chaves muito acessadas, novas tentativas, failover, pagamentos idempotentes, limites de taxa, busca, fan-out, servir modelos e mais. "Olá, tráfego" é o tour da primeira execução. Cada cartão da lista mostra o primeiro design da lição, o número de passos e um resumo.
+
+Em uma lição:
+
+- Cada passo carrega um design, foca nos cartões que importam e escurece o resto, e pode reproduzir tráfego ao vivo. Uma legenda explica o passo; os termos do glossário aparecem sublinhados (veja Glossário).
+- Um cartão no canto destaca o número de que o passo trata, como a latência p95, a taxa de erro ou o custo por mês, com o valor anterior riscado e a meta. Enquanto o tráfego roda, um segundo cartão mostra o cartão mais ocupado entre os que estão em foco ("Mais ocupado: PostgreSQL") e a ocupação dele.
+- **Anterior**, o botão de próximo passo (ele diz qual é o próximo passo; no último diz **Fim**), os pontos dos passos e as setas **esquerda** e **direita** do teclado movem você entre os passos. **Repetir o passo** reproduz o passo atual de novo.
+- Os botões **2D** e **Iso** mudam a visualização. As lições abrem em Iso.
+- **Experimente você mesmo** copia o design do passo atual para o Sandbox como "<título> (minha cópia)".
+- **Teste seus conhecimentos**, ao lado do título da lição, abre a **Revisão da lição**: duas perguntas sobre a lição. O botão se destaca quando você chega ao último passo. Uma pergunta errada volta para revisão (veja Revisão).
+
+Uma lição conta como concluída quando você a reproduz até o último passo. As lições concluídas contam nas trilhas de aprendizado e para a conquista de Lições.
+
+### Colinha de números
+
+Velocidades e tamanhos aproximados para estimativas: memória, armazenamento e bancos de dados, rede, servidores, tamanhos, tempo e tráfego. São ordens de grandeza, não benchmarks. Os valores marcados como do próprio simulador são os que o simulador usa, então as suas estimativas e as execuções dele batem.
+
+### Exercícios de estimativa
+
+Prática de conta de guardanapo para cada problema. Abra **Exercícios de estimativa** pela paleta de comandos ou pelo cartão **Cálculo de guardanapo** do Início. Escolha um **Problema** (ou pressione **Exercício aleatório**) e calcule o número. As perguntas e soluções aparecem em inglês por enquanto.
+
+- Digite o valor na caixa de resposta ou arraste o controle deslizante ao lado. O controle usa escala logarítmica, de 0,1 a um trilhão, então cada trecho vale dez vezes o anterior; ele preenche a caixa com um número redondo.
+- Pressione **Verificar**. Qualquer valor dentro da faixa do exercício conta como feito. Se não, o app diz se você ficou alto ou baixo demais mas na ordem de grandeza certa, ou se errou por mais de dez vezes.
+- O resultado mostra **A resposta:**, como a sua estimativa se compara ("Sua estimativa foi ×2,3 a resposta." ou "1/4") e uma barra de 1/100 a ×100, com **exata** no meio, que marca onde a sua estimativa caiu.
+- Uma solução detalhada mostra um caminho até a resposta, um passo de cada vez: **Próximo passo (2 de 5)** mostra o seguinte e **Mostrar todos os passos** mostra todos.
+- **Tentar de novo** limpa o exercício.
+
+A página conta os exercícios que você fez, assim como o Início e o Progresso. Os mesmos exercícios aparecem na seção **Estime primeiro** de cada problema. Eles nunca afetam a sua pontuação.
+
+### Encontre a falha
+
+Dez designs que parecem bons e passam em um dia normal, mas cada um tem uma falha que um teste expõe. Abra um, execute, encontre a falha, corrija e envie até que todos os testes passem. Depois de corrigido, a explicação e a correção de referência aparecem no enunciado.
+
+### Trilhas de aprendizado
+
+As **Trilhas de aprendizado** são oito percursos ordenados: Foundations, Async systems, Data at scale, Reliability, Real-time, Incident response, AI systems e Data engineering (os nomes aparecem em inglês por enquanto). Cada uma mistura lições, entradas do Guia, cartões de conceito, padrões, problemas, replays de incidentes, exercícios de estimativa e de Encontre a falha, e quizzes. O progresso vem do que você já fez em qualquer parte do app. Pressione **Seguir esta trilha** e o cartão **Próximo recomendado** do Início mostra o próximo passo da trilha.
+
+## Revisão
+
+Cada entrada do Guia e cada padrão terminam com três perguntas de quiz, e cada lição tem uma revisão de duas perguntas. Uma pergunta que você acerta de primeira nunca volta. Uma pergunta que você erra entra em uma pequena fila de revisão:
+
+- Ela fica para revisão no dia seguinte.
+- Cada vez que você acerta na revisão, ela volta mais tarde: depois de 1, depois 3, depois 7, depois 21 dias. Acertou de novo depois do intervalo de 21 dias, ela sai da fila.
+- Se você errar na revisão, ela recomeça e fica para o dia seguinte.
+
+Quando há perguntas pendentes, o Início mostra um cartão **Para revisar**. Abra-o, ou abra **Revisão** pela paleta de comandos, e responda as perguntas uma a uma com **Próxima pergunta** e **Concluir**. As perguntas com mais erros vêm primeiro. Em um dia sem nada pendente, a página diz "Nada para revisar hoje".
+
+## Progresso
+
+A página **Progresso** mostra, para os problemas embutidos:
+
+- Um cartão por trilha (**Essencial**, **Sistemas de IA**, **Engenharia de dados**) com quantos problemas você resolveu, uma imagem com um bloco por problema resolvido e quantos você resolveu em cada dificuldade.
+- **Desafios de custo**: uma moeda para cada desafio aprovado, do total; a sua sequência; e quantos exercícios de estimativa você fez ("12 de 246 estimativas feitas").
+- **Tags mais fortes e mais fracas**: os temas em que você resolveu a maior e a menor parcela dos problemas (só temas com pelo menos três problemas).
+- **Conquistas** (veja abaixo).
+
+As outras páginas também mantêm as próprias contagens: o Guia e os Padrões contam as páginas lidas, e as Trilhas de aprendizado, Encontre a falha e os Replays de incidentes contam o que você fez.
+
+### Conquistas
+
+As conquistas são calculadas neste computador a partir do seu progresso, toda vez que você abre a página. Nada é guardado para elas e nada é enviado a lugar nenhum. Cada conquista tem três níveis: **Primeiro passo**, **Metade** e **Completo**. Uma conquista que você ainda não obteve mostra o quanto falta ("3 / 19"); as obtidas aparecem primeiro.
+
+| Conquista | Primeiro passo | Metade | Completo |
+| --- | --- | --- | --- |
+| **Área Essencial**, **Área Sistemas de IA**, **Área Engenharia de dados** | 1 problema resolvido | metade da área | a área inteira |
+| **Desafios de custo** | 1 desafio aprovado | metade deles | todos |
+| **Replays de incidentes** | 1 replay corrigido | metade deles | todos |
+| **Lições** | 1 lição reproduzida até o fim | metade delas | todas |
+| **Estimativa** | 10 exercícios feitos | metade deles | todos |
+| **Entrevistas** | 1 problema entrevistado | 5 problemas | 20 problemas |
+
+Problemas de pacotes não contam para as conquistas.
+
+## Configurações
+
+**Buscar configurações…**, acima da lista de seções, filtra as configurações pelo nome.
+
+**Aparência**
+
+- **Tema**: **Papel** (claro), **Tinta** (escuro), **Planta** (escuro) ou **Sistema**, que usa Papel ou Tinta conforme o seu sistema.
+- **Contraste**: **Normal** ou **Alto**. O alto contraste usa texto, bordas e anéis de foco mais fortes.
+- **Movimento**: **Completo**, **Reduzido** ou **Desligado**. Completo segue a opção de reduzir movimento do seu sistema. Reduzido mostra quadros estáticos, e as conexões mostram contadores de requisições em vez de pontos em movimento. Desligado também para todas as cenas animadas.
+- **Os sistemas abrem em**: **Editar · 2D**, **Assistir · Iso** ou **Lembrar por tela**.
+
+**Canvas**
+
+- **Alinhar à grade**: ligado ou desligado.
+- **Rótulos das conexões**: **Sempre**, **Ao passar o mouse** ou **Nunca**.
+- **Carga nos cartões**: as barras e a porcentagem de ocupação durante uma execução, ligado ou desligado.
+- **Densidade de pacotes**: **Poucos**, **Normal** ou **Muitos** pacotes em movimento.
+
+**Simulação**
+
+- **Tráfego padrão**: o tráfego predefinido que o Sandbox usa quando abre.
+- **Duração da execução**: **60 s**, **120 s** ou **300 s**. Vale só para as execuções do Sandbox; os testes dos problemas mantêm a própria duração.
+- **Preços** (preços de tabela us-east-1) e **Mesma seed em toda execução** aparecem como informação.
+
+**Idioma**: **Idioma do app**: English, Español ou Português (Brasil). Em inglês e em espanhol, todo o conteúdo está disponível. Em português do Brasil, estão traduzidos o app, as lições, os cartões de conceito, as revisões das lições, os guias de decisão e o glossário; o resto do conteúdo (enunciados, dicas e soluções comentadas, entradas do Guia, padrões, quizzes do Guia e dos padrões, exercícios de estimativa e trilhas de aprendizado) aparece em inglês por enquanto.
+
+**Pacotes de problemas**: os pacotes instalados com **Desinstalar**, **Importar pacote…** e a caixa **Recomendar problemas de pacotes no Início**.
+
+**Sobre**: a versão do app e a declaração de privacidade.
+
+## Pacotes de problemas
+
+Um pacote de problemas é um conjunto de problemas extras que alguém compartilhou como arquivo `.kbpack`: a lista de um professor para a turma, a prática de entrevistas de uma equipe, uma coleção da comunidade. Um pacote contém só texto e designs, nunca código.
+
+**Importar.** Pressione **Importar pacote…** na página Problemas ou nas Configurações e escolha o arquivo. O app verifica o pacote antes de instalar qualquer coisa ("Verificando o pacote…"); um pacote grande pode levar alguns segundos. As verificações:
+
+- Cada arquivo está listado no pacote com um checksum SHA-256, e todos os checksums precisam bater. Arquivos desconhecidos, ausentes ou fora do lugar são recusados.
+- Nomes, tamanhos e tipos de arquivo e o número de entradas são limitados, para que um pacote não consiga escrever fora da própria pasta nem encher o seu disco.
+- Texto com scripts, frames incorporados ou marcação parecida é recusado. O texto de um pacote nunca carrega imagens nem segue links.
+- Cada problema é carregado e validado como um embutido, e avaliado: o design de referência precisa passar em todos os testes, e o design ingênuo precisa falhar em um teste oculto.
+
+Se o pacote passar, a prévia **Instalar este pacote?** mostra nome, autor, versão, licença, número de problemas e SHA-256, e o que vai acontecer (um pacote novo, uma atualização ou uma reinstalação). Ela também diz "Pacote não assinado, de <autor> (conforme informado no pacote). Instale apenas pacotes de pessoas em quem você confia.". Os pacotes não são assinados; o nome do autor é o que o pacote diz. Se quem compartilhou publicou o SHA-256, compare com o da prévia. Nada é instalado até você pressionar **Instalar**.
+
+**Versões.** Um pacote só pode ser substituído por uma versão mais nova. Uma versão mais antiga, ou a mesma versão com conteúdo diferente, é recusada.
+
+**Desinstalar.** Nas Configurações, **Desinstalar** tira os problemas do pacote do catálogo. Os seus envios continuam no seu histórico.
+
+Os problemas de pacotes têm um selo e podem ser filtrados com **Origem**. O Início só os recomenda se você ligar **Recomendar problemas de pacotes no Início**.
+
+## Privacidade
+
+O KataBox Arch funciona offline. Ele nunca envia telemetria; Configurações › Sobre também diz isso. Os seus designs, progresso, conquistas e configurações ficam no seu computador.
+
+- **Copiar link de compartilhamento** não faz nenhuma requisição de rede: o design vai dentro do link, depois do `#`, uma parte do endereço que os navegadores não enviam ao servidor. Qualquer pessoa a quem você der o link pode ver o design.
+- **Relacionado no KataBox** abre o app KataBox no seu computador; ele não acessa a internet.
+
+A barra de ferramentas mostra um botão **Revisão por IA** que diz que ele chega no M4. Quando chegar, ele vai explicar os seus resultados e questionar o seu design, usando um provedor de IA que você escolher e configurar, e só quando você mesmo iniciar uma revisão. Ele nunca vai mudar uma pontuação: a avaliação continua com o avaliador determinístico, assim como a pontuação das entrevistas.
+
+## Atalhos de teclado
+
+| Atalho | Ação |
+| --- | --- |
+| Ctrl+K | Abrir ou fechar a paleta de comandos |
+| Ctrl+N | Novo design |
+| Ctrl+O | Abrir um design |
+| Ctrl+S | Salvar |
+| Ctrl+Shift+S | Salvar como |
+| Ctrl+Z | Desfazer (Sandbox e problemas) |
+| Ctrl+Y ou Ctrl+Shift+Z | Refazer (Sandbox e problemas) |
+| Delete ou Backspace | Excluir a seleção no canvas |
+| C | Começar a conectar a partir do cartão selecionado |
+| Setas ou Tab, depois Enter | Escolher o destino de uma conexão e conectar |
+| Esc | Cancelar uma conexão ou fechar um seletor |
+| Alt (ao arrastar) | Posicionar um cartão livremente, sem alinhar à grade |
+| Enter (em um item da Biblioteca) | Adicioná-lo ao canvas |
+| Setas esquerda e direita | Passo anterior e próximo em uma lição ou um cartão de conceito |
+
+Um link **Pular para o conteúdo** aparece quando você pressiona Tab no topo de uma página.
+
+## Solução de problemas
+
+**"Este design foi salvo por uma versão mais nova do KataBox Arch."** O arquivo vem de uma versão posterior do app. Atualize o KataBox Arch para abri-lo. Arquivos mais antigos abrem normalmente; o app os atualiza ao ler.
+
+**"Este não é um arquivo de design válido do KataBox Arch."** ou **"O arquivo é grande demais para abrir."** O arquivo está danificado, não é um design `.kbarch` ou passa do limite de 8 MB.
+
+**"O design viola uma regra (conexões, ids ou valores), por isso não foi salvo."** Procure uma conexão que as regras não permitem ou uma propriedade fora do intervalo; o inspetor mostra o intervalo permitido quando você digita um valor.
+
+**"Nenhuma requisição consegue passar por este design."** Conecte um Cliente a um serviço e verifique se cada tipo de requisição do enunciado chega aos componentes de que precisa.
+
+**"Este design é grande demais para um link."** Compartilhe o arquivo `.kbarch` no lugar.
+
+**"O KataBox não está instalado, então isto não pode ser aberto."** Relacionado no KataBox abre páginas no app KataBox. Instale o KataBox para abri-las; os títulos continuam dizendo o que procurar.
+
+**Um pacote não foi instalado.** "Este pacote falhou nas verificações de segurança e de conteúdo" significa que uma das verificações falhou; a caixa de diálogo lista os motivos em **Por quê**. "Este pacote não pode substituir o instalado" significa que ele é mais antigo que o que você tem, ou é a mesma versão com conteúdo diferente. Peça ao autor um pacote corrigido ou mais novo.
+
+**Um design recente diz "Arquivo não encontrado".** Ele foi movido ou excluído. Use **Esquecer** para removê-lo da lista e **Abrir…** para encontrá-lo de novo.
+
+**Onde ficam os seus dados.** O seu progresso, as configurações, os arquivos recentes e os pacotes instalados ficam na pasta de dados do app. No Windows, é `%APPDATA%\dev.katabox.arch`. Os seus designs `.kbarch` ficam onde você os salvou. Builds de desenvolvimento do app mostram um selo **DADOS DE DEV** e guardam os dados em uma pasta separada terminada em `-dev`, para nunca tocarem no seu perfil real.

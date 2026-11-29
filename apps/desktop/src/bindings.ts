@@ -230,7 +230,7 @@ async badges() : Promise<Result<Badge[], AppError>> {
 /**
  * I5: open a page's KataBox link in KataBox (`katabox://`, option A of the cross-links
  * proposal). The URL is built in Rust from the content's snapshot; the system opener starts
- * KataBox if it's installed, else the answer is `katabox_missing`.
+ * KataBox if it's installed, else the answer is `katabox_missing` (`open_unsupported` off Windows).
  */
 async openInKatabox(target: string, kind: KataboxKind, id: string) : Promise<Result<null, AppError>> {
     try {
@@ -902,9 +902,13 @@ export type AppErrorCode =
  */
 "lesson_invalid" | 
 /**
- * I5: KataBox isn't installed (nothing handles `katabox://`), or this system can't open it.
+ * I5: KataBox isn't installed (nothing handles `katabox://`).
  */
-"katabox_missing"
+"katabox_missing" | 
+/**
+ * F8: this system can't open KataBox links yet (only Windows can).
+ */
+"open_unsupported"
 export type AppInfo = { version: string; dev_data: boolean }
 /**
  * One badge: earned, or how far along.

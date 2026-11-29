@@ -151,16 +151,17 @@ function Debrief({ id, rubric }: { id: string; rubric: InterviewRubric }) {
   const left = useInterviewClock();
   const used = INTERVIEW_MINUTES * 60 - left;
   const money = (v: number) => new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 0 }).format(v);
-  const lines: { ok: boolean; text: string }[] = [
+  // F7: questions end in "?", so a list of them is shown as a list, never joined with punctuation.
+  const lines: { ok: boolean; text: string; items?: string[] }[] = [
     rubric.missed.length === 0
       ? { ok: true, text: t("interview.debrief.allAsked") }
-      : { ok: false, text: t("interview.debrief.missed", { list: rubric.missed.map((a: InterviewAsk) => t(`interview.ask.${a}`)).join("; ") }) },
+      : { ok: false, text: t("interview.debrief.missed"), items: rubric.missed.map((a: InterviewAsk) => t(`interview.ask.${a}`)) },
     ...(rubric.off_topic.length
-      ? [{ ok: false, text: t("interview.debrief.offTopic", { list: rubric.off_topic.map((a: InterviewAsk) => t(`interview.ask.${a}`)).join("; ") }) }]
+      ? [{ ok: false, text: t("interview.debrief.offTopic"), items: rubric.off_topic.map((a: InterviewAsk) => t(`interview.ask.${a}`)) }]
       : []),
     rubric.failed_tests.length === 0
       ? { ok: true, text: t("interview.debrief.allTests", { count: rubric.tests_total }) }
-      : { ok: false, text: t("interview.debrief.failed", { list: rubric.failed_tests.map((f) => (es ? f.name_es : f.name)).join("; ") }) },
+      : { ok: false, text: t("interview.debrief.failed"), items: rubric.failed_tests.map((f) => (es ? f.name_es : f.name)) },
     rubric.cost_month <= rubric.budget
       ? { ok: true, text: t("interview.debrief.inBudget", { cost: money(rubric.cost_month), budget: money(rubric.budget) }) }
       : { ok: false, text: t("interview.debrief.overBudget", { cost: money(rubric.cost_month), budget: money(rubric.budget) }) },
@@ -190,7 +191,16 @@ function Debrief({ id, rubric }: { id: string; rubric: InterviewRubric }) {
           {lines.map((l, i) => (
             <li key={i} className="flex items-start gap-2 text-sm">
               {l.ok ? <CheckCircle2 aria-label={t("interview.good")} className="mt-0.5 size-4 shrink-0 text-green" /> : <XCircle aria-label={t("interview.toWork")} className="mt-0.5 size-4 shrink-0 text-destructive" />}
-              <span>{l.text}</span>
+              <div>
+                <span>{l.text}</span>
+                {l.items && (
+                  <ul className="mt-1 list-disc space-y-0.5 pl-5 text-muted-foreground">
+                    {l.items.map((it) => (
+                      <li key={it}>{it}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             </li>
           ))}
         </ul>
@@ -225,7 +235,7 @@ export function InterviewPage() {
   if (brief.error) {
     return (
       <Page title={t("interview.title")}>
-        <EmptyState icon={Mic} title={t("guide.unavailable")} body={describeError(i18n, brief.error).summary} />
+        <EmptyState icon={Mic} title={t("interview.unavailable")} body={describeError(i18n, brief.error).summary} />
       </Page>
     );
   }

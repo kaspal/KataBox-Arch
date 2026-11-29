@@ -24,7 +24,7 @@ function EstimationsDone() {
   const done = new Set((statuses.data ?? []).filter((s) => s.done).map((s) => `${s.problem_id}/${s.drill_id}`));
   const count = drills.data.filter((d) => done.has(`${d.problem_id}/${d.id}`)).length;
   return (
-    <p className="inline-flex items-center gap-2 text-sm text-muted-foreground" data-testid="progress-estimates">
+    <p className="flex items-center gap-2 text-sm text-muted-foreground" data-testid="progress-estimates">
       <Ruler aria-hidden className="size-4" />
       {t("progress.estimates", { done: count, total: drills.data.length })}
     </p>
@@ -140,11 +140,14 @@ export function Progress() {
               </li>
             ))}
           </ul>
-          <p className="inline-flex items-center gap-2 pt-1 text-sm text-muted-foreground" data-testid="progress-streak">
-            <Flame aria-hidden className="size-4" />
-            {t("progress.streak", { count: p.streak })}
-          </p>
-          <EstimationsDone />
+          {/* F7: the streak and the estimates as two items, one per line. */}
+          <div className="space-y-1.5 pt-1">
+            <p className="flex items-center gap-2 text-sm text-muted-foreground" data-testid="progress-streak">
+              <Flame aria-hidden className="size-4" />
+              {t("progress.streak", { count: p.streak })}
+            </p>
+            <EstimationsDone />
+          </div>
         </section>
         <section className="space-y-3 rounded-xl border bg-card p-5" aria-labelledby="progress-tags" data-testid="progress-tags">
           <h2 id="progress-tags" className="font-semibold">

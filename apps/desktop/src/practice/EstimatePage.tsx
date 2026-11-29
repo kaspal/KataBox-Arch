@@ -33,7 +33,7 @@ export function EstimatePage() {
     const e = drills.error ?? problems.error;
     return (
       <Page title={t("estimate.title")}>
-        <EmptyState icon={Calculator} title={t("guide.unavailable")} body={describeError(i18n, e).summary} />
+        <EmptyState icon={Calculator} title={t("estimate.unavailable")} body={describeError(i18n, e).summary} />
       </Page>
     );
   }
