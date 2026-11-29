@@ -19,6 +19,7 @@ import {
   useCardLoad,
   useDefaultPreset,
   useEdgeLabels,
+  useLessonRecorder,
   usePacketDensity,
   useSnap,
   type CanvasViewPref,
@@ -30,8 +31,9 @@ import { PacksSettings } from "@/packs/PackImport";
 import { PRESETS } from "@/solve/run/RunControls";
 import { isActive, useRun } from "@/solve/run/runStore";
 
-type SectionId = "appearance" | "canvas" | "simulation" | "language" | "packs" | "about";
-const SECTIONS: SectionId[] = ["appearance", "canvas", "simulation", "language", "packs", "about"];
+type SectionId = "appearance" | "canvas" | "simulation" | "language" | "packs" | "about" | "developer";
+// Developer tools (L0's lesson recorder) exist only in development builds.
+const SECTIONS: SectionId[] = ["appearance", "canvas", "simulation", "language", "packs", "about", ...(import.meta.env.DEV ? (["developer"] as const) : [])];
 
 const QueryContext = createContext("");
 const matches = (q: string, ...texts: string[]) => !q || texts.some((s) => s.toLowerCase().includes(q.toLowerCase()));
@@ -136,6 +138,7 @@ export function Settings() {
   const [cardLoad, setCardLoad] = useCardLoad();
   const [density, setDensity] = usePacketDensity();
   const [preset, setPreset] = useDefaultPreset(PRESETS);
+  const [recorder, setRecorder] = useLessonRecorder();
   const [query, setQuery] = useState("");
   const themeOrder: ThemePref[] = useMemo(() => [...THEMES.filter((x) => x !== "system"), "system"], []);
   const title = (s: SectionId) => (s === "packs" ? t("packs.title") : t(`settings.${s}`));
@@ -270,6 +273,14 @@ export function Settings() {
               <p className="text-sm text-muted-foreground">{t("settings.privacy")}</p>
               <p className="text-sm text-muted-foreground">{t("settings.trademarks")}</p>
             </Section>
+
+            {import.meta.env.DEV && (
+              <Section id="developer" title={t("settings.developer")} labels={[t("settings.lessonRecorder")]}>
+                <Row label={t("settings.lessonRecorder")} hint={t("settings.lessonRecorderHint")}>
+                  <Switch label={t("settings.lessonRecorder")} checked={recorder} onChange={setRecorder} />
+                </Row>
+              </Section>
+            )}
 
           </div>
         </div>

@@ -64,6 +64,8 @@ describe("i18n resources", () => {
       pdf_failed: true,
       pdf_timeout: true,
       challenge_locked: true,
+      dev_only: true,
+      lesson_invalid: true,
     } satisfies Record<AppErrorCode, true>;
     expect(Object.keys(codes).filter((c) => !has(en, `errors.${c}`))).toEqual([]);
   });

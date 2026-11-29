@@ -1,7 +1,7 @@
 // An in-memory backend with the same shape as `api`, for UI tests. The registry is the
 // fixture Rust exports (`src/test/fixtures/registry.json`), so tests see the real data.
 import { vi } from "vitest";
-import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult } from "@/bindings";
+import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult } from "@/bindings";
 import { FAKE_BRIEF, FAKE_REFERENCE, fakeJudgement } from "@/test/fakeProblems";
 import { fakeFrames } from "@/test/fakeFrames";
 import { FAKE_SAMPLE, FAKE_SAMPLE_SUMMARY } from "@/test/fakeSamples";
@@ -11,7 +11,7 @@ import fixture from "@/test/fixtures/registry.json";
 
 export const REGISTRY = fixture.registry as unknown as Registry;
 
-const UI_SETTINGS = ["theme", "ui_lang", "ui.contrast", "ui.motion", "sandbox.layout", "canvas.snap", "tour.offered", "paths.active", "packs.recommend"];
+const UI_SETTINGS = ["theme", "ui_lang", "ui.contrast", "ui.motion", "sandbox.layout", "canvas.snap", "tour.offered", "paths.active", "packs.recommend", "dev.lessonRecorder"];
 
 const err = (code: AppError["code"], message: string = code): AppError => ({ code, message });
 
@@ -313,6 +313,29 @@ export function createFakeApi(opts: FakeOptions = {}) {
     sample: vi.fn(async (id: string) => {
       if (id !== FAKE_SAMPLE.def.id) throw err("not_found");
       return structuredClone(FAKE_SAMPLE);
+    }),
+    // L0 lesson recorder: measures scale with the design's size so tests can tell steps apart.
+    lessonMeasure: vi.fn(async (design: Design, run: StepRun) => ({
+      p95_ms: 20 + 10 * design.nodes.length + (run.test === "spike" || run.preset === "spike" ? 300 : 0),
+      error_rate: 0.0012,
+      throughput_rps: 1000,
+      cost_month: 420,
+      lost: 0,
+    })),
+    lessonExport: vi.fn(async (draft: LessonDraft) => {
+      if (!draft.id) throw err("lesson_invalid");
+      const snaps = [...new Set(draft.steps.map((s) => s.snapshot))];
+      return { dir: `samples/${draft.id}`, files: [...snaps.map((n) => `samples/${draft.id}/${n}`), `samples/${draft.id}/sample.toml`] };
+    }),
+    lessonVerify: vi.fn(async (id: string) => ({
+      issues: [],
+      callouts: [{ step: 1, which: "after", metric: "p95_ms" as const, written: 30, measured: 30.2, ok: true }],
+      ...(id === "bad" ? { issues: ["samples/bad/sample.toml: step 1: `title` is empty"] } : {}),
+    })),
+    lessonLoad: vi.fn(async (id: string) => {
+      if (id !== FAKE_SAMPLE.def.id) throw err("lesson_invalid");
+      const s = structuredClone(FAKE_SAMPLE);
+      return { ...s.def, problem: s.def.problem ?? null, steps: s.def.steps.map((st) => ({ ...st, design: s.snapshots[st.snapshot] })) } as LessonDraft;
     }),
     progress: vi.fn(async () => ({
       easy: { total: 1, attempted: problemState.status === "attempted" ? 1 : 0, solved: problemState.status === "solved" ? 1 : 0 },

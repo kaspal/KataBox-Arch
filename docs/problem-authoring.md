@@ -104,7 +104,33 @@ problem's NFRs, request types and tests), three-tier hints, `broken.kbarch` and 
 proves the drill: the broken design passes Normal (unless the flaw is about Normal) and fails the target test; the
 fixed design passes every test.
 
-## Checklist- **Numbers:**
+## Lessons (samples)
+A lesson is a sample: `content/samples/<id>/sample.toml` and the `.kbarch` snapshots its steps name. Each step shows
+one snapshot, dims everything but its `focus` cards, plays a test of the sample's `problem` (or a Sandbox preset) from
+`start_s`, and may call out one number (`p95_ms`, `error_rate`, `throughput_rps`, `cost_month` or `lost`) with an
+optional `before` (the same run on the previous step's design) and `target`. Captions are short and concrete, and
+every number in them is measured.
+
+**Lesson recorder** (development builds): turn on Settings → Developer → Lesson recorder, and a panel opens on the
+Sandbox and problem pages.
+1. Set up the canvas (open the problem's naive or reference design, or build one), select the cards to focus, and
+   pick the test (problem page) or traffic (Sandbox). Scrub the timeline to where the step should start.
+2. **Record step** captures the design, focus, run and start time, and measures the run the way `validate --run`
+   does, so the callout starts from the measured number (three significant figures). Steps with an unchanged design
+   share one snapshot file; name the files (`naive.kbarch`, `reference.kbarch`) in the step editor.
+3. Write the titles and captions in English and Spanish, and reorder, edit or delete steps. "Before: use …" fills
+   `before` from the previous step's design.
+4. **Export lesson** writes the folder through a Rust command (it refuses in release builds); **Load** reads an
+   existing lesson back into the recorder to edit it.
+5. **Verify** runs the structural checks and every callout against the simulator, and shows written vs measured.
+
+Writing by hand instead: `ka-pack sample-measure --problems <id>` prints every step's run measured on its design and on
+the previous step's, to write captions and callouts from. Then run `ka-pack validate --run` and
+`ka-pack sample-seeds --problems <id>`: every callout with a `target` must land
+on the same side of it on 20 of 20 seeds, so a caption like "just under the 100 ms target" holds for every seed.
+
+## Checklist
+- **Numbers:**
   - NFRs come from the problem's real-world shape;
   - the reference passes with headroom (not by 1%);
   - the naive design fails for the lesson's reason, not by accident.

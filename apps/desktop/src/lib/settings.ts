@@ -114,3 +114,10 @@ export function usePacketDensity() {
 export function useDefaultPreset<T extends string>(presets: readonly T[]) {
   return useSetting<T>("sandbox.preset", presets[0]!, oneOf(presets), { mirror: true });
 }
+
+// --- L0: developer tools ----------------------------------------------------------------
+
+/** The lesson recorder on the Sandbox and problem pages (debug builds only; off by default). */
+export function useLessonRecorder() {
+  return useSetting<boolean>("dev.lessonRecorder", false, parseBool, { mirror: true });
+}

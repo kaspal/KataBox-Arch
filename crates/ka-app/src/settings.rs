@@ -23,6 +23,9 @@ pub const UI_SETTINGS: &[&str] = &[
     "canvas.load",
     "canvas.packets",
     "sandbox.preset",
+    // L0: the lesson recorder on the Sandbox and problem pages (a developer setting, off by
+    // default; only debug builds show it).
+    "dev.lessonRecorder",
 ];
 
 /// The largest JSON value the UI may store, in bytes.

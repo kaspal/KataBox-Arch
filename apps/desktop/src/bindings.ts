@@ -247,6 +247,50 @@ async sample(id: string) : Promise<Result<Sample, AppError>> {
 }
 },
 /**
+ * Every callout metric of a step's run on this design, measured as `validate --run` does.
+ */
+async lessonMeasure(design: Design, run: StepRun, problem: string | null) : Promise<Result<StepMeasure, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("lesson_measure", { design, run, problem }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Write a recorded lesson as `content/samples/<id>/`.
+ */
+async lessonExport(draft: LessonDraft) : Promise<Result<LessonExport, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("lesson_export", { draft }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * `validate --run` for one written lesson: issues, and each callout's written vs measured.
+ */
+async lessonVerify(id: string) : Promise<Result<LessonCheck, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("lesson_verify", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * An existing lesson from the content folder, as a draft to edit and export again.
+ */
+async lessonLoad(id: string) : Promise<Result<LessonDraft, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("lesson_load", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * The "Which one do I need?" decision guides, in order.
  */
 async decideFlows() : Promise<Result<DecideFlow[], AppError>> {
@@ -770,7 +814,15 @@ export type AppErrorCode =
 /**
  * Printing to PDF took too long.
  */
-"pdf_timeout"
+"pdf_timeout" | 
+/**
+ * A developer tool (the lesson recorder) was asked for in a release build.
+ */
+"dev_only" | 
+/**
+ * The lesson recorder couldn't write or check a lesson (the message says why).
+ */
+"lesson_invalid"
 export type AppInfo = { version: string; dev_data: boolean }
 export type Bottleneck = { node: string; kind: ComponentKind; from_s: number; utilisation: number; reason: BottleneckReason }
 /**
@@ -855,6 +907,22 @@ export type Callout = { metric: CalloutMetric; before?: number | null; after: nu
  * The target to show under the number (the problem's p95, say).
  */
 target?: number | null }
+/**
+ * One callout number checked against the simulator.
+ */
+export type CalloutCheck = { 
+/**
+ * 1-based.
+ */
+step: number; 
+/**
+ * `after` or `before`.
+ */
+which: string; metric: CalloutMetric; written: number; measured: number; 
+/**
+ * Within the tolerance `validate --run` allows.
+ */
+ok: boolean }
 /**
  * The number a callout shows. Each is measured over the whole run, like a test result.
  */
@@ -1088,6 +1156,15 @@ ids: string[] }
 export type Difficulty = "easy" | "medium" | "hard"
 export type DifficultyCount = { total: number; attempted: number; solved: number }
 /**
+ * One recorded step: the design as it was on the canvas, and the step's fields.
+ */
+export type DraftStep = { design: Design; 
+/**
+ * The snapshot's file name (`naive.kbarch`). Steps with the same name share one file, so
+ * they must carry the same design.
+ */
+snapshot: string; title: string; title_es: string; caption: string; caption_es: string; focus?: string[]; camera?: Camera | null; run?: StepRun | null; callout?: Callout | null }
+/**
  * A drill as the UI gets it before answering: no answer, no formula, no solution.
  */
 export type Drill = { problem_id: string; id: string; kind: DrillKind; prompt: string; prompt_es: string; inputs: Partial<{ [key in string]: number }>; unit: string }
@@ -1312,6 +1389,18 @@ placement: Placement }
  * type's completion (async work done), or a mix.
  */
 export type LatencyMeasure = "response" | "completion" | "mixed"
+/**
+ * What "Verify" found for one exported sample: structural issues and every callout.
+ */
+export type LessonCheck = { issues: string[]; callouts: CalloutCheck[] }
+/**
+ * A lesson being recorded: the sample's header and its steps, in order.
+ */
+export type LessonDraft = { id: string; number: number; title: string; title_es: string; summary: string; summary_es: string; problem?: string | null; steps: DraftStep[] }
+/**
+ * The files an export wrote, relative to the content folder.
+ */
+export type LessonExport = { dir: string; files: string[] }
 /**
  * Size caps for a design. Sent to the UI with the registry.
  */
@@ -1988,6 +2077,10 @@ start_s: number;
  * A `Channel` from `@tauri-apps/api/core`, serialized as its id.
  */
 on_frame: string }
+/**
+ * Every callout metric of one simulated step, measured the way `validate --run` measures it.
+ */
+export type StepMeasure = { p95_ms: number; error_rate: number; throughput_rps: number; cost_month: number; lost: number }
 /**
  * The traffic a step plays: a test of the story's problem, or a Sandbox preset
  * (`normal`, `spike`, `kill_node`) driven by the design's client cards.

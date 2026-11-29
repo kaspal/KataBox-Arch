@@ -1,7 +1,7 @@
 // The Sandbox (matches the Solve mockup, without a brief): library | canvas | inspector,
 // with the file and edit actions on top, and the live Run controls. Submit / AI review arrive
 // in M2 / M4.
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   FileInput,
@@ -25,7 +25,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Toggle } from "@/components/ui/toggle";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useRegistry } from "@/lib/queries";
-import { parseLayout, useCanvasViewPref, useSetting, useSnap, type SandboxLayout } from "@/lib/settings";
+import { parseLayout, useCanvasViewPref, useLessonRecorder, useSetting, useSnap, type SandboxLayout } from "@/lib/settings";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { IsoView } from "@/solve/IsoView";
 import { LiveStrip } from "@/solve/run/LiveStrip";
@@ -291,10 +291,25 @@ function Workspace({ registry }: { registry: Registry }) {
   );
 }
 
+// L0: the lesson recorder, a developer tool. The dynamic import sits behind
+// `import.meta.env.DEV`, so release bundles leave it out.
+const RecorderPanel = import.meta.env.DEV ? lazy(() => import("@/lessons/RecorderPanel").then((m) => ({ default: m.RecorderPanel }))) : null;
+
+function Recorder() {
+  const [on] = useLessonRecorder();
+  if (!RecorderPanel || !on) return null;
+  return (
+    <Suspense fallback={null}>
+      <RecorderPanel />
+    </Suspense>
+  );
+}
+
 export function SandboxPage() {
   const registry = useRegistry();
   return (
-    <div className="flex h-full min-h-0 flex-col" data-testid="sandbox">
+    <div className="relative flex h-full min-h-0 flex-col" data-testid="sandbox">
+      <Recorder />
       <Toolbar />
       {registry.data ? (
         <Workspace registry={registry.data} />

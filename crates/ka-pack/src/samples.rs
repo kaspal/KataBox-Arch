@@ -6,6 +6,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 use ka_app::sandbox::{SandboxPreset, sandbox_scenario};
+use ka_core::lesson::CalloutCheck;
 use ka_core::story::{CalloutMetric, SampleDef, StepRun};
 use ka_core::{Design, Registry};
 use ka_sim::{RunResult, SimOptions};
@@ -25,6 +26,32 @@ pub struct SampleDir {
 
 pub fn load_samples(root: &Path, registry: &Registry) -> Result<Vec<SampleDir>, Vec<Issue>> {
     load_stories(root, "samples", registry)
+}
+
+/// Only the named sample folders (authoring commands: one sample being written never blocks
+/// another's checks).
+pub fn load_samples_named(
+    root: &Path,
+    registry: &Registry,
+    names: &[String],
+) -> Result<Vec<SampleDir>, Vec<Issue>> {
+    let mut out = Vec::new();
+    let mut issues = Vec::new();
+    for name in names {
+        match load_one(
+            &root.join("samples").join(name),
+            &format!("samples/{name}"),
+            registry,
+        ) {
+            Ok(s) => out.push(s),
+            Err(mut e) => issues.append(&mut e),
+        }
+    }
+    if issues.is_empty() {
+        Ok(out)
+    } else {
+        Err(issues)
+    }
 }
 
 /// Concept cards (M3.5): `content/concepts/<kind>/` in the sample format, one per kind.
@@ -401,7 +428,7 @@ pub fn metric(r: &RunResult, m: CalloutMetric) -> f64 {
 }
 
 /// How far a stated number may be from the simulator's: 15%, or a small absolute floor.
-pub(crate) fn close(m: CalloutMetric, stated: f64, simulated: f64) -> bool {
+pub fn close(m: CalloutMetric, stated: f64, simulated: f64) -> bool {
     let floor = match m {
         CalloutMetric::P95Ms => 2.0,
         CalloutMetric::ErrorRate => 0.01,
@@ -421,44 +448,73 @@ pub fn check_callouts(
 ) -> Vec<Issue> {
     let mut issues = Vec::new();
     for s in samples {
-        let file = format!("{}/sample.toml", s.dir);
-        let problem = s
-            .def
-            .problem
-            .as_ref()
-            .and_then(|p| problems.iter().find(|x| &x.def.id == p))
-            .map(|p| &p.def);
-        for (i, step) in s.def.steps.iter().enumerate() {
-            let (Some(c), Some(run)) = (&step.callout, &step.run) else {
-                continue;
-            };
-            let mut check = |snapshot: &str, stated: f64, which: &str| {
-                let design = &s.snapshots[snapshot];
-                match simulate_step(design, run, problem, registry) {
-                    Ok(r) => {
-                        let got = metric(&r, c.metric);
-                        if verbose {
-                            println!(
-                                "{} step {} {which}: {:?} stated {stated}, simulated {got:.4}",
-                                s.def.id,
-                                i + 1,
-                                c.metric
-                            );
-                        }
-                        if !close(c.metric, stated, got) {
-                            issues.push(issue(&file, format!("step {}: `{which}` says {stated} but the simulator gives {got:.4}", i + 1)));
-                        }
-                    }
-                    Err(e) => issues.push(issue(&file, format!("step {}: {e}", i + 1))),
-                }
-            };
-            check(&step.snapshot, c.after, "after");
-            if let Some(b) = c.before {
-                check(&s.def.steps[i - 1].snapshot, b, "before");
-            }
-        }
+        issues.append(&mut callout_checks(s, problems, registry, verbose).1);
     }
     issues
+}
+
+/// One sample's callouts against the simulator: each number checked (for the recorder's
+/// "Verify"), and the issues `validate --run` reports.
+pub fn callout_checks(
+    s: &SampleDir,
+    problems: &[ProblemDir],
+    registry: &Registry,
+    verbose: bool,
+) -> (Vec<CalloutCheck>, Vec<Issue>) {
+    let mut checks = Vec::new();
+    let mut issues = Vec::new();
+    let file = format!("{}/sample.toml", s.dir);
+    let problem = s
+        .def
+        .problem
+        .as_ref()
+        .and_then(|p| problems.iter().find(|x| &x.def.id == p))
+        .map(|p| &p.def);
+    for (i, step) in s.def.steps.iter().enumerate() {
+        let (Some(c), Some(run)) = (&step.callout, &step.run) else {
+            continue;
+        };
+        let mut check = |snapshot: &str, stated: f64, which: &str| {
+            let design = &s.snapshots[snapshot];
+            match simulate_step(design, run, problem, registry) {
+                Ok(r) => {
+                    let got = metric(&r, c.metric);
+                    if verbose {
+                        println!(
+                            "{} step {} {which}: {:?} stated {stated}, simulated {got:.4}",
+                            s.def.id,
+                            i + 1,
+                            c.metric
+                        );
+                    }
+                    let ok = close(c.metric, stated, got);
+                    if !ok {
+                        issues.push(issue(
+                            &file,
+                            format!(
+                                "step {}: `{which}` says {stated} but the simulator gives {got:.4}",
+                                i + 1
+                            ),
+                        ));
+                    }
+                    checks.push(CalloutCheck {
+                        step: (i + 1) as u32,
+                        which: which.into(),
+                        metric: c.metric,
+                        written: stated,
+                        measured: got,
+                        ok,
+                    });
+                }
+                Err(e) => issues.push(issue(&file, format!("step {}: {e}", i + 1))),
+            }
+        };
+        check(&step.snapshot, c.after, "after");
+        if let Some(b) = c.before {
+            check(&s.def.steps[i - 1].snapshot, b, "before");
+        }
+    }
+    (checks, issues)
 }
 
 #[cfg(test)]
