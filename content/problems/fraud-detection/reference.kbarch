@@ -39,7 +39,7 @@
       },
       "props": {
         "instances": 6,
-        "call_timeout_ms": 40
+        "call_timeout_ms": 30
       },
       "group_id": null
     },

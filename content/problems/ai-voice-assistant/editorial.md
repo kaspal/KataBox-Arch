@@ -16,13 +16,13 @@ The hidden tests take the spare time away. "One model slows down by 300 ms" adds
 
 ## The reference design
 
-A Mobile client holds its session on a Socket.IO WebSocket Gateway with 2 instances, which holds 200,000 connections at its defaults (100,000 each), more than the 150,000 sessions. The gateway passes turns to 2 Go App Servers. They call an NVIDIA Triton with the Model type "Embeddings" for speech to text, a vLLM on GPU with 4 instances for the language model, and an NVIDIA Triton with the Model type "Classifier" and a Prompt speed of 50,000 tokens/s for text to speech. This costs about $6,152 per month: $2,936 for the 4 language model GPUs, $1,468 for each Triton card (2 GPUs each), $140 for the App Servers and $140 for the gateway.
+A Mobile client holds its session on a Socket.IO WebSocket Gateway with 2 instances, which holds 200,000 connections at its defaults (100,000 each), more than the 150,000 sessions. The gateway passes turns to 2 Go App Servers. They call an NVIDIA Triton with the Model type "Embeddings" and a Prompt speed of 50,000 tokens/s for speech to text, a vLLM on GPU with 4 instances and a Prompt speed of 10,000 tokens/s for the language model, and an NVIDIA Triton with the Model type "Classifier" and a Prompt speed of 50,000 tokens/s for text to speech. This costs about $6,152 per month: $2,936 for the 4 language model GPUs, $1,468 for each Triton card (2 GPUs each), $140 for the App Servers and $140 for the gateway.
 
-On a normal evening the 64 language model slots are about 15% busy, so replies are written at close to the full 80 tokens a second. The p95 is about 818 ms, with no errors and every session connected.
+The faster prompt speeds take the long turn's prompt reading from 90 + 90 ms to 9 + 45 ms. On a normal evening the 64 language model slots are about 14% busy, so replies are written at close to the full 80 tokens a second. The p95 is about 712 ms, with no errors and every session connected.
 
-When the language model slows down by 300 ms, each call holds its slot 0.3 s longer, about 6 more busy slots: still under a third of 64. The p95 rises to about 1,079 ms, under the limit, with no errors. If the slowdown hit one of the speech cards instead, it would add the same 300 ms and nothing else.
+When the language model slows down by 300 ms, each call holds its slot 0.3 s longer, about 6 more busy slots: still under a third of 64. The p95 rises to about 977 ms, under the limit, with no errors. If the slowdown hit one of the speech cards instead, it would add the same 300 ms and nothing else.
 
-When the turns triple, about 30 of the 64 slots are busy, and replies are written at about three quarters of the full speed. The p95 is about 851 ms, with no errors.
+When the turns triple, about 30 of the 64 slots are busy, and replies are written at about three quarters of the full speed. The p95 is about 741 ms, with no errors.
 
 For the cost challenge, a proof design comes in at $4,614, 75% of the reference's cost, at the 75% target. It keeps the same shape with 3 language model GPUs instead of 4, one Triton instance for speech to text and one App Server instance.
 

@@ -38,7 +38,7 @@
         "y": 0
       },
       "props": {
-        "call_timeout_ms": 70,
+        "call_timeout_ms": 60,
         "concurrency": 256,
         "instances": 7
       },

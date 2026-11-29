@@ -40,7 +40,7 @@
       "props": {
         "instances": 8,
         "concurrency": 256,
-        "call_timeout_ms": 70
+        "call_timeout_ms": 60
       },
       "group_id": null
     },

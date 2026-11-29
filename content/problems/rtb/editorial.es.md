@@ -8,11 +8,11 @@ Las pruebas ocultas se llevan ese margen. Cuando un pujador grande se vuelve len
 
 ## El diseño de referencia
 
-Un AWS ALB reparte las subastas entre 8 Servidores de aplicaciones Go, cada uno con una Concurrencia por instancia de 256 y un Tiempo límite de llamada de 70 ms. Leen los perfiles de una Caché Redis con 16 GB de memoria. Cuesta unos 780 $ al mes: 560 $ por los Servidores de aplicaciones, 195 $ por Redis y 25 $ por el ALB. En una hora normal el p95 es de unos 76 ms y el p99 de unos 82 ms, sin errores, y los Servidores de aplicaciones están ocupados en torno a un 39 %.
+Un AWS ALB reparte las subastas entre 8 Servidores de aplicaciones Go, cada uno con una Concurrencia por instancia de 256 y un Tiempo límite de llamada de 60 ms. Leen los perfiles de una Caché Redis con 16 GB de memoria. Cuesta unos 780 $ al mes: 560 $ por los Servidores de aplicaciones, 195 $ por Redis y 25 $ por el ALB. En una hora normal el p95 es de unos 69 ms y el p99 de unos 76 ms, sin errores, y los Servidores de aplicaciones están ocupados en torno a un 39 %.
 
-«Un pujador grande se vuelve lento» añade 80 ms a los pujadores a partir del segundo 20, durante 30 segundos. El p95 sube a unos 86 ms y el p99 a unos 93 ms, sin errores: las pujas que tardan más de 70 ms se descartan, la subasta se cierra a tiempo con las pujas que tiene y el hueco vuelve a quedar libre. Como el paso de los pujadores es opcional, una puja descartada no es un error.
+«Un pujador grande se vuelve lento» añade 80 ms a los pujadores a partir del segundo 20, durante 30 segundos. El p95 sube a unos 76 ms y el p99 a unos 82 ms, sin errores: las pujas que tardan más de 60 ms se descartan, la subasta se cierra a tiempo con las pujas que tiene y el hueco vuelve a quedar libre. Como el paso de los pujadores es opcional, una puja descartada no es un error.
 
-«Horario de máxima audiencia» duplica el tráfico a partir del segundo 15, durante 30 segundos. 2048 huecos bastan: el p95 se queda en unos 76 ms, sin errores.
+«Horario de máxima audiencia» duplica el tráfico a partir del segundo 15, durante 30 segundos. 2048 huecos bastan: el p95 se queda en unos 69 ms, sin errores.
 
 Para el reto de coste, un diseño de prueba se queda en el 72 % del coste de la referencia, por debajo del objetivo del 75 %. Mantiene la misma forma y el mismo Tiempo límite de llamada, con menos instancias de Servidor de aplicaciones y un Redis mucho más pequeño.
 

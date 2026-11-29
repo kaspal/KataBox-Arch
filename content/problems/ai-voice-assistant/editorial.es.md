@@ -16,13 +16,13 @@ Las pruebas ocultas se llevan el tiempo de sobra. «Un modelo va 300 ms más len
 
 ## El diseño de referencia
 
-Un Cliente móvil mantiene su sesión en un Gateway de WebSocket Socket.IO con 2 instancias, que con sus valores por defecto aguanta 200 000 conexiones (100 000 cada una), más que las 150 000 sesiones. El gateway pasa los turnos a 2 Servidores de aplicaciones Go. Estos llaman a un NVIDIA Triton con el Tipo de modelo «Embeddings» para la voz a texto, a un vLLM en GPU con 4 instancias para el modelo de lenguaje, y a un NVIDIA Triton con el Tipo de modelo «Clasificador» y una Velocidad del prompt de 50 000 tokens/s para el texto a voz. Cuesta unos 6152 $ al mes: 2936 $ por las 4 GPU del modelo de lenguaje, 1468 $ por cada tarjeta Triton (2 GPU cada una), 140 $ por los Servidores de aplicaciones y 140 $ por el gateway.
+Un Cliente móvil mantiene su sesión en un Gateway de WebSocket Socket.IO con 2 instancias, que con sus valores por defecto aguanta 200 000 conexiones (100 000 cada una), más que las 150 000 sesiones. El gateway pasa los turnos a 2 Servidores de aplicaciones Go. Estos llaman a un NVIDIA Triton con el Tipo de modelo «Embeddings» y una Velocidad del prompt de 50 000 tokens/s para la voz a texto, a un vLLM en GPU con 4 instancias y una Velocidad del prompt de 10 000 tokens/s para el modelo de lenguaje, y a un NVIDIA Triton con el Tipo de modelo «Clasificador» y una Velocidad del prompt de 50 000 tokens/s para el texto a voz. Cuesta unos 6152 $ al mes: 2936 $ por las 4 GPU del modelo de lenguaje, 1468 $ por cada tarjeta Triton (2 GPU cada una), 140 $ por los Servidores de aplicaciones y 140 $ por el gateway.
 
-En una tarde normal, los 64 huecos del modelo de lenguaje están ocupados en torno al 15 %, así que las respuestas se escriben casi a los 80 tokens por segundo completos. El p95 es de unos 818 ms, sin errores y con todas las sesiones conectadas.
+Las velocidades del prompt más altas bajan la lectura del prompt del turno largo de 90 + 90 ms a 9 + 45 ms. En una tarde normal, los 64 huecos del modelo de lenguaje están ocupados en torno al 14 %, así que las respuestas se escriben casi a los 80 tokens por segundo completos. El p95 es de unos 712 ms, sin errores y con todas las sesiones conectadas.
 
-Cuando el modelo de lenguaje va 300 ms más lento, cada llamada ocupa su hueco 0,3 s más, unos 6 huecos ocupados más: todavía menos de un tercio de 64. El p95 sube a unos 1079 ms, por debajo del límite, sin errores. Si la lentitud cayera en una de las tarjetas de voz, sumaría los mismos 300 ms y nada más.
+Cuando el modelo de lenguaje va 300 ms más lento, cada llamada ocupa su hueco 0,3 s más, unos 6 huecos ocupados más: todavía menos de un tercio de 64. El p95 sube a unos 977 ms, por debajo del límite, sin errores. Si la lentitud cayera en una de las tarjetas de voz, sumaría los mismos 300 ms y nada más.
 
-Cuando los turnos se triplican, hay unos 30 de los 64 huecos ocupados, y las respuestas se escriben a unos tres cuartos de la velocidad completa. El p95 es de unos 851 ms, sin errores.
+Cuando los turnos se triplican, hay unos 30 de los 64 huecos ocupados, y las respuestas se escriben a unos tres cuartos de la velocidad completa. El p95 es de unos 741 ms, sin errores.
 
 Para el reto de coste, un diseño de prueba se queda en 4614 $, el 75 % del coste de la referencia, justo en el objetivo del 75 %. Mantiene la misma forma con 3 GPU para el modelo de lenguaje en lugar de 4, una instancia de Triton para la voz a texto y una instancia de Servidor de aplicaciones.
 

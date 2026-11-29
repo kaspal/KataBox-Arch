@@ -8,4 +8,4 @@ Una puja que llega cuando la subasta ya se ha cerrado no vale nada, así que no 
 
 ## 3
 
-Pon un AWS ALB delante de Servidores de aplicaciones Go que leen los perfiles de una Caché Redis. Pon el Tiempo límite de llamada de los Servidores de aplicaciones en unos 70 ms, muy por dentro del objetivo de p95 de 100 ms pero por encima de los 30 ms habituales de los pujadores. 8 instancias con una Concurrencia por instancia de 256 dejan margen para el doble del tráfico normal.
+Pon un AWS ALB delante de Servidores de aplicaciones Go que leen los perfiles de una Caché Redis. Pon el Tiempo límite de llamada de los Servidores de aplicaciones en unos 60 ms, muy por dentro del objetivo de p95 de 100 ms pero por encima de los 30 ms habituales de los pujadores. 8 instancias con una Concurrencia por instancia de 256 dejan margen para el doble del tráfico normal.

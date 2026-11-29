@@ -8,9 +8,9 @@ The hidden tests change those numbers. On Black Friday the traffic triples for 3
 
 ## The reference design
 
-Partner servers (B2B) send every request to an AWS ALB, which spreads it over 6 Go API instances with a Call timeout of 40 ms. For a score, the API reads the card's features from a Redis cache with 16 GB of Memory, then calls an NVIDIA Triton Model Inference card with 2 instances and Model type set to Classifier. For an event, the API publishes to an Apache Kafka stream with 24 Partitions; Apache Flink, with 2 instances, consumes it and writes the updated features to the same Redis. This costs about $2,401 per month, and the GPUs are most of it: Triton is $1,468, the API $420, Redis $195, Kafka $153, Flink $140 and the ALB $25. On a normal day the p95 is about 28 ms, with no errors, and the GPUs are about 13% busy.
+Partner servers (B2B) send every request to an AWS ALB, which spreads it over 6 Go API instances with a Call timeout of 30 ms. For a score, the API reads the card's features from a Redis cache with 16 GB of Memory, then calls an NVIDIA Triton Model Inference card with 2 instances and Model type set to Classifier. For an event, the API publishes to an Apache Kafka stream with 24 Partitions; Apache Flink, with 2 instances, consumes it and writes the updated features to the same Redis. This costs about $2,401 per month, and the GPUs are most of it: Triton is $1,468, the API $420, Redis $195, Kafka $153, Flink $140 and the ALB $25. On a normal day the p95 is about 28 ms, with no errors, and the GPUs are about 13% busy.
 
-"The model server slows down" adds 80 ms to every model call from 20 seconds in, for 30 seconds. With the Call timeout, the API stops waiting after 40 ms: a late score is dropped and the rules decide, so the payment still succeeds. The p95 rises to about 53 ms, with no errors.
+"The model server slows down" adds 80 ms to every model call from 20 seconds in, for 30 seconds. With the Call timeout, the API stops waiting after 30 ms: a late score is dropped and the rules decide, so the payment still succeeds. The p95 rises to about 44 ms, with no errors.
 
 "Black Friday" triples the traffic from 15 seconds in, for 30 seconds. There is room for it everywhere: the p95 stays at about 28 ms, with no errors.
 

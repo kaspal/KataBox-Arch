@@ -8,4 +8,4 @@ Elige modelos con un tiempo fijo de arranque pequeño: el primer token de las AP
 
 ## 3
 
-Un Cliente móvil se conecta por un enlace WebSocket a un Gateway de WebSocket Socket.IO (2 instancias), que pasa los turnos a 2 Servidores de aplicaciones Go. Los Servidores de aplicaciones llaman a tres tarjetas de Inferencia de modelos: un NVIDIA Triton con el Tipo de modelo «Embeddings» para la voz a texto, un vLLM en GPU con 4 instancias para el modelo de lenguaje, y un NVIDIA Triton con el Tipo de modelo «Clasificador» y una Velocidad del prompt de 50 000 tokens/s para el texto a voz.
+Un Cliente móvil se conecta por un enlace WebSocket a un Gateway de WebSocket Socket.IO (2 instancias), que pasa los turnos a 2 Servidores de aplicaciones Go. Los Servidores de aplicaciones llaman a tres tarjetas de Inferencia de modelos: un NVIDIA Triton con el Tipo de modelo «Embeddings» y una Velocidad del prompt de 50 000 tokens/s para la voz a texto, un vLLM en GPU con 4 instancias y una Velocidad del prompt de 10 000 tokens/s para el modelo de lenguaje, y un NVIDIA Triton con el Tipo de modelo «Clasificador» y una Velocidad del prompt de 50 000 tokens/s para el texto a voz.
