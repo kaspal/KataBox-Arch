@@ -41,7 +41,7 @@ pub fn open_url(url: &str) -> Result<(), AppError> {
 #[cfg(not(windows))]
 pub fn open_url(_url: &str) -> Result<(), AppError> {
     Err(AppError::new(
-        AppErrorCode::KataboxMissing,
+        AppErrorCode::OpenUnsupported,
         "opening KataBox isn't supported on this system yet",
     ))
 }

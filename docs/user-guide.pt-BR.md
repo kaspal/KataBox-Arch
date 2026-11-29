@@ -83,7 +83,7 @@ A aba **Enunciado** reúne tudo o que o problema diz:
 - **Tráfego**: os tipos de requisição e a parcela de cada um na carga.
 - **Provedores externos**, nos problemas que chamam um (por exemplo, um provedor de pagamentos): a latência mediana e p99 e o limite de requisições.
 - **Testes**: cada teste com nome e duração. Alguns são marcados como **oculto**: você vê o nome, mas não o tráfego nem as falhas, até resolver o problema.
-- **Relacionado no KataBox**: temas do Learn e problemas do KataBox que praticam os algoritmos por trás deste. O KataBox é um app separado. Clique em um título para abrir aquela página no KataBox, se ele estiver instalado (no Windows). Se não estiver, o quadro diz "O KataBox não está instalado, então isto não pode ser aberto.".
+- **Relacionado no KataBox**: temas do Learn e problemas do KataBox que praticam os algoritmos por trás deste. O KataBox é um app separado. Clique em um título para abrir aquela página no KataBox, se ele estiver instalado (no Windows). Se não estiver, o quadro diz "O KataBox não está instalado, então isto não pode ser aberto.". Em outros sistemas ele diz "Abrir o KataBox ainda não é possível neste sistema.".
 - **Dicas**: três por problema, liberadas uma de cada vez com **Mostrar a dica 1**, **Mostrar a dica 2** e **Mostrar a dica 3**. Cada uma revela um pouco mais.
 - **Solução comentada**: a solução explicada. Ela aparece quando você resolve o problema.
 

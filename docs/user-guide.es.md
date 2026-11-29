@@ -83,7 +83,7 @@ La pestaña **Enunciado** reúne todo lo que te dice el problema:
 - **Tráfico**: los tipos de petición y su parte de la carga.
 - **Proveedores externos**, en los problemas que llaman a uno (por ejemplo, un proveedor de pagos): su latencia mediana y p99 y su límite de peticiones.
 - **Pruebas**: cada prueba con su nombre y su duración. Algunas están marcadas como **oculta**: ves su nombre, pero no su tráfico ni sus fallos, hasta que resuelves el problema.
-- **Relacionado en KataBox**: temas de Learn y problemas de KataBox que practican los algoritmos que hay detrás. KataBox es una app aparte. Pulsa un título para abrir esa página en KataBox, si está instalado (en Windows). Si no lo está, el recuadro dice «KataBox no está instalado, así que no se puede abrir.».
+- **Relacionado en KataBox**: temas de Learn y problemas de KataBox que practican los algoritmos que hay detrás. KataBox es una app aparte. Pulsa un título para abrir esa página en KataBox, si está instalado (en Windows). Si no lo está, el recuadro dice «KataBox no está instalado, así que no se puede abrir.». En otros sistemas dice «Abrir KataBox aún no es posible en este sistema.».
 - **Pistas**: tres por problema, que se desbloquean de una en una con **Mostrar la pista 1**, **Mostrar la pista 2** y **Mostrar la pista 3**. Cada una revela un poco más.
 - **Solución comentada**: la solución explicada. Aparece cuando has resuelto el problema.
 

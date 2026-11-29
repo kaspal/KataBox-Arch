@@ -82,7 +82,7 @@ The **Brief** tab holds everything the problem tells you:
 - **Traffic**: the kinds of request and their share of the load.
 - **External providers**, on problems that call one (for example a payment provider): its median and p99 latency and its rate limit.
 - **Tests**: every test by name and length. Some are marked **hidden**: you see their names, but not their traffic or failures, until you solve the problem.
-- **Related in KataBox**: KataBox Learn topics and problems that practise the algorithms behind this one. KataBox is a separate app. Click a title to open that page in KataBox, if it is installed (on Windows). If it isn't, the box says "KataBox isn't installed, so this can't open."
+- **Related in KataBox**: KataBox Learn topics and problems that practise the algorithms behind this one. KataBox is a separate app. Click a title to open that page in KataBox, if it is installed (on Windows). If it isn't, the box says "KataBox isn't installed, so this can't open." On other systems it says "Opening KataBox isn't supported on this system yet."
 - **Hints**: three per problem, unlocked one at a time with **Show hint 1**, **Show hint 2** and **Show hint 3**. Each one gives away a little more.
 - **Editorial**: the worked solution. It appears once you have solved the problem.
 

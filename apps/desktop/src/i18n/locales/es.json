@@ -81,7 +81,8 @@
     "lesson_invalid": "No se pudo exportar ni comprobar la lección.",
     "challenge_locked": "El reto de coste se abre cuando el problema está resuelto.",
     "katabox_missing": "KataBox no está instalado, así que no se puede abrir. Instala KataBox para practicarlo.",
-    "unavailable_web": "Esto no está en el visor web: abre el diseño en la aplicación KataBox Arch."
+    "unavailable_web": "Esto no está en el visor web: abre el diseño en la aplicación KataBox Arch.",
+    "open_unsupported": "Abrir KataBox aún no es posible en este sistema."
   },
   "files": {
     "unsaved": {
