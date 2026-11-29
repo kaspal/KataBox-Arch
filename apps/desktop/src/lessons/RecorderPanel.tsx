@@ -21,7 +21,7 @@ const METRICS: CalloutMetric[] = ["p95_ms", "error_rate", "throughput_rps", "cos
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <label className="grid gap-1 text-xs text-muted-foreground">
+    <label className="grid min-w-0 gap-1 text-xs text-muted-foreground">
       <span>{label}</span>
       {children}
     </label>
@@ -68,7 +68,7 @@ function StepEditor({ i }: { i: number }) {
   };
   return (
     <div className="grid gap-2 rounded-lg border border-line bg-background p-2" data-testid="recorder-editor">
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-2">
         <Field label={t("recorder.titleEn")}>
           <Input value={step.title} onChange={(e) => set({ title: e.target.value })} data-testid="recorder-step-title" />
         </Field>
@@ -85,13 +85,14 @@ function StepEditor({ i }: { i: number }) {
           <Input value={step.snapshot} onChange={(e) => set({ snapshot: e.target.value })} className="font-mono" data-testid="recorder-step-snapshot" />
         </Field>
         <Field label={t("recorder.focus")}>
-          <div className="flex items-center gap-2">
+          <div className="flex min-w-0 items-center gap-2">
             <span className="min-w-0 flex-1 truncate font-mono text-xs text-foreground" title={step.focus.join(", ")}>
               {step.focus.length ? step.focus.join(", ") : t("recorder.focusNone")}
             </span>
             <Button
               size="sm"
               variant="outline"
+              className="shrink-0"
               onClick={() => {
                 const ids = new Set(step.design.nodes.map((n) => n.id));
                 set({ focus: useEditor.getState().selection.filter((id) => ids.has(id)) });
@@ -126,7 +127,7 @@ function StepEditor({ i }: { i: number }) {
           <Input type="number" min={0} value={step.run?.start_s ?? 0} onChange={(e) => setRun({ start_s: Math.max(0, Number(e.target.value) || 0) })} />
         </Field>
       </div>
-      <div className="grid grid-cols-4 items-end gap-2">
+      <div className="grid grid-cols-[repeat(4,minmax(0,1fr))] items-end gap-2">
         <Field label={t("recorder.metric")}>
           <select
             className={select}
@@ -197,24 +198,24 @@ function StepRow({ step, i, count }: { step: RecorderStep; i: number; count: num
   const { moveStep, removeStep, setEditing } = useRecorder.getState();
   return (
     <li className="grid gap-1" data-testid="recorder-step">
-      <div className="flex items-center gap-1.5 text-sm">
+      <div className="flex min-w-0 items-center gap-1 text-sm">
         <span className="w-5 font-mono text-xs text-muted-foreground">{i + 1}.</span>
         <span className="min-w-0 flex-1 truncate">{step.title || t("recorder.untitled")}</span>
-        <span className="font-mono text-[11px] text-muted-foreground">{step.snapshot}</span>
-        <span className="font-mono text-[11px] text-muted-foreground">{runLabel(step.run)}</span>
-        <Button size="icon" variant="ghost" className="size-7" aria-label={t("recorder.up")} disabled={i === 0} onClick={() => moveStep(i, -1)}>
+        <span className="max-w-[8rem] truncate font-mono text-[11px] text-muted-foreground" title={step.snapshot}>{step.snapshot}</span>
+        <span className="max-w-[7rem] truncate font-mono text-[11px] text-muted-foreground" title={runLabel(step.run)}>{runLabel(step.run)}</span>
+        <Button size="icon" variant="ghost" className="size-7 shrink-0" aria-label={t("recorder.up")} disabled={i === 0} onClick={() => moveStep(i, -1)}>
           <ArrowUp aria-hidden className="size-3.5" />
         </Button>
-        <Button size="icon" variant="ghost" className="size-7" aria-label={t("recorder.down")} disabled={i === count - 1} onClick={() => moveStep(i, 1)}>
+        <Button size="icon" variant="ghost" className="size-7 shrink-0" aria-label={t("recorder.down")} disabled={i === count - 1} onClick={() => moveStep(i, 1)}>
           <ArrowDown aria-hidden className="size-3.5" />
         </Button>
-        <Button size="icon" variant="ghost" className="size-7" aria-label={t("recorder.edit")} aria-pressed={editing} onClick={() => setEditing(editing ? null : i)}>
+        <Button size="icon" variant="ghost" className="size-7 shrink-0" aria-label={t("recorder.edit")} aria-pressed={editing} onClick={() => setEditing(editing ? null : i)}>
           <Pencil aria-hidden className="size-3.5" />
         </Button>
         <Button
           size="icon"
           variant="ghost"
-          className="size-7"
+          className="size-7 shrink-0"
           aria-label={t("recorder.show")}
           onClick={() => {
             useEditor.getState().loadUnsaved(step.design);
@@ -223,7 +224,7 @@ function StepRow({ step, i, count }: { step: RecorderStep; i: number; count: num
         >
           <CircleDot aria-hidden className="size-3.5" />
         </Button>
-        <Button size="icon" variant="ghost" className="size-7" aria-label={t("recorder.delete")} onClick={() => removeStep(i)}>
+        <Button size="icon" variant="ghost" className="size-7 shrink-0" aria-label={t("recorder.delete")} onClick={() => removeStep(i)}>
           <Trash2 aria-hidden className="size-3.5" />
         </Button>
       </div>
@@ -349,8 +350,8 @@ export function RecorderPanel() {
         </Button>
       </div>
       {open && (
-        <div className="grid min-h-0 gap-3 overflow-y-auto p-3">
-          <div className="grid grid-cols-[1fr_5rem_auto] items-end gap-2">
+        <div className="grid min-h-0 gap-3 overflow-y-auto overflow-x-hidden p-3">
+          <div className="grid grid-cols-[minmax(0,1fr)_5rem_auto] items-end gap-2">
             <Field label={t("recorder.id")}>
               <Input value={meta.id} onChange={(e) => setMeta({ id: e.target.value.trim() })} className="font-mono" placeholder="news-feed-fan-out" data-testid="recorder-id" />
             </Field>
