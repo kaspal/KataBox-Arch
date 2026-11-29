@@ -134,7 +134,7 @@ describe("lesson recorder (L0)", () => {
     fireEvent.change(within(panel).getByTestId("recorder-id"), { target: { value: "my-lesson" } });
     fireEvent.click(exportBtn);
     expect(await within(panel).findByTestId("recorder-exported")).toHaveTextContent("Wrote 2 files to samples/my-lesson.");
-    const sent = fake().api.lessonExport.mock.calls[0][0];
+    const sent = vi.mocked(fake().api.lessonExport).mock.calls[0][0];
     expect(sent.id).toBe("my-lesson");
     expect(sent.steps[0]).not.toHaveProperty("measure");
     expect(sent.steps[0]).not.toHaveProperty("key");
@@ -149,7 +149,7 @@ describe("lesson recorder (L0)", () => {
 
   it("shows a refused export by its error code", async () => {
     const panel = await openSandboxWithRecorder();
-    fake().api.lessonExport.mockRejectedValueOnce({ code: "dev_only", message: "x" });
+    vi.mocked(fake().api.lessonExport).mockRejectedValueOnce({ code: "dev_only", message: "x" });
     act(() => useEditor.getState().load(design(["client", "app"]), null));
     fireEvent.click(within(panel).getByTestId("recorder-record"));
     await waitFor(() => expect(within(panel).getAllByTestId("recorder-step")).toHaveLength(1));
