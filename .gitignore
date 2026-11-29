@@ -15,3 +15,6 @@ __pycache__/
 # Local only: handoff notes between the planning chat and Claude Code, and per-user Claude settings.
 .handoff/
 .claude/settings.local.json
+# The web viewer (M13): wasm-bindgen output and the gallery, built from crates/ka-web and content/.
+apps/web/src/wasm/
+apps/web/src/samples.json

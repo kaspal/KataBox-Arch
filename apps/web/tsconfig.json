@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "paths": {
+      "@/lib/api": ["./src/webApi.ts"],
+      "@web/*": ["./src/*"],
+      "@/*": ["../desktop/src/*"],
+      "react": ["../desktop/node_modules/@types/react"],
+      "react/*": ["../desktop/node_modules/@types/react/*"]
+    },
+    "types": ["vite/client", "node"]
+  },
+  "include": ["src"]
+}

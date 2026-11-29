@@ -15,6 +15,7 @@ pub mod estimate;
 pub mod flaw;
 pub mod guide;
 pub mod interview;
+pub mod kbarch;
 pub mod lesson;
 pub mod mermaid;
 pub mod numbers;

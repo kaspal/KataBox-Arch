@@ -80,7 +80,8 @@
     "dev_only": "O gravador de lições só funciona em builds de desenvolvimento.",
     "lesson_invalid": "Não foi possível exportar ou verificar a lição.",
     "challenge_locked": "O desafio de custo abre quando o problema for resolvido.",
-    "katabox_missing": "O KataBox não está instalado, então isto não pode ser aberto. Instale o KataBox para praticar."
+    "katabox_missing": "O KataBox não está instalado, então isto não pode ser aberto. Instale o KataBox para praticar.",
+    "unavailable_web": "Isto não está no visualizador web: abra o design no aplicativo KataBox Arch."
   },
   "files": {
     "unsaved": {
@@ -1232,7 +1233,8 @@
     "saveSvg": "Salvar como imagem SVG…",
     "savePng": "Salvar como imagem PNG…",
     "saveWebm": "Salvar animação (WebM)…",
-    "webmUnsupported": "A visualização web deste sistema não consegue gravar vídeo."
+    "webmUnsupported": "A visualização web deste sistema não consegue gravar vídeo.",
+    "shareCopyFailed": "Não foi possível copiar o link. Selecione-o abaixo e copie:"
   },
   "katabox": {
     "title": "Relacionado no KataBox",
@@ -1492,5 +1494,26 @@
     "locked": "Ainda não: {{group}}, {{tier}}, {{done}} de {{needed}}",
     "done": "conquistada",
     "local": "As conquistas são obtidas neste computador a partir do que você fez. Nada é enviado a lugar nenhum."
+  },
+  "web": {
+    "viewer": "visualizador",
+    "gallery": "Lições",
+    "download": "Baixar .kbarch",
+    "light": "Tema claro",
+    "dark": "Tema escuro",
+    "view": "Visão",
+    "cards_one": "{{count}} cartão",
+    "cards_other": "{{count}} cartões",
+    "error": {
+      "not_a_link": "Este endereço não contém um design.",
+      "bad_version": "Este link foi criado por uma versão mais nova do KataBox Arch; abra-o lá ou peça o arquivo .kbarch.",
+      "bad_encoding": "Este link está danificado (cortado ou alterado). Peça o link de novo ou o arquivo .kbarch.",
+      "too_large": "Este design é grande demais para um link. Peça o arquivo .kbarch.",
+      "invalid_file": "Este link não contém um design válido.",
+      "newer_file_schema": "Este design foi salvo por uma versão mais nova do KataBox Arch.",
+      "invalid_design": "Este design tem problemas que o simulador não consegue executar.",
+      "too_many_nodes": "Este design tem mais de 150 cartões, mais do que cabe em um link."
+    },
+    "shared": "Design compartilhado"
   }
 }

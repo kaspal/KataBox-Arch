@@ -9,6 +9,7 @@ import type { Registry } from "@/bindings";
 import { useReportError } from "@/app/dialogs";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { showNotice } from "@/app/dialogs";
 import { api } from "@/lib/api";
 import { SHARE_LINKS_ENABLED, ShareTooLarge, shareLink } from "@/lib/share";
 import { useRegistry } from "@/lib/queries";
@@ -54,7 +55,13 @@ export function ExportMenu() {
   const share = async () => {
     try {
       const link = await shareLink(await api.sharePayload(design()));
-      await navigator.clipboard.writeText(link);
+      try {
+        await navigator.clipboard.writeText(link);
+      } catch {
+        // No clipboard (a permission, an old web view): show the link to copy by hand.
+        showNotice(t("export.shareCopyFailed"), link);
+        return;
+      }
       setLinked(true);
       setTimeout(() => setLinked(false), 2000);
     } catch (e) {

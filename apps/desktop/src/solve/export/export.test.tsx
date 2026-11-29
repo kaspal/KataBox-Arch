@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { screen, waitFor } from "@testing-library/react";
 import { useFakeApi } from "@/test/mockApi";
 import { renderApp } from "@/test/renderApp";
+import { SHARE_BASE, readShareLink } from "@/lib/share";
 
 vi.mock("@/lib/api", async () => (await import("@/test/mockApi")).apiModule);
 
@@ -25,11 +26,24 @@ describe("the Export menu", () => {
     expect(vi.mocked(fake().api.saveMermaid).mock.calls[0]![2]).toMatch(/\.mmd$/);
   });
 
-  it("doesn't offer a share link until the web viewer that opens it ships (H6)", async () => {
+  it("copies a share link the web viewer opens (A7/M13.4)", async () => {
     const { user } = renderApp("/sandbox");
     await user.click(await screen.findByTestId("export-menu"));
-    expect(await screen.findByRole("menuitem", { name: "Copy as Mermaid" })).toBeInTheDocument();
-    expect(screen.queryByTestId("export-share-link")).not.toBeInTheDocument();
+    await user.click(await screen.findByTestId("export-share-link"));
+    // user-event's clipboard stub holds what the app copied.
+    await waitFor(async () => expect(await navigator.clipboard.readText()).toContain("#v1."));
+    const link = await navigator.clipboard.readText();
+    expect(link.startsWith(`${SHARE_BASE}#v1.`)).toBe(true);
+    // The link decodes back to the design Rust gave.
+    expect(JSON.parse(await readShareLink(link)).nodes).toEqual(expect.any(Array));
+  });
+
+  it("shows the link to copy by hand when there is no clipboard", async () => {
+    const { user } = renderApp("/sandbox");
+    vi.spyOn(navigator.clipboard, "writeText").mockRejectedValue(new Error("denied"));
+    await user.click(await screen.findByTestId("export-menu"));
+    await user.click(await screen.findByTestId("export-share-link"));
+    expect(await screen.findByTestId("notice")).toHaveTextContent(SHARE_BASE);
   });
 
   it("saves the design as an SVG image through Rust", async () => {
