@@ -982,7 +982,8 @@
     },
     "view": "Vista",
     "view2d": "2D",
-    "viewIso": "Iso"
+    "viewIso": "Iso",
+    "busiest": "Más ocupado: {{name}}"
   },
   "samples": {
     "steps_one": "{{count}} paso",
@@ -1027,8 +1028,8 @@
     "interviewTip": "Consejo para la entrevista",
     "sources": "Fuentes",
     "sourcesUnchecked": "Documentación del fabricante para abrir en tu navegador. Los enlaces aún no se han comprobado.",
-    "yes": "sí",
-    "no": "no",
+    "yes": "Sí",
+    "no": "No",
     "simField": {
       "servers_per_instance": "Trabajo en paralelo por nodo",
       "service_ms": "Tiempo de servicio",
@@ -1078,7 +1079,8 @@
     "result": "Usa",
     "restart": "Empezar de nuevo",
     "notFound": "No existe esa guía",
-    "notFoundBody": "Esta guía de decisión no existe."
+    "notFoundBody": "Esta guía de decisión no existe.",
+    "problemsUsing": "Problemas que lo usan"
   },
   "glossary": {
     "title": "Glosario",

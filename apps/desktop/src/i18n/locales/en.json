@@ -982,7 +982,8 @@
     },
     "view": "View",
     "view2d": "2D",
-    "viewIso": "Iso"
+    "viewIso": "Iso",
+    "busiest": "Busiest: {{name}}"
   },
   "samples": {
     "steps_one": "{{count}} step",
@@ -1027,8 +1028,8 @@
     "interviewTip": "Interview tip",
     "sources": "Sources",
     "sourcesUnchecked": "Vendor documentation to open in your browser. The links haven't been checked yet.",
-    "yes": "yes",
-    "no": "no",
+    "yes": "Yes",
+    "no": "No",
     "simField": {
       "servers_per_instance": "Parallel work per node",
       "service_ms": "Service time",
@@ -1078,7 +1079,8 @@
     "result": "Reach for",
     "restart": "Start again",
     "notFound": "No such guide",
-    "notFoundBody": "This decision guide doesn't exist."
+    "notFoundBody": "This decision guide doesn't exist.",
+    "problemsUsing": "Problems that use it"
   },
   "glossary": {
     "title": "Glossary",

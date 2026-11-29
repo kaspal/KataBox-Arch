@@ -2,6 +2,10 @@
 // or skip it, how the simulator models it (numbers read from the registry, one column per
 // flavour), the flavours compared, pitfalls, trade-offs, practice, related kinds, an
 // interview tip and the vendor sources. `?section=sim` scrolls to "In the simulator".
+import { ProblemScene } from "@/pages/Home";
+import { forkDesign } from "@/tour/fork";
+import { useEditor } from "@/solve/store";
+import { useNavigate } from "@tanstack/react-router";
 import { contentLang, pick } from "@/lib/lang";
 import { PrintMenu } from "@/print/PrintMenu";
 import { useEffect, useRef, useState } from "react";
@@ -39,13 +43,44 @@ function Card({ title, id, children, className }: { title: string; id?: string; 
   );
 }
 
+/** Screen 16: the entry's first simulator values as chips (its default flavour), next to the prose. */
+function KeyNumbers({ page, spec }: { page: GuidePage; spec: KindSpec }) {
+  const { t, i18n } = useTranslation();
+  const first = spec.flavours[0]?.flavour;
+  if (!first || page.entry.sim.length === 0) return null;
+  return (
+    <ul className="mb-3 flex flex-wrap gap-2" data-testid="key-numbers">
+      {page.entry.sim.slice(0, 3).map((row, i) => (
+        <li key={i} className="inline-flex items-baseline gap-1.5 rounded-full border border-ol bg-chip px-3 py-1 text-xs">
+          <span className="text-muted-foreground">{simLabel(t, row)}</span>
+          <span className="font-mono font-semibold tabular-nums">{simValue(t, i18n.language, spec, first, row)}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Screen 16: a "yes"/"no" cell reads as ✓/✕ with its words. */
+export function YesNo({ text }: { text: string }) {
+  const { t } = useTranslation();
+  const yes = /^(yes|sí|si|sim)\b/i.test(text.trim());
+  const no = /^(no|não|nao)\b/i.test(text.trim());
+  if (!yes && !no) return <>{text}</>;
+  return (
+    <span className="inline-flex items-start gap-1">
+      {yes ? <Check aria-label={t("guide.yes")} className="mt-0.5 size-3.5 shrink-0 text-green" /> : <X aria-label={t("guide.no")} className="mt-0.5 size-3.5 shrink-0 text-destructive" />}
+      <span>{text}</span>
+    </span>
+  );
+}
+
 function SimTable({ page, spec }: { page: GuidePage; spec: KindSpec }) {
   const { t, i18n } = useTranslation();
   const es = i18n.language.startsWith("es");
   const flavours = spec.flavours.map((f) => f.flavour);
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-sm" data-testid="sim-table">
+      <table className="w-full text-[13px] leading-snug" data-testid="sim-table">
         <thead>
           <tr className="border-b text-left text-xs text-muted-foreground">
             <th className="py-2 pr-3 font-medium">{t("guide.value")}</th>
@@ -60,15 +95,15 @@ function SimTable({ page, spec }: { page: GuidePage; spec: KindSpec }) {
         <tbody>
           {page.entry.sim.map((row, i) => (
             <tr key={i} className="border-b align-top last:border-0">
-              <th scope="row" className="py-2 pr-3 text-left font-semibold">
+              <th scope="row" className="py-1 pr-3 text-left font-semibold whitespace-nowrap">
                 {simLabel(t, row)}
               </th>
               {flavours.map((f) => (
-                <td key={f} className="py-2 pr-3 font-mono whitespace-nowrap tabular-nums">
+                <td key={f} className="py-1 pr-3 font-mono whitespace-nowrap tabular-nums">
                   {simValue(t, i18n.language, spec, f, row)}
                 </td>
               ))}
-              <td className="py-2 text-muted-foreground">{es ? row.note_es : row.note}</td>
+              <td className="max-w-[22rem] py-1 text-xs text-muted-foreground">{es ? row.note_es : row.note}</td>
             </tr>
           ))}
         </tbody>
@@ -82,6 +117,7 @@ function Entry({ page, registry }: { page: GuidePage; registry: Registry }) {
   const loc = useLocalized();
   const report = useReportError();
   const qc = useQueryClient();
+  const navigate = useNavigate();
   const problems = useProblems();
   const { section } = useSearch({ from: "/guide/$kind" });
   const simRef = useRef<HTMLDivElement>(null);
@@ -155,6 +191,10 @@ function Entry({ page, registry }: { page: GuidePage; registry: Registry }) {
               snapshots: concept.data.snapshots,
             }}
             registry={registry}
+            onTry={(d) => {
+              useEditor.getState().load(forkDesign(d, t("samples.copyName", { title: name })), null);
+              void navigate({ to: "/sandbox" });
+            }}
             onLastStep={() => {
               void api.setConceptPlayed(e.kind).then(() => qc.invalidateQueries({ queryKey: queryKeys.paths }));
             }}
@@ -173,6 +213,7 @@ function Entry({ page, registry }: { page: GuidePage; registry: Registry }) {
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="space-y-6">
           <Card title={t("guide.whatItDoes")}>
+            <KeyNumbers page={page} spec={spec} />
             <Markdown>{L(page.md_en, page.md_es)}</Markdown>
           </Card>
           <div className="grid gap-6 sm:grid-cols-2">
@@ -306,7 +347,7 @@ function Entry({ page, registry }: { page: GuidePage; registry: Registry }) {
                         </th>
                         {L(r.cells, r.cells_es).map((c, i) => (
                           <td key={i} className="py-1.5 pr-2">
-                            {c}
+                            <YesNo text={c} />
                           </td>
                         ))}
                       </tr>
@@ -323,8 +364,9 @@ function Entry({ page, registry }: { page: GuidePage; registry: Registry }) {
                   const s = problems.data?.find((x) => x.id === pid);
                   return (
                     <li key={pid}>
-                      <Link to="/problems/$id" params={{ id: pid }} className="flex items-center justify-between gap-2 py-2 text-sm font-semibold hover:underline">
-                        {s ? loc.title(s) : pid}
+                      <Link to="/problems/$id" params={{ id: pid }} className="flex items-center gap-3 py-2 text-sm font-semibold hover:underline" data-testid="practice-row">
+                        {s && s.pieces.length > 0 && <ProblemScene pieces={s.pieces} className="h-10 w-14 shrink-0" />}
+                        <span className="min-w-0 flex-1">{s ? loc.title(s) : pid}</span>
                         {s && <DifficultyBadge d={s.difficulty} />}
                       </Link>
                     </li>
