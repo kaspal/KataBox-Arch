@@ -15,7 +15,8 @@
 #[allow(unsafe_code)]
 mod pdf;
 // I5: opening a `katabox://` link calls ShellExecuteW: `unsafe` in this module only, with its
-// SAFETY note. Flagged for sign-off like `pdf`.
+// SAFETY note.
+// Maintainer sign-off: I5 `opener` `unsafe` (ShellExecuteW) approved by @kaspal on 2026-11-29.
 #[allow(unsafe_code)]
 mod opener;
 mod window_state;

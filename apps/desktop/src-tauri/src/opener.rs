@@ -1,6 +1,8 @@
 //! I5: open a `katabox://` URL with the system's handler for the scheme (KataBox registers
 //! it when installed; docs/katabox-crosslinks-proposal.md, option A). The URL is built in Rust
 //! from the content's snapshot of KataBox ids (`KataboxLink::url`), never from UI text.
+//!
+//! Maintainer sign-off: I5 `opener` `unsafe` (ShellExecuteW) approved by @kaspal on 2026-11-29.
 
 use ka_app::{AppError, AppErrorCode};
 
