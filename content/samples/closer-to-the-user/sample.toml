@@ -1,0 +1,57 @@
+id = "closer-to-the-user"
+number = 19
+title = "Closer to the user"
+title_es = "Más cerca del usuario"
+summary = "Map tiles served from a CDN edge near the user load faster than tiles fetched from storage. Routes keep their latency budget when the live traffic feed dies, thanks to a short timeout and a circuit breaker."
+summary_es = "Los mosaicos del mapa servidos desde un borde de CDN cerca del usuario cargan más rápido que los que se piden al almacenamiento. Las rutas mantienen su presupuesto de latencia cuando cae el feed de tráfico en vivo, gracias a un timeout corto y un circuit breaker."
+problem = "maps-eta"
+
+[[step]]
+snapshot = "no-cdn.kbarch"
+title = "Tiles from far away"
+title_es = "Mosaicos desde lejos"
+caption = "Seven requests in ten are map tiles, and here every one goes all the way to Amazon S3. The design costs about $3,700 a month, and p95 is about 135 ms."
+caption_es = "Siete de cada diez peticiones son mosaicos del mapa, y aquí cada una viaja hasta Amazon S3. El diseño cuesta unos 3700 $ al mes, y la p95 ronda los 135 ms."
+focus = ["client", "tiles"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", after = 135, target = 250 }
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "A CDN at the edge"
+title_es = "Una CDN en el borde"
+caption = "CloudFront keeps copies of the busy tiles at edge locations near the users, so most tiles never reach S3. p95 drops to about 96 ms. CloudFront bills per request, so the month now costs about $8,300."
+caption_es = "CloudFront guarda copias de los mosaicos más pedidos en puntos de borde cerca de los usuarios, así que la mayoría nunca llega a S3. La p95 baja a unos 96 ms. CloudFront cobra por petición, así que el mes cuesta ahora unos 8300 $."
+focus = ["cdn", "tiles"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", before = 135, after = 96.3, target = 250 }
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "The traffic feed goes down"
+title_es = "Cae el feed de tráfico"
+caption = "At 20 seconds the live traffic feed stops answering for 40 seconds. Every route still waits for it before failing, holding a router slot the whole time. The slots run out and about 12% of requests fail."
+caption_es = "A los 20 segundos el feed de tráfico en vivo deja de responder durante 40 segundos. Cada ruta sigue esperándolo antes de fallar y ocupa un hueco del router todo ese tiempo. Los huecos se agotan y falla cerca del 12 % de las peticiones."
+focus = ["router"]
+run = { test = "feed-down", start_s = 16 }
+callout = { metric = "error_rate", after = 0.123, target = 0.005 }
+
+[[step]]
+snapshot = "timeout.kbarch"
+title = "A 150 ms timeout"
+title_es = "Un timeout de 150 ms"
+caption = "The routers now give up on the feed after 150 ms and use typical road speeds instead. No request fails now. But every route still spends its 150 ms waiting while the feed is down, and p95 climbs to about 320 ms: the latency budget is spent on waiting."
+caption_es = "Ahora los routers abandonan el feed a los 150 ms y usan velocidades típicas. Ya no falla ninguna petición. Pero cada ruta sigue gastando sus 150 ms esperando mientras el feed está caído, y la p95 sube a unos 320 ms: el presupuesto de latencia se va en esperar."
+focus = ["router"]
+run = { test = "feed-down", start_s = 16 }
+callout = { metric = "error_rate", before = 0.123, after = 0, target = 0.005 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "A circuit breaker"
+title_es = "Un circuit breaker"
+caption = "A circuit breaker: once half the calls to the feed fail, the routers stop calling it for a while and answer straight away with typical speeds. Two more router instances add room. p95 falls to about 73 ms."
+caption_es = "Un circuit breaker: cuando falla la mitad de las llamadas al feed, los routers dejan de llamarlo durante un tiempo y responden enseguida con velocidades típicas. Dos instancias más de router dan margen. La p95 baja a unos 73 ms."
+focus = ["router"]
+run = { test = "feed-down", start_s = 16 }
+callout = { metric = "p95_ms", before = 322, after = 73 }

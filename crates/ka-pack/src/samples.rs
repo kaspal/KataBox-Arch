@@ -35,12 +35,22 @@ pub fn load_samples_named(
     registry: &Registry,
     names: &[String],
 ) -> Result<Vec<SampleDir>, Vec<Issue>> {
+    load_stories_named(root, "samples", registry, names)
+}
+
+/// Only the named folders of `samples/` or `concepts/`.
+pub fn load_stories_named(
+    root: &Path,
+    folder: &str,
+    registry: &Registry,
+    names: &[String],
+) -> Result<Vec<SampleDir>, Vec<Issue>> {
     let mut out = Vec::new();
     let mut issues = Vec::new();
     for name in names {
         match load_one(
-            &root.join("samples").join(name),
-            &format!("samples/{name}"),
+            &root.join(folder).join(name),
+            &format!("{folder}/{name}"),
             registry,
         ) {
             Ok(s) => out.push(s),

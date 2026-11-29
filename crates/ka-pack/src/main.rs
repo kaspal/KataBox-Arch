@@ -29,7 +29,8 @@ const USAGE: &str = "usage:
   ka-pack sample-seeds [--problems sample-a,sample-b] [n=20]   every sample callout with a target, on n seeds: same side of the target
   ka-pack sample-measure [--problems sample-a,sample-b]   every sample step's run measured (for writing captions and callouts)
   ka-pack sample-check --problems sample-a,sample-b   structural checks and callouts of these samples only
-  ka-pack sample-format --problems sample-a,sample-b   rewrite these samples in the house style (as the recorder exports)";
+  ka-pack sample-format --problems sample-a,sample-b   rewrite these samples in the house style (as the recorder exports)
+  (the sample-* commands take --kind concepts to work on content/concepts/<kind>/ instead)";
 
 struct Args {
     content: PathBuf,
@@ -67,6 +68,15 @@ fn parse(mut it: impl Iterator<Item = String>) -> Result<Args, String> {
         }
     }
     Ok(a)
+}
+
+/// The authoring commands work on `samples/`, or on `concepts/` with `--kind concepts`.
+fn story_folder(args: &Args) -> &'static str {
+    if args.kind.as_deref() == Some("concepts") {
+        "concepts"
+    } else {
+        "samples"
+    }
 }
 
 fn report(issues: &[Issue]) -> ExitCode {
@@ -331,12 +341,19 @@ fn main() -> ExitCode {
         }
         "sample-check" | "sample-format" => {
             let Some(names) = &args.problems else {
-                eprintln!("{cmd} needs --problems sample-a,sample-b
-{USAGE}");
+                eprintln!(
+                    "{cmd} needs --problems sample-a,sample-b
+{USAGE}"
+                );
                 return ExitCode::FAILURE;
             };
             if cmd == "sample-format" {
-                return match ka_pack::recorder::format_named(&args.content, names, &registry) {
+                return match ka_pack::recorder::format_named(
+                    &args.content,
+                    story_folder(&args),
+                    names,
+                    &registry,
+                ) {
                     Ok(()) => {
                         println!("formatted {} sample(s)", names.len());
                         ExitCode::SUCCESS
@@ -347,7 +364,12 @@ fn main() -> ExitCode {
                     }
                 };
             }
-            match ka_pack::recorder::check_named(&args.content, names, &registry) {
+            match ka_pack::recorder::check_named(
+                &args.content,
+                story_folder(&args),
+                names,
+                &registry,
+            ) {
                 Ok((lines, issues)) => {
                     for l in lines {
                         println!("{l}");
@@ -370,7 +392,12 @@ fn main() -> ExitCode {
             }
         }
         "sample-measure" => {
-            match ka_pack::recorder::measure_samples(&args.content, args.problems.as_deref(), &registry) {
+            match ka_pack::recorder::measure_samples(
+                &args.content,
+                story_folder(&args),
+                args.problems.as_deref(),
+                &registry,
+            ) {
                 Ok(lines) => {
                     for l in lines {
                         println!("{l}");
@@ -391,6 +418,7 @@ fn main() -> ExitCode {
                 .unwrap_or(20);
             match ka_pack::recorder::seed_checks(
                 &args.content,
+                story_folder(&args),
                 args.problems.as_deref(),
                 n,
                 &registry,

@@ -1,0 +1,57 @@
+id = "agents-and-their-tools"
+number = 34
+title = "Agents and their tools"
+title_es = "Agentes y sus herramientas"
+summary = "An agent task is a chain of model and tool calls, and each one holds a worker slot. A time limit on every call and workers sized for the longest chains keep one slow tool from stalling everything."
+summary_es = "Una tarea de agente es una cadena de llamadas al modelo y a herramientas, y cada una ocupa un hueco de worker. Un tiempo límite en cada llamada y workers dimensionados para las cadenas más largas evitan que una herramienta lenta lo pare todo."
+problem = "ai-agent-tools"
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "A chain of calls"
+title_es = "Una cadena de llamadas"
+caption = "Each task is a chain of calls: the Claude API, the orders tool, sometimes the tracking tool, then the model again. The Celery Worker holds one of its 24 slots for the whole chain. On a normal day p95 is about 12 s, under the 25 s target."
+caption_es = "Cada tarea es una cadena de llamadas: la Claude API, la herramienta de pedidos, a veces la de seguimiento y otra vez el modelo. El Celery Worker ocupa uno de sus 24 huecos durante toda la cadena. En un día normal la p95 ronda los 12 s, por debajo del objetivo de 25 s."
+focus = ["agents", "model"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", after = 12100, target = 25000 }
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "One tool slows down"
+title_es = "Una herramienta se vuelve lenta"
+caption = "At 20 seconds the carrier's tracking API starts taking 40 s a call. With no time limit, every task waits for it and keeps its slot. The 24 slots fill, new tasks wait in the Queue behind them, and p95 climbs to about 66 s."
+caption_es = "A los 20 segundos la API de seguimiento del transportista empieza a tardar 40 s por llamada. Sin tiempo límite, cada tarea la espera y conserva su hueco. Los 24 huecos se llenan, las tareas nuevas esperan en la cola detrás, y la p95 sube a unos 66 s."
+focus = ["queue", "agents"]
+run = { test = "slow-tool", start_s = 16 }
+callout = { metric = "p95_ms", after = 66400, target = 25000 }
+
+[[step]]
+snapshot = "timeout.kbarch"
+title = "A time limit on every call"
+title_es = "Un tiempo límite en cada llamada"
+caption = "Now the Worker gives every call a timeout: after 8,000 ms it stops waiting. Tracking is optional, so the agent answers from the order record and frees the slot. The same slowdown ends with p95 at about 19 s."
+caption_es = "Ahora el Worker pone un timeout a cada llamada: a los 8000 ms deja de esperar. El seguimiento es opcional, así que el agente responde con los datos del pedido y libera el hueco. La misma ralentización termina con la p95 en unos 19 s."
+focus = ["agents"]
+run = { test = "slow-tool", start_s = 16 }
+callout = { metric = "p95_ms", before = 66400, after = 19100 }
+
+[[step]]
+snapshot = "timeout.kbarch"
+title = "Returns week"
+title_es = "Semana de devoluciones"
+caption = "Five times the refunds arrive. A refund is a longer chain, four model calls instead of two, so each task holds its slot longer. A timeout bounds a task but adds no slots: the Queue grows, and p95 is about 38 s."
+caption_es = "Llegan cinco veces más reembolsos. Un reembolso es una cadena más larga, cuatro llamadas al modelo en vez de dos, así que cada tarea ocupa su hueco más tiempo. Un timeout acota una tarea pero no añade huecos: la cola crece y la p95 ronda los 38 s."
+focus = ["queue", "agents"]
+run = { test = "refunds" }
+callout = { metric = "p95_ms", after = 38100, target = 25000 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "Room for the longest chains"
+title_es = "Margen para las cadenas más largas"
+caption = "The reference budgets for the longest chains: the Worker gets 5 instances, 40 slots, and the Queue may retry a task 6 times. Every step of an agent holds a slot, so the room matters. Returns week now holds at about 16 s."
+caption_es = "La referencia se dimensiona para las cadenas más largas: el Worker tiene 5 instancias, 40 huecos, y la cola puede reintentar una tarea 6 veces. Cada paso de un agente ocupa un hueco, así que el margen importa. La semana de devoluciones se queda ahora en unos 16 s."
+focus = ["queue", "agents"]
+run = { test = "refunds" }
+callout = { metric = "p95_ms", before = 38100, after = 15600, target = 25000 }

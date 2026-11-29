@@ -1,0 +1,47 @@
+id = "cache-stampede"
+number = 16
+title = "Cache stampede"
+title_es = "Estampida en la caché"
+summary = "A weather provider takes 200 calls a second, and 20,000 requests arrive. A long enough TTL and a cache that never comes back empty keep the herd of misses away from it."
+summary_es = "Un proveedor del tiempo acepta 200 llamadas por segundo, y llegan 20 000 peticiones. Un TTL lo bastante largo y una caché que nunca vuelve vacía mantienen la avalancha de fallos lejos de él."
+problem = "weather-proxy"
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "A long TTL"
+title_es = "Un TTL largo"
+caption = "The App Servers keep each city's forecast in Redis for 600 seconds, its TTL (time to live). Only an expired city goes to the provider, which allows 200 calls a second. On a normal day p95 is about 19 ms, with no errors."
+caption_es = "Los App Servers guardan la previsión de cada ciudad en Redis durante 600 segundos, su TTL (tiempo de vida). Solo una ciudad caducada va al proveedor, que admite 200 llamadas por segundo. En un día normal la p95 ronda los 19 ms, sin errores."
+focus = ["app", "cache"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", after = 18.6, target = 100 }
+
+[[step]]
+snapshot = "short-ttl.kbarch"
+title = "A TTL too short"
+title_es = "Un TTL demasiado corto"
+caption = "With a TTL of 60 seconds, every city expires ten times as often. The refreshes alone ask the provider for more than it allows, it refuses the rest, and those requests fail: about 45% of the run, on a normal day."
+caption_es = "Con un TTL de 60 segundos, cada ciudad caduca diez veces más a menudo. Solo las renovaciones ya piden al proveedor más de lo que admite, rechaza el resto y esas peticiones fallan: cerca del 45 % de la ejecución, en un día normal."
+focus = ["app", "cache"]
+run = { test = "normal" }
+callout = { metric = "error_rate", before = 0, after = 0.451, target = 0.01 }
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "The cache comes back empty"
+title_es = "La caché vuelve vacía"
+caption = "Back to 600 seconds. At 20 seconds Redis restarts for 5 seconds and comes back with nothing in it. Every request misses at once and stampedes to the provider, which refuses almost all of them: about 59% errors."
+caption_es = "De vuelta a 600 segundos. A los 20 segundos Redis se reinicia durante 5 segundos y vuelve sin nada dentro. Todas las peticiones fallan a la vez y corren en estampida hacia el proveedor, que rechaza casi todas: cerca del 59 % de errores."
+focus = ["cache"]
+run = { test = "restart", start_s = 16 }
+callout = { metric = "error_rate", after = 0.593, target = 0.03 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "Keep a warm copy"
+title_es = "Guarda una copia caliente"
+caption = "Now a second Redis keeps a copy of the first. When the first restarts, the copy takes over, and the restarted node refills from it instead of from the provider. Only the requests before the switch fail: about 1.7%, inside the 3% this test allows."
+caption_es = "Ahora un segundo Redis guarda una copia del primero. Cuando el primero se reinicia, la copia toma el relevo, y el nodo reiniciado se rellena desde ella en vez de desde el proveedor. Solo fallan las peticiones anteriores al cambio: cerca del 1,7 %, dentro del 3 % que permite esta prueba."
+focus = ["cache-a", "cache-b"]
+run = { test = "restart", start_s = 16 }
+callout = { metric = "error_rate", before = 0.593, after = 0.0165, target = 0.03 }

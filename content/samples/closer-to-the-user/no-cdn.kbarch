@@ -1,0 +1,105 @@
+{
+  "schema_version": 4,
+  "id": "sample-maps-eta-no-cdn",
+  "name": "maps-eta: tiles straight from S3",
+  "problem_id": "maps-eta",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "client",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "tiles",
+      "kind": "object",
+      "flavour": "s3",
+      "label": "tiles",
+      "position": {
+        "x": 1216,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "lb",
+      "position": {
+        "x": 304,
+        "y": 112
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "router",
+      "kind": "app",
+      "flavour": "go",
+      "label": "router",
+      "position": {
+        "x": 608,
+        "y": 0
+      },
+      "props": {
+        "instances": 3
+      },
+      "group_id": null
+    },
+    {
+      "id": "roads",
+      "kind": "graph",
+      "flavour": "neo4j",
+      "label": "roads",
+      "position": {
+        "x": 1216,
+        "y": 112
+      },
+      "props": {
+        "instances": 3
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-client-tiles-http",
+      "from": "client",
+      "to": "tiles",
+      "protocol": "http"
+    },
+    {
+      "id": "e-client-lb-http",
+      "from": "client",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e-lb-router-http",
+      "from": "lb",
+      "to": "router",
+      "protocol": "http"
+    },
+    {
+      "id": "e-router-roads-query",
+      "from": "router",
+      "to": "roads",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

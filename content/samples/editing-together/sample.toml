@@ -1,0 +1,47 @@
+id = "editing-together"
+number = 27
+title = "Editing together"
+title_es = "Editar juntos"
+summary = "Editors stay connected over WebSockets, and one sync server holding them all is a single point of failure. Two sync servers sharing an edit bus keep every editor in step and survive losing one."
+summary_es = "Los editores siguen conectados por WebSockets, y un único servidor de sincronización que los tenga a todos es un punto único de fallo. Dos servidores que comparten un bus de ediciones mantienen a todos al día y sobreviven a perder uno."
+problem = "collab-docs"
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "One sync server"
+title_es = "Un solo servidor de sincronización"
+caption = "Each editor keeps a WebSocket open, a connection that stays up so edits flow both ways. The Sync server publishes every edit to the Edit bus, and every server listening on the bus pushes it to its editors. On a normal workday p95 is about 27 ms."
+caption_es = "Cada editor mantiene abierto un WebSocket, una conexión que sigue activa para que las ediciones vayan en los dos sentidos. El Sync server publica cada edición en el Edit bus, y cada servidor que escucha el bus la envía a sus editores. En una jornada normal la p95 ronda los 27 ms."
+focus = ["sync", "bus"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", after = 26.6, target = 150 }
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "The sync server dies"
+title_es = "Se cae el servidor de sincronización"
+caption = "At 20 seconds the only Sync server stops. Every editor's WebSocket was on it, and there is no other server to move to. From then on nothing answers: about 67% of messages fail over the whole run."
+caption_es = "A los 20 segundos se para el único Sync server. Todos los WebSockets de los editores estaban en él, y no hay otro servidor al que pasar. A partir de ahí nada responde: cerca del 67 % de los mensajes fallan en toda la ejecución."
+focus = ["lb", "sync"]
+run = { test = "sync-dies", start_s = 16 }
+callout = { metric = "error_rate", after = 0.666, target = 0.03 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "Two servers, one bus"
+title_es = "Dos servidores, un bus"
+caption = "Sync A and Sync B both publish to the Edit bus and both listen to it, so an edit typed on one reaches editors on the other. When Sync A dies, the load balancer moves its editors after two failed health checks: about 1.7% of messages fail, inside the 3% this test allows."
+caption_es = "Sync A y Sync B publican en el Edit bus y los dos lo escuchan, así que una edición escrita en uno llega a los editores del otro. Cuando Sync A cae, el balanceador mueve a sus editores tras dos health checks fallidos: cerca del 1,7 % de los mensajes fallan, dentro del 3 % que permite esta prueba."
+focus = ["sync_a", "sync_b", "bus"]
+run = { test = "sync-dies", start_s = 16 }
+callout = { metric = "error_rate", before = 0.666, after = 0.0171, target = 0.03 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "500 editors in one doc"
+title_es = "500 editores en un mismo documento"
+caption = "Three times as many edits, most of them in a few documents. The bus delivers every edit to every sync server whatever the document, so no single server runs hot. No message fails, and p95 stays near 28 ms."
+caption_es = "El triple de ediciones, casi todas en unos pocos documentos. El bus entrega cada edición a todos los servidores de sincronización sea cual sea el documento, así que ninguno se sobrecarga. No falla ningún mensaje y la p95 se queda cerca de 28 ms."
+focus = ["sync_a", "sync_b", "bus"]
+run = { test = "big-meeting" }
+callout = { metric = "p95_ms", after = 28.2, target = 150 }

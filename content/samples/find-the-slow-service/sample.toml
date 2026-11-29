@@ -1,0 +1,57 @@
+id = "find-the-slow-service"
+number = 6
+title = "Find the slow service"
+title_es = "Encontrar el servicio lento"
+summary = "A slow payment provider takes the whole shop down with it. A timeout and a circuit breaker limit the damage; charging later from a queue removes it."
+summary_es = "Un proveedor de pagos lento hunde toda la tienda con él. Un timeout y un circuit breaker limitan el daño; cobrar más tarde desde una cola lo elimina."
+problem = "checkout"
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "Every order waits for its charge"
+title_es = "Cada pedido espera a su cobro"
+caption = "The Shop API stores each order, then calls the payment provider and waits for the answer. Metrics show the price: p95 is about 500 ms, under the 800 ms target. A trace of one order would show most of that time spent in the payment call."
+caption_es = "La Shop API guarda cada pedido, luego llama al proveedor de pagos y espera la respuesta. Las métricas muestran el precio: la p95 ronda los 500 ms, por debajo del objetivo de 800 ms. Una traza de un pedido mostraría que casi todo ese tiempo se va en la llamada de pago."
+focus = ["api"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", after = 498, target = 800 }
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "The provider slows down"
+title_es = "El proveedor se ralentiza"
+caption = "At 15 seconds the provider adds 2.5 seconds to every charge. Metrics say something is wrong: errors jump. Logs and traces say where: requests stuck waiting on the payment call. Every Shop API slot is held by one, so product views fail too: about 40% of the run."
+caption_es = "A los 15 segundos el proveedor añade 2,5 segundos a cada cobro. Las métricas dicen que algo va mal: los errores se disparan. Los logs y las trazas dicen dónde: peticiones atascadas esperando la llamada de pago. Cada hueco de la Shop API está ocupado por una, así que también fallan las vistas de producto: cerca del 40 % de la ejecución."
+focus = ["api"]
+run = { test = "slow-payments", start_s = 12 }
+callout = { metric = "error_rate", after = 0.399, target = 0.001 }
+
+[[step]]
+snapshot = "timeout.kbarch"
+title = "Add a timeout"
+title_es = "Añadir un timeout"
+caption = "A timeout: the Shop API gives up on a charge after 1 second and fails that order. Its slots come back sooner, but the slow orders still hold more of them than the Shop API has. Errors only fall to about 31%."
+caption_es = "Un timeout: la Shop API abandona un cobro al cabo de 1 segundo y da ese pedido por fallido. Sus huecos se liberan antes, pero los pedidos lentos siguen ocupando más de los que tiene la Shop API. Los errores solo bajan a cerca del 31 %."
+focus = ["api"]
+run = { test = "slow-payments", start_s = 12 }
+callout = { metric = "error_rate", before = 0.399, after = 0.309, target = 0.001 }
+
+[[step]]
+snapshot = "breaker.kbarch"
+title = "Stop calling a failing service"
+title_es = "Dejar de llamar a un servicio que falla"
+caption = "A circuit breaker: once 20% of payment calls fail, the Shop API stops calling the provider for 30 seconds and fails orders at once. Slots stay free for product views, which keep working. Errors fall to about 13%, but orders still fail while the provider is slow."
+caption_es = "Un circuit breaker: cuando falla el 20 % de las llamadas de pago, la Shop API deja de llamar al proveedor durante 30 segundos y da los pedidos por fallidos al momento. Quedan huecos libres para las vistas de producto, que siguen funcionando. Los errores bajan a cerca del 13 %, pero los pedidos fallan mientras el proveedor va lento."
+focus = ["api"]
+run = { test = "slow-payments", start_s = 12 }
+callout = { metric = "error_rate", before = 0.309, after = 0.131, target = 0.001 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "Fall back: charge later"
+title_es = "Plan B: cobrar más tarde"
+caption = "The better fallback is not to wait at all. The Shop API stores the order, puts the charge on the Payments queue and answers. Payment workers charge cards at the provider's pace while the queue holds the backlog. No requests fail, and p95 is about 42 ms."
+caption_es = "El mejor plan B es no esperar. La Shop API guarda el pedido, deja el cobro en la cola Payments y responde. Los Payment workers cobran al ritmo del proveedor mientras la cola retiene lo pendiente. No falla ninguna petición, y la p95 ronda los 42 ms."
+focus = ["api", "queue", "payers"]
+run = { test = "slow-payments", start_s = 12 }
+callout = { metric = "error_rate", before = 0.131, after = 0, target = 0.001 }

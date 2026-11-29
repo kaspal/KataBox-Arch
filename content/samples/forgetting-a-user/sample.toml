@@ -1,0 +1,57 @@
+id = "forgetting-a-user"
+number = 36
+title = "Forgetting a user (GDPR)"
+title_es = "Olvidar a un usuario (RGPD)"
+summary = "Every deletion request must reach a data lake, a warehouse and a NoSQL store before the deadline. When lake rewrites slow down or requests surge, enough Worker slots and warehouse capacity let the backlog drain in time."
+summary_es = "Cada petición de borrado debe llegar a un lago de datos, un almacén de datos y una base NoSQL antes del plazo. Cuando las reescrituras del lago se ralentizan o las peticiones se disparan, bastantes huecos de Worker y capacidad en el almacén vacían el atasco a tiempo."
+problem = "de-gdpr-deletes"
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "One request, three stores"
+title_es = "Una petición, tres almacenes"
+caption = "Each \"delete my data\" request goes through the SQS Queue to the Celery Workers, which erase the user from the Iceberg lake table, Snowflake and DynamoDB, one after another. On a normal day p95 is about 1.1 s, far inside the 30 s deadline."
+caption_es = "Cada petición de «borrar mis datos» pasa por la cola SQS hasta los Celery Workers, que borran al usuario de la tabla Iceberg del lago, de Snowflake y de DynamoDB, uno detrás de otro. En un día normal la p95 ronda los 1,1 s, muy dentro del plazo de 30 s."
+focus = ["erasers", "lake"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", after = 1080, target = 30000 }
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "The lake rewrites slow down"
+title_es = "Las reescrituras del lago se ralentizan"
+caption = "Deleting a user from a data lake means rewriting the files that hold their rows. At 15 seconds each rewrite takes 3 s longer. Every deletion holds its Worker slot that long, the 16 slots fill, and p95 reaches about 37 s."
+caption_es = "Borrar a un usuario de un lago de datos implica reescribir los ficheros que guardan sus filas. A los 15 segundos cada reescritura tarda 3 s más. Cada borrado ocupa su hueco de Worker todo ese tiempo, los 16 huecos se llenan y la p95 llega a unos 37 s."
+focus = ["erasers", "lake"]
+run = { test = "slow-lake", start_s = 11 }
+callout = { metric = "p95_ms", after = 37400, target = 30000 }
+
+[[step]]
+snapshot = "workers.kbarch"
+title = "More slots for slow rewrites"
+title_es = "Más huecos para reescrituras lentas"
+caption = "Eight Celery Workers give 64 slots. The rewrites are as slow as before, but now enough deletions run at once that the backlog stays small and clears. The same slowdown ends with p95 at about 6.4 s."
+caption_es = "Ocho Celery Workers dan 64 huecos. Las reescrituras son igual de lentas, pero ahora corren a la vez bastantes borrados para que el atasco sea pequeño y se vacíe. La misma ralentización termina con la p95 en unos 6,4 s."
+focus = ["erasers", "lake"]
+run = { test = "slow-lake", start_s = 11 }
+callout = { metric = "p95_ms", before = 37400, after = 6410, target = 30000 }
+
+[[step]]
+snapshot = "workers.kbarch"
+title = "A privacy story goes viral"
+title_es = "Una noticia sobre privacidad se hace viral"
+caption = "At 10 seconds requests triple for 40 seconds. Now the single Snowflake instance is the slowest stage. The Queue grows behind it, and requests wait more than a minute: p95 is about 61 s."
+caption_es = "A los 10 segundos las peticiones se triplican durante 40 segundos. Ahora la única instancia de Snowflake es la etapa más lenta. La cola crece detrás de ella y las peticiones esperan más de un minuto: la p95 ronda los 61 s."
+focus = ["erasers", "wh"]
+run = { test = "surge", start_s = 6 }
+callout = { metric = "p95_ms", after = 61300, target = 30000 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "A backlog that drains in time"
+title_es = "Un atasco que se vacía a tiempo"
+caption = "The reference adds a second Snowflake instance, so the warehouse keeps up better, and a Dead-Letter Queue keeps any delete that fails for good. The surge still builds a backlog, but it drains long before the deadline: p95 is about 11 s."
+caption_es = "La referencia añade una segunda instancia de Snowflake, así que el almacén aguanta mejor, y una Dead-Letter Queue guarda cualquier borrado que falle del todo. La avalancha sigue formando un atasco, pero se vacía mucho antes del plazo: la p95 ronda los 11 s."
+focus = ["dead", "wh"]
+run = { test = "surge", start_s = 6 }
+callout = { metric = "p95_ms", before = 61300, after = 11200, target = 30000 }

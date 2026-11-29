@@ -1,0 +1,57 @@
+id = "never-lose-a-transfer"
+number = 14
+title = "Never lose a transfer: the ledger as outbox"
+title_es = "No perder ninguna transferencia: el libro mayor como outbox"
+summary = "Payments write each transfer once to a PostgreSQL ledger and publish it from the ledger's change log. When the primary dies, a replica that publishes its own changes keeps every committed transfer."
+summary_es = "Los pagos escriben cada transferencia una sola vez en un libro mayor de PostgreSQL y la publican desde su registro de cambios. Cuando cae el primario, una réplica que publica sus propios cambios conserva todas las transferencias confirmadas."
+problem = "payments-ledger"
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "Write once, publish from the log"
+title_es = "Escribir una vez, publicar desde el registro"
+caption = "The Ledger API writes each transfer once, to PostgreSQL. Change data capture reads the committed change from the ledger's log and publishes it to Kafka. The log acts as an outbox: there is no second write that can fail on its own. p95 is about 50 ms."
+caption_es = "La Ledger API escribe cada transferencia una sola vez, en PostgreSQL. La captura de cambios lee el cambio confirmado del registro del libro mayor y lo publica en Kafka. El registro hace de outbox: no hay una segunda escritura que pueda fallar por su cuenta. La p95 ronda los 50 ms."
+focus = ["api", "ledger", "changes"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", after = 50.1, target = 3000 }
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "The only ledger dies"
+title_es = "Muere el único libro mayor"
+caption = "At 20 seconds the Ledger dies for good. There is no copy to promote, so every transfer fails from then to the end of the run: about 94% errors. Nothing committed is lost, but payments are down."
+caption_es = "A los 20 segundos el Ledger muere para siempre. No hay ninguna copia que promover, así que todas las transferencias fallan desde entonces hasta el final de la ejecución: cerca del 94 % de errores. No se pierde nada confirmado, pero los pagos están caídos."
+focus = ["ledger"]
+run = { test = "db-failover", start_s = 16 }
+callout = { metric = "error_rate", after = 0.944, target = 0.1 }
+
+[[step]]
+snapshot = "replica.kbarch"
+title = "A replica that stays silent"
+title_es = "Una réplica que no publica"
+caption = "A Ledger replica copies every commit and is promoted after its failover time, so errors fall to about 8%. But only the old primary was wired to Kafka. After the promotion, about 309,000 committed transfers never reach the stream, and their balances never change."
+caption_es = "Una Ledger replica copia cada confirmación y se promueve pasado su tiempo de failover, así que los errores bajan a cerca del 8 %. Pero solo el antiguo primario estaba conectado a Kafka. Tras la promoción, unas 309 000 transferencias confirmadas nunca llegan al stream y sus saldos nunca cambian."
+focus = ["ledger", "ledger_r", "changes"]
+run = { test = "db-failover", start_s = 16 }
+callout = { metric = "lost", before = 0, after = 309000 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "Every copy publishes"
+title_es = "Cada copia publica"
+caption = "Now the replica has its own change data capture edge to Kafka. When it takes over, every transfer it commits is published too. Errors stay at about 8%, customers who saw an error can try again, and no committed transfer is lost."
+caption_es = "Ahora la réplica tiene su propia conexión de captura de cambios a Kafka. Cuando toma el relevo, cada transferencia que confirma también se publica. Los errores se quedan cerca del 8 %, quien vio un error puede volver a intentarlo y no se pierde ninguna transferencia confirmada."
+focus = ["ledger", "ledger_r", "changes"]
+run = { test = "db-failover", start_s = 16 }
+callout = { metric = "lost", before = 309000, after = 0 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "A retry storm"
+title_es = "Una tormenta de reintentos"
+caption = "From 20 seconds twice as many transfers arrive for 15 seconds. The extra changes wait their turn in Kafka and at the Balance projectors, which update DynamoDB. The ledger keeps up, and p95 rises to about 230 ms, far under the 15-second limit."
+caption_es = "Desde los 20 segundos llegan el doble de transferencias durante 15 segundos. Los cambios de más esperan su turno en Kafka y en los Balance projectors, que actualizan DynamoDB. El libro mayor aguanta, y la p95 sube a unos 230 ms, muy por debajo del límite de 15 segundos."
+focus = ["changes", "projector"]
+run = { test = "retry-storm", start_s = 16 }
+callout = { metric = "p95_ms", after = 230, target = 15000 }

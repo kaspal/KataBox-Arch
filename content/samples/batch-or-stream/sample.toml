@@ -1,0 +1,47 @@
+id = "batch-or-stream"
+number = 22
+title = "Batch or stream?"
+title_es = "¿Batch o stream?"
+summary = "Replaying a month of events through the live pipeline makes fresh events wait behind old ones. In a kappa design the replay gets its own consumer group and its own processor."
+summary_es = "Reproducir un mes de eventos por el pipeline en vivo hace que los eventos nuevos esperen detrás de los antiguos. En un diseño kappa, el reproceso tiene su propio grupo de consumidores y su propio procesador."
+problem = "de-kappa-reprocessing"
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "One stream for everything"
+title_es = "Un solo stream para todo"
+caption = "A kappa design keeps one streaming code path: to fix old results you replay the retained log, instead of running a separate batch layer as lambda does. Here Airflow replays into the live Kafka Stream. On a normal hour p95 is about 37 ms."
+caption_es = "Un diseño kappa mantiene un solo camino de código en streaming: para corregir resultados antiguos se reproduce el log retenido, en lugar de mantener una capa batch aparte como hace lambda. Aquí Airflow reprocesa en el mismo Stream de Kafka en vivo. En una hora normal la p95 ronda los 37 ms."
+focus = ["replay", "kafka", "flink-a"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", after = 36.5, target = 5000 }
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "The replay speeds up"
+title_es = "El reproceso se acelera"
+caption = "Live events rise 2.5 times and the replay runs 6 times faster. Both Flink cards are full, and every live event waits in Kafka behind a month of old ones. Nothing is lost, but the dashboards fall behind: p95 reaches about 49 seconds."
+caption_es = "Los eventos en vivo se multiplican por 2,5 y el reproceso va 6 veces más rápido. Las dos tarjetas de Flink están llenas y cada evento en vivo espera en Kafka detrás de un mes de eventos antiguos. No se pierde nada, pero los paneles se quedan atrás: la p95 llega a unos 49 segundos."
+focus = ["kafka", "flink-a", "flink-b"]
+run = { test = "rush" }
+callout = { metric = "p95_ms", after = 49300, target = 5000 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "A replay of its own"
+title_es = "Un reproceso aparte"
+caption = "Now Airflow replays into its own Kafka Stream, read by its own Flink card running the fixed code: in real Kafka, a second consumer group on the same topic. The replay's queue grows, but live events never wait behind it: p95 stays at about 37 ms."
+caption_es = "Ahora Airflow reprocesa en su propio Stream de Kafka, que lee su propia tarjeta de Flink con el código corregido: en Kafka real, un segundo grupo de consumidores sobre el mismo topic. La cola del reproceso crece, pero los eventos en vivo nunca esperan detrás: la p95 se queda en unos 37 ms."
+focus = ["replay", "kafka-replay", "flink-replay"]
+run = { test = "rush" }
+callout = { metric = "p95_ms", before = 49300, after = 36.5, target = 5000 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "A processor is lost"
+title_es = "Se pierde un procesador"
+caption = "At 20 seconds one live Flink card dies for good. The other one carries the live events alone, and the replay keeps its own pace on its own card. The loss stays on one side: p95 holds at about 37 ms."
+caption_es = "A los 20 segundos una tarjeta de Flink en vivo cae para siempre. La otra lleva sola los eventos en vivo, y el reproceso sigue a su ritmo en su propia tarjeta. La pérdida se queda en un lado: la p95 se mantiene en unos 37 ms."
+focus = ["kafka-live", "flink-live-a", "flink-live-b"]
+run = { test = "lost", start_s = 16 }
+callout = { metric = "p95_ms", after = 36.5, target = 5000 }

@@ -1,0 +1,57 @@
+id = "running-your-own-model"
+number = 35
+title = "Running your own model"
+title_es = "Tu propio modelo"
+summary = "A chat runs on your own vLLM GPUs. Counting batch slots leaves them full when traffic doubles; sizing by what a GPU writes, with a card to spare, holds, and costs far less than a hosted API."
+summary_es = "Un chat corre en tus propias GPU con vLLM. Contar huecos del lote las deja llenas cuando el tráfico se duplica; dimensionar por lo que escribe una GPU, con una tarjeta de sobra, aguanta y cuesta mucho menos que una API alojada."
+problem = "ai-self-hosted-vllm"
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "Counting batch slots"
+title_es = "Contar huecos del lote"
+caption = "A GPU writes many answers at once, in a batch: a fuller batch writes more tokens in total, but each answer more slowly. Two vLLM cards of 2 GPUs, 64 slots each, look like plenty. On a normal day p95 is about 9.5 s, under the 15 s target."
+caption_es = "Una GPU escribe muchas respuestas a la vez, en un lote: un lote más lleno escribe más tokens en total, pero cada respuesta más despacio. Dos tarjetas vLLM de 2 GPU, con 64 huecos cada una, parecen de sobra. En un día normal la p95 ronda los 9,5 s, por debajo del objetivo de 15 s."
+focus = ["gpu-a", "gpu-b"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", after = 9530, target = 15000 }
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "Twice the traffic"
+title_es = "El doble de tráfico"
+caption = "At 20 seconds traffic doubles for 2 minutes. Fuller batches write every answer slower, so each one holds its slot longer, and the batches fill up to 64. New messages wait for a slot, and p95 climbs to about 29 s."
+caption_es = "A los 20 segundos el tráfico se duplica durante 2 minutos. Los lotes más llenos escriben cada respuesta más despacio, así que cada una ocupa su hueco más tiempo, y los lotes se llenan hasta 64. Los mensajes nuevos esperan un hueco y la p95 sube a unos 29 s."
+focus = ["gpu-a", "gpu-b"]
+run = { test = "double", start_s = 16 }
+callout = { metric = "p95_ms", after = 28900, target = 15000 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "Size by tokens written"
+title_es = "Dimensionar por tokens escritos"
+caption = "A third card brings six GPUs. Each one gets fewer messages and keeps room in its batch, so nothing waits for a slot. The same double traffic stays at about 11 s. The month costs about $4,700 instead of $3,200."
+caption_es = "Una tercera tarjeta da seis GPU. Cada una recibe menos mensajes y conserva margen en su lote, así que nada espera un hueco. El mismo tráfico doble se queda en unos 11 s. El mes cuesta unos 4700 $ en lugar de 3200 $."
+focus = ["gpu-a", "gpu-b", "gpu-c"]
+run = { test = "double", start_s = 16 }
+callout = { metric = "p95_ms", before = 28900, after = 10700, target = 15000 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "A GPU card is lost"
+title_es = "Se pierde una tarjeta de GPU"
+caption = "At 20 seconds the first card goes down. For a moment the App Servers still send it messages, and the client's retries reach a working card; about 0.1% fail. The four GPUs left carry the normal peak with p95 near 9.7 s."
+caption_es = "A los 20 segundos cae la primera tarjeta. Durante un momento los App Servers aún le envían mensajes, y los reintentos del cliente llegan a una tarjeta que funciona; falla cerca del 0,1 %. Las cuatro GPU que quedan llevan el pico normal con la p95 cerca de 9,7 s."
+focus = ["gpu-a", "gpu-b", "gpu-c"]
+run = { test = "gpu-lost", start_s = 16 }
+callout = { metric = "p95_ms", after = 9720, target = 15000 }
+
+[[step]]
+snapshot = "api.kbarch"
+title = "Cost against an API"
+title_es = "El coste frente a una API"
+caption = "The same chat sent to the Claude API instead, on a normal day. Answers come a little faster, p95 about 7.2 s, but every token is billed: about $268,000 a month against $4,700 for the six GPUs. At this steady volume, your own GPUs cost far less."
+caption_es = "El mismo chat enviado a la Claude API, en un día normal. Las respuestas llegan algo antes, con la p95 en unos 7,2 s, pero se cobra cada token: unos 268 000 $ al mes frente a 4700 $ de las seis GPU. Con este volumen constante, tus propias GPU cuestan mucho menos."
+focus = ["gpu-a"]
+run = { test = "normal" }
+callout = { metric = "cost_month", before = 4710, after = 268000, target = 8000 }

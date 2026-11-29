@@ -1,0 +1,57 @@
+id = "token-buckets"
+number = 11
+title = "Token buckets"
+title_es = "Cubetas de tokens"
+summary = "One misbehaving key floods an API and everyone's calls fail. A token bucket per key turns the flood away at the edge, as long as each bucket leaves room for real bursts."
+summary_es = "Una clave abusiva inunda una API y fallan las llamadas de todos. Una cubeta de tokens por clave rechaza la avalancha en el borde, siempre que cada cubeta deje sitio a las ráfagas reales."
+problem = "rate-limiter"
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "No limit at the edge"
+title_es = "Sin límite en el borde"
+caption = "50 customer keys share a Load Balancer, two App Servers and PostgreSQL. Nothing checks who is calling or how often. On a normal day that is fine: p95 is about 29 ms, well under the 100 ms target."
+caption_es = "50 claves de clientes comparten un Load Balancer, dos App Servers y PostgreSQL. Nada comprueba quién llama ni con qué frecuencia. En un día normal no pasa nada: la p95 ronda los 29 ms, muy por debajo del objetivo de 100 ms."
+focus = ["lb", "app"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", after = 28.8, target = 100 }
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "One key floods the API"
+title_es = "Una clave inunda la API"
+caption = "One key starts sending 300 times its usual rate. The Load Balancer forwards every call, the App Servers saturate, and the honest customers pay for it: about 22% of everyone's requests fail."
+caption_es = "Una clave empieza a enviar 300 veces su ritmo habitual. El Load Balancer reenvía todas las llamadas, los App Servers se saturan y los clientes honrados lo pagan: falla cerca del 22 % de las peticiones de todos."
+focus = ["lb", "app"]
+run = { test = "abuse" }
+callout = { metric = "error_rate", after = 0.217, target = 0.001 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "A token bucket per key"
+title_es = "Una cubeta de tokens por clave"
+caption = "The Rate Limiter keeps a token bucket for each key: it refills at 200 tokens a second, holds up to 400, and every call spends one. The flood empties only the bad key's bucket, its extra calls are turned away at the edge, and no real call fails."
+caption_es = "El Rate Limiter guarda una cubeta de tokens por clave: se rellena a 200 tokens por segundo, guarda hasta 400 y cada llamada gasta uno. La avalancha vacía solo la cubeta de la clave abusiva, sus llamadas de más se rechazan en el borde y ninguna llamada real falla."
+focus = ["limiter", "app"]
+run = { test = "abuse" }
+callout = { metric = "error_rate", before = 0.217, after = 0, target = 0.001 }
+
+[[step]]
+snapshot = "noburst.kbarch"
+title = "A bucket with no room"
+title_es = "Una cubeta sin sitio"
+caption = "Same rate, but each bucket holds a single token. On launch day traffic doubles for 15 seconds and every customer stays under 200 calls a second on average, yet calls arrive in clumps and a clump finds the bucket empty. About 29% of the run is turned away."
+caption_es = "El mismo ritmo, pero cada cubeta guarda un solo token. El día de lanzamiento el tráfico se duplica durante 15 segundos y cada cliente se queda por debajo de 200 llamadas por segundo de media, pero las llamadas llegan en grupos y un grupo encuentra la cubeta vacía. Se rechaza cerca del 29 % de la ejecución."
+focus = ["limiter"]
+run = { test = "launch", start_s = 16 }
+callout = { metric = "error_rate", before = 0, after = 0.285, target = 0.001 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "Room for bursts"
+title_es = "Sitio para las ráfagas"
+caption = "Back to buckets of 400. A clump spends tokens saved up while traffic was quiet, the bucket refills between clumps, and launch day passes with no errors. Leave headroom above a real customer's busiest moment, in both the rate and the bucket size."
+caption_es = "De vuelta a cubetas de 400. Un grupo gasta los tokens ahorrados mientras el tráfico estaba tranquilo, la cubeta se rellena entre grupos y el día de lanzamiento pasa sin errores. Deja margen por encima del momento más intenso de un cliente real, tanto en el ritmo como en el tamaño de la cubeta."
+focus = ["limiter"]
+run = { test = "launch", start_s = 16 }
+callout = { metric = "error_rate", before = 0.285, after = 0, target = 0.001 }

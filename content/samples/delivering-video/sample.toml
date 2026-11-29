@@ -1,0 +1,57 @@
+id = "delivering-video"
+number = 17
+title = "Delivering video"
+title_es = "Entregar vídeo"
+summary = "Three video servers can't carry a season premiere. A CDN in front of object storage serves the segments from the edge, and workers transcode uploads away from the viewers."
+summary_es = "Tres servidores de vídeo no pueden con el estreno de una temporada. Una CDN delante del almacenamiento de objetos sirve los segmentos desde el borde, y unos workers transcodifican las subidas lejos de los espectadores."
+problem = "video-streaming"
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "Servers in the middle"
+title_es = "Servidores en medio"
+caption = "Three Video servers read every segment from S3 and send it to the player. Uploads are written to S3 and queued, and the Transcoders turn them into renditions later, away from the viewers. On a normal evening p95 is about 18 ms."
+caption_es = "Tres Video servers leen cada segmento de S3 y lo envían al reproductor. Las subidas se escriben en S3 y se encolan, y los Transcoders las convierten en versiones más tarde, lejos de los espectadores. En una tarde normal la p95 ronda los 18 ms."
+focus = ["api", "segments"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", after = 17.5, target = 80 }
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "A season premiere"
+title_es = "El estreno de una temporada"
+caption = "At 15 seconds ten times as many viewers press play, for 20 seconds. Every segment still passes through the same three Video servers. They run out of slots, requests queue up, and about 24% of the run fails."
+caption_es = "A los 15 segundos diez veces más espectadores pulsan reproducir, durante 20 segundos. Cada segmento sigue pasando por los mismos tres Video servers. Se quedan sin huecos, las peticiones se acumulan y falla cerca del 24 % de la ejecución."
+focus = ["api"]
+run = { test = "premiere", start_s = 11 }
+callout = { metric = "error_rate", after = 0.236, target = 0.001 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "Serve from the edge"
+title_es = "Servir desde el borde"
+caption = "Now players ask a CloudFront CDN, which keeps copies of segments close to them, and only its misses reach S3. A segment never changes, and premiere viewers all want the same few. Nothing fails, and p95 is about 7 ms."
+caption_es = "Ahora los reproductores piden a una CDN CloudFront, que guarda copias de los segmentos cerca de ellos, y solo sus fallos llegan a S3. Un segmento nunca cambia, y en el estreno todos quieren los mismos pocos. No falla nada, y la p95 ronda los 7 ms."
+focus = ["cdn", "segments"]
+run = { test = "premiere", start_s = 11 }
+callout = { metric = "error_rate", before = 0.236, after = 0, target = 0.001 }
+
+[[step]]
+snapshot = "short-ttl.kbarch"
+title = "Keep segments for long"
+title_es = "Guarda los segmentos mucho tiempo"
+caption = "The CDN keeps each segment for a day, its TTL. Cut that to 5 seconds and copies expire before they are used again: far more plays go back to S3, and even on a normal evening p95 rises from about 7 ms to about 74 ms."
+caption_es = "La CDN guarda cada segmento durante un día, su TTL. Si se reduce a 5 segundos, las copias caducan antes de volver a usarse: muchas más reproducciones vuelven a S3, e incluso en una tarde normal la p95 pasa de unos 7 ms a unos 74 ms."
+focus = ["cdn", "segments"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", before = 7.34, after = 74.5 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "Everyone uploads at once"
+title_es = "Todos suben a la vez"
+caption = "Back to a TTL of a day. Uploads arrive six times as fast. The Upload API only stores each video in S3 and adds it to the queue; the Transcoders work through it at their own pace. No request fails."
+caption_es = "De vuelta a un TTL de un día. Las subidas llegan seis veces más deprisa. La Upload API solo guarda cada vídeo en S3 y lo añade a la cola; los Transcoders la van vaciando a su ritmo. No falla ninguna petición."
+focus = ["api", "queue", "transcoders"]
+run = { test = "uploads" }
+callout = { metric = "error_rate", after = 0, target = 0.001 }
