@@ -157,7 +157,9 @@
     },
     "viewToggle": "View",
     "isoAlt": "The design on the stage: {{count}} components.",
-    "isoEmpty": "Add components in Edit · 2D to watch them here."
+    "isoEmpty": "Add components in Edit · 2D to watch them here.",
+    "zoomReset": "Reset the view",
+    "isoZoom": "Zoom the stage"
   },
   "wiring": {
     "reason": {

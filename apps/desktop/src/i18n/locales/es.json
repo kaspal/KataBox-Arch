@@ -157,7 +157,9 @@
     },
     "viewToggle": "Vista",
     "isoAlt": "El diseño en el escenario: {{count}} componentes.",
-    "isoEmpty": "Añade componentes en Editar · 2D para verlos aquí."
+    "isoEmpty": "Añade componentes en Editar · 2D para verlos aquí.",
+    "zoomReset": "Restablecer la vista",
+    "isoZoom": "Ampliar el escenario"
   },
   "wiring": {
     "reason": {

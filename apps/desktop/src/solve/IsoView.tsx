@@ -2,7 +2,9 @@
 // run's telemetry (D7: it reads frames and the design, nothing else). Each card is its kind's
 // shape in the design's arrangement (spaced evenly: R2), named on a tag, with a load bar and a % badge
 // while a run plays, a ✕ when down, and packets along every connection.
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
+import { Maximize2, Minus, Plus } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
 import { Stage } from "@katabox/stage/react";
 import { P, SHAPES, Scene, UV, g, layersOf, loadColour, lookOf, nameTag, ringFor, type Pt, type Stream, type Theme, type ThemeId } from "@katabox/stage";
@@ -65,6 +67,8 @@ export function isoScene(
   name: (n: { kind: string; label: string }) => string,
   /** A player's spotlight: cards outside it are dimmed. */
   focus?: ReadonlySet<string> | null,
+  /** A8.2: which cards get a name tag (all when absent). */
+  tagFor?: ((id: string) => boolean) | null,
 ) {
   return ({ theme }: { theme: Theme }) => {
     const sc = new Scene(theme);
@@ -103,7 +107,7 @@ export function isoScene(
         // R4: icon only on the face; the name goes on a tag on a post (readable at any size).
         icon: look.icon,
         iconSize: 0.6,
-        tag: tagOf(name(n)),
+        tag: !tagFor || tagFor(n.id) ? tagOf(name(n)) : null,
         fill: load,
         badge: load != null ? `${Math.round(load * 100)}%` : null,
         badgeCol: load != null ? loadColour(theme, load) : null,
@@ -121,24 +125,91 @@ function themeId(): ThemeId {
   return v === "ink" || v === "blueprint" ? v : "paper";
 }
 
+/** A8.2: from this many cards, tags crowd each other: only hovered, selected and hot cards keep one. */
+export const DENSE_CARDS = 12;
+
+/** A card is hot when it is down, overloaded or at least 85% busy. */
+export function isHot(h: NodeHealth | undefined): boolean {
+  return !!h && (h.down || h.overloaded || h.util >= 85);
+}
+
+type PanZoom = { k: number; x: number; y: number };
+const NO_ZOOM: PanZoom = { k: 1, x: 0, y: 0 };
+
 export function IsoView() {
   const { t } = useTranslation();
   const doc = useEditor((s) => s.doc);
+  const selection = useEditor((s) => s.selection);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [pz, setPz] = useState<PanZoom>(NO_ZOOM);
+  const drag = useRef<{ x: number; y: number; px: number; py: number } | null>(null);
   const status = useRun((s) => s.status);
   const health = useTelemetry((s) => s.byId);
   const reduced = useReducedMotion();
   const running = isActive(status) || status === "finished";
   const name = useCallback((n: { kind: string; label: string }) => n.label.trim() || kindName(t, n.kind as never), [t]);
+  const dense = doc.nodes.length >= DENSE_CARDS;
+  const tagFor = useMemo(
+    () => (dense ? (id: string) => id === hovered || selection.includes(id) || (running && isHot(health[id])) : null),
+    [dense, hovered, selection, running, health],
+  );
   const scene = useMemo(() => {
-    const s = isoScene(doc.nodes, doc.edges, health, running, name);
+    const s = isoScene(doc.nodes, doc.edges, health, running, name, null, tagFor);
     return ({ theme }: { theme: Theme }) => {
       const out = s({ theme });
       return { ...out, alt: t("canvas.isoAlt", { count: doc.nodes.length }) };
     };
-  }, [doc.nodes, doc.edges, health, running, name, t]);
+  }, [doc.nodes, doc.edges, health, running, name, t, tagFor]);
+  const zoomBy = (f: number, cx = 0, cy = 0) =>
+    setPz((p) => {
+      const k = Math.min(4, Math.max(0.5, p.k * f));
+      // Keep the point under the cursor in place.
+      return { k, x: cx - ((cx - p.x) * k) / p.k, y: cy - ((cy - p.y) * k) / p.k };
+    });
   return (
-    <div className="relative h-full w-full bg-canvas" data-testid="iso-view">
-      <Stage scene={scene} theme={themeId()} reducedMotion={reduced} className="h-full w-full" pad={40} />
+    <div
+      className="relative h-full w-full touch-none overflow-hidden bg-canvas"
+      data-testid="iso-view"
+      onPointerMove={(e) => {
+        const d = drag.current;
+        if (d) {
+          setPz((p) => ({ ...p, x: d.px + e.clientX - d.x, y: d.py + e.clientY - d.y }));
+          return;
+        }
+        const id = (e.target as Element).closest?.("[data-id]")?.getAttribute("data-id") ?? null;
+        if (id !== hovered) setHovered(id);
+      }}
+      onPointerDown={(e) => {
+        if (e.button !== 0 || (e.target as Element).closest("button")) return;
+        drag.current = { x: e.clientX, y: e.clientY, px: pz.x, py: pz.y };
+        (e.currentTarget as Element).setPointerCapture?.(e.pointerId);
+      }}
+      onPointerUp={() => (drag.current = null)}
+      onPointerLeave={() => {
+        drag.current = null;
+        setHovered(null);
+      }}
+      onWheel={(e) => {
+        const box = (e.currentTarget as Element).getBoundingClientRect();
+        zoomBy(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - box.left - box.width / 2, e.clientY - box.top - box.height / 2);
+      }}
+    >
+      <div className="h-full w-full" style={{ transform: `translate(${pz.x}px, ${pz.y}px) scale(${pz.k})` }} data-testid="iso-zoom" data-zoom={pz.k.toFixed(2)}>
+        <Stage scene={scene} theme={themeId()} reducedMotion={reduced} className="h-full w-full" pad={40} />
+      </div>
+      {doc.nodes.length > 0 && (
+        <div className="absolute bottom-3 left-3 flex gap-1 rounded-md border bg-card p-1 shadow-sm" role="group" aria-label={t("canvas.isoZoom")}>
+          <Button size="icon" variant="ghost" className="size-7" aria-label={t("canvas.zoomIn")} onClick={() => zoomBy(1.25)}>
+            <Plus aria-hidden className="size-4" />
+          </Button>
+          <Button size="icon" variant="ghost" className="size-7" aria-label={t("canvas.zoomOut")} onClick={() => zoomBy(1 / 1.25)}>
+            <Minus aria-hidden className="size-4" />
+          </Button>
+          <Button size="icon" variant="ghost" className="size-7" aria-label={t("canvas.zoomReset")} onClick={() => setPz(NO_ZOOM)} disabled={pz === NO_ZOOM}>
+            <Maximize2 aria-hidden className="size-4" />
+          </Button>
+        </div>
+      )}
       {doc.nodes.length === 0 && (
         <p className="absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">{t("canvas.isoEmpty")}</p>
       )}

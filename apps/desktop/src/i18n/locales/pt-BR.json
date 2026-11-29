@@ -157,7 +157,9 @@
     },
     "viewToggle": "Visualização",
     "isoAlt": "O design no palco: {{count}} componentes.",
-    "isoEmpty": "Adicione componentes em Editar · 2D para vê-los aqui."
+    "isoEmpty": "Adicione componentes em Editar · 2D para vê-los aqui.",
+    "zoomReset": "Redefinir a visão",
+    "isoZoom": "Ampliar o palco"
   },
   "wiring": {
     "reason": {
