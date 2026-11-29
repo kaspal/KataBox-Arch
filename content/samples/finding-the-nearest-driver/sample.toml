@@ -1,0 +1,47 @@
+id = "finding-the-nearest-driver"
+number = 32
+title = "Finding the nearest driver"
+title_es = "Encontrar el conductor más cercano"
+summary = "Every driver keeps reporting their location, and one PostgreSQL cannot take that stream in a surge. Spreading the pings over Cassandra partitions, with nearby drivers kept in Redis, holds it."
+summary_es = "Cada conductor envía su ubicación sin parar, y una sola PostgreSQL no aguanta ese flujo en un pico. Repartir los avisos entre particiones de Cassandra, con los conductores cercanos en Redis, lo aguanta."
+problem = "ride-sharing"
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "A stream of locations"
+title_es = "Un flujo de ubicaciones"
+caption = "98% of the 15,000 requests a second are drivers reporting where they are. The Location API writes each one to PostgreSQL, while ride requests read a Redis index of nearby drivers. On a normal day p95 is about 31 ms."
+caption_es = "El 98 % de las 15 000 peticiones por segundo son conductores diciendo dónde están. La Location API escribe cada una en PostgreSQL, mientras las peticiones de viaje leen un índice Redis de conductores cercanos. En un día normal la p95 ronda los 31 ms."
+focus = ["app", "db", "index"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", after = 31.2, target = 60 }
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "A city-wide surge"
+title_es = "Un pico en toda la ciudad"
+caption = "At 15 seconds traffic triples for 25 seconds. Every ping is a write to the one PostgreSQL, its connections run out, the Location API's slots pile up behind it, and about 44% of the whole run fails."
+caption_es = "A los 15 segundos el tráfico se triplica durante 25 segundos. Cada aviso es una escritura en la única PostgreSQL, sus conexiones se agotan, los huecos de la Location API se acumulan detrás y falla cerca del 44 % de toda la ejecución."
+focus = ["app", "db"]
+run = { test = "surge", start_s = 11 }
+callout = { metric = "error_rate", after = 0.442, target = 0.001 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "Partition the pings"
+title_es = "Particiona los avisos"
+caption = "Now pings go to Cassandra with 16 partitions. Each driver's key always lands on the same partition, so the writes split sixteen ways. The same surge passes with no errors and p95 near 23 ms, for about $4,609 a month instead of $869."
+caption_es = "Ahora los avisos van a Cassandra con 16 particiones. La clave de cada conductor cae siempre en la misma partición, así que las escrituras se reparten entre dieciséis. El mismo pico pasa sin errores y con la p95 cerca de 23 ms, por unos 4609 $ al mes en vez de 869 $."
+focus = ["app", "locations"]
+run = { test = "surge", start_s = 11 }
+callout = { metric = "error_rate", before = 0.442, after = 0, target = 0.001 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "Everyone at the stadium"
+title_es = "Todos en el estadio"
+caption = "After a match, a few drivers send far more pings than the rest, so one partition gets more than its share. With 16 partitions even the hot one keeps up: errors stay near 0.03%, under the 0.1% target."
+caption_es = "Tras un partido, unos pocos conductores envían muchos más avisos que el resto, así que una partición recibe más de lo que le toca. Con 16 particiones incluso la caliente da abasto: los errores se quedan cerca del 0,03 %, por debajo del objetivo del 0,1 %."
+focus = ["locations"]
+run = { test = "hot-area" }
+callout = { metric = "error_rate", after = 0.0003, target = 0.001 }

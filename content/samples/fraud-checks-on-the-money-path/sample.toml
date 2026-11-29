@@ -1,0 +1,47 @@
+id = "fraud-checks-on-the-money-path"
+number = 33
+title = "Fraud checks on the money path"
+title_es = "Comprobar el fraude en el camino del dinero"
+summary = "Each payment waits for a fraud model, so a slow model slows every checkout. A 40 ms call timeout with a rules fallback keeps payments fast and failing none."
+summary_es = "Cada pago espera a un modelo de fraude, así que un modelo lento frena cada pago. Un timeout de 40 ms con reglas de respaldo mantiene los pagos rápidos y sin fallos."
+problem = "fraud-detection"
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "A model on every payment"
+title_es = "Un modelo en cada pago"
+caption = "For each payment the API reads the card's features from Redis and asks the Triton model for a fraud score before saying yes. On a normal day the model keeps up and p95 is about 28 ms."
+caption_es = "Para cada pago la API lee las características de la tarjeta en Redis y pide al modelo de Triton una puntuación de fraude antes de aprobarlo. En un día normal el modelo da abasto y la p95 ronda los 28 ms."
+focus = ["api", "features", "model"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", after = 27.7, target = 60 }
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "The model slows down"
+title_es = "El modelo se vuelve lento"
+caption = "At 20 seconds every model call takes 80 ms longer, for 30 seconds. The API has no limit on how long it waits, so its slots fill with payments waiting for a score. p95 climbs to about 1.6 s, and about 9% of requests fail."
+caption_es = "A los 20 segundos cada llamada al modelo tarda 80 ms más, durante 30 segundos. La API no tiene límite de espera, así que sus huecos se llenan de pagos que esperan una puntuación. La p95 sube a unos 1,6 s y falla cerca del 9 % de las peticiones."
+focus = ["api", "model"]
+run = { test = "model-slow", start_s = 16 }
+callout = { metric = "p95_ms", after = 1570, target = 60 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "A latency budget with a fallback"
+title_es = "Un presupuesto de latencia con respaldo"
+caption = "Same design, one setting: a 40 ms call timeout on the API. When the model is late, the API stops waiting and simple rules decide instead, so the payment still goes through. p95 drops to about 53 ms, with no errors."
+caption_es = "El mismo diseño, un solo ajuste: un timeout de 40 ms en la API. Cuando el modelo llega tarde, la API deja de esperar y deciden unas reglas sencillas, así que el pago sigue adelante. La p95 baja a unos 53 ms, sin errores."
+focus = ["api", "model"]
+run = { test = "model-slow", start_s = 16 }
+callout = { metric = "p95_ms", before = 1570, after = 53.2, target = 60 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "Black Friday"
+title_es = "Black Friday"
+caption = "At 15 seconds traffic triples for 30 seconds. The two GPUs and the six API instances have room for it, the model answers inside the timeout, and p95 stays near 28 ms."
+caption_es = "A los 15 segundos el tráfico se triplica durante 30 segundos. Las dos GPU y las seis instancias de la API tienen margen, el modelo responde dentro del timeout y la p95 se queda cerca de 28 ms."
+focus = ["api", "model"]
+run = { test = "black-friday", start_s = 11 }
+callout = { metric = "p95_ms", after = 27.7, target = 60 }

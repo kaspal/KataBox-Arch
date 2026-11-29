@@ -1,0 +1,57 @@
+id = "live-scores-for-millions"
+number = 18
+title = "Live scores for millions"
+title_es = "Resultados en directo para millones"
+summary = "Five million fans keep a WebSocket open, and every score update is pushed to all of them. Gateways sized for bursts and for losing one, and clients that reconnect with jitter, keep everyone connected."
+summary_es = "Cinco millones de aficionados mantienen un WebSocket abierto, y cada actualización del marcador se envía a todos. Gateways dimensionados para los picos y para perder uno, y clientes que se reconectan con jitter, mantienen a todo el mundo conectado."
+problem = "live-scores"
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "Millions of open sockets"
+title_es = "Millones de sockets abiertos"
+caption = "Each fan keeps a WebSocket open to one of three Socket.IO gateway cards behind the AWS ALB. Every score update is fanned out: pushed down every open connection. Match pages come from Redis, and p95 is about 1 ms."
+caption_es = "Cada aficionado mantiene un WebSocket abierto con una de las tres tarjetas de gateway Socket.IO detrás del AWS ALB. Cada actualización del marcador se reparte: se envía por todas las conexiones abiertas. Las páginas de partido salen de Redis, y la p95 ronda 1 ms."
+focus = ["lb", "ws-1"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", after = 0.994, target = 1000 }
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "A goal in the last minute"
+title_es = "Un gol en el último minuto"
+caption = "At 20 seconds the updates jump tenfold for 10 seconds. The gateways can push 600,000 messages a second and the burst needs 1,000,000. A backlog builds and takes seconds to drain: about 11% of requests fail."
+caption_es = "A los 20 segundos las actualizaciones se multiplican por diez durante 10 segundos. Los gateways pueden enviar 600 000 mensajes por segundo y el pico necesita 1 000 000. Se forma una cola que tarda segundos en vaciarse: falla cerca del 11 % de las peticiones."
+focus = ["ws-1", "ws-2", "ws-3"]
+run = { test = "late-goal", start_s = 16 }
+callout = { metric = "error_rate", after = 0.107, target = 0.01 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "Headroom for the burst"
+title_es = "Margen para el pico"
+caption = "Now there are four gateway cards, each pushing up to 200,000 messages a second per instance: 1,600,000 in all. The same goal fits inside that, nothing queues, and no request fails."
+caption_es = "Ahora hay cuatro tarjetas de gateway, y cada instancia envía hasta 200 000 mensajes por segundo: 1 600 000 en total. El mismo gol cabe de sobra, nada se encola y no falla ninguna petición."
+focus = ["ws-1", "ws-4"]
+run = { test = "late-goal", start_s = 16 }
+callout = { metric = "error_rate", before = 0.107, after = 0, target = 0.01 }
+
+[[step]]
+snapshot = "no-jitter.kbarch"
+title = "Everyone reconnects at once"
+title_es = "Todos se reconectan a la vez"
+caption = "Same gateways, but the Client has no reconnect jitter. At 20 seconds the first gateway card dies, and all its fans retry in the same instant. The survivors have room for them but can't accept them that fast: about 98% of requests fail."
+caption_es = "Los mismos gateways, pero el Client no tiene jitter de reconexión. A los 20 segundos cae la primera tarjeta de gateway y todos sus aficionados reintentan en el mismo instante. Los supervivientes tienen sitio, pero no pueden aceptarlos tan rápido: falla cerca del 98 % de las peticiones."
+focus = ["client", "ws-1"]
+run = { test = "gateway-lost", start_s = 16 }
+callout = { metric = "error_rate", after = 0.978, target = 0.01 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "Reconnect with jitter"
+title_es = "Reconectar con jitter"
+caption = "With jitter, each client waits a random 0 to 20 seconds before reconnecting. The same fans now arrive as a steady stream the surviving gateways can accept, and no request fails."
+caption_es = "Con jitter, cada cliente espera un tiempo aleatorio de 0 a 20 segundos antes de reconectarse. Los mismos aficionados llegan ahora como un flujo constante que los gateways supervivientes pueden aceptar, y no falla ninguna petición."
+focus = ["client", "ws-1"]
+run = { test = "gateway-lost", start_s = 16 }
+callout = { metric = "error_rate", before = 0.978, after = 0, target = 0.01 }

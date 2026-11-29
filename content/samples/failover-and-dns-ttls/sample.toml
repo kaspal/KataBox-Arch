@@ -1,0 +1,57 @@
+id = "failover-and-dns-ttls"
+number = 8
+title = "Failover and DNS TTLs"
+title_es = "Failover y TTL de DNS"
+summary = "A whole Region goes dark. How many requests fail depends on how fast health checks notice, how long browsers keep an old DNS answer, and how long the database takes to promote a replica."
+summary_es = "Se apaga una región entera. Cuántas peticiones fallan depende de lo rápido que lo noten los health checks, de cuánto guardan los navegadores una respuesta de DNS antigua y de cuánto tarda la base de datos en promover una réplica."
+problem = "region-outage"
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "Zones are not Regions"
+title_es = "Las zonas no son regiones"
+caption = "The first try runs in one Region, us-east, split over two zones. At 30 seconds the whole Region goes dark for good. Zones survive a data centre failing, not a Region: every request from then on fails, about 75% of the run."
+caption_es = "El primer intento funciona en una sola región, us-east, repartida en dos zonas. A los 30 segundos se apaga la región entera para siempre. Las zonas aguantan la caída de un centro de datos, no la de una región: desde entonces falla cada petición, cerca del 75 % de la ejecución."
+focus = ["lb", "app_a", "app_b"]
+run = { test = "region-lost", start_s = 26 }
+callout = { metric = "error_rate", after = 0.75, target = 0.08 }
+
+[[step]]
+snapshot = "standby.kbarch"
+title = "A standby Region, a long TTL"
+title_es = "Una región en espera, un TTL largo"
+caption = "Now there are three Regions, and DNS uses failover routing: everyone goes to us-east while health checks find it up. They notice the outage within seconds and DNS switches to eu-west, but browsers keep the old answer for its TTL, 300 seconds. About 64% still fails."
+caption_es = "Ahora hay tres regiones, y el DNS usa enrutado de failover: todo el mundo va a us-east mientras los health checks la ven viva. Notan la caída en pocos segundos y el DNS cambia a eu-west, pero los navegadores guardan la respuesta antigua durante su TTL, 300 segundos. Sigue fallando cerca del 64 %."
+focus = ["dns", "lb_us", "lb_eu"]
+run = { test = "region-lost", start_s = 26 }
+callout = { metric = "error_rate", before = 0.75, after = 0.644, target = 0.08 }
+
+[[step]]
+snapshot = "short-ttl.kbarch"
+title = "A shorter TTL"
+title_es = "Un TTL más corto"
+caption = "The same design with a TTL of 30 seconds: cached answers run out within half a minute and customers follow DNS to eu-west. Errors fall to about 26%. Writes still fail until PostgreSQL promotes a replica, and eu-west, idle until now, takes all the traffic."
+caption_es = "El mismo diseño con un TTL de 30 segundos: las respuestas guardadas caducan en medio minuto y los clientes siguen al DNS hasta eu-west. Los errores bajan a cerca del 26 %. Las escrituras siguen fallando hasta que PostgreSQL promueve una réplica, y eu-west, parada hasta ahora, se lleva todo el tráfico."
+focus = ["dns", "lb_us", "lb_eu"]
+run = { test = "region-lost", start_s = 26 }
+callout = { metric = "error_rate", before = 0.644, after = 0.263, target = 0.08 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "Every Region already serving"
+title_es = "Todas las regiones ya sirven"
+caption = "The reference spreads customers over all three Regions. When us-east goes dark, the other two are already serving; once health checks notice, traffic goes only to them. Writes wait 30 seconds for a replica to become primary. About 3% of the run fails, under the test's 8%."
+caption_es = "La referencia reparte a los clientes entre las tres regiones. Cuando se apaga us-east, las otras dos ya están sirviendo; en cuanto los health checks lo notan, el tráfico va solo a ellas. Las escrituras esperan 30 segundos a que una réplica pase a primario. Falla cerca del 3 % de la ejecución, por debajo del 8 % de la prueba."
+focus = ["lb_eu", "app_eu", "db_eu"]
+run = { test = "region-lost", start_s = 26 }
+callout = { metric = "error_rate", before = 0.263, after = 0.0302, target = 0.08 }
+
+[[step]]
+snapshot = "fast-failover.kbarch"
+title = "A shorter failover time"
+title_es = "Un failover más corto"
+caption = "Failover time is how long PostgreSQL waits before promoting a replica. Cut from 30 to 10 seconds, writes come back sooner and errors fall to about 1.4%. Many of them cross between Regions to reach the new primary, so p95 rises to about 150 ms."
+caption_es = "El tiempo de failover es lo que espera PostgreSQL antes de promover una réplica. Si baja de 30 a 10 segundos, las escrituras vuelven antes y los errores bajan a cerca del 1,4 %. Muchas cruzan entre regiones para llegar al nuevo primario, así que la p95 sube a unos 150 ms."
+focus = ["db_us", "db_eu"]
+run = { test = "region-lost", start_s = 26 }
+callout = { metric = "error_rate", before = 0.0302, after = 0.0136, target = 0.08 }

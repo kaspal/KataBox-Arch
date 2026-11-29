@@ -1,0 +1,47 @@
+id = "shipping-a-flag-safely"
+number = 31
+title = "Shipping a flag safely"
+title_es = "Publicar un flag con seguridad"
+summary = "Reading every flag from the database fails at 60,000 reads a second. A cache with a 3-second lifetime makes reads fast, shows a flip within seconds and keeps flags readable when the database dies."
+summary_es = "Leer cada flag de la base de datos falla a 60 000 lecturas por segundo. Una caché con 3 segundos de vida hace las lecturas rápidas, muestra un cambio en segundos y mantiene los flags legibles cuando cae la base de datos."
+problem = "feature-flags"
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "Every check asks the database"
+title_es = "Cada consulta pregunta a la base de datos"
+caption = "Services check flags 60,000 times a second, and the Flags API reads every one from PostgreSQL. The primary and its replica cannot answer that many queries, the API's slots fill up waiting, and about half of all requests fail."
+caption_es = "Los servicios consultan flags 60 000 veces por segundo, y la Flags API lee cada una de PostgreSQL. La principal y su réplica no pueden responder tantas consultas, los huecos de la API se llenan esperando y falla cerca de la mitad de las peticiones."
+focus = ["api", "db", "db_r"]
+run = { test = "normal" }
+callout = { metric = "error_rate", after = 0.496, target = 0.001 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "A cache with a short lifetime"
+title_es = "Una caché de vida corta"
+caption = "Now the Flags API reads a Redis flag cache first. Each copy lives 3 seconds (its TTL), so flipping a flag, even a kill switch, reaches every service within 3 seconds. Only misses reach PostgreSQL, and p95 falls from about 204 ms to about 20 ms."
+caption_es = "Ahora la Flags API lee primero una caché Redis de flags. Cada copia vive 3 segundos (su TTL), así que cambiar un flag, incluso un interruptor de emergencia, llega a todos los servicios en 3 segundos. Solo los fallos llegan a PostgreSQL, y la p95 baja de unos 204 ms a unos 20 ms."
+focus = ["api", "cache"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", before = 204, after = 19.8, target = 30 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "A storm of flips"
+title_es = "Una tormenta de cambios"
+caption = "Five times as many flags are flipped. Each flip is one write to the PostgreSQL primary, and the cache picks it up when its 3-second copy runs out. Reads do not notice: p95 stays near 20 ms, with no errors."
+caption_es = "Se cambian cinco veces más flags. Cada cambio es una escritura en la PostgreSQL principal, y la caché lo recoge cuando caduca su copia de 3 segundos. Las lecturas no lo notan: la p95 se queda cerca de 20 ms, sin errores."
+focus = ["cache", "db"]
+run = { test = "flip-storm" }
+callout = { metric = "p95_ms", after = 19.8, target = 30 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "The database goes down"
+title_es = "Se cae la base de datos"
+caption = "At 20 seconds the PostgreSQL primary dies for 20 seconds. The cache keeps answering for the flags it holds, so only some misses and the flips fail: about 0.17% of the run, well inside the 1% this test allows."
+caption_es = "A los 20 segundos la PostgreSQL principal cae durante 20 segundos. La caché sigue respondiendo por los flags que guarda, así que solo fallan algunas lecturas que no estaban en caché y los cambios: cerca del 0,17 % de la ejecución, muy dentro del 1 % que permite esta prueba."
+focus = ["cache", "db"]
+run = { test = "db-down", start_s = 16 }
+callout = { metric = "error_rate", after = 0.0017, target = 0.01 }

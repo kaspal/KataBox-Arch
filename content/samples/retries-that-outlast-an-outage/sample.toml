@@ -1,0 +1,57 @@
+id = "retries-that-outlast-an-outage"
+number = 12
+title = "Retries that outlast an outage"
+title_es = "Reintentos que superan una caída"
+summary = "A customer's endpoint goes down for a minute, three quick retries give up too soon, and events are lost. Retries that back off for about two minutes outlast it, and enough Senders carry slow endpoints."
+summary_es = "El endpoint de un cliente cae durante un minuto, tres reintentos rápidos se rinden demasiado pronto y se pierden eventos. Unos reintentos con espera creciente durante unos dos minutos la superan, y suficientes Senders aguantan los endpoints lentos."
+problem = "webhooks"
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "Three retries, 22 Senders"
+title_es = "Tres reintentos, 22 Senders"
+caption = "Events go into an SQS queue, and 22 Celery Senders with 64 slots each deliver them to customers' endpoints. A failed delivery is retried up to 3 times. On a normal day p95 is about 1 second, well under the 5-second target."
+caption_es = "Los eventos entran en una cola SQS, y 22 Celery Senders con 64 huecos cada uno los entregan a los endpoints de los clientes. Una entrega fallida se reintenta hasta 3 veces. En un día normal la p95 ronda 1 segundo, muy por debajo del objetivo de 5 segundos."
+focus = ["q_all", "senders"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", after = 1020, target = 5000 }
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "Acme goes down"
+title_es = "Se cae Acme"
+caption = "At 20 seconds Acme's endpoint goes down for a minute. Each failed event is retried after 1, 2 and 4 seconds: exponential backoff, each wait twice the last. The waits run out long before Acme is back, and about 5,200 events are lost."
+caption_es = "A los 20 segundos el endpoint de Acme cae durante un minuto. Cada evento fallido se reintenta a los 1, 2 y 4 segundos: espera exponencial, cada espera el doble que la anterior. Las esperas se agotan mucho antes de que vuelva Acme, y se pierden unos 5200 eventos."
+focus = ["q_all", "senders"]
+run = { test = "acme-down", start_s = 16 }
+callout = { metric = "lost", after = 5200 }
+
+[[step]]
+snapshot = "retries.kbarch"
+title = "Back off for longer"
+title_es = "Esperar más tiempo"
+caption = "The same queue with 8 retries. The waits keep doubling up to 32 seconds, about two minutes in all, which outlasts the outage. Every event reaches Acme once it is back: none are lost, and p95 is about 39 seconds, inside this test's 2-minute limit."
+caption_es = "La misma cola con 8 reintentos. Las esperas siguen doblándose hasta 32 segundos, unos dos minutos en total, más que la caída. Cada evento llega a Acme cuando vuelve: no se pierde ninguno, y la p95 ronda los 39 segundos, dentro del límite de 2 minutos de esta prueba."
+focus = ["q_all"]
+run = { test = "acme-down", start_s = 16 }
+callout = { metric = "lost", before = 5200, after = 0 }
+
+[[step]]
+snapshot = "retries.kbarch"
+title = "Endpoints slow down"
+title_es = "Los endpoints se vuelven lentos"
+caption = "From 15 seconds every call to the general endpoints takes 1 second longer, for 30 seconds. Nothing fails, so retries don't help: the 1,408 sender slots are too few for the slower calls, a backlog builds in the queue, and p95 reaches about 10.7 seconds."
+caption_es = "Desde los 15 segundos cada llamada a los endpoints generales tarda 1 segundo más, durante 30 segundos. Nada falla, así que los reintentos no ayudan: los 1408 huecos de envío no bastan para las llamadas más lentas, se acumula trabajo en la cola y la p95 llega a unos 10,7 segundos."
+focus = ["q_all", "senders"]
+run = { test = "slow-endpoints", start_s = 11 }
+callout = { metric = "p95_ms", after = 10700, target = 10000 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "Enough Senders"
+title_es = "Suficientes Senders"
+caption = "The reference runs 28 Senders: 1,792 slots, enough for the slower calls. The backlog stays small and p95 is about 5.9 seconds, inside the 10-second limit. It also adds a Dead-letter Queue, which keeps anything that still fails after 8 retries."
+caption_es = "La referencia usa 28 Senders: 1792 huecos, suficientes para las llamadas más lentas. La cola apenas crece y la p95 ronda los 5,9 segundos, dentro del límite de 10 segundos. También añade una Dead-letter Queue, que guarda lo que siga fallando tras 8 reintentos."
+focus = ["q_all", "senders", "dlq"]
+run = { test = "slow-endpoints", start_s = 11 }
+callout = { metric = "p95_ms", before = 10700, after = 5920, target = 10000 }

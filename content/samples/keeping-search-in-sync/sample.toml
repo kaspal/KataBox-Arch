@@ -1,0 +1,47 @@
+id = "keeping-search-in-sync"
+number = 15
+title = "Keeping search in sync"
+title_es = "Mantener la búsqueda sincronizada"
+summary = "Listings are written to PostgreSQL and searched in Elasticsearch, kept in step by change data capture. The stream between them needs enough partitions to keep up with the changes."
+summary_es = "Los anuncios se escriben en PostgreSQL y se buscan en Elasticsearch, sincronizados mediante captura de cambios. El stream entre ambos necesita particiones suficientes para seguir el ritmo de los cambios."
+problem = "marketplace-search"
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "Write here, search there"
+title_es = "Escribir aquí, buscar allí"
+caption = "Updates go to the Listings DB in PostgreSQL; searches go to Elasticsearch. Keeping writes and reads in separate models is called CQRS. Change data capture publishes each committed change to Kafka, and the Indexers copy it into the index. p95 is about 50 ms."
+caption_es = "Las actualizaciones van a la Listings DB en PostgreSQL; las búsquedas, a Elasticsearch. Separar escrituras y lecturas en modelos distintos se llama CQRS. La captura de cambios publica cada cambio confirmado en Kafka, y los Indexers lo copian al índice. La p95 ronda los 50 ms."
+focus = ["db", "cdc", "indexer"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", after = 50.1, target = 200 }
+
+[[step]]
+snapshot = "partitions.kbarch"
+title = "A stream too narrow"
+title_es = "Un stream demasiado estrecho"
+caption = "Here Kafka has 6 partitions instead of 24, and a partition hands out one change at a time. Changes arrive faster than they leave, so each update waits longer to reach the index. Searches stay fast, but p95 climbs to about 480 ms."
+caption_es = "Aquí Kafka tiene 6 particiones en vez de 24, y cada partición entrega un cambio cada vez. Los cambios llegan más deprisa de lo que salen, así que cada actualización tarda más en llegar al índice. Las búsquedas siguen rápidas, pero la p95 sube a unos 480 ms."
+focus = ["cdc", "indexer"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", before = 50.1, after = 479 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "A reindex at peak"
+title_es = "Una reindexación en hora punta"
+caption = "Back at 24 partitions. From 15 seconds every Elasticsearch call is 30 ms slower for 30 seconds. Changes take longer to index, but the stream still has room, and the Query cache hides most searches: p95 rises to about 143 ms, under the 400 ms limit."
+caption_es = "De vuelta a 24 particiones. Desde los 15 segundos cada llamada a Elasticsearch tarda 30 ms más durante 30 segundos. Los cambios tardan más en indexarse, pero el stream tiene margen, y la Query cache oculta la mayoría de las búsquedas: la p95 sube a unos 143 ms, por debajo del límite de 400 ms."
+focus = ["cache", "search", "cdc"]
+run = { test = "reindex", start_s = 11 }
+callout = { metric = "p95_ms", after = 143, target = 400 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "Reads scale on their own"
+title_es = "Las lecturas escalan por su cuenta"
+caption = "Now most shoppers search for the same few things. The read side, the Query cache in front of the index, absorbs them, and the Listings DB never sees a search. p95 drops to about 38 ms."
+caption_es = "Ahora la mayoría de compradores busca las mismas pocas cosas. El lado de lectura, la Query cache delante del índice, las absorbe, y la Listings DB nunca ve una búsqueda. La p95 baja a unos 38 ms."
+focus = ["api", "cache", "search"]
+run = { test = "hot-query" }
+callout = { metric = "p95_ms", after = 38, target = 200 }

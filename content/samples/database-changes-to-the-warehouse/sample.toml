@@ -1,0 +1,47 @@
+id = "database-changes-to-the-warehouse"
+number = 23
+title = "Database changes to the warehouse"
+title_es = "Cambios de la base de datos al almacén"
+summary = "Change data capture streams every order change into the warehouse. A burst or a slow warehouse makes changes arrive late unless every stage has enough loads in flight."
+summary_es = "La captura de cambios lleva cada cambio de un pedido al almacén de datos. Un pico o un almacén lento hacen que los cambios lleguen tarde, salvo que cada etapa tenga suficientes cargas en curso."
+problem = "de-cdc-to-warehouse"
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "Change data capture"
+title_es = "Captura de cambios"
+caption = "Change data capture: PostgreSQL publishes every committed change from its log to Kafka, and Flink loads each one into Snowflake. No nightly export, no rereading the table. On a normal day a change reaches the warehouse in about 0.8 s at p95."
+caption_es = "Captura de cambios: PostgreSQL publica en Kafka cada cambio confirmado de su log, y Flink carga cada uno en Snowflake. Sin exportación nocturna ni releer la tabla. En un día normal un cambio llega al almacén con una p95 de unos 0,8 s."
+focus = ["orders", "changes", "loader"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", after = 802, target = 15000 }
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "A flash sale"
+title_es = "Una venta flash"
+caption = "At 20 seconds changes triple for 30 seconds. Kafka's 6 partitions let only 6 warehouse writes run at once, so changes pile up in the stream. None is lost, but they arrive late: p95 freshness reaches about 24 s, over the 15 s limit."
+caption_es = "A los 20 segundos los cambios se triplican durante 30 segundos. Las 6 particiones de Kafka solo dejan 6 escrituras en el almacén a la vez, así que los cambios se acumulan en el stream. No se pierde ninguno, pero llegan tarde: la frescura p95 llega a unos 24 s, por encima del límite de 15 s."
+focus = ["changes", "loader", "dwh"]
+run = { test = "write-burst", start_s = 16 }
+callout = { metric = "p95_ms", after = 23700, target = 15000 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "More loads in flight"
+title_es = "Más cargas en curso"
+caption = "24 partitions, 24 Flink slots and 3 Snowflake instances: 24 writes in flight at every stage, because the smallest one sets the pace. The same sale now fits, and p95 freshness stays near 0.7 s."
+caption_es = "24 particiones, 24 slots de Flink y 3 instancias de Snowflake: 24 escrituras en curso en cada etapa, porque la más pequeña marca el ritmo. La misma venta cabe ahora, y la frescura p95 se queda cerca de 0,7 s."
+focus = ["changes", "loader", "dwh"]
+run = { test = "write-burst", start_s = 16 }
+callout = { metric = "p95_ms", before = 23700, after = 684, target = 15000 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "The warehouse slows down"
+title_es = "El almacén se ralentiza"
+caption = "From 20 seconds every Snowflake write takes 1.5 s longer for half a minute. The 24 writes in flight still keep up with the changes, Kafka holds the few that wait, and p95 freshness rises only to about 2.4 s."
+caption_es = "Desde el segundo 20, cada escritura en Snowflake tarda 1,5 s más durante medio minuto. Las 24 escrituras en curso siguen el ritmo de los cambios, Kafka guarda los pocos que esperan, y la frescura p95 solo sube a unos 2,4 s."
+focus = ["loader", "dwh"]
+run = { test = "slow-warehouse", start_s = 16 }
+callout = { metric = "p95_ms", after = 2380, target = 15000 }

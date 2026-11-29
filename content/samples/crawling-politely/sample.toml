@@ -1,0 +1,47 @@
+id = "crawling-politely"
+number = 29
+title = "Crawling politely"
+title_es = "Rastrear con educación"
+summary = "A crawler that fetches every link it finds wastes its threads and the web's patience on repeats. Checking a set of seen URLs before fetching keeps the queue moving."
+summary_es = "Un rastreador que descarga cada enlace que encuentra gasta sus hilos y la paciencia de la web en repeticiones. Consultar un conjunto de URLs ya vistas antes de descargar mantiene la cola en marcha."
+problem = "web-crawler"
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "A frontier and a queue"
+title_es = "Una frontera y una cola"
+caption = "The Frontier, a scheduler, puts URLs to crawl on a queue, and six Crawlers with 64 threads each take them in turn. The thread count caps how many fetches run at once, so the crawler never floods the web. On a normal crawl p95 is about 1.3 s."
+caption_es = "La Frontier, un planificador, pone las URLs que rastrear en una cola, y seis Crawlers con 64 hilos cada uno las van tomando. El número de hilos limita cuántas descargas hay a la vez, así que el rastreador nunca inunda la web. En un rastreo normal la p95 ronda los 1,3 s."
+focus = ["sched", "queue", "crawlers"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", after = 1260, target = 4000 }
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "A site full of duplicate links"
+title_es = "Un sitio lleno de enlaces duplicados"
+caption = "Twice the URLs, most of them repeats. The Crawlers fetch every one, each holding a thread for a slow download and spending the web's limit of 1,000 fetches a second on pages already stored. The queue grows and p95 reaches about 39 s."
+caption_es = "El doble de URLs, casi todas repetidas. Los Crawlers descargan cada una, retienen un hilo durante una descarga lenta y gastan el límite de la web de 1000 descargas por segundo en páginas ya guardadas. La cola crece y la p95 llega a unos 39 s."
+focus = ["queue", "crawlers"]
+run = { test = "duplicates" }
+callout = { metric = "p95_ms", after = 38900, target = 4000 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "Check before you fetch"
+title_es = "Comprobar antes de descargar"
+caption = "Now each Crawler first asks Seen URLs, a Redis set of the URLs already crawled. A repeat ends there, without a fetch. Threads stay free, the queue drains, and p95 drops to about 58 ms."
+caption_es = "Ahora cada Crawler pregunta primero a Seen URLs, un conjunto en Redis de las URLs ya rastreadas. Una repetida termina ahí, sin descarga. Los hilos quedan libres, la cola se vacía y la p95 baja a unos 58 ms."
+focus = ["crawlers", "seen"]
+run = { test = "duplicates" }
+callout = { metric = "p95_ms", before = 38900, after = 57.6, target = 4000 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "Slow hosts"
+title_es = "Servidores lentos"
+caption = "From 15 seconds every fetch takes 1.5 s longer, for 30 seconds. Each fetch holds a thread far longer, but with repeats skipped there are threads to spare: p95 rises to about 1.7 s, under the 8 s this test allows."
+caption_es = "A partir de los 15 segundos cada descarga tarda 1,5 s más, durante 30 segundos. Cada descarga retiene un hilo mucho más tiempo, pero al saltarse las repetidas sobran hilos: la p95 sube a unos 1,7 s, por debajo de los 8 s que permite esta prueba."
+focus = ["crawlers", "seen", "pages"]
+run = { test = "slow-hosts", start_s = 11 }
+callout = { metric = "p95_ms", after = 1700, target = 8000 }

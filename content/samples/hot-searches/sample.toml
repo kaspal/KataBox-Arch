@@ -1,0 +1,57 @@
+id = "hot-searches"
+number = 24
+title = "One popular search"
+title_es = "Una búsqueda popular"
+summary = "One popular hotel search always lands on the same search shard, so more shards don't save it. A cache in front answers it from memory, and a conditional write sells the last room once."
+summary_es = "Una búsqueda de hotel popular cae siempre en el mismo shard de búsqueda, así que más shards no la salvan. Una caché delante la responde desde memoria, y una escritura condicional vende la última habitación una sola vez."
+problem = "hotel-booking"
+
+[[step]]
+snapshot = "nocache.kbarch"
+title = "Every search to Elasticsearch"
+title_es = "Cada búsqueda a Elasticsearch"
+caption = "Without a cache, every search goes to Elasticsearch. The most popular search always lands on the same one of the 4 shards, which saturates, and the App Servers fill up waiting on it. About 62% of requests fail."
+caption_es = "Sin caché, cada búsqueda va a Elasticsearch. La búsqueda más popular cae siempre en el mismo de los 4 shards, que se satura, y los App Servers se llenan esperándolo. Falla cerca del 62 % de las peticiones."
+focus = ["app", "search"]
+run = { test = "normal" }
+callout = { metric = "error_rate", after = 0.622, target = 0.01 }
+
+[[step]]
+snapshot = "shards.kbarch"
+title = "Twenty shards"
+title_es = "Veinte shards"
+caption = "Five times the shards spread the many different searches, but one popular search still goes to one shard. About 1% of requests still fail, and the bill rises to about $3,070 a month, over the $1,800 budget."
+caption_es = "Cinco veces más shards reparten las muchas búsquedas distintas, pero una búsqueda popular sigue yendo a un solo shard. Aún falla cerca del 1 % de las peticiones, y la factura sube a unos 3070 $ al mes, por encima del presupuesto de 1800 $."
+focus = ["search"]
+run = { test = "normal" }
+callout = { metric = "cost_month", before = 1070, after = 3070, target = 1800 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "A cache in front"
+title_es = "Una caché delante"
+caption = "Back to 4 shards, with a Redis Cache in front: the App Servers look there first and keep each result for 5 minutes. Popular searches never reach Elasticsearch, so no shard gets a hot spot. No request fails, at about $1,110 a month."
+caption_es = "De vuelta a 4 shards, con una caché Redis delante: los App Servers miran ahí primero y guardan cada resultado 5 minutos. Las búsquedas populares nunca llegan a Elasticsearch, así que ningún shard se satura. No falla ninguna petición, por unos 1110 $ al mes."
+focus = ["app", "cache", "search"]
+run = { test = "normal" }
+callout = { metric = "cost_month", before = 3070, after = 1110, target = 1800 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "Holiday bookings open"
+title_es = "Se abren las reservas de vacaciones"
+caption = "From 15 seconds traffic triples for 30 seconds. The extra searches are mostly the same popular ones, so Redis absorbs them: p95 stays near 26 ms, with no errors."
+caption_es = "Desde el segundo 15 el tráfico se triplica durante 30 segundos. Las búsquedas de más son sobre todo las mismas populares, así que Redis las absorbe: la p95 se queda cerca de 26 ms, sin errores."
+focus = ["app", "cache", "search"]
+run = { test = "holiday", start_s = 11 }
+callout = { metric = "p95_ms", after = 26.1, target = 200 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "Everyone wants the last room"
+title_es = "Todos quieren la última habitación"
+caption = "Bookings rise 8 times and many race for the same 10 rooms. PostgreSQL uses a conditional write, with no lock held: it checks the room and books it in one step, so each room is sold once. p95 is about 32 ms."
+caption_es = "Las reservas se multiplican por 8 y muchas compiten por las mismas 10 habitaciones. PostgreSQL usa una escritura condicional, sin bloqueos: comprueba la habitación y la reserva en un solo paso, así que cada una se vende una vez. La p95 ronda los 32 ms."
+focus = ["app", "db"]
+run = { test = "last-room" }
+callout = { metric = "p95_ms", after = 31.8, target = 200 }

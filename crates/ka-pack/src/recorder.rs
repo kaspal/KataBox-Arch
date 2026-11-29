@@ -18,7 +18,8 @@ use ka_core::{Design, Registry};
 
 use crate::problems::load_problems;
 use crate::samples::{
-    SampleDir, callout_checks, load_samples, load_samples_named, simulate_step, validate_samples,
+    SampleDir, callout_checks, load_concepts, load_samples, load_stories_named, simulate_step,
+    validate_concepts, validate_samples,
 };
 
 /// A TOML basic string.
@@ -207,9 +208,19 @@ pub fn export_lesson(
     draft: &LessonDraft,
     registry: &Registry,
 ) -> Result<LessonExport, String> {
+    export_story(content, "samples", draft, registry)
+}
+
+/// `export_lesson` into `samples/` or `concepts/`.
+pub fn export_story(
+    content: &Path,
+    folder: &str,
+    draft: &LessonDraft,
+    registry: &Registry,
+) -> Result<LessonExport, String> {
     let (def, snapshots) = draft_to_sample(draft, registry)?;
-    let rel = format!("samples/{}", def.id);
-    let dir = content.join("samples").join(&def.id);
+    let rel = format!("{folder}/{}", def.id);
+    let dir = content.join(folder).join(&def.id);
     std::fs::create_dir_all(&dir).map_err(|e| format!("{rel}: {e}"))?;
     let mut files = Vec::new();
     for (name, d) in &snapshots {
@@ -310,6 +321,7 @@ pub struct SeedCheck {
 /// and have no seed spread, so they are skipped.
 pub fn seed_checks(
     content: &Path,
+    folder: &str,
     only: Option<&[String]>,
     n: usize,
     registry: &Registry,
@@ -321,7 +333,7 @@ pub fn seed_checks(
             .join("; ")
     };
     let problems = load_problems(content, registry).map_err(to_s)?;
-    let samples = some_samples(content, only, registry).map_err(to_s)?;
+    let samples = some_samples(content, folder, only, registry).map_err(to_s)?;
     let mut out = Vec::new();
     for s in &samples {
         if only.is_some_and(|o| !o.contains(&s.def.id)) {
@@ -414,11 +426,13 @@ pub fn sample_to_draft(def: &SampleDef, snapshots: &BTreeMap<String, Design>) ->
 
 fn some_samples(
     content: &Path,
+    folder: &str,
     only: Option<&[String]>,
     registry: &Registry,
 ) -> Result<Vec<SampleDir>, Vec<crate::Issue>> {
     match only {
-        Some(names) => load_samples_named(content, registry, names),
+        Some(names) => load_stories_named(content, folder, registry, names),
+        None if folder == "concepts" => load_concepts(content, registry),
         None => load_samples(content, registry),
     }
 }
@@ -427,6 +441,7 @@ fn some_samples(
 /// only. Returns one line per callout and the issues.
 pub fn check_named(
     content: &Path,
+    folder: &str,
     names: &[String],
     registry: &Registry,
 ) -> Result<(Vec<String>, Vec<String>), String> {
@@ -437,14 +452,16 @@ pub fn check_named(
             .join("; ")
     };
     let problems = load_problems(content, registry).map_err(to_s)?;
-    let samples = match load_samples_named(content, registry, names) {
+    let samples = match load_stories_named(content, folder, registry, names) {
         Ok(s) => s,
         Err(e) => return Ok((Vec::new(), e.iter().map(|i| i.to_string()).collect())),
     };
-    let mut issues: Vec<String> = validate_samples(&samples, &problems, registry)
-        .iter()
-        .map(|i| i.to_string())
-        .collect();
+    let checked = if folder == "concepts" {
+        validate_concepts(&samples, &problems, registry)
+    } else {
+        validate_samples(&samples, &problems, registry)
+    };
+    let mut issues: Vec<String> = checked.iter().map(|i| i.to_string()).collect();
     let mut lines = Vec::new();
     for s in &samples {
         let (checks, run_issues) = callout_checks(s, &problems, registry, false);
@@ -467,15 +484,25 @@ pub fn check_named(
 
 /// `ka-pack sample-format`: rewrite the named samples in the house style (sample.toml) and
 /// canonical `.kbarch` (what the recorder's export writes).
-pub fn format_named(content: &Path, names: &[String], registry: &Registry) -> Result<(), String> {
-    let samples = load_samples_named(content, registry, names).map_err(|e| {
+pub fn format_named(
+    content: &Path,
+    folder: &str,
+    names: &[String],
+    registry: &Registry,
+) -> Result<(), String> {
+    let samples = load_stories_named(content, folder, registry, names).map_err(|e| {
         e.iter()
             .map(|i| i.to_string())
             .collect::<Vec<_>>()
             .join("; ")
     })?;
     for s in &samples {
-        export_lesson(content, &sample_to_draft(&s.def, &s.snapshots), registry)?;
+        export_story(
+            content,
+            folder,
+            &sample_to_draft(&s.def, &s.snapshots),
+            registry,
+        )?;
     }
     Ok(())
 }
@@ -484,6 +511,7 @@ pub fn format_named(content: &Path, names: &[String], registry: &Registry) -> Re
 /// step's design (each metric), the numbers an author writes captions and callouts from.
 pub fn measure_samples(
     content: &Path,
+    folder: &str,
     only: Option<&[String]>,
     registry: &Registry,
 ) -> Result<Vec<String>, String> {
@@ -494,7 +522,7 @@ pub fn measure_samples(
             .join("; ")
     };
     let problems = load_problems(content, registry).map_err(to_s)?;
-    let samples = some_samples(content, only, registry).map_err(to_s)?;
+    let samples = some_samples(content, folder, only, registry).map_err(to_s)?;
     let fmt = |m: &StepMeasure| {
         format!(
             "p95 {:.4} ms · errors {:.4} · {:.1} req/s · ${:.0}/mo · lost {:.0}",

@@ -1,0 +1,47 @@
+id = "token-budget-per-team"
+number = 21
+title = "A token budget for every team"
+title_es = "Un presupuesto de tokens para cada equipo"
+summary = "Ten teams share one LLM provider account through a gateway. When one team floods it, everyone's calls fail; a token limit per team at the gateway keeps the account for the others."
+summary_es = "Diez equipos comparten una cuenta de un proveedor de LLM a través de una pasarela. Cuando un equipo la inunda, fallan las llamadas de todos; un límite de tokens por equipo en la pasarela guarda la cuenta para los demás."
+problem = "ai-llm-gateway"
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "One account, ten teams"
+title_es = "Una cuenta, diez equipos"
+caption = "Ten teams call the Claude API through two LiteLLM gateways. The provider allows 400,000 tokens a minute for the whole account. Tokens are almost the entire bill: about $32,000 a month."
+caption_es = "Diez equipos llaman a Claude API a través de dos pasarelas LiteLLM. El proveedor permite 400 000 tokens por minuto para toda la cuenta. Los tokens son casi toda la factura: unos 32 000 $ al mes."
+focus = ["app", "model"]
+run = { test = "normal" }
+callout = { metric = "cost_month", after = 32100, target = 54000 }
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "One team floods"
+title_es = "Un equipo inunda"
+caption = "One team's script sends 40 times its usual traffic. Nothing stops it before the provider, so the account's minute of tokens runs out, and the provider refuses calls from every team, not only the noisy one: about 42% fail."
+caption_es = "El script de un equipo envía 40 veces su tráfico habitual. Nada lo frena antes del proveedor, así que el minuto de tokens de la cuenta se agota y el proveedor rechaza llamadas de todos los equipos, no solo del ruidoso: falla cerca del 42 %."
+focus = ["model"]
+run = { test = "flood" }
+callout = { metric = "error_rate", after = 0.425, target = 0.01 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "A token budget per team"
+title_es = "Un presupuesto de tokens por equipo"
+caption = "A shared Rate Limiter gives each team's key a bucket of 917 tokens a second, its share of the account. The flooding team gets refused at its own limit, the others never notice, and no request fails. The month priced at this rate drops from about $83,500 to $40,000."
+caption_es = "Un Rate Limiter compartido da a la clave de cada equipo un cubo de 917 tokens por segundo, su parte de la cuenta. El equipo que inunda recibe rechazos en su propio límite, los demás ni lo notan, y no falla ninguna petición. El mes a este ritmo baja de unos 83 500 $ a 40 000 $."
+focus = ["limiter", "model"]
+run = { test = "flood" }
+callout = { metric = "error_rate", before = 0.425, after = 0, target = 0.01 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "A gateway node is lost"
+title_es = "Se pierde un nodo de la pasarela"
+caption = "At 20 seconds the first LiteLLM gateway stops for 20 seconds. Calls fail for a moment, until the load balancer stops sending traffic there; then the second gateway carries everything. About 2.7% fail, inside the 5% this test allows."
+caption_es = "A los 20 segundos la primera pasarela LiteLLM se detiene durante 20 segundos. Las llamadas fallan un momento, hasta que el balanceador deja de enviarle tráfico; después la segunda pasarela lo lleva todo. Falla cerca del 2,7 %, dentro del 5 % que permite esta prueba."
+focus = ["gw-a", "gw-b"]
+run = { test = "gateway-lost", start_s = 16 }
+callout = { metric = "error_rate", after = 0.0267, target = 0.05 }

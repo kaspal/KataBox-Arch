@@ -1,0 +1,47 @@
+id = "rag-end-to-end"
+number = 20
+title = "RAG, end to end"
+title_es = "RAG, de principio a fin"
+summary = "Every question is embedded, searched in a vector index and answered by a chat model. The search looks cheap, but a single shard runs out of slots in a surge; shards and a replica keep it answering."
+summary_es = "Cada pregunta se convierte en un embedding, se busca en un índice vectorial y la responde un modelo de chat. La búsqueda parece barata, pero un solo shard se queda sin huecos en un pico; los shards y una réplica la mantienen respondiendo."
+problem = "ai-rag-qa"
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "Three calls per question"
+title_es = "Tres llamadas por pregunta"
+caption = "Each question makes three calls in a row: Triton turns it into an embedding, a list of numbers; Qdrant finds the 100 nearest passages; vLLM writes the answer. It costs about $10,800 a month, most of it the chat GPUs."
+caption_es = "Cada pregunta hace tres llamadas seguidas: Triton la convierte en un embedding, una lista de números; Qdrant encuentra los 100 pasajes más cercanos; vLLM escribe la respuesta. Cuesta unos 10 800 $ al mes, sobre todo por las GPU del chat."
+focus = ["embed", "vec", "chat"]
+run = { test = "normal" }
+callout = { metric = "cost_month", after = 10800, target = 20000 }
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "Questions double"
+title_es = "Las preguntas se duplican"
+caption = "At 15 seconds the questions double for 30 seconds. One search is fast, but the single Qdrant shard runs only 16 at a time. Its queue fills and questions are refused before they reach the model: about 23% fail."
+caption_es = "A los 15 segundos las preguntas se duplican durante 30 segundos. Una búsqueda es rápida, pero el único shard de Qdrant solo atiende 16 a la vez. Su cola se llena y se rechazan preguntas antes de llegar al modelo: falla cerca del 23 %."
+focus = ["vec"]
+run = { test = "surge", start_s = 11 }
+callout = { metric = "error_rate", after = 0.23, target = 0.01 }
+
+[[step]]
+snapshot = "shards.kbarch"
+title = "Two shards"
+title_es = "Dos shards"
+caption = "The index is split into two shards. A search takes about as long, but now 32 run at a time. The surge fits: almost no question fails, and p95 for the whole answer is about 5.9 s."
+caption_es = "El índice se divide en dos shards. Una búsqueda tarda casi lo mismo, pero ahora se atienden 32 a la vez. El pico cabe: casi ninguna pregunta falla, y la p95 de la respuesta completa ronda los 5,9 s."
+focus = ["vec"]
+run = { test = "surge", start_s = 11 }
+callout = { metric = "error_rate", before = 0.23, after = 0.0001, target = 0.01 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "A replica for launch day"
+title_es = "Una réplica para el lanzamiento"
+caption = "At one and a half times the peak, a Qdrant node dies at 20 seconds for 30 seconds. With one node, about 49% of questions failed. A replica takes every search, and only the questions caught before health checks notice fail: about 1.7%."
+caption_es = "A una vez y media el pico, un nodo de Qdrant cae a los 20 segundos durante 30 segundos. Con un solo nodo fallaba cerca del 49 % de las preguntas. Una réplica recibe todas las búsquedas y solo fallan las atrapadas antes de que las comprobaciones de salud lo noten: cerca del 1,7 %."
+focus = ["vec-a", "vec-b"]
+run = { test = "node-lost", start_s = 16 }
+callout = { metric = "error_rate", before = 0.493, after = 0.0166, target = 0.03 }

@@ -1,0 +1,47 @@
+id = "files-on-every-device"
+number = 28
+title = "Files on every device"
+title_es = "Archivos en todos los dispositivos"
+summary = "Storing every uploaded chunk again is slow and costs far over budget. A chunk index skips the chunks already stored, so most uploads never reach S3."
+summary_es = "Volver a guardar cada bloque subido es lento y cuesta muy por encima del presupuesto. Un índice de bloques se salta los que ya están guardados, así que la mayoría de subidas nunca llega a S3."
+problem = "file-sync"
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "Every chunk, every time"
+title_es = "Cada bloque, cada vez"
+caption = "Files travel as 128 KB chunks. The Sync API stores each chunk's bytes in S3, its record in PostgreSQL, and posts a change notice on SQS for the other devices. S3 and SQS bill per request, so this costs about $28,700 a month, over the $5,500 budget."
+caption_es = "Los archivos viajan en bloques de 128 KB. La Sync API guarda los bytes de cada bloque en S3, su registro en PostgreSQL, y deja un aviso de cambio en SQS para los demás dispositivos. S3 y SQS cobran por petición, así que esto cuesta unos 28 700 $ al mes, por encima del presupuesto de 5500 $."
+focus = ["api", "blobs", "meta"]
+run = { test = "normal" }
+callout = { metric = "cost_month", after = 28700, target = 5500 }
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "The object store slows down"
+title_es = "El almacenamiento de objetos se ralentiza"
+caption = "From 15 seconds, every S3 call takes 150 ms longer for 30 seconds. Each upload holds a Sync API slot while S3 answers, the slots run out and uploads queue. p95 reaches about 1.6 s, past the 1 s limit for this test."
+caption_es = "A partir de los 15 segundos, cada llamada a S3 tarda 150 ms más durante 30 segundos. Cada subida retiene un hueco de la Sync API mientras S3 responde, los huecos se agotan y las subidas se encolan. La p95 llega a unos 1,6 s, por encima del límite de 1 s de esta prueba."
+focus = ["api", "blobs"]
+run = { test = "slow-storage", start_s = 11 }
+callout = { metric = "p95_ms", after = 1640, target = 1000 }
+
+[[step]]
+snapshot = "index.kbarch"
+title = "Skip chunks you already have"
+title_es = "Saltarse los bloques que ya tienes"
+caption = "Now the Sync API first asks the Chunk index, a Redis list of the chunks already stored. Most uploads repeat a chunk, so they stop there and never touch S3. Same slowdown: p95 is about 26 ms, and the bill falls to about $2,000 a month."
+caption_es = "Ahora la Sync API pregunta primero al Chunk index, una lista en Redis de los bloques ya guardados. La mayoría de subidas repite un bloque, así que terminan ahí y nunca tocan S3. Con la misma ralentización la p95 ronda los 26 ms, y la factura baja a unos 2000 $ al mes."
+focus = ["api", "dedup", "blobs"]
+run = { test = "slow-storage", start_s = 11 }
+callout = { metric = "p95_ms", before = 1640, after = 25.6, target = 1000 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "A new laptop syncs everything"
+title_es = "Un portátil nuevo lo sincroniza todo"
+caption = "Twice the uploads, with far fewer repeats, so many more chunks take the full path to S3 and PostgreSQL. p95 rises to about 79 ms, well under the 1 s limit, though the bill at this rate climbs to about $6,100."
+caption_es = "El doble de subidas, con muchas menos repeticiones, así que muchos más bloques hacen el camino completo hasta S3 y PostgreSQL. La p95 sube a unos 79 ms, muy por debajo del límite de 1 s, aunque la factura a este ritmo sube a unos 6100 $."
+focus = ["dedup", "blobs", "meta"]
+run = { test = "first-sync" }
+callout = { metric = "p95_ms", after = 79, target = 1000 }

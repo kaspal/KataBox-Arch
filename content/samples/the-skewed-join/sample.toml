@@ -1,0 +1,46 @@
+id = "the-skewed-join"
+number = 37
+title = "The skewed join"
+title_es = "El join sesgado"
+summary = "One seller's orders make a single giant task, and the nightly join waits on it. Salting splits the hot key into pieces, so the job spreads evenly and survives losing its spot executors."
+summary_es = "Los pedidos de un vendedor forman una sola tarea gigante, y el join nocturno la espera. El salting divide la clave caliente en trozos, así que el trabajo se reparte por igual y sobrevive a perder sus ejecutores spot."
+problem = "de-skewed-join"
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "One giant task"
+title_es = "Una tarea gigante"
+caption = "The join runs one task per seller, and the biggest seller's task dwarfs the rest. One executor works on it while the others finish early and wait. Speculative execution and spare nodes can't split it. Snowflake stays awake for the report: about $1,080 a month."
+caption_es = "El join lanza una tarea por vendedor, y la del vendedor más grande es enorme al lado de las demás. Un ejecutor trabaja en ella mientras los otros acaban pronto y esperan. La ejecución especulativa y los nodos de sobra no la dividen. Snowflake sigue despierto para el informe: unos 1080 $ al mes."
+focus = ["spark", "wh"]
+run = { test = "normal" }
+callout = { metric = "cost_month", after = 1080, target = 1880 }
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "Spot executors taken back"
+title_es = "Te quitan los ejecutores spot"
+caption = "Late in the night every spot executor is taken back for 15 minutes. The giant task was still running, so it starts again from zero when they return. One task sets the whole job's length, and the job ends after the 480 s deadline."
+caption_es = "Al final de la noche te quitan todos los ejecutores spot durante 15 minutos. La tarea gigante seguía en marcha, así que vuelve a empezar desde cero cuando regresan. Una sola tarea marca la duración de todo el trabajo, que acaba después del plazo de 480 s."
+focus = ["spark"]
+run = { test = "spot-late", start_s = 266 }
+
+[[step]]
+snapshot = "salted.kbarch"
+title = "Salt the hot key"
+title_es = "Añadir sal a la clave caliente"
+caption = "Salting adds a random value to the hot key, splitting each of the biggest tasks into 16 pieces that many executors share. The job spreads evenly and ends before the reclaim. Snowflake sleeps sooner: about $857 a month instead of $1,030."
+caption_es = "El salting añade un valor aleatorio a la clave caliente y divide cada una de las tareas más grandes en 16 trozos que se reparten muchos ejecutores. El trabajo se reparte por igual y acaba antes de que te quiten los ejecutores. Snowflake se duerme antes: unos 857 $ al mes en lugar de 1030 $."
+focus = ["spark", "wh"]
+run = { test = "spot-late", start_s = 266 }
+callout = { metric = "cost_month", before = 1030, after = 857, target = 1880 }
+
+[[step]]
+snapshot = "salted.kbarch"
+title = "Taken back early"
+title_es = "Te los quitan pronto"
+caption = "Now every spot executor is taken back for two hours, early in the night. The salted pieces are small, so the reclaim costs only the pieces that were running, and the job still meets the 480 s deadline. The month costs about $990."
+caption_es = "Ahora te quitan todos los ejecutores spot durante dos horas, al principio de la noche. Los trozos son pequeños, así que solo se pierden los que estaban en marcha, y el trabajo sigue cumpliendo el plazo de 480 s. El mes cuesta unos 990 $."
+focus = ["spark", "wh"]
+run = { test = "spot-early", start_s = 56 }
+callout = { metric = "cost_month", after = 990, target = 1880 }

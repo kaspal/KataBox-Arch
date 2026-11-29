@@ -1,0 +1,57 @@
+id = "queues-that-never-lose-a-job"
+number = 13
+title = "Queues that never lose a job"
+title_es = "Colas que nunca pierden un trabajo"
+summary = "When the email provider goes down, three retries run out and thousands of notifications are lost. A dead-letter queue keeps what fails, and a longer retry schedule delivers it."
+summary_es = "Cuando se cae el proveedor de correo, tres reintentos se agotan y se pierden miles de notificaciones. Una cola de mensajes fallidos guarda lo que falla, y un calendario de reintentos más largo lo entrega."
+problem = "notifications"
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "An outbox and three retries"
+title_es = "Una cola de salida y tres reintentos"
+caption = "The Notify API puts each push, email and SMS in an SQS queue, and 32 Celery Senders deliver them. A failed send is retried up to 3 times. On a normal day p95 is about 540 ms, well under the 3-second target."
+caption_es = "La Notify API pone cada push, correo y SMS en una cola SQS, y 32 Celery Senders los entregan. Un envío fallido se reintenta hasta 3 veces. En un día normal la p95 ronda los 540 ms, muy por debajo del objetivo de 3 segundos."
+focus = ["queue", "senders"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", after = 540, target = 3000 }
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "The email provider goes down"
+title_es = "Se cae el proveedor de correo"
+caption = "At 15 seconds email stops for 40 seconds. Each email fails, waits 1, 2 and 4 seconds between tries, and after its third retry the queue throws it away. About 4,600 notifications are lost for good."
+caption_es = "A los 15 segundos el correo se detiene durante 40 segundos. Cada correo falla, espera 1, 2 y 4 segundos entre intentos y, tras su tercer reintento, la cola lo descarta. Se pierden para siempre unas 4600 notificaciones."
+focus = ["queue", "senders"]
+run = { test = "email-outage", start_s = 11 }
+callout = { metric = "lost", after = 4580 }
+
+[[step]]
+snapshot = "dlq.kbarch"
+title = "Keep what fails"
+title_es = "Guardar lo que falla"
+caption = "Now the queue has a Dead-letter Queue: a place where a message goes after its last failed try, instead of being thrown away. The three retries still run out during the outage, but no email is lost. The failed ones wait there to be replayed later."
+caption_es = "Ahora la cola tiene una Dead-letter Queue: un sitio al que va un mensaje tras su último intento fallido, en lugar de descartarse. Los tres reintentos se siguen agotando durante la caída, pero no se pierde ningún correo. Los fallidos esperan ahí para reenviarse más tarde."
+focus = ["queue", "dlq"]
+run = { test = "email-outage", start_s = 11 }
+callout = { metric = "lost", before = 4580, after = 0 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "Retry past the outage"
+title_es = "Reintentar más allá de la caída"
+caption = "With 10 retries the waits grow to 32 seconds and outlast the outage, so emails go out once the provider is back instead of waiting in the Dead-letter Queue. Those late deliveries raise p95 to about 32 seconds, inside the 60 seconds this test allows."
+caption_es = "Con 10 reintentos las esperas crecen hasta 32 segundos y superan la caída, así que los correos salen cuando vuelve el proveedor en lugar de esperar en la Dead-letter Queue. Esas entregas tardías suben la p95 a unos 32 segundos, dentro de los 60 que permite esta prueba."
+focus = ["queue", "dlq"]
+run = { test = "email-outage", start_s = 11 }
+callout = { metric = "p95_ms", before = 23700, after = 31900, target = 60000 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "A marketing blast"
+title_es = "Un envío masivo de marketing"
+caption = "Five times the traffic for 10 seconds. The queue absorbs the spike while the 1,024 sender slots work through it, and p95 stays near 1.2 seconds, well inside the 15 seconds this test allows."
+caption_es = "Cinco veces el tráfico durante 10 segundos. La cola absorbe el pico mientras los 1024 huecos de envío lo despachan, y la p95 se queda cerca de 1,2 segundos, muy dentro de los 15 que permite esta prueba."
+focus = ["queue", "senders"]
+run = { test = "burst", start_s = 16 }
+callout = { metric = "p95_ms", after = 1170, target = 15000 }

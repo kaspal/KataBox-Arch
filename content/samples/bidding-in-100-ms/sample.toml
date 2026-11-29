@@ -1,0 +1,57 @@
+id = "bidding-in-100-ms"
+number = 26
+title = "Bidding in 100 ms"
+title_es = "Pujar en 100 ms"
+summary = "An auction that waits for every bidder is as slow as the slowest one. A call timeout closes each auction on time with the bids it has."
+summary_es = "Una subasta que espera a todos los pujadores es tan lenta como el más lento. Un timeout de llamada cierra cada subasta a tiempo con las pujas que tiene."
+problem = "rtb"
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "Waiting for every bid"
+title_es = "Esperar todas las pujas"
+caption = "Each auction reads a profile from Redis, then asks the bidders and waits for their answer. Four App Servers with 256 slots each hold an auction for that whole wait. In a normal hour p95 is about 76 ms, under the 100 ms target."
+caption_es = "Cada subasta lee un perfil de Redis, luego pregunta a los pujadores y espera su respuesta. Cuatro App Servers con 256 huecos cada uno retienen la subasta durante toda la espera. En una hora normal la p95 ronda los 76 ms, por debajo del objetivo de 100 ms."
+focus = ["app", "profiles"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", after = 76, target = 100 }
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "A big bidder slows down"
+title_es = "Un pujador grande se vuelve lento"
+caption = "At 20 seconds the bidders answer 80 ms slower, for 30 seconds. With no deadline, every auction waits for them and keeps its slot longer. The 1,024 slots run out, auctions queue and fail: about 28% of the whole run, with p95 near 1.1 s."
+caption_es = "A los 20 segundos los pujadores responden 80 ms más tarde, durante 30 segundos. Sin plazo, cada subasta los espera y retiene su hueco más tiempo. Los 1024 huecos se agotan, las subastas se encolan y fallan: cerca del 28 % de toda la ejecución, con la p95 cerca de 1,1 s."
+focus = ["app"]
+run = { test = "slow-bidder", start_s = 16 }
+callout = { metric = "error_rate", after = 0.283, target = 0.001 }
+
+[[step]]
+snapshot = "servers.kbarch"
+title = "More servers are not the fix"
+title_es = "Más servidores no lo arreglan"
+caption = "Eight App Servers give 2,048 slots, at the same price as the reference. Fewer auctions fail, about 6.4%, but each one still waits for the slowest bidder, so p95 stays near 1.1 s, far past the 100 ms target."
+caption_es = "Ocho App Servers dan 2048 huecos, al mismo precio que la referencia. Fallan menos subastas, cerca del 6,4 %, pero cada una sigue esperando al pujador más lento, así que la p95 se queda cerca de 1,1 s, muy por encima del objetivo de 100 ms."
+focus = ["app"]
+run = { test = "slow-bidder", start_s = 16 }
+callout = { metric = "error_rate", before = 0.283, after = 0.0643, target = 0.001 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "Close on a deadline"
+title_es = "Cerrar en plazo"
+caption = "Now the App Servers have a call timeout of 70 ms: a bid that arrives later is dropped, and the auction closes with the bids it has. The slot is free again at once. With the same slow bidder, nothing fails and p95 is about 86 ms."
+caption_es = "Ahora los App Servers tienen un timeout de llamada de 70 ms: una puja que llega más tarde se descarta y la subasta se cierra con las pujas que tiene. El hueco queda libre al momento. Con el mismo pujador lento no falla nada y la p95 ronda los 86 ms."
+focus = ["app"]
+run = { test = "slow-bidder", start_s = 16 }
+callout = { metric = "p95_ms", before = 1100, after = 85.5, target = 100 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "Prime time"
+title_es = "Horario de máxima audiencia"
+caption = "From 15 seconds, twice as many auctions arrive for 30 seconds. Every auction ends by its deadline, so the 2,048 slots cover the peak: p95 stays near 76 ms, with no errors."
+caption_es = "A partir de los 15 segundos llegan el doble de subastas durante 30 segundos. Cada subasta termina dentro de su plazo, así que los 2048 huecos cubren el pico: la p95 se queda cerca de 76 ms, sin errores."
+focus = ["lb", "app"]
+run = { test = "prime-time", start_s = 11 }
+callout = { metric = "p95_ms", after = 76, target = 100 }

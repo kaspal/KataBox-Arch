@@ -1,0 +1,47 @@
+id = "suggestions-in-50-ms"
+number = 30
+title = "Suggestions in 50 ms"
+title_es = "Sugerencias en 50 ms"
+summary = "Asking the search index on every keystroke piles the popular prefixes onto one shard. Caching the ready-made top suggestions for each prefix answers almost every keystroke from memory."
+summary_es = "Preguntar al índice de búsqueda en cada pulsación amontona los prefijos populares en un solo shard. Cachear las mejores sugerencias ya calculadas de cada prefijo responde casi todas las pulsaciones desde memoria."
+problem = "typeahead"
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "Every keystroke hits the index"
+title_es = "Cada pulsación llega al índice"
+caption = "6,000 keystrokes a second, each one a query to Elasticsearch. Twelve shards look generous, but a popular prefix always lands on the same shard. That shard saturates, the App Servers wait behind it, and about 42% of requests fail."
+caption_es = "6000 pulsaciones por segundo, cada una una consulta a Elasticsearch. Doce shards parecen de sobra, pero un prefijo popular siempre cae en el mismo shard. Ese shard se satura, los App Servers esperan detrás y fallan cerca del 42 % de las peticiones."
+focus = ["app", "index"]
+run = { test = "normal" }
+callout = { metric = "error_rate", after = 0.42, target = 0.001 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "Cache the top suggestions"
+title_es = "Cachea las mejores sugerencias"
+caption = "The top suggestions for a prefix barely change within an hour, so the App Servers keep each answer in a Redis cache of prefixes for an hour. Hits never reach the index, and p95 falls from about 620 ms to about 18 ms."
+caption_es = "Las mejores sugerencias de un prefijo apenas cambian en una hora, así que los App Servers guardan cada respuesta en una caché Redis de prefijos durante una hora. Los aciertos nunca llegan al índice, y la p95 baja de unos 620 ms a unos 18 ms."
+focus = ["app", "prefixes"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", before = 620, after = 17.9, target = 60 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "Everyone types the same thing"
+title_es = "Todos escriben lo mismo"
+caption = "At 20 seconds traffic triples and the hot prefixes get even hotter. That is the best case for the cache: more of the keystrokes are hits, the index only sees the rare prefixes, and p95 stays near 18 ms."
+caption_es = "A los 20 segundos el tráfico se triplica y los prefijos populares se vuelven aún más populares. Es el mejor caso para la caché: más pulsaciones aciertan, el índice solo ve los prefijos raros y la p95 se queda cerca de 18 ms."
+focus = ["prefixes", "index"]
+run = { test = "trending", start_s = 16 }
+callout = { metric = "p95_ms", after = 17.9, target = 60 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "The index rebuilds"
+title_es = "El índice se reconstruye"
+caption = "From 10 seconds every Elasticsearch query takes 200 ms longer, for 40 seconds. Only the few cache misses feel it. The keystrokes answered from Redis never wait for the index, so p95 stays near 18 ms."
+caption_es = "Desde los 10 segundos cada consulta a Elasticsearch tarda 200 ms más, durante 40 segundos. Solo lo notan los pocos fallos de caché. Las pulsaciones que responde Redis nunca esperan al índice, así que la p95 se queda cerca de 18 ms."
+focus = ["prefixes", "index"]
+run = { test = "reindex", start_s = 6 }
+callout = { metric = "p95_ms", after = 17.9, target = 60 }

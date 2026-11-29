@@ -1,0 +1,57 @@
+id = "a-request-end-to-end"
+number = 7
+title = "A request, end to end"
+title_es = "Una petición, de punta a punta"
+summary = "A file request crosses a load balancer and a web server, and the server's work is where most of the milliseconds go. A CDN answers at the edge and takes a slow origin out of the path."
+summary_es = "Una petición de un fichero cruza un balanceador y un servidor web, y el trabajo del servidor es donde se va la mayor parte de los milisegundos. Una CDN responde en el borde y saca del camino a un origen lento."
+problem = "static-site-cdn"
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "Follow one request"
+title_es = "Seguir una petición"
+caption = "First the browser looks up the address (DNS) and opens a TLS connection, then reuses both. Each request crosses nginx to the Web server, which reads the file. Together, the hops and the server's work give a p95 of about 17 ms."
+caption_es = "Primero el navegador busca la dirección (DNS) y abre una conexión TLS, y después reutiliza ambas. Cada petición cruza nginx hasta el Web server, que lee el fichero. Entre los saltos y el trabajo del servidor, la p95 ronda los 17 ms."
+focus = ["client", "lb", "app"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", after = 16.9, target = 60 }
+
+[[step]]
+snapshot = "naive.kbarch"
+title = "The server gets slow"
+title_es = "El servidor se vuelve lento"
+caption = "From 10 seconds the Web server takes 300 ms longer for every file. Each request holds one of its threads that much longer, the threads run out, and requests queue behind them. About 47% of the whole run fails."
+caption_es = "Desde los 10 segundos el Web server tarda 300 ms más con cada fichero. Cada petición ocupa uno de sus hilos ese tiempo extra, los hilos se agotan y las peticiones hacen cola detrás. Falla cerca del 47 % de toda la ejecución."
+focus = ["lb", "app"]
+run = { test = "slow-origin", start_s = 7 }
+callout = { metric = "error_rate", after = 0.472, target = 0.001 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "Answer from the edge"
+title_es = "Responder desde el borde"
+caption = "Now Visitors talk only to CloudFront. A hit is answered at the edge, with no load balancer, server or extra hops; a miss reads Site files from S3 once and fills the edge. On a normal day p95 drops to about 7 ms."
+caption_es = "Ahora los Visitors hablan solo con CloudFront. Un acierto se responde en el borde, sin balanceador, sin servidor y sin saltos extra; un fallo lee Site files de S3 una vez y llena el borde. En un día normal la p95 baja a unos 7 ms."
+focus = ["client", "cdn", "site"]
+run = { test = "normal" }
+callout = { metric = "p95_ms", before = 16.9, after = 7.06, target = 60 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "A slow origin, out of the path"
+title_es = "Un origen lento, fuera del camino"
+caption = "The same slowdown now hits Site files and the Form handler from 10 seconds. Hits never reach them, so nothing visible changes: no requests fail, and p95 stays near 7 ms."
+caption_es = "La misma ralentización afecta ahora a Site files y al Form handler desde los 10 segundos. Los aciertos nunca llegan a ellos, así que no cambia nada visible: no falla ninguna petición, y la p95 se queda cerca de 7 ms."
+focus = ["cdn", "site", "app"]
+run = { test = "slow-origin", start_s = 7 }
+callout = { metric = "p95_ms", after = 7.06, target = 60 }
+
+[[step]]
+snapshot = "reference.kbarch"
+title = "The edge forgets"
+title_es = "El borde olvida"
+caption = "A deploy empties CloudFront at 20 seconds. For a while every file is a miss and goes to S3, so p95 rises to about 32 ms, still under the 60 ms target. Each miss refills the edge, and the hits come back."
+caption_es = "Un despliegue vacía CloudFront a los 20 segundos. Durante un rato cada fichero es un fallo y va a S3, así que la p95 sube a unos 32 ms, aún por debajo del objetivo de 60 ms. Cada fallo vuelve a llenar el borde, y los aciertos regresan."
+focus = ["cdn", "site"]
+run = { test = "purge", start_s = 17 }
+callout = { metric = "p95_ms", after = 32.4, target = 60 }
