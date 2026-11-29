@@ -7,7 +7,7 @@ import { Maximize2, Minus, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
 import { Stage } from "@katabox/stage/react";
-import { P, SHAPES, Scene, UV, g, layersOf, loadColour, lookOf, nameTag, ringFor, type Pt, type Stream, type Theme, type ThemeId } from "@katabox/stage";
+import { P, SHAPES, Scene, UV, g, layersOf, loadColour, lookOf, nameTag, ringFor, tagWidth, type Pt, type Stream, type Theme, type ThemeId } from "@katabox/stage";
 import { useReducedMotion } from "@/lib/motion";
 import { kindName } from "@/solve/registry";
 import { isActive, useRun } from "@/solve/run/runStore";
@@ -69,6 +69,8 @@ export function isoScene(
   focus?: ReadonlySet<string> | null,
   /** A8.2: which cards get a name tag (all when absent). */
   tagFor?: ((id: string) => boolean) | null,
+  /** F5: cards whose tag always shows, even over another (default: the spotlight's cards). */
+  pinned?: ((id: string) => boolean) | null,
 ) {
   return ({ theme }: { theme: Theme }) => {
     const sc = new Scene(theme);
@@ -85,6 +87,7 @@ export function isoScene(
       const path = sc.wire(a, b, { flow: running, col: running ? theme.pkt.req : null });
       if (running) streams.push({ path, n: 3, col: theme.pkt.req, rate: 0.45 });
     }
+    const shown = declutter(nodes, at, health, running, name, tagFor, pinned ?? (focus ? (id) => focus.has(id) : null));
     for (const n of nodes) {
       const p = at.get(n.id)!;
       const look = lookOf(n.kind);
@@ -107,7 +110,7 @@ export function isoScene(
         // R4: icon only on the face; the name goes on a tag on a post (readable at any size).
         icon: look.icon,
         iconSize: 0.6,
-        tag: !tagFor || tagFor(n.id) ? tagOf(name(n)) : null,
+        tag: shown.has(n.id) ? tagOf(name(n)) : null,
         fill: load,
         badge: load != null ? `${Math.round(load * 100)}%` : null,
         badgeCol: load != null ? loadColour(theme, load) : null,
@@ -118,6 +121,49 @@ export function isoScene(
     }
     return { layers: layersOf(sc.build()), streams, alt: "" };
   };
+}
+
+type Box = { x0: number; x1: number; y0: number; y1: number };
+const overlaps = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+
+/**
+ * F5: the cards whose name tag is drawn. A tag that would overlap one already placed is left
+ * out, at any card count: the crowd's and pinned cards' (hovered, selected, hot, in the
+ * spotlight) go first, then the rest from the front of the scene to the back.
+ */
+export function declutter(
+  nodes: { id: string; kind: string; label: string }[],
+  at: Map<string, Pt>,
+  health: Record<string, NodeHealth>,
+  running: boolean,
+  name: (n: { kind: string; label: string }) => string,
+  tagFor?: ((id: string) => boolean) | null,
+  pinned?: ((id: string) => boolean) | null,
+): Set<string> {
+  const placed: Box[] = [];
+  const shown = new Set<string>();
+  const items = nodes.flatMap((n) => {
+    const p = at.get(n.id);
+    if (!p) return [];
+    const look = lookOf(n.kind);
+    const crowd = look.shape === "crowd";
+    const [x, y] = crowd ? ((q) => [q[0], q[1] - 22])(P(p[0], p[1], 0.22)) : P(p[0], p[1], look.h);
+    const h = health[n.id];
+    const load = running && h && !h.down ? `${Math.round(h.util)}%` : null;
+    const w = tagWidth(tagOf(name(n)));
+    const extra = !crowd && load ? Math.max(20, load.length * 7.2 + 12) + 4 : 0;
+    const box: Box = { x0: x - w / 2 - 2, x1: x + w / 2 + extra + 2, y0: y - 42, y1: y - 19 };
+    const rank = crowd ? 0 : pinned?.(n.id) ? 1 : 2;
+    return [{ id: n.id, crowd, box, rank, y }];
+  });
+  items.sort((a, b) => a.rank - b.rank || b.y - a.y);
+  for (const it of items) {
+    if (!it.crowd && tagFor && !tagFor(it.id)) continue;
+    if (it.rank === 2 && placed.some((b) => overlaps(b, it.box))) continue;
+    placed.push(it.box);
+    shown.add(it.id);
+  }
+  return shown;
 }
 
 function themeId(): ThemeId {
@@ -149,17 +195,18 @@ export function IsoView() {
   const running = isActive(status) || status === "finished";
   const name = useCallback((n: { kind: string; label: string }) => n.label.trim() || kindName(t, n.kind as never), [t]);
   const dense = doc.nodes.length >= DENSE_CARDS;
-  const tagFor = useMemo(
-    () => (dense ? (id: string) => id === hovered || selection.includes(id) || (running && isHot(health[id])) : null),
-    [dense, hovered, selection, running, health],
+  const pinned = useCallback(
+    (id: string) => id === hovered || selection.includes(id) || (running && isHot(health[id])),
+    [hovered, selection, running, health],
   );
+  const tagFor = useMemo(() => (dense ? pinned : null), [dense, pinned]);
   const scene = useMemo(() => {
-    const s = isoScene(doc.nodes, doc.edges, health, running, name, null, tagFor);
+    const s = isoScene(doc.nodes, doc.edges, health, running, name, null, tagFor, pinned);
     return ({ theme }: { theme: Theme }) => {
       const out = s({ theme });
       return { ...out, alt: t("canvas.isoAlt", { count: doc.nodes.length }) };
     };
-  }, [doc.nodes, doc.edges, health, running, name, t, tagFor]);
+  }, [doc.nodes, doc.edges, health, running, name, t, tagFor, pinned]);
   const zoomBy = (f: number, cx = 0, cy = 0) =>
     setPz((p) => {
       const k = Math.min(4, Math.max(0.5, p.k * f));

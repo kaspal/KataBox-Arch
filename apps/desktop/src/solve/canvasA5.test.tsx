@@ -143,6 +143,29 @@ describe("Watch · Iso on a large design (R2, R4)", () => {
   });
 });
 
+describe("F5 · Iso tags never overlap", () => {
+  it("leaves out a tag that would cover another, keeping pinned ones, at any card count", async () => {
+    const { declutter } = await import("@/solve/IsoView");
+    const nodes = [
+      { id: "a", kind: "app", label: "Orders API" },
+      { id: "b", kind: "sql", label: "Orders DB" },
+      { id: "c", kind: "cache", label: "Far away" },
+    ];
+    const at = new Map<string, [number, number]>([
+      ["a", [0, 0]],
+      ["b", [0.2, 0.1]],
+      ["c", [9, 9]],
+    ]);
+    const name = (n: { label: string }) => n.label;
+    const free = declutter(nodes, at as never, {}, false, name);
+    expect(free.has("c")).toBe(true);
+    expect([free.has("a"), free.has("b")].filter(Boolean)).toHaveLength(1);
+    const pinned = declutter(nodes, at as never, {}, false, name, null, (id) => id === "b");
+    expect(pinned.has("b")).toBe(true);
+    expect(pinned.has("a")).toBe(false);
+  });
+});
+
 describe("A8.2 · Watch · Iso pan and zoom", () => {
   it("zooms with the buttons and resets", async () => {
     const { renderWithProviders } = await import("@/test/renderApp");
