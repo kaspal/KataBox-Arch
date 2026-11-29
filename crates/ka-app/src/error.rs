@@ -128,7 +128,10 @@ mod tests {
     #[test]
     fn open_unsupported_has_its_own_code() {
         let e = AppError::new(AppErrorCode::OpenUnsupported, "x");
-        assert_eq!(serde_json::to_value(&e).unwrap()["code"], "open_unsupported");
+        assert_eq!(
+            serde_json::to_value(&e).unwrap()["code"],
+            "open_unsupported"
+        );
     }
 
     #[test]
