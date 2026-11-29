@@ -2,7 +2,7 @@
 // run's telemetry (D7: it reads frames and the design, nothing else). Each card is its kind's
 // shape in the design's arrangement (spaced evenly: R2), named on a tag, with a load bar and a % badge
 // while a run plays, a ✕ when down, and packets along every connection.
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Maximize2, Minus, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
@@ -71,6 +71,8 @@ export function isoScene(
   tagFor?: ((id: string) => boolean) | null,
   /** F5: cards whose tag always shows, even over another (default: the spotlight's cards). */
   pinned?: ((id: string) => boolean) | null,
+  /** F5: the stage's size on screen, to size tags as the stage will (they grow when the fit shrinks). */
+  view?: { width: number; height: number } | null,
 ) {
   return ({ theme }: { theme: Theme }) => {
     const sc = new Scene(theme);
@@ -87,7 +89,8 @@ export function isoScene(
       const path = sc.wire(a, b, { flow: running, col: running ? theme.pkt.req : null });
       if (running) streams.push({ path, n: 3, col: theme.pkt.req, rate: 0.45 });
     }
-    const shown = declutter(nodes, at, health, running, name, tagFor, pinned ?? (focus ? (id) => focus.has(id) : null));
+    const scale = view && xs.length ? tagScale(xs, ys, view) : 1;
+    const shown = declutter(nodes, at, health, running, name, tagFor, pinned ?? (focus ? (id) => focus.has(id) : null), scale);
     for (const n of nodes) {
       const p = at.get(n.id)!;
       const look = lookOf(n.kind);
@@ -124,6 +127,18 @@ export function isoScene(
 }
 
 type Box = { x0: number; x1: number; y0: number; y1: number };
+
+/** The stage's --stg-tag for this scene in a view this size: the fit's shrink, inverted, within 1–2.4. */
+export function tagScale(xs: number[], ys: number[], view: { width: number; height: number }, pad = 40): number {
+  const corners = [Math.min(...xs) - 2, Math.max(...xs) + 2].flatMap((x) => [Math.min(...ys) - 2, Math.max(...ys) + 2].map((y) => P(x, y, 0)));
+  const px = corners.map((c) => c[0]),
+    py = corners.map((c) => c[1]);
+  // The floor's extent, plus room for the tallest cards and their tags above it.
+  const w = Math.max(...px) - Math.min(...px),
+    h = Math.max(...py) - Math.min(...py) + 80;
+  const k = Math.min(view.width / (w + 2 * pad), view.height / (h + 2 * pad));
+  return k > 0 && Number.isFinite(k) ? Math.min(2.4, Math.max(1, 1 / k)) : 1;
+}
 const overlaps = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
 
 /**
@@ -139,6 +154,7 @@ export function declutter(
   name: (n: { kind: string; label: string }) => string,
   tagFor?: ((id: string) => boolean) | null,
   pinned?: ((id: string) => boolean) | null,
+  scale = 1,
 ): Set<string> {
   const placed: Box[] = [];
   const shown = new Set<string>();
@@ -152,7 +168,8 @@ export function declutter(
     const load = running && h && !h.down ? `${Math.round(h.util)}%` : null;
     const w = tagWidth(tagOf(name(n)));
     const extra = !crowd && load ? Math.max(20, load.length * 7.2 + 12) + 4 : 0;
-    const box: Box = { x0: x - w / 2 - 2, x1: x + w / 2 + extra + 2, y0: y - 42, y1: y - 19 };
+    // Tags scale about their post's foot (x, y).
+    const box: Box = { x0: x - scale * (w / 2 + 2), x1: x + scale * (w / 2 + extra + 2), y0: y - scale * 42, y1: y - scale * 19 };
     const rank = crowd ? 0 : pinned?.(n.id) ? 1 : 2;
     return [{ id: n.id, crowd, box, rank, y }];
   });
@@ -189,6 +206,20 @@ export function IsoView() {
   const [hovered, setHovered] = useState<string | null>(null);
   const [pz, setPz] = useState<PanZoom>(NO_ZOOM);
   const drag = useRef<{ x: number; y: number; px: number; py: number } | null>(null);
+  // F5: the view's size (to the nearest 50 px), so tags are decluttered at the size they're drawn.
+  const box = useRef<HTMLDivElement | null>(null);
+  const [view, setView] = useState<{ width: number; height: number } | null>(null);
+  useEffect(() => {
+    const el = box.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(([e]) => {
+      const r = e!.contentRect;
+      const next = { width: Math.round(r.width / 50) * 50, height: Math.round(r.height / 50) * 50 };
+      setView((v) => (v && v.width === next.width && v.height === next.height ? v : next));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const status = useRun((s) => s.status);
   const health = useTelemetry((s) => s.byId);
   const reduced = useReducedMotion();
@@ -201,12 +232,12 @@ export function IsoView() {
   );
   const tagFor = useMemo(() => (dense ? pinned : null), [dense, pinned]);
   const scene = useMemo(() => {
-    const s = isoScene(doc.nodes, doc.edges, health, running, name, null, tagFor, pinned);
+    const s = isoScene(doc.nodes, doc.edges, health, running, name, null, tagFor, pinned, view);
     return ({ theme }: { theme: Theme }) => {
       const out = s({ theme });
       return { ...out, alt: t("canvas.isoAlt", { count: doc.nodes.length }) };
     };
-  }, [doc.nodes, doc.edges, health, running, name, t, tagFor, pinned]);
+  }, [doc.nodes, doc.edges, health, running, name, t, tagFor, pinned, view]);
   const zoomBy = (f: number, cx = 0, cy = 0) =>
     setPz((p) => {
       const k = Math.min(4, Math.max(0.5, p.k * f));
@@ -215,6 +246,7 @@ export function IsoView() {
     });
   return (
     <div
+      ref={box}
       className="relative h-full w-full touch-none overflow-hidden bg-canvas"
       data-testid="iso-view"
       onPointerMove={(e) => {

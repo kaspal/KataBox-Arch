@@ -164,6 +164,20 @@ describe("F5 · Iso tags never overlap", () => {
     expect(pinned.has("b")).toBe(true);
     expect(pinned.has("a")).toBe(false);
   });
+
+  it("sizes tags as the stage will: a small view grows them, so more are left out", async () => {
+    const { declutter, tagScale } = await import("@/solve/IsoView");
+    const nodes = [0, 1, 2, 3].map((i) => ({ id: `n${i}`, kind: "app", label: `Service ${i}` }));
+    const at = new Map(nodes.map((n, i) => [n.id, [i * 2.2, 0] as [number, number]]));
+    const xs = [...at.values()].map((p) => p[0]),
+      ys = [...at.values()].map((p) => p[1]);
+    const big = tagScale(xs, ys, { width: 4000, height: 3000 });
+    const small = tagScale(xs, ys, { width: 300, height: 200 });
+    expect(big).toBe(1);
+    expect(small).toBeGreaterThan(1);
+    const name = (n: { label: string }) => n.label;
+    expect(declutter(nodes, at as never, {}, false, name, null, null, small).size).toBeLessThan(declutter(nodes, at as never, {}, false, name, null, null, big).size);
+  });
 });
 
 describe("A8.2 · Watch · Iso pan and zoom", () => {
