@@ -23,7 +23,7 @@ The first release. It holds everything below; the items first in each list are n
 - **Brazilian Portuguese** (pt-BR) for the app, the lessons and their checks, concept cards, decision guides and the glossary (Guide prose and
   problem statements are still in English).
 - **Badges** per track, cost challenge, replay, lesson, estimate and interview, worked out from your progress.
-- **Open in KataBox:** related KataBox topics and problems open directly in KataBox.
+- **Open in KataBox** (Windows): related KataBox topics and problems open directly in KataBox.
 - **Web viewer:** a copied share link opens in a read-only web page that plays the design in the browser (the
   same simulator, compiled to WebAssembly), in 2D or Iso, with a gallery of the lessons' designs. Copy share link
   is on. The page goes live once the project's GitHub Pages site is turned on.
