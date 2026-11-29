@@ -225,7 +225,7 @@ export function InterviewPage() {
   if (brief.error) {
     return (
       <Page title={t("interview.title")}>
-        <EmptyState icon={Mic} title={t("guide.unavailable")} body={describeError(i18n, brief.error).summary} />
+        <EmptyState icon={Mic} title={t("interview.unavailable")} body={describeError(i18n, brief.error).summary} />
       </Page>
     );
   }

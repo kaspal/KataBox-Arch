@@ -1101,7 +1101,7 @@
     "next": "Siguiente pregunta",
     "finish": "Terminar",
     "nothingDue": "Nada que repasar hoy",
-    "nothingDueBody": "Las preguntas que falles en los cuestionarios de la Guía y de los patrones vuelven aquí cuando toca.",
+    "nothingDueBody": "Las preguntas que falles en los cuestionarios de la Guía y de los patrones y en las comprobaciones de las lecciones vuelven aquí cuando toca.",
     "sessionDone": "Repaso terminado",
     "sessionDoneBody_one": "Has repasado {{count}} pregunta.",
     "sessionDoneBody_other": "Has repasado {{count}} preguntas."
@@ -1173,7 +1173,8 @@
     "slider": "Tu estimación (escala logarítmica)",
     "sliderEmpty": "aún sin estimación",
     "nextStep": "Siguiente paso ({{n}} de {{total}})",
-    "allSteps": "Mostrar todos los pasos"
+    "allSteps": "Mostrar todos los pasos",
+    "unavailable": "La estimación no está disponible"
   },
   "numbers": {
     "title": "Chuleta de números",
@@ -1480,7 +1481,8 @@
       "allPieces": "Tiene las piezas clave del problema.",
       "missingPieces": "Faltan piezas clave: {{list}}.",
       "time": "Tiempo usado: {{time}} de {{limit}} minutos."
-    }
+    },
+    "unavailable": "El modo entrevista no está disponible"
   },
   "badges": {
     "title": "Insignias",

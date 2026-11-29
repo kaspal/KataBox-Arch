@@ -1101,7 +1101,7 @@
     "next": "Próxima pergunta",
     "finish": "Concluir",
     "nothingDue": "Nada para revisar hoje",
-    "nothingDueBody": "As perguntas que você errar nos quizzes do Guia e dos padrões voltam aqui quando chegar a hora.",
+    "nothingDueBody": "As perguntas que você errar nos quizzes do Guia e dos padrões e nas verificações das lições voltam aqui quando chegar a hora.",
     "sessionDone": "Revisão concluída",
     "sessionDoneBody_one": "Você passou por {{count}} pergunta.",
     "sessionDoneBody_other": "Você passou por {{count}} perguntas."
@@ -1173,7 +1173,8 @@
     "slider": "Sua estimativa (escala logarítmica)",
     "sliderEmpty": "ainda sem estimativa",
     "nextStep": "Próximo passo ({{n}} de {{total}})",
-    "allSteps": "Mostrar todos os passos"
+    "allSteps": "Mostrar todos os passos",
+    "unavailable": "A estimativa não está disponível"
   },
   "numbers": {
     "title": "Colinha de números",
@@ -1480,7 +1481,8 @@
       "allPieces": "Ele tem as peças-chave do problema.",
       "missingPieces": "Faltam peças-chave: {{list}}.",
       "time": "Tempo usado: {{time}} de {{limit}} minutos."
-    }
+    },
+    "unavailable": "O modo entrevista não está disponível"
   },
   "badges": {
     "title": "Conquistas",

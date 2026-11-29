@@ -1,5 +1,6 @@
 // Home (matches the Home mockup's frame): the hero, New / Open, the first-run tour offer,
 // practice (continue, recommended, streak), the samples gallery and the recent designs.
+import { contentLang, pick } from "@/lib/lang";
 import { lazy, Suspense, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -34,7 +35,7 @@ function TourOffer() {
     qc.setQueryData(["setting", TOUR_OFFERED], true);
     await api.setSetting(TOUR_OFFERED, true).catch(() => {});
   };
-  const title = i18n.language.startsWith("es") ? tour.title_es : tour.title;
+  const title = pick(contentLang(i18n.language), tour.title, tour.title_es, tour.title_pt);
   return (
     <section className="flex flex-wrap items-center justify-between gap-4 rounded-xl border bg-card p-4" aria-labelledby="tour-offer-title" data-testid="tour-offer">
       <div className="space-y-1">

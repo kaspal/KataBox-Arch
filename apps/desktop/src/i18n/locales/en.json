@@ -1101,7 +1101,7 @@
     "next": "Next question",
     "finish": "Finish",
     "nothingDue": "Nothing to review today",
-    "nothingDueBody": "Questions you miss in the Guide and pattern quizzes come back here when they're due.",
+    "nothingDueBody": "Questions you miss in the Guide and pattern quizzes and in lesson checks come back here when they're due.",
     "sessionDone": "Review done",
     "sessionDoneBody_one": "You went through {{count}} question.",
     "sessionDoneBody_other": "You went through {{count}} questions."
@@ -1173,7 +1173,8 @@
     "slider": "Your estimate (log scale)",
     "sliderEmpty": "no estimate yet",
     "nextStep": "Next step ({{n}} of {{total}})",
-    "allSteps": "Show every step"
+    "allSteps": "Show every step",
+    "unavailable": "Estimation is unavailable"
   },
   "numbers": {
     "title": "Numbers cheat sheet",
@@ -1480,7 +1481,8 @@
       "allPieces": "It has the problem's key pieces.",
       "missingPieces": "Missing key pieces: {{list}}.",
       "time": "Time used: {{time}} of {{limit}} minutes."
-    }
+    },
+    "unavailable": "Interview mode is unavailable"
   },
   "badges": {
     "title": "Badges",
