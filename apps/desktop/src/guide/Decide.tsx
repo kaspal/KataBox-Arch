@@ -117,7 +117,7 @@ function ProblemsUsing({ kind }: { kind: string }) {
         {list.map((p) => (
           <li key={p.id}>
             <Link to="/problems/$id" params={{ id: p.id }} className="inline-flex items-center gap-2 rounded-xl border bg-background py-1 pr-3 pl-1 text-sm hover:border-primary">
-              <ProblemScene pieces={p.pieces} className="h-11 w-14 shrink-0" />
+              <ProblemScene pieces={p.pieces} className="h-11 w-28 shrink-0" />
               {loc.title(p)}
             </Link>
           </li>
