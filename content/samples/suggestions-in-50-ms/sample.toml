@@ -45,3 +45,21 @@ caption_es = "Desde los 10 segundos cada consulta a Elasticsearch tarda 200 ms m
 focus = ["prefixes", "index"]
 run = { test = "reindex", start_s = 6 }
 callout = { metric = "p95_ms", after = 17.9, target = 60 }
+
+[[quiz]]
+q = "With twelve Elasticsearch shards, why did about 42% of requests fail?"
+q_es = "Con doce shards de Elasticsearch, ¿por qué falló cerca del 42 % de las peticiones?"
+options = ["Twelve shards were too few to hold the whole index", "The App Servers sent each keystroke to all twelve shards", "A popular prefix always lands on the same shard, which saturated", "Elasticsearch rejects queries shorter than three letters"]
+options_es = ["Doce shards eran pocos para guardar todo el índice", "Los App Servers enviaban cada pulsación a los doce shards", "Un prefijo popular siempre cae en el mismo shard, que se saturó", "Elasticsearch rechaza las consultas de menos de tres letras"]
+answer = 2
+why = "Hot prefixes all hash to one shard, so that shard saturates while the others sit idle, and the App Servers wait behind it."
+why_es = "Los prefijos calientes caen todos en un mismo shard, así que ese shard se satura mientras los demás están ociosos, y los App Servers esperan detrás de él."
+
+[[quiz]]
+q = "Why is a traffic surge on the hot prefixes the best case for the prefix cache?"
+q_es = "¿Por qué un pico de tráfico en los prefijos calientes es el mejor caso para la caché de prefijos?"
+options = ["Redis adds shards automatically when traffic grows", "The cache refreshes every entry more often under load", "Elasticsearch answers faster when fewer prefixes are hot", "More of the keystrokes are hits, so the index only sees the rare prefixes"]
+options_es = ["Redis añade shards automáticamente cuando crece el tráfico", "La caché renueva cada entrada más a menudo con carga", "Elasticsearch responde más rápido cuando hay menos prefijos calientes", "Más pulsaciones son aciertos, así que el índice solo ve los prefijos raros"]
+answer = 3
+why = "The hotter a prefix, the more often its cached answer is reused, so the extra traffic is served from memory and never reaches the index."
+why_es = "Cuanto más caliente es un prefijo, más veces se reutiliza su respuesta en caché, así que el tráfico extra se sirve desde memoria y nunca llega al índice."

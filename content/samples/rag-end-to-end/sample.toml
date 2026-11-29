@@ -45,3 +45,21 @@ caption_es = "A una vez y media el pico, un nodo de Qdrant cae a los 20 segundos
 focus = ["vec-a", "vec-b"]
 run = { test = "node-lost", start_s = 16 }
 callout = { metric = "error_rate", before = 0.493, after = 0.0166, target = 0.03 }
+
+[[quiz]]
+q = "When questions doubled, why did about 23% fail?"
+q_es = "Cuando se duplicaron las preguntas, ¿por qué falló cerca del 23 %?"
+options = ["vLLM ran out of GPUs and refused the answers", "The single Qdrant shard runs only 16 searches at a time, and its queue filled", "Triton could not turn the questions into embeddings", "Each search became much slower with more questions"]
+options_es = ["vLLM se quedó sin GPU y rechazó las respuestas", "El único shard de Qdrant ejecuta solo 16 búsquedas a la vez, y su cola se llenó", "Triton no podía convertir las preguntas en embeddings", "Cada búsqueda se volvió mucho más lenta con más preguntas"]
+answer = 1
+why = "One search is fast, but the shard caps how many run at once; in the surge its queue filled and questions were refused before reaching the model."
+why_es = "Una búsqueda es rápida, pero el shard limita cuántas se ejecutan a la vez; en el pico su cola se llenó y las preguntas se rechazaron antes de llegar al modelo."
+
+[[quiz]]
+q = "What did splitting the index into two shards change?"
+q_es = "¿Qué cambió al dividir el índice en dos shards?"
+options = ["Each search became about twice as fast", "Fewer passages are returned for each question", "Twice as many searches run at a time, while each takes about as long", "Questions skip the search when the model is busy"]
+options_es = ["Cada búsqueda se volvió unas dos veces más rápida", "Se devuelven menos pasajes por pregunta", "Se ejecutan el doble de búsquedas a la vez, y cada una tarda más o menos lo mismo", "Las preguntas se saltan la búsqueda cuando el modelo está ocupado"]
+answer = 2
+why = "The limit was how many searches run at once, not how fast each one is: two shards run 32 at a time instead of 16, so the surge fits."
+why_es = "El límite era cuántas búsquedas se ejecutan a la vez, no lo rápida que es cada una: dos shards ejecutan 32 a la vez en lugar de 16, así que el pico cabe."

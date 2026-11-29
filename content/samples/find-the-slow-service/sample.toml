@@ -55,3 +55,21 @@ caption_es = "El mejor plan B es no esperar. La Shop API guarda el pedido, deja 
 focus = ["api", "queue", "payers"]
 run = { test = "slow-payments", start_s = 12 }
 callout = { metric = "error_rate", before = 0.131, after = 0, target = 0.001 }
+
+[[quiz]]
+q = "When the payment provider slows down, why do product views fail too?"
+q_es = "Cuando el proveedor de pagos se ralentiza, ¿por qué fallan también las vistas de producto?"
+options = ["Product pages are also served by the payment provider", "Every Shop API slot is held by a request waiting on the payment call", "The database locks product rows while an order is charged", "Metrics and traces take the slots the views need"]
+options_es = ["Las páginas de producto también las sirve el proveedor de pagos", "Cada hueco de la Shop API lo ocupa una petición que espera la llamada de pago", "La base de datos bloquea las filas de producto mientras se cobra un pedido", "Las métricas y las trazas ocupan los huecos que necesitan las vistas"]
+answer = 1
+why = "Orders wait on the slow charge and hold their slots, so the Shop API has none left for product views, and they fail too."
+why_es = "Los pedidos esperan el cobro lento y conservan su hueco, así que a la Shop API no le quedan huecos para las vistas de producto, y también fallan."
+
+[[quiz]]
+q = "Why does charging later from the Payments queue remove the errors, when a timeout and a circuit breaker only reduce them?"
+q_es = "¿Por qué cobrar más tarde desde la cola de pagos elimina los errores, si un timeout y un circuit breaker solo los reducen?"
+options = ["The queue makes the provider answer faster", "Payment workers retry each charge until the provider is fast again", "The circuit breaker opens sooner when a queue is present", "The Shop API answers without waiting for the provider, so no slot is held by a charge"]
+options_es = ["La cola hace que el proveedor responda más deprisa", "Los payment workers reintentan cada cobro hasta que el proveedor vuelve a ir rápido", "El circuit breaker se abre antes cuando hay una cola", "La Shop API responde sin esperar al proveedor, así que ningún hueco lo ocupa un cobro"]
+answer = 3
+why = "A timeout and a breaker still fail orders while the provider is slow; with the queue the Shop API stores the order and answers, and workers charge at the provider's pace while the queue holds the backlog."
+why_es = "Un timeout y un breaker siguen haciendo fallar pedidos mientras el proveedor va lento; con la cola la Shop API guarda el pedido y responde, y los workers cobran al ritmo del proveedor mientras la cola guarda lo pendiente."

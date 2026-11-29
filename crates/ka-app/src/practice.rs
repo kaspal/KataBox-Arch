@@ -176,7 +176,7 @@ impl App {
     }
 
     /// A page's quiz questions with their answers (stays in Rust). `page` is
-    /// `guide:<kind>` or `pattern:<id>`.
+    /// `guide:<kind>`, `pattern:<id>` or `sample:<id>` (a lesson check).
     async fn quiz_questions(&self, page: &str) -> Result<Vec<QuizQuestion>> {
         let not_found = || AppError::new(AppErrorCode::NotFound, format!("quiz {page}"));
         let content = self.content()?;
@@ -202,6 +202,16 @@ impl App {
                 let e: ka_core::pattern::PatternEntry =
                     serde_json::from_str(&row.entry).map_err(bad_content)?;
                 Ok(e.quiz)
+            }
+            Some(("sample", id)) => {
+                let row = content
+                    .sample(id)
+                    .await
+                    .map_err(AppError::from)?
+                    .ok_or_else(not_found)?;
+                let def: ka_core::story::SampleDef =
+                    serde_json::from_str(&row.def).map_err(bad_content)?;
+                Ok(def.quiz)
             }
             _ => Err(not_found()),
         }
@@ -822,7 +832,11 @@ error_rate = 0.01
             title_es: "F".into(),
             blurb: "b".into(),
             blurb_es: "b".into(),
-            items: vec!["sample:hello".into(), "guide:cache".into(), "guide:lb".into()],
+            items: vec![
+                "sample:hello".into(),
+                "guide:cache".into(),
+                "guide:lb".into(),
+            ],
         };
         let def = ka_core::story::SampleDef {
             id: "hello".into(),
@@ -834,6 +848,7 @@ error_rate = 0.01
             problem: None,
             tour: false,
             steps: Vec::new(),
+            quiz: Vec::new(),
         };
         let dir = temp_dir("lesson-path");
         let content = dir.join("content.db");

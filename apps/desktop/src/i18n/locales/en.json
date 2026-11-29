@@ -981,7 +981,10 @@
     "unavailable": "Samples are unavailable",
     "none": "No samples yet",
     "noneBody": "The app was built without its samples.",
-    "copyName": "{{title}} (my copy)"
+    "copyName": "{{title}} (my copy)",
+    "check": "Check yourself",
+    "checkTitle": "Lesson check",
+    "checkIntro": "Two questions on this lesson. A missed one comes back for review tomorrow, then less and less often."
   },
   "guide": {
     "title": "Component Guide",

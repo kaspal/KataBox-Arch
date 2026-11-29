@@ -45,3 +45,21 @@ caption_es = "Tras un partido, unos pocos conductores envían muchos más avisos
 focus = ["locations"]
 run = { test = "hot-area" }
 callout = { metric = "error_rate", after = 0.0003, target = 0.001 }
+
+[[quiz]]
+q = "During the city-wide surge, why did about 44% of the run fail?"
+q_es = "Durante el pico en toda la ciudad, ¿por qué fallaba cerca del 44 % de la ejecución?"
+options = ["The Redis index of nearby drivers ran out of memory", "Ride requests crowded out the location pings at the Location API", "Drivers' phones sent pings with the wrong keys", "Every ping was a write to one PostgreSQL, whose connections ran out"]
+options_es = ["El índice Redis de conductores cercanos se quedaba sin memoria", "Las peticiones de viaje desplazaban a los avisos de ubicación en la Location API", "Los móviles de los conductores enviaban avisos con claves erróneas", "Cada aviso era una escritura en una única PostgreSQL, cuyas conexiones se agotaban"]
+answer = 3
+why = "98% of the traffic is location pings, all writing to one database. When its connections ran out, the Location API's slots piled up behind it."
+why_es = "El 98 % del tráfico son avisos de ubicación, y todos escriben en una sola base de datos. Cuando se agotaban sus conexiones, los huecos de la Location API se acumulaban detrás."
+
+[[quiz]]
+q = "Why does moving the pings to Cassandra with 16 partitions hold the surge?"
+q_es = "¿Por qué pasar los avisos a Cassandra con 16 particiones aguanta el pico?"
+options = ["Cassandra keeps only the latest ping per driver and drops the rest", "Each driver's key always lands on the same partition, so writes split sixteen ways", "Cassandra answers ride requests, so Redis no longer has to", "The 16 partitions each hold a full copy of every ping"]
+options_es = ["Cassandra guarda solo el último aviso de cada conductor y descarta el resto", "La clave de cada conductor cae siempre en la misma partición, así que las escrituras se reparten entre dieciséis", "Cassandra responde a las peticiones de viaje, así que Redis ya no tiene que hacerlo", "Cada una de las 16 particiones guarda una copia completa de cada aviso"]
+answer = 1
+why = "Partitioning by driver key spreads the write stream over sixteen partitions. It costs more per month, and a hot area loads one partition more, but even that one keeps up."
+why_es = "Particionar por la clave del conductor reparte el flujo de escrituras entre dieciséis particiones. Cuesta más al mes, y una zona caliente carga más una partición, pero incluso esa da abasto."

@@ -118,6 +118,7 @@ impl App {
                     problem: Some(outage_problem_id(&d.id)),
                     tour: false,
                     steps: d.steps.clone(),
+                    quiz: Vec::new(),
                 },
                 snapshots,
             },

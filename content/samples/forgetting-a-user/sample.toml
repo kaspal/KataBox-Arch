@@ -55,3 +55,21 @@ caption_es = "La referencia añade una segunda instancia de Snowflake, así que 
 focus = ["dead", "wh"]
 run = { test = "surge", start_s = 6 }
 callout = { metric = "p95_ms", before = 61300, after = 11200, target = 30000 }
+
+[[quiz]]
+q = "Why did slower lake rewrites push p95 to about 37 s?"
+q_es = "¿Por qué las reescrituras más lentas del lago llevaron la p95 a unos 37 s?"
+options = ["Each deletion held its Worker slot longer, the 16 slots filled, and requests waited in the queue", "Iceberg rejected deletions while a rewrite was in progress", "SQS slowed down its delivery to match the slower rewrites", "Snowflake and DynamoDB had to be rewritten as well"]
+options_es = ["Cada borrado retenía su ranura de Worker más tiempo, las 16 ranuras se llenaron y las peticiones esperaron en la cola", "Iceberg rechazaba los borrados mientras había una reescritura en curso", "SQS ralentizó sus entregas para seguir a las reescrituras lentas", "También hubo que reescribir Snowflake y DynamoDB"]
+answer = 0
+why = "A deletion keeps its slot through all three stores, so slower rewrites mean fewer deletions finish per second and a backlog builds."
+why_es = "Un borrado mantiene su ranura durante los tres almacenes, así que reescrituras más lentas hacen que terminen menos borrados por segundo y se forma una cola."
+
+[[quiz]]
+q = "During the viral surge, why are more Celery Workers alone no longer enough?"
+q_es = "Durante el pico viral, ¿por qué más Celery Workers por sí solos ya no bastan?"
+options = ["The Dead-Letter Queue fills up and blocks new requests", "The single Snowflake instance becomes the slowest stage, so the queue grows behind it", "DynamoDB refuses deletions above a fixed rate", "SQS can hold only a few messages at a time"]
+options_es = ["La Dead-Letter Queue se llena y bloquea las peticiones nuevas", "La única instancia de Snowflake pasa a ser la etapa más lenta, así que la cola crece detrás de ella", "DynamoDB rechaza los borrados por encima de un ritmo fijo", "SQS solo puede guardar unos pocos mensajes a la vez"]
+answer = 1
+why = "A backlog drains only as fast as the slowest stage; a second Snowflake instance lets the warehouse keep up, so the surge clears before the deadline."
+why_es = "Una cola solo se vacía tan rápido como la etapa más lenta; una segunda instancia de Snowflake deja que el almacén siga el ritmo, así que el pico se despeja antes del plazo."

@@ -164,6 +164,8 @@ describe("lesson recorder (L0)", () => {
     fireEvent.click(within(panel).getByRole("button", { name: "Load" }));
     await waitFor(() => expect(useRecorder.getState().steps.length).toBeGreaterThan(0));
     expect(useRecorder.getState().meta.title).not.toBe("");
+    // Export sends the loaded lesson's check back unchanged.
+    expect(toDraft(useRecorder.getState().meta, useRecorder.getState().steps).quiz).toEqual(useRecorder.getState().meta.quiz);
   });
 });
 

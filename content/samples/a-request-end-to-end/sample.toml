@@ -55,3 +55,21 @@ caption_es = "Un despliegue vacía CloudFront a los 20 segundos. Durante un rato
 focus = ["cdn", "site"]
 run = { test = "purge", start_s = 17 }
 callout = { metric = "p95_ms", after = 32.4, target = 60 }
+
+[[quiz]]
+q = "Why did about 47% of the run fail when the Web server got 300 ms slower per file?"
+q_es = "¿Por qué falló cerca del 47 % de la ejecución cuando el Web server tardaba 300 ms más por archivo?"
+options = ["The DNS lookup and TLS handshake had to be repeated for every request", "nginx stopped forwarding requests once the server slowed down", "Each request held a server thread longer, the threads ran out and requests queued", "The files grew larger, so the network between the hops was saturated"]
+options_es = ["La búsqueda DNS y el saludo TLS se tenían que repetir en cada petición", "nginx dejó de reenviar peticiones en cuanto el servidor se volvió lento", "Cada petición retenía un hilo del servidor más tiempo, los hilos se agotaron y las peticiones se encolaron", "Los archivos crecieron, así que la red entre los saltos se saturó"]
+answer = 2
+why = "A slower server holds each thread longer, so fewer requests finish per second; once the threads run out, requests queue behind them and fail."
+why_es = "Un servidor más lento retiene cada hilo más tiempo, así que terminan menos peticiones por segundo; cuando se agotan los hilos, las peticiones se encolan detrás y fallan."
+
+[[quiz]]
+q = "With CloudFront in front, why does the same origin slowdown change nothing visible?"
+q_es = "Con CloudFront delante, ¿por qué la misma lentitud del origen no cambia nada visible?"
+options = ["Hits are answered at the edge and never reach the slow origin", "CloudFront retries each slow request against a second origin", "S3 is never slow, so the slowdown cannot reach Site files", "CloudFront drops the slow requests before they count as errors"]
+options_es = ["Los aciertos se responden en el borde y nunca llegan al origen lento", "CloudFront reintenta cada petición lenta contra un segundo origen", "S3 nunca es lento, así que la lentitud no puede llegar a Site files", "CloudFront descarta las peticiones lentas antes de que cuenten como errores"]
+answer = 0
+why = "A hit is served from the edge with no load balancer, server or extra hops, so a slow origin only touches the misses."
+why_es = "Un acierto se sirve desde el borde sin balanceador, servidor ni saltos extra, así que un origen lento solo afecta a los fallos."

@@ -33,7 +33,7 @@ type RecorderState = {
   reset: () => void;
 };
 
-export const EMPTY_META: LessonMeta = { id: "", number: 0, title: "", title_es: "", summary: "", summary_es: "", problem: null };
+export const EMPTY_META: LessonMeta = { id: "", number: 0, title: "", title_es: "", summary: "", summary_es: "", problem: null, quiz: [] };
 
 let nextKey = 0;
 export const stepKey = () => `rec-${++nextKey}`;
@@ -62,7 +62,8 @@ export const useRecorder = create<RecorderState>()((set) => ({
   setEditing: (editing) => set({ editing }),
   loadDraft: (d) =>
     set({
-      meta: { id: d.id, number: d.number, title: d.title, title_es: d.title_es, summary: d.summary, summary_es: d.summary_es, problem: d.problem ?? null },
+      // The lesson check (I1) rides along unchanged: the recorder doesn't edit it.
+      meta: { id: d.id, number: d.number, title: d.title, title_es: d.title_es, summary: d.summary, summary_es: d.summary_es, problem: d.problem ?? null, quiz: d.quiz ?? [] },
       steps: d.steps.map((st) => ({ ...st, focus: st.focus ?? [], camera: st.camera ?? null, run: st.run ?? null, callout: st.callout ?? null, key: stepKey(), measure: null, measureBefore: null })),
       editing: null,
     }),

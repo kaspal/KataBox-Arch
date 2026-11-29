@@ -45,3 +45,21 @@ caption_es = "Ahora un segundo Redis guarda una copia del primero. Cuando el pri
 focus = ["cache-a", "cache-b"]
 run = { test = "restart", start_s = 16 }
 callout = { metric = "error_rate", before = 0.593, after = 0.0165, target = 0.03 }
+
+[[quiz]]
+q = "Why did a 60-second TTL make about 45% of requests fail on a normal day?"
+q_es = "¿Por qué un TTL de 60 segundos hizo fallar cerca del 45 % de las peticiones en un día normal?"
+options = ["Redis ran out of memory and evicted every city", "Every city expired ten times as often, and the refreshes alone asked the provider for more than it allows", "Shorter TTLs make each Redis read slower than a provider call", "The App Servers stopped using the cache once entries began to expire"]
+options_es = ["Redis se quedó sin memoria y expulsó todas las ciudades", "Cada ciudad caducaba diez veces más a menudo, y solo las renovaciones pedían al proveedor más de lo que permite", "Los TTL más cortos hacen que cada lectura de Redis sea más lenta que una llamada al proveedor", "Los App Servers dejaron de usar la caché en cuanto las entradas empezaron a caducar"]
+answer = 1
+why = "Each expiry sends a refresh to the provider; with a TTL ten times shorter those refreshes exceed its 200 calls a second, and the refused calls fail."
+why_es = "Cada caducidad manda una renovación al proveedor; con un TTL diez veces más corto, esas renovaciones superan sus 200 llamadas por segundo, y las llamadas rechazadas fallan."
+
+[[quiz]]
+q = "How does the second Redis keep the restart from becoming a stampede?"
+q_es = "¿Cómo evita el segundo Redis que el reinicio se convierta en una estampida?"
+options = ["It queues the misses and sends them to the provider one at a time", "It doubles the provider's limit while the first node is down", "It answers misses with a default forecast until the provider recovers", "It keeps a copy, takes over, and the restarted node refills from it instead of from the provider"]
+options_es = ["Encola los fallos y los envía al proveedor de uno en uno", "Duplica el límite del proveedor mientras el primer nodo está caído", "Responde a los fallos con una previsión por defecto hasta que el proveedor se recupera", "Guarda una copia, toma el relevo, y el nodo reiniciado se rellena desde ella en vez de desde el proveedor"]
+answer = 3
+why = "The cache never comes back empty: the copy answers while the first node restarts, so the herd of misses never reaches the provider."
+why_es = "La caché nunca vuelve vacía: la copia responde mientras el primer nodo se reinicia, así que la manada de fallos nunca llega al proveedor."

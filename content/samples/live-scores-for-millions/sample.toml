@@ -55,3 +55,21 @@ caption_es = "Con jitter, cada cliente espera un tiempo aleatorio de 0 a 20 segu
 focus = ["client", "ws-1"]
 run = { test = "gateway-lost", start_s = 16 }
 callout = { metric = "error_rate", before = 0.978, after = 0, target = 0.01 }
+
+[[quiz]]
+q = "When a last-minute goal makes the updates jump tenfold, why do requests fail?"
+q_es = "Cuando un gol en el último minuto multiplica por diez las actualizaciones, ¿por qué fallan peticiones?"
+options = ["Redis cannot serve the match pages fast enough", "The AWS ALB closes the oldest WebSockets", "Fans open a second WebSocket for each update", "The burst needs 1,000,000 messages a second and the gateways push 600,000, so a backlog builds"]
+options_es = ["Redis no puede servir las páginas del partido a tiempo", "El AWS ALB cierra los WebSockets más antiguos", "Los aficionados abren un segundo WebSocket por cada actualización", "El pico necesita 1 000 000 de mensajes por segundo y los gateways envían 600 000, así que se forma un atasco"]
+answer = 3
+why = "Every update is pushed down every open connection; when the burst needs more messages a second than the gateways can push, a backlog builds and takes seconds to drain."
+why_es = "Cada actualización se envía por cada conexión abierta; cuando el pico necesita más mensajes por segundo de los que pueden enviar los gateways, se forma un atasco que tarda segundos en vaciarse."
+
+[[quiz]]
+q = "A gateway card dies and the survivors have room for its fans. Why does reconnect jitter matter?"
+q_es = "Se cae una tarjeta de gateway y las que quedan tienen sitio para sus aficionados. ¿Por qué importa el jitter al reconectar?"
+options = ["Jitter sends the fans back to the card that died", "Spreading retries over 0 to 20 seconds turns them into a steady stream the gateways can accept", "Jitter lowers how many messages each fan receives", "Without jitter the fans never try to reconnect"]
+options_es = ["El jitter devuelve a los aficionados a la tarjeta que se cayó", "Repartir los reintentos entre 0 y 20 segundos los convierte en un flujo constante que los gateways pueden aceptar", "El jitter reduce cuántos mensajes recibe cada aficionado", "Sin jitter los aficionados nunca intentan reconectarse"]
+answer = 1
+why = "Without jitter all the fans retry in the same instant, faster than the survivors can accept them; a random wait spreads them out, and no request fails."
+why_es = "Sin jitter todos los aficionados reintentan en el mismo instante, más deprisa de lo que las supervivientes pueden aceptarlos; una espera aleatoria los reparte, y no falla ninguna petición."

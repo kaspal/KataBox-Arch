@@ -1,5 +1,6 @@
 // /samples/$id: one sample in the walkthrough player. "Try it yourself" copies the step's
 // design (new ids, no problem) into the Sandbox.
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate, useParams } from "@tanstack/react-router";
@@ -12,15 +13,23 @@ import { describeError } from "@/lib/errors";
 import { queryKeys, useRegistry, useSample } from "@/lib/queries";
 import { useEditor } from "@/solve/store";
 import { forkDesign } from "@/tour/fork";
+import { LessonCheck } from "@/tour/LessonCheck";
 import { Player } from "@/tour/Player";
 
 export function SamplePage() {
-  const { t, i18n } = useTranslation();
   const { id } = useParams({ from: "/samples/$id" });
+  // One player per lesson: moving from one lesson to another (a path, the Samples list, a
+  // link) starts the new one at its first step instead of keeping the old step index.
+  return <Lesson key={id} id={id} />;
+}
+
+function Lesson({ id }: { id: string }) {
+  const { t, i18n } = useTranslation();
   const sample = useSample(id);
   const registry = useRegistry();
   const navigate = useNavigate();
   const qc = useQueryClient();
+  const [ended, setEnded] = useState(false);
   const es = i18n.language.startsWith("es");
 
   if (sample.error) {
@@ -46,7 +55,9 @@ export function SamplePage() {
         registry={registry.data}
         onTry={tryIt}
         onLastStep={() => {
-          // Played to the end: the lesson counts as done (learning paths, progress).
+          // Played to the end: the lesson counts as done (learning paths, progress), and the
+          // lesson check is offered.
+          setEnded(true);
           void api.setSamplePlayed(id).then(() => qc.invalidateQueries({ queryKey: queryKeys.paths }));
         }}
         header={
@@ -59,6 +70,9 @@ export function SamplePage() {
               /
             </span>
             <h1 className="truncate font-display text-2xl font-semibold">{title}</h1>
+            <span className="ml-2">
+              <LessonCheck id={id} highlight={ended} />
+            </span>
           </>
         }
       />

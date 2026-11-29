@@ -187,8 +187,27 @@ fn focus_zoom(focus: &[String], design: &ka_core::Design, callout: bool) -> Opti
     Some((w / (x1 - x0)).min(h / (y1 - y0)).min(1.0))
 }
 
-/// Structural checks: ids, text in both languages, snapshots, focus, runs and callouts.
+/// Structural checks: ids, text in both languages, snapshots, focus, runs and callouts, and
+/// the lesson check (two questions; I1).
 pub fn validate_samples(
+    samples: &[SampleDir],
+    problems: &[ProblemDir],
+    registry: &Registry,
+) -> Vec<Issue> {
+    let mut issues = validate_stories(samples, problems, registry);
+    for s in samples {
+        for m in ka_core::quiz::check_len(&s.def.quiz, ka_core::quiz::LESSON_QUIZ_LEN) {
+            issues.push(issue(
+                format!("{}/sample.toml", s.dir),
+                format!("quiz: {m}"),
+            ));
+        }
+    }
+    issues
+}
+
+/// The checks samples and concept cards share.
+fn validate_stories(
     samples: &[SampleDir],
     problems: &[ProblemDir],
     registry: &Registry,
@@ -356,8 +375,14 @@ pub fn validate_concepts(
     problems: &[ProblemDir],
     registry: &Registry,
 ) -> Vec<Issue> {
-    let mut issues = validate_samples(concepts, problems, registry);
+    let mut issues = validate_stories(concepts, problems, registry);
     for c in concepts {
+        if !c.def.quiz.is_empty() {
+            issues.push(issue(
+                format!("{}/sample.toml", c.dir),
+                "a concept card has no quiz (its kind's Guide entry has one)",
+            ));
+        }
         let file = format!("{}/sample.toml", c.dir);
         if !registry
             .kinds

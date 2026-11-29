@@ -55,3 +55,21 @@ caption_es = "Desde los 20 segundos llegan el doble de transferencias durante 15
 focus = ["changes", "projector"]
 run = { test = "retry-storm", start_s = 16 }
 callout = { metric = "p95_ms", after = 230, target = 15000 }
+
+[[quiz]]
+q = "After the replica was promoted, why did about 309,000 committed transfers never reach Kafka?"
+q_es = "Después de promover la réplica, ¿por qué unas 309.000 transferencias confirmadas nunca llegaron a Kafka?"
+options = ["Only the old primary was wired to Kafka, so the new primary's commits were not published", "The replica lost the transfers it had copied", "Kafka refused the transfers during the failover time", "The Balance projectors deleted them from DynamoDB"]
+options_es = ["Solo la primaria antigua estaba conectada a Kafka, así que las confirmaciones de la nueva primaria no se publicaban", "La réplica perdió las transferencias que había copiado", "Kafka rechazó las transferencias durante el tiempo de failover", "Los Balance projectors las borraron de DynamoDB"]
+answer = 0
+why = "Change data capture ran only from the old primary; once the replica took over, its commits had no edge to Kafka, so their balances never changed."
+why_es = "La captura de cambios solo salía de la primaria antigua; cuando la réplica tomó el relevo, sus confirmaciones no tenían conexión con Kafka, así que sus saldos nunca cambiaron."
+
+[[quiz]]
+q = "Why does publishing from the ledger's change log, instead of a second write, avoid losing transfers?"
+q_es = "¿Por qué publicar desde el log de cambios del ledger, en lugar de una segunda escritura, evita perder transferencias?"
+options = ["Kafka confirms each transfer before PostgreSQL commits it", "The log is copied to DynamoDB before each commit", "The Ledger API retries the publish until Kafka answers", "Each transfer is written once, so there is no second write that can fail on its own"]
+options_es = ["Kafka confirma cada transferencia antes de que PostgreSQL la confirme", "El log se copia en DynamoDB antes de cada confirmación", "La Ledger API reintenta la publicación hasta que Kafka responde", "Cada transferencia se escribe una vez, así que no hay una segunda escritura que pueda fallar por su cuenta"]
+answer = 3
+why = "Change data capture reads the committed change from the log, so whatever is committed gets published; the log acts as an outbox."
+why_es = "La captura de cambios lee el cambio confirmado del log, así que todo lo confirmado se publica; el log hace de outbox."

@@ -45,3 +45,21 @@ caption_es = "El triple de ediciones, casi todas en unos pocos documentos. El bu
 focus = ["sync_a", "sync_b", "bus"]
 run = { test = "big-meeting" }
 callout = { metric = "p95_ms", after = 28.2, target = 150 }
+
+[[quiz]]
+q = "Why did about 67% of messages fail when the only Sync server stopped?"
+q_es = "¿Por qué fallaba cerca del 67 % de los mensajes cuando se paraba el único Sync server?"
+options = ["Every editor's WebSocket was on it and there was no other server to move to", "The Edit bus deleted the edits it had not delivered yet", "The load balancer kept sending editors to it for the rest of the run", "WebSockets cannot reconnect once their server has stopped"]
+options_es = ["Todos los WebSockets de los editores estaban en él y no había otro servidor al que pasar", "El Edit bus borraba las ediciones que aún no había entregado", "El balanceador seguía mandándole editores durante el resto de la ejecución", "Los WebSockets no pueden reconectarse cuando su servidor se ha parado"]
+answer = 0
+why = "One sync server was a single point of failure: once it stopped, nothing answered for the rest of the run."
+why_es = "Un único servidor de sincronización era un punto único de fallo: cuando se paraba, nada respondía durante el resto de la ejecución."
+
+[[quiz]]
+q = "With Sync A and Sync B, how does an edit typed on one server reach editors connected to the other?"
+q_es = "Con Sync A y Sync B, ¿cómo llega una edición escrita en un servidor a los editores conectados al otro?"
+options = ["The load balancer copies every WebSocket message to both servers", "Each editor keeps one WebSocket open to each server", "Both servers publish to the Edit bus and both listen to it", "The two servers forward edits to each other directly"]
+options_es = ["El balanceador copia cada mensaje de WebSocket a los dos servidores", "Cada editor mantiene un WebSocket abierto con cada servidor", "Los dos servidores publican en el Edit bus y los dos lo escuchan", "Los dos servidores se reenvían las ediciones directamente"]
+answer = 2
+why = "The bus delivers every edit to every sync server, which pushes it to its own editors. That keeps everyone in step and lets one server die without cutting anyone off for long."
+why_es = "El bus entrega cada edición a todos los servidores de sincronización, y cada uno la envía a sus editores. Así todos siguen al día y un servidor puede caer sin dejar a nadie aislado mucho tiempo."

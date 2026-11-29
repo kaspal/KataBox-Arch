@@ -55,3 +55,21 @@ caption_es = "Un circuit breaker: cuando falla la mitad de las llamadas al feed,
 focus = ["router"]
 run = { test = "feed-down", start_s = 16 }
 callout = { metric = "p95_ms", before = 322, after = 73 }
+
+[[quiz]]
+q = "Why did adding CloudFront bring p95 down from about 135 ms to about 96 ms?"
+q_es = "¿Por qué añadir CloudFront bajó la p95 de unos 135 ms a unos 96 ms?"
+options = ["CloudFront compresses tiles so Amazon S3 sends them faster", "Busy tiles are copied at edge locations near users, so most never reach S3", "CloudFront answers route requests as well as tiles", "Amazon S3 serves fewer tiles because the map has fewer zoom levels"]
+options_es = ["CloudFront comprime los mosaicos para que Amazon S3 los envíe más rápido", "Los mosaicos más pedidos se copian en puntos de borde cerca de los usuarios, así que la mayoría nunca llega a S3", "CloudFront responde tanto a las peticiones de rutas como a las de mosaicos", "Amazon S3 sirve menos mosaicos porque el mapa tiene menos niveles de zoom"]
+answer = 1
+why = "Seven requests in ten are tiles, and an edge copy near the user avoids the trip to S3. The trade-off is cost: CloudFront bills per request."
+why_es = "Siete de cada diez peticiones son mosaicos, y una copia en el borde cerca del usuario evita el viaje hasta S3. El precio es el coste: CloudFront cobra por petición."
+
+[[quiz]]
+q = "With a 150 ms timeout no request failed, yet p95 rose to about 320 ms. What did the circuit breaker add?"
+q_es = "Con un timeout de 150 ms no fallaba ninguna petición, pero la p95 subía a unos 320 ms. ¿Qué aportó el circuit breaker?"
+options = ["It retried the feed until it answered within 150 ms", "It cached the feed's last answer for every road", "It raised the timeout so fewer calls gave up", "It stopped calling the dead feed and answered straight away with typical speeds"]
+options_es = ["Reintentaba el feed hasta que respondía en menos de 150 ms", "Guardaba en caché la última respuesta del feed para cada carretera", "Subía el timeout para que menos llamadas se rindieran", "Dejaba de llamar al feed caído y respondía enseguida con velocidades típicas"]
+answer = 3
+why = "The timeout still spent 150 ms waiting on every route. Once half the calls fail, the breaker skips the feed for a while, so routes stop paying that wait and p95 falls to about 73 ms."
+why_es = "El timeout seguía gastando 150 ms de espera en cada ruta. Cuando falla la mitad de las llamadas, el breaker se salta el feed durante un tiempo, así que las rutas dejan de pagar esa espera y la p95 baja a unos 73 ms."

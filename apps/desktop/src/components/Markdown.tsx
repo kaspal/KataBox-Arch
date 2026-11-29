@@ -32,7 +32,7 @@ const base: Components = {
   a: ({ children }) => <span className="underline decoration-dotted">{children}</span>,
 };
 
-function GlossaryTerm({ id, definition, children }: { id: string; definition: string; children: React.ReactNode }) {
+export function GlossaryTerm({ id, definition, children }: { id: string; definition: string; children: React.ReactNode }) {
   return (
     <TooltipProvider delayDuration={300}>
       <Tooltip>

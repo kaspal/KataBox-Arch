@@ -7,6 +7,7 @@
 //   it while open and stops it on the way out).
 // - Back / Next / the step dots move between steps; "Replay step" plays the step again;
 //   "Try it yourself" hands the step's design to the caller (the Sandbox forks it).
+import { GlossaryText } from "@/components/GlossaryText";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { Viewport } from "@xyflow/react";
@@ -391,7 +392,9 @@ export function Player({
           <h2 id="player-step-title" className="font-display text-xl leading-snug">
             {t("player.stepTitle", { n: index + 1, title: title(step) })}
           </h2>
-          <p className="mt-1 font-hand text-base leading-relaxed">{caption}</p>
+          <p className="mt-1 font-hand text-base leading-relaxed">
+            <GlossaryText text={caption} />
+          </p>
         </section>
       </div>
       <footer className="flex flex-wrap items-center justify-between gap-3 border-t px-4 py-3">

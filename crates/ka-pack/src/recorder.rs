@@ -125,6 +125,17 @@ pub fn sample_toml(def: &SampleDef) -> String {
             let _ = writeln!(s, "callout = {{ {} }}", parts.join(", "));
         }
     }
+    for qq in &def.quiz {
+        let list = |v: &[String]| v.iter().map(|o| q(o)).collect::<Vec<_>>().join(", ");
+        let _ = writeln!(s, "\n[[quiz]]");
+        let _ = writeln!(s, "q = {}", q(&qq.q));
+        let _ = writeln!(s, "q_es = {}", q(&qq.q_es));
+        let _ = writeln!(s, "options = [{}]", list(&qq.options));
+        let _ = writeln!(s, "options_es = [{}]", list(&qq.options_es));
+        let _ = writeln!(s, "answer = {}", qq.answer);
+        let _ = writeln!(s, "why = {}", q(&qq.why));
+        let _ = writeln!(s, "why_es = {}", q(&qq.why_es));
+    }
     s
 }
 
@@ -197,6 +208,7 @@ pub fn draft_to_sample(
         problem: draft.problem.clone(),
         tour: false,
         steps,
+        quiz: draft.quiz.clone(),
     };
     Ok((def, snapshots))
 }
@@ -421,6 +433,7 @@ pub fn sample_to_draft(def: &SampleDef, snapshots: &BTreeMap<String, Design>) ->
                 callout: st.callout,
             })
             .collect(),
+        quiz: def.quiz.clone(),
     }
 }
 
@@ -497,12 +510,15 @@ pub fn format_named(
             .join("; ")
     })?;
     for s in &samples {
-        export_story(
-            content,
-            folder,
-            &sample_to_draft(&s.def, &s.snapshots),
-            registry,
-        )?;
+        // Written from the definition itself (not through a draft), so fields the recorder
+        // doesn't carry, such as `tour`, are kept.
+        let dir = content.join(folder).join(&s.def.id);
+        for (name, d) in &s.snapshots {
+            let bytes = ka_app::kbarch::to_bytes(d, registry).map_err(|e| e.message)?;
+            std::fs::write(dir.join(name), bytes).map_err(|e| format!("{}/{name}: {e}", s.dir))?;
+        }
+        std::fs::write(dir.join("sample.toml"), sample_toml(&s.def))
+            .map_err(|e| format!("{}/sample.toml: {e}", s.dir))?;
     }
     Ok(())
 }

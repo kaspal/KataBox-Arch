@@ -45,3 +45,21 @@ caption_es = "A partir de los 15 segundos cada descarga tarda 1,5 s más, durant
 focus = ["crawlers", "seen", "pages"]
 run = { test = "slow-hosts", start_s = 11 }
 callout = { metric = "p95_ms", after = 1700, target = 8000 }
+
+[[quiz]]
+q = "On the site full of duplicate links, why did p95 reach about 39 s?"
+q_es = "En el sitio lleno de enlaces duplicados, ¿por qué llegó la p95 a unos 39 s?"
+options = ["The Frontier stopped putting URLs on the queue", "The Crawlers had too many threads and flooded the web", "Pages already stored were deleted and crawled again", "The Crawlers fetched every repeat, holding threads and spending the web's fetch limit"]
+options_es = ["El Frontier dejó de poner URL en la cola", "Los Crawlers tenían demasiados hilos e inundaban la web", "Las páginas ya guardadas se borraban y se rastreaban de nuevo", "Los Crawlers descargaban cada repetida, reteniendo hilos y gastando el límite de descargas de la web"]
+answer = 3
+why = "Each repeat held a thread for a slow download and used up part of the 1,000 fetches a second on pages already stored, so the queue grew."
+why_es = "Cada repetida retenía un hilo durante una descarga lenta y gastaba parte de las 1.000 descargas por segundo en páginas ya guardadas, así que la cola crecía."
+
+[[quiz]]
+q = "How does the Seen URLs set keep the queue moving?"
+q_es = "¿Cómo mantiene el conjunto Seen URLs la cola en marcha?"
+options = ["It stores the pages, so a repeat is served from Redis", "A repeat ends at the check, without a fetch, so threads stay free", "It gives each Crawler more threads when the queue grows", "It sends repeats to a separate, slower queue"]
+options_es = ["Guarda las páginas, así que una repetida se sirve desde Redis", "Una repetida termina en la comprobación, sin descarga, así que los hilos quedan libres", "Da más hilos a cada Crawler cuando crece la cola", "Manda las repetidas a una cola aparte, más lenta"]
+answer = 1
+why = "Each Crawler asks Seen URLs before fetching; a URL already crawled stops there, so threads and the web's fetch limit go only to new pages."
+why_es = "Cada Crawler pregunta a Seen URLs antes de descargar; una URL ya rastreada se queda ahí, así que los hilos y el límite de descargas de la web van solo a páginas nuevas."

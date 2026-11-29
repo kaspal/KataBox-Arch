@@ -981,7 +981,10 @@
     "unavailable": "Los ejemplos no están disponibles",
     "none": "Aún no hay ejemplos",
     "noneBody": "La aplicación se compiló sin sus ejemplos.",
-    "copyName": "{{title}} (mi copia)"
+    "copyName": "{{title}} (mi copia)",
+    "check": "Ponte a prueba",
+    "checkTitle": "Comprueba lo aprendido",
+    "checkIntro": "Dos preguntas sobre esta lección. Si fallas una, vuelve para repasar mañana, y luego cada vez con menos frecuencia."
   },
   "guide": {
     "title": "Guía de componentes",

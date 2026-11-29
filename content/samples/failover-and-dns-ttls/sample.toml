@@ -55,3 +55,21 @@ caption_es = "El tiempo de failover es lo que espera PostgreSQL antes de promove
 focus = ["db_us", "db_eu"]
 run = { test = "region-lost", start_s = 26 }
 callout = { metric = "error_rate", before = 0.0302, after = 0.0136, target = 0.08 }
+
+[[quiz]]
+q = "With a standby Region and failover routing, why did about 64% still fail?"
+q_es = "Con una Region en reserva y enrutamiento de failover, ¿por qué seguía fallando cerca del 64 %?"
+options = ["Health checks took the whole run to notice the outage", "Browsers kept the old us-east answer for its 300-second TTL", "DNS sent everyone to eu-west before the outage", "The two zones in us-east kept answering with errors"]
+options_es = ["Los health checks tardaron toda la ejecución en notar la caída", "Los navegadores guardaron la respuesta antigua de us-east durante su TTL de 300 segundos", "DNS mandó a todos a eu-west antes de la caída", "Las dos zonas de us-east seguían respondiendo con errores"]
+answer = 1
+why = "Health checks notice within seconds and DNS switches, but browsers keep the cached answer for its TTL, so they keep going to the dark Region."
+why_es = "Los health checks lo notan en segundos y DNS cambia, pero los navegadores guardan la respuesta en caché durante su TTL, así que siguen yendo a la Region apagada."
+
+[[quiz]]
+q = "Why does the reference, with every Region already serving, fail far less than a standby Region?"
+q_es = "¿Por qué la referencia, con todas las Regions ya sirviendo, falla mucho menos que una Region en reserva?"
+options = ["It uses a longer TTL, so answers stay valid", "Its database never needs to promote a replica", "The other Regions are already serving, so traffic just goes to them once health checks notice", "It keeps us-east alive by moving it to another zone"]
+options_es = ["Usa un TTL más largo, así que las respuestas siguen siendo válidas", "Su base de datos nunca necesita promover una réplica", "Las otras Regions ya están sirviendo, así que el tráfico solo va a ellas cuando los health checks lo notan", "Mantiene us-east viva moviéndola a otra zona"]
+answer = 2
+why = "Customers are already spread over all three Regions, so when us-east goes dark the other two keep serving; only writes wait for a replica to become primary."
+why_es = "Los clientes ya están repartidos entre las tres Regions, así que cuando us-east se apaga las otras dos siguen sirviendo; solo las escrituras esperan a que una réplica pase a primaria."

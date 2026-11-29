@@ -55,3 +55,21 @@ caption_es = "El mismo chat enviado a la Claude API, en un día normal. Las resp
 focus = ["gpu-a"]
 run = { test = "normal" }
 callout = { metric = "cost_month", before = 4710, after = 268000, target = 8000 }
+
+[[quiz]]
+q = "When traffic doubles, why do 64 batch slots per card stop being enough?"
+q_es = "Cuando el tráfico se duplica, ¿por qué dejan de bastar 64 huecos del lote por tarjeta?"
+options = ["vLLM drops half the batch when it is more than full", "Fuller batches write every answer slower, so each holds its slot longer and the batches fill up", "Each GPU writes fewer tokens in total when its batch is fuller", "The App Servers send each message to both cards"]
+options_es = ["vLLM descarta la mitad del lote cuando está más que lleno", "Los lotes más llenos escriben cada respuesta más despacio, así que cada una ocupa su hueco más tiempo y los lotes se llenan", "Cada GPU escribe menos tokens en total cuando su lote está más lleno", "Los App Servers envían cada mensaje a las dos tarjetas"]
+answer = 1
+why = "A fuller batch writes more tokens in total but each answer more slowly, so slots are held longer, the batches fill up to 64 and new messages wait."
+why_es = "Un lote más lleno escribe más tokens en total pero cada respuesta más despacio, así que los huecos se ocupan más tiempo, los lotes se llenan hasta 64 y los mensajes nuevos esperan."
+
+[[quiz]]
+q = "At this steady volume, why run your own GPUs rather than send the chat to the Claude API?"
+q_es = "Con este volumen constante, ¿por qué usar tus propias GPU en vez de mandar el chat a la Claude API?"
+options = ["Your own GPUs answer faster than the API", "The API cannot carry double traffic", "Your own GPUs never lose a card", "Every API token is billed: about $268,000 a month against $4,700 for the six GPUs"]
+options_es = ["Tus propias GPU responden más deprisa que la API", "La API no puede con el doble de tráfico", "Tus propias GPU nunca pierden una tarjeta", "Cada token de la API se factura: unos 268 000 $ al mes frente a 4700 $ de las seis GPU"]
+answer = 3
+why = "The API answers a little faster, p95 about 7.2 s, but billing every token costs far more than the GPUs at a steady volume."
+why_es = "La API responde un poco más deprisa, con la p95 en unos 7,2 s, pero facturar cada token cuesta mucho más que las GPU con un volumen constante."

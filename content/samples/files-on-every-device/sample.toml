@@ -45,3 +45,21 @@ caption_es = "El doble de subidas, con muchas menos repeticiones, así que mucho
 focus = ["dedup", "blobs", "meta"]
 run = { test = "first-sync" }
 callout = { metric = "p95_ms", after = 79, target = 1000 }
+
+[[quiz]]
+q = "When every S3 call took 150 ms longer, why did p95 reach about 1.6 s?"
+q_es = "Cuando cada llamada a S3 tardaba 150 ms más, ¿por qué la p95 llegó a unos 1,6 s?"
+options = ["SQS stopped delivering change notices to the other devices", "Each upload held a Sync API slot while S3 answered, the slots ran out and uploads queued", "PostgreSQL locked the chunk records while S3 was slow", "The chunks grew larger than 128 KB, so each upload took longer"]
+options_es = ["SQS dejó de entregar los avisos de cambio a los otros dispositivos", "Cada subida retenía una ranura del Sync API mientras S3 respondía, las ranuras se agotaron y las subidas se encolaron", "PostgreSQL bloqueó los registros de fragmentos mientras S3 iba lento", "Los fragmentos crecieron por encima de 128 KB, así que cada subida tardaba más"]
+answer = 1
+why = "Slower S3 calls keep each Sync API slot busy longer; once all slots are taken, new uploads wait in a queue."
+why_es = "Las llamadas lentas a S3 mantienen ocupada cada ranura del Sync API más tiempo; cuando todas están ocupadas, las subidas nuevas esperan en una cola."
+
+[[quiz]]
+q = "Why does the Chunk index cut both latency and the monthly bill?"
+q_es = "¿Por qué el Chunk index reduce a la vez la latencia y la factura mensual?"
+options = ["It compresses each chunk before it is sent to S3", "It moves the chunk bytes from S3 into Redis", "Most uploads repeat a chunk already stored, so they stop at the index and never touch S3", "It batches the SQS notices so they are billed once per day"]
+options_es = ["Comprime cada fragmento antes de enviarlo a S3", "Mueve los bytes de los fragmentos de S3 a Redis", "La mayoría de las subidas repiten un fragmento ya guardado, así que se detienen en el índice y nunca tocan S3", "Agrupa los avisos de SQS para que se facturen una vez al día"]
+answer = 2
+why = "Skipped chunks avoid the slow S3 call and its per-request charges, so uploads are faster and the bill falls."
+why_es = "Los fragmentos que se saltan evitan la llamada lenta a S3 y sus cargos por petición, así que las subidas van más rápido y la factura baja."

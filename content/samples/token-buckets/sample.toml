@@ -55,3 +55,21 @@ caption_es = "De vuelta a cubetas de 400. Un grupo gasta los tokens ahorrados mi
 focus = ["limiter"]
 run = { test = "launch", start_s = 16 }
 callout = { metric = "error_rate", before = 0.285, after = 0, target = 0.001 }
+
+[[quiz]]
+q = "When one key sent 300 times its usual rate, why did honest customers' calls fail too?"
+q_es = "Cuando una clave enviaba 300 veces su ritmo habitual, ¿por qué fallaban también las llamadas de los clientes honrados?"
+options = ["PostgreSQL blocked every key that shared the abusive key's table", "The Load Balancer rejected calls at random to protect itself", "Nothing limited the key, so its calls saturated the shared App Servers", "The other customers retried their calls and doubled the load"]
+options_es = ["PostgreSQL bloqueaba todas las claves que compartían tabla con la abusiva", "El Load Balancer rechazaba llamadas al azar para protegerse", "Nada limitaba la clave, así que sus llamadas saturaban los App Servers compartidos", "Los demás clientes reintentaban sus llamadas y duplicaban la carga"]
+answer = 2
+why = "With no check at the edge, the Load Balancer forwarded every call, and the flood used up capacity that every customer shares."
+why_es = "Sin ningún control en el borde, el Load Balancer reenviaba todas las llamadas, y la avalancha gastaba la capacidad que comparten todos los clientes."
+
+[[quiz]]
+q = "On launch day, why did buckets of one token turn away about 29% of the run, when every customer stayed under 200 calls a second on average?"
+q_es = "El día de lanzamiento, ¿por qué las cubetas de un token rechazaban cerca del 29 % de la ejecución, si cada cliente se quedaba por debajo de 200 llamadas por segundo de media?"
+options = ["The refill rate drops to one token a second when a bucket is that small", "Calls arrive in clumps, and a clump finds a one-token bucket empty", "One-token buckets are shared by all the keys", "The Rate Limiter counts each call twice when its bucket is full"]
+options_es = ["El ritmo de recarga baja a un token por segundo cuando la cubeta es tan pequeña", "Las llamadas llegan en grupos, y un grupo encuentra vacía una cubeta de un token", "Las cubetas de un token las comparten todas las claves", "El Rate Limiter cuenta dos veces cada llamada cuando su cubeta está llena"]
+answer = 1
+why = "The rate covers the average, but the bucket size is what absorbs a burst. Buckets of 400 save tokens while traffic is quiet and spend them on the clumps."
+why_es = "El ritmo cubre la media, pero lo que absorbe una ráfaga es el tamaño de la cubeta. Las cubetas de 400 ahorran tokens mientras el tráfico está tranquilo y los gastan en los grupos."

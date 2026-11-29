@@ -55,3 +55,21 @@ caption_es = "La referencia usa 28 Senders: 1792 huecos, suficientes para las ll
 focus = ["q_all", "senders", "dlq"]
 run = { test = "slow-endpoints", start_s = 11 }
 callout = { metric = "p95_ms", before = 10700, after = 5920, target = 10000 }
+
+[[quiz]]
+q = "Why were about 5,200 events lost when Acme went down for a minute?"
+q_es = "¿Por qué se perdieron unos 5.200 eventos cuando Acme cayó durante un minuto?"
+options = ["The 3 retries waited 1, 2 and 4 seconds, which ran out long before Acme was back", "The SQS queue filled up and dropped the oldest events", "The Senders ran out of slots while Acme was down", "Exponential backoff made each retry wait too long to deliver"]
+options_es = ["Los 3 reintentos esperaron 1, 2 y 4 segundos, y se agotaron mucho antes de que Acme volviera", "La cola SQS se llenó y descartó los eventos más antiguos", "Los Senders se quedaron sin ranuras mientras Acme estaba caído", "El backoff exponencial hacía que cada reintento esperara demasiado para entregar"]
+answer = 0
+why = "Three doubling waits add up to only a few seconds, so every event gave up during the outage and was lost."
+why_es = "Tres esperas que se duplican suman solo unos segundos, así que cada evento se rindió durante la caída y se perdió."
+
+[[quiz]]
+q = "When the general endpoints got 1 second slower, why did more retries not help?"
+q_es = "Cuando los endpoints generales iban 1 segundo más lentos, ¿por qué no ayudaban más reintentos?"
+options = ["Retries were disabled for slow calls to avoid duplicates", "The Dead-letter Queue took the slow events away from the Senders", "The waits between retries were too short to cover 30 seconds", "Nothing failed: the sender slots were too few for the slower calls, so the fix is more Senders"]
+options_es = ["Los reintentos se desactivaban en las llamadas lentas para evitar duplicados", "La Dead-letter Queue apartaba los eventos lentos de los Senders", "Las esperas entre reintentos eran demasiado cortas para cubrir 30 segundos", "No fallaba nada: las ranuras de los Senders eran pocas para las llamadas más lentas, así que la solución son más Senders"]
+answer = 3
+why = "Slow calls hold each slot longer, so a backlog builds; retries only help with failures, while 28 Senders give enough slots to keep up."
+why_es = "Las llamadas lentas retienen cada ranura más tiempo, así que se forma una cola; los reintentos solo ayudan con los fallos, y 28 Senders dan ranuras suficientes para seguir el ritmo."

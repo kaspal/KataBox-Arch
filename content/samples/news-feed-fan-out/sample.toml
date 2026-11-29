@@ -45,3 +45,21 @@ caption_es = "Llegan cuatro veces más publicaciones. El stream las retiene mien
 focus = ["app", "stream", "fanout"]
 run = { test = "breaking-news" }
 callout = { metric = "p95_ms", after = 25.1, target = 100 }
+
+[[quiz]]
+q = "When three times as many people opened their feeds, why did p95 climb to about 350 ms?"
+q_es = "Cuando tres veces más gente abrió su feed, ¿por qué la p95 subió a unos 350 ms?"
+options = ["The App Servers ran out of memory to hold the feeds", "Every feed open was a heavy query on the same PostgreSQL database", "Kafka could not deliver the new posts fast enough", "Redis evicted the feeds that had been built ahead of time"]
+options_es = ["Los App Servers se quedaron sin memoria para guardar los feeds", "Cada apertura de feed era una consulta pesada sobre la misma base de datos PostgreSQL", "Kafka no podía entregar los posts nuevos con suficiente rapidez", "Redis expulsó los feeds que se habían construido por adelantado"]
+answer = 1
+why = "With feeds built on read, every open assembles the feed from the database, so the read storm lands entirely on PostgreSQL."
+why_es = "Con los feeds construidos al leer, cada apertura monta el feed desde la base de datos, así que la tormenta de lecturas cae entera sobre PostgreSQL."
+
+[[quiz]]
+q = "With fan-out on write, why does p95 stay near 25 ms when four times as many posts arrive?"
+q_es = "Con fan-out en escritura, ¿por qué la p95 se queda cerca de 25 ms cuando llegan cuatro veces más posts?"
+options = ["The workers skip followers who are not online", "PostgreSQL builds the feeds faster when there are more posts", "The stream holds the posts while the workers catch up, and readers never wait for the fan-out", "Redis merges the extra posts into a single entry per follower"]
+options_es = ["Los workers se saltan a los seguidores que no están conectados", "PostgreSQL construye los feeds más rápido cuando hay más posts", "El flujo guarda los posts mientras los workers se ponen al día, y los lectores nunca esperan al fan-out", "Redis fusiona los posts extra en una sola entrada por seguidor"]
+answer = 2
+why = "Opening the app is one read from Redis; the fan-out work happens behind Kafka, so a burst of posts delays it without slowing readers."
+why_es = "Abrir la app es una sola lectura de Redis; el trabajo de fan-out ocurre detrás de Kafka, así que una ráfaga de posts lo retrasa sin ralentizar a los lectores."

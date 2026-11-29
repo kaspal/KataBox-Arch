@@ -45,3 +45,21 @@ caption_es = "A los 20 segundos la PostgreSQL principal cae durante 20 segundos.
 focus = ["cache", "db"]
 run = { test = "db-down", start_s = 16 }
 callout = { metric = "error_rate", after = 0.0017, target = 0.01 }
+
+[[quiz]]
+q = "When every flag check went to the database, why did about half of all requests fail?"
+q_es = "Cuando cada consulta de flag iba a la base de datos, ¿por qué falló cerca de la mitad de las peticiones?"
+options = ["Flags were flipped too often for PostgreSQL to keep up", "The services checked flags that did not exist", "The replica was serving stale flags", "PostgreSQL could not answer that many reads, and the API's slots filled up waiting"]
+options_es = ["Los flags se cambiaban demasiado a menudo para que PostgreSQL pudiera seguir", "Los servicios consultaban flags que no existían", "La réplica servía flags desfasados", "PostgreSQL no podía responder tantas lecturas, y los huecos de la API se llenaron esperando"]
+answer = 3
+why = "At 60,000 checks a second the primary and its replica cannot answer every query, so the Flags API's slots fill up waiting and requests fail."
+why_es = "Con 60.000 consultas por segundo, la primaria y su réplica no pueden responder todas, así que los huecos de la Flags API se llenan esperando y las peticiones fallan."
+
+[[quiz]]
+q = "What does the cache's 3-second lifetime trade away for fast reads?"
+q_es = "¿A qué renuncia la vida de 3 segundos de la caché a cambio de lecturas rápidas?"
+options = ["A flip, even a kill switch, can take up to 3 seconds to reach every service", "Flags can no longer be flipped while the cache is up", "Every read still has to reach PostgreSQL", "Flags are lost when the database goes down"]
+options_es = ["Un cambio, incluso un kill switch, puede tardar hasta 3 segundos en llegar a todos los servicios", "Los flags ya no se pueden cambiar mientras la caché está activa", "Cada lectura sigue teniendo que llegar a PostgreSQL", "Los flags se pierden cuando cae la base de datos"]
+answer = 0
+why = "Each cached copy lives 3 seconds, so a flip shows up once the old copy runs out: fast reads, at the cost of a few seconds' delay."
+why_es = "Cada copia en caché vive 3 segundos, así que un cambio aparece cuando caduca la copia antigua: lecturas rápidas, a cambio de unos segundos de retraso."

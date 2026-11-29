@@ -12,7 +12,7 @@ title = "Requests flow"
 title_es = "Las peticiones fluyen"
 caption = "Visitors send 5,000 requests a second to one web server. Each dot is a request travelling along a connection, and the card shows how busy the server is. At this rate it copes: p95 latency is about 15 ms."
 caption_es = "Los visitantes envían 5000 peticiones por segundo a un único servidor web. Cada punto es una petición que recorre una conexión, y la tarjeta muestra lo ocupado que está el servidor. A este ritmo aguanta: la latencia p95 ronda los 15 ms."
-run = { preset = "normal", start_s = 0 }
+run = { preset = "normal" }
 callout = { metric = "p95_ms", after = 14.7 }
 
 [[step]]
@@ -41,3 +41,21 @@ title = "Your turn"
 title_es = "Tu turno"
 caption = "That is the whole loop: drag components from the Library, wire them, press Run and watch the numbers. Problems add targets and hidden tests, and Submit grades your design. Press Try it yourself to edit this one in the Sandbox."
 caption_es = "Ese es todo el ciclo: arrastra componentes desde la Biblioteca, conéctalos, pulsa Ejecutar y mira los números. Los problemas añaden objetivos y pruebas ocultas, y Enviar califica tu diseño. Pulsa Pruébalo tú para editar este diseño en el Sandbox."
+
+[[quiz]]
+q = "When the crowd arrived at the single server, what were the red crosses?"
+q_es = "Cuando la multitud llegaba al único servidor, ¿qué eran las cruces rojas?"
+options = ["Requests that took longer than the p95 latency", "Connections that were cut between visitors and the server", "Requests dropped because every thread was busy and the queue was full", "Requests the server answered with an error page"]
+options_es = ["Peticiones que tardaban más que la latencia p95", "Conexiones que se cortaban entre los visitantes y el servidor", "Peticiones descartadas porque todos los hilos estaban ocupados y la cola estaba llena", "Peticiones que el servidor respondía con una página de error"]
+answer = 2
+why = "Traffic jumped to four times as much, so the threads were all busy and the queue filled; requests that could not wait were dropped."
+why_es = "El tráfico se multiplicaba por cuatro, así que todos los hilos estaban ocupados y la cola se llenaba; las peticiones que no cabían se descartaban."
+
+[[quiz]]
+q = "Why did a load balancer in front of two servers stop the drops?"
+q_es = "¿Por qué un balanceador de carga delante de dos servidores evitaba los descartes?"
+options = ["The load balancer turns away the extra requests itself", "Each server carries half of the spike, so the queues stay short", "The load balancer makes each request faster to serve", "The second server only takes over when the first one fails"]
+options_es = ["El propio balanceador rechaza las peticiones de más", "Cada servidor lleva la mitad del pico, así que las colas se quedan cortas", "El balanceador hace que cada petición se sirva más rápido", "El segundo servidor solo toma el relevo cuando falla el primero"]
+answer = 1
+why = "The same crowd is split between two servers, so neither runs out of threads and no request is dropped."
+why_es = "La misma multitud se reparte entre dos servidores, así que a ninguno se le acaban los hilos y no se descarta ninguna petición."

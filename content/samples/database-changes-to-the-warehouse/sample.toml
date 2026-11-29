@@ -45,3 +45,21 @@ caption_es = "Desde el segundo 20, cada escritura en Snowflake tarda 1,5 s más 
 focus = ["loader", "dwh"]
 run = { test = "slow-warehouse", start_s = 16 }
 callout = { metric = "p95_ms", after = 2380, target = 15000 }
+
+[[quiz]]
+q = "During the flash sale no change was lost, so why did p95 freshness reach about 24 s?"
+q_es = "Durante la venta flash no se perdió ningún cambio, entonces ¿por qué la frescura p95 llegó a unos 24 s?"
+options = ["PostgreSQL stopped writing to its log until the sale ended", "Flink reread the whole table after each burst of changes", "Snowflake rejected the extra writes and Flink resent them later", "Kafka's 6 partitions let only 6 warehouse writes run at once, so changes piled up in the stream"]
+options_es = ["PostgreSQL dejó de escribir en su log hasta que terminó la venta", "Flink releía la tabla entera tras cada ráfaga de cambios", "Snowflake rechazó las escrituras extra y Flink las reenvió más tarde", "Las 6 particiones de Kafka solo permitían 6 escrituras al almacén a la vez, así que los cambios se acumularon en el flujo"]
+answer = 3
+why = "With only 6 writes in flight, the tripled changes arrived faster than they left; Kafka held them, so they arrived late rather than lost."
+why_es = "Con solo 6 escrituras en curso, los cambios triplicados llegaban más rápido de lo que salían; Kafka los guardó, así que llegaron tarde en vez de perderse."
+
+[[quiz]]
+q = "Why does the fix raise partitions, Flink slots and Snowflake instances together?"
+q_es = "¿Por qué la solución sube a la vez las particiones, las ranuras de Flink y las instancias de Snowflake?"
+options = ["The smallest stage sets the pace, so every stage needs the same writes in flight", "Snowflake bills per instance, so matching them keeps the cost flat", "Kafka refuses to start with more partitions than Flink slots", "More instances make each single write to Snowflake faster"]
+options_es = ["La etapa más pequeña marca el ritmo, así que todas las etapas necesitan las mismas escrituras en curso", "Snowflake cobra por instancia, así que igualarlas mantiene el coste estable", "Kafka se niega a arrancar con más particiones que ranuras de Flink", "Más instancias hacen más rápida cada escritura individual en Snowflake"]
+answer = 0
+why = "The pipeline moves only as fast as its narrowest stage, so 24 writes in flight are needed at every stage for the sale to fit."
+why_es = "La tubería solo avanza tan rápido como su etapa más estrecha, así que hacen falta 24 escrituras en curso en cada etapa para que quepa la venta."

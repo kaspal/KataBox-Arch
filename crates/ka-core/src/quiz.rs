@@ -23,6 +23,18 @@ pub struct QuizQuestion {
 /// Questions per Guide entry and per pattern.
 pub const QUIZ_LEN: usize = 3;
 
+/// Questions at the end of a lesson (a sample; I1).
+pub const LESSON_QUIZ_LEN: usize = 2;
+
+/// How many questions a page of this kind has (`guide`, `pattern`, `sample`).
+pub fn quiz_len(kind: &str) -> Option<usize> {
+    match kind {
+        "guide" | "pattern" => Some(QUIZ_LEN),
+        "sample" => Some(LESSON_QUIZ_LEN),
+        _ => None,
+    }
+}
+
 /// A question as the UI gets it before answering: no answer, no explanation.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
@@ -57,16 +69,21 @@ pub fn split_question_id(id: &str) -> Option<(&str, usize)> {
     let (page, n) = id.rsplit_once(':')?;
     let n: usize = n.parse().ok()?;
     let (kind, target) = page.split_once(':')?;
-    ((kind == "guide" || kind == "pattern") && !target.is_empty() && (1..=QUIZ_LEN).contains(&n))
-        .then_some((page, n))
+    let len = quiz_len(kind)?;
+    (!target.is_empty() && (1..=len).contains(&n)).then_some((page, n))
 }
 
 /// Problems with a page's questions (empty when they are sound).
 pub fn check(questions: &[QuizQuestion]) -> Vec<String> {
+    check_len(questions, QUIZ_LEN)
+}
+
+/// `check` for a page that has `len` questions.
+pub fn check_len(questions: &[QuizQuestion], len: usize) -> Vec<String> {
     let mut out = Vec::new();
-    if questions.len() != QUIZ_LEN {
+    if questions.len() != len {
         out.push(format!(
-            "needs exactly {QUIZ_LEN} quiz questions, has {}",
+            "needs exactly {len} quiz questions, has {}",
             questions.len()
         ));
     }

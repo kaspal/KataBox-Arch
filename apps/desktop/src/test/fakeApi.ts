@@ -315,6 +315,11 @@ export function createFakeApi(opts: FakeOptions = {}) {
     }),
     listSamples: vi.fn(async () => [structuredClone(FAKE_SAMPLE_SUMMARY)]),
     sample: vi.fn(async (id: string) => {
+      // A one-step lesson, to move between lessons in tests.
+      if (id === "hello-short") {
+        const s = structuredClone(FAKE_SAMPLE);
+        return { ...s, def: { ...s.def, id, title: "Hello, short", steps: s.def.steps.slice(0, 1) } };
+      }
       if (id !== FAKE_SAMPLE.def.id) throw err("not_found");
       return structuredClone(FAKE_SAMPLE);
     }),

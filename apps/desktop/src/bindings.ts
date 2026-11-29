@@ -1407,7 +1407,11 @@ export type LessonCheck = { issues: string[]; callouts: CalloutCheck[] }
 /**
  * A lesson being recorded: the sample's header and its steps, in order.
  */
-export type LessonDraft = { id: string; number: number; title: string; title_es: string; summary: string; summary_es: string; problem?: string | null; steps: DraftStep[] }
+export type LessonDraft = { id: string; number: number; title: string; title_es: string; summary: string; summary_es: string; problem?: string | null; steps: DraftStep[]; 
+/**
+ * The lesson check (I1); the recorder carries it through Load and Export unchanged.
+ */
+quiz?: QuizQuestion[] }
 /**
  * The files an export wrote, relative to the content folder.
  */
@@ -1952,7 +1956,12 @@ tour?: boolean;
 /**
  * `[[step]]` tables in the TOML.
  */
-steps: StoryStep[] }
+steps: StoryStep[]; 
+/**
+ * I1 (ADR 0013): the lesson check, two multiple-choice questions after the last step
+ * (`[[quiz]]`, the Guide's quiz format). Samples have them; concept cards don't.
+ */
+quiz: QuizQuestion[] }
 /**
  * A gallery card: the text, and the first step's design and traffic for the preview.
  */

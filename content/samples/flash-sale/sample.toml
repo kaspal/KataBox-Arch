@@ -45,3 +45,21 @@ caption_es = "Desde el segundo 10, cada pago tarda tres segundos más durante me
 focus = ["workers", "orders"]
 run = { test = "slow-payments", start_s = 8 }
 callout = { metric = "error_rate", after = 0, target = 0.001 }
+
+[[quiz]]
+q = "When the sale opened, why did about 17% of the requests fail?"
+q_es = "Cuando se abrió la venta, ¿por qué falló cerca del 17 % de las peticiones?"
+options = ["Page views and orders all hit the API, and the queue filled to its limit", "PostgreSQL lost the orders written during the sale", "The workers stopped taking orders from RabbitMQ", "The event page was served from the edge and went stale"]
+options_es = ["Las visitas y los pedidos llegaban todos a la API, y la cola se llenó hasta su límite", "PostgreSQL perdió los pedidos escritos durante la venta", "Los workers dejaron de coger pedidos de RabbitMQ", "La página del evento se servía desde el borde y quedó desfasada"]
+answer = 0
+why = "Traffic jumped 25 times and everything went through the API to a queue with a limit; once it was full, requests were refused."
+why_es = "El tráfico se multiplicó por 25 y todo pasaba por la API hacia una cola con límite; en cuanto se llenó, las peticiones se rechazaron."
+
+[[quiz]]
+q = "With CloudFront and a deep SQS queue, what do buyers give up so that no order is dropped?"
+q_es = "Con CloudFront y una cola SQS profunda, ¿a qué renuncian los compradores para que no se pierda ningún pedido?"
+options = ["They can no longer see the event page during the sale", "Some orders are written twice to PostgreSQL", "Payments are skipped until the sale is over", "They wait a little longer for confirmation"]
+options_es = ["Ya no pueden ver la página del evento durante la venta", "Algunos pedidos se escriben dos veces en PostgreSQL", "Los pagos se saltan hasta que acaba la venta", "Esperan un poco más la confirmación"]
+answer = 3
+why = "SQS holds every order until the workers get to it, so the peak is levelled out over time: nothing is dropped, but confirmation comes a little later."
+why_es = "SQS guarda cada pedido hasta que los workers llegan a él, así que el pico se reparte en el tiempo: no se pierde nada, pero la confirmación llega un poco más tarde."

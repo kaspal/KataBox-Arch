@@ -45,3 +45,21 @@ caption_es = "A los 15 segundos el tráfico se triplica durante 30 segundos. Las
 focus = ["api", "model"]
 run = { test = "black-friday", start_s = 11 }
 callout = { metric = "p95_ms", after = 27.7, target = 60 }
+
+[[quiz]]
+q = "When every model call takes 80 ms longer, why do about 9% of payments fail?"
+q_es = "Cuando cada llamada al modelo tarda 80 ms más, ¿por qué falla cerca del 9 % de los pagos?"
+options = ["Redis runs out of card features to return", "The model rejects payments it cannot score in time", "The API has no limit on how long it waits, so its slots fill with payments waiting for a score", "The fraud rules block every payment while the model is slow"]
+options_es = ["Redis se queda sin características de tarjeta que devolver", "El modelo rechaza los pagos que no puede puntuar a tiempo", "La API no tiene límite de espera, así que sus huecos se llenan de pagos que esperan una puntuación", "Las reglas de fraude bloquean cada pago mientras el modelo va lento"]
+answer = 2
+why = "Each payment waits for the model and keeps its API slot meanwhile; with no time limit the slots fill and new payments fail."
+why_es = "Cada pago espera al modelo y conserva su hueco de la API mientras tanto; sin límite de espera los huecos se llenan y los pagos nuevos fallan."
+
+[[quiz]]
+q = "With a 40 ms call timeout, what happens to a payment whose fraud score is late?"
+q_es = "Con un timeout de 40 ms, ¿qué le pasa a un pago cuya puntuación de fraude llega tarde?"
+options = ["The API stops waiting and simple rules decide, so the payment still goes through", "The payment fails at once so the slot is freed", "The payment is put back in the queue until the model answers", "The API approves it without any check"]
+options_es = ["La API deja de esperar y deciden unas reglas sencillas, así que el pago sigue adelante", "El pago falla al momento para liberar el hueco", "El pago vuelve a la cola hasta que el modelo responde", "La API lo aprueba sin ninguna comprobación"]
+answer = 0
+why = "The timeout bounds how long a payment holds a slot, and the rules fallback still checks it, so p95 drops to about 53 ms with no errors."
+why_es = "El timeout acota cuánto tiempo ocupa un pago su hueco, y las reglas de respaldo lo siguen comprobando, así que la p95 baja a unos 53 ms sin errores."

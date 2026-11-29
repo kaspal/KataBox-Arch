@@ -55,3 +55,21 @@ caption_es = "De vuelta a un TTL de un día. Las subidas llegan seis veces más 
 focus = ["api", "queue", "transcoders"]
 run = { test = "uploads" }
 callout = { metric = "error_rate", after = 0, target = 0.001 }
+
+[[quiz]]
+q = "During the season premiere, why do about 24% of requests fail?"
+q_es = "Durante el estreno de la temporada, ¿por qué falla cerca del 24 % de las peticiones?"
+options = ["Every segment still passes through the same three Video servers, which run out of slots", "S3 refuses to serve the same segment to many viewers", "The Transcoders fall behind and segments are missing", "Uploads take the Video servers' slots away from viewers"]
+options_es = ["Cada segmento sigue pasando por los mismos tres Video servers, que se quedan sin huecos", "S3 se niega a servir el mismo segmento a muchos espectadores", "Los Transcoders se retrasan y faltan segmentos", "Las subidas quitan huecos de los Video servers a los espectadores"]
+answer = 0
+why = "Ten times the viewers all go through three servers in the middle; their slots fill, requests queue up and some fail."
+why_es = "Diez veces más espectadores pasan todos por tres servidores en medio; sus huecos se llenan, las peticiones se acumulan y algunas fallan."
+
+[[quiz]]
+q = "Why does cutting the CDN's TTL from a day to 5 seconds raise p95 even on a normal evening?"
+q_es = "¿Por qué reducir el TTL de la CDN de un día a 5 segundos sube la p95 incluso en una tarde normal?"
+options = ["Segments change often, so short TTLs force a re-encode", "The CDN checks every copy with the Video servers first", "Copies expire before they are used again, so far more plays go back to S3", "A short TTL makes the Transcoders work on every play"]
+options_es = ["Los segmentos cambian a menudo, así que un TTL corto obliga a recodificar", "La CDN comprueba primero cada copia con los Video servers", "Las copias caducan antes de volver a usarse, así que muchas más reproducciones vuelven a S3", "Un TTL corto hace trabajar a los Transcoders en cada reproducción"]
+answer = 2
+why = "A segment never changes, so a long TTL is safe; with a 5 second TTL the edge copies expire before the next viewer asks, and those plays miss and reach S3."
+why_es = "Un segmento nunca cambia, así que un TTL largo es seguro; con un TTL de 5 segundos las copias del borde caducan antes de que las pida el siguiente espectador, y esas reproducciones fallan y llegan a S3."

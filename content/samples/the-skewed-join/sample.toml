@@ -44,3 +44,21 @@ caption_es = "Ahora te quitan todos los ejecutores spot durante dos horas, al pr
 focus = ["spark", "wh"]
 run = { test = "spot-early", start_s = 56 }
 callout = { metric = "cost_month", after = 990, target = 1880 }
+
+[[quiz]]
+q = "When the spot executors are taken back late in the night, why does the whole job miss its deadline?"
+q_es = "Cuando te quitan los ejecutores spot al final de la noche, ¿por qué todo el trabajo incumple su plazo?"
+options = ["Snowflake stops accepting writes while executors are away", "Speculative execution copies every task and doubles the work", "The giant task restarts from zero, and that one task sets the whole job's length", "The small tasks are lost and run again one by one"]
+options_es = ["Snowflake deja de aceptar escrituras mientras no están los ejecutores", "La ejecución especulativa copia cada tarea y duplica el trabajo", "La tarea gigante vuelve a empezar de cero, y esa sola tarea marca la duración de todo el trabajo", "Las tareas pequeñas se pierden y se repiten una a una"]
+answer = 2
+why = "The join runs one task per seller and the biggest one dwarfs the rest; losing it late means starting it over, and the job cannot end before it does."
+why_es = "El join ejecuta una tarea por vendedor y la mayor eclipsa a las demás; perderla tarde obliga a empezarla de nuevo, y el trabajo no puede terminar antes que ella."
+
+[[quiz]]
+q = "Why does a salted job survive even a two-hour reclaim early in the night?"
+q_es = "¿Por qué un trabajo con sal aguanta incluso que te quiten los ejecutores dos horas al principio de la noche?"
+options = ["The pieces are small, so a reclaim costs only the pieces that were running", "Salting moves the hot key onto on-demand executors", "Salting skips the biggest seller until the report is done", "Snowflake finishes the join while the executors are away"]
+options_es = ["Los trozos son pequeños, así que perder los ejecutores solo cuesta los trozos que estaban en marcha", "El salting lleva la clave caliente a ejecutores bajo demanda", "El salting se salta al vendedor más grande hasta que acaba el informe", "Snowflake termina el join mientras no están los ejecutores"]
+answer = 0
+why = "Salting splits each of the biggest tasks into 16 pieces that many executors share, so losing executors redoes only small pieces and the job still meets the 480 s deadline."
+why_es = "El salting divide cada una de las tareas más grandes en 16 trozos que comparten muchos ejecutores, así que perder ejecutores solo repite trozos pequeños y el trabajo sigue cumpliendo el plazo de 480 s."

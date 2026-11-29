@@ -55,3 +55,21 @@ caption_es = "Las reservas se multiplican por 8 y muchas compiten por las mismas
 focus = ["app", "db"]
 run = { test = "last-room" }
 callout = { metric = "p95_ms", after = 31.8, target = 200 }
+
+[[quiz]]
+q = "Why did twenty shards not save the most popular search?"
+q_es = "¿Por qué veinte shards no salvaron la búsqueda más popular?"
+options = ["Elasticsearch cannot use more than 4 shards at a time", "The App Servers sent every search to every shard", "One popular search still always lands on the same shard", "The extra shards were added only for bookings"]
+options_es = ["Elasticsearch no puede usar más de 4 shards a la vez", "Los App Servers mandaban cada búsqueda a todos los shards", "Una búsqueda popular sigue cayendo siempre en el mismo shard", "Los shards de más se añadieron solo para las reservas"]
+answer = 2
+why = "More shards spread the many different searches, but the same search always lands on one shard, so that shard stays the hot spot and the bill goes over budget."
+why_es = "Más shards reparten las muchas búsquedas distintas, pero la misma búsqueda cae siempre en un shard, así que ese shard sigue siendo el punto caliente y la factura supera el presupuesto."
+
+[[quiz]]
+q = "When many people race for the same last rooms, how does PostgreSQL sell each room only once?"
+q_es = "Cuando mucha gente compite por las mismas últimas habitaciones, ¿cómo vende PostgreSQL cada habitación una sola vez?"
+options = ["It holds a lock on the room for the whole booking", "A conditional write checks the room and books it in one step", "Redis keeps the rooms and books them from memory", "It queues the bookings and sells them one at a time"]
+options_es = ["Mantiene un bloqueo sobre la habitación durante toda la reserva", "Una escritura condicional comprueba la habitación y la reserva en un solo paso", "Redis guarda las habitaciones y las reserva desde memoria", "Pone las reservas en cola y las vende de una en una"]
+answer = 1
+why = "The conditional write checks the room and books it in the same step, with no lock held, so each room is sold once."
+why_es = "La escritura condicional comprueba la habitación y la reserva en el mismo paso, sin mantener ningún bloqueo, así que cada habitación se vende una sola vez."

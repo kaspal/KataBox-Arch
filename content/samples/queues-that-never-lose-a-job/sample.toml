@@ -55,3 +55,21 @@ caption_es = "Cinco veces el tráfico durante 10 segundos. La cola absorbe el pi
 focus = ["queue", "senders"]
 run = { test = "burst", start_s = 16 }
 callout = { metric = "p95_ms", after = 1170, target = 15000 }
+
+[[quiz]]
+q = "During the email outage, why were about 4,600 notifications lost for good?"
+q_es = "Durante la caída del correo, ¿por qué se perdían para siempre unas 4600 notificaciones?"
+options = ["The SQS queue filled up and refused new messages", "After the third retry the queue threw each email away", "The Celery Senders crashed and lost the emails they held", "The Notify API stopped writing emails to the queue"]
+options_es = ["La cola SQS se llenaba y rechazaba los mensajes nuevos", "Tras el tercer reintento la cola descartaba cada correo", "Los Celery Senders caían y perdían los correos que tenían", "La Notify API dejaba de escribir correos en la cola"]
+answer = 1
+why = "The waits of 1, 2 and 4 seconds ran out long before the 40-second outage ended, and a message with no retries left was discarded."
+why_es = "Las esperas de 1, 2 y 4 segundos se agotaban mucho antes de que terminara la caída de 40 segundos, y un mensaje sin reintentos se descartaba."
+
+[[quiz]]
+q = "With 10 retries the emails go out once the provider is back. What is the trade-off?"
+q_es = "Con 10 reintentos los correos salen cuando vuelve el proveedor. ¿Qué se paga a cambio?"
+options = ["Some emails are sent twice to the same user", "The Dead-letter Queue is no longer needed", "Late deliveries raise p95 to about 32 seconds", "The senders need many more instances to cope"]
+options_es = ["Algunos correos se envían dos veces al mismo usuario", "La Dead-letter Queue deja de hacer falta", "Las entregas tardías suben la p95 a unos 32 segundos", "Los senders necesitan muchas más instancias para aguantar"]
+answer = 2
+why = "Waits that grow to 32 seconds outlast the outage, so emails are delivered instead of parked, but late. That stays inside the 60 seconds the test allows."
+why_es = "Las esperas que crecen hasta 32 segundos superan la caída, así que los correos se entregan en lugar de quedarse aparcados, pero tarde. Eso queda dentro de los 60 segundos que permite la prueba."

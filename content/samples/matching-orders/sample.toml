@@ -45,3 +45,21 @@ caption_es = "A los 20 segundos las órdenes se cuadruplican durante 10 segundos
 focus = ["gw", "stream"]
 run = { test = "market-open", start_s = 16 }
 callout = { metric = "error_rate", before = 0.159, after = 0, target = 0.001 }
+
+[[quiz]]
+q = "When the only Matchers card died, about 67% of orders counted as errors. Why was none of them lost?"
+q_es = "Cuando caía la única tarjeta Matchers, cerca del 67 % de las órdenes contaban como errores. ¿Por qué no se perdía ninguna?"
+options = ["The durable log keeps every order until a matcher reads it", "The Order gateway retried each order until it was matched", "The Order books in Redis stored the unmatched orders", "The Order gateway rejected new orders once matching stopped"]
+options_es = ["El log duradero guarda cada orden hasta que un matcher la lee", "El Order gateway reintentaba cada orden hasta que se casaba", "Los Order books en Redis guardaban las órdenes sin casar", "El Order gateway rechazaba las órdenes nuevas en cuanto se dejaba de casar"]
+answer = 0
+why = "The gateway appends each order to the durable Kafka log first, so an order that nobody matched is still there, waiting for a matcher."
+why_es = "El gateway añade primero cada orden al log duradero de Kafka, así que una orden que nadie ha casado sigue ahí, esperando a un matcher."
+
+[[quiz]]
+q = "At market open, why did 48 partitions fail about 16% of orders while 128 passed?"
+q_es = "En la apertura del mercado, ¿por qué con 48 particiones fallaba cerca del 16 % de las órdenes y con 128 no?"
+options = ["Each partition keeps a copy of the whole order book", "More partitions let two matchers write the same symbol at once", "With fewer partitions the log stops being durable under load", "Each partition has one writer, so the partition count caps how many orders are matched at once"]
+options_es = ["Cada partición guarda una copia del libro de órdenes entero", "Más particiones permiten que dos matchers escriban el mismo símbolo a la vez", "Con menos particiones el log deja de ser duradero bajo carga", "Cada partición tiene un solo escritor, así que el número de particiones limita cuántas órdenes se casan a la vez"]
+answer = 3
+why = "One writer per partition keeps each symbol's orders in order, but it also means 48 partitions are only 48 writers. The reference adds partitions, and gateway instances, to carry the open."
+why_es = "Un solo escritor por partición mantiene en orden las órdenes de cada símbolo, pero también significa que 48 particiones son solo 48 escritores. La referencia añade particiones, e instancias de gateway, para aguantar la apertura."

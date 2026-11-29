@@ -55,3 +55,21 @@ caption_es = "La referencia se dimensiona para las cadenas más largas: el Worke
 focus = ["queue", "agents"]
 run = { test = "refunds" }
 callout = { metric = "p95_ms", before = 38100, after = 15600, target = 25000 }
+
+[[quiz]]
+q = "When the tracking tool starts taking 40 s a call, why does p95 climb for every task?"
+q_es = "Cuando la herramienta de seguimiento empieza a tardar 40 s por llamada, ¿por qué sube la p95 de todas las tareas?"
+options = ["The Claude API slows down to match the slowest tool", "The Queue drops tasks that take longer than the target", "With no time limit, tasks keep their slots while they wait, the 24 slots fill and new tasks queue", "The orders tool is called again for every tracking retry"]
+options_es = ["La Claude API se ralentiza al ritmo de la herramienta más lenta", "La cola descarta las tareas que tardan más que el objetivo", "Sin tiempo límite, las tareas conservan su hueco mientras esperan, los 24 huecos se llenan y las nuevas se encolan", "La herramienta de pedidos se vuelve a llamar en cada reintento del seguimiento"]
+answer = 2
+why = "A task holds its worker slot for the whole chain, so tasks stuck waiting on the slow tool fill all 24 slots and every new task waits in the Queue behind them."
+why_es = "Una tarea ocupa su hueco de worker durante toda la cadena, así que las tareas atascadas esperando a la herramienta lenta llenan los 24 huecos y cada tarea nueva espera en la cola detrás."
+
+[[quiz]]
+q = "In returns week the timeout is in place, yet p95 rises to about 38 s. What fixes it?"
+q_es = "En la semana de devoluciones el timeout está puesto, y aun así la p95 sube a unos 38 s. ¿Qué lo arregla?"
+options = ["More worker slots, sized for the longest chains", "A shorter timeout on every model call", "Dropping the tracking tool from refunds", "Sending refunds to the Queue without retries"]
+options_es = ["Más huecos de worker, dimensionados para las cadenas más largas", "Un timeout más corto en cada llamada al modelo", "Quitar la herramienta de seguimiento de los reembolsos", "Mandar los reembolsos a la cola sin reintentos"]
+answer = 0
+why = "A timeout bounds a task but adds no slots; longer refund chains hold slots longer, so the Worker needs room for them: 5 instances and 40 slots bring p95 to about 16 s."
+why_es = "Un timeout acota una tarea pero no añade huecos; las cadenas de reembolso, más largas, ocupan los huecos más tiempo, así que el Worker necesita margen para ellas: 5 instancias y 40 huecos dejan la p95 en unos 16 s."

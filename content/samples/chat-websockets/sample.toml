@@ -35,3 +35,21 @@ caption_es = "Ahora hay dos grupos de gateways detrás del balanceador, suscrito
 focus = ["gw-a", "gw-b", "bus"]
 run = { test = "gateway-dies", start_s = 16 }
 callout = { metric = "error_rate", before = 0.668, after = 0.0167, target = 0.02 }
+
+[[quiz]]
+q = "Why does every message fail once the gateway pool goes down?"
+q_es = "¿Por qué falla cada mensaje en cuanto se cae el grupo de gateways?"
+options = ["Redis pub/sub deletes the messages it cannot deliver at once", "The load balancer stops sending health checks", "Phones switch from WebSockets to plain HTTP", "Every connection was on that one pool, so no gateway is left to hold them"]
+options_es = ["Redis pub/sub borra los mensajes que no puede entregar al momento", "El balanceador deja de enviar comprobaciones de salud", "Los móviles pasan de WebSockets a HTTP normal", "Todas las conexiones estaban en ese único grupo, así que no queda ningún gateway que las tenga"]
+answer = 3
+why = "With a single pool there is nowhere else for the open connections to go, so from the moment it dies every message fails."
+why_es = "Con un único grupo las conexiones abiertas no tienen adónde ir, así que desde que cae falla cada mensaje."
+
+[[quiz]]
+q = "With two gateway pools, what lets a message reach a recipient connected to the other pool?"
+q_es = "Con dos grupos de gateways, ¿qué permite que un mensaje llegue a un destinatario conectado al otro grupo?"
+options = ["The load balancer copies every message to both pools", "Both pools subscribe to the same pub/sub, which brings it back to the gateway holding the recipient", "Each phone keeps one WebSocket open to each pool", "The gateways forward messages to each other over health checks"]
+options_es = ["El balanceador copia cada mensaje en los dos grupos", "Los dos grupos están suscritos al mismo pub/sub, que lo devuelve al gateway que tiene al destinatario", "Cada móvil mantiene un WebSocket abierto con cada grupo", "Los gateways se reenvían los mensajes a través de las comprobaciones de salud"]
+answer = 1
+why = "A message goes out through pub/sub and comes back to whichever gateway holds the recipient, so the pools are joined and one can fail while the other carries its users."
+why_es = "Un mensaje sale por pub/sub y vuelve al gateway que tenga al destinatario, así que los grupos quedan unidos y uno puede caer mientras el otro lleva a sus usuarios."

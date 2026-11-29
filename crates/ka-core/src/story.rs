@@ -112,6 +112,10 @@ pub struct SampleDef {
     /// `[[step]]` tables in the TOML.
     #[serde(alias = "step")]
     pub steps: Vec<StoryStep>,
+    /// I1 (ADR 0013): the lesson check, two multiple-choice questions after the last step
+    /// (`[[quiz]]`, the Guide's quiz format). Samples have them; concept cards don't.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub quiz: Vec<crate::quiz::QuizQuestion>,
 }
 
 impl SampleDef {

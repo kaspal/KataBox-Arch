@@ -55,3 +55,21 @@ caption_es = "A los 30 segundos se cae la PostgreSQL principal. Las comprobacion
 focus = ["db", "db-replica"]
 run = { test = "primary-dies", start_s = 26 }
 callout = { metric = "error_rate", after = 0.0105, target = 0.02 }
+
+[[quiz]]
+q = "After Redis was added, why did about 21% of requests still fail during the viral spike?"
+q_es = "Tras añadir Redis, ¿por qué seguía fallando cerca del 21 % de las peticiones durante el pico viral?"
+options = ["Redis could not hold the popular links in memory", "Four App Servers could not carry four times the traffic", "PostgreSQL still answered every redirect", "The cache sent every miss to the replica, which saturated"]
+options_es = ["Redis no podía guardar los enlaces populares en memoria", "Cuatro App Servers no podían con cuatro veces el tráfico", "PostgreSQL seguía respondiendo a cada redirección", "La caché mandaba cada fallo a la réplica, que se saturó"]
+answer = 1
+why = "The cache took the reads off the database, but the App Servers became the limit; eight of them share the spike and nothing is dropped."
+why_es = "La caché quitó las lecturas a la base de datos, pero los App Servers pasaron a ser el límite; ocho de ellos se reparten el pico y no se pierde nada."
+
+[[quiz]]
+q = "When the PostgreSQL primary dies, which requests fail?"
+q_es = "Cuando muere el primario de PostgreSQL, ¿qué peticiones fallan?"
+options = ["Every request until the primary is restarted", "Only requests for links that are not in the cache, for the rest of the run", "Only the requests caught between the failure and the replica's promotion", "None, because the replica already answers every write"]
+options_es = ["Todas las peticiones hasta que se reinicia el primario", "Solo las peticiones de enlaces que no están en caché, durante el resto de la ejecución", "Solo las peticiones atrapadas entre el fallo y la promoción de la réplica", "Ninguna, porque la réplica ya responde a todas las escrituras"]
+answer = 2
+why = "Health checks notice the failure and the replica is promoted after its failover time; only requests in that window fail, about 1% of the run."
+why_es = "Los health checks detectan el fallo y la réplica se promueve tras su tiempo de failover; solo fallan las peticiones de esa ventana, cerca del 1 % de la ejecución."

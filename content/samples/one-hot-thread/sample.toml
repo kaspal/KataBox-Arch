@@ -55,3 +55,21 @@ caption_es = "En una tarde con mucho tráfico la caché se vacía a los 20 segun
 focus = ["cache", "db"]
 run = { test = "flush", start_s = 17 }
 callout = { metric = "p95_ms", after = 19, target = 60 }
+
+[[quiz]]
+q = "When one thread goes viral, why do requests start failing although there are two partitions?"
+q_es = "Cuando un hilo se hace viral, ¿por qué empiezan a fallar peticiones aunque haya dos particiones?"
+options = ["The thread lives on one partition, so one machine gets its whole load plus half of everything else", "Cassandra copies the viral thread to every partition on each read", "The App Servers stop spreading reads once traffic triples", "The thread's id changes as it grows, so its reads miss"]
+options_es = ["El hilo vive en una partición, así que una máquina recibe toda su carga más la mitad de todo lo demás", "Cassandra copia el hilo viral en todas las particiones en cada lectura", "Los App Servers dejan de repartir las lecturas cuando el tráfico se triplica", "El id del hilo cambia al crecer, así que sus lecturas fallan"]
+answer = 0
+why = "The thread's id decides its partition, so all of a hot thread's reads land on one machine, however many partitions there are."
+why_es = "El id del hilo decide su partición, así que todas las lecturas de un hilo caliente caen en una máquina, haya las particiones que haya."
+
+[[quiz]]
+q = "What is the trade-off of putting Redis in front instead of adding partitions?"
+q_es = "¿Cuál es el precio de poner Redis delante en vez de añadir particiones?"
+options = ["It costs more each month than four partitions", "Every new comment must wait for Redis to restart", "A read between a new comment's write and the cache refresh sees the thread slightly old", "The hot thread still overloads its Cassandra partition"]
+options_es = ["Cuesta más al mes que cuatro particiones", "Cada comentario nuevo tiene que esperar a que Redis se reinicie", "Una lectura entre la escritura de un comentario nuevo y el refresco de la caché ve el hilo algo antiguo", "El hilo caliente sigue sobrecargando su partición de Cassandra"]
+answer = 2
+why = "Redis answers the hot thread from memory for about $604 a month, but a reader can see the thread slightly old until the cache is refreshed."
+why_es = "Redis responde el hilo caliente desde memoria por unos 604 $ al mes, pero un lector puede ver el hilo algo antiguo hasta que se refresca la caché."

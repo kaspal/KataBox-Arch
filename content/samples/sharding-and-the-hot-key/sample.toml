@@ -55,3 +55,21 @@ caption_es = "A los 25 segundos la Redis principal cae durante 10 segundos. Las 
 focus = ["board", "board-replica"]
 run = { test = "cache-restart", start_s = 21 }
 callout = { metric = "error_rate", after = 0.0267, target = 0.08 }
+
+[[quiz]]
+q = "With four shards, why did errors only fall to about 20%, and stay there with 8 or 16?"
+q_es = "Con cuatro shards, ¿por qué los errores solo bajaban a cerca del 20 %, y seguían igual con 8 o 16?"
+options = ["Sharding spreads the reads but piles the writes on one shard", "Each shard has fewer connections than the single database had", "The App Servers cannot reach more than four shards", "One popular board gets most reads, and it lives on a single shard"]
+options_es = ["El sharding reparte las lecturas pero amontona las escrituras en un shard", "Cada shard tiene menos conexiones que la base de datos única", "Los App Servers no pueden llegar a más de cuatro shards", "Una clasificación popular recibe la mayoría de las lecturas, y vive en un solo shard"]
+answer = 3
+why = "Sharding by board spreads writes, but a hot key always maps to the same shard, so that shard saturates however many shards there are."
+why_es = "Hacer sharding por clasificación reparte las escrituras, pero una clave caliente cae siempre en el mismo shard, así que ese shard se satura haya los shards que haya."
+
+[[quiz]]
+q = "Why does Redis handle the hot board when more shards could not?"
+q_es = "¿Por qué Redis aguanta la clasificación caliente cuando más shards no podían?"
+options = ["It answers from memory in a fraction of a millisecond, so even the hottest board is light work", "It splits the hot board's reads across many replicas", "It expires the hot board often so it stays small", "It sends the heavy reads back to PostgreSQL"]
+options_es = ["Responde desde memoria en una fracción de milisegundo, así que hasta la clasificación más caliente es poco trabajo", "Reparte las lecturas de la clasificación caliente entre muchas réplicas", "Hace caducar a menudo la clasificación caliente para que siga siendo pequeña", "Devuelve las lecturas pesadas a PostgreSQL"]
+answer = 0
+why = "The hot key still lands in one place, but each read costs so little that one place can carry it, and the design is cheaper too."
+why_es = "La clave caliente sigue cayendo en un solo sitio, pero cada lectura cuesta tan poco que ese sitio puede con ella, y además el diseño sale más barato."

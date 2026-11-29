@@ -55,3 +55,21 @@ caption_es = "A partir de los 15 segundos llegan el doble de subastas durante 30
 focus = ["lb", "app"]
 run = { test = "prime-time", start_s = 11 }
 callout = { metric = "p95_ms", after = 76, target = 100 }
+
+[[quiz]]
+q = "When one big bidder answered 80 ms slower, why did auctions start to fail?"
+q_es = "Cuando un gran pujador respondió 80 ms más lento, ¿por qué empezaron a fallar las subastas?"
+options = ["Redis could not read the profiles fast enough", "The bidders refused the extra auctions they were sent", "Each auction kept its slot while it waited, so the slots ran out and auctions queued", "The App Servers dropped every bid that arrived late"]
+options_es = ["Redis no podía leer los perfiles lo bastante rápido", "Los pujadores rechazaron las subastas de más que se les enviaban", "Cada subasta retenía su hueco mientras esperaba, así que los huecos se agotaron y las subastas hicieron cola", "Los App Servers descartaron todas las pujas que llegaban tarde"]
+answer = 2
+why = "With no deadline every auction waits for the slowest bidder and holds its slot that whole time, so the 1,024 slots run out and auctions queue and fail."
+why_es = "Sin plazo, cada subasta espera al pujador más lento y retiene su hueco todo ese tiempo, así que los 1.024 huecos se agotan y las subastas hacen cola y fallan."
+
+[[quiz]]
+q = "Why does a 70 ms call timeout fix what eight App Servers could not?"
+q_es = "¿Por qué un timeout de llamada de 70 ms arregla lo que ocho App Servers no podían?"
+options = ["The auction closes with the bids it has, so its slot is free again at once", "It makes the slow bidder answer faster", "It doubles the number of slots on each App Server", "It retries the slow bidder until its bid arrives"]
+options_es = ["La subasta se cierra con las pujas que tiene, así que su hueco queda libre al instante", "Hace que el pujador lento responda más rápido", "Duplica el número de huecos de cada App Server", "Reintenta al pujador lento hasta que llega su puja"]
+answer = 0
+why = "More servers add slots, but each auction still waits for the slowest bidder; a deadline drops late bids, ends the auction on time and frees its slot."
+why_es = "Más servidores añaden huecos, pero cada subasta sigue esperando al pujador más lento; un plazo descarta las pujas tardías, cierra la subasta a tiempo y libera su hueco."

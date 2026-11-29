@@ -45,3 +45,21 @@ caption_es = "Ahora la mayoría de compradores busca las mismas pocas cosas. El 
 focus = ["api", "cache", "search"]
 run = { test = "hot-query" }
 callout = { metric = "p95_ms", after = 38, target = 200 }
+
+[[quiz]]
+q = "With 6 Kafka partitions instead of 24, why did p95 climb to about 480 ms while searches stayed fast?"
+q_es = "Con 6 particiones de Kafka en vez de 24, ¿por qué la p95 subió a unos 480 ms mientras las búsquedas seguían rápidas?"
+options = ["Elasticsearch rebuilt the index after every change", "The Query cache stopped answering searches", "PostgreSQL slowed its writes to match the stream", "Each partition hands out one change at a time, so changes waited longer to reach the index"]
+options_es = ["Elasticsearch reconstruía el índice tras cada cambio", "La Query cache dejó de responder a las búsquedas", "PostgreSQL ralentizó sus escrituras para seguir al flujo", "Cada partición entrega un cambio cada vez, así que los cambios esperaban más para llegar al índice"]
+answer = 3
+why = "Changes arrived faster than 6 partitions could hand them out, so updates queued on their way to the index; the search side was untouched."
+why_es = "Los cambios llegaban más rápido de lo que 6 particiones podían entregarlos, así que las actualizaciones se encolaban de camino al índice; el lado de búsqueda no se vio afectado."
+
+[[quiz]]
+q = "In CQRS, why does a surge of identical searches never reach the Listings DB?"
+q_es = "En CQRS, ¿por qué un aluvión de búsquedas idénticas nunca llega a la Listings DB?"
+options = ["Searches go to the read side, where the Query cache in front of the index absorbs them", "Kafka drops duplicate searches before they reach PostgreSQL", "The Indexers answer searches directly from the stream", "PostgreSQL caches every search result in its own memory"]
+options_es = ["Las búsquedas van al lado de lectura, donde la Query cache delante del índice las absorbe", "Kafka descarta las búsquedas duplicadas antes de que lleguen a PostgreSQL", "Los Indexers responden a las búsquedas directamente desde el flujo", "PostgreSQL guarda cada resultado de búsqueda en su propia memoria"]
+answer = 0
+why = "Writes and reads use separate models, so the read side scales on its own: repeated searches hit the Query cache and the write database never sees them."
+why_es = "Escrituras y lecturas usan modelos separados, así que el lado de lectura escala por su cuenta: las búsquedas repetidas aciertan en la Query cache y la base de datos de escritura nunca las ve."

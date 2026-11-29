@@ -45,6 +45,9 @@ pub struct LessonDraft {
     #[serde(default)]
     pub problem: Option<String>,
     pub steps: Vec<DraftStep>,
+    /// The lesson check (I1); the recorder carries it through Load and Export unchanged.
+    #[serde(default)]
+    pub quiz: Vec<crate::quiz::QuizQuestion>,
 }
 
 /// Every callout metric of one simulated step, measured the way `validate --run` measures it.

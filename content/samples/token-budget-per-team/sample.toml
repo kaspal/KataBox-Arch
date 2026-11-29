@@ -45,3 +45,21 @@ caption_es = "A los 20 segundos la primera pasarela LiteLLM se detiene durante 2
 focus = ["gw-a", "gw-b"]
 run = { test = "gateway-lost", start_s = 16 }
 callout = { metric = "error_rate", after = 0.0267, target = 0.05 }
+
+[[quiz]]
+q = "When one team's script flooded the gateway, why did calls from every team fail?"
+q_es = "Cuando el script de un equipo inundó el gateway, ¿por qué fallaron las llamadas de todos los equipos?"
+options = ["The LiteLLM gateways crashed under the load", "The provider blocked the noisy team's key and the others shared it", "The provider's token limit is for the whole account, so once it ran out it refused everyone", "The other teams retried and flooded the account too"]
+options_es = ["Los gateways de LiteLLM se cayeron por la carga", "El proveedor bloqueó la clave del equipo ruidoso y los demás la compartían", "El límite de tokens del proveedor es para toda la cuenta, así que al agotarse rechazó a todos", "Los demás equipos reintentaron e inundaron también la cuenta"]
+answer = 2
+why = "Nothing stopped the flood before the provider, so it used up the account's minute of tokens, and the provider refuses calls from every team, not only the noisy one."
+why_es = "Nada frenó la avalancha antes del proveedor, así que gastó el minuto de tokens de la cuenta, y el proveedor rechaza las llamadas de todos los equipos, no solo las del ruidoso."
+
+[[quiz]]
+q = "How does a token budget per team at the gateway protect the other teams?"
+q_es = "¿Cómo protege a los demás equipos un presupuesto de tokens por equipo en el gateway?"
+options = ["It raises the provider's limit for the whole account", "Each team's key gets its share of tokens, so the flooding team is refused at its own limit", "It sends the flooding team's calls to a second provider", "It queues the extra calls until the next month"]
+options_es = ["Sube el límite del proveedor para toda la cuenta", "La clave de cada equipo recibe su parte de tokens, así que el equipo que inunda se rechaza en su propio límite", "Manda las llamadas del equipo que inunda a un segundo proveedor", "Pone en cola las llamadas de más hasta el mes siguiente"]
+answer = 1
+why = "The Rate Limiter gives each team's key a bucket sized to its share of the account, so a flood is refused at that team's limit and the others never notice."
+why_es = "El Rate Limiter da a la clave de cada equipo un cubo del tamaño de su parte de la cuenta, así que una avalancha se rechaza en el límite de ese equipo y los demás ni lo notan."
