@@ -281,7 +281,8 @@
       "normal": "Tráfico normal · p95 48 ms",
       "failure": "Web 2 caída · p95 1,9 s",
       "scaled": "Escalado a 3 · p95 52 ms"
-    }
+    },
+    "estimateTitle": "Cálculo rápido"
   },
   "placeholder": {
     "problems": {
@@ -1155,7 +1156,13 @@
       "too_high": "Demasiado alta, pero del orden correcto.",
       "too_low": "Demasiado baja, pero del orden correcto.",
       "way_off": "Más de diez veces lejos: revisa las unidades."
-    }
+    },
+    "ratio": "Tu estimación fue {{ratio}} la respuesta.",
+    "exact": "exacto",
+    "slider": "Tu estimación (escala logarítmica)",
+    "sliderEmpty": "aún sin estimación",
+    "nextStep": "Siguiente paso ({{n}} de {{total}})",
+    "allSteps": "Mostrar todos los pasos"
   },
   "numbers": {
     "title": "Chuleta de números",
@@ -1316,7 +1323,8 @@
     "trackCount": "{{solved}} de {{total}} resueltos",
     "tags": "Etiquetas más fuertes y más débiles",
     "tagsEmpty": "Resuelve algunos problemas para ver en qué temas eres más fuerte.",
-    "coinCount": "{{solved}} de {{total}}"
+    "coinCount": "{{solved}} de {{total}}",
+    "estimates": "{{done}} de {{total}} estimaciones hechas"
   },
   "live": {
     "title": "Resultados en vivo",

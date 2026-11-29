@@ -281,7 +281,8 @@
       "normal": "Normal traffic · p95 48 ms",
       "failure": "Web 2 down · p95 1.9 s",
       "scaled": "Autoscaled to 3 · p95 52 ms"
-    }
+    },
+    "estimateTitle": "Back of the envelope"
   },
   "placeholder": {
     "problems": {
@@ -1155,7 +1156,13 @@
       "too_high": "Too high, but the right order of magnitude.",
       "too_low": "Too low, but the right order of magnitude.",
       "way_off": "More than ten times off: check the units."
-    }
+    },
+    "ratio": "Your estimate was {{ratio}} the answer.",
+    "exact": "exact",
+    "slider": "Your estimate (log scale)",
+    "sliderEmpty": "no estimate yet",
+    "nextStep": "Next step ({{n}} of {{total}})",
+    "allSteps": "Show every step"
   },
   "numbers": {
     "title": "Numbers cheat sheet",
@@ -1316,7 +1323,8 @@
     "trackCount": "{{solved}} of {{total}} solved",
     "tags": "Strongest and weakest tags",
     "tagsEmpty": "Solve a few problems to see which topics you are strongest in.",
-    "coinCount": "{{solved}} of {{total}}"
+    "coinCount": "{{solved}} of {{total}}",
+    "estimates": "{{done}} of {{total}} estimations done"
   },
   "live": {
     "title": "Live results",

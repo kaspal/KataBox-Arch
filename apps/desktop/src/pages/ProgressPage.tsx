@@ -5,15 +5,31 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { SceneView } from "@/scenes/SceneView";
 import { platformScene } from "@/scenes/scenes";
-import { BarChart3, CircleDollarSign, Flame } from "lucide-react";
+import { BarChart3, CircleDollarSign, Flame, Ruler } from "lucide-react";
 import type { ProblemSummary } from "@/bindings";
 import { EmptyState, Page } from "@/components/Page";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useProblems, useProgress } from "@/lib/queries";
+import { useDrills, useEstimateStatuses, useProblems, useProgress } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 import { DifficultyBadge, TRACKS } from "@/pages/Problems";
 
 /** Tags with at least `min` problems, by the share solved: the best three and the worst two. */
+/** I2: estimation drills done (answered within their band at least once). */
+function EstimationsDone() {
+  const { t } = useTranslation();
+  const drills = useDrills();
+  const statuses = useEstimateStatuses();
+  if (!drills.data?.length) return null;
+  const done = new Set((statuses.data ?? []).filter((s) => s.done).map((s) => `${s.problem_id}/${s.drill_id}`));
+  const count = drills.data.filter((d) => done.has(`${d.problem_id}/${d.id}`)).length;
+  return (
+    <p className="inline-flex items-center gap-2 text-sm text-muted-foreground" data-testid="progress-estimates">
+      <Ruler aria-hidden className="size-4" />
+      {t("progress.estimates", { done: count, total: drills.data.length })}
+    </p>
+  );
+}
+
 export function tagStrengths(problems: ProblemSummary[], min = 3): { tag: string; share: number }[] {
   const by = new Map<string, { solved: number; total: number }>();
   for (const p of problems) {
@@ -127,6 +143,7 @@ export function Progress() {
             <Flame aria-hidden className="size-4" />
             {t("progress.streak", { count: p.streak })}
           </p>
+          <EstimationsDone />
         </section>
         <section className="space-y-3 rounded-xl border bg-card p-5" aria-labelledby="progress-tags" data-testid="progress-tags">
           <h2 id="progress-tags" className="font-semibold">

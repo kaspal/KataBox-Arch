@@ -22,11 +22,82 @@ export function fillText(text: string, inputs: Partial<Record<string, number>>, 
   });
 }
 
+/** I2: the log slider runs from 10^-1 to 10^12 in twentieths of a decade. */
+export const LOG_MIN = -1;
+export const LOG_MAX = 12;
+
+/** A worked solution as steps (one sentence each), for revealing one at a time. */
+export function solutionSteps(text: string): string[] {
+  return text
+    .split(/(?<=[.:])\s+(?=[A-Z0-9×÷{(¿¡ÁÉÍÓÚ])/u)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+/** How the estimate compares with the answer, as a factor ("×2.3" or "1/4"). */
+export function ratioText(given: number, answer: number, lang: string): string {
+  const r = given / answer;
+  const fmt = (v: number) => new Intl.NumberFormat(lang, { maximumFractionDigits: v >= 10 ? 0 : 1 }).format(v);
+  return r >= 1 ? `×${fmt(r)}` : `1/${fmt(1 / r)}`;
+}
+
 /** The unit as shown after a number. */
 export function unitLabel(t: (k: "units.rps") => string, unit: string): string {
   if (unit === "rps") return t("units.rps");
   if (unit === "count") return "";
   return unit === "us" ? "µs" : unit;
+}
+
+/** Two significant figures: what a slider position means as a number someone would say. */
+export function roundNice(v: number): number {
+  return v > 0 ? Number(v.toPrecision(2)) : 0;
+}
+
+/** I2: where the estimate landed, on a scale from 1/100 to ×100 of the answer. */
+function MagnitudeBar({ given, answer }: { given: number; answer: number }) {
+  const { t } = useTranslation();
+  const orders = Math.log10(given / answer);
+  const pos = 50 + Math.max(-2, Math.min(2, orders)) * 25;
+  return (
+    <div className="max-w-sm space-y-1" data-testid="estimate-magnitude">
+      <div className="relative h-2 rounded-full bg-muted" aria-hidden>
+        <div className="absolute inset-y-0 left-1/4 right-1/4 rounded-full bg-green/30" />
+        <div className="absolute top-1/2 h-4 w-1 -translate-x-1/2 -translate-y-1/2 rounded bg-foreground" style={{ left: `${pos}%` }} />
+      </div>
+      <div className="flex justify-between font-mono text-[11px] text-muted-foreground" aria-hidden>
+        <span>1/100</span>
+        <span>1/10</span>
+        <span>{t("estimate.exact")}</span>
+        <span>×10</span>
+        <span>×100</span>
+      </div>
+    </div>
+  );
+}
+
+/** I2: the worked answer, one step at a time. */
+function Solution({ steps, shown, onMore }: { steps: string[]; shown: number; onMore: (n: number) => void }) {
+  const { t } = useTranslation();
+  const n = Math.min(shown, steps.length);
+  return (
+    <div className="space-y-2 rounded-md bg-muted/60 p-3 text-sm" data-testid="estimate-solution">
+      <ol className="list-decimal space-y-1 pl-5 leading-relaxed" aria-live="polite">
+        {steps.slice(0, n).map((s, i) => (
+          <li key={i}>{s}</li>
+        ))}
+      </ol>
+      {n < steps.length && (
+        <div className="flex gap-2">
+          <Button type="button" size="sm" variant="outline" onClick={() => onMore(n + 1)} data-testid="estimate-next-step">
+            {t("estimate.nextStep", { n: n + 1, total: steps.length })}
+          </Button>
+          <Button type="button" size="sm" variant="ghost" onClick={() => onMore(steps.length)}>
+            {t("estimate.allSteps")}
+          </Button>
+        </div>
+      )}
+    </div>
+  );
 }
 
 export function EstimateDrill({ drill, done }: { drill: Drill; done?: boolean }) {
@@ -38,6 +109,7 @@ export function EstimateDrill({ drill, done }: { drill: Drill; done?: boolean })
   const [value, setValue] = useState("");
   const [result, setResult] = useState<EstimateCheck | null>(null);
   const [busy, setBusy] = useState(false);
+  const [shownSteps, setShownSteps] = useState(1);
   const unit = unitLabel(t, drill.unit);
   const parsed = Number(value.replace(/[\s,_]/g, ""));
   const valid = value.trim() !== "" && Number.isFinite(parsed) && parsed > 0;
@@ -47,6 +119,7 @@ export function EstimateDrill({ drill, done }: { drill: Drill; done?: boolean })
     setBusy(true);
     try {
       setResult(await api.checkEstimate(drill.problem_id, drill.id, parsed));
+      setShownSteps(1);
       await qc.invalidateQueries({ queryKey: queryKeys.estimateStatuses });
     } catch (e) {
       report(e);
@@ -68,7 +141,11 @@ export function EstimateDrill({ drill, done }: { drill: Drill; done?: boolean })
           {unit && ` ${unit}`}
         </span>
       </p>
-      <p className="rounded-md bg-muted/60 p-3 text-sm leading-relaxed">{fillText(es ? result.solution_es : result.solution, result.inputs, i18n.language, result.answer)}</p>
+      <p className="text-sm" data-testid="estimate-ratio">
+        {t("estimate.ratio", { ratio: ratioText(parsed, result.answer, i18n.language) })}
+      </p>
+      <MagnitudeBar given={parsed} answer={result.answer} />
+      <Solution steps={solutionSteps(fillText(es ? result.solution_es : result.solution, result.inputs, i18n.language, result.answer))} shown={shownSteps} onMore={setShownSteps} />
     </div>
   );
 
@@ -84,6 +161,7 @@ export function EstimateDrill({ drill, done }: { drill: Drill; done?: boolean })
         )}
       </div>
       <form
+        noValidate
         className="flex flex-wrap items-center gap-2"
         onSubmit={(e) => {
           e.preventDefault();
@@ -93,6 +171,19 @@ export function EstimateDrill({ drill, done }: { drill: Drill; done?: boolean })
         <label htmlFor={id} className="sr-only">
           {t("estimate.yourAnswer")}
         </label>
+        <input
+          type="range"
+          min={LOG_MIN}
+          max={LOG_MAX}
+          step={0.05}
+          // On the slider's own steps: an off-step value would make the form invalid.
+          value={valid ? Math.round(Math.min(LOG_MAX, Math.max(LOG_MIN, Math.log10(parsed))) * 20) / 20 : 3}
+          onChange={(e) => setValue(String(roundNice(10 ** Number(e.target.value))))}
+          aria-label={t("estimate.slider")}
+          aria-valuetext={valid ? `${fillText("{answer}", {}, i18n.language, parsed)}${unit ? ` ${unit}` : ""}` : t("estimate.sliderEmpty")}
+          className="w-56 accent-primary"
+          data-testid="estimate-slider"
+        />
         <Input id={id} inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} className="w-40 bg-background font-mono" placeholder={t("estimate.placeholder")} />
         {unit && <span className="text-sm text-muted-foreground">{unit}</span>}
         <Button type="submit" size="sm" disabled={!valid || busy}>
