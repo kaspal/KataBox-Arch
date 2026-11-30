@@ -1,0 +1,25 @@
+# Estimation drills for Virtual Waiting Room for a 1M-Person Sale.
+
+[[drill]]
+id = "checkout-ceiling"
+kind = "capacity"
+prompt = "Your checkout database runs {slots} transactions at once, and a checkout takes about {ms} ms at the median. About how many checkouts a second can it finish at most?"
+prompt_es = "Tu base de datos de pagos ejecuta {slots} transacciones a la vez, y un pago tarda unos {ms} ms de mediana. ¿Cuántos pagos por segundo puede terminar como mucho, más o menos?"
+inputs = { slots = 100, ms = 20 }
+formula = "slots * 1000 / ms"
+unit = "rps"
+tolerance = 0.1
+solution = "About {answer} a second, and fewer in practice, since some transactions run long. When the sale opens, 20,000 buyers a second arrive. No design changes the ceiling; it decides whether the buyers above it get an error or a place in line."
+solution_es = "Unos {answer} por segundo, y menos en la práctica, porque algunas transacciones se alargan. Cuando se abre la venta llegan 20 000 compradores por segundo. Ningún diseño cambia ese techo; decide si los compradores que lo superan reciben un error o un puesto en la fila."
+
+[[drill]]
+id = "line-length"
+kind = "capacity"
+prompt = "For {seconds} seconds, {arrivals} buyers a second join the waiting room. Your admission workers have {slots} slots, and each admission holds a slot for about {worker_ms} ms of its own work plus a {db_ms} ms checkout. About how long is the line when the rush ends?"
+prompt_es = "Durante {seconds} segundos entran en la sala de espera {arrivals} compradores por segundo. Tus admission workers tienen {slots} huecos, y cada admisión ocupa un hueco unos {worker_ms} ms de trabajo propio más un pago de {db_ms} ms. ¿Qué longitud tiene la fila, más o menos, cuando acaba la avalancha?"
+inputs = { seconds = 6, arrivals = 20000, slots = 96, worker_ms = 5, db_ms = 20 }
+formula = "seconds * (arrivals - slots * 1000 / (worker_ms + db_ms))"
+unit = "count"
+tolerance = 0.15
+solution = "About {answer} people: the workers admit about 3,840 a second while 20,000 arrive. The Queue's default max depth of 100,000 leaves almost no margin, and slower checkouts make the line longer, so the reference raises it to 500,000. The line then drains at the workers' pace, in about half a minute more."
+solution_es = "Unas {answer} personas: los workers dejan pasar unas 3840 por segundo mientras llegan 20 000. El max depth por defecto de la Queue, 100 000, apenas deja margen, y los pagos más lentos alargan la fila, así que la referencia lo sube a 500 000. Después la fila se vacía al ritmo de los workers, en alrededor de medio minuto más."

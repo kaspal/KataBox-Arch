@@ -1,0 +1,53 @@
+id = "election-night"
+number = 87
+set = 6
+difficulty = "hard"
+title = "Election Night Results"
+title_es = "Resultados de la noche electoral"
+teaches = "Absorb a refresh storm with a CDN whose TTL is a few seconds: the origin builds each page once per TTL however many people refresh it, and the numbers stay fresh"
+teaches_es = "Absorber una tormenta de recargas con una CDN cuyo TTL es de unos pocos segundos: el origen construye cada página una vez por TTL por mucha gente que la recargue, y las cifras siguen frescas"
+tags = ["cdn", "bursts", "freshness", "read-heavy"]
+
+[nfr]
+peak_rps = 500
+read_ratio = 0.99
+p95_ms = 300
+availability = 0.999
+budget_usd = 2500
+
+[[request_types]]
+id = "results"
+name = "Refresh a results page"
+name_es = "Recargar una página de resultados"
+share = 0.99
+route = ["edge?", "compute", "cache?", "datastore"]
+key_space = 4000
+key_skew = { zipf = 1.0 }
+cacheable = true
+
+[[request_types]]
+id = "report"
+name = "A county reports new counts"
+name_es = "Un condado envía recuentos nuevos"
+share = 0.01
+route = ["edge?", "compute", "broker?", "worker", "datastore:write"]
+key_space = 4000
+key_skew = { zipf = 1.0 }
+measure = "completion"
+
+[[tests]]
+id = "normal"
+name = "The evening before the polls close"
+name_es = "La tarde antes del cierre de los colegios"
+
+[[tests]]
+id = "polls-close"
+name = "The polls close"
+name_es = "Cierran los colegios electorales"
+hidden = true
+duration_s = 100
+traffic = { spike = { at = 20, x = 40, for = 60 } }
+
+[pass]
+error_rate = 0.01
+stale_rate = 0.05

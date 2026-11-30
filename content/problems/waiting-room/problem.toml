@@ -1,0 +1,43 @@
+id = "waiting-room"
+number = 86
+set = 6
+difficulty = "hard"
+title = "Virtual Waiting Room for a 1M-Person Sale"
+title_es = "Sala de espera virtual para una venta de 1 millón de personas"
+teaches = "Turn a stampede into an orderly line: queue every buyer, and admit them to checkout at a rate the database can take"
+teaches_es = "Convertir una estampida en una fila ordenada: poner en cola a cada comprador y dejarlos pasar al pago al ritmo que aguanta la base de datos"
+tags = ["queues", "bursts", "workers", "completion-time"]
+
+[nfr]
+peak_rps = 400
+p95_ms = 1000
+availability = 0.999
+budget_usd = 1000
+
+[[request_types]]
+id = "checkout"
+name = "Join the sale and check out"
+name_es = "Entrar en la venta y pagar"
+share = 1.0
+route = ["edge?", "compute", "broker?", "worker", "datastore:write:sql"]
+key_space = 1_000_000
+payload_kb = 192
+measure = "completion"
+
+[[tests]]
+id = "normal"
+name = "The day before the sale"
+name_es = "El día antes de la venta"
+
+[[tests]]
+id = "doors-open"
+name = "The sale opens"
+name_es = "Se abre la venta"
+hidden = true
+duration_s = 90
+traffic = { spike = { at = 10, x = 50, for = 6 } }
+pass = { p95_ms = 60000 }
+
+[pass]
+error_rate = 0.005
+lost = 0

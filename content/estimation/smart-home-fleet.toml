@@ -1,0 +1,23 @@
+# Estimation drills for the Smart-Home Fleet.
+
+[[drill]]
+id = "reconnect-window"
+kind = "capacity"
+prompt = "{devices} devices are spread evenly over {cards} broker cards of one instance each. One card restarts. The others each accept {accept} new connections a second. What is the shortest reconnect jitter, in seconds, that lets every dropped device back in without a refusal?"
+prompt_es = "{devices} dispositivos están repartidos por igual entre {cards} tarjetas de broker de una instancia cada una. Una tarjeta se reinicia. Cada una de las demás acepta {accept} conexiones nuevas por segundo. ¿Cuál es el jitter de reconexión más corto, en segundos, que deja volver a todos los dispositivos caídos sin ningún rechazo?"
+inputs = { devices = 3000000, cards = 5, accept = 10000 }
+formula = "(devices / cards) / ((cards - 1) * accept)"
+unit = "s"
+solution = "The restarted card held {devices} ÷ {cards} = 600,000 devices; the other 4 accept 40,000 a second, so the window must be at least {answer} s. That is the edge with nothing to spare: the reference uses 30 s, which brings them back at half the rate the survivors accept."
+solution_es = "La tarjeta reiniciada tenía {devices} ÷ {cards} = 600 000 dispositivos; las otras 4 aceptan 40 000 por segundo, así que la ventana debe ser de al menos {answer} s. Es el límite justo, sin margen: la referencia usa 30 s, que los hace volver a la mitad del ritmo que aceptan las supervivientes."
+
+[[drill]]
+id = "dispatcher-slots"
+kind = "servers"
+prompt = "Commands arrive at {rps} a second. A dispatcher slot is held for about {slot_s} s per command while it waits for the device's acknowledgement. How many slots are busy on average?"
+prompt_es = "Llegan {rps} órdenes por segundo. Un hueco de despachador se ocupa unos {slot_s} s por orden mientras espera el acuse de recibo del dispositivo. ¿Cuántos huecos están ocupados de media?"
+inputs = { rps = 600, slot_s = 0.3 }
+formula = "rps * slot_s"
+unit = "count"
+solution = "{rps} × {slot_s} s = {answer} slots busy at once, the same rule as for any server (arrivals × time held). 4 Celery instances with a concurrency of 64 give 256, about 70% busy. When home networks add 2 s to each acknowledgement, the same commands would need well over a thousand: the queue holds the excess instead of the phones waiting for it."
+solution_es = "{rps} × {slot_s} s = {answer} huecos ocupados a la vez, la misma regla que para cualquier servidor (llegadas × tiempo ocupado). 4 instancias de Celery con concurrencia 64 dan 256, ocupadas en torno al 70 %. Cuando las redes domésticas añaden 2 s a cada acuse de recibo, las mismas órdenes necesitarían bastante más de mil: la cola guarda el exceso en lugar de que lo esperen los móviles."

@@ -1,0 +1,54 @@
+id = "notification-digests"
+number = 82
+set = 6
+difficulty = "medium"
+title = "Notification Digests"
+title_es = "Resúmenes de notificaciones"
+teaches = "Build the morning digests in parallel with a Batch job and hand the sending to a queue, so a slow email provider can't hold the builders and push the send past its deadline"
+teaches_es = "Construir los resúmenes de la mañana en paralelo con un trabajo Batch y pasar el envío a una cola, para que un proveedor de correo lento no retenga a los constructores ni lleve el envío más allá de su plazo"
+tags = ["batch", "deadlines", "queues", "external-providers"]
+
+# The whole morning send runs in real time: 30,000 digests, built from 6:50 and due in
+# inboxes by 7:00 (600 s). The job is the only work: no client traffic.
+
+challenge_ratio = 0.65
+[nfr]
+peak_rps = 0
+p95_ms = 1000
+availability = 0.999
+budget_usd = 3600
+
+[[externals]]
+name = "email"
+median_ms = 150
+p99_ms = 1000
+rate_limit = 200
+
+[[request_types]]
+id = "digest"
+name = "Build and send this morning's digests"
+name_es = "Construir y enviar los resúmenes de esta mañana"
+kind = "job"
+share = 0.0
+route = ["datastore", "broker?", "worker", "external:email"]
+# One task per digest: 0.3 executor-seconds to gather a user's notifications and render them.
+job = { work_units = 9000, tasks = 30000, skew = 0, starts = [0] }
+
+[[tests]]
+id = "normal"
+name = "An ordinary morning"
+name_es = "Una mañana normal"
+duration_s = 700
+
+[[tests]]
+id = "slow-provider"
+name = "The email provider is slow this morning"
+name_es = "El proveedor de correo va lento esta mañana"
+hidden = true
+duration_s = 700
+chaos = [{ external = { name = "email", at = 0, add_ms = 300 } }]
+
+[pass]
+error_rate = 0.001
+lost = 0
+job_deadline_s = 600

@@ -1,0 +1,25 @@
+# Estimation drills for Recipe Search.
+
+[[drill]]
+id = "like-scan-connections"
+kind = "servers"
+prompt = "On a Sunday evening {searches_rps} searches a second reach the database, and a LIKE '%word%' search holds a PostgreSQL connection for {scan_s} s. A PostgreSQL card has {connections} connections. How many cards would it take just to hold those searches, with every connection busy?"
+prompt_es = "Un domingo por la tarde llegan {searches_rps} búsquedas por segundo a la base de datos, y una búsqueda LIKE '%palabra%' ocupa una conexión de PostgreSQL durante {scan_s} s. Una tarjeta PostgreSQL tiene {connections} conexiones. ¿Cuántas tarjetas harían falta solo para sostener esas búsquedas, con todas las conexiones ocupadas?"
+inputs = { searches_rps = 1800, scan_s = 0.2, connections = 100 }
+formula = "searches_rps * scan_s / connections"
+unit = "count"
+tolerance = 0.1
+solution = "{searches_rps} × {scan_s} s = 360 searches in flight at once, and 360 / {connections} = {answer} cards, before any headroom. At $260 each, the database alone would cost about as much as the whole $1,000 budget, and every card would still read all the recipe text for every search."
+solution_es = "{searches_rps} × {scan_s} s = 360 búsquedas en curso a la vez, y 360 / {connections} = {answer} tarjetas, sin ningún margen. A 260 $ cada una, solo la base de datos costaría casi todo el presupuesto de 1000 $, y cada tarjeta seguiría leyendo todo el texto de las recetas en cada búsqueda."
+
+[[drill]]
+id = "index-threads"
+kind = "capacity"
+prompt = "The same {searches_rps} searches a second go to Elasticsearch instead, where a search takes {search_s} s. How many search threads are busy at once? (One Elasticsearch card at its defaults has 26.)"
+prompt_es = "Las mismas {searches_rps} búsquedas por segundo van a Elasticsearch, donde una búsqueda tarda {search_s} s. ¿Cuántos hilos de búsqueda están ocupados a la vez? (Una tarjeta Elasticsearch con sus valores por defecto tiene 26.)"
+inputs = { searches_rps = 1800, search_s = 0.02 }
+formula = "searches_rps * search_s"
+unit = "count"
+tolerance = 0.1
+solution = "{searches_rps} × {search_s} s = {answer} threads, more than one card's 26 if nothing were cached. Two cards joined by a Replicate edge have 52, and the cache keeps the popular searches away from them: the reference's two cards are about 27% busy over the Sunday rush test. The second card is also the copy that keeps searching when one node dies."
+solution_es = "{searches_rps} × {search_s} s = {answer} hilos, más que los 26 de una tarjeta si no hubiera nada en caché. Dos tarjetas unidas por una arista Replicate tienen 52, y la caché les aparta las búsquedas populares: las dos tarjetas de la referencia están ocupadas en torno a un 27 % durante la prueba de la avalancha del domingo. La segunda tarjeta es además la copia que sigue buscando cuando muere un nodo."

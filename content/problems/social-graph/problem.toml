@@ -1,0 +1,71 @@
+id = "social-graph"
+number = 81
+set = 6
+difficulty = "medium"
+title = "Social Graph (Follows)"
+title_es = "Grafo social (seguidores)"
+teaches = "Walk friends of friends in a graph database instead of joining a follows table, and keep profiles with their follower counts in a cache"
+teaches_es = "Recorrer los amigos de amigos en una base de datos de grafos en vez de hacer joins sobre una tabla de seguimientos, y guardar los perfiles con su número de seguidores en una caché"
+tags = ["graphs", "caching", "hot-keys", "databases"]
+
+challenge_ratio = 0.8
+[nfr]
+peak_rps = 12000
+read_ratio = 0.93
+p95_ms = 150
+availability = 0.999
+budget_usd = 1400
+
+[[request_types]]
+id = "profile"
+name = "View a profile"
+name_es = "Ver un perfil"
+share = 0.85
+route = ["edge?", "compute", "cache?", "datastore"]
+key_space = 50_000_000
+key_skew = { zipf = 1.1 }
+value_kb = 2
+
+[[request_types]]
+id = "suggest"
+name = "People you may know"
+name_es = "Personas que quizá conozcas"
+share = 0.08
+route = ["edge?", "compute", "datastore"]
+key_space = 50_000_000
+key_skew = { zipf = 0.8 }
+traversal = { hops = 2, fanout = 60 }
+payload_kb = 384
+
+[[request_types]]
+id = "follow"
+name = "Follow someone"
+name_es = "Seguir a alguien"
+share = 0.07
+route = ["edge?", "compute", "datastore:write", "cache:write?"]
+key_space = 50_000_000
+key_skew = { zipf = 1.1 }
+value_kb = 2
+
+[[tests]]
+id = "normal"
+name = "A normal evening"
+name_es = "Una tarde normal"
+
+[[tests]]
+id = "home-screen"
+name = "Suggestions move to the home screen"
+name_es = "Las sugerencias pasan a la pantalla de inicio"
+hidden = true
+type_multipliers = { suggest = 4 }
+
+[[tests]]
+id = "celebrity"
+name = "A celebrity joins"
+name_es = "Llega una celebridad"
+hidden = true
+traffic = { spike = { at = 15, x = 3, for = 30 } }
+key_skew_override = { zipf = 1.4 }
+
+[pass]
+error_rate = 0.005

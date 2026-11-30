@@ -1,0 +1,24 @@
+# Estimation drills for the Collaborative Whiteboard.
+
+[[drill]]
+id = "workshop-pushes"
+kind = "qps"
+prompt = "{people} people have a board open, on boards of {board} people. Each person sends one update a second, and every update goes to everyone else on the board. How many messages a second must the gateways send?"
+prompt_es = "{people} personas tienen una pizarra abierta, en pizarras de {board} personas. Cada persona envía una actualización por segundo, y cada actualización va a todos los demás de la pizarra. ¿Cuántos mensajes por segundo tienen que enviar las pasarelas?"
+inputs = { people = 60000, board = 13 }
+formula = "people * (board - 1)"
+unit = "rps"
+solution = "Each person receives {board} − 1 = 12 updates a second, so {people} × 12 = {answer} messages a second: four times a normal day with boards of 4, with the same number of people. The gateways are sized for this number, not for the {people} connections."
+solution_es = "Cada persona recibe {board} − 1 = 12 actualizaciones por segundo, así que {people} × 12 = {answer} mensajes por segundo: cuatro veces un día normal con pizarras de 4, con el mismo número de personas. Las pasarelas se dimensionan para este número, no para las {people} conexiones."
+
+[[drill]]
+id = "gateway-instances"
+kind = "servers"
+prompt = "The gateways must send {msgs} messages a second. One instance sends {per_instance} a second, and you want to use at most {target_pct}% of what they can send. How many instances do you need?"
+prompt_es = "Las pasarelas tienen que enviar {msgs} mensajes por segundo. Una instancia envía {per_instance} por segundo, y quieres usar como mucho el {target_pct} % de lo que pueden enviar. ¿Cuántas instancias necesitas?"
+inputs = { msgs = 720000, per_instance = 50000, target_pct = 70 }
+formula = "msgs / (per_instance * target_pct / 100)"
+unit = "count"
+tolerance = 0.05
+solution = "{msgs} ÷ ({per_instance} × 0.7) is about {answer}: round up to 21, for example 3 cards of 7. They could hold 2,100,000 connections, 35 times the people online: here the messages decide the size, not the connections."
+solution_es = "{msgs} ÷ ({per_instance} × 0,7) son unas {answer}: redondea a 21, por ejemplo 3 tarjetas de 7. Podrían mantener 2 100 000 conexiones, 35 veces la gente conectada: aquí el tamaño lo deciden los mensajes, no las conexiones."

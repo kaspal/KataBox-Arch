@@ -1,0 +1,25 @@
+# Estimation drills for Social Graph (Follows).
+
+[[drill]]
+id = "join-connections"
+kind = "capacity"
+prompt = "Suggestions move to the home screen: {rps} friends-of-friends queries a second reach your SQL database. As a self-join, each one keeps a database connection busy for about {ms} ms. How many connections are busy just keeping up?"
+prompt_es = "Las sugerencias pasan a la pantalla de inicio: llegan a tu base de datos SQL {rps} consultas de amigos de amigos por segundo. Como self-join, cada una mantiene ocupada una conexión de la base de datos unos {ms} ms. ¿Cuántas conexiones están ocupadas solo para dar abasto?"
+inputs = { rps = 3840, ms = 35 }
+formula = "rps * ms / 1000"
+unit = "count"
+tolerance = 0.1
+solution = "About {answer} connections, before profiles and follows, and PostgreSQL runs 100. The join is the problem, not the traffic: the same questions take a graph database about 8.3 ms each, a quarter of the work."
+solution_es = "Unas {answer} conexiones, sin contar perfiles ni seguimientos, y PostgreSQL ejecuta 100. El problema es el join, no el tráfico: las mismas preguntas le cuestan a una base de datos de grafos unos 8,3 ms cada una, una cuarta parte del trabajo."
+
+[[drill]]
+id = "graph-instances"
+kind = "servers"
+prompt = "A friends-of-friends query visits {fanout} + {fanout}² relationships. Your graph database walks {per_ms} relationships per millisecond, plus {base_ms} ms per query, and one instance runs {slots} queries at once. At {rps} queries a second, how many instances are busy just keeping up?"
+prompt_es = "Una consulta de amigos de amigos visita {fanout} + {fanout}² relaciones. Tu base de datos de grafos recorre {per_ms} relaciones por milisegundo, más {base_ms} ms por consulta, y una instancia ejecuta {slots} consultas a la vez. A {rps} consultas por segundo, ¿cuántas instancias están ocupadas solo para dar abasto?"
+inputs = { fanout = 60, per_ms = 500, base_ms = 1, slots = 32, rps = 3840 }
+formula = "rps * (base_ms + (fanout + fanout ^ 2) / per_ms) / 1000 / slots"
+unit = "count"
+tolerance = 0.15
+solution = "About {answer} instance at the median, with nothing to spare: real queries vary, and profile misses and follows land on the same store. That is why the reference runs 2 Neo4j instances and keeps the profile views in Redis."
+solution_es = "Alrededor de {answer} instancia en la mediana, sin nada de margen: las consultas reales varían, y los fallos de perfiles y los seguimientos caen en el mismo almacén. Por eso la referencia usa 2 instancias de Neo4j y deja las visitas a perfiles en Redis."

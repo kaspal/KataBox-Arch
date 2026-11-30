@@ -1,0 +1,25 @@
+# Estimation drills for Read-Heavy Wiki.
+
+[[drill]]
+id = "uncached-reads"
+kind = "qps"
+prompt = "Your wiki peaks at {peak} requests a second, and {read_pct}% of them are reads. When a famous person dies, traffic goes up {spike} times. If nothing caches, how many article reads a second reach the database during the spike?"
+prompt_es = "Tu wiki tiene un pico de {peak} peticiones por segundo, y el {read_pct} % son lecturas. Cuando muere una persona famosa, el tráfico se multiplica por {spike}. Si nada cachea, ¿cuántas lecturas de artículos por segundo llegan a la base de datos durante el pico?"
+inputs = { peak = 4000, read_pct = 99.8, spike = 6 }
+formula = "peak * read_pct / 100 * spike"
+unit = "rps"
+tolerance = 0.1
+solution = "About {answer} reads a second, each a 48 KB read. One PostgreSQL card is already about 44% busy at the normal peak, so six times that is far past what it can take. Most of those reads are the same article: a CDN answers the anonymous ones at the edge and Redis the signed-in ones, so only the rare miss reaches the database."
+solution_es = "Unas {answer} lecturas por segundo, cada una de 48 KB. Una sola tarjeta PostgreSQL ya está ocupada alrededor de un 44 % en el pico normal, así que seis veces más queda muy por encima de lo que aguanta. La mayoría de esas lecturas son del mismo artículo: una CDN responde las anónimas en el borde y Redis las de sesión iniciada, así que solo el raro fallo llega a la base de datos."
+
+[[drill]]
+id = "cache-size"
+kind = "storage"
+prompt = "You want the {articles} most-read articles in your in-memory cache. Each article is about {kb} KB. About how many GB of memory do they take?"
+prompt_es = "Quieres los {articles} artículos más leídos en tu caché en memoria. Cada artículo ocupa unos {kb} KB. ¿Cuántos GB de memoria ocupan, más o menos?"
+inputs = { articles = 50000, kb = 48 }
+formula = "articles * kb / 1024 / 1024"
+unit = "GB"
+tolerance = 0.15
+solution = "About {answer} GB. The default 2 GB Redis holds about 43,000 such articles out of a million, and that is enough: popularity is skewed, so those few percent of the articles get most of the signed-in reads. Memory is cheap here, so size it for the hot set, not for every article."
+solution_es = "Unos {answer} GB. El Redis de 2 GB por defecto guarda unos 43 000 artículos así de un millón, y basta: la popularidad está sesgada, así que ese pequeño porcentaje de los artículos se lleva la mayoría de las lecturas con sesión iniciada. Aquí la memoria es barata, así que dimensiónala para los artículos más leídos, no para todos."

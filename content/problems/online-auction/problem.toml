@@ -1,0 +1,63 @@
+id = "online-auction"
+number = 85
+set = 6
+difficulty = "medium"
+title = "Online Auction"
+title_es = "Subastas en línea"
+teaches = "Accept a bid with a conditional write so only a higher bid wins the race, and size the push gateways for the burst of new top bids at the close"
+teaches_es = "Aceptar una puja con una escritura condicional para que solo gane la carrera una puja más alta, y dimensionar las pasarelas de envío para la ráfaga de nuevas pujas máximas del cierre"
+tags = ["races", "websockets", "connections", "spikes", "caching"]
+# Lost bid races need every bid simulated: run the closing test (15,000 req/s) unsampled.
+sample_cap = 20000
+
+challenge_ratio = 0.7
+[nfr]
+peak_rps = 3000
+p95_ms = 200
+availability = 0.999
+budget_usd = 1800
+
+[[request_types]]
+id = "watchers"
+name = "Bidders watching an auction"
+name_es = "Pujadores siguiendo una subasta"
+share = 0.0
+kind = "connection"
+route = ["edge"]
+connected = 300000
+push_rps = 0.2
+
+[[request_types]]
+id = "view"
+name = "Open an auction page"
+name_es = "Abrir la página de una subasta"
+share = 0.6
+route = ["edge?", "compute", "cache?", "datastore"]
+key_space = 500_000
+key_skew = { zipf = 1.0 }
+
+[[request_types]]
+id = "bid"
+name = "Place a bid"
+name_es = "Hacer una puja"
+share = 0.4
+route = ["edge?", "compute", "datastore", "datastore:write"]
+key_space = 500_000
+contended = { keys = 50, share = 0.2 }
+
+[[tests]]
+id = "normal"
+name = "A busy evening"
+name_es = "Una tarde con mucho movimiento"
+
+[[tests]]
+id = "closing"
+name = "The last seconds of the big auctions"
+name_es = "Los últimos segundos de las grandes subastas"
+hidden = true
+traffic = { spike = { at = 20, x = 5, for = 20 } }
+pass = { conflicts = 0 }
+
+[pass]
+error_rate = 0.01
+connected_min = 0.95
