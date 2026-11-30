@@ -1,0 +1,81 @@
+id = "health-check-spiral"
+number = 12
+outage = "health-check-spiral"
+title = "A busy evening"
+title_es = "Una tarde con mucho tráfico"
+brief = "You're on call for a web service: six Spring Boot app cards, two instances each, behind one nginx load balancer that checks their health. A campaign goes out this evening. Watch the dashboard, and when something goes wrong, find out what and fix it."
+brief_es = "Estás de guardia para un servicio web: seis tarjetas de app con Spring Boot, de dos instancias cada una, detrás de un balanceador nginx que revisa su salud. Esta tarde sale una campaña. Vigila el panel y, cuando algo vaya mal, averigua qué es y arréglalo."
+runbook = """
+## Errors that come and go
+
+1. Check the request count first. If it jumped, the question is whether the servers can carry it: how busy is the busiest app card?
+2. Errors that come in waves, while the load balancer itself is calm, point at its health checks. A card whose queue waits too long is taken out of rotation, and its share lands on the others, which then wait longer too.
+3. A card held near 100% busy keeps long queues and keeps failing the check. Headroom on the busy cards keeps the queues short enough to pass; new instances take about 30 s to boot.
+4. The load balancer only forwards requests: more of it doesn't shorten anyone's queue. Shedding traffic turns customers away and counts as failures.
+"""
+runbook_es = """
+## Errores que van y vienen
+
+1. Mira primero la cantidad de solicitudes. Si dio un salto, la pregunta es si los servidores pueden con ella: ¿qué tan ocupada está la tarjeta de app más ocupada?
+2. Los errores que llegan en oleadas, mientras el balanceador está tranquilo, apuntan a sus chequeos de salud. Una tarjeta cuya cola espera demasiado sale de la rotación, y su parte cae sobre las demás, que entonces también esperan más.
+3. Una tarjeta cerca del 100 % de ocupación mantiene colas largas y sigue fallando el chequeo. El margen en las tarjetas ocupadas mantiene las colas lo bastante cortas para pasarlo; las instancias nuevas tardan unos 30 s en arrancar.
+4. El balanceador solo reenvía solicitudes: tener más no acorta la cola de nadie. Descartar tráfico rechaza clientes y cuenta como fallos.
+"""
+duration_s = 120
+onset_from_s = 20
+onset_to_s = 45
+recovered_below = 0.01
+solution = ["scale-app"]
+
+[[incidents]]
+traffic = { x = 2, at = 0 }
+
+[[alerts]]
+id = "errors"
+name = "Error rate above 5%"
+name_es = "Tasa de errores por encima del 5 %"
+metric = "error_rate"
+above = 0.05
+for_s = 3
+
+[[alerts]]
+id = "app-busy"
+name = "An app card above 95% busy"
+name_es = "Una tarjeta de app por encima del 95 % de ocupación"
+metric = "busy"
+kind = "app"
+above = 0.95
+for_s = 5
+
+[[alerts]]
+id = "slow"
+name = "p95 above 1 s"
+name_es = "p95 por encima de 1 s"
+metric = "p95_ms"
+above = 1000
+for_s = 5
+
+[[mitigations]]
+id = "scale-app"
+name = "Double the app instances"
+name_es = "Duplicar las instancias de app"
+do = "scale"
+kind = "app"
+x = 2
+delay_s = 30
+
+[[mitigations]]
+id = "scale-lb"
+name = "Double the load balancer"
+name_es = "Duplicar el balanceador de carga"
+do = "scale"
+kind = "lb"
+x = 2
+delay_s = 20
+
+[[mitigations]]
+id = "shed"
+name = "Shed 30% of the traffic"
+name_es = "Descartar el 30 % del tráfico"
+do = "shed"
+share = 0.3

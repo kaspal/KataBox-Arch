@@ -34,12 +34,20 @@ pub struct DrillRun {
 
 /// The share of traffic turned away at second `t` by the shed actions taken so far.
 pub fn shed_share(def: &DrillDef, actions: &[DrillAction], t: u32) -> f64 {
+    let now = f64::from(t);
     let kept: f64 = actions
         .iter()
-        .filter(|a| a.at_s <= f64::from(t))
-        .filter_map(|a| def.mitigations.iter().find(|m| m.id == a.mitigation))
-        .filter_map(|m| match m.effect {
-            MitigationEffect::Shed { share } => Some(1.0 - share.clamp(0.0, 1.0)),
+        .filter(|a| a.at_s <= now)
+        .filter_map(|a| {
+            def.mitigations
+                .iter()
+                .find(|m| m.id == a.mitigation)
+                .map(|m| (a, m))
+        })
+        .filter_map(|(a, m)| match m.effect {
+            MitigationEffect::Shed { share, for_s } if for_s.is_none_or(|f| now < a.at_s + f) => {
+                Some(1.0 - share.clamp(0.0, 1.0))
+            }
             _ => None,
         })
         .product();

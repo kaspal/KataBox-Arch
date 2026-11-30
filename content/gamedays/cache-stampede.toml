@@ -1,0 +1,89 @@
+id = "cache-stampede"
+number = 3
+outage = "cache-stampede"
+title = "Product pages at peak"
+title_es = "Páginas de producto en la hora punta"
+brief = "You're on call for the shop's product pages at the evening peak: twenty App Servers, a Redis cache that keeps each product for 30 seconds, and one PostgreSQL database behind it. About 10,000 pages load every second. Watch the dashboard, and when something goes wrong, find out what and fix it."
+brief_es = "Estás de guardia para las páginas de producto de la tienda en la hora punta de la tarde: veinte App Servers, una caché Redis que guarda cada producto 30 segundos y una base de datos PostgreSQL detrás. Cargan unas 10.000 páginas por segundo. Vigila el panel y, cuando algo vaya mal, averigua qué es y arréglalo."
+runbook = """
+## Product pages failing
+
+1. Look at the database card. A product query takes about 200 ms, so the database can answer about 500 a second, a twentieth of the peak. It only copes because the cache answers almost every page. If it is suddenly full, ask why so many reads reach it.
+2. Look at the cache card. Is it answering? A cache that is down or empty sends every page load to the database at once.
+3. More database instances take about thirty seconds to start and add a few hundred queries a second each. Against a whole read load with no cache in front, that is nowhere near enough; behind a working cache, it is the room the refill needs. Shedding traffic turns customers away and still leaves the database far over its limit.
+4. Restarting the cache takes a few seconds and brings it back empty: expect a short stampede while the popular products are fetched again. Products fetched together expire together, so the same stampede comes back one TTL (30 s) later, smaller, unless the database has room for it.
+"""
+runbook_es = """
+## Las páginas de producto fallan
+
+1. Mira la tarjeta de la base de datos. Una consulta de producto tarda unos 200 ms, así que la base de datos puede responder unas 500 por segundo, la vigésima parte del pico. Solo aguanta porque la caché responde casi todas las páginas. Si de pronto está llena, pregúntate por qué le llegan tantas lecturas.
+2. Mira la tarjeta de la caché. ¿Está respondiendo? Una caché caída o vacía manda todas las cargas de página a la base de datos a la vez.
+3. Más instancias de la base de datos tardan unos treinta segundos en arrancar y suman unos cientos de consultas por segundo cada una. Frente a toda la carga de lectura sin caché delante, no alcanzan ni de lejos; detrás de una caché que funciona, son el margen que necesita el rellenado. Descartar tráfico rechaza clientes y deja la base de datos muy por encima de su límite igualmente.
+4. Reiniciar la caché lleva unos segundos y la trae de vuelta vacía: espera una estampida corta mientras se vuelven a consultar los productos populares. Los productos que se consultan juntos caducan juntos, así que la misma estampida vuelve un TTL (30 s) después, más pequeña, salvo que la base de datos tenga margen para ella.
+"""
+duration_s = 150
+onset_from_s = 20
+onset_to_s = 45
+recovered_below = 0.01
+solution = ["restart-cache", "scale-db"]
+
+[[incidents]]
+kill = { kind = "cache", at = 0 }
+
+[[alerts]]
+id = "errors"
+name = "Error rate above 5%"
+name_es = "Tasa de errores por encima del 5 %"
+metric = "error_rate"
+above = 0.05
+for_s = 3
+
+[[alerts]]
+id = "db-busy"
+name = "Database above 90% busy"
+name_es = "Base de datos por encima del 90 % de ocupación"
+metric = "busy"
+kind = "sql"
+above = 0.9
+for_s = 5
+
+[[alerts]]
+id = "slow"
+name = "p95 above 100 ms"
+name_es = "p95 por encima de 100 ms"
+metric = "p95_ms"
+above = 100
+for_s = 5
+
+[[mitigations]]
+id = "restart-cache"
+name = "Restart the cache"
+name_es = "Reiniciar la caché"
+do = "end"
+incident = 0
+delay_s = 5
+
+[[mitigations]]
+id = "scale-db"
+name = "Triple the database instances"
+name_es = "Triplicar las instancias de la base de datos"
+do = "scale"
+kind = "sql"
+x = 3
+delay_s = 30
+
+[[mitigations]]
+id = "scale-app"
+name = "Double the App Servers"
+name_es = "Duplicar los App Servers"
+do = "scale"
+kind = "app"
+x = 2
+delay_s = 30
+
+[[mitigations]]
+id = "shed"
+name = "Shed 50% of the traffic"
+name_es = "Descartar el 50 % del tráfico"
+do = "shed"
+share = 0.5

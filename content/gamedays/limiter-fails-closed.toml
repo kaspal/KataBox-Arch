@@ -1,0 +1,91 @@
+id = "limiter-fails-closed"
+number = 7
+outage = "limiter-fails-closed"
+title = "Every API call is refused"
+title_es = "Se rechazan todas las llamadas a la API"
+brief = "You're on call for the public API: a load balancer, a token-bucket rate limiter that keeps its counters in Redis, four App Servers and one PostgreSQL database. About two hundred customer keys call it all day. Watch the dashboard, and when something goes wrong, find out what and fix it."
+brief_es = "Estás de guardia para la API pública: un balanceador, un limitador de tasa con cubetas de tokens que guarda sus contadores en Redis, cuatro App Servers y una base de datos PostgreSQL. Unas doscientas claves de clientes la llaman todo el día. Vigila el panel y, cuando algo vaya mal, averigua qué es y arréglalo."
+runbook = """
+## The API returns errors
+
+1. How many requests fail, and since when? A sudden jump to nearly every request points at something every request passes through.
+2. Check the busy and down cards. If the App Servers and the database are idle while customers get errors, the requests never reach them: look at what stands in front.
+3. The rate limiter needs its Redis to count. What it does when it can't count is a setting: closed refuses the request, open lets it through uncounted. Changing the setting takes a few seconds.
+4. More App Servers or database instances only help when those cards are busy.
+5. Shedding turns away customers at the edge, on top of whatever is already failing.
+"""
+runbook_es = """
+## La API devuelve errores
+
+1. ¿Cuántas peticiones fallan y desde cuándo? Un salto brusco a casi todas las peticiones apunta a algo por donde pasan todas.
+2. Revisa las tarjetas ocupadas y caídas. Si los App Servers y la base de datos están ociosos mientras los clientes reciben errores, las peticiones no les llegan: mira lo que está delante.
+3. El limitador de tasa necesita su Redis para contar. Lo que hace cuando no puede contar es una opción: cerrado rechaza la petición, abierto la deja pasar sin contarla. Cambiar la opción tarda unos segundos.
+4. Más App Servers o más instancias de la base de datos solo ayudan cuando esas tarjetas están ocupadas.
+5. Descartar tráfico rechaza clientes en la entrada, además de lo que ya está fallando.
+"""
+duration_s = 120
+onset_from_s = 20
+onset_to_s = 45
+recovered_below = 0.01
+solution = ["fail-open"]
+
+[[incidents]]
+kill = { kind = "ratelimit", at = 0 }
+
+[[alerts]]
+id = "errors"
+name = "Error rate above 5%"
+name_es = "Tasa de errores por encima del 5 %"
+metric = "error_rate"
+above = 0.05
+for_s = 3
+
+[[alerts]]
+id = "limiter-down"
+name = "Rate limiter down"
+name_es = "Limitador de tasa caído"
+metric = "down"
+kind = "ratelimit"
+for_s = 2
+
+[[alerts]]
+id = "app-busy"
+name = "App Servers above 85% busy"
+name_es = "App Servers por encima del 85 % de ocupación"
+metric = "busy"
+kind = "app"
+above = 0.85
+for_s = 5
+
+[[mitigations]]
+id = "fail-open"
+name = "Switch the rate limiter to fail open"
+name_es = "Configurar el limitador de tasa para que falle abierto"
+do = "end"
+incident = 0
+delay_s = 5
+
+[[mitigations]]
+id = "scale-app"
+name = "Double the App Servers"
+name_es = "Duplicar los App Servers"
+do = "scale"
+kind = "app"
+x = 2
+delay_s = 30
+
+[[mitigations]]
+id = "scale-db"
+name = "Double the database instances"
+name_es = "Duplicar las instancias de la base de datos"
+do = "scale"
+kind = "sql"
+x = 2
+delay_s = 60
+
+[[mitigations]]
+id = "shed"
+name = "Shed 30% of the traffic"
+name_es = "Descartar el 30 % del tráfico"
+do = "shed"
+share = 0.3

@@ -307,6 +307,8 @@ struct NodeRt {
     scale_busy: f64,
     /// N7: scaled by hand (a Scale event): billed by its instance-time like autoscaled cards.
     hand_scaled: bool,
+    /// N7: the instances a hand scale set; an autoscaling group never goes below it.
+    hand_floor: f64,
     add_us: u64,
     served: f64,
     /// Billed units (ADR 0006): reads and writes, each scaled by the flavour's unit size.
@@ -5323,13 +5325,20 @@ impl Engine {
             }
             let util = busy / cap;
             let inst = self.nodes[group.members[0] as usize].instances;
+            // N7: an operator's hand scale-out is a floor the policy keeps.
+            let floor = group
+                .members
+                .iter()
+                .map(|&m| self.nodes[m as usize].hand_floor)
+                .fold(0.0, f64::max);
             let want = if util > group.target {
                 (inst * util / group.target).ceil().min(group.max)
             } else if util < group.target / 2.0 {
                 (inst - 1.0).max(group.min)
             } else {
                 inst
-            };
+            }
+            .max(floor);
             if want != inst {
                 self.scale_pending[g] = true;
                 self.push(
@@ -5345,6 +5354,12 @@ impl Engine {
 
     fn scale_apply(&mut self, g: u32, instances: f64) {
         self.scale_pending[g as usize] = false;
+        let floor = self.c.scaling[g as usize]
+            .members
+            .iter()
+            .map(|&m| self.nodes[m as usize].hand_floor)
+            .fold(0.0, f64::max);
+        let instances = instances.max(floor);
         if self.control_plane > 0 {
             // S8: the decision can't be carried out (no new instances start).
             return;
@@ -5383,6 +5398,7 @@ impl Engine {
         rt.inst_since = now;
         rt.instances = instances;
         rt.hand_scaled = true;
+        rt.hand_floor = instances;
         rt.lane_servers = eff as u32;
         rt.stretch = eff / scaled;
         for lane in 0..rt.lanes.len() as u16 {

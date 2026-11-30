@@ -61,8 +61,12 @@ pub enum MitigationEffect {
         delay_s: f64,
     },
     /// `share` of the incoming traffic is turned away at the edge (counted as failed
-    /// requests in the score).
-    Shed { share: f64 },
+    /// requests in the score), for `for` seconds (to the end when absent).
+    Shed {
+        share: f64,
+        #[serde(default, rename = "for")]
+        for_s: Option<f64>,
+    },
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -102,6 +106,10 @@ pub struct DrillDef {
     pub mitigations: Vec<MitigationDef>,
     /// The error rate under which the drill counts as mitigated (sustained 5 s).
     pub recovered_below: f64,
+    /// For incidents that hurt latency more than errors: the p95 (ms) the drill must also be
+    /// under to count as mitigated.
+    #[serde(default)]
+    pub recovered_p95_ms: Option<f64>,
     /// The mitigations that fix it (ids), applied 10 s after the onset by the content check.
     pub solution: Vec<String>,
 }
@@ -165,10 +173,10 @@ pub fn drill_test(base: &TestDef, d: &DrillDef, seed: u64, actions: &[DrillActio
                 x: *x,
                 at: a.at_s + delay_s,
             }),
-            MitigationEffect::Shed { share } => t.chaos.push(ChaosEvent::Traffic {
+            MitigationEffect::Shed { share, for_s } => t.chaos.push(ChaosEvent::Traffic {
                 x: (1.0 - share).clamp(0.0, 1.0),
                 at: a.at_s,
-                for_s: None,
+                for_s: *for_s,
             }),
         }
     }
@@ -235,7 +243,8 @@ pub struct DrillScore {
     /// From the onset to the first second of 5 in a row under `recovered_below` (None:
     /// never recovered).
     pub mitigate_s: Option<f64>,
-    /// Failed and shed requests over all requests after the onset.
+    /// Failed and shed requests over all requests after the onset (with a p95 limit, every
+    /// request of a second slower than it counts as failed).
     pub error_share: f64,
     pub cost_month: f64,
     pub points: u32,
@@ -268,14 +277,14 @@ pub fn score(
         } else {
             s.requests
         };
+        // Retried failures can count more errors than requests: a second fails at most whole.
+        let failed = (s.errors + total - s.requests).min(total);
+        // A drill judged on latency too: a second slower than its limit failed its users.
+        let fast = d.recovered_p95_ms.is_none_or(|p| s.p95_ms <= p);
         req += total;
-        bad += s.errors + (total - s.requests);
-        let rate = if total > 0.0 {
-            (s.errors + total - s.requests) / total
-        } else {
-            0.0
-        };
-        if rate < d.recovered_below && f64::from(s.t) > onset + 1.0 {
+        bad += if fast { failed } else { total };
+        let rate = if total > 0.0 { failed / total } else { 0.0 };
+        if rate < d.recovered_below && fast && f64::from(s.t) > onset + 1.0 {
             streak += 1;
             if streak == 5 && mitigate_s.is_none() {
                 mitigate_s = Some(f64::from(s.t) - 4.0 - onset);
@@ -365,10 +374,14 @@ mod tests {
                     id: "shed".into(),
                     name: "Shed".into(),
                     name_es: "Descartar".into(),
-                    effect: MitigationEffect::Shed { share: 0.25 },
+                    effect: MitigationEffect::Shed {
+                        share: 0.25,
+                        for_s: None,
+                    },
                 },
             ],
             recovered_below: 0.01,
+            recovered_p95_ms: None,
             solution: vec!["rollback".into()],
         }
     }

@@ -135,8 +135,8 @@ pub fn validate_gamedays(drills: &[DrillFile], outages: &[OutageDir]) -> Vec<Iss
                         ));
                     }
                 }
-                MitigationEffect::Shed { share } => {
-                    if !(0.0..=0.9).contains(share) {
+                MitigationEffect::Shed { share, for_s } => {
+                    if !(0.0..=0.9).contains(share) || for_s.is_some_and(|f| f < 5.0) {
                         bad(format!("mitigation `{}` sheds more than 90%", m.id));
                     }
                 }

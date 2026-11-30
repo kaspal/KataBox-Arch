@@ -13,6 +13,7 @@ pub mod decide;
 pub mod design_doc;
 pub mod error;
 pub mod frames;
+pub mod gameday;
 pub mod guide;
 pub mod history;
 pub mod interview;

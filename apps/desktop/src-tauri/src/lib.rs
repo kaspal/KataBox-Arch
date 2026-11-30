@@ -1077,6 +1077,54 @@ async fn submissions(
     state.app()?.submissions(&id).await
 }
 
+// --- N7: game days ----------------------------------------------------------------------
+
+#[tauri::command]
+#[specta::specta]
+async fn game_days(state: State<'_, AppState>) -> Res<Vec<ka_app::gameday::DrillSummary>> {
+    state.app()?.game_days().await
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn game_day(state: State<'_, AppState>, id: String) -> Res<ka_app::gameday::DrillBriefing> {
+    state.app()?.game_day(&id).await
+}
+
+/// Play a drill with the player's actions so far (deterministic: the run up to the last
+/// action is the same as before it).
+#[tauri::command]
+#[specta::specta]
+async fn game_day_run(
+    state: State<'_, AppState>,
+    id: String,
+    seed: u32,
+    actions: Vec<ka_core::gameday::DrillAction>,
+) -> Res<ka_app::gameday::DrillRun> {
+    state.app()?.game_day_run(&id, seed, actions).await
+}
+
+/// Finish a drill: judged again and kept for its best score and replay.
+#[tauri::command]
+#[specta::specta]
+async fn game_day_finish(
+    state: State<'_, AppState>,
+    id: String,
+    seed: u32,
+    actions: Vec<ka_core::gameday::DrillAction>,
+) -> Res<ka_app::gameday::DrillRun> {
+    state.app()?.game_day_finish(&id, seed, actions).await
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn game_day_results(
+    state: State<'_, AppState>,
+    id: String,
+) -> Res<Vec<ka_store::gameday::DrillResultRow>> {
+    state.app()?.game_day_results(&id).await
+}
+
 // --- N6: classroom mode (files only; dialogs here) -------------------------------------
 
 use ka_app::classroom::{AssignmentDraft, AssignmentView, ClassResults, HandInImport};
@@ -1592,6 +1640,11 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         class_save_handin,
         class_import_handins,
         class_results,
+        game_days,
+        game_day,
+        game_day_run,
+        game_day_finish,
+        game_day_results,
         save_design_doc,
         progress,
         list_samples,

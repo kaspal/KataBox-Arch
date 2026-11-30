@@ -9,6 +9,7 @@
 pub mod challenges;
 pub mod classroom;
 pub mod content;
+pub mod gameday;
 #[cfg(test)]
 mod migration_tests;
 pub mod packs;

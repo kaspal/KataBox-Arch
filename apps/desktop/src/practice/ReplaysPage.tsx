@@ -4,7 +4,7 @@
 // normal day and an aftershock.
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "@tanstack/react-router";
-import { CheckCircle2, ChevronLeft, Circle, History, Wrench } from "lucide-react";
+import { CheckCircle2, ChevronLeft, Circle, History, Siren, Wrench } from "lucide-react";
 import { EmptyState, Page } from "@/components/Page";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -34,7 +34,17 @@ export function ReplaysPage() {
   }
   const fixed = outages.data.filter((o) => o.solved).length;
   return (
-    <Page title={t("replays.title")}>
+    <Page
+      title={t("replays.title")}
+      actions={
+        <Button variant="outline" className="gap-2 bg-card" asChild>
+          <Link to="/gameday">
+            <Siren aria-hidden className="size-4" />
+            {t("gameday.title")}
+          </Link>
+        </Button>
+      }
+    >
       <p className="mb-2 max-w-2xl text-sm text-muted-foreground">{t("replays.intro")}</p>
       <p className="mb-6 text-sm" data-testid="replays-progress">
         {t("replays.progress", { fixed, total: outages.data.length })}

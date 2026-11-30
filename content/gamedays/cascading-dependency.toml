@@ -1,0 +1,92 @@
+id = "cascading-dependency"
+number = 4
+outage = "cascading-dependency"
+title = "Checkout stops taking orders"
+title_es = "El checkout deja de aceptar pedidos"
+brief = "You're on call for checkout: four App Servers with 64 request slots each, in front of one PostgreSQL database. While it builds the order page, checkout also asks a recommendations service for a \"you may also like\" strip. Watch the dashboard, and when something goes wrong, find out what and fix it."
+brief_es = "Estás de guardia para el checkout: cuatro App Servers con 64 slots de petición cada uno, delante de una base de datos PostgreSQL. Mientras monta la página del pedido, el checkout también le pide a un servicio de recomendaciones una franja de \"también te puede gustar\". Vigila el panel y, cuando algo vaya mal, averigua qué es y arréglalo."
+runbook = """
+## Checkouts failing
+
+1. Look at the App Server card. If every slot is taken while the database is quiet, checkout is not doing too much work: it is waiting for something.
+2. Follow the calls out of checkout. A dependency that fails fast costs nothing here, because the page renders without it. One that takes calls and never answers holds a slot until the client gives up, five seconds later.
+3. More App Servers add slots, but a call that never ends fills new slots as fast as old ones. More instances of a hung service are new places for calls to hang.
+4. Restarting a service takes several seconds for its instances to come back; checkouts already waiting still hold their slots until they time out, so expect a few seconds before errors fall.
+5. Shedding traffic only turns away customers.
+"""
+runbook_es = """
+## Los checkouts fallan
+
+1. Mira la tarjeta de los App Servers. Si todos los slots están ocupados mientras la base de datos está tranquila, el checkout no está haciendo demasiado trabajo: está esperando algo.
+2. Sigue las llamadas que salen del checkout. Una dependencia que falla rápido no cuesta nada aquí, porque la página se muestra sin ella. Una que acepta llamadas y nunca responde retiene un slot hasta que el cliente se rinde, cinco segundos después.
+3. Más App Servers suman slots, pero una llamada que no termina llena los slots nuevos tan rápido como los viejos. Más instancias de un servicio colgado son más sitios donde colgarse.
+4. Reiniciar un servicio lleva varios segundos hasta que vuelven sus instancias; los checkouts que ya están esperando siguen reteniendo sus slots hasta su timeout, así que cuenta con unos segundos antes de que bajen los errores.
+5. Descartar tráfico solo rechaza clientes.
+"""
+duration_s = 120
+onset_from_s = 20
+onset_to_s = 45
+recovered_below = 0.01
+solution = ["restart-recs"]
+
+[[incidents]]
+latency = { kind = "micro", at = 0, add_ms = 10000 }
+
+[[alerts]]
+id = "errors"
+name = "Error rate above 5%"
+name_es = "Tasa de errores por encima del 5 %"
+metric = "error_rate"
+above = 0.05
+for_s = 3
+
+[[alerts]]
+id = "app-busy"
+name = "App Servers above 90% busy"
+name_es = "App Servers por encima del 90 % de ocupación"
+metric = "busy"
+kind = "app"
+above = 0.9
+for_s = 5
+
+[[alerts]]
+id = "db-busy"
+name = "Database above 85% busy"
+name_es = "Base de datos por encima del 85 % de ocupación"
+metric = "busy"
+kind = "sql"
+above = 0.85
+for_s = 5
+
+[[mitigations]]
+id = "restart-recs"
+name = "Restart the recommendations service"
+name_es = "Reiniciar el servicio de recomendaciones"
+do = "end"
+incident = 0
+delay_s = 10
+
+[[mitigations]]
+id = "scale-app"
+name = "Double the App Servers"
+name_es = "Duplicar los App Servers"
+do = "scale"
+kind = "app"
+x = 2
+delay_s = 30
+
+[[mitigations]]
+id = "scale-recs"
+name = "Double the recommendations instances"
+name_es = "Duplicar las instancias de recomendaciones"
+do = "scale"
+kind = "micro"
+x = 2
+delay_s = 30
+
+[[mitigations]]
+id = "shed"
+name = "Shed 50% of the traffic"
+name_es = "Descartar el 50 % del tráfico"
+do = "shed"
+share = 0.5

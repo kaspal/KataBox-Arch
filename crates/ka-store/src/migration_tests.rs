@@ -74,6 +74,12 @@ fn seeds(version: i64) -> Vec<String> {
                 .into(),
             "INSERT INTO class_handins VALUES ('caching-1', 'Ana Pérez', '{}', '[]', 1, 1700000023000, 1700000024000)".into(),
         ],
+        10 => vec![
+            "INSERT INTO gameday_results (drill_id, seed, actions, points, notice_s, mitigate_s, error_share, cost_month, finished_at)
+                 VALUES ('bad-deploy', 2, '[{\"at_s\":44.0,\"mitigation\":\"rollback\"}]', 94, 3.0, 8.0, 0.03, 705.0, 1700000025000),
+                        ('bad-deploy', 3, '[]', 10, NULL, NULL, 0.29, 700.0, 1700000026000)"
+                .into(),
+        ],
         _ => vec![],
     }
 }
