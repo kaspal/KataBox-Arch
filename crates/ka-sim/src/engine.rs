@@ -305,6 +305,8 @@ struct NodeRt {
     inst_since: u64,
     /// Busy integral at the last autoscaling tick.
     scale_busy: f64,
+    /// N7: scaled by hand (a Scale event): billed by its instance-time like autoscaled cards.
+    hand_scaled: bool,
     add_us: u64,
     served: f64,
     /// Billed units (ADR 0006): reads and writes, each scaled by the flavour's unit size.
@@ -3972,6 +3974,16 @@ impl Engine {
             }
             // Traffic is read from the scenario when arrivals are generated.
             C::Traffic { .. } => {}
+            C::Scale { target, x, .. } => {
+                let picked: Vec<u32> = self
+                    .resolve(target)
+                    .into_iter()
+                    .filter(|&n| self.c.nodes[n as usize].spec.role.is_caller())
+                    .collect();
+                for n in picked {
+                    self.hand_scale(n, *x);
+                }
+            }
             C::Deploy {
                 target,
                 error_rate,
@@ -4176,7 +4188,7 @@ impl Engine {
                     }
                 }
             }
-            C::Flush { .. } | C::Traffic { .. } => {}
+            C::Flush { .. } | C::Traffic { .. } | C::Scale { .. } => {}
         }
     }
 
@@ -5275,11 +5287,12 @@ impl Engine {
 
     fn mean_instances(&self, i: usize) -> f64 {
         let rt = &self.nodes[i];
-        if !self
-            .c
-            .scaling
-            .iter()
-            .any(|g| g.members.contains(&(i as u32)))
+        if !(rt.hand_scaled
+            || self
+                .c
+                .scaling
+                .iter()
+                .any(|g| g.members.contains(&(i as u32))))
             || self.now == 0
         {
             return self.c.nodes[i].spec.instances;
@@ -5358,6 +5371,27 @@ impl Engine {
             for lane in 0..rt.lanes.len() as u16 {
                 self.fill_free_servers(m, lane);
             }
+        }
+    }
+
+    /// N7: run `x` times the card's instances from now (a hand scale-out or scale-in).
+    fn hand_scale(&mut self, m: u32, x: f64) {
+        let now = self.now;
+        let sample = self.c.sample;
+        let n = &self.c.nodes[m as usize];
+        let per_instance = n.spec.servers / n.spec.instances / f64::from(n.spec.lanes);
+        let rt = &mut self.nodes[m as usize];
+        let instances = (rt.instances * x.max(0.0)).round().max(1.0);
+        let scaled = per_instance * instances * sample;
+        let eff = scaled.round().max(1.0);
+        rt.inst_integral += rt.instances * now.saturating_sub(rt.inst_since) as f64;
+        rt.inst_since = now;
+        rt.instances = instances;
+        rt.hand_scaled = true;
+        rt.lane_servers = eff as u32;
+        rt.stretch = eff / scaled;
+        for lane in 0..rt.lanes.len() as u16 {
+            self.fill_free_servers(m, lane);
         }
     }
 

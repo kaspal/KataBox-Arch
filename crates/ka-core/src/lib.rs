@@ -15,6 +15,7 @@ pub mod design;
 pub mod detmath;
 pub mod estimate;
 pub mod flaw;
+pub mod gameday;
 pub mod guide;
 pub mod interview;
 pub mod kbarch;
