@@ -991,7 +991,24 @@
     "copyName": "{{title}} (mi copia)",
     "check": "Ponte a prueba",
     "checkTitle": "Comprueba lo aprendido",
-    "checkIntro": "Dos preguntas sobre esta lección. Si fallas una, vuelve para repasar mañana, y luego cada vez con menos frecuencia."
+    "checkIntro": "Dos preguntas sobre esta lección. Si fallas una, vuelve para repasar mañana, y luego cada vez con menos frecuencia.",
+    "watched": "Visto",
+    "search": "Buscar lecciones…",
+    "notWatched": "Sin ver",
+    "watchedCount": "{{done}} de {{total}} vistos",
+    "paths": "Filtrar por itinerario",
+    "all": "Todos",
+    "noMatch": "Ninguna lección coincide con estos filtros.",
+    "path": {
+      "foundations": "Fundamentos",
+      "async-systems": "Sistemas asíncronos",
+      "data-at-scale": "Datos a escala",
+      "reliability": "Fiabilidad",
+      "real-time": "Tiempo real",
+      "incident-response": "Respuesta a incidentes",
+      "ai-systems": "Sistemas de IA",
+      "data-engineering": "Ingeniería de datos"
+    }
   },
   "guide": {
     "title": "Guía de componentes",

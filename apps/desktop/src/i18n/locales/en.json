@@ -991,7 +991,24 @@
     "copyName": "{{title}} (my copy)",
     "check": "Check yourself",
     "checkTitle": "Lesson check",
-    "checkIntro": "Two questions on this lesson. A missed one comes back for review tomorrow, then less and less often."
+    "checkIntro": "Two questions on this lesson. A missed one comes back for review tomorrow, then less and less often.",
+    "watched": "Watched",
+    "search": "Search lessons…",
+    "notWatched": "Not watched",
+    "watchedCount": "{{done}} of {{total}} watched",
+    "paths": "Filter by learning path",
+    "all": "All",
+    "noMatch": "No lesson matches these filters.",
+    "path": {
+      "foundations": "Foundations",
+      "async-systems": "Async systems",
+      "data-at-scale": "Data at scale",
+      "reliability": "Reliability",
+      "real-time": "Real-time",
+      "incident-response": "Incident response",
+      "ai-systems": "AI systems",
+      "data-engineering": "Data engineering"
+    }
   },
   "guide": {
     "title": "Component Guide",

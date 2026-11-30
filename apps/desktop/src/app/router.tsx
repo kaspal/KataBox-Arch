@@ -15,6 +15,7 @@ import { Home } from "@/pages/Home";
 import { Progress, validProgressSearch } from "@/pages/ProgressPage";
 import { ProblemsPage } from "@/pages/Problems";
 import { Settings, validSettingsSearch } from "@/pages/Settings";
+import { validSamplesSearch } from "@/tour/samplesSearch";
 
 const rootRoute = createRootRoute({ component: Shell });
 
@@ -111,6 +112,8 @@ const routeTree = rootRoute.addChildren([
   createRoute({
     getParentRoute: () => rootRoute,
     path: "/samples",
+    // U5: `?path=<learning path>&q=<search>&unwatched=1`.
+    validateSearch: (s: Record<string, unknown>) => validSamplesSearch(s),
     component: lazyRouteComponent(() => import("@/tour/SamplesPage"), "SamplesPage"),
   }),
   createRoute({

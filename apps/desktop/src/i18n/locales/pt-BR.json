@@ -991,7 +991,24 @@
     "copyName": "{{title}} (minha cópia)",
     "check": "Teste seus conhecimentos",
     "checkTitle": "Revisão da lição",
-    "checkIntro": "Duas perguntas sobre esta lição. Uma que você errar volta para revisão amanhã, e depois cada vez com menos frequência."
+    "checkIntro": "Duas perguntas sobre esta lição. Uma que você errar volta para revisão amanhã, e depois cada vez com menos frequência.",
+    "watched": "Assistido",
+    "search": "Buscar lições…",
+    "notWatched": "Não assistidos",
+    "watchedCount": "{{done}} de {{total}} assistidos",
+    "paths": "Filtrar por trilha",
+    "all": "Todos",
+    "noMatch": "Nenhuma lição corresponde a esses filtros.",
+    "path": {
+      "foundations": "Fundamentos",
+      "async-systems": "Sistemas assíncronos",
+      "data-at-scale": "Dados em escala",
+      "reliability": "Confiabilidade",
+      "real-time": "Tempo real",
+      "incident-response": "Resposta a incidentes",
+      "ai-systems": "Sistemas de IA",
+      "data-engineering": "Engenharia de dados"
+    }
   },
   "guide": {
     "title": "Guia de componentes",
