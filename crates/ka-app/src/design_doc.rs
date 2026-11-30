@@ -66,7 +66,11 @@ pub struct DocTest {
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum DocRisk {
     /// A test the design doesn't pass.
-    FailedTest { test: String, test_es: String, verdict: String },
+    FailedTest {
+        test: String,
+        test_es: String,
+        verdict: String,
+    },
     /// A card busier than `HOT_SPOT_UTIL` on the measured run.
     HotSpot { card: String, utilisation: f64 },
     /// A service with one instance, or a data store with no replica: losing it stops the
@@ -93,7 +97,11 @@ pub struct DesignDoc {
 
 fn label(n: &ka_core::Node) -> String {
     let l = n.label.trim();
-    if l.is_empty() { n.id.clone() } else { l.to_owned() }
+    if l.is_empty() {
+        n.id.clone()
+    } else {
+        l.to_owned()
+    }
 }
 
 fn instances(n: &ka_core::Node) -> Option<f64> {
@@ -105,12 +113,26 @@ fn instances(n: &ka_core::Node) -> Option<f64> {
 
 /// Services whose loss stops requests unless they run on more than one instance.
 fn is_service(k: K) -> bool {
-    matches!(k, K::App | K::Micro | K::Worker | K::Gateway | K::Lb | K::Ws | K::Mqtt | K::Media | K::Streamproc)
+    matches!(
+        k,
+        K::App
+            | K::Micro
+            | K::Worker
+            | K::Gateway
+            | K::Lb
+            | K::Ws
+            | K::Mqtt
+            | K::Media
+            | K::Streamproc
+    )
 }
 
 /// Data stores whose loss stops requests unless another card replicates them.
 fn is_store(k: K) -> bool {
-    matches!(k, K::Sql | K::Nosql | K::Cache | K::Search | K::Graph | K::Vector | K::Tsdb | K::Coord)
+    matches!(
+        k,
+        K::Sql | K::Nosql | K::Cache | K::Search | K::Graph | K::Vector | K::Tsdb | K::Coord
+    )
 }
 
 /// The single points of failure: a service card with one instance (its own `instances` or its
@@ -185,9 +207,10 @@ impl App {
                         p99_ms: show.then_some(r.p99_ms),
                         error_rate: show.then_some(r.error_rate),
                         cost_month: show.then_some(r.cost_month),
-                        bottleneck: r.bottleneck.as_ref().and_then(|b| {
-                            design.nodes.iter().find(|n| n.id == b.node).map(label)
-                        }),
+                        bottleneck: r
+                            .bottleneck
+                            .as_ref()
+                            .and_then(|b| design.nodes.iter().find(|n| n.id == b.node).map(label)),
                     });
                 }
                 let first = def.tests.first().ok_or_else(|| {
@@ -213,11 +236,21 @@ impl App {
                         .collect(),
                 };
                 let trade_off = self.trade_off(id).await.ok();
-                (Some(problem), run, first.name.clone(), first.name_es.clone(), trade_off)
+                (
+                    Some(problem),
+                    run,
+                    first.name.clone(),
+                    first.name_es.clone(),
+                    trade_off,
+                )
             }
             None => {
-                let s = crate::sandbox::sandbox_scenario(design, registry, crate::sandbox::SandboxPreset::Normal)
-                    .map_err(|e| AppError::new(AppErrorCode::InvalidDesign, e.to_string()))?;
+                let s = crate::sandbox::sandbox_scenario(
+                    design,
+                    registry,
+                    crate::sandbox::SandboxPreset::Normal,
+                )
+                .map_err(|e| AppError::new(AppErrorCode::InvalidDesign, e.to_string()))?;
                 let run = ka_sim::simulate(
                     design,
                     registry,
@@ -226,7 +259,13 @@ impl App {
                     &ka_sim::SimOptions::default(),
                 )
                 .map_err(|e| AppError::new(AppErrorCode::InvalidDesign, e.to_string()))?;
-                (None, run, "Normal traffic (Sandbox)".into(), "Tráfico normal (Sandbox)".into(), None)
+                (
+                    None,
+                    run,
+                    "Normal traffic (Sandbox)".into(),
+                    "Tráfico normal (Sandbox)".into(),
+                    None,
+                )
             }
         };
         let cards: Vec<DocCard> = design
@@ -286,14 +325,21 @@ const MAX_DOC_BYTES: usize = 32 * 1024 * 1024;
 /// N3: write a Markdown design document at `path` and its pictures next to it, as
 /// `<stem>-<name>.svg`. In the Markdown, `{{image:<name>}}` becomes that file's name, so the
 /// links work wherever the folder is moved. Returns the Markdown file's path.
-pub fn write_design_doc(path: &std::path::Path, markdown: &str, images: &[DocImage]) -> Result<String> {
+pub fn write_design_doc(
+    path: &std::path::Path,
+    markdown: &str,
+    images: &[DocImage],
+) -> Result<String> {
     let bad = |m: &str| AppError::new(AppErrorCode::InvalidInput, m.to_owned());
     if images.len() > MAX_IMAGES {
         return Err(bad("too many pictures"));
     }
     let total = markdown.len() + images.iter().map(|i| i.svg.len()).sum::<usize>();
     if total > MAX_DOC_BYTES {
-        return Err(AppError::new(AppErrorCode::FileTooLarge, "design document too large"));
+        return Err(AppError::new(
+            AppErrorCode::FileTooLarge,
+            "design document too large",
+        ));
     }
     let stem = path
         .file_stem()
@@ -306,7 +352,10 @@ pub fn write_design_doc(path: &std::path::Path, markdown: &str, images: &[DocIma
     for img in images {
         let ok = !img.name.is_empty()
             && img.name.len() <= 32
-            && img.name.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-');
+            && img
+                .name
+                .bytes()
+                .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-');
         if !ok {
             return Err(bad("bad picture name"));
         }
@@ -319,7 +368,8 @@ pub fn write_design_doc(path: &std::path::Path, markdown: &str, images: &[DocIma
         md = md.replace(&format!("{{{{image:{}}}}}", img.name), &file);
     }
     let path = path.with_extension("md");
-    std::fs::write(&path, md.as_bytes()).map_err(|e| AppError::new(AppErrorCode::Io, e.to_string()))?;
+    std::fs::write(&path, md.as_bytes())
+        .map_err(|e| AppError::new(AppErrorCode::Io, e.to_string()))?;
     Ok(path.to_string_lossy().into_owned())
 }
 
@@ -334,18 +384,33 @@ mod tests {
         let path = dir.join("My design.md");
         let md = "# Doc\n\n![Diagram]({{image:diagram}})\n![Iso]({{image:iso}})\n";
         let images = vec![
-            DocImage { name: "diagram".into(), svg: "<svg><rect/></svg>".into() },
-            DocImage { name: "iso".into(), svg: "<svg/>".into() },
+            DocImage {
+                name: "diagram".into(),
+                svg: "<svg><rect/></svg>".into(),
+            },
+            DocImage {
+                name: "iso".into(),
+                svg: "<svg/>".into(),
+            },
         ];
         let out = write_design_doc(&path, md, &images).unwrap();
         let text = std::fs::read_to_string(&out).unwrap();
         assert!(text.contains("![Diagram](My design-diagram.svg)"));
         assert!(text.contains("![Iso](My design-iso.svg)"));
-        assert_eq!(std::fs::read_to_string(dir.join("My design-diagram.svg")).unwrap(), "<svg><rect/></svg>");
+        assert_eq!(
+            std::fs::read_to_string(dir.join("My design-diagram.svg")).unwrap(),
+            "<svg><rect/></svg>"
+        );
         // Names that could leave the folder, and things that aren't SVG, are refused.
         for bad in [
-            DocImage { name: "../x".into(), svg: "<svg/>".into() },
-            DocImage { name: "ok".into(), svg: "<script>".into() },
+            DocImage {
+                name: "../x".into(),
+                svg: "<svg/>".into(),
+            },
+            DocImage {
+                name: "ok".into(),
+                svg: "<script>".into(),
+            },
         ] {
             assert!(write_design_doc(&path, md, &[bad]).is_err());
         }
@@ -366,7 +431,9 @@ mod tests {
             .unwrap(),
             label: id.to_uppercase(),
             position: ka_core::Point { x: 0.0, y: 0.0 },
-            props: inst.map(|v| [("instances".to_string(), PropValue::Number(v))].into()).unwrap_or_default(),
+            props: inst
+                .map(|v| [("instances".to_string(), PropValue::Number(v))].into())
+                .unwrap_or_default(),
             group_id: None,
         };
         let mut d = Design::empty("d", "d");
@@ -384,6 +451,9 @@ mod tests {
             to: "db2".into(),
             protocol: ka_core::Protocol::Replicate,
         }];
-        assert_eq!(single_points(&d, &r), vec!["ONE".to_string(), "CACHE".to_string()]);
+        assert_eq!(
+            single_points(&d, &r),
+            vec!["ONE".to_string(), "CACHE".to_string()]
+        );
     }
 }

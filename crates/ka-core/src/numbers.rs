@@ -139,15 +139,18 @@ pub fn format_value(v: f64, unit: &str, es: bool) -> String {
 /// the right one placed by a fixed hash of the figure's id (no randomness), and the figure's
 /// note as the explanation.
 pub fn number_card(f: &NumberFigure) -> crate::quiz::QuizQuestion {
-    let pos = f
-        .id
-        .bytes()
-        .fold(2_166_136_261u32, |h, b| (h ^ u32::from(b)).wrapping_mul(16_777_619))
-        % 4;
+    let pos = f.id.bytes().fold(2_166_136_261u32, |h, b| {
+        (h ^ u32::from(b)).wrapping_mul(16_777_619)
+    }) % 4;
     let values: Vec<f64> = (0..4)
         .map(|i| f.value * 10f64.powi(i - pos as i32))
         .collect();
-    let opts = |es: bool| values.iter().map(|&v| format_value(v, &f.unit, es)).collect();
+    let opts = |es: bool| {
+        values
+            .iter()
+            .map(|&v| format_value(v, &f.unit, es))
+            .collect()
+    };
     crate::quiz::QuizQuestion {
         q: format!("Roughly how much: {}?", f.label),
         q_es: format!("¿Cuánto, más o menos: {}?", f.label_es),

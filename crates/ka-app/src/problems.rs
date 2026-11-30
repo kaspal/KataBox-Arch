@@ -962,7 +962,11 @@ error_rate = 0.001
         assert_eq!(doc.tests.len(), 2);
         // Not solved: the hidden test shows its verdict, not its numbers.
         assert!(doc.tests[0].p95_ms.is_some() && doc.tests[1].p95_ms.is_none());
-        assert!(doc.cards.iter().all(|c| c.kind != ka_core::ComponentKind::Client));
+        assert!(
+            doc.cards
+                .iter()
+                .all(|c| c.kind != ka_core::ComponentKind::Client)
+        );
         let total: f64 = doc.cards.iter().map(|c| c.cost_month).sum();
         assert!((doc.cost_month - total).abs() < 1e-9 && total > 0.0);
         assert!(doc.trade_off.is_some());

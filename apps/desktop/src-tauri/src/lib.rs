@@ -1086,7 +1086,10 @@ async fn design_doc(
     design: Design,
     problem_id: Option<String>,
 ) -> Res<ka_app::design_doc::DesignDoc> {
-    state.app()?.design_doc(&design, problem_id.as_deref()).await
+    state
+        .app()?
+        .design_doc(&design, problem_id.as_deref())
+        .await
 }
 
 /// N3: show the Save dialog and write a Markdown design document with its SVG pictures next
