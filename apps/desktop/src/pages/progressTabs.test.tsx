@@ -49,7 +49,7 @@ describe("Progress tabs (U1)", () => {
 
   it("History charts cost and latency for a problem you ran (N1)", async () => {
     const f = setFakeApi();
-    await f.api.submitDesign("url-shortener", {} as never);
+    await f.api.submitDesign("url-shortener", {} as never, "2026-11-30");
     renderApp("/progress?tab=history");
     const chart = await screen.findByTestId("history-chart");
     expect(within(chart).getByRole("combobox", { name: "Problem" })).toHaveValue("url-shortener");

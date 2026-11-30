@@ -73,6 +73,12 @@ describe("N1 cost vs latency chart", () => {
     expect(screen.getByText("p95 (ms, log scale)")).toBeInTheDocument();
   });
 
+  it("leaves runs without a measured p95 (an invalid design) off the plot, but in the table", () => {
+    render(<TradeOffChart data={data([run(2, "invalid_design", 0, 0), run(1, "accepted", 1700, 45)], false)} />);
+    expect(screen.getAllByTestId("tradeoff-run")).toHaveLength(1);
+    expect(within(screen.getByTestId("tradeoff-table")).getAllByRole("row")).toHaveLength(3);
+  });
+
   it("says so when there is nothing to show", () => {
     render(<TradeOffChart data={data([], false)} />);
     expect(screen.getByTestId("tradeoff-empty")).toHaveTextContent("No runs yet");
