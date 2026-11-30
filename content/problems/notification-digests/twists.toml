@@ -1,0 +1,28 @@
+[[twist]]
+id = "very-slow-provider"
+title = "A very slow provider"
+title_es = "Un proveedor muy lento"
+brief = "The email provider has a bad morning: every send takes about two seconds longer than usual, from the first digest to the last. It still accepts 200 calls a second, and the digests must still be in every inbox by 7:00. Think about how many sends have to be in flight at once to keep up, and what holds each one while it waits."
+brief_es = "El proveedor de correo tiene una mala mañana: cada envío tarda unos dos segundos más de lo normal, del primer resumen al último. Sigue aceptando 200 llamadas por segundo, y los resúmenes tienen que estar igualmente en cada bandeja antes de las 7:00. Piensa cuántos envíos tienen que estar en curso a la vez para seguir el ritmo, y qué retiene a cada uno mientras espera."
+
+[[twist.tests]]
+id = "normal"
+name = "An ordinary morning"
+name_es = "Una mañana normal"
+duration_s = 700
+
+[[twist.tests]]
+id = "very-slow-provider"
+name = "The email provider is very slow this morning"
+name_es = "El proveedor de correo va muy lento esta mañana"
+hidden = true
+duration_s = 700
+chaos = [{ external = { name = "email", at = 0, add_ms = 2000 } }]
+
+[[twist]]
+id = "half-budget"
+title = "Half the budget"
+title_es = "La mitad del presupuesto"
+brief = "The product's infrastructure budget is cut in half, and the morning send must still be in every inbox by 7:00, slow provider included. Think about how much of the ten-minute window your design really needs, and which part of it is paid for but idle."
+brief_es = "El presupuesto de infraestructura del producto se recorta a la mitad, y el envío de la mañana tiene que estar igualmente en cada bandeja antes de las 7:00, proveedor lento incluido. Piensa cuánto de la ventana de diez minutos necesita de verdad tu diseño, y qué parte se paga pero está parada."
+budget_x = 0.5

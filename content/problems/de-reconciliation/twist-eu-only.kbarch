@@ -1,0 +1,84 @@
+{
+  "schema_version": 4,
+  "id": "de-reconciliation-twist-eu-only",
+  "name": "Salted reconciliation job (twist: EU data stays in the EU)",
+  "problem_id": "de-reconciliation",
+  "nodes": [
+    {
+      "id": "recon",
+      "kind": "batch",
+      "flavour": "spark_emr",
+      "label": "Reconciliation job",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {
+        "instances": 8,
+        "salting": 16
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "files",
+      "kind": "object",
+      "flavour": "s3",
+      "label": "Settlement files and ledger extract",
+      "position": {
+        "x": 0,
+        "y": 160
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "dwh",
+      "kind": "warehouse",
+      "flavour": "snowflake",
+      "label": "Reconciliation results",
+      "position": {
+        "x": 304,
+        "y": 160
+      },
+      "props": {},
+      "group_id": "eu"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-recon-files-query",
+      "from": "recon",
+      "to": "files",
+      "protocol": "query"
+    },
+    {
+      "id": "e-recon-dwh-query",
+      "from": "recon",
+      "to": "dwh",
+      "protocol": "query"
+    }
+  ],
+  "groups": [
+    {
+      "id": "eu",
+      "kind": "region",
+      "label": "eu-central",
+      "position": {
+        "x": -60,
+        "y": -60
+      },
+      "size": {
+        "w": 624,
+        "h": 360
+      },
+      "parent_id": null,
+      "region_tag": "eu"
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

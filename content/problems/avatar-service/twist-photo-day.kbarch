@@ -1,0 +1,152 @@
+{
+  "schema_version": 4,
+  "id": "avatar-service-twist-photo-day",
+  "name": "Avatar Service (twist: Everyone changes their photo)",
+  "problem_id": "avatar-service",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "mobile",
+      "label": "Apps and web pages",
+      "position": {
+        "x": 260,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "cdn",
+      "kind": "cdn",
+      "flavour": "cloudfront",
+      "label": "Avatar CDN",
+      "position": {
+        "x": 0,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer",
+      "position": {
+        "x": 520,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Upload API",
+      "position": {
+        "x": 520,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "avatars",
+      "kind": "object",
+      "flavour": "s3",
+      "label": "Avatars",
+      "position": {
+        "x": 0,
+        "y": 510
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "queue",
+      "kind": "queue",
+      "flavour": "sqs",
+      "label": "Resize jobs",
+      "position": {
+        "x": 520,
+        "y": 510
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "resizers",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Resizers",
+      "position": {
+        "x": 520,
+        "y": 680
+      },
+      "props": {
+        "instances": 10,
+        "service_ms": 150
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "client",
+      "to": "cdn",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "client",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e2",
+      "from": "cdn",
+      "to": "avatars",
+      "protocol": "http"
+    },
+    {
+      "id": "e3",
+      "from": "lb",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e4",
+      "from": "api",
+      "to": "avatars",
+      "protocol": "query"
+    },
+    {
+      "id": "e5",
+      "from": "api",
+      "to": "queue",
+      "protocol": "publish"
+    },
+    {
+      "id": "e6",
+      "from": "queue",
+      "to": "resizers",
+      "protocol": "consume"
+    },
+    {
+      "id": "e7",
+      "from": "resizers",
+      "to": "avatars",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

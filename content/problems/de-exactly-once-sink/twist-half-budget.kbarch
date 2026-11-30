@@ -1,0 +1,151 @@
+{
+  "schema_version": 4,
+  "id": "de-exactly-once-sink-twist-half-budget",
+  "name": "Both sinks idempotent (twist: Half the budget)",
+  "problem_id": "de-exactly-once-sink",
+  "nodes": [
+    {
+      "id": "drivers",
+      "kind": "client",
+      "flavour": "mobile",
+      "label": "Driver app",
+      "position": {
+        "x": 260,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer",
+      "position": {
+        "x": 260,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "trips",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Trip service",
+      "position": {
+        "x": 260,
+        "y": 340
+      },
+      "props": {
+        "instances": 1
+      },
+      "group_id": null
+    },
+    {
+      "id": "finished",
+      "kind": "stream",
+      "flavour": "kafka",
+      "label": "Finished trips",
+      "position": {
+        "x": 260,
+        "y": 510
+      },
+      "props": {
+        "partitions": 48,
+        "session_timeout_s": 10
+      },
+      "group_id": null
+    },
+    {
+      "id": "earnings",
+      "kind": "streamproc",
+      "flavour": "flink",
+      "label": "Earnings processor",
+      "position": {
+        "x": 260,
+        "y": 680
+      },
+      "props": {
+        "checkpoint_s": 10,
+        "instances": 7
+      },
+      "group_id": null
+    },
+    {
+      "id": "balances",
+      "kind": "sql",
+      "flavour": "aurora_postgresql",
+      "label": "Driver balances",
+      "position": {
+        "x": 100,
+        "y": 850
+      },
+      "props": {
+        "dedup": true
+      },
+      "group_id": null
+    },
+    {
+      "id": "ledger",
+      "kind": "lakehouse",
+      "flavour": "iceberg",
+      "label": "Earnings ledger",
+      "position": {
+        "x": 420,
+        "y": 850
+      },
+      "props": {
+        "dedup": true,
+        "partitioning": "day",
+        "stored_tb": 2
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-drivers-lb-http",
+      "from": "drivers",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e-lb-trips-http",
+      "from": "lb",
+      "to": "trips",
+      "protocol": "http"
+    },
+    {
+      "id": "e-trips-finished-publish",
+      "from": "trips",
+      "to": "finished",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-finished-earnings-consume",
+      "from": "finished",
+      "to": "earnings",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-earnings-balances-query",
+      "from": "earnings",
+      "to": "balances",
+      "protocol": "query"
+    },
+    {
+      "id": "e-earnings-ledger-query",
+      "from": "earnings",
+      "to": "ledger",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 0.8
+  }
+}

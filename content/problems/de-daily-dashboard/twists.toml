@@ -1,0 +1,29 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the viewers"
+title_es = "Diez veces los lectores"
+brief = "The dashboard is rolled out to every office in the company: ten times the tile loads, and the 9 a.m. rush ten times bigger too. It is still the same 400 tiles. Think about which cards see ten times the work and which barely notice, and how much more you really need to pay for."
+brief_es = "El panel se extiende a todas las oficinas de la empresa: diez veces las cargas de recuadros, y la avalancha de las 9 también diez veces mayor. Siguen siendo los mismos 400 recuadros. Piensa en qué tarjetas ven diez veces más trabajo y cuáles apenas lo notan, y en cuánto más necesitas pagar de verdad."
+traffic_x = 10
+budget_x = 2
+
+[[twist]]
+id = "cache-lost"
+title = "The cache fails at 9 a.m."
+title_es = "La caché cae a las 9"
+brief = "In the middle of the morning rush, the cache node in front of the warehouse dies and takes 30 seconds to be replaced. Every tile load that would have been a hit now needs an answer from somewhere else. Think about what the warehouse would face without the cache, and whether that is the only way to keep the dashboards up."
+brief_es = "En plena avalancha de la mañana, el nodo de la caché que está delante del almacén cae y tarda 30 segundos en sustituirse. Cada carga de un recuadro que habría sido un acierto necesita ahora una respuesta de otro sitio. Piensa en qué le esperaría al almacén sin la caché y en si esa es la única forma de mantener los paneles en pie."
+
+[[twist.tests]]
+id = "normal"
+name = "A normal hour"
+name_es = "Una hora normal"
+
+[[twist.tests]]
+id = "rush-cache-lost"
+name = "9 a.m.: ten times the traffic, and the cache node dies 20 s in for 30 s"
+name_es = "Las 9 de la mañana: diez veces el tráfico, y el nodo de caché cae a los 20 s durante 30 s"
+duration_s = 90
+traffic = { spike = { at = 5, x = 10, for = 60 } }
+chaos = [{ kill = { kind = "cache", at = 20, for = 30 } }]
+pass = { availability = 0.995 }

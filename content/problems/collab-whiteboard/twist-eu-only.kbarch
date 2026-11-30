@@ -1,0 +1,195 @@
+{
+  "schema_version": 4,
+  "id": "collab-whiteboard-twist-eu-only",
+  "name": "Collaborative whiteboard (twist: Boards stay in the EU)",
+  "problem_id": "collab-whiteboard",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Browsers",
+      "position": {
+        "x": 440,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_nlb",
+      "label": "Load balancer",
+      "position": {
+        "x": 440,
+        "y": 170
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "gw-1",
+      "kind": "ws",
+      "flavour": "socket_io",
+      "label": "Gateway 1",
+      "position": {
+        "x": 0,
+        "y": 340
+      },
+      "props": {
+        "instances": 7
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "gw-2",
+      "kind": "ws",
+      "flavour": "socket_io",
+      "label": "Gateway 2",
+      "position": {
+        "x": 220,
+        "y": 340
+      },
+      "props": {
+        "instances": 7
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "gw-3",
+      "kind": "ws",
+      "flavour": "socket_io",
+      "label": "Gateway 3",
+      "position": {
+        "x": 440,
+        "y": 340
+      },
+      "props": {
+        "instances": 7
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Board service",
+      "position": {
+        "x": 660,
+        "y": 340
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "db",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Boards and strokes",
+      "position": {
+        "x": 220,
+        "y": 680
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "bus",
+      "kind": "pubsub",
+      "flavour": "redis_pubsub",
+      "label": "Board channels",
+      "position": {
+        "x": 660,
+        "y": 680
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "relay",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Board relay",
+      "position": {
+        "x": 660,
+        "y": 850
+      },
+      "props": {},
+      "group_id": "eu"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-client-lb-ws",
+      "from": "client",
+      "to": "lb",
+      "protocol": "ws"
+    },
+    {
+      "id": "e-lb-gw-1-ws",
+      "from": "lb",
+      "to": "gw-1",
+      "protocol": "ws"
+    },
+    {
+      "id": "e-lb-gw-2-ws",
+      "from": "lb",
+      "to": "gw-2",
+      "protocol": "ws"
+    },
+    {
+      "id": "e-lb-gw-3-ws",
+      "from": "lb",
+      "to": "gw-3",
+      "protocol": "ws"
+    },
+    {
+      "id": "e-lb-app-ws",
+      "from": "lb",
+      "to": "app",
+      "protocol": "ws"
+    },
+    {
+      "id": "e-app-db-query",
+      "from": "app",
+      "to": "db",
+      "protocol": "query"
+    },
+    {
+      "id": "e-app-bus-publish",
+      "from": "app",
+      "to": "bus",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-bus-relay-consume",
+      "from": "bus",
+      "to": "relay",
+      "protocol": "consume"
+    }
+  ],
+  "groups": [
+    {
+      "id": "eu",
+      "kind": "region",
+      "label": "eu-west",
+      "position": {
+        "x": -40,
+        "y": 130
+      },
+      "size": {
+        "w": 940,
+        "h": 840
+      },
+      "parent_id": null,
+      "region_tag": "eu"
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

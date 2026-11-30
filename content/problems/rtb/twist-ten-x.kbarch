@@ -1,0 +1,118 @@
+{
+  "schema_version": 4,
+  "id": "rtb-twist-ten-x",
+  "name": "Ad auction (twist: Ten times the auctions)",
+  "problem_id": "rtb",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "partner_server",
+      "label": "client",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "lb",
+      "position": {
+        "x": 304,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "app",
+      "position": {
+        "x": 608,
+        "y": 0
+      },
+      "props": {
+        "instances": 40,
+        "concurrency": 256,
+        "call_timeout_ms": 60
+      },
+      "group_id": null
+    },
+    {
+      "id": "profiles",
+      "kind": "cache",
+      "flavour": "dragonfly",
+      "label": "profiles",
+      "position": {
+        "x": 1216,
+        "y": 0
+      },
+      "props": {
+        "memory_gb": 16,
+        "ttl_s": 0
+      },
+      "group_id": null
+    },
+    {
+      "id": "app-2",
+      "kind": "app",
+      "flavour": "go",
+      "label": "app-2",
+      "position": {
+        "x": 608,
+        "y": 112
+      },
+      "props": {
+        "instances": 40,
+        "concurrency": 256,
+        "call_timeout_ms": 60
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-client-lb-http",
+      "from": "client",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e-lb-app-http",
+      "from": "lb",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-profiles-query",
+      "from": "app",
+      "to": "profiles",
+      "protocol": "query"
+    },
+    {
+      "id": "e-lb-app-2-http",
+      "from": "lb",
+      "to": "app-2",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-2-profiles-query",
+      "from": "app-2",
+      "to": "profiles",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

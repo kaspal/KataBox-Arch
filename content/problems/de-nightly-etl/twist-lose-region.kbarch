@@ -1,0 +1,284 @@
+{
+  "schema_version": 4,
+  "id": "de-nightly-etl-twist-lose-region",
+  "name": "Nightly export reads a replica (twist: A Region goes dark)",
+  "problem_id": "de-nightly-etl",
+  "nodes": [
+    {
+      "id": "users",
+      "kind": "client",
+      "flavour": "web",
+      "label": "users",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {
+        "retries": 2,
+        "backoff_ms": 200,
+        "jitter": "full"
+      },
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "lb",
+      "position": {
+        "x": 304,
+        "y": 0
+      },
+      "props": {},
+      "group_id": "ra"
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "app",
+      "position": {
+        "x": 608,
+        "y": 0
+      },
+      "props": {
+        "instances": 2
+      },
+      "group_id": "ra"
+    },
+    {
+      "id": "cron",
+      "kind": "scheduler",
+      "flavour": "airflow",
+      "label": "cron",
+      "position": {
+        "x": 0,
+        "y": 112
+      },
+      "props": {
+        "interval_s": 86400
+      },
+      "group_id": "rb"
+    },
+    {
+      "id": "exporter",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "exporter",
+      "position": {
+        "x": 608,
+        "y": 112
+      },
+      "props": {
+        "instances": 4,
+        "concurrency": 64,
+        "service_ms": 2
+      },
+      "group_id": "rb"
+    },
+    {
+      "id": "primary",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "primary",
+      "position": {
+        "x": 1216,
+        "y": 0
+      },
+      "props": {
+        "failover_s": 10
+      },
+      "group_id": "ra"
+    },
+    {
+      "id": "replica",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "replica",
+      "position": {
+        "x": 1216,
+        "y": 112
+      },
+      "props": {
+        "failover_s": 10
+      },
+      "group_id": "rb"
+    },
+    {
+      "id": "pages",
+      "kind": "queue",
+      "flavour": "rabbitmq",
+      "label": "pages",
+      "position": {
+        "x": 912,
+        "y": 0
+      },
+      "props": {},
+      "group_id": "rb"
+    },
+    {
+      "id": "dns",
+      "kind": "dns",
+      "flavour": "route53",
+      "label": "Shop DNS",
+      "position": {
+        "x": 304,
+        "y": -112
+      },
+      "props": {
+        "ttl_s": 30
+      },
+      "group_id": null
+    },
+    {
+      "id": "lb2",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "lb (B)",
+      "position": {
+        "x": 304,
+        "y": 224
+      },
+      "props": {},
+      "group_id": "rb"
+    },
+    {
+      "id": "app2",
+      "kind": "app",
+      "flavour": "go",
+      "label": "app (B)",
+      "position": {
+        "x": 608,
+        "y": 224
+      },
+      "props": {
+        "instances": 2
+      },
+      "group_id": "rb"
+    },
+    {
+      "id": "standby",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Orders standby (B)",
+      "position": {
+        "x": 1216,
+        "y": 224
+      },
+      "props": {
+        "failover_s": 10
+      },
+      "group_id": "rb"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-lb-app-http",
+      "from": "lb",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-primary-query",
+      "from": "app",
+      "to": "primary",
+      "protocol": "query"
+    },
+    {
+      "id": "e-cron-pages-publish",
+      "from": "cron",
+      "to": "pages",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-pages-exporter-consume",
+      "from": "pages",
+      "to": "exporter",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-exporter-replica-query",
+      "from": "exporter",
+      "to": "replica",
+      "protocol": "query"
+    },
+    {
+      "id": "e-primary-replica-replicate",
+      "from": "primary",
+      "to": "replica",
+      "protocol": "replicate"
+    },
+    {
+      "id": "e-users-dns-http",
+      "from": "users",
+      "to": "dns",
+      "protocol": "http"
+    },
+    {
+      "id": "e-dns-lb-http",
+      "from": "dns",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e-dns-lb2-http",
+      "from": "dns",
+      "to": "lb2",
+      "protocol": "http"
+    },
+    {
+      "id": "e-lb2-app2-http",
+      "from": "lb2",
+      "to": "app2",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app2-standby-query",
+      "from": "app2",
+      "to": "standby",
+      "protocol": "query"
+    },
+    {
+      "id": "e-primary-standby-replicate",
+      "from": "primary",
+      "to": "standby",
+      "protocol": "replicate"
+    }
+  ],
+  "groups": [
+    {
+      "id": "ra",
+      "kind": "region",
+      "label": "us-east",
+      "position": {
+        "x": 264,
+        "y": -40
+      },
+      "size": {
+        "w": 1200,
+        "h": 120
+      },
+      "parent_id": null
+    },
+    {
+      "id": "rb",
+      "kind": "region",
+      "label": "us-west",
+      "position": {
+        "x": -40,
+        "y": 80
+      },
+      "size": {
+        "w": 1504,
+        "h": 260
+      },
+      "parent_id": null
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

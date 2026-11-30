@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the events"
+title_es = "Diez veces los eventos"
+brief = "The app is bundled with a popular phone, and events grow tenfold, to 50,000 a second at peak, with launch day tripling that. The dashboard must stay just as fresh and count just as many late events. Think about which parts of the pipeline grow with the events and which ones hit a ceiling of their own."
+brief_es = "La app viene preinstalada en un móvil popular y los eventos se multiplican por diez, hasta 50.000 por segundo en el pico, y el día de lanzamiento triplica esa cifra. El panel debe seguir igual de fresco y contar igual de bien los eventos tardíos. Piensa qué partes del pipeline crecen con los eventos y cuáles chocan con un techo propio."
+traffic_x = 10
+budget_x = 5
+
+[[twist]]
+id = "half-budget"
+title = "Half the budget"
+title_es = "La mitad del presupuesto"
+brief = "Finance cuts the analytics budget in half, to $1,050 a month, and the dashboard must keep the same freshness, the same late-event limit and survive the same launch day. Think about how much spare capacity the pipeline really needs, and where a short backlog is acceptable."
+brief_es = "Finanzas recorta a la mitad el presupuesto de analítica, hasta 1.050 $ al mes, y el panel debe mantener la misma frescura, el mismo límite de eventos tardíos y aguantar el mismo día de lanzamiento. Piensa cuánta capacidad de sobra necesita de verdad el pipeline y dónde es aceptable una cola breve."
+budget_x = 0.5

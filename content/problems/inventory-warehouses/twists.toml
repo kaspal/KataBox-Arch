@@ -1,0 +1,21 @@
+[[twist]]
+id = "bigger-drop"
+title = "A bigger drop"
+title_es = "Un lanzamiento mayor"
+brief = "A famous designer's sneaker goes on sale, and the drop brings ten times the normal traffic for 30 seconds instead of five. The budget stays the same, and the last units still have to be sold once. Work out where twice the rush lands: which requests a cache can take, which ones always reach the table, and how much room one hot record's partition has."
+brief_es = "Sale a la venta la zapatilla de un diseñador famoso, y el lanzamiento trae diez veces el tráfico normal durante 30 segundos en lugar de cinco. El presupuesto no cambia, y las últimas unidades se tienen que vender una sola vez. Averigua dónde cae el doble de avalancha: qué peticiones puede atender una caché, cuáles llegan siempre a la tabla y cuánto margen tiene la partición de un registro muy buscado."
+tests = [
+  { id = "normal", name = "A normal day", name_es = "Un día normal" },
+  { id = "drop", name = "A sneaker drop at ten times the traffic", name_es = "Un lanzamiento de zapatillas a diez veces el tráfico", hidden = true, traffic = { spike = { at = 15, x = 10, for = 30 } } },
+  { id = "last-units", name = "The last units of a hot item", name_es = "Las últimas unidades de un artículo popular", hidden = true, type_multipliers = { reserve = 2 }, pass = { conflicts = 0 } },
+]
+
+[[twist]]
+id = "lose-region"
+title = "Lose a Region"
+title_es = "Perder una región"
+brief = "Twenty seconds into every test, the cloud Region that holds your stock table's primary goes dark for 30 seconds. Shoppers keep browsing and ordering, and an order in the switch may fail, but a unit must still never be sold twice. Think about where a second copy of the stock lives, which copy takes the orders while the first is gone, and how shoppers reach it."
+brief_es = "A los veinte segundos de cada prueba, la región de la nube que guarda el primario de tu tabla de stock se apaga durante 30 segundos. Los compradores siguen mirando y pidiendo, y un pedido puede fallar durante el cambio, pero una unidad nunca se puede vender dos veces. Piensa en dónde vive una segunda copia del stock, qué copia recibe los pedidos mientras falta la primera y cómo llegan a ella los compradores."
+budget_x = 2
+chaos = [{ partition = { zone = "@primary", at = 20, for = 30 } }]
+pass = { error_rate = 0.06, availability = 0.94 }

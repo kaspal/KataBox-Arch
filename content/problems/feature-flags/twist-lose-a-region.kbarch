@@ -1,0 +1,236 @@
+{
+  "schema_version": 4,
+  "id": "feature-flags-twist-lose-a-region",
+  "name": "Feature Flags (twist: Lose a Region)",
+  "problem_id": "feature-flags",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Services",
+      "position": {
+        "x": 520,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer (us-east)",
+      "position": {
+        "x": 260,
+        "y": 378
+      },
+      "props": {},
+      "group_id": "us"
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Flags API (us-east)",
+      "position": {
+        "x": 260,
+        "y": 548
+      },
+      "props": {
+        "instances": 10
+      },
+      "group_id": "us"
+    },
+    {
+      "id": "cache",
+      "kind": "cache",
+      "flavour": "redis",
+      "label": "Flag cache (us-east)",
+      "position": {
+        "x": 520,
+        "y": 548
+      },
+      "props": {
+        "ttl_s": 3
+      },
+      "group_id": "us"
+    },
+    {
+      "id": "db",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Flags DB (primary)",
+      "position": {
+        "x": 260,
+        "y": 718
+      },
+      "props": {},
+      "group_id": "us"
+    },
+    {
+      "id": "db_r",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Flags DB replica (eu-west)",
+      "position": {
+        "x": 840,
+        "y": 718
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "dns",
+      "kind": "dns",
+      "flavour": "route53",
+      "label": "DNS",
+      "position": {
+        "x": 520,
+        "y": 170
+      },
+      "props": {
+        "ttl_s": 30
+      },
+      "group_id": null
+    },
+    {
+      "id": "lb_eu",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer (eu-west)",
+      "position": {
+        "x": 840,
+        "y": 378
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "api_eu",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Flags API (eu-west)",
+      "position": {
+        "x": 840,
+        "y": 548
+      },
+      "props": {
+        "instances": 10
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "cache_eu",
+      "kind": "cache",
+      "flavour": "redis",
+      "label": "Flag cache (eu-west)",
+      "position": {
+        "x": 1100,
+        "y": 548
+      },
+      "props": {
+        "ttl_s": 3
+      },
+      "group_id": "eu"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "lb",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e2",
+      "from": "api",
+      "to": "cache",
+      "protocol": "query"
+    },
+    {
+      "id": "e3",
+      "from": "api",
+      "to": "db",
+      "protocol": "query"
+    },
+    {
+      "id": "e4",
+      "from": "db",
+      "to": "db_r",
+      "protocol": "replicate"
+    },
+    {
+      "id": "e5",
+      "from": "client",
+      "to": "dns",
+      "protocol": "http"
+    },
+    {
+      "id": "e6",
+      "from": "dns",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e7",
+      "from": "dns",
+      "to": "lb_eu",
+      "protocol": "http"
+    },
+    {
+      "id": "e8",
+      "from": "lb_eu",
+      "to": "api_eu",
+      "protocol": "http"
+    },
+    {
+      "id": "e9",
+      "from": "api_eu",
+      "to": "cache_eu",
+      "protocol": "query"
+    },
+    {
+      "id": "e10",
+      "from": "api_eu",
+      "to": "db_r",
+      "protocol": "query"
+    }
+  ],
+  "groups": [
+    {
+      "id": "us",
+      "kind": "region",
+      "label": "us-east",
+      "position": {
+        "x": 232,
+        "y": 334
+      },
+      "size": {
+        "w": 524,
+        "h": 544
+      },
+      "parent_id": null
+    },
+    {
+      "id": "eu",
+      "kind": "region",
+      "label": "eu-west",
+      "position": {
+        "x": 812,
+        "y": 334
+      },
+      "size": {
+        "w": 524,
+        "h": 544
+      },
+      "parent_id": null
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

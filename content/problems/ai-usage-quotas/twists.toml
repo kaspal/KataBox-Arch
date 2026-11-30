@@ -1,0 +1,15 @@
+[[twist]]
+id = "model-limit-cut"
+title = "The model provider cuts your limit"
+title_es = "El proveedor del modelo te recorta el límite"
+brief = "Twenty seconds in, the model provider cuts your shared account to 300,000 tokens a minute for a full minute, well under what your customers use together. Every customer is inside their own quota, yet their calls start coming back refused. Think about where those calls could still be answered, and what tries them again before a customer sees an error."
+brief_es = "A los veinte segundos, el proveedor del modelo recorta tu cuenta compartida a 300.000 tokens por minuto durante un minuto entero, muy por debajo de lo que tus clientes usan juntos. Todos los clientes están dentro de su cuota, y aun así sus llamadas empiezan a volver rechazadas. Piensa dónde podrían responderse todavía esas llamadas, y qué las vuelve a intentar antes de que un cliente vea un error."
+chaos = [{ model_rate = { kind = "infer", same_flavour = true, at = 20, for = 60, tpm = 300000 } }]
+
+[[twist]]
+id = "eu-usage"
+title = "Customer data stays in the EU"
+title_es = "Los datos de los clientes se quedan en la UE"
+brief = "Your API is now sold to European companies, and their contracts say prompts, answers and usage records are stored and processed only in the EU. A call leaves a trail beyond the model: the record that bills it travels on to the invoices. Think about every card that holds or processes a call or its record."
+brief_es = "Tu API ahora se vende a empresas europeas, y sus contratos dicen que los prompts, las respuestas y los registros de uso se guardan y se procesan solo en la UE. Una llamada deja un rastro más allá del modelo: el registro que la factura sigue camino de las facturas. Piensa en cada tarjeta que guarda o procesa una llamada o su registro."
+residency = "eu"

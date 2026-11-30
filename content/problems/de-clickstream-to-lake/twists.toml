@@ -1,0 +1,16 @@
+[[twist]]
+id = "half-budget"
+title = "Half the budget"
+title_es = "La mitad del presupuesto"
+brief = "The analytics team's budget is cut in half for next year. Clicks still have to land in the lake, none may be lost, and the dashboards still have to refresh in time on a launch day. Think about what the dashboards really pay for when they scan the lake, and whether the card that does the scanning has to be the one you picked."
+brief_es = "El presupuesto del equipo de analítica se reduce a la mitad para el año que viene. Los clics tienen que seguir llegando al lago, no se puede perder ninguno, y los paneles tienen que seguir refrescándose a tiempo en un día de lanzamiento. Piensa en qué pagan de verdad los paneles cuando escanean el lago y en si la tarjeta que escanea tiene que ser la que elegiste."
+budget_x = 0.5
+
+[[twist]]
+id = "ten-x"
+title = "Ten times the clicks"
+title_es = "Diez veces los clics"
+brief = "The tracking snippet ships on every partner site: ten times the click batches and ten times the dashboard refreshes, launch days included. The table still holds the same year of history per refresh. Think about which costs follow the clicks and which follow the scans, and what Kafka and Flink need so a launch day's backlog never builds."
+brief_es = "El fragmento de seguimiento se instala en todos los sitios de los socios: diez veces los lotes de clics y diez veces los refrescos de los paneles, días de lanzamiento incluidos. Cada refresco sigue leyendo el mismo año de historial de la tabla. Piensa en qué costes siguen a los clics y cuáles a los escaneos, y en qué necesitan Kafka y Flink para que en un día de lanzamiento nunca se acumule trabajo."
+traffic_x = 10
+budget_x = 8

@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "id": "ai-spot-training-twist-eu-data",
+  "name": "Nightly retraining (twist: Training data stays in the EU)",
+  "problem_id": "ai-spot-training",
+  "nodes": [
+    {
+      "id": "trainer",
+      "kind": "batch",
+      "flavour": "sagemaker_training",
+      "label": "Nightly training (GPUs)",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {
+        "instances": 60,
+        "spot_share": 75,
+        "checkpoint": true
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "data",
+      "kind": "object",
+      "flavour": "s3",
+      "label": "Training data and models",
+      "position": {
+        "x": 0,
+        "y": 170
+      },
+      "props": {},
+      "group_id": "eu"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-trainer-data-query",
+      "from": "trainer",
+      "to": "data",
+      "protocol": "query"
+    }
+  ],
+  "groups": [
+    {
+      "id": "eu",
+      "kind": "region",
+      "label": "eu-west",
+      "position": {
+        "x": -40,
+        "y": -50
+      },
+      "size": {
+        "w": 280,
+        "h": 340
+      },
+      "parent_id": null,
+      "region_tag": "eu"
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

@@ -1,0 +1,17 @@
+[[twist]]
+id = "scanner-outage"
+title = "The scanner goes down"
+title_es = "Se cae el analizador"
+brief = "Twenty seconds into every test, the malware scanning provider stops answering for 30 seconds. Uploads keep finishing, and every one of them must still be scanned and published once the provider is back: no scan may be dropped or dead-lettered. Think about what happens to a scan job each time the provider refuses it, and how quickly the pile left by the outage clears."
+brief_es = "A los veinte segundos de cada prueba, el proveedor de análisis de malware deja de responder durante 30 segundos. Las subidas siguen terminando, y cada una se tiene que analizar y publicar igualmente cuando el proveedor vuelva: no se puede perder ni mandar a la cola de mensajes fallidos ningún análisis. Piensa en qué le pasa a un trabajo de análisis cada vez que el proveedor lo rechaza, y en lo rápido que se vacía la pila que deja la caída."
+chaos = [{ external = { name = "scanner", at = 20, for = 30, down = true } }]
+
+[[twist]]
+id = "lose-region"
+title = "Lose a Region"
+title_es = "Perder una región"
+brief = "Twenty seconds into every test, the cloud Region that holds your database's primary goes dark for 30 seconds. People keep uploading, downloading and sharing, and only the requests caught in the switch may fail. Think about where second copies of the links and the files live, how long it takes before the copy accepts writes, and how senders and recipients reach the Region that is still up."
+brief_es = "A los veinte segundos de cada prueba, la región de la nube que guarda el primario de tu base de datos se apaga durante 30 segundos. La gente sigue subiendo, descargando y compartiendo, y solo pueden fallar las peticiones que pillen el cambio. Piensa en dónde viven las segundas copias de los enlaces y de los archivos, cuánto tarda la copia en aceptar escrituras y cómo llegan los remitentes y los destinatarios a la región que sigue en pie."
+budget_x = 2
+chaos = [{ partition = { zone = "@primary", at = 20, for = 30 } }]
+pass = { error_rate = 0.05, availability = 0.95 }

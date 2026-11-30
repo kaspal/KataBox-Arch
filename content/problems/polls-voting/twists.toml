@@ -1,0 +1,28 @@
+[[twist]]
+id = "long-vote"
+title = "A longer vote"
+title_es = "Una votación más larga"
+brief = "The final of the season keeps the voting window open for 40 seconds instead of 20, at the same fifteen-fold rush. Every vote still has to be recorded within 30 seconds, once and only once. Think about how fast the backlog grows while the window is open, and how fast it has to shrink."
+brief_es = "La final de la temporada mantiene abierta la votación 40 segundos en lugar de 20, con la misma avalancha de quince veces el tráfico. Cada voto se tiene que registrar igualmente en menos de 30 segundos, una vez y solo una. Piensa a qué velocidad crece la cola pendiente mientras la votación está abierta, y a qué velocidad tiene que bajar."
+
+[[twist.tests]]
+id = "normal"
+name = "An evening with the show on air"
+name_es = "Una noche con el programa en directo"
+
+[[twist.tests]]
+id = "long-vote"
+name = "The final: \"vote now\" for 40 seconds"
+name_es = "La final: «vota ahora» durante 40 segundos"
+hidden = true
+duration_s = 110
+traffic = { spike = { at = 20, x = 15, for = 40 } }
+pass = { p95_ms = 30000, conflicts = 0 }
+
+[[twist]]
+id = "eu-votes"
+title = "Votes stay in the EU"
+title_es = "Los votos se quedan en la UE"
+brief = "The show is sold to a European broadcaster, and a regulator rules that viewers' votes are personal data that must stay in the EU. Every vote and every look at the totals must be handled by queues, stores and caches in Regions tagged `eu`. Think about every card a vote passes through or rests in."
+brief_es = "El programa se vende a una cadena europea, y un regulador decide que los votos de los espectadores son datos personales que se deben quedar en la UE. Cada voto y cada consulta de los totales los tienen que manejar colas, almacenes y cachés de Regiones con la etiqueta `eu`. Piensa en cada tarjeta por la que pasa o en la que se queda un voto."
+residency = "eu"

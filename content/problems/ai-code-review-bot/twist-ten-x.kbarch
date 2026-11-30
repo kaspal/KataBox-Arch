@@ -1,0 +1,281 @@
+{
+  "schema_version": 4,
+  "id": "ai-code-review-bot-twist-ten-x",
+  "name": "Code review bot (twist: Ten times the pull requests)",
+  "problem_id": "ai-code-review-bot",
+  "nodes": [
+    {
+      "id": "githost",
+      "kind": "client",
+      "flavour": "partner_server",
+      "label": "Git host webhooks",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {
+        "rps": 3,
+        "timeout_ms": 10000
+      },
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer",
+      "position": {
+        "x": 0,
+        "y": 112
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "receiver",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Webhook receiver",
+      "position": {
+        "x": 0,
+        "y": 224
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "queue",
+      "kind": "queue",
+      "flavour": "sqs",
+      "label": "Review queue",
+      "position": {
+        "x": 0,
+        "y": 336
+      },
+      "props": {
+        "max_retries": 10
+      },
+      "group_id": null
+    },
+    {
+      "id": "dlq",
+      "kind": "dlq",
+      "flavour": "generic",
+      "label": "Failed reviews",
+      "position": {
+        "x": 304,
+        "y": 336
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "reviewers",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Review workers",
+      "position": {
+        "x": 0,
+        "y": 448
+      },
+      "props": {
+        "instances": 12,
+        "concurrency": 32
+      },
+      "group_id": null
+    },
+    {
+      "id": "model",
+      "kind": "infer",
+      "flavour": "claude_api",
+      "label": "Review model",
+      "position": {
+        "x": 0,
+        "y": 560
+      },
+      "props": {
+        "model_type": "chat",
+        "rpm": 2000,
+        "tpm": 1200000
+      },
+      "group_id": null
+    },
+    {
+      "id": "model2",
+      "kind": "infer",
+      "flavour": "claude_api",
+      "label": "Claude API (key 2)",
+      "position": {
+        "x": 304,
+        "y": 560
+      },
+      "props": {
+        "model_type": "chat",
+        "rpm": 2000,
+        "tpm": 1200000
+      },
+      "group_id": null
+    },
+    {
+      "id": "model3",
+      "kind": "infer",
+      "flavour": "claude_api",
+      "label": "Claude API (key 3)",
+      "position": {
+        "x": 608,
+        "y": 560
+      },
+      "props": {
+        "model_type": "chat",
+        "rpm": 2000,
+        "tpm": 1200000
+      },
+      "group_id": null
+    },
+    {
+      "id": "model4",
+      "kind": "infer",
+      "flavour": "claude_api",
+      "label": "Claude API (key 4)",
+      "position": {
+        "x": 912,
+        "y": 560
+      },
+      "props": {
+        "model_type": "chat",
+        "rpm": 2000,
+        "tpm": 1200000
+      },
+      "group_id": null
+    },
+    {
+      "id": "model5",
+      "kind": "infer",
+      "flavour": "claude_api",
+      "label": "Claude API (key 5)",
+      "position": {
+        "x": 1216,
+        "y": 560
+      },
+      "props": {
+        "model_type": "chat",
+        "rpm": 2000,
+        "tpm": 1200000
+      },
+      "group_id": null
+    },
+    {
+      "id": "model6",
+      "kind": "infer",
+      "flavour": "claude_api",
+      "label": "Claude API (key 6)",
+      "position": {
+        "x": 1520,
+        "y": 560
+      },
+      "props": {
+        "model_type": "chat",
+        "rpm": 2000,
+        "tpm": 1200000
+      },
+      "group_id": null
+    },
+    {
+      "id": "model7",
+      "kind": "infer",
+      "flavour": "claude_api",
+      "label": "Claude API (key 7)",
+      "position": {
+        "x": 1824,
+        "y": 560
+      },
+      "props": {
+        "model_type": "chat",
+        "rpm": 2000,
+        "tpm": 1200000
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-githost-lb-http",
+      "from": "githost",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e-lb-receiver-http",
+      "from": "lb",
+      "to": "receiver",
+      "protocol": "http"
+    },
+    {
+      "id": "e-receiver-queue-publish",
+      "from": "receiver",
+      "to": "queue",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-queue-dlq-publish",
+      "from": "queue",
+      "to": "dlq",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-queue-reviewers-consume",
+      "from": "queue",
+      "to": "reviewers",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-reviewers-model-http",
+      "from": "reviewers",
+      "to": "model",
+      "protocol": "http"
+    },
+    {
+      "id": "e-reviewers-model2-http",
+      "from": "reviewers",
+      "to": "model2",
+      "protocol": "http"
+    },
+    {
+      "id": "e-reviewers-model3-http",
+      "from": "reviewers",
+      "to": "model3",
+      "protocol": "http"
+    },
+    {
+      "id": "e-reviewers-model4-http",
+      "from": "reviewers",
+      "to": "model4",
+      "protocol": "http"
+    },
+    {
+      "id": "e-reviewers-model5-http",
+      "from": "reviewers",
+      "to": "model5",
+      "protocol": "http"
+    },
+    {
+      "id": "e-reviewers-model6-http",
+      "from": "reviewers",
+      "to": "model6",
+      "protocol": "http"
+    },
+    {
+      "id": "e-reviewers-model7-http",
+      "from": "reviewers",
+      "to": "model7",
+      "protocol": "http"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

@@ -1,0 +1,30 @@
+[[twist]]
+id = "provider-down"
+title = "The email provider goes down"
+title_es = "Se cae el proveedor de correo"
+brief = "The email provider stops accepting messages for a minute and a half, on a normal day and on launch day. Sign-ups must keep working, and every verification email must still go out once the provider is back, late but not lost. Think about what happens to a message each time its send fails, and how long it is willing to keep trying."
+brief_es = "El proveedor de correo deja de aceptar mensajes durante un minuto y medio, en un día normal y en el día de lanzamiento. Las altas deben seguir funcionando, y cada correo de verificación debe salir igualmente cuando el proveedor vuelva, tarde pero sin perderse. Piensa en qué le pasa a un mensaje cada vez que su envío falla, y cuánto tiempo está dispuesto a seguir intentándolo."
+chaos = [{ external = { name = "email", at = 20, for = 90, down = true } }]
+pass = { p95_ms = 180000 }
+
+[[twist.tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+duration_s = 180
+
+[[twist.tests]]
+id = "launch"
+name = "Launch day: twice the signups for a minute"
+name_es = "Día de lanzamiento: el doble de altas durante un minuto"
+hidden = true
+duration_s = 180
+traffic = { spike = { at = 20, x = 2, for = 60 } }
+
+[[twist]]
+id = "eu-accounts"
+title = "Accounts stay in the EU"
+title_es = "Las cuentas se quedan en la UE"
+brief = "The product launches only in Europe, and the privacy team rules that accounts, tokens and the emails waiting to be sent must be stored and processed only in Regions in the EU. Normal days and launch day are the same as before. Decide where the database, the queue and the mailers run now."
+brief_es = "El producto se lanza solo en Europa, y el equipo de privacidad decide que las cuentas, los tokens y los correos pendientes de envío solo se pueden guardar y procesar en regiones de la UE. Los días normales y el día de lanzamiento son los mismos que antes. Decide dónde corren ahora la base de datos, la cola y los mailers."
+residency = "eu"

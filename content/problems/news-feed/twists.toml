@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the traffic"
+title_es = "Diez veces el tráfico"
+brief = "The network takes off in a new country, and peak traffic is ten times what it was: ten times the feed opens and ten times the posts, each fanned out to followers' feeds. Some cards only need more copies. Look for the one that every read and every fanned-out write lands on, and ask how it does its work."
+brief_es = "La red despega en un país nuevo, y el tráfico pico es diez veces el de antes: diez veces más aperturas del feed y diez veces más posts, cada uno repartido en los feeds de los seguidores. Algunas tarjetas solo necesitan más copias. Busca aquella en la que caen todas las lecturas y todas las escrituras del reparto, y pregúntate cómo hace su trabajo."
+traffic_x = 10
+budget_x = 5
+
+[[twist]]
+id = "half-budget"
+title = "Half the budget"
+title_es = "La mitad del presupuesto"
+brief = "Finance cuts the infrastructure budget in half, and the traffic stays the same. Every card in your design has to earn its place now. Look at how busy each one really is on the hardest test, and at how much of the cache the readers actually use."
+brief_es = "Finanzas recorta a la mitad el presupuesto de infraestructura, y el tráfico sigue igual. Ahora cada tarjeta de tu diseño tiene que ganarse su sitio. Mira lo ocupada que está de verdad cada una en la prueba más dura, y cuánta caché usan realmente los lectores."
+budget_x = 0.5

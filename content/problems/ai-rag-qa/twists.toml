@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the questions"
+title_es = "Diez veces las preguntas"
+brief = "The docs assistant ships inside the company's main product, and ten times as many questions arrive, with the same surges and the same lost node on launch day. Every model here runs on your own GPUs, so no provider tier is in the way. Think about each stage's share of the work, and what a lost search node now leaves to the one that survives."
+brief_es = "El asistente de documentación se incluye en el producto principal de la empresa, y llegan diez veces más preguntas, con los mismos picos y el mismo nodo perdido el día del lanzamiento. Todos los modelos funcionan aquí en tus propias GPU, así que ningún nivel de proveedor estorba. Piensa en la parte del trabajo de cada etapa, y en lo que un nodo de búsqueda perdido deja ahora al que sobrevive."
+traffic_x = 10
+budget_x = 6
+
+[[twist]]
+id = "eu-docs"
+title = "The docs stay in the EU"
+title_es = "La documentación se queda en la UE"
+brief = "The company's documentation now includes European customers' private manuals, and the contract says they must stay in EU Regions, with every copy and index made from them. Nothing about the traffic changes. Think about every place the documents, or the vectors made from them, are kept."
+brief_es = "La documentación de la empresa incluye ahora manuales privados de clientes europeos, y el contrato dice que tienen que quedarse en regiones de la UE, con cada copia e índice que se haga con ellos. El tráfico no cambia. Piensa en cada sitio donde se guardan los documentos, o los vectores hechos con ellos."
+residency = "eu"

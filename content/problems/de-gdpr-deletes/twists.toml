@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the requests"
+title_es = "Diez veces las peticiones"
+brief = "A new privacy law in a large market makes erasure a one-click button, and deletion requests grow tenfold, to 200 a second at peak. The viral story and the slow lake rewrites still happen, on top of it. Think about which store limits how fast deletions finish, and how many deletions are in flight when a store slows down."
+brief_es = "Una nueva ley de privacidad en un mercado grande convierte el borrado en un botón de un clic, y las peticiones se multiplican por diez, hasta 200 por segundo en el pico. La noticia viral y las reescrituras lentas del lago siguen ocurriendo, encima de eso. Piensa qué almacén limita lo rápido que terminan los borrados y cuántos borrados hay en curso cuando un almacén se ralentiza."
+traffic_x = 10
+budget_x = 6
+
+[[twist]]
+id = "eu-rule"
+title = "EU data stays in the EU"
+title_es = "Los datos de la UE se quedan en la UE"
+brief = "The regulator adds a condition: the deletion requests are personal data too, and they and every store they touch must stay in EU Regions. The volume, the viral story and the slow lake don't change. Think about every card a deletion passes through, not only the stores it deletes from."
+brief_es = "El regulador añade una condición: las peticiones de borrado también son datos personales, y ellas y cada almacén que tocan deben quedarse en regiones de la UE. El volumen, la noticia viral y el lago lento no cambian. Piensa en cada tarjeta por la que pasa un borrado, no solo en los almacenes de los que borra."
+residency = "eu"

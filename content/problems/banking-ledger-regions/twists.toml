@@ -1,0 +1,15 @@
+[[twist]]
+id = "half-budget"
+title = "Half the budget"
+title_es = "La mitad del presupuesto"
+brief = "The bank's board cuts the platform budget in half for next year. The rules don't change: no confirmed posting may be lost, and a cut-off Region must never run a second ledger. Think about which Regions really need every part of your design, and what each part is there to protect."
+brief_es = "El consejo del banco recorta a la mitad el presupuesto de la plataforma para el año que viene. Las reglas no cambian: no se puede perder ningún apunte confirmado, y una región aislada nunca puede llevar un segundo libro mayor. Piensa qué regiones necesitan de verdad cada parte de tu diseño, y qué protege cada parte."
+budget_x = 0.5
+
+[[twist]]
+id = "eu-ledger"
+title = "The ledger stays in the EU"
+title_es = "El libro mayor se queda en la UE"
+brief = "The bank gets a European licence, and its regulator says that every account and every posting must stay in EU Regions. The ledger must still survive losing a Region, or being cut off from one, without losing money or splitting in two. Think about where your quorum's members live."
+brief_es = "El banco obtiene una licencia europea, y su regulador dice que cada cuenta y cada apunte tienen que quedarse en regiones de la UE. El libro mayor tiene que seguir sobreviviendo a la pérdida de una región, o a quedar aislado de una, sin perder dinero ni partirse en dos. Piensa dónde viven los miembros de tu quórum."
+residency = "eu"

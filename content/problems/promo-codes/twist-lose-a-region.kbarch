@@ -1,0 +1,444 @@
+{
+  "schema_version": 4,
+  "id": "promo-codes-twist-lose-a-region",
+  "name": "Promo Codes (twist: Lose a Region)",
+  "problem_id": "promo-codes",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "client",
+      "position": {
+        "x": 1130,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "lb",
+      "position": {
+        "x": 260,
+        "y": 378
+      },
+      "props": {},
+      "group_id": "us"
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "app",
+      "position": {
+        "x": 260,
+        "y": 548
+      },
+      "props": {
+        "instances": 2
+      },
+      "group_id": "us"
+    },
+    {
+      "id": "cache",
+      "kind": "cache",
+      "flavour": "redis",
+      "label": "cache",
+      "position": {
+        "x": 260,
+        "y": 718
+      },
+      "props": {
+        "memory_gb": 0.5,
+        "ttl_s": 60
+      },
+      "group_id": "us"
+    },
+    {
+      "id": "db-a",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "db-a",
+      "position": {
+        "x": 260,
+        "y": 888
+      },
+      "props": {
+        "conditional_writes": true,
+        "failover_s": 5
+      },
+      "group_id": "us"
+    },
+    {
+      "id": "db-b",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "db-b",
+      "position": {
+        "x": 840,
+        "y": 888
+      },
+      "props": {
+        "conditional_writes": true,
+        "failover_s": 5
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "dns",
+      "kind": "dns",
+      "flavour": "route53",
+      "label": "dns",
+      "position": {
+        "x": 1130,
+        "y": 170
+      },
+      "props": {
+        "ttl_s": 30
+      },
+      "group_id": null
+    },
+    {
+      "id": "lb-eu",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "lb-eu",
+      "position": {
+        "x": 840,
+        "y": 378
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "app-eu",
+      "kind": "app",
+      "flavour": "go",
+      "label": "app-eu",
+      "position": {
+        "x": 840,
+        "y": 548
+      },
+      "props": {
+        "instances": 2
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "cache-eu",
+      "kind": "cache",
+      "flavour": "redis",
+      "label": "cache-eu",
+      "position": {
+        "x": 840,
+        "y": 718
+      },
+      "props": {
+        "memory_gb": 0.5,
+        "ttl_s": 60
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "lb-ap",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "lb-ap",
+      "position": {
+        "x": 1420,
+        "y": 378
+      },
+      "props": {},
+      "group_id": "ap"
+    },
+    {
+      "id": "app-ap",
+      "kind": "app",
+      "flavour": "go",
+      "label": "app-ap",
+      "position": {
+        "x": 1420,
+        "y": 548
+      },
+      "props": {
+        "instances": 2
+      },
+      "group_id": "ap"
+    },
+    {
+      "id": "cache-ap",
+      "kind": "cache",
+      "flavour": "redis",
+      "label": "cache-ap",
+      "position": {
+        "x": 1420,
+        "y": 718
+      },
+      "props": {
+        "memory_gb": 0.5,
+        "ttl_s": 60
+      },
+      "group_id": "ap"
+    },
+    {
+      "id": "db-c",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "db-c",
+      "position": {
+        "x": 1420,
+        "y": 888
+      },
+      "props": {
+        "conditional_writes": true,
+        "failover_s": 5
+      },
+      "group_id": "ap"
+    },
+    {
+      "id": "lb-sa",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "lb-sa",
+      "position": {
+        "x": 2000,
+        "y": 378
+      },
+      "props": {},
+      "group_id": "sa"
+    },
+    {
+      "id": "app-sa",
+      "kind": "app",
+      "flavour": "go",
+      "label": "app-sa",
+      "position": {
+        "x": 2000,
+        "y": 548
+      },
+      "props": {
+        "instances": 2
+      },
+      "group_id": "sa"
+    },
+    {
+      "id": "cache-sa",
+      "kind": "cache",
+      "flavour": "redis",
+      "label": "cache-sa",
+      "position": {
+        "x": 2000,
+        "y": 718
+      },
+      "props": {
+        "memory_gb": 0.5,
+        "ttl_s": 60
+      },
+      "group_id": "sa"
+    },
+    {
+      "id": "db-d",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "db-d",
+      "position": {
+        "x": 2000,
+        "y": 888
+      },
+      "props": {
+        "conditional_writes": true,
+        "failover_s": 5
+      },
+      "group_id": "sa"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-lb-app-http",
+      "from": "lb",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-cache-query",
+      "from": "app",
+      "to": "cache",
+      "protocol": "query"
+    },
+    {
+      "id": "e-app-db-a-query",
+      "from": "app",
+      "to": "db-a",
+      "protocol": "query"
+    },
+    {
+      "id": "e-db-a-db-b-replicate",
+      "from": "db-a",
+      "to": "db-b",
+      "protocol": "replicate"
+    },
+    {
+      "id": "e4",
+      "from": "client",
+      "to": "dns",
+      "protocol": "http"
+    },
+    {
+      "id": "e5",
+      "from": "dns",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e6",
+      "from": "dns",
+      "to": "lb-eu",
+      "protocol": "http"
+    },
+    {
+      "id": "e7",
+      "from": "lb-eu",
+      "to": "app-eu",
+      "protocol": "http"
+    },
+    {
+      "id": "e8",
+      "from": "app-eu",
+      "to": "cache-eu",
+      "protocol": "query"
+    },
+    {
+      "id": "e9",
+      "from": "app-eu",
+      "to": "db-b",
+      "protocol": "query"
+    },
+    {
+      "id": "e10",
+      "from": "dns",
+      "to": "lb-ap",
+      "protocol": "http"
+    },
+    {
+      "id": "e11",
+      "from": "lb-ap",
+      "to": "app-ap",
+      "protocol": "http"
+    },
+    {
+      "id": "e12",
+      "from": "app-ap",
+      "to": "cache-ap",
+      "protocol": "query"
+    },
+    {
+      "id": "e13",
+      "from": "app-ap",
+      "to": "db-c",
+      "protocol": "query"
+    },
+    {
+      "id": "e14",
+      "from": "db-a",
+      "to": "db-c",
+      "protocol": "replicate"
+    },
+    {
+      "id": "e15",
+      "from": "dns",
+      "to": "lb-sa",
+      "protocol": "http"
+    },
+    {
+      "id": "e16",
+      "from": "lb-sa",
+      "to": "app-sa",
+      "protocol": "http"
+    },
+    {
+      "id": "e17",
+      "from": "app-sa",
+      "to": "cache-sa",
+      "protocol": "query"
+    },
+    {
+      "id": "e18",
+      "from": "app-sa",
+      "to": "db-d",
+      "protocol": "query"
+    },
+    {
+      "id": "e19",
+      "from": "db-a",
+      "to": "db-d",
+      "protocol": "replicate"
+    }
+  ],
+  "groups": [
+    {
+      "id": "us",
+      "kind": "region",
+      "label": "us-east",
+      "position": {
+        "x": 232,
+        "y": 334
+      },
+      "size": {
+        "w": 264,
+        "h": 654
+      },
+      "parent_id": null
+    },
+    {
+      "id": "eu",
+      "kind": "region",
+      "label": "eu-west",
+      "position": {
+        "x": 812,
+        "y": 334
+      },
+      "size": {
+        "w": 264,
+        "h": 654
+      },
+      "parent_id": null
+    },
+    {
+      "id": "ap",
+      "kind": "region",
+      "label": "ap-south",
+      "position": {
+        "x": 1392,
+        "y": 334
+      },
+      "size": {
+        "w": 264,
+        "h": 654
+      },
+      "parent_id": null
+    },
+    {
+      "id": "sa",
+      "kind": "region",
+      "label": "sa-east",
+      "position": {
+        "x": 1972,
+        "y": 334
+      },
+      "size": {
+        "w": 264,
+        "h": 654
+      },
+      "parent_id": null
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

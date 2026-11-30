@@ -1,0 +1,341 @@
+{
+  "schema_version": 4,
+  "id": "comments-twist-lose-a-region",
+  "name": "Comment Threads (twist: Lose a Region)",
+  "problem_id": "comments",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "client",
+      "position": {
+        "x": 840,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "lb",
+      "position": {
+        "x": 260,
+        "y": 378
+      },
+      "props": {},
+      "group_id": "us"
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "app",
+      "position": {
+        "x": 260,
+        "y": 548
+      },
+      "props": {
+        "instances": 4
+      },
+      "group_id": "us"
+    },
+    {
+      "id": "cache",
+      "kind": "cache",
+      "flavour": "redis",
+      "label": "cache",
+      "position": {
+        "x": 260,
+        "y": 718
+      },
+      "props": {
+        "memory_gb": 4,
+        "ttl_s": 300
+      },
+      "group_id": "us"
+    },
+    {
+      "id": "db",
+      "kind": "nosql",
+      "flavour": "cassandra",
+      "label": "db",
+      "position": {
+        "x": 260,
+        "y": 888
+      },
+      "props": {
+        "partitions": 1
+      },
+      "group_id": "us"
+    },
+    {
+      "id": "dns",
+      "kind": "dns",
+      "flavour": "route53",
+      "label": "dns",
+      "position": {
+        "x": 840,
+        "y": 170
+      },
+      "props": {
+        "ttl_s": 30
+      },
+      "group_id": null
+    },
+    {
+      "id": "lb-eu",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "lb-eu",
+      "position": {
+        "x": 840,
+        "y": 378
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "app-eu",
+      "kind": "app",
+      "flavour": "go",
+      "label": "app-eu",
+      "position": {
+        "x": 840,
+        "y": 548
+      },
+      "props": {
+        "instances": 4
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "cache-eu",
+      "kind": "cache",
+      "flavour": "redis",
+      "label": "cache-eu",
+      "position": {
+        "x": 840,
+        "y": 718
+      },
+      "props": {
+        "memory_gb": 4,
+        "ttl_s": 300
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "db-eu",
+      "kind": "nosql",
+      "flavour": "cassandra",
+      "label": "db-eu",
+      "position": {
+        "x": 840,
+        "y": 888
+      },
+      "props": {
+        "partitions": 1
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "lb-ap",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "lb-ap",
+      "position": {
+        "x": 1420,
+        "y": 378
+      },
+      "props": {},
+      "group_id": "ap"
+    },
+    {
+      "id": "app-ap",
+      "kind": "app",
+      "flavour": "go",
+      "label": "app-ap",
+      "position": {
+        "x": 1420,
+        "y": 548
+      },
+      "props": {
+        "instances": 4
+      },
+      "group_id": "ap"
+    },
+    {
+      "id": "cache-ap",
+      "kind": "cache",
+      "flavour": "redis",
+      "label": "cache-ap",
+      "position": {
+        "x": 1420,
+        "y": 718
+      },
+      "props": {
+        "memory_gb": 4,
+        "ttl_s": 300
+      },
+      "group_id": "ap"
+    },
+    {
+      "id": "db-ap",
+      "kind": "nosql",
+      "flavour": "cassandra",
+      "label": "db-ap",
+      "position": {
+        "x": 1420,
+        "y": 888
+      },
+      "props": {
+        "partitions": 1
+      },
+      "group_id": "ap"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-lb-app-http",
+      "from": "lb",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-cache-query",
+      "from": "app",
+      "to": "cache",
+      "protocol": "query"
+    },
+    {
+      "id": "e-app-db-query",
+      "from": "app",
+      "to": "db",
+      "protocol": "query"
+    },
+    {
+      "id": "e3",
+      "from": "client",
+      "to": "dns",
+      "protocol": "http"
+    },
+    {
+      "id": "e4",
+      "from": "dns",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e5",
+      "from": "dns",
+      "to": "lb-eu",
+      "protocol": "http"
+    },
+    {
+      "id": "e6",
+      "from": "lb-eu",
+      "to": "app-eu",
+      "protocol": "http"
+    },
+    {
+      "id": "e7",
+      "from": "app-eu",
+      "to": "cache-eu",
+      "protocol": "query"
+    },
+    {
+      "id": "e8",
+      "from": "app-eu",
+      "to": "db-eu",
+      "protocol": "query"
+    },
+    {
+      "id": "e9",
+      "from": "db",
+      "to": "db-eu",
+      "protocol": "replicate"
+    },
+    {
+      "id": "e10",
+      "from": "dns",
+      "to": "lb-ap",
+      "protocol": "http"
+    },
+    {
+      "id": "e11",
+      "from": "lb-ap",
+      "to": "app-ap",
+      "protocol": "http"
+    },
+    {
+      "id": "e12",
+      "from": "app-ap",
+      "to": "cache-ap",
+      "protocol": "query"
+    },
+    {
+      "id": "e13",
+      "from": "app-ap",
+      "to": "db-ap",
+      "protocol": "query"
+    },
+    {
+      "id": "e14",
+      "from": "db",
+      "to": "db-ap",
+      "protocol": "replicate"
+    }
+  ],
+  "groups": [
+    {
+      "id": "us",
+      "kind": "region",
+      "label": "us-east",
+      "position": {
+        "x": 232,
+        "y": 334
+      },
+      "size": {
+        "w": 264,
+        "h": 654
+      },
+      "parent_id": null
+    },
+    {
+      "id": "eu",
+      "kind": "region",
+      "label": "eu-west",
+      "position": {
+        "x": 812,
+        "y": 334
+      },
+      "size": {
+        "w": 264,
+        "h": 654
+      },
+      "parent_id": null
+    },
+    {
+      "id": "ap",
+      "kind": "region",
+      "label": "ap-south",
+      "position": {
+        "x": 1392,
+        "y": 334
+      },
+      "size": {
+        "w": 264,
+        "h": 654
+      },
+      "parent_id": null
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

@@ -1,0 +1,16 @@
+[[twist]]
+id = "two-minutes"
+title = "Render in two minutes"
+title_es = "Renderizado en dos minutos"
+brief = "Drivers complain that the traffic layer lags behind the roads, so the render must now finish within 2 minutes of its start instead of 5, on the slow-bucket day too. The budget grows by a quarter. Think about what still sets the job's length once the densest city's cell is split, and how many executors the remaining work needs."
+brief_es = "Los conductores se quejan de que la capa de tráfico va por detrás de las carreteras, así que el renderizado debe terminar ahora en los 2 minutos siguientes a su inicio en vez de 5, también el día en que el bucket va lento. El presupuesto crece una cuarta parte. Piensa qué marca todavía la duración del trabajo cuando la celda de la ciudad más densa ya está dividida, y cuántos ejecutores necesita el trabajo que queda."
+budget_x = 1.25
+pass = { job_deadline_s = 120 }
+
+[[twist]]
+id = "eu-only"
+title = "EU data stays in the EU"
+title_es = "Los datos de la UE se quedan en la UE"
+brief = "The maps product launches in Europe, and the traffic data behind the tiles may only be stored and processed in EU Regions. Every tile load and the render must keep their data in Regions tagged eu. Think about which cards hold or compute the data and where they live, and which ones only pass copies along."
+brief_es = "El producto de mapas se lanza en Europa, y los datos de tráfico que hay detrás de las teselas solo pueden guardarse y procesarse en regiones de la UE. Cada carga de tesela y el renderizado deben mantener sus datos en regiones etiquetadas eu. Piensa qué tarjetas guardan o calculan los datos y dónde viven, y cuáles solo hacen circular copias."
+residency = "eu"

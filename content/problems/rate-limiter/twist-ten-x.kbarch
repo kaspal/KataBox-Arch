@@ -1,0 +1,130 @@
+{
+  "schema_version": 4,
+  "id": "rate-limiter-twist-ten-x",
+  "name": "Rate Limiter (twist: Ten times the traffic)",
+  "problem_id": "rate-limiter",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "API clients",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "limiter",
+      "kind": "ratelimit",
+      "flavour": "envoy",
+      "label": "",
+      "position": {
+        "x": 0,
+        "y": 170
+      },
+      "props": {
+        "burst": 3000,
+        "limit_rps": 1500
+      },
+      "group_id": null
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "",
+      "position": {
+        "x": 0,
+        "y": 340
+      },
+      "props": {
+        "instances": 16
+      },
+      "group_id": null
+    },
+    {
+      "id": "db",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "",
+      "position": {
+        "x": 0,
+        "y": 510
+      },
+      "props": {
+        "shards": 2
+      },
+      "group_id": null
+    },
+    {
+      "id": "db-replica",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Replica",
+      "position": {
+        "x": 260,
+        "y": 510
+      },
+      "props": {
+        "shards": 2
+      },
+      "group_id": null
+    },
+    {
+      "id": "db-replica-2",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Replica 2",
+      "position": {
+        "x": 520,
+        "y": 510
+      },
+      "props": {
+        "shards": 2
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "client",
+      "to": "limiter",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "limiter",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e2",
+      "from": "app",
+      "to": "db",
+      "protocol": "query"
+    },
+    {
+      "id": "e3",
+      "from": "db",
+      "to": "db-replica",
+      "protocol": "replicate"
+    },
+    {
+      "id": "e4",
+      "from": "db",
+      "to": "db-replica-2",
+      "protocol": "replicate"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

@@ -1,0 +1,27 @@
+[[twist]]
+id = "conference"
+title = "Conference day"
+title_es = "Día de congreso"
+brief = "A design conference runs every session on your boards, and each open board has six times the usual watchers, every one of them seeing every stroke as it lands. The strokes themselves barely change. There is a little more money this month. Think about what one stroke now costs the gateways, and how much of their capacity a single busy minute uses."
+brief_es = "Un congreso de diseño lleva todas sus sesiones en tus pizarras, y cada pizarra abierta tiene seis veces los espectadores habituales, y cada uno ve cada trazo en cuanto llega. Los trazos en sí apenas cambian. Este mes hay algo más de dinero. Piensa cuánto les cuesta ahora un trazo a las pasarelas, y cuánto de su capacidad usa un solo minuto con mucho movimiento."
+budget_x = 1.2
+
+[[twist.tests]]
+id = "normal"
+name = "A normal workday"
+name_es = "Una jornada normal"
+
+[[twist.tests]]
+id = "conference"
+name = "Conference day: six times the watchers"
+name_es = "Día de congreso: seis veces los espectadores"
+hidden = true
+type_multipliers = { viewers = 6 }
+
+[[twist]]
+id = "eu-only"
+title = "Boards stay in the EU"
+title_es = "Las pizarras se quedan en la UE"
+brief = "A European ministry adopts the whiteboard for its teams, on one condition: every stroke and every saved board must be stored and relayed only in the EU. Every request must be handled by databases and message buses in Regions tagged `eu`. Think about every card a stroke rests in or passes through on its way to the other viewers."
+brief_es = "Un ministerio europeo adopta la pizarra para sus equipos, con una condición: cada trazo y cada pizarra guardada se deben almacenar y retransmitir solo en la UE. Cada petición la tienen que manejar bases de datos y buses de mensajes de Regiones con la etiqueta `eu`. Piensa en cada tarjeta en la que se queda o por la que pasa un trazo camino de los demás espectadores."
+residency = "eu"

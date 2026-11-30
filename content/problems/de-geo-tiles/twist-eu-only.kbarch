@@ -1,0 +1,106 @@
+{
+  "schema_version": 4,
+  "id": "de-geo-tiles-twist-eu-only",
+  "name": "Geo Tiles Pipeline (twist: EU data stays in the EU)",
+  "problem_id": "de-geo-tiles",
+  "nodes": [
+    {
+      "id": "apps",
+      "kind": "client",
+      "flavour": "mobile",
+      "label": "Map apps",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {
+        "rps": 500
+      },
+      "group_id": null
+    },
+    {
+      "id": "cdn",
+      "kind": "cdn",
+      "flavour": "cloudfront",
+      "label": "Tile CDN",
+      "position": {
+        "x": 304,
+        "y": 0
+      },
+      "props": {
+        "ttl_s": 600
+      },
+      "group_id": null
+    },
+    {
+      "id": "s3",
+      "kind": "object",
+      "flavour": "s3",
+      "label": "Tile bucket",
+      "position": {
+        "x": 608,
+        "y": 0
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "spark",
+      "kind": "batch",
+      "flavour": "spark_emr",
+      "label": "Tile render",
+      "position": {
+        "x": 608,
+        "y": 112
+      },
+      "props": {
+        "instances": 5,
+        "salting": 16
+      },
+      "group_id": "eu"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-apps-cdn-http",
+      "from": "apps",
+      "to": "cdn",
+      "protocol": "http"
+    },
+    {
+      "id": "e-cdn-s3-http",
+      "from": "cdn",
+      "to": "s3",
+      "protocol": "http"
+    },
+    {
+      "id": "e-spark-s3-query",
+      "from": "spark",
+      "to": "s3",
+      "protocol": "query"
+    }
+  ],
+  "groups": [
+    {
+      "id": "eu",
+      "kind": "region",
+      "label": "eu-central",
+      "position": {
+        "x": 548,
+        "y": -60
+      },
+      "size": {
+        "w": 320,
+        "h": 312
+      },
+      "parent_id": null,
+      "region_tag": "eu"
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the posts"
+title_es = "Diez veces las publicaciones"
+brief = "The network signs a deal with a big messaging app, and ten times as many posts arrive, with the same viral spikes on top. Every post must still be checked before it appears. The classifier runs on your own GPUs, so no provider limit is in the way: think about what each GPU can do with more posts at once."
+brief_es = "La red firma un acuerdo con una gran aplicación de mensajería, y llegan diez veces más publicaciones, con los mismos picos virales encima. Cada publicación se tiene que revisar antes de aparecer. El clasificador funciona en tus propias GPU, así que ningún límite de proveedor estorba: piensa qué puede hacer cada GPU con más publicaciones a la vez."
+traffic_x = 10
+budget_x = 4
+
+[[twist]]
+id = "half-budget"
+title = "Half the budget"
+title_es = "La mitad del presupuesto"
+brief = "Finance halves the moderation budget. The posts, the viral spikes and the rule that losing a model server mustn't stop moderation all stay. Think about what your spare capacity is for, and how little of it each test really needs."
+brief_es = "Finanzas recorta a la mitad el presupuesto de moderación. Las publicaciones, los picos virales y la regla de que perder un servidor del modelo no puede parar la moderación se mantienen. Piensa para qué sirve tu capacidad de sobra, y cuánta necesita de verdad cada prueba."
+budget_x = 0.5

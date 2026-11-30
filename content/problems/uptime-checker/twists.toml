@@ -1,0 +1,16 @@
+[[twist]]
+id = "sites-hang"
+title = "A cloud outage hangs most sites"
+title_es = "Una caída de la nube cuelga casi todos los sitios"
+brief = "A large cloud provider has a bad half minute, and most of your customers' sites stop answering at once: every call to them hangs for 20 seconds. Your checks must still report on time, and a hanging site is simply down. A timeout already caps each call; think about what that cap costs when almost every call hits it, and what a checker could do once it is clear the calls are failing."
+brief_es = "Un gran proveedor de nube tiene un mal medio minuto, y casi todos los sitios de tus clientes dejan de responder a la vez: cada llamada se queda colgada 20 segundos. Tus comprobaciones tienen que seguir informando a tiempo, y un sitio colgado simplemente está caído. Un timeout ya limita cada llamada; piensa en lo que cuesta ese límite cuando casi todas las llamadas llegan a él, y en qué podría hacer un comprobador cuando ya está claro que las llamadas fallan."
+chaos = [{ external = { name = "sites", at = 20, for = 30, add_ms = 20000 } }]
+
+[[twist]]
+id = "ten-x"
+title = "Ten times the checks"
+title_es = "Diez veces las comprobaciones"
+brief = "The service signs up ten times the customers, and the clock now fires ten times the checks every second. The shared host still misbehaves, and a hanging site now ties up ten times as many checkers. Work out how many checks are in flight at once on a bad minute, and size for that within the new budget."
+brief_es = "El servicio suma diez veces los clientes, y el reloj lanza ahora diez veces las comprobaciones cada segundo. El hosting compartido sigue fallando, y un sitio colgado ocupa ahora diez veces más comprobadores. Calcula cuántas comprobaciones hay en curso a la vez en un mal minuto y dimensiona para eso dentro del nuevo presupuesto."
+traffic_x = 10
+budget_x = 5

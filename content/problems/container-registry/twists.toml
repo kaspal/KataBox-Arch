@@ -1,0 +1,18 @@
+[[twist]]
+id = "lose-region"
+title = "Lose a Region"
+title_es = "Perder una región"
+brief = "Twenty seconds into every test, the cloud Region that holds your tags database's primary goes dark for 30 seconds, in the middle of a rollout too. Nodes keep pulling layers and resolving tags, and CI keeps pushing. Think about which requests the edge can still answer on its own, where second copies of the tags and the layers live, and how the edge reaches the Region that is still up."
+brief_es = "A los veinte segundos de cada prueba, la región de la nube que guarda el primario de tu base de datos de etiquetas se apaga durante 30 segundos, también en pleno despliegue. Los nodos siguen descargando capas y resolviendo etiquetas, y la CI sigue subiendo. Piensa en qué peticiones puede seguir respondiendo el borde por sí solo, dónde viven las segundas copias de las etiquetas y de las capas, y cómo llega el borde a la región que sigue en pie."
+budget_x = 2
+chaos = [{ partition = { zone = "@primary", at = 20, for = 30 } }]
+pass = { error_rate = 0.03, availability = 0.97 }
+
+[[twist]]
+id = "ten-x"
+title = "Ten times the traffic"
+title_es = "Diez veces el tráfico"
+brief = "The registry becomes the company's only source of images: ten times the pulls, tag lookups and pushes on a normal day, and a rollout ten times as large. The edge still answers most pulls, but every miss, every tag lookup and every push goes through to the origin. Work out what reaches the origin during a cold rollout at this size, and which line of the bill grows fastest."
+brief_es = "El registro pasa a ser la única fuente de imágenes de la empresa: diez veces las descargas, las consultas de etiquetas y las subidas en un día normal, y un despliegue diez veces mayor. El borde sigue respondiendo la mayoría de las descargas, pero cada fallo de caché, cada consulta de etiqueta y cada subida llega al origen. Calcula qué llega al origen durante un despliegue en frío a este tamaño, y qué línea de la factura crece más deprisa."
+traffic_x = 10
+budget_x = 7

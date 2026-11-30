@@ -1,0 +1,163 @@
+{
+  "schema_version": 4,
+  "id": "de-metric-rollups-twist-eu-only",
+  "name": "Raw points plus minute rollups (twist: EU data stays in the EU)",
+  "problem_id": "de-metric-rollups",
+  "nodes": [
+    {
+      "id": "clients",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Agents and Dashboards",
+      "position": {
+        "x": 130,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "nginx",
+      "label": "Metrics LB",
+      "position": {
+        "x": 130,
+        "y": 170
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Metrics API",
+      "position": {
+        "x": 130,
+        "y": 340
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "kafka",
+      "kind": "stream",
+      "flavour": "kafka",
+      "label": "Points Stream",
+      "position": {
+        "x": 130,
+        "y": 510
+      },
+      "props": {
+        "partitions": 16
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "flink",
+      "kind": "streamproc",
+      "flavour": "flink",
+      "label": "Rollup Job",
+      "position": {
+        "x": 130,
+        "y": 680
+      },
+      "props": {
+        "instances": 4
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "tsdb",
+      "kind": "tsdb",
+      "flavour": "mimir",
+      "label": "Raw Points TSDB",
+      "position": {
+        "x": 130,
+        "y": 850
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "rollups",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Minute Rollups",
+      "position": {
+        "x": 130,
+        "y": 1020
+      },
+      "props": {},
+      "group_id": "eu"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-clients-lb-http",
+      "from": "clients",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e-lb-api-http",
+      "from": "lb",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api-kafka-publish",
+      "from": "api",
+      "to": "kafka",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-kafka-flink-consume",
+      "from": "kafka",
+      "to": "flink",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-flink-tsdb-query",
+      "from": "flink",
+      "to": "tsdb",
+      "protocol": "query"
+    },
+    {
+      "id": "e-flink-rollups-query",
+      "from": "flink",
+      "to": "rollups",
+      "protocol": "query"
+    },
+    {
+      "id": "e-api-rollups-query",
+      "from": "api",
+      "to": "rollups",
+      "protocol": "query"
+    }
+  ],
+  "groups": [
+    {
+      "id": "eu",
+      "kind": "region",
+      "label": "eu-central",
+      "position": {
+        "x": 70,
+        "y": 110
+      },
+      "size": {
+        "w": 320,
+        "h": 1050
+      },
+      "parent_id": null,
+      "region_tag": "eu"
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the servers"
+title_es = "Diez veces los servidores"
+brief = "The company buys a competitor and the fleet grows to 100,000 servers: ten times the pushes and ten times the dashboards. The capacity review still comes. Think about which parts of the pipeline grow by adding instances or partitions, and which single card now takes every rollup write."
+brief_es = "La empresa compra a un competidor y la flota crece a 100.000 servidores: diez veces los envíos y diez veces los paneles. La revisión de capacidad sigue llegando. Piensa qué partes del pipeline crecen añadiendo instancias o particiones, y qué tarjeta única recibe ahora todas las escrituras de agregados."
+traffic_x = 10
+budget_x = 4
+
+[[twist]]
+id = "eu-only"
+title = "EU data stays in the EU"
+title_es = "Los datos de la UE se quedan en la UE"
+brief = "A new contract with European customers says their monitoring data, raw points and rollups alike, may only be stored and processed in EU Regions. Every push and every panel must keep its data in Regions tagged eu. Think about where each card lives, not only what it does."
+brief_es = "Un contrato nuevo con clientes europeos dice que sus datos de monitorización, tanto los puntos en bruto como los agregados, solo pueden guardarse y procesarse en regiones de la UE. Cada envío y cada panel deben mantener sus datos en regiones etiquetadas eu. Piensa dónde vive cada tarjeta, no solo qué hace."
+residency = "eu"

@@ -1,0 +1,39 @@
+[[twist]]
+id = "half-budget"
+title = "Half the budget"
+title_es = "La mitad del presupuesto"
+brief = "The data team's budget is cut in half, to $940 a month, and the join must still finish inside its four-hour window, on a regular night and when the spot executors are taken back. Think about which cards bill all month and which only while they work, and how much margin the deadline really needs."
+brief_es = "El presupuesto del equipo de datos se recorta a la mitad, hasta 940 $ al mes, y el join debe seguir terminando dentro de su ventana de cuatro horas, en una noche normal y cuando te quitan los ejecutores spot. Piensa qué tarjetas facturan todo el mes y cuáles solo mientras trabajan, y cuánto margen necesita de verdad el plazo."
+budget_x = 0.5
+
+[[twist]]
+id = "three-hours"
+title = "A three-hour window"
+title_es = "Una ventana de tres horas"
+brief = "The sellers' reports must now be ready an hour earlier, so the join has three hours instead of four (360 simulated seconds), and the spot executors can still be taken back early in the night. Think about what the job can do while the spot executors are gone, and what keeps it moving then."
+brief_es = "Los informes de los vendedores deben estar listos una hora antes, así que el join tiene tres horas en lugar de cuatro (360 segundos simulados), y los ejecutores spot pueden desaparecer igualmente al principio de la noche. Piensa qué puede hacer el trabajo mientras no están los ejecutores spot y qué lo mantiene en marcha entonces."
+
+[[twist.tests]]
+id = "normal"
+name = "A regular night, with three hours"
+name_es = "Una noche normal, con tres horas"
+duration_s = 700
+pass = { job_deadline_s = 360 }
+
+[[twist.tests]]
+id = "spot-early"
+name = "All spot executors are taken back for two hours, early in the night, with three hours"
+name_es = "Te quitan todos los ejecutores spot durante dos horas, al principio de la noche, con tres horas"
+hidden = true
+duration_s = 700
+chaos = [{ spot = { kind = "batch", all = true, at = 60, share = 1.0, for = 240 } }]
+pass = { job_deadline_s = 360 }
+
+[[twist.tests]]
+id = "spot-late"
+name = "All spot executors are taken back for 15 minutes, late in the night, with three hours"
+name_es = "Te quitan todos los ejecutores spot durante 15 minutos, al final de la noche, con tres horas"
+hidden = true
+duration_s = 700
+chaos = [{ spot = { kind = "batch", all = true, at = 270, share = 1.0, for = 30 } }]
+pass = { job_deadline_s = 360 }

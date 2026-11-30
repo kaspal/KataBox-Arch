@@ -1,0 +1,37 @@
+[[twist]]
+id = "five-x"
+title = "Five times the accounts"
+title_es = "Cinco veces las cuentas"
+brief = "The bank signs a national payroll provider, and the event rate grows fivefold overnight, paydays included. The log, the consumers and the ledger all see five times the work, and the consumers can still crash at the worst moment. Think about which part of the pipeline has a ceiling that more of the same cannot lift."
+brief_es = "El banco firma con un proveedor nacional de nóminas, y el ritmo de eventos se multiplica por cinco de la noche a la mañana, días de cobro incluidos. El log, los consumidores y el libro mayor ven cinco veces más trabajo, y los consumidores aún pueden caerse en el peor momento. Piensa qué parte del pipeline tiene un techo que no se levanta con más de lo mismo."
+traffic_x = 5
+budget_x = 1.5
+
+[[twist]]
+id = "ledger-dies"
+title = "The ledger's primary dies"
+title_es = "Cae el primario del libro mayor"
+brief = "At the payday peak, the machine holding the ledger database dies for good. The log keeps taking events, but nothing can apply them until a ledger is back, and none may be lost. Every event must still reach the ledger within a minute. Think about where the ledger lives next, and how fast the backlog drains once it does."
+brief_es = "En el pico del día de cobro, la máquina que tiene la base de datos del libro mayor muere para siempre. El log sigue aceptando eventos, pero nada puede aplicarlos hasta que vuelva a haber un libro mayor, y no se puede perder ninguno. Cada evento tiene que llegar igualmente al libro mayor en menos de un minuto. Piensa dónde vive el libro mayor después, y lo rápido que se vacía la cola pendiente cuando vuelve."
+
+[[twist.tests]]
+id = "normal"
+name = "A normal hour"
+name_es = "Una hora normal"
+
+[[twist.tests]]
+id = "surge"
+name = "Payday: two and a half times the events"
+name_es = "Día de cobro: dos veces y media los eventos"
+duration_s = 90
+traffic = { spike = { at = 20, x = 2.5, for = 40 } }
+
+[[twist.tests]]
+id = "ledger-dies"
+name = "The ledger's primary dies at the payday peak"
+name_es = "Cae el primario del libro mayor en el pico del día de cobro"
+hidden = true
+duration_s = 120
+traffic = { spike = { at = 20, x = 2.5, for = 40 } }
+chaos = [{ kill = { kind = "sql", role = "primary", at = 30 } }]
+pass = { p95_ms = 60000 }

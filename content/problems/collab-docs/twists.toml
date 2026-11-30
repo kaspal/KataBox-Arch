@@ -1,0 +1,38 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the editors"
+title_es = "Diez veces los editores"
+brief = "A school district rolls the editor out to every classroom, and peak traffic grows to 60,000 messages a second. The budget grows five times. Before you add servers, work out how much of each sync server's work comes from its own editors and how much from everyone else's."
+brief_es = "Un distrito escolar lleva el editor a todas sus aulas y el tráfico pico sube a 60 000 mensajes por segundo. El presupuesto crece cinco veces. Antes de añadir servidores, calcula cuánto trabajo de cada servidor de sincronización viene de sus propios editores y cuánto de los de todos los demás."
+traffic_x = 10
+budget_x = 5
+
+[[twist]]
+id = "bus-dies"
+title = "The edit bus dies"
+title_es = "Se cae el bus de ediciones"
+brief = "Last month the pub/sub node crashed, and for half a minute nobody saw anyone else's typing. In every test, the edit bus now dies at 20 seconds for 30 seconds. Sync servers can fail and be replaced; think about what plays that role for the bus, and how a sync server keeps publishing when one path is gone."
+brief_es = "El mes pasado se cayó el nodo de pub/sub y durante medio minuto nadie vio lo que escribían los demás. En cada prueba, el bus de ediciones muere ahora a los 20 segundos durante 30 segundos. Los servidores de sincronización pueden caer y ser reemplazados; piensa en qué cumple ese papel para el bus y en cómo sigue publicando un servidor cuando falta un camino."
+chaos = [{ kill = { kind = "pubsub", at = 20, for = 30 } }]
+pass = { error_rate = 0.03, availability = 0.97 }
+
+[[twist.tests]]
+id = "normal"
+name = "Normal workday"
+name_es = "Una jornada normal"
+
+[[twist.tests]]
+id = "big-meeting"
+name = "500 editors in one doc"
+name_es = "500 editores en un mismo documento"
+hidden = true
+type_multipliers = { op = 3 }
+key_skew_override = { zipf = 2.0 }
+
+[[twist.tests]]
+id = "sync-dies"
+name = "A sync server dies"
+name_es = "Se cae un servidor de sincronización"
+hidden = true
+chaos = [{ kill = { kind = "app", at = 20 } }]
+pass = { error_rate = 0.045, availability = 0.955, p95_ms = 2000 }

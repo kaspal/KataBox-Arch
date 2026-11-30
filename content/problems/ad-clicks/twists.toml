@@ -1,0 +1,37 @@
+[[twist]]
+id = "late-flood"
+title = "A flood of late clicks"
+title_es = "Una avalancha de clics atrasados"
+brief = "A partner's network was cut off for hours, and when it reconnects its stored clicks arrive at six times the normal rate for 20 seconds. A new hidden test replaces the shorter late-events burst. Think about every card a click passes through on the way in, not just the counting, and how much can wait in the stream."
+brief_es = "La red de un socio estuvo desconectada durante horas y, al reconectarse, sus clics guardados llegan a seis veces el ritmo normal durante 20 segundos. Una nueva prueba oculta sustituye a la ráfaga corta de eventos atrasados. Piensa en cada tarjeta por la que pasa un clic al entrar, no solo en el conteo, y en cuánto puede esperar en el stream."
+
+[[twist.tests]]
+id = "normal"
+name = "Normal day"
+name_es = "Un día normal"
+
+[[twist.tests]]
+id = "hot-ad"
+name = "One ad goes viral"
+name_es = "Un anuncio se hace viral"
+hidden = true
+traffic = { spike = { at = 20, x = 2, for = 20 } }
+key_skew_override = { zipf = 1.8 }
+pass = { p95_ms = 10000 }
+
+[[twist.tests]]
+id = "late-flood"
+name = "Hours of late clicks arrive at once"
+name_es = "Llegan de golpe horas de clics atrasados"
+hidden = true
+duration_s = 90
+traffic = { spike = { at = 20, x = 6, for = 20 } }
+pass = { p95_ms = 30000 }
+
+[[twist]]
+id = "counters-crash"
+title = "The counters crash"
+title_es = "Se caen los contadores"
+brief = "The node holding the click counters crashes in every test, at 40 seconds, and stays down for the rest of the run. Advertisers still read their totals, and clicks keep pouring into the stream. Think about what takes over the counters, and what piles up in the stream while nothing can be counted."
+brief_es = "El nodo que guarda los contadores de clics se cae en cada prueba a los 40 segundos y sigue caído el resto de la ejecución. Los anunciantes siguen leyendo sus totales y los clics siguen llegando al stream. Piensa en qué toma el relevo de los contadores y en qué se acumula en el stream mientras no se puede contar nada."
+chaos = [{ kill = { kind = "cache", at = 40, for = 30 } }]

@@ -1,0 +1,15 @@
+[[twist]]
+id = "model-limit-cut"
+title = "The model provider cuts your limit"
+title_es = "El proveedor del modelo te recorta el límite"
+brief = "Twenty seconds in, the model provider cuts your account to 8 million tokens a minute for a full minute. The card stays up and its health checks see nothing wrong, but it refuses every call past the new limit. Think about how many questions really need the model, and where the rest of them could go."
+brief_es = "A los veinte segundos, el proveedor del modelo recorta tu cuenta a 8 millones de tokens por minuto durante un minuto entero. La tarjeta sigue activa y sus comprobaciones de salud no ven nada raro, pero rechaza cada llamada que pasa del nuevo límite. Piensa en cuántas preguntas necesitan de verdad el modelo, y a dónde podría ir el resto."
+chaos = [{ model_rate = { kind = "infer", flavour = "claude_api", same_flavour = true, at = 20, for = 60, tpm = 8000000 } }]
+
+[[twist]]
+id = "eu-answers"
+title = "Answers stay in the EU"
+title_es = "Las respuestas se quedan en la UE"
+brief = "The engine launches in Europe, and the regulator's rule is that a user's question, and everything stored or computed from it, never leaves the EU. A question passes through more places than the chat model on its way to an answer. Think about every card that holds or processes it."
+brief_es = "El motor se lanza en Europa, y la regla del regulador es que la pregunta de un usuario, y todo lo que se guarda o se calcula a partir de ella, nunca sale de la UE. Una pregunta pasa por más sitios que el modelo de chat camino de su respuesta. Piensa en cada tarjeta que la guarda o la procesa."
+residency = "eu"

@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the transfers"
+title_es = "Diez veces las transferencias"
+brief = "A large bank moves its instant payments onto your ledger, and peak traffic grows to 10,000 transfers a second. The budget grows five times. Every transfer still starts as a commit and ends as a balance update; look at what each of those writes costs you, and what can carry them at this rate."
+brief_es = "Un banco grande traslada sus pagos inmediatos a tu libro mayor y el tráfico pico sube a 10 000 transferencias por segundo. El presupuesto crece cinco veces. Cada transferencia sigue empezando con un commit y terminando en una actualización de saldo; mira cuánto te cuesta cada una de esas escrituras y qué puede soportarlas a este ritmo."
+traffic_x = 10
+budget_x = 5
+
+[[twist]]
+id = "eu-ledger"
+title = "The ledger stays in the EU"
+title_es = "El libro mayor se queda en la UE"
+brief = "Your payments licence now comes from an EU regulator, and every transfer, every copy of it and every balance built from it must be stored and processed in EU Regions. That includes the change stream and the standby, not just the ledger. Find every card that holds a transfer and decide where it lives."
+brief_es = "Tu licencia de pagos ahora la otorga un regulador de la UE, y cada transferencia, cada copia de ella y cada saldo construido a partir de ella deben guardarse y procesarse en regiones de la UE. Eso incluye el flujo de cambios y la réplica de reserva, no solo el libro mayor. Encuentra cada tarjeta que guarda una transferencia y decide dónde vive."
+residency = "eu"

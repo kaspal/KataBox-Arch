@@ -1,0 +1,30 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the players"
+title_es = "Diez veces los jugadores"
+brief = "Your game becomes a hit, and 10,000 players a second now ask for a match on a weekday evening. Saturday night still doubles that, and a lost Region still sends all of its players to the other one. Check which parts grow by adding instances, and which ones have a limit or a bill of their own."
+brief_es = "Tu juego se vuelve un éxito, y ahora 10.000 jugadores por segundo piden partida en una tarde entre semana. El sábado por la noche eso se sigue duplicando, y una región perdida sigue mandando a todos sus jugadores a la otra. Revisa qué partes crecen añadiendo instancias y cuáles tienen un límite o una factura propios."
+traffic_x = 10
+budget_x = 4
+
+[[twist]]
+id = "dark-on-saturday"
+title = "Dark on Saturday night"
+title_es = "Apagón el sábado por la noche"
+brief = "A Region goes dark at the worst time: in the middle of Saturday night, while twice the usual players are looking for a match. The Region that is left takes all of them, for the rest of the evening. Players may wait a little longer than usual, but none may be dropped."
+brief_es = "Una región se apaga en el peor momento: en pleno sábado por la noche, mientras el doble de los jugadores de siempre busca partida. La región que queda se los lleva a todos durante el resto de la noche. Los jugadores pueden esperar algo más de lo normal, pero no se puede perder a ninguno."
+
+[[twist.tests]]
+id = "normal"
+name = "A weekday evening"
+name_es = "Una tarde entre semana"
+
+[[twist.tests]]
+id = "dark-on-saturday"
+name = "A Region goes dark on Saturday night"
+name_es = "Se apaga una región el sábado por la noche"
+hidden = true
+duration_s = 120
+traffic = { spike = { at = 15, x = 2, for = 90 } }
+chaos = [{ partition = { zone = "us", at = 30 } }]
+pass = { error_rate = 0.08, availability = 0.92, p95_ms = 10000 }

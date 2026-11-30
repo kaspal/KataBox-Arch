@@ -1,0 +1,84 @@
+{
+  "schema_version": 4,
+  "id": "de-data-quality-twist-eu-rule",
+  "name": "Data quality checks and alerts (twist: EU data stays in the EU)",
+  "problem_id": "de-data-quality",
+  "nodes": [
+    {
+      "id": "trigger",
+      "kind": "scheduler",
+      "flavour": "airflow",
+      "label": "Load landed trigger",
+      "position": {
+        "x": 260,
+        "y": 0
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "checks",
+      "kind": "batch",
+      "flavour": "spark_emr",
+      "label": "Quality checks",
+      "position": {
+        "x": 260,
+        "y": 170
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "orders",
+      "kind": "lakehouse",
+      "flavour": "iceberg",
+      "label": "Orders table",
+      "position": {
+        "x": 260,
+        "y": 340
+      },
+      "props": {
+        "partitioning": "day",
+        "stored_tb": 4.4
+      },
+      "group_id": "eu"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-trigger-checks-http",
+      "from": "trigger",
+      "to": "checks",
+      "protocol": "http"
+    },
+    {
+      "id": "e-checks-orders-query",
+      "from": "checks",
+      "to": "orders",
+      "protocol": "query"
+    }
+  ],
+  "groups": [
+    {
+      "id": "eu",
+      "kind": "region",
+      "label": "eu-west",
+      "position": {
+        "x": 220,
+        "y": -48
+      },
+      "size": {
+        "w": 280,
+        "h": 516
+      },
+      "parent_id": null,
+      "region_tag": "eu"
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 0.8
+  }
+}

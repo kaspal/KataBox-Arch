@@ -1,0 +1,266 @@
+{
+  "schema_version": 4,
+  "id": "static-site-cdn-twist-region-lost",
+  "name": "Static Site + CDN (twist: A Region goes dark)",
+  "problem_id": "static-site-cdn",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Visitors",
+      "position": {
+        "x": 390,
+        "y": 0
+      },
+      "props": {
+        "retries": 2,
+        "backoff_ms": 1000,
+        "jitter": "full"
+      },
+      "group_id": null
+    },
+    {
+      "id": "cdn",
+      "kind": "cdn",
+      "flavour": "cloudfront",
+      "label": "",
+      "position": {
+        "x": 390,
+        "y": 170
+      },
+      "props": {
+        "ttl_s": 86400
+      },
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "nginx",
+      "label": "",
+      "position": {
+        "x": 260,
+        "y": 510
+      },
+      "props": {},
+      "group_id": "us"
+    },
+    {
+      "id": "site",
+      "kind": "object",
+      "flavour": "s3",
+      "label": "Site files",
+      "position": {
+        "x": 0,
+        "y": 510
+      },
+      "props": {},
+      "group_id": "us"
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Form handler",
+      "position": {
+        "x": 260,
+        "y": 680
+      },
+      "props": {
+        "instances": 1
+      },
+      "group_id": "us"
+    },
+    {
+      "id": "db",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "",
+      "position": {
+        "x": 260,
+        "y": 850
+      },
+      "props": {
+        "failover_s": 10
+      },
+      "group_id": "us"
+    },
+    {
+      "id": "dns",
+      "kind": "dns",
+      "flavour": "route53",
+      "label": "Form DNS",
+      "position": {
+        "x": 650,
+        "y": 340
+      },
+      "props": {
+        "ttl_s": 30
+      },
+      "group_id": null
+    },
+    {
+      "id": "site_b",
+      "kind": "object",
+      "flavour": "s3",
+      "label": "Site files (copy)",
+      "position": {
+        "x": 1040,
+        "y": 510
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "lb_b",
+      "kind": "lb",
+      "flavour": "nginx",
+      "label": "",
+      "position": {
+        "x": 780,
+        "y": 510
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "app_b",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Form handler",
+      "position": {
+        "x": 780,
+        "y": 680
+      },
+      "props": {
+        "instances": 1
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "db_b",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Replica",
+      "position": {
+        "x": 780,
+        "y": 850
+      },
+      "props": {
+        "failover_s": 10
+      },
+      "group_id": "eu"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "client",
+      "to": "cdn",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "cdn",
+      "to": "site",
+      "protocol": "http"
+    },
+    {
+      "id": "e2",
+      "from": "lb",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e3",
+      "from": "app",
+      "to": "db",
+      "protocol": "query"
+    },
+    {
+      "id": "e4",
+      "from": "cdn",
+      "to": "site_b",
+      "protocol": "http"
+    },
+    {
+      "id": "e5",
+      "from": "cdn",
+      "to": "dns",
+      "protocol": "http"
+    },
+    {
+      "id": "e6",
+      "from": "dns",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e7",
+      "from": "dns",
+      "to": "lb_b",
+      "protocol": "http"
+    },
+    {
+      "id": "e8",
+      "from": "lb_b",
+      "to": "app_b",
+      "protocol": "http"
+    },
+    {
+      "id": "e9",
+      "from": "app_b",
+      "to": "db_b",
+      "protocol": "query"
+    },
+    {
+      "id": "e10",
+      "from": "site",
+      "to": "site_b",
+      "protocol": "replicate"
+    },
+    {
+      "id": "e11",
+      "from": "db",
+      "to": "db_b",
+      "protocol": "replicate"
+    }
+  ],
+  "groups": [
+    {
+      "id": "us",
+      "kind": "region",
+      "label": "us-east",
+      "position": {
+        "x": -28,
+        "y": 466
+      },
+      "size": {
+        "w": 524,
+        "h": 484
+      },
+      "parent_id": null
+    },
+    {
+      "id": "eu",
+      "kind": "region",
+      "label": "eu-west",
+      "position": {
+        "x": 752,
+        "y": 466
+      },
+      "size": {
+        "w": 524,
+        "h": 484
+      },
+      "parent_id": null
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

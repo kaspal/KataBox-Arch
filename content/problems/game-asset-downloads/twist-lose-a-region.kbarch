@@ -1,0 +1,228 @@
+{
+  "schema_version": 4,
+  "id": "game-asset-downloads-twist-lose-a-region",
+  "name": "Game asset downloads (twist: Lose a Region)",
+  "problem_id": "game-asset-downloads",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Game launchers",
+      "position": {
+        "x": 260,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "cdn",
+      "kind": "cdn",
+      "flavour": "cloudfront",
+      "label": "Download CDN",
+      "position": {
+        "x": 260,
+        "y": 170
+      },
+      "props": {
+        "ttl_s": 604800
+      },
+      "group_id": null
+    },
+    {
+      "id": "files",
+      "kind": "object",
+      "flavour": "s3",
+      "label": "Patch files",
+      "position": {
+        "x": 0,
+        "y": 510
+      },
+      "props": {},
+      "group_id": "region_a"
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer",
+      "position": {
+        "x": 520,
+        "y": 510
+      },
+      "props": {},
+      "group_id": "region_a"
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Update API",
+      "position": {
+        "x": 520,
+        "y": 680
+      },
+      "props": {},
+      "group_id": "region_a"
+    },
+    {
+      "id": "db",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Builds and manifests",
+      "position": {
+        "x": 520,
+        "y": 850
+      },
+      "props": {},
+      "group_id": "region_a"
+    },
+    {
+      "id": "files_b",
+      "kind": "object",
+      "flavour": "s3",
+      "label": "Patch files (us-west)",
+      "position": {
+        "x": 920,
+        "y": 510
+      },
+      "props": {},
+      "group_id": "region_b"
+    },
+    {
+      "id": "lb_b",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer (us-west)",
+      "position": {
+        "x": 1440,
+        "y": 510
+      },
+      "props": {},
+      "group_id": "region_b"
+    },
+    {
+      "id": "api_b",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Update API (us-west)",
+      "position": {
+        "x": 1440,
+        "y": 680
+      },
+      "props": {},
+      "group_id": "region_b"
+    },
+    {
+      "id": "db_b",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Builds and manifests (us-west)",
+      "position": {
+        "x": 1440,
+        "y": 850
+      },
+      "props": {},
+      "group_id": "region_b"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-client-cdn-http",
+      "from": "client",
+      "to": "cdn",
+      "protocol": "http"
+    },
+    {
+      "id": "e-cdn-files-http",
+      "from": "cdn",
+      "to": "files",
+      "protocol": "http"
+    },
+    {
+      "id": "e-cdn-lb-http",
+      "from": "cdn",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e-lb-api-http",
+      "from": "lb",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api-db-query",
+      "from": "api",
+      "to": "db",
+      "protocol": "query"
+    },
+    {
+      "id": "e-lb_b-api_b-http",
+      "from": "lb_b",
+      "to": "api_b",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api_b-db_b-query",
+      "from": "api_b",
+      "to": "db_b",
+      "protocol": "query"
+    },
+    {
+      "id": "e-db-db_b-replicate",
+      "from": "db",
+      "to": "db_b",
+      "protocol": "replicate"
+    },
+    {
+      "id": "e-cdn-files_b-http",
+      "from": "cdn",
+      "to": "files_b",
+      "protocol": "http"
+    },
+    {
+      "id": "e-cdn-lb_b-http",
+      "from": "cdn",
+      "to": "lb_b",
+      "protocol": "http"
+    }
+  ],
+  "groups": [
+    {
+      "id": "region_a",
+      "kind": "region",
+      "label": "us-east",
+      "position": {
+        "x": -40,
+        "y": 470
+      },
+      "size": {
+        "w": 840,
+        "h": 500
+      },
+      "parent_id": null
+    },
+    {
+      "id": "region_b",
+      "kind": "region",
+      "label": "us-west",
+      "position": {
+        "x": 880,
+        "y": 470
+      },
+      "size": {
+        "w": 840,
+        "h": 500
+      },
+      "parent_id": null
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

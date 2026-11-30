@@ -1,0 +1,52 @@
+[[twist]]
+id = "long-outage"
+title = "A longer outage at the peak"
+title_es = "Una caída más larga en el pico"
+brief = "The warehouse provider has a bad evening: Snowflake is down for 90 seconds instead of 60, at the evening peak of 1.5 times the events. Nothing may be lost, and the loads must be fresh again within 50 seconds of the warehouse coming back; the test runs for 40 minutes. Think about how big the backlog is when it returns, and how much spare loading capacity drains it in time."
+brief_es = "El proveedor del almacén tiene una mala tarde: Snowflake cae 90 segundos en lugar de 60, en el pico de la tarde de 1,5 veces los eventos. No se puede perder nada, y las cargas deben volver a estar frescas a los 50 segundos de que vuelva el almacén; la prueba dura 40 minutos. Piensa cuánto ha crecido el atasco cuando vuelve y cuánta capacidad de carga sobrante lo vacía a tiempo."
+
+[[twist.tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[twist.tests]]
+id = "long-peak-outage"
+name = "The warehouse is down for 90 s at the evening peak: 1.5 times the events"
+name_es = "El almacén de datos cae durante 90 s en el pico de la tarde: 1,5 veces los eventos"
+hidden = true
+duration_s = 2400
+traffic = { flat = 1.5 }
+chaos = [{ kill = { kind = "warehouse", at = 20, for = 90 } }]
+pass = { recovered_by_s = 160 }
+
+[[twist]]
+id = "eu-rule"
+title = "EU data stays in the EU"
+title_es = "Los datos de la UE se quedan en la UE"
+brief = "The events now come from European customers, and the lawyers rule that every batch must be buffered, loaded and stored only in EU Regions. The outages and the evening peak don't change, but their tests now run for 40 minutes, so freshness is judged over a whole evening. Think about every card a batch passes through or waits in, not only the warehouse."
+brief_es = "Los eventos ahora vienen de clientes europeos, y el equipo legal decide que cada lote debe amortiguarse, cargarse y guardarse solo en regiones de la UE. Las caídas y el pico de la tarde no cambian, pero sus pruebas ahora duran 40 minutos, así que la frescura se juzga sobre una tarde entera. Piensa en cada tarjeta por la que pasa o en la que espera un lote, no solo en el almacén."
+residency = "eu"
+
+[[twist.tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[twist.tests]]
+id = "outage"
+name = "The warehouse is down for 60 s"
+name_es = "El almacén de datos cae durante 60 s"
+hidden = true
+duration_s = 2400
+chaos = [{ kill = { kind = "warehouse", at = 20, for = 60 } }]
+
+[[twist.tests]]
+id = "peak-outage"
+name = "The warehouse is down for 60 s at the evening peak: 1.5 times the events"
+name_es = "El almacén de datos cae durante 60 s en el pico de la tarde: 1,5 veces los eventos"
+hidden = true
+duration_s = 2400
+traffic = { flat = 1.5 }
+chaos = [{ kill = { kind = "warehouse", at = 20, for = 60 } }]
+pass = { recovered_by_s = 130 }

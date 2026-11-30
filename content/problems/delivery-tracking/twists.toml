@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the couriers"
+title_es = "Diez veces los repartidores"
+brief = "The app launches in ten new cities at once: ten times the couriers sending positions, ten times the customers watching. Every card now carries ten times its old load, and some of them were built to be one machine. Find which ones stop scaling by adding instances, and keep the bill inside the larger budget."
+brief_es = "La app llega a diez ciudades nuevas a la vez: diez veces los repartidores enviando posiciones y diez veces los clientes mirando. Cada tarjeta lleva ahora diez veces su carga de antes, y algunas estaban pensadas como una sola máquina. Descubre cuáles dejan de escalar al añadir instancias y mantén la factura dentro del presupuesto mayor."
+traffic_x = 10
+budget_x = 5
+
+[[twist]]
+id = "half-budget"
+title = "Half the budget"
+title_es = "La mitad del presupuesto"
+brief = "Finance halves the tracking budget for the next quarter, and the rainy Friday rush still has to pass. Look at how busy each card really is at the worst moment, and at what each instance you keep is there for. Spare capacity costs money; the question is how much of it the rush actually needs."
+brief_es = "Finanzas reduce a la mitad el presupuesto del seguimiento para el próximo trimestre, y la avalancha del viernes lluvioso tiene que seguir pasando. Mira lo ocupada que está de verdad cada tarjeta en el peor momento y para qué está cada instancia que conservas. La capacidad de sobra cuesta dinero; la pregunta es cuánta necesita realmente la avalancha."
+budget_x = 0.5

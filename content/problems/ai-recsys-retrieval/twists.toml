@@ -1,0 +1,36 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the shoppers"
+title_es = "Diez veces los compradores"
+brief = "The store opens in nine new countries with the same catalogue, and ten times as many shoppers ask for recommendations, with the same sales and viral items on top. The budget grows only four times. Think about which of your parts sees every request, and which sees only the ones nobody asked for lately."
+brief_es = "La tienda abre en nueve países nuevos con el mismo catálogo, y diez veces más compradores piden recomendaciones, con las mismas rebajas y artículos virales encima. El presupuesto solo crece cuatro veces. Piensa cuál de tus partes ve cada petición, y cuál solo las que nadie ha pedido últimamente."
+traffic_x = 10
+budget_x = 4
+
+[[twist]]
+id = "cold-viral"
+title = "The cache restarts as an item goes viral"
+title_es = "La caché se reinicia cuando un artículo se hace viral"
+brief = "Five seconds after an item goes viral, the cache node restarts during a routine upgrade. The viral test now carries both at once, and the usual 1% error limit stands. Think about what answers the viral item's requests while the cache is gone, and when it comes back."
+brief_es = "Cinco segundos después de que un artículo se haga viral, el nodo de caché se reinicia durante una actualización rutinaria. La prueba viral lleva ahora las dos cosas a la vez, y se mantiene el límite habitual del 1% de errores. Piensa qué responde a las peticiones del artículo viral mientras la caché no está, y cuando vuelve."
+
+[[twist.tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[twist.tests]]
+id = "sale"
+name = "A sale triples traffic"
+name_es = "Una rebaja triplica el tráfico"
+hidden = true
+traffic = { flat = 3 }
+
+[[twist.tests]]
+id = "cold-viral"
+name = "One item goes viral, and the cache restarts"
+name_es = "Un artículo se hace viral, y la caché se reinicia"
+hidden = true
+key_skew_override = { zipf = 2.0 }
+traffic = { spike = { at = 15, x = 6, for = 30 } }
+chaos = [{ kill = { kind = "cache", at = 20, for = 5 } }]

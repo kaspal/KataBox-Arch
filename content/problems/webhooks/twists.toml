@@ -1,0 +1,37 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the events"
+title_es = "Diez veces los eventos"
+brief = "A large platform moves its integrations to you, and peak traffic grows to 20,000 events a second. The budget grows four times, not ten. Look at which parts of the bill grow with every single message, and whether they still fit."
+brief_es = "Una gran plataforma traslada sus integraciones a tu servicio y el tráfico pico sube a 20 000 eventos por segundo. El presupuesto crece cuatro veces, no diez. Mira qué partes de la factura crecen con cada mensaje y si todavía caben."
+traffic_x = 10
+budget_x = 4
+
+[[twist]]
+id = "acme-down-long"
+title = "Acme is down for five minutes"
+title_es = "Acme cae durante cinco minutos"
+brief = "Acme's endpoint now goes down for five minutes, not one, and their contract says no event may end up in the dead-letter queue. Think about how long your retries keep an event alive, and what thousands of doomed calls a second do to the Senders everyone else shares."
+brief_es = "El endpoint de Acme ahora cae durante cinco minutos, no uno, y su contrato dice que ningún evento puede acabar en la cola de mensajes muertos. Piensa en cuánto tiempo mantienen vivo un evento tus reintentos y en qué hacen miles de llamadas condenadas por segundo con los Senders que comparten todos los demás."
+
+[[twist.tests]]
+id = "normal"
+name = "Normal day"
+name_es = "Un día normal"
+
+[[twist.tests]]
+id = "acme-down-long"
+name = "Acme's endpoint is down for five minutes"
+name_es = "El endpoint de Acme cae durante cinco minutos"
+hidden = true
+duration_s = 390
+chaos = [{ external = { name = "acme", at = 20, for = 300, down = true } }]
+pass = { p95_ms = 360000, dead_lettered = 0 }
+
+[[twist.tests]]
+id = "slow-endpoints"
+name = "Customers' endpoints slow down"
+name_es = "Los endpoints de los clientes se vuelven lentos"
+hidden = true
+chaos = [{ external = { name = "endpoints", at = 15, for = 30, add_ms = 1000 } }]
+pass = { p95_ms = 10000 }

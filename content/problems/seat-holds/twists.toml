@@ -1,0 +1,16 @@
+[[twist]]
+id = "primary-dies"
+title = "The database primary dies"
+title_es = "Muere el primario de la base de datos"
+brief = "In every test, the database primary that takes the orders dies 20 seconds in and doesn't come back, on-sale rush included. Fans must still see seat maps, hold seats and pay for them. Think about how long purchases fail before someone else takes the orders, and what decides that time."
+brief_es = "En cada prueba, el primario de la base de datos que recibe los pedidos muere a los 20 segundos y no vuelve, incluida la avalancha de la puesta a la venta. Los fans deben seguir viendo los planos de asientos, reteniendo asientos y pagándolos. Piensa en cuánto tiempo fallan las compras antes de que otro se quede con los pedidos, y en qué decide ese tiempo."
+chaos = [{ kill = { kind = "sql", role = "primary", at = 20 } }]
+pass = { error_rate = 0.03, availability = 0.97 }
+
+[[twist]]
+id = "eu-tickets"
+title = "Tickets stay in the EU"
+title_es = "Las entradas se quedan en la UE"
+brief = "A European festival moves its ticketing to you, and its contract says that fans' holds and orders must be stored and processed only in Regions in the EU. Normal hours, the stadium tour and the front-row rush are the same as before. Decide where the hold store and both databases run now."
+brief_es = "Un festival europeo traslada su venta de entradas a ti, y su contrato dice que las retenciones y los pedidos de los fans solo se pueden guardar y procesar en regiones de la UE. Las horas normales, la gira de estadios y la avalancha de la primera fila son las mismas que antes. Decide dónde corren ahora el almacén de retenciones y las dos bases de datos."
+residency = "eu"

@@ -1,0 +1,18 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the orders"
+title_es = "Diez veces los pedidos"
+brief = "The shop opens in three new countries and order changes grow tenfold, to 120 a second at peak. The flash sale and the warehouse slowdown still happen, now on top of the new volume. Think about which of the pipeline's caps run out first, and what each extra write in flight costs you."
+brief_es = "La tienda abre en tres países nuevos y los cambios de pedidos se multiplican por diez, hasta 120 por segundo en el pico. La venta flash y la ralentización del almacén siguen ocurriendo, ahora sobre el nuevo volumen. Piensa qué límites del pipeline se agotan primero y cuánto te cuesta cada escritura en curso de más."
+traffic_x = 10
+budget_x = 5
+
+[[twist]]
+id = "lose-region"
+title = "Lose a Region"
+title_es = "Perder una región"
+brief = "Twenty seconds into every test, the Region that holds the orders database goes dark for 30 seconds. Shoppers must keep changing their orders, and every change that commits, before or after the failover, must still reach the warehouse. Think about where the pipeline runs and where the changes come from once the database moves."
+brief_es = "A los veinte segundos de cada prueba, la región que aloja la base de datos de pedidos se apaga durante 30 segundos. Los compradores deben poder seguir cambiando sus pedidos, y cada cambio confirmado, antes o después de la conmutación, debe llegar igualmente al almacén. Piensa dónde corre el pipeline y de dónde salen los cambios cuando la base de datos se mueve."
+budget_x = 2
+chaos = [{ partition = { zone = "@primary", at = 20, for = 30 } }]
+pass = { error_rate = 0.25, availability = 0.75 }

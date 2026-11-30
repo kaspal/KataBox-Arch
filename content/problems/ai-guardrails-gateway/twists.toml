@@ -1,0 +1,15 @@
+[[twist]]
+id = "model-limit-cut"
+title = "The model provider cuts your limit"
+title_es = "El proveedor del modelo te recorta el límite"
+brief = "Twenty seconds in, the chat model's provider cuts your account to 300,000 tokens a minute for a full minute. The safety check still passes the messages, but most of them are then refused by the model. Think about where a checked message could still be answered while your provider is short, without undoing what keeps the service fast when the safety check slows down."
+brief_es = "A los veinte segundos, el proveedor del modelo de chat recorta tu cuenta a 300.000 tokens por minuto durante un minuto entero. La comprobación de seguridad sigue dejando pasar los mensajes, pero luego el modelo rechaza la mayoría. Piensa dónde podría responderse todavía un mensaje ya comprobado mientras tu proveedor anda corto, sin deshacer lo que mantiene el servicio rápido cuando la comprobación de seguridad se ralentiza."
+chaos = [{ model_rate = { kind = "infer", flavour = "claude_api", same_flavour = true, at = 20, for = 60, tpm = 300000 } }]
+
+[[twist]]
+id = "eu-messages"
+title = "Messages stay in the EU"
+title_es = "Los mensajes se quedan en la UE"
+brief = "The assistant launches for European customers, and the rule is that a message, its safety check, its answer and the stored conversation never leave the EU. Redacting personal data doesn't change where the message itself is processed. Think about every card that holds or processes a message or a conversation."
+brief_es = "El asistente se lanza para clientes europeos, y la regla es que un mensaje, su comprobación de seguridad, su respuesta y la conversación guardada nunca salen de la UE. Redactar los datos personales no cambia dónde se procesa el propio mensaje. Piensa en cada tarjeta que guarda o procesa un mensaje o una conversación."
+residency = "eu"

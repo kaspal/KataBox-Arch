@@ -1,0 +1,15 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the signalling"
+title_es = "Diez veces la señalización"
+brief = "The app adds live reactions and raised hands, and the same 6,000 participants now send ten times as many signalling messages. The budget stays where it was. Think about which of your bills grow with every message and which grow only with the people in a call."
+brief_es = "La aplicación añade reacciones en directo y manos levantadas, y los mismos 6.000 participantes envían ahora diez veces más mensajes de señalización. El presupuesto sigue donde estaba. Piensa qué facturas crecen con cada mensaje y cuáles solo con la gente que hay en una llamada."
+traffic_x = 10
+
+[[twist]]
+id = "eu-calls"
+title = "Calls stay in the EU"
+title_es = "Las llamadas se quedan en la UE"
+brief = "A European bank buys the product, and its contract says that every call's state must stay in EU Regions. Calls must still survive losing either Region. Think about where your two Regions are, and where each piece of a call's state lives."
+brief_es = "Un banco europeo compra el producto, y su contrato dice que el estado de cada llamada tiene que quedarse en regiones de la UE. Las llamadas tienen que seguir sobreviviendo a la pérdida de cualquiera de las dos regiones. Piensa dónde están tus dos regiones y dónde vive cada parte del estado de una llamada."
+residency = "eu"

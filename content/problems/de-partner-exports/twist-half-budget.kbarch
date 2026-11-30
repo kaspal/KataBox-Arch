@@ -1,0 +1,70 @@
+{
+  "schema_version": 4,
+  "id": "de-partner-exports-twist-half-budget",
+  "name": "Daily Partner Exports (twist: Half the budget)",
+  "problem_id": "de-partner-exports",
+  "nodes": [
+    {
+      "id": "airflow",
+      "kind": "scheduler",
+      "flavour": "airflow",
+      "label": "Export schedule",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {
+        "interval_s": 86400
+      },
+      "group_id": null
+    },
+    {
+      "id": "spark",
+      "kind": "batch",
+      "flavour": "spark_emr",
+      "label": "Partner export job",
+      "position": {
+        "x": 304,
+        "y": 0
+      },
+      "props": {
+        "instances": 1,
+        "spot_share": 100
+      },
+      "group_id": null
+    },
+    {
+      "id": "s3",
+      "kind": "object",
+      "flavour": "s3",
+      "label": "Partner files",
+      "position": {
+        "x": 608,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-airflow-spark-http",
+      "from": "airflow",
+      "to": "spark",
+      "protocol": "http"
+    },
+    {
+      "id": "e-spark-s3-query",
+      "from": "spark",
+      "to": "s3",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

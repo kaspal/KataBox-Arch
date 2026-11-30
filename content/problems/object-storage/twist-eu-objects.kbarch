@@ -1,0 +1,139 @@
+{
+  "schema_version": 4,
+  "id": "object-storage-twist-eu-objects",
+  "name": "Object Storage Service (twist: Objects stay in the EU)",
+  "problem_id": "object-storage",
+  "nodes": [
+    {
+      "id": "clients",
+      "kind": "client",
+      "flavour": "partner_server",
+      "label": "Customer applications",
+      "position": {
+        "x": 390,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Front door",
+      "position": {
+        "x": 390,
+        "y": 170
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Storage front-end",
+      "position": {
+        "x": 390,
+        "y": 340
+      },
+      "props": {
+        "instances": 20
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "meta",
+      "kind": "nosql",
+      "flavour": "cassandra",
+      "label": "Key index",
+      "position": {
+        "x": 130,
+        "y": 510
+      },
+      "props": {
+        "partitions": 6
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "data1",
+      "kind": "object",
+      "flavour": "minio",
+      "label": "Data nodes A",
+      "position": {
+        "x": 520,
+        "y": 510
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "data2",
+      "kind": "object",
+      "flavour": "minio",
+      "label": "Data nodes B",
+      "position": {
+        "x": 780,
+        "y": 510
+      },
+      "props": {},
+      "group_id": "eu"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "clients",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "lb",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e2",
+      "from": "api",
+      "to": "meta",
+      "protocol": "query"
+    },
+    {
+      "id": "e3",
+      "from": "api",
+      "to": "data1",
+      "protocol": "query"
+    },
+    {
+      "id": "e4",
+      "from": "api",
+      "to": "data2",
+      "protocol": "query"
+    }
+  ],
+  "groups": [
+    {
+      "id": "eu",
+      "kind": "region",
+      "label": "eu-central",
+      "position": {
+        "x": 90,
+        "y": 130
+      },
+      "size": {
+        "w": 930,
+        "h": 500
+      },
+      "parent_id": null,
+      "region_tag": "eu"
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

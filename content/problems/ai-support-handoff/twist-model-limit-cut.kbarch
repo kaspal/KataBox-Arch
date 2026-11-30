@@ -1,0 +1,145 @@
+{
+  "schema_version": 4,
+  "id": "ai-support-handoff-twist-model-limit-cut",
+  "name": "Support bot with hand-off (twist: The model provider cuts your limit)",
+  "problem_id": "ai-support-handoff",
+  "nodes": [
+    {
+      "id": "customers",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Customers in the chat",
+      "position": {
+        "x": 300,
+        "y": 0
+      },
+      "props": {
+        "retries": 2,
+        "backoff_ms": 200,
+        "jitter": "full"
+      },
+      "group_id": null
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Chat API",
+      "position": {
+        "x": 300,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "model",
+      "kind": "infer",
+      "flavour": "claude_api",
+      "label": "Chat model",
+      "position": {
+        "x": 0,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "handoffs",
+      "kind": "queue",
+      "flavour": "sqs",
+      "label": "Hand-off queue",
+      "position": {
+        "x": 600,
+        "y": 340
+      },
+      "props": {
+        "max_retries": 10
+      },
+      "group_id": null
+    },
+    {
+      "id": "ticketers",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Ticket workers",
+      "position": {
+        "x": 600,
+        "y": 510
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "helpdesk",
+      "kind": "external",
+      "flavour": "generic",
+      "label": "Helpdesk API",
+      "position": {
+        "x": 600,
+        "y": 680
+      },
+      "props": {
+        "binding": "helpdesk"
+      },
+      "group_id": null
+    },
+    {
+      "id": "bedrock",
+      "kind": "infer",
+      "flavour": "bedrock",
+      "label": "Bedrock (second provider)",
+      "position": {
+        "x": -300,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-customers-api-http",
+      "from": "customers",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api-model-http",
+      "from": "api",
+      "to": "model",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api-handoffs-publish",
+      "from": "api",
+      "to": "handoffs",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-handoffs-ticketers-consume",
+      "from": "handoffs",
+      "to": "ticketers",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-ticketers-helpdesk-http",
+      "from": "ticketers",
+      "to": "helpdesk",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api-bedrock-http",
+      "from": "api",
+      "to": "bedrock",
+      "protocol": "http"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

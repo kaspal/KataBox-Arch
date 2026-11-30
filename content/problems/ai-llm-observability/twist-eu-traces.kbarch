@@ -1,0 +1,165 @@
+{
+  "schema_version": 4,
+  "id": "ai-llm-observability-twist-eu-traces",
+  "name": "LLM usage analytics (twist: Chat data stays in the EU)",
+  "problem_id": "ai-llm-observability",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "client",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {
+        "timeout_ms": 30000
+      },
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "lb",
+      "position": {
+        "x": 304,
+        "y": 0
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "app",
+      "position": {
+        "x": 608,
+        "y": 0
+      },
+      "props": {
+        "instances": 4
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "claude",
+      "kind": "infer",
+      "flavour": "claude_api",
+      "label": "claude",
+      "position": {
+        "x": 608,
+        "y": 112
+      },
+      "props": {
+        "rpm": 4000,
+        "tpm": 2000000
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "kafka",
+      "kind": "stream",
+      "flavour": "kafka",
+      "label": "kafka",
+      "position": {
+        "x": 912,
+        "y": 0
+      },
+      "props": {
+        "partitions": 12
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "flink",
+      "kind": "streamproc",
+      "flavour": "flink",
+      "label": "flink",
+      "position": {
+        "x": 912,
+        "y": 112
+      },
+      "props": {
+        "instances": 2,
+        "concurrency": 8
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "wh",
+      "kind": "warehouse",
+      "flavour": "snowflake",
+      "label": "wh",
+      "position": {
+        "x": 1216,
+        "y": 0
+      },
+      "props": {},
+      "group_id": "eu"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-client-lb-http",
+      "from": "client",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e-lb-app-http",
+      "from": "lb",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-claude-http",
+      "from": "app",
+      "to": "claude",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-kafka-publish",
+      "from": "app",
+      "to": "kafka",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-kafka-flink-consume",
+      "from": "kafka",
+      "to": "flink",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-flink-wh-query",
+      "from": "flink",
+      "to": "wh",
+      "protocol": "query"
+    }
+  ],
+  "groups": [
+    {
+      "id": "eu",
+      "kind": "region",
+      "label": "eu-west",
+      "position": {
+        "x": 280,
+        "y": -40
+      },
+      "size": {
+        "w": 1216,
+        "h": 240
+      },
+      "parent_id": null,
+      "region_tag": "eu"
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

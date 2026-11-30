@@ -1,0 +1,15 @@
+[[twist]]
+id = "half-budget"
+title = "Half the budget"
+title_es = "La mitad del presupuesto"
+brief = "The company cuts infrastructure spending in half, and drivers keep pinging just as often. Almost all of your bill is the location store, paid per node. Ask how many writes a second one node of each product can really take, and whether the stadium's hot partition still holds with fewer of them."
+brief_es = "La empresa recorta a la mitad el gasto en infraestructura, y los conductores siguen enviando pings igual de a menudo. Casi toda tu factura es el almacén de ubicaciones, que se paga por nodo. Pregúntate cuántas escrituras por segundo aguanta de verdad un nodo de cada producto, y si la partición caliente del estadio sigue resistiendo con menos nodos."
+budget_x = 0.5
+
+[[twist]]
+id = "eu-only"
+title = "Locations stay in the EU"
+title_es = "Las ubicaciones se quedan en la UE"
+brief = "The service launches in Europe under a regulator that treats every driver's position as personal data: it may only be stored in the EU. The traffic and the budget don't change. Check every card that keeps a location, including the one that only holds who is nearby for a moment."
+brief_es = "El servicio se lanza en Europa bajo un regulador que trata la posición de cada conductor como un dato personal: solo puede guardarse en la UE. El tráfico y el presupuesto no cambian. Revisa cada tarjeta que guarda una ubicación, incluida la que solo tiene por un momento quién está cerca."
+residency = "eu"

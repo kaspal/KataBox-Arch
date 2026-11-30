@@ -1,0 +1,121 @@
+{
+  "schema_version": 4,
+  "id": "status-page-twist-eu-status",
+  "name": "Status Page (twist: The status data stays in the EU)",
+  "problem_id": "status-page",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Visitors and monitors",
+      "position": {
+        "x": 130,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "cdn",
+      "kind": "cdn",
+      "flavour": "cloudfront",
+      "label": "Status CDN",
+      "position": {
+        "x": 130,
+        "y": 170
+      },
+      "props": {
+        "ttl_s": 30
+      },
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "nginx",
+      "label": "Status LB",
+      "position": {
+        "x": 130,
+        "y": 340
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Status service",
+      "position": {
+        "x": 130,
+        "y": 510
+      },
+      "props": {
+        "instances": 1
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "store",
+      "kind": "object",
+      "flavour": "s3",
+      "label": "Status pages",
+      "position": {
+        "x": 130,
+        "y": 680
+      },
+      "props": {},
+      "group_id": "eu"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "client",
+      "to": "cdn",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "cdn",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e2",
+      "from": "lb",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e3",
+      "from": "app",
+      "to": "store",
+      "protocol": "query"
+    }
+  ],
+  "groups": [
+    {
+      "id": "eu",
+      "kind": "region",
+      "label": "eu-west",
+      "position": {
+        "x": 106,
+        "y": 300
+      },
+      "size": {
+        "w": 320,
+        "h": 516
+      },
+      "parent_id": null,
+      "region_tag": "eu"
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

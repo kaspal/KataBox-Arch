@@ -1,0 +1,130 @@
+{
+  "schema_version": 4,
+  "id": "waiting-room-twist-ten-x",
+  "name": "Virtual Waiting Room for a 1M-Person Sale (twist: Ten times the buyers)",
+  "problem_id": "waiting-room",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Buyers",
+      "position": {
+        "x": 260,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer",
+      "position": {
+        "x": 260,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Sale front door",
+      "position": {
+        "x": 260,
+        "y": 340
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 256
+      },
+      "group_id": null
+    },
+    {
+      "id": "line",
+      "kind": "queue",
+      "flavour": "rabbitmq",
+      "label": "Waiting room",
+      "position": {
+        "x": 260,
+        "y": 510
+      },
+      "props": {
+        "max_depth": 2000000
+      },
+      "group_id": null
+    },
+    {
+      "id": "admit",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Admission workers",
+      "position": {
+        "x": 260,
+        "y": 680
+      },
+      "props": {
+        "instances": 30,
+        "concurrency": 32,
+        "service_ms": 5
+      },
+      "group_id": null
+    },
+    {
+      "id": "db",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Checkout DB",
+      "position": {
+        "x": 260,
+        "y": 850
+      },
+      "props": {
+        "shards": 10
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "client",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "lb",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e2",
+      "from": "app",
+      "to": "line",
+      "protocol": "publish"
+    },
+    {
+      "id": "e3",
+      "from": "line",
+      "to": "admit",
+      "protocol": "consume"
+    },
+    {
+      "id": "e4",
+      "from": "admit",
+      "to": "db",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

@@ -1,0 +1,28 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the shop"
+title_es = "Diez veces la tienda"
+brief = "The marketplace opens in five new countries: ten times the questions and ten times the merchant changes, price-list imports included. The chat account keeps its limits. Think about which limit the questions meet first, and what the change pipeline needs so that a burst of imported prices still reaches the answers within seconds."
+brief_es = "El marketplace abre en cinco países nuevos: diez veces las preguntas y diez veces los cambios de los comerciantes, importaciones de listas de precios incluidas. La cuenta del chat mantiene sus límites. Piensa en qué límite encuentran antes las preguntas y en qué necesita el flujo de cambios para que una ráfaga de precios importados siga llegando a las respuestas en segundos."
+traffic_x = 10
+budget_x = 10
+
+[[twist]]
+id = "long-stream-outage"
+title = "The stream is down for six minutes"
+title_es = "El stream cae durante seis minutos"
+brief = "A bad broker upgrade keeps the change stream down for six minutes. Shoppers can wait a while for fresh prices, but a merchant's change that never reaches the index is a wrong answer for days. Think about where committed changes wait while the stream is gone, and for how long they can wait there."
+brief_es = "Una mala actualización de los brokers deja el stream de cambios caído durante seis minutos. Los compradores pueden esperar un rato a que lleguen los precios nuevos, pero un cambio de un comerciante que nunca llega al índice es una respuesta errónea durante días. Piensa en dónde esperan los cambios confirmados mientras el stream no está y durante cuánto tiempo pueden esperar ahí."
+
+[[twist.tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[twist.tests]]
+id = "stream-down-long"
+name = "The change stream is down for 6 minutes"
+name_es = "El stream de cambios cae durante 6 minutos"
+duration_s = 420
+chaos = [{ kill = { kind = "stream", at = 20, for = 360 } }]
+pass = { p95_ms = 600000 }

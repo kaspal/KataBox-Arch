@@ -1,0 +1,31 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the traffic"
+title_es = "Diez veces el tráfico"
+brief = "A large ad network makes you its only location source, and lookups grow to 300,000 a second. The IP table is the same size, but every Region must now carry ten times the load on its own when the other goes dark. Check which parts of the design grow with the traffic and which bills grow with it too."
+brief_es = "Una gran red de anuncios te elige como su única fuente de ubicación, y las consultas suben a 300.000 por segundo. La tabla de IP tiene el mismo tamaño, pero cada región debe llevar ahora diez veces la carga por sí sola cuando la otra se apaga. Revisa qué partes del diseño crecen con el tráfico y qué facturas crecen también."
+traffic_x = 10
+budget_x = 6
+
+[[twist]]
+id = "dark-at-peak"
+title = "Dark in the busiest hour"
+title_es = "Apagón en la hora punta"
+brief = "Outages don't wait for a quiet moment. This time a Region goes dark in the middle of the busiest hour of the week, while traffic is twice the normal peak. The Region that is left must carry all of it until the hour ends."
+brief_es = "Las caídas no esperan a un momento tranquilo. Esta vez una región se apaga en plena hora más ocupada de la semana, con el tráfico al doble del pico normal. La región que queda debe llevarlo todo hasta que acabe la hora."
+budget_x = 1.5
+
+[[twist.tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[twist.tests]]
+id = "dark-at-peak"
+name = "A Region goes dark in the busiest hour"
+name_es = "Se apaga una región en la hora más ocupada"
+hidden = true
+duration_s = 120
+traffic = { spike = { at = 15, x = 2, for = 90 } }
+chaos = [{ partition = { zone = "us", at = 30 } }]
+pass = { error_rate = 0.08, availability = 0.92, p95_ms = 1000 }

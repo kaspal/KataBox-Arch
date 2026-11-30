@@ -1,0 +1,263 @@
+{
+  "schema_version": 4,
+  "id": "ai-global-serving-twist-ten-x",
+  "name": "An assistant for the US and the EU (twist: Ten times the traffic)",
+  "problem_id": "ai-global-serving",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "client",
+      "position": {
+        "x": 0,
+        "y": 112
+      },
+      "props": {
+        "timeout_ms": 30000,
+        "retries": 2,
+        "backoff_ms": 200,
+        "jitter": "full"
+      },
+      "group_id": null
+    },
+    {
+      "id": "dns",
+      "kind": "dns",
+      "flavour": "route53",
+      "label": "dns",
+      "position": {
+        "x": 304,
+        "y": 112
+      },
+      "props": {
+        "ttl_s": 30
+      },
+      "group_id": null
+    },
+    {
+      "id": "lb_eu",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "lb_eu",
+      "position": {
+        "x": 608,
+        "y": 0
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "app_eu",
+      "kind": "app",
+      "flavour": "go",
+      "label": "app_eu",
+      "position": {
+        "x": 912,
+        "y": 0
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 512
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "gpu_eu",
+      "kind": "infer",
+      "flavour": "vllm",
+      "label": "gpu_eu",
+      "position": {
+        "x": 1216,
+        "y": 0
+      },
+      "props": {
+        "instances": 42,
+        "batch_slots": 64
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "lb_eu2",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "lb_eu2",
+      "position": {
+        "x": 608,
+        "y": 224
+      },
+      "props": {},
+      "group_id": "eu2"
+    },
+    {
+      "id": "app_eu2",
+      "kind": "app",
+      "flavour": "go",
+      "label": "app_eu2",
+      "position": {
+        "x": 912,
+        "y": 224
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 512
+      },
+      "group_id": "eu2"
+    },
+    {
+      "id": "gpu_eu2",
+      "kind": "infer",
+      "flavour": "vllm",
+      "label": "gpu_eu2",
+      "position": {
+        "x": 1216,
+        "y": 224
+      },
+      "props": {
+        "instances": 42,
+        "batch_slots": 64
+      },
+      "group_id": "eu2"
+    },
+    {
+      "id": "db_eu",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "db_eu",
+      "position": {
+        "x": 1520,
+        "y": 0
+      },
+      "props": {
+        "failover_s": 10
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "db_eu2",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "db_eu2",
+      "position": {
+        "x": 1520,
+        "y": 224
+      },
+      "props": {
+        "failover_s": 10
+      },
+      "group_id": "eu2"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-client-dns-http",
+      "from": "client",
+      "to": "dns",
+      "protocol": "http"
+    },
+    {
+      "id": "e-dns-lb_eu-http",
+      "from": "dns",
+      "to": "lb_eu",
+      "protocol": "http"
+    },
+    {
+      "id": "e-dns-lb_eu2-http",
+      "from": "dns",
+      "to": "lb_eu2",
+      "protocol": "http"
+    },
+    {
+      "id": "e-lb_eu-app_eu-http",
+      "from": "lb_eu",
+      "to": "app_eu",
+      "protocol": "http"
+    },
+    {
+      "id": "e-lb_eu2-app_eu2-http",
+      "from": "lb_eu2",
+      "to": "app_eu2",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app_eu-gpu_eu-http",
+      "from": "app_eu",
+      "to": "gpu_eu",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app_eu-gpu_eu2-http",
+      "from": "app_eu",
+      "to": "gpu_eu2",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app_eu2-gpu_eu2-http",
+      "from": "app_eu2",
+      "to": "gpu_eu2",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app_eu2-gpu_eu-http",
+      "from": "app_eu2",
+      "to": "gpu_eu",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app_eu-db_eu-query",
+      "from": "app_eu",
+      "to": "db_eu",
+      "protocol": "query"
+    },
+    {
+      "id": "e-app_eu2-db_eu-query",
+      "from": "app_eu2",
+      "to": "db_eu",
+      "protocol": "query"
+    },
+    {
+      "id": "e-db_eu-db_eu2-replicate",
+      "from": "db_eu",
+      "to": "db_eu2",
+      "protocol": "replicate"
+    }
+  ],
+  "groups": [
+    {
+      "id": "eu",
+      "kind": "region",
+      "label": "eu-west",
+      "position": {
+        "x": 584,
+        "y": -40
+      },
+      "size": {
+        "w": 1168,
+        "h": 128
+      },
+      "parent_id": null,
+      "region_tag": "eu"
+    },
+    {
+      "id": "eu2",
+      "kind": "region",
+      "label": "eu-central",
+      "position": {
+        "x": 584,
+        "y": 184
+      },
+      "size": {
+        "w": 1168,
+        "h": 128
+      },
+      "parent_id": null,
+      "region_tag": "eu"
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

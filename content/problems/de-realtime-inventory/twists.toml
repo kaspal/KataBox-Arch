@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the stores"
+title_es = "Diez veces las tiendas"
+brief = "The chain buys a competitor and its stores join the same stock system: ten times the stock checks and ten times the sales and deliveries. The weekend sale still brings twenty times the changes. Think about which single cards every check and every change pass through, and which of them can't simply be given more instances."
+brief_es = "La cadena compra a un competidor y sus tiendas se suman al mismo sistema de stock: diez veces las consultas y diez veces las ventas y las entregas. Las rebajas de fin de semana siguen trayendo veinte veces los cambios. Piensa por qué tarjetas únicas pasan todas las consultas y todos los cambios, y a cuáles no basta con darles más instancias."
+traffic_x = 10
+budget_x = 6
+
+[[twist]]
+id = "eu-only"
+title = "EU data stays in the EU"
+title_es = "Los datos de la UE se quedan en la UE"
+brief = "The chain opens its first stores in Europe, and their stock and sales data may only be stored and processed in EU Regions. Every check and every change must keep its data in Regions tagged eu, through the database, the change stream and the read model. Think about where each card lives, not only what it does."
+brief_es = "La cadena abre sus primeras tiendas en Europa, y sus datos de stock y de ventas solo pueden guardarse y procesarse en regiones de la UE. Cada consulta y cada cambio deben mantener sus datos en regiones etiquetadas eu, a través de la base de datos, el stream de cambios y el modelo de lectura. Piensa dónde vive cada tarjeta, no solo qué hace."
+residency = "eu"

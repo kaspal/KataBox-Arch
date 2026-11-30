@@ -1,0 +1,113 @@
+{
+  "schema_version": 4,
+  "id": "delivery-tracking-twist-half-budget",
+  "name": "Food Delivery Tracking (twist: Half the budget)",
+  "problem_id": "delivery-tracking",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "mobile",
+      "label": "Courier and customer apps",
+      "position": {
+        "x": 260,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "ALB",
+      "position": {
+        "x": 260,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "ws",
+      "kind": "ws",
+      "flavour": "socket_io",
+      "label": "Tracking gateways",
+      "position": {
+        "x": 0,
+        "y": 340
+      },
+      "props": {
+        "instances": 1
+      },
+      "group_id": null
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Location service",
+      "position": {
+        "x": 520,
+        "y": 340
+      },
+      "props": {
+        "instances": 3
+      },
+      "group_id": null
+    },
+    {
+      "id": "cache",
+      "kind": "cache",
+      "flavour": "redis",
+      "label": "Latest positions",
+      "position": {
+        "x": 520,
+        "y": 510
+      },
+      "props": {
+        "memory_gb": 0.5
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "client",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "client",
+      "to": "lb",
+      "protocol": "ws"
+    },
+    {
+      "id": "e2",
+      "from": "lb",
+      "to": "ws",
+      "protocol": "ws"
+    },
+    {
+      "id": "e3",
+      "from": "lb",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e4",
+      "from": "app",
+      "to": "cache",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

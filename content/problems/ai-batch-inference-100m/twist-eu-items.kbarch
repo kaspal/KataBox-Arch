@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "id": "ai-batch-inference-100m-twist-eu-items",
+  "name": "Batch scoring with checkpoints (twist: The items stay in the EU)",
+  "problem_id": "ai-batch-inference-100m",
+  "nodes": [
+    {
+      "id": "spark",
+      "kind": "batch",
+      "flavour": "spark_emr",
+      "label": "spark",
+      "position": {
+        "x": 608,
+        "y": 0
+      },
+      "props": {
+        "instances": 50,
+        "checkpoint": true,
+        "spot_share": 100
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "s3",
+      "kind": "object",
+      "flavour": "s3",
+      "label": "s3",
+      "position": {
+        "x": 1216,
+        "y": 0
+      },
+      "props": {},
+      "group_id": "eu"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-spark-s3-query",
+      "from": "spark",
+      "to": "s3",
+      "protocol": "query"
+    }
+  ],
+  "groups": [
+    {
+      "id": "eu",
+      "kind": "region",
+      "label": "eu-west",
+      "position": {
+        "x": 584,
+        "y": -40
+      },
+      "size": {
+        "w": 912,
+        "h": 128
+      },
+      "parent_id": null,
+      "region_tag": "eu"
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

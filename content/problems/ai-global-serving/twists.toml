@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the traffic"
+title_es = "Diez veces el tráfico"
+brief = "The assistant takes off on both sides of the Atlantic: ten times the messages, with the same rule that EU conversations stay in the EU. Each EU Region must still carry the whole peak alone when the other goes dark, and every message still writes the history twice. Think about what grows with the GPUs and what doesn't."
+brief_es = "El asistente despega a los dos lados del Atlántico: diez veces los mensajes, con la misma regla de que las conversaciones de la UE se quedan en la UE. Cada región de la UE debe seguir llevando el pico entero sola cuando la otra se apaga, y cada mensaje sigue escribiendo el historial dos veces. Piensa en qué crece con las GPU y qué no."
+traffic_x = 10
+budget_x = 6
+
+[[twist]]
+id = "half-budget"
+title = "Half the budget"
+title_es = "La mitad del presupuesto"
+brief = "Finance halves the monthly budget, and the rules don't change: EU conversations stay in the EU, and either EU Region must survive the other going dark. Two full Regions of GPUs are most of the bill. Think about how much spare room each Region really needs, and what a GPU that sits idle on a normal day is for."
+brief_es = "Finanzas reduce a la mitad el presupuesto mensual, y las reglas no cambian: las conversaciones de la UE se quedan en la UE, y cualquiera de las dos regiones de la UE debe sobrevivir a que la otra se apague. Dos regiones completas de GPU son la mayor parte de la factura. Piensa en cuánto margen necesita de verdad cada región, y para qué sirve una GPU que está ociosa en un día normal."
+budget_x = 0.5
