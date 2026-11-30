@@ -382,7 +382,7 @@ impl App {
             ));
         }
         self.user
-            .set_read("sample", id, true)
+            .touch_read("sample", id)
             .await
             .map_err(AppError::from)
     }
@@ -953,5 +953,12 @@ error_rate = 0.01
             app.set_sample_played("nope").await.unwrap_err().code,
             AppErrorCode::NotFound
         );
+        // U1: History lists the lesson; nothing else was done.
+        let h = app.history().await.unwrap();
+        assert_eq!(
+            h.lessons.iter().map(|x| x.id.as_str()).collect::<Vec<_>>(),
+            ["hello"]
+        );
+        assert!(h.runs.is_empty() && h.interviews.is_empty());
     }
 }

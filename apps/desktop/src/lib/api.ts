@@ -8,6 +8,7 @@ import {
   type AppError,
   type AppInfo,
   type Badge,
+  type History,
   type CardCost,
   type InterviewAnswer,
   type KataboxKind,
@@ -218,6 +219,8 @@ export const api = {
   designCosts: (id: string, design: Design): Promise<CardCost[]> => call(commands.designCosts(id, design)),
   /** I6: badges, earned from progress (computed in Rust, never stored or sent). */
   badges: (): Promise<Badge[]> => call(commands.badges()),
+  /** U1: the newest runs, lessons and interviews (Progress → History). */
+  history: (): Promise<History> => call(commands.history()),
   /** I5: open one of a page's KataBox links in KataBox (`katabox_missing` if it isn't installed). */
   openInKatabox: (target: string, kind: KataboxKind, id: string): Promise<void> =>
     call(commands.openInKatabox(target, kind, id)).then(() => undefined),

@@ -23,6 +23,7 @@ export const queryKeys = {
   paths: ["paths"] as const,
   reviewsDue: ["reviews-due"] as const,
   quiz: (page: string) => ["quiz", page] as const,
+  history: ["history"] as const,
 };
 
 export function useAppInfo() {
@@ -122,6 +123,11 @@ export function useSample(id: string) {
 
 export function useProgress() {
   return useQuery({ queryKey: queryKeys.progress, queryFn: () => api.progress(localDay()) });
+}
+
+/** U1: Progress → History (refetched whenever the tab opens). */
+export function useHistory() {
+  return useQuery({ queryKey: queryKeys.history, queryFn: api.history, staleTime: 0 });
 }
 
 export function useRecentFiles() {

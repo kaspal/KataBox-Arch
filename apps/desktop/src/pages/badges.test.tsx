@@ -10,7 +10,7 @@ useFakeApi();
 
 describe("badges (I6)", () => {
   it("show on Progress, earned first, with their tier and progress in words", async () => {
-    renderApp("/progress");
+    renderApp("/progress?tab=badges");
     const section = await screen.findByTestId("progress-badges");
     expect(within(section).getByTestId("badges-count")).toHaveTextContent("2 of 4 earned");
     const tiles = within(section).getAllByTestId("badge");

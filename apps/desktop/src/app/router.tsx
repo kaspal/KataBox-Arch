@@ -12,7 +12,7 @@ import {
 } from "@tanstack/react-router";
 import { Shell } from "@/app/Shell";
 import { Home } from "@/pages/Home";
-import { Progress } from "@/pages/ProgressPage";
+import { Progress, validProgressSearch } from "@/pages/ProgressPage";
 import { ProblemsPage } from "@/pages/Problems";
 import { Settings } from "@/pages/Settings";
 
@@ -131,7 +131,8 @@ const routeTree = rootRoute.addChildren([
     }),
     component: lazyRouteComponent(() => import("@/print/PrintRoute"), "PrintRoute"),
   }),
-  createRoute({ getParentRoute: () => rootRoute, path: "/progress", component: Progress }),
+  // U1: `?tab=badges|history` opens that tab.
+  createRoute({ getParentRoute: () => rootRoute, path: "/progress", validateSearch: validProgressSearch, component: Progress }),
   createRoute({ getParentRoute: () => rootRoute, path: "/settings", component: Settings }),
   // Development builds only: the packet layer's frame-rate check (plan M1.4).
   ...(import.meta.env.DEV

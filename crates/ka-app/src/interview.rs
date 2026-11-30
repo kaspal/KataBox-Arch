@@ -120,7 +120,7 @@ impl App {
             },
         );
         self.user
-            .set_read("interview", id, true)
+            .touch_read("interview", id)
             .await
             .map_err(crate::AppError::from)?;
         Ok(r)

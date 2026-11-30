@@ -228,6 +228,17 @@ async badges() : Promise<Result<Badge[], AppError>> {
 }
 },
 /**
+ * U1: Progress → History (the newest runs, lessons and interviews).
+ */
+async history() : Promise<Result<History, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("history") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * I5: open a page's KataBox link in KataBox (`katabox://`, option A of the cross-links
  * proposal). The URL is built in Rust from the content's snapshot; the system opener starts
  * KataBox if it's installed, else the answer is `katabox_missing` (`open_unsupported` off Windows).
@@ -1406,6 +1417,15 @@ export type GuidePage = { entry: GuideEntry; md_en: string; md_es: string; read:
  * An index card: the one-line definition and whether it was read.
  */
 export type GuideSummary = { kind: ComponentKind; one_liner: string; one_liner_es: string; read: boolean }
+export type History = { 
+/**
+ * Judged submissions, newest first.
+ */
+runs: SubmissionSummary[]; lessons: HistoryItem[]; interviews: HistoryItem[] }
+/**
+ * A lesson or interview, and when it was last done (UTC ms).
+ */
+export type HistoryItem = { id: string; at: number }
 /**
  * What the brief answers. `value`/`unit` for a number, `items` for a list; neither for a
  * question that doesn't change the design ("it doesn't matter here").

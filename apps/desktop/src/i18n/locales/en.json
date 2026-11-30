@@ -1329,7 +1329,22 @@
     "tags": "Strongest and weakest tags",
     "tagsEmpty": "Solve a few problems to see which topics you are strongest in.",
     "coinCount": "{{solved}} of {{total}}",
-    "estimates": "{{done}} of {{total}} estimations done"
+    "estimates": "{{done}} of {{total}} estimations done",
+    "tabs": {
+      "label": "Progress views",
+      "overview": "Overview",
+      "badges": "Badges",
+      "history": "History"
+    },
+    "history": {
+      "runs": "Recent runs",
+      "runsEmpty": "Submit a design to a problem and it shows up here.",
+      "score": "Score {{score}}",
+      "lessons": "Lessons",
+      "lessonsEmpty": "Play a lesson to its last step and it shows up here.",
+      "interviews": "Interviews",
+      "interviewsEmpty": "Finish an interview and it shows up here."
+    }
   },
   "live": {
     "title": "Live results",

@@ -1329,7 +1329,22 @@
     "tags": "Tags mais fortes e mais fracas",
     "tagsEmpty": "Resolva alguns problemas para ver em quais temas você é mais forte.",
     "coinCount": "{{solved}} de {{total}}",
-    "estimates": "{{done}} de {{total}} estimativas feitas"
+    "estimates": "{{done}} de {{total}} estimativas feitas",
+    "tabs": {
+      "label": "Visões do progresso",
+      "overview": "Visão geral",
+      "badges": "Conquistas",
+      "history": "Histórico"
+    },
+    "history": {
+      "runs": "Envios recentes",
+      "runsEmpty": "Envie um design para um problema e ele aparece aqui.",
+      "score": "Pontuação {{score}}",
+      "lessons": "Lições",
+      "lessonsEmpty": "Assista a uma lição até o último passo e ela aparece aqui.",
+      "interviews": "Entrevistas",
+      "interviewsEmpty": "Termine uma entrevista e ela aparece aqui."
+    }
   },
   "live": {
     "title": "Resultados ao vivo",

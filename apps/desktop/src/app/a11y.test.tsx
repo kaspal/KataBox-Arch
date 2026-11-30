@@ -33,6 +33,8 @@ const PAGES = [
   "/patterns/cache-aside",
   "/samples",
   "/progress",
+  "/progress?tab=badges",
+  "/progress?tab=history",
   "/settings",
 ];
 

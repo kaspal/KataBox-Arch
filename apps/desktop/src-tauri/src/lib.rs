@@ -825,6 +825,13 @@ async fn badges(state: State<'_, AppState>) -> Res<Vec<ka_core::badges::Badge>> 
     state.app()?.badges().await
 }
 
+/// U1: Progress → History (the newest runs, lessons and interviews).
+#[tauri::command]
+#[specta::specta]
+async fn history(state: State<'_, AppState>) -> Res<ka_app::history::History> {
+    state.app()?.history().await
+}
+
 /// A8.3: each card's monthly cost on the problem's first test (the run the judged cost comes
 /// from), for the results' cost waterfall.
 #[tauri::command]
@@ -1027,6 +1034,7 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         interview_answers,
         design_costs,
         badges,
+        history,
         open_in_katabox,
         interview_debrief,
         submit_challenge,

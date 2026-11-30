@@ -166,6 +166,17 @@ impl UserDb {
         rows.iter().map(summary).collect()
     }
 
+    /// The newest submissions over every problem (U1: Progress → History).
+    pub async fn recent_submissions(&self, limit: i64) -> Result<Vec<SubmissionSummary>> {
+        let rows = sqlx::query(&format!(
+            "SELECT {SUMMARY_COLUMNS} FROM submissions ORDER BY created_at DESC, id DESC LIMIT ?"
+        ))
+        .bind(limit)
+        .fetch_all(&self.pool)
+        .await?;
+        rows.iter().map(summary).collect()
+    }
+
     pub async fn submission(&self, id: i64) -> Result<Option<Submission>> {
         let row = sqlx::query(&format!(
             "SELECT {SUMMARY_COLUMNS}, design, results FROM submissions WHERE id = ?"
@@ -324,6 +335,35 @@ impl UserDb {
         Ok(())
     }
 
+    /// Mark `id` of `kind` done now, moving the time forward if it was already marked (U1:
+    /// History lists lessons and interviews by when they were last done).
+    pub async fn touch_read(&self, kind: &str, id: &str) -> Result<()> {
+        sqlx::query(
+            "INSERT INTO reads (kind, id, at) VALUES (?, ?, ?)
+             ON CONFLICT (kind, id) DO UPDATE SET at = max(reads.at, excluded.at)",
+        )
+        .bind(kind)
+        .bind(id)
+        .bind(now_ms())
+        .execute(&self.pool)
+        .await?;
+        Ok(())
+    }
+
+    /// The marks of `kind` with their times, newest first (at most `limit`).
+    pub async fn reads_dated(&self, kind: &str, limit: i64) -> Result<Vec<(String, i64)>> {
+        let rows = sqlx::query(
+            "SELECT id, at FROM reads WHERE kind = ? ORDER BY at DESC, id LIMIT ?",
+        )
+        .bind(kind)
+        .bind(limit)
+        .fetch_all(&self.pool)
+        .await?;
+        rows.iter()
+            .map(|r| Ok((r.try_get("id")?, r.try_get("at")?)))
+            .collect()
+    }
+
     /// The ids of `kind` marked read, sorted.
     pub async fn reads(&self, kind: &str) -> Result<Vec<String>> {
         Ok(
@@ -416,6 +456,39 @@ mod tests {
                 .await
                 .is_err()
         );
+    }
+
+    #[tokio::test]
+    async fn history_lists_newest_first() {
+        let db = UserDb::open(&temp_dir("history").join("user.db"))
+            .await
+            .unwrap();
+        let a = db
+            .record_submission(&sub("url", 40, false, "2026-11-20"))
+            .await
+            .unwrap();
+        let b = db
+            .record_submission(&sub("chat", 90, true, "2026-11-21"))
+            .await
+            .unwrap();
+        let recent = db.recent_submissions(10).await.unwrap();
+        assert_eq!(recent.iter().map(|x| x.id).collect::<Vec<_>>(), [b, a]);
+        assert_eq!(db.recent_submissions(1).await.unwrap().len(), 1);
+
+        db.touch_read("sample", "one").await.unwrap();
+        std::thread::sleep(std::time::Duration::from_millis(5));
+        db.touch_read("sample", "two").await.unwrap();
+        let dated = db.reads_dated("sample", 10).await.unwrap();
+        assert_eq!(
+            dated.iter().map(|x| x.0.as_str()).collect::<Vec<_>>(),
+            ["two", "one"]
+        );
+        // Doing it again moves it to the top; the read list is unchanged.
+        std::thread::sleep(std::time::Duration::from_millis(5));
+        db.touch_read("sample", "one").await.unwrap();
+        assert_eq!(db.reads_dated("sample", 10).await.unwrap()[0].0, "one");
+        assert_eq!(db.reads("sample").await.unwrap(), ["one", "two"]);
+        assert!(db.reads_dated("interview", 10).await.unwrap().is_empty());
     }
 
     #[tokio::test]

@@ -1,7 +1,7 @@
 // An in-memory backend with the same shape as `api`, for UI tests. The registry is the
 // fixture Rust exports (`src/test/fixtures/registry.json`), so tests see the real data.
 import { vi } from "vitest";
-import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult } from "@/bindings";
+import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, History, HistoryItem, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult } from "@/bindings";
 import { FAKE_BRIEF, FAKE_REFERENCE, fakeJudgement } from "@/test/fakeProblems";
 import { fakeFrames } from "@/test/fakeFrames";
 import { FAKE_SAMPLE, FAKE_SAMPLE_SUMMARY } from "@/test/fakeSamples";
@@ -34,6 +34,8 @@ export type FakeOptions = {
   devData?: boolean;
   /** I5: KataBox isn't installed (opening a link fails). */
   kataboxMissing?: boolean;
+  /** U1: lessons and interviews in History. */
+  history?: { lessons?: HistoryItem[]; interviews?: HistoryItem[] };
   /** Make startRun fail with this error code. */
   runError?: AppError["code"];
   /** What submitting a design to the fake problem returns. */
@@ -262,6 +264,14 @@ export function createFakeApi(opts: FakeOptions = {}) {
       { id: "lessons-1", group: "lessons", track: null, tier: 1, done: 0, needed: 1, earned: false },
       { id: "interviews-1", group: "interviews", track: null, tier: 1, done: 1, needed: 1, earned: true },
     ]),
+    // U1: Progress → History.
+    history: vi.fn(async (): Promise<History> => ({
+      runs: problemState.status
+        ? [{ id: 7, problem_id: FAKE_BRIEF.summary.id, created_at: Date.UTC(2026, 10, 29, 15), verdict: problemState.status === "solved" ? "accepted" : "slo_breach", score: problemState.status === "solved" ? 92 : 40, correctness: 0, cost_score: 0, latency_score: 0, cost_usd: 0, p95_ms: 0 }]
+        : [],
+      lessons: opts.history?.lessons ?? [],
+      interviews: opts.history?.interviews ?? [],
+    })),
     openInKatabox: vi.fn(async (): Promise<void> => {
       if (opts.kataboxMissing) throw err("katabox_missing");
     }),
