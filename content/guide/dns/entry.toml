@@ -46,7 +46,7 @@ costs_es = [
 ]
 
 works_with = ["client", "cdn", "lb"]
-practice = []
+practice = ["service-discovery"]
 
 interview_tip = "Mention DNS when you talk about regions and failover, and say how long a stale answer can keep users on a dead address."
 interview_tip_es = "Menciona el DNS cuando hables de regiones y conmutación, y di cuánto tiempo puede una respuesta obsoleta mantener a los usuarios en una dirección caída."

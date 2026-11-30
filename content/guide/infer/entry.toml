@@ -50,7 +50,7 @@ costs_es = [
 ]
 
 works_with = ["worker", "queue", "app", "vector", "cache"]
-practice = []
+practice = ["ai-streaming-tokens", "ai-meeting-transcription"]
 
 interview_tip = "Estimate tokens in and out per request, then derive latency, tokens per minute against the limit, and monthly cost. Say which calls can wait and go through batch mode at half the price."
 interview_tip_es = "Estima los tokens de entrada y salida por petición, y de ahí deduce la latencia, los tokens por minuto frente al límite y el coste mensual. Di qué llamadas pueden esperar y pasar por el modo lote a mitad de precio."

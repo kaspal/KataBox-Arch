@@ -50,7 +50,7 @@ costs_es = [
 ]
 
 works_with = ["scheduler", "worker", "app", "sql", "micro"]
-practice = ["job-scheduler"]
+practice = ["job-scheduler", "banking-ledger-regions"]
 
 interview_tip = "Use an odd number of members, say what happens on the minority side of a split, and pair every lock with a fencing token checked by the datastore."
 interview_tip_es = "Usa un número impar de miembros, explica qué pasa en el lado minoritario de una partición y acompaña cada bloqueo con un token de cercado que compruebe el almacén de datos."

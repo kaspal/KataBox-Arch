@@ -50,7 +50,7 @@ costs_es = [
 ]
 
 works_with = ["queue", "stream", "autoscale", "dlq", "sql"]
-practice = ["job-scheduler", "online-judge", "notifications", "video-streaming", "news-feed"]
+practice = ["job-scheduler", "online-judge", "notifications", "video-streaming", "news-feed", "email-verification", "file-transfer-links", "metrics-collector"]
 
 interview_tip = "Say what the user sees while the job runs, how many workers you need at peak, and what happens to a job that keeps failing."
 interview_tip_es = "Di qué ve el usuario mientras el trabajo se ejecuta, cuántos workers necesitas en el pico y qué pasa con un trabajo que no deja de fallar."

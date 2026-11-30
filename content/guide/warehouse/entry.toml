@@ -48,7 +48,7 @@ costs_es = [
 ]
 
 works_with = ["lakehouse", "object", "batch", "connector", "stream"]
-practice = ["ad-clicks", "logs-pipeline"]
+practice = ["ad-clicks", "logs-pipeline", "de-embedded-analytics", "de-warehouse-autosuspend"]
 
 interview_tip = "Estimate the bytes each query scans, then say how partitioning, fewer columns and the result cache cut them; keep user-facing reads on a precomputed store."
 interview_tip_es = "Estima los bytes que recorre cada consulta y explica cómo el particionado, menos columnas y la caché de resultados los reducen; deja las lecturas de cara al usuario en un almacén precalculado."

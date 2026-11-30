@@ -52,7 +52,7 @@ costs_es = [
 ]
 
 works_with = ["app", "cache", "worker", "stream", "micro"]
-practice = ["ride-sharing", "web-crawler"]
+practice = ["ride-sharing", "web-crawler", "object-storage", "polls-voting"]
 
 interview_tip = "Name the partition key and show that it spreads the load evenly, including on the worst day."
 interview_tip_es = "Nombra la clave de partición y demuestra que reparte la carga de forma uniforme, también en el peor día."

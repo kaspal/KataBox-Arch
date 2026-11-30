@@ -46,7 +46,7 @@ costs_es = [
 ]
 
 works_with = ["object", "lakehouse", "warehouse", "scheduler", "sql"]
-practice = []
+practice = ["ai-spot-training", "zero-downtime-migration", "de-reconciliation"]
 
 interview_tip = "State the input size, the deadline and the number of parallel tasks, then talk about the slowest task: what skew is in the data and how salting fixes it."
 interview_tip_es = "Indica el tamaño de la entrada, el plazo y el número de tareas en paralelo, y luego habla de la tarea más lenta: qué sesgo hay en los datos y cómo lo arregla el salting."

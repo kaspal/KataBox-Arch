@@ -94,3 +94,59 @@ to = ["learn:dynamic-programming/edit-distance", "learn:dynamic-programming/lcs"
 [[link]]
 from = "problem:region-outage"
 to = ["learn:graphs/bridges-articulation"]
+
+[[link]]
+from = "problem:cache-consistent-hashing"
+to = ["learn:hashing/separate-chaining", "learn:linear/lru-cache"]
+
+[[link]]
+from = "problem:message-log"
+to = ["learn:linear/queue-ring-buffer", "problem:two-queues-merge"]
+
+[[link]]
+from = "problem:global-rate-limiter"
+to = ["learn:searching/sliding-window"]
+
+[[link]]
+from = "problem:social-graph"
+to = ["learn:graphs/bfs"]
+
+[[link]]
+from = "problem:recipe-search"
+to = ["learn:trees/trie", "learn:strings/suffix-array"]
+
+[[link]]
+from = "problem:ci-build-farm"
+to = ["learn:graphs/topological-sort", "problem:deadline-jobs"]
+
+[[link]]
+from = "problem:waiting-room"
+to = ["learn:linear/queue-ring-buffer", "problem:print-queue"]
+
+[[link]]
+from = "problem:newsletter-50m"
+to = ["learn:trees/binary-heap"]
+
+[[link]]
+from = "problem:de-streaming-join"
+to = ["learn:databases/join-algorithms"]
+
+[[link]]
+from = "problem:de-reconciliation"
+to = ["learn:databases/join-algorithms", "learn:sorting/merge-sort"]
+
+[[link]]
+from = "problem:de-metric-rollups"
+to = ["learn:databases/window-functions", "learn:databases/group-by"]
+
+[[link]]
+from = "problem:de-late-billing"
+to = ["learn:databases/window-functions"]
+
+[[link]]
+from = "problem:delivery-tracking"
+to = ["problem:nearest-stalls"]
+
+[[link]]
+from = "problem:celebrity-likes"
+to = ["learn:trees/fenwick-tree"]

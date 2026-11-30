@@ -52,7 +52,7 @@ costs_es = [
 ]
 
 works_with = ["app", "worker", "nosql", "sql", "dlq"]
-practice = ["news-feed"]
+practice = ["news-feed", "ab-assignment", "ad-budget-pacing", "metrics-collector"]
 
 interview_tip = "Name the partition key, explain why it keeps order where you need it, and say how many partitions the peak needs."
 interview_tip_es = "Nombra la clave de partición, explica por qué mantiene el orden donde lo necesitas y di cuántas particiones necesita el pico."

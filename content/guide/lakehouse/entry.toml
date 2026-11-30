@@ -48,7 +48,7 @@ costs_es = [
 ]
 
 works_with = ["warehouse", "batch", "object", "streamproc", "connector"]
-practice = ["logs-pipeline", "ad-clicks"]
+practice = ["logs-pipeline", "ad-clicks", "ab-assignment"]
 
 interview_tip = "Pick the partition column from the most common filter, say how compaction keeps files near the target size, and name which engines read the table."
 interview_tip_es = "Elige la columna de partición según el filtro más común, explica cómo la compactación mantiene los archivos cerca del tamaño objetivo y nombra qué motores leen la tabla."

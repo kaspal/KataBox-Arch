@@ -48,7 +48,7 @@ costs_es = [
 ]
 
 works_with = ["metrics", "mqtt", "stream", "app", "worker"]
-practice = []
+practice = ["metrics-collector", "de-metric-rollups"]
 
 interview_tip = "Estimate points per second and the number of distinct series, keep unbounded ids out of the labels, and say how long raw data is kept before downsampling."
 interview_tip_es = "Estima los puntos por segundo y el número de series distintas, deja los ids sin límite fuera de las etiquetas y di cuánto tiempo se guardan los datos en bruto antes de reducirlos."

@@ -46,7 +46,7 @@ costs_es = [
 ]
 
 works_with = ["lb", "pubsub", "app", "client", "cache"]
-practice = ["chat", "collab-docs"]
+practice = ["chat", "collab-docs", "presence-10m", "collab-whiteboard"]
 
 interview_tip = "Size connections and pushes apart from requests per second: say how many clients stay connected, how much memory each takes, and how they reconnect when a gateway dies."
 interview_tip_es = "Dimensiona las conexiones y los envíos aparte de las peticiones por segundo: di cuántos clientes siguen conectados, cuánta memoria ocupa cada uno y cómo se reconectan cuando cae un gateway."

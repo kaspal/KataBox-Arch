@@ -48,7 +48,7 @@ costs_es = [
 ]
 
 works_with = ["gateway", "app", "lb", "waf", "cache"]
-practice = ["rate-limiter"]
+practice = ["rate-limiter", "multitenant-api", "ai-usage-quotas", "ai-faq-widget"]
 
 interview_tip = "Say what you key the limit on, which algorithm you use (token bucket or sliding window), where the counters live, and what the caller sees when it is limited."
 interview_tip_es = "Di sobre qué clave aplicas el límite, qué algoritmo usas (cubeta de tokens o ventana deslizante), dónde viven los contadores y qué ve el cliente cuando se le limita."
