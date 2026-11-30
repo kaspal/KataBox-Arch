@@ -1077,6 +1077,135 @@ async fn submissions(
     state.app()?.submissions(&id).await
 }
 
+/// N5: the editor's drafts, newest first.
+#[tauri::command]
+#[specta::specta]
+async fn author_list(state: State<'_, AppState>) -> Res<Vec<ka_app::authoring::DraftSummary>> {
+    state.app()?.list_drafts()
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn author_get(state: State<'_, AppState>, id: String) -> Res<ka_core::author::ProblemDraft> {
+    state.app()?.load_draft(&id)
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn author_new(state: State<'_, AppState>, id: String) -> Res<ka_core::author::ProblemDraft> {
+    state.app()?.new_draft(&id).await
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn author_save(
+    state: State<'_, AppState>,
+    draft: ka_core::author::ProblemDraft,
+) -> Res<ka_core::author::ProblemDraft> {
+    state.app()?.save_draft_file(&draft)
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn author_delete(state: State<'_, AppState>, id: String) -> Res<()> {
+    state.app()?.delete_draft(&id)
+}
+
+/// N5: pick a saved design (Open dialog) as the draft's reference or naive design and save
+/// the draft. `None` when cancelled.
+#[tauri::command]
+#[specta::specta]
+async fn author_import_design(
+    app: tauri::AppHandle,
+    state: State<'_, AppState>,
+    id: String,
+    naive: bool,
+) -> Res<Option<ka_core::author::ProblemDraft>> {
+    let svc = state.app()?;
+    let mut draft = svc.load_draft(&id)?;
+    let Some(path) = pick_file(app, None).await? else {
+        return Ok(None);
+    };
+    let opened = svc.open_picked(&path).await?;
+    if naive {
+        draft.naive = Some(opened.design);
+    } else {
+        draft.reference = Some(opened.design);
+    }
+    svc.save_draft_file(&draft).map(Some)
+}
+
+/// N5: check a draft like any problem (structure, both languages, the judged rule, 20 seeds,
+/// the half-cost search), off the UI thread.
+#[tauri::command]
+#[specta::specta]
+async fn author_verify(
+    state: State<'_, AppState>,
+    id: String,
+) -> Res<ka_core::author::VerifyReport> {
+    let svc = state.app()?;
+    let draft = svc.load_draft(&id)?;
+    let work = svc.authoring_dir()?.join(".work").join(&id);
+    let registry = svc.registry().clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        ka_pack::author::verify(&draft, &work, &registry, 20)
+    })
+    .await
+    .map_err(|e| AppError::new(AppErrorCode::Internal, e.to_string()))
+}
+
+/// N5: pack drafts as a `.kbpack` (Save dialog in Rust). `None` when cancelled; else the path
+/// and the pack's SHA-256.
+#[tauri::command]
+#[specta::specta]
+async fn author_export(
+    app: tauri::AppHandle,
+    state: State<'_, AppState>,
+    ids: Vec<String>,
+    info: ka_core::author::AuthorPack,
+) -> Res<Option<(String, String)>> {
+    let svc = state.app()?;
+    let drafts = ids
+        .iter()
+        .map(|id| svc.load_draft(id))
+        .collect::<Res<Vec<_>>>()?;
+    let suggested = format!("{}.kbpack", info.id);
+    use tauri_plugin_dialog::DialogExt;
+    let picked = tauri::async_runtime::spawn_blocking(move || {
+        app.dialog()
+            .file()
+            .add_filter("KataBox Arch pack", &["kbpack"])
+            .set_file_name(suggested)
+            .blocking_save_file()
+    })
+    .await
+    .map_err(|e| AppError::new(AppErrorCode::Internal, e.to_string()))?;
+    let Some(path) = picked else {
+        return Ok(None);
+    };
+    let out = path
+        .into_path()
+        .map_err(|e| AppError::new(AppErrorCode::Internal, e.to_string()))?;
+    let head = ka_pack::kbpack::PackHead {
+        id: info.id,
+        name: info.name,
+        author: info.author,
+        version: info.version,
+        licence: info.licence,
+        min_app: env!("CARGO_PKG_VERSION").to_owned(),
+    };
+    let work = svc.authoring_dir()?.join(".work").join("_pack");
+    let registry = svc.registry().clone();
+    let out2 = out.clone();
+    let sha = tauri::async_runtime::spawn_blocking(move || {
+        ka_pack::author::pack(&drafts, &head, &work, &out2, &registry)
+    })
+    .await
+    .map_err(|e| AppError::new(AppErrorCode::Internal, e.to_string()))?
+    .map_err(|e| AppError::new(AppErrorCode::InvalidInput, e))?;
+    Ok(Some((out.to_string_lossy().into_owned(), sha)))
+}
+
 /// N3: the data of a design document (measured on the problem's tests, or on the Sandbox's
 /// normal traffic without a problem).
 #[tauri::command]
@@ -1280,6 +1409,14 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         trade_off,
         numbers_deck,
         design_doc,
+        author_list,
+        author_get,
+        author_new,
+        author_save,
+        author_delete,
+        author_import_design,
+        author_verify,
+        author_export,
         save_design_doc,
         progress,
         list_samples,

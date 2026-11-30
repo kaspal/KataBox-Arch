@@ -1776,5 +1776,147 @@
     "start": "Start from your design →",
     "continue": "Continue →",
     "solved": "Solved"
+  },
+  "author": {
+    "eyebrow": "Write a problem",
+    "title": "Your problems",
+    "write": "Write your own",
+    "intro": "Write a problem of your own: the brief, the numbers, the traffic and the tests, picked from presets the simulator understands. Verify checks it like a built-in problem (the reference passes every test on 20 seeds, the naive design fails a hidden one), and Export packs it as a .kbpack anyone can install from Settings → Content packs.",
+    "new": {
+      "title": "New problem",
+      "name": "Name",
+      "placeholder": "Rate limiter for a public API",
+      "create": "Create",
+      "id": "Its id will be {{id}}.",
+      "badId": "Use a name that starts with a letter (at least 3 letters or digits).",
+      "hint": "The id is made from the name; it can't be changed later."
+    },
+    "empty": {
+      "title": "No problems yet",
+      "body": "Give your first problem a name above. It's kept in the app's data folder until you export it."
+    },
+    "drafts": "Drafts",
+    "pick": "Pick {{title}} for the pack",
+    "pickHint": "Tick drafts to export them as a pack.",
+    "delete": "Delete {{title}}",
+    "deleteConfirm": "Delete the draft {{id}}? This can't be undone.",
+    "designsReady": "Both designs",
+    "designsMissing": "Designs missing",
+    "back": "Your problems",
+    "save": "Save",
+    "saved": "Saved",
+    "check": "Before it's ready",
+    "missing": {
+      "title": "Give it an English name.",
+      "titleEs": "Give it a Spanish name.",
+      "statement": "Write the English brief.",
+      "statementEs": "Write the Spanish brief.",
+      "shares": "The traffic shares should add up to 100%.",
+      "hidden": "Add at least one hidden test: that's where the naive design fails.",
+      "reference": "Pick the reference design (the one that should pass).",
+      "naive": "Pick the naive design (the obvious first try that should fail)."
+    },
+    "verify": {
+      "run": "Verify",
+      "busy": "Verifying…",
+      "ok": "Ready: it checks out like a built-in problem.",
+      "issues_one": "{{count}} thing to fix",
+      "issues_other": "{{count}} things to fix",
+      "seeds": "Reference passing on {{ref}} of {{total}} seeds; naive failing a hidden test on {{naive}} of {{total}}. The reference costs ${{cost}} a month.",
+      "challenge": "Challenge: a design at {{pct}}% of the reference's cost still passes."
+    },
+    "brief": {
+      "title": "Brief",
+      "name": "Name (English)",
+      "nameEs": "Name (Spanish)",
+      "teaches": "What it teaches (English)",
+      "teachesEs": "What it teaches (Spanish)",
+      "difficulty": "Difficulty",
+      "tags": "Tags (comma separated)",
+      "statement": "Brief (English, Markdown)",
+      "statementEs": "Brief (Spanish, Markdown)",
+      "hint": "Hint {{n}} (English)",
+      "hintEs": "Hint {{n}} (Spanish)",
+      "editorial": "Editorial (English)",
+      "editorialEs": "Editorial (Spanish)"
+    },
+    "numbers": {
+      "title": "Numbers",
+      "peak": "Peak requests per second",
+      "p95": "p95 latency target (ms)",
+      "availability": "Availability (0–1, e.g. 0.999)",
+      "budget": "Budget (dollars a month)",
+      "errors": "Error limit (%)"
+    },
+    "traffic": {
+      "title": "Traffic",
+      "name": "Request (English)",
+      "nameEs": "Request (Spanish)",
+      "share": "Share (%)",
+      "route": "Route",
+      "add": "Add a request type",
+      "remove": "Remove {{name}}",
+      "total": "Shares add up to {{pct}}%"
+    },
+    "route": {
+      "read": "Read",
+      "write": "Write",
+      "queued": "Queued work",
+      "file": "File download",
+      "model": "Model call"
+    },
+    "routeHelp": {
+      "read": "A service reads a store, through a cache when the design has one.",
+      "write": "A service writes a store.",
+      "queued": "A service hands the work to a queue; a worker writes the store later (judged when the work is done).",
+      "file": "A file straight from object storage, cacheable at a CDN.",
+      "model": "A service calls a model."
+    },
+    "tests": {
+      "title": "Tests",
+      "body": "Normal traffic is always tested. Hidden tests are revealed after a submit: put the twist the naive design misses there.",
+      "name": "Test (English)",
+      "nameEs": "Test (Spanish)",
+      "kind": "Kind",
+      "x": "Traffic ×",
+      "cardKind": "Card kind (e.g. sql)",
+      "addMs": "Extra latency (ms)",
+      "forS": "For (seconds)",
+      "hidden": "Hidden",
+      "add": "Add a test",
+      "remove": "Remove {{name}}"
+    },
+    "testKind": {
+      "normal": "Normal traffic",
+      "spike": "Traffic spike",
+      "kill": "A card dies",
+      "slow": "A card slows down",
+      "region_lost": "A region is lost"
+    },
+    "designs": {
+      "title": "Designs",
+      "body": "Build both on the canvas (the Sandbox), then use the design on the canvas or pick a saved file. The reference should pass every test; the naive one should fail a hidden test.",
+      "reference": "Reference design",
+      "naive": "Naive design",
+      "none": "Not picked yet",
+      "cards_one": "{{count}} card",
+      "cards_other": "{{count}} cards",
+      "pick": "Pick {{name}}…",
+      "canvas_one": "Use the canvas ({{count}} card)",
+      "canvas_other": "Use the canvas ({{count}} cards)"
+    },
+    "export": {
+      "title_one": "Export {{count}} problem as a pack",
+      "title_other": "Export {{count}} problems as a pack",
+      "body": "Each problem is checked again before it's packed. Anyone can install the .kbpack from Settings → Content packs.",
+      "id": "Pack id",
+      "name": "Pack name",
+      "author": "Author",
+      "version": "Version (1.0.0)",
+      "licence": "Licence",
+      "save": "Save pack…",
+      "busy": "Packing…",
+      "done": "Saved {{path}} (SHA-256 {{sha}}…)."
+    }
   }
 }

@@ -3,6 +3,7 @@
 //! lives here and in `ka-core`, with tests.
 
 pub mod about;
+pub mod authoring;
 pub mod backup;
 pub mod badges;
 pub mod compare;

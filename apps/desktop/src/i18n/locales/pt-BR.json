@@ -1776,5 +1776,147 @@
     "start": "Começar do seu design →",
     "continue": "Continuar →",
     "solved": "Resolvido"
+  },
+  "author": {
+    "eyebrow": "Escreva um problema",
+    "title": "Seus problemas",
+    "write": "Escreva o seu",
+    "intro": "Escreva um problema seu: o enunciado, os números, o tráfego e os testes, escolhidos entre opções que o simulador entende. Verificar o confere como um problema incluído (a referência passa em todos os testes em 20 sementes e o design ingênuo falha em um oculto), e Exportar o empacota como um .kbpack que qualquer pessoa pode instalar em Configurações → Pacotes de conteúdo.",
+    "new": {
+      "title": "Problema novo",
+      "name": "Nome",
+      "placeholder": "Limitador de requisições para uma API pública",
+      "create": "Criar",
+      "id": "O id será {{id}}.",
+      "badId": "Use um nome que comece com uma letra (pelo menos 3 letras ou dígitos).",
+      "hint": "O id vem do nome; não pode ser mudado depois."
+    },
+    "empty": {
+      "title": "Nenhum problema ainda",
+      "body": "Dê um nome ao seu primeiro problema acima. Ele fica na pasta de dados do app até você exportá-lo."
+    },
+    "drafts": "Rascunhos",
+    "pick": "Escolher {{title}} para o pacote",
+    "pickHint": "Marque rascunhos para exportá-los como pacote.",
+    "delete": "Apagar {{title}}",
+    "deleteConfirm": "Apagar o rascunho {{id}}? Não dá para desfazer.",
+    "designsReady": "Os dois designs",
+    "designsMissing": "Faltam designs",
+    "back": "Seus problemas",
+    "save": "Salvar",
+    "saved": "Salvo",
+    "check": "Antes de ficar pronto",
+    "missing": {
+      "title": "Dê um nome em inglês.",
+      "titleEs": "Dê um nome em espanhol.",
+      "statement": "Escreva o enunciado em inglês.",
+      "statementEs": "Escreva o enunciado em espanhol.",
+      "shares": "As proporções do tráfego devem somar 100%.",
+      "hidden": "Adicione pelo menos um teste oculto: é ali que o design ingênuo falha.",
+      "reference": "Escolha o design de referência (o que deve passar).",
+      "naive": "Escolha o design ingênuo (a primeira tentativa óbvia que deve falhar)."
+    },
+    "verify": {
+      "run": "Verificar",
+      "busy": "Verificando…",
+      "ok": "Pronto: confere como um problema incluído.",
+      "issues_one": "{{count}} coisa para corrigir",
+      "issues_other": "{{count}} coisas para corrigir",
+      "seeds": "A referência passa em {{ref}} de {{total}} sementes; o ingênuo falha em um teste oculto em {{naive}} de {{total}}. A referência custa ${{cost}} por mês.",
+      "challenge": "Desafio: um design a {{pct}}% do custo da referência ainda passa."
+    },
+    "brief": {
+      "title": "Enunciado",
+      "name": "Nome (inglês)",
+      "nameEs": "Nome (espanhol)",
+      "teaches": "O que ensina (inglês)",
+      "teachesEs": "O que ensina (espanhol)",
+      "difficulty": "Dificuldade",
+      "tags": "Etiquetas (separadas por vírgulas)",
+      "statement": "Enunciado (inglês, Markdown)",
+      "statementEs": "Enunciado (espanhol, Markdown)",
+      "hint": "Dica {{n}} (inglês)",
+      "hintEs": "Dica {{n}} (espanhol)",
+      "editorial": "Solução comentada (inglês)",
+      "editorialEs": "Solução comentada (espanhol)"
+    },
+    "numbers": {
+      "title": "Números",
+      "peak": "Pico de requisições por segundo",
+      "p95": "Meta de latência p95 (ms)",
+      "availability": "Disponibilidade (0–1, ex. 0.999)",
+      "budget": "Orçamento (dólares por mês)",
+      "errors": "Limite de erros (%)"
+    },
+    "traffic": {
+      "title": "Tráfego",
+      "name": "Requisição (inglês)",
+      "nameEs": "Requisição (espanhol)",
+      "share": "Proporção (%)",
+      "route": "Rota",
+      "add": "Adicionar um tipo de requisição",
+      "remove": "Remover {{name}}",
+      "total": "As proporções somam {{pct}}%"
+    },
+    "route": {
+      "read": "Leitura",
+      "write": "Escrita",
+      "queued": "Trabalho em fila",
+      "file": "Download de arquivo",
+      "model": "Chamada a um modelo"
+    },
+    "routeHelp": {
+      "read": "Um serviço lê um armazenamento, passando por um cache se o design tiver um.",
+      "write": "Um serviço escreve em um armazenamento.",
+      "queued": "Um serviço passa o trabalho para uma fila; um worker escreve no armazenamento depois (julgado quando o trabalho termina).",
+      "file": "Um arquivo direto do armazenamento de objetos, cacheável em uma CDN.",
+      "model": "Um serviço chama um modelo."
+    },
+    "tests": {
+      "title": "Testes",
+      "body": "O tráfego normal é sempre testado. Testes ocultos aparecem depois do envio: coloque ali a reviravolta que o design ingênuo não vê.",
+      "name": "Teste (inglês)",
+      "nameEs": "Teste (espanhol)",
+      "kind": "Tipo",
+      "x": "Tráfego ×",
+      "cardKind": "Tipo de cartão (ex. sql)",
+      "addMs": "Latência extra (ms)",
+      "forS": "Durante (segundos)",
+      "hidden": "Oculto",
+      "add": "Adicionar um teste",
+      "remove": "Remover {{name}}"
+    },
+    "testKind": {
+      "normal": "Tráfego normal",
+      "spike": "Pico de tráfego",
+      "kill": "Um cartão cai",
+      "slow": "Um cartão fica lento",
+      "region_lost": "Uma região é perdida"
+    },
+    "designs": {
+      "title": "Designs",
+      "body": "Monte os dois na tela (o Sandbox) e use o design da tela ou escolha um arquivo salvo. A referência deve passar em todos os testes; o ingênuo deve falhar em um oculto.",
+      "reference": "Design de referência",
+      "naive": "Design ingênuo",
+      "none": "Ainda não escolhido",
+      "cards_one": "{{count}} cartão",
+      "cards_other": "{{count}} cartões",
+      "pick": "Escolher {{name}}…",
+      "canvas_one": "Usar a tela ({{count}} cartão)",
+      "canvas_other": "Usar a tela ({{count}} cartões)"
+    },
+    "export": {
+      "title_one": "Exportar {{count}} problema como pacote",
+      "title_other": "Exportar {{count}} problemas como pacote",
+      "body": "Cada problema é conferido de novo antes de ser empacotado. Qualquer pessoa pode instalar o .kbpack em Configurações → Pacotes de conteúdo.",
+      "id": "Id do pacote",
+      "name": "Nome do pacote",
+      "author": "Autor",
+      "version": "Versão (1.0.0)",
+      "licence": "Licença",
+      "save": "Salvar pacote…",
+      "busy": "Empacotando…",
+      "done": "Salvo {{path}} (SHA-256 {{sha}}…)."
+    }
   }
 }

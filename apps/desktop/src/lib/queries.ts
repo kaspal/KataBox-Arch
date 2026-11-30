@@ -14,6 +14,8 @@ export const queryKeys = {
   submissions: (id: string) => ["submissions", id] as const,
   tradeOff: (id: string) => ["tradeOff", id] as const,
   numbersDeck: (today: string) => ["numbersDeck", today] as const,
+  drafts: ["author-drafts"] as const,
+  draft: (id: string) => ["author-draft", id] as const,
   samples: ["samples"] as const,
   guide: ["guide"] as const,
   guidePage: (kind: string) => ["guide", kind] as const,
@@ -145,4 +147,14 @@ export function useHistory() {
 
 export function useRecentFiles() {
   return useQuery({ queryKey: queryKeys.recentFiles, queryFn: api.recentFiles });
+}
+
+/** N5: the problem editor's drafts (newest first). */
+export function useDrafts() {
+  return useQuery({ queryKey: queryKeys.drafts, queryFn: api.authorList });
+}
+
+/** N5: one draft, as saved. */
+export function useDraft(id: string) {
+  return useQuery({ queryKey: queryKeys.draft(id), queryFn: () => api.authorGet(id) });
 }
