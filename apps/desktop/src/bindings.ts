@@ -429,6 +429,17 @@ async tradeOff(id: string) : Promise<Result<TradeOff, AppError>> {
 }
 },
 /**
+ * N2: today's numbers flashcards (due ones first, then new ones), each with its drills.
+ */
+async numbersDeck(today: string) : Promise<Result<NumberCard[], AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("numbers_deck", { today }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * Solved and attempted per difficulty, the streak (from the user's `today`) and what next.
  */
 async progress(today: string) : Promise<Result<Progress, AppError>> {
@@ -1502,6 +1513,10 @@ export type DrillKind = "qps" | "storage" | "bandwidth" | "servers" |
  * How much a part must hold at once: a queue's depth, connections, calls in flight.
  */
 "capacity"
+/**
+ * N2: an estimation drill, by problem and drill id.
+ */
+export type DrillLink = { problem_id: string; drill_id: string }
 export type Edge = { id: string; from: string; to: string; protocol: Protocol }
 export type EstimateCheck = { ok: boolean; closeness: Closeness; answer: number; 
 /**
@@ -1899,6 +1914,22 @@ down_seconds: number[] }
  * A sticky note (hand-written font on the canvas).
  */
 export type Note = { id: string; text: string; position: Point; size: Size }
+/**
+ * N2: one numbers flashcard in today's deck.
+ */
+export type NumberCard = { 
+/**
+ * The question (`number:<figure>:1`), without its answer.
+ */
+item: QuizItem; figure: string; 
+/**
+ * Due for review (missed before), not new.
+ */
+due: boolean; 
+/**
+ * The estimation drills that use this figure.
+ */
+drills: DrillLink[] }
 export type NumberFigure = { id: string; group: NumberGroup; label: string; label_es: string; value: number; unit: string; note: string; note_es: string; source: string }
 /**
  * The sheet's sections, in display order.

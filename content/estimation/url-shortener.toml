@@ -8,6 +8,7 @@ prompt_es = "La gente sigue {daily_clicks} enlaces cortos al día, y la hora de 
 inputs = { daily_clicks = 330_000_000, peak_factor = 3 }
 formula = "daily_clicks / 86400 * peak_factor"
 unit = "rps"
+figures = ["seconds-per-day", "peak-factor"]
 solution = "{daily_clicks} ÷ 86,400 s ≈ 3,820 redirects a second on average. × {peak_factor} at peak gives about {answer} a second, close to the 95% of 12,000 requests/s this problem asks for."
 solution_es = "{daily_clicks} ÷ 86 400 s ≈ 3820 redirecciones por segundo de media. × {peak_factor} en el pico da unas {answer} por segundo, cerca del 95 % de las 12 000 peticiones/s que pide este problema."
 
@@ -19,6 +20,7 @@ prompt_es = "Los usuarios crean {links_per_day} enlaces cortos al día. Cada enl
 inputs = { links_per_day = 15_000_000, bytes_per_link = 500 }
 formula = "links_per_day * 365 * bytes_per_link / 1e12"
 unit = "TB"
+figures = ["url"]
 solution = "{links_per_day} × 365 days ≈ 5.5 billion links a year. × {bytes_per_link} B ≈ 2.7 × 10^12 bytes, about {answer} TB: a few terabytes, which one database with replicas holds without sharding."
 solution_es = "{links_per_day} × 365 días ≈ 5500 millones de enlaces al año. × {bytes_per_link} B ≈ 2,7 × 10^12 bytes, unos {answer} TB: unos pocos terabytes, que una base de datos con réplicas guarda sin particionar."
 
@@ -30,5 +32,6 @@ prompt_es = "El servicio llega a {peak_rps} peticiones por segundo en el pico. U
 inputs = { peak_rps = 12_000, per_server_rps = 6_400, max_load_pct = 60 }
 formula = "peak_rps / (per_server_rps * max_load_pct / 100)"
 unit = "count"
+figures = ["app-node-rps"]
 solution = "At {max_load_pct}% load each server takes {per_server_rps} × 0.6 = 3,840 requests a second. {peak_rps} ÷ 3,840 ≈ {answer}, so round up to 4, and add one more so that losing a server doesn't overload the rest."
 solution_es = "Al {max_load_pct} % de carga cada servidor recibe {per_server_rps} × 0,6 = 3840 peticiones por segundo. {peak_rps} ÷ 3840 ≈ {answer}, así que redondea a 4 y añade uno más para que perder un servidor no sobrecargue al resto."

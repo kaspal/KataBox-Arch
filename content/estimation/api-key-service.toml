@@ -8,6 +8,7 @@ prompt_es = "La API de comprobación de claves atiende {peak_rps} comprobaciones
 inputs = { peak_rps = 15_000, spike_x = 3 }
 formula = "peak_rps * spike_x"
 unit = "rps"
+figures = ["postgres-connections"]
 solution = "{peak_rps} × {spike_x} = {answer} queries a second. A PostgreSQL member answers about 20,000, so even a primary and a replica (40,000) fall behind. A Cache in front answers the busy keys, and the database sees only the misses."
 solution_es = "{peak_rps} × {spike_x} = {answer} consultas por segundo. Un miembro PostgreSQL responde unas 20 000, así que incluso un primario y una réplica (40 000) se quedan cortos. Una Cache delante responde las claves más usadas, y la base de datos solo ve los fallos de caché."
 

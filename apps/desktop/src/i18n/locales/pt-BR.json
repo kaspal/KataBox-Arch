@@ -1219,6 +1219,17 @@
       "arithmetic": "Aritmética",
       "simulator": "O valor do próprio simulador",
       "ruleOfThumb": "Uma regra prática"
+    },
+    "deck": {
+      "title": "Números para saber",
+      "count": "Cartão {{n}} de {{total}}",
+      "doneCount": "{{right}} de {{total}} certos",
+      "done": "Feito por hoje: {{right}} de {{total}} certos. Os que você errou voltam para revisão.",
+      "again": "Errado antes: mais uma vez",
+      "usedIn": "Usado nos exercícios de estimativa de",
+      "next": "Próximo cartão",
+      "finish": "Terminar",
+      "sheet": "A folha de números inteira"
     }
   },
   "packs": {

@@ -8,6 +8,7 @@ prompt_es = "{daily_players} personas juegan cada día y terminan {matches_per_p
 inputs = { daily_players = 4_000_000, matches_per_player = 12, peak_factor = 3 }
 formula = "daily_players * matches_per_player / 86400 * peak_factor"
 unit = "rps"
+figures = ["seconds-per-day", "peak-factor"]
 solution = "{daily_players} × {matches_per_player} = 48 million scores a day. ÷ 86,400 s ≈ 556 a second on average, × {peak_factor} at peak gives about {answer} a second, close to the 20% of 8,000 requests/s in this problem."
 solution_es = "{daily_players} × {matches_per_player} = 48 millones de puntuaciones al día. ÷ 86 400 s ≈ 556 por segundo de media, × {peak_factor} en el pico da unas {answer} por segundo, cerca del 20 % de las 8000 peticiones/s de este problema."
 

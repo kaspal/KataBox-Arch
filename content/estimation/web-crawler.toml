@@ -8,6 +8,7 @@ prompt_es = "El equipo de búsqueda quiere {pages_per_month} páginas descargada
 inputs = { pages_per_month = 2_000_000_000 }
 formula = "pages_per_month / 2629746"
 unit = "rps"
+figures = ["seconds-per-month"]
 solution = "A month has about 2,629,746 seconds. {pages_per_month} ÷ 2,629,746 ≈ {answer} pages a second, close to this problem's 800 URLs/s and under the 1,000 fetches a second the web allows."
 solution_es = "Un mes tiene unos 2 629 746 segundos. {pages_per_month} ÷ 2 629 746 ≈ {answer} páginas por segundo, cerca de las 800 URL/s de este problema y por debajo de las 1000 descargas por segundo que permite la web."
 

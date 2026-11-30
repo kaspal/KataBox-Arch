@@ -9,6 +9,7 @@ inputs = { peak_rps = 3000, view_share = 0.9, drop_x = 5, hot_share = 0.19 }
 formula = "peak_rps * view_share * drop_x * hot_share"
 unit = "rps"
 tolerance = 0.1
+figures = ["dynamodb-partition"]
 solution = "{peak_rps} × {view_share} × {drop_x} × {hot_share} ≈ {answer} reads a second, all for one record on one partition. A DynamoDB partition serves about 3,000 reads a second, so that partition is nearly full from one product alone, and adding partitions doesn't move it. A cache in front answers those reads before they reach the table."
 solution_es = "{peak_rps} × {view_share} × {drop_x} × {hot_share} ≈ {answer} lecturas por segundo, todas de un registro en una sola partición. Una partición de DynamoDB sirve unas 3000 lecturas por segundo, así que esa partición queda casi llena con un solo producto, y añadir particiones no la mueve. Una caché delante responde esas lecturas antes de que lleguen a la tabla."
 

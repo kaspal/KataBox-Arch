@@ -19,5 +19,6 @@ prompt_es = "Cada llamada respondida deja un registro de uso de unos {record_b} 
 inputs = { record_b = 200, rps = 10, days = 30 }
 formula = "record_b * rps * days * 86400 / 1000000000"
 unit = "GB"
+figures = ["seconds-per-day"]
 solution = "{record_b} B × {rps} × {days} × 86,400 s ≈ {answer} GB a month: about 26 million rows, a small table for any warehouse. What costs is not the size but the writes: each record is its own insert, about 300 ms of a warehouse slot, so the records travel through a Stream that holds them while the warehouse is busy or down."
 solution_es = "{record_b} B × {rps} × {days} × 86 400 s ≈ {answer} GB al mes: unos 26 millones de filas, una tabla pequeña para cualquier almacén. Lo que cuesta no es el tamaño sino las escrituras: cada registro es su propia inserción, unos 300 ms de un hueco del almacén, así que los registros viajan por un Stream que los guarda mientras el almacén está ocupado o caído."

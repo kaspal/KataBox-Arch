@@ -8,6 +8,7 @@ prompt_es = "El sitio recibe {page_views_per_day} visitas de página al día. Ca
 inputs = { page_views_per_day = 4_000_000, requests_per_page = 10, peak_factor = 3 }
 formula = "page_views_per_day * requests_per_page / 86400 * peak_factor"
 unit = "rps"
+figures = ["seconds-per-day", "peak-factor"]
 solution = "{page_views_per_day} × {requests_per_page} = 40 million requests a day. ÷ 86,400 s ≈ 463 a second on average, × {peak_factor} at peak gives about {answer} a second, close to this problem's 1,500."
 solution_es = "{page_views_per_day} × {requests_per_page} = 40 millones de peticiones al día. ÷ 86 400 s ≈ 463 por segundo de media, × {peak_factor} en el pico da unas {answer} por segundo, cerca de las 1500 de este problema."
 

@@ -8,6 +8,7 @@ prompt_es = "El servicio llega a {peak_rps} peticiones por segundo en el pico, e
 inputs = { peak_rps = 60_000, read_pct = 99.9, concurrency = 100, query_ms = 5 }
 formula = "peak_rps * read_pct / 100 / (concurrency * 1000 / query_ms)"
 unit = "count"
+figures = ["postgres-connections", "sql-query"]
 solution = "One member handles {concurrency} ÷ 0.005 s = 20,000 queries a second. The reads are about 59,940 a second, so 59,940 ÷ 20,000 ≈ {answer} members running flat out, and more for headroom. A primary and one replica are not enough; a cache is the cheaper fix."
 solution_es = "Un miembro atiende {concurrency} ÷ 0,005 s = 20 000 consultas por segundo. Las lecturas son unas 59 940 por segundo, así que 59 940 ÷ 20 000 ≈ {answer} miembros a plena carga, y más con margen. Una principal y una réplica no bastan; una caché es el arreglo más barato."
 
@@ -19,6 +20,7 @@ prompt_es = "Las lecturas de flags llegan a {read_rps} por segundo, y una caché
 inputs = { read_rps = 59_940, hit_pct = 98 }
 formula = "read_rps * (100 - hit_pct) / 100"
 unit = "rps"
+figures = ["postgres-connections"]
 solution = "Only the misses go on: {read_rps} × (100 − {hit_pct})% ≈ {answer} a second, a small fraction of one PostgreSQL member's 20,000. A shorter TTL lowers the hit rate and sends more; a longer one sends fewer but keeps old values around longer."
 solution_es = "Solo siguen adelante los fallos de caché: {read_rps} × (100 − {hit_pct}) % ≈ {answer} por segundo, una parte pequeña de las 20 000 de un miembro de PostgreSQL. Un TTL más corto baja la tasa de aciertos y envía más; uno más largo envía menos, pero conserva valores antiguos durante más tiempo."
 

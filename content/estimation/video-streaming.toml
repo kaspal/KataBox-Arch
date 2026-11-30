@@ -8,6 +8,7 @@ prompt_es = "En el pico, los reproductores piden {segment_rps} segmentos de víd
 inputs = { segment_rps = 3_960, segment_mb = 2 }
 formula = "segment_rps * segment_mb * 8 / 1000"
 unit = "Gbps"
+figures = ["nic-bandwidth"]
 solution = "{segment_rps} × {segment_mb} MB = 7,920 MB a second. × 8 bits = 63,360 Mbps, about {answer} Gbps. That fills the 10 Gbps links of several servers, which is why segments come from a CDN."
 solution_es = "{segment_rps} × {segment_mb} MB = 7920 MB por segundo. × 8 bits = 63 360 Mbps, unos {answer} Gbps. Eso llena los enlaces de 10 Gbps de varios servidores; por eso los segmentos salen de una CDN."
 
@@ -19,6 +20,7 @@ prompt_es = "Los creadores suben {uploads_per_day} vídeos al día, de {minutes_
 inputs = { uploads_per_day = 100_000, minutes_per_video = 5, mb_per_minute = 40, renditions_x = 2 }
 formula = "uploads_per_day * minutes_per_video * mb_per_minute * renditions_x * 365 / 1e6"
 unit = "TB"
+figures = ["video-minute"]
 solution = "{uploads_per_day} × {minutes_per_video} min × {mb_per_minute} MB = 20 million MB, 20 TB of source a day. × {renditions_x} for the renditions = 40 TB a day, × 365 ≈ {answer} TB a year, about 15 PB. Only object storage grows like that."
 solution_es = "{uploads_per_day} × {minutes_per_video} min × {mb_per_minute} MB = 20 millones de MB, 20 TB de originales al día. × {renditions_x} por las versiones = 40 TB al día, × 365 ≈ {answer} TB al año, unos 15 PB. Solo un almacenamiento de objetos crece así."
 

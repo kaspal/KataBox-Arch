@@ -30,5 +30,6 @@ prompt_es = "A {clicks_per_s} clics por segundo, una ventana deslizante de {wind
 inputs = { clicks_per_s = 1600, window_s = 60, slide_s = 1, records_per_s = 20000, spill = 4 }
 formula = "clicks_per_s * (window_s / slide_s) * spill / records_per_s"
 unit = "count"
+figures = ["flink-records-per-slot"]
 solution = "{clicks_per_s} × {window_s} / {slide_s} = 96,000 records a second, × {spill} for the spill = 384,000, / {records_per_s} ≈ {answer} slots. Without the spill it is under 5. Two instances of 4 slots can't keep up, and the backlog grows; the memory is the cheaper fix."
 solution_es = "{clicks_per_s} × {window_s} / {slide_s} = 96 000 registros por segundo, × {spill} por el volcado = 384 000, / {records_per_s} ≈ {answer} huecos. Sin el volcado son menos de 5. Dos instancias de 4 huecos no dan abasto, y el atasco crece; la memoria es el arreglo más barato."

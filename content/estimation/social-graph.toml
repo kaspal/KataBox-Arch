@@ -9,6 +9,7 @@ inputs = { rps = 3840, ms = 35 }
 formula = "rps * ms / 1000"
 unit = "count"
 tolerance = 0.1
+figures = ["postgres-connections"]
 solution = "About {answer} connections, before profiles and follows, and PostgreSQL runs 100. The join is the problem, not the traffic: the same questions take a graph database about 8.3 ms each, a quarter of the work."
 solution_es = "Unas {answer} conexiones, sin contar perfiles ni seguimientos, y PostgreSQL ejecuta 100. El problema es el join, no el tráfico: las mismas preguntas le cuestan a una base de datos de grafos unos 8,3 ms cada una, una cuarta parte del trabajo."
 

@@ -19,5 +19,6 @@ prompt_es = "Llegan {tiles} mosaicos pequeños por segundo, y cada uno lee {gb} 
 inputs = { tiles = 150, gb = 0.03 }
 formula = "tiles * gb"
 unit = "GB"
+figures = ["warehouse-scan-rate"]
 solution = "{tiles} × {gb} GB = {answer} GB every second, which needs five instances at 1 GB/s each. With the result cache answering the 70% that repeat, only 45 tiles a second scan: 1.35 GB/s, which two instances handle."
 solution_es = "{tiles} × {gb} GB = {answer} GB cada segundo, lo que necesita cinco instancias a 1 GB/s cada una. Con la caché de resultados respondiendo el 70 % que se repite, solo escanean 45 mosaicos por segundo: 1,35 GB/s, que dos instancias aguantan."

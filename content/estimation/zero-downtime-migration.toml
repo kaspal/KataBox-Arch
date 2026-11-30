@@ -8,6 +8,7 @@ prompt_es = "Por la mañana el servicio de pedidos envía {rps} peticiones por s
 inputs = { rps = 3000, ms = 5 }
 formula = "rps * ms / 1000"
 unit = "count"
+figures = ["sql-query"]
 solution = "{rps} × {ms} ms = {answer} slots, about half of 32. Every executor writing a chunk holds one more slot for about 2 s. The backfill can take a few of the rest, not all of them: 16 executors leave the live traffic almost nothing to absorb its own bursts."
 solution_es = "{rps} × {ms} ms = {answer} huecos, más o menos la mitad de 32. Cada ejecutor que escribe un trozo ocupa un hueco más durante unos 2 s. El relleno puede quedarse con algunos de los que quedan, no con todos: 16 ejecutores casi no le dejan al tráfico en vivo sitio para sus propias ráfagas."
 

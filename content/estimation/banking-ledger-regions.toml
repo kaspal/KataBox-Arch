@@ -19,5 +19,6 @@ prompt_es = "Cruzar entre regiones cuesta unos {cross_ms} ms en cada sentido. Un
 inputs = { cross_ms = 70 }
 formula = "2 * cross_ms"
 unit = "ms"
+figures = ["rtt-cross-region"]
 solution = "A round trip is 2 × {cross_ms} ms = {answer} ms on every commit, before anything else. Postings from a Region without the primary also cross to it and back. That is why the reference's p95 is about 443 ms against the first try's 161 ms, and why the NFR allows 800 ms: durability across Regions is paid for in latency."
 solution_es = "Un viaje de ida y vuelta son 2 × {cross_ms} ms = {answer} ms en cada commit, antes de todo lo demás. Los apuntes de una región sin el primario además cruzan hasta él y vuelven. Por eso el p95 de la referencia es de unos 443 ms frente a los 161 ms del primer intento, y por eso el NFR admite 800 ms: la durabilidad entre regiones se paga en latencia."

@@ -37,6 +37,8 @@ pub fn quiz_len(kind: &str) -> Option<usize> {
     match kind {
         "guide" | "pattern" => Some(QUIZ_LEN),
         "sample" => Some(LESSON_QUIZ_LEN),
+        // N2: a numbers flashcard is one question per cheat-sheet figure.
+        "number" => Some(1),
         _ => None,
     }
 }

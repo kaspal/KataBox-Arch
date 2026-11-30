@@ -8,6 +8,7 @@ prompt_es = "Una GPU cuesta {price} $ al mes bajo demanda, y una GPU spot el {sp
 inputs = { price = 1029, spot_pct = 35, od = 15, spot = 45 }
 formula = "od * price + spot * price * spot_pct / 100"
 unit = "count"
+figures = ["gpu-hour-price"]
 solution = "{od} × $1,029 ≈ $15,435 plus {spot} × $360 ≈ $16,200: about ${answer}, under the $38,000 budget. The same 60 GPUs all on demand cost $61,740, so the spot share is what makes the budget possible."
 solution_es = "{od} × 1029 $ ≈ 15 435 $ más {spot} × 360 $ ≈ 16 200 $: unos {answer} $, por debajo del presupuesto de 38 000 $. Las mismas 60 GPU todas bajo demanda cuestan 61 740 $, así que la proporción spot es lo que hace posible el presupuesto."
 

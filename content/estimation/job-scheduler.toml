@@ -8,6 +8,7 @@ prompt_es = "Los equipos tienen programadas {jobs_per_day} ejecuciones de tareas
 inputs = { jobs_per_day = 2_880_000, peak_factor = 3 }
 formula = "jobs_per_day / 86400 * peak_factor"
 unit = "rps"
+figures = ["seconds-per-day", "peak-factor"]
 solution = "{jobs_per_day} ÷ 86,400 s ≈ 33.3 jobs a second on average. × {peak_factor} in the busiest hour gives {answer} a second, this problem's peak."
 solution_es = "{jobs_per_day} ÷ 86 400 s ≈ 33,3 tareas por segundo de media. × {peak_factor} en la hora más cargada da {answer} por segundo, el pico de este problema."
 

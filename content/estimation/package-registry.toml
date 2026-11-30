@@ -19,5 +19,6 @@ prompt_es = "El registro llega a {peak_rps} peticiones por segundo en el pico, y
 inputs = { peak_rps = 2_000, download_pct = 49.9 }
 formula = "peak_rps * download_pct / 100"
 unit = "rps"
+figures = ["object-get"]
 solution = "{download_pct}% of {peak_rps} = about {answer} downloads a second. Without a CDN, each one waits for object storage, about 50 ms at the median and more in its tail, and half of all requests would set the p95. A tarball never changes, so the CDN can keep it for as long as it likes."
 solution_es = "El {download_pct} % de {peak_rps} = unas {answer} descargas por segundo. Sin CDN, cada una espera al almacenamiento de objetos, unos 50 ms de mediana y más en su cola, y la mitad de las peticiones marcarían el p95. Un tarball no cambia nunca, así que la CDN puede guardarlo todo el tiempo que quiera."

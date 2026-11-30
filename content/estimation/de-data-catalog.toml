@@ -9,6 +9,7 @@ inputs = { rate = 562, scan_s = 0.2 }
 formula = "rate * scan_s"
 unit = "count"
 tolerance = 0.05
+figures = ["postgres-connections"]
 solution = "{rate} × {scan_s} s ≈ {answer} connections. A PostgreSQL card runs 100 at once, so the searches queue and then fail. On a Search Index, at about 0.02 s a search, the same traffic keeps about 11 of its 26 threads busy."
 solution_es = "{rate} × {scan_s} s ≈ {answer} conexiones. Una tarjeta PostgreSQL ejecuta 100 a la vez, así que las búsquedas se encolan y luego fallan. En un Índice de búsqueda, a unos 0,02 s por búsqueda, el mismo tráfico mantiene ocupados unos 11 de sus 26 hilos."
 

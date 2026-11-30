@@ -21,5 +21,6 @@ inputs = { scan_gb = 10, instances = 2, gbps = 1 }
 formula = "scan_gb / (instances * gbps)"
 unit = "s"
 tolerance = 0.05
+figures = ["warehouse-scan-rate"]
 solution = "{scan_gb} GB ÷ ({instances} × {gbps} GB/s) = {answer} s, more than twice the 2 s p95 target. On a shared warehouse every domain's dashboards wait that long behind each analysis; on Marketing's own warehouse, only Marketing's."
 solution_es = "{scan_gb} GB ÷ ({instances} × {gbps} GB/s) = {answer} s, más del doble del objetivo de p95 de 2 s. En un almacén compartido los paneles de todos los dominios esperan eso detrás de cada análisis; en el almacén propio de Marketing, solo los de Marketing."

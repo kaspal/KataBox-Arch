@@ -19,5 +19,6 @@ prompt_es = "{nodes} nodos descargan cada uno una imagen de {image_gb} GB en {wi
 inputs = { nodes = 3000, image_gb = 3, window_s = 30 }
 formula = "nodes * image_gb * 8 / window_s"
 unit = "Gbps"
+figures = ["nic-bandwidth"]
 solution = "{nodes} × {image_gb} GB = 9,000 GB in {window_s} s: 300 GB a second, × 8 bits = {answer} Gbps. No registry server's network card comes close; only an edge network with many points of presence, or nodes sharing layers with each other, can move that."
 solution_es = "{nodes} × {image_gb} GB = 9000 GB en {window_s} s: 300 GB por segundo, × 8 bits = {answer} Gbps. Ninguna tarjeta de red de un servidor de registro se acerca; solo una red de borde con muchos puntos de presencia, o nodos que comparten capas entre sí, puede mover eso."

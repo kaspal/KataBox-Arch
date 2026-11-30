@@ -8,6 +8,7 @@ prompt_es = "{devices} dispositivos están repartidos por igual entre {cards} ta
 inputs = { devices = 3000000, cards = 5, accept = 10000 }
 formula = "(devices / cards) / ((cards - 1) * accept)"
 unit = "s"
+figures = ["mqtt-conns-per-node"]
 solution = "The restarted card held {devices} ÷ {cards} = 600,000 devices; the other 4 accept 40,000 a second, so the window must be at least {answer} s. That is the edge with nothing to spare: the reference uses 30 s, which brings them back at half the rate the survivors accept."
 solution_es = "La tarjeta reiniciada tenía {devices} ÷ {cards} = 600 000 dispositivos; las otras 4 aceptan 40 000 por segundo, así que la ventana debe ser de al menos {answer} s. Es el límite justo, sin margen: la referencia usa 30 s, que los hace volver a la mitad del ritmo que aceptan las supervivientes."
 

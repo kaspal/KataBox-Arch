@@ -45,6 +45,7 @@ import {
   type ProblemTest,
   type Progress,
   type SubmissionSummary,
+  type NumberCard,
   type TradeOff,
   type SubmitResult,
   type Design,
@@ -164,6 +165,7 @@ export const api = {
   submitChallenge: (id: string, design: Design): Promise<Judgement> => call(commands.submitChallenge(id, design)),
   submissions: (id: string): Promise<SubmissionSummary[]> => call(commands.submissions(id)),
   tradeOff: (id: string): Promise<TradeOff> => call(commands.tradeOff(id)),
+  numbersDeck: (today: string): Promise<NumberCard[]> => call(commands.numbersDeck(today)),
   progress: (today: string): Promise<Progress> => call(commands.progress(today)),
   /** The Component Guide index: one-liners and read marks, in registry order. */
   listGuide: (): Promise<GuideSummary[]> => call(commands.listGuide()),

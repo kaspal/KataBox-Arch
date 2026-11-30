@@ -1219,6 +1219,17 @@
       "arithmetic": "Arithmetic",
       "simulator": "The simulator's own figure",
       "ruleOfThumb": "A rule of thumb"
+    },
+    "deck": {
+      "title": "Numbers to know",
+      "count": "Card {{n}} of {{total}}",
+      "doneCount": "{{right}} of {{total}} right",
+      "done": "Done for today: {{right}} of {{total}} right. The ones you missed come back for review.",
+      "again": "Missed before: once more",
+      "usedIn": "Used in the estimation drills of",
+      "next": "Next card",
+      "finish": "Finish",
+      "sheet": "The whole numbers sheet"
     }
   },
   "packs": {

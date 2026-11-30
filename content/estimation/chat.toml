@@ -8,6 +8,7 @@ prompt_es = "{daily_users} personas usan la app cada día y envían {messages_pe
 inputs = { daily_users = 4_000_000, messages_per_user = 30, peak_factor = 3 }
 formula = "daily_users * messages_per_user / 86400 * peak_factor"
 unit = "rps"
+figures = ["seconds-per-day", "peak-factor"]
 solution = "{daily_users} × {messages_per_user} = 120 million messages a day. ÷ 86,400 s ≈ 1,390 a second on average, × {peak_factor} at peak gives about {answer} a second, this problem's 4,000. Each one is a publish and a delivery through the broker."
 solution_es = "{daily_users} × {messages_per_user} = 120 millones de mensajes al día. ÷ 86 400 s ≈ 1390 por segundo de media, × {peak_factor} en el pico da unos {answer} por segundo, los 4000 de este problema. Cada uno es una publicación y una entrega a través del broker."
 

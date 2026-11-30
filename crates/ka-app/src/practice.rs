@@ -11,6 +11,27 @@ use ka_store::EstimateStatus;
 
 use crate::{App, AppError, AppErrorCode, Result};
 
+/// N2: one numbers flashcard in today's deck.
+#[derive(Debug, Clone, PartialEq, serde::Serialize)]
+#[cfg_attr(feature = "specta", derive(specta::Type))]
+pub struct NumberCard {
+    /// The question (`number:<figure>:1`), without its answer.
+    pub item: QuizItem,
+    pub figure: String,
+    /// Due for review (missed before), not new.
+    pub due: bool,
+    /// The estimation drills that use this figure.
+    pub drills: Vec<DrillLink>,
+}
+
+/// N2: an estimation drill, by problem and drill id.
+#[derive(Debug, Clone, PartialEq, serde::Serialize)]
+#[cfg_attr(feature = "specta", derive(specta::Type))]
+pub struct DrillLink {
+    pub problem_id: String,
+    pub drill_id: String,
+}
+
 pub(crate) fn bad_content(e: impl std::fmt::Display) -> AppError {
     AppError::new(AppErrorCode::Internal, format!("content.db: {e}"))
 }
@@ -224,6 +245,16 @@ impl App {
                     serde_json::from_str(&row.entry).map_err(bad_content)?;
                 Ok(e.quiz)
             }
+            // N2: a numbers flashcard, one question made from the cheat-sheet figure.
+            Some(("number", id)) => {
+                let fig = self
+                    .numbers()
+                    .await?
+                    .into_iter()
+                    .find(|f| f.id == id)
+                    .ok_or_else(not_found)?;
+                Ok(vec![ka_core::numbers::number_card(&fig)])
+            }
             Some(("sample", id)) => {
                 let row = content
                     .sample(id)
@@ -324,6 +355,71 @@ impl App {
             why_pt: q.why_pt.clone(),
             due_on: next.map(|c| c.due.iso()),
         })
+    }
+
+    /// N2: today's numbers flashcards, at most `size`: the number cards due for review first
+    /// (review order), then figures never answered, in an order that changes once a day
+    /// (a hash of the date and the figure; no randomness). Each card links to the estimation
+    /// drills that use its figure.
+    pub async fn numbers_deck(&self, today: &str, size: usize) -> Result<Vec<NumberCard>> {
+        let figures = self.numbers().await?;
+        let due: Vec<String> = self
+            .reviews_due(today, usize::MAX)
+            .await?
+            .into_iter()
+            .filter_map(|q| {
+                split_question_id(&q.id)
+                    .and_then(|(page, _)| page.strip_prefix("number:").map(str::to_owned))
+            })
+            .collect();
+        let answered = self
+            .user
+            .answered_questions()
+            .await
+            .map_err(AppError::from)?;
+        let fnv = |s: &str| {
+            s.bytes().fold(0xcbf2_9ce4_8422_2325u64, |h, b| {
+                (h ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3)
+            })
+        };
+        let mut fresh: Vec<&ka_core::numbers::NumberFigure> = figures
+            .iter()
+            .filter(|f| {
+                !due.contains(&f.id)
+                    && !answered.contains(&question_id(&format!("number:{}", f.id), 1))
+            })
+            .collect();
+        fresh.sort_by_key(|f| (fnv(&format!("{today}/{}", f.id)), f.id.clone()));
+        let picked: Vec<&ka_core::numbers::NumberFigure> = due
+            .iter()
+            .filter_map(|id| figures.iter().find(|f| &f.id == id))
+            .chain(fresh)
+            .take(size)
+            .collect();
+        let sets = self.drill_sets().await?;
+        Ok(picked
+            .into_iter()
+            .map(|f| {
+                let page = format!("number:{}", f.id);
+                NumberCard {
+                    item: Self::quiz_item(&page, 1, &ka_core::numbers::number_card(f)),
+                    figure: f.id.clone(),
+                    due: due.contains(&f.id),
+                    drills: sets
+                        .iter()
+                        .flat_map(|s| {
+                            s.drills
+                                .iter()
+                                .filter(|d| d.figures.contains(&f.id))
+                                .map(|d| DrillLink {
+                                    problem_id: s.problem_id.clone(),
+                                    drill_id: d.id.clone(),
+                                })
+                        })
+                        .collect(),
+                }
+            })
+            .collect())
     }
 
     /// The questions due for review on `today`, in review order, at most `limit`.
@@ -624,6 +720,93 @@ pub(crate) mod tests {
     }
 
     #[tokio::test]
+    async fn the_numbers_deck_reviews_misses_first_then_new_cards_and_links_drills() {
+        // N2: cards come from the numbers sheet, are judged in Rust like any quiz, a miss
+        // comes back through the review queue, and each card names the drills using it.
+        use ka_core::estimate::{DrillDef, DrillKind};
+        let fig = |id: &str, value: f64| NumberFigure {
+            id: id.into(),
+            group: NumberGroup::Time,
+            label: id.into(),
+            label_es: id.into(),
+            value,
+            unit: "count".into(),
+            note: "why".into(),
+            note_es: "por qué".into(),
+            source: "arithmetic".into(),
+        };
+        let sheet = vec![fig("seconds-per-day", 86_400.0), fig("peak-factor", 3.0), fig("uuid", 16.0)];
+        let drill = DrillDef {
+            id: "daily".into(),
+            kind: DrillKind::Qps,
+            prompt: "{n} a day".into(),
+            prompt_es: "{n} al día".into(),
+            inputs: [("n".to_string(), 86_400.0)].into(),
+            formula: "n / 86400".into(),
+            unit: "rps".into(),
+            tolerance: 0.5,
+            solution: "s".into(),
+            solution_es: "s".into(),
+            figures: vec!["seconds-per-day".into()],
+        };
+        let set = DrillSet {
+            problem_id: "url-shortener".into(),
+            drills: vec![drill],
+            answers: vec![1.0],
+        };
+        let app = app_with(
+            &temp_dir("numbers-deck"),
+            vec![
+                ka_store::DocRow {
+                    kind: "numbers".into(),
+                    id: "sheet".into(),
+                    json: serde_json::to_string(&sheet).unwrap(),
+                },
+                ka_store::DocRow {
+                    kind: "estimation".into(),
+                    id: "url-shortener".into(),
+                    json: serde_json::to_string(&set).unwrap(),
+                },
+            ],
+        )
+        .await;
+        let deck = app.numbers_deck("2026-11-30", 5).await.unwrap();
+        assert_eq!(deck.len(), 3);
+        assert!(deck.iter().all(|c| !c.due && c.item.options.len() == 4));
+        // The same day gives the same order; the answer is never sent.
+        assert_eq!(app.numbers_deck("2026-11-30", 5).await.unwrap(), deck);
+        assert!(!serde_json::to_string(&deck).unwrap().contains("why"));
+        let day = deck.iter().find(|c| c.figure == "seconds-per-day").unwrap();
+        assert_eq!(
+            day.drills,
+            vec![DrillLink {
+                problem_id: "url-shortener".into(),
+                drill_id: "daily".into()
+            }]
+        );
+        // Miss one and get one right on the 30th.
+        let q = ka_core::numbers::number_card(&sheet[0]);
+        let wrong = (q.answer + 1) % 4;
+        let r = app
+            .answer_quiz("number:seconds-per-day:1", wrong, "2026-11-30")
+            .await
+            .unwrap();
+        assert!(!r.correct && r.due_on.is_some());
+        let right = ka_core::numbers::number_card(&sheet[1]).answer;
+        assert!(app
+            .answer_quiz("number:peak-factor:1", right, "2026-11-30")
+            .await
+            .unwrap()
+            .correct);
+        // The next day: the miss comes first, the right one is gone, the unseen one follows.
+        let next = app.numbers_deck("2026-12-01", 5).await.unwrap();
+        let ids: Vec<&str> = next.iter().map(|c| c.figure.as_str()).collect();
+        assert_eq!(ids, vec!["seconds-per-day", "uuid"]);
+        assert!(next[0].due && !next[1].due);
+        assert_eq!(app.numbers_deck("2026-12-01", 1).await.unwrap().len(), 1);
+    }
+
+    #[tokio::test]
     async fn drills_hide_their_answers_until_checked() {
         use ka_core::estimate::{Closeness, DrillDef, DrillKind};
         let def = DrillDef {
@@ -637,6 +820,7 @@ pub(crate) mod tests {
             tolerance: 0.5,
             solution: "{daily} / 86,400 = {answer}".into(),
             solution_es: "{daily} / 86 400 = {answer}".into(),
+            figures: vec![],
         };
         let set = DrillSet {
             problem_id: "url-shortener".into(),

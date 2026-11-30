@@ -9,6 +9,7 @@ inputs = { gpus = 40, price = 1029, spot_pct = 35 }
 formula = "gpus * price * spot_pct / 100"
 unit = "count"
 tolerance = 0.05
+figures = ["gpu-hour-price"]
 solution = "{gpus} × ${price} × {spot_pct}% ≈ ${answer} a month, against about $41,160 on demand. The budget of $20,000 fits only the spot GPUs, so the design has to survive losing them: that is the checkpoints' job."
 solution_es = "{gpus} × {price} $ × {spot_pct} % ≈ {answer} $ al mes, frente a unos 41 160 $ bajo demanda. El presupuesto de 20 000 $ solo da para las GPU spot, así que el diseño tiene que sobrevivir a perderlas: ese es el trabajo de los checkpoints."
 

@@ -21,5 +21,6 @@ inputs = { rps = 500, price = 1, seconds = 2628000 }
 formula = "rps * seconds / 1000000 * price"
 unit = "count"
 tolerance = 0.1
+figures = ["seconds-per-month"]
 solution = "{rps} × {seconds} s ≈ 1,314 million requests, about ${answer} a month: most of the bill. It buys a p95 of about 14 ms whatever the bucket does, and cuts the bucket's reads to the CDN's misses."
 solution_es = "{rps} × {seconds} s ≈ 1314 millones de peticiones, unos {answer} $ al mes: la mayor parte de la factura. Compra un p95 de unos 14 ms haga lo que haga el bucket, y reduce las lecturas del bucket a los fallos de la CDN."

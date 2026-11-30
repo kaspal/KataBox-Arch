@@ -13,6 +13,7 @@ export const queryKeys = {
   progress: ["progress"] as const,
   submissions: (id: string) => ["submissions", id] as const,
   tradeOff: (id: string) => ["tradeOff", id] as const,
+  numbersDeck: (today: string) => ["numbersDeck", today] as const,
   samples: ["samples"] as const,
   guide: ["guide"] as const,
   guidePage: (kind: string) => ["guide", kind] as const,

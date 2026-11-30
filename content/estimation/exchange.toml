@@ -8,6 +8,7 @@ prompt_es = "En el pico, los brókeres envían {orders_per_s} órdenes por segun
 inputs = { orders_per_s = 10_000, open_factor = 4, concurrency = 64, service_ms = 5 }
 formula = "orders_per_s * open_factor / (concurrency * 1000 / service_ms)"
 unit = "count"
+figures = ["app-go-rps"]
 solution = "One instance handles {concurrency} × 1,000 ÷ {service_ms} = 12,800 orders a second. At the open, {orders_per_s} × {open_factor} = 40,000 arrive, so you need 40,000 ÷ 12,800 ≈ {answer} instances: round up to 4. Running them near 100% busy leaves no room for bursts, so give the gateway some headroom; 3 instances, plenty for a normal session, fall just short at the open."
 solution_es = "Una instancia atiende {concurrency} × 1000 ÷ {service_ms} = 12 800 órdenes por segundo. En la apertura llegan {orders_per_s} × {open_factor} = 40 000, así que necesitas 40 000 ÷ 12 800 ≈ {answer} instancias: redondea a 4. Tenerlas casi al 100 % no deja sitio para las ráfagas, así que dale margen a la pasarela; 3 instancias, de sobra para una sesión normal, se quedan justo cortas en la apertura."
 

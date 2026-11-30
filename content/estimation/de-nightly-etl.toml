@@ -8,6 +8,7 @@ prompt_es = "Tu PostgreSQL lee un pedido en unos {service_ms} ms, y una lectura 
 inputs = { service_ms = 5, page_kb = 576 }
 formula = "service_ms * (1 + page_kb / 64)"
 unit = "ms"
+figures = ["sql-query"]
 solution = "{service_ms} × (1 + {page_kb} / 64) = {answer} ms: ten times an order. One export page keeps a database connection busy as long as ten shoppers' reads."
 solution_es = "{service_ms} × (1 + {page_kb} / 64) = {answer} ms: diez veces un pedido. Una página de la exportación mantiene ocupada una conexión de la base de datos tanto como diez lecturas de clientes."
 
@@ -19,6 +20,7 @@ prompt_es = "La exportación lee {pages_per_s} páginas por segundo, y una pági
 inputs = { pages_per_s = 600, page_ms = 64 }
 formula = "pages_per_s * page_ms / 1000"
 unit = "count"
+figures = ["postgres-connections"]
 solution = "{pages_per_s} × {page_ms} / 1000 ≈ {answer} busy connections (Little's law: rate × time). Out of a concurrency of 100, that leaves plenty for the app's roughly 9."
 solution_es = "{pages_per_s} × {page_ms} / 1000 ≈ {answer} conexiones ocupadas (ley de Little: ritmo × tiempo). De una concurrencia de 100, deja de sobra para las unas 9 de la app."
 
@@ -30,5 +32,6 @@ prompt_es = "La exportación se triplica a {multiplier} × {pages_per_s} página
 inputs = { multiplier = 3, pages_per_s = 600, page_ms = 64, members = 2 }
 formula = "multiplier * pages_per_s * page_ms / 1000 / members"
 unit = "count"
+figures = ["postgres-connections"]
 solution = "{multiplier} × {pages_per_s} × {page_ms} / 1000 / {members} ≈ {answer} connections each, well under 100. On a lone primary it would be about 115: more than it has, so the app's reads wait in line behind the export."
 solution_es = "{multiplier} × {pages_per_s} × {page_ms} / 1000 / {members} ≈ {answer} conexiones en cada una, muy por debajo de 100. En una principal sola serían unas 115: más de las que tiene, así que las lecturas de la app esperan en la fila detrás de la exportación."

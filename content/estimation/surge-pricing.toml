@@ -9,6 +9,7 @@ inputs = { checks_rps = 7200, query_s = 0.02, connections = 100 }
 formula = "checks_rps * query_s / connections"
 unit = "count"
 tolerance = 0.1
+figures = ["postgres-connections"]
 solution = "{checks_rps} × {query_s} s = 144 queries in flight at once, and 144 / {connections} = {answer} cards before any headroom. One card can't, and a second one puts the design over the budget, all to recompute 3,000 numbers that change every few seconds."
 solution_es = "{checks_rps} × {query_s} s = 144 consultas en curso a la vez, y 144 / {connections} = {answer} tarjetas sin ningún margen. Una tarjeta no puede, y una segunda deja el diseño por encima del presupuesto, todo para recalcular 3000 números que cambian cada pocos segundos."
 

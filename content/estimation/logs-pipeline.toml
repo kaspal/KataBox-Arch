@@ -19,6 +19,7 @@ prompt_es = "Los servicios envían {batches_per_s} lotes por segundo de {batch_k
 inputs = { batches_per_s = 990, batch_kb = 256 }
 formula = "batches_per_s * batch_kb * 86400 / 1e9"
 unit = "TB"
+figures = ["seconds-per-day"]
 solution = "{batches_per_s} × {batch_kb} KB ≈ 253 MB a second. × 86,400 s ≈ 21.9 million MB, about {answer} TB a day before compression. Only object storage grows like that at a sensible price, and a retention policy has to delete old logs sooner or later."
 solution_es = "{batches_per_s} × {batch_kb} KB ≈ 253 MB por segundo. × 86 400 s ≈ 21,9 millones de MB, unos {answer} TB al día antes de comprimir. Solo el almacenamiento de objetos crece así a un precio razonable, y tarde o temprano una política de retención tiene que borrar los logs antiguos."
 
