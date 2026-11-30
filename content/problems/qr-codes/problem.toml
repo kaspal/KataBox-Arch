@@ -1,0 +1,49 @@
+id = "qr-codes"
+number = 48
+set = 4
+difficulty = "easy"
+title = "QR Codes"
+title_es = "Códigos QR"
+teaches = "A code is rendered once and shown many times: let the edge keep the image so a campaign never reaches your renderers"
+teaches_es = "Un código se genera una vez y se muestra muchas: deja que el borde guarde la imagen para que una campaña nunca llegue a tus renderizadores"
+tags = ["cdn", "caching", "read-heavy", "bursts"]
+
+[nfr]
+peak_rps = 2000
+read_ratio = 0.995
+p95_ms = 300
+availability = 0.999
+budget_usd = 7500
+
+[[request_types]]
+id = "show"
+name = "Show a code's image"
+name_es = "Mostrar la imagen de un código"
+share = 0.995
+route = ["edge?", "compute", "datastore:object"]
+key_space = 5_000_000
+key_skew = { zipf = 0.9 }
+cacheable = true
+
+[[request_types]]
+id = "create"
+name = "Create a code"
+name_es = "Crear un código"
+share = 0.005
+route = ["edge?", "compute", "datastore:write:object"]
+
+[[tests]]
+id = "normal"
+name = "Normal day"
+name_es = "Un día normal"
+
+[[tests]]
+id = "campaign"
+name = "A campaign email goes out"
+name_es = "Sale un correo de campaña"
+hidden = true
+traffic = { spike = { at = 20, x = 10, for = 20 } }
+key_skew_override = { zipf = 1.4 }
+
+[pass]
+error_rate = 0.001

@@ -1,0 +1,23 @@
+# Estimation drills for Ad Budget Pacing.
+
+[[drill]]
+id = "hot-row-load"
+kind = "qps"
+prompt = "During a big brand's launch, {rps} requests a second reach your ad servers, and the brand's campaign takes {share} of them. If every check and every impression touches the campaign's row in the database, how many requests a second land on that one row?"
+prompt_es = "Durante el lanzamiento de una gran marca llegan {rps} peticiones por segundo a tus servidores de anuncios, y la campaña de la marca se lleva {share} de ellas. Si cada consulta y cada impresión tocan la fila de la campaña en la base de datos, ¿cuántas peticiones por segundo caen en esa única fila?"
+inputs = { rps = 40000, share = 0.44 }
+formula = "rps * share"
+unit = "rps"
+solution = "{rps} × {share} = {answer} requests a second on one row, so on one shard. Adding shards spreads the other campaigns thinner but leaves this one where it is. Reading a cached copy and adding up the spend on a stream takes the row out of the request path."
+solution_es = "{rps} × {share} = {answer} peticiones por segundo en una sola fila, así que en un solo shard. Añadir shards reparte más las otras campañas, pero deja esta donde está. Leer una copia en caché y sumar el gasto en un stream saca la fila del camino de la petición."
+
+[[drill]]
+id = "unseen-impressions"
+kind = "capacity"
+prompt = "A campaign shows {imps} impressions a second. Your pacer counts spend in tumbling windows of {window_s} s and closes each one {watermark_s} s after it ends. At most, how many impressions has the remaining budget not seen yet?"
+prompt_es = "Una campaña muestra {imps} impresiones por segundo. Tu pacer suma el gasto en ventanas fijas de {window_s} s y cierra cada una {watermark_s} s después de que termina. Como mucho, ¿cuántas impresiones no ha visto todavía el presupuesto restante?"
+inputs = { imps = 300, window_s = 1, watermark_s = 1 }
+formula = "imps * (window_s + watermark_s)"
+unit = "count"
+solution = "An impression at the start of a window waits the whole window and the watermark: {imps} × ({window_s} + {watermark_s}) s = {answer} impressions the ad servers can still bid on as if they were unspent. With 60 s windows it would be 30 times as many. Short windows keep the overspend small."
+solution_es = "Una impresión al principio de una ventana espera la ventana entera y la marca de agua: {imps} × ({window_s} + {watermark_s}) s = {answer} impresiones por las que los servidores de anuncios aún pueden pujar como si no estuvieran gastadas. Con ventanas de 60 s serían 30 veces más. Las ventanas cortas mantienen pequeño el gasto de más."

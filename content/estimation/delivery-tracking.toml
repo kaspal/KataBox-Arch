@@ -1,0 +1,23 @@
+# Estimation drills for Food Delivery Tracking.
+
+[[drill]]
+id = "position-writes"
+kind = "qps"
+prompt = "{couriers} couriers are on the road, and each phone sends its position every {interval_s} seconds. On a rainy night the traffic is {rush} times higher. How many position writes a second must the store take then?"
+prompt_es = "Hay {couriers} repartidores en la calle, y cada móvil envía su posición cada {interval_s} segundos. Una noche de lluvia el tráfico es {rush} veces mayor. ¿Cuántas escrituras de posición por segundo tiene que aceptar entonces el almacén?"
+inputs = { couriers = 38400, interval_s = 4, rush = 2.5 }
+formula = "couriers / interval_s * rush"
+unit = "rps"
+solution = "{couriers} / {interval_s} s × {rush} = {answer} writes a second, each one replacing the last. At about 5 ms each, a database write holds an App Server slot far longer than a write into memory, so the store you pick decides how many App Servers you need."
+solution_es = "{couriers} / {interval_s} s × {rush} = {answer} escrituras por segundo, y cada una sustituye a la anterior. A unos 5 ms cada una, una escritura en base de datos retiene un hueco de App Server mucho más que una escritura en memoria, así que el almacén que elijas decide cuántos App Servers necesitas."
+
+[[drill]]
+id = "position-memory"
+kind = "storage"
+prompt = "You keep only the latest position of each of {orders} orders on their way, and each position takes {value_kb} KB. How many MB of memory does that need?"
+prompt_es = "Guardas solo la última posición de cada uno de los {orders} pedidos de camino, y cada posición ocupa {value_kb} KB. ¿Cuántos MB de memoria necesita eso?"
+inputs = { orders = 40000, value_kb = 0.2 }
+formula = "orders * value_kb / 1000"
+unit = "MB"
+solution = "{orders} × {value_kb} KB = {answer} MB. Keeping only the latest value makes the data set tiny however many updates arrive, so the smallest in-memory store holds all of it."
+solution_es = "{orders} × {value_kb} KB = {answer} MB. Guardar solo el último valor hace que los datos sean diminutos, lleguen las actualizaciones que lleguen, así que el almacén en memoria más pequeño los guarda todos."

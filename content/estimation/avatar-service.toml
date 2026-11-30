@@ -1,0 +1,23 @@
+# Estimation drills for the Avatar Service.
+
+[[drill]]
+id = "avatar-reads"
+kind = "qps"
+prompt = "The app has {daily_users} daily users. Each opens {screens_per_day} screens a day, and each screen shows {avatars_per_screen} avatars. The busiest hour runs at {peak_factor}× the daily average. How many avatar reads a second arrive at peak?"
+prompt_es = "La app tiene {daily_users} usuarios diarios. Cada uno abre {screens_per_day} pantallas al día, y cada pantalla muestra {avatars_per_screen} avatares. La hora de más tráfico va a {peak_factor} veces la media diaria. ¿Cuántas lecturas de avatares por segundo llegan en el pico?"
+inputs = { daily_users = 2_000_000, screens_per_day = 10, avatars_per_screen = 8, peak_factor = 3 }
+formula = "daily_users * screens_per_day * avatars_per_screen / 86400 * peak_factor"
+unit = "rps"
+solution = "{daily_users} × {screens_per_day} × {avatars_per_screen} = 160 million reads a day. ÷ 86,400 s ≈ 1,852 a second on average, × {peak_factor} at peak gives about {answer} a second, close to this problem's 5,940. Two million people make that many reads because every screen repeats the same few faces, which is exactly what a cache is for."
+solution_es = "{daily_users} × {screens_per_day} × {avatars_per_screen} = 160 millones de lecturas al día. ÷ 86 400 s ≈ 1852 por segundo de media, × {peak_factor} en el pico da unas {answer} por segundo, cerca de las 5940 de este problema. Dos millones de personas hacen tantas lecturas porque cada pantalla repite las mismas pocas caras, que es justo para lo que sirve una caché."
+
+[[drill]]
+id = "origin-slots"
+kind = "capacity"
+prompt = "Avatar reads arrive at {reads_per_s} a second. In the morning rush they reach {rush_x}× that, and every read goes straight to object storage, which holds a request slot for about {read_ms} ms per read. How many reads are in flight at once during the rush?"
+prompt_es = "Las lecturas de avatares llegan a {reads_per_s} por segundo. En la hora punta de la mañana llegan a {rush_x} veces eso, y cada lectura va directa al almacenamiento de objetos, que ocupa un hueco de petición unos {read_ms} ms por lectura. ¿Cuántas lecturas hay en curso a la vez durante la hora punta?"
+inputs = { reads_per_s = 5_940, rush_x = 3.5, read_ms = 50 }
+formula = "reads_per_s * rush_x * read_ms / 1000"
+unit = "count"
+solution = "In flight = arrival rate × time per read. {reads_per_s} × {rush_x} ≈ 20,800 reads a second × 0.05 s ≈ {answer} reads at once, before the slow tail. The S3 card has about 1,000 slots, so it can't keep up and starts dropping reads. With a CDN in front, only the misses count here."
+solution_es = "En curso = ritmo de llegada × tiempo por lectura. {reads_per_s} × {rush_x} ≈ 20 800 lecturas por segundo × 0,05 s ≈ {answer} lecturas a la vez, sin contar la cola lenta. La tarjeta S3 tiene unos 1000 huecos, así que no da abasto y empieza a descartar lecturas. Con una CDN delante, aquí solo cuentan los fallos."

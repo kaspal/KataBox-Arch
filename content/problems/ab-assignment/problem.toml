@@ -1,0 +1,67 @@
+id = "ab-assignment"
+number = 54
+set = 4
+difficulty = "medium"
+title = "A/B Test Assignment"
+title_es = "Asignación de pruebas A/B"
+teaches = "Assign variants in the app by hashing the user against experiment rules it keeps in memory, with no lookup per request, and send the exposure log through a stream to the lake, not into the main database"
+teaches_es = "Asignar variantes en la aplicación con un hash del usuario sobre reglas de experimento que guarda en memoria, sin consulta por petición, y enviar el registro de exposiciones por un stream al lago, no a la base de datos principal"
+tags = ["read-heavy", "availability", "streams", "lakehouse"]
+
+[nfr]
+peak_rps = 10000
+p95_ms = 100
+availability = 0.999
+budget_usd = 1200
+
+[[request_types]]
+id = "assign"
+name = "Pick the variants for a page view"
+name_es = "Elegir las variantes de una página vista"
+share = 0.98
+route = ["edge?", "compute", "datastore:sql|datastore:nosql?"]
+key_space = 5000000
+
+[[request_types]]
+id = "exposures"
+name = "Log a batch of exposures"
+name_es = "Registrar un lote de exposiciones"
+share = 0.02
+route = ["edge?", "compute", "broker?", "worker", "datastore:write:lakehouse|datastore:write:sql|datastore:write:nosql"]
+key_space = 5000000
+payload_kb = 16
+measure = "completion"
+
+[[tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[tests]]
+id = "launch"
+name = "A big launch: 2.5 times the traffic for 30 s"
+name_es = "Un gran lanzamiento: 2,5 veces el tráfico durante 30 s"
+hidden = true
+traffic = { spike = { at = 20, x = 2.5, for = 30 } }
+
+[[tests]]
+id = "db-down"
+name = "The database is down for 20 s"
+name_es = "La base de datos cae durante 20 s"
+hidden = true
+chaos = [
+  { kill = { kind = "sql", all = true, at = 20, for = 20 } },
+  { kill = { kind = "nosql", all = true, at = 20, for = 20 } },
+]
+
+[[tests]]
+id = "lake-slow"
+name = "The lake table is slow for 20 s"
+name_es = "La tabla del lago va lenta durante 20 s"
+hidden = true
+chaos = [{ latency = { kind = "lakehouse", all = true, add_ms = 2000, at = 20, for = 20 } }]
+
+[pass]
+p99_ms = 1000
+error_rate = 0.001
+lost = 0

@@ -1,0 +1,24 @@
+# Estimation drills for Link Previews.
+
+[[drill]]
+id = "slots-while-sites-hang"
+kind = "servers"
+prompt = "{posts_rps} links a second are posted, and none of them is cached. The linked sites hang, so each fetch now takes {fetch_s} seconds, and a Go App Server has {slots} slots. How many App Servers would you need just to hold those fetches?"
+prompt_es = "Se publican {posts_rps} enlaces por segundo, y ninguno está en caché. Los sitios enlazados se cuelgan, así que cada descarga tarda ahora {fetch_s} segundos, y un Go App Server tiene {slots} huecos. ¿Cuántos App Servers necesitarías solo para sostener esas descargas?"
+inputs = { posts_rps = 1000, fetch_s = 4.2, slots = 64 }
+formula = "posts_rps * fetch_s / slots"
+unit = "count"
+tolerance = 0.1
+solution = "{posts_rps} × {fetch_s} s = 4,200 fetches in flight at once, and 4,200 / {slots} ≈ {answer} App Servers, about $4,600 a month for a $500 budget. You can't buy your way out of a slow site; you have to stop waiting for it and send it fewer calls."
+solution_es = "{posts_rps} × {fetch_s} s = 4200 descargas en curso a la vez, y 4200 / {slots} ≈ {answer} App Servers, unos 4600 $ al mes para un presupuesto de 500 $. No puedes comprar la salida de un sitio lento; tienes que dejar de esperarlo y mandarle menos llamadas."
+
+[[drill]]
+id = "cache-size"
+kind = "storage"
+prompt = "A preview is about {preview_kb} KB, and there are {links} million different links. How many GB would a cache need to hold every preview?"
+prompt_es = "Una vista previa ocupa unos {preview_kb} KB, y hay {links} millones de enlaces distintos. ¿Cuántos GB necesitaría una caché para guardar todas las vistas previas?"
+inputs = { preview_kb = 2, links = 2 }
+formula = "links * preview_kb"
+unit = "GB"
+solution = "{links} million × {preview_kb} KB = {answer} GB. The default 2 GB cache holds half of them, and that is enough: the links it can't hold are the ones almost nobody posts, so a miss on them is rare."
+solution_es = "{links} millones × {preview_kb} KB = {answer} GB. La caché de 2 GB por defecto guarda la mitad, y basta: los enlaces que no caben son los que casi nadie publica, así que fallar con ellos es raro."

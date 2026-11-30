@@ -1,0 +1,24 @@
+# Estimation drills for Presence for 10 Million Users.
+
+[[drill]]
+id = "connection-memory"
+kind = "storage"
+prompt = "{users} users hold an open connection, and each one takes about {conn_kb} KB of a gateway's memory, even when idle. How many GB of gateway memory do the connections need in all?"
+prompt_es = "{users} usuarios mantienen una conexión abierta, y cada una ocupa unos {conn_kb} KB de memoria de una pasarela, aunque esté inactiva. ¿Cuántos GB de memoria de pasarela necesitan las conexiones en total?"
+inputs = { users = 10000000, conn_kb = 20 }
+formula = "users * conn_kb / 1000000"
+unit = "GB"
+solution = "{users} × {conn_kb} KB = {answer} GB. With the default 8 GB an instance holds only 400,000 connections, far under its limit of 1,000,000; at 32 GB it holds the full million. Idle connections are sized by memory, not by messages."
+solution_es = "{users} × {conn_kb} KB = {answer} GB. Con los 8 GB por defecto una instancia solo mantiene 400 000 conexiones, muy por debajo de su límite de 1 000 000; con 32 GB mantiene el millón completo. Las conexiones inactivas se dimensionan por memoria, no por mensajes."
+
+[[drill]]
+id = "jitter-window"
+kind = "capacity"
+prompt = "A gateway card dies and drops {dropped} users. The {survivors} instances left each accept {accept} new connections a second. What is the narrowest reconnect jitter, in seconds, that brings everyone back without a refused attempt?"
+prompt_es = "Cae una tarjeta de pasarela y tira {dropped} usuarios. Las {survivors} instancias restantes aceptan {accept} conexiones nuevas por segundo cada una. ¿Cuál es el jitter de reconexión más estrecho, en segundos, que trae a todos de vuelta sin ningún intento rechazado?"
+inputs = { dropped = 2000000, survivors = 12, accept = 2000 }
+formula = "dropped / (survivors * accept)"
+unit = "s"
+solution = "{dropped} ÷ ({survivors} × {accept} a second) = about {answer} s. That is the bare minimum: 90 s just passes, and the reference uses 120 s to keep the survivors at about 70% of their accept rate. With no jitter, everyone retries in the same instant and almost all are refused, again and again."
+solution_es = "{dropped} ÷ ({survivors} × {accept} por segundo) = unos {answer} s. Es el mínimo justo: 90 s pasa por poco, y la referencia usa 120 s para dejar a las supervivientes en torno al 70 % de su ritmo de aceptación. Sin jitter, todos reintentan en el mismo instante y casi todos se rechazan, una y otra vez."
+tolerance = 0.1

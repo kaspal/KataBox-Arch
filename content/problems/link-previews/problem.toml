@@ -1,0 +1,45 @@
+id = "link-previews"
+number = 46
+set = 4
+difficulty = "easy"
+title = "Link Previews"
+title_es = "Vistas previas de enlaces"
+teaches = "Cache the previews you already fetched, and give up on a slow site quickly so it can't hold every app server"
+teaches_es = "Cachear las vistas previas ya obtenidas, y abandonar pronto un sitio lento para que no ocupe todos los servidores de la app"
+tags = ["caching", "external-providers", "timeouts", "graceful-degradation"]
+
+[nfr]
+peak_rps = 1000
+p95_ms = 1000
+availability = 0.999
+budget_usd = 500
+
+[[externals]]
+name = "sites"
+median_ms = 200
+p99_ms = 1500
+
+[[request_types]]
+id = "unfurl"
+name = "Show a preview for a posted link"
+name_es = "Mostrar la vista previa de un enlace publicado"
+share = 1.0
+route = ["edge?", "compute", "cache?", "external:sites?"]
+key_space = 2000000
+key_skew = { zipf = 1.1 }
+value_kb = 2
+
+[[tests]]
+id = "normal"
+name = "A busy afternoon"
+name_es = "Una tarde con mucho movimiento"
+
+[[tests]]
+id = "slow-sites"
+name = "Linked sites hang for 30 s"
+name_es = "Los sitios enlazados se cuelgan durante 30 s"
+hidden = true
+chaos = [{ external = { name = "sites", at = 20, for = 30, add_ms = 4000 } }]
+
+[pass]
+error_rate = 0.01

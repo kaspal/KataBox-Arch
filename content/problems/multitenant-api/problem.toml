@@ -1,0 +1,65 @@
+id = "multitenant-api"
+number = 55
+set = 4
+difficulty = "medium"
+title = "Multi-Tenant SaaS API"
+title_es = "API SaaS multiinquilino"
+teaches = "Keep paying tenants fair on a shared API: a rate limit per tenant's API key, and a bulkhead so one slow feature can't take every server slot"
+teaches_es = "Mantener el trato justo entre inquilinos que pagan en una API compartida: un límite por clave de API de cada inquilino, y un bulkhead para que una función lenta no se quede con todos los huecos del servidor"
+tags = ["rate-limits", "multi-tenancy", "workload-isolation", "api", "bulkheads"]
+
+challenge_ratio = 0.7
+[nfr]
+peak_rps = 2000
+p95_ms = 150
+availability = 0.999
+budget_usd = 900
+
+[[request_types]]
+id = "call"
+name = "A tenant's API call"
+name_es = "Una llamada a la API de un inquilino"
+share = 0.96
+route = ["edge", "compute", "datastore"]
+api_keys = 300
+
+[[request_types]]
+id = "export"
+name = "A tenant's report export"
+name_es = "Una exportación de informe de un inquilino"
+share = 0.03
+route = ["edge", "compute", "service", "datastore"]
+api_keys = 300
+
+[[request_types]]
+id = "sync"
+name = "Calls from one tenant's sync script"
+name_es = "Llamadas del script de sincronización de un inquilino"
+share = 0.01
+route = ["edge", "compute", "datastore"]
+api_keys = 1
+abusive = true
+
+[[tests]]
+id = "normal"
+name = "Normal day"
+name_es = "Un día normal"
+
+[[tests]]
+id = "runaway-script"
+name = "One tenant's sync script runs wild"
+name_es = "El script de sincronización de un inquilino se desboca"
+hidden = true
+type_multipliers = { sync = 400 }
+
+[[tests]]
+id = "slow-reports"
+name = "The report engine slows down"
+name_es = "El motor de informes se vuelve lento"
+hidden = true
+duration_s = 90
+chaos = [{ latency = { kind = "micro", add_ms = 3000, at = 20, for = 30 } }]
+pass = { error_rate = 0.015, availability = 0.985 }
+
+[pass]
+error_rate = 0.001

@@ -1,0 +1,25 @@
+# Estimation drills for QR Codes.
+
+[[drill]]
+id = "render-ceiling"
+kind = "capacity"
+prompt = "You have {instances} App Servers with {slots} slots each. Every view they serve holds a slot for about {hold_ms} ms: the render plus the object storage read. About how many views a second can they serve at most?"
+prompt_es = "Tienes {instances} App Servers con {slots} huecos cada uno. Cada vista que sirven ocupa un hueco unos {hold_ms} ms: la generación más la lectura del almacenamiento de objetos. ¿Cuántas vistas por segundo pueden servir como mucho, más o menos?"
+inputs = { instances = 4, slots = 64, hold_ms = 80 }
+formula = "instances * slots * 1000 / hold_ms"
+unit = "rps"
+tolerance = 0.15
+solution = "{instances} × {slots} = 256 slots, each free again every {hold_ms} ms: about {answer} views a second. That is enough for a normal peak of 2,000, but a campaign sends 20,000. When every view is drawn again, the crowd decides how many App Servers you need."
+solution_es = "{instances} × {slots} = 256 huecos, cada uno libre otra vez cada {hold_ms} ms: unas {answer} vistas por segundo. Basta para un pico normal de 2000, pero una campaña manda 20 000. Cuando cada vista se vuelve a dibujar, la multitud decide cuántos App Servers necesitas."
+
+[[drill]]
+id = "campaign-servers"
+kind = "servers"
+prompt = "During a campaign, {rps} image views a second reach your App Servers. Each view holds a slot for about {hold_ms} ms, and an App Server has {slots} slots. How many App Servers are busy just keeping up?"
+prompt_es = "Durante una campaña llegan {rps} vistas de imágenes por segundo a tus App Servers. Cada vista ocupa un hueco unos {hold_ms} ms, y un App Server tiene {slots} huecos. ¿Cuántos App Servers están ocupados solo para dar abasto?"
+inputs = { rps = 20000, hold_ms = 80, slots = 64 }
+formula = "rps * hold_ms / 1000 / slots"
+unit = "count"
+tolerance = 0.15
+solution = "{rps} × {hold_ms} ms = 1,600 slots busy at once, or {answer} App Servers, before any headroom. The first try has 4. Most of those views ask for the same image, so a CDN that keeps it answers them at the edge, and the 2 App Servers behind it stay nearly idle."
+solution_es = "{rps} × {hold_ms} ms = 1600 huecos ocupados a la vez, o {answer} App Servers, sin contar margen. El primer intento tiene 4. La mayoría de esas vistas piden la misma imagen, así que una CDN que la guarda las responde en el borde, y los 2 App Servers de detrás quedan casi parados."

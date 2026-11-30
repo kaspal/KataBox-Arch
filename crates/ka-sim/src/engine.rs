@@ -2594,7 +2594,12 @@ impl Engine {
         } else {
             self.c.nodes[node as usize].spec.role
         };
-        if write && role == Role::Datastore && !self.s7_write_ok(r, node, key) {
+        // A write to a cache used as a store (`cache:write`, a hold or a counter in Redis) races
+        // like a database write; the card's `conditional_writes` (SET NX) makes it atomic.
+        if write
+            && matches!(role, Role::Datastore | Role::Cache)
+            && !self.s7_write_ok(r, node, key)
+        {
             return;
         }
         if write && role == Role::Datastore {

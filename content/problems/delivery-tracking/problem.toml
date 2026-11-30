@@ -1,0 +1,61 @@
+id = "delivery-tracking"
+number = 52
+set = 4
+difficulty = "medium"
+title = "Food Delivery Tracking"
+title_es = "Seguimiento de pedidos a domicilio"
+teaches = "Keep only the latest position, overwritten in memory, and push each update down the one connection that watches it"
+teaches_es = "Guardar solo la última posición, sobrescrita en memoria, y enviar cada actualización por la única conexión que la sigue"
+tags = ["write-heavy", "in-memory", "websockets", "connections"]
+
+challenge_ratio = 0.7
+[nfr]
+peak_rps = 10000
+p95_ms = 250
+availability = 0.999
+budget_usd = 720
+
+[[request_types]]
+id = "ping"
+name = "A courier's phone sends its position"
+name_es = "El móvil de un repartidor envía su posición"
+share = 0.96
+route = ["edge?", "compute", "cache:write|datastore:write"]
+key_space = 40000
+payload_kb = 0.2
+value_kb = 0.2
+
+[[request_types]]
+id = "open"
+name = "A customer opens the tracking screen"
+name_es = "Un cliente abre la pantalla de seguimiento"
+share = 0.04
+route = ["edge?", "compute", "cache|datastore"]
+key_space = 40000
+value_kb = 0.2
+
+[[request_types]]
+id = "watch"
+name = "Customers watching their order"
+name_es = "Clientes siguiendo su pedido"
+share = 0.0
+kind = "connection"
+route = ["edge"]
+connected = 40000
+push_rps = 0.25
+
+[[tests]]
+id = "normal"
+name = "A weekday dinner"
+name_es = "Una cena entre semana"
+
+[[tests]]
+id = "rainy-friday"
+name = "Rain on a Friday night"
+name_es = "Lluvia un viernes por la noche"
+hidden = true
+traffic = { spike = { at = 20, x = 2.5, for = 30 } }
+
+[pass]
+error_rate = 0.001
+connected_min = 0.99
