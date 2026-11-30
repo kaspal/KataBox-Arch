@@ -7,6 +7,12 @@ All notable changes to KataBox Arch are recorded in this file. The format follow
 ## [Unreleased]
 
 ### Added
+- **Design documents:** Export → Design document (Markdown or PDF) writes the design up. It includes:
+  - the 2D and isometric diagrams and, for a problem, the requirements and SLOs;
+  - every card with its monthly cost and how busy it was, and every test's results;
+  - the cost and latency trade-offs with your runs, and the open risks (failed tests, busy cards, single points of
+    failure).
+  - Markdown saves the pictures as SVG files beside the document (ADR 0019).
 - **Numbers to know:** flashcards from the numbers cheat sheet on Home, up to five a day. Ones you missed come back
   for review first, then new ones, in an order that changes daily. Each card asks roughly how big a number is (four
   choices a factor of ten apart), explains it, and links to the estimation drills that use it (ADR 0018).

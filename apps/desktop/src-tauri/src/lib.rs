@@ -1077,6 +1077,47 @@ async fn submissions(
     state.app()?.submissions(&id).await
 }
 
+/// N3: the data of a design document (measured on the problem's tests, or on the Sandbox's
+/// normal traffic without a problem).
+#[tauri::command]
+#[specta::specta]
+async fn design_doc(
+    state: State<'_, AppState>,
+    design: Design,
+    problem_id: Option<String>,
+) -> Res<ka_app::design_doc::DesignDoc> {
+    state.app()?.design_doc(&design, problem_id.as_deref()).await
+}
+
+/// N3: show the Save dialog and write a Markdown design document with its SVG pictures next
+/// to it. `None` when cancelled.
+#[tauri::command]
+#[specta::specta]
+async fn save_design_doc(
+    app: tauri::AppHandle,
+    markdown: String,
+    images: Vec<ka_app::design_doc::DocImage>,
+    suggested_name: String,
+) -> Res<Option<String>> {
+    use tauri_plugin_dialog::DialogExt;
+    let picked = tauri::async_runtime::spawn_blocking(move || {
+        app.dialog()
+            .file()
+            .add_filter("Markdown", &["md"])
+            .set_file_name(suggested_name)
+            .blocking_save_file()
+    })
+    .await
+    .map_err(|e| AppError::new(AppErrorCode::Internal, e.to_string()))?;
+    let Some(path) = picked else {
+        return Ok(None);
+    };
+    let path = path
+        .into_path()
+        .map_err(|e| AppError::new(AppErrorCode::Internal, e.to_string()))?;
+    ka_app::design_doc::write_design_doc(&path, &markdown, &images).map(Some)
+}
+
 /// N2: today's numbers flashcards (due ones first, then new ones), each with its drills.
 #[tauri::command]
 #[specta::specta]
@@ -1235,6 +1276,8 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         submissions,
         trade_off,
         numbers_deck,
+        design_doc,
+        save_design_doc,
         progress,
         list_samples,
         sample,

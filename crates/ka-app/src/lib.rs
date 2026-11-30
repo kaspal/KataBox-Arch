@@ -8,6 +8,7 @@ pub mod badges;
 pub mod compare;
 pub mod compose;
 pub mod decide;
+pub mod design_doc;
 pub mod error;
 pub mod frames;
 pub mod guide;
