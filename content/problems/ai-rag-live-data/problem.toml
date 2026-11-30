@@ -1,0 +1,69 @@
+id = "ai-rag-live-data"
+number = 39
+set = 2
+track = "ai"
+difficulty = "hard"
+title = "RAG over Live Data (Freshness)"
+title_es = "RAG sobre datos en vivo (frescura)"
+teaches = "Keep a RAG index fresh: stream every committed change from the database (CDC) to embedding workers, and size the stream's partitions and the workers so a change reaches the answers within seconds, even in a burst"
+teaches_es = "Mantener fresco un índice RAG: enviar cada cambio confirmado de la base de datos (CDC) a workers de embeddings, y dimensionar las particiones del stream y los workers para que un cambio llegue a las respuestas en segundos, incluso en una ráfaga"
+tags = ["rag", "cdc", "freshness", "streams", "vector-search"]
+requires = ["infer", "vector"]
+
+[nfr]
+peak_rps = 25
+p95_ms = 10000
+availability = 0.99
+budget_usd = 60000
+
+[[model_limits]]
+flavour = "claude_api"
+rpm = 4000
+tpm = 1000000
+
+[[request_types]]
+id = "ask"
+name = "A shopper asks the assistant about a product"
+name_es = "Un comprador pregunta al asistente por un producto"
+share = 0.2
+route = ["edge?", "compute", "model:embed", "datastore:vector", "model:chat"]
+key_space = 2000000
+tokens_in = { mean = 1000, p95 = 1800 }
+tokens_out = { mean = 100, p95 = 220 }
+top_k = 20
+
+[[request_types]]
+id = "update"
+name = "A merchant changes a product's price, stock or description"
+name_es = "Un comerciante cambia el precio, el stock o la descripción de un producto"
+share = 0.8
+route = ["edge?", "compute", "datastore:write:sql", "cdc", "worker", "model:embed", "datastore:write:vector"]
+key_space = 2000000
+tokens_in = { mean = 400, p95 = 800 }
+measure = "completion"
+
+[[tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[tests]]
+id = "price-import"
+name = "A big merchant imports a new price list: six times the changes"
+name_es = "Un gran comerciante importa una nueva lista de precios: seis veces los cambios"
+hidden = true
+duration_s = 90
+type_multipliers = { update = 6 }
+
+[[tests]]
+id = "stream-down"
+name = "The change stream is down for 20 s"
+name_es = "El stream de cambios cae durante 20 s"
+hidden = true
+duration_s = 120
+chaos = [{ kill = { kind = "stream", at = 20, for = 20 } }]
+pass = { p95_ms = 30000 }
+
+[pass]
+error_rate = 0.01
+lost = 0

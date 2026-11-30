@@ -1,0 +1,23 @@
+# Estimation drills for Meeting Transcription in Real Time.
+
+[[drill]]
+id = "nine-am-requests-per-minute"
+kind = "qps"
+prompt = "At 9 a.m. {meetings} meetings are live, and each sends one chunk of audio every {chunk_s} seconds. How many requests a minute is that? (Answer as a count of requests.)"
+prompt_es = "A las 9 de la mañana hay {meetings} reuniones en directo, y cada una envía un fragmento de audio cada {chunk_s} segundos. ¿Cuántas peticiones por minuto son? (Responde con un número de peticiones.)"
+inputs = { meetings = 1200, chunk_s = 5 }
+formula = "meetings / chunk_s * 60"
+unit = "count"
+solution = "{meetings} ÷ {chunk_s} = 240 chunks a second, × 60 = {answer} requests a minute: 180% of a hosted account's 8,000. Each chunk is small, so the token limit still has room; the request limit is the one you meet first."
+solution_es = "{meetings} ÷ {chunk_s} = 240 fragmentos por segundo, × 60 = {answer} peticiones por minuto: el 180 % de las 8000 de una cuenta alojada. Cada fragmento es pequeño, así que el límite de tokens todavía tiene margen; el de peticiones es con el que te encuentras primero."
+
+[[drill]]
+id = "chunks-in-flight"
+kind = "servers"
+prompt = "Your GPUs get {chunks_per_s} chunks a second at 9 a.m., and each takes about {chunk_ms} ms on a GPU. How many chunks are in flight at once? (Answer as a count of batch slots.)"
+prompt_es = "Tus GPU reciben {chunks_per_s} fragmentos por segundo a las 9, y cada uno tarda unos {chunk_ms} ms en una GPU. ¿Cuántos fragmentos hay en curso a la vez? (Responde con un número de huecos de lote.)"
+inputs = { chunks_per_s = 240, chunk_ms = 330 }
+formula = "chunks_per_s * chunk_ms / 1000"
+unit = "count"
+solution = "{chunks_per_s} × {chunk_ms} ms ≈ {answer} chunks in flight (Little's law). One GPU has 64 batch slots, too few; two have 128, about two-thirds full at the busiest hour, which leaves room for the batch to stay fast."
+solution_es = "{chunks_per_s} × {chunk_ms} ms ≈ {answer} fragmentos en curso (la ley de Little). Una GPU tiene 64 huecos de lote, demasiado pocos; dos tienen 128, llenos en unos dos tercios en la hora de más trabajo, lo que deja margen para que el lote siga siendo rápido."

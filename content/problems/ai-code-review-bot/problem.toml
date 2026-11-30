@@ -1,0 +1,63 @@
+id = "ai-code-review-bot"
+track = "ai"
+number = 34
+set = 2
+difficulty = "medium"
+title = "Code Review Bot on Pull Requests"
+title_es = "Bot de revisión de código en pull requests"
+teaches = "Answer the Git host's webhook at once and review from a queue, with retries that outlast a cut in the provider's token limit, because the review takes longer than the sender will wait"
+teaches_es = "Responder al webhook del servicio Git al momento y revisar desde una cola, con reintentos que duren más que un recorte del límite de tokens del proveedor, porque la revisión tarda más de lo que el emisor espera"
+tags = ["llm", "queues", "rate-limits", "timeouts"]
+
+[nfr]
+peak_rps = 3
+p95_ms = 30000
+availability = 0.999
+budget_usd = 110000
+
+[[model_limits]]
+flavour = "claude_api"
+rpm = 2000
+tpm = 1200000
+
+[[externals]]
+name = "git-host"
+median_ms = 300
+p99_ms = 1500
+
+[[request_types]]
+id = "pull-request"
+name = "Review a pull request"
+name_es = "Revisar una pull request"
+share = 1.0
+route = ["edge?", "compute", "broker?", "worker", "model:chat", "external:git-host"]
+tokens_in = { mean = 4000, p95 = 9000 }
+tokens_out = { mean = 80, p95 = 160 }
+measure = "completion"
+
+[[tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[tests]]
+id = "tier-cut"
+name = "The provider cuts your token limit"
+name_es = "El proveedor recorta tu límite de tokens"
+hidden = true
+duration_s = 120
+chaos = [{ model_rate = { kind = "infer", same_flavour = true, at = 20, for = 60, tpm = 200000 } }]
+pass = { p95_ms = 180000 }
+
+[[tests]]
+id = "slow-provider"
+name = "The model API slows down"
+name_es = "La API del modelo se vuelve lenta"
+hidden = true
+duration_s = 120
+chaos = [{ latency = { kind = "infer", at = 20, for = 40, add_ms = 8000 } }]
+
+[pass]
+error_rate = 0.005
+lost = 0
+dead_lettered = 0

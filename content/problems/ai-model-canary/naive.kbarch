@@ -1,0 +1,88 @@
+{
+  "schema_version": 4,
+  "id": "ai-model-canary-naive",
+  "name": "Model canary (first try)",
+  "problem_id": "ai-model-canary",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Mail app",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {
+        "rps": 60
+      },
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer",
+      "position": {
+        "x": 0,
+        "y": 112
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "serving",
+      "kind": "micro",
+      "flavour": "generic",
+      "label": "Reply model service",
+      "position": {
+        "x": 0,
+        "y": 224
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "gpus",
+      "kind": "infer",
+      "flavour": "vllm",
+      "label": "Reply model GPUs",
+      "position": {
+        "x": 0,
+        "y": 336
+      },
+      "props": {
+        "instances": 2,
+        "batch_slots": 64
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-client-lb-http",
+      "from": "client",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e-lb-serving-http",
+      "from": "lb",
+      "to": "serving",
+      "protocol": "http"
+    },
+    {
+      "id": "e-serving-gpus-grpc",
+      "from": "serving",
+      "to": "gpus",
+      "protocol": "grpc"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

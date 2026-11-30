@@ -1,0 +1,24 @@
+# Estimation drills for RAG over Live Data (Freshness).
+
+[[drill]]
+id = "partition-throughput"
+kind = "qps"
+prompt = "A Stream hands out one message per partition at a time. Each change takes a Worker about {per_change_s} s to embed and write. With {partitions} partitions, at most how many changes a second reach the index?"
+prompt_es = "Un Stream entrega un mensaje por partición a la vez. Cada cambio ocupa a un Worker unos {per_change_s} s para generar el embedding y escribirlo. Con {partitions} particiones, ¿cuántos cambios por segundo llegan como mucho al índice?"
+inputs = { partitions = 6, per_change_s = 0.22 }
+formula = "partitions / per_change_s"
+unit = "rps"
+solution = "{partitions} / {per_change_s} s ≈ {answer} changes a second. That covers a normal day's 20, but a price-list import sends about 120: the backlog grows by about 90 a second, and every change waits longer than the one before."
+solution_es = "{partitions} / {per_change_s} s ≈ {answer} cambios por segundo. Eso cubre los 20 de un día normal, pero una importación de lista de precios envía unos 120: la cola crece unos 90 por segundo, y cada cambio espera más que el anterior."
+
+[[drill]]
+id = "partitions-needed"
+kind = "servers"
+prompt = "During an import {rate} changes a second arrive, and each holds a partition for about {per_change_s} s. Aiming for at most {target_pct}% busy, how many partitions do you need?"
+prompt_es = "Durante una importación llegan {rate} cambios por segundo, y cada uno ocupa una partición unos {per_change_s} s. Si quieres que estén ocupadas como mucho al {target_pct} %, ¿cuántas particiones necesitas?"
+inputs = { rate = 120, per_change_s = 0.22, target_pct = 60 }
+formula = "rate * per_change_s / (target_pct / 100)"
+unit = "count"
+tolerance = 0.1
+solution = "{rate} × {per_change_s} s ≈ 26 partitions busy at once (Little's law); at {target_pct}% that is about {answer}. The reference uses 48, with Workers that have 64 slots, so a bigger import still has room."
+solution_es = "{rate} × {per_change_s} s ≈ 26 particiones ocupadas a la vez (ley de Little); al {target_pct} % son unas {answer}. La referencia usa 48, con Workers que tienen 64 huecos, así que una importación mayor todavía tiene margen."

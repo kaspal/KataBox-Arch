@@ -1,0 +1,24 @@
+# Estimation drills for Code Review Bot on Pull Requests.
+
+[[drill]]
+id = "tokens-per-minute"
+kind = "qps"
+prompt = "Your bot reviews {reviews_per_s} pull requests a second. A review sends {tokens_in} prompt tokens and gets {tokens_out} tokens back. How many tokens a minute does your account spend? Answer in tokens."
+prompt_es = "Tu bot revisa {reviews_per_s} pull requests por segundo. Una revisión envía {tokens_in} tokens de prompt y recibe {tokens_out} tokens. ¿Cuántos tokens por minuto gasta tu cuenta? Responde en tokens."
+inputs = { reviews_per_s = 3, tokens_in = 4000, tokens_out = 80 }
+formula = "reviews_per_s * (tokens_in + tokens_out) * 60"
+unit = "count"
+solution = "{reviews_per_s} × ({tokens_in} + {tokens_out}) × 60 s = {answer} tokens a minute: 61% of a 1,200,000 limit, while the same traffic is only 180 requests a minute. With long prompts, the token limit is the one you hit first."
+solution_es = "{reviews_per_s} × ({tokens_in} + {tokens_out}) × 60 s = {answer} tokens por minuto: el 61 % de un límite de 1 200 000, mientras que el mismo tráfico son solo 180 peticiones por minuto. Con prompts largos, el límite de tokens es el primero que alcanzas."
+
+[[drill]]
+id = "backlog-during-cut"
+kind = "capacity"
+prompt = "The provider cuts your limit to {tpm_cut} tokens a minute for {cut_s} s. A review spends {tokens} tokens, and {reviews_per_s} webhooks arrive each second. Ignoring the allowance left when the cut starts, how many reviews are waiting in the queue when it ends? Answer in reviews."
+prompt_es = "El proveedor recorta tu límite a {tpm_cut} tokens por minuto durante {cut_s} s. Una revisión gasta {tokens} tokens, y llegan {reviews_per_s} webhooks por segundo. Sin contar lo permitido que queda al empezar el recorte, ¿cuántas revisiones esperan en la cola cuando termina? Responde en revisiones."
+inputs = { tpm_cut = 200000, cut_s = 60, tokens = 4080, reviews_per_s = 3 }
+formula = "(reviews_per_s - tpm_cut / 60 / tokens) * cut_s"
+unit = "count"
+tolerance = 0.1
+solution = "The cut allows {tpm_cut} / 60 / {tokens} ≈ 0.8 reviews a second, and 3 arrive, so about 2.2 a second pile up: about {answer} reviews after {cut_s} s. With a queue they wait and go out once the limit is back; inline, each of them was a failed webhook."
+solution_es = "El recorte permite {tpm_cut} / 60 / {tokens} ≈ 0,8 revisiones por segundo, y llegan 3, así que se acumulan unas 2,2 por segundo: unas {answer} revisiones tras {cut_s} s. Con una cola esperan y salen cuando vuelve el límite; en línea, cada una era un webhook fallido."

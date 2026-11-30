@@ -1,0 +1,23 @@
+# Estimation drills for Support Bot with Human Handoff.
+
+[[drill]]
+id = "inline-failures"
+kind = "capacity"
+prompt = "Hand-offs arrive at {rate} a second. The helpdesk slows to 20 s a call for {slow_s} s, and the client gives up after 5 s. If the App Server calls the helpdesk inline, about how many customer requests fail?"
+prompt_es = "Los pasos a una persona llegan a {rate} por segundo. El helpdesk pasa a tardar 20 s por llamada durante {slow_s} s, y el cliente se rinde a los 5 s. Si el Servidor de aplicaciones llama al helpdesk en línea, ¿más o menos cuántas peticiones de clientes fallan?"
+inputs = { rate = 1, slow_s = 60 }
+formula = "rate * slow_s"
+unit = "count"
+solution = "Every hand-off in the slow minute waits 20 s and the client gives up at 5 s: about {answer} failed requests. Of about 1,500 requests in the test that is about 4%, four times the 1% limit (the simulator measured 2.9%, since the calls already running when the slowdown began finish normally). With a Queue, none of them fail: the reply is sent when the ticket is queued."
+solution_es = "Cada paso a una persona del minuto lento espera 20 s y el cliente se rinde a los 5 s: unas {answer} peticiones fallidas. De unas 1500 peticiones en la prueba, eso es alrededor de un 4 %, cuatro veces el límite del 1 % (el simulador midió un 2,9 %, porque las llamadas que ya estaban en marcha al empezar la lentitud terminan con normalidad). Con una Cola no falla ninguna: la respuesta se envía cuando el ticket está en la cola."
+
+[[drill]]
+id = "worker-slots"
+kind = "servers"
+prompt = "During the slowdown each helpdesk call takes {call_s} s, and hand-offs arrive at {rate} a second. How many Worker slots are busy at once to keep up?"
+prompt_es = "Durante la lentitud cada llamada al helpdesk tarda {call_s} s, y los pasos a una persona llegan a {rate} por segundo. ¿Cuántos huecos de Worker hacen falta ocupados a la vez para no quedarse atrás?"
+inputs = { call_s = 20, rate = 1 }
+formula = "call_s * rate"
+unit = "count"
+solution = "{rate} a second × {call_s} s = {answer} slots (Little's law). The reference's Workers have 16 (2 instances × 8), so for that minute the tickets wait on the Queue and open late, which is fine: nobody is waiting on the screen, and nothing is lost."
+solution_es = "{rate} por segundo × {call_s} s = {answer} huecos (ley de Little). Los Workers de la referencia tienen 16 (2 instancias × 8), así que durante ese minuto los tickets esperan en la Cola y se abren tarde, y eso está bien: nadie espera delante de la pantalla, y no se pierde nada."

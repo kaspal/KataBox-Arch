@@ -1,0 +1,74 @@
+id = "ai-support-handoff"
+number = 32
+set = 2
+track = "ai"
+difficulty = "medium"
+title = "Support Bot with Human Handoff"
+title_es = "Bot de soporte con paso a una persona"
+teaches = "Hand a conversation over to human agents through a queue, so the customer's answer never waits on the helpdesk's API, and a slow or broken helpdesk only delays tickets instead of failing them"
+teaches_es = "Pasar una conversación a agentes humanos a través de una cola, para que la respuesta al cliente nunca espere a la API del helpdesk, y un helpdesk lento o caído solo retrase los tickets en lugar de hacerlos fallar"
+tags = ["llm", "queues", "external-providers", "async", "retries"]
+requires = ["infer"]
+
+[nfr]
+peak_rps = 10
+p95_ms = 6000
+availability = 0.99
+budget_usd = 72000
+
+[[externals]]
+name = "helpdesk"
+median_ms = 250
+p99_ms = 1200
+rate_limit = 15
+
+[[model_limits]]
+flavour = "claude_api"
+rpm = 4000
+tpm = 1000000
+
+[[request_types]]
+id = "chat"
+name = "The bot answers a customer's message"
+name_es = "El bot responde un mensaje de un cliente"
+share = 0.9
+route = ["edge?", "compute", "model:chat"]
+key_space = 1000000
+tokens_in = { mean = 600, p95 = 1200 }
+tokens_out = { mean = 60, p95 = 150 }
+
+[[request_types]]
+id = "handoff"
+name = "The customer asks for a person: summarise and open a helpdesk ticket"
+name_es = "El cliente pide una persona: resumir y abrir un ticket en el helpdesk"
+share = 0.1
+route = ["edge?", "compute", "model:chat", "broker?", "worker", "external:helpdesk"]
+key_space = 1000000
+tokens_in = { mean = 600, p95 = 1200 }
+tokens_out = { mean = 60, p95 = 150 }
+
+[[tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[tests]]
+id = "helpdesk-slow"
+name = "The helpdesk's API slows to 20 s a call for a minute"
+name_es = "La API del helpdesk tarda 20 s por llamada durante un minuto"
+hidden = true
+duration_s = 150
+chaos = [{ external = { name = "helpdesk", at = 20, for = 60, add_ms = 20000 } }]
+
+[[tests]]
+id = "helpdesk-down"
+name = "The helpdesk is down for 45 s"
+name_es = "El helpdesk cae durante 45 s"
+hidden = true
+duration_s = 120
+chaos = [{ external = { name = "helpdesk", at = 20, for = 45, down = true } }]
+pass = { dead_lettered = 0 }
+
+[pass]
+error_rate = 0.01
+lost = 0

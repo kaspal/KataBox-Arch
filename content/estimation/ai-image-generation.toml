@@ -1,0 +1,23 @@
+# Estimation drills for Image Generation Queue.
+
+[[drill]]
+id = "gpu-images-per-second"
+kind = "capacity"
+prompt = "A GPU runs {slots} images at once in a full batch, each written at {tps} tokens a second. An image is {tokens} tokens. How many images a second does one GPU make at most?"
+prompt_es = "Una GPU trabaja con {slots} imágenes a la vez en un lote lleno, cada una escrita a {tps} tokens por segundo. Una imagen son {tokens} tokens. ¿Cuántas imágenes por segundo hace una GPU como mucho?"
+inputs = { slots = 64, tps = 40, tokens = 400 }
+formula = "slots * tps / tokens"
+unit = "count"
+solution = "{slots} × {tps} ÷ {tokens} = {answer} images a second. Two GPUs make about 12.8, so a rush of 24 a second leaves about 11 a second to wait. The design can't remove that wait; it can only choose who waits."
+solution_es = "{slots} × {tps} ÷ {tokens} = {answer} imágenes por segundo. Dos GPU hacen unas 12,8, así que una avalancha de 24 por segundo deja unas 11 por segundo esperando. El diseño no puede quitar esa espera; solo puede elegir quién espera."
+
+[[drill]]
+id = "rush-backlog"
+kind = "capacity"
+prompt = "In a rush, {arrive} images a second arrive and the GPUs finish {done} a second. How many jobs are waiting after {seconds} s? (Answer as a count of jobs.)"
+prompt_es = "En una avalancha llegan {arrive} imágenes por segundo y las GPU terminan {done} por segundo. ¿Cuántos trabajos esperan al cabo de {seconds} s? (Responde con un número de trabajos.)"
+inputs = { arrive = 24, done = 12.8, seconds = 60 }
+formula = "(arrive - done) * seconds"
+unit = "count"
+solution = "({arrive} − {done}) × {seconds} ≈ {answer} jobs. In arrival order, a paid job arriving then waits behind all of them, almost a minute at {done} a second. With a priority queue it waits only for the next free slot."
+solution_es = "({arrive} − {done}) × {seconds} ≈ {answer} trabajos. Por orden de llegada, un trabajo de pago que llega entonces espera detrás de todos ellos, casi un minuto a {done} por segundo. Con una cola con prioridad solo espera al siguiente hueco libre."

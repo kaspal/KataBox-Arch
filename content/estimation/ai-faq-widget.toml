@@ -1,0 +1,24 @@
+# Estimation drills for AI FAQ Widget for 1,000 Sites.
+
+[[drill]]
+id = "shared-ceiling"
+kind = "qps"
+prompt = "All your sites share one model account that allows {tpm} tokens a minute. A question sends {tokens_in} tokens and gets {tokens_out} back. At most how many questions a second can reach the model, for all sites together?"
+prompt_es = "Todos tus sitios comparten una cuenta del modelo que permite {tpm} tokens por minuto. Una pregunta envía {tokens_in} tokens y recibe {tokens_out}. ¿Cuántas preguntas por segundo pueden llegar como mucho al modelo, para todos los sitios juntos?"
+inputs = { tpm = 400000, tokens_in = 400, tokens_out = 80 }
+formula = "tpm / 60 / (tokens_in + tokens_out)"
+unit = "rps"
+solution = "{tpm} / 60 ≈ 6,667 tokens a second, and a question uses {tokens_in} + {tokens_out} = 480, so about {answer} questions a second. A script sending 30 made-up questions a second from one site would take twice that on its own: the pool is shared, so the limit per site has to be in your design."
+solution_es = "{tpm} / 60 ≈ 6667 tokens por segundo, y una pregunta usa {tokens_in} + {tokens_out} = 480, así que unas {answer} preguntas por segundo. Un script que envía 30 preguntas inventadas por segundo desde un sitio se llevaría él solo el doble: el fondo es compartido, así que el límite por sitio tiene que estar en tu diseño."
+
+[[drill]]
+id = "flood-share"
+kind = "capacity"
+prompt = "A per-site limiter lets each site key send {limit} questions a second. The model can take about {ceiling} questions a second in total, and the real sites send about {real} a second that miss the cache. What percentage of the model's capacity is left in use when one key floods at its limit?"
+prompt_es = "Un limitador por sitio deja que cada clave de sitio envíe {limit} preguntas por segundo. El modelo aguanta unas {ceiling} preguntas por segundo en total, y los sitios reales envían unas {real} por segundo que fallan en la caché. ¿Qué porcentaje de la capacidad del modelo se usa cuando una clave inunda a su límite?"
+inputs = { limit = 4, ceiling = 13.9, real = 6 }
+formula = "(limit + real) / ceiling * 100"
+unit = "count"
+tolerance = 0.05
+solution = "({limit} + {real}) / {ceiling} ≈ {answer}%. The flooding key can only spend its own allowance, so the real sites keep about a quarter of the pool spare. Without the limiter the same key would ask for 30 a second and the total would be well over 100%: 429s for every site."
+solution_es = "({limit} + {real}) / {ceiling} ≈ {answer} %. La clave que inunda solo puede gastar su propia asignación, así que a los sitios reales les queda libre alrededor de una cuarta parte del fondo. Sin el limitador la misma clave pediría 30 por segundo y el total pasaría con creces del 100 %: 429 para todos los sitios."

@@ -416,6 +416,10 @@ struct Second {
     measured: Hist,
 }
 
+/// P4: how much longer GPU work (`job.gpu`) takes on a Batch card without GPUs (a modelling
+/// choice: training on CPUs is tens of times slower).
+pub const CPU_FOR_GPU_SLOWDOWN: f64 = 30.0;
+
 #[derive(Debug, Clone)]
 pub struct Engine {
     c: Arc<Compiled>,
@@ -2596,9 +2600,7 @@ impl Engine {
         };
         // A write to a cache used as a store (`cache:write`, a hold or a counter in Redis) races
         // like a database write; the card's `conditional_writes` (SET NX) makes it atomic.
-        if write
-            && matches!(role, Role::Datastore | Role::Cache)
-            && !self.s7_write_ok(r, node, key)
+        if write && matches!(role, Role::Datastore | Role::Cache) && !self.s7_write_ok(r, node, key)
         {
             return;
         }
@@ -4635,6 +4637,18 @@ impl Engine {
         let node = runners[rr % runners.len()];
         let noise = self.rng_jobs.lognormal(1.0, 1.5);
         let overhead = self.c.nodes[node as usize].spec.task_overhead_ms / 1000.0;
+        // P4: GPU work on a CPU cluster (a modelling choice: tens of times slower).
+        let gpu = self.c.types[ty as usize]
+            .def
+            .job
+            .as_ref()
+            .is_some_and(|j| j.gpu);
+        let work =
+            if gpu && self.c.nodes[node as usize].flavour != ka_core::Flavour::SagemakerTraining {
+                work * CPU_FOR_GPU_SLOWDOWN
+            } else {
+                work
+            };
         let r = self.alloc(ty, u64::from(t) + 1);
         {
             let q = &mut self.reqs[r as usize];

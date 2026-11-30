@@ -1,0 +1,24 @@
+# Estimation drills for Document Parsing (PDFs and Scans).
+
+[[drill]]
+id = "retry-window"
+kind = "capacity"
+prompt = "Your Queue waits 1 s before the first retry and doubles the wait each time (1, 2, 4, …; the cap of 32 s isn't reached here). With {retries} retries, about how many seconds does a document keep being retried after its first failure?"
+prompt_es = "Tu Cola espera 1 s antes del primer reintento y duplica la espera cada vez (1, 2, 4, …; aquí no se llega al tope de 32 s). Con {retries} reintentos, ¿durante cuántos segundos más o menos se sigue reintentando un documento tras su primer fallo?"
+inputs = { retries = 5 }
+formula = "2 ^ retries - 1"
+unit = "s"
+solution = "1 + 2 + 4 + 8 + 16 = 2^{retries} − 1 = {answer} s. That only just outlasts a 30-second OCR outage: a document that fails at the start of the outage gets its last try a second after the service is back. One more retry adds 32 s (63 s in all), a comfortable margin. Each extra retry also keeps a damaged document failing for longer before it reaches the Dead-Letter Queue, and it counts as late all that time."
+solution_es = "1 + 2 + 4 + 8 + 16 = 2^{retries} − 1 = {answer} s. Eso apenas supera una caída del OCR de 30 segundos: un documento que falla al principio de la caída hace su último intento un segundo después de que vuelva el servicio. Un reintento más suma 32 s (63 s en total), un margen cómodo. Cada reintento de más también mantiene un documento dañado fallando más tiempo antes de llegar a la Cola de mensajes fallidos, y todo ese tiempo cuenta como tarde."
+
+[[drill]]
+id = "worker-slots"
+kind = "servers"
+prompt = "Each document holds a Worker slot for about {read_s} s to read the file, {ocr_s} s of OCR and {model_s} s of model call. At {rps} documents a second, about how many Worker slots are busy at once?"
+prompt_es = "Cada documento ocupa un hueco de Worker unos {read_s} s para leer el fichero, {ocr_s} s de OCR y {model_s} s de llamada al modelo. A {rps} documentos por segundo, ¿cuántos huecos de Worker están ocupados a la vez, más o menos?"
+inputs = { read_s = 0.05, ocr_s = 1.5, model_s = 2.9, rps = 6 }
+formula = "(read_s + ocr_s + model_s) * rps"
+unit = "count"
+tolerance = 0.15
+solution = "({read_s} + {ocr_s} + {model_s}) × {rps} ≈ {answer} slots. Two Celery Workers at the default Concurrency per instance of 8 have 16, fewer than that, so the Queue grows without end. With 32 each (64 slots) they are under half busy, with room for the slow OCR answers and the retries of an outage."
+solution_es = "({read_s} + {ocr_s} + {model_s}) × {rps} ≈ {answer} huecos. Dos Workers de Celery con la Concurrencia por instancia por defecto, 8, tienen 16, menos que eso, así que la Cola crece sin fin. Con 32 cada uno (64 huecos) están ocupados menos de la mitad del tiempo, con margen para las respuestas lentas del OCR y los reintentos de una caída."

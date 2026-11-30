@@ -1,0 +1,24 @@
+# Estimation drills for Streaming Tokens to 1M Users.
+
+[[drill]]
+id = "gateway-memory"
+kind = "storage"
+prompt = "{users} users keep a WebSocket open, and each connection uses {conn_kb} KB of gateway memory. How much memory do the connections need in total?"
+prompt_es = "{users} usuarios mantienen un WebSocket abierto, y cada conexión usa {conn_kb} KB de memoria de la pasarela. ¿Cuánta memoria necesitan las conexiones en total?"
+inputs = { users = 1000000, conn_kb = 20 }
+formula = "users * conn_kb / 1024 / 1024"
+unit = "GB"
+tolerance = 0.05
+solution = "{users} × {conn_kb} KB ≈ {answer} GB. Two gateway instances at the default 8 GB hold only about 838,000 connections; at 16 GB each they hold about 1.68 million, so a million leave about 40% free for a busy night."
+solution_es = "{users} × {conn_kb} KB ≈ {answer} GB. Dos instancias de pasarela con los 8 GB por defecto solo mantienen unas 838 000 conexiones; con 16 GB cada una mantienen unos 1,68 millones, así que un millón deja libre alrededor del 40 % para una noche con mucho trabajo."
+
+[[drill]]
+id = "full-batch-gpus"
+kind = "servers"
+prompt = "At the evening peak, {msgs} messages a second each get an answer of about {tokens} tokens. A GPU with a full batch writes {gpu_tps} tokens a second. How many GPUs would write the peak's tokens with every batch full? (Answer as a count of GPUs, before rounding.)"
+prompt_es = "En el pico de la tarde, {msgs} mensajes por segundo reciben cada uno una respuesta de unos {tokens} tokens. Una GPU con el lote lleno escribe {gpu_tps} tokens por segundo. ¿Cuántas GPU escribirían los tokens del pico con todos los lotes llenos? (Responde con un número de GPU, antes de redondear.)"
+inputs = { msgs = 150, tokens = 300, gpu_tps = 2560 }
+formula = "msgs * tokens / gpu_tps"
+unit = "count"
+solution = "{msgs} × {tokens} ÷ {gpu_tps} ≈ {answer} GPUs. That is the size at which every batch is full, and a full batch is exactly when new messages wait for a slot and the time to first token climbs. Plan for the peak to fill about half the slots: nearer 28 GPUs than 18."
+solution_es = "{msgs} × {tokens} ÷ {gpu_tps} ≈ {answer} GPU. Ese es el tamaño en el que todos los lotes van llenos, y un lote lleno es justo cuando los mensajes nuevos esperan un hueco y sube el tiempo hasta el primer token. Planifica para que el pico llene más o menos la mitad de los huecos: más cerca de 28 GPU que de 18."

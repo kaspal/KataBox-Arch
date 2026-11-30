@@ -1,0 +1,23 @@
+# Estimation drills for Usage Quotas and Billing.
+
+[[drill]]
+id = "quota-headroom"
+kind = "capacity"
+prompt = "{customers} customers each send {rps} calls a second of about {tokens} tokens, and one more customer runs at its full plan of {plan_tpm} tokens a minute. About how many tokens a minute reach the provider account?"
+prompt_es = "{customers} clientes envían cada uno {rps} llamadas por segundo de unos {tokens} tokens, y un cliente más va al tope de su plan de {plan_tpm} tokens por minuto. ¿Cuántos tokens por minuto llegan más o menos a la cuenta del proveedor?"
+inputs = { customers = 19, rps = 0.5, tokens = 850, plan_tpm = 60000 }
+formula = "customers * rps * tokens * 60 + plan_tpm"
+unit = "count"
+solution = "{customers} × {rps} × {tokens} × 60 + {plan_tpm} ≈ {answer} tokens a minute, a little over half of the account's 1,000,000. That check is what makes a per-customer limit of 1,000 tokens a second safe: even a customer stuck in a loop can't take the account past its limit. If the plans added up to more than the account, a quota at the edge would no longer be enough on its own."
+solution_es = "{customers} × {rps} × {tokens} × 60 + {plan_tpm} ≈ {answer} tokens por minuto, algo más de la mitad del 1 000 000 de la cuenta. Esa comprobación es lo que hace seguro un límite por cliente de 1000 tokens por segundo: ni siquiera un cliente atrapado en un bucle puede llevar la cuenta más allá de su límite. Si los planes sumaran más que la cuenta, una cuota en el borde ya no bastaría por sí sola."
+
+[[drill]]
+id = "usage-records"
+kind = "storage"
+prompt = "Every answered call leaves one usage record of about {record_b} bytes in the billing warehouse. At {rps} calls a second around the clock, about how many GB of usage records pile up in a {days}-day month?"
+prompt_es = "Cada llamada respondida deja un registro de uso de unos {record_b} bytes en el almacén de facturación. A {rps} llamadas por segundo durante todo el día, ¿cuántos GB de registros de uso se acumulan más o menos en un mes de {days} días?"
+inputs = { record_b = 200, rps = 10, days = 30 }
+formula = "record_b * rps * days * 86400 / 1000000000"
+unit = "GB"
+solution = "{record_b} B × {rps} × {days} × 86,400 s ≈ {answer} GB a month: about 26 million rows, a small table for any warehouse. What costs is not the size but the writes: each record is its own insert, about 300 ms of a warehouse slot, so the records travel through a Stream that holds them while the warehouse is busy or down."
+solution_es = "{record_b} B × {rps} × {days} × 86 400 s ≈ {answer} GB al mes: unos 26 millones de filas, una tabla pequeña para cualquier almacén. Lo que cuesta no es el tamaño sino las escrituras: cada registro es su propia inserción, unos 300 ms de un hueco del almacén, así que los registros viajan por un Stream que los guarda mientras el almacén está ocupado o caído."

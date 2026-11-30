@@ -46,7 +46,9 @@ A request type has:
   - `api_keys` and `abusive`;
   - `fanout`;
   - `measure = "completion"` (for async work);
-  - `source = "scheduler"`.
+  - `source = "scheduler"`;
+  - `job = { …, gpu = true }` for GPU work (training): on a Batch card that isn't a GPU flavour its tasks take 30 times
+    as long (ADR 0016).
 
 ## Tests
 - **A test has:** an id, EN and ES names, `hidden`, `duration_s` (default 60), `traffic` (`flat`, `spike`, `ramp`,

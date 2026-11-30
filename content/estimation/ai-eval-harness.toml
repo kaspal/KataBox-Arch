@@ -1,0 +1,24 @@
+# Estimation drills for Evaluation Harness at Scale.
+
+[[drill]]
+id = "suite-tokens"
+kind = "capacity"
+prompt = "The nightly suite runs {rps} cases a second, each about {tin} tokens in and {tout} out. About how many tokens a minute would it need from a real-time account?"
+prompt_es = "La batería nocturna ejecuta {rps} casos por segundo, cada uno de unos {tin} tokens de entrada y {tout} de salida. ¿Cuántos tokens por minuto más o menos necesitaría de una cuenta en tiempo real?"
+inputs = { rps = 60, tin = 1200, tout = 250 }
+formula = "rps * (tin + tout) * 60"
+unit = "count"
+solution = "{rps} × ({tin} + {tout}) × 60 ≈ {answer} tokens a minute, over two and a half times the account's 2,000,000, before the smoke tests take their share. No real-time design fits it, whatever the Workers do: the suite has to go through the batch API, which has no per-minute limit, and the smoke tests keep the real-time account."
+solution_es = "{rps} × ({tin} + {tout}) × 60 ≈ {answer} tokens por minuto, más de dos veces y media los 2 000 000 de la cuenta, antes de que las pruebas de humo se lleven su parte. Ningún diseño en tiempo real lo aguanta, hagan lo que hagan los Workers: la batería tiene que ir por la API por lotes, que no tiene límite por minuto, y las pruebas de humo se quedan con la cuenta en tiempo real."
+
+[[drill]]
+id = "suite-workers"
+kind = "servers"
+prompt = "A suite case holds a Worker slot for about {case_s} s, and {extra_s} s more on a slow provider night. The suite runs {rps} cases a second, and each Celery instance has {slots} slots. About how many instances keep up on a slow night?"
+prompt_es = "Un caso de la batería ocupa un hueco de Worker unos {case_s} s, y {extra_s} s más en una noche lenta del proveedor. La batería ejecuta {rps} casos por segundo, y cada instancia de Celery tiene {slots} huecos. ¿Cuántas instancias más o menos dan abasto en una noche lenta?"
+inputs = { case_s = 4.1, extra_s = 2, rps = 60, slots = 64 }
+formula = "rps * (case_s + extra_s) / slots"
+unit = "count"
+tolerance = 0.15
+solution = "{rps} × ({case_s} + {extra_s}) / {slots} ≈ {answer} instances just to keep up, with no room for bursts. The reference runs 6 (384 slots): about 98% busy on the slow night, with a p95 of about 16.6 s. With 5 the Queue grows and the p95 reaches about 33.8 s, over the 30 s deadline."
+solution_es = "{rps} × ({case_s} + {extra_s}) / {slots} ≈ {answer} instancias solo para dar abasto, sin margen para ráfagas. La referencia usa 6 (384 huecos): ocupadas un 98 % del tiempo en la noche lenta, con un p95 de unos 16,6 s. Con 5 la Cola crece y el p95 llega a unos 33,8 s, por encima del plazo de 30 s."

@@ -1,0 +1,24 @@
+# Estimation drills for Agent Memory Store.
+
+[[drill]]
+id = "searches-in-flight"
+kind = "servers"
+prompt = "At 9:00, {recall_rps} recalls a second arrive, and a search takes about {search_ms} ms on average. Each vector shard runs {per_shard} searches at a time. How many shards does it take just to hold the searches in flight? Give the answer as a count of shards."
+prompt_es = "A las 9:00 llegan {recall_rps} recuerdos por segundo, y una búsqueda tarda unos {search_ms} ms de media. Cada shard vectorial ejecuta {per_shard} búsquedas a la vez. ¿Cuántos shards hacen falta solo para sostener las búsquedas en curso? Da la respuesta como un número de shards."
+inputs = { recall_rps = 1400, search_ms = 35, per_shard = 16 }
+formula = "recall_rps * search_ms / 1000 / per_shard"
+unit = "count"
+tolerance = 0.1
+solution = "{recall_rps} × 0.035 s ≈ 49 searches in flight, / {per_shard} ≈ {answer} shards, and that is every slot full. With 3 shards the queue grows; 4 shards leave about a quarter free at the top of the burst."
+solution_es = "{recall_rps} × 0,035 s ≈ 49 búsquedas en curso, / {per_shard} ≈ {answer} shards, y eso con todos los huecos llenos. Con 3 shards la cola crece; 4 shards dejan alrededor de una cuarta parte libre en lo más alto de la ráfaga."
+
+[[drill]]
+id = "memories-per-shard"
+kind = "storage"
+prompt = "{users} users keep about {per_user} long-term memories each, as vectors of {dims} dimensions in 4-byte floats. How many GB do the raw vectors take, before any index?"
+prompt_es = "{users} usuarios guardan unas {per_user} memorias a largo plazo cada uno, como vectores de {dims} dimensiones en floats de 4 bytes. ¿Cuántos GB ocupan los vectores en bruto, sin contar ningún índice?"
+inputs = { users = 20000000, per_user = 40, dims = 768 }
+formula = "users * per_user * dims * 4 / 1000000000"
+unit = "GB"
+solution = "{users} × {per_user} = 800 million vectors × {dims} × 4 bytes ≈ {answer} GB, about 2.5 TB. That is why the index is split: over 4 shards each holds about 600 GB of vectors. In the simulator the shard count sets how many searches run at once, not how fast one runs."
+solution_es = "{users} × {per_user} = 800 millones de vectores × {dims} × 4 bytes ≈ {answer} GB, unos 2,5 TB. Por eso se reparte el índice: en 4 shards, cada uno guarda unos 600 GB de vectores. En el simulador, el número de shards fija cuántas búsquedas se ejecutan a la vez, no lo rápido que va una."

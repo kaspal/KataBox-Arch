@@ -1,0 +1,98 @@
+id = "ai-faq-widget"
+number = 25
+set = 2
+track = "ai"
+difficulty = "easy"
+title = "AI FAQ Widget for 1,000 Sites"
+title_es = "Widget de preguntas con IA para 1000 sitios"
+teaches = "Serve an embedded AI widget to many customer sites from one shared model account: the script from a CDN, repeats from a semantic cache, and a limit per site so one site's flood can't spend everyone's model quota"
+teaches_es = "Servir un widget de IA incrustado a muchos sitios de clientes desde una sola cuenta de modelo compartida: el script desde una CDN, las repeticiones desde una caché semántica y un límite por sitio para que la avalancha de un sitio no gaste la cuota del modelo de todos"
+tags = ["llm", "rate-limits", "multi-tenancy", "semantic-cache", "cdn"]
+requires = ["cache", "infer"]
+
+[nfr]
+peak_rps = 200
+p95_ms = 5000
+availability = 0.99
+budget_usd = 36000
+
+[[model_limits]]
+flavour = "claude_api"
+rpm = 4000
+tpm = 400000
+
+[[request_types]]
+id = "script"
+name = "Load the widget script on a page"
+name_es = "Cargar el script del widget en una página"
+share = 0.9375
+route = ["edge?", "datastore:object"]
+key_space = 1000
+cacheable = true
+payload_kb = 40
+
+[[request_types]]
+id = "ask"
+name = "A visitor asks a question on one of the sites"
+name_es = "Un visitante hace una pregunta en uno de los sitios"
+share = 0.05
+route = ["edge?", "compute", "cache?", "model"]
+api_keys = 998
+key_space = 200000
+value_kb = 8
+tokens_in = { mean = 400, p95 = 800 }
+tokens_out = { mean = 80, p95 = 160 }
+semantic_repeat_share = 0.6
+
+[[request_types]]
+id = "big-site"
+name = "A visitor asks a question on the busiest site"
+name_es = "Un visitante hace una pregunta en el sitio con más tráfico"
+share = 0.01
+route = ["edge?", "compute", "cache?", "model"]
+api_keys = 1
+key_space = 20000
+value_kb = 8
+tokens_in = { mean = 400, p95 = 800 }
+tokens_out = { mean = 80, p95 = 160 }
+semantic_repeat_share = 0.6
+
+[[request_types]]
+id = "flood"
+name = "A script sends made-up questions through one site's widget"
+name_es = "Un script envía preguntas inventadas a través del widget de un sitio"
+share = 0.0025
+route = ["edge?", "compute", "cache?", "model"]
+api_keys = 1
+abusive = true
+key_space = 1000000
+value_kb = 8
+tokens_in = { mean = 400, p95 = 800 }
+tokens_out = { mean = 80, p95 = 160 }
+semantic_repeat_share = 0.05
+
+[[tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[tests]]
+id = "flood"
+name = "A script floods one site's widget with made-up questions"
+name_es = "Un script inunda el widget de un sitio con preguntas inventadas"
+hidden = true
+duration_s = 120
+type_multipliers = { flood = 60 }
+pass = { error_rate = 0.02, availability = 0.98 }
+
+[[tests]]
+id = "busy"
+name = "The busiest hour: every site gets 1.5 times the visitors"
+name_es = "La hora de más tráfico: todos los sitios reciben 1,5 veces los visitantes"
+hidden = true
+duration_s = 120
+traffic = { flat = 1.5 }
+pass = { error_rate = 0.02, availability = 0.98 }
+
+[pass]
+error_rate = 0.01

@@ -1,0 +1,58 @@
+id = "ai-multimodal-search"
+track = "ai"
+number = 40
+set = 2
+difficulty = "hard"
+title = "Multimodal Search"
+title_es = "Búsqueda multimodal"
+teaches = "Split a 100-million-vector index into shards: with no hot keys and no repeats to cache, one shard's search slots cap the whole pipeline, however idle the GPUs are"
+teaches_es = "Partir un índice de 100 millones de vectores en shards: sin claves calientes ni repeticiones que cachear, los huecos de búsqueda de un solo shard limitan todo el pipeline, por ociosas que estén las GPU"
+tags = ["vector-search", "sharding", "ml-inference", "embeddings", "capacity"]
+
+[nfr]
+peak_rps = 150
+p95_ms = 700
+availability = 0.999
+budget_usd = 3400
+
+[[request_types]]
+id = "text-search"
+name = "Search the catalogue with words"
+name_es = "Buscar en el catálogo con palabras"
+share = 0.7
+route = ["edge?", "compute", "model:embed", "datastore:vector", "model:classify"]
+key_space = 100000000
+top_k = 100
+tokens_in = { mean = 20, p95 = 60 }
+
+[[request_types]]
+id = "image-search"
+name = "Search the catalogue with a photo"
+name_es = "Buscar en el catálogo con una foto"
+share = 0.3
+route = ["edge?", "compute", "model:embed", "datastore:vector", "model:classify"]
+key_space = 100000000
+top_k = 100
+tokens_in = { mean = 600, p95 = 1000 }
+
+[[tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[tests]]
+id = "holiday"
+name = "Holiday shopping (×3 all day)"
+name_es = "Compras de temporada (×3 todo el día)"
+hidden = true
+traffic = { flat = 3 }
+
+[[tests]]
+id = "photo-launch"
+name = "Search by photo goes viral"
+name_es = "La búsqueda por foto se hace viral"
+hidden = true
+type_multipliers = { image-search = 6 }
+
+[pass]
+error_rate = 0.005

@@ -1,0 +1,58 @@
+id = "ai-fine-tuning"
+track = "ai"
+number = 36
+set = 2
+difficulty = "hard"
+title = "Fine-Tuning Pipeline"
+title_es = "Pipeline de ajuste fino"
+teaches = "Train on spot GPUs with checkpoints: when the whole spot pool is taken back, spare spot capacity can't help, and only saved progress keeps the night's training inside its deadline and its budget"
+teaches_es = "Entrenar en GPU spot con checkpoints: cuando se recupera todo el grupo spot, la capacidad spot de sobra no ayuda, y solo el progreso guardado mantiene el entrenamiento de la noche dentro de su plazo y su presupuesto"
+tags = ["gpu", "spot", "checkpoints", "deadlines", "batch"]
+
+# Scaled time, as in ai-batch-inference-100m: 1 simulated second stands for 36 real seconds.
+# Each stage has a 4.5-hour window (450 simulated seconds from its own start).
+# The jobs are the only work: no client traffic.
+
+[nfr]
+peak_rps = 0
+p95_ms = 1000
+availability = 0.999
+budget_usd = 20000
+
+[[request_types]]
+id = "prep"
+name = "Prepare tonight's training data"
+name_es = "Preparar los datos de entrenamiento de esta noche"
+kind = "job"
+share = 0.0
+route = ["datastore:nosql", "datastore:object:write"]
+# One task per customer: 30 executor-seconds each (scaled: about 18 real minutes).
+job = { work_units = 1200, tasks = 40, skew = 0, starts = [0] }
+
+[[request_types]]
+id = "train"
+name = "Fine-tune one adapter per customer"
+name_es = "Ajustar un adaptador por cliente"
+kind = "job"
+share = 0.0
+route = ["datastore:object", "datastore:write:sql"]
+# One task per customer, one GPU each: 200 GPU-seconds (scaled: 2 real hours).
+job = { work_units = 8000, tasks = 40, skew = 0, starts = [150], gpu = true }
+
+[[tests]]
+id = "normal"
+name = "A quiet night"
+name_es = "Una noche tranquila"
+duration_s = 600
+
+[[tests]]
+id = "spot-dry"
+name = "The region runs out of spot GPUs late in the training"
+name_es = "La región se queda sin GPU spot al final del entrenamiento"
+hidden = true
+duration_s = 600
+chaos = [{ spot = { kind = "batch", all = true, at = 330, share = 1.0, for = 40 } }]
+
+[pass]
+error_rate = 0.001
+job_deadline_s = 450

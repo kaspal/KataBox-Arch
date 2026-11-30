@@ -1,0 +1,24 @@
+# Estimation drills for Fine-Tuning Pipeline.
+
+[[drill]]
+id = "spot-gpu-bill"
+kind = "capacity"
+prompt = "The training needs {gpus} GPUs at ${price} a month each on demand. Spot capacity costs {spot_pct}% of that. What do the {gpus} GPUs cost a month on spot?"
+prompt_es = "El entrenamiento necesita {gpus} GPU a {price} $ al mes cada una bajo demanda. La capacidad spot cuesta el {spot_pct} % de eso. ¿Cuánto cuestan al mes las {gpus} GPU en spot?"
+inputs = { gpus = 40, price = 1029, spot_pct = 35 }
+formula = "gpus * price * spot_pct / 100"
+unit = "count"
+tolerance = 0.05
+solution = "{gpus} × ${price} × {spot_pct}% ≈ ${answer} a month, against about $41,160 on demand. The budget of $20,000 fits only the spot GPUs, so the design has to survive losing them: that is the checkpoints' job."
+solution_es = "{gpus} × {price} $ × {spot_pct} % ≈ {answer} $ al mes, frente a unos 41 160 $ bajo demanda. El presupuesto de 20 000 $ solo da para las GPU spot, así que el diseño tiene que sobrevivir a perderlas: ese es el trabajo de los checkpoints."
+
+[[drill]]
+id = "restart-from-zero"
+kind = "capacity"
+prompt = "Every training task is stopped {stop_s} s after the job starts, and the GPUs come back {outage_s} s later. Without checkpoints a task needs its full {task_s} GPU-seconds again. When does it finish, in seconds after the job's start, at the earliest?"
+prompt_es = "Todas las tareas de entrenamiento se detienen {stop_s} s después de empezar el trabajo, y las GPU vuelven {outage_s} s más tarde. Sin checkpoints una tarea necesita otra vez sus {task_s} segundos-GPU completos. ¿Cuándo termina, en segundos desde el inicio del trabajo, como muy pronto?"
+inputs = { stop_s = 180, outage_s = 40, task_s = 200 }
+formula = "stop_s + outage_s + task_s"
+unit = "s"
+solution = "{stop_s} + {outage_s} + {task_s} = {answer} s at the earliest, and the slowest of 40 tasks takes longer: the training ends about 521 s after its start, past the 450 s deadline. With checkpoints a task stopped at 180 s keeps 60% to 90% of its work and finishes well inside it."
+solution_es = "{stop_s} + {outage_s} + {task_s} = {answer} s como muy pronto, y la más lenta de 40 tareas tarda más: el entrenamiento acaba unos 521 s después de su inicio, pasado el plazo de 450 s. Con checkpoints, una tarea detenida a los 180 s conserva entre el 60 % y el 90 % de su trabajo y termina con margen."
