@@ -75,6 +75,11 @@ const routeTree = rootRoute.addChildren([
   }),
   createRoute({
     getParentRoute: () => rootRoute,
+    path: "/classroom",
+    component: lazyRouteComponent(() => import("@/classroom/ClassroomPage"), "ClassroomPage"),
+  }),
+  createRoute({
+    getParentRoute: () => rootRoute,
     path: "/review",
     component: lazyRouteComponent(() => import("@/practice/ReviewPage"), "ReviewPage"),
   }),

@@ -7,6 +7,7 @@
 //! sqlx is used with runtime queries only, so building needs no `DATABASE_URL`.
 
 pub mod challenges;
+pub mod classroom;
 pub mod content;
 #[cfg(test)]
 mod migration_tests;
