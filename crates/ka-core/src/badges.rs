@@ -17,6 +17,8 @@ pub enum BadgeGroup {
     Lessons,
     Estimation,
     Interviews,
+    /// N4: "what if" twists solved.
+    Twists,
 }
 
 /// One badge: earned, or how far along.
@@ -45,6 +47,8 @@ pub struct Counts {
     pub estimation: (u32, u32),
     /// Interviews finished (problems with an interview debrief).
     pub interviews: u32,
+    /// N4: (twists solved, twists in all).
+    pub twists: (u32, u32),
 }
 
 /// Three tiers over a total: a first step, half, and all of it (each at least one more than
@@ -114,6 +118,7 @@ pub fn badges(c: &Counts) -> Vec<Badge> {
     );
     // Interviews have no total: one, five, twenty.
     push(BadgeGroup::Interviews, None, c.interviews, [1, 5, 20]);
+    push(BadgeGroup::Twists, None, c.twists.0, tiers(1, c.twists.1));
     out
 }
 
@@ -138,6 +143,7 @@ mod tests {
             lessons: (1, 37),
             estimation: (9, 246),
             interviews: 5,
+            twists: (3, 340),
         };
         let b = badges(&c);
         let get = |id: &str| b.iter().find(|x| x.id == id).unwrap().clone();
@@ -155,6 +161,9 @@ mod tests {
         assert!(get("lessons-1").earned && !get("lessons-2").earned);
         assert!(!get("estimation-1").earned);
         assert!(get("interviews-2").earned && !get("interviews-3").earned);
+        // N4: twists solved, out of all of them.
+        assert!(get("twists-1").earned && !get("twists-2").earned);
+        assert_eq!(get("twists-3").needed, 340);
         let ids: Vec<&str> = b.iter().map(|x| x.id.as_str()).collect();
         let mut sorted = ids.clone();
         sorted.dedup();

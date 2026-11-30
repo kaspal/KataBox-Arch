@@ -1078,6 +1078,10 @@ export type AppErrorCode =
  */
 "challenge_locked" | 
 /**
+ * N4: a problem's twists open once the problem is solved.
+ */
+"twist_locked" | 
+/**
  * A PDF request's token is unknown, used or expired (M7b.3).
  */
 "pdf_token" | 
@@ -1162,7 +1166,11 @@ export type BadgeGroup =
 /**
  * Problems solved in a track (`core`, `ai`, `de`): the badge's `track` says which.
  */
-"track" | "challenges" | "replays" | "lessons" | "estimation" | "interviews"
+"track" | "challenges" | "replays" | "lessons" | "estimation" | "interviews" | 
+/**
+ * N4: "what if" twists solved.
+ */
+"twists"
 export type Bottleneck = { node: string; kind: ComponentKind; from_s: number; utilisation: number; reason: BottleneckReason }
 /**
  * Why the bottleneck card is the bottleneck.
@@ -2194,7 +2202,11 @@ hints_unlocked: number; hints_en: string[]; hints_es: string[]; solved: boolean;
 /**
  * The reference's monthly cost and first-test p95, once solved (the cost vs speed chart).
  */
-reference_point: ReferencePoint | null; draft: Design | null; runs: number }
+reference_point: ReferencePoint | null; 
+/**
+ * N4: the problem's "what if" twists (locked until it is solved).
+ */
+twists: TwistBrief[]; draft: Design | null; runs: number }
 /**
  * N1: the reference and naive designs' points, built into `content.db` as `docs` rows of
  * kind `points` (no schema change, so installed packs' databases keep opening).
@@ -2226,7 +2238,11 @@ challenge: ChallengeState | null;
  * shapes on the problem's row: data and messaging first, then compute; clients, DNS and
  * load balancers are left out (every design has them).
  */
-pieces: ComponentKind[] }
+pieces: ComponentKind[]; 
+/**
+ * N4: the problem's twist ids (open each as `<problem>~<twist>`).
+ */
+twists: string[] }
 export type ProblemTest = { problem_id: string; test_id: string }
 export type Progress = { easy: DifficultyCount; medium: DifficultyCount; hard: DifficultyCount; streak: number; 
 /**
@@ -2679,6 +2695,22 @@ points: ProblemPoints | null }
  * How many records of each kind a file holds.
  */
 export type TransferCounts = { submissions: number; problems: number; drafts: number; hints: number; runs: number; days: number; reads: number; estimates: number; quiz: number; reviews: number; challenges: number; settings: number }
+/**
+ * N4: one twist on a problem's brief.
+ */
+export type TwistBrief = { 
+/**
+ * `<problem>~<twist>`: open it like a problem.
+ */
+id: string; title: string; title_es: string; 
+/**
+ * What changes; only once the problem is solved.
+ */
+brief: string | null; brief_es: string | null; locked: boolean; 
+/**
+ * "attempted" or "solved", when tried.
+ */
+status: string | null }
 export type TypeResult = { id: string; requests: number; errors: number; latency: Percentiles; response: Percentiles; completion: Percentiles | null; 
 /**
  * S2: time to first token, for types that call a model.

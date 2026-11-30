@@ -86,7 +86,8 @@
     "import_invalid": "No es un archivo de progreso de KataBox Arch válido. No se importó nada.",
     "import_too_large": "El archivo de progreso es demasiado grande para importarlo.",
     "import_newer_format": "Este archivo de progreso lo exportó una versión más nueva de KataBox Arch. Actualiza la app para importarlo.",
-    "backup_folder": "Falta la carpeta de copias. Elige una carpeta en Ajustes → Datos."
+    "backup_folder": "Falta la carpeta de copias. Elige una carpeta en Ajustes → Datos.",
+    "twist_locked": "Este giro se abre cuando resuelvas su problema."
   },
   "files": {
     "unsaved": {
@@ -1544,7 +1545,8 @@
       "replays": "Repeticiones de caídas",
       "lessons": "Lecciones",
       "estimation": "Estimación",
-      "interviews": "Entrevistas"
+      "interviews": "Entrevistas",
+      "twists": "Giros «¿y si…?»"
     },
     "tier": {
       "1": "Primer paso",
@@ -1766,5 +1768,13 @@
     "menuPdf": "Documento de diseño (PDF)…",
     "saved": "Documento de diseño guardado",
     "working": "Midiendo el diseño…"
+  },
+  "twists": {
+    "title": "¿Y si…?",
+    "intro": "El problema cambió en un sentido. Cada giro empieza desde tu mejor diseño aceptado; adáptalo y envíalo.",
+    "locked": "Resuelve el problema para abrir sus giros.",
+    "start": "Empieza desde tu diseño →",
+    "continue": "Continuar →",
+    "solved": "Resuelto"
   }
 }

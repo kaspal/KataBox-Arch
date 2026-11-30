@@ -86,7 +86,8 @@
     "import_invalid": "Este não é um arquivo de progresso válido do KataBox Arch. Nada foi importado.",
     "import_too_large": "O arquivo de progresso é grande demais para importar.",
     "import_newer_format": "Este arquivo de progresso foi exportado por uma versão mais nova do KataBox Arch. Atualize o app para importá-lo.",
-    "backup_folder": "A pasta de backups não existe. Escolha uma pasta em Configurações → Dados."
+    "backup_folder": "A pasta de backups não existe. Escolha uma pasta em Configurações → Dados.",
+    "twist_locked": "Esta reviravolta abre quando você resolver o problema."
   },
   "files": {
     "unsaved": {
@@ -1544,7 +1545,8 @@
       "replays": "Replays de incidentes",
       "lessons": "Lições",
       "estimation": "Estimativa",
-      "interviews": "Entrevistas"
+      "interviews": "Entrevistas",
+      "twists": "Reviravoltas “e se…?”"
     },
     "tier": {
       "1": "Primeiro passo",
@@ -1766,5 +1768,13 @@
     "menuPdf": "Documento de design (PDF)…",
     "saved": "Documento de design salvo",
     "working": "Medindo o design…"
+  },
+  "twists": {
+    "title": "E se…",
+    "intro": "O problema mudou de um jeito. Cada reviravolta começa do seu melhor design aceito; adapte-o e envie.",
+    "locked": "Resolva o problema para abrir as reviravoltas.",
+    "start": "Começar do seu design →",
+    "continue": "Continuar →",
+    "solved": "Resolvido"
   }
 }

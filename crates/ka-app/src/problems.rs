@@ -37,6 +37,8 @@ pub struct ProblemSummary {
     /// shapes on the problem's row: data and messaging first, then compute; clients, DNS and
     /// load balancers are left out (every design has them).
     pub pieces: Vec<ka_core::ComponentKind>,
+    /// N4: the problem's twist ids (open each as `<problem>~<twist>`).
+    pub twists: Vec<String>,
 }
 
 /// The kinds a row shows for a reference design (see `ProblemSummary::pieces`).
@@ -180,8 +182,26 @@ pub struct ProblemBrief {
     pub reference: Option<Design>,
     /// The reference's monthly cost and first-test p95, once solved (the cost vs speed chart).
     pub reference_point: Option<ReferencePoint>,
+    /// N4: the problem's "what if" twists (locked until it is solved).
+    pub twists: Vec<TwistBrief>,
     pub draft: Option<Design>,
     pub runs: i64,
+}
+
+/// N4: one twist on a problem's brief.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[cfg_attr(feature = "specta", derive(specta::Type))]
+pub struct TwistBrief {
+    /// `<problem>~<twist>`: open it like a problem.
+    pub id: String,
+    pub title: String,
+    pub title_es: String,
+    /// What changes; only once the problem is solved.
+    pub brief: Option<String>,
+    pub brief_es: Option<String>,
+    pub locked: bool,
+    /// "attempted" or "solved", when tried.
+    pub status: Option<String>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Serialize)]
@@ -272,6 +292,10 @@ impl App {
         if let Some(outage) = id.strip_prefix("outage--") {
             return self.outage_row(outage).await;
         }
+        // N4: a twist of a problem, `<problem>~<twist>`, open once the problem is solved.
+        if let Some((base, twist)) = ka_core::twist::split_twist_id(id) {
+            return Box::pin(self.twist_row(base, twist)).await;
+        }
         // A pack's problem (M6.4): `<pack>--<id>`, from that pack's own database.
         if id.contains("--") {
             return self
@@ -328,6 +352,7 @@ impl App {
                 attempts: challenge.map_or(0, |c| c.attempts),
             }),
             pieces: key_pieces(&row.reference),
+            twists: def.twists.iter().map(|t| t.id.clone()).collect(),
         }
     }
 
@@ -429,11 +454,18 @@ impl App {
         {
             draft = Some(self.outage_as_it_was(outage).await?);
         }
+        // N4: a twist starts from the player's best accepted design of its problem.
+        if let Some((base, _)) = ka_core::twist::split_twist_id(id)
+            && draft.as_ref().is_none_or(|d| d.nodes.is_empty())
+        {
+            draft = self.best_design(base).await?;
+        }
         let reference = if solved {
             crate::kbarch::parse(row.reference.as_bytes(), &self.registry).ok()
         } else {
             None
         };
+        let twists = self.twist_briefs(id, &def, solved).await?;
         Ok(ProblemBrief {
             summary: Self::summary(
                 &row,
@@ -500,6 +532,7 @@ impl App {
                 p95_ms: row.ref_p95_ms,
             }),
             draft,
+            twists,
             runs: self.user.run_count(id).await.map_err(store)?,
         })
     }
@@ -525,6 +558,105 @@ impl App {
     }
 
     /// A problem's submissions, newest first (for the history and the cost/speed chart).
+    /// N4: the row of `<base>~<twist>`: the base problem as the twist changes it, the twist's
+    /// brief before the base statement, and the twist's reference and cost bar.
+    async fn twist_row(&self, base: &str, twist: &str) -> Result<ka_store::ProblemRow> {
+        let row = self.problem_row(base).await?;
+        let def: ProblemDef = serde_json::from_str(&row.def).map_err(bad_content)?;
+        let tw = def.twists.iter().find(|t| t.id == twist).ok_or_else(|| {
+            AppError::new(AppErrorCode::NotFound, format!("twist {base}~{twist}"))
+        })?;
+        let solved = self
+            .user
+            .problem_statuses()
+            .await
+            .map_err(store)?
+            .iter()
+            .any(|s| s.problem_id == base && s.status == "solved");
+        if !solved {
+            return Err(AppError::new(
+                AppErrorCode::TwistLocked,
+                format!("{base} isn't solved yet"),
+            ));
+        }
+        let twisted = ka_core::twist::apply_twist(&def, tw);
+        let reference: Option<ka_core::twist::TwistReference> = match self
+            .content()?
+            .doc("twist", &twisted.id)
+            .await
+            .map_err(store)?
+        {
+            Some(d) => Some(serde_json::from_str(&d.json).map_err(bad_content)?),
+            None => None,
+        };
+        let mut r = row.clone();
+        r.id = twisted.id.clone();
+        r.title_en = twisted.title.clone();
+        r.title_es = twisted.title_es.clone();
+        r.nfr = serde_json::to_string(&twisted.nfr).map_err(bad_content)?;
+        r.def = serde_json::to_string(&twisted).map_err(bad_content)?;
+        r.statement_en = format!("## What if…\n\n{}\n\n{}", tw.brief, row.statement_en);
+        r.statement_es = format!("## ¿Y si…?\n\n{}\n\n{}", tw.brief_es, row.statement_es);
+        r.challenge_ratio = None;
+        if let Some(reference) = reference {
+            r.reference = reference.design;
+            r.ref_cost = reference.ref_cost;
+        }
+        Ok(r)
+    }
+
+    /// N4: a solved problem's twists and whether each is solved (empty before solving, and for
+    /// twists themselves).
+    async fn twist_briefs(
+        &self,
+        id: &str,
+        def: &ProblemDef,
+        solved: bool,
+    ) -> Result<Vec<TwistBrief>> {
+        if ka_core::twist::split_twist_id(id).is_some() {
+            return Ok(Vec::new());
+        }
+        let statuses = self.user.problem_statuses().await.map_err(store)?;
+        Ok(def
+            .twists
+            .iter()
+            .map(|t| {
+                let tid = ka_core::twist::twist_problem_id(id, &t.id);
+                TwistBrief {
+                    status: statuses
+                        .iter()
+                        .find(|s| s.problem_id == tid)
+                        .map(|s| s.status.clone()),
+                    id: tid,
+                    title: t.title.clone(),
+                    title_es: t.title_es.clone(),
+                    brief: solved.then(|| t.brief.clone()),
+                    brief_es: solved.then(|| t.brief_es.clone()),
+                    locked: !solved,
+                }
+            })
+            .collect())
+    }
+
+    /// N4: where a twist starts: the player's best accepted design of the base problem.
+    async fn best_design(&self, base: &str) -> Result<Option<Design>> {
+        let Some(best) = self
+            .user
+            .problem_statuses()
+            .await
+            .map_err(store)?
+            .into_iter()
+            .find(|s| s.problem_id == base)
+            .and_then(|s| s.best_submission_id)
+        else {
+            return Ok(None);
+        };
+        Ok(match self.user.submission(best).await.map_err(store)? {
+            Some(sub) => serde_json::from_str::<Design>(&sub.design).ok(),
+            None => None,
+        })
+    }
+
     pub async fn submissions(&self, id: &str) -> Result<Vec<ka_store::SubmissionSummary>> {
         self.user.submissions(id).await.map_err(store)
     }
@@ -950,6 +1082,130 @@ error_rate = 0.001
         assert_eq!(p.streak, 1);
         assert_eq!(p.recommended, None);
         assert!(app.problem_brief("nope").await.is_err());
+    }
+
+    #[tokio::test]
+    async fn twists_open_once_solved_and_start_from_the_best_design() {
+        // N4: a twist is the problem changed one way, judged as `<problem>~<twist>`.
+        let dir = temp_dir("twists");
+        let mut def: ProblemDef = toml::from_str(PROBLEM).unwrap();
+        def.twists = vec![ka_core::twist::TwistDef {
+            id: "double".into(),
+            title: "Twice the traffic".into(),
+            title_es: "El doble de tráfico".into(),
+            brief: "A partner launch.".into(),
+            brief_es: "Un lanzamiento.".into(),
+            traffic_x: 2.0,
+            budget_x: 1.5,
+            chaos: vec![],
+            residency: None,
+            tests: vec![],
+            pass: None,
+        }];
+        let r = ka_core::registry();
+        let reference = String::from_utf8(crate::kbarch::to_bytes(&design(), &r).unwrap()).unwrap();
+        let row = ka_store::ProblemRow {
+            id: "demo".into(),
+            number: 1,
+            set: 1,
+            difficulty: "easy".into(),
+            title_en: "Demo".into(),
+            title_es: "Demo".into(),
+            teaches_en: "Scaling".into(),
+            teaches_es: "Escalar".into(),
+            tags: vec![],
+            nfr: serde_json::to_string(&def.nfr).unwrap(),
+            def: serde_json::to_string(&def).unwrap(),
+            statement_en: "# Demo".into(),
+            statement_es: "# Demo".into(),
+            hints_en: vec!["a".into(), "b".into(), "c".into()],
+            hints_es: vec!["a".into(), "b".into(), "c".into()],
+            editorial_en: "E".into(),
+            editorial_es: "E".into(),
+            reference: reference.clone(),
+            ref_cost: 500.0,
+            ref_p95_ms: 30.0,
+            track: "core".into(),
+            challenge_ratio: None,
+        };
+        let twist_doc = ka_core::twist::TwistReference {
+            design: reference,
+            ref_cost: 640.0,
+        };
+        let content = dir.join("content.db");
+        ka_store::write_content(
+            &content,
+            &ka_store::ContentData {
+                problems: vec![row],
+                docs: vec![ka_store::DocRow {
+                    kind: "twist".into(),
+                    id: "demo~double".into(),
+                    json: serde_json::to_string(&twist_doc).unwrap(),
+                }],
+                ..Default::default()
+            },
+        )
+        .await
+        .unwrap();
+        let app = App::open(AppPaths {
+            user_db: dir.join("user.db"),
+            dev_data: true,
+            content_db: Some(content),
+            packs_dir: None,
+        })
+        .await
+        .unwrap();
+        // Before solving: listed, locked, no brief, and not openable.
+        let brief = app.problem_brief("demo").await.unwrap();
+        assert_eq!(brief.twists.len(), 1);
+        assert!(brief.twists[0].locked && brief.twists[0].brief.is_none());
+        assert_eq!(
+            app.problem_brief("demo~double").await.unwrap_err().code,
+            AppErrorCode::TwistLocked
+        );
+        // Solve the problem.
+        let (d, ref_cost) = app.problem_for_judging("demo").await.unwrap();
+        let j = judge_design(&d, &design(), app.registry(), ref_cost);
+        app.record_submission(&design(), j, "2026-11-30")
+            .await
+            .unwrap();
+        let brief = app.problem_brief("demo").await.unwrap();
+        assert_eq!(brief.twists[0].id, "demo~double");
+        assert!(!brief.twists[0].locked);
+        assert_eq!(brief.twists[0].brief.as_deref(), Some("A partner launch."));
+        // The twist: its own title and numbers, its brief first, the best design as the start.
+        let tb = app.problem_brief("demo~double").await.unwrap();
+        assert_eq!(tb.summary.title_en, "Demo · Twice the traffic");
+        assert_eq!(tb.nfr.peak_rps, def.nfr.peak_rps * 2.0);
+        assert!(
+            tb.statement_en
+                .starts_with("## What if…\n\nA partner launch.")
+        );
+        assert_eq!(
+            tb.draft.as_ref().map(|d| d.nodes.len()),
+            Some(design().nodes.len())
+        );
+        assert!(tb.twists.is_empty());
+        let (tdef, tcost) = app.problem_for_judging("demo~double").await.unwrap();
+        assert_eq!(
+            (tdef.nfr.budget_usd, tcost),
+            (def.nfr.budget_usd * 1.5, 640.0)
+        );
+        // A twist is recorded and solved like a problem.
+        let tj = judge_design(&tdef, &design(), app.registry(), tcost);
+        let solved_twist = tj.verdict == Verdict::Accepted;
+        app.record_submission(&design(), tj, "2026-11-30")
+            .await
+            .unwrap();
+        let brief = app.problem_brief("demo").await.unwrap();
+        assert_eq!(
+            brief.twists[0].status.as_deref(),
+            Some(if solved_twist { "solved" } else { "attempted" })
+        );
+        assert_eq!(
+            app.problem_brief("demo~nope").await.unwrap_err().code,
+            AppErrorCode::NotFound
+        );
     }
 
     #[tokio::test]

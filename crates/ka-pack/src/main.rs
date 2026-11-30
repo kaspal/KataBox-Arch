@@ -337,6 +337,45 @@ fn main() -> ExitCode {
                     p.def.id,
                     if ok { "ok" } else { "WEAK" }
                 );
+                // N4: each twist's reference passes every test of the twist on every seed.
+                for (tid, design) in &p.twist_refs {
+                    let Some(tw) = p.def.twists.iter().find(|t| &t.id == tid) else {
+                        continue;
+                    };
+                    let twisted = ka_core::twist::apply_twist(&p.def, tw);
+                    let mut passed = 0usize;
+                    let mut worst = 0.0f64;
+                    for k in 0..n {
+                        let mut def = twisted.clone();
+                        if k > 0 {
+                            def.id = format!("{}~{k}", twisted.id);
+                        }
+                        let first = ka_judge::judge(&def, design, &registry, 1.0);
+                        let j = ka_judge::judge(&def, design, &registry, first.cost_month);
+                        if j.verdict == ka_judge::Verdict::Accepted {
+                            passed += 1;
+                        } else if args.verbose {
+                            println!("  {} seed {k}: {}", twisted.id, ka_pack::run::summary(&j));
+                        }
+                        for t in &j.tests {
+                            if let Some(lim) = t.limits.p95_ms.filter(|x| *x > 0.0) {
+                                worst = worst.max(t.p95_ms / lim);
+                            }
+                            if let Some(lim) = t.limits.error_rate.filter(|x| *x > 0.0) {
+                                worst = worst.max(t.error_rate / lim);
+                            }
+                        }
+                    }
+                    if passed < n {
+                        weak += 1;
+                    }
+                    println!(
+                        "{}: {} twist reference {passed}/{n} worst {:.0}%",
+                        twisted.id,
+                        if passed == n { "ok" } else { "WEAK" },
+                        worst * 100.0
+                    );
+                }
             }
             println!("{} problem(s), {weak} weak", problems.len());
             ExitCode::SUCCESS
