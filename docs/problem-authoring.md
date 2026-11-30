@@ -67,6 +67,11 @@ A request type has:
     primary's Region): a test with it catches designs that only survive losing the primary's side (F6).
   - work still waiting when the run and its 30 s drain end counts at its age then, so a stalled pipeline fails its
     completion limit instead of disappearing from it.
+  - P0 (ADR 0016): `cache_nodes { id|kind…, at, nodes, for }` changes a cache's node count: keys that move miss once,
+    most of them with the card's `hashing = modulo`, about one node's share with `consistent`.
+    `schema_change { id|kind…, at, share, for }` makes a service publish messages its consumers can't read: a queue
+    retries and dead-letters them, a stream stops the partition, and a broker with `schema_check` refuses them at
+    publish instead (an error for the publishing request).
   - A worker crash no longer fails its message at once: it comes back after the queue's visibility timeout or the
     stream's session timeout. Make crash tests long enough for that (kill time + timeout + drain).
 - **Pass limits:** `p95_ms`, `p99_ms`, `error_rate`, `availability`, `stale_rate`, `lost`, and (H3)

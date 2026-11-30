@@ -201,6 +201,13 @@ pub struct NodeSpec {
     /// coalesce concurrent misses for one key.
     pub serve_stale_us: u64,
     pub stampede_guard: bool,
+    /// P0 caches: how many nodes the cache's keys are spread over, and whether a key's node
+    /// comes from a consistent-hash ring (true) or `hash mod nodes` (false).
+    pub cache_nodes: u32,
+    pub consistent_hashing: bool,
+    /// P0 brokers: publishes are checked against a schema registry (an incompatible message
+    /// is refused at publish instead of reaching the consumers).
+    pub schema_check: bool,
 }
 
 /// The value of `key` for `node`: the card's prop, else its flavour override, else the
@@ -525,6 +532,12 @@ pub fn node_spec(registry: &Registry, node: &Node) -> NodeSpec {
         serve_stale_us: (n("serve_stale_s").unwrap_or(0.0).max(0.0) * 1e6) as u64,
         stampede_guard: matches!(
             prop(registry, node, "stampede_guard"),
+            Some(PropValue::Bool(true))
+        ),
+        cache_nodes: n("nodes").unwrap_or(1.0).clamp(1.0, 1024.0) as u32,
+        consistent_hashing: text(registry, node, "hashing").as_deref() == Some("consistent"),
+        schema_check: matches!(
+            prop(registry, node, "schema_check"),
             Some(PropValue::Bool(true))
         ),
     }

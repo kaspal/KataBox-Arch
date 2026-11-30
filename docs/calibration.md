@@ -461,6 +461,7 @@ Every behaviour figure the simulator uses, with its value, unit and source (ADR 
 | `batch.p99_ratio` | 3 | × median | model: tail multiplier of the service time |
 | `batch.queue_per_server` | 64 | waiting per server | model: backlog slots before drops |
 | `batch.cost.instance` | 175 | $/instance-month | https://www.doit.com/compute/spot/us-east-1/m5.xlarge; https://cloudburn.io/tools/amazon-emr-pricing-calculator — (m5.xlarge $0.192 + EMR $0.048)/h × 730 |
+| `batch.cost.instance@sagemaker_training` | 1029 | $/instance-month | https://calculator.holori.com/aws/sagemaker/ml.g5.xlarge — ml.g5.xlarge (1 GPU) $1.41/h × 730, on demand, us-east-1 |
 
 ### `media`
 

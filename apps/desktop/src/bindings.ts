@@ -1334,7 +1334,23 @@ export type ChaosEvent =
  * executors stop, and the tasks they ran start again (from their last checkpoint with
  * `checkpoint`), until `for` seconds later.
  */
-{ spot: { target: Selector; at: number; share: number; for?: number | null } }
+{ spot: { target: Selector; at: number; share: number; for?: number | null } } | 
+/**
+ * P0: the selected caches now spread their keys over `nodes` nodes (a node added, or a
+ * node lost and not replaced). The keys whose node changed miss once: with the cache's
+ * `hashing = modulo` that is 1 − 1/max(old, new) of them, with `consistent`
+ * |new − old| / max(old, new). Until `for` ends, then back to the old count (moving keys
+ * again).
+ */
+{ cache_nodes: { target: Selector; at: number; nodes: number; for?: number | null } } | 
+/**
+ * P0: the selected services ship a schema change their consumers can't read: `share` of
+ * the messages they publish (default all) are incompatible until `for` ends (a rollback).
+ * A consumer fails such a message on every attempt (like `poison_share`); a queue or
+ * stream with `schema_check` refuses it at publish instead, failing the publishing
+ * request.
+ */
+{ schema_change: { target: Selector; at: number; share?: number; for?: number | null } }
 /**
  * How close an answer was.
  */
@@ -1508,7 +1524,11 @@ at_s: number; utilisation: number }
  * Real-product flavours. A flavour belongs to one kind (`Generic` is shared by kinds with
  * no product choice yet). Vendor names belong to their owners; no logos are used.
  */
-export type Flavour = "generic" | "web" | "mobile" | "route53" | "cloudflare_dns" | "cloudfront" | "cloudflare_cdn" | "fastly" | "aws_waf" | "cloudflare_waf" | "nginx" | "haproxy" | "aws_alb" | "aws_nlb" | "kong" | "aws_api_gateway" | "envoy" | "redis_token_bucket" | "nodejs" | "spring_boot" | "go" | "django" | "celery" | "sidekiq" | "aws_lambda" | "cloud_run" | "kubernetes_hpa" | "aws_asg" | "postgresql" | "mysql" | "dynamodb" | "cassandra" | "mongodb" | "redis" | "memcached" | "s3" | "gcs" | "elasticsearch" | "opensearch" | "rabbitmq" | "sqs" | "kafka" | "kinesis" | "google_pubsub" | "sns" | "redis_pubsub" | "cron" | "airflow" | "prometheus_grafana" | "elk" | "loki" | "jaeger" | "socket_io" | "aws_apigw_ws" | "phoenix" | "auth0" | "cognito" | "keycloak" | "okta" | "stripe" | "twilio" | "sendgrid" | "claude_api" | "openai_api" | "bedrock" | "gemini_api" | "vllm" | "triton" | "spark_emr" | "dataproc" | "databricks" | "livekit" | "mediasoup" | "elemental_live" | "wowza" | "etcd" | "zookeeper" | "consul" | "pgvector" | "pinecone" | "qdrant" | "milvus" | "snowflake" | "bigquery" | "redshift" | "clickhouse" | "databricks_sql" | "iceberg" | "delta" | "hudi" | "influxdb" | "timescaledb" | "timestream" | "mimir" | "pgbouncer" | "rds_proxy" | "proxysql" | "vtgate" | "neo4j" | "neptune" | "janusgraph" | "flink" | "kafka_streams" | "spark_streaming" | "emqx" | "aws_iot_core" | "mosquitto" | "hivemq" | "kafka_connect" | "debezium" | "fivetran" | "airbyte" | "launchdarkly" | "aws_appconfig" | "unleash" | "scylladb" | "bigtable" | "cosmos_db" | "cockroachdb" | "aurora_postgresql" | "spanner" | "postgis" | "citus" | "valkey" | "dragonfly" | "hazelcast" | "azure_service_bus" | "amazon_mq" | "sqs_fifo" | "redpanda" | "pulsar" | "azure_event_hubs" | "nats" | "azure_web_pubsub" | "eventbridge" | "solr" | "meilisearch" | "azure_blob" | "cloudflare_r2" | "minio" | "envoy_lb" | "traefik" | "global_accelerator" | "akamai" | "azure_apim" | "litellm" | "apollo_router" | "cloudflare_workers" | "azure_functions" | "aspnet_core" | "rails" | "bullmq" | "temporal_worker" | "ffmpeg" | "mediaconvert" | "temporal" | "dagster" | "k8s_cronjob" | "iot_device" | "partner_server"
+export type Flavour = "generic" | "web" | "mobile" | "route53" | "cloudflare_dns" | "cloudfront" | "cloudflare_cdn" | "fastly" | "aws_waf" | "cloudflare_waf" | "nginx" | "haproxy" | "aws_alb" | "aws_nlb" | "kong" | "aws_api_gateway" | "envoy" | "redis_token_bucket" | "nodejs" | "spring_boot" | "go" | "django" | "celery" | "sidekiq" | "aws_lambda" | "cloud_run" | "kubernetes_hpa" | "aws_asg" | "postgresql" | "mysql" | "dynamodb" | "cassandra" | "mongodb" | "redis" | "memcached" | "s3" | "gcs" | "elasticsearch" | "opensearch" | "rabbitmq" | "sqs" | "kafka" | "kinesis" | "google_pubsub" | "sns" | "redis_pubsub" | "cron" | "airflow" | "prometheus_grafana" | "elk" | "loki" | "jaeger" | "socket_io" | "aws_apigw_ws" | "phoenix" | "auth0" | "cognito" | "keycloak" | "okta" | "stripe" | "twilio" | "sendgrid" | "claude_api" | "openai_api" | "bedrock" | "gemini_api" | "vllm" | "triton" | "spark_emr" | "dataproc" | "databricks" | 
+/**
+ * P0: GPU training jobs (Amazon SageMaker Training, managed spot with checkpoints).
+ */
+"sagemaker_training" | "livekit" | "mediasoup" | "elemental_live" | "wowza" | "etcd" | "zookeeper" | "consul" | "pgvector" | "pinecone" | "qdrant" | "milvus" | "snowflake" | "bigquery" | "redshift" | "clickhouse" | "databricks_sql" | "iceberg" | "delta" | "hudi" | "influxdb" | "timescaledb" | "timestream" | "mimir" | "pgbouncer" | "rds_proxy" | "proxysql" | "vtgate" | "neo4j" | "neptune" | "janusgraph" | "flink" | "kafka_streams" | "spark_streaming" | "emqx" | "aws_iot_core" | "mosquitto" | "hivemq" | "kafka_connect" | "debezium" | "fivetran" | "airbyte" | "launchdarkly" | "aws_appconfig" | "unleash" | "scylladb" | "bigtable" | "cosmos_db" | "cockroachdb" | "aurora_postgresql" | "spanner" | "postgis" | "citus" | "valkey" | "dragonfly" | "hazelcast" | "azure_service_bus" | "amazon_mq" | "sqs_fifo" | "redpanda" | "pulsar" | "azure_event_hubs" | "nats" | "azure_web_pubsub" | "eventbridge" | "solr" | "meilisearch" | "azure_blob" | "cloudflare_r2" | "minio" | "envoy_lb" | "traefik" | "global_accelerator" | "akamai" | "azure_apim" | "litellm" | "apollo_router" | "cloudflare_workers" | "azure_functions" | "aspnet_core" | "rails" | "bullmq" | "temporal_worker" | "ffmpeg" | "mediaconvert" | "temporal" | "dagster" | "k8s_cronjob" | "iot_device" | "partner_server"
 /**
  * A flavour of a kind, with the props it changes from the kind's defaults.
  */

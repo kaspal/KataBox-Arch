@@ -73,6 +73,11 @@ note = "A worker's lease on a message. If the worker dies holding it, the messag
 note_es = "La reserva de un worker sobre un mensaje. Si el worker cae con él, el mensaje vuelve pasado este tiempo y cuenta como otro intento."
 
 [[sim]]
+prop = "schema_check"
+note = "Publishes are checked against a schema registry. A message the consumers couldn't read is refused at once, so the producer sees the error instead of the consumers failing it over and over."
+note_es = "Lo publicado se valida contra un registro de esquemas. Un mensaje que los consumidores no podrían leer se rechaza al momento, así que el productor ve el error en lugar de que los consumidores fallen con él una y otra vez."
+
+[[sim]]
 sim = "service_ms"
 note = "How long the broker takes to store a publish before it acknowledges it. SQS answers over HTTPS, so it is slower."
 note_es = "Lo que tarda el broker en guardar una publicación antes de confirmarla. SQS responde por HTTPS, así que es más lento."

@@ -83,6 +83,16 @@ note = "With a replica wired by Replicate, how long until it takes over from a d
 note_es = "Con una réplica unida por Replicate, cuánto tarda en sustituir a una principal caída. Hasta entonces las lecturas fallan."
 
 [[sim]]
+prop = "nodes"
+note = "How many nodes the keys are spread over (Memory is the total). It matters when a node joins or leaves: some keys then live on another node and miss once."
+note_es = "Entre cuántos nodos se reparten las claves (la memoria es el total). Importa cuando un nodo entra o sale: algunas claves pasan a otro nodo y fallan una vez."
+
+[[sim]]
+prop = "hashing"
+note = "How a key finds its node. Hash mod nodes moves almost every key when the node count changes; consistent hashing (a ring) moves only about one node's share."
+note_es = "Cómo encuentra una clave su nodo. Hash módulo nodos mueve casi todas las claves cuando cambia el número de nodos; el hashing consistente (un anillo) mueve solo la parte de un nodo."
+
+[[sim]]
 cost = "per_gb_month"
 note = "Caches are priced by memory, not by node."
 note_es = "Las cachés se cobran por memoria, no por nodo."

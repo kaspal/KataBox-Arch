@@ -325,6 +325,8 @@ pub enum Flavour {
     SparkEmr,
     Dataproc,
     Databricks,
+    /// P0: GPU training jobs (Amazon SageMaker Training, managed spot with checkpoints).
+    SagemakerTraining,
     // media
     Livekit,
     Mediasoup,
@@ -1191,6 +1193,9 @@ fn flavour_cost(flavour: Flavour) -> Option<Cost> {
         F::GeminiApi => tokens(2.0, 12.0),
         // A g5.xlarge-class GPU node ($1.006/h × 730).
         F::Vllm | F::Triton => node(734.0),
+        // P0: SageMaker Training ml.g5.xlarge ($1.41/h × 730) per instance; managed spot
+        // executors bill at the kind's spot price.
+        F::SagemakerTraining => node(1_029.0),
         F::ElementalLive => node(2_190.0),
         F::Wowza => node(250.0),
         // Pinecone serverless: read and write units.
@@ -1939,7 +1944,13 @@ pub fn registry() -> Registry {
         ),
         kind(
             K::Batch,
-            vec![fl(F::SparkEmr), fl(F::Dataproc), fl(F::Databricks)],
+            vec![
+                fl(F::SparkEmr),
+                fl(F::Dataproc),
+                fl(F::Databricks),
+                // P0: one GPU per instance; tasks are training shards, not Spark tasks.
+                fl_with(F::SagemakerTraining, &[("executors", num(1.0))]),
+            ],
             vec![
                 int("instances", 1.0, 256.0, 4.0, Unit::Count),
                 int("executors", 1.0, 64.0, 4.0, Unit::Count),
@@ -2070,6 +2081,12 @@ pub fn registry() -> Registry {
                 // M9: a write that checks and sets in one statement (a conditional UPDATE, a
                 // condition expression): on a contended key a race is refused cleanly (S7).
                 boolean("conditional_writes", false),
+                // P0: the keys are spread over `nodes` (memory_gb is the total). When the
+                // node count changes (chaos `cache_nodes`), the keys that now belong to
+                // another node miss: most of them with `modulo`, about 1/nodes with
+                // `consistent` (a hash ring).
+                int("nodes", 1.0, 1024.0, 1.0, Unit::Count),
+                choice("hashing", &["modulo", "consistent"], "modulo"),
             ],
         ),
         kind(
@@ -2220,6 +2237,8 @@ pub fn registry() -> Registry {
                 int("max_retries", 0.0, 20.0, 3.0, Unit::Count),
                 // M10: dispatch live messages before bulk ones (request types marked `bulk`).
                 boolean("priority", false),
+                // P0: publishes are checked against a schema registry (chaos `schema_change`).
+                boolean("schema_check", false),
             ],
         ),
         kind(
@@ -2237,6 +2256,8 @@ pub fn registry() -> Registry {
                 int("retention_h", 1.0, 8760.0, 168.0, Unit::H),
                 // M10: dispatch live records before bulk ones (request types marked `bulk`).
                 boolean("priority", false),
+                // P0: publishes are checked against a schema registry (chaos `schema_change`).
+                boolean("schema_check", false),
             ],
         ),
         kind(
