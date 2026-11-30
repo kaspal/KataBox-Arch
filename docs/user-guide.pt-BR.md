@@ -22,7 +22,7 @@ Algumas páginas não estão na barra. Você chega a elas por outras páginas ou
 - **Qual eu preciso?** (guias de decisão): na página do Guia.
 - **Revisão**, **Trilhas de aprendizado**, **Colinha de números**, **Exercícios de estimativa**, **Encontre a falha** e **Replays de incidentes**: na paleta de comandos.
 - **Modo entrevista**: a partir do Enunciado de um problema (veja Modo entrevista).
-- **Conquistas**: no fim da página Progresso.
+- **Conquistas**: a aba **Conquistas** da página Progresso.
 
 **A paleta de comandos.** Pressione **Ctrl+K** em qualquer lugar. Digite parte de um nome para ir a uma página, criar, abrir ou salvar um design, abrir um arquivo recente, abrir uma entrada do Guia ou um padrão, adicionar um componente ao canvas, ou mudar o tema ou o idioma. A busca ignora acentos e pontuação.
 
@@ -37,7 +37,7 @@ O Início é a sua mesa. De cima para baixo:
   - **Próximo recomendado**: se você segue uma trilha de aprendizado, o próximo passo não concluído dela, com o seu avanço ("2 de 9 concluídos"). Se não, o próximo problema que você ainda não resolveu.
   - **Sequência**: quantos dias seguidos você praticou, com uma faixa dos últimos sete dias.
   - **Cálculo de guardanapo**: abre os **Exercícios de estimativa**, com quantos você já fez ("12 de 246 exercícios feitos").
-- **Veja como funciona**: uma galeria de lições, com **Todos os exemplos** para ver a lista completa.
+- **Veja como funciona**: até cinco lições: o tour da primeira execução até você assisti-lo, depois as lições que você ainda não assistiu e então o resto, numa ordem que muda uma vez por dia. **Todos os exemplos →** abre a lista completa.
 - **Designs recentes**: os arquivos que você abriu ou salvou. **Abrir** reabre um; **Esquecer** o remove da lista (o arquivo em si não é tocado). Um arquivo que foi movido ou excluído mostra "Arquivo não encontrado".
 
 ## Problemas
@@ -48,7 +48,7 @@ Para filtrar a lista:
 
 - **Buscar problemas** procura nos títulos, no que eles ensinam e nos temas, em inglês e em espanhol.
 - Os botões de dificuldade: **Todos**, **Fácil**, **Médio**, **Difícil**.
-- As tags de tema (por exemplo `#caching`): clique em uma para filtrar e clique de novo para limpar.
+- **Tópicos** abre a lista de tópicos (por exemplo `#caching`), agrupados em oito famílias: Escala, Dados, Assíncrono, Confiabilidade, Tempo real, Latência, Custo, e Segurança e abuso. Busque nela e marque quantos quiser: aparece qualquer problema que tenha algum deles. Os tópicos escolhidos aparecem como chips ao lado dos filtros; clique em um chip para removê-lo. Ao apontar para um problema, ou chegar a ele com Tab, aparecem dois de seus tópicos.
 - **Origem** (**Todos**, **Embutidos**, **Pacotes**) aparece quando você instala um pacote de problemas. Os problemas de um pacote têm um selo: "Do pacote <nome>".
 
 No topo da página:
@@ -278,7 +278,7 @@ O menu **Exportar** na barra de ferramentas transforma o design em:
 
 O **Guia** tem uma entrada para cada um dos 42 tipos de componente, com uma contagem de quantas você leu. **Comece aqui** lista as seis peças que quase todo design usa. Busque com palavras como "cache", "fan-out" ou "replicação". O texto das entradas aparece em inglês por enquanto.
 
-Uma entrada cobre **O que faz**, **Use quando**, **Dispense quando**, **No simulador** (os números do próprio simulador para cada produto), **O que não é simulado**, **Armadilhas comuns**, **Trade-offs**, **Os produtos comparados**, **Pratique** (problemas que o usam), **Funciona com**, uma **Dica de entrevista** e **Fontes**. **Marcar como lido** registra a entrada como lida.
+Uma entrada cobre **O que faz**, **Use quando**, **Dispense quando**, **No simulador** (os números do próprio simulador para cada produto; com mais de três produtos, uma linha por número, e um número que todos compartilham aparece uma vez), **O que não é simulado**, **Armadilhas comuns**, **Trade-offs**, **Os produtos comparados** (um ✓ ou um ✕ marca as linhas de sim ou não), **Pratique** (problemas que o usam, com suas peças), **Funciona com**, uma **Dica de entrevista** e **Fontes**. **Marcar como lido** registra a entrada como lida.
 
 Toda entrada tem um **Cartão de conceito**: uma lição curta sobre aquele componente, iniciada com **Reproduzir o cartão de conceito**. Ele funciona como as lições (veja Lições), e **Experimente você mesmo** copia o design do passo para o Sandbox.
 
@@ -306,7 +306,9 @@ O **Glossário** define os termos que o app usa, como p95, e você pode buscar n
 
 ### Lições (a página Exemplos)
 
-**Exemplos** reúne 37 lições: histórias curtas que montam um design passo a passo. Elas tratam de cache, filas, chaves muito acessadas, novas tentativas, failover, pagamentos idempotentes, limites de taxa, busca, fan-out, servir modelos e mais. "Olá, tráfego" é o tour da primeira execução. Cada cartão da lista mostra o primeiro design da lição, o número de passos e um resumo.
+**Exemplos** reúne 37 lições: histórias curtas que montam um design passo a passo. Elas tratam de cache, filas, chaves muito acessadas, novas tentativas, failover, pagamentos idempotentes, limites de taxa, busca, fan-out, servir modelos e mais. "Olá, tráfego" é o tour da primeira execução. Cada cartão da lista mostra o primeiro design da lição, o número de passos, um resumo e a marca **Assistido** quando você a assistiu até o fim.
+
+Para filtrar a lista, escolha **Todos** ou uma trilha (cada chip mostra quantas lições ela tem), digite em **Buscar lições…** ou marque **Não assistidos**. Os filtros ficam no endereço da página, então voltar a ela os mantém.
 
 Em uma lição:
 
@@ -355,12 +357,17 @@ Quando há perguntas pendentes, o Início mostra um cartão **Para revisar**. Ab
 
 ## Progresso
 
-A página **Progresso** mostra, para os problemas embutidos:
+A página **Progresso** tem três abas. A aba escolhida fica no endereço da página.
+
+**Visão geral**, para os problemas embutidos:
 
 - Um cartão por trilha (**Essencial**, **Sistemas de IA**, **Engenharia de dados**) com quantos problemas você resolveu, uma imagem com um bloco por problema resolvido e quantos você resolveu em cada dificuldade.
 - **Desafios de custo**: uma moeda para cada desafio aprovado, do total; a sua sequência; e quantos exercícios de estimativa você fez ("12 de 246 estimativas feitas").
 - **Tags mais fortes e mais fracas**: os temas em que você resolveu a maior e a menor parcela dos problemas (só temas com pelo menos três problemas).
-- **Conquistas** (veja abaixo).
+
+**Conquistas**: veja abaixo.
+
+**Histórico**: seus envios mais recentes (cada um com o veredito, a pontuação e a hora), as lições que você assistiu até o fim e os problemas em que fez uma entrevista, do mais recente ao mais antigo. Cada um leva ao problema, à lição ou à entrevista.
 
 As outras páginas também mantêm as próprias contagens: o Guia e os Padrões contam as páginas lidas, e as Trilhas de aprendizado, Encontre a falha e os Replays de incidentes contam o que você fez.
 
@@ -381,7 +388,7 @@ Problemas de pacotes não contam para as conquistas.
 
 ## Configurações
 
-**Buscar configurações…**, acima da lista de seções, filtra as configurações pelo nome.
+A lista à esquerda abre uma seção por vez: **Aparência**, **Canvas**, **Simulação**, **Idioma**, **Pacotes de problemas**, **Dados** e **Sobre**. **Buscar configurações…** encontra uma configuração em qualquer seção: enquanto você digita, só aparecem as seções e as configurações que correspondem.
 
 **Aparência**
 
@@ -407,7 +414,13 @@ Problemas de pacotes não contam para as conquistas.
 
 **Pacotes de problemas**: os pacotes instalados com **Desinstalar**, **Importar pacote…** e a caixa **Recomendar problemas de pacotes no Início**.
 
-**Sobre**: a versão do app e a declaração de privacidade.
+**Dados**
+
+- **Exportar progresso…** salva seu progresso em um só arquivo (`.kbarch.json`): resultados e envios de problemas, rascunhos, dicas, lições, perguntas e revisões, exercícios de estimativa, desafios de custo e suas configurações. Arquivos recentes e pacotes instalados ficam neste computador.
+- **Importar progresso…** lê um arquivo desses e mostra o que ele contém e quantos dos seus registros você já tem, antes de mudar qualquer coisa. **Importar** combina: em cada registro vence o mais recente, e nada do que você fez se perde (um problema resolvido continua resolvido e a melhor pontuação só sobe). Um arquivo que não é um arquivo de progresso válido do KataBox Arch, ou que passa de 32 MB, é recusado e nada é importado.
+- **Backups automáticos**: **Escolher pasta…** escolhe uma pasta; depois, quando o app abre e um backup está na hora (**Backup a cada** 1 a 30 dias), ele grava lá o mesmo arquivo de Exportar, com o nome `katabox-arch-backup-AAAAMMDD-HHMMSS.kbarch.json` (UTC). **Backups a manter** define quantos ficam; os mais antigos são apagados, e só são apagados arquivos com exatamente esse nome. O primeiro backup também grava um README que explica isso. **Fazer backup agora** grava um na hora; **Desligar** para os backups (os arquivos ficam). Se um backup falhar, a seção diz por quê.
+
+**Sobre**: a versão, o conteúdo (problemas, lições e replays de incidentes), a pasta de dados, a licença e os **Avisos de terceiros**, os endereços da documentação e das alterações com botões **Copiar**, os atalhos de teclado, **Copiar diagnóstico…** (mostra exatamente o que copia: versões e contagens, sem designs nem caminhos) e a declaração de privacidade.
 
 ## Pacotes de problemas
 
@@ -454,9 +467,10 @@ A barra de ferramentas mostra um botão **Revisão por IA** que diz que ele cheg
 | Esc | Cancelar uma conexão ou fechar um seletor |
 | Alt (ao arrastar) | Posicionar um cartão livremente, sem alinhar à grade |
 | Enter (em um item da Biblioteca) | Adicioná-lo ao canvas |
+| / (com o canvas vazio) | Buscar na Biblioteca |
 | Setas esquerda e direita | Passo anterior e próximo em uma lição ou um cartão de conceito |
 
-Um link **Pular para o conteúdo** aparece quando você pressiona Tab no topo de uma página.
+Um link **Pular para o conteúdo** aparece quando você pressiona Tab no topo de uma página. Configurações › Sobre também lista os atalhos.
 
 ## Solução de problemas
 

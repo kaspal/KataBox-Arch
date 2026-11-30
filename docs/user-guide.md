@@ -22,7 +22,7 @@ Some pages are not in the rail. You reach them from other pages or from the comm
 - **Which one do I need?** (decision guides): on the Guide page.
 - **Review**, **Learning paths**, **Numbers cheat sheet**, **Estimation drills**, **Find the flaw** and **Outage replays**: in the command palette.
 - **Interview mode**: from a problem's Brief (see Interview mode).
-- **Badges**: at the bottom of the Progress page.
+- **Badges**: the **Badges** tab of the Progress page.
 
 **The command palette.** Press **Ctrl+K** anywhere. Type part of a name to jump to a page, create, open or save a design, open a recent file, open a Guide entry or a pattern, add a component to the canvas, or change the theme or language. Matching ignores accents and punctuation.
 
@@ -37,7 +37,7 @@ Home is your desk. From top to bottom:
   - **Recommended next**: if you follow a learning path, its next unfinished step, with how far along you are ("2 of 9 done"). Otherwise, the next problem you haven't solved.
   - **Streak**: how many days in a row you have practised, with a strip for the last seven days.
   - **Back of the envelope**: opens the **Estimation drills**, with how many you have done ("12 of 246 drills done").
-- **Watch how it works**: a gallery of lessons, with **All samples** to see the full list.
+- **Watch how it works**: up to five lessons: the first-run tour until you have watched it, then lessons you haven't watched yet, then the rest, in an order that changes once a day. **All samples →** opens the full list.
 - **Recent designs**: files you opened or saved. **Open** reopens one; **Forget** removes it from the list (the file itself is not touched). A file that was moved or deleted shows "File not found".
 
 ## Problems
@@ -48,7 +48,7 @@ To narrow the list:
 
 - **Search problems** matches titles, what they teach and their topics, in English and Spanish.
 - The difficulty buttons: **All**, **Easy**, **Medium**, **Hard**.
-- The topic chips (for example `#caching`): click one to filter, click it again to clear.
+- **Topics** opens the list of topics (for example `#caching`), grouped under eight families: Scale, Data, Async, Reliability, Real-time, Latency, Cost, and Security & abuse. Search it and tick as many as you like: a problem with any of them is shown. The topics you pick appear as chips next to the filters; click a chip to remove it. Pointing at a problem, or moving to it with Tab, shows two of its topics.
 - **Source** (**All**, **Built-in**, **Packs**) appears once you have installed a problem pack. Problems from a pack carry a badge: "From the pack <name>".
 
 At the top of the page:
@@ -277,7 +277,7 @@ The **Export** menu in the toolbar turns the design into:
 
 **Guide** has an entry for each of the 42 component kinds, with a count of how many you have read. **Start here** lists the six pieces almost every design uses. Search with words such as "cache", "fan-out" or "replication".
 
-An entry covers **What it does**, **Use it when**, **Skip it when**, **In the simulator** (the simulator's own figures for each product), **What isn't simulated**, **Common pitfalls**, **Trade-offs**, **The products compared**, **Practice it** (problems that use it), **Works with**, an **Interview tip** and **Sources**. **Mark as read** records the entry as read.
+An entry covers **What it does**, **Use it when**, **Skip it when**, **In the simulator** (the simulator's own figures for each product; with more than three products, one row per figure, and a figure every product shares is shown once), **What isn't simulated**, **Common pitfalls**, **Trade-offs**, **The products compared** (a ✓ or ✕ marks plain yes-or-no rows), **Practice it** (problems that use it, with their pieces), **Works with**, an **Interview tip** and **Sources**. **Mark as read** records the entry as read.
 
 Every entry has a **Concept card**: a short played lesson about that component, started with **Play the concept card**. It works like the lessons (see Lessons), and **Try it yourself** copies the step's design into the Sandbox.
 
@@ -305,7 +305,9 @@ The **Glossary** defines the terms the app uses, such as p95, and you can search
 
 ### Lessons (the Samples page)
 
-**Samples** holds 37 lessons: short played stories that build a design step by step. They cover caching, queues, hot keys, retries, failover, idempotent payments, rate limits, search, fan-out, model serving and more. "Hello, Traffic" is the first-run tour. Each card in the list shows the lesson's first design, its number of steps and a summary.
+**Samples** holds 37 lessons: short played stories that build a design step by step. They cover caching, queues, hot keys, retries, failover, idempotent payments, rate limits, search, fan-out, model serving and more. "Hello, Traffic" is the first-run tour. Each card in the list shows the lesson's first design, its number of steps and a summary, and a **Watched** mark once you have played it to the end.
+
+To narrow the list, pick **All** or a learning path (each chip shows how many lessons it holds), type in **Search lessons…**, or tick **Not watched**. The filters are kept in the page's address, so going back to the page keeps them.
 
 In a lesson:
 
@@ -354,12 +356,17 @@ When questions are due, Home shows a **Due for review** card. Open it, or open *
 
 ## Progress
 
-The **Progress** page shows, for the built-in problems:
+The **Progress** page has three tabs. The tab you pick is kept in the page's address.
+
+**Overview**, for the built-in problems:
 
 - A card per track (**Core**, **AI systems**, **Data engineering**) with how many problems you have solved, a picture with a block per solved problem, and the count solved at each difficulty.
 - **Cost challenges**: a coin for each challenge you have passed, out of all of them; your streak; and how many estimation drills you have done ("12 of 246 estimations done").
 - **Strongest and weakest tags**: the topics where you have solved the largest and smallest share of problems (only topics with at least three problems).
-- **Badges** (see below).
+
+**Badges**: see below.
+
+**History**: your most recent runs (each submission with its verdict, score and time), the lessons you have played to the end, and the problems you have interviewed for, newest first. Each links back to the problem, lesson or interview.
 
 The other pages keep their own counts too: the Guide and Patterns count the pages you have read, and Learning paths, Find the flaw and Outage replays count what you have done.
 
@@ -380,7 +387,7 @@ Problems from packs don't count toward badges.
 
 ## Settings
 
-**Search settings…** at the top of the section list filters the settings by name.
+The list on the left opens one section at a time: **Appearance**, **Canvas**, **Simulation**, **Language**, **Problem packs**, **Data** and **About**. **Search settings…** finds a setting in any section: while you type, only the sections and settings that match are shown.
 
 **Appearance**
 
@@ -406,7 +413,13 @@ Problems from packs don't count toward badges.
 
 **Problem packs**: the installed packs with **Uninstall**, **Import pack…**, and the checkbox **Recommend problems from packs on Home**.
 
-**About**: the app version and the privacy statement.
+**Data**
+
+- **Export progress…** saves your progress in one file (`.kbarch.json`): problem results and submissions, drafts, hints, lessons, quizzes and reviews, estimation drills, cost challenges and your settings. Recent files and installed packs stay on this computer.
+- **Import progress…** reads such a file and shows what it holds and how many of its records you already have, before anything changes. **Import** merges it: for each record the newer one wins, and nothing you have done is lost (a solved problem stays solved, a best score only goes up). A file that isn't a valid KataBox Arch progress file, or is larger than 32 MB, is refused and nothing is imported.
+- **Automatic backups**: **Choose folder…** picks a folder; then, when the app starts and a backup is due (**Back up every** 1 to 30 days), it writes the same file as Export there, named `katabox-arch-backup-YYYYMMDD-HHMMSS.kbarch.json` (UTC). **Backups to keep** sets how many stay; older ones are deleted, and only files with exactly that name are ever deleted. The first backup also writes a README explaining this. **Back up now** writes one at once; **Turn off** stops backups (the files stay). If a backup fails, the section says why.
+
+**About**: the version, the content (problems, lessons and outage replays), the data folder, the licence and **Third-party notices**, the documentation and changelog addresses with **Copy** buttons, the keyboard shortcuts, **Copy diagnostics…** (shows exactly what it copies: versions and counts, no designs or paths), and the privacy statement.
 
 ## Problem packs
 
@@ -453,9 +466,10 @@ The toolbar shows an **AI review** button that says it arrives in M4. When it co
 | Esc | Cancel a connection or close a picker |
 | Alt (while dragging) | Place a card freely, without snapping |
 | Enter (on a Library item) | Add it to the canvas |
+| / (on an empty canvas) | Search the Library |
 | Left and Right arrows | Previous and next step in a lesson or concept card |
 
-A **Skip to content** link appears when you press Tab at the top of a page.
+A **Skip to content** link appears when you press Tab at the top of a page. Settings › About lists the shortcuts too.
 
 ## Troubleshooting
 
