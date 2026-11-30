@@ -2301,7 +2301,8 @@ steps: StoryStep[];
  */
 quiz: QuizQuestion[] }
 /**
- * A gallery card: the text, and the first step's design and traffic for the preview.
+ * A gallery card: the text, and the last step's design and traffic for the preview (C0: the
+ * lesson's answer, so thumbnails of lessons that start from the same design differ).
  */
 export type SampleSummary = { id: string; number: number; title: string; title_es: string; summary: string; summary_es: string; 
 /**

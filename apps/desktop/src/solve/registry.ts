@@ -19,6 +19,12 @@ export function defaultProps(spec: KindSpec, flavour: Flavour): Partial<{ [key i
 
 // Display names live in i18n, keyed by the registry's ids.
 export const kindName = (t: TFunction, kind: ComponentKind) => t(`registry.kind.${kind}` as "registry.kind.client");
+/** C0: a card's name in a lesson picture: its label, or the kind's name when the label is empty
+ * or only repeats the card's raw id (`client`, `lb`, `db` in hand-written lesson files). */
+export const sceneName = (t: TFunction, n: { id?: string; kind: string; label: string }) => {
+  const l = n.label.trim();
+  return l && l !== n.id ? l : kindName(t, n.kind as ComponentKind);
+};
 export const flavourName = (t: TFunction, f: Flavour) => t(`registry.flavour.${f}` as "registry.flavour.web");
 export const categoryName = (t: TFunction, c: string) => t(`registry.category.${c}` as "registry.category.edge");
 export const propName = (t: TFunction, key: string) => t(`registry.prop.${key}` as "registry.prop.instances");

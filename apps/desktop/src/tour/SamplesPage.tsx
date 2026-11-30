@@ -15,7 +15,7 @@ import { usePaths, useRegistry, useSamples, useWatched } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 import { SceneView } from "@/scenes/SceneView";
 import { isoScene } from "@/solve/IsoView";
-import { kindName } from "@/solve/registry";
+import { sceneName } from "@/solve/registry";
 import { SAMPLE_PATHS, validSamplesSearch, type SamplesSearch } from "@/tour/samplesSearch";
 
 /** Lower case without accents, so "cache" finds "Caché". */
@@ -25,8 +25,8 @@ const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCas
  * title says what it is). */
 export function DesignThumb({ design }: { design: Design; registry?: Registry; label?: string }) {
   const { t } = useTranslation();
-  const scene = useMemo(() => isoScene(design.nodes, design.edges, {}, false, (n) => n.label.trim() || kindName(t, n.kind as never)), [design, t]);
-  return <SceneView scene={scene} className="pointer-events-none h-40 overflow-hidden rounded-md border bg-canvas" pad={12} testId="design-thumb" />;
+  const scene = useMemo(() => isoScene(design.nodes, design.edges, {}, false, (n) => sceneName(t, n)), [design, t]);
+  return <SceneView scene={scene} className="pointer-events-none h-40 overflow-hidden rounded-md border bg-canvas" pad={12} testId="design-thumb" containTags />;
 }
 
 function SampleCard({ s, registry, watched }: { s: SampleSummary; registry: Registry; watched: boolean }) {

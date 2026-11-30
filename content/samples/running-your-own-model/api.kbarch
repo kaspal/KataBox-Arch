@@ -51,7 +51,7 @@
       "id": "gpu-a",
       "kind": "infer",
       "flavour": "claude_api",
-      "label": "api",
+      "label": "Hosted API",
       "position": {
         "x": 608,
         "y": 112

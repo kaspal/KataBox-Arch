@@ -6,6 +6,7 @@ import { Stage, type SceneFn } from "@katabox/stage/react";
 import type { ThemeId } from "@katabox/stage";
 import { useReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+import { watchTags } from "@/scenes/containTags";
 
 function readTheme(): ThemeId {
   const v = typeof document === "undefined" ? undefined : document.documentElement.dataset.theme;
@@ -30,6 +31,7 @@ export function SceneView({
   step = 0,
   pad,
   testId,
+  containTags,
 }: {
   scene: SceneFn;
   className?: string;
@@ -39,12 +41,16 @@ export function SceneView({
   step?: number;
   pad?: number;
   testId?: string;
+  /** C0: widen the fit so grown name tags stay inside the frame (thumbnails). */
+  containTags?: boolean;
 }) {
   const theme = useStageTheme();
   const reduced = useReducedMotion();
+  const [svg, setSvg] = useState<SVGSVGElement | null>(null);
+  useEffect(() => (containTags && svg ? watchTags(svg) : undefined), [containTags, svg]);
   return (
     <div className={cn("relative", className)} aria-hidden={label ? undefined : true} data-testid={testId} data-scene>
-      <Stage scene={scene} theme={theme} view={view} step={step} reducedMotion={reduced} pad={pad} className="h-full w-full" />
+      <Stage scene={scene} theme={theme} view={view} step={step} reducedMotion={reduced} pad={pad} onSvg={containTags ? setSvg : undefined} className="h-full w-full" />
     </div>
   );
 }

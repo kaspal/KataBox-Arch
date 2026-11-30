@@ -25,7 +25,7 @@ import { startTelemetry, useTelemetry } from "@/solve/run/telemetry";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { SceneView } from "@/scenes/SceneView";
 import { isoScene } from "@/solve/IsoView";
-import { kindName } from "@/solve/registry";
+import { sceneName } from "@/solve/registry";
 import { CARD_H, CARD_W } from "@/solve/store";
 
 export type Story = {
@@ -210,7 +210,7 @@ function PlayerIso({ design, focus }: { design: Design; focus?: string[] | null 
   const running = isActive(status) || status === "finished";
   const lit = useMemo(() => (focus && focus.length > 0 ? new Set(focus) : null), [focus]);
   const scene = useMemo(() => {
-    const s = isoScene(design.nodes, design.edges, health, running, (n) => n.label.trim() || kindName(t, n.kind as never), lit);
+    const s = isoScene(design.nodes, design.edges, health, running, (n) => sceneName(t, n), lit);
     return (a: { theme: import("@katabox/stage").Theme }) => ({ ...s(a), alt: t("canvas.isoAlt", { count: design.nodes.length }) });
   }, [design, health, running, lit, t]);
   return <SceneView scene={scene} label={t("canvas.isoAlt", { count: design.nodes.length })} className="h-full w-full" pad={48} testId="player-iso" />;
@@ -264,7 +264,7 @@ function LoadCard({ step, design }: { step: StoryStep; design: Design | undefine
   }
   if (!best) return null;
   const node = design.nodes.find((n) => n.id === best!.id);
-  const name = node ? node.label.trim() || kindName(t, node.kind) : best.id;
+  const name = node ? sceneName(t, node) : best.id;
   return (
     <aside
       className={cn("absolute right-4 w-56 rounded-xl border bg-card p-4 shadow-sm", step.callout ? "top-44" : "top-4")}
