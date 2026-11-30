@@ -447,6 +447,30 @@ pub fn validate_problems(problems: &[ProblemDir], registry: &Registry) -> Vec<Is
 }
 
 impl ProblemDir {
+    /// N1: the reference and naive designs measured on the first test, as a `points` docs row.
+    pub fn points_doc(&self, registry: &Registry) -> Result<ka_store::DocRow, String> {
+        let d = &self.def;
+        let first = d.tests.first().ok_or("no tests")?;
+        let point = |design: &Design| -> Result<ka_core::problem::DesignPoint, String> {
+            let r = ka_judge::run_test(d, first, design, registry).map_err(|e| e.to_string())?;
+            Ok(ka_core::problem::DesignPoint {
+                cost_usd: r.cost_month,
+                p95_ms: r.latency.p95_ms,
+                p99_ms: r.latency.p99_ms,
+                error_rate: r.error_rate,
+            })
+        };
+        let points = ka_core::problem::ProblemPoints {
+            reference: point(&self.reference)?,
+            naive: point(&self.naive)?,
+        };
+        Ok(ka_store::DocRow {
+            kind: "points".into(),
+            id: d.id.clone(),
+            json: serde_json::to_string(&points).map_err(|e| e.to_string())?,
+        })
+    }
+
     /// The `content.db` row. `ref_cost` and `ref_p95_ms` are the reference's monthly cost and
     /// p95 on the first test.
     pub fn row(&self, registry: &Registry) -> Result<ka_store::ProblemRow, String> {

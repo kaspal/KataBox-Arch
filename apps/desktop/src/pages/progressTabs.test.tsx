@@ -47,6 +47,18 @@ describe("Progress tabs (U1)", () => {
     expect(screen.getByTestId("history-runs")).toHaveTextContent("Submit a design to a problem and it shows up here.");
   });
 
+  it("History charts cost and latency for a problem you ran (N1)", async () => {
+    const f = setFakeApi();
+    await f.api.submitDesign("url-shortener", {} as never);
+    renderApp("/progress?tab=history");
+    const chart = await screen.findByTestId("history-chart");
+    expect(within(chart).getByRole("combobox", { name: "Problem" })).toHaveValue("url-shortener");
+    expect(await within(chart).findAllByTestId("tradeoff-run")).toHaveLength(1);
+    expect(within(chart).getByTestId("tradeoff-budget")).toBeInTheDocument();
+    // Solved: the reference and naive designs join your run.
+    expect(within(chart).getByTestId("tradeoff-reference")).toBeInTheDocument();
+  });
+
   it("an unknown tab in the route falls back to Overview", async () => {
     renderApp("/progress?tab=nope");
     expect(await screen.findByTestId("progress-tracks")).toBeInTheDocument();

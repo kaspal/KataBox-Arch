@@ -171,3 +171,29 @@ async fn the_latest_schema_takes_every_seed() {
     let dir = temp_dir("seed-latest");
     real_shaped_db(&dir.join("user.db"), MIGRATIONS.len()).await;
 }
+
+#[tokio::test]
+async fn migration_8_fills_run_summaries_from_the_stored_judgement() {
+    // N1: a v7 database's submissions gain p99 and error rate from their results JSON.
+    let path = temp_dir("m8-summaries").join("user.db");
+    let db = UserDb::open_with(&path, &MIGRATIONS[..7]).await.unwrap();
+    sqlx::query(
+        "INSERT INTO submissions (problem_id, created_at, design, verdict, score, correctness,
+             cost_score, latency_score, cost_usd, p95_ms, results) VALUES
+             ('pastebin', 1700000030000, '{}', 'accepted', 90, 70, 12, 8, 410.0, 33.5,
+              '{\"tests\":[{\"id\":\"normal\",\"p99_ms\":71.25,\"error_rate\":0.0004}]}'),
+             ('pastebin', 1700000031000, '{}', 'slo_breach', 40, 40, 0, 0, 380.0, 90.0, 'not json')",
+    )
+    .execute(&db.pool)
+    .await
+    .unwrap();
+    db.close().await;
+    let db = UserDb::open_with(&path, MIGRATIONS).await.unwrap();
+    let subs = db.submissions("pastebin").await.unwrap();
+    assert_eq!(subs.len(), 2);
+    let ok = subs.iter().find(|s| s.verdict == "accepted").unwrap();
+    assert_eq!(ok.p99_ms, Some(71.25));
+    assert_eq!(ok.error_rate, Some(0.0004));
+    let bad = subs.iter().find(|s| s.verdict == "slo_breach").unwrap();
+    assert_eq!((bad.p99_ms, bad.error_rate), (None, None));
+}

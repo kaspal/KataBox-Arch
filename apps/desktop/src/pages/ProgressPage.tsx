@@ -3,7 +3,7 @@
 // platform, cost challenges as coins, the streak, estimations and the strongest and weakest
 // tags. Badges. History: the newest runs, lessons and interviews. The tab is in the URL
 // (`?tab=`), so a link can open it.
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { SceneView } from "@/scenes/SceneView";
@@ -13,7 +13,8 @@ import type { ProblemSummary } from "@/bindings";
 import { EmptyState, Page } from "@/components/Page";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useDrills, useEstimateStatuses, useHistory, useProblems, useProgress, useSamples } from "@/lib/queries";
+import { useDrills, useEstimateStatuses, useHistory, useProblems, useProgress, useSamples, useTradeOff } from "@/lib/queries";
+import { TradeOffChart } from "@/solve/problem/TradeOffChart";
 import { contentLang, pick } from "@/lib/lang";
 import { VerdictChip } from "@/solve/problem/ResultsDialog";
 import type { HistoryItem, Verdict } from "@/bindings";
@@ -208,6 +209,36 @@ function When({ ms }: { ms: number }) {
   );
 }
 
+/** N1: the cost vs latency chart of one problem you ran, picked from those in your history
+ * (the newest first). */
+function HistoryChart({ problemIds, title }: { problemIds: string[]; title: (id: string) => string }) {
+  const { t } = useTranslation();
+  const [picked, setPicked] = useState<string | null>(null);
+  const id = picked && problemIds.includes(picked) ? picked : (problemIds[0] ?? null);
+  const chart = useTradeOff(id);
+  if (!id) return null;
+  return (
+    <section className="space-y-3 rounded-xl border bg-card p-5" aria-labelledby="history-chart" data-testid="history-chart">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 id="history-chart" className="font-semibold">
+          {t("tradeoff.historyTitle")}
+        </h2>
+        <label className="flex items-center gap-2 text-sm">
+          <span className="text-muted-foreground">{t("tradeoff.pick")}</span>
+          <select className="h-8 rounded-md border bg-background px-2 text-sm" value={id} onChange={(e) => setPicked(e.target.value)} data-testid="history-chart-pick">
+            {problemIds.map((p) => (
+              <option key={p} value={p}>
+                {title(p)}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      {chart.data ? <TradeOffChart data={chart.data} /> : <Skeleton className="h-48 w-full" />}
+    </section>
+  );
+}
+
 /** U1: History, newest first in each list. */
 function HistoryTab() {
   const { t, i18n } = useTranslation();
@@ -247,6 +278,7 @@ function HistoryTab() {
           </li>
         ))}
       </HistoryList>
+      <HistoryChart problemIds={[...new Set(h.runs.map((r) => r.problem_id))]} title={problemTitle} />
       <div className="grid gap-4 lg:grid-cols-2">
         <HistoryList id="lessons" title={t("progress.history.lessons")} empty={t("progress.history.lessonsEmpty")} count={h.lessons.length}>
           {h.lessons.map((l) =>

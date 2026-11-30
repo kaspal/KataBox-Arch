@@ -966,15 +966,6 @@
     "yoursSolid": "Seu design: sólido",
     "referenceFaint": "Referência: em tom claro"
   },
-  "chart": {
-    "yours": "Seus envios aceitos",
-    "reference": "Referência",
-    "label": "Custo por mês contra latência p95, para seus envios aceitos e a referência",
-    "axes": "Na horizontal: custo por mês. Na vertical: latência p95 no primeiro teste (ms). Embaixo à esquerda é melhor.",
-    "best": "Seu design aceito mais barato: {{cost}} por mês com {{p95}} ms de p95 ({{n}} aceitos).",
-    "referenceAt": "A referência: {{cost}} por mês com {{p95}} ms de p95.",
-    "empty": "Seus envios aceitos aparecerão aqui, ao lado da referência."
-  },
   "player": {
     "stepOf": "passo {{n}} de {{total}}",
     "stepTitle": "Passo {{n}} · {{title}}",
@@ -1683,5 +1674,33 @@
     "diagnosticsHint": "Só versões e contagens, para colar em um relatório de erro.",
     "diagnosticsTitle": "Diagnóstico",
     "diagnosticsIntro": "Isto é exatamente o que será copiado: versões, contagens e configurações, sem designs, caminhos ou dados pessoais."
+  },
+  "tradeoff": {
+    "title": "Suas execuções: custo e latência",
+    "empty": "Ainda não há execuções. Envie um design para vê-lo aqui.",
+    "label": "Custo e latência das suas {{n}} execuções avaliadas, com o orçamento e o limite de p95",
+    "passed": "Aprovada",
+    "failed": "Reprovada",
+    "best": "Melhor",
+    "reference": "Design de referência",
+    "naive": "Design ingênuo",
+    "run": "Execução {{n}}",
+    "errors": "{{pct}} de erros",
+    "xAxis": "Custo mensal",
+    "yAxis": "p95 (ms)",
+    "yAxisLog": "p95 (ms, escala logarítmica)",
+    "budgetLine": "Orçamento {{cost}}",
+    "sloLine": "Limite de p95 {{ms}} ms",
+    "axes": "Cada marca é uma execução avaliada no primeiro teste. Mais abaixo e mais à esquerda é melhor; as linhas tracejadas são o orçamento e o limite de p95.",
+    "bestAt": "Sua melhor execução (a mais barata que passou): {{what}}",
+    "table": "Todas as execuções em uma tabela ({{n}})",
+    "col": {
+      "run": "Execução",
+      "result": "Resultado",
+      "cost": "Custo por mês",
+      "errors": "Erros"
+    },
+    "pick": "Problema",
+    "historyTitle": "Custo e latência por problema"
   }
 }

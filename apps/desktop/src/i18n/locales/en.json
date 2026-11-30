@@ -966,15 +966,6 @@
     "yoursSolid": "Your design: solid",
     "referenceFaint": "Reference: faint"
   },
-  "chart": {
-    "yours": "Your accepted submissions",
-    "reference": "Reference",
-    "label": "Cost per month against p95 latency, for your accepted submissions and the reference",
-    "axes": "Across: cost per month. Up: p95 latency on the first test (ms). Lower left is better.",
-    "best": "Your cheapest accepted design: {{cost}} a month at {{p95}} ms p95 ({{n}} accepted).",
-    "referenceAt": "The reference: {{cost}} a month at {{p95}} ms p95.",
-    "empty": "Your accepted submissions will appear here, next to the reference."
-  },
   "player": {
     "stepOf": "step {{n}} of {{total}}",
     "stepTitle": "Step {{n}} · {{title}}",
@@ -1683,5 +1674,33 @@
     "diagnosticsHint": "Versions and counts only, to paste into a bug report.",
     "diagnosticsTitle": "Diagnostics",
     "diagnosticsIntro": "This is exactly what will be copied: versions, counts and settings, no designs, paths or personal data."
+  },
+  "tradeoff": {
+    "title": "Your runs: cost and latency",
+    "empty": "No runs yet. Submit a design to see it here.",
+    "label": "Cost and latency of your {{n}} judged runs, with the budget and the p95 limit",
+    "passed": "Passed",
+    "failed": "Failed",
+    "best": "Best",
+    "reference": "Reference design",
+    "naive": "Naive design",
+    "run": "Run {{n}}",
+    "errors": "{{pct}} errors",
+    "xAxis": "Monthly cost",
+    "yAxis": "p95 (ms)",
+    "yAxisLog": "p95 (ms, log scale)",
+    "budgetLine": "Budget {{cost}}",
+    "sloLine": "p95 limit {{ms}} ms",
+    "axes": "Each mark is a judged run on the first test. Lower and further left is better; the dashed lines are the budget and the p95 limit.",
+    "bestAt": "Your best run (the cheapest that passed): {{what}}",
+    "table": "All runs as a table ({{n}})",
+    "col": {
+      "run": "Run",
+      "result": "Result",
+      "cost": "Cost a month",
+      "errors": "Errors"
+    },
+    "pick": "Problem",
+    "historyTitle": "Cost and latency by problem"
   }
 }

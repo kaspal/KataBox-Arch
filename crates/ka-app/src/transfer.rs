@@ -470,6 +470,8 @@ mod tests {
                 latency_score: 8,
                 cost_usd: 900.0,
                 p95_ms: 40.0,
+                p99_ms: 70.0,
+                error_rate: 0.0,
                 results: "{\"tests\":[]}".into(),
                 solved: true,
                 local_day: "2026-11-28".into(),

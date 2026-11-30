@@ -418,6 +418,17 @@ async submissions(id: string) : Promise<Result<SubmissionSummary[], AppError>> {
 }
 },
 /**
+ * N1: a problem's cost vs latency chart.
+ */
+async tradeOff(id: string) : Promise<Result<TradeOff, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("trade_off", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * Solved and attempted per difficulty, the streak (from the user's `today`) and what next.
  */
 async progress(today: string) : Promise<Result<Progress, AppError>> {
@@ -1467,6 +1478,10 @@ export type DesignIssue = { code: IssueCode;
  * The ids involved (cards, edges, zones, notes), or the prop key.
  */
 ids: string[] }
+/**
+ * N1: one design's place on the cost vs latency chart, measured on a problem's first test.
+ */
+export type DesignPoint = { cost_usd: number; p95_ms: number; p99_ms: number; error_rate: number }
 export type Difficulty = "easy" | "medium" | "hard"
 export type DifficultyCount = { total: number; attempted: number; solved: number }
 /**
@@ -2079,6 +2094,11 @@ hints_unlocked: number; hints_en: string[]; hints_es: string[]; solved: boolean;
  * The reference's monthly cost and first-test p95, once solved (the cost vs speed chart).
  */
 reference_point: ReferencePoint | null; draft: Design | null; runs: number }
+/**
+ * N1: the reference and naive designs' points, built into `content.db` as `docs` rows of
+ * kind `points` (no schema change, so installed packs' databases keep opening).
+ */
+export type ProblemPoints = { reference: DesignPoint; naive: DesignPoint }
 export type ProblemSummary = { id: string; number: number; set: number; difficulty: Difficulty; title_en: string; title_es: string; teaches_en: string; teaches_es: string; tags: string[]; 
 /**
  * None until a submission; then "attempted" or "solved".
@@ -2502,7 +2522,12 @@ focus?: string[];
  * None: fit the design (or the focused cards).
  */
 camera?: Camera | null; run?: StepRun | null; callout?: Callout | null }
-export type SubmissionSummary = { id: number; problem_id: string; created_at: number; verdict: string; score: number; correctness: number; cost_score: number; latency_score: number; cost_usd: number; p95_ms: number }
+export type SubmissionSummary = { id: number; problem_id: string; created_at: number; verdict: string; score: number; correctness: number; cost_score: number; latency_score: number; cost_usd: number; p95_ms: number; 
+/**
+ * N1 (migration 0008): the first test's p99 and error rate; None for a run stored before
+ * whose judgement lacked them.
+ */
+p99_ms: number | null; error_rate: number | null }
 export type SubmitResult = { submission_id: number; judgement: Judgement; 
 /**
  * The problem was solved by this submission for the first time.
@@ -2532,6 +2557,23 @@ limits: PassCriteria; bottleneck: Bottleneck | null;
  * bottleneck appears, or at the start).
  */
 replay_at_s: number | null; seed: number }
+/**
+ * N1: a problem's cost vs latency chart. Every judged run (submission) on the first test,
+ * the limits it is judged against, and once solved the reference and naive designs.
+ */
+export type TradeOff = { problem_id: string; title: string; title_es: string; budget_usd: number; 
+/**
+ * The first test's limits (the problem's, unless the test overrides them).
+ */
+p95_ms: number | null; p99_ms: number | null; error_rate: number | null; 
+/**
+ * Newest first.
+ */
+runs: SubmissionSummary[]; 
+/**
+ * Only once solved (the reference is part of the editorial); None for packs and replays.
+ */
+points: ProblemPoints | null }
 /**
  * How many records of each kind a file holds.
  */
