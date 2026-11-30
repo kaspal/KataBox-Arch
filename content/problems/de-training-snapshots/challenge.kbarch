@@ -1,0 +1,70 @@
+{
+  "schema_version": 4,
+  "id": "de-training-snapshots-challenge",
+  "name": "Training-set snapshots (reference)",
+  "problem_id": "de-training-snapshots",
+  "nodes": [
+    {
+      "id": "builder",
+      "kind": "batch",
+      "flavour": "spark_emr",
+      "label": "Snapshot builder",
+      "position": {
+        "x": 260,
+        "y": 0
+      },
+      "props": {
+        "instances": 5
+      },
+      "group_id": null
+    },
+    {
+      "id": "events",
+      "kind": "lakehouse",
+      "flavour": "iceberg",
+      "label": "Events table",
+      "position": {
+        "x": 100,
+        "y": 170
+      },
+      "props": {
+        "partitioning": "day",
+        "stored_tb": 7.3
+      },
+      "group_id": null
+    },
+    {
+      "id": "snapshots",
+      "kind": "object",
+      "flavour": "cloudflare_r2",
+      "label": "Training snapshots",
+      "position": {
+        "x": 420,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "builder",
+      "to": "events",
+      "protocol": "query"
+    },
+    {
+      "id": "e1",
+      "from": "builder",
+      "to": "snapshots",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

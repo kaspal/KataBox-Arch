@@ -1,0 +1,25 @@
+# Estimation drills for Warehouse Auto-Suspend for Cost.
+
+[[drill]]
+id = "month-end-scan"
+kind = "bandwidth"
+prompt = "At month-end a wave brings {qps} dashboard queries a second. Each scans {gb} GB, and the result cache answers {cached_percent}% of them without scanning. How many GB a second must the warehouse scan?"
+prompt_es = "A fin de mes una oleada trae {qps} consultas de dashboard por segundo. Cada una escanea {gb} GB, y la caché de resultados responde el {cached_percent} % sin escanear. ¿Cuántos GB por segundo tiene que escanear el almacén?"
+inputs = { qps = 21, gb = 0.2, cached_percent = 50 }
+formula = "qps * gb * (1 - cached_percent / 100)"
+unit = "count"
+tolerance = 0.1
+solution = "{qps} × {gb} × 0.5 = {answer} GB/s. One instance scans 1 GB/s, so two can't keep up (the queue grows all wave) and three can, at about 70% of their rate."
+solution_es = "{qps} × {gb} × 0,5 = {answer} GB/s. Una instancia escanea 1 GB/s, así que dos no dan abasto (la cola crece toda la oleada) y tres sí, a un 70 % de su velocidad."
+
+[[drill]]
+id = "awake-share"
+kind = "capacity"
+prompt = "A warehouse works {wave_s} s per wave, then stays awake {suspend_s} s before it suspends. There are {waves} waves every {period_s} s. What share of the time is it billed, in percent?"
+prompt_es = "Un almacén trabaja {wave_s} s por oleada y luego sigue despierto {suspend_s} s antes de suspenderse. Hay {waves} oleadas cada {period_s} s. ¿Qué parte del tiempo se le cobra, en porcentaje?"
+inputs = { wave_s = 30, suspend_s = 60, waves = 2, period_s = 1800 }
+formula = "waves * (wave_s + suspend_s) / period_s * 100"
+unit = "count"
+tolerance = 0.1
+solution = "{waves} × ({wave_s} + {suspend_s}) / {period_s} = {answer}%. Three Snowflake instances at $1,460 each then cost about $440 a month instead of $4,380, less than three always-on ClickHouse nodes ($750) or Redshift nodes ($1,188)."
+solution_es = "{waves} × ({wave_s} + {suspend_s}) / {period_s} = {answer} %. Tres instancias de Snowflake a 1460 $ cada una cuestan entonces unos 440 $ al mes en lugar de 4380 $, menos que tres nodos de ClickHouse siempre encendidos (750 $) o de Redshift (1188 $)."

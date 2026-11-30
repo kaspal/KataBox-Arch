@@ -1,0 +1,23 @@
+# Estimation drills for Exactly-Once Streaming Sink.
+
+[[drill]]
+id = "replay-size"
+kind = "capacity"
+prompt = "An earnings processor handles {rate} trips a second and checkpoints every {checkpoint_s} s. It crashes just before a checkpoint. At most, how many trips does the restart replay into each sink?"
+prompt_es = "Un procesador de ganancias trata {rate} viajes por segundo y hace un checkpoint cada {checkpoint_s} s. Se cae justo antes de un checkpoint. Como mucho, ¿cuántos viajes repite el reinicio en cada destino?"
+inputs = { rate = 200, checkpoint_s = 10 }
+formula = "rate * checkpoint_s"
+unit = "count"
+solution = "200 × 10 s = {answer} trips, replayed into the ledger and into the balances. The ledger drops them by trip id; a balance that only adds pays them all again. A 1 s checkpoint cuts it to 200, never to zero: only an idempotent balance update does that."
+solution_es = "200 × 10 s = {answer} viajes, repetidos en el libro y en los saldos. El libro los descarta por id de viaje; un saldo que solo suma los vuelve a pagar todos. Un checkpoint de 1 s lo reduce a 200, nunca a cero: eso solo lo hace una actualización idempotente del saldo."
+
+[[drill]]
+id = "slots-friday"
+kind = "servers"
+prompt = "Each trip holds a processor slot for {write_ms} ms (two writes). On Friday night {rate} trips arrive a second. How many slots are busy, before any crash backlog?"
+prompt_es = "Cada viaje ocupa un hueco del procesador durante {write_ms} ms (dos escrituras). El viernes por la noche llegan {rate} viajes por segundo. ¿Cuántos huecos están ocupados, antes de la cola de cualquier caída?"
+inputs = { write_ms = 60, rate = 400 }
+formula = "rate * write_ms / 1000"
+unit = "count"
+solution = "400 × 0.06 s = {answer} slots busy. The reference has 48 slots and 48 partitions (about 41% busy on Friday night), so the backlog of two crashes drains in seconds."
+solution_es = "400 × 0,06 s = {answer} huecos ocupados. La referencia tiene 48 huecos y 48 particiones (ocupados en torno al 41 % el viernes por la noche), así que la cola de dos caídas se vacía en segundos."

@@ -1,0 +1,25 @@
+# Estimation drills for Data Mesh Across Domains.
+
+[[drill]]
+id = "outage-blast-radius"
+kind = "capacity"
+prompt = "Orders' dashboard queries are {domain_pct}% of all requests, and Orders has its own warehouse. That warehouse is down for {outage_s} s of a {test_s} s test, and every Orders dashboard query fails meanwhile. What share of the test's requests fails, in percent?"
+prompt_es = "Las consultas de panel de Pedidos son el {domain_pct} % de todas las peticiones, y Pedidos tiene su propio almacén de datos. Ese almacén cae durante {outage_s} s de una prueba de {test_s} s, y mientras tanto falla cada consulta de panel de Pedidos. ¿Qué parte de las peticiones de la prueba falla, en porcentaje?"
+inputs = { domain_pct = 24.1, outage_s = 30, test_s = 120 }
+formula = "domain_pct * outage_s / test_s"
+unit = "count"
+tolerance = 0.05
+solution = "{domain_pct}% × {outage_s} ÷ {test_s} ≈ {answer}% of the requests, inside the 10% limit. On one shared warehouse all the dashboards fail instead, 50% of the requests: 50% × {outage_s} ÷ {test_s} = 12.5%, over it."
+solution_es = "{domain_pct} % × {outage_s} ÷ {test_s} ≈ el {answer} % de las peticiones, dentro del límite del 10 %. En un almacén compartido fallan en cambio todos los paneles, el 50 % de las peticiones: 50 % × {outage_s} ÷ {test_s} = 12,5 %, por encima."
+
+[[drill]]
+id = "scan-wait"
+kind = "capacity"
+prompt = "A month-end analysis scans {scan_gb} GB on a warehouse whose {instances} instances scan {gbps} GB/s each, shared among the queries running on them. How many seconds does a small dashboard query that arrives right behind it wait for the scan?"
+prompt_es = "Un análisis de cierre de mes escanea {scan_gb} GB en un almacén cuyas {instances} instancias escanean {gbps} GB/s cada una, repartidos entre las consultas que corren en ellas. ¿Cuántos segundos espera al escaneo una consulta de panel pequeña que llega justo detrás?"
+inputs = { scan_gb = 10, instances = 2, gbps = 1 }
+formula = "scan_gb / (instances * gbps)"
+unit = "s"
+tolerance = 0.05
+solution = "{scan_gb} GB ÷ ({instances} × {gbps} GB/s) = {answer} s, more than twice the 2 s p95 target. On a shared warehouse every domain's dashboards wait that long behind each analysis; on Marketing's own warehouse, only Marketing's."
+solution_es = "{scan_gb} GB ÷ ({instances} × {gbps} GB/s) = {answer} s, más del doble del objetivo de p95 de 2 s. En un almacén compartido los paneles de todos los dominios esperan eso detrás de cada análisis; en el almacén propio de Marketing, solo los de Marketing."

@@ -1,0 +1,23 @@
+# Estimation drills for Data Quality Checks and Alerts.
+
+[[drill]]
+id = "full-scan-per-task"
+kind = "capacity"
+prompt = "A lake table holds {days} days of orders at {gb_per_day} GB a day, with no partitions. A check job of {tasks} tasks reads the whole table, split evenly, and each task reads at {gbps} GB a second. How many seconds does one task spend reading?"
+prompt_es = "Una tabla del lago guarda {days} días de pedidos a {gb_per_day} GB al día, sin particiones. Un trabajo de controles de {tasks} tareas lee la tabla entera, repartida a partes iguales, y cada tarea lee a {gbps} GB por segundo. ¿Cuántos segundos pasa leyendo una tarea?"
+inputs = { days = 365, gb_per_day = 12, tasks = 200, gbps = 0.5 }
+formula = "days * gb_per_day / tasks / gbps"
+unit = "s"
+solution = "4,380 GB ÷ 200 tasks = 21.9 GB per task, at 0.5 GB a second: {answer} s, for 2 s of checks. Partition the table by day and each task reads 0.06 GB, about 0.12 s: the reading stops being the job."
+solution_es = "4380 GB ÷ 200 tareas = 21,9 GB por tarea, a 0,5 GB por segundo: {answer} s, para 2 s de controles. Particiona la tabla por día y cada tarea lee 0,06 GB, unos 0,12 s: la lectura deja de ser el trabajo."
+
+[[drill]]
+id = "nodes-for-window"
+kind = "servers"
+prompt = "Each of {tasks} check tasks holds an executor for {task_s} s (mostly reading the whole table). A node has {executors} executors. The checks must finish in {window_s} s. How many nodes do you need, at the least?"
+prompt_es = "Cada una de las {tasks} tareas de control ocupa un ejecutor durante {task_s} s (casi todo leyendo la tabla entera). Un nodo tiene {executors} ejecutores. Los controles tienen que terminar en {window_s} s. ¿Cuántos nodos necesitas como mínimo?"
+inputs = { tasks = 200, task_s = 46, executors = 4, window_s = 300 }
+formula = "tasks * task_s / executors / window_s"
+unit = "count"
+solution = "200 × 46 s = 9,200 executor-seconds in 300 s is about 31 executors: {answer} nodes, so 8 at the least, and more in practice since tasks run in whole rounds. At $175 a node that is past the budget. With a day-partitioned table a task takes about 2.3 s, and one node is enough."
+solution_es = "200 × 46 s = 9200 segundos de ejecutor en 300 s son unos 31 ejecutores: {answer} nodos, así que 8 como mínimo, y más en la práctica porque las tareas corren en rondas enteras. A 175 $ por nodo eso pasa del presupuesto. Con una tabla particionada por día una tarea tarda unos 2,3 s, y basta con un nodo."

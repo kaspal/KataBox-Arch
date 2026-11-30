@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "id": "de-geo-tiles-naive",
+  "name": "Geo Tiles Pipeline (naive)",
+  "problem_id": "de-geo-tiles",
+  "nodes": [
+    {
+      "id": "apps",
+      "kind": "client",
+      "flavour": "mobile",
+      "label": "Map apps",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {
+        "rps": 500
+      },
+      "group_id": null
+    },
+    {
+      "id": "s3",
+      "kind": "object",
+      "flavour": "s3",
+      "label": "Tile bucket",
+      "position": {
+        "x": 608,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "spark",
+      "kind": "batch",
+      "flavour": "spark_emr",
+      "label": "Tile render",
+      "position": {
+        "x": 608,
+        "y": 112
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-apps-s3-http",
+      "from": "apps",
+      "to": "s3",
+      "protocol": "http"
+    },
+    {
+      "id": "e-spark-s3-query",
+      "from": "spark",
+      "to": "s3",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

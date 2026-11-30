@@ -1,0 +1,57 @@
+id = "de-data-quality"
+number = 21
+set = 2
+track = "de"
+difficulty = "easy"
+title = "Data Quality Checks and Alerts"
+title_es = "Controles de calidad de datos y alertas"
+teaches = "Partition the lake table by day so the nightly quality checks read only the day they check, not the whole year, and finish inside a short window"
+teaches_es = "Particionar la tabla del lago por día para que los controles de calidad nocturnos lean solo el día que controlan, no el año entero, y terminen dentro de una ventana corta"
+tags = ["batch", "lakehouse", "partitioning", "deadlines", "scheduler"]
+requires = ["batch", "lakehouse"]
+
+# The checks run in real time: one job of 200 tasks over yesterday's data, starting when the
+# nightly load lands. The job is the only work: no client traffic.
+# The job's shape is fixed (it can't vary per test), so the hidden test shortens the window
+# (a late load) with a per-test deadline instead.
+
+[nfr]
+peak_rps = 0
+p95_ms = 1000
+availability = 0.999
+budget_usd = 1100
+
+[[externals]]
+name = "alerting"
+median_ms = 80
+p99_ms = 400
+
+[[request_types]]
+id = "checks"
+name = "Check yesterday's orders"
+name_es = "Controlar los pedidos de ayer"
+kind = "job"
+share = 0.0
+route = ["datastore:lakehouse", "external:alerting"]
+# 200 tasks, one per slice of yesterday's data; 2 executor-seconds of checks each.
+job = { work_units = 400, tasks = 200, skew = 0, starts = [0] }
+# The table holds a year of orders, 12 GB a day (4,380 GB); the checks need one day of it.
+scan = { gb = 4380, range_share = 0.00274, span_days = 365 }
+
+[[tests]]
+id = "normal"
+name = "An ordinary night: the checks have 15 minutes"
+name_es = "Una noche normal: los controles tienen 15 minutos"
+duration_s = 1000
+
+[[tests]]
+id = "late-load"
+name = "The load lands late: the checks have 5 minutes"
+name_es = "La carga llega tarde: los controles tienen 5 minutos"
+hidden = true
+duration_s = 400
+pass = { job_deadline_s = 300 }
+
+[pass]
+error_rate = 0.001
+job_deadline_s = 900

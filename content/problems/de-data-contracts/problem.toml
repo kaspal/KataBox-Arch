@@ -1,0 +1,58 @@
+id = "de-data-contracts"
+number = 34
+set = 2
+track = "de"
+difficulty = "medium"
+title = "Data Contracts Between Teams"
+title_es = "Contratos de datos entre equipos"
+teaches = "Check every message against the agreed schema at publish, so a producer's breaking change fails at its own deploy and is retried there, instead of filling the consumer team's dead-letter queue"
+teaches_es = "Comprobar cada mensaje contra el esquema acordado al publicarlo, para que un cambio incompatible del productor falle en su propio despliegue y se reintente ahí, en vez de llenar la cola de mensajes fallidos del equipo consumidor"
+tags = ["queues", "dlq", "retries", "data-contracts"]
+requires = ["queue"]
+
+challenge_ratio = 0.65
+[nfr]
+peak_rps = 600
+p95_ms = 1000
+availability = 0.999
+budget_usd = 1600
+
+[[request_types]]
+id = "order"
+name = "Place an order (the Orders team publishes it, Billing invoices it)"
+name_es = "Hacer un pedido (el equipo de Pedidos lo publica, Facturación lo factura)"
+share = 0.5
+route = ["edge?", "compute:app", "broker", "worker", "datastore:write"]
+key_space = 5_000_000
+measure = "completion"
+
+[[request_types]]
+id = "invoice"
+name = "Open an invoice"
+name_es = "Abrir una factura"
+share = 0.5
+route = ["edge?", "compute:micro", "datastore"]
+key_space = 5_000_000
+key_skew = { zipf = 0.8 }
+
+[[tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+# The canary: a quarter of the Orders service's messages (the instances on the new build) carry
+# the renamed field from 20 s until the rollback at 50 s. The draw is per message, so a retried
+# order can land on an instance still on the old build, as behind a load balancer.
+[[tests]]
+id = "canary"
+name = "The Orders team's canary renames a field in a quarter of its messages for 30 s"
+name_es = "El canario del equipo de Pedidos renombra un campo en una cuarta parte de sus mensajes durante 30 s"
+hidden = true
+duration_s = 90
+chaos = [{ schema_change = { kind = "app", at = 20, share = 0.25, for = 30 } }]
+pass = { error_rate = 0.01, availability = 0.99 }
+
+[pass]
+error_rate = 0.001
+lost = 0
+dead_lettered = 0

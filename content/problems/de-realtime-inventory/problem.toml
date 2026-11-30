@@ -1,0 +1,53 @@
+id = "de-realtime-inventory"
+number = 37
+set = 2
+track = "de"
+difficulty = "hard"
+title = "Near-Real-Time Inventory"
+title_es = "Inventario casi en tiempo real"
+teaches = "Keep a stock read model fresh within seconds by applying every committed change from the database log as it happens, with a stream and consumers sized for a sale"
+teaches_es = "Mantener un modelo de lectura de stock fresco en segundos aplicando cada cambio confirmado del log de la base de datos en cuanto ocurre, con un stream y unos consumidores dimensionados para unas rebajas"
+tags = ["cdc", "freshness", "streams", "caching", "staleness"]
+requires = ["sql", "stream", "cache"]
+
+[nfr]
+peak_rps = 5050
+p95_ms = 500
+availability = 0.999
+budget_usd = 1200
+
+[[request_types]]
+id = "check"
+name = "Check an item's stock at a store"
+name_es = "Consultar el stock de un artículo en una tienda"
+share = 0.9901
+route = ["edge?", "compute", "cache?", "datastore:sql"]
+key_space = 200000
+key_skew = { zipf = 0.6 }
+
+[[request_types]]
+id = "change"
+name = "A sale or delivery changes an item's stock"
+name_es = "Una venta o una entrega cambia el stock de un artículo"
+share = 0.0099
+route = ["edge?", "compute", "datastore:write:sql", "cdc", "worker", "datastore:sql", "cache:write"]
+key_space = 200000
+key_skew = { zipf = 0.6 }
+measure = "completion"
+
+[[tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[tests]]
+id = "sale"
+name = "Weekend sale: twenty times the stock changes"
+name_es = "Rebajas de fin de semana: veinte veces los cambios de stock"
+hidden = true
+type_multipliers = { check = 2, change = 20 }
+
+[pass]
+error_rate = 0.001
+lost = 0
+stale_rate = 0.05

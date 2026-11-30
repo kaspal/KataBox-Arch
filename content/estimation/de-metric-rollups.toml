@@ -1,0 +1,23 @@
+# Estimation drills for Metric Rollups (Downsampling).
+
+[[drill]]
+id = "slots-for-month-panels"
+kind = "capacity"
+prompt = "A 30-day panel read from raw points takes about {read_s} s, and {panels} of them arrive every second. How many of the time-series database's slots do they keep busy? Answer in slots (count)."
+prompt_es = "Un panel de 30 días leído de los puntos en bruto tarda unos {read_s} s, y llegan {panels} por segundo. ¿Cuántos huecos de la base de series temporales mantienen ocupados? Responde en huecos (count)."
+inputs = { panels = 66, read_s = 1.44 }
+formula = "panels * read_s"
+unit = "count"
+solution = "{panels} a second × {read_s} s ≈ {answer} slots busy at once (Little's law), more than the 64 one instance has. The agents' writes need the same slots, so they queue behind the panels. Read from minute rollups, the same panels need a few milliseconds each."
+solution_es = "{panels} por segundo × {read_s} s ≈ {answer} huecos ocupados a la vez (ley de Little), más que los 64 que tiene una instancia. Las escrituras de los agentes necesitan los mismos huecos, así que hacen cola detrás de los paneles. Leídos de agregados por minuto, los mismos paneles tardan unos pocos milisegundos cada uno."
+
+[[drill]]
+id = "points-per-panel"
+kind = "storage"
+prompt = "A server's series gets a raw point every {interval_s} s. A 30-day panel covers {days} days. How many times fewer values does it read from one-minute rollups than from raw points? Answer as a count."
+prompt_es = "La serie de un servidor recibe un punto en bruto cada {interval_s} s. Un panel de 30 días abarca {days} días. ¿Cuántas veces menos valores lee de agregados de un minuto que de los puntos en bruto? Responde con un número (count)."
+inputs = { interval_s = 10, days = 30 }
+formula = "(days * 86400 / interval_s) / (days * 1440)"
+unit = "count"
+solution = "Raw: {days} × 86,400 / {interval_s} = 259,200 points per series. Rollups: {days} × 1,440 = 43,200 rows. That is {answer} times fewer, and the rollups are already added up, so a long panel reads rows instead of walking every hour of raw data."
+solution_es = "En bruto: {days} × 86 400 / {interval_s} = 259 200 puntos por serie. Agregados: {days} × 1440 = 43 200 filas. Son {answer} veces menos, y los agregados ya están sumados, así que un panel largo lee filas en vez de recorrer cada hora de datos en bruto."

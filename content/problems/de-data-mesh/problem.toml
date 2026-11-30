@@ -1,0 +1,116 @@
+id = "de-data-mesh"
+number = 40
+set = 2
+track = "de"
+difficulty = "hard"
+title = "Data Mesh Across Domains"
+title_es = "Data mesh entre dominios"
+teaches = "Give each domain its own stream, connector and warehouse, so one domain's outage or heavy month-end stays inside that domain instead of stalling every team on a shared platform"
+teaches_es = "Dar a cada dominio su propio stream, conector y almacén de datos, para que la caída o el cierre de mes pesado de un dominio se quede dentro de ese dominio en vez de atascar a todos los equipos en una plataforma compartida"
+tags = ["data-warehouse", "isolation", "noisy-neighbour", "streams", "availability"]
+requires = ["stream", "connector", "warehouse"]
+
+[nfr]
+peak_rps = 32
+p95_ms = 2000
+availability = 0.999
+budget_usd = 7000
+
+# Three domains. Orders and Logistics are large; Marketing is small, but at month-end its analysts
+# scan a year of campaign history. Each domain's requests enter through its own kind of compute
+# card (Orders: App Server, Marketing: Microservice, Logistics: Serverless), so the wiring, not
+# the route, decides which platform a domain's work reaches.
+[[request_types]]
+id = "orders-load"
+name = "Orders: load a batch of order events"
+name_es = "Pedidos: cargar un lote de eventos de pedidos"
+share = 0.2411
+route = ["edge?", "compute:app", "broker", "worker", "datastore:write:warehouse"]
+key_space = 1_000_000
+measure = "completion"
+
+[[request_types]]
+id = "orders-query"
+name = "Orders: run a dashboard query"
+name_es = "Pedidos: lanzar una consulta de panel"
+share = 0.2411
+route = ["edge?", "compute:app", "datastore:warehouse"]
+key_space = 1_000_000
+scan = { gb = 0.05, repeat_share = 0.0 }
+
+[[request_types]]
+id = "logistics-load"
+name = "Logistics: load a batch of shipment events"
+name_es = "Logística: cargar un lote de eventos de envíos"
+share = 0.2411
+route = ["edge?", "compute:serverless", "broker", "worker", "datastore:write:warehouse"]
+key_space = 1_000_000
+measure = "completion"
+
+[[request_types]]
+id = "logistics-query"
+name = "Logistics: run a dashboard query"
+name_es = "Logística: lanzar una consulta de panel"
+share = 0.2412
+route = ["edge?", "compute:serverless", "datastore:warehouse"]
+key_space = 1_000_000
+scan = { gb = 0.05, repeat_share = 0.0 }
+
+[[request_types]]
+id = "marketing-load"
+name = "Marketing: load a batch of campaign events"
+name_es = "Marketing: cargar un lote de eventos de campañas"
+share = 0.0175
+route = ["edge?", "compute:micro", "broker", "worker", "datastore:write:warehouse"]
+key_space = 1_000_000
+measure = "completion"
+
+[[request_types]]
+id = "marketing-query"
+name = "Marketing: run a dashboard query"
+name_es = "Marketing: lanzar una consulta de panel"
+share = 0.0175
+route = ["edge?", "compute:micro", "datastore:warehouse"]
+key_space = 1_000_000
+scan = { gb = 0.05, repeat_share = 0.0 }
+
+[[request_types]]
+id = "marketing-close"
+name = "Marketing: run a month-end analysis over a year of campaigns"
+name_es = "Marketing: lanzar un análisis de cierre de mes sobre un año de campañas"
+share = 0.0005
+route = ["edge?", "compute:micro", "datastore:warehouse"]
+key_space = 1_000_000
+scan = { gb = 10, repeat_share = 0.0 }
+
+[[tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+# No month-end analysis on a normal day.
+type_multipliers = { marketing-close = 0 }
+
+# A domain's dashboards fail while its warehouse is down; that domain's share is allowed, the
+# whole company's isn't. Loads wait in the stream and are retried, so the p95 limit is raised to
+# judge the errors, not the catch-up.
+[[tests]]
+id = "warehouse-down"
+name = "A warehouse is down for 30 s"
+name_es = "Un almacén de datos cae durante 30 s"
+hidden = true
+duration_s = 120
+type_multipliers = { marketing-close = 0 }
+chaos = [{ kill = { kind = "warehouse", at = 30, for = 30 } }]
+pass = { p95_ms = 60000, error_rate = 0.1, availability = 0.9 }
+
+[[tests]]
+id = "month-end"
+name = "Month-end: Marketing analyses a year of campaigns"
+name_es = "Cierre de mes: Marketing analiza un año de campañas"
+hidden = true
+duration_s = 180
+type_multipliers = { marketing-close = 3 }
+
+[pass]
+error_rate = 0.001
+lost = 0

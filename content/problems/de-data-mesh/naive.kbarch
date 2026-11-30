@@ -1,0 +1,197 @@
+{
+  "schema_version": 4,
+  "id": "de-data-mesh-naive",
+  "name": "Data mesh (first try)",
+  "problem_id": "de-data-mesh",
+  "nodes": [
+    {
+      "id": "users",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Teams and collectors",
+      "position": {
+        "x": 440,
+        "y": 0
+      },
+      "props": {
+        "timeout_ms": 60000
+      },
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer",
+      "position": {
+        "x": 440,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "orders",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Orders service",
+      "position": {
+        "x": 100,
+        "y": 340
+      },
+      "props": {
+        "instances": 2
+      },
+      "group_id": null
+    },
+    {
+      "id": "marketing",
+      "kind": "micro",
+      "flavour": "generic",
+      "label": "Marketing service",
+      "position": {
+        "x": 440,
+        "y": 340
+      },
+      "props": {
+        "instances": 2
+      },
+      "group_id": null
+    },
+    {
+      "id": "logistics",
+      "kind": "serverless",
+      "flavour": "aws_lambda",
+      "label": "Logistics service",
+      "position": {
+        "x": 780,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "stream",
+      "kind": "stream",
+      "flavour": "kafka",
+      "label": "Company events",
+      "position": {
+        "x": 440,
+        "y": 510
+      },
+      "props": {
+        "partitions": 12
+      },
+      "group_id": null
+    },
+    {
+      "id": "loader",
+      "kind": "connector",
+      "flavour": "kafka_connect",
+      "label": "Company loader",
+      "position": {
+        "x": 440,
+        "y": 680
+      },
+      "props": {
+        "instances": 3
+      },
+      "group_id": null
+    },
+    {
+      "id": "wh",
+      "kind": "warehouse",
+      "flavour": "snowflake",
+      "label": "Company warehouse",
+      "position": {
+        "x": 440,
+        "y": 850
+      },
+      "props": {
+        "instances": 2
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "users",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "lb",
+      "to": "orders",
+      "protocol": "http"
+    },
+    {
+      "id": "e2",
+      "from": "lb",
+      "to": "marketing",
+      "protocol": "http"
+    },
+    {
+      "id": "e3",
+      "from": "lb",
+      "to": "logistics",
+      "protocol": "http"
+    },
+    {
+      "id": "e4",
+      "from": "stream",
+      "to": "loader",
+      "protocol": "consume"
+    },
+    {
+      "id": "e5",
+      "from": "loader",
+      "to": "wh",
+      "protocol": "query"
+    },
+    {
+      "id": "e6",
+      "from": "orders",
+      "to": "stream",
+      "protocol": "publish"
+    },
+    {
+      "id": "e7",
+      "from": "orders",
+      "to": "wh",
+      "protocol": "query"
+    },
+    {
+      "id": "e8",
+      "from": "marketing",
+      "to": "stream",
+      "protocol": "publish"
+    },
+    {
+      "id": "e9",
+      "from": "marketing",
+      "to": "wh",
+      "protocol": "query"
+    },
+    {
+      "id": "e10",
+      "from": "logistics",
+      "to": "stream",
+      "protocol": "publish"
+    },
+    {
+      "id": "e11",
+      "from": "logistics",
+      "to": "wh",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

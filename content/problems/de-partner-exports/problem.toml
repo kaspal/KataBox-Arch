@@ -1,0 +1,51 @@
+id = "de-partner-exports"
+track = "de"
+number = 25
+set = 2
+difficulty = "easy"
+title = "Daily Partner Exports"
+title_es = "Exportaciones diarias para socios"
+teaches = "Run a nightly export as many parallel tasks, one file per partner, so the job fits its window with room for a slow night; one worker writing the files in turn has none"
+teaches_es = "Ejecutar una exportación nocturna como muchas tareas en paralelo, un fichero por socio, para que el trabajo quepa en su ventana con margen para una noche lenta; un solo proceso que escribe los ficheros de uno en uno no tiene ninguno"
+tags = ["batch", "deadlines", "object-storage", "scheduler", "etl"]
+requires = ["batch"]
+
+# Real time, not scaled: the export window is 30 minutes (1,800 s). The job is the only work:
+# no client traffic. The job's shape is the same in every test, so the hidden test slows the
+# partners' storage instead: every file upload takes 2 s longer, which a serial export pays
+# 600 times in a row.
+
+[nfr]
+peak_rps = 0
+p95_ms = 1000
+availability = 0.999
+budget_usd = 280
+
+[[request_types]]
+id = "export"
+name = "Write tonight's sales file for each partner"
+name_es = "Escribir el fichero de ventas de esta noche para cada socio"
+kind = "job"
+share = 0.0
+route = ["datastore:write:object"]
+# 600 partners, one task each: 1,200 executor-seconds in all. Zipf skew 0.5: the biggest
+# partner's file is about 25 s of work, most take 1 to 2 s.
+job = { work_units = 1200, tasks = 600, skew = 0.5, starts = [0] }
+
+[[tests]]
+id = "normal"
+name = "A regular night"
+name_es = "Una noche normal"
+duration_s = 1900
+
+[[tests]]
+id = "slow-uploads"
+name = "Partner storage is slow tonight: each upload takes 2 s longer"
+name_es = "El almacenamiento de los socios va lento esta noche: cada subida tarda 2 s más"
+hidden = true
+duration_s = 1900
+chaos = [{ latency = { kind = "object", add_ms = 2000, at = 0 } }]
+
+[pass]
+error_rate = 0.001
+job_deadline_s = 1800
