@@ -1,0 +1,106 @@
+{
+  "schema_version": 4,
+  "id": "de-reverse-etl-twist-half-budget",
+  "name": "Reverse ETL to a CRM (twist: Half the budget)",
+  "problem_id": "de-reverse-etl",
+  "nodes": [
+    {
+      "id": "sched",
+      "kind": "scheduler",
+      "flavour": "temporal",
+      "label": "Sync schedule",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {
+        "interval_s": 900
+      },
+      "group_id": null
+    },
+    {
+      "id": "queue",
+      "kind": "queue",
+      "flavour": "sqs",
+      "label": "Accounts to sync",
+      "position": {
+        "x": 0,
+        "y": 160
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "dlq",
+      "kind": "dlq",
+      "flavour": "generic",
+      "label": "Failed syncs",
+      "position": {
+        "x": 304,
+        "y": 160
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "sync",
+      "kind": "connector",
+      "flavour": "kafka_connect",
+      "label": "CRM sync",
+      "position": {
+        "x": 0,
+        "y": 320
+      },
+      "props": {
+        "concurrency": 6,
+        "instances": 1
+      },
+      "group_id": null
+    },
+    {
+      "id": "dwh",
+      "kind": "warehouse",
+      "flavour": "clickhouse",
+      "label": "Analytics warehouse",
+      "position": {
+        "x": 0,
+        "y": 480
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-sched-queue-publish",
+      "from": "sched",
+      "to": "queue",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-queue-sync-consume",
+      "from": "queue",
+      "to": "sync",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-queue-dlq-publish",
+      "from": "queue",
+      "to": "dlq",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-sync-dwh-query",
+      "from": "sync",
+      "to": "dwh",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "schema_version": 4,
+  "id": "de-retention-policies-twist-half-budget",
+  "name": "Retention and deletion policies (twist: Half the budget)",
+  "problem_id": "de-retention-policies",
+  "nodes": [
+    {
+      "id": "analysts",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Analysts",
+      "position": {
+        "x": 130,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Charts API",
+      "position": {
+        "x": 130,
+        "y": 170
+      },
+      "props": {
+        "instances": 1
+      },
+      "group_id": null
+    },
+    {
+      "id": "airflow",
+      "kind": "scheduler",
+      "flavour": "temporal",
+      "label": "Retention Schedule",
+      "position": {
+        "x": 520,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "tasks",
+      "kind": "queue",
+      "flavour": "sqs",
+      "label": "Delete Tasks",
+      "position": {
+        "x": 520,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "retention",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Retention Workers",
+      "position": {
+        "x": 520,
+        "y": 340
+      },
+      "props": {
+        "instances": 1
+      },
+      "group_id": null
+    },
+    {
+      "id": "snowflake",
+      "kind": "warehouse",
+      "flavour": "clickhouse",
+      "label": "Events Warehouse",
+      "position": {
+        "x": 325,
+        "y": 510
+      },
+      "props": {
+        "instances": 4
+      },
+      "group_id": null
+    },
+    {
+      "id": "events",
+      "kind": "lakehouse",
+      "flavour": "iceberg",
+      "label": "Event Tables",
+      "position": {
+        "x": 325,
+        "y": 680
+      },
+      "props": {
+        "partitioning": "day",
+        "stored_tb": 7.2
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-analysts-api-http",
+      "from": "analysts",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api-snowflake-query",
+      "from": "api",
+      "to": "snowflake",
+      "protocol": "query"
+    },
+    {
+      "id": "e-airflow-tasks-publish",
+      "from": "airflow",
+      "to": "tasks",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-tasks-retention-consume",
+      "from": "tasks",
+      "to": "retention",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-retention-snowflake-query",
+      "from": "retention",
+      "to": "snowflake",
+      "protocol": "query"
+    },
+    {
+      "id": "e-snowflake-events-query",
+      "from": "snowflake",
+      "to": "events",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

@@ -1,0 +1,19 @@
+[[twist]]
+id = "crash-in-burst"
+title = "A worker crashes in the burst"
+title_es = "Se cae un worker en la avalancha"
+brief = "This time the first thumbnailer card dies twenty seconds in, at the very moment an upload burst triples the traffic for fifteen seconds, and it stays down for thirty seconds. What is left has to carry the burst and the jobs the dead card was holding. Size for the worst moment rather than the average one, and remember when those held jobs come back."
+brief_es = "Esta vez la primera tarjeta de miniaturas se cae a los veinte segundos, justo cuando una avalancha de subidas triplica el tráfico durante quince segundos, y sigue caída treinta segundos. Lo que queda tiene que cargar con la avalancha y con las tareas que tenía la tarjeta caída. Dimensiona para el peor momento y no para el promedio, y recuerda cuándo vuelven esas tareas retenidas."
+tests = [
+  { id = "normal", name = "Normal day", name_es = "Un día normal" },
+  { id = "burst", name = "Upload burst", name_es = "Una avalancha de subidas", hidden = true, traffic = { spike = { at = 20, x = 3, for = 10 } }, pass = { p95_ms = 20000 } },
+  { id = "crash-in-burst", name = "A worker crashes in the burst", name_es = "Se cae un worker en la avalancha", hidden = true, duration_s = 120, traffic = { spike = { at = 20, x = 3, for = 15 } }, chaos = [{ kill = { kind = "worker", at = 20, for = 30 } }], pass = { p95_ms = 20000 } },
+]
+
+[[twist]]
+id = "eu-only"
+title = "Photos stay in the EU"
+title_es = "Las fotos se quedan en la UE"
+brief = "The app signs up a European school network, and its rules say pupils' photos may only be stored in the EU, including the jobs that carry them while thumbnails are made. The traffic and the budget are the same. Follow one photo from upload to thumbnail and note every card that holds it on the way."
+brief_es = "La app firma con una red de escuelas europeas, y sus normas dicen que las fotos de los alumnos solo pueden guardarse en la UE, incluidas las tareas que las llevan mientras se hacen las miniaturas. El tráfico y el presupuesto son los mismos. Sigue una foto desde la subida hasta la miniatura y apunta cada tarjeta que la guarda por el camino."
+residency = "eu"

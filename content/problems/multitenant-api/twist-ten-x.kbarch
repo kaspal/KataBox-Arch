@@ -1,0 +1,182 @@
+{
+  "schema_version": 4,
+  "id": "multitenant-api-twist-ten-x",
+  "name": "Multi-Tenant SaaS API (twist: Ten times the traffic)",
+  "problem_id": "multitenant-api",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "partner_server",
+      "label": "Tenants' apps",
+      "position": {
+        "x": 260,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer",
+      "position": {
+        "x": 260,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "limiter",
+      "kind": "ratelimit",
+      "flavour": "redis_token_bucket",
+      "label": "Per-tenant limits",
+      "position": {
+        "x": 260,
+        "y": 340
+      },
+      "props": {
+        "limit_rps": 100,
+        "burst": 200
+      },
+      "group_id": null
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "nodejs",
+      "label": "SaaS API",
+      "position": {
+        "x": 260,
+        "y": 510
+      },
+      "props": {
+        "instances": 30,
+        "bulkhead": true
+      },
+      "group_id": null
+    },
+    {
+      "id": "db",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Tenant data",
+      "position": {
+        "x": 130,
+        "y": 680
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "reports",
+      "kind": "micro",
+      "flavour": "generic",
+      "label": "Report engine",
+      "position": {
+        "x": 390,
+        "y": 680
+      },
+      "props": {
+        "service_ms": 400,
+        "instances": 8
+      },
+      "group_id": null
+    },
+    {
+      "id": "db_r1",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Tenant data (replica 1)",
+      "position": {
+        "x": 0,
+        "y": 850
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "db_r2",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Tenant data (replica 2)",
+      "position": {
+        "x": 300,
+        "y": 850
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "db_r3",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Tenant data (replica 3)",
+      "position": {
+        "x": 600,
+        "y": 850
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "client",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "lb",
+      "to": "limiter",
+      "protocol": "http"
+    },
+    {
+      "id": "e2",
+      "from": "limiter",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e3",
+      "from": "api",
+      "to": "db",
+      "protocol": "query"
+    },
+    {
+      "id": "e4",
+      "from": "api",
+      "to": "reports",
+      "protocol": "http"
+    },
+    {
+      "id": "e5",
+      "from": "db",
+      "to": "db_r1",
+      "protocol": "replicate"
+    },
+    {
+      "id": "e6",
+      "from": "db",
+      "to": "db_r2",
+      "protocol": "replicate"
+    },
+    {
+      "id": "e7",
+      "from": "db",
+      "to": "db_r3",
+      "protocol": "replicate"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

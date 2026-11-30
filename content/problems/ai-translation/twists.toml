@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the traffic"
+title_es = "Diez veces el tráfico"
+brief = "The marketplace opens in ten new countries: ten times the buyers and ten times the new listings, while your Claude account keeps its tier of 450,000 tokens a minute. The big sale and the catalogue import still happen. Think about which part of the load grows tenfold at the model, and which doesn't."
+brief_es = "El marketplace abre en diez países nuevos: diez veces los compradores y diez veces los anuncios nuevos, mientras tu cuenta de Claude mantiene su nivel de 450.000 tokens por minuto. La gran rebaja y la importación del catálogo siguen ocurriendo. Piensa en qué parte de la carga crece diez veces en el modelo, y cuál no."
+traffic_x = 10
+budget_x = 4
+
+[[twist]]
+id = "eu-translations"
+title = "Texts stay in the EU"
+title_es = "Los textos se quedan en la UE"
+brief = "Sellers in Europe now sign a contract that says their listings, and their translations, are stored and processed only in the EU. A text passes through more than one card between the seller and the buyer's screen. Think about every place a text or its translation is kept or computed, live and in batch."
+brief_es = "Los vendedores en Europa firman ahora un contrato que dice que sus anuncios, y sus traducciones, se guardan y se procesan solo en la UE. Un texto pasa por más de una tarjeta entre el vendedor y la pantalla del comprador. Piensa en cada lugar donde se guarda o se calcula un texto o su traducción, en vivo y por lotes."
+residency = "eu"

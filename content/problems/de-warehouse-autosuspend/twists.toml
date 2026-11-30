@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the managers"
+title_es = "Diez veces los responsables"
+brief = "The dashboards roll out to every region's store managers, and each wave of loads is ten times as large; month-end is still three and a half times that. The waves still last half a minute, with the warehouse idle in between. Think about the scan rate the warehouse needs during a wave, and what you pay for it while nobody is looking."
+brief_es = "Los dashboards llegan a los responsables de tienda de todas las zonas, y cada oleada de cargas es diez veces mayor; el cierre de mes sigue siendo tres veces y media eso. Las oleadas siguen durando medio minuto, con el almacén parado entre ellas. Piensa qué ritmo de lectura necesita el almacén durante una oleada, y cuánto pagas por él mientras nadie mira."
+traffic_x = 10
+budget_x = 8
+
+[[twist]]
+id = "eu-only"
+title = "EU data stays in the EU"
+title_es = "Los datos de la UE se quedan en la UE"
+brief = "The retailer opens stores in Europe, and the sales data behind those dashboards may only be stored and queried in EU Regions. Every tile's query must keep its data in Regions tagged eu. Think about where the warehouse lives, and whether the way it sleeps between waves has to change."
+brief_es = "La cadena abre tiendas en Europa, y los datos de ventas que hay detrás de esos dashboards solo pueden guardarse y consultarse en regiones de la UE. La consulta de cada panel debe mantener sus datos en regiones etiquetadas eu. Piensa dónde vive el almacén, y si tiene que cambiar su forma de dormir entre oleadas."
+residency = "eu"

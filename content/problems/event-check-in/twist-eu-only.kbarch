@@ -1,0 +1,124 @@
+{
+  "schema_version": 4,
+  "id": "event-check-in-twist-eu-only",
+  "name": "Event check-in (twist: Tickets stay in the EU)",
+  "problem_id": "event-check-in",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "mobile",
+      "label": "Gate Scanners",
+      "position": {
+        "x": 300,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load Balancer",
+      "position": {
+        "x": 300,
+        "y": 170
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Check-In Service",
+      "position": {
+        "x": 300,
+        "y": 340
+      },
+      "props": {
+        "instances": 4
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "tickets",
+      "kind": "cache",
+      "flavour": "redis",
+      "label": "Valid Tickets Cache",
+      "position": {
+        "x": 100,
+        "y": 510
+      },
+      "props": {
+        "memory_gb": 4,
+        "ttl_s": 43200
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "db",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Tickets DB",
+      "position": {
+        "x": 500,
+        "y": 510
+      },
+      "props": {
+        "conditional_writes": true
+      },
+      "group_id": "eu"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-client-lb-http",
+      "from": "client",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e-lb-app-http",
+      "from": "lb",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-tickets-query",
+      "from": "app",
+      "to": "tickets",
+      "protocol": "query"
+    },
+    {
+      "id": "e-app-db-query",
+      "from": "app",
+      "to": "db",
+      "protocol": "query"
+    }
+  ],
+  "groups": [
+    {
+      "id": "eu",
+      "kind": "region",
+      "label": "eu-west",
+      "position": {
+        "x": 60,
+        "y": 130
+      },
+      "size": {
+        "w": 680,
+        "h": 500
+      },
+      "parent_id": null,
+      "region_tag": "eu"
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the drivers"
+title_es = "Diez veces los conductores"
+brief = "A car maker builds your maps into every new dashboard, and traffic grows to 40,000 requests a second, 100,000 at rush hour. The traffic feed is no faster than before and can still go down for 40 seconds. Check which bills grow with every request, and which parts need more room to walk the road graph."
+brief_es = "Un fabricante de coches integra tus mapas en todos sus salpicaderos nuevos, y el tráfico sube a 40.000 peticiones por segundo, 100.000 en hora punta. El feed de tráfico no es más rápido que antes y puede seguir cayendo durante 40 segundos. Revisa qué facturas crecen con cada petición y qué partes necesitan más margen para recorrer el grafo de carreteras."
+traffic_x = 10
+budget_x = 8
+
+[[twist]]
+id = "eu-maps"
+title = "Routes stay in the EU"
+title_es = "Las rutas se quedan en la UE"
+brief = "A European fleet company becomes your main customer, and its contract says its drivers' routes and the map data behind them must stay in Regions in the EU. Tiles, routes, rush hour and the feed outage are the same as before. Decide where the map storage, the road graph and the routers run now."
+brief_es = "Una empresa europea de flotas se convierte en tu cliente principal, y su contrato dice que las rutas de sus conductores y los datos del mapa que hay detrás deben quedarse en regiones de la UE. Los mosaicos, las rutas, la hora punta y la caída del feed son los mismos que antes. Decide dónde corren ahora el almacenamiento del mapa, el grafo de carreteras y los routers."
+residency = "eu"

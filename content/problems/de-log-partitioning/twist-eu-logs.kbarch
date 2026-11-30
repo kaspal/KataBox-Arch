@@ -1,0 +1,110 @@
+{
+  "schema_version": 4,
+  "id": "de-log-partitioning-twist-eu-logs",
+  "name": "Log search, partitioned by day (twist: Logs stay in the EU)",
+  "problem_id": "de-log-partitioning",
+  "nodes": [
+    {
+      "id": "engineers",
+      "kind": "client",
+      "flavour": "web",
+      "label": "engineers",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {
+        "timeout_ms": 60000
+      },
+      "group_id": null
+    },
+    {
+      "id": "search-api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "search-api",
+      "position": {
+        "x": 608,
+        "y": 0
+      },
+      "props": {
+        "instances": 2
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "bigquery",
+      "kind": "warehouse",
+      "flavour": "bigquery",
+      "label": "bigquery",
+      "position": {
+        "x": 1216,
+        "y": 0
+      },
+      "props": {
+        "instances": 1,
+        "concurrency": 32
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "logs",
+      "kind": "lakehouse",
+      "flavour": "iceberg",
+      "label": "logs",
+      "position": {
+        "x": 1216,
+        "y": 112
+      },
+      "props": {
+        "partitioning": "day",
+        "compaction": "daily",
+        "stored_tb": 0.04
+      },
+      "group_id": "eu"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-engineers-search-api-http",
+      "from": "engineers",
+      "to": "search-api",
+      "protocol": "http"
+    },
+    {
+      "id": "e-search-api-bigquery-query",
+      "from": "search-api",
+      "to": "bigquery",
+      "protocol": "query"
+    },
+    {
+      "id": "e-bigquery-logs-query",
+      "from": "bigquery",
+      "to": "logs",
+      "protocol": "query"
+    }
+  ],
+  "groups": [
+    {
+      "id": "eu",
+      "kind": "region",
+      "label": "eu-west",
+      "position": {
+        "x": 568,
+        "y": -50
+      },
+      "size": {
+        "w": 888,
+        "h": 282
+      },
+      "parent_id": null,
+      "region_tag": "eu"
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

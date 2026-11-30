@@ -1,0 +1,153 @@
+{
+  "schema_version": 4,
+  "id": "ai-image-generation-twist-gpu-lost",
+  "name": "Image generation queue (twist: A GPU card fails)",
+  "problem_id": "ai-image-generation",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Web and mobile apps",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Image API",
+      "position": {
+        "x": 0,
+        "y": 112
+      },
+      "props": {
+        "instances": 1
+      },
+      "group_id": null
+    },
+    {
+      "id": "queue",
+      "kind": "queue",
+      "flavour": "rabbitmq",
+      "label": "Image jobs (priority)",
+      "position": {
+        "x": 0,
+        "y": 224
+      },
+      "props": {
+        "priority": true,
+        "max_retries": 6
+      },
+      "group_id": null
+    },
+    {
+      "id": "workers",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "GPU job workers",
+      "position": {
+        "x": 0,
+        "y": 336
+      },
+      "props": {
+        "concurrency": 64
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpus",
+      "kind": "infer",
+      "flavour": "triton",
+      "label": "Image model (Triton)",
+      "position": {
+        "x": 0,
+        "y": 448
+      },
+      "props": {
+        "model_type": "chat",
+        "instances": 1
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpus2",
+      "kind": "infer",
+      "flavour": "triton",
+      "label": "gpus2",
+      "position": {
+        "x": 304,
+        "y": 448
+      },
+      "props": {
+        "instances": 1,
+        "model_type": "chat"
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpus3",
+      "kind": "infer",
+      "flavour": "triton",
+      "label": "gpus3",
+      "position": {
+        "x": 304,
+        "y": 560
+      },
+      "props": {
+        "instances": 1,
+        "model_type": "chat"
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-client-app-http",
+      "from": "client",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-queue-publish",
+      "from": "app",
+      "to": "queue",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-queue-workers-consume",
+      "from": "queue",
+      "to": "workers",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-workers-gpus-http",
+      "from": "workers",
+      "to": "gpus",
+      "protocol": "http"
+    },
+    {
+      "id": "e-workers-gpus2-http",
+      "from": "workers",
+      "to": "gpus2",
+      "protocol": "http"
+    },
+    {
+      "id": "e-workers-gpus3-http",
+      "from": "workers",
+      "to": "gpus3",
+      "protocol": "http"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

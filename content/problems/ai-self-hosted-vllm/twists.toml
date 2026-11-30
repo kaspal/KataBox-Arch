@@ -1,0 +1,30 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the chats"
+title_es = "Diez veces los chats"
+brief = "The assistant becomes the default in the company's office suite, and ten times as many messages arrive, with the same doubled peak and the same lost card. The budget grows only five times. Think about what a GPU can still give you before you buy another one."
+brief_es = "El asistente pasa a ser el predeterminado en la suite ofimática de la empresa, y llegan diez veces más mensajes, con el mismo pico doble y la misma tarjeta perdida. El presupuesto solo crece cinco veces. Piensa qué te puede dar todavía una GPU antes de comprar otra."
+traffic_x = 10
+budget_x = 5
+
+[[twist]]
+id = "lost-at-peak"
+title = "A GPU card is lost at the peak"
+title_es = "Se pierde una tarjeta de GPU en el pico"
+brief = "This time the GPU card fails in the middle of the two-minute peak, not on a normal day, and stays down until the peak is over. The answers must still come, with at most 2% errors. Think about what your pool has left when the peak and the lost card come together."
+brief_es = "Esta vez la tarjeta de GPU falla en mitad del pico de dos minutos, no en un día normal, y no vuelve hasta que termina el pico. Las respuestas tienen que seguir llegando, con un 2% de errores como mucho. Piensa qué le queda a tu grupo cuando el pico y la tarjeta perdida llegan juntos."
+
+[[twist.tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[twist.tests]]
+id = "double-lost"
+name = "Twice the traffic, and a GPU card is lost"
+name_es = "El doble de tráfico, y se pierde una tarjeta de GPU"
+hidden = true
+duration_s = 150
+traffic = { spike = { at = 20, x = 2, for = 120 } }
+chaos = [{ kill = { kind = "infer", at = 40, for = 100 } }]
+pass = { error_rate = 0.02, availability = 0.98 }

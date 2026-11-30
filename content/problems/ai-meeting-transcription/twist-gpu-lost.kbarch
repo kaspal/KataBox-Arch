@@ -1,0 +1,109 @@
+{
+  "schema_version": 4,
+  "id": "ai-meeting-transcription-twist-gpu-lost",
+  "name": "Meeting transcription (twist: A GPU card fails)",
+  "problem_id": "ai-meeting-transcription",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Meeting apps",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {
+        "retries": 2,
+        "backoff_ms": 50,
+        "jitter": "full"
+      },
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer",
+      "position": {
+        "x": 0,
+        "y": 112
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Transcription API",
+      "position": {
+        "x": 0,
+        "y": 224
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "gpus",
+      "kind": "infer",
+      "flavour": "triton",
+      "label": "Speech model (Triton)",
+      "position": {
+        "x": 0,
+        "y": 336
+      },
+      "props": {
+        "model_type": "chat"
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpus2",
+      "kind": "infer",
+      "flavour": "triton",
+      "label": "gpus2",
+      "position": {
+        "x": 304,
+        "y": 336
+      },
+      "props": {
+        "model_type": "chat"
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-client-lb-http",
+      "from": "client",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e-lb-app-http",
+      "from": "lb",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-gpus-http",
+      "from": "app",
+      "to": "gpus",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-gpus2-http",
+      "from": "app",
+      "to": "gpus2",
+      "protocol": "http"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

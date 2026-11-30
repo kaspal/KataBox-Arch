@@ -1,0 +1,17 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the buyers"
+title_es = "Diez veces los compradores"
+brief = "The bundle now launches worldwide at the same minute, and ten million people are waiting instead of one. Every buyer still has to get a turn within a minute, and nobody may be dropped. Think about which part of your line gets faster when you add machines, and which part doesn't."
+brief_es = "El paquete ahora sale a la venta en todo el mundo en el mismo minuto, y esperan diez millones de personas en lugar de una. Cada comprador tiene que tener su turno en menos de un minuto, y no se puede perder a nadie. Piensa qué parte de tu fila va más rápido al añadir máquinas y qué parte no."
+traffic_x = 10
+budget_x = 6
+
+[[twist]]
+id = "db-restart"
+title = "The database restarts mid-sale"
+title_es = "La base de datos se reinicia en plena venta"
+brief = "The checkout database restarts for a few seconds after a patch, and the line doesn't stop for it. A buyer who reaches the front while it is down must keep their place, not be dropped. Waiting out the restart is allowed: before the sale, a finished checkout may now take up to 15 seconds at the p95. Think about how many times an admission is tried, and how long those tries last."
+brief_es = "La base de datos de pagos se reinicia unos segundos tras un parche, y la fila no se detiene por ello. Un comprador que llega al frente mientras está caída tiene que conservar su sitio, no perderse. Se permite esperar a que termine el reinicio: antes de la venta, un pago terminado puede tardar ahora hasta 15 segundos en el p95. Piensa cuántas veces se intenta una admisión y cuánto duran esos intentos."
+chaos = [{ kill = { kind = "sql", at = 50, for = 8 } }]
+pass = { p95_ms = 15000 }

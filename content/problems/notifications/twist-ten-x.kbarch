@@ -1,0 +1,132 @@
+{
+  "schema_version": 4,
+  "id": "notifications-twist-ten-x",
+  "name": "Notifications (twist: Ten times the notifications)",
+  "problem_id": "notifications",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Product services",
+      "position": {
+        "x": 130,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Notify API",
+      "position": {
+        "x": 130,
+        "y": 170
+      },
+      "props": {
+        "instances": 8
+      },
+      "group_id": null
+    },
+    {
+      "id": "queue",
+      "kind": "queue",
+      "flavour": "sqs",
+      "label": "Outbox",
+      "position": {
+        "x": 0,
+        "y": 340
+      },
+      "props": {
+        "max_retries": 10,
+        "max_depth": 2000000
+      },
+      "group_id": null
+    },
+    {
+      "id": "dlq",
+      "kind": "dlq",
+      "flavour": "generic",
+      "label": "Dead letters",
+      "position": {
+        "x": 260,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "senders",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Senders 1",
+      "position": {
+        "x": 130,
+        "y": 510
+      },
+      "props": {
+        "concurrency": 64,
+        "instances": 64,
+        "service_ms": 5
+      },
+      "group_id": null
+    },
+    {
+      "id": "senders-2",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Senders 2",
+      "position": {
+        "x": 390,
+        "y": 510
+      },
+      "props": {
+        "concurrency": 64,
+        "instances": 64,
+        "service_ms": 5
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "client",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "api",
+      "to": "queue",
+      "protocol": "publish"
+    },
+    {
+      "id": "e2",
+      "from": "queue",
+      "to": "senders",
+      "protocol": "consume"
+    },
+    {
+      "id": "e3",
+      "from": "queue",
+      "to": "dlq",
+      "protocol": "publish"
+    },
+    {
+      "id": "e4",
+      "from": "queue",
+      "to": "senders-2",
+      "protocol": "consume"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

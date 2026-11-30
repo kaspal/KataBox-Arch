@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the traffic"
+title_es = "Diez veces el tráfico"
+brief = "The app goes global, and an ordinary evening now brings ten times the likes and the reads. When a celebrity posts, almost half of it still lands on one post. More App Servers and more aggregators are the easy part; think about the one place every like and every read of that post ends up, and whether splitting it helps a single key."
+brief_es = "La app se vuelve global, y una tarde cualquiera trae ahora diez veces los «me gusta» y las lecturas. Cuando publica una famosa, casi la mitad sigue cayendo en una sola publicación. Más servidores de aplicación y más agregadores es la parte fácil; piensa en el único sitio al que llegan todos los «me gusta» y todas las lecturas de esa publicación, y en si repartirlo ayuda a una sola clave."
+traffic_x = 10
+budget_x = 6
+
+[[twist]]
+id = "eu-data"
+title = "Likes stay in the EU"
+title_es = "Los «me gusta» se quedan en la UE"
+brief = "A regulator rules that who liked what is personal data for your European users, and it must be stored and processed only in EU Regions. That covers every card that holds a like or a counter on its way through, not only the final store. Decide where your design runs, with the same tests and the same budget."
+brief_es = "Un regulador decide que quién dio «me gusta» a qué es un dato personal de tus usuarios europeos, y que solo se puede guardar y procesar en regiones de la UE. Eso abarca cada tarjeta que guarda un «me gusta» o un contador a su paso, no solo el almacén final. Decide dónde funciona tu diseño, con las mismas pruebas y el mismo presupuesto."
+residency = "eu"

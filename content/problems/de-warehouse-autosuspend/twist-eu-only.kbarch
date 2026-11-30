@@ -1,0 +1,87 @@
+{
+  "schema_version": 4,
+  "id": "de-warehouse-autosuspend-twist-eu-only",
+  "name": "Warehouse Auto-Suspend for Cost (twist: EU data stays in the EU)",
+  "problem_id": "de-warehouse-autosuspend",
+  "nodes": [
+    {
+      "id": "managers",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Store managers",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {
+        "rps": 6
+      },
+      "group_id": null
+    },
+    {
+      "id": "bi",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Dashboard service",
+      "position": {
+        "x": 304,
+        "y": 0
+      },
+      "props": {
+        "instances": 2
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "wh",
+      "kind": "warehouse",
+      "flavour": "snowflake",
+      "label": "Sales warehouse",
+      "position": {
+        "x": 608,
+        "y": 0
+      },
+      "props": {
+        "instances": 3
+      },
+      "group_id": "eu"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-managers-bi-http",
+      "from": "managers",
+      "to": "bi",
+      "protocol": "http"
+    },
+    {
+      "id": "e-bi-wh-query",
+      "from": "bi",
+      "to": "wh",
+      "protocol": "query"
+    }
+  ],
+  "groups": [
+    {
+      "id": "eu",
+      "kind": "region",
+      "label": "eu-central",
+      "position": {
+        "x": 244,
+        "y": -60
+      },
+      "size": {
+        "w": 624,
+        "h": 200
+      },
+      "parent_id": null,
+      "region_tag": "eu"
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

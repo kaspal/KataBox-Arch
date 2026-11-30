@@ -1,0 +1,15 @@
+[[twist]]
+id = "eu-data"
+title = "Listings stay in the EU"
+title_es = "Los anuncios se quedan en la UE"
+brief = "The marketplace now serves only European sellers, and a new regulation says their listings and the searches over them may be stored and processed only in EU Regions. Every place a listing passes through counts, not just the main database. Find each one in your design and decide where it lives."
+brief_es = "El marketplace ahora atiende solo a vendedores europeos, y una nueva regulación dice que sus anuncios y las búsquedas sobre ellos solo pueden guardarse y procesarse en regiones de la UE. Cuenta cada lugar por el que pasa un anuncio, no solo la base de datos principal. Encuentra cada uno en tu diseño y decide dónde vive."
+residency = "eu"
+
+[[twist]]
+id = "cache-restart"
+title = "The cache restarts at peak"
+title_es = "La caché se reinicia en hora punta"
+brief = "A maintenance window goes wrong: in every test, the query cache is emptied at the busiest moment. For a few seconds every search is a miss, and thousands of shoppers ask for the same popular queries at once. Think about what reaches the search engine in those seconds, and how your design gets back to normal."
+brief_es = "Una ventana de mantenimiento sale mal: en cada prueba, la caché de consultas se vacía en el momento de más carga. Durante unos segundos cada búsqueda es un fallo, y miles de compradores piden a la vez las mismas consultas populares. Piensa en qué llega al motor de búsqueda en esos segundos y cómo vuelve tu diseño a la normalidad."
+chaos = [{ flush = { kind = "cache", all = true, at = 20 } }]

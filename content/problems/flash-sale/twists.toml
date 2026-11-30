@@ -1,0 +1,16 @@
+[[twist]]
+id = "payment-outage"
+title = "The payment provider goes down"
+title_es = "Se cae el proveedor de pagos"
+brief = "Twenty seconds into every test, the payment provider stops answering for half a minute. Buyers have already been told their order is in, so every one of those orders still has to be charged and recorded once the provider is back. Think about what happens to an order that fails, how many times it is tried again, and how long it waits between tries."
+brief_es = "A los veinte segundos de cada prueba, el proveedor de pagos deja de responder durante medio minuto. A los compradores ya se les dijo que su pedido está dentro, así que cada uno de esos pedidos tiene que cobrarse y registrarse cuando vuelva el proveedor. Piensa qué le pasa a un pedido que falla, cuántas veces se vuelve a intentar y cuánto espera entre intentos."
+chaos = [{ external = { name = "payment", at = 20, for = 30, down = true } }]
+
+[[twist]]
+id = "region-lost"
+title = "A Region goes dark"
+title_es = "Se apaga una región"
+brief = "Twenty seconds into every test, the Region that holds your orders database drops off the network for half a minute. Fans keep buying, and the orders already waiting in that Region can't be charged until it returns. Think about where checkout and the order records could continue, how buyers would reach them, and what happens to orders caught on the dark side."
+brief_es = "A los veinte segundos de cada prueba, la región que aloja tu base de datos de pedidos se cae de la red durante medio minuto. Los fans siguen comprando, y los pedidos que ya esperaban en esa región no pueden cobrarse hasta que vuelva. Piensa dónde podrían continuar el pago y los registros de pedidos, cómo llegarían a ellos los compradores y qué pasa con los pedidos atrapados en el lado apagado."
+budget_x = 2
+chaos = [{ partition = { zone = "@primary", at = 20, for = 30 } }]

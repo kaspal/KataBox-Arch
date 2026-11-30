@@ -1,0 +1,132 @@
+{
+  "schema_version": 4,
+  "id": "ai-multimodal-search-twist-viral-holiday",
+  "name": "Multimodal search (twist: A viral photo on a holiday)",
+  "problem_id": "ai-multimodal-search",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Shoppers",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {
+        "rps": 150
+      },
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer",
+      "position": {
+        "x": 0,
+        "y": 112
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Search API",
+      "position": {
+        "x": 0,
+        "y": 224
+      },
+      "props": {
+        "instances": 10
+      },
+      "group_id": null
+    },
+    {
+      "id": "encoder",
+      "kind": "infer",
+      "flavour": "triton",
+      "label": "Image and text encoder",
+      "position": {
+        "x": 304,
+        "y": 336
+      },
+      "props": {
+        "instances": 3,
+        "model_type": "embed"
+      },
+      "group_id": null
+    },
+    {
+      "id": "index",
+      "kind": "vector",
+      "flavour": "qdrant",
+      "label": "Product vectors",
+      "position": {
+        "x": 0,
+        "y": 336
+      },
+      "props": {
+        "shards": 6,
+        "vectors_m": 100
+      },
+      "group_id": null
+    },
+    {
+      "id": "ranker",
+      "kind": "infer",
+      "flavour": "triton",
+      "label": "Re-ranker",
+      "position": {
+        "x": 0,
+        "y": 448
+      },
+      "props": {
+        "instances": 3,
+        "model_type": "classify"
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-client-lb-http",
+      "from": "client",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e-lb-api-http",
+      "from": "lb",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api-encoder-grpc",
+      "from": "api",
+      "to": "encoder",
+      "protocol": "grpc"
+    },
+    {
+      "id": "e-api-index-query",
+      "from": "api",
+      "to": "index",
+      "protocol": "query"
+    },
+    {
+      "id": "e-api-ranker-grpc",
+      "from": "api",
+      "to": "ranker",
+      "protocol": "grpc"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

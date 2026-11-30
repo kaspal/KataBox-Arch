@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the traffic"
+title_es = "Diez veces el tráfico"
+brief = "The app signs a deal with a large telecom, and peak traffic grows to 60,000 requests a second, 6,000 of them updates. The budget grows five times. Reads can be answered in every Region; think about where every write still has to go, how long it holds a slot on the way, and what is left when a Region is gone."
+brief_es = "La app firma un acuerdo con una gran operadora y el tráfico pico sube a 60 000 peticiones por segundo, 6000 de ellas actualizaciones. El presupuesto crece cinco veces. Las lecturas se pueden responder en cada región; piensa en adónde tiene que ir todavía cada escritura, cuánto tiempo ocupa un hueco por el camino y qué queda cuando falta una región."
+traffic_x = 10
+budget_x = 5
+
+[[twist]]
+id = "eu-only"
+title = "Accounts stay in the EU"
+title_es = "Las cuentas se quedan en la UE"
+brief = "The app now serves only European users, and a new regulation says account data may be stored and processed only in EU Regions. A whole Region can still go dark or be cut off. Think about which Regions you can use now, and whether your design still survives losing one."
+brief_es = "La app ahora atiende solo a usuarios europeos, y una nueva regulación dice que los datos de las cuentas solo pueden guardarse y procesarse en regiones de la UE. Una región entera puede seguir apagándose o quedarse aislada. Piensa en qué regiones puedes usar ahora y si tu diseño sigue sobreviviendo a perder una."
+residency = "eu"

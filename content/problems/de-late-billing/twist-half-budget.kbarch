@@ -1,0 +1,128 @@
+{
+  "schema_version": 4,
+  "id": "de-late-billing-twist-half-budget",
+  "name": "Hourly windows that accept late events (twist: Half the budget)",
+  "problem_id": "de-late-billing",
+  "nodes": [
+    {
+      "id": "apis",
+      "kind": "client",
+      "flavour": "partner_server",
+      "label": "Customers' API calls",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer",
+      "position": {
+        "x": 0,
+        "y": 160
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "gateway",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Metering service",
+      "position": {
+        "x": 0,
+        "y": 320
+      },
+      "props": {
+        "instances": 1
+      },
+      "group_id": null
+    },
+    {
+      "id": "usage",
+      "kind": "stream",
+      "flavour": "kafka",
+      "label": "Usage events",
+      "position": {
+        "x": 0,
+        "y": 480
+      },
+      "props": {
+        "partitions": 8
+      },
+      "group_id": null
+    },
+    {
+      "id": "billing",
+      "kind": "streamproc",
+      "flavour": "flink",
+      "label": "Hourly usage totals",
+      "position": {
+        "x": 0,
+        "y": 640
+      },
+      "props": {
+        "window": "tumbling",
+        "window_s": 30,
+        "allowed_lateness_s": 60,
+        "instances": 1
+      },
+      "group_id": null
+    },
+    {
+      "id": "invoices",
+      "kind": "sql",
+      "flavour": "aurora_postgresql",
+      "label": "Invoice lines",
+      "position": {
+        "x": 0,
+        "y": 800
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-apis-lb-http",
+      "from": "apis",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e-lb-gateway-http",
+      "from": "lb",
+      "to": "gateway",
+      "protocol": "http"
+    },
+    {
+      "id": "e-gateway-usage-publish",
+      "from": "gateway",
+      "to": "usage",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-usage-billing-consume",
+      "from": "usage",
+      "to": "billing",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-billing-invoices-query",
+      "from": "billing",
+      "to": "invoices",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

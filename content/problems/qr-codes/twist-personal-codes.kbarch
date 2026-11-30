@@ -1,0 +1,106 @@
+{
+  "schema_version": 4,
+  "id": "qr-codes-twist-personal-codes",
+  "name": "QR Codes (twist: A code for every reader)",
+  "problem_id": "qr-codes",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Pages and emails",
+      "position": {
+        "x": 260,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "cdn",
+      "kind": "cdn",
+      "flavour": "cloudfront",
+      "label": "Image CDN",
+      "position": {
+        "x": 260,
+        "y": 170
+      },
+      "props": {
+        "ttl_s": 604800
+      },
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer",
+      "position": {
+        "x": 260,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "QR renderer",
+      "position": {
+        "x": 260,
+        "y": 510
+      },
+      "props": {
+        "instances": 8,
+        "service_ms": 30
+      },
+      "group_id": null
+    },
+    {
+      "id": "codes",
+      "kind": "object",
+      "flavour": "s3",
+      "label": "Codes",
+      "position": {
+        "x": 260,
+        "y": 680
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "client",
+      "to": "cdn",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "cdn",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e2",
+      "from": "lb",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e3",
+      "from": "app",
+      "to": "codes",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

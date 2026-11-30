@@ -1,0 +1,232 @@
+{
+  "schema_version": 4,
+  "id": "container-registry-twist-lose-region",
+  "name": "Container Registry (twist: Lose a Region)",
+  "problem_id": "container-registry",
+  "nodes": [
+    {
+      "id": "nodes",
+      "kind": "client",
+      "flavour": "partner_server",
+      "label": "Cluster nodes and CI",
+      "position": {
+        "x": 260,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "cdn",
+      "kind": "cdn",
+      "flavour": "cloudfront",
+      "label": "Layer CDN",
+      "position": {
+        "x": 260,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer (us-east)",
+      "position": {
+        "x": 260,
+        "y": 400
+      },
+      "props": {},
+      "group_id": "ra"
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Registry API",
+      "position": {
+        "x": 260,
+        "y": 570
+      },
+      "props": {},
+      "group_id": "ra"
+    },
+    {
+      "id": "blobs",
+      "kind": "object",
+      "flavour": "s3",
+      "label": "Layer blobs",
+      "position": {
+        "x": 0,
+        "y": 740
+      },
+      "props": {},
+      "group_id": "ra"
+    },
+    {
+      "id": "meta",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Tags and manifests",
+      "position": {
+        "x": 520,
+        "y": 740
+      },
+      "props": {},
+      "group_id": "ra"
+    },
+    {
+      "id": "lb_b",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer (us-west)",
+      "position": {
+        "x": 1160,
+        "y": 400
+      },
+      "props": {},
+      "group_id": "rb"
+    },
+    {
+      "id": "api_b",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Registry API",
+      "position": {
+        "x": 1160,
+        "y": 570
+      },
+      "props": {},
+      "group_id": "rb"
+    },
+    {
+      "id": "blobs_b",
+      "kind": "object",
+      "flavour": "s3",
+      "label": "Layer blobs (replica)",
+      "position": {
+        "x": 900,
+        "y": 740
+      },
+      "props": {},
+      "group_id": "rb"
+    },
+    {
+      "id": "meta_b",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Tags and manifests (replica)",
+      "position": {
+        "x": 1420,
+        "y": 740
+      },
+      "props": {},
+      "group_id": "rb"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "nodes",
+      "to": "cdn",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "cdn",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e2",
+      "from": "cdn",
+      "to": "lb_b",
+      "protocol": "http"
+    },
+    {
+      "id": "e3",
+      "from": "lb",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e4",
+      "from": "api",
+      "to": "blobs",
+      "protocol": "query"
+    },
+    {
+      "id": "e5",
+      "from": "api",
+      "to": "meta",
+      "protocol": "query"
+    },
+    {
+      "id": "e6",
+      "from": "lb_b",
+      "to": "api_b",
+      "protocol": "http"
+    },
+    {
+      "id": "e7",
+      "from": "api_b",
+      "to": "blobs_b",
+      "protocol": "query"
+    },
+    {
+      "id": "e8",
+      "from": "api_b",
+      "to": "meta_b",
+      "protocol": "query"
+    },
+    {
+      "id": "e9",
+      "from": "blobs",
+      "to": "blobs_b",
+      "protocol": "replicate"
+    },
+    {
+      "id": "e10",
+      "from": "meta",
+      "to": "meta_b",
+      "protocol": "replicate"
+    }
+  ],
+  "groups": [
+    {
+      "id": "ra",
+      "kind": "region",
+      "label": "us-east",
+      "position": {
+        "x": -28,
+        "y": 356
+      },
+      "size": {
+        "w": 784,
+        "h": 484
+      },
+      "parent_id": null
+    },
+    {
+      "id": "rb",
+      "kind": "region",
+      "label": "us-west",
+      "position": {
+        "x": 872,
+        "y": 356
+      },
+      "size": {
+        "w": 784,
+        "h": 484
+      },
+      "parent_id": null
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

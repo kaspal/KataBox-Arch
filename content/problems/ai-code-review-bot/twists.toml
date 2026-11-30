@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the pull requests"
+title_es = "Diez veces las pull requests"
+brief = "The bot is switched on for every repository in the company, and ten times as many pull requests arrive. The provider's limits per account stay the same, and its cuts still hit every account you hold with it. Think about how many tokens a minute the reviews now need, where they can come from, and how long a backlog takes to clear after a cut."
+brief_es = "El bot se activa en todos los repositorios de la empresa, y llegan diez veces más pull requests. Los límites del proveedor por cuenta siguen igual, y sus recortes siguen afectando a todas las cuentas que tienes con él. Piensa en cuántos tokens por minuto necesitan ahora las revisiones, de dónde pueden salir y cuánto tarda en vaciarse una acumulación después de un recorte."
+traffic_x = 10
+budget_x = 10
+
+[[twist]]
+id = "eu-code"
+title = "The code stays in the EU"
+title_es = "El código se queda en la UE"
+brief = "A large European customer signs up, and its contract says its source code may only be held or processed in EU Regions. A pull request's diff passes through more of the pipeline than the database you might expect. Think about every card that holds a diff or works on it before the review is posted."
+brief_es = "Se da de alta un gran cliente europeo, y su contrato dice que su código fuente solo puede guardarse o procesarse en regiones de la UE. El diff de una pull request pasa por más partes del flujo de lo que parece. Piensa en cada tarjeta que guarda un diff o trabaja con él antes de que se publique la revisión."
+residency = "eu"

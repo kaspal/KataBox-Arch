@@ -1,0 +1,28 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the searches"
+title_es = "Diez veces las búsquedas"
+brief = "The search moves from one shop to the whole marketplace: ten times the searches on the same 100 million products, holidays and viral photos included. Nothing repeats often enough to cache. Think about what each search holds while it runs, and which card runs out of room first at the busiest moment."
+brief_es = "La búsqueda pasa de una tienda a todo el marketplace: diez veces las búsquedas sobre los mismos 100 millones de productos, festivos y fotos virales incluidos. Nada se repite lo bastante como para cachearlo. Piensa en qué ocupa cada búsqueda mientras se ejecuta y en qué tarjeta se queda antes sin sitio en el momento de más trabajo."
+traffic_x = 10
+budget_x = 8
+
+[[twist]]
+id = "viral-holiday"
+title = "A viral photo on a holiday"
+title_es = "Una foto viral en plena temporada"
+brief = "Search by photo goes viral in the middle of holiday shopping: three times the traffic all day, and six times as many photo searches on top. Photo searches cost the models far more than words do. Think about which cards a photo search keeps busy longest, and how much room each one has left on the busiest day of the year."
+brief_es = "La búsqueda por foto se hace viral en plena temporada de compras: tres veces el tráfico todo el día, y encima seis veces más búsquedas por foto. Una búsqueda por foto les cuesta a los modelos mucho más que una con palabras. Piensa en qué tarjetas mantiene ocupadas más tiempo una búsqueda por foto y en cuánto margen le queda a cada una el día de más trabajo del año."
+budget_x = 2.5
+
+[[twist.tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[twist.tests]]
+id = "viral-holiday"
+name = "Holiday shopping (×3) while search by photo goes viral (×6)"
+name_es = "Compras de temporada (×3) mientras la búsqueda por foto se hace viral (×6)"
+traffic = { flat = 3 }
+type_multipliers = { image-search = 6 }

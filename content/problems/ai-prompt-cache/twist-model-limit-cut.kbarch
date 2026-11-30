@@ -1,0 +1,110 @@
+{
+  "schema_version": 4,
+  "id": "ai-prompt-cache-twist-model-limit-cut",
+  "name": "Listing translation (twist: The model provider cuts your limit)",
+  "problem_id": "ai-prompt-cache",
+  "nodes": [
+    {
+      "id": "users",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Guests",
+      "position": {
+        "x": 130,
+        "y": 0
+      },
+      "props": {
+        "retries": 3,
+        "backoff_ms": 200,
+        "jitter": "full"
+      },
+      "group_id": null
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Translation service",
+      "position": {
+        "x": 130,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "cache",
+      "kind": "cache",
+      "flavour": "redis",
+      "label": "Translation cache",
+      "position": {
+        "x": 400,
+        "y": 340
+      },
+      "props": {
+        "ttl_s": 3600
+      },
+      "group_id": null
+    },
+    {
+      "id": "llm",
+      "kind": "infer",
+      "flavour": "claude_api",
+      "label": "Claude API",
+      "position": {
+        "x": 130,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "bedrock",
+      "kind": "infer",
+      "flavour": "bedrock",
+      "label": "bedrock",
+      "position": {
+        "x": 130,
+        "y": 510
+      },
+      "props": {
+        "tpm": 3000000,
+        "rpm": 3000
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-users-app-http",
+      "from": "users",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-cache-query",
+      "from": "app",
+      "to": "cache",
+      "protocol": "query"
+    },
+    {
+      "id": "e-app-llm-http",
+      "from": "app",
+      "to": "llm",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-bedrock-http",
+      "from": "app",
+      "to": "bedrock",
+      "protocol": "http"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

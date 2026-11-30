@@ -1,0 +1,33 @@
+[[twist]]
+id = "half-budget"
+title = "Half the budget"
+title_es = "La mitad del presupuesto"
+brief = "The wind farm's operator halves the monitoring budget, to $3,800 a month. Alerts must still arrive within a second through the storm and the firmware update. Think about which cards are sized for headroom rather than need, and how much headroom each test really asks for."
+brief_es = "El operador del parque eólico reduce a la mitad el presupuesto de monitorización, hasta 3.800 $ al mes. Las alertas deben seguir llegando en menos de un segundo durante la tormenta y la actualización de firmware. Piensa qué tarjetas están dimensionadas por margen y no por necesidad, y cuánto margen pide de verdad cada prueba."
+budget_x = 0.5
+
+[[twist]]
+id = "big-storm"
+title = "A stronger storm"
+title_es = "Una tormenta más fuerte"
+brief = "A winter front hits the farm, and in the storm the sensors send 8 times as many points instead of 5. Every point must still be scored and stored within a second, and the firmware update still comes. Think about which card in the scoring path runs out first, and what each point holds while it waits."
+brief_es = "Un frente invernal golpea el parque, y en la tormenta los sensores envían 8 veces más puntos en lugar de 5. Cada punto debe seguir puntuándose y guardándose en menos de un segundo, y la actualización de firmware sigue llegando. Piensa qué tarjeta del camino de puntuación se agota primero y qué ocupa cada punto mientras espera."
+
+[[twist.tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[twist.tests]]
+id = "storm"
+name = "A strong storm: the sensors send 8 times as many points"
+name_es = "Una tormenta fuerte: los sensores envían 8 veces más puntos"
+hidden = true
+traffic = { spike = { at = 20, x = 8, for = 20 } }
+
+[[twist.tests]]
+id = "cardinality"
+name = "A firmware update multiplies the series by 8"
+name_es = "Una actualización de firmware multiplica las series por 8"
+hidden = true
+chaos = [{ cardinality = { x = 8, at = 20, for = 20 } }]

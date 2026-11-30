@@ -1,0 +1,134 @@
+{
+  "schema_version": 4,
+  "id": "celebrity-likes-twist-ten-x",
+  "name": "Like Counters at Celebrity Scale (twist: Ten times the traffic)",
+  "problem_id": "celebrity-likes",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "mobile",
+      "label": "App users",
+      "position": {
+        "x": 260,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "ALB",
+      "position": {
+        "x": 260,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Likes API",
+      "position": {
+        "x": 260,
+        "y": 340
+      },
+      "props": {
+        "instances": 40
+      },
+      "group_id": null
+    },
+    {
+      "id": "stream",
+      "kind": "stream",
+      "flavour": "kafka",
+      "label": "Likes log",
+      "position": {
+        "x": 0,
+        "y": 510
+      },
+      "props": {
+        "partitions": 320
+      },
+      "group_id": null
+    },
+    {
+      "id": "agg",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Aggregators",
+      "position": {
+        "x": 0,
+        "y": 680
+      },
+      "props": {
+        "instances": 40,
+        "service_ms": 1
+      },
+      "group_id": null
+    },
+    {
+      "id": "counters",
+      "kind": "cache",
+      "flavour": "dragonfly",
+      "label": "Like counters",
+      "position": {
+        "x": 260,
+        "y": 850
+      },
+      "props": {
+        "ttl_s": 86400
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "client",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "lb",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e2",
+      "from": "app",
+      "to": "stream",
+      "protocol": "publish"
+    },
+    {
+      "id": "e3",
+      "from": "stream",
+      "to": "agg",
+      "protocol": "consume"
+    },
+    {
+      "id": "e4",
+      "from": "agg",
+      "to": "counters",
+      "protocol": "query"
+    },
+    {
+      "id": "e5",
+      "from": "app",
+      "to": "counters",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

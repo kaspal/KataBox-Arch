@@ -1,0 +1,30 @@
+[[twist]]
+id = "bigger-rush"
+title = "A bigger morning rush"
+title_es = "Una hora punta más grande"
+brief = "A marketing campaign lands on the morning the backfill runs, and the rush is five times the night's traffic instead of three. The primary still has the same 32 connections, and the backfill still has to finish inside its window. There is a little more money for it. Think about which of the requests really need the primary, and how much room that leaves the backfill."
+brief_es = "Una campaña de marketing cae la mañana en que corre el relleno, y la hora punta es cinco veces el tráfico de la noche en lugar de tres. El primario sigue teniendo las mismas 32 conexiones, y el relleno tiene que terminar igualmente dentro de su ventana. Hay algo más de dinero para ello. Piensa qué peticiones necesitan de verdad el primario, y cuánto margen le deja eso al relleno."
+
+budget_x = 1.25
+
+[[twist.tests]]
+id = "normal"
+name = "The backfill on a quiet night"
+name_es = "El relleno en una noche tranquila"
+duration_s = 420
+
+[[twist.tests]]
+id = "big-morning"
+name = "A five-fold morning rush arrives mid-backfill"
+name_es = "Una hora punta cinco veces mayor llega a mitad del relleno"
+hidden = true
+duration_s = 420
+traffic = { steps = [[0, 1], [30, 5]] }
+
+[[twist]]
+id = "shorter-window"
+title = "A shorter window"
+title_es = "Una ventana más corta"
+brief = "The release that needs the new column moves up, and the backfill now has to finish within 200 seconds (200 minutes in real time) instead of 360. The morning rush still arrives in the middle of it. Think about how fast the backfill can go before it starts taking the live traffic's room on the primary."
+brief_es = "El lanzamiento que necesita la columna nueva se adelanta, y el relleno ahora tiene que terminar en 200 segundos (200 minutos en tiempo real) en lugar de 360. La hora punta sigue llegando en medio. Piensa a qué velocidad puede ir el relleno antes de empezar a quitarle espacio al tráfico en vivo en el primario."
+pass = { job_deadline_s = 200 }

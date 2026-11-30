@@ -1,0 +1,928 @@
+{
+  "schema_version": 4,
+  "id": "ai-gpu-job-scheduler-twist-ten-x",
+  "name": "GPU job scheduler (twist: Ten times the jobs)",
+  "problem_id": "ai-gpu-job-scheduler",
+  "nodes": [
+    {
+      "id": "users",
+      "kind": "client",
+      "flavour": "web",
+      "label": "users",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "api",
+      "position": {
+        "x": 608,
+        "y": 0
+      },
+      "props": {
+        "instances": 4
+      },
+      "group_id": null
+    },
+    {
+      "id": "jobs",
+      "kind": "queue",
+      "flavour": "rabbitmq",
+      "label": "jobs",
+      "position": {
+        "x": 912,
+        "y": 0
+      },
+      "props": {
+        "priority": true,
+        "visibility_timeout_s": 60
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu1",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu1",
+      "position": {
+        "x": 608,
+        "y": 112
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu2",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu2",
+      "position": {
+        "x": 608,
+        "y": 224
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu3",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu3",
+      "position": {
+        "x": 608,
+        "y": 336
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu4",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu4",
+      "position": {
+        "x": 608,
+        "y": 448
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu5",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu5",
+      "position": {
+        "x": 608,
+        "y": 560
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu6",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu6",
+      "position": {
+        "x": 912,
+        "y": 112
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu7",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu7",
+      "position": {
+        "x": 912,
+        "y": 224
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu8",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu8",
+      "position": {
+        "x": 912,
+        "y": 336
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu9",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu9",
+      "position": {
+        "x": 912,
+        "y": 448
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu10",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu10",
+      "position": {
+        "x": 912,
+        "y": 560
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu11",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu11",
+      "position": {
+        "x": 1216,
+        "y": 112
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu12",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu12",
+      "position": {
+        "x": 1216,
+        "y": 224
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu13",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu13",
+      "position": {
+        "x": 1216,
+        "y": 336
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu14",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu14",
+      "position": {
+        "x": 1216,
+        "y": 448
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu15",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu15",
+      "position": {
+        "x": 1216,
+        "y": 560
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu16",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu16",
+      "position": {
+        "x": 1520,
+        "y": 112
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu17",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu17",
+      "position": {
+        "x": 1520,
+        "y": 224
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu18",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu18",
+      "position": {
+        "x": 1520,
+        "y": 336
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu19",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu19",
+      "position": {
+        "x": 1520,
+        "y": 448
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu20",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu20",
+      "position": {
+        "x": 1520,
+        "y": 560
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu21",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu21",
+      "position": {
+        "x": 1824,
+        "y": 112
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu22",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu22",
+      "position": {
+        "x": 1824,
+        "y": 224
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu23",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu23",
+      "position": {
+        "x": 1824,
+        "y": 336
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu24",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu24",
+      "position": {
+        "x": 1824,
+        "y": 448
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu25",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu25",
+      "position": {
+        "x": 1824,
+        "y": 560
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu26",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu26",
+      "position": {
+        "x": 2128,
+        "y": 112
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu27",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu27",
+      "position": {
+        "x": 2128,
+        "y": 224
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu28",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu28",
+      "position": {
+        "x": 2128,
+        "y": 336
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu29",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu29",
+      "position": {
+        "x": 2128,
+        "y": 448
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu30",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu30",
+      "position": {
+        "x": 2128,
+        "y": 560
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu31",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu31",
+      "position": {
+        "x": 2432,
+        "y": 112
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu32",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu32",
+      "position": {
+        "x": 2432,
+        "y": 224
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu33",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu33",
+      "position": {
+        "x": 2432,
+        "y": 336
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu34",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu34",
+      "position": {
+        "x": 2432,
+        "y": 448
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu35",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu35",
+      "position": {
+        "x": 2432,
+        "y": 560
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu36",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu36",
+      "position": {
+        "x": 2736,
+        "y": 112
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu37",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu37",
+      "position": {
+        "x": 2736,
+        "y": 224
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu38",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu38",
+      "position": {
+        "x": 2736,
+        "y": 336
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu39",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "gpu39",
+      "position": {
+        "x": 2736,
+        "y": 448
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 1,
+        "service_ms": 2000
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-users-api-http",
+      "from": "users",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api-jobs-publish",
+      "from": "api",
+      "to": "jobs",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-jobs-gpu1-consume",
+      "from": "jobs",
+      "to": "gpu1",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu2-consume",
+      "from": "jobs",
+      "to": "gpu2",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu3-consume",
+      "from": "jobs",
+      "to": "gpu3",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu4-consume",
+      "from": "jobs",
+      "to": "gpu4",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu5-consume",
+      "from": "jobs",
+      "to": "gpu5",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu6-consume",
+      "from": "jobs",
+      "to": "gpu6",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu7-consume",
+      "from": "jobs",
+      "to": "gpu7",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu8-consume",
+      "from": "jobs",
+      "to": "gpu8",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu9-consume",
+      "from": "jobs",
+      "to": "gpu9",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu10-consume",
+      "from": "jobs",
+      "to": "gpu10",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu11-consume",
+      "from": "jobs",
+      "to": "gpu11",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu12-consume",
+      "from": "jobs",
+      "to": "gpu12",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu13-consume",
+      "from": "jobs",
+      "to": "gpu13",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu14-consume",
+      "from": "jobs",
+      "to": "gpu14",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu15-consume",
+      "from": "jobs",
+      "to": "gpu15",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu16-consume",
+      "from": "jobs",
+      "to": "gpu16",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu17-consume",
+      "from": "jobs",
+      "to": "gpu17",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu18-consume",
+      "from": "jobs",
+      "to": "gpu18",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu19-consume",
+      "from": "jobs",
+      "to": "gpu19",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu20-consume",
+      "from": "jobs",
+      "to": "gpu20",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu21-consume",
+      "from": "jobs",
+      "to": "gpu21",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu22-consume",
+      "from": "jobs",
+      "to": "gpu22",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu23-consume",
+      "from": "jobs",
+      "to": "gpu23",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu24-consume",
+      "from": "jobs",
+      "to": "gpu24",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu25-consume",
+      "from": "jobs",
+      "to": "gpu25",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu26-consume",
+      "from": "jobs",
+      "to": "gpu26",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu27-consume",
+      "from": "jobs",
+      "to": "gpu27",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu28-consume",
+      "from": "jobs",
+      "to": "gpu28",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu29-consume",
+      "from": "jobs",
+      "to": "gpu29",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu30-consume",
+      "from": "jobs",
+      "to": "gpu30",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu31-consume",
+      "from": "jobs",
+      "to": "gpu31",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu32-consume",
+      "from": "jobs",
+      "to": "gpu32",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu33-consume",
+      "from": "jobs",
+      "to": "gpu33",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu34-consume",
+      "from": "jobs",
+      "to": "gpu34",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu35-consume",
+      "from": "jobs",
+      "to": "gpu35",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu36-consume",
+      "from": "jobs",
+      "to": "gpu36",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu37-consume",
+      "from": "jobs",
+      "to": "gpu37",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu38-consume",
+      "from": "jobs",
+      "to": "gpu38",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-jobs-gpu39-consume",
+      "from": "jobs",
+      "to": "gpu39",
+      "protocol": "consume"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

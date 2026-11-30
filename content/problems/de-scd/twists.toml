@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the changes"
+title_es = "Diez veces los cambios"
+brief = "Customer service moves onto the same customer database, and changes grow tenfold, to 200 a second; a CRM import now brings 1,000 a second for half a minute. Every change must still reach the dimension once, within 30 s. Think about what one merge costs the warehouse, how many must be in flight at the import's peak, and what a backlog in the stream does to freshness."
+brief_es = "Atención al cliente pasa a usar la misma base de datos de clientes, y los cambios se multiplican por diez, hasta 200 por segundo; una importación del CRM trae ahora 1.000 por segundo durante medio minuto. Cada cambio debe seguir llegando a la dimensión una sola vez y en 30 s. Piensa cuánto le cuesta una fusión al almacén, cuántas deben estar en curso en el pico de la importación y qué hace una cola acumulada en el stream con la frescura."
+traffic_x = 10
+budget_x = 4
+
+[[twist]]
+id = "half-budget"
+title = "Half the budget"
+title_es = "La mitad del presupuesto"
+brief = "The data platform's budget is cut, and the dimension pipeline must now cost half as much. The changes, the import, the crash and the rule of every change exactly once stay the same. Think about which cards are sized for the import's peak and which are simply the most expensive way to get the same slots."
+brief_es = "Recortan el presupuesto de la plataforma de datos, y el pipeline de la dimensión debe costar ahora la mitad. Los cambios, la importación, la caída y la regla de cada cambio exactamente una vez siguen igual. Piensa qué tarjetas están dimensionadas para el pico de la importación y cuáles son simplemente la forma más cara de conseguir las mismas plazas."
+budget_x = 0.5

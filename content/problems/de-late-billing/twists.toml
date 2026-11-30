@@ -1,0 +1,15 @@
+[[twist]]
+id = "half-budget"
+title = "Half the budget"
+title_es = "La mitad del presupuesto"
+brief = "The billing team's budget is halved. The invoice lines still have to be stored, the hourly windows still have to wait for late calls, and the processor still fails and comes back an hour later. Think about how busy each card really is, and which product does the same job for less."
+brief_es = "Recortan a la mitad el presupuesto del equipo de facturación. Las líneas de factura siguen teniendo que guardarse, las ventanas horarias siguen teniendo que esperar a las llamadas tardías, y el procesador sigue cayéndose y volviendo una hora después. Piensa en lo ocupada que está de verdad cada tarjeta, y qué producto hace el mismo trabajo por menos."
+budget_x = 0.5
+
+[[twist]]
+id = "eu-only"
+title = "EU data stays in the EU"
+title_es = "Los datos de la UE se quedan en la UE"
+brief = "Your API now has European customers, and their contracts say usage records and invoice lines may only be stored and processed in EU Regions. Every metered call must keep its data in Regions tagged eu, through the stream, the windows and the invoice store. Think about where each card lives, not only what it does."
+brief_es = "Tu API tiene ahora clientes europeos, y sus contratos dicen que los registros de uso y las líneas de factura solo pueden guardarse y procesarse en regiones de la UE. Cada llamada medida debe mantener sus datos en regiones etiquetadas eu, a través del stream, las ventanas y el almacén de facturas. Piensa dónde vive cada tarjeta, no solo qué hace."
+residency = "eu"

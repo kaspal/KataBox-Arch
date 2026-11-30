@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the traffic"
+title_es = "Diez veces el tráfico"
+brief = "Checkout is rebuilt on top of Pricing, and quotes arrive ten times as fast. When the main instance dies, the standby in the other Region must carry all of them, and each quote it serves pays the trip back to the database. Work out how many quotes are in flight at the standby after a failover, and what the one database behind both of them now has to take."
+brief_es = "El proceso de pago se rehace encima de Pricing, y las cotizaciones llegan diez veces más rápido. Cuando cae la instancia principal, la de reserva en la otra región tiene que atenderlas todas, y cada cotización que sirve paga el viaje de vuelta a la base de datos. Calcula cuántas cotizaciones hay en curso en la reserva tras una conmutación y qué tiene que aguantar ahora la única base de datos que hay detrás de las dos."
+traffic_x = 10
+budget_x = 6
+
+[[twist]]
+id = "eu-data"
+title = "Quotes stay in the EU"
+title_es = "Las cotizaciones se quedan en la UE"
+brief = "The shop moves its pricing to Europe, and a new rule says quotes and the prices they store are handled only in EU Regions, on the main path and on the standby path alike. The registry, the TTL and the failover still have to behave as before. Decide where the main and the standby run, and where the prices they write live."
+brief_es = "La tienda lleva sus precios a Europa, y una nueva norma dice que las cotizaciones y los precios que guardan solo se tratan en regiones de la UE, tanto en el camino principal como en el de reserva. El registro, el TTL y la conmutación tienen que comportarse como antes. Decide dónde funcionan la principal y la reserva, y dónde viven los precios que escriben."
+residency = "eu"

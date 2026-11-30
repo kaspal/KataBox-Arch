@@ -1,0 +1,30 @@
+[[twist]]
+id = "lose-region"
+title = "A Region goes dark"
+title_es = "Se apaga una región"
+brief = "Agents run around the clock, and the cloud Region that holds the memories loses power for 30 seconds in the middle of every test. An agent that can't recall or save a turn stalls its user's task. Think about where a second copy of each kind of memory lives, and how agents find it when the first copy is gone."
+brief_es = "Los agentes funcionan a toda hora, y la región de la nube que guarda las memorias se queda sin corriente durante 30 segundos en mitad de cada prueba. Un agente que no puede recordar ni guardar un turno deja a medias la tarea de su usuario. Piensa en dónde vive una segunda copia de cada tipo de memoria y en cómo la encuentran los agentes cuando la primera ya no está."
+budget_x = 2
+chaos = [{ partition = { zone = "@primary", at = 20, for = 30 } }]
+pass = { error_rate = 0.05, availability = 0.95 }
+
+[[twist]]
+id = "all-at-once"
+title = "Every routine at once"
+title_es = "Todas las rutinas a la vez"
+brief = "A new feature lets users schedule many more routines, and most of them pick 9:00 sharp. At the top of the hour the traffic triples, and every planning step now recalls three times as often. Think about how many searches must run at the same moment, and what happens to the rest of the memory service while they wait."
+brief_es = "Una función nueva deja que los usuarios programen muchas más rutinas, y la mayoría elige las 9:00 en punto. Al empezar la hora el tráfico se triplica, y cada paso de planificación recuerda ahora tres veces más a menudo. Piensa en cuántas búsquedas deben ejecutarse en el mismo momento y en qué le pasa al resto del servicio de memoria mientras esperan."
+budget_x = 2
+
+[[twist.tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[twist.tests]]
+id = "routines-all"
+name = "At 9:00, every routine plans at once"
+name_es = "A las 9:00, todas las rutinas planifican a la vez"
+duration_s = 90
+traffic = { spike = { at = 20, x = 3, for = 40 } }
+type_multipliers = { recall = 3 }

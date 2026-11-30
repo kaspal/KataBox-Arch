@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the catalog"
+title_es = "Diez veces el catálogo"
+brief = "The catalog becomes the front door for the whole group's data: ten times the analysts searching and ten times the tables to crawl. Monday mornings and new warehouses still come on top. Think about which cards hold a slot for the whole length of a call, and how many slots each one needs at the new peak."
+brief_es = "El catálogo pasa a ser la puerta de entrada a los datos de todo el grupo: diez veces los analistas que buscan y diez veces las tablas que rastrear. Los lunes por la mañana y los almacenes nuevos siguen llegando encima. Piensa qué tarjetas ocupan una plaza durante toda una llamada, y cuántas plazas necesita cada una en el nuevo pico."
+traffic_x = 10
+budget_x = 5
+
+[[twist]]
+id = "eu-only"
+title = "EU data stays in the EU"
+title_es = "Los datos de la UE se quedan en la UE"
+brief = "The group's European companies join the catalog, and their lawyers require that table names and descriptions are only stored and processed in EU Regions. Every search and every crawl must keep its data in Regions tagged eu. Think about where the index, the queue and the crawlers live, not only how big they are."
+brief_es = "Las empresas europeas del grupo se suman al catálogo, y sus abogados exigen que los nombres y las descripciones de las tablas solo se guarden y procesen en regiones de la UE. Cada búsqueda y cada rastreo deben mantener sus datos en regiones etiquetadas eu. Piensa dónde viven el índice, la cola y los rastreadores, no solo qué tamaño tienen."
+residency = "eu"

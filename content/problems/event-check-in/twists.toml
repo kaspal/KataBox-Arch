@@ -1,0 +1,16 @@
+[[twist]]
+id = "five-x"
+title = "Five stadiums at once"
+title_es = "Cinco estadios a la vez"
+brief = "Your check-in service wins the contract for a whole football league, and on match day five stadiums open their doors on the same evening. Checks and admits grow fivefold, and every ticket must still get in once and only once. Think about which part of the path has to see every single admit, and how far one of it can go."
+brief_es = "Tu servicio de acceso gana el contrato de toda una liga de fútbol, y el día de partido cinco estadios abren sus puertas la misma tarde. Las comprobaciones y los accesos se multiplican por cinco, y cada entrada tiene que pasar una vez y solo una. Piensa qué parte del camino tiene que ver cada acceso, y hasta dónde puede llegar una sola."
+traffic_x = 5
+budget_x = 5
+
+[[twist]]
+id = "eu-only"
+title = "Tickets stay in the EU"
+title_es = "Las entradas se quedan en la UE"
+brief = "The company now runs check-in for European festivals, and their contracts say ticket holders' data must be stored only in the EU. Every check and every admit must be served by caches and databases in Regions tagged `eu`. Think about every card that keeps a ticket, even for one night."
+brief_es = "La empresa ahora gestiona el acceso de festivales europeos, y sus contratos dicen que los datos de quienes tienen entrada solo se pueden guardar en la UE. Cada comprobación y cada acceso los tienen que servir cachés y bases de datos de Regiones con la etiqueta `eu`. Piensa en cada tarjeta que guarda una entrada, aunque sea una sola noche."
+residency = "eu"

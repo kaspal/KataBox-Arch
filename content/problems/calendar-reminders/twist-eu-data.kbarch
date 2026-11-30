@@ -1,0 +1,87 @@
+{
+  "schema_version": 4,
+  "id": "calendar-reminders-twist-eu-data",
+  "name": "Calendar Reminders (twist: Reminders stay in the EU)",
+  "problem_id": "calendar-reminders",
+  "nodes": [
+    {
+      "id": "sched",
+      "kind": "scheduler",
+      "flavour": "cron",
+      "label": "Reminder clock",
+      "position": {
+        "x": 260,
+        "y": 0
+      },
+      "props": {
+        "interval_s": 1
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "queue",
+      "kind": "queue",
+      "flavour": "rabbitmq",
+      "label": "Due reminders",
+      "position": {
+        "x": 260,
+        "y": 170
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "senders",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Push senders",
+      "position": {
+        "x": 260,
+        "y": 340
+      },
+      "props": {
+        "instances": 10,
+        "concurrency": 32,
+        "service_ms": 5
+      },
+      "group_id": "eu"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "sched",
+      "to": "queue",
+      "protocol": "publish"
+    },
+    {
+      "id": "e1",
+      "from": "queue",
+      "to": "senders",
+      "protocol": "consume"
+    }
+  ],
+  "groups": [
+    {
+      "id": "eu",
+      "kind": "region",
+      "label": "eu-west",
+      "position": {
+        "x": 232,
+        "y": -44
+      },
+      "size": {
+        "w": 264,
+        "h": 484
+      },
+      "parent_id": null,
+      "region_tag": "eu"
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

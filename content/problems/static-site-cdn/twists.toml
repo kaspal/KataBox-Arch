@@ -1,0 +1,17 @@
+[[twist]]
+id = "region-lost"
+title = "A Region goes dark"
+title_es = "Se apaga una región"
+brief = "Twenty seconds into every test, the Region that holds the contact form's database drops off the network for half a minute, and everything else in that Region goes with it. The edge keeps answering for files it already holds, but files it doesn't hold and every contact form still need an origin. Think about what a second origin would need and how the edge would find it."
+brief_es = "A los veinte segundos de cada prueba, la región que aloja la base de datos del formulario de contacto se cae de la red durante medio minuto, y todo lo demás de esa región se va con ella. El borde sigue respondiendo con los archivos que ya tiene, pero los que no tiene y cada formulario de contacto siguen necesitando un origen. Piensa qué necesitaría un segundo origen y cómo lo encontraría el borde."
+budget_x = 2
+chaos = [{ partition = { zone = "@primary", at = 20, for = 30 } }]
+pass = { error_rate = 0.003, availability = 0.997 }
+
+[[twist]]
+id = "eu-only"
+title = "The data stays in the EU"
+title_es = "Los datos se quedan en la UE"
+brief = "The site now belongs to a European public body, and its rules say the site's files and every contact form must be stored only in the EU. The traffic and the budget are unchanged. Go through the cards that store something and decide where each one lives."
+brief_es = "El sitio pertenece ahora a un organismo público europeo, y sus normas dicen que los archivos del sitio y cada formulario de contacto deben guardarse solo en la UE. El tráfico y el presupuesto no cambian. Recorre las tarjetas que guardan algo y decide dónde vive cada una."
+residency = "eu"

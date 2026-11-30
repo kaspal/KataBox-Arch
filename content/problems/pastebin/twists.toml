@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the traffic"
+title_es = "Diez veces el tráfico"
+brief = "A popular code editor adds a one-click \"share as paste\" button, and peak traffic grows tenfold, reads and large creates alike. Work out where the money goes at this size, and look for a card that has a ceiling of its own, whatever you pay per request. The hidden burst of creates is ten times bigger too."
+brief_es = "Un editor de código popular añade un botón de \"compartir como paste\" de un clic, y el tráfico pico crece diez veces, tanto las lecturas como las creaciones grandes. Averigua a dónde va el dinero a este tamaño, y busca una tarjeta que tenga un techo propio, pagues lo que pagues por petición. La ráfaga oculta de creaciones también es diez veces mayor."
+traffic_x = 10
+budget_x = 7
+
+[[twist]]
+id = "eu-only"
+title = "Pastes stay in the EU"
+title_es = "Los pastes se quedan en la UE"
+brief = "A new contract with European customers says no paste may be stored or cached outside the EU, not even for a moment. The traffic and the budget are the same as before. Check every card that holds a paste's content, including the ones that only keep a copy for speed."
+brief_es = "Un contrato nuevo con clientes europeos dice que ningún paste puede guardarse ni cachearse fuera de la UE, ni siquiera por un momento. El tráfico y el presupuesto son los mismos de antes. Revisa cada tarjeta que guarda el contenido de un paste, incluidas las que solo tienen una copia para ir más rápido."
+residency = "eu"

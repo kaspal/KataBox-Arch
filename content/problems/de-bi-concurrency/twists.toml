@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the analysts"
+title_es = "Diez veces los analistas"
+brief = "The company rolls the BI tool out to every team, and the queries grow tenfold, the 9 a.m. rush and the notebooks included. The company still runs Snowflake, and the budget grows, but not tenfold. Think about which warehouse carries the steady load, which one bills only when it works, and how each one grows."
+brief_es = "La empresa abre la herramienta de BI a todos los equipos y las consultas se multiplican por diez, incluidos el pico de las 9 y los notebooks. La empresa sigue usando Snowflake, y el presupuesto crece, pero no diez veces. Piensa qué almacén lleva la carga constante, cuál solo factura cuando trabaja y cómo crece cada uno."
+traffic_x = 10
+budget_x = 8
+
+[[twist]]
+id = "eu-rule"
+title = "EU data stays in the EU"
+title_es = "Los datos de la UE se quedan en la UE"
+brief = "The company is bought by a European group, and its auditors rule that every query, from the BI tool or a notebook, must run on data held in EU Regions. The analysts, the rush and the notebooks don't change. Think about which cards hold the data the queries read, and where each of them runs."
+brief_es = "La empresa la compra un grupo europeo, y sus auditores deciden que cada consulta, desde la herramienta de BI o desde un notebook, debe correr sobre datos guardados en regiones de la UE. Los analistas, el pico y los notebooks no cambian. Piensa qué tarjetas guardan los datos que leen las consultas y dónde corre cada una."
+residency = "eu"

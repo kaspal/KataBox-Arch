@@ -1,0 +1,17 @@
+[[twist]]
+id = "lose-a-region"
+title = "Lose a Region"
+title_es = "Perder una Región"
+brief = "The bucket with the game's files, the Update API and the manifests all live in one cloud Region, and that Region goes dark for 30 seconds on a normal evening. The edge still holds the popular chunks, but every miss and every update check needs an origin. Think about where a second origin should live, and how the edge reaches it when the first one is gone."
+brief_es = "El bucket con los archivos del juego, la API de actualizaciones y los manifiestos viven en una sola Región de la nube, y esa Región se apaga durante 30 segundos una tarde normal. El borde aún guarda los trozos populares, pero cada fallo y cada búsqueda de actualizaciones necesitan un origen. Piensa dónde debería vivir un segundo origen, y cómo llega a él el borde cuando el primero no está."
+budget_x = 1.2
+chaos = [{ partition = { zone = "@primary", at = 20, for = 30 } }]
+pass = { error_rate = 0.005, availability = 0.995 }
+
+[[twist]]
+id = "eu-only"
+title = "Player data stays in the EU"
+title_es = "Los datos de los jugadores se quedan en la UE"
+brief = "The studio is bought by a European publisher, whose lawyers rule that the update manifests and the files your own servers store must be kept only in EU Regions. Launchers everywhere still expect the same speed. Think about which cards in your design store something, and where each one lives."
+brief_es = "Una editora europea compra el estudio, y sus abogados deciden que los manifiestos de actualización y los archivos que guardan tus propios servidores se deben mantener solo en Regiones de la UE. Los launchers de todo el mundo siguen esperando la misma velocidad. Piensa qué tarjetas de tu diseño guardan algo, y dónde vive cada una."
+residency = "eu"

@@ -1,0 +1,38 @@
+[[twist]]
+id = "big-close"
+title = "A bigger month-end"
+title_es = "Un cierre de mes más grande"
+brief = "Marketing hires a team of analysts for the month-end close, and the year-long campaign analyses now come ten times as often. Orders and Logistics must not notice, and a warehouse can still go down. Think about whose platform carries the new load, who decides its size, and whose bill it lands on."
+brief_es = "Marketing contrata a un equipo de analistas para el cierre de mes, y los análisis de un año de campañas llegan ahora diez veces más a menudo. Pedidos y Logística no deben notarlo, y un almacén de datos puede seguir cayéndose. Piensa qué plataforma lleva la nueva carga, quién decide su tamaño y en qué factura acaba."
+
+[[twist.tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+type_multipliers = { marketing-close = 0 }
+
+[[twist.tests]]
+id = "warehouse-down"
+name = "A warehouse is down for 30 s"
+name_es = "Un almacén de datos cae durante 30 s"
+hidden = true
+duration_s = 120
+type_multipliers = { marketing-close = 0 }
+chaos = [{ kill = { kind = "warehouse", at = 30, for = 30 } }]
+pass = { p95_ms = 60000, error_rate = 0.1, availability = 0.9 }
+
+[[twist.tests]]
+id = "month-end"
+name = "Month-end: Marketing analyses a year of campaigns, ten times as often"
+name_es = "Cierre de mes: Marketing analiza un año de campañas, diez veces más a menudo"
+hidden = true
+duration_s = 180
+type_multipliers = { marketing-close = 10 }
+
+[[twist]]
+id = "half-budget"
+title = "Half the budget"
+title_es = "La mitad del presupuesto"
+brief = "The company halves the data platform's budget, but keeps the mesh: each domain still owns its own platform, and a warehouse outage must still stay inside its domain. Month-end still comes. Think about what each domain really needs from its stream, its loader and its warehouse, and whether every domain must buy the same products."
+brief_es = "La empresa recorta a la mitad el presupuesto de la plataforma de datos, pero mantiene la malla: cada dominio sigue siendo dueño de su plataforma, y la caída de un almacén debe seguir quedándose dentro de su dominio. El cierre de mes sigue llegando. Piensa qué necesita de verdad cada dominio de su stream, su cargador y su almacén, y si todos los dominios tienen que comprar los mismos productos."
+budget_x = 0.5

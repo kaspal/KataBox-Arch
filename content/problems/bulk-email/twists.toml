@@ -1,0 +1,46 @@
+[[twist]]
+id = "half-budget"
+title = "Half the budget"
+title_es = "La mitad del presupuesto"
+brief = "The marketing team's tools budget is cut, and the campaign sender must now run on $1,650 a month with the same goals. Look at what you pay for each email on its way to the provider, and how much sending capacity the provider's limit lets you use anyway."
+brief_es = "Recortan el presupuesto de herramientas del equipo de marketing y el emisor de campañas ahora debe funcionar con 1650 $ al mes y los mismos objetivos. Mira qué pagas por cada correo en su camino al proveedor y cuánta capacidad de envío te deja usar de todos modos el límite del proveedor."
+budget_x = 0.5
+
+[[twist]]
+id = "provider-down"
+title = "The email provider goes down"
+title_es = "El proveedor de correo se cae"
+brief = "The email provider has a real outage: a new hidden test takes it down for four minutes in the middle of a campaign. No email may be lost or parked in the dead-letter queue. Think about how long each email can keep trying, where all the waiting emails are kept, and how long the backlog takes to clear once the provider's limit is the only way out."
+brief_es = "El proveedor de correo sufre una caída real: una nueva prueba oculta lo apaga durante cuatro minutos en plena campaña. No se puede perder ningún correo ni dejarlo aparcado en la cola de mensajes fallidos. Piensa en cuánto tiempo puede seguir intentándolo cada correo, dónde se guardan todos los correos que esperan y cuánto tarda en vaciarse el retraso cuando el límite del proveedor es la única salida."
+
+[[twist.tests]]
+id = "normal"
+name = "Normal campaign"
+name_es = "Una campaña normal"
+
+[[twist.tests]]
+id = "rate-cut"
+name = "The provider cuts your rate limit"
+name_es = "El proveedor te baja el límite"
+hidden = true
+duration_s = 120
+chaos = [{ external = { name = "email", at = 20, for = 40, rate = 250 } }]
+pass = { p95_ms = 120000 }
+
+[[twist.tests]]
+id = "overlap"
+name = "Two campaigns overlap"
+name_es = "Se solapan dos campañas"
+hidden = true
+duration_s = 120
+traffic = { spike = { at = 20, x = 2, for = 30 } }
+pass = { p95_ms = 120000 }
+
+[[twist.tests]]
+id = "provider-down"
+name = "The email provider is down for four minutes"
+name_es = "El proveedor de correo cae durante cuatro minutos"
+hidden = true
+duration_s = 720
+chaos = [{ external = { name = "email", at = 20, for = 240, down = true } }]
+pass = { p95_ms = 600000, dead_lettered = 0 }

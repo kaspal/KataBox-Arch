@@ -1,0 +1,433 @@
+{
+  "schema_version": 4,
+  "id": "ai-chatbot-twist-ten-x",
+  "name": "Support chatbot (twist: Ten times the chats)",
+  "problem_id": "ai-chatbot",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "client",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {
+        "timeout_ms": 30000,
+        "retries": 3,
+        "backoff_ms": 200,
+        "jitter": "full"
+      },
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "lb",
+      "position": {
+        "x": 304,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "app",
+      "position": {
+        "x": 608,
+        "y": 0
+      },
+      "props": {
+        "instances": 8,
+        "concurrency": 512
+      },
+      "group_id": null
+    },
+    {
+      "id": "claude-1",
+      "kind": "infer",
+      "flavour": "claude_api",
+      "label": "claude key 1",
+      "position": {
+        "x": 608,
+        "y": 112
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "claude-2",
+      "kind": "infer",
+      "flavour": "claude_api",
+      "label": "claude key 2",
+      "position": {
+        "x": 848,
+        "y": 112
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "claude-3",
+      "kind": "infer",
+      "flavour": "claude_api",
+      "label": "claude key 3",
+      "position": {
+        "x": 1088,
+        "y": 112
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "claude-4",
+      "kind": "infer",
+      "flavour": "claude_api",
+      "label": "claude key 4",
+      "position": {
+        "x": 1328,
+        "y": 112
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "claude-5",
+      "kind": "infer",
+      "flavour": "claude_api",
+      "label": "claude key 5",
+      "position": {
+        "x": 1568,
+        "y": 112
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "bedrock-1",
+      "kind": "infer",
+      "flavour": "bedrock",
+      "label": "bedrock key 1",
+      "position": {
+        "x": 608,
+        "y": 224
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "bedrock-2",
+      "kind": "infer",
+      "flavour": "bedrock",
+      "label": "bedrock key 2",
+      "position": {
+        "x": 848,
+        "y": 224
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "bedrock-3",
+      "kind": "infer",
+      "flavour": "bedrock",
+      "label": "bedrock key 3",
+      "position": {
+        "x": 1088,
+        "y": 224
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "bedrock-4",
+      "kind": "infer",
+      "flavour": "bedrock",
+      "label": "bedrock key 4",
+      "position": {
+        "x": 1328,
+        "y": 224
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "bedrock-5",
+      "kind": "infer",
+      "flavour": "bedrock",
+      "label": "bedrock key 5",
+      "position": {
+        "x": 1568,
+        "y": 224
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "openai-1",
+      "kind": "infer",
+      "flavour": "openai_api",
+      "label": "openai key 1",
+      "position": {
+        "x": 608,
+        "y": 336
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "openai-2",
+      "kind": "infer",
+      "flavour": "openai_api",
+      "label": "openai key 2",
+      "position": {
+        "x": 848,
+        "y": 336
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "openai-3",
+      "kind": "infer",
+      "flavour": "openai_api",
+      "label": "openai key 3",
+      "position": {
+        "x": 1088,
+        "y": 336
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "openai-4",
+      "kind": "infer",
+      "flavour": "openai_api",
+      "label": "openai key 4",
+      "position": {
+        "x": 1328,
+        "y": 336
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "openai-5",
+      "kind": "infer",
+      "flavour": "openai_api",
+      "label": "openai key 5",
+      "position": {
+        "x": 1568,
+        "y": 336
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "gemini-1",
+      "kind": "infer",
+      "flavour": "gemini_api",
+      "label": "gemini key 1",
+      "position": {
+        "x": 608,
+        "y": 448
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "gemini-2",
+      "kind": "infer",
+      "flavour": "gemini_api",
+      "label": "gemini key 2",
+      "position": {
+        "x": 848,
+        "y": 448
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "gemini-3",
+      "kind": "infer",
+      "flavour": "gemini_api",
+      "label": "gemini key 3",
+      "position": {
+        "x": 1088,
+        "y": 448
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "gemini-4",
+      "kind": "infer",
+      "flavour": "gemini_api",
+      "label": "gemini key 4",
+      "position": {
+        "x": 1328,
+        "y": 448
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "gemini-5",
+      "kind": "infer",
+      "flavour": "gemini_api",
+      "label": "gemini key 5",
+      "position": {
+        "x": 1568,
+        "y": 448
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-client-lb-http",
+      "from": "client",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e-lb-app-http",
+      "from": "lb",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-claude-1-http",
+      "from": "app",
+      "to": "claude-1",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-claude-2-http",
+      "from": "app",
+      "to": "claude-2",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-claude-3-http",
+      "from": "app",
+      "to": "claude-3",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-claude-4-http",
+      "from": "app",
+      "to": "claude-4",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-claude-5-http",
+      "from": "app",
+      "to": "claude-5",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-bedrock-1-http",
+      "from": "app",
+      "to": "bedrock-1",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-bedrock-2-http",
+      "from": "app",
+      "to": "bedrock-2",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-bedrock-3-http",
+      "from": "app",
+      "to": "bedrock-3",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-bedrock-4-http",
+      "from": "app",
+      "to": "bedrock-4",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-bedrock-5-http",
+      "from": "app",
+      "to": "bedrock-5",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-openai-1-http",
+      "from": "app",
+      "to": "openai-1",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-openai-2-http",
+      "from": "app",
+      "to": "openai-2",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-openai-3-http",
+      "from": "app",
+      "to": "openai-3",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-openai-4-http",
+      "from": "app",
+      "to": "openai-4",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-openai-5-http",
+      "from": "app",
+      "to": "openai-5",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-gemini-1-http",
+      "from": "app",
+      "to": "gemini-1",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-gemini-2-http",
+      "from": "app",
+      "to": "gemini-2",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-gemini-3-http",
+      "from": "app",
+      "to": "gemini-3",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-gemini-4-http",
+      "from": "app",
+      "to": "gemini-4",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-gemini-5-http",
+      "from": "app",
+      "to": "gemini-5",
+      "protocol": "http"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

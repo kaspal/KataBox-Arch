@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the players"
+title_es = "Diez veces los jugadores"
+brief = "The game launches on consoles and the player base grows tenfold overnight. Every read of the top 100 and every submitted score is ten times as frequent, and the tournament finale is ten times as wild. Before you add more of everything, work out which card serves every one of those requests, and how it does its work."
+brief_es = "El juego sale en consolas y la base de jugadores se multiplica por diez de la noche a la mañana. Cada lectura del top 100 y cada puntuación enviada llegan diez veces más a menudo, y el final del torneo es diez veces más intenso. Antes de añadir más de todo, averigua qué tarjeta atiende cada una de esas peticiones y cómo hace su trabajo."
+traffic_x = 10
+budget_x = 5
+
+[[twist]]
+id = "eu-only"
+title = "Player data stays in the EU"
+title_es = "Los datos de los jugadores se quedan en la UE"
+brief = "The publisher signs with a European league, and its contract says player names and scores may only be held in the EU. The traffic and the budget are unchanged. Your leaderboard store is fast because it keeps everything in memory; ask yourself whether that makes it any less of a place where data is held."
+brief_es = "La editora firma con una liga europea, y su contrato dice que los nombres y las puntuaciones de los jugadores solo pueden guardarse en la UE. El tráfico y el presupuesto no cambian. Tu almacén de la clasificación es rápido porque lo guarda todo en memoria; pregúntate si eso lo hace menos un lugar donde se guardan datos."
+residency = "eu"

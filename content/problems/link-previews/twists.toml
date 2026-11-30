@@ -1,0 +1,29 @@
+[[twist]]
+id = "cold-cache"
+title = "A cold cache on a bad day"
+title_es = "Caché vacía en un mal día"
+brief = "The preview cache restarts empty at the very moment the linked sites start hanging. For the next 30 seconds almost every post misses the cache and goes to a site that won't answer. Work out how many slots those fetches hold, and what each post is allowed to cost you."
+brief_es = "La caché de vistas previas se reinicia vacía justo cuando los sitios enlazados empiezan a colgarse. Durante los 30 segundos siguientes casi todas las publicaciones fallan en la caché y van a un sitio que no responde. Calcula cuántos slots ocupan esas descargas, y cuánto te puede costar cada publicación."
+
+[[twist.tests]]
+id = "normal"
+name = "A busy afternoon"
+name_es = "Una tarde con mucho movimiento"
+
+[[twist.tests]]
+id = "cold-cache"
+name = "The cache restarts as the sites hang"
+name_es = "La caché se reinicia mientras los sitios se cuelgan"
+hidden = true
+chaos = [
+  { flush = { kind = "cache", at = 20 } },
+  { external = { name = "sites", at = 20, for = 30, add_ms = 4000 } },
+]
+
+[[twist]]
+id = "half-budget"
+title = "Half the budget"
+title_es = "La mitad del presupuesto"
+brief = "The company trims every small service, and link previews must now run on $250 a month instead of $500. The links, the busy afternoon and the hanging sites are the same as before. Find out how much of the design the cache and the timeout have already made unnecessary."
+brief_es = "La empresa recorta todos los servicios pequeños, y las vistas previas deben funcionar ahora con 250 $ al mes en vez de 500 $. Los enlaces, la tarde con mucho movimiento y los sitios que se cuelgan son los mismos que antes. Descubre cuánto del diseño ya han hecho innecesario la caché y el timeout."
+budget_x = 0.5

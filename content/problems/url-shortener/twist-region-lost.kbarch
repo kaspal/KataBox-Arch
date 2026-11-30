@@ -1,0 +1,264 @@
+{
+  "schema_version": 4,
+  "id": "url-shortener-twist-region-lost",
+  "name": "URL Shortener (twist: A Region goes dark)",
+  "problem_id": "url-shortener",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Browsers",
+      "position": {
+        "x": 260,
+        "y": 0
+      },
+      "props": {
+        "retries": 2,
+        "backoff_ms": 1000,
+        "jitter": "full"
+      },
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "nginx",
+      "label": "",
+      "position": {
+        "x": 260,
+        "y": 170
+      },
+      "props": {},
+      "group_id": "us"
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "",
+      "position": {
+        "x": 260,
+        "y": 340
+      },
+      "props": {
+        "instances": 16
+      },
+      "group_id": "us"
+    },
+    {
+      "id": "cache",
+      "kind": "cache",
+      "flavour": "redis",
+      "label": "",
+      "position": {
+        "x": 0,
+        "y": 510
+      },
+      "props": {
+        "memory_gb": 8
+      },
+      "group_id": "us"
+    },
+    {
+      "id": "db",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "",
+      "position": {
+        "x": 260,
+        "y": 510
+      },
+      "props": {
+        "failover_s": 10
+      },
+      "group_id": "us"
+    },
+    {
+      "id": "db-replica",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Replica",
+      "position": {
+        "x": 520,
+        "y": 510
+      },
+      "props": {
+        "failover_s": 10
+      },
+      "group_id": "us"
+    },
+    {
+      "id": "lb_b",
+      "kind": "lb",
+      "flavour": "nginx",
+      "label": "",
+      "position": {
+        "x": 1160,
+        "y": 170
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "app_b",
+      "kind": "app",
+      "flavour": "go",
+      "label": "",
+      "position": {
+        "x": 1160,
+        "y": 340
+      },
+      "props": {
+        "instances": 16
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "cache_b",
+      "kind": "cache",
+      "flavour": "redis",
+      "label": "",
+      "position": {
+        "x": 900,
+        "y": 510
+      },
+      "props": {
+        "memory_gb": 8
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "db_b",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Replica",
+      "position": {
+        "x": 1160,
+        "y": 510
+      },
+      "props": {
+        "failover_s": 10
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "dns",
+      "kind": "dns",
+      "flavour": "route53",
+      "label": "DNS",
+      "position": {
+        "x": 260,
+        "y": 150
+      },
+      "props": {
+        "ttl_s": 30
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "client",
+      "to": "dns",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "lb",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e2",
+      "from": "app",
+      "to": "cache",
+      "protocol": "query"
+    },
+    {
+      "id": "e3",
+      "from": "app",
+      "to": "db",
+      "protocol": "query"
+    },
+    {
+      "id": "e4",
+      "from": "db",
+      "to": "db-replica",
+      "protocol": "replicate"
+    },
+    {
+      "id": "e5",
+      "from": "lb_b",
+      "to": "app_b",
+      "protocol": "http"
+    },
+    {
+      "id": "e6",
+      "from": "app_b",
+      "to": "cache_b",
+      "protocol": "query"
+    },
+    {
+      "id": "e7",
+      "from": "app_b",
+      "to": "db_b",
+      "protocol": "query"
+    },
+    {
+      "id": "e8",
+      "from": "db",
+      "to": "db_b",
+      "protocol": "replicate"
+    },
+    {
+      "id": "e9",
+      "from": "dns",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e10",
+      "from": "dns",
+      "to": "lb_b",
+      "protocol": "http"
+    }
+  ],
+  "groups": [
+    {
+      "id": "us",
+      "kind": "region",
+      "label": "us-east",
+      "position": {
+        "x": -28,
+        "y": 126
+      },
+      "size": {
+        "w": 784,
+        "h": 484
+      },
+      "parent_id": null
+    },
+    {
+      "id": "eu",
+      "kind": "region",
+      "label": "eu-west",
+      "position": {
+        "x": 872,
+        "y": 126
+      },
+      "size": {
+        "w": 524,
+        "h": 484
+      },
+      "parent_id": null
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

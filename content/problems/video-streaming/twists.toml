@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the viewers"
+title_es = "Diez veces los espectadores"
+brief = "The service launches on smart TVs, and ten times as many viewers and uploaders arrive, premieres and upload rushes included. The edge absorbs plays at any volume, but its bill grows with every one of them, and uploads pass straight through it to whatever sits behind. Find the parts that only the uploads reach, and check them at the new rate."
+brief_es = "El servicio se lanza en televisores inteligentes, y llegan diez veces más espectadores y usuarios que suben vídeos, estrenos y avalanchas de subidas incluidos. El borde absorbe las reproducciones a cualquier volumen, pero su factura crece con cada una, y las subidas lo atraviesan directamente hacia lo que haya detrás. Busca las partes a las que solo llegan las subidas y compruébalas al nuevo ritmo."
+traffic_x = 10
+budget_x = 7
+
+[[twist]]
+id = "eu-only"
+title = "Videos stay in the EU"
+title_es = "Los vídeos se quedan en la UE"
+brief = "A European broadcaster licenses its catalogue to the service on one condition: its videos and uploads may only be stored in the EU. The traffic and the budget are the same. Follow an upload from the moment it arrives to the finished renditions, and note every card that holds it."
+brief_es = "Una cadena europea licencia su catálogo al servicio con una condición: sus vídeos y subidas solo pueden guardarse en la UE. El tráfico y el presupuesto son los mismos. Sigue una subida desde que llega hasta las versiones terminadas, y apunta cada tarjeta que la guarda."
+residency = "eu"

@@ -1,0 +1,29 @@
+[[twist]]
+id = "node-lost-trending"
+title = "A node dies mid-trend"
+title_es = "Cae un nodo en plena tendencia"
+brief = "A search node dies while the whole world is searching for the same piece of news. The traffic triples, one query takes a large share of it, and the crawlers keep sending new pages to index the whole time. Think about what happens to the requests that arrive before the index has a new primary."
+brief_es = "Un nodo de búsqueda cae mientras todo el mundo busca la misma noticia. El tráfico se triplica, una consulta se lleva una gran parte, y los rastreadores siguen enviando páginas nuevas para indexar todo el tiempo. Piensa en qué les pasa a las peticiones que llegan antes de que el índice tenga un nuevo primario."
+
+[[twist.tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[twist.tests]]
+id = "node-lost-trending"
+name = "A search node dies while everyone searches the same thing"
+name_es = "Cae un nodo de búsqueda mientras todo el mundo busca lo mismo"
+hidden = true
+traffic = { spike = { at = 15, x = 3, for = 30 } }
+key_skew_override = { zipf = 1.5 }
+chaos = [{ kill = { kind = "search", role = "primary", at = 20 } }]
+pass = { error_rate = 0.03, availability = 0.97 }
+
+[[twist]]
+id = "eu-index"
+title = "The index stays in the EU"
+title_es = "El índice se queda en la UE"
+brief = "Your engine launches as a European search service, and its promise to users is that their queries and the index never leave the EU. Searches, crawled pages, a dying node and a trending story are all the same as before. Decide where the index, its replica and the cache run now."
+brief_es = "Tu buscador se lanza como un servicio de búsqueda europeo, y su promesa a los usuarios es que sus consultas y el índice nunca salen de la UE. Las búsquedas, las páginas rastreadas, un nodo que cae y una noticia de moda son iguales que antes. Decide dónde corren ahora el índice, su réplica y la caché."
+residency = "eu"

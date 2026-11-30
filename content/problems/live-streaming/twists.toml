@@ -1,0 +1,26 @@
+[[twist]]
+id = "mega-raid"
+title = "A raid ten times over"
+title_es = "Una raid multiplicada por diez"
+brief = "The biggest streamer on the platform sends their whole audience into one channel, and for half a minute the traffic is ten times a normal evening, not four. Every viewer in the chat receives ten times the messages. Check what the chat gateways can push, not only what they can hold."
+brief_es = "El streamer más grande de la plataforma manda a toda su audiencia a un canal, y durante medio minuto el tráfico es diez veces el de una tarde normal, no cuatro. Cada espectador del chat recibe diez veces los mensajes. Revisa lo que pueden enviar las pasarelas del chat, no solo lo que pueden sostener."
+
+[[twist.tests]]
+id = "normal"
+name = "A normal evening"
+name_es = "Una tarde normal"
+
+[[twist.tests]]
+id = "mega-raid"
+name = "A huge raid floods one channel"
+name_es = "Una raid enorme inunda un canal"
+hidden = true
+traffic = { spike = { at = 20, x = 10, for = 30 } }
+
+[[twist]]
+id = "origin-down"
+title = "The origin goes down"
+title_es = "Se cae el origen"
+brief = "The storage bucket that holds the live segments stops answering for 30 seconds, in every test, the raid included. Viewers keep asking for the next segment the whole time, and the chat must carry on as usual. Think about which fetches still need the origin and how to make there be fewer of them."
+brief_es = "El bucket de almacenamiento que guarda los segmentos del directo deja de responder durante 30 segundos, en cada prueba, incluida la raid. Los espectadores siguen pidiendo el siguiente segmento todo ese tiempo, y el chat debe seguir como siempre. Piensa en qué descargas siguen necesitando el origen y en cómo hacer que sean menos."
+chaos = [{ kill = { kind = "object", at = 20, for = 30 } }]

@@ -1,0 +1,171 @@
+{
+  "schema_version": 4,
+  "id": "de-data-contracts-twist-half-budget",
+  "name": "Data contracts (twist: Half the budget)",
+  "problem_id": "de-data-contracts",
+  "nodes": [
+    {
+      "id": "shop",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Web shop",
+      "position": {
+        "x": 260,
+        "y": 0
+      },
+      "props": {
+        "retries": 2
+      },
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer",
+      "position": {
+        "x": 260,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "orders",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Orders service",
+      "position": {
+        "x": 100,
+        "y": 340
+      },
+      "props": {
+        "instances": 1
+      },
+      "group_id": null
+    },
+    {
+      "id": "billing-api",
+      "kind": "micro",
+      "flavour": "generic",
+      "label": "Billing API",
+      "position": {
+        "x": 420,
+        "y": 340
+      },
+      "props": {
+        "instances": 1
+      },
+      "group_id": null
+    },
+    {
+      "id": "events",
+      "kind": "queue",
+      "flavour": "rabbitmq",
+      "label": "Order events",
+      "position": {
+        "x": 100,
+        "y": 510
+      },
+      "props": {
+        "schema_check": true
+      },
+      "group_id": null
+    },
+    {
+      "id": "dead",
+      "kind": "dlq",
+      "flavour": "generic",
+      "label": "Dead letters",
+      "position": {
+        "x": -80,
+        "y": 680
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "invoicers",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Invoice workers",
+      "position": {
+        "x": 100,
+        "y": 680
+      },
+      "props": {
+        "instances": 5
+      },
+      "group_id": null
+    },
+    {
+      "id": "db",
+      "kind": "sql",
+      "flavour": "aurora_postgresql",
+      "label": "Billing DB",
+      "position": {
+        "x": 420,
+        "y": 850
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "shop",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "lb",
+      "to": "orders",
+      "protocol": "http"
+    },
+    {
+      "id": "e2",
+      "from": "lb",
+      "to": "billing-api",
+      "protocol": "http"
+    },
+    {
+      "id": "e3",
+      "from": "orders",
+      "to": "events",
+      "protocol": "publish"
+    },
+    {
+      "id": "e4",
+      "from": "events",
+      "to": "invoicers",
+      "protocol": "consume"
+    },
+    {
+      "id": "e5",
+      "from": "events",
+      "to": "dead",
+      "protocol": "publish"
+    },
+    {
+      "id": "e6",
+      "from": "invoicers",
+      "to": "db",
+      "protocol": "query"
+    },
+    {
+      "id": "e7",
+      "from": "billing-api",
+      "to": "db",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

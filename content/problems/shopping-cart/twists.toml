@@ -1,0 +1,36 @@
+[[twist]]
+id = "eu-carts"
+title = "Carts stay in the EU"
+title_es = "Los carritos se quedan en la UE"
+brief = "The shop opens in Europe only, and its lawyers rule that carts and orders must be stored and served only from Regions in the EU. The traffic, the sale and the flash deal are the same as before. Decide where the database, the cache and the pooler run now."
+brief_es = "La tienda abre solo en Europa, y sus abogados deciden que los carritos y los pedidos solo se pueden guardar y servir desde regiones de la UE. El tráfico, las rebajas y la oferta relámpago son los mismos que antes. Decide dónde corren ahora la base de datos, la caché y el pooler."
+residency = "eu"
+
+[[twist]]
+id = "double-sale"
+title = "A sale twice as big"
+title_es = "Unas rebajas el doble de grandes"
+brief = "Marketing promotes this year's sale on television, and shoppers climb to ten times the usual peak instead of five. The flash deal at noon stays as it was. Follow the crowd from the app tier down to the database, and check every limit it meets on the way."
+brief_es = "Marketing anuncia las rebajas de este año en televisión, y los compradores suben a diez veces el pico habitual en vez de cinco. La oferta relámpago de mediodía sigue igual. Sigue a la multitud desde la capa de aplicación hasta la base de datos, y revisa cada límite que encuentra por el camino."
+budget_x = 1.5
+
+[[twist.tests]]
+id = "normal"
+name = "A normal afternoon"
+name_es = "Una tarde normal"
+
+[[twist.tests]]
+id = "sale"
+name = "The sale starts, twice as big"
+name_es = "Empiezan las rebajas, el doble de grandes"
+hidden = true
+duration_s = 180
+traffic = { ramp = { from = 1, to = 10 } }
+
+[[twist.tests]]
+id = "noon-spike"
+name = "A flash deal at noon"
+name_es = "Una oferta relámpago a mediodía"
+hidden = true
+duration_s = 120
+traffic = { steps = [[0, 1], [20, 2.5]] }

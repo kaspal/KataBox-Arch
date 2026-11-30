@@ -1,0 +1,165 @@
+{
+  "schema_version": 4,
+  "id": "ai-code-review-bot-twist-eu-code",
+  "name": "Code review bot (twist: The code stays in the EU)",
+  "problem_id": "ai-code-review-bot",
+  "nodes": [
+    {
+      "id": "githost",
+      "kind": "client",
+      "flavour": "partner_server",
+      "label": "Git host webhooks",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {
+        "rps": 3,
+        "timeout_ms": 10000
+      },
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer",
+      "position": {
+        "x": 0,
+        "y": 112
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "receiver",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Webhook receiver",
+      "position": {
+        "x": 0,
+        "y": 224
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "queue",
+      "kind": "queue",
+      "flavour": "sqs",
+      "label": "Review queue",
+      "position": {
+        "x": 0,
+        "y": 336
+      },
+      "props": {
+        "max_retries": 10
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "dlq",
+      "kind": "dlq",
+      "flavour": "generic",
+      "label": "Failed reviews",
+      "position": {
+        "x": 304,
+        "y": 336
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "reviewers",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Review workers",
+      "position": {
+        "x": 0,
+        "y": 448
+      },
+      "props": {
+        "instances": 2,
+        "concurrency": 32
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "model",
+      "kind": "infer",
+      "flavour": "claude_api",
+      "label": "Review model",
+      "position": {
+        "x": 0,
+        "y": 560
+      },
+      "props": {
+        "model_type": "chat",
+        "rpm": 2000,
+        "tpm": 1200000
+      },
+      "group_id": "eu"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-githost-lb-http",
+      "from": "githost",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e-lb-receiver-http",
+      "from": "lb",
+      "to": "receiver",
+      "protocol": "http"
+    },
+    {
+      "id": "e-receiver-queue-publish",
+      "from": "receiver",
+      "to": "queue",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-queue-dlq-publish",
+      "from": "queue",
+      "to": "dlq",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-queue-reviewers-consume",
+      "from": "queue",
+      "to": "reviewers",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-reviewers-model-http",
+      "from": "reviewers",
+      "to": "model",
+      "protocol": "http"
+    }
+  ],
+  "groups": [
+    {
+      "id": "eu",
+      "kind": "region",
+      "label": "eu-west",
+      "position": {
+        "x": -40,
+        "y": 62
+      },
+      "size": {
+        "w": 584,
+        "h": 618
+      },
+      "parent_id": null,
+      "region_tag": "eu"
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}
