@@ -19,6 +19,14 @@ fn sampled_and_full_runs_agree_on_every_shipped_design() {
     let problems = load_problems(&root, &r).expect("content loads");
     let flaws = ka_pack::flaws::load_flaws(&root, &r).expect("flaws load");
     let mut cases: Vec<(String, ProblemDef, &Design)> = Vec::new();
+    // `KA_ACCURACY_ONLY=a,b` checks only these problems (to check a fix quickly).
+    let only: Option<Vec<String>> = std::env::var("KA_ACCURACY_ONLY")
+        .ok()
+        .map(|v| v.split(',').map(str::to_owned).collect());
+    let problems: Vec<_> = problems
+        .iter()
+        .filter(|p| only.as_ref().is_none_or(|o| o.contains(&p.def.id)))
+        .collect();
     for p in &problems {
         cases.push((
             format!("{} reference", p.def.id),
@@ -27,7 +35,7 @@ fn sampled_and_full_runs_agree_on_every_shipped_design() {
         ));
         cases.push((format!("{} naive", p.def.id), p.def.clone(), &p.naive));
     }
-    for f in &flaws {
+    for f in flaws.iter().filter(|_| only.is_none()) {
         let def = f.def.problem();
         cases.push((format!("{} broken", def.id), def.clone(), &f.broken));
         cases.push((format!("{} fixed", def.id), def, &f.fixed));
@@ -53,7 +61,13 @@ fn sampled_and_full_runs_agree_on_every_shipped_design() {
                 y.error_rate * 100.0
             );
             if x.verdict != y.verdict {
-                problems_found.push(format!("verdict differs: {line}"));
+                problems_found.push(format!(
+                    "verdict differs: {line} (stale {:.2}% / {:.2}%, availability {:.4} / {:.4})",
+                    x.stale_rate * 100.0,
+                    y.stale_rate * 100.0,
+                    x.availability,
+                    y.availability
+                ));
             }
             if y.p95_ms > 0.0 && (x.p95_ms - y.p95_ms).abs() > f64::EPSILON {
                 compared += 1;

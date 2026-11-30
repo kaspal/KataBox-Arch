@@ -8,4 +8,4 @@ Keep recent answers in a Cache, so most checks never reach the database. Then th
 
 ## 3
 
-Put a Load Balancer in front of a Go App Server with 8 instances. Have it read a Redis Cache first, with the TTL cut to 5 seconds, and fall back to one PostgreSQL database. A TTL of 30 seconds already lets too many revoked keys through when many keys are revoked at once.
+Put a Load Balancer in front of a Go App Server with 8 instances. Have it read a Redis Cache first, with the TTL cut to 2 seconds, and fall back to one PostgreSQL database. A TTL of 30 seconds already lets too many revoked keys through when many keys are revoked at once.
