@@ -1087,7 +1087,8 @@
     "conceptCard": "Tarjeta de concepto",
     "playConcept_one": "Ver la tarjeta de concepto ({{count}} paso)",
     "playConcept_other": "Ver la tarjeta de concepto ({{count}} pasos)",
-    "notSimulated": "Lo que no se simula"
+    "notSimulated": "Lo que no se simula",
+    "allFlavours": "Todos los productos"
   },
   "patterns": {
     "title": "Patrones",

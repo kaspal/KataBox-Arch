@@ -1087,7 +1087,8 @@
     "conceptCard": "Concept card",
     "playConcept_one": "Play the concept card ({{count}} step)",
     "playConcept_other": "Play the concept card ({{count}} steps)",
-    "notSimulated": "What isn't simulated"
+    "notSimulated": "What isn't simulated",
+    "allFlavours": "Every product"
   },
   "patterns": {
     "title": "Patterns",
