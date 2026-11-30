@@ -842,7 +842,6 @@
     "search": "Buscar problemas",
     "all": "Todos",
     "filterDifficulty": "Dificuldade",
-    "filterTopic": "Tema",
     "difficulty": {
       "easy": "Fácil",
       "medium": "Médio",
@@ -865,8 +864,6 @@
       "builtin": "Embutidos",
       "packs": "Pacotes"
     },
-    "moreTags": "Mais tags ({{n}})",
-    "fewerTags": "Menos tags",
     "setHeading": "Conjunto {{n}}",
     "fromPack": "Do pacote {{name}}",
     "tracks": "Áreas",
@@ -876,7 +873,24 @@
       "de": "Engenharia de dados"
     },
     "solvedOf": "resolvidos",
-    "setSolved": "{{solved}} de {{total}} resolvidos"
+    "setSolved": "{{solved}} de {{total}} resolvidos",
+    "topics": "Tópicos",
+    "topicsSearch": "Buscar tópicos…",
+    "topicsNone": "Nenhum tópico corresponde.",
+    "topicsClear": "Limpar tópicos",
+    "topicsSelected": "Tópicos escolhidos",
+    "topicRemove": "Remover o tópico {{tag}}",
+    "family": {
+      "scale": "Escala",
+      "data": "Dados",
+      "async": "Assíncrono",
+      "reliability": "Confiabilidade",
+      "realtime": "Tempo real",
+      "latency": "Latência",
+      "cost": "Custo",
+      "security": "Segurança e abuso",
+      "other": "Outros"
+    }
   },
   "brief": {
     "teaches": "Ensina: {{what}}",

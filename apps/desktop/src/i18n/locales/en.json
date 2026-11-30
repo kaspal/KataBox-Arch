@@ -842,7 +842,6 @@
     "search": "Search problems",
     "all": "All",
     "filterDifficulty": "Difficulty",
-    "filterTopic": "Topic",
     "difficulty": {
       "easy": "Easy",
       "medium": "Medium",
@@ -865,8 +864,6 @@
       "builtin": "Built-in",
       "packs": "Packs"
     },
-    "moreTags": "More tags ({{n}})",
-    "fewerTags": "Fewer tags",
     "setHeading": "Set {{n}}",
     "fromPack": "From the pack {{name}}",
     "tracks": "Tracks",
@@ -876,7 +873,24 @@
       "de": "Data engineering"
     },
     "solvedOf": "solved",
-    "setSolved": "{{solved}} of {{total}} solved"
+    "setSolved": "{{solved}} of {{total}} solved",
+    "topics": "Topics",
+    "topicsSearch": "Search topics…",
+    "topicsNone": "No topic matches.",
+    "topicsClear": "Clear topics",
+    "topicsSelected": "Selected topics",
+    "topicRemove": "Remove topic {{tag}}",
+    "family": {
+      "scale": "Scale",
+      "data": "Data",
+      "async": "Async",
+      "reliability": "Reliability",
+      "realtime": "Real-time",
+      "latency": "Latency",
+      "cost": "Cost",
+      "security": "Security & abuse",
+      "other": "Other"
+    }
   },
   "brief": {
     "teaches": "Teaches: {{what}}",

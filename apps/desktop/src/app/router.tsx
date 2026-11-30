@@ -13,7 +13,7 @@ import {
 import { Shell } from "@/app/Shell";
 import { Home } from "@/pages/Home";
 import { Progress, validProgressSearch } from "@/pages/ProgressPage";
-import { ProblemsPage } from "@/pages/Problems";
+import { ProblemsPage, validProblemsSearch } from "@/pages/Problems";
 import { Settings, validSettingsSearch } from "@/pages/Settings";
 import { validSamplesSearch } from "@/tour/samplesSearch";
 
@@ -21,7 +21,8 @@ const rootRoute = createRootRoute({ component: Shell });
 
 const routeTree = rootRoute.addChildren([
   createRoute({ getParentRoute: () => rootRoute, path: "/", component: Home }),
-  createRoute({ getParentRoute: () => rootRoute, path: "/problems", component: ProblemsPage }),
+  // U6: `?tags=a,b` filters by topic.
+  createRoute({ getParentRoute: () => rootRoute, path: "/problems", validateSearch: validProblemsSearch, component: ProblemsPage }),
   createRoute({
     getParentRoute: () => rootRoute,
     path: "/problems/$id",

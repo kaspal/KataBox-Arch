@@ -47,19 +47,39 @@ describe("the problem catalogue", () => {
     expect(within(headings[0]!).getByRole("heading", { level: 2 })).toBeInTheDocument();
   });
 
-  it("shows one row of topic tags until asked for more (H6)", async () => {
+  it("U6: Topics opens a searchable picker by family; picks show as removable chips and go in the route", async () => {
     const list = await fake().api.listProblems();
-    const tags = Array.from({ length: 15 }, (_, i) => `t${String(i).padStart(2, "0")}`);
-    vi.mocked(fake().api.listProblems).mockResolvedValue(list.map((p, i) => (i === 0 ? { ...p, tags } : p)));
-    const { user } = renderApp("/problems");
-    const cloud = await screen.findByTestId("tag-cloud");
-    await waitFor(() => expect(within(cloud).getByRole("button", { name: "#t00" })).toBeInTheDocument());
-    expect(within(cloud).queryByRole("button", { name: "#t14" })).not.toBeInTheDocument();
-    const more = within(cloud).getByTestId("more-tags");
-    expect(more).toHaveAttribute("aria-expanded", "false");
-    await user.click(more);
-    expect(within(cloud).getByRole("button", { name: "#t14" })).toBeInTheDocument();
-    expect(more).toHaveTextContent("Fewer tags");
+    vi.mocked(fake().api.listProblems).mockResolvedValue(list.map((p, i) => (i === 0 ? { ...p, tags: ["caching", "queues", "failover"] } : p)));
+    const { user, history } = renderApp("/problems");
+    await screen.findAllByTestId("problem-row");
+    expect(screen.queryByTestId("tag-cloud")).toBeNull();
+    await user.click(screen.getByTestId("topics-button"));
+    const pop = await screen.findByTestId("topics-popover");
+    expect(within(pop).getByTestId("topics-family-latency")).toHaveTextContent("Latency");
+    expect(within(pop).getByTestId("topics-family-async")).toHaveTextContent("#queues");
+    await user.type(within(pop).getByTestId("topics-search"), "fail");
+    expect(within(pop).queryByTestId("topics-family-async")).toBeNull();
+    await user.click(within(pop).getByRole("checkbox", { name: /#failover/ }));
+    await waitFor(() => expect(history.location.search).toContain("tags=failover"));
+    await user.keyboard("{Escape}");
+    const chips = await screen.findByTestId("topic-chips");
+    expect(within(chips).getByRole("button", { name: "Remove topic failover" })).toBeInTheDocument();
+    expect(screen.getAllByTestId("problem-row")).toHaveLength(1);
+    await user.click(within(chips).getByRole("button", { name: "Remove topic failover" }));
+    await waitFor(() => expect(screen.queryByTestId("topic-chips")).toBeNull());
+    expect(history.location.search).not.toContain("tags=");
+  });
+
+  it("U6: the tag filter opens from the route; each row holds two of its tags for hover and focus", async () => {
+    renderApp("/problems?tags=read-heavy");
+    const rows = await screen.findAllByTestId("problem-row");
+    expect(rows).toHaveLength(1);
+    expect(screen.getByTestId("topic-chips")).toHaveTextContent("#read-heavy");
+    const tags = within(rows[0]!).getByTestId("row-tags");
+    // The picked tag comes first; at most two.
+    expect(tags.children).toHaveLength(2);
+    expect(tags.children[0]).toHaveTextContent("#read-heavy");
+    expect(tags).toHaveClass("hidden", "group-hover:flex", "group-focus-visible:flex");
   });
 
   it("Home offers the recommended next problem", async () => {

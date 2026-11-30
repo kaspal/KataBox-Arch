@@ -842,7 +842,6 @@
     "search": "Buscar problemas",
     "all": "Todos",
     "filterDifficulty": "Dificultad",
-    "filterTopic": "Tema",
     "difficulty": {
       "easy": "Fácil",
       "medium": "Media",
@@ -865,8 +864,6 @@
       "builtin": "Incluidos",
       "packs": "Paquetes"
     },
-    "moreTags": "Más temas ({{n}})",
-    "fewerTags": "Menos temas",
     "setHeading": "Serie {{n}}",
     "fromPack": "Del paquete {{name}}",
     "tracks": "Áreas",
@@ -876,7 +873,24 @@
       "de": "Ingeniería de datos"
     },
     "solvedOf": "resueltos",
-    "setSolved": "{{solved}} de {{total}} resueltos"
+    "setSolved": "{{solved}} de {{total}} resueltos",
+    "topics": "Temas",
+    "topicsSearch": "Buscar temas…",
+    "topicsNone": "Ningún tema coincide.",
+    "topicsClear": "Quitar temas",
+    "topicsSelected": "Temas elegidos",
+    "topicRemove": "Quitar el tema {{tag}}",
+    "family": {
+      "scale": "Escala",
+      "data": "Datos",
+      "async": "Asíncrono",
+      "reliability": "Fiabilidad",
+      "realtime": "Tiempo real",
+      "latency": "Latencia",
+      "cost": "Coste",
+      "security": "Seguridad y abuso",
+      "other": "Otros"
+    }
   },
   "brief": {
     "teaches": "Enseña: {{what}}",
