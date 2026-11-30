@@ -3,6 +3,7 @@
 @import "@xyflow/react/dist/base.css";
 @import "./styles/fonts.css";
 @import "./styles/tokens.css";
+@import "./styles/layout.css";
 
 @custom-variant dark (&:is(.dark *));
 
