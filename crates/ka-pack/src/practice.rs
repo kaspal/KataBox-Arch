@@ -24,6 +24,8 @@ pub struct Practice {
     pub flaws: Vec<crate::flaws::FlawDir>,
     /// M10 outage replays.
     pub outages: Vec<crate::outages::OutageDir>,
+    /// N7 game-day drills (`gamedays/<id>.toml`).
+    pub gamedays: Vec<crate::gamedays::DrillFile>,
     /// Learning paths (`paths.toml`), in file order.
     pub paths: Vec<ka_core::paths::PathDef>,
     /// What a path may point at: the concept cards and patterns that exist (folder names).
@@ -387,6 +389,7 @@ pub fn load_practice(root: &Path, registry: &Registry) -> Result<Practice, Vec<I
         estimation: load_estimation(root)?,
         flaws: crate::flaws::load_flaws(root, registry)?,
         outages: crate::outages::load_outages(root, registry)?,
+        gamedays: crate::gamedays::load_gamedays(root)?,
         paths: load_paths(root)?,
         concept_ids: folder_names(&root.join("concepts")),
         sample_ids: folder_names(&root.join("samples")),
@@ -399,6 +402,7 @@ pub fn validate_practice(p: &Practice, problems: &[ProblemDir], registry: &Regis
     issues.extend(validate_estimation(&p.estimation, problems, &p.numbers));
     issues.extend(crate::flaws::validate_flaws(&p.flaws, registry));
     issues.extend(crate::outages::validate_outages(&p.outages, registry));
+    issues.extend(crate::gamedays::validate_gamedays(&p.gamedays, &p.outages));
     issues.extend(validate_paths(p, problems, registry));
     issues.extend(validate_crosslinks(p, problems, registry));
     issues
@@ -439,6 +443,26 @@ pub fn run_practice(p: &Practice, registry: &Registry, verbose: bool) -> Vec<Iss
                 o.def.id,
                 if found.is_empty() {
                     "incident replayed, fix holds"
+                } else {
+                    "FAILED"
+                }
+            );
+            if verbose {
+                for d in details {
+                    println!("{d}");
+                }
+            }
+        }
+        issues.extend(found);
+    }
+    for g in &p.gamedays {
+        let (found, details) = crate::gamedays::check_drill(g, &p.outages, registry, verbose);
+        if verbose || !found.is_empty() {
+            println!(
+                "{}: {}",
+                g.def.id,
+                if found.is_empty() {
+                    "broken without action, the solution recovers it"
                 } else {
                     "FAILED"
                 }
@@ -508,6 +532,14 @@ pub fn practice_docs(p: &Practice, registry: &Registry) -> Result<Vec<DocRow>, S
         rows.push(DocRow {
             kind: "outage".into(),
             id: o.def.id.clone(),
+            json: serde_json::to_string(&doc).map_err(|e| e.to_string())?,
+        });
+    }
+    for g in &p.gamedays {
+        let doc = crate::gamedays::drill_doc(g, &p.outages)?;
+        rows.push(DocRow {
+            kind: "gameday".into(),
+            id: g.def.id.clone(),
             json: serde_json::to_string(&doc).map_err(|e| e.to_string())?,
         });
     }

@@ -3,6 +3,7 @@
 //! test has its own seed, `fnv("<problem>/<test>")`, so the same design always scores the
 //! same. The AI review (M4) explains a judgement; it never changes one.
 
+pub mod gameday;
 use ka_core::problem::{ProblemDef, TestDef};
 use ka_core::rng::fnv64;
 use ka_core::scenario::PassCriteria;

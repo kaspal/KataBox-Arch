@@ -580,7 +580,7 @@ pub enum ChaosEvent {
         #[serde(default, rename = "for")]
         for_s: Option<f64>,
     },
-    /// N7: the selected compute cards run `x` times their instances from `at` (an operator
+    /// N7: the selected cards run `x` times their instances from `at` (an operator
     /// scaling out by hand in a game day; new instances serve once `at` is reached).
     Scale {
         #[serde(flatten)]

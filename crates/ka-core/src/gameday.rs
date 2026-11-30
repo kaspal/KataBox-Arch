@@ -27,7 +27,7 @@ pub enum AlertMetric {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
-#[serde(deny_unknown_fields)]
+// No deny_unknown_fields: serde can't combine it with the flattened kind.
 pub struct AlertRule {
     pub id: String,
     pub name: String,
@@ -67,7 +67,7 @@ pub enum MitigationEffect {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
-#[serde(deny_unknown_fields)]
+// No deny_unknown_fields: serde can't combine it with the flattened kind.
 pub struct MitigationDef {
     pub id: String,
     pub name: String,
@@ -102,6 +102,8 @@ pub struct DrillDef {
     pub mitigations: Vec<MitigationDef>,
     /// The error rate under which the drill counts as mitigated (sustained 5 s).
     pub recovered_below: f64,
+    /// The mitigations that fix it (ids), applied 10 s after the onset by the content check.
+    pub solution: Vec<String>,
 }
 
 /// One thing the player did: a mitigation (by id) at a second of the run.
@@ -367,6 +369,7 @@ mod tests {
                 },
             ],
             recovered_below: 0.01,
+            solution: vec!["rollback".into()],
         }
     }
 

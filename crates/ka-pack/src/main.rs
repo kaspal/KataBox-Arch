@@ -26,6 +26,8 @@ const USAGE: &str = "usage:
   ka-pack migrate [--content DIR]   rewrite every .kbarch in the current format
   ka-pack challenge [--problems a,b] [--write] [--evals N]   search half-cost proofs (M8.5)
   ka-pack seeds [--problems a,b] [--verbose] [n=20]   reference and naive on n seeds per test (H8); --verbose prints failing seeds
+  ka-pack gameday [--problems a,b]   game-day drills: broken without action, fixed by the solution on 20 seeds (N7)
+  ka-pack gameday --problems <id> try <mitigation>@<s after onset> …   one drill on seed 0, second by second
   ka-pack sample-seeds [--problems sample-a,sample-b] [n=20]   every sample callout with a target, on n seeds: same side of the target
   ka-pack sample-measure [--problems sample-a,sample-b]   every sample step's run measured (for writing captions and callouts)
   ka-pack sample-check --problems sample-a,sample-b   structural checks and callouts of these samples only
@@ -604,6 +606,112 @@ fn main() -> ExitCode {
             }
             Err(issues) => report(&issues),
         },
+        "gameday" => {
+            // N7: check game-day drills (all, or --problems a,b), or try one with actions:
+            // `ka-pack gameday --problems <id> try <mitigation>@<seconds after onset> …`.
+            let outages = match ka_pack::outages::load_outages(&args.content, &registry) {
+                Ok(o) => o,
+                Err(issues) => return report(&issues),
+            };
+            let drills = match ka_pack::gamedays::load_gamedays(&args.content) {
+                Ok(d) => d,
+                Err(issues) => return report(&issues),
+            };
+            let picked: Vec<_> = drills
+                .iter()
+                .filter(|d| args.problems.as_ref().is_none_or(|p| p.contains(&d.def.id)))
+                .cloned()
+                .collect();
+            let issues = ka_pack::gamedays::validate_gamedays(&picked, &outages);
+            if !issues.is_empty() {
+                return report(&issues);
+            }
+            if args.rest.first().map(String::as_str) == Some("try") {
+                let Some(d) = picked.first() else {
+                    eprintln!("gameday try: name one drill with --problems");
+                    return ExitCode::FAILURE;
+                };
+                let doc = match ka_pack::gamedays::drill_doc(d, &outages) {
+                    Ok(doc) => doc,
+                    Err(e) => {
+                        eprintln!("{e}");
+                        return ExitCode::FAILURE;
+                    }
+                };
+                let seed: u32 = 0;
+                let onset = ka_core::gameday::onset_s(&d.def, u64::from(seed));
+                let actions: Vec<ka_core::gameday::DrillAction> = args.rest[1..]
+                    .iter()
+                    .filter_map(|a| {
+                        let (m, t) = a.split_once('@')?;
+                        Some(ka_core::gameday::DrillAction {
+                            at_s: onset + t.parse::<f64>().ok()?,
+                            mitigation: m.to_owned(),
+                        })
+                    })
+                    .collect();
+                match ka_judge::gameday::run_drill(&doc, seed, &actions, &registry) {
+                    Ok(r) => {
+                        for s in &r.series {
+                            let busy: Vec<String> = s
+                                .busy
+                                .iter()
+                                .map(|(k, b)| format!("{k:?} {:.0}%", b * 100.0))
+                                .collect();
+                            println!(
+                                "{:>4}s req {:>8.0} err {:>6.2}% p95 {:>8.1} ms  {}{}",
+                                s.t,
+                                s.requests,
+                                if s.requests > 0.0 {
+                                    s.errors / s.requests * 100.0
+                                } else {
+                                    0.0
+                                },
+                                s.p95_ms,
+                                busy.join(", "),
+                                if s.down.is_empty() {
+                                    String::new()
+                                } else {
+                                    format!("  DOWN {:?}", s.down)
+                                }
+                            );
+                        }
+                        println!(
+                            "alerts: {:?}",
+                            r.alerts
+                                .iter()
+                                .map(|a| (a.id.as_str(), a.at_s))
+                                .collect::<Vec<_>>()
+                        );
+                        println!("score: {:?}", r.score);
+                        return ExitCode::SUCCESS;
+                    }
+                    Err(e) => {
+                        eprintln!("{e}");
+                        return ExitCode::FAILURE;
+                    }
+                }
+            }
+            let mut all = Vec::new();
+            for d in &picked {
+                let (found, details) = ka_pack::gamedays::check_drill(d, &outages, &registry, true);
+                println!(
+                    "{}: {}",
+                    d.def.id,
+                    if found.is_empty() { "ok" } else { "FAILED" }
+                );
+                for line in details {
+                    println!("{line}");
+                }
+                all.extend(found);
+            }
+            if all.is_empty() {
+                println!("{} drill(s) valid, judged", picked.len());
+                ExitCode::SUCCESS
+            } else {
+                report(&all)
+            }
+        }
         "validate" => {
             let kind = args.kind.as_deref();
             if let Some(k) = kind

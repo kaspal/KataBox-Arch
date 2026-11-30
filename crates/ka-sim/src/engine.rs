@@ -3975,12 +3975,7 @@ impl Engine {
             // Traffic is read from the scenario when arrivals are generated.
             C::Traffic { .. } => {}
             C::Scale { target, x, .. } => {
-                let picked: Vec<u32> = self
-                    .resolve(target)
-                    .into_iter()
-                    .filter(|&n| self.c.nodes[n as usize].spec.role.is_caller())
-                    .collect();
-                for n in picked {
+                for n in self.resolve(target) {
                     self.hand_scale(n, *x);
                 }
             }

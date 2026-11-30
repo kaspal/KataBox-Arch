@@ -1,0 +1,89 @@
+id = "bad-deploy"
+number = 1
+outage = "bad-deploy"
+title = "Something just shipped"
+title_es = "Algo se acaba de desplegar"
+brief = "You're on call for checkout: six App Servers behind a load balancer and one PostgreSQL database. Releases go out during the day. Watch the dashboard, and when something goes wrong, find out what and fix it."
+brief_es = "Estás de guardia para el pago: seis App Servers detrás de un balanceador de carga y una base de datos PostgreSQL. Las versiones salen durante el día. Vigila el panel y, cuando algo vaya mal, averigua qué es y arréglalo."
+runbook = """
+## Errors after a release
+
+1. Did errors jump all at once, on every server? A release reaches every server at the same moment here, so a sudden step is the release's signature.
+2. Is anything busy or down? If the cards are calm and the database is fine, more capacity won't help: the code is failing, not the servers.
+3. Roll back first, investigate after. A rollback takes a few seconds to reach every server.
+4. Shedding load only turns away customers who would have succeeded.
+"""
+runbook_es = """
+## Errores después de un despliegue
+
+1. ¿Los errores saltaron de golpe, en todos los servidores? Aquí una versión llega a todos los servidores en el mismo momento, así que un salto brusco es la firma del despliegue.
+2. ¿Algo está ocupado o caído? Si las tarjetas están tranquilas y la base de datos va bien, más capacidad no ayudará: falla el código, no los servidores.
+3. Primero revierte, después investiga. Una reversión tarda unos segundos en llegar a todos los servidores.
+4. Descartar carga solo rechaza a clientes que habrían tenido éxito.
+"""
+duration_s = 120
+onset_from_s = 20
+onset_to_s = 45
+recovered_below = 0.01
+solution = ["rollback"]
+
+[[incidents]]
+deploy = { kind = "app", at = 0, error_rate = 0.3 }
+
+[[alerts]]
+id = "errors"
+name = "Error rate above 5%"
+name_es = "Tasa de errores por encima del 5 %"
+metric = "error_rate"
+above = 0.05
+for_s = 3
+
+[[alerts]]
+id = "slow"
+name = "p95 above 100 ms"
+name_es = "p95 por encima de 100 ms"
+metric = "p95_ms"
+above = 100
+for_s = 5
+
+[[alerts]]
+id = "db-busy"
+name = "Database above 85% busy"
+name_es = "Base de datos por encima del 85 % de ocupación"
+metric = "busy"
+kind = "sql"
+above = 0.85
+for_s = 5
+
+[[mitigations]]
+id = "rollback"
+name = "Roll back the last release"
+name_es = "Revertir la última versión"
+do = "end"
+incident = 0
+delay_s = 5
+
+[[mitigations]]
+id = "scale-app"
+name = "Double the App Servers"
+name_es = "Duplicar los App Servers"
+do = "scale"
+kind = "app"
+x = 2
+delay_s = 30
+
+[[mitigations]]
+id = "scale-db"
+name = "Double the database instances"
+name_es = "Duplicar las instancias de la base de datos"
+do = "scale"
+kind = "sql"
+x = 2
+delay_s = 60
+
+[[mitigations]]
+id = "shed"
+name = "Shed 30% of the traffic"
+name_es = "Descartar el 30 % del tráfico"
+do = "shed"
+share = 0.3
