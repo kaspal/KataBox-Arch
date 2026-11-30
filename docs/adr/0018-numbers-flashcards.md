@@ -19,8 +19,10 @@ repetition, a daily mini-deck on Home, and links from each card to the estimatio
   - then figures never answered, ordered by a hash of the local date and the id, so the order changes once a day.
   - A figure answered right the first time leaves the deck, as quiz questions do.
 - **Drill links.** A drill may list the figures it uses (`figures = [...]` in its file); `ka-pack` refuses unknown
-  ids. 69 of the 416 drills were tagged by reading them. A card links to the problems whose drills use it (the`n  estimation trainer for that problem).
+  ids. 69 of the 416 drills were tagged by reading them. A card links to the problems whose drills use it (the
+  estimation trainer for that problem).
 
 ## Consequences
 - No `user.db` migration and no export-format change: answers are ordinary quiz attempts and review cards.
-- A figure removed from the sheet later simply stops appearing; its review card is skipped like any removed`n  question.
+- A figure removed from the sheet later simply stops appearing; its review card is skipped like any removed
+  question.
