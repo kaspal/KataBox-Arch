@@ -8,16 +8,16 @@ Con una Cache, la velocidad es fácil. Lo difícil es cuánto puede vivir una cl
 
 ## El diseño de referencia
 
-Un Load Balancer AWS ALB manda cada comprobación a un App Server Go, la Key check API, con 8 instancias. Lee primero una Cache Redis, con el TTL a 5 segundos; un fallo de caché lee una sola base de datos PostgreSQL y llena la Cache. Las revocaciones escriben en esa base de datos. Cuesta unos 869 $ al mes, con un p95 de cerca de 24 ms y casi ninguna comprobación obsoleta en un día normal.
+Un Load Balancer AWS ALB manda cada comprobación a un App Server Go, la Key check API, con 8 instancias. Lee primero una Cache Redis, con el TTL a 2 segundos; un fallo de caché lee una sola base de datos PostgreSQL y llena la Cache. Las revocaciones escriben en esa base de datos. Cuesta unos 869 $ al mes, con un p95 de cerca de 24 ms y casi ninguna comprobación obsoleta en un día normal.
 
 Las propiedades que cambian:
 
 - **Instancias del App Server: 8** (por defecto 2). Cada instancia tiene 64 huecos, así que 8 dan 512. A lo largo de la prueba del lanzamiento están ocupados a la mitad, lo que deja margen para los huecos retenidos mientras un fallo de caché espera a la base de datos.
-- **TTL de la Cache: 5 segundos** (por defecto 300). Esta es la lección. Incluso con 5 segundos, las claves más usadas se leen miles de veces por cada llenado, así que la base de datos está ocupada a una cuarta parte en un día normal. Una clave revocada puede aceptarse como mucho 5 segundos.
+- **TTL de la Cache: 2 segundos** (por defecto 300). Esta es la lección. Incluso con 2 segundos, las claves más usadas se leen miles de veces por cada llenado, así que la base de datos está ocupada menos de un tercio en un día normal. Una clave revocada puede aceptarse como mucho 2 segundos.
 
-«El lanzamiento de un cliente triplica el tráfico» triplica las llegadas desde el segundo 20, durante 25 segundos. La Cache responde la mayoría de las comprobaciones, la base de datos está ocupada cerca de un 37 % a lo largo de la ejecución, y el p95 es de unos 23 ms, sin errores.
+«El lanzamiento de un cliente triplica el tráfico» triplica las llegadas desde el segundo 20, durante 25 segundos. La Cache responde la mayoría de las comprobaciones, la base de datos está ocupada menos de la mitad a lo largo de la ejecución, y el p95 es de unos 24 ms, sin errores.
 
-«Una filtración: todos rotan sus claves» multiplica las revocaciones por 20, hasta unas 300 por segundo. Más comprobaciones caen sobre una clave entre su revocación y el final de la vida de su copia en caché. Con un TTL de 5 segundos, cerca del 1 % de las comprobaciones son obsoletas, un tercio del límite del 3 %. Con 10 segundos es cerca de un 1,4 %. Con 30 segundos es cerca de un 4,9 %, y con los 300 segundos por defecto, cerca de un 7,6 %: los dos fallan.
+«Una filtración: todos rotan sus claves» multiplica las revocaciones por 20, hasta unas 300 por segundo. Más comprobaciones caen sobre una clave entre su revocación y el final de la vida de su copia en caché. Con un TTL de 2 segundos, cerca del 0,3 % de las comprobaciones son obsoletas, una décima parte del límite del 3 %. Con 5 segundos es cerca de un 1 %, y con 10 segundos cerca de un 1,4 %. Con 30 segundos es cerca de un 4,9 %, y con los 300 segundos por defecto, cerca de un 7,6 %: los dos fallan.
 
 ## Por qué falla el primer intento
 
