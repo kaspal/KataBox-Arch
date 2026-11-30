@@ -48,3 +48,14 @@ it matters.
 ## Packs
 - Packs are **unsigned**. The import preview says so and shows the SHA-256; install packs only from people you trust.
 - Pack tests are limited to 120 s each, so a few built-in problems (with 150 s tests) can't be repacked as they are.
+
+## Limits the problems state
+Some problems ask you to keep a rule the simulator can't check yet; their statements say so.
+- **Hosted model limits are per card:** a second card for the same account would get its own `rpm` and `tpm`. The
+  statements forbid it.
+- **A CDN copy is never counted as a stale read**, so a CDN's freshness is a stated rule (Election Night).
+- **Bytes in transit aren't modelled:** large downloads cost one request each, so Large File Transfer Links teaches
+  direct transfers through the work around them.
+- **The latency histogram tops out near 66 seconds**, so very long waits (a million-person sale) are scaled down and
+  the statements say how.
+- **Residency is checked where data is stored, not where it is processed** (Privacy-Safe Aggregates).

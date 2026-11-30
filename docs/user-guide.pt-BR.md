@@ -36,13 +36,13 @@ O Início é a sua mesa. De cima para baixo:
   - **Continuar**: o último problema em que você trabalhou.
   - **Próximo recomendado**: se você segue uma trilha de aprendizado, o próximo passo não concluído dela, com o seu avanço ("2 de 9 concluídos"). Se não, o próximo problema que você ainda não resolveu.
   - **Sequência**: quantos dias seguidos você praticou, com uma faixa dos últimos sete dias.
-  - **Cálculo de guardanapo**: abre os **Exercícios de estimativa**, com quantos você já fez ("12 de 246 exercícios feitos").
+  - **Cálculo de guardanapo**: abre os **Exercícios de estimativa**, com quantos você já fez ("12 de 416 exercícios feitos").
 - **Veja como funciona**: até cinco lições: o tour da primeira execução até você assisti-lo, depois as lições que você ainda não assistiu e então o resto, numa ordem que muda uma vez por dia. **Todos os exemplos →** abre a lista completa.
 - **Designs recentes**: os arquivos que você abriu ou salvou. **Abrir** reabre um; **Esquecer** o remove da lista (o arquivo em si não é tocado). Um arquivo que foi movido ou excluído mostra "Arquivo não encontrado".
 
 ## Problemas
 
-**Problemas** lista 85 problemas embutidos em três áreas. **Essencial** tem 45, em três conjuntos: do #1 ao #15 (Conjunto 1, de URL Shortener a Online Judge), do #16 ao #30 (Conjunto 2, de Image Thumbnails a Order-Matching Exchange) e do #31 ao #45 (Conjunto 3, de Weather API Proxy a Payment Fraud Scoring). **Sistemas de IA** e **Engenharia de dados** têm 20 cada. Os títulos e enunciados dos problemas aparecem em inglês. Cada linha mostra o número, o título, o que o problema ensina, a dificuldade, o seu status (**Resolvido**, **Tentado** ou **Não iniciado**), a sua melhor pontuação e quantos exercícios de estimativa você fez para ele.
+**Problemas** lista 170 problemas embutidos em três áreas. **Essencial** tem 90, em seis conjuntos de 15: Conjunto 1 (#1–#15, de URL Shortener a Online Judge), Conjunto 2 (#16–#30, de Image Thumbnails a Order-Matching Exchange), Conjunto 3 (#31–#45, de Weather API Proxy a Payment Fraud Scoring), Conjunto 4, funcionalidades de produto (#46–#60, de Link Previews a Newsletter to 50 Million Readers), Conjunto 5, plataformas e infraestrutura (#61–#75, de Uptime Checker a Zero-Downtime Schema Migration) e Conjunto 6, escala e resiliência (#76–#90, de Read-Heavy Wiki a Core Banking Ledger Across Regions). **Sistemas de IA** e **Engenharia de dados** têm 40 cada, em dois conjuntos de 20. Os títulos e enunciados dos problemas aparecem em inglês. Cada linha mostra o número, o título, o que o problema ensina, a dificuldade, o seu status (**Resolvido**, **Tentado** ou **Não iniciado**), a sua melhor pontuação e quantos exercícios de estimativa você fez para ele.
 
 Para filtrar a lista:
 
@@ -362,7 +362,7 @@ A página **Progresso** tem três abas. A aba escolhida fica no endereço da pá
 **Visão geral**, para os problemas embutidos:
 
 - Um cartão por trilha (**Essencial**, **Sistemas de IA**, **Engenharia de dados**) com quantos problemas você resolveu, uma imagem com um bloco por problema resolvido e quantos você resolveu em cada dificuldade.
-- **Desafios de custo**: uma moeda para cada desafio aprovado, do total; a sua sequência; e quantos exercícios de estimativa você fez ("12 de 246 estimativas feitas").
+- **Desafios de custo**: uma moeda para cada desafio aprovado, do total; a sua sequência; e quantos exercícios de estimativa você fez ("12 de 416 estimativas feitas").
 - **Tags mais fortes e mais fracas**: os temas em que você resolveu a maior e a menor parcela dos problemas (só temas com pelo menos três problemas).
 
 **Conquistas**: veja abaixo.

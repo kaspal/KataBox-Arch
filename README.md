@@ -6,20 +6,20 @@
 
 [Leer en español](README.es.md)
 
-> **Status:** pre-release (0.2.0), Windows only. There is no published installer yet, so [build it from source](#build-from-source). Linux is planned. KataBox Arch is the sister project of [KataBox](https://github.com/kaspal/katabox), offline coding practice.
+> **Status:** pre-release (0.3.0), Windows only. There is no published installer yet, so [build it from source](#build-from-source). Linux is planned. KataBox Arch is the sister project of [KataBox](https://github.com/kaspal/katabox), offline coding practice.
 
 ## Features
 
-- **42 component kinds in 162 product flavours:** clients, DNS, CDNs, load balancers, API gateways, app servers, queues, streams, SQL and NoSQL databases, caches, object storage, search, model inference, vector stores, warehouses and lakehouses, among others. Regions, availability zones, autoscaling groups and sticky notes frame the design, and the wiring rules explain every connection they refuse.
-- **85 problems in three tracks:** Core (45, in Sets 1–3, from a URL Shortener to Payment Fraud Scoring), AI systems (20) and Data engineering (20). 27 easy, 31 medium and 27 hard. Each has a brief with targets, visible and hidden tests, three hints and an editorial.
+- **42 component kinds in 163 product flavours:** clients, DNS, CDNs, load balancers, API gateways, app servers, queues, streams, SQL and NoSQL databases, caches, object storage, search, model inference, vector stores, warehouses and lakehouses, among others. Regions, availability zones, autoscaling groups and sticky notes frame the design, and the wiring rules explain every connection they refuse.
+- **170 problems in three tracks:** Core (90, in Sets 1–6, from a URL Shortener to a Core Banking Ledger Across Regions), AI systems (40) and Data engineering (40). 54 easy, 62 medium and 54 hard. Each has a brief with targets, visible and hidden tests, three hints and an editorial.
 - **20 outage replays:** watch a real kind of incident (a retry storm, a cache stampede, split brain, a bad config push) unfold step by step, then fix it and submit the fix. Each links to real public postmortems (39 in all).
 - **10 "Find the flaw" drills:** designs that look fine and pass a normal day, each with one flaw a test exposes.
 - **The simulator:** deterministic, with every request drawn as a moving packet and each card showing its load. Inject chaos while it runs (kill a card, slow it down, flush a cache, triple the traffic). It models failover, replication lag and stale reads, client retries and timeouts, circuit breakers, load shedding and autoscaling. **Find breaking point** finds how much traffic a design holds, and costs come from cited list prices.
 - **The judge:** hidden tests for spikes, dead nodes and hot keys; a score out of 100 for correctness, cost and latency headroom; **Replay at failure** jumps to the moment a test broke, hidden ones included; once solved, **Compare with reference** and a cost-against-speed chart of your accepted designs.
-- **"Same SLO, half the cost":** 30 problems have a cost challenge that unlocks once you solve them: pass every test again on half the reference's budget (or 20–45% less, where half can't be done).
+- **"Same SLO, half the cost":** 73 problems have a cost challenge that unlocks once you solve them: pass every test again on half the reference's budget (or 20–45% less, where half can't be done).
 - **Lessons:** 37 played lessons that build a design step by step with live traffic, call out the number that changed, explain terms as you read and end with a two-question check.
 - **Learn:** the Component Guide (42 entries, each with an animated concept card), 10 patterns, 8 decision guides, a glossary of 62 terms and a numbers cheat sheet of 43 figures.
-- **Practice:** 8 learning paths, 156 quiz questions with spaced review of the ones you miss, 246 back-of-the-envelope estimation drills with a trainer that shows how far off you were and the worked answer, an interview mode with a timer and a debrief, and badges.
+- **Practice:** 8 learning paths, 156 quiz questions with spaced review of the ones you miss, 416 back-of-the-envelope estimation drills with a trainer that shows how far off you were and the worked answer, an interview mode with a timer and a debrief, and badges.
 - **Watch it run:** Edit · 2D or Watch · Iso, an isometric scene of the run with pan and zoom; Paper and Ink themes; after a submit, **Why this verdict** and a comparison with your previous run.
 - **Problem packs:** share problem sets as `.kbpack` files. A pack holds only text and designs, and every import is checked first (checksums, sizes, markup) and judged before anything is installed.
 - **Export:** PNG and SVG images, a WebM video of a run, Mermaid diagrams, the Guide printed to PDF or print-ready HTML, and a share link that a read-only web viewer plays in the browser.
