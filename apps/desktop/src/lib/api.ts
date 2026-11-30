@@ -49,6 +49,7 @@ import {
   type DesignDoc,
   type DocImage,
   type AuthorPack,
+  type StoryView,
   type DrillAction,
   type DrillBriefing,
   type DrillResultRow,
@@ -208,6 +209,8 @@ export const api = {
   gameDayRun: (id: string, seed: number, actions: DrillAction[]): Promise<DrillRun> => call(commands.gameDayRun(id, seed, actions)),
   gameDayFinish: (id: string, seed: number, actions: DrillAction[]): Promise<DrillRun> => call(commands.gameDayFinish(id, seed, actions)),
   gameDayResults: (id: string): Promise<DrillResultRow[]> => call(commands.gameDayResults(id)),
+  // N8: story mode (chapters are problems `story--<chapter>`, built in Rust).
+  story: (): Promise<StoryView | null> => call(commands.story()),
   progress: (today: string): Promise<Progress> => call(commands.progress(today)),
   /** The Component Guide index: one-liners and read marks, in registry order. */
   listGuide: (): Promise<GuideSummary[]> => call(commands.listGuide()),

@@ -608,6 +608,17 @@ async classResults(id: string) : Promise<Result<ClassResults, AppError>> {
     else return { status: "error", error: e  as any };
 }
 },
+/**
+ * The story's chapters with their state (`None` when the content has no story).
+ */
+async story() : Promise<Result<StoryView | null, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("story") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
 async gameDays() : Promise<Result<DrillSummary[], AppError>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("game_days") };
@@ -1315,6 +1326,10 @@ export type AppErrorCode =
  */
 "twist_locked" | 
 /**
+ * N8: a story chapter opens once the previous chapter is solved.
+ */
+"chapter_locked" | 
+/**
  * A PDF request's token is unknown, used or expired (M7b.3).
  */
 "pdf_token" | 
@@ -1678,6 +1693,15 @@ export type ChaosEvent =
  * scaling out by hand in a game day; new instances serve once `at` is reached).
  */
 { scale: { target: Selector; x: number; at: number } }
+export type ChapterView = { id: string; number: number; 
+/**
+ * The problem to open: `story--<chapter>`.
+ */
+problem_id: string; title: string; title_es: string; headline: string; headline_es: string; brief: string; brief_es: string; 
+/**
+ * "locked", "open", "attempted" or "solved".
+ */
+status: string; best_score: number | null; lesson: StoryLink | null; game_day: StoryLink | null }
 /**
  * One problem of an assignment, as the student's or teacher's list shows it.
  */
@@ -1963,7 +1987,8 @@ notice_s: number | null;
  */
 mitigate_s: number | null; 
 /**
- * Failed and shed requests over all requests after the onset.
+ * Failed and shed requests over all requests after the onset (with a p95 limit, every
+ * request of a second slower than it counts as failed).
  */
 error_share: number; cost_month: number; points: number }
 /**
@@ -3082,6 +3107,14 @@ start_s?: number;
  * Playback speed (0.25–8).
  */
 speed?: number }
+/**
+ * A lesson or game day a chapter points to, as the chapter map shows it.
+ */
+export type StoryLink = { id: string; title: string; title_es: string; 
+/**
+ * Watched (a lesson) or played (a game day).
+ */
+done: boolean }
 export type StoryStep = { 
 /**
  * A `.kbarch` file in the story's folder.
@@ -3099,6 +3132,7 @@ focus?: string[];
  * None: fit the design (or the focused cards).
  */
 camera?: Camera | null; run?: StepRun | null; callout?: Callout | null }
+export type StoryView = { id: string; title: string; title_es: string; intro: string; intro_es: string; chapters: ChapterView[]; solved: number }
 /**
  * One student's row in the results table (cells in the assignment's problem order).
  */

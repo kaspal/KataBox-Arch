@@ -19,6 +19,7 @@ export const queryKeys = {
   assignments: (role: "student" | "teacher") => ["class-assignments", role] as const,
   classResults: (id: string) => ["class-results", id] as const,
   gameDays: ["game-days"] as const,
+  story: ["story"] as const,
   gameDay: (id: string) => ["game-day", id] as const,
   gameDayResults: (id: string) => ["game-day-results", id] as const,
   samples: ["samples"] as const,
@@ -187,4 +188,9 @@ export function useGameDay(id: string) {
 /** N7: a drill's finished plays, newest first. */
 export function useGameDayResults(id: string) {
   return useQuery({ queryKey: queryKeys.gameDayResults(id), queryFn: () => api.gameDayResults(id) });
+}
+
+/** N8: the story's chapters and their state (null when the content has none). */
+export function useStory() {
+  return useQuery({ queryKey: queryKeys.story, queryFn: api.story });
 }

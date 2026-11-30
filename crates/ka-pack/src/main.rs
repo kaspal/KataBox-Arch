@@ -26,6 +26,7 @@ const USAGE: &str = "usage:
   ka-pack migrate [--content DIR]   rewrite every .kbarch in the current format
   ka-pack challenge [--problems a,b] [--write] [--evals N]   search half-cost proofs (M8.5)
   ka-pack seeds [--problems a,b] [--verbose] [n=20]   reference and naive on n seeds per test (H8); --verbose prints failing seeds
+  ka-pack story   story mode: every chapter's reference on 20 seeds, and each change breaks the previous design (N8)
   ka-pack gameday [--problems a,b]   game-day drills: broken without action, fixed by the solution on 20 seeds (N7)
   ka-pack gameday --problems <id> try <mitigation>@<s after onset> …   one drill on seed 0, second by second
   ka-pack sample-seeds [--problems sample-a,sample-b] [n=20]   every sample callout with a target, on n seeds: same side of the target
@@ -606,6 +607,36 @@ fn main() -> ExitCode {
             }
             Err(issues) => report(&issues),
         },
+        "story" => {
+            // N8: check the story's chapters (references on 20 seeds; each change bites).
+            let practice = match ka_pack::practice::load_practice(&args.content, &registry) {
+                Ok(p) => p,
+                Err(issues) => return report(&issues),
+            };
+            let Some(story) = &practice.story else {
+                eprintln!("no content/story/story.toml");
+                return ExitCode::FAILURE;
+            };
+            let drills = practice.gamedays.iter().map(|g| g.def.id.clone()).collect();
+            let mut issues = ka_pack::growth::validate_story(story, &practice.sample_ids, &drills);
+            if issues.is_empty() {
+                let (found, details) = ka_pack::growth::check_story(story, &registry, false);
+                for d in details {
+                    println!("{d}");
+                }
+                issues.extend(found);
+            }
+            if issues.is_empty() {
+                println!(
+                    "story {}: {} chapter(s) valid, judged",
+                    story.def.id,
+                    story.def.chapters.len()
+                );
+                ExitCode::SUCCESS
+            } else {
+                report(&issues)
+            }
+        }
         "gameday" => {
             // N7: check game-day drills (all, or --problems a,b), or try one with actions:
             // `ka-pack gameday --problems <id> try <mitigation>@<seconds after onset> …`.

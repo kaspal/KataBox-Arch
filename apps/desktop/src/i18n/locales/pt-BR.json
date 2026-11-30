@@ -87,7 +87,8 @@
     "import_too_large": "O arquivo de progresso é grande demais para importar.",
     "import_newer_format": "Este arquivo de progresso foi exportado por uma versão mais nova do KataBox Arch. Atualize o app para importá-lo.",
     "backup_folder": "A pasta de backups não existe. Escolha uma pasta em Configurações → Dados.",
-    "twist_locked": "Esta reviravolta abre quando você resolver o problema."
+    "twist_locked": "Esta reviravolta abre quando você resolver o problema.",
+    "chapter_locked": "Este capítulo abre quando você resolver o anterior."
   },
   "files": {
     "unsaved": {
@@ -2040,5 +2041,35 @@
       "recovered": "Recuperou e continuou recuperado"
     },
     "again": "Jogar de novo"
+  },
+  "story": {
+    "eyebrow": "Modo história",
+    "title": "História",
+    "chapters": "Capítulos",
+    "chapter": "Capítulo {{n}}",
+    "progress": "{{solved}} de {{total}} capítulos resolvidos",
+    "stop": "Capítulo {{n}}: {{title}} ({{status}})",
+    "status": {
+      "locked": "Bloqueado",
+      "open": "Aberto",
+      "attempted": "Tentado",
+      "solved": "Resolvido"
+    },
+    "continue": "Continuar: capítulo {{n}}, {{title}}",
+    "finished": "Todos os capítulos resolvidos.",
+    "all": "Todos os capítulos",
+    "best": "melhor {{score}}",
+    "begin": "Começar",
+    "keepGoing": "Continuar",
+    "reopen": "Abrir de novo",
+    "startFrom": "Começar do seu design do capítulo {{n}}",
+    "lockedHint": "Abre quando você resolver o capítulo anterior.",
+    "lesson": "Antes de começar: {{title}}",
+    "lessonDone": "Assistida: {{title}}",
+    "gameDay": "Dia de jogo: {{title}}",
+    "gameDayDone": "Dia de jogo jogado: {{title}}",
+    "gameDayLater": "Um dia de jogo abre quando você resolver este capítulo.",
+    "noneTitle": "Não há história aqui",
+    "noneBody": "Este conteúdo não tem modo história."
   }
 }

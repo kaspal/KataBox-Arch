@@ -14,6 +14,7 @@ pub mod design_doc;
 pub mod error;
 pub mod frames;
 pub mod gameday;
+pub mod growth;
 pub mod guide;
 pub mod history;
 pub mod interview;

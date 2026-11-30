@@ -80,6 +80,10 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
             <Calculator aria-hidden />
             {t("numbers.title")}
           </CommandItem>
+          <CommandItem value={`page ${t("story.title")}`} onSelect={() => run(() => void navigate({ to: "/story" }))}>
+            <BookOpen aria-hidden />
+            {t("story.title")}
+          </CommandItem>
           <CommandItem value={`page ${t("gameday.title")}`} onSelect={() => run(() => void navigate({ to: "/gameday" }))}>
             <Siren aria-hidden />
             {t("gameday.title")}

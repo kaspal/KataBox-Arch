@@ -1077,6 +1077,15 @@ async fn submissions(
     state.app()?.submissions(&id).await
 }
 
+// --- N8: story mode ---------------------------------------------------------------------
+
+/// The story's chapters with their state (`None` when the content has no story).
+#[tauri::command]
+#[specta::specta]
+async fn story(state: State<'_, AppState>) -> Res<Option<ka_app::growth::StoryView>> {
+    state.app()?.story().await
+}
+
 // --- N7: game days ----------------------------------------------------------------------
 
 #[tauri::command]
@@ -1640,6 +1649,7 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         class_save_handin,
         class_import_handins,
         class_results,
+        story,
         game_days,
         game_day,
         game_day_run,

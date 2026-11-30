@@ -1,0 +1,170 @@
+id = "hundred-to-hundred-million"
+title = "From 100 users to 100 million"
+title_es = "De 100 usuarios a 100 millones"
+intro = """
+Two friends start a link shortener on a weekend. You run it: from the first hundred users to a hundred million.
+
+Each chapter is the same product a little later, with something new: more people, a launch, a Region going dark, a law, a viral week. You start each chapter from your own design of the one before, so what you built carries forward and so do its weak spots. Between chapters, a short lesson; after each, a game day where something breaks while you're on call.
+"""
+intro_es = """
+Dos amigos empiezan un acortador de enlaces un fin de semana. Tú lo llevas: de los primeros cien usuarios a cien millones.
+
+Cada capítulo es el mismo producto un poco más tarde, con algo nuevo: más gente, un lanzamiento, una región que se apaga, una ley, una semana viral. Empiezas cada capítulo desde tu propio diseño del anterior, así que lo que construiste sigue contigo, y sus puntos débiles también. Entre capítulos, una lección corta; después de cada uno, un día de juego en el que algo se rompe mientras estás de guardia.
+"""
+base = "url-shortener"
+
+[[chapter]]
+number = 1
+headline = "A hundred friends are trying it."
+headline_es = "Cien amigos lo están probando."
+lesson = "hello-traffic"
+game_day = "bad-deploy"
+
+[chapter.change]
+id = "launch"
+title = "Launch weekend"
+title_es = "Fin de semana de lanzamiento"
+brief = "The first version goes live for friends and a few early users: about 60 requests a second at the busiest. There's almost no money, so build the smallest thing that answers quickly and doesn't lose a link."
+brief_es = "La primera versión sale para amigos y algunos usuarios tempranos: unas 60 peticiones por segundo en el momento de más uso. Casi no hay dinero, así que construye lo más pequeño que responda rápido y no pierda ningún enlace."
+traffic_x = 0.005
+budget_x = 0.2
+
+[[chapter.change.tests]]
+id = "normal"
+name = "Normal day"
+name_es = "Un día normal"
+
+[[chapter]]
+number = 2
+headline = "A blog wrote about us."
+headline_es = "Un blog escribió sobre nosotros."
+lesson = "a-request-end-to-end"
+game_day = "cold-autoscale"
+
+[chapter.change]
+id = "first-press"
+title = "The first article"
+title_es = "El primer artículo"
+brief = "A popular blog wrote about the service. Traffic is ten times the launch weekend, and on the day the article runs it jumps four times higher again for a few seconds. One server was fine for friends; it won't be for this."
+brief_es = "Un blog popular escribió sobre el servicio. El tráfico es diez veces el del fin de semana de lanzamiento, y el día que sale el artículo se multiplica por cuatro otra vez durante unos segundos. Un servidor bastaba para los amigos; para esto no."
+traffic_x = 0.05
+budget_x = 0.3
+
+[[chapter.change.tests]]
+id = "normal"
+name = "Normal day"
+name_es = "Un día normal"
+
+[[chapter.change.tests]]
+id = "article"
+name = "The article goes out"
+name_es = "Sale el artículo"
+traffic = { spike = { at = 20, x = 4, for = 15 } }
+pass = { p95_ms = 120 }
+
+[[chapter]]
+number = 3
+headline = "Most clicks go to a few links."
+headline_es = "La mayoría de los clics van a unos pocos enlaces."
+lesson = "cache-stampede"
+game_day = "cache-stampede"
+
+[chapter.change]
+id = "read-heavy"
+title = "Everyone clicks the same links"
+title_es = "Todos pulsan los mismos enlaces"
+brief = "Traffic is five times the first article, and nearly all of it is people following links, not making them. A handful of links get most of the clicks. The database answers every one of them the same way, again and again."
+brief_es = "El tráfico es cinco veces el del primer artículo, y casi todo son personas siguiendo enlaces, no creándolos. Un puñado de enlaces se lleva la mayoría de los clics. La base de datos responde a cada uno de la misma forma, una y otra vez."
+traffic_x = 0.25
+budget_x = 0.4
+
+[[chapter.change.tests]]
+id = "normal"
+name = "Normal day"
+name_es = "Un día normal"
+
+[[chapter.change.tests]]
+id = "hot-key"
+name = "One link everyone clicks"
+name_es = "Un enlace que todos pulsan"
+key_skew_override = { zipf = 1.4 }
+
+[[chapter]]
+number = 4
+headline = "A million people use it every day."
+headline_es = "Un millón de personas lo usan cada día."
+lesson = "sharding-and-the-hot-key"
+game_day = "hot-key-melt"
+
+[chapter.change]
+id = "one-million"
+title = "A million users"
+title_es = "Un millón de usuarios"
+brief = "The service is a real business now: 12,000 requests a second at the peak, a link that goes viral every week, and customers who notice when the database restarts. Plan for the database's primary dying in the middle of the day."
+brief_es = "El servicio ya es un negocio de verdad: 12.000 peticiones por segundo en el pico, un enlace que se hace viral cada semana y clientes que notan cuando la base de datos se reinicia. Prepárate para que la primaria de la base de datos se caiga en mitad del día."
+
+[[chapter]]
+number = 5
+headline = "A whole Region went dark last month."
+headline_es = "El mes pasado se apagó una región entera."
+lesson = "failover-and-dns-ttls"
+game_day = "global-config-push"
+
+[chapter.change]
+id = "two-regions"
+title = "A Region goes dark"
+title_es = "Se apaga una región"
+brief = "Twenty seconds into every test, the Region that holds your primary database drops off the network for half a minute. Short links are printed on posters and packaging, so they must keep resolving while it's gone. Think about where a second copy of the service and its data would live, how clients would find it, and what happens to the requests caught in the switch."
+brief_es = "A los veinte segundos de cada prueba, la región que aloja tu base de datos principal se cae de la red durante medio minuto. Los enlaces cortos están impresos en carteles y envases, así que deben seguir resolviéndose mientras no está. Piensa dónde viviría una segunda copia del servicio y de sus datos, cómo la encontrarían los clientes y qué pasa con las peticiones atrapadas en el cambio."
+budget_x = 2
+chaos = [{ partition = { zone = "@primary", at = 20, for = 30 } }]
+pass = { error_rate = 0.03, availability = 0.97 }
+
+[[chapter]]
+number = 6
+headline = "Our biggest customers are in Europe."
+headline_es = "Nuestros mayores clientes están en Europa."
+lesson = "closer-to-the-user"
+game_day = "limiter-fails-closed"
+
+[chapter.change]
+id = "eu-customers"
+title = "European customers"
+title_es = "Clientes europeos"
+brief = "Twice as much traffic, and the largest customers are now European companies whose contracts say their links and click data never leave the EU. Every store, cache and queue that holds their data must live in a Region tagged `eu`."
+brief_es = "El doble de tráfico, y los mayores clientes ahora son empresas europeas cuyos contratos dicen que sus enlaces y datos de clics nunca salen de la UE. Cada almacén, caché y cola que guarde sus datos debe vivir en una región etiquetada `eu`."
+traffic_x = 2
+budget_x = 2
+residency = "eu"
+
+[[chapter]]
+number = 7
+headline = "A messaging app shortens every link it sends."
+headline_es = "Una app de mensajería acorta cada enlace que envía."
+lesson = "retries-that-outlast-an-outage"
+game_day = "retry-storm"
+
+[chapter.change]
+id = "viral-week"
+title = "The viral week"
+title_es = "La semana viral"
+brief = "A messaging app started shortening every link its users send. Traffic is five times the million-user days, every test long. The parts of your design that were comfortable are now the bottleneck; find them before your users do."
+brief_es = "Una app de mensajería empezó a acortar cada enlace que envían sus usuarios. El tráfico es cinco veces el de los días del millón de usuarios, durante todas las pruebas. Las piezas de tu diseño que iban holgadas ahora son el cuello de botella; encuéntralas antes que tus usuarios."
+traffic_x = 5
+budget_x = 4
+
+[[chapter]]
+number = 8
+headline = "A hundred million people, every day."
+headline_es = "Cien millones de personas, cada día."
+lesson = "url-shortener-at-scale"
+game_day = "cascading-dependency"
+
+[chapter.change]
+id = "hundred-million"
+title = "A hundred million users"
+title_es = "Cien millones de usuarios"
+brief = "Ten times the million-user peak: 120,000 requests a second, hot links that still dominate, and a database share of misses and new links that grows with everything else. Look for the parts of your design that only grow by buying a bigger copy of themselves."
+brief_es = "Diez veces el pico del millón de usuarios: 120.000 peticiones por segundo, enlaces calientes que siguen dominando y una parte de fallos de caché y enlaces nuevos que llega a la base de datos y crece con todo lo demás. Busca las piezas de tu diseño que solo crecen comprando una copia más grande de sí mismas."
+traffic_x = 10
+budget_x = 6
