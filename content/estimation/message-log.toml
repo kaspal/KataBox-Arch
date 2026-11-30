@@ -1,0 +1,24 @@
+# Estimation drills for Build Your Own Message Log.
+
+[[drill]]
+id = "partitions-for-payday"
+kind = "capacity"
+prompt = "On payday {events_per_s} events arrive every second, and each one holds its partition for about {hold_ms} ms until its ledger write is done. How many partitions are busy at once?"
+prompt_es = "El día de cobro llegan {events_per_s} eventos por segundo, y cada uno ocupa su partición unos {hold_ms} ms hasta que termina su escritura en el libro mayor. ¿Cuántas particiones están ocupadas a la vez?"
+inputs = { events_per_s = 2500, hold_ms = 21 }
+formula = "events_per_s * hold_ms / 1000"
+unit = "count"
+tolerance = 0.1
+solution = "{events_per_s} × {hold_ms} ms ≈ {answer} partitions busy at once. That is a floor, not a target: a log with only that many has no room left when a crash locks some of them, so size it well above, about twice, and give the consumers a slot for each."
+solution_es = "{events_per_s} × {hold_ms} ms ≈ {answer} particiones ocupadas a la vez. Es un suelo, no un objetivo: un log con solo esas no tiene sitio cuando una caída bloquea algunas, así que dimensiónalo bastante por encima, cerca del doble, y da a los consumidores un hueco para cada una."
+
+[[drill]]
+id = "crash-backlog"
+kind = "capacity"
+prompt = "Every consumer is down for {down_s} seconds while {events_per_s} events a second keep arriving. How many events wait in the log when they come back?"
+prompt_es = "Todos los consumidores están caídos {down_s} segundos mientras siguen llegando {events_per_s} eventos por segundo. ¿Cuántos eventos esperan en el log cuando vuelven?"
+inputs = { down_s = 5, events_per_s = 2500 }
+formula = "down_s * events_per_s"
+unit = "count"
+solution = "{down_s} s × {events_per_s}/s = {answer} events. The log keeps them all, so nothing is lost; what decides how fast they drain is how much width is free when the consumers return, and the partitions still locked by the session timeout are not."
+solution_es = "{down_s} s × {events_per_s}/s = {answer} eventos. El log los guarda todos, así que no se pierde nada; lo que decide lo rápido que se vacían es cuánto ancho queda libre cuando vuelven los consumidores, y las particiones aún bloqueadas por el session timeout no cuentan."

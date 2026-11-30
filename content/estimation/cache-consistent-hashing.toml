@@ -1,0 +1,24 @@
+# Estimation drills for Cache Cluster with Consistent Hashing.
+
+[[drill]]
+id = "cache-memory"
+kind = "storage"
+prompt = "The catalog has {products} products, and each cached product takes {value_kb} KB. How many GB does the cache cluster need, in total, to hold every product?"
+prompt_es = "El catálogo tiene {products} productos, y cada producto en caché ocupa {value_kb} KB. ¿Cuántos GB necesita el clúster de caché, en total, para guardar todos los productos?"
+inputs = { products = 4000000, value_kb = 2 }
+formula = "products * value_kb / 1000000"
+unit = "GB"
+solution = "{products} × {value_kb} KB ≈ {answer} GB. Spread over 8 nodes that is about 1 GB each. Give the cluster more than that, and every product can stay cached; with the default 2 GB, three quarters of the catalog always misses."
+solution_es = "{products} × {value_kb} KB ≈ {answer} GB. Repartido entre 8 nodos es más o menos 1 GB cada uno. Dale al clúster más que eso y todos los productos pueden quedarse en caché; con los 2 GB por defecto, tres cuartas partes del catálogo siempre fallan."
+
+[[drill]]
+id = "moved-keys"
+kind = "capacity"
+prompt = "A cache cluster of {old} nodes places keys with hash mod nodes, and a node is added. About what share of the keys now map to a different node, in percent? (A hash ring would move only the new node's share.)"
+prompt_es = "Un clúster de caché de {old} nodos coloca las claves con hash módulo nodos, y se añade un nodo. ¿Qué parte de las claves pasa a otro nodo, más o menos, en porcentaje? (Un anillo de hash movería solo la parte del nodo nuevo.)"
+inputs = { old = 8 }
+formula = "(1 - 1 / (old + 1)) * 100"
+unit = "count"
+tolerance = 0.05
+solution = "1 − 1/({old} + 1) ≈ {answer}% of the keys move, and each one misses once: close to flushing the whole cache at peak. A ring moves about 11%, so the database only needs room for one node's share of the reads."
+solution_es = "1 − 1/({old} + 1) ≈ {answer} % de las claves se mueven, y cada una falla una vez: casi como vaciar toda la caché en el pico. Un anillo mueve en torno a un 11 %, así que la base de datos solo necesita sitio para las lecturas de la parte de un nodo."

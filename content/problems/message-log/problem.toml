@@ -1,0 +1,51 @@
+id = "message-log"
+number = 71
+set = 5
+difficulty = "hard"
+title = "Build Your Own Message Log"
+title_es = "Construye tu propio log de mensajes"
+teaches = "A partitioned log reads one message per partition at a time: size the partitions above the consumers you will need, and keep the session timeout short so a crashed consumer doesn't freeze its partitions"
+teaches_es = "Un log particionado lee un mensaje por partición a la vez: dimensiona las particiones por encima de los consumidores que vas a necesitar, y mantén corto el session timeout para que un consumidor caído no congele sus particiones"
+tags = ["streams", "partitioning", "leases", "workers"]
+
+challenge_ratio = 0.65
+[nfr]
+peak_rps = 1000
+p95_ms = 1000
+availability = 0.999
+budget_usd = 1900
+
+[[request_types]]
+id = "event"
+name = "Append an account event and apply it to the ledger"
+name_es = "Añadir un evento de cuenta y aplicarlo al libro mayor"
+share = 1.0
+route = ["edge?", "compute", "broker:stream", "worker", "datastore:write"]
+key_space = 1000000
+measure = "completion"
+
+[[tests]]
+id = "normal"
+name = "A normal hour"
+name_es = "Una hora normal"
+
+[[tests]]
+id = "surge"
+name = "Payday: two and a half times the events"
+name_es = "Día de cobro: dos veces y media los eventos"
+duration_s = 90
+traffic = { spike = { at = 20, x = 2.5, for = 40 } }
+
+[[tests]]
+id = "crash-at-peak"
+name = "The consumers crash and restart at the payday peak"
+name_es = "Los consumidores se caen y reinician en el pico del día de cobro"
+hidden = true
+duration_s = 120
+traffic = { spike = { at = 20, x = 2.5, for = 40 } }
+chaos = [{ kill = { kind = "worker", all = true, at = 30, for = 5 } }]
+pass = { p95_ms = 15000 }
+
+[pass]
+error_rate = 0.001
+lost = 0

@@ -1,0 +1,56 @@
+id = "metrics-collector"
+number = 65
+set = 5
+difficulty = "easy"
+title = "Metrics Collector"
+title_es = "Recolector de métricas"
+teaches = "Put a stream in front of the time-series database, so a label explosion it refuses makes samples late instead of lost"
+teaches_es = "Poner un stream delante de la base de series temporales, para que una explosión de etiquetas que rechaza retrase las muestras en vez de perderlas"
+tags = ["time-series", "cardinality", "streams", "workers"]
+
+challenge_ratio = 0.7
+[nfr]
+peak_rps = 2000
+p95_ms = 2000
+availability = 0.999
+budget_usd = 1300
+
+[[request_types]]
+id = "push"
+name = "An agent pushes a batch of samples"
+name_es = "Un agente envía un lote de muestras"
+share = 0.95
+route = ["edge?", "compute", "broker:stream?", "worker", "datastore:write:tsdb"]
+series = 1500000
+measure = "completion"
+
+[[request_types]]
+id = "query"
+name = "A dashboard or alert rule reads a series"
+name_es = "Un panel o una regla de alerta lee una serie"
+share = 0.05
+route = ["edge?", "compute", "datastore:tsdb"]
+span_h = 6
+
+[[tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[tests]]
+id = "agents-restart"
+name = "Every agent restarts and flushes its buffer"
+name_es = "Todos los agentes se reinician y vacían su búfer"
+traffic = { spike = { at = 20, x = 3, for = 10 } }
+
+[[tests]]
+id = "label-explosion"
+name = "A deploy adds a label with a user id"
+name_es = "Un despliegue añade una etiqueta con un id de usuario"
+hidden = true
+chaos = [{ cardinality = { x = 10, at = 15, for = 20 } }]
+pass = { p95_ms = 60000 }
+
+[pass]
+error_rate = 0.001
+lost = 0

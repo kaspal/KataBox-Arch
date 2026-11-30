@@ -1,0 +1,66 @@
+id = "uptime-checker"
+number = 61
+set = 5
+difficulty = "easy"
+title = "Uptime Checker"
+title_es = "Monitor de disponibilidad"
+teaches = "A check that waits on a dead site holds a worker for as long as the site hangs: give up after a short call timeout and record it as down"
+teaches_es = "Una comprobación que espera a un sitio caído ocupa un worker mientras el sitio se cuelgue: abandona tras un timeout de llamada corto y regístralo como caído"
+tags = ["scheduler", "external-providers", "timeouts", "workers"]
+
+challenge_ratio = 0.75
+[nfr]
+peak_rps = 1000
+p95_ms = 5000
+availability = 0.999
+budget_usd = 1100
+
+[[externals]]
+name = "sites"
+median_ms = 150
+p99_ms = 1200
+
+[[externals]]
+name = "hosted"
+median_ms = 150
+p99_ms = 1200
+
+[[request_types]]
+id = "check"
+name = "Check a customer's site"
+name_es = "Comprobar el sitio de un cliente"
+share = 0.95
+route = ["broker", "worker", "external:sites?", "datastore:write:tsdb"]
+source = "scheduler"
+measure = "completion"
+
+[[request_types]]
+id = "check-hosted"
+name = "Check a site on the shared host"
+name_es = "Comprobar un sitio del hosting compartido"
+share = 0.05
+route = ["broker", "worker", "external:hosted?", "datastore:write:tsdb"]
+source = "scheduler"
+measure = "completion"
+
+[[tests]]
+id = "normal"
+name = "A normal minute"
+name_es = "Un minuto normal"
+
+[[tests]]
+id = "host-refuses"
+name = "The shared host refuses connections"
+name_es = "El hosting compartido rechaza las conexiones"
+chaos = [{ external = { name = "hosted", at = 20, for = 30, down = true } }]
+
+[[tests]]
+id = "host-hangs"
+name = "The shared host stops answering"
+name_es = "El hosting compartido deja de responder"
+hidden = true
+chaos = [{ external = { name = "hosted", at = 20, for = 30, add_ms = 20000 } }]
+
+[pass]
+error_rate = 0.001
+lost = 0

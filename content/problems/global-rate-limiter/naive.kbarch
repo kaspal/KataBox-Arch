@@ -1,0 +1,150 @@
+{
+  "schema_version": 4,
+  "id": "global-rate-limiter-naive",
+  "name": "Global Rate Limiter (naive)",
+  "problem_id": "global-rate-limiter",
+  "nodes": [
+    {
+      "id": "clients_us",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Customers in the Americas",
+      "position": {
+        "x": 120,
+        "y": 0
+      },
+      "props": {
+        "rps": 500
+      },
+      "group_id": "us"
+    },
+    {
+      "id": "clients_eu",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Customers in Europe",
+      "position": {
+        "x": 520,
+        "y": 0
+      },
+      "props": {
+        "rps": 500
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "limiter_us",
+      "kind": "ratelimit",
+      "flavour": "redis_token_bucket",
+      "label": "Rate limiter, us-east",
+      "position": {
+        "x": 120,
+        "y": 160
+      },
+      "props": {
+        "limit_rps": 500
+      },
+      "group_id": "us"
+    },
+    {
+      "id": "limiter_eu",
+      "kind": "ratelimit",
+      "flavour": "redis_token_bucket",
+      "label": "Rate limiter, eu-west",
+      "position": {
+        "x": 520,
+        "y": 160
+      },
+      "props": {
+        "limit_rps": 500
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "api_us",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Lookup API, us-east",
+      "position": {
+        "x": 120,
+        "y": 320
+      },
+      "props": {},
+      "group_id": "us"
+    },
+    {
+      "id": "api_eu",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Lookup API, eu-west",
+      "position": {
+        "x": 520,
+        "y": 320
+      },
+      "props": {},
+      "group_id": "eu"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-clients_us-limiter_us-http",
+      "from": "clients_us",
+      "to": "limiter_us",
+      "protocol": "http"
+    },
+    {
+      "id": "e-clients_eu-limiter_eu-http",
+      "from": "clients_eu",
+      "to": "limiter_eu",
+      "protocol": "http"
+    },
+    {
+      "id": "e-limiter_us-api_us-http",
+      "from": "limiter_us",
+      "to": "api_us",
+      "protocol": "http"
+    },
+    {
+      "id": "e-limiter_eu-api_eu-http",
+      "from": "limiter_eu",
+      "to": "api_eu",
+      "protocol": "http"
+    }
+  ],
+  "groups": [
+    {
+      "id": "us",
+      "kind": "region",
+      "label": "us-east",
+      "position": {
+        "x": 80,
+        "y": -40
+      },
+      "size": {
+        "w": 320,
+        "h": 440
+      },
+      "parent_id": null
+    },
+    {
+      "id": "eu",
+      "kind": "region",
+      "label": "eu-west",
+      "position": {
+        "x": 480,
+        "y": -40
+      },
+      "size": {
+        "w": 320,
+        "h": 440
+      },
+      "parent_id": null
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

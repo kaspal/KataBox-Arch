@@ -1,0 +1,64 @@
+id = "cache-consistent-hashing"
+number = 70
+set = 5
+difficulty = "medium"
+title = "Cache Cluster with Consistent Hashing"
+title_es = "Clúster de caché con hashing consistente"
+teaches = "Spread keys over cache nodes with a hash ring, so adding or losing a node moves one node's share of the keys instead of nearly all of them"
+teaches_es = "Repartir las claves entre los nodos de caché con un anillo de hash, para que añadir o perder un nodo mueva la parte de un nodo y no casi todas las claves"
+tags = ["caching", "sharding", "read-heavy", "capacity"]
+
+challenge_ratio = 0.7
+[nfr]
+peak_rps = 20000
+read_ratio = 0.98
+p95_ms = 50
+availability = 0.999
+budget_usd = 1800
+
+[[request_types]]
+id = "read"
+name = "Show a product"
+name_es = "Mostrar un producto"
+share = 0.98
+route = ["edge?", "compute", "cache?", "datastore"]
+key_space = 4000000
+key_skew = { zipf = 0.8 }
+value_kb = 2
+
+[[request_types]]
+id = "update"
+name = "Update a product"
+name_es = "Actualizar un producto"
+share = 0.02
+route = ["edge?", "compute", "datastore:write"]
+key_space = 4000000
+key_skew = { zipf = 0.8 }
+
+[[tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[tests]]
+id = "evening"
+name = "The evening peak"
+name_es = "El pico de la tarde"
+traffic = { spike = { at = 20, x = 1.3, for = 30 } }
+
+[[tests]]
+id = "add-node"
+name = "A ninth cache node joins at peak"
+name_es = "Un noveno nodo de caché se une en el pico"
+hidden = true
+chaos = [{ cache_nodes = { kind = "cache", at = 20, nodes = 9 } }]
+
+[[tests]]
+id = "lose-node"
+name = "A cache node dies and is replaced 20 s later"
+name_es = "Cae un nodo de caché y se sustituye 20 s después"
+hidden = true
+chaos = [{ cache_nodes = { kind = "cache", at = 20, nodes = 7, for = 20 } }]
+
+[pass]
+error_rate = 0.001

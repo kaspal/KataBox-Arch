@@ -1,0 +1,23 @@
+# Estimation drills for the Package Registry.
+
+[[drill]]
+id = "stale-window"
+kind = "capacity"
+prompt = "A popular package's version list is read {reads_per_s} times a second. The Cache keeps a copy for {ttl_s} s and isn't told about publishes. In the worst case, how many lookups can still get the old list after a new version is published?"
+prompt_es = "La lista de versiones de un paquete popular se lee {reads_per_s} veces por segundo. La Cache guarda una copia durante {ttl_s} s y nadie le avisa de las publicaciones. En el peor caso, ¿cuántas consultas pueden recibir todavía la lista vieja después de publicar una versión nueva?"
+inputs = { reads_per_s = 120, ttl_s = 300 }
+formula = "reads_per_s * ttl_s"
+unit = "count"
+solution = "{reads_per_s} × {ttl_s} s = {answer} lookups that miss the new version. A shorter TTL only shrinks the window. Writing the new list into the Cache on publish closes it, and then the TTL can be long."
+solution_es = "{reads_per_s} × {ttl_s} s = {answer} consultas que no ven la versión nueva. Un TTL más corto solo estrecha la ventana. Escribir la lista nueva en la Cache al publicar la cierra, y entonces el TTL puede ser largo."
+
+[[drill]]
+id = "cdn-requests"
+kind = "qps"
+prompt = "The registry peaks at {peak_rps} requests a second, and {download_pct}% of them are tarball downloads. How many downloads a second does the CDN serve at peak?"
+prompt_es = "El registro llega a {peak_rps} peticiones por segundo en el pico, y el {download_pct} % son descargas de tarballs. ¿Cuántas descargas por segundo sirve la CDN en el pico?"
+inputs = { peak_rps = 2_000, download_pct = 49.9 }
+formula = "peak_rps * download_pct / 100"
+unit = "rps"
+solution = "{download_pct}% of {peak_rps} = about {answer} downloads a second. Without a CDN, each one waits for object storage, about 50 ms at the median and more in its tail, and half of all requests would set the p95. A tarball never changes, so the CDN can keep it for as long as it likes."
+solution_es = "El {download_pct} % de {peak_rps} = unas {answer} descargas por segundo. Sin CDN, cada una espera al almacenamiento de objetos, unos 50 ms de mediana y más en su cola, y la mitad de las peticiones marcarían el p95. Un tarball no cambia nunca, así que la CDN puede guardarlo todo el tiempo que quiera."

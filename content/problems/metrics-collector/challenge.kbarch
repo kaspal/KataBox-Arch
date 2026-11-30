@@ -1,0 +1,135 @@
+{
+  "schema_version": 4,
+  "id": "metrics-collector-challenge",
+  "name": "Metrics Collector (reference)",
+  "problem_id": "metrics-collector",
+  "nodes": [
+    {
+      "id": "agents",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Host agents",
+      "position": {
+        "x": 130,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "nginx",
+      "label": "Ingest LB",
+      "position": {
+        "x": 130,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "gateway",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Collector gateway",
+      "position": {
+        "x": 130,
+        "y": 340
+      },
+      "props": {
+        "instances": 1
+      },
+      "group_id": null
+    },
+    {
+      "id": "kafka",
+      "kind": "stream",
+      "flavour": "kafka",
+      "label": "Samples stream",
+      "position": {
+        "x": 130,
+        "y": 510
+      },
+      "props": {
+        "partitions": 96
+      },
+      "group_id": null
+    },
+    {
+      "id": "writers",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "TSDB writers",
+      "position": {
+        "x": 130,
+        "y": 680
+      },
+      "props": {
+        "concurrency": 16,
+        "instances": 3,
+        "service_ms": 5
+      },
+      "group_id": null
+    },
+    {
+      "id": "tsdb",
+      "kind": "tsdb",
+      "flavour": "mimir",
+      "label": "Metrics TSDB",
+      "position": {
+        "x": 130,
+        "y": 850
+      },
+      "props": {
+        "instances": 1
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "agents",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "lb",
+      "to": "gateway",
+      "protocol": "http"
+    },
+    {
+      "id": "e2",
+      "from": "gateway",
+      "to": "kafka",
+      "protocol": "publish"
+    },
+    {
+      "id": "e3",
+      "from": "kafka",
+      "to": "writers",
+      "protocol": "consume"
+    },
+    {
+      "id": "e4",
+      "from": "writers",
+      "to": "tsdb",
+      "protocol": "query"
+    },
+    {
+      "id": "e5",
+      "from": "gateway",
+      "to": "tsdb",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

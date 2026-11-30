@@ -1,0 +1,63 @@
+id = "multi-region-db"
+number = 73
+set = 5
+difficulty = "hard"
+title = "Multi-Region Database"
+title_es = "Base de datos multirregión"
+teaches = "Replicate across three Regions with a quorum commit, so losing a Region loses no confirmed write, and pay for it in write latency"
+teaches_es = "Replicar en tres regiones con un commit por quórum, para que perder una región no pierda ninguna escritura confirmada, y pagarlo en latencia de escritura"
+tags = ["multi-region", "replication", "durability", "failover", "regions"]
+replication_loss = true
+
+challenge_ratio = 0.6
+[nfr]
+peak_rps = 3000
+read_ratio = 0.9
+p95_ms = 450
+availability = 0.999
+budget_usd = 2000
+
+[[request_types]]
+id = "read"
+name = "Look up an order"
+name_es = "Consultar un pedido"
+share = 0.9
+route = ["edge?", "compute", "datastore"]
+key_space = 5_000_000
+key_skew = { zipf = 0.8 }
+
+[[request_types]]
+id = "write"
+name = "Place or update an order"
+name_es = "Hacer o cambiar un pedido"
+share = 0.1
+route = ["edge?", "compute", "datastore:write"]
+key_space = 5_000_000
+key_skew = { zipf = 0.8 }
+
+[[tests]]
+id = "normal"
+name = "Normal day"
+name_es = "Un día normal"
+
+[[tests]]
+id = "region-lost"
+name = "The primary's Region goes dark"
+name_es = "Se apaga la región del primario"
+hidden = true
+duration_s = 120
+chaos = [{ partition = { zone = "@primary", at = 30 } }]
+pass = { error_rate = 0.06, availability = 0.94, p95_ms = 1000 }
+
+[[tests]]
+id = "replica-lost"
+name = "A replica's Region goes dark"
+name_es = "Se apaga la región de una réplica"
+hidden = true
+duration_s = 120
+chaos = [{ partition = { zone = "@replica", at = 30 } }]
+pass = { error_rate = 0.06, availability = 0.94, p95_ms = 1000 }
+
+[pass]
+error_rate = 0.001
+lost = 0

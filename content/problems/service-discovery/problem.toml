@@ -1,0 +1,49 @@
+id = "service-discovery"
+number = 64
+set = 5
+difficulty = "easy"
+title = "Internal Service Discovery"
+title_es = "Descubrimiento de servicios interno"
+teaches = "Pick a DNS TTL long enough to ride out the registry going down, and short enough to stop calling a dead instance soon"
+teaches_es = "Elegir un TTL de DNS lo bastante largo para aguantar una caída del registro, y lo bastante corto para dejar pronto de llamar a una instancia muerta"
+tags = ["dns", "failover", "ttl", "regions"]
+
+challenge_ratio = 0.7
+[nfr]
+peak_rps = 1000
+p95_ms = 50
+availability = 0.999
+budget_usd = 1000
+
+[[request_types]]
+id = "quote"
+name = "Get a price quote"
+name_es = "Pedir una cotización de precio"
+share = 1.0
+route = ["edge", "compute", "datastore:write"]
+key_space = 200_000
+
+[[tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[tests]]
+id = "instance-dies"
+name = "The main Pricing instance dies"
+name_es = "Cae la instancia principal de Pricing"
+duration_s = 300
+chaos = [{ kill = { kind = "app", at = 20 } }]
+pass = { error_rate = 0.1, availability = 0.9, p95_ms = 300 }
+
+[[tests]]
+id = "registry-down"
+name = "The registry is down for 20 s"
+name_es = "El registro cae durante 20 s"
+hidden = true
+duration_s = 120
+chaos = [{ dns_outage = { at = 20, for = 20 } }]
+pass = { error_rate = 0.1, availability = 0.9 }
+
+[pass]
+error_rate = 0.001

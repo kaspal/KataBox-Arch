@@ -1,0 +1,87 @@
+{
+  "schema_version": 4,
+  "id": "ci-build-farm-naive",
+  "name": "CI build farm (first try)",
+  "problem_id": "ci-build-farm",
+  "nodes": [
+    {
+      "id": "git",
+      "kind": "client",
+      "flavour": "partner_server",
+      "label": "Git host webhooks",
+      "position": {
+        "x": 260,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "CI API",
+      "position": {
+        "x": 260,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "queue",
+      "kind": "queue",
+      "flavour": "rabbitmq",
+      "label": "Build queue",
+      "position": {
+        "x": 260,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "runners",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Build runners",
+      "position": {
+        "x": 260,
+        "y": 510
+      },
+      "props": {
+        "instances": 12,
+        "concurrency": 4,
+        "service_ms": 5000
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-git-api-http",
+      "from": "git",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api-queue-publish",
+      "from": "api",
+      "to": "queue",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-queue-runners-consume",
+      "from": "queue",
+      "to": "runners",
+      "protocol": "consume"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

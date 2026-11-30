@@ -1,0 +1,23 @@
+# Estimation drills for Uptime Checker.
+
+[[drill]]
+id = "checks-per-second"
+kind = "qps"
+prompt = "You check {sites} sites, each once every {period_s} seconds. How many checks are due every second?"
+prompt_es = "Compruebas {sites} sitios, cada uno una vez cada {period_s} segundos. ¿Cuántas comprobaciones tocan cada segundo?"
+inputs = { sites = 60000, period_s = 60 }
+formula = "sites / period_s"
+unit = "rps"
+solution = "{sites} / {period_s} s = {answer} checks a second, every second of the day. The load is steady and known in advance; what changes is how long each check takes, and that depends on sites you don't control."
+solution_es = "{sites} / {period_s} s = {answer} comprobaciones por segundo, cada segundo del día. La carga es constante y se conoce de antemano; lo que cambia es cuánto tarda cada comprobación, y eso depende de sitios que no controlas."
+
+[[drill]]
+id = "slots-for-hung-host"
+kind = "servers"
+prompt = "{hung_rps} checks a second go to a host that has stopped answering. Each one waits {wait_s} seconds before the Worker gives up, and a Worker instance has {slots} slots. How many instances do those checks alone keep busy?"
+prompt_es = "{hung_rps} comprobaciones por segundo van a un hosting que ha dejado de responder. Cada una espera {wait_s} segundos antes de que el Worker se rinda, y una instancia de Worker tiene {slots} huecos. ¿Cuántas instancias mantienen ocupadas solo esas comprobaciones?"
+inputs = { hung_rps = 50, wait_s = 20, slots = 64 }
+formula = "hung_rps * wait_s / slots"
+unit = "count"
+solution = "{hung_rps} × {wait_s} s = 1,000 slots, and 1,000 / {slots} ≈ {answer} instances, more than the whole normal load needs. With a call timeout of 2 s the same checks hold 100 slots, under 2 instances: the wait you allow, not the number of dead sites, sets the bill."
+solution_es = "{hung_rps} × {wait_s} s = 1000 huecos, y 1000 / {slots} ≈ {answer} instancias, más de lo que necesita toda la carga normal. Con un timeout de llamada de 2 s, las mismas comprobaciones ocupan 100 huecos, menos de 2 instancias: la espera que permites, no el número de sitios caídos, fija la factura."
