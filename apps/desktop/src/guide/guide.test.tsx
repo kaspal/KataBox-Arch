@@ -33,16 +33,14 @@ describe("the Component Guide", () => {
     expect(within(entry).getByRole("heading", { level: 1, name: "Cache" })).toBeInTheDocument();
     expect(entry).toHaveTextContent("A fast, in-memory copy of the data you read most.");
     expect(within(entry).getByText("hot").tagName).toBe("STRONG");
-    // In the simulator: one column per flavour, values from the registry fixture.
+    // In the simulator: five flavours wrap into compact rows (U7), values from the registry fixture.
     const sim = within(entry).getByTestId("sim-table");
-    const rows = within(sim).getAllByRole("row");
-    expect(rows[0]).toHaveTextContent("Redis");
-    expect(rows[0]).toHaveTextContent("Memcached");
-    expect(rows[1]).toHaveTextContent("Memory");
-    expect(rows[1]).toHaveTextContent("2 GB");
-    expect(rows[2]).toHaveTextContent("Parallel work per node");
-    expect(within(rows[2]).getAllByRole("cell").map((c) => c.textContent)).toEqual(["1", "4", "1", "8", "8", "Parallel work per node."]);
-    expect(rows[3]).toHaveTextContent("$12.2 per GB a month");
+    const rows = within(sim).getAllByTestId("sim-row");
+    expect(rows[0]).toHaveTextContent("Memory");
+    expect(rows[0]).toHaveTextContent("2 GB");
+    expect(rows[1]).toHaveTextContent("Parallel work per node");
+    expect(within(rows[1]!).getAllByTestId("sim-value").map((c) => c.textContent)).toEqual(["Redis1", "Memcached4", "Valkey1", "Dragonfly8", "Hazelcast8"]);
+    expect(rows[2]).toHaveTextContent("$12.2 per GB a month");
     expect(within(entry).getByTestId("flavours-compared")).toHaveTextContent("Multi-threaded");
     // Seen in (the pitfall) and Practice it both link to the problem.
     await waitFor(() => expect(within(entry).getAllByRole("link", { name: /^URL Shortener/ })).toHaveLength(2));

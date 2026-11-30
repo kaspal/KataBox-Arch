@@ -1,4 +1,5 @@
-// Home's "Watch how it works": the samples, each with a picture of its first design. One
+// Home's "Watch how it works": at most five lessons (U4: the tour first until watched, then the
+// unwatched ones, then the rest, shuffled once a day), each with a picture of its first design. One
 // preview at a time is live (review A4): the card under the pointer or keyboard focus, or
 // else the first card while the gallery is on screen. It plays the sample's first traffic
 // for 6 seconds, then starts over. The others are still pictures. Nothing animates with
@@ -7,16 +8,19 @@ import { contentLang, pick } from "@/lib/lang";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
 import type { SampleSummary, SandboxPreset } from "@/bindings";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useReducedMotion } from "@/lib/motion";
-import { useRegistry, useSamples } from "@/lib/queries";
+import { localDay } from "@/lib/dates";
+import { useRegistry, useSamples, useWatched } from "@/lib/queries";
 import { SceneView } from "@/scenes/SceneView";
 import { isoScene } from "@/solve/IsoView";
 import { kindName } from "@/solve/registry";
 import { isActive, useRun } from "@/solve/run/runStore";
 import { startTelemetry, useTelemetry } from "@/solve/run/telemetry";
 import { DesignThumb } from "@/tour/SamplesPage";
+import { pickHomeSamples } from "@/tour/homePick";
 
 /** How long a preview loop lasts (wall-clock ms). */
 export const PREVIEW_MS = 6000;
@@ -83,14 +87,18 @@ function LivePreview({ s }: { s: SampleSummary }) {
 export function HomeSamples() {
   const { t, i18n } = useTranslation();
   const samples = useSamples();
+  const watched = useWatched();
   const registry = useRegistry();
+  const day = localDay();
   const section = useRef<HTMLElement>(null);
   const inView = useInView(section);
   const visible = useWindowVisible();
   const reduced = useReducedMotion();
   const [pointed, setPointed] = useState<string | null>(null);
-  const list = samples.data ?? [];
-  if (samples.error || (samples.data && list.length === 0)) return null;
+  const all = samples.data ?? [];
+  const seen = watched.data;
+  const list = useMemo(() => pickHomeSamples(all, new Set(seen ?? []), day), [all, seen, day]);
+  if (samples.error || (samples.data && all.length === 0)) return null;
   const live = reduced || !visible ? null : (pointed ?? (inView ? (list[0]?.id ?? null) : null));
   return (
     <section ref={section} aria-labelledby="samples-title" className="space-y-4" data-testid="home-samples">
@@ -98,11 +106,12 @@ export function HomeSamples() {
         <h2 id="samples-title" className="font-display text-3xl font-semibold">
           {t("home.watch")}
         </h2>
-        <Link to="/samples" className="text-sm font-semibold text-primary underline underline-offset-4">
+        <Link to="/samples" className="inline-flex items-center gap-1 text-sm font-semibold text-primary underline underline-offset-4" data-testid="home-all-samples">
           {t("home.allSamples")}
+          <ArrowRight aria-hidden className="size-3.5" />
         </Link>
       </div>
-      {!samples.data || !registry.data ? (
+      {!samples.data || !registry.data || watched.isPending ? (
         <Skeleton className="h-56 w-full" />
       ) : (
         <ul className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4">

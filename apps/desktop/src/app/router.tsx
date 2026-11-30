@@ -12,15 +12,17 @@ import {
 } from "@tanstack/react-router";
 import { Shell } from "@/app/Shell";
 import { Home } from "@/pages/Home";
-import { Progress } from "@/pages/ProgressPage";
-import { ProblemsPage } from "@/pages/Problems";
-import { Settings } from "@/pages/Settings";
+import { Progress, validProgressSearch } from "@/pages/ProgressPage";
+import { ProblemsPage, validProblemsSearch } from "@/pages/Problems";
+import { Settings, validSettingsSearch } from "@/pages/Settings";
+import { validSamplesSearch } from "@/tour/samplesSearch";
 
 const rootRoute = createRootRoute({ component: Shell });
 
 const routeTree = rootRoute.addChildren([
   createRoute({ getParentRoute: () => rootRoute, path: "/", component: Home }),
-  createRoute({ getParentRoute: () => rootRoute, path: "/problems", component: ProblemsPage }),
+  // U6: `?tags=a,b` filters by topic.
+  createRoute({ getParentRoute: () => rootRoute, path: "/problems", validateSearch: validProblemsSearch, component: ProblemsPage }),
   createRoute({
     getParentRoute: () => rootRoute,
     path: "/problems/$id",
@@ -111,6 +113,8 @@ const routeTree = rootRoute.addChildren([
   createRoute({
     getParentRoute: () => rootRoute,
     path: "/samples",
+    // U5: `?path=<learning path>&q=<search>&unwatched=1`.
+    validateSearch: (s: Record<string, unknown>) => validSamplesSearch(s),
     component: lazyRouteComponent(() => import("@/tour/SamplesPage"), "SamplesPage"),
   }),
   createRoute({
@@ -131,8 +135,10 @@ const routeTree = rootRoute.addChildren([
     }),
     component: lazyRouteComponent(() => import("@/print/PrintRoute"), "PrintRoute"),
   }),
-  createRoute({ getParentRoute: () => rootRoute, path: "/progress", component: Progress }),
-  createRoute({ getParentRoute: () => rootRoute, path: "/settings", component: Settings }),
+  // U1: `?tab=badges|history` opens that tab.
+  createRoute({ getParentRoute: () => rootRoute, path: "/progress", validateSearch: validProgressSearch, component: Progress }),
+  // U3: `?section=<id>` opens that section.
+  createRoute({ getParentRoute: () => rootRoute, path: "/settings", validateSearch: validSettingsSearch, component: Settings }),
   // Development builds only: the packet layer's frame-rate check (plan M1.4).
   ...(import.meta.env.DEV
     ? [

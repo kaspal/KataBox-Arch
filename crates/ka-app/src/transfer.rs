@@ -1,0 +1,605 @@
+//! Settings → Data (U3, ADR 0015): export progress to one `.kbarch.json` file and import one
+//! back. Format `katabox-arch-export/v1`. Import is strict — a size cap, the exact format, no
+//! unknown fields, every value checked, every design parsed like an opened file — and merges by
+//! key, the newer record winning, without ever losing progress. Only allow-listed settings
+//! travel; nothing in a file is ever run.
+
+use std::io::Read;
+use std::path::Path;
+
+use ka_store::ExportData;
+use serde::{Deserialize, Serialize};
+
+use crate::{App, AppError, AppErrorCode, Result};
+
+/// The format every export writes.
+pub const EXPORT_FORMAT: &str = "katabox-arch-export/v1";
+/// The prefix any version of the format starts with (a newer one is refused by name).
+const FORMAT_PREFIX: &str = "katabox-arch-export/";
+/// The largest file Import reads.
+pub const IMPORT_MAX_BYTES: u64 = 32 * 1024 * 1024;
+const MAX_ROWS: usize = 100_000;
+const MAX_TEXT: usize = 4 * 1024 * 1024;
+/// 2100-01-01 UTC: no record is from later than that.
+const MAX_TIME: i64 = 4_102_444_800_000;
+/// The read marks the app writes.
+const READ_KINDS: [&str; 6] = ["guide", "pattern", "sample", "concept", "quiz", "interview"];
+
+/// Settings that travel with an export: the UI's allow-list without developer tools. Backup
+/// settings, the window's bounds and anything else stay on this machine.
+pub fn exportable_setting(key: &str) -> bool {
+    crate::settings::ui_may_access(key) && !key.starts_with("dev.")
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ExportFile {
+    format: String,
+    /// UTC milliseconds.
+    exported_at: i64,
+    app_version: String,
+    data: ExportData,
+}
+
+/// How many records of each kind a file holds.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize)]
+#[cfg_attr(feature = "specta", derive(specta::Type))]
+pub struct TransferCounts {
+    pub submissions: u32,
+    pub problems: u32,
+    pub drafts: u32,
+    pub hints: u32,
+    pub runs: u32,
+    pub days: u32,
+    pub reads: u32,
+    pub estimates: u32,
+    pub quiz: u32,
+    pub reviews: u32,
+    pub challenges: u32,
+    pub settings: u32,
+}
+
+fn counts(d: &ExportData) -> TransferCounts {
+    let n = |v: usize| u32::try_from(v).unwrap_or(u32::MAX);
+    TransferCounts {
+        submissions: n(d.submissions.len()),
+        problems: n(d.statuses.len()),
+        drafts: n(d.drafts.len()),
+        hints: n(d.hints.len()),
+        runs: n(d.runs.len()),
+        days: n(d.activity_days.len()),
+        reads: n(d.reads.len()),
+        estimates: n(d.estimates.len()),
+        quiz: n(d.quiz_attempts.len()),
+        reviews: n(d.review_cards.len()),
+        challenges: n(d.challenges.len()),
+        settings: n(d.settings.len()),
+    }
+}
+
+/// What Import found in a file, before merging.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[cfg_attr(feature = "specta", derive(specta::Type))]
+pub struct ImportPreview {
+    /// Pass back to `import_apply` / `import_cancel`.
+    pub id: u32,
+    pub counts: TransferCounts,
+    /// Records that already exist here (the newer one is kept).
+    pub conflicts: u32,
+    pub exported_at: i64,
+    pub app_version: String,
+}
+
+/// What Import changed.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize)]
+#[cfg_attr(feature = "specta", derive(specta::Type))]
+pub struct ImportResult {
+    pub added: u32,
+    pub updated: u32,
+    pub unchanged: u32,
+}
+
+fn invalid(msg: impl Into<String>) -> AppError {
+    AppError::new(AppErrorCode::ImportInvalid, msg)
+}
+
+fn check_id(what: &str, id: &str) -> Result<()> {
+    let ok = !id.is_empty()
+        && id.len() <= 128
+        && id
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b"-_.:".contains(&b));
+    if ok {
+        Ok(())
+    } else {
+        Err(invalid(format!("{what}: bad id {id:?}")))
+    }
+}
+
+fn check_time(what: &str, t: i64) -> Result<()> {
+    if (0..=MAX_TIME).contains(&t) {
+        Ok(())
+    } else {
+        Err(invalid(format!("{what}: bad time {t}")))
+    }
+}
+
+fn check_day(what: &str, day: &str) -> Result<()> {
+    if day.len() == 10 && ka_store::day_number(day).is_some() {
+        Ok(())
+    } else {
+        Err(invalid(format!("{what}: bad day {day:?}")))
+    }
+}
+
+fn check_text(what: &str, s: &str) -> Result<()> {
+    if s.len() <= MAX_TEXT {
+        Ok(())
+    } else {
+        Err(invalid(format!("{what}: too long")))
+    }
+}
+
+/// Every value in range, every design and result readable. No database access.
+fn validate(f: &ExportFile, registry: &ka_core::Registry) -> Result<()> {
+    if f.format != EXPORT_FORMAT {
+        return Err(if f.format.starts_with(FORMAT_PREFIX) {
+            AppError::new(
+                AppErrorCode::ImportNewerFormat,
+                format!("{} is not supported by this version", f.format),
+            )
+        } else {
+            invalid(format!("not a KataBox Arch export: {:?}", f.format))
+        });
+    }
+    check_time("exported_at", f.exported_at)?;
+    if f.app_version.is_empty() || f.app_version.len() > 32 {
+        return Err(invalid("app_version"));
+    }
+    let d = &f.data;
+    let rows = d.settings.len()
+        + d.submissions.len()
+        + d.statuses.len()
+        + d.drafts.len()
+        + d.hints.len()
+        + d.runs.len()
+        + d.activity_days.len()
+        + d.reads.len()
+        + d.estimates.len()
+        + d.quiz_attempts.len()
+        + d.review_cards.len()
+        + d.challenges.len();
+    if rows > MAX_ROWS {
+        return Err(invalid(format!("more than {MAX_ROWS} records")));
+    }
+    for s in &d.settings {
+        if !exportable_setting(&s.key) {
+            return Err(invalid(format!("setting {:?} may not be imported", s.key)));
+        }
+        let len = serde_json::to_string(&s.value).map_or(usize::MAX, |v| v.len());
+        if len > crate::settings::MAX_SETTING_BYTES {
+            return Err(invalid(format!("setting {:?} is too large", s.key)));
+        }
+        check_time("setting", s.updated_at)?;
+    }
+    let design = |what: &str, text: &str| -> Result<()> {
+        check_text(what, text)?;
+        crate::kbarch::parse(text.as_bytes(), registry)
+            .map(|_| ())
+            .map_err(|e| invalid(format!("{what}: {}", e.message)))
+    };
+    for s in &d.submissions {
+        let w = format!("submission {}", s.problem_id);
+        check_id(&w, &s.problem_id)?;
+        check_time(&w, s.created_at)?;
+        if serde_json::from_value::<ka_judge::Verdict>(serde_json::Value::from(s.verdict.as_str()))
+            .is_err()
+        {
+            return Err(invalid(format!("{w}: verdict {:?}", s.verdict)));
+        }
+        for v in [s.score, s.correctness, s.cost_score, s.latency_score] {
+            if !(0..=100).contains(&v) {
+                return Err(invalid(format!("{w}: score out of range")));
+            }
+        }
+        if !(s.cost_usd.is_finite() && s.cost_usd >= 0.0 && s.p95_ms.is_finite() && s.p95_ms >= 0.0)
+        {
+            return Err(invalid(format!("{w}: cost or latency")));
+        }
+        design(&w, &s.design)?;
+        check_text(&w, &s.results)?;
+        serde_json::from_str::<serde_json::Value>(&s.results)
+            .map_err(|e| invalid(format!("{w}: results: {e}")))?;
+    }
+    for s in &d.statuses {
+        let w = format!("status {}", s.problem_id);
+        check_id(&w, &s.problem_id)?;
+        if s.status != "attempted" && s.status != "solved" {
+            return Err(invalid(format!("{w}: {:?}", s.status)));
+        }
+        if !(0..=100).contains(&s.best_score) {
+            return Err(invalid(format!("{w}: score out of range")));
+        }
+        check_time(&w, s.updated_at)?;
+        if let Some(t) = s.first_solved_at {
+            check_time(&w, t)?;
+        }
+    }
+    for s in &d.drafts {
+        let w = format!("draft {}", s.problem_id);
+        check_id(&w, &s.problem_id)?;
+        check_time(&w, s.updated_at)?;
+        design(&w, &s.design)?;
+    }
+    for s in &d.hints {
+        check_id("hint", &s.problem_id)?;
+        check_time("hint", s.at)?;
+        if !(1..=3).contains(&s.tier) {
+            return Err(invalid("hint: tier 1-3"));
+        }
+    }
+    for s in &d.runs {
+        check_id("run", &s.problem_id)?;
+        check_time("run", s.at)?;
+    }
+    for day in &d.activity_days {
+        check_day("activity", day)?;
+    }
+    for s in &d.reads {
+        if !READ_KINDS.contains(&s.kind.as_str()) {
+            return Err(invalid(format!("read: kind {:?}", s.kind)));
+        }
+        check_id("read", &s.id)?;
+        check_time("read", s.at)?;
+    }
+    for s in &d.estimates {
+        check_id("estimate", &s.problem_id)?;
+        check_id("estimate", &s.drill_id)?;
+        check_time("estimate", s.at)?;
+        if !s.answer.is_finite() {
+            return Err(invalid("estimate: answer"));
+        }
+    }
+    for s in &d.quiz_attempts {
+        check_id("quiz", &s.question_id)?;
+        check_day("quiz", &s.day)?;
+        check_time("quiz", s.at)?;
+    }
+    for s in &d.review_cards {
+        check_id("review", &s.question_id)?;
+        check_day("review", &s.due_on)?;
+        check_day("review", &s.last_on)?;
+        if !(0..=100).contains(&s.step) || !(0..=10_000).contains(&s.lapses) {
+            return Err(invalid("review: step or lapses"));
+        }
+    }
+    for s in &d.challenges {
+        check_id("challenge", &s.problem_id)?;
+        if s.best_cost.is_some_and(|c| !c.is_finite() || c < 0.0)
+            || !(0..=1_000_000).contains(&s.attempts)
+        {
+            return Err(invalid("challenge: cost or attempts"));
+        }
+        if let Some(t) = s.solved_at {
+            check_time("challenge", t)?;
+        }
+    }
+    Ok(())
+}
+
+/// Read and check a file (no database access).
+fn read_export(path: &Path, registry: &ka_core::Registry) -> Result<ExportFile> {
+    let file = std::fs::File::open(path)?;
+    let too_large = || {
+        AppError::new(
+            AppErrorCode::ImportTooLarge,
+            format!(
+                "the file is larger than {} MB",
+                IMPORT_MAX_BYTES / 1024 / 1024
+            ),
+        )
+    };
+    if file.metadata()?.len() > IMPORT_MAX_BYTES {
+        return Err(too_large());
+    }
+    let mut bytes = Vec::new();
+    file.take(IMPORT_MAX_BYTES + 1).read_to_end(&mut bytes)?;
+    if bytes.len() as u64 > IMPORT_MAX_BYTES {
+        return Err(too_large());
+    }
+    let f: ExportFile = serde_json::from_slice(&bytes)
+        .map_err(|e| invalid(format!("not a KataBox Arch export: {e}")))?;
+    validate(&f, registry)?;
+    Ok(f)
+}
+
+/// A file read by `import_preview`, waiting for `import_apply`.
+#[derive(Debug)]
+pub(crate) struct PendingImport {
+    id: u32,
+    data: ExportData,
+}
+
+impl App {
+    /// Write every exportable record to `path` atomically (a temp file, then a rename).
+    pub async fn export_to(&self, path: &Path) -> Result<TransferCounts> {
+        let data = self.user.export_all(exportable_setting).await?;
+        let c = counts(&data);
+        let file = ExportFile {
+            format: EXPORT_FORMAT.into(),
+            exported_at: crate::now_ms(),
+            app_version: env!("CARGO_PKG_VERSION").into(),
+            data,
+        };
+        let json = serde_json::to_vec_pretty(&file)
+            .map_err(|e| AppError::new(AppErrorCode::Internal, e.to_string()))?;
+        let mut tmp = path.as_os_str().to_owned();
+        tmp.push(".tmp");
+        let tmp = std::path::PathBuf::from(tmp);
+        std::fs::write(&tmp, json)?;
+        std::fs::rename(&tmp, path).inspect_err(|_| {
+            let _ = std::fs::remove_file(&tmp);
+        })?;
+        Ok(c)
+    }
+
+    /// Read and validate `path`, keep it pending, and say what it would import.
+    pub async fn import_preview_from(&self, path: &Path) -> Result<ImportPreview> {
+        let file = read_export(path, &self.registry)?;
+        let conflicts = self.user.import_conflicts(&file.data).await?;
+        let counts = counts(&file.data);
+        let mut pending = self
+            .pending_import
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let id = pending.as_ref().map_or(1, |p| p.id.wrapping_add(1).max(1));
+        *pending = Some(PendingImport {
+            id,
+            data: file.data,
+        });
+        Ok(ImportPreview {
+            id,
+            counts,
+            conflicts: u32::try_from(conflicts).unwrap_or(u32::MAX),
+            exported_at: file.exported_at,
+            app_version: file.app_version,
+        })
+    }
+
+    /// Merge the pending import `id` (from `import_preview_from`).
+    pub async fn import_apply(&self, id: u32) -> Result<ImportResult> {
+        let data = {
+            let mut pending = self
+                .pending_import
+                .lock()
+                .unwrap_or_else(|e| e.into_inner());
+            match pending.take() {
+                Some(p) if p.id == id => p.data,
+                other => {
+                    *pending = other;
+                    return Err(AppError::new(
+                        AppErrorCode::NotFound,
+                        "no such pending import",
+                    ));
+                }
+            }
+        };
+        let stats = self.user.import_merge(&data).await?;
+        let n = |v: u64| u32::try_from(v).unwrap_or(u32::MAX);
+        let mut r = ImportResult::default();
+        for s in stats.values() {
+            r.added += n(s.added);
+            r.updated += n(s.updated);
+            r.unchanged += n(s.unchanged);
+        }
+        Ok(r)
+    }
+
+    pub fn import_cancel(&self, id: u32) {
+        let mut pending = self
+            .pending_import
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        if pending.as_ref().is_some_and(|p| p.id == id) {
+            *pending = None;
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::testutil::temp_dir;
+    use crate::{AppPaths, kbarch};
+    use serde_json::{Value, json};
+
+    async fn app(dir: &Path) -> App {
+        App::open(AppPaths {
+            user_db: dir.join("user.db"),
+            dev_data: true,
+            content_db: None,
+            packs_dir: None,
+        })
+        .await
+        .unwrap()
+    }
+
+    fn design_text() -> String {
+        let reg = ka_core::registry();
+        String::from_utf8(kbarch::to_bytes(&crate::kbarch::tests::sample(), &reg).unwrap()).unwrap()
+    }
+
+    fn file_with(data: Value) -> Value {
+        json!({ "format": EXPORT_FORMAT, "exported_at": 1_795_334_709_000_i64, "app_version": "0.2.1", "data": data })
+    }
+
+    #[test]
+    fn setting_allow_list() {
+        for k in [
+            "theme",
+            "ui_lang",
+            "canvas.view",
+            "sandbox.duration",
+            "paths.active",
+        ] {
+            assert!(exportable_setting(k), "{k}");
+        }
+        for k in [
+            "window.bounds",
+            "dev.lessonRecorder",
+            "backup.folder",
+            "backup.last",
+            "anything",
+        ] {
+            assert!(!exportable_setting(k), "{k}");
+        }
+    }
+
+    #[tokio::test]
+    async fn export_and_import_round_trip_between_two_installs() {
+        let (da, db) = (temp_dir("xfer-app-a"), temp_dir("xfer-app-b"));
+        let a = app(&da).await;
+        a.user
+            .record_submission(&ka_store::NewSubmission {
+                problem_id: "url-shortener".into(),
+                design: design_text(),
+                verdict: "accepted".into(),
+                score: 88,
+                correctness: 70,
+                cost_score: 10,
+                latency_score: 8,
+                cost_usd: 900.0,
+                p95_ms: 40.0,
+                results: "{\"tests\":[]}".into(),
+                solved: true,
+                local_day: "2026-11-28".into(),
+            })
+            .await
+            .unwrap();
+        a.set_setting("theme", &json!("ink")).await.unwrap();
+        a.set_setting("dev.lessonRecorder", &json!(true))
+            .await
+            .unwrap();
+        a.set_internal_setting("window.bounds", &json!({"x": 1}))
+            .await
+            .unwrap();
+        let path = da.join("progress.kbarch.json");
+        let c = a.export_to(&path).await.unwrap();
+        assert_eq!((c.submissions, c.problems, c.settings), (1, 1, 1));
+        let text = std::fs::read_to_string(&path).unwrap();
+        assert!(
+            text.contains(EXPORT_FORMAT)
+                && !text.contains("window.bounds")
+                && !text.contains("lessonRecorder")
+        );
+
+        let b = app(&db).await;
+        let p = b.import_preview_from(&path).await.unwrap();
+        assert_eq!((p.counts.submissions, p.conflicts), (1, 0));
+        assert_eq!(
+            b.import_apply(p.id + 7).await.unwrap_err().code,
+            AppErrorCode::NotFound
+        );
+        let r = b.import_apply(p.id).await.unwrap();
+        assert!(r.added >= 3, "{r:?}");
+        assert_eq!(b.get_setting("theme").await.unwrap(), Some(json!("ink")));
+        assert_eq!(b.user.problem_statuses().await.unwrap()[0].status, "solved");
+        // Once applied, the import is gone.
+        assert_eq!(
+            b.import_apply(p.id).await.unwrap_err().code,
+            AppErrorCode::NotFound
+        );
+        // Again: nothing new.
+        let p2 = b.import_preview_from(&path).await.unwrap();
+        assert!(p2.conflicts >= 2);
+        let r2 = b.import_apply(p2.id).await.unwrap();
+        assert_eq!((r2.added, r2.updated), (0, 0));
+    }
+
+    #[tokio::test]
+    async fn bad_files_are_refused_and_import_nothing() {
+        let dir = temp_dir("xfer-bad");
+        let a = app(&dir).await;
+        let cases: Vec<(&str, Value, AppErrorCode)> = vec![
+            (
+                "other",
+                json!({"format": "katabox-export/v2", "exported_at": 1, "app_version": "1", "data": {}}),
+                AppErrorCode::ImportInvalid,
+            ),
+            (
+                "newer",
+                json!({"format": "katabox-arch-export/v2", "exported_at": 1, "app_version": "9", "data": {}}),
+                AppErrorCode::ImportNewerFormat,
+            ),
+            (
+                "unknown field",
+                file_with(json!({"extra": []})),
+                AppErrorCode::ImportInvalid,
+            ),
+            (
+                "top-level extra",
+                {
+                    let mut v = file_with(json!({}));
+                    v["x"] = json!(1);
+                    v
+                },
+                AppErrorCode::ImportInvalid,
+            ),
+            (
+                "setting",
+                file_with(
+                    json!({"settings": [{"key": "window.bounds", "value": 1, "updated_at": 1}]}),
+                ),
+                AppErrorCode::ImportInvalid,
+            ),
+            (
+                "tier",
+                file_with(json!({"hints": [{"problem_id": "x", "tier": 9, "at": 1}]})),
+                AppErrorCode::ImportInvalid,
+            ),
+            (
+                "day",
+                file_with(json!({"activity_days": ["29/11/2026"]})),
+                AppErrorCode::ImportInvalid,
+            ),
+            (
+                "kind",
+                file_with(json!({"reads": [{"kind": "evil", "id": "x", "at": 1}]})),
+                AppErrorCode::ImportInvalid,
+            ),
+            (
+                "id",
+                file_with(json!({"runs": [{"problem_id": "../../x", "at": 1}]})),
+                AppErrorCode::ImportInvalid,
+            ),
+            (
+                "design",
+                file_with(
+                    json!({"drafts": [{"problem_id": "x", "design": "{\"nope\":1}", "updated_at": 1}]}),
+                ),
+                AppErrorCode::ImportInvalid,
+            ),
+            (
+                "time",
+                file_with(json!({"runs": [{"problem_id": "x", "at": -5}]})),
+                AppErrorCode::ImportInvalid,
+            ),
+        ];
+        for (name, v, code) in cases {
+            let p = dir.join(format!("{}.kbarch.json", name.replace(' ', "-")));
+            std::fs::write(&p, serde_json::to_vec(&v).unwrap()).unwrap();
+            let e = a.import_preview_from(&p).await.unwrap_err();
+            assert_eq!(e.code, code, "{name}: {}", e.message);
+        }
+        // Over the size cap.
+        let big = dir.join("big.kbarch.json");
+        let f = std::fs::File::create(&big).unwrap();
+        f.set_len(IMPORT_MAX_BYTES + 1).unwrap();
+        assert_eq!(
+            a.import_preview_from(&big).await.unwrap_err().code,
+            AppErrorCode::ImportTooLarge
+        );
+        // Nothing was written.
+        assert!(a.user.export_all(|_| true).await.unwrap().runs.is_empty());
+    }
+}

@@ -18,6 +18,9 @@ it matters.
 - **The in-app problem editor** is planned; authors use `ka-pack new`, `try`, `validate` and `pack`
   ([pack-authoring.md](pack-authoring.md)).
 - **Linux builds** are configured but not yet built or tested (they need a Linux host).
+- **Automatic backups run when the app starts** (when one is due) or on **Back up now**; there is no backup on exit
+  yet. Progress exports and backups leave out recent files and installed packs (they hold paths and files of this
+  computer); reinstall packs from their `.kbpack` files.
 
 ## Languages and sharing
 - **Brazilian Portuguese** covers the app, the lessons and their checks, the concept cards, the decision guides and the glossary. Guide

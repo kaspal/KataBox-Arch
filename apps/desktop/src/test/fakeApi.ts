@@ -1,7 +1,7 @@
 // An in-memory backend with the same shape as `api`, for UI tests. The registry is the
 // fixture Rust exports (`src/test/fixtures/registry.json`), so tests see the real data.
 import { vi } from "vitest";
-import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult } from "@/bindings";
+import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, History, HistoryItem, AboutInfo, BackupStatus, ImportPreview, ImportResult, TransferCounts, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult } from "@/bindings";
 import { FAKE_BRIEF, FAKE_REFERENCE, fakeJudgement } from "@/test/fakeProblems";
 import { fakeFrames } from "@/test/fakeFrames";
 import { FAKE_SAMPLE, FAKE_SAMPLE_SUMMARY } from "@/test/fakeSamples";
@@ -34,6 +34,14 @@ export type FakeOptions = {
   devData?: boolean;
   /** I5: KataBox isn't installed (opening a link fails). */
   kataboxMissing?: boolean;
+  /** U4/U5: lessons played to the end. */
+  watched?: string[];
+  /** U3: the user cancels the file or folder dialog. */
+  dialogCancelled?: boolean;
+  /** U3: Import fails with this error code. */
+  importError?: AppError["code"];
+  /** U1: lessons and interviews in History. */
+  history?: { lessons?: HistoryItem[]; interviews?: HistoryItem[] };
   /** Make startRun fail with this error code. */
   runError?: AppError["code"];
   /** What submitting a design to the fake problem returns. */
@@ -67,6 +75,7 @@ export function createFakeApi(opts: FakeOptions = {}) {
   let runs = 0;
   let frameSink: ((f: ArrayBuffer) => void) | null = null;
   let runControls: RunControl[] = [];
+  let backup: BackupStatus = { folder: null, every_days: 7, keep: 5, last: null, next_due: null, error: null };
   let problemState: { status: string | null; best_score: number | null; best_cost: number | null } = { status: null, best_score: null, best_cost: null };
   let hints = 0;
   let draft: Design | null = null;
@@ -262,6 +271,40 @@ export function createFakeApi(opts: FakeOptions = {}) {
       { id: "lessons-1", group: "lessons", track: null, tier: 1, done: 0, needed: 1, earned: false },
       { id: "interviews-1", group: "interviews", track: null, tier: 1, done: 1, needed: 1, earned: true },
     ]),
+    // U3: Settings → Data and About.
+    exportProgress: vi.fn(async (): Promise<TransferCounts | null> =>
+      opts.dialogCancelled ? null : { submissions: 2, problems: 1, drafts: 0, hints: 0, runs: 3, days: 1, reads: 4, estimates: 0, quiz: 0, reviews: 0, challenges: 0, settings: 2 },
+    ),
+    importPreview: vi.fn(async (): Promise<ImportPreview | null> => {
+      if (opts.importError) throw err(opts.importError);
+      return opts.dialogCancelled
+        ? null
+        : { id: 3, counts: { submissions: 2, problems: 1, drafts: 0, hints: 0, runs: 0, days: 1, reads: 0, estimates: 0, quiz: 0, reviews: 0, challenges: 0, settings: 1 }, conflicts: 1, exported_at: Date.UTC(2026, 10, 28), app_version: "0.2.1" };
+    }),
+    importApply: vi.fn(async (): Promise<ImportResult> => ({ added: 3, updated: 1, unchanged: 1 })),
+    importCancel: vi.fn(async () => null),
+    backupStatus: vi.fn(async (): Promise<BackupStatus> => backup),
+    setBackupOptions: vi.fn(async (every: number, keep: number): Promise<BackupStatus> => (backup = { ...backup, every_days: every, keep })),
+    backupNow: vi.fn(async (): Promise<BackupStatus> => {
+      if (!backup.folder) throw err("backup_folder");
+      return (backup = { ...backup, last: Date.UTC(2026, 10, 29, 10), next_due: Date.UTC(2026, 11, 6, 10), error: null });
+    }),
+    chooseBackupFolder: vi.fn(async (): Promise<BackupStatus | null> =>
+      opts.dialogCancelled ? null : (backup = { ...backup, folder: "D:/Backups/Arch", next_due: Date.UTC(2026, 10, 29) }),
+    ),
+    clearBackupFolder: vi.fn(async (): Promise<BackupStatus> => (backup = { ...backup, folder: null, next_due: null })),
+    aboutInfo: vi.fn(async (): Promise<AboutInfo> => ({ version: "0.2.1", dev_data: false, problems: 85, lessons: 37, replays: 20, data_folder: "C:/Users/me/AppData/Roaming/katabox-arch" })),
+    diagnostics: vi.fn(async () => "KataBox Arch 0.2.1\nOS: windows x86_64\n"),
+    thirdPartyNotices: vi.fn(async (): Promise<string | null> => (opts.devData ? null : "serde: MIT OR Apache-2.0")),
+    watchedSamples: vi.fn(async (): Promise<string[]> => opts.watched ?? []),
+    // U1: Progress → History.
+    history: vi.fn(async (): Promise<History> => ({
+      runs: problemState.status
+        ? [{ id: 7, problem_id: FAKE_BRIEF.summary.id, created_at: Date.UTC(2026, 10, 29, 15), verdict: problemState.status === "solved" ? "accepted" : "slo_breach", score: problemState.status === "solved" ? 92 : 40, correctness: 0, cost_score: 0, latency_score: 0, cost_usd: 0, p95_ms: 0 }]
+        : [],
+      lessons: opts.history?.lessons ?? [],
+      interviews: opts.history?.interviews ?? [],
+    })),
     openInKatabox: vi.fn(async (): Promise<void> => {
       if (opts.kataboxMissing) throw err("katabox_missing");
     }),

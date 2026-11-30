@@ -6,6 +6,37 @@ All notable changes to KataBox Arch are recorded in this file. The format follow
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-11-29
+
+UX fixes. No change to the simulation or the judge: every problem's results are the same as in 0.2.0.
+
+### Added
+- **Settings → Data:** export your progress to one `.kbarch.json` file and import it on another computer (a preview
+  first, then a merge where the newer record wins and nothing you have done is lost; strict checks, a 32 MB cap,
+  only allow-listed settings). **Automatic backups** to a folder you choose, every 1–30 days, keeping the newest
+  few; only files named `katabox-arch-backup-YYYYMMDD-HHMMSS.kbarch.json` are ever deleted. Format: ADR 0015.
+- **Settings → About:** the content that ships, the data folder, licence and third-party notices, the documentation
+  and changelog addresses to copy, the keyboard shortcuts and Copy diagnostics.
+- **Progress → History:** your recent runs, lessons and interviews.
+- **Samples:** filter by learning path (chips with counts), search, and Not watched; watched lessons are marked.
+- **Problems → Topics:** a searchable picker of the topic tags grouped under eight families, with removable chips.
+
+### Changed
+- **Progress** is in tabs: Overview, Badges and History. The tab is in the page's address.
+- **Settings** shows one section at a time, like KataBox; the section is in the address and the search finds a
+  setting in any section.
+- **Home** shows at most five lessons: the tour first until watched, then the ones you haven't watched, then the
+  rest, in an order that changes once a day, plus "All samples →".
+- **Problems:** the tag cloud is gone; a row shows two of its tags on hover or focus. Topic filters are in the
+  address (`?tags=`).
+- **Guide entries:** "In the simulator" wraps more than three products into compact rows (no tall empty rows or
+  clipped column); "The products compared" marks plain yes/no rows with ✓/✕; practice rows show the problem's
+  pieces as larger glyphs.
+
+### Fixed
+- **A second scrollbar** on Guide entries, patterns and Settings: hidden labels stretched the window. The page area
+  is now the only thing that scrolls.
+
 ## [0.2.0] - 2026-11-29
 
 The first release. It holds everything below; the items first in each list are new since the 0.1.0 builds.

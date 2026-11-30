@@ -82,7 +82,11 @@
     "challenge_locked": "El reto de coste se abre cuando el problema está resuelto.",
     "katabox_missing": "KataBox no está instalado, así que no se puede abrir. Instala KataBox para practicarlo.",
     "unavailable_web": "Esto no está en el visor web: abre el diseño en la aplicación KataBox Arch.",
-    "open_unsupported": "Abrir KataBox aún no es posible en este sistema."
+    "open_unsupported": "Abrir KataBox aún no es posible en este sistema.",
+    "import_invalid": "No es un archivo de progreso de KataBox Arch válido. No se importó nada.",
+    "import_too_large": "El archivo de progreso es demasiado grande para importarlo.",
+    "import_newer_format": "Este archivo de progreso lo exportó una versión más nueva de KataBox Arch. Actualiza la app para importarlo.",
+    "backup_folder": "Falta la carpeta de copias. Elige una carpeta en Ajustes → Datos."
   },
   "files": {
     "unsaved": {
@@ -350,7 +354,8 @@
     "lessonRecorderHint": "Graba lecciones en el Sandbox y en las páginas de problemas y escríbelas en content/samples (solo en compilaciones de desarrollo).",
     "runLength": "Duración de la ejecución",
     "runLengthHint": "Solo en el Sandbox; las pruebas de los problemas mantienen su duración.",
-    "runLengthValue": "{{s}} s"
+    "runLengthValue": "{{s}} s",
+    "noMatch": "Ningún ajuste coincide."
   },
   "registry": {
     "category": {
@@ -837,7 +842,6 @@
     "search": "Buscar problemas",
     "all": "Todos",
     "filterDifficulty": "Dificultad",
-    "filterTopic": "Tema",
     "difficulty": {
       "easy": "Fácil",
       "medium": "Media",
@@ -860,8 +864,6 @@
       "builtin": "Incluidos",
       "packs": "Paquetes"
     },
-    "moreTags": "Más temas ({{n}})",
-    "fewerTags": "Menos temas",
     "setHeading": "Serie {{n}}",
     "fromPack": "Del paquete {{name}}",
     "tracks": "Áreas",
@@ -871,7 +873,24 @@
       "de": "Ingeniería de datos"
     },
     "solvedOf": "resueltos",
-    "setSolved": "{{solved}} de {{total}} resueltos"
+    "setSolved": "{{solved}} de {{total}} resueltos",
+    "topics": "Temas",
+    "topicsSearch": "Buscar temas…",
+    "topicsNone": "Ningún tema coincide.",
+    "topicsClear": "Quitar temas",
+    "topicsSelected": "Temas elegidos",
+    "topicRemove": "Quitar el tema {{tag}}",
+    "family": {
+      "scale": "Escala",
+      "data": "Datos",
+      "async": "Asíncrono",
+      "reliability": "Fiabilidad",
+      "realtime": "Tiempo real",
+      "latency": "Latencia",
+      "cost": "Coste",
+      "security": "Seguridad y abuso",
+      "other": "Otros"
+    }
   },
   "brief": {
     "teaches": "Enseña: {{what}}",
@@ -986,7 +1005,24 @@
     "copyName": "{{title}} (mi copia)",
     "check": "Ponte a prueba",
     "checkTitle": "Comprueba lo aprendido",
-    "checkIntro": "Dos preguntas sobre esta lección. Si fallas una, vuelve para repasar mañana, y luego cada vez con menos frecuencia."
+    "checkIntro": "Dos preguntas sobre esta lección. Si fallas una, vuelve para repasar mañana, y luego cada vez con menos frecuencia.",
+    "watched": "Visto",
+    "search": "Buscar lecciones…",
+    "notWatched": "Sin ver",
+    "watchedCount": "{{done}} de {{total}} vistos",
+    "paths": "Filtrar por itinerario",
+    "all": "Todos",
+    "noMatch": "Ninguna lección coincide con estos filtros.",
+    "path": {
+      "foundations": "Fundamentos",
+      "async-systems": "Sistemas asíncronos",
+      "data-at-scale": "Datos a escala",
+      "reliability": "Fiabilidad",
+      "real-time": "Tiempo real",
+      "incident-response": "Respuesta a incidentes",
+      "ai-systems": "Sistemas de IA",
+      "data-engineering": "Ingeniería de datos"
+    }
   },
   "guide": {
     "title": "Guía de componentes",
@@ -1051,7 +1087,8 @@
     "conceptCard": "Tarjeta de concepto",
     "playConcept_one": "Ver la tarjeta de concepto ({{count}} paso)",
     "playConcept_other": "Ver la tarjeta de concepto ({{count}} pasos)",
-    "notSimulated": "Lo que no se simula"
+    "notSimulated": "Lo que no se simula",
+    "allFlavours": "Todos los productos"
   },
   "patterns": {
     "title": "Patrones",
@@ -1329,7 +1366,22 @@
     "tags": "Etiquetas más fuertes y más débiles",
     "tagsEmpty": "Resuelve algunos problemas para ver en qué temas eres más fuerte.",
     "coinCount": "{{solved}} de {{total}}",
-    "estimates": "{{done}} de {{total}} estimaciones hechas"
+    "estimates": "{{done}} de {{total}} estimaciones hechas",
+    "tabs": {
+      "label": "Vistas del progreso",
+      "overview": "Resumen",
+      "badges": "Insignias",
+      "history": "Historial"
+    },
+    "history": {
+      "runs": "Envíos recientes",
+      "runsEmpty": "Envía un diseño a un problema y aparecerá aquí.",
+      "score": "Puntuación {{score}}",
+      "lessons": "Lecciones",
+      "lessonsEmpty": "Reproduce una lección hasta el último paso y aparecerá aquí.",
+      "interviews": "Entrevistas",
+      "interviewsEmpty": "Termina una entrevista y aparecerá aquí."
+    }
   },
   "live": {
     "title": "Resultados en vivo",
@@ -1540,5 +1592,90 @@
       "changed": "Cambiada"
     },
     "costWaterfall": "Dónde se movió el coste (al mes)"
+  },
+  "data": {
+    "title": "Datos",
+    "transfer": "Exportar e importar",
+    "intro": "Tu progreso (problemas, envíos, borradores, lecciones, repasos, estimaciones y ajustes) en un solo archivo, para llevarlo a otro ordenador o guardarlo. Importar combina: en cada registro gana el más reciente y no se pierde nada de lo que has hecho.",
+    "export": "Exportar progreso…",
+    "import": "Importar progreso…",
+    "exported_one": "Se exportó {{count}} registro.",
+    "exported_other": "Se exportaron {{count}} registros.",
+    "previewTitle": "¿Importar este progreso?",
+    "previewFrom": "Exportado el {{date}} con KataBox Arch {{version}}.",
+    "conflicts_one": "{{count}} registro ya está aquí: se conservará el más reciente.",
+    "conflicts_other": "{{count}} registros ya están aquí: de cada uno se conservará el más reciente.",
+    "noConflicts": "Nada de esto está aquí todavía: se añadirá todo.",
+    "cancel": "Cancelar",
+    "apply": "Importar",
+    "imported": "Importado: {{added}} añadidos, {{updated}} actualizados, {{unchanged}} ya al día.",
+    "kinds": {
+      "submissions": "Envíos",
+      "problems": "Resultados de problemas",
+      "drafts": "Borradores",
+      "hints": "Pistas abiertas",
+      "runs": "Ejecuciones",
+      "days": "Días activos",
+      "reads": "Páginas, lecciones y entrevistas hechas",
+      "estimates": "Estimaciones",
+      "quiz": "Respuestas de preguntas",
+      "reviews": "Tarjetas de repaso",
+      "challenges": "Retos de coste",
+      "settings": "Ajustes"
+    },
+    "backups": "Copias automáticas",
+    "backupsIntro": "Al abrir la app, si toca una copia, escribe el mismo archivo que Exportar en la carpeta que elijas. Allí solo se borran archivos llamados katabox-arch-backup-…kbarch.json, los más antiguos primero, por encima del número que se conservan.",
+    "folder": "Carpeta de copias",
+    "folderNone": "Ninguna (copias desactivadas)",
+    "chooseFolder": "Elegir carpeta…",
+    "turnOff": "Desactivar",
+    "every": "Copia cada",
+    "everyValue_one": "{{count}} día",
+    "everyValue_other": "{{count}} días",
+    "keep": "Copias que se conservan",
+    "keepValue_one": "{{count}} copia",
+    "keepValue_other": "{{count}} copias",
+    "last": "Última copia",
+    "never": "Nunca",
+    "next": "la siguiente {{when}}",
+    "backupNow": "Hacer copia ahora",
+    "backedUp": "Copia hecha.",
+    "backupFailed": "La última copia falló: {{reason}}"
+  },
+  "about": {
+    "content": "Contenido",
+    "contentValue": "{{problems}} problemas, {{lessons}} lecciones, {{replays}} repeticiones de caídas",
+    "dataFolder": "Carpeta de datos",
+    "licence": "Licencia",
+    "licenceValue": "Software libre bajo MIT OR Apache-2.0",
+    "notices": "Avisos de terceros",
+    "noticesView": "Avisos de terceros",
+    "noticesIntro": "Los componentes de código abierto que incluye KataBox Arch, cada uno con su licencia.",
+    "noticesDev": "Las compilaciones de desarrollo no tienen archivo de avisos: ejecuta pnpm notices.",
+    "close": "Cerrar",
+    "docs": "Documentación",
+    "changelog": "Cambios",
+    "copy": "Copiar",
+    "copyLabel": "Copiar: {{what}}",
+    "copied": "Copiado.",
+    "copyFailed": "No se pudo copiar: selecciona el texto y cópialo a mano.",
+    "shortcuts": "Atajos de teclado",
+    "shortcut": {
+      "palette": "Abrir la paleta de comandos",
+      "new": "Nuevo diseño",
+      "open": "Abrir un diseño",
+      "save": "Guardar",
+      "saveAs": "Guardar como",
+      "undo": "Deshacer (en el lienzo)",
+      "redo": "Rehacer (también Ctrl Shift Z)",
+      "librarySearch": "Buscar en la biblioteca (lienzo vacío)",
+      "connect": "Conectar la tarjeta seleccionada (después flechas o Tab, Enter, Esc)",
+      "delete": "Borrar la selección (también Retroceso)",
+      "lessonSteps": "Paso anterior o siguiente de una lección"
+    },
+    "diagnostics": "Copiar diagnóstico…",
+    "diagnosticsHint": "Solo versiones y recuentos, para pegar en un informe de error.",
+    "diagnosticsTitle": "Diagnóstico",
+    "diagnosticsIntro": "Esto es exactamente lo que se copiará: versiones, recuentos y ajustes, sin diseños, rutas ni datos personales."
   }
 }

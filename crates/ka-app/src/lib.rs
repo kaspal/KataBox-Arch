@@ -2,6 +2,8 @@
 //! (which paths the UI may touch, which settings it may write, what a valid design is)
 //! lives here and in `ka-core`, with tests.
 
+pub mod about;
+pub mod backup;
 pub mod badges;
 pub mod compare;
 pub mod compose;
@@ -9,6 +11,7 @@ pub mod decide;
 pub mod error;
 pub mod frames;
 pub mod guide;
+pub mod history;
 pub mod interview;
 pub mod kbarch;
 pub mod live;
@@ -21,6 +24,7 @@ mod runs;
 pub mod samples;
 pub mod sandbox;
 pub mod settings;
+pub mod transfer;
 pub mod window;
 
 use std::collections::{HashMap, HashSet};
@@ -169,10 +173,22 @@ pub struct App {
     /// token, never the path.
     pdf_paths: Mutex<HashMap<u32, (PathBuf, std::time::Instant)>>,
     next_pdf: std::sync::atomic::AtomicU32,
+    /// U3: a progress file read by Import, waiting for the user to apply it.
+    pending_import: Mutex<Option<transfer::PendingImport>>,
+    /// The folder holding user.db (Settings → About).
+    data_dir: PathBuf,
 }
 
 /// How long a picked PDF path waits for its print (M7b.3).
 pub const PDF_TOKEN_TTL: std::time::Duration = std::time::Duration::from_secs(120);
+
+/// Now, in UTC milliseconds since the Unix epoch.
+pub(crate) fn now_ms() -> i64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| i64::try_from(d.as_millis()).unwrap_or(i64::MAX))
+        .unwrap_or(0)
+}
 
 fn path_string(path: &Path) -> String {
     path.to_string_lossy().into_owned()
@@ -202,6 +218,12 @@ impl App {
             exporting: std::sync::atomic::AtomicBool::new(false),
             pdf_paths: Mutex::new(HashMap::new()),
             next_pdf: std::sync::atomic::AtomicU32::new(1),
+            pending_import: Mutex::new(None),
+            data_dir: paths
+                .user_db
+                .parent()
+                .map(Path::to_path_buf)
+                .unwrap_or_default(),
         })
     }
 

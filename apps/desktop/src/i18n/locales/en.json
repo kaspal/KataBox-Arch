@@ -82,7 +82,11 @@
     "challenge_locked": "The cost challenge opens once the problem is solved.",
     "katabox_missing": "KataBox isn't installed, so this can't open. Install KataBox to practise it.",
     "unavailable_web": "This isn't in the web viewer: open the design in the KataBox Arch app.",
-    "open_unsupported": "Opening KataBox isn't supported on this system yet."
+    "open_unsupported": "Opening KataBox isn't supported on this system yet.",
+    "import_invalid": "This is not a valid KataBox Arch progress file. Nothing was imported.",
+    "import_too_large": "The progress file is too large to import.",
+    "import_newer_format": "This progress file was exported by a newer version of KataBox Arch. Update the app to import it.",
+    "backup_folder": "The backup folder is missing. Choose a folder in Settings → Data."
   },
   "files": {
     "unsaved": {
@@ -350,7 +354,8 @@
     "lessonRecorderHint": "Record lessons on the Sandbox and problem pages and write them to content/samples (development builds only).",
     "runLength": "Run length",
     "runLengthHint": "Sandbox runs only; problem tests keep their own length.",
-    "runLengthValue": "{{s}} s"
+    "runLengthValue": "{{s}} s",
+    "noMatch": "No setting matches."
   },
   "registry": {
     "category": {
@@ -837,7 +842,6 @@
     "search": "Search problems",
     "all": "All",
     "filterDifficulty": "Difficulty",
-    "filterTopic": "Topic",
     "difficulty": {
       "easy": "Easy",
       "medium": "Medium",
@@ -860,8 +864,6 @@
       "builtin": "Built-in",
       "packs": "Packs"
     },
-    "moreTags": "More tags ({{n}})",
-    "fewerTags": "Fewer tags",
     "setHeading": "Set {{n}}",
     "fromPack": "From the pack {{name}}",
     "tracks": "Tracks",
@@ -871,7 +873,24 @@
       "de": "Data engineering"
     },
     "solvedOf": "solved",
-    "setSolved": "{{solved}} of {{total}} solved"
+    "setSolved": "{{solved}} of {{total}} solved",
+    "topics": "Topics",
+    "topicsSearch": "Search topics…",
+    "topicsNone": "No topic matches.",
+    "topicsClear": "Clear topics",
+    "topicsSelected": "Selected topics",
+    "topicRemove": "Remove topic {{tag}}",
+    "family": {
+      "scale": "Scale",
+      "data": "Data",
+      "async": "Async",
+      "reliability": "Reliability",
+      "realtime": "Real-time",
+      "latency": "Latency",
+      "cost": "Cost",
+      "security": "Security & abuse",
+      "other": "Other"
+    }
   },
   "brief": {
     "teaches": "Teaches: {{what}}",
@@ -986,7 +1005,24 @@
     "copyName": "{{title}} (my copy)",
     "check": "Check yourself",
     "checkTitle": "Lesson check",
-    "checkIntro": "Two questions on this lesson. A missed one comes back for review tomorrow, then less and less often."
+    "checkIntro": "Two questions on this lesson. A missed one comes back for review tomorrow, then less and less often.",
+    "watched": "Watched",
+    "search": "Search lessons…",
+    "notWatched": "Not watched",
+    "watchedCount": "{{done}} of {{total}} watched",
+    "paths": "Filter by learning path",
+    "all": "All",
+    "noMatch": "No lesson matches these filters.",
+    "path": {
+      "foundations": "Foundations",
+      "async-systems": "Async systems",
+      "data-at-scale": "Data at scale",
+      "reliability": "Reliability",
+      "real-time": "Real-time",
+      "incident-response": "Incident response",
+      "ai-systems": "AI systems",
+      "data-engineering": "Data engineering"
+    }
   },
   "guide": {
     "title": "Component Guide",
@@ -1051,7 +1087,8 @@
     "conceptCard": "Concept card",
     "playConcept_one": "Play the concept card ({{count}} step)",
     "playConcept_other": "Play the concept card ({{count}} steps)",
-    "notSimulated": "What isn't simulated"
+    "notSimulated": "What isn't simulated",
+    "allFlavours": "Every product"
   },
   "patterns": {
     "title": "Patterns",
@@ -1329,7 +1366,22 @@
     "tags": "Strongest and weakest tags",
     "tagsEmpty": "Solve a few problems to see which topics you are strongest in.",
     "coinCount": "{{solved}} of {{total}}",
-    "estimates": "{{done}} of {{total}} estimations done"
+    "estimates": "{{done}} of {{total}} estimations done",
+    "tabs": {
+      "label": "Progress views",
+      "overview": "Overview",
+      "badges": "Badges",
+      "history": "History"
+    },
+    "history": {
+      "runs": "Recent runs",
+      "runsEmpty": "Submit a design to a problem and it shows up here.",
+      "score": "Score {{score}}",
+      "lessons": "Lessons",
+      "lessonsEmpty": "Play a lesson to its last step and it shows up here.",
+      "interviews": "Interviews",
+      "interviewsEmpty": "Finish an interview and it shows up here."
+    }
   },
   "live": {
     "title": "Live results",
@@ -1540,5 +1592,90 @@
       "changed": "Changed"
     },
     "costWaterfall": "Where the cost moved (per month)"
+  },
+  "data": {
+    "title": "Data",
+    "transfer": "Export and import",
+    "intro": "Your progress (problems, submissions, drafts, lessons, reviews, estimates and settings) in one file, to move to another computer or keep safe. Importing merges: for each record the newer one wins, and nothing you have done is lost.",
+    "export": "Export progress…",
+    "import": "Import progress…",
+    "exported_one": "Exported {{count}} record.",
+    "exported_other": "Exported {{count}} records.",
+    "previewTitle": "Import this progress?",
+    "previewFrom": "Exported on {{date}} by KataBox Arch {{version}}.",
+    "conflicts_one": "{{count}} record is already here: the newer one will be kept.",
+    "conflicts_other": "{{count}} records are already here: the newer one of each will be kept.",
+    "noConflicts": "Nothing in it is here yet: everything will be added.",
+    "cancel": "Cancel",
+    "apply": "Import",
+    "imported": "Imported: {{added}} added, {{updated}} updated, {{unchanged}} already up to date.",
+    "kinds": {
+      "submissions": "Submissions",
+      "problems": "Problem results",
+      "drafts": "Drafts",
+      "hints": "Hints opened",
+      "runs": "Runs",
+      "days": "Active days",
+      "reads": "Pages, lessons and interviews done",
+      "estimates": "Estimates",
+      "quiz": "Quiz answers",
+      "reviews": "Review cards",
+      "challenges": "Cost challenges",
+      "settings": "Settings"
+    },
+    "backups": "Automatic backups",
+    "backupsIntro": "When the app starts and a backup is due, it writes the same file as Export to the folder you choose. Only files named katabox-arch-backup-…kbarch.json are ever deleted there, the oldest first beyond the number to keep.",
+    "folder": "Backup folder",
+    "folderNone": "None (backups are off)",
+    "chooseFolder": "Choose folder…",
+    "turnOff": "Turn off",
+    "every": "Back up every",
+    "everyValue_one": "{{count}} day",
+    "everyValue_other": "{{count}} days",
+    "keep": "Backups to keep",
+    "keepValue_one": "{{count}} backup",
+    "keepValue_other": "{{count}} backups",
+    "last": "Last backup",
+    "never": "Never",
+    "next": "next {{when}}",
+    "backupNow": "Back up now",
+    "backedUp": "Backed up.",
+    "backupFailed": "The last backup failed: {{reason}}"
+  },
+  "about": {
+    "content": "Content",
+    "contentValue": "{{problems}} problems, {{lessons}} lessons, {{replays}} outage replays",
+    "dataFolder": "Data folder",
+    "licence": "Licence",
+    "licenceValue": "Free software under MIT OR Apache-2.0",
+    "notices": "Third-party notices",
+    "noticesView": "Third-party notices",
+    "noticesIntro": "The open-source components KataBox Arch includes, each with its licence.",
+    "noticesDev": "Development builds have no notices file: run pnpm notices.",
+    "close": "Close",
+    "docs": "Documentation",
+    "changelog": "Changelog",
+    "copy": "Copy",
+    "copyLabel": "Copy: {{what}}",
+    "copied": "Copied.",
+    "copyFailed": "Couldn't copy: select the text and copy it by hand.",
+    "shortcuts": "Keyboard shortcuts",
+    "shortcut": {
+      "palette": "Open the command palette",
+      "new": "New design",
+      "open": "Open a design",
+      "save": "Save",
+      "saveAs": "Save as",
+      "undo": "Undo (on the canvas)",
+      "redo": "Redo (also Ctrl Shift Z)",
+      "librarySearch": "Search the library (empty canvas)",
+      "connect": "Connect the selected card (then arrows or Tab, Enter, Esc)",
+      "delete": "Delete the selection (also Backspace)",
+      "lessonSteps": "Previous or next step in a lesson"
+    },
+    "diagnostics": "Copy diagnostics…",
+    "diagnosticsHint": "Versions and counts only, to paste into a bug report.",
+    "diagnosticsTitle": "Diagnostics",
+    "diagnosticsIntro": "This is exactly what will be copied: versions, counts and settings, no designs, paths or personal data."
   }
 }

@@ -2,7 +2,6 @@
 // or skip it, how the simulator models it (numbers read from the registry, one column per
 // flavour), the flavours compared, pitfalls, trade-offs, practice, related kinds, an
 // interview tip and the vendor sources. `?section=sim` scrolls to "In the simulator".
-import { ProblemScene } from "@/pages/Home";
 import { forkDesign } from "@/tour/fork";
 import { useEditor } from "@/solve/store";
 import { useNavigate } from "@tanstack/react-router";
@@ -60,55 +59,101 @@ function KeyNumbers({ page, spec }: { page: GuidePage; spec: KindSpec }) {
   );
 }
 
-/** Screen 16: a "yes"/"no" cell reads as ✓/✕ with its words. */
-export function YesNo({ text }: { text: string }) {
+const NO = /^(no|not|none|nothing|ninguno|ninguna|nenhum|nenhuma|não|nao)\b/i;
+const YES = /^(yes|sí|si|sim|built[ -]in|integrad|included|incluid|supported|compatible|optional|opcional)/i;
+
+/** U7 (screen 16): a row of "The products compared" reads as ✓/✕ when every cell is a plain
+ * yes or no ("Built in" / "Not built in", "Optional" / "None"); prose rows stay words only. */
+export function yesNoRow(cells: string[]): ("yes" | "no")[] | null {
+  const marks = cells.map((c) => (NO.test(c.trim()) ? "no" : YES.test(c.trim()) ? "yes" : null));
+  return marks.every((m) => m !== null) && marks.includes("yes") && marks.includes("no") ? (marks as ("yes" | "no")[]) : null;
+}
+
+/** A cell with its ✓ or ✕ and its words. */
+export function YesNo({ text, mark }: { text: string; mark?: "yes" | "no" | null }) {
   const { t } = useTranslation();
-  const yes = /^(yes|sí|si|sim)\b/i.test(text.trim());
-  const no = /^(no|não|nao)\b/i.test(text.trim());
-  if (!yes && !no) return <>{text}</>;
+  if (!mark) return <>{text}</>;
   return (
     <span className="inline-flex items-start gap-1">
-      {yes ? <Check aria-label={t("guide.yes")} className="mt-0.5 size-3.5 shrink-0 text-green" /> : <X aria-label={t("guide.no")} className="mt-0.5 size-3.5 shrink-0 text-destructive" />}
+      {mark === "yes" ? <Check aria-label={t("guide.yes")} className="mt-0.5 size-3.5 shrink-0 text-green" /> : <X aria-label={t("guide.no")} className="mt-0.5 size-3.5 shrink-0 text-destructive" />}
       <span>{text}</span>
     </span>
   );
 }
 
+/** More flavours than this and "In the simulator" wraps the flavours into rows (U7). */
+export const SIM_COLUMNS = 3;
+
 function SimTable({ page, spec }: { page: GuidePage; spec: KindSpec }) {
   const { t, i18n } = useTranslation();
   const es = i18n.language.startsWith("es");
   const flavours = spec.flavours.map((f) => f.flavour);
+  if (flavours.length > SIM_COLUMNS) {
+    // U7: one compact row per value: its name and what it does, then every flavour's value,
+    // wrapping; a value all flavours share is shown once.
+    return (
+      <dl className="divide-y text-[13px] leading-snug" data-testid="sim-table">
+        {page.entry.sim.map((row, i) => {
+          const values = flavours.map((f) => simValue(t, i18n.language, spec, f, row));
+          const same = values.every((v) => v === values[0]);
+          return (
+            <div key={i} className="grid gap-x-6 gap-y-1 py-2 sm:grid-cols-[13rem_1fr]" data-testid="sim-row">
+              <dt>
+                <span className="font-semibold">{simLabel(t, row)}</span>
+                <span className="block text-xs text-muted-foreground">{es ? row.note_es : row.note}</span>
+              </dt>
+              <dd>
+                <ul className="flex flex-wrap gap-x-5 gap-y-1">
+                  {same ? (
+                    <li className="inline-flex items-baseline gap-1.5">
+                      <span className="text-xs text-muted-foreground">{t("guide.allFlavours")}</span>
+                      <span className="font-mono tabular-nums">{values[0]}</span>
+                    </li>
+                  ) : (
+                    flavours.map((f, k) => (
+                      <li key={f} className="inline-flex items-baseline gap-1.5" data-testid="sim-value">
+                        <span className="text-xs text-muted-foreground">{flavourName(t, f)}</span>
+                        <span className="font-mono tabular-nums">{values[k]}</span>
+                      </li>
+                    ))
+                  )}
+                </ul>
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+    );
+  }
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-[13px] leading-snug" data-testid="sim-table">
-        <thead>
-          <tr className="border-b text-left text-xs text-muted-foreground">
-            <th className="py-2 pr-3 font-medium">{t("guide.value")}</th>
-            {flavours.map((f) => (
-              <th key={f} className="py-2 pr-3 font-medium">
-                {flavourName(t, f)}
-              </th>
-            ))}
-            <th className="py-2 font-medium">{t("guide.whatItDoes")}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {page.entry.sim.map((row, i) => (
-            <tr key={i} className="border-b align-top last:border-0">
-              <th scope="row" className="py-1 pr-3 text-left font-semibold whitespace-nowrap">
-                {simLabel(t, row)}
-              </th>
-              {flavours.map((f) => (
-                <td key={f} className="py-1 pr-3 font-mono whitespace-nowrap tabular-nums">
-                  {simValue(t, i18n.language, spec, f, row)}
-                </td>
-              ))}
-              <td className="max-w-[22rem] py-1 text-xs text-muted-foreground">{es ? row.note_es : row.note}</td>
-            </tr>
+    <table className="w-full table-fixed text-[13px] leading-snug" data-testid="sim-table">
+      <thead>
+        <tr className="border-b text-left text-xs text-muted-foreground">
+          <th className="w-[11rem] py-2 pr-3 font-medium">{t("guide.value")}</th>
+          {flavours.map((f) => (
+            <th key={f} className="py-2 pr-3 font-medium">
+              {flavourName(t, f)}
+            </th>
           ))}
-        </tbody>
-      </table>
-    </div>
+          <th className="py-2 font-medium">{t("guide.whatItDoes")}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {page.entry.sim.map((row, i) => (
+          <tr key={i} className="border-b align-top last:border-0">
+            <th scope="row" className="py-1 pr-3 text-left font-semibold">
+              {simLabel(t, row)}
+            </th>
+            {flavours.map((f) => (
+              <td key={f} className="py-1 pr-3 font-mono tabular-nums break-words">
+                {simValue(t, i18n.language, spec, f, row)}
+              </td>
+            ))}
+            <td className="py-1 text-xs text-muted-foreground">{es ? row.note_es : row.note}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }
 
@@ -340,18 +385,22 @@ function Entry({ page, registry }: { page: GuidePage; registry: Registry }) {
                     </tr>
                   </thead>
                   <tbody>
-                    {e.flavours_compared.rows.map((r) => (
-                      <tr key={r.label} className="border-b align-top last:border-0">
-                        <th scope="row" className="py-1.5 pr-2 text-left font-normal text-muted-foreground">
-                          {L(r.label, r.label_es)}
-                        </th>
-                        {L(r.cells, r.cells_es).map((c, i) => (
-                          <td key={i} className="py-1.5 pr-2">
-                            <YesNo text={c} />
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
+                    {e.flavours_compared.rows.map((r) => {
+                      // The marks come from the English cells, so both languages mark the same row.
+                      const marks = yesNoRow(r.cells);
+                      return (
+                        <tr key={r.label} className="border-b align-top last:border-0">
+                          <th scope="row" className="py-1.5 pr-2 text-left font-normal text-muted-foreground">
+                            {L(r.label, r.label_es)}
+                          </th>
+                          {L(r.cells, r.cells_es).map((c, i) => (
+                            <td key={i} className="py-1.5 pr-2">
+                              <YesNo text={c} mark={marks?.[i]} />
+                            </td>
+                          ))}
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>
@@ -365,7 +414,14 @@ function Entry({ page, registry }: { page: GuidePage; registry: Registry }) {
                   return (
                     <li key={pid}>
                       <Link to="/problems/$id" params={{ id: pid }} className="flex items-center gap-3 py-2 text-sm font-semibold hover:underline" data-testid="practice-row">
-                        {s && s.pieces.length > 0 && <ProblemScene pieces={s.pieces} className="h-10 w-14 shrink-0" />}
+                        {s && s.pieces.length > 0 && (
+                          <span className="flex shrink-0 gap-1" aria-hidden data-testid="practice-glyphs">
+                            {s.pieces.slice(0, 3).map((k) => {
+                              const ps = kindSpec(registry, k);
+                              return <GlyphTile key={k} icon={ps.icon} category={ps.category} className="size-7 rounded-md [&_svg]:size-4" />;
+                            })}
+                          </span>
+                        )}
                         <span className="min-w-0 flex-1">{s ? loc.title(s) : pid}</span>
                         {s && <DifficultyBadge d={s.difficulty} />}
                       </Link>

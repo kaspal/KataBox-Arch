@@ -382,9 +382,15 @@ impl App {
             ));
         }
         self.user
-            .set_read("sample", id, true)
+            .touch_read("sample", id)
             .await
             .map_err(AppError::from)
+    }
+
+    /// The lessons (samples) played to their last step, sorted (U4, U5: Home's pick and the
+    /// Samples page's watched marks).
+    pub async fn watched_samples(&self) -> Result<Vec<String>> {
+        self.user.reads("sample").await.map_err(AppError::from)
     }
 
     /// Record that a concept card was played to its end (a learning-path item).
@@ -953,5 +959,13 @@ error_rate = 0.01
             app.set_sample_played("nope").await.unwrap_err().code,
             AppErrorCode::NotFound
         );
+        assert_eq!(app.watched_samples().await.unwrap(), ["hello"]);
+        // U1: History lists the lesson; nothing else was done.
+        let h = app.history().await.unwrap();
+        assert_eq!(
+            h.lessons.iter().map(|x| x.id.as_str()).collect::<Vec<_>>(),
+            ["hello"]
+        );
+        assert!(h.runs.is_empty() && h.interviews.is_empty());
     }
 }

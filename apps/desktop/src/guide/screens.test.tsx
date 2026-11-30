@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import { useFakeApi } from "@/test/mockApi";
 import { renderApp } from "@/test/renderApp";
-import { YesNo } from "@/guide/GuideEntryPage";
+import { YesNo, yesNoRow } from "@/guide/GuideEntryPage";
 import { useTelemetry } from "@/solve/run/telemetry";
 import { act } from "@testing-library/react";
 
@@ -18,14 +18,23 @@ describe("screens 16–18 (A8.4)", () => {
     expect(within(chips).getAllByRole("listitem").length).toBeGreaterThan(0);
     const row = (await screen.findAllByTestId("practice-row"))[0]!;
     expect(row).toHaveTextContent("URL Shortener");
-    expect(row.querySelector("svg")).not.toBeNull();
+    // U7: the problem's pieces as glyph tiles, 28 px.
+    const glyphs = within(row).getByTestId("practice-glyphs");
+    expect(glyphs.children.length).toBeGreaterThan(0);
+    expect(glyphs.firstElementChild).toHaveClass("size-7");
   });
 
-  it("16: yes/no cells read as ✓/✕ with their words", () => {
-    const { container, rerender } = render(<YesNo text="Yes, built in" />);
-    expect(container).toHaveTextContent("Yes, built in");
+  it("16 (U7): a row of plain yes/no cells reads as ✓/✕ with their words; prose rows don't", () => {
+    expect(yesNoRow(["Built in", "Not built in"])).toEqual(["yes", "no"]);
+    expect(yesNoRow(["Optional (snapshots, append-only file)", "None"])).toEqual(["yes", "no"]);
+    expect(yesNoRow(["None built in", "Built in, with a web interface"])).toEqual(["no", "yes"]);
+    // "No servers to run" is a feature, not a no: a prose row gets no marks.
+    expect(yesNoRow(["Vectors next to the rows", "No servers to run, pay per use"])).toBeNull();
+    expect(yesNoRow(["Strings only", "Strings, hashes"])).toBeNull();
+    const { container, rerender } = render(<YesNo text="Built in" mark="yes" />);
+    expect(container).toHaveTextContent("Built in");
     expect(screen.getByLabelText("Yes")).toBeInTheDocument();
-    rerender(<YesNo text="No" />);
+    rerender(<YesNo text="Not built in" mark="no" />);
     expect(screen.getByLabelText("No")).toBeInTheDocument();
     rerender(<YesNo text="Multi-threaded" />);
     expect(container.querySelector("svg")).toBeNull();

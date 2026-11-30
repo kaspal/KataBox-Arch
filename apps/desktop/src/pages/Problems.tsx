@@ -1,17 +1,21 @@
 // The problem catalogue: search, difficulty and topic filters, status and best score, plus
 // "Continue" (the last attempted, unsolved problem) and "Random problem" (an unsolved one).
+// U6: topics are picked in one Topics popover (searchable, by family), shown as removable chips
+// and kept in the route (`?tags=`); a row shows two of its tags on hover or focus.
 import { Fragment, memo, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useNavigate } from "@tanstack/react-router";
-import { CheckCircle2, CircleDashed, CircleDot, CircleDollarSign, List, Package, Play, Ruler, Shuffle } from "lucide-react";
+import { Link, useNavigate, useSearch } from "@tanstack/react-router";
+import { CheckCircle2, CircleDashed, CircleDot, CircleDollarSign, List, Package, Play, Ruler, Search, Shuffle, Tags, X } from "lucide-react";
 import type { Difficulty, ProblemSummary } from "@/bindings";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState, Page } from "@/components/Page";
 import { describeError } from "@/lib/errors";
 import { useEstimateStatuses, useProblems, useProgress } from "@/lib/queries";
 import { cn } from "@/lib/utils";
+import { familyOf, groupTags, parseTags } from "@/pages/tagFamilies";
 import { SceneView } from "@/scenes/SceneView";
 import { kindsGlyph } from "@/scenes/scenes";
 import { ImportPackButton } from "@/packs/PackImport";
@@ -156,8 +160,69 @@ function normalise(s: string) {
     .replace(/[̀-ͯ]/g, "");
 }
 
-/** H6: topic tags shown before "More tags". */
-const TAGS_SHOWN = 10;
+/** U6: the route's search: `?tags=a,b` (a problem with any of them shows). */
+export function validProblemsSearch(s: Record<string, unknown>): { tags?: string } {
+  const tags = parseTags(s.tags);
+  return tags.length ? { tags: tags.join(",") } : {};
+}
+
+/** U6: one Topics button opening a searchable multi-select of the tags, by family. */
+function TopicsPicker({ tags, counts, selected, onToggle, onClear }: { tags: string[]; counts: Map<string, number>; selected: string[]; onToggle: (tag: string) => void; onClear: () => void }) {
+  const { t } = useTranslation();
+  const [q, setQ] = useState("");
+  const needle = normalise(q.trim());
+  const groups = groupTags(tags.filter((g) => !needle || normalise(g).includes(needle) || normalise(t(`problems.family.${familyOf(g)}`)).includes(needle)));
+  return (
+    <Popover onOpenChange={(open) => !open && setQ("")}>
+      <PopoverTrigger asChild>
+        <Button variant="outline" className="h-9 gap-2 bg-chip" data-testid="topics-button">
+          <Tags aria-hidden className="size-4" />
+          {t("problems.topics")}
+          {selected.length > 0 && <span className="rounded-full bg-foreground px-1.5 font-mono text-[11px] text-background">{selected.length}</span>}
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent className="w-[22rem] p-0" data-testid="topics-popover" aria-label={t("problems.topics")}>
+        <div className="flex items-center gap-2 border-b px-3 py-2">
+          <Search aria-hidden className="size-4 text-muted-foreground" />
+          <input
+            type="search"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder={t("problems.topicsSearch")}
+            aria-label={t("problems.topicsSearch")}
+            className="w-full bg-transparent text-sm outline-none"
+            data-testid="topics-search"
+            autoFocus
+          />
+        </div>
+        <div className="max-h-80 overflow-y-auto px-3 py-2">
+          {groups.length === 0 && <p className="py-4 text-center text-sm text-muted-foreground">{t("problems.topicsNone")}</p>}
+          {groups.map((g) => (
+            <fieldset key={g.family} className="py-1.5" data-testid={`topics-family-${g.family}`}>
+              <legend className="pb-1 font-display text-xs font-bold uppercase tracking-wide text-muted-foreground">{t(`problems.family.${g.family}`)}</legend>
+              <div className="flex flex-wrap gap-x-3 gap-y-1">
+                {g.tags.map((tag) => (
+                  <label key={tag} className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-xs">
+                    <input type="checkbox" checked={selected.includes(tag)} onChange={() => onToggle(tag)} className="size-3.5 accent-[var(--primary)]" />
+                    #{tag}
+                    <span className="text-muted-foreground">{counts.get(tag) ?? 0}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+        </div>
+        {selected.length > 0 && (
+          <div className="flex justify-end border-t px-3 py-2">
+            <Button size="sm" variant="ghost" onClick={onClear} data-testid="topics-clear">
+              {t("problems.topicsClear")}
+            </Button>
+          </div>
+        )}
+      </PopoverContent>
+    </Popover>
+  );
+}
 
 export function ProblemsPage() {
   const { t, i18n } = useTranslation();
@@ -171,9 +236,11 @@ export function ProblemsPage() {
   const loc = useLocalized();
   const [query, setQuery] = useState("");
   const [difficulty, setDifficulty] = useState<Difficulty | null>(null);
-  const [tag, setTag] = useState<string | null>(null);
-  // H6: the topic tags show one short row until asked for more.
-  const [allTags, setAllTags] = useState(false);
+  // U6: the topic tags picked in Topics, in the route.
+  const search = useSearch({ from: "/problems" });
+  const selected = useMemo(() => parseTags(search.tags), [search.tags]);
+  const setSelected = (tags: string[]) => void navigate({ to: "/problems", search: tags.length ? { tags: tags.join(",") } : {}, replace: true });
+  const toggleTag = (tag: string) => setSelected(selected.includes(tag) ? selected.filter((x) => x !== tag) : [...selected, tag]);
   const [source, setSource] = useState<"all" | "builtin" | "packs">("all");
   const [track, setTrack] = useState<TrackId>("core");
   const [challengeOnly, setChallengeOnly] = useState(false);
@@ -181,11 +248,16 @@ export function ProblemsPage() {
   const everything = useMemo(() => problems.data ?? [], [problems.data]);
   const all = useMemo(() => everything.filter((p) => (p.track || "core") === track), [everything, track]);
   const tags = useMemo(() => [...new Set(all.flatMap((p) => p.tags))].sort(), [all]);
+  const tagCounts = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const p of all) for (const g of p.tags) m.set(g, (m.get(g) ?? 0) + 1);
+    return m;
+  }, [all]);
   const q = normalise(query.trim());
   const shown = all.filter(
     (p) =>
       (!difficulty || p.difficulty === difficulty) &&
-      (!tag || p.tags.includes(tag)) &&
+      (selected.length === 0 || p.tags.some((g) => selected.includes(g))) &&
       (!challengeOnly || p.challenge !== null) &&
       (source === "all" || (source === "packs") === (p.pack !== null)) &&
       (!q || normalise(`${p.title_en} ${p.title_es} ${p.teaches_en} ${p.teaches_es} ${p.tags.join(" ")}`).includes(q)),
@@ -294,6 +366,24 @@ export function ProblemsPage() {
             <CircleDollarSign aria-hidden className="size-3.5" />
             {t("challenge.filter")}
           </button>
+          {tags.length > 0 && <TopicsPicker tags={tags} counts={tagCounts} selected={selected} onToggle={toggleTag} onClear={() => setSelected([])} />}
+          {selected.length > 0 && (
+            <ul className="flex flex-wrap items-center gap-1.5" aria-label={t("problems.topicsSelected")} data-testid="topic-chips">
+              {selected.map((tag) => (
+                <li key={tag}>
+                  <button
+                    type="button"
+                    onClick={() => toggleTag(tag)}
+                    aria-label={t("problems.topicRemove", { tag })}
+                    className="inline-flex h-7 items-center gap-1 rounded-full border border-ol bg-accent px-2.5 font-mono text-xs hover:bg-chip"
+                  >
+                    #{tag}
+                    <X aria-hidden className="size-3" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
         {hasPacks && (
           <div className="flex flex-wrap gap-2" role="group" aria-label={t("problems.source.label")}>
@@ -302,33 +392,6 @@ export function ProblemsPage() {
                 {t(`problems.source.${s}`)}
               </Button>
             ))}
-          </div>
-        )}
-        {tags.length > 0 && (
-          <div className="flex flex-wrap gap-2" role="group" aria-label={t("problems.filterTopic")} data-testid="tag-cloud">
-            {(allTags ? tags : tags.filter((g, i) => i < TAGS_SHOWN || g === tag)).map((g) => (
-              <button
-                key={g}
-                type="button"
-                aria-pressed={tag === g}
-                onClick={() => setTag(tag === g ? null : g)}
-                className={cn("rounded-md px-1.5 font-mono text-xs", tag === g ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground")}
-              >
-                #{g}
-              </button>
-            ))}
-            {tags.length > TAGS_SHOWN && (
-              <Button
-                size="sm"
-                variant="link"
-                aria-expanded={allTags}
-                onClick={() => setAllTags(!allTags)}
-                className="h-7 px-2 text-xs"
-                data-testid="more-tags"
-              >
-                {allTags ? t("problems.fewerTags") : t("problems.moreTags", { n: tags.length - TAGS_SHOWN })}
-              </Button>
-            )}
           </div>
         )}
       </div>
@@ -348,7 +411,7 @@ export function ProblemsPage() {
             <Link
               to="/problems/$id"
               params={{ id: p.id }}
-              className="grid grid-cols-[3.5rem_5.5rem_1fr_auto] items-center gap-4 px-4 py-3 hover:bg-accent/50"
+              className="group grid grid-cols-[3.5rem_5.5rem_1fr_auto] items-center gap-4 px-4 py-3 hover:bg-accent/50"
               data-testid="problem-row"
             >
               <span className="font-mono text-sm text-muted-foreground">{problemNumber(p)}</span>
@@ -356,6 +419,13 @@ export function ProblemsPage() {
               <span className="min-w-0">
                 <span className="block truncate font-semibold">{loc.title(p)}</span>
                 <span className="block truncate text-xs text-muted-foreground">{loc.teaches(p)}</span>
+                {p.tags.length > 0 && (
+                  <span className="hidden gap-2 pt-0.5 font-mono text-[11px] text-muted-foreground group-hover:flex group-focus-visible:flex" data-testid="row-tags">
+                    {[...p.tags].sort((a, b) => Number(selected.includes(b)) - Number(selected.includes(a))).slice(0, 2).map((g) => (
+                      <span key={g}>#{g}</span>
+                    ))}
+                  </span>
+                )}
                 {p.pack !== null && (
                   <span className="mt-0.5 inline-flex items-center gap-1 text-xs text-muted-foreground" data-testid="pack-badge">
                     <Package aria-hidden className="size-3.5" />

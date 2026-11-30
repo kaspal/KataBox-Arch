@@ -1,20 +1,34 @@
-// Progress (M8.6; A4 restyle, screen 11): one card per track with its count and difficulty
-// split (A6 draws the track's platform where the placeholder sits), cost challenges as coins,
-// the strongest and weakest tags, and the streak.
+// Progress (M8.6; A4 restyle, screen 11), in tabs like KataBox's (U1) so none needs a long
+// scroll. Overview: one card per track with its count and difficulty split and the track's
+// platform, cost challenges as coins, the streak, estimations and the strongest and weakest
+// tags. Badges. History: the newest runs, lessons and interviews. The tab is in the URL
+// (`?tab=`), so a link can open it.
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { SceneView } from "@/scenes/SceneView";
 import { platformScene } from "@/scenes/scenes";
 import { BarChart3, CircleDollarSign, Flame, Ruler } from "lucide-react";
 import type { ProblemSummary } from "@/bindings";
 import { EmptyState, Page } from "@/components/Page";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useDrills, useEstimateStatuses, useProblems, useProgress } from "@/lib/queries";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useDrills, useEstimateStatuses, useHistory, useProblems, useProgress, useSamples } from "@/lib/queries";
+import { contentLang, pick } from "@/lib/lang";
+import { VerdictChip } from "@/solve/problem/ResultsDialog";
+import type { HistoryItem, Verdict } from "@/bindings";
 import { cn } from "@/lib/utils";
 import { BadgesSection } from "@/pages/Badges";
 import { DifficultyBadge, TRACKS } from "@/pages/Problems";
 
-/** Tags with at least `min` problems, by the share solved: the best three and the worst two. */
+export const PROGRESS_TABS = ["overview", "badges", "history"] as const;
+export type ProgressTab = (typeof PROGRESS_TABS)[number];
+
+/** The route's search: `?tab=badges|history` (Overview has none). */
+export function validProgressSearch(s: Record<string, unknown>): { tab?: ProgressTab } {
+  return s.tab === "badges" || s.tab === "history" ? { tab: s.tab } : {};
+}
+
 /** I2: estimation drills done (answered within their band at least once). */
 function EstimationsDone() {
   const { t } = useTranslation();
@@ -31,6 +45,7 @@ function EstimationsDone() {
   );
 }
 
+/** Tags with at least `min` problems, by the share solved: the best three and the worst two. */
 export function tagStrengths(problems: ProblemSummary[], min = 3): { tag: string; share: number }[] {
   const by = new Map<string, { solved: number; total: number }>();
   for (const p of problems) {
@@ -59,30 +74,20 @@ function TrackPlatform({ problems }: { problems: ProblemSummary[] }) {
   return <SceneView scene={scene} className="aspect-[16/9] rounded-lg bg-muted" pad={10} testId="track-platform" />;
 }
 
-export function Progress() {
+function Overview() {
   const { t } = useTranslation();
   const problems = useProblems();
   const progress = useProgress();
-  if (problems.isLoading || progress.isLoading) {
-    return (
-      <Page title={t("nav.progress")}>
-        <Skeleton className="h-40 w-full" />
-      </Page>
-    );
-  }
+  if (problems.isLoading || progress.isLoading) return <Skeleton className="h-40 w-full" />;
   const all = problems.data ?? [];
   const p = progress.data;
   if (all.length === 0 || !p) {
-    return (
-      <Page title={t("nav.progress")}>
-        <EmptyState icon={BarChart3} title={t("progress.empty")} body={t("progress.emptyBody")} />
-      </Page>
-    );
+    return <EmptyState icon={BarChart3} title={t("progress.empty")} body={t("progress.emptyBody")} />;
   }
   const builtIn = all.filter((x) => x.pack === null);
   const tags = tagStrengths(builtIn);
   return (
-    <Page title={t("nav.progress")}>
+    <>
       <div className="grid gap-4 sm:grid-cols-3" data-testid="progress-tracks">
         {TRACKS.map((tr) => {
           const inTrack = builtIn.filter((x) => (x.track || "core") === tr);
@@ -172,7 +177,131 @@ export function Progress() {
           )}
         </section>
       </div>
-      <BadgesSection />
+    </>
+  );
+}
+
+function when(ms: number, lang: string): string {
+  return new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeStyle: "short" }).format(new Date(ms));
+}
+
+function HistoryList({ id, title, empty, count, children }: { id: string; title: string; empty: string; count: number; children: React.ReactNode }) {
+  return (
+    <section className="space-y-3 rounded-xl border bg-card p-5" aria-labelledby={`history-${id}`} data-testid={`history-${id}`}>
+      <h2 id={`history-${id}`} className="font-semibold">
+        {title}
+      </h2>
+      {count === 0 ? <p className="text-sm text-muted-foreground">{empty}</p> : <ul className="divide-y divide-line">{children}</ul>}
+    </section>
+  );
+}
+
+const ROW = "flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2 text-sm";
+const LINK = "font-medium underline-offset-4 hover:underline focus-visible:underline";
+
+function When({ ms }: { ms: number }) {
+  const { i18n } = useTranslation();
+  return (
+    <time dateTime={new Date(ms).toISOString()} className="font-mono text-xs text-muted-foreground">
+      {when(ms, i18n.language)}
+    </time>
+  );
+}
+
+/** U1: History, newest first in each list. */
+function HistoryTab() {
+  const { t, i18n } = useTranslation();
+  const history = useHistory();
+  const problems = useProblems();
+  const samples = useSamples();
+  const lang = contentLang(i18n.language);
+  if (history.isLoading) return <Skeleton className="h-40 w-full" />;
+  const h = history.data ?? { runs: [], lessons: [], interviews: [] };
+  const problemTitle = (id: string) => {
+    const p = problems.data?.find((x) => x.id === id);
+    return p ? (lang === "es" ? p.title_es : p.title_en) : id;
+  };
+  const sampleTitle = (id: string) => {
+    const s = samples.data?.find((x) => x.id === id);
+    return s ? pick(lang, s.title, s.title_es, s.title_pt) : id;
+  };
+  const item = (x: HistoryItem, link: React.ReactNode) => (
+    <li key={x.id} className={ROW}>
+      {link}
+      <When ms={x.at} />
+    </li>
+  );
+  return (
+    <div className="grid gap-4">
+      <HistoryList id="runs" title={t("progress.history.runs")} empty={t("progress.history.runsEmpty")} count={h.runs.length}>
+        {h.runs.map((r) => (
+          <li key={r.id} className={ROW} data-testid="history-run">
+            <Link to="/problems/$id" params={{ id: r.problem_id }} className={LINK}>
+              {problemTitle(r.problem_id)}
+            </Link>
+            <span className="flex items-center gap-4">
+              <VerdictChip v={r.verdict as Verdict} />
+              <span className="font-mono text-xs">{t("progress.history.score", { score: r.score })}</span>
+              <When ms={r.created_at} />
+            </span>
+          </li>
+        ))}
+      </HistoryList>
+      <div className="grid gap-4 lg:grid-cols-2">
+        <HistoryList id="lessons" title={t("progress.history.lessons")} empty={t("progress.history.lessonsEmpty")} count={h.lessons.length}>
+          {h.lessons.map((l) =>
+            item(
+              l,
+              <Link to="/samples/$id" params={{ id: l.id }} className={LINK}>
+                {sampleTitle(l.id)}
+              </Link>,
+            ),
+          )}
+        </HistoryList>
+        <HistoryList id="interviews" title={t("progress.history.interviews")} empty={t("progress.history.interviewsEmpty")} count={h.interviews.length}>
+          {h.interviews.map((x) =>
+            item(
+              x,
+              <Link to="/interview/$id" params={{ id: x.id }} className={LINK}>
+                {problemTitle(x.id)}
+              </Link>,
+            ),
+          )}
+        </HistoryList>
+      </div>
+    </div>
+  );
+}
+
+export function Progress() {
+  const { t } = useTranslation();
+  const search = useSearch({ from: "/progress" });
+  const navigate = useNavigate({ from: "/progress" });
+  const tab: ProgressTab = validProgressSearch(search).tab ?? "overview";
+  return (
+    <Page title={t("nav.progress")}>
+      <Tabs
+        value={tab}
+        onValueChange={(v) => void navigate({ search: v === "overview" ? {} : { tab: v as ProgressTab }, replace: true })}
+        className="gap-6"
+      >
+        <TabsList aria-label={t("progress.tabs.label")} data-testid="progress-tabs">
+          {PROGRESS_TABS.map((id) => (
+            <TabsTrigger key={id} value={id} className="px-3" data-testid={`progress-tab-${id}`}>
+              {t(`progress.tabs.${id}`)}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+        <TabsContent value="overview" className="flex flex-col gap-4">
+          <Overview />
+        </TabsContent>
+        <TabsContent value="badges">
+          <BadgesSection />
+        </TabsContent>
+        <TabsContent value="history">
+          <HistoryTab />
+        </TabsContent>
+      </Tabs>
     </Page>
   );
 }

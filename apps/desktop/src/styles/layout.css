@@ -1,0 +1,14 @@
+/* U2: one scroll container. The window never scrolls; the page content area (#main) does, and
+ * it is the containing block for anything absolutely positioned inside it (sr-only labels,
+ * Radix's hidden selects), so nothing can stretch the document or scroll out of view. */
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
+#main {
+  position: relative;
+  overflow: auto;
+}

@@ -58,7 +58,10 @@ function Lesson({ id }: { id: string }) {
           // Played to the end: the lesson counts as done (learning paths, progress), and the
           // lesson check is offered.
           setEnded(true);
-          void api.setSamplePlayed(id).then(() => qc.invalidateQueries({ queryKey: queryKeys.paths }));
+          void api.setSamplePlayed(id).then(() => {
+            void qc.invalidateQueries({ queryKey: queryKeys.paths });
+            void qc.invalidateQueries({ queryKey: queryKeys.watched });
+          });
         }}
         header={
           <>

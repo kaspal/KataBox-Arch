@@ -825,6 +825,177 @@ async fn badges(state: State<'_, AppState>) -> Res<Vec<ka_core::badges::Badge>> 
     state.app()?.badges().await
 }
 
+// --- Settings → Data and About (U3) ---------------------------------------------------
+
+const PROGRESS_FILTER: &str = "KataBox Arch progress";
+const PROGRESS_EXTENSIONS: &[&str] = &["json"];
+
+/// A Save (`save`) or Open dialog for a progress file, opened here: the webview has no
+/// dialog permission and never names a path.
+async fn pick_progress(app: tauri::AppHandle, save: bool) -> Res<Option<PathBuf>> {
+    use tauri_plugin_dialog::DialogExt;
+    let picked = tauri::async_runtime::spawn_blocking(move || {
+        let dialog = app
+            .dialog()
+            .file()
+            .add_filter(PROGRESS_FILTER, PROGRESS_EXTENSIONS);
+        if save {
+            dialog
+                .set_file_name("katabox-arch-progress.kbarch.json")
+                .blocking_save_file()
+        } else {
+            dialog.blocking_pick_file()
+        }
+    })
+    .await
+    .map_err(|e| AppError::new(AppErrorCode::Internal, e.to_string()))?;
+    picked
+        .map(|p| {
+            p.into_path()
+                .map_err(|e| AppError::new(AppErrorCode::Internal, e.to_string()))
+        })
+        .transpose()
+}
+
+/// Settings → Data → Export: a Save dialog, then every exportable record into one file.
+/// `None` when cancelled.
+#[tauri::command]
+#[specta::specta]
+async fn export_progress(
+    app: tauri::AppHandle,
+    state: State<'_, AppState>,
+) -> Res<Option<ka_app::transfer::TransferCounts>> {
+    let svc = state.app()?;
+    let Some(path) = pick_progress(app, true).await? else {
+        return Ok(None);
+    };
+    svc.export_to(&path).await.map(Some)
+}
+
+/// Settings → Data → Import: an Open dialog; the file is read, checked and kept pending.
+/// `None` when cancelled.
+#[tauri::command]
+#[specta::specta]
+async fn import_preview(
+    app: tauri::AppHandle,
+    state: State<'_, AppState>,
+) -> Res<Option<ka_app::transfer::ImportPreview>> {
+    let svc = state.app()?;
+    let Some(path) = pick_progress(app, false).await? else {
+        return Ok(None);
+    };
+    svc.import_preview_from(&path).await.map(Some)
+}
+
+/// Merge the pending import (the newer record wins; progress never goes back).
+#[tauri::command]
+#[specta::specta]
+async fn import_apply(state: State<'_, AppState>, id: u32) -> Res<ka_app::transfer::ImportResult> {
+    state.app()?.import_apply(id).await
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn import_cancel(state: State<'_, AppState>, id: u32) -> Res<()> {
+    state.app()?.import_cancel(id);
+    Ok(())
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn backup_status(state: State<'_, AppState>) -> Res<ka_app::backup::BackupStatus> {
+    state.app()?.backup_status().await
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn set_backup_options(
+    state: State<'_, AppState>,
+    every_days: u32,
+    keep: u32,
+) -> Res<ka_app::backup::BackupStatus> {
+    state.app()?.set_backup_options(every_days, keep).await
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn backup_now(state: State<'_, AppState>) -> Res<ka_app::backup::BackupStatus> {
+    state.app()?.backup_now().await
+}
+
+/// Settings → Data: choose the backup folder in a native dialog. `None` (cancelled) leaves it
+/// unchanged.
+#[tauri::command]
+#[specta::specta]
+async fn choose_backup_folder(
+    app: tauri::AppHandle,
+    state: State<'_, AppState>,
+) -> Res<Option<ka_app::backup::BackupStatus>> {
+    use tauri_plugin_dialog::DialogExt;
+    let picked =
+        tauri::async_runtime::spawn_blocking(move || app.dialog().file().blocking_pick_folder())
+            .await
+            .map_err(|e| AppError::new(AppErrorCode::Internal, e.to_string()))?;
+    let Some(folder) = picked else {
+        return Ok(None);
+    };
+    let folder = folder
+        .into_path()
+        .map_err(|e| AppError::new(AppErrorCode::Internal, e.to_string()))?;
+    Ok(Some(state.app()?.set_backup_folder(Some(&folder)).await?))
+}
+
+/// Turn automatic backups off (the files already written stay).
+#[tauri::command]
+#[specta::specta]
+async fn clear_backup_folder(state: State<'_, AppState>) -> Res<ka_app::backup::BackupStatus> {
+    state.app()?.set_backup_folder(None).await
+}
+
+/// Settings → About: version, content counts and the data folder.
+#[tauri::command]
+#[specta::specta]
+async fn about_info(state: State<'_, AppState>) -> Res<ka_app::about::AboutInfo> {
+    state.app()?.about().await
+}
+
+/// Settings → About → Copy diagnostics (versions and counts; no paths or designs).
+#[tauri::command]
+#[specta::specta]
+async fn diagnostics(state: State<'_, AppState>) -> Res<String> {
+    state.app()?.diagnostics().await
+}
+
+/// Settings → About → Third-party notices (the bundled text; `None` in development builds).
+#[tauri::command]
+#[specta::specta]
+async fn third_party_notices(app: tauri::AppHandle) -> Res<Option<String>> {
+    let path = app
+        .path()
+        .resolve(
+            "THIRD_PARTY_NOTICES.txt",
+            tauri::path::BaseDirectory::Resource,
+        )
+        .map_err(|e| AppError::new(AppErrorCode::Internal, format!("notices resource: {e}")))?;
+    tauri::async_runtime::spawn_blocking(move || ka_app::about::third_party_notices(&path))
+        .await
+        .map_err(|e| AppError::new(AppErrorCode::Internal, e.to_string()))?
+}
+
+/// U4/U5: the lessons played to their last step.
+#[tauri::command]
+#[specta::specta]
+async fn watched_samples(state: State<'_, AppState>) -> Res<Vec<String>> {
+    state.app()?.watched_samples().await
+}
+
+/// U1: Progress → History (the newest runs, lessons and interviews).
+#[tauri::command]
+#[specta::specta]
+async fn history(state: State<'_, AppState>) -> Res<ka_app::history::History> {
+    state.app()?.history().await
+}
+
 /// A8.3: each card's monthly cost on the problem's first test (the run the judged cost comes
 /// from), for the results' cost waterfall.
 #[tauri::command]
@@ -1027,6 +1198,20 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         interview_answers,
         design_costs,
         badges,
+        history,
+        watched_samples,
+        export_progress,
+        import_preview,
+        import_apply,
+        import_cancel,
+        backup_status,
+        set_backup_options,
+        backup_now,
+        choose_backup_folder,
+        clear_backup_folder,
+        about_info,
+        diagnostics,
+        third_party_notices,
         open_in_katabox,
         interview_debrief,
         submit_challenge,
@@ -1197,7 +1382,18 @@ pub fn run_app() {
         if let Err(e) = &state {
             eprintln!("KataBox Arch could not start: {e}");
         }
+        // U3: an automatic backup when one is due (never blocks the start; a failure is kept
+        // for Settings → Data).
+        let backed = state.is_ok();
         app.manage(AppState(state));
+        if backed {
+            let handle = app.handle().clone();
+            tauri::async_runtime::spawn(async move {
+                if let Ok(svc) = handle.state::<AppState>().app() {
+                    svc.backup_if_due().await;
+                }
+            });
+        }
         app.manage(CloseGuard::default());
         // The main window starts hidden: place it where it was, then show it.
         app.manage(window_state::Saved::default());

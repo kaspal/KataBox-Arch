@@ -1840,7 +1840,7 @@ dependencies = [
 
 [[package]]
 name = "ka-app"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "ka-core",
  "ka-judge",
@@ -1857,7 +1857,7 @@ dependencies = [
 
 [[package]]
 name = "ka-core"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -1867,7 +1867,7 @@ dependencies = [
 
 [[package]]
 name = "ka-judge"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "ka-core",
  "ka-sim",
@@ -1879,7 +1879,7 @@ dependencies = [
 
 [[package]]
 name = "ka-pack"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "flate2",
  "ka-app",
@@ -1897,7 +1897,7 @@ dependencies = [
 
 [[package]]
 name = "ka-sim"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "ka-core",
  "serde",
@@ -1907,7 +1907,7 @@ dependencies = [
 
 [[package]]
 name = "ka-store"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -1919,7 +1919,7 @@ dependencies = [
 
 [[package]]
 name = "ka-web"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "ka-core",
  "ka-sim",
@@ -1929,7 +1929,7 @@ dependencies = [
 
 [[package]]
 name = "katabox-arch-desktop"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "ka-app",
  "ka-core",
