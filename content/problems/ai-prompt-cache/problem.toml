@@ -1,0 +1,62 @@
+id = "ai-prompt-cache"
+track = "ai"
+number = 22
+set = 2
+difficulty = "easy"
+title = "Prompt Cache"
+title_es = "Caché de prompts"
+teaches = "Keep the model's answers to prompts that repeat word for word in an exact cache, so a burst of identical prompts never reaches the model's limits"
+teaches_es = "Guardar en una caché exacta las respuestas del modelo a los prompts que se repiten palabra por palabra, para que una ráfaga de prompts idénticos nunca llegue a los límites del modelo"
+tags = ["llm", "caching", "rate-limits", "token-cost"]
+requires = ["infer"]
+
+[nfr]
+peak_rps = 25
+p95_ms = 5000
+availability = 0.99
+budget_usd = 270000
+
+[[model_limits]]
+flavour = "claude_api"
+rpm = 3000
+tpm = 3000000
+
+[[request_types]]
+id = "translate"
+name = "Translate a listing"
+name_es = "Traducir un anuncio"
+share = 0.95
+route = ["edge?", "compute", "cache?", "model"]
+key_space = 1000000
+key_skew = { zipf = 0.7 }
+value_kb = 2
+tokens_in = { mean = 1200, p95 = 2200 }
+tokens_out = { mean = 120, p95 = 220 }
+
+[[request_types]]
+id = "featured"
+name = "Translate a featured listing"
+name_es = "Traducir un anuncio destacado"
+share = 0.05
+route = ["edge?", "compute", "cache?", "model"]
+key_space = 400
+value_kb = 2
+tokens_in = { mean = 1200, p95 = 2200 }
+tokens_out = { mean = 120, p95 = 220 }
+
+[[tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[tests]]
+id = "campaign"
+name = "A holiday campaign puts 50 listings on the home page"
+name_es = "Una campaña de vacaciones pone 50 anuncios en la portada"
+hidden = true
+duration_s = 180
+type_multipliers = { featured = 30 }
+pass = { error_rate = 0.02, availability = 0.98 }
+
+[pass]
+error_rate = 0.01

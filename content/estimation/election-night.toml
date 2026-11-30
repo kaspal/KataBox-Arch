@@ -1,0 +1,23 @@
+# Estimation drills for Election Night Results.
+
+[[drill]]
+id = "storm-slots"
+kind = "servers"
+prompt = "A results site peaks at {peak_rps} rps, and when the polls close the traffic jumps to {storm_x} times that. Building a page takes {build_ms} ms of App Server time, and an instance has {slots} slots. With no cache at all, how many instances does the storm need just to keep up?"
+prompt_es = "Una web de resultados tiene un pico de {peak_rps} rps, y cuando cierran los colegios el tráfico salta a {storm_x} veces eso. Construir una página le lleva {build_ms} ms de App Server, y una instancia tiene {slots} huecos. Sin ninguna caché, ¿cuántas instancias necesita la tormenta solo para dar abasto?"
+inputs = { peak_rps = 500, storm_x = 40, build_ms = 80, slots = 64 }
+formula = "peak_rps * storm_x * build_ms / 1000 / slots"
+unit = "count"
+solution = "500 × 40 = 20,000 refreshes a second, each holding a slot for 0.08 s: 1,600 slots busy, or {answer} instances at 64 slots with no headroom at all. That tier sits idle every other night, and it still builds the same national page hundreds of times a second."
+solution_es = "500 × 40 = 20 000 recargas por segundo, cada una ocupando un hueco 0,08 s: 1600 huecos ocupados, o {answer} instancias de 64 huecos sin ningún margen. Esa capa pasa ociosa todas las demás noches, y aun así construye la misma página nacional cientos de veces por segundo."
+
+[[drill]]
+id = "origin-builds"
+kind = "qps"
+prompt = "A CDN keeps each finished results page for {ttl_s} seconds. During the storm, about {busy_pages} pages (half of all results pages) are refreshed at least once every few seconds. At most how many page builds a second reach the origin for those pages?"
+prompt_es = "Una CDN guarda cada página de resultados terminada durante {ttl_s} segundos. Durante la tormenta, unas {busy_pages} páginas (la mitad de las páginas de resultados) se recargan al menos una vez cada pocos segundos. ¿Cuántas construcciones de página por segundo llegan como mucho al origen por esas páginas?"
+inputs = { ttl_s = 5, busy_pages = 2000 }
+formula = "busy_pages / ttl_s"
+unit = "rps"
+solution = "Each busy page is built at most once per TTL, whatever the number of refreshes: 2,000 pages ÷ 5 s = {answer} builds a second at most. At 80 ms each that is about 32 slots, half of one instance, instead of the 1,600 slots of the storm with no CDN. Halve the TTL and the builds double; the 5-second freshness rule is the ceiling, not a target to undercut."
+solution_es = "Cada página con tráfico se construye como mucho una vez por TTL, haya las recargas que haya: 2000 páginas ÷ 5 s = {answer} construcciones por segundo como mucho. A 80 ms cada una son unos 32 huecos, media instancia, en vez de los 1600 huecos de la tormenta sin CDN. Si divides el TTL entre dos, las construcciones se duplican; la regla de frescura de 5 segundos es el techo, no una cifra que haya que rebajar."

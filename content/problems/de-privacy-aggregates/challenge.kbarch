@@ -1,0 +1,238 @@
+{
+  "schema_version": 4,
+  "id": "de-privacy-aggregates-challenge",
+  "name": "Privacy-Safe Aggregates (reference)",
+  "problem_id": "de-privacy-aggregates",
+  "nodes": [
+    {
+      "id": "riders",
+      "kind": "client",
+      "flavour": "mobile",
+      "label": "Scooters and analysts",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "alb-eu",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "EU load balancer",
+      "position": {
+        "x": 304,
+        "y": 0
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "collect-eu",
+      "kind": "app",
+      "flavour": "go",
+      "label": "EU collectors",
+      "position": {
+        "x": 608,
+        "y": 0
+      },
+      "props": {
+        "instances": 1
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "kafka-eu",
+      "kind": "stream",
+      "flavour": "kafka",
+      "label": "EU ride events",
+      "position": {
+        "x": 912,
+        "y": 0
+      },
+      "props": {
+        "partitions": 256
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "flink-eu",
+      "kind": "streamproc",
+      "flavour": "flink",
+      "label": "EU enrichment",
+      "position": {
+        "x": 1216,
+        "y": 0
+      },
+      "props": {
+        "instances": 31
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "lake-eu",
+      "kind": "lakehouse",
+      "flavour": "iceberg",
+      "label": "EU raw rides lake",
+      "position": {
+        "x": 1520,
+        "y": 0
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "spark-eu",
+      "kind": "batch",
+      "flavour": "spark_emr",
+      "label": "EU hourly rollup",
+      "position": {
+        "x": 1520,
+        "y": 112
+      },
+      "props": {
+        "instances": 1
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "alb-us",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "US load balancer",
+      "position": {
+        "x": 304,
+        "y": 336
+      },
+      "props": {},
+      "group_id": "us"
+    },
+    {
+      "id": "bi-us",
+      "kind": "app",
+      "flavour": "go",
+      "label": "KPI dashboard",
+      "position": {
+        "x": 608,
+        "y": 336
+      },
+      "props": {
+        "instances": 1
+      },
+      "group_id": "us"
+    },
+    {
+      "id": "wh-us",
+      "kind": "warehouse",
+      "flavour": "clickhouse",
+      "label": "Group KPI warehouse",
+      "position": {
+        "x": 1520,
+        "y": 336
+      },
+      "props": {},
+      "group_id": "us"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-riders-alb-eu-http",
+      "from": "riders",
+      "to": "alb-eu",
+      "protocol": "http"
+    },
+    {
+      "id": "e-alb-eu-collect-eu-http",
+      "from": "alb-eu",
+      "to": "collect-eu",
+      "protocol": "http"
+    },
+    {
+      "id": "e-collect-eu-kafka-eu-publish",
+      "from": "collect-eu",
+      "to": "kafka-eu",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-kafka-eu-flink-eu-consume",
+      "from": "kafka-eu",
+      "to": "flink-eu",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-flink-eu-lake-eu-query",
+      "from": "flink-eu",
+      "to": "lake-eu",
+      "protocol": "query"
+    },
+    {
+      "id": "e-spark-eu-lake-eu-query",
+      "from": "spark-eu",
+      "to": "lake-eu",
+      "protocol": "query"
+    },
+    {
+      "id": "e-spark-eu-wh-us-query",
+      "from": "spark-eu",
+      "to": "wh-us",
+      "protocol": "query"
+    },
+    {
+      "id": "e-riders-alb-us-http",
+      "from": "riders",
+      "to": "alb-us",
+      "protocol": "http"
+    },
+    {
+      "id": "e-alb-us-bi-us-http",
+      "from": "alb-us",
+      "to": "bi-us",
+      "protocol": "http"
+    },
+    {
+      "id": "e-bi-us-wh-us-query",
+      "from": "bi-us",
+      "to": "wh-us",
+      "protocol": "query"
+    }
+  ],
+  "groups": [
+    {
+      "id": "eu",
+      "kind": "region",
+      "label": "eu-central",
+      "position": {
+        "x": 280,
+        "y": -40
+      },
+      "size": {
+        "w": 1500,
+        "h": 280
+      },
+      "parent_id": null,
+      "region_tag": "eu"
+    },
+    {
+      "id": "us",
+      "kind": "region",
+      "label": "us-east",
+      "position": {
+        "x": 280,
+        "y": 296
+      },
+      "size": {
+        "w": 1500,
+        "h": 180
+      },
+      "parent_id": null,
+      "region_tag": "us"
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

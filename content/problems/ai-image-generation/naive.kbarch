@@ -1,0 +1,105 @@
+{
+  "schema_version": 4,
+  "id": "ai-image-generation-naive",
+  "name": "Image generation queue (first try)",
+  "problem_id": "ai-image-generation",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Web and mobile apps",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Image API",
+      "position": {
+        "x": 0,
+        "y": 112
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "queue",
+      "kind": "queue",
+      "flavour": "rabbitmq",
+      "label": "Image jobs",
+      "position": {
+        "x": 0,
+        "y": 224
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "workers",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "GPU job workers",
+      "position": {
+        "x": 0,
+        "y": 336
+      },
+      "props": {
+        "concurrency": 64
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpus",
+      "kind": "infer",
+      "flavour": "triton",
+      "label": "Image model (Triton)",
+      "position": {
+        "x": 0,
+        "y": 448
+      },
+      "props": {
+        "model_type": "chat"
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-client-app-http",
+      "from": "client",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-queue-publish",
+      "from": "app",
+      "to": "queue",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-queue-workers-consume",
+      "from": "queue",
+      "to": "workers",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-workers-gpus-http",
+      "from": "workers",
+      "to": "gpus",
+      "protocol": "http"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

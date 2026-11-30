@@ -1,0 +1,63 @@
+id = "ai-agent-memory"
+track = "ai"
+number = 30
+set = 2
+difficulty = "medium"
+title = "Agent Memory Store"
+title_es = "Almacén de memoria para agentes"
+teaches = "Recall long-term memories by meaning from a vector database, and give it shards for parallel searches, not faster ones, so a burst of agent planning steps doesn't queue on one shard"
+teaches_es = "Recordar las memorias a largo plazo por su significado desde una base de datos vectorial, y darle shards para hacer búsquedas en paralelo, no más rápidas, para que una ráfaga de pasos de planificación de agentes no haga cola en un solo shard"
+tags = ["llm", "vector-search", "sharding", "nosql", "bursts"]
+
+[nfr]
+peak_rps = 1000
+p95_ms = 200
+availability = 0.999
+budget_usd = 2500
+
+[[request_types]]
+id = "recall"
+name = "Recall long-term memories"
+name_es = "Recordar memorias a largo plazo"
+share = 0.35
+route = ["edge?", "compute", "datastore:vector"]
+key_space = 20000000
+key_skew = { zipf = 0.6 }
+top_k = 20
+
+[[request_types]]
+id = "episode"
+name = "Load the session's recent turns"
+name_es = "Cargar los últimos turnos de la sesión"
+share = 0.4
+route = ["edge?", "compute", "cache?", "datastore:nosql"]
+key_space = 5000000
+key_skew = { zipf = 0.9 }
+value_kb = 8
+
+[[request_types]]
+id = "remember"
+name = "Save a turn"
+name_es = "Guardar un turno"
+share = 0.25
+route = ["edge?", "compute", "datastore:nosql:write", "cache:write?"]
+key_space = 5000000
+key_skew = { zipf = 0.9 }
+payload_kb = 4
+
+[[tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[tests]]
+id = "routines"
+name = "At 9:00, scheduled routines plan for every user"
+name_es = "A las 9:00, las rutinas programadas planifican para todos los usuarios"
+hidden = true
+duration_s = 90
+traffic = { spike = { at = 20, x = 2, for = 40 } }
+type_multipliers = { recall = 2 }
+
+[pass]
+error_rate = 0.001

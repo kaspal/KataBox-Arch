@@ -1,0 +1,71 @@
+{
+  "schema_version": 4,
+  "id": "calendar-reminders-naive",
+  "name": "Calendar Reminders (first try)",
+  "problem_id": "calendar-reminders",
+  "nodes": [
+    {
+      "id": "sched",
+      "kind": "scheduler",
+      "flavour": "cron",
+      "label": "Reminder clock",
+      "position": {
+        "x": 260,
+        "y": 0
+      },
+      "props": {
+        "interval_s": 1
+      },
+      "group_id": null
+    },
+    {
+      "id": "queue",
+      "kind": "queue",
+      "flavour": "rabbitmq",
+      "label": "Due reminders",
+      "position": {
+        "x": 260,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "cron",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Reminder job",
+      "position": {
+        "x": 260,
+        "y": 340
+      },
+      "props": {
+        "instances": 3,
+        "concurrency": 32,
+        "service_ms": 5
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "sched",
+      "to": "queue",
+      "protocol": "publish"
+    },
+    {
+      "id": "e1",
+      "from": "queue",
+      "to": "cron",
+      "protocol": "consume"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

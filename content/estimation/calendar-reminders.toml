@@ -1,0 +1,23 @@
+# Estimation drills for Calendar Reminders.
+
+[[drill]]
+id = "slots-for-pace"
+kind = "servers"
+prompt = "You want your senders to deliver {pace} reminders a second. Each send holds a Worker slot for about {hold_ms} ms. How many slots do you need?"
+prompt_es = "Quieres que tus envíos entreguen {pace} recordatorios por segundo. Cada envío ocupa un hueco de Worker unos {hold_ms} ms. ¿Cuántos huecos necesitas?"
+inputs = { pace = 5000, hold_ms = 64 }
+formula = "pace * hold_ms / 1000"
+unit = "count"
+solution = "{pace} × {hold_ms} ms = {answer} slots: 10 Celery Workers at a concurrency of 32. The pace is chosen, not the peak: fast enough to clear the hour's burst inside 30 s, and under the provider's 6,000 calls a second."
+solution_es = "{pace} × {hold_ms} ms = {answer} huecos: 10 Celery Workers con una concurrencia de 32. El ritmo se elige, no es el pico: lo bastante rápido para vaciar la ráfaga de la hora dentro de 30 s, y por debajo de las 6000 llamadas por segundo del proveedor."
+
+[[drill]]
+id = "drain-time"
+kind = "capacity"
+prompt = "The top of the hour leaves {backlog} extra reminders in the queue. Your senders deliver {pace} a second while {steady} a second keep arriving. About how many seconds does the backlog take to clear?"
+prompt_es = "La hora en punto deja {backlog} recordatorios de más en la cola. Tus envíos entregan {pace} por segundo mientras siguen llegando {steady} por segundo. ¿Cuántos segundos tarda más o menos en vaciarse la cola?"
+inputs = { backlog = 84000, pace = 5000, steady = 1000 }
+formula = "backlog / (pace - steady)"
+unit = "s"
+solution = "Only the pace above the steady load drains the backlog: {backlog} / ({pace} - {steady}) = {answer} s. The reminders in the middle of the burst wait about half of that, which keeps the p95 inside 30 s. With a pool sized for the quiet minute, the spare pace is a few hundred a second, and the same backlog takes minutes."
+solution_es = "Solo el ritmo por encima de la carga constante vacía la cola: {backlog} / ({pace} - {steady}) = {answer} s. Los recordatorios del medio de la ráfaga esperan más o menos la mitad, lo que deja el p95 dentro de 30 s. Con un grupo dimensionado para el minuto tranquilo, el ritmo de sobra es de unos cientos por segundo, y la misma cola tarda minutos."

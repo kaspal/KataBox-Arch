@@ -1,0 +1,71 @@
+{
+  "schema_version": 4,
+  "id": "de-warehouse-autosuspend-naive",
+  "name": "Warehouse Auto-Suspend for Cost (naive)",
+  "problem_id": "de-warehouse-autosuspend",
+  "nodes": [
+    {
+      "id": "managers",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Store managers",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {
+        "rps": 6
+      },
+      "group_id": null
+    },
+    {
+      "id": "bi",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Dashboard service",
+      "position": {
+        "x": 304,
+        "y": 0
+      },
+      "props": {
+        "instances": 2
+      },
+      "group_id": null
+    },
+    {
+      "id": "wh",
+      "kind": "warehouse",
+      "flavour": "redshift",
+      "label": "Sales warehouse",
+      "position": {
+        "x": 608,
+        "y": 0
+      },
+      "props": {
+        "instances": 1
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-managers-bi-http",
+      "from": "managers",
+      "to": "bi",
+      "protocol": "http"
+    },
+    {
+      "id": "e-bi-wh-query",
+      "from": "bi",
+      "to": "wh",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

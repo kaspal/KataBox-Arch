@@ -1,0 +1,48 @@
+id = "calendar-reminders"
+number = 53
+set = 4
+difficulty = "medium"
+title = "Calendar Reminders"
+title_es = "Recordatorios de calendario"
+teaches = "Reminders all fire on the same minute: queue the burst and size the senders to clear it inside the delivery window"
+teaches_es = "Los recordatorios saltan todos en el mismo minuto: encola la ráfaga y dimensiona los envíos para vaciarla dentro de la ventana de entrega"
+tags = ["queues", "scheduler", "bursts", "deadlines"]
+
+challenge_ratio = 0.55
+[nfr]
+peak_rps = 1000
+p95_ms = 30000
+availability = 0.999
+budget_usd = 1100
+
+[[externals]]
+name = "push"
+median_ms = 40
+p99_ms = 300
+rate_limit = 6000
+
+[[request_types]]
+id = "reminder"
+name = "Send a reminder"
+name_es = "Enviar un recordatorio"
+share = 1.0
+route = ["broker", "worker", "external:push"]
+source = "scheduler"
+measure = "completion"
+
+[[tests]]
+id = "normal"
+name = "A quiet minute"
+name_es = "Un minuto tranquilo"
+
+[[tests]]
+id = "top-of-hour"
+name = "The top of the hour"
+name_es = "La hora en punto"
+hidden = true
+duration_s = 90
+traffic = { spike = { at = 20, x = 15, for = 6 } }
+
+[pass]
+error_rate = 0.001
+lost = 0

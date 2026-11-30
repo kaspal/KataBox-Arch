@@ -1,0 +1,61 @@
+id = "presence-10m"
+number = 59
+set = 4
+difficulty = "hard"
+title = "Presence for 10 Million Users"
+title_es = "Presencia para 10 millones de usuarios"
+teaches = "Hold ten million idle connections by memory with room to lose a gateway, and spread reconnects with jitter wide enough for the survivors' accept rate, so a gateway restart isn't a storm"
+teaches_es = "Mantener diez millones de conexiones inactivas por memoria con margen para perder una pasarela, y repartir las reconexiones con un jitter lo bastante amplio para el ritmo de aceptación de las supervivientes, para que reiniciar una pasarela no sea una tormenta"
+tags = ["websockets", "connections", "reconnect-storms", "pub-sub", "capacity"]
+
+challenge_ratio = 0.75
+[nfr]
+peak_rps = 5000
+p95_ms = 250
+availability = 0.999
+budget_usd = 2000
+
+[[request_types]]
+id = "online"
+name = "Users with the app open"
+name_es = "Usuarios con la aplicación abierta"
+share = 0.0
+kind = "connection"
+route = ["edge"]
+connected = 10000000
+push_rps = 0.005
+
+[[request_types]]
+id = "friends"
+name = "Open the friend list with its online dots"
+name_es = "Abrir la lista de amigos con sus puntos de conexión"
+share = 0.9
+route = ["edge?", "compute", "cache"]
+key_space = 10000000
+
+[[request_types]]
+id = "status"
+name = "Change my status"
+name_es = "Cambiar mi estado"
+share = 0.1
+route = ["edge?", "compute", "cache:write", "broker", "worker"]
+key_space = 10000000
+measure = "completion"
+
+[[tests]]
+id = "normal"
+name = "A normal evening"
+name_es = "Una tarde normal"
+
+[[tests]]
+id = "gateway-restart"
+name = "A gateway restarts during a deploy"
+name_es = "Una pasarela se reinicia durante un despliegue"
+hidden = true
+duration_s = 180
+chaos = [{ kill = { kind = "ws", at = 20, for = 30 } }]
+pass = { connected_min = 0.7 }
+
+[pass]
+error_rate = 0.01
+connected_min = 0.95

@@ -50,7 +50,7 @@ costs_es = [
 ]
 
 works_with = ["client", "object", "lb", "dns", "waf"]
-practice = ["static-site-cdn", "video-streaming", "flash-sale"]
+practice = ["static-site-cdn", "video-streaming", "flash-sale", "status-page", "qr-codes", "avatar-service"]
 
 interview_tip = "Say which responses are cacheable, for how long, and how a deploy replaces the old copies at the edge."
 interview_tip_es = "Di qué respuestas se pueden cachear, durante cuánto tiempo y cómo un despliegue sustituye las copias antiguas en el borde."

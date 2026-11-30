@@ -50,7 +50,7 @@ costs_es = [
 ]
 
 works_with = ["cache", "app", "sql", "stream", "worker"]
-practice = ["typeahead"]
+practice = ["typeahead", "recipe-search", "de-data-catalog"]
 
 interview_tip = "Say how data gets from the source of truth into the index, how stale it may be, and what absorbs the hottest queries."
 interview_tip_es = "Di cómo llegan los datos desde la fuente de verdad al índice, cuánto pueden estar desfasados y qué absorbe las consultas más calientes."

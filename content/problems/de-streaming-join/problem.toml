@@ -1,0 +1,73 @@
+id = "de-streaming-join"
+number = 28
+set = 2
+track = "de"
+difficulty = "medium"
+title = "Streaming Join (Orders × Payments)"
+title_es = "Join en streaming (pedidos × pagos)"
+teaches = "Join two streams in event-time windows: let late payments update the join with allowed lateness instead of a longer window, and size the window's state against the processor's memory"
+teaches_es = "Unir dos streams en ventanas de tiempo de evento: dejar que los pagos tardíos actualicen el join con el retraso permitido en vez de con una ventana más larga, y dimensionar el estado de la ventana frente a la memoria del procesador"
+tags = ["stream-processing", "windows", "late-data", "state", "streams"]
+requires = ["streamproc"]
+
+challenge_ratio = 0.7
+[nfr]
+peak_rps = 5000
+p95_ms = 45000
+availability = 0.999
+budget_usd = 1200
+
+[[request_types]]
+id = "order"
+name = "An order is placed"
+name_es = "Se hace un pedido"
+share = 0.5
+route = ["edge?", "compute", "broker", "worker:streamproc"]
+key_space = 50_000_000
+measure = "completion"
+event_delay = { median_ms = 100, p99_ms = 1000 }
+
+[[request_types]]
+id = "card"
+name = "A card payment is confirmed"
+name_es = "Se confirma un pago con tarjeta"
+share = 0.497
+route = ["edge?", "compute", "broker", "worker:streamproc"]
+key_space = 50_000_000
+measure = "completion"
+event_delay = { median_ms = 800, p99_ms = 6000 }
+
+[[request_types]]
+id = "wallet"
+name = "A wallet payment is confirmed"
+name_es = "Se confirma un pago con billetera"
+share = 0.003
+route = ["edge?", "compute", "broker", "worker:streamproc"]
+key_space = 50_000_000
+measure = "completion"
+event_delay = { median_ms = 20000, p99_ms = 180000 }
+
+[[tests]]
+id = "normal"
+name = "A normal evening"
+name_es = "Una tarde normal"
+
+[[tests]]
+id = "wallet-day"
+name = "A wallet promotion: 30 times the wallet payments"
+name_es = "Una promoción de la billetera: 30 veces los pagos con billetera"
+hidden = true
+type_multipliers = { wallet = 30 }
+
+[[tests]]
+id = "sale"
+name = "A flash sale: 3 times the orders and payments for 40 s"
+name_es = "Una venta flash: 3 veces los pedidos y los pagos durante 40 s"
+hidden = true
+duration_s = 90
+traffic = { spike = { at = 20, x = 3, for = 40 } }
+
+[pass]
+error_rate = 0.001
+lost = 0
+late_rate = 0.01

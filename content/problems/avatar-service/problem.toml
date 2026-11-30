@@ -1,0 +1,59 @@
+id = "avatar-service"
+number = 50
+set = 4
+difficulty = "easy"
+title = "Avatar Service"
+title_es = "Servicio de avatares"
+teaches = "Tiny images read on every page belong at the edge: a CDN with a long TTL takes the reads that object storage alone can't"
+teaches_es = "Las imágenes pequeñas que se leen en cada página van en el borde: una CDN con un TTL largo absorbe las lecturas que el almacenamiento de objetos solo no aguanta"
+tags = ["cdn", "caching", "object-storage", "read-heavy", "queues"]
+
+[nfr]
+peak_rps = 6000
+read_ratio = 0.99
+p95_ms = 200
+availability = 0.999
+budget_usd = 24000
+
+[[request_types]]
+id = "avatar"
+name = "Show an avatar"
+name_es = "Mostrar un avatar"
+share = 0.99
+route = ["edge?", "datastore:object"]
+key_space = 10_000_000
+key_skew = { zipf = 1.0 }
+cacheable = true
+payload_kb = 8
+
+[[request_types]]
+id = "upload"
+name = "Upload a new avatar"
+name_es = "Subir un avatar nuevo"
+share = 0.01
+route = ["edge?", "compute", "datastore:write:object", "broker", "worker", "datastore:write:object"]
+payload_kb = 1024
+measure = "completion"
+
+[[tests]]
+id = "normal"
+name = "Normal day"
+name_es = "Un día normal"
+
+[[tests]]
+id = "rush"
+name = "Morning rush (×3.5 for 20 s)"
+name_es = "La hora punta de la mañana (×3,5 durante 20 s)"
+hidden = true
+traffic = { spike = { at = 20, x = 3.5, for = 20 } }
+
+[[tests]]
+id = "cold-cdn"
+name = "A new CDN starts empty"
+name_es = "Una CDN nueva empieza vacía"
+hidden = true
+cold_caches = true
+
+[pass]
+error_rate = 0.001
+lost = 0

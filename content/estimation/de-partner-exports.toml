@@ -1,0 +1,25 @@
+# Estimation drills for Daily Partner Exports.
+
+[[drill]]
+id = "serial-export-time"
+kind = "capacity"
+prompt = "An export writes {files} files one after another. Each file takes {work_s} s of work plus {overhead_s} s of task overhead. About how many seconds does the whole export take?"
+prompt_es = "Una exportación escribe {files} ficheros uno detrás de otro. Cada fichero lleva {work_s} s de trabajo más {overhead_s} s de sobrecarga por tarea. ¿Cuántos segundos tarda más o menos la exportación entera?"
+inputs = { files = 600, work_s = 2, overhead_s = 0.2 }
+formula = "files * (work_s + overhead_s)"
+unit = "s"
+tolerance = 0.1
+solution = "{files} × ({work_s} + {overhead_s}) = {answer} s, about 22 minutes of a 30-minute window. Done in series, every extra second per file costs {files} s: a slowdown of 2 s per upload adds 1,200 s and misses the deadline."
+solution_es = "{files} × ({work_s} + {overhead_s}) = {answer} s, unos 22 minutos de una ventana de 30. En serie, cada segundo extra por fichero cuesta {files} s: una lentitud de 2 s por subida añade 1200 s y no llega al plazo."
+
+[[drill]]
+id = "executors-for-slow-night"
+kind = "servers"
+prompt = "On a slow night each of {files} files takes {slow_s} s in all (work, overhead and a slow upload). The export must finish in {window_s} s, and you want it done in half the window to keep a margin. How many executors must run files at once?"
+prompt_es = "En una noche lenta cada uno de los {files} ficheros tarda {slow_s} s en total (trabajo, sobrecarga y una subida lenta). La exportación debe terminar en {window_s} s, y quieres que acabe en la mitad de la ventana para tener margen. ¿Cuántos ejecutores tienen que escribir ficheros a la vez?"
+inputs = { files = 600, slow_s = 4.3, window_s = 1800 }
+formula = "files * slow_s / (window_s / 2)"
+unit = "count"
+tolerance = 0.1
+solution = "{files} × {slow_s} s = 2,580 executor-seconds, over 900 s: about {answer}, so 3 executors at least. One m5.xlarge-class node has 4 vCPUs, so a single Batch node with 4 executors per node does it, for the same price as the script that uses one."
+solution_es = "{files} × {slow_s} s = 2580 segundos-ejecutor, entre 900 s: unos {answer}, así que al menos 3 ejecutores. Un nodo de la clase m5.xlarge tiene 4 vCPU, así que un solo nodo de lotes con 4 ejecutores por nodo lo hace, por el mismo precio que el script que usa uno."

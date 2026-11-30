@@ -1,0 +1,53 @@
+id = "celebrity-likes"
+number = 57
+set = 4
+difficulty = "hard"
+title = "Like Counters at Celebrity Scale"
+title_es = "Contadores de «me gusta» a escala de famosos"
+teaches = "One post can take almost half of all likes and reads: keep its counter where a single key isn't capped at one partition's share, and read it from there"
+teaches_es = "Una sola publicación puede llevarse casi la mitad de todos los «me gusta» y lecturas: guarda su contador donde una clave no esté limitada a lo que da una partición, y léelo de ahí"
+tags = ["hot-keys", "streams", "partitioning", "in-memory"]
+
+[nfr]
+peak_rps = 8000
+p95_ms = 500
+availability = 0.999
+budget_usd = 1320
+
+[[request_types]]
+id = "like"
+name = "Like a post"
+name_es = "Dar «me gusta» a una publicación"
+share = 0.25
+route = ["edge?", "compute", "broker", "worker", "cache:write|datastore:write"]
+key_space = 1_000_000
+key_skew = { zipf = 1.0 }
+value_kb = 0.1
+measure = "completion"
+
+[[request_types]]
+id = "count"
+name = "Read a post's like count"
+name_es = "Leer el número de «me gusta» de una publicación"
+share = 0.75
+route = ["edge?", "compute", "cache|datastore"]
+key_space = 1_000_000
+key_skew = { zipf = 1.0 }
+value_kb = 0.1
+
+[[tests]]
+id = "normal"
+name = "An ordinary evening"
+name_es = "Una tarde cualquiera"
+
+[[tests]]
+id = "celebrity"
+name = "A celebrity posts a photo"
+name_es = "Una famosa publica una foto"
+hidden = true
+traffic = { spike = { at = 20, x = 4, for = 30 } }
+key_skew_override = { zipf = 1.6 }
+
+[pass]
+error_rate = 0.001
+lost = 0

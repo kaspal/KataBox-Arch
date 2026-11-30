@@ -1,0 +1,23 @@
+# Estimation drills for the Container Registry.
+
+[[drill]]
+id = "rollout-pulls"
+kind = "qps"
+prompt = "{nodes} nodes each pull a new image of {chunks} chunks within {window_s} seconds. How many chunk pulls a second reach the registry during the rollout?"
+prompt_es = "{nodes} nodos descargan cada uno una imagen nueva de {chunks} trozos en {window_s} segundos. ¿Cuántas descargas de trozos por segundo llegan al registro durante el despliegue?"
+inputs = { nodes = 3000, chunks = 192, window_s = 30 }
+formula = "nodes * chunks / window_s"
+unit = "rps"
+solution = "{nodes} × {chunks} = 576,000 pulls in {window_s} s: {answer} a second, 40 times the normal 480. Almost all of them ask for the same {chunks} chunks, so a CDN answers all but the first request for each one."
+solution_es = "{nodes} × {chunks} = 576 000 descargas en {window_s} s: {answer} por segundo, 40 veces las 480 normales. Casi todas piden los mismos {chunks} trozos, así que una CDN responde todas menos la primera petición de cada uno."
+
+[[drill]]
+id = "rollout-bytes"
+kind = "bandwidth"
+prompt = "{nodes} nodes each pull an image of {image_gb} GB within {window_s} seconds. How many gigabits a second must be served during the rollout?"
+prompt_es = "{nodes} nodos descargan cada uno una imagen de {image_gb} GB en {window_s} segundos. ¿Cuántos gigabits por segundo hay que servir durante el despliegue?"
+inputs = { nodes = 3000, image_gb = 3, window_s = 30 }
+formula = "nodes * image_gb * 8 / window_s"
+unit = "Gbps"
+solution = "{nodes} × {image_gb} GB = 9,000 GB in {window_s} s: 300 GB a second, × 8 bits = {answer} Gbps. No registry server's network card comes close; only an edge network with many points of presence, or nodes sharing layers with each other, can move that."
+solution_es = "{nodes} × {image_gb} GB = 9000 GB en {window_s} s: 300 GB por segundo, × 8 bits = {answer} Gbps. Ninguna tarjeta de red de un servidor de registro se acerca; solo una red de borde con muchos puntos de presencia, o nodos que comparten capas entre sí, puede mover eso."

@@ -1,0 +1,121 @@
+{
+  "schema_version": 4,
+  "id": "ai-faq-widget-naive",
+  "name": "AI FAQ widget (first try)",
+  "problem_id": "ai-faq-widget",
+  "nodes": [
+    {
+      "id": "sites",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Pages on 1,000 sites",
+      "position": {
+        "x": 300,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "cdn",
+      "kind": "cdn",
+      "flavour": "cloudfront",
+      "label": "Widget CDN",
+      "position": {
+        "x": 0,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "assets",
+      "kind": "object",
+      "flavour": "s3",
+      "label": "Widget script",
+      "position": {
+        "x": 0,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Widget API",
+      "position": {
+        "x": 600,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "cache",
+      "kind": "cache",
+      "flavour": "redis",
+      "label": "Answer cache (semantic)",
+      "position": {
+        "x": 300,
+        "y": 510
+      },
+      "props": {
+        "mode": "semantic"
+      },
+      "group_id": null
+    },
+    {
+      "id": "model",
+      "kind": "infer",
+      "flavour": "claude_api",
+      "label": "Answer model",
+      "position": {
+        "x": 900,
+        "y": 510
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-sites-cdn-http",
+      "from": "sites",
+      "to": "cdn",
+      "protocol": "http"
+    },
+    {
+      "id": "e-cdn-assets-http",
+      "from": "cdn",
+      "to": "assets",
+      "protocol": "http"
+    },
+    {
+      "id": "e-sites-app-http",
+      "from": "sites",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-cache-query",
+      "from": "app",
+      "to": "cache",
+      "protocol": "query"
+    },
+    {
+      "id": "e-app-model-http",
+      "from": "app",
+      "to": "model",
+      "protocol": "http"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

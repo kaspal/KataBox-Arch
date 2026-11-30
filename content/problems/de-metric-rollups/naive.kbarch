@@ -1,0 +1,83 @@
+{
+  "schema_version": 4,
+  "id": "de-metric-rollups-naive",
+  "name": "Dashboards read raw points",
+  "problem_id": "de-metric-rollups",
+  "nodes": [
+    {
+      "id": "clients",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Agents and Dashboards",
+      "position": {
+        "x": 130,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "nginx",
+      "label": "Metrics LB",
+      "position": {
+        "x": 130,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Metrics API",
+      "position": {
+        "x": 130,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "tsdb",
+      "kind": "tsdb",
+      "flavour": "mimir",
+      "label": "Raw Points TSDB",
+      "position": {
+        "x": 130,
+        "y": 510
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-clients-lb-http",
+      "from": "clients",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e-lb-api-http",
+      "from": "lb",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api-tsdb-query",
+      "from": "api",
+      "to": "tsdb",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

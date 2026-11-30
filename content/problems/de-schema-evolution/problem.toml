@@ -1,0 +1,47 @@
+id = "de-schema-evolution"
+number = 30
+set = 2
+track = "de"
+difficulty = "medium"
+title = "Schema Evolution in a Stream"
+title_es = "Evolución de esquemas en un stream"
+teaches = "Check every event against a schema registry at publish, so a producer's incompatible change fails loudly at the producer instead of stalling the stream's partitions behind records no consumer can read"
+teaches_es = "Validar cada evento contra un registro de esquemas al publicar, para que un cambio incompatible de un productor falle a la vista en el productor en vez de atascar las particiones del stream detrás de registros que ningún consumidor puede leer"
+tags = ["streams", "schemas", "deploys", "nosql"]
+
+challenge_ratio = 0.8
+[nfr]
+peak_rps = 400
+p95_ms = 2000
+availability = 0.999
+budget_usd = 2400
+
+[[request_types]]
+id = "status"
+name = "Publish an order status change"
+name_es = "Publicar un cambio de estado de un pedido"
+share = 1.0
+route = ["edge?", "compute", "broker:stream", "worker", "datastore:write:nosql"]
+key_space = 1000000
+measure = "completion"
+
+[[tests]]
+id = "normal"
+name = "A normal evening"
+name_es = "Una tarde normal"
+
+# The bad release publishes 20% of its events in a schema the consumers can't read (ADR 0016),
+# from 20 s until the rollback at 40 s. Refused publishes are the producer's errors: about
+# 0.2 x 20 / 90 = 4.4% of the test, so the test allows 8%.
+[[tests]]
+id = "bad-deploy"
+name = "A release of the order service writes a fifth of its events in a new format, and is rolled back after 20 s"
+name_es = "Una versión del servicio de pedidos escribe una quinta parte de sus eventos en un formato nuevo, y se revierte a los 20 s"
+hidden = true
+duration_s = 90
+chaos = [{ schema_change = { kind = "app", at = 20, share = 0.2, for = 20 } }]
+pass = { error_rate = 0.08, availability = 0.9 }
+
+[pass]
+error_rate = 0.001
+lost = 0

@@ -45,6 +45,19 @@ Goldens and every shipped verdict are unchanged (the guard is byte-identical).
   by default, priced as an ml.g5.xlarge ($1.41/h, `docs/calibration.md`). Spot executors bill at the kind's spot
   price, and `spot` and `checkpoint` work as for Spark.
 
+- **Races on cache writes (a fix found in P1).**
+  - A write to a cache used as a store (`cache:write`: a seat hold, a counter) on a `contended` key is now checked
+    for races like a datastore write. The Cache card's `conditional_writes` (M9, `SET NX`) makes it atomic.
+  - Before, the check ran only for datastore writes, so a cache's `conditional_writes` did nothing, contrary to its
+    description.
+  - No shipped problem routes a contended request through a cache write, and the guard is unchanged.
+
+- **GPU work (found in P4).** A job may set `gpu = true` (model training). On a Batch card that isn't a GPU flavour
+  (today only SageMaker Training is one), each task takes `CPU_FOR_GPU_SLOWDOWN` (30) times as long, a modelling choice.
+  - Before, Batch work was counted in executor-seconds whatever the flavour, so a cheap Spark cluster could pass a
+    training problem at a few percent of the cost.
+  - The flag defaults to off, and the guard is unchanged.
+
 New component kinds would need stage icons, Guide entries and concept cards. None was needed, so the stage set is
 unchanged.
 

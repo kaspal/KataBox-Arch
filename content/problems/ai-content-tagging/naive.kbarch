@@ -1,0 +1,124 @@
+{
+  "schema_version": 4,
+  "id": "ai-content-tagging-naive",
+  "name": "Content tagging (first try)",
+  "problem_id": "ai-content-tagging",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "mobile",
+      "label": "Phone app",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {
+        "rps": 250
+      },
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer",
+      "position": {
+        "x": 0,
+        "y": 112
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Upload API",
+      "position": {
+        "x": 0,
+        "y": 224
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "photos",
+      "kind": "object",
+      "flavour": "s3",
+      "label": "Photo storage",
+      "position": {
+        "x": 304,
+        "y": 224
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "tagger",
+      "kind": "infer",
+      "flavour": "triton",
+      "label": "Image tagger",
+      "position": {
+        "x": 0,
+        "y": 336
+      },
+      "props": {
+        "instances": 1,
+        "model_type": "classify"
+      },
+      "group_id": null
+    },
+    {
+      "id": "tags",
+      "kind": "nosql",
+      "flavour": "dynamodb",
+      "label": "Photo tags",
+      "position": {
+        "x": 304,
+        "y": 336
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-client-lb-http",
+      "from": "client",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e-lb-api-http",
+      "from": "lb",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api-photos-query",
+      "from": "api",
+      "to": "photos",
+      "protocol": "query"
+    },
+    {
+      "id": "e-api-tagger-grpc",
+      "from": "api",
+      "to": "tagger",
+      "protocol": "grpc"
+    },
+    {
+      "id": "e-api-tags-query",
+      "from": "api",
+      "to": "tags",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

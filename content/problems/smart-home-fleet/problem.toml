@@ -1,0 +1,76 @@
+id = "smart-home-fleet"
+number = 88
+set = 6
+difficulty = "hard"
+title = "Smart-Home Fleet"
+title_es = "Flota de hogar inteligente"
+teaches = "Run a device fleet over MQTT: size the brokers to lose one, spread the reconnects with jitter, and send commands through a queue so a slow acknowledgement waits there instead of in the API"
+teaches_es = "Llevar una flota de dispositivos por MQTT: dimensionar los brokers para perder uno, repartir las reconexiones con jitter y mandar las órdenes por una cola para que un acuse de recibo lento espere ahí y no en la API"
+tags = ["iot", "mqtt", "queues", "reconnect-storms", "time-series"]
+
+[nfr]
+peak_rps = 6000
+p95_ms = 500
+availability = 0.999
+budget_usd = 1900
+
+[[externals]]
+name = "devices"
+median_ms = 120
+p99_ms = 800
+
+[[request_types]]
+id = "devices"
+name = "Devices online"
+name_es = "Dispositivos conectados"
+share = 0.0
+kind = "connection"
+route = ["edge"]
+connected = 3000000
+push_rps = 0.0002
+
+[[request_types]]
+id = "reading"
+name = "Send a reading"
+name_es = "Enviar una lectura"
+share = 0.9
+route = ["edge?", "compute", "datastore:write:tsdb"]
+key_space = 3000000
+
+[[request_types]]
+id = "command"
+name = "Send a command to a device"
+name_es = "Enviar una orden a un dispositivo"
+share = 0.1
+route = ["edge?", "compute", "datastore:write:sql", "broker?", "worker", "external:devices", "datastore:write:sql"]
+key_space = 3000000
+measure = "completion"
+
+[[tests]]
+id = "normal"
+name = "A normal evening"
+name_es = "Una tarde normal"
+
+[[tests]]
+id = "broker-restart"
+name = "A broker node restarts for an upgrade"
+name_es = "Un nodo del broker se reinicia para una actualización"
+hidden = true
+duration_s = 150
+chaos = [{ kill = { kind = "mqtt", at = 20, for = 30 } }]
+pass = { connected_min = 0.75 }
+
+[[tests]]
+id = "slow-acks"
+name = "Home networks slow down"
+name_es = "Las redes domésticas se vuelven lentas"
+hidden = true
+duration_s = 120
+chaos = [{ external = { name = "devices", at = 20, for = 30, add_ms = 2000 } }]
+pass = { p95_ms = 20000 }
+
+[pass]
+error_rate = 0.001
+lost = 0
+dead_lettered = 0
+connected_min = 0.95

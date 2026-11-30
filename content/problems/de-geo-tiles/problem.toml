@@ -1,0 +1,62 @@
+id = "de-geo-tiles"
+track = "de"
+number = 39
+set = 2
+difficulty = "hard"
+title = "Geo Tiles Pipeline"
+title_es = "Pipeline de teselas de mapa"
+teaches = "Salt the dense-city tasks of a tile render so one city can't set the job's length, and serve the tiles through a CDN so the map stays fast when the tile bucket is slow"
+teaches_es = "Aplicar salting a las tareas de las ciudades densas de un renderizado de teselas para que una ciudad no marque la duración del trabajo, y servir las teselas con una CDN para que el mapa siga rápido cuando el bucket de teselas va lento"
+tags = ["batch", "skew", "salting", "cdn", "object-storage"]
+requires = ["batch", "object"]
+
+# Real time, not scaled: the traffic layer is re-rendered every 10 minutes and must be live
+# within 5 minutes (300 s) of the render's start. The densest city's cell alone is more work
+# than the 300 s window, so an unsalted render is late on every run; the hidden test slows the
+# tile bucket, which only a CDN hides from the map apps.
+
+[nfr]
+peak_rps = 500
+p95_ms = 250
+availability = 0.999
+budget_usd = 2900
+
+[[request_types]]
+id = "tile"
+name = "A map app loads a traffic tile"
+name_es = "Una app de mapas carga una tesela de tráfico"
+share = 1.0
+route = ["edge?", "datastore:object"]
+cacheable = true
+key_space = 200000
+key_skew = { zipf = 1.3 }
+value_kb = 20
+
+[[request_types]]
+id = "render"
+name = "Render the traffic layer's tiles"
+name_es = "Renderizar las teselas de la capa de tráfico"
+kind = "job"
+share = 0.0
+route = ["datastore:write:object"]
+# 1,000 map cells, one task each: 2,700 executor-seconds. Zipf skew 1.0 by road density: the
+# densest city's cell is about 13% of the work, about 360 s in one task.
+job = { work_units = 2700, tasks = 1000, skew = 1.0, starts = [0] }
+
+[[tests]]
+id = "normal"
+name = "A regular render, with map traffic"
+name_es = "Un renderizado normal, con tráfico del mapa"
+duration_s = 330
+
+[[tests]]
+id = "slow-bucket"
+name = "The tile bucket is slow: every read takes 300 ms longer"
+name_es = "El bucket de teselas va lento: cada lectura tarda 300 ms más"
+hidden = true
+duration_s = 330
+chaos = [{ latency = { kind = "object", add_ms = 300, at = 0 } }]
+
+[pass]
+error_rate = 0.001
+job_deadline_s = 300

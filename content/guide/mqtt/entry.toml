@@ -48,7 +48,7 @@ costs_es = [
 ]
 
 works_with = ["client", "lb", "streamproc", "tsdb", "stream", "worker"]
-practice = []
+practice = ["smart-home-fleet"]
 
 interview_tip = "Size connections and messages per second separately, and say what happens when one broker node dies and all its devices reconnect."
 interview_tip_es = "Dimensiona por separado las conexiones y los mensajes por segundo, y di qué pasa cuando cae un nodo del broker y todos sus dispositivos se reconectan."

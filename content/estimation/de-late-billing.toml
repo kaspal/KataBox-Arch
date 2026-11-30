@@ -1,0 +1,25 @@
+# Estimation drills for Late Events in Hourly Billing.
+
+[[drill]]
+id = "outage-backlog"
+kind = "capacity"
+prompt = "The metering service publishes {rps} usage events a second (simulated). The billing job is down for {outage_s} s. How many events wait in the Stream when it comes back?"
+prompt_es = "El servicio de medición publica {rps} eventos de uso por segundo (simulado). El trabajo de facturación está caído {outage_s} s. ¿Cuántos eventos esperan en el Stream cuando vuelve?"
+inputs = { rps = 2000, outage_s = 30 }
+formula = "rps * outage_s"
+unit = "count"
+tolerance = 0.1
+solution = "{rps} × {outage_s} = {answer} events. None is lost, because the Stream keeps them. But the events of the hour that was running when the job stopped reach their window after it has closed, and with an Allowed lateness of 0 every one of them is left out of the invoice: about 10% of the test's events in the first try."
+solution_es = "{rps} × {outage_s} = {answer} eventos. Ninguno se pierde, porque el Stream los guarda. Pero los eventos de la hora que estaba en curso cuando se paró el trabajo llegan a su ventana cuando ya se ha cerrado, y con un Retraso permitido de 0 todos se quedan fuera de la factura: en torno al 10 % de los eventos de la prueba en el primer intento."
+
+[[drill]]
+id = "watermark-cost"
+kind = "capacity"
+prompt = "An hourly window is {window_s} simulated seconds. To cover an outage by waiting, you set the Watermark delay to {watermark_s} s. About how long does an event from the middle of its hour wait for its invoice line? (Answer in simulated seconds.)"
+prompt_es = "Una ventana de una hora son {window_s} segundos simulados. Para cubrir una caída esperando, pones el Retraso de la marca de agua en {watermark_s} s. ¿Cuánto espera más o menos un evento de mitad de su hora hasta su línea de factura? (Responde en segundos simulados.)"
+inputs = { window_s = 30, watermark_s = 30 }
+formula = "window_s / 2 + watermark_s"
+unit = "s"
+tolerance = 0.1
+solution = "{window_s} / 2 + {watermark_s} = {answer} s, and the events from the start of the hour wait about 60 s: the p95 passes the 50 s target on a normal day, to cover a failure that happens a few times a year. The Allowed lateness covers the same outage without delaying anyone: only the late events wait, and they update their invoice line when they arrive."
+solution_es = "{window_s} / 2 + {watermark_s} = {answer} s, y los eventos del principio de la hora esperan unos 60 s: el p95 pasa de la meta de 50 s en un día normal, para cubrir un fallo que ocurre unas pocas veces al año. El Retraso permitido cubre la misma caída sin retrasar a nadie: solo esperan los eventos tardíos, y actualizan su línea de factura cuando llegan."

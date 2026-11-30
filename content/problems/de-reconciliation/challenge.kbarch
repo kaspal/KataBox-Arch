@@ -1,0 +1,68 @@
+{
+  "schema_version": 4,
+  "id": "de-reconciliation-challenge",
+  "name": "Salted reconciliation job (reference)",
+  "problem_id": "de-reconciliation",
+  "nodes": [
+    {
+      "id": "recon",
+      "kind": "batch",
+      "flavour": "spark_emr",
+      "label": "Reconciliation job",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {
+        "instances": 5,
+        "salting": 16
+      },
+      "group_id": null
+    },
+    {
+      "id": "files",
+      "kind": "object",
+      "flavour": "s3",
+      "label": "Settlement files and ledger extract",
+      "position": {
+        "x": 0,
+        "y": 160
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "dwh",
+      "kind": "warehouse",
+      "flavour": "clickhouse",
+      "label": "Reconciliation results",
+      "position": {
+        "x": 304,
+        "y": 160
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-recon-files-query",
+      "from": "recon",
+      "to": "files",
+      "protocol": "query"
+    },
+    {
+      "id": "e-recon-dwh-query",
+      "from": "recon",
+      "to": "dwh",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

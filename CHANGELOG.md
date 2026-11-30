@@ -6,6 +6,40 @@ All notable changes to KataBox Arch are recorded in this file. The format follow
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-30
+
+Eighty-five new problems, which doubles the catalogue to 170. Every problem that shipped in 0.2.1 grades exactly as
+before.
+
+### Added
+- **85 problems.** Each has a brief, hidden tests, three hints, an editorial (English and Spanish), reference and
+  naive designs, and two estimation drills.
+  - **Core Set 4, product features:** Link Previews to Newsletter to 50 Million Readers.
+  - **Core Set 5, platforms and infrastructure:** Uptime Checker to Zero-Downtime Schema Migration.
+  - **Core Set 6, scale and resilience:** Read-Heavy Wiki to Core Banking Ledger Across Regions.
+  - **AI systems Set 2:** Translation Service to Multimodal Search.
+  - **Data engineering Set 2:** Data Quality Checks and Alerts to Data Mesh Across Domains.
+- **43 more "Same SLO, half the cost" challenges** (73 in all) and **170 more estimation drills** (416).
+- **Simulator** (ADR 0016), all opt-in; designs that don't use them run exactly as before:
+  - **Cache nodes and hashing:** a cache spreads its keys over `nodes`, by `hash mod nodes` or a consistent-hash
+    ring. When a node joins or leaves, the keys that move miss once: nearly all of them with modulo hashing, about
+    one node's share with a ring.
+  - **Schema changes:** a service can ship messages its consumers can't read. A queue retries and dead-letters them,
+    and a stream's partition stops behind the first one. A queue or stream with **Check schemas at publish** refuses
+    them, so the producer sees the error.
+  - **SageMaker Training**, a Batch product for GPU training, with spot capacity and checkpoints. GPU work run on a CPU
+    cluster takes 30 times as long.
+- **Learning paths** gain the new problems; **Guide entries** list them under "Practice it"; 14 more links to
+  related KataBox practice.
+
+### Fixed
+- **A cache's "Conditional writes"** (SET NX) now does what it says. A write to a cache used as a store (a seat hold,
+  a counter) on a contended key can race like a database write, and the setting makes it atomic. Before, the setting
+  had no effect. No problem from 0.2.1 used it.
+- **Sample thumbnails** draw each lesson's last step, so lessons that start from the same design look different. Name
+  tags stay inside the frame, and cards show names instead of raw ids such as `lb` and `db`.
+- `ka-pack challenge --write` is accepted, as its usage text says.
+
 ## [0.2.1] - 2026-11-29
 
 UX fixes. No change to the simulation or the judge: every problem's results are the same as in 0.2.0.

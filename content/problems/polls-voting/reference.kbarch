@@ -1,0 +1,133 @@
+{
+  "schema_version": 4,
+  "id": "polls-voting-reference",
+  "name": "Polls and Voting (reference)",
+  "problem_id": "polls-voting",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "mobile",
+      "label": "Viewers",
+      "position": {
+        "x": 260,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer",
+      "position": {
+        "x": 260,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Voting API",
+      "position": {
+        "x": 260,
+        "y": 340
+      },
+      "props": {
+        "instances": 2
+      },
+      "group_id": null
+    },
+    {
+      "id": "queue",
+      "kind": "queue",
+      "flavour": "rabbitmq",
+      "label": "Vote queue",
+      "position": {
+        "x": 100,
+        "y": 510
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "counters",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Vote recorders",
+      "position": {
+        "x": 100,
+        "y": 680
+      },
+      "props": {
+        "instances": 10,
+        "service_ms": 5
+      },
+      "group_id": null
+    },
+    {
+      "id": "db",
+      "kind": "nosql",
+      "flavour": "dynamodb",
+      "label": "Votes table",
+      "position": {
+        "x": 260,
+        "y": 850
+      },
+      "props": {
+        "partitions": 16,
+        "conditional_writes": true
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "client",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "lb",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e2",
+      "from": "api",
+      "to": "queue",
+      "protocol": "publish"
+    },
+    {
+      "id": "e3",
+      "from": "queue",
+      "to": "counters",
+      "protocol": "consume"
+    },
+    {
+      "id": "e4",
+      "from": "counters",
+      "to": "db",
+      "protocol": "query"
+    },
+    {
+      "id": "e5",
+      "from": "api",
+      "to": "db",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

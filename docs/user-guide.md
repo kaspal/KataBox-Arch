@@ -36,13 +36,13 @@ Home is your desk. From top to bottom:
   - **Continue**: the last problem you worked on.
   - **Recommended next**: if you follow a learning path, its next unfinished step, with how far along you are ("2 of 9 done"). Otherwise, the next problem you haven't solved.
   - **Streak**: how many days in a row you have practised, with a strip for the last seven days.
-  - **Back of the envelope**: opens the **Estimation drills**, with how many you have done ("12 of 246 drills done").
+  - **Back of the envelope**: opens the **Estimation drills**, with how many you have done ("12 of 416 drills done").
 - **Watch how it works**: up to five lessons: the first-run tour until you have watched it, then lessons you haven't watched yet, then the rest, in an order that changes once a day. **All samples →** opens the full list.
 - **Recent designs**: files you opened or saved. **Open** reopens one; **Forget** removes it from the list (the file itself is not touched). A file that was moved or deleted shows "File not found".
 
 ## Problems
 
-**Problems** lists 85 built-in problems in three tracks. **Core** has 45 in three sets: #1 to #15 (Set 1, from URL Shortener to Online Judge), #16 to #30 (Set 2, from Image Thumbnails to Order-Matching Exchange) and #31 to #45 (Set 3, from Weather API Proxy to Payment Fraud Scoring). **AI systems** and **Data engineering** have 20 each. Each row shows the number, the title, what the problem teaches, the difficulty, your status (**Solved**, **Attempted** or **Not started**), your best score, and how many estimation drills you have done for it.
+**Problems** lists 170 built-in problems in three tracks. **Core** has 90 in six sets of 15: Set 1 (#1–#15, from URL Shortener to Online Judge), Set 2 (#16–#30, from Image Thumbnails to Order-Matching Exchange), Set 3 (#31–#45, from Weather API Proxy to Payment Fraud Scoring), Set 4, product features (#46–#60, from Link Previews to Newsletter to 50 Million Readers), Set 5, platforms and infrastructure (#61–#75, from Uptime Checker to Zero-Downtime Schema Migration) and Set 6, scale and resilience (#76–#90, from Read-Heavy Wiki to Core Banking Ledger Across Regions). **AI systems** and **Data engineering** have 40 each, in two sets of 20. Each row shows the number, the title, what the problem teaches, the difficulty, your status (**Solved**, **Attempted** or **Not started**), your best score, and how many estimation drills you have done for it.
 
 To narrow the list:
 
@@ -361,7 +361,7 @@ The **Progress** page has three tabs. The tab you pick is kept in the page's add
 **Overview**, for the built-in problems:
 
 - A card per track (**Core**, **AI systems**, **Data engineering**) with how many problems you have solved, a picture with a block per solved problem, and the count solved at each difficulty.
-- **Cost challenges**: a coin for each challenge you have passed, out of all of them; your streak; and how many estimation drills you have done ("12 of 246 estimations done").
+- **Cost challenges**: a coin for each challenge you have passed, out of all of them; your streak; and how many estimation drills you have done ("12 of 416 estimations done").
 - **Strongest and weakest tags**: the topics where you have solved the largest and smallest share of problems (only topics with at least three problems).
 
 **Badges**: see below.

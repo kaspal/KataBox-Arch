@@ -1,0 +1,24 @@
+# Estimation drills for Email Verification.
+
+[[drill]]
+id = "launch-overflow"
+kind = "capacity"
+prompt = "On launch day {signup_rps} people a second sign up for {burst_s} seconds, and each sign-up sends one email. Your email provider accepts at most {limit_rps} calls a second. How many emails are over the limit during the burst?"
+prompt_es = "El día de lanzamiento se dan de alta {signup_rps} personas por segundo durante {burst_s} segundos, y cada alta envía un correo. Tu proveedor de correo acepta como mucho {limit_rps} llamadas por segundo. ¿Cuántos correos pasan del límite durante la avalancha?"
+inputs = { signup_rps = 120, burst_s = 60, limit_rps = 100 }
+formula = "(signup_rps - limit_rps) * burst_s"
+unit = "count"
+solution = "({signup_rps} − {limit_rps}) a second × {burst_s} s = {answer} emails. Sent inline, each of them is refused and its sign-up fails. Handed to a queue, they wait there and go out after the burst, a little late."
+solution_es = "({signup_rps} − {limit_rps}) por segundo × {burst_s} s = {answer} correos. Enviados en línea, cada uno se rechaza y su alta falla. Entregados a una cola, esperan allí y salen después de la avalancha, con un poco de retraso."
+
+[[drill]]
+id = "mailer-ceiling"
+kind = "servers"
+prompt = "A Mailer slot holds each email for about {msg_s} s: its own work plus the provider's answer. The provider accepts at most {limit_rps} emails a second, and you want to stay at about {target_pct}% of that. How many slots should the Mailers have in all?"
+prompt_es = "Un hueco de Mailer tiene ocupado cada correo unos {msg_s} s: su propio trabajo más la respuesta del proveedor. El proveedor acepta como mucho {limit_rps} correos por segundo, y quieres quedarte en torno al {target_pct} % de eso. ¿Cuántos huecos deben tener los Mailers en total?"
+inputs = { msg_s = 0.38, limit_rps = 100, target_pct = 85 }
+formula = "limit_rps * target_pct / 100 * msg_s"
+unit = "count"
+solution = "{limit_rps} × {target_pct}% = 85 emails a second; × {msg_s} s each = about {answer} slots. 32 slots (2 instances × 16) send about 84 a second at most: fast enough for a normal day's 60, too slow to break the limit. Many more slots only send refused calls faster."
+solution_es = "{limit_rps} × {target_pct} % = 85 correos por segundo; × {msg_s} s cada uno = unos {answer} huecos. 32 huecos (2 instancias × 16) envían como mucho unos 84 por segundo: lo bastante rápido para los 60 de un día normal, demasiado lento para romper el límite. Muchos más huecos solo envían más rápido llamadas que se rechazan."
+tolerance = 0.15

@@ -1,0 +1,74 @@
+id = "ai-usage-quotas"
+track = "ai"
+number = 23
+set = 2
+difficulty = "easy"
+title = "Usage Quotas and Billing"
+title_es = "Cuotas de uso y facturación"
+teaches = "Hold each paying customer to its token quota at your own edge, so one customer can't spend the shared provider account, and meter every call's tokens into the warehouse the invoices are built from"
+teaches_es = "Mantener a cada cliente de pago dentro de su cuota de tokens en tu propio borde, para que un cliente no pueda gastar la cuenta compartida del proveedor, y medir los tokens de cada llamada en el almacén de datos del que salen las facturas"
+tags = ["llm", "rate-limits", "multi-tenancy", "data-warehouse", "streams"]
+requires = ["infer", "warehouse"]
+
+# The measured time is a call's completion: the answer, then its usage record landing in the
+# warehouse. The user-facing speed is held by ttft_p95_ms.
+[nfr]
+peak_rps = 10
+p95_ms = 15000
+availability = 0.999
+budget_usd = 130000
+
+[[model_limits]]
+flavour = "claude_api"
+rpm = 4000
+tpm = 1000000
+
+[[request_types]]
+id = "call"
+name = "A customer's API call"
+name_es = "Una llamada a la API de un cliente"
+share = 0.95
+route = ["edge", "compute", "model:chat", "broker", "worker", "datastore:write:warehouse"]
+api_keys = 19
+measure = "completion"
+tokens_in = { mean = 700, p95 = 1800 }
+tokens_out = { mean = 150, p95 = 400 }
+
+[[request_types]]
+id = "runaway"
+name = "Calls from the customer whose agent runs away"
+name_es = "Llamadas del cliente cuyo agente se desboca"
+share = 0.05
+route = ["edge", "compute", "model:chat", "broker", "worker", "datastore:write:warehouse"]
+api_keys = 1
+abusive = true
+measure = "completion"
+tokens_in = { mean = 700, p95 = 1800 }
+tokens_out = { mean = 150, p95 = 400 }
+
+[[tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[tests]]
+id = "runaway"
+name = "One customer's agent calls the API in a loop"
+name_es = "El agente de un cliente llama a la API en bucle"
+hidden = true
+duration_s = 120
+type_multipliers = { runaway = 60 }
+
+[[tests]]
+id = "warehouse-down"
+name = "The billing warehouse is unreachable for 30 s"
+name_es = "El almacén de facturación no responde durante 30 s"
+hidden = true
+duration_s = 120
+chaos = [{ kill = { kind = "warehouse", at = 20, for = 30 } }]
+pass = { p95_ms = 90000 }
+
+[pass]
+error_rate = 0.01
+lost = 0
+ttft_p95_ms = 2500

@@ -1,0 +1,51 @@
+id = "de-late-billing"
+number = 29
+set = 2
+track = "de"
+difficulty = "medium"
+title = "Late Events in Hourly Billing"
+title_es = "Eventos tardíos en la facturación por horas"
+teaches = "Late events also come from your own pipeline: size the allowed lateness of hourly billing windows for the longest processor outage, and keep the watermark short so invoices stay fresh"
+teaches_es = "Los eventos tardíos también salen de tu propia tubería: dimensiona el retraso permitido de las ventanas horarias de facturación para la caída más larga del procesador, y mantén corta la marca de agua para que las facturas sigan al día"
+tags = ["stream-processing", "windows", "late-data", "streams"]
+requires = ["streamproc"]
+
+# Scaled time: 1 simulated second stands for 2 real minutes, so the hourly window is 30 s, the
+# 5 s watermark is 10 minutes and the outage (25 s to 55 s) is an hour. The statement says so.
+# The event rate is per simulated second. The processor's writes to the invoice database are not
+# sent (S5); the database is wired as the sink.
+
+[nfr]
+peak_rps = 2000
+p95_ms = 50000
+availability = 0.999
+budget_usd = 1100
+
+[[request_types]]
+id = "usage"
+name = "Meter an API call"
+name_es = "Medir una llamada a la API"
+share = 1.0
+route = ["edge?", "compute", "broker:stream", "worker:streamproc"]
+key_space = 200000
+measure = "completion"
+event_delay = { median_ms = 100, p99_ms = 1000 }
+
+[[tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+duration_s = 90
+
+[[tests]]
+id = "restart"
+name = "A processor node fails and the billing job is back an hour later"
+name_es = "Falla un nodo del procesador y el trabajo de facturación vuelve una hora después"
+hidden = true
+duration_s = 120
+chaos = [{ kill = { kind = "streamproc", at = 25, for = 30 } }]
+
+[pass]
+error_rate = 0.001
+lost = 0
+late_rate = 0.001

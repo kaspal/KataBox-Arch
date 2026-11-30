@@ -1,0 +1,150 @@
+{
+  "schema_version": 4,
+  "id": "election-night-reference",
+  "name": "Election Night Results (reference)",
+  "problem_id": "election-night",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Voters and county feeds",
+      "position": {
+        "x": 260,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "cdn",
+      "kind": "cdn",
+      "flavour": "cloudfront",
+      "label": "Results CDN",
+      "position": {
+        "x": 260,
+        "y": 170
+      },
+      "props": {
+        "ttl_s": 5
+      },
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer",
+      "position": {
+        "x": 260,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Results service",
+      "position": {
+        "x": 260,
+        "y": 510
+      },
+      "props": {
+        "instances": 2,
+        "service_ms": 80
+      },
+      "group_id": null
+    },
+    {
+      "id": "queue",
+      "kind": "queue",
+      "flavour": "rabbitmq",
+      "label": "Count updates",
+      "position": {
+        "x": 80,
+        "y": 680
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "loader",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Count loaders",
+      "position": {
+        "x": 80,
+        "y": 850
+      },
+      "props": {
+        "service_ms": 10
+      },
+      "group_id": null
+    },
+    {
+      "id": "db",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Results DB",
+      "position": {
+        "x": 440,
+        "y": 1020
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "client",
+      "to": "cdn",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "cdn",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e2",
+      "from": "lb",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e3",
+      "from": "api",
+      "to": "db",
+      "protocol": "query"
+    },
+    {
+      "id": "e4",
+      "from": "api",
+      "to": "queue",
+      "protocol": "publish"
+    },
+    {
+      "id": "e5",
+      "from": "queue",
+      "to": "loader",
+      "protocol": "consume"
+    },
+    {
+      "id": "e6",
+      "from": "loader",
+      "to": "db",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

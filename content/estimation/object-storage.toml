@@ -1,0 +1,23 @@
+# Estimation drills for the Object Storage Service.
+
+[[drill]]
+id = "index-ops-flood"
+kind = "qps"
+prompt = "Reads ({reads} a second) and metadata checks ({heads} a second) each touch the key index once; writes touch it twice. One customer brings the writes to {writes} a second. How many index operations a second must the key index take?"
+prompt_es = "Las lecturas ({reads} por segundo) y las consultas de metadatos ({heads} por segundo) tocan el índice de claves una vez cada una; las escrituras lo tocan dos veces. Un cliente lleva las escrituras a {writes} por segundo. ¿Cuántas operaciones por segundo tiene que aguantar el índice de claves?"
+inputs = { reads = 3600, heads = 600, writes = 9000 }
+formula = "reads + heads + 2 * writes"
+unit = "rps"
+solution = "{reads} + {heads} + 2 × {writes} = {answer} operations a second, 18,000 of them writes. A SQL primary takes every write, so read replicas can't help; the writes have to be spread over partitions or shards."
+solution_es = "{reads} + {heads} + 2 × {writes} = {answer} operaciones por segundo, 18 000 de ellas escrituras. Un primario SQL recibe todas las escrituras, así que las réplicas de lectura no ayudan; las escrituras tienen que repartirse entre particiones o fragmentos."
+
+[[drill]]
+id = "index-partitions"
+kind = "servers"
+prompt = "The key index must take {ops} operations a second. One partition handles about {per_partition} a second at full load, and you want each partition at most {target_pct}% busy. How many partitions do you need?"
+prompt_es = "El índice de claves tiene que aguantar {ops} operaciones por segundo. Una partición atiende unas {per_partition} por segundo a plena carga, y quieres cada partición como mucho al {target_pct} % de ocupación. ¿Cuántas particiones necesitas?"
+inputs = { ops = 22200, per_partition = 10000, target_pct = 50 }
+formula = "ops / (per_partition * target_pct / 100)"
+unit = "count"
+solution = "{ops} ÷ ({per_partition} × {target_pct}%) = {answer}, so at least 5 partitions. Keep more than the average needs: the busiest keys sit on one partition, which runs hotter than the rest. The reference uses 6."
+solution_es = "{ops} ÷ ({per_partition} × {target_pct} %) = {answer}, así que al menos 5 particiones. Ten más de lo que pide la media: las claves con más movimiento están en una partición, que va más cargada que las demás. La referencia usa 6."

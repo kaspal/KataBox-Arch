@@ -1,0 +1,59 @@
+id = "inventory-warehouses"
+number = 56
+set = 4
+difficulty = "hard"
+title = "Inventory Across Warehouses"
+title_es = "Inventario en varios almacenes"
+teaches = "Keep a hot product's reads off its one partition with a cache, and take stock with a conditional write so the last unit is sold once"
+teaches_es = "Sacar las lecturas de un producto muy buscado de su única partición con una caché, y descontar el stock con una escritura condicional para que la última unidad se venda una sola vez"
+tags = ["hot-keys", "races", "nosql", "caching", "partitioning"]
+# Oversells need every order simulated: run the last-units test (3,600 req/s) unsampled.
+sample_cap = 8000
+
+[nfr]
+peak_rps = 3000
+p95_ms = 100
+availability = 0.999
+budget_usd = 1800
+
+[[request_types]]
+id = "stock"
+name = "Show stock on a product page"
+name_es = "Mostrar el stock en la página de un producto"
+share = 0.9
+route = ["edge?", "compute", "cache?", "datastore:nosql"]
+key_space = 1000000
+key_skew = { zipf = 1.2 }
+
+[[request_types]]
+id = "reserve"
+name = "Reserve stock for an order"
+name_es = "Reservar stock para un pedido"
+share = 0.1
+route = ["edge?", "compute", "datastore:nosql", "datastore:write:nosql"]
+key_space = 1000000
+key_skew = { zipf = 0.8 }
+contended = { keys = 5, share = 0.2 }
+
+[[tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[tests]]
+id = "drop"
+name = "A sneaker drop"
+name_es = "Un lanzamiento de zapatillas"
+hidden = true
+traffic = { spike = { at = 15, x = 5, for = 30 } }
+
+[[tests]]
+id = "last-units"
+name = "The last units of a hot item"
+name_es = "Las últimas unidades de un artículo popular"
+hidden = true
+type_multipliers = { reserve = 2 }
+pass = { conflicts = 0 }
+
+[pass]
+error_rate = 0.01

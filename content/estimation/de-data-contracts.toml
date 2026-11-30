@@ -1,0 +1,24 @@
+# Estimation drills for Data Contracts Between Teams.
+
+[[drill]]
+id = "broken-events"
+kind = "capacity"
+prompt = "The Orders service publishes {rate} order events a second. A canary on a quarter of its instances ({share_pct}% of the events) ships a renamed field for {canary_s} s before it is rolled back. How many events break the contract?"
+prompt_es = "El servicio de Pedidos publica {rate} eventos de pedido por segundo. Un canario en una cuarta parte de sus instancias (el {share_pct} % de los eventos) envía un campo renombrado durante {canary_s} s antes de revertirse. ¿Cuántos eventos rompen el contrato?"
+inputs = { rate = 300, share_pct = 25, canary_s = 30 }
+formula = "rate * share_pct / 100 * canary_s"
+unit = "count"
+solution = "{rate} × {share_pct}% × {canary_s} s = {answer} events. Through a plain Queue, every one of them is delivered four times and then dead-lettered, uninvoiced. Checked at publish, they are refused in the Orders service instead."
+solution_es = "{rate} × {share_pct} % × {canary_s} s = {answer} eventos. Por una Cola normal, cada uno se entrega cuatro veces y después pasa a la cola de mensajes fallidos, sin factura. Validados al publicar, se rechazan en el servicio de Pedidos."
+
+[[drill]]
+id = "retried-failures"
+kind = "capacity"
+prompt = "During the canary, {broken} of the {total} requests in the test are orders refused at publish. The web shop retries a refused order up to {retries} times, and each try is broken with probability {share_pct}%. What share of all requests still fails, in percent?"
+prompt_es = "Durante el canario, {broken} de las {total} peticiones de la prueba son pedidos rechazados al publicar. La tienda web reintenta un pedido rechazado hasta {retries} veces, y cada intento está roto con probabilidad del {share_pct} %. ¿Qué parte de todas las peticiones sigue fallando, en porcentaje?"
+inputs = { broken = 2250, total = 54000, retries = 2, share_pct = 25 }
+formula = "broken * (share_pct / 100) ^ retries / total * 100"
+unit = "count"
+tolerance = 0.1
+solution = "An order fails only if every retry is broken too: ({share_pct}%)^{retries} = 1/16 of the {broken}, about 140 orders, {answer}% of the test. Without retries all {broken} fail, about 4.2%, over the 1% limit."
+solution_es = "Un pedido solo falla si todos los reintentos también están rotos: ({share_pct} %)^{retries} = 1/16 de los {broken}, unos 140 pedidos, el {answer} % de la prueba. Sin reintentos fallan los {broken}, alrededor del 4,2 %, por encima del límite del 1 %."

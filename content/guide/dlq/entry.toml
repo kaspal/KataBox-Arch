@@ -48,7 +48,7 @@ costs_es = [
 ]
 
 works_with = ["queue", "stream", "worker", "metrics"]
-practice = ["notifications"]
+practice = ["notifications", "ai-document-parsing", "ai-code-review-bot", "de-reverse-etl"]
 
 interview_tip = "Say how many retries happen before a message is dead-lettered, who is alerted, and how messages are replayed."
 interview_tip_es = "Di cuántos reintentos hay antes de apartar un mensaje, a quién se avisa y cómo se reprocesan los mensajes."

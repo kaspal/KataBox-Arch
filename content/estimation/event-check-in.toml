@@ -1,0 +1,23 @@
+# Estimation drills for Event Check-In.
+
+[[drill]]
+id = "ticket-cache-size"
+kind = "storage"
+prompt = "Tonight {tickets_m} million tickets are valid, and a ticket's record is about {record_kb} KB. How many GB does a cache need to hold every one of them?"
+prompt_es = "Esta noche son válidas {tickets_m} millones de entradas, y el registro de una entrada ocupa alrededor de {record_kb} KB. ¿Cuántos GB necesita una caché para guardarlas todas?"
+inputs = { tickets_m = 3, record_kb = 1 }
+formula = "tickets_m * record_kb"
+unit = "GB"
+solution = "{tickets_m} million × {record_kb} KB = {answer} GB. The Redis default of 2 GB holds only two thirds of the list, and every ticket that doesn't fit is a database read at the worst moment. Each ticket is scanned once, so the cache has to hold all of them, for the whole night: 4 GB and a TTL of 12 hours."
+solution_es = "{tickets_m} millones × {record_kb} KB = {answer} GB. Los 2 GB por defecto de Redis solo guardan dos tercios de la lista, y cada entrada que no cabe es una lectura en la base de datos en el peor momento. Cada entrada se escanea una vez, así que la caché tiene que guardarlas todas, toda la noche: 4 GB y un TTL de 12 horas."
+
+[[drill]]
+id = "doors-open-db-calls"
+kind = "qps"
+prompt = "The check-in service peaks at {peak_rps} requests a second, half checks and half admits. When a stadium opens its doors the traffic goes up {spike_x} times. Without a cache, a check is one database call and an admit is two (a read and a write). How many database calls a second arrive during the spike?"
+prompt_es = "El servicio de control de acceso tiene un pico de {peak_rps} peticiones por segundo, la mitad comprobaciones y la mitad accesos. Cuando un estadio abre sus puertas el tráfico se multiplica por {spike_x}. Sin caché, una comprobación es una llamada a la base de datos y un acceso son dos (una lectura y una escritura). ¿Cuántas llamadas por segundo llegan a la base de datos durante el pico?"
+inputs = { peak_rps = 4000, spike_x = 3 }
+formula = "peak_rps * spike_x / 2 * 1 + peak_rps * spike_x / 2 * 2"
+unit = "rps"
+solution = "{peak_rps} × {spike_x} = 12,000 requests a second: 6,000 checks at one call and 6,000 admits at two, {answer} calls in all. One PostgreSQL card slows down under that, and the App Servers fill up waiting for it. With every check answered by the cache, only the 12,000 admit calls are left."
+solution_es = "{peak_rps} × {spike_x} = 12 000 peticiones por segundo: 6000 comprobaciones a una llamada y 6000 accesos a dos, {answer} llamadas en total. Una sola tarjeta de PostgreSQL se ralentiza con eso, y los App Servers se llenan esperándola. Con cada comprobación respondida por la caché, solo quedan las 12 000 llamadas de los accesos."

@@ -1,0 +1,72 @@
+id = "surge-pricing"
+number = 84
+set = 6
+difficulty = "medium"
+title = "Surge Pricing"
+title_es = "Precios dinámicos"
+teaches = "Compute each area's surge once per slide in sliding windows on a stream, let riders read it from a cache, and size the allowed lateness for phones on weak signal"
+teaches_es = "Calcular el multiplicador de cada zona una vez por desplazamiento en ventanas deslizantes sobre un stream, dejar que los pasajeros lo lean de una caché, y dimensionar el retraso permitido para los móviles con poca cobertura"
+tags = ["stream-processing", "windows", "late-data", "read-heavy", "hot-keys"]
+
+[nfr]
+peak_rps = 2500
+p95_ms = 200
+availability = 0.999
+budget_usd = 750
+
+[[request_types]]
+id = "quote"
+name = "Show a rider the price for their area"
+name_es = "Mostrar a un pasajero el precio de su zona"
+share = 0.96
+route = ["edge?", "compute", "cache|datastore"]
+key_space = 3000
+key_skew = { zipf = 1.1 }
+payload_kb = 192
+
+[[request_types]]
+id = "demand"
+name = "A rider asks for a ride, or a driver comes free"
+name_es = "Un pasajero pide un viaje, o un conductor queda libre"
+share = 0.035
+route = ["edge?", "compute", "broker", "worker", "cache:write|datastore:write"]
+key_space = 3000
+key_skew = { zipf = 1.1 }
+measure = "completion"
+event_delay = { median_ms = 300, p99_ms = 3000 }
+
+[[request_types]]
+id = "demand-weak"
+name = "The same, from a phone on a weak signal"
+name_es = "Lo mismo, desde un móvil con poca cobertura"
+share = 0.005
+route = ["edge?", "compute", "broker", "worker", "cache:write|datastore:write"]
+key_space = 3000
+key_skew = { zipf = 1.1 }
+measure = "completion"
+event_delay = { median_ms = 8000, p99_ms = 60000 }
+
+[[tests]]
+id = "normal"
+name = "A normal Friday evening"
+name_es = "Un viernes por la tarde normal"
+
+[[tests]]
+id = "weak-signal"
+name = "The stadium's cell network is overloaded"
+name_es = "La red móvil del estadio está saturada"
+type_multipliers = { demand-weak = 10 }
+pass = { p95_ms = 30000 }
+
+[[tests]]
+id = "stadium"
+name = "A concert ends: three times the price checks"
+name_es = "Termina un concierto: el triple de consultas de precio"
+hidden = true
+traffic = { spike = { at = 20, x = 3, for = 30 } }
+key_skew_override = { zipf = 1.4 }
+
+[pass]
+error_rate = 0.001
+lost = 0
+late_rate = 0.01

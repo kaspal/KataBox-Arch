@@ -1,0 +1,53 @@
+id = "de-training-snapshots"
+number = 33
+set = 2
+track = "de"
+difficulty = "medium"
+title = "Training-Set Snapshots"
+title_es = "Instantáneas de conjuntos de entrenamiento"
+teaches = "Partition the lake table by day so a batch job that builds a training set reads only the days it needs, instead of copying the whole history every time"
+teaches_es = "Particionar por día la tabla del lago para que un trabajo por lotes que construye un conjunto de entrenamiento lea solo los días que necesita, en vez de copiar todo el histórico cada vez"
+tags = ["lakehouse", "batch", "partitioning", "deadlines"]
+requires = ["batch", "lakehouse"]
+
+# Scaled time: 1 simulated second stands for 8 real seconds. The nightly window (2 hours) is
+# 900 s, an urgent retrain's (30 minutes) 225 s; the statement and editorial say so.
+# The job is the only work: no client traffic. A job's shape is the same in every test, so the
+# hidden test tightens the deadline instead (an urgent retrain needs the same snapshot sooner).
+
+challenge_ratio = 0.7
+[nfr]
+peak_rps = 0
+p95_ms = 1000
+availability = 0.999
+budget_usd = 2200
+
+[[request_types]]
+id = "snapshot"
+name = "Build the training set from the last 90 days"
+name_es = "Construir el conjunto de entrenamiento con los últimos 90 días"
+kind = "job"
+share = 0.0
+route = ["datastore:lakehouse", "datastore:write:object"]
+# 900 tasks over two years of events (7,300 GB, 10 GB a day); the training window is the last
+# 90 of 730 days. Each task also spends about 2 executor-seconds turning its rows into features.
+job = { work_units = 1800, tasks = 900, skew = 0, starts = [0] }
+scan = { gb = 7300, range_share = 0.1233, span_days = 730 }
+
+[[tests]]
+id = "normal"
+name = "Tonight's snapshot"
+name_es = "La instantánea de esta noche"
+duration_s = 960
+
+[[tests]]
+id = "urgent"
+name = "A model regression: retrain now, the snapshot is needed within 30 minutes"
+name_es = "Un modelo empeora: hay que reentrenar ya, y la instantánea hace falta en 30 minutos"
+hidden = true
+duration_s = 300
+pass = { job_deadline_s = 225 }
+
+[pass]
+error_rate = 0.001
+job_deadline_s = 900

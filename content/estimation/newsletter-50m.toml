@@ -1,0 +1,25 @@
+# Estimation drills for the Newsletter to 50 Million Readers.
+
+[[drill]]
+id = "send-time"
+kind = "capacity"
+prompt = "The weekly newsletter goes to {readers} readers, and the email provider accepts at most {provider_rate} calls a second. Even at the full limit, how many seconds does the send take?"
+prompt_es = "La newsletter semanal va a {readers} lectores, y el proveedor de correo acepta como mucho {provider_rate} llamadas por segundo. Incluso al límite completo, ¿cuántos segundos tarda el envío?"
+inputs = { readers = 50_000_000, provider_rate = 1_500 }
+formula = "readers / provider_rate"
+unit = "s"
+tolerance = 0.05
+solution = "{readers} ÷ {provider_rate} ≈ {answer} seconds, more than nine hours. No number of senders makes it shorter, so on send day the queue holds a line of newsletter emails for hours. What the design controls is who waits in that line: not the password resets."
+solution_es = "{readers} ÷ {provider_rate} ≈ {answer} segundos, más de nueve horas. Ningún número de emisores lo acorta, así que el día del envío la cola guarda una fila de correos de la newsletter durante horas. Lo que controla el diseño es quién espera en esa fila: no los restablecimientos de contraseña."
+
+[[drill]]
+id = "fifo-wait"
+kind = "capacity"
+prompt = "In a first-in, first-out queue, {waiting} newsletter emails are already waiting when a password reset arrives. The senders deliver {send_rate} emails a second. How many seconds does the reset wait before a sender takes it?"
+prompt_es = "En una cola FIFO ya hay {waiting} correos de la newsletter esperando cuando llega un restablecimiento de contraseña. Los emisores entregan {send_rate} correos por segundo. ¿Cuántos segundos espera el restablecimiento hasta que un emisor lo toma?"
+inputs = { waiting = 30_000, send_rate = 1_300 }
+formula = "waiting / send_rate"
+unit = "s"
+tolerance = 0.05
+solution = "{waiting} ÷ {send_rate} ≈ {answer} s, far past the 5 s target, and the line only grows while the job publishes faster than the senders deliver. A priority queue puts the reset ahead of all {waiting}, so it waits only for the next free slot."
+solution_es = "{waiting} ÷ {send_rate} ≈ {answer} s, muy por encima del objetivo de 5 s, y la fila solo crece mientras el trabajo publica más rápido de lo que entregan los emisores. Una cola con prioridad pone el restablecimiento por delante de los {waiting}, así que solo espera al siguiente hueco libre."

@@ -1,0 +1,52 @@
+id = "de-scd"
+number = 27
+set = 2
+track = "de"
+difficulty = "medium"
+title = "Slowly Changing Dimensions"
+title_es = "Dimensiones lentamente cambiantes"
+teaches = "Keep a history dimension fresh with change data capture, merging each change as it arrives and idempotently, so a burst stays fresh and a restart opens no second version"
+teaches_es = "Mantener fresca una dimensión con historial mediante captura de cambios, fusionando cada cambio en cuanto llega y de forma idempotente, para que un pico siga fresco y un reinicio no abra una segunda versión"
+tags = ["cdc", "data-warehouse", "freshness", "idempotence", "stream-processing"]
+requires = ["streamproc", "warehouse"]
+
+[nfr]
+peak_rps = 20
+p95_ms = 30000
+availability = 0.999
+budget_usd = 4400
+
+[[request_types]]
+id = "change"
+name = "Change a customer"
+name_es = "Cambiar un cliente"
+share = 1.0
+route = ["edge?", "compute", "datastore:write:sql", "cdc", "worker:streamproc", "datastore:write:warehouse"]
+key_space = 5_000_000
+measure = "completion"
+
+[[tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[tests]]
+id = "crm-import"
+name = "Sales imports a CRM list: 5 times the changes for 30 s"
+name_es = "Ventas importa una lista del CRM: 5 veces los cambios durante 30 s"
+hidden = true
+duration_s = 90
+traffic = { spike = { at = 20, x = 5, for = 30 } }
+
+[[tests]]
+id = "merge-restart"
+name = "The merge job crashes and restarts"
+name_es = "El trabajo de fusión se cae y se reinicia"
+hidden = true
+duration_s = 120
+chaos = [{ kill = { kind = "streamproc", at = 50, for = 10 } }]
+
+[pass]
+error_rate = 0.001
+lost = 0
+duplicates = 0

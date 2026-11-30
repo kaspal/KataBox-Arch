@@ -1,0 +1,57 @@
+id = "log-search"
+number = 69
+set = 5
+difficulty = "medium"
+title = "Log Search"
+title_es = "Búsqueda de logs"
+teaches = "Size the search index's shards for the indexing rate of a bad day, so new logs stay searchable within seconds while everyone is searching them"
+teaches_es = "Dimensionar los shards del índice de búsqueda para el ritmo de indexación de un mal día, para que los logs nuevos se puedan buscar en segundos mientras todo el mundo los busca"
+tags = ["search", "sharding", "streams", "bursts"]
+
+[nfr]
+peak_rps = 800
+p95_ms = 1000
+availability = 0.999
+budget_usd = 2000
+
+[[request_types]]
+id = "index"
+name = "Index a batch of log lines"
+name_es = "Indexar un lote de líneas de log"
+share = 0.95
+route = ["edge?", "compute", "broker", "worker", "datastore:write:search"]
+key_space = 100_000
+measure = "completion"
+
+[[request_types]]
+id = "query"
+name = "Search the logs"
+name_es = "Buscar en los logs"
+share = 0.05
+route = ["edge?", "compute", "datastore:search"]
+key_space = 1_000_000
+
+[[tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[tests]]
+id = "search-rush"
+name = "Everyone searches at once"
+name_es = "Todo el mundo busca a la vez"
+type_multipliers = { query = 6 }
+
+[[tests]]
+id = "bad-deploy"
+name = "A bad deploy floods the logs"
+name_es = "Un despliegue erróneo inunda los logs"
+hidden = true
+duration_s = 120
+traffic = { spike = { at = 20, x = 3, for = 40 } }
+type_multipliers = { query = 6 }
+pass = { p95_ms = 10000 }
+
+[pass]
+error_rate = 0.001
+lost = 0

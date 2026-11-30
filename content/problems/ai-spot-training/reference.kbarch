@@ -1,0 +1,51 @@
+{
+  "schema_version": 4,
+  "id": "ai-spot-training-reference",
+  "name": "Nightly retraining (reference)",
+  "problem_id": "ai-spot-training",
+  "nodes": [
+    {
+      "id": "trainer",
+      "kind": "batch",
+      "flavour": "sagemaker_training",
+      "label": "Nightly training (GPUs)",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {
+        "instances": 60,
+        "spot_share": 75,
+        "checkpoint": true
+      },
+      "group_id": null
+    },
+    {
+      "id": "data",
+      "kind": "object",
+      "flavour": "s3",
+      "label": "Training data and models",
+      "position": {
+        "x": 0,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-trainer-data-query",
+      "from": "trainer",
+      "to": "data",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

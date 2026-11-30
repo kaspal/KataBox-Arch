@@ -1,0 +1,23 @@
+# Estimation drills for Like Counters at Celebrity Scale.
+
+[[drill]]
+id = "hot-post-likes"
+kind = "qps"
+prompt = "On an ordinary evening your app gets {likes_rps} likes a second. When a celebrity posts, traffic rises {surge}-fold and the celebrity's post takes {hot_pct}% of all likes. How many likes a second land on that one post's counter?"
+prompt_es = "En una tarde cualquiera tu app recibe {likes_rps} «me gusta» por segundo. Cuando una famosa publica, el tráfico se multiplica por {surge} y su publicación se lleva el {hot_pct} % de todos los «me gusta». ¿Cuántos «me gusta» por segundo llegan al contador de esa sola publicación?"
+inputs = { likes_rps = 2000, surge = 4, hot_pct = 44 }
+formula = "likes_rps * surge * hot_pct / 100"
+unit = "rps"
+solution = "{likes_rps} × {surge} × {hot_pct}% ≈ {answer} likes a second on one key. In a partitioned database that key lives on one partition, so this number, not the table's total, decides whether the counter keeps up."
+solution_es = "{likes_rps} × {surge} × {hot_pct} % ≈ {answer} «me gusta» por segundo sobre una sola clave. En una base de datos particionada esa clave vive en una partición, así que es este número, y no el total de la tabla, el que decide si el contador da abasto."
+
+[[drill]]
+id = "stream-partitions"
+kind = "capacity"
+prompt = "During the celebrity spike, {likes_rps} likes a second reach the stream, and each takes about {ms_per_like} ms to consume and count. A stream hands out one message per partition at a time. How many partitions must be busy at once to keep up?"
+prompt_es = "Durante el pico de la famosa llegan al stream {likes_rps} «me gusta» por segundo, y cada uno tarda unos {ms_per_like} ms en consumirse y contarse. Un stream entrega un mensaje por partición a la vez. ¿Cuántas particiones tienen que estar ocupadas a la vez para dar abasto?"
+inputs = { likes_rps = 8000, ms_per_like = 2 }
+formula = "likes_rps * ms_per_like / 1000"
+unit = "count"
+solution = "{likes_rps} × {ms_per_like} ms = {answer} partitions busy at every moment. With Kafka's default of 6 the backlog grows without end; 32 partitions, with a consumer slot for each, keep them about half used."
+solution_es = "{likes_rps} × {ms_per_like} ms = {answer} particiones ocupadas en todo momento. Con las 6 que trae Kafka por defecto el retraso crece sin fin; 32 particiones, con un hueco de consumidor para cada una, las dejan usadas más o menos a la mitad."

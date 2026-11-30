@@ -1,0 +1,24 @@
+# Estimation drills for Inventory Across Warehouses.
+
+[[drill]]
+id = "hot-record-reads"
+kind = "qps"
+prompt = "The shop peaks at {peak_rps} requests a second, and {view_share} of them are product page views. During a launch the traffic goes up {drop_x} times, and the hottest stock record gets about {hot_share} of the page views. How many reads a second would that one record take if every view reached the table?"
+prompt_es = "La tienda tiene un pico de {peak_rps} peticiones por segundo, y una fracción {view_share} de ellas son visitas a páginas de producto. Durante un lanzamiento el tráfico se multiplica por {drop_x}, y el registro de stock más buscado se lleva alrededor de una fracción {hot_share} de las visitas. ¿Cuántas lecturas por segundo recibiría ese único registro si cada visita llegara a la tabla?"
+inputs = { peak_rps = 3000, view_share = 0.9, drop_x = 5, hot_share = 0.19 }
+formula = "peak_rps * view_share * drop_x * hot_share"
+unit = "rps"
+tolerance = 0.1
+solution = "{peak_rps} × {view_share} × {drop_x} × {hot_share} ≈ {answer} reads a second, all for one record on one partition. A DynamoDB partition serves about 3,000 reads a second, so that partition is nearly full from one product alone, and adding partitions doesn't move it. A cache in front answers those reads before they reach the table."
+solution_es = "{peak_rps} × {view_share} × {drop_x} × {hot_share} ≈ {answer} lecturas por segundo, todas de un registro en una sola partición. Una partición de DynamoDB sirve unas 3000 lecturas por segundo, así que esa partición queda casi llena con un solo producto, y añadir particiones no la mueve. Una caché delante responde esas lecturas antes de que lleguen a la tabla."
+
+[[drill]]
+id = "racing-orders"
+kind = "qps"
+prompt = "Orders are {order_share} of {peak_rps} requests a second, and in the last-units test there are {order_x} times as many. {hot_share} of the orders are for one hot product, stocked at {warehouses} warehouses. How many orders a second race for each of its stock records?"
+prompt_es = "Los pedidos son una fracción {order_share} de {peak_rps} peticiones por segundo, y en la prueba de las últimas unidades hay {order_x} veces más. Una fracción {hot_share} de los pedidos son de un producto muy buscado, que está en {warehouses} almacenes. ¿Cuántos pedidos por segundo compiten por cada uno de sus registros de stock?"
+inputs = { peak_rps = 3000, order_share = 0.1, order_x = 2, hot_share = 0.2, warehouses = 5 }
+formula = "peak_rps * order_share * order_x * hot_share / warehouses"
+unit = "rps"
+solution = "{peak_rps} × {order_share} × {order_x} × {hot_share} / {warehouses} = {answer} orders a second on each record. A read and a write take a few milliseconds, so with that many, two orders often read the same count before either writes. Only a conditional write, which fails if the count changed, keeps the last unit from being sold twice."
+solution_es = "{peak_rps} × {order_share} × {order_x} × {hot_share} / {warehouses} = {answer} pedidos por segundo en cada registro. Una lectura y una escritura tardan unos milisegundos, así que con tantos, a menudo dos pedidos leen la misma cifra antes de que ninguno escriba. Solo una escritura condicional, que falla si la cifra cambió, evita que la última unidad se venda dos veces."

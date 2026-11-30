@@ -7,12 +7,12 @@ export type TagFamily = (typeof TAG_FAMILIES)[number] | "other";
 
 const FAMILY_TAGS: Record<(typeof TAG_FAMILIES)[number], string[]> = {
   scale: [
-    "capacity", "partitioning", "sharding", "hot-keys", "key-skew", "salting", "skew", "autoscaling", "workers", "read-heavy",
+    "capacity", "spikes", "self-hosted-llm", "partitioning", "sharding", "hot-keys", "key-skew", "salting", "skew", "autoscaling", "workers", "read-heavy",
     "write-heavy", "fan-out", "headroom", "bursts", "throughput", "workload-isolation", "noisy-neighbour", "multi-tenancy",
     "stateless", "connections", "connection-pooling", "concurrency", "gateway", "api", "cardinality", "catch-up", "gpu", "isolation",
   ],
   data: [
-    "replication", "object-storage", "search", "vector-search", "time-series", "nosql", "sql", "databases", "data-warehouse",
+    "replication", "quorum", "split-brain", "schemas", "data-contracts", "object-storage", "search", "vector-search", "time-series", "nosql", "sql", "databases", "data-warehouse",
     "warehouse", "lakehouse", "cdc", "etl", "spark", "compaction", "small-files", "dedup", "freshness", "staleness",
     "read-replicas", "read-only-data", "graphs", "feature-store", "embeddings", "rag", "aggregation", "dashboards", "backfill",
     "reprocessing", "state", "ttl", "batch", "durability",
@@ -23,7 +23,7 @@ const FAMILY_TAGS: Record<(typeof TAG_FAMILIES)[number], string[]> = {
     "agents",
   ],
   reliability: [
-    "failover", "retries", "timeouts", "redundancy", "graceful-degradation", "fallback", "circuit-breakers", "circuit-breaker",
+    "failover", "retries", "timeouts", "redundancy", "graceful-degradation", "fallback", "circuit-breakers", "circuit-breaker", "bulkheads", "deploys",
     "availability", "dns", "observability", "regions", "multi-region", "external-providers",
   ],
   realtime: [

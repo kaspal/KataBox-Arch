@@ -50,7 +50,7 @@ costs_es = [
 ]
 
 works_with = ["app", "worker", "micro", "queue", "metrics"]
-practice = ["online-judge", "job-scheduler"]
+practice = ["online-judge", "job-scheduler", "ci-build-farm"]
 
 interview_tip = "Name the metric you scale on, the target, how long a new instance takes to be useful, and what absorbs the load until then."
 interview_tip_es = "Nombra la métrica con la que escalas, el objetivo, cuánto tarda una instancia nueva en ser útil y qué absorbe la carga hasta entonces."

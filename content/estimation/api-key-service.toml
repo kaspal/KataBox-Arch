@@ -1,0 +1,23 @@
+# Estimation drills for the API Key Service.
+
+[[drill]]
+id = "launch-queries"
+kind = "qps"
+prompt = "The key check API serves {peak_rps} checks a second at peak, and a customer's launch multiplies that by {spike_x}. With no cache, every check is one database query. How many queries a second reach the database during the launch?"
+prompt_es = "La API de comprobación de claves atiende {peak_rps} comprobaciones por segundo en el pico, y el lanzamiento de un cliente lo multiplica por {spike_x}. Sin caché, cada comprobación es una consulta a la base de datos. ¿Cuántas consultas por segundo llegan a la base de datos durante el lanzamiento?"
+inputs = { peak_rps = 15_000, spike_x = 3 }
+formula = "peak_rps * spike_x"
+unit = "rps"
+solution = "{peak_rps} × {spike_x} = {answer} queries a second. A PostgreSQL member answers about 20,000, so even a primary and a replica (40,000) fall behind. A Cache in front answers the busy keys, and the database sees only the misses."
+solution_es = "{peak_rps} × {spike_x} = {answer} consultas por segundo. Un miembro PostgreSQL responde unas 20 000, así que incluso un primario y una réplica (40 000) se quedan cortos. Una Cache delante responde las claves más usadas, y la base de datos solo ve los fallos de caché."
+
+[[drill]]
+id = "key-cache-size"
+kind = "storage"
+prompt = "There are {keys} active API keys, and each cached entry (the key's hash, its account, its scopes and its status) takes about {entry_kb} KB. How much Cache memory holds every key, in MB?"
+prompt_es = "Hay {keys} claves de API activas, y cada entrada en caché (el hash de la clave, su cuenta, sus permisos y su estado) ocupa unos {entry_kb} KB. ¿Cuánta memoria de Cache hace falta para guardarlas todas, en MB?"
+inputs = { keys = 200_000, entry_kb = 1 }
+formula = "keys * entry_kb / 1000"
+unit = "MB"
+solution = "{keys} × {entry_kb} KB = {answer} MB. The default 2 GB Redis holds all of them ten times over, so size is never the problem. What decides how many revoked keys still work is the TTL, not the memory."
+solution_es = "{keys} × {entry_kb} KB = {answer} MB. El Redis de 2 GB por defecto las guarda todas diez veces, así que el tamaño nunca es el problema. Lo que decide cuántas claves revocadas siguen funcionando es el TTL, no la memoria."

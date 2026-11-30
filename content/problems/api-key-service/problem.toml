@@ -1,0 +1,58 @@
+id = "api-key-service"
+number = 63
+set = 5
+difficulty = "easy"
+title = "API Key Service"
+title_es = "Servicio de claves de API"
+teaches = "Cache key checks to survive a spike, and keep the TTL short enough that a revoked key stops working within seconds"
+teaches_es = "Cachear la comprobación de claves para aguantar un pico, con un TTL lo bastante corto para que una clave revocada deje de funcionar en segundos"
+tags = ["caching", "ttl", "staleness", "bursts", "read-heavy"]
+
+[nfr]
+peak_rps = 15000
+read_ratio = 0.999
+p95_ms = 40
+availability = 0.999
+budget_usd = 1200
+
+[[request_types]]
+id = "check"
+name = "Check an API key"
+name_es = "Comprobar una clave de API"
+share = 0.999
+route = ["edge", "compute", "cache?", "datastore"]
+key_space = 200_000
+key_skew = { zipf = 1.1 }
+value_kb = 1
+
+[[request_types]]
+id = "revoke"
+name = "Revoke or rotate a key"
+name_es = "Revocar o rotar una clave"
+share = 0.001
+route = ["edge", "compute", "datastore:write"]
+key_space = 200_000
+key_skew = { zipf = 0.3 }
+
+[[tests]]
+id = "normal"
+name = "Normal day"
+name_es = "Un día normal"
+
+[[tests]]
+id = "spike"
+name = "A customer's launch triples traffic"
+name_es = "El lanzamiento de un cliente triplica el tráfico"
+hidden = true
+traffic = { spike = { at = 20, x = 3, for = 25 } }
+
+[[tests]]
+id = "leak"
+name = "A leak: everyone rotates their keys"
+name_es = "Una filtración: todos rotan sus claves"
+hidden = true
+type_multipliers = { revoke = 20 }
+
+[pass]
+error_rate = 0.001
+stale_rate = 0.03

@@ -1,0 +1,153 @@
+{
+  "schema_version": 4,
+  "id": "de-realtime-inventory-reference",
+  "name": "Change data capture into the read model, change by change",
+  "problem_id": "de-realtime-inventory",
+  "nodes": [
+    {
+      "id": "shoppers",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Shop and Store Apps",
+      "position": {
+        "x": 130,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load Balancer",
+      "position": {
+        "x": 130,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Inventory API",
+      "position": {
+        "x": 130,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "stock-db",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Stock Database",
+      "position": {
+        "x": 130,
+        "y": 510
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "changes",
+      "kind": "stream",
+      "flavour": "kafka",
+      "label": "Stock Changes",
+      "position": {
+        "x": 130,
+        "y": 680
+      },
+      "props": {
+        "partitions": 16
+      },
+      "group_id": null
+    },
+    {
+      "id": "sync",
+      "kind": "streamproc",
+      "flavour": "flink",
+      "label": "Read Model Sync",
+      "position": {
+        "x": 130,
+        "y": 850
+      },
+      "props": {
+        "instances": 4
+      },
+      "group_id": null
+    },
+    {
+      "id": "read-model",
+      "kind": "cache",
+      "flavour": "redis",
+      "label": "Stock Read Model",
+      "position": {
+        "x": 130,
+        "y": 1020
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-shoppers-lb-http",
+      "from": "shoppers",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e-lb-api-http",
+      "from": "lb",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api-stock-db-query",
+      "from": "api",
+      "to": "stock-db",
+      "protocol": "query"
+    },
+    {
+      "id": "e-api-read-model-query",
+      "from": "api",
+      "to": "read-model",
+      "protocol": "query"
+    },
+    {
+      "id": "e-stock-db-changes-publish",
+      "from": "stock-db",
+      "to": "changes",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-changes-sync-consume",
+      "from": "changes",
+      "to": "sync",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-sync-stock-db-query",
+      "from": "sync",
+      "to": "stock-db",
+      "protocol": "query"
+    },
+    {
+      "id": "e-sync-read-model-query",
+      "from": "sync",
+      "to": "read-model",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

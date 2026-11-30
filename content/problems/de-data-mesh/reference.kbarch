@@ -1,0 +1,293 @@
+{
+  "schema_version": 4,
+  "id": "de-data-mesh-reference",
+  "name": "Data mesh (reference)",
+  "problem_id": "de-data-mesh",
+  "nodes": [
+    {
+      "id": "users",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Teams and collectors",
+      "position": {
+        "x": 440,
+        "y": 0
+      },
+      "props": {
+        "timeout_ms": 60000
+      },
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer",
+      "position": {
+        "x": 440,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "orders",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Orders service",
+      "position": {
+        "x": 100,
+        "y": 340
+      },
+      "props": {
+        "instances": 2
+      },
+      "group_id": null
+    },
+    {
+      "id": "marketing",
+      "kind": "micro",
+      "flavour": "generic",
+      "label": "Marketing service",
+      "position": {
+        "x": 440,
+        "y": 340
+      },
+      "props": {
+        "instances": 2
+      },
+      "group_id": null
+    },
+    {
+      "id": "logistics",
+      "kind": "serverless",
+      "flavour": "aws_lambda",
+      "label": "Logistics service",
+      "position": {
+        "x": 780,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "orders-stream",
+      "kind": "stream",
+      "flavour": "kafka",
+      "label": "Orders events",
+      "position": {
+        "x": 100,
+        "y": 510
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "orders-loader",
+      "kind": "connector",
+      "flavour": "kafka_connect",
+      "label": "Orders loader",
+      "position": {
+        "x": 100,
+        "y": 680
+      },
+      "props": {
+        "concurrency": 8
+      },
+      "group_id": null
+    },
+    {
+      "id": "orders-wh",
+      "kind": "warehouse",
+      "flavour": "snowflake",
+      "label": "Orders warehouse",
+      "position": {
+        "x": 100,
+        "y": 850
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "marketing-stream",
+      "kind": "stream",
+      "flavour": "kafka",
+      "label": "Marketing events",
+      "position": {
+        "x": 440,
+        "y": 510
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "marketing-loader",
+      "kind": "connector",
+      "flavour": "kafka_connect",
+      "label": "Marketing loader",
+      "position": {
+        "x": 440,
+        "y": 680
+      },
+      "props": {
+        "concurrency": 8
+      },
+      "group_id": null
+    },
+    {
+      "id": "marketing-wh",
+      "kind": "warehouse",
+      "flavour": "snowflake",
+      "label": "Marketing warehouse",
+      "position": {
+        "x": 440,
+        "y": 850
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "logistics-stream",
+      "kind": "stream",
+      "flavour": "kafka",
+      "label": "Logistics events",
+      "position": {
+        "x": 780,
+        "y": 510
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "logistics-loader",
+      "kind": "connector",
+      "flavour": "kafka_connect",
+      "label": "Logistics loader",
+      "position": {
+        "x": 780,
+        "y": 680
+      },
+      "props": {
+        "concurrency": 8
+      },
+      "group_id": null
+    },
+    {
+      "id": "logistics-wh",
+      "kind": "warehouse",
+      "flavour": "snowflake",
+      "label": "Logistics warehouse",
+      "position": {
+        "x": 780,
+        "y": 850
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "users",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "lb",
+      "to": "orders",
+      "protocol": "http"
+    },
+    {
+      "id": "e2",
+      "from": "lb",
+      "to": "marketing",
+      "protocol": "http"
+    },
+    {
+      "id": "e3",
+      "from": "lb",
+      "to": "logistics",
+      "protocol": "http"
+    },
+    {
+      "id": "e4",
+      "from": "orders",
+      "to": "orders-stream",
+      "protocol": "publish"
+    },
+    {
+      "id": "e5",
+      "from": "orders-stream",
+      "to": "orders-loader",
+      "protocol": "consume"
+    },
+    {
+      "id": "e6",
+      "from": "orders-loader",
+      "to": "orders-wh",
+      "protocol": "query"
+    },
+    {
+      "id": "e7",
+      "from": "orders",
+      "to": "orders-wh",
+      "protocol": "query"
+    },
+    {
+      "id": "e8",
+      "from": "marketing",
+      "to": "marketing-stream",
+      "protocol": "publish"
+    },
+    {
+      "id": "e9",
+      "from": "marketing-stream",
+      "to": "marketing-loader",
+      "protocol": "consume"
+    },
+    {
+      "id": "e10",
+      "from": "marketing-loader",
+      "to": "marketing-wh",
+      "protocol": "query"
+    },
+    {
+      "id": "e11",
+      "from": "marketing",
+      "to": "marketing-wh",
+      "protocol": "query"
+    },
+    {
+      "id": "e12",
+      "from": "logistics",
+      "to": "logistics-stream",
+      "protocol": "publish"
+    },
+    {
+      "id": "e13",
+      "from": "logistics-stream",
+      "to": "logistics-loader",
+      "protocol": "consume"
+    },
+    {
+      "id": "e14",
+      "from": "logistics-loader",
+      "to": "logistics-wh",
+      "protocol": "query"
+    },
+    {
+      "id": "e15",
+      "from": "logistics",
+      "to": "logistics-wh",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

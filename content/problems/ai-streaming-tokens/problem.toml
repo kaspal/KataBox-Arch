@@ -1,0 +1,54 @@
+id = "ai-streaming-tokens"
+number = 35
+set = 2
+track = "ai"
+difficulty = "hard"
+title = "Streaming Tokens to 1M Users"
+title_es = "Enviar tokens en streaming a 1 millón de usuarios"
+teaches = "Size a self-hosted LLM fleet for the time to first token at the evening peak: a message waits only when every batch slot is busy, so keep slots free at the peak, and give the gateways and App Servers room for every stream they hold"
+teaches_es = "Dimensionar una flota de LLM propia para el tiempo hasta el primer token en el pico de la tarde: un mensaje solo espera cuando todos los huecos del lote están ocupados, así que mantén huecos libres en el pico, y da a las pasarelas y a los Servidores de aplicaciones sitio para cada stream que mantienen"
+tags = ["llm", "gpu", "batching", "capacity", "websockets"]
+requires = ["infer", "ws"]
+
+[nfr]
+peak_rps = 100
+p95_ms = 20000
+availability = 0.999
+budget_usd = 28000
+
+[[request_types]]
+id = "open"
+name = "Users with the assistant open"
+name_es = "Usuarios con el asistente abierto"
+share = 0.0
+kind = "connection"
+route = ["edge"]
+connected = 1000000
+
+[[request_types]]
+id = "message"
+name = "Send a message and stream the answer"
+name_es = "Enviar un mensaje y recibir la respuesta en streaming"
+share = 1.0
+route = ["edge:ws", "compute", "model:chat"]
+key_space = 1000000
+tokens_in = { mean = 1000, p95 = 2000 }
+tokens_out = { mean = 300, p95 = 700 }
+
+[[tests]]
+id = "normal"
+name = "A normal evening"
+name_es = "Una tarde normal"
+
+[[tests]]
+id = "peak"
+name = "The evening peak: 1.5 times the messages for 3 minutes"
+name_es = "El pico de la tarde: 1,5 veces los mensajes durante 3 minutos"
+hidden = true
+duration_s = 210
+traffic = { spike = { at = 20, x = 1.5, for = 180 } }
+
+[pass]
+error_rate = 0.001
+ttft_p95_ms = 1000
+connected_min = 0.95

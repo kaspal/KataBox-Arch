@@ -1,0 +1,23 @@
+# Estimation drills for Embedded Analytics per Customer.
+
+[[drill]]
+id = "slots-busy"
+kind = "capacity"
+prompt = "{tiles} small tiles arrive a second. {miss_pct}% of them scan and hold a slot for {scan_s} s; the rest are answered by the result cache in {hit_s} s. How many slots are busy at once? Answer in slots (count)."
+prompt_es = "Llegan {tiles} mosaicos pequeños por segundo. Un {miss_pct} % escanea y ocupa un hueco {scan_s} s; el resto lo responde la caché de resultados en {hit_s} s. ¿Cuántos huecos están ocupados a la vez? Responde en huecos (count)."
+inputs = { tiles = 150, miss_pct = 30, scan_s = 0.33, hit_s = 0.03 }
+formula = "tiles * miss_pct / 100 * scan_s + tiles * (100 - miss_pct) / 100 * hit_s"
+unit = "count"
+solution = "{tiles} × 0.3 × {scan_s} s + {tiles} × 0.7 × {hit_s} s ≈ {answer} slots (Little's law). One default instance has 8 and two have 16, so both queue and refuse tiles. Concurrency per instance 32 gives two instances 64 slots at no extra cost."
+solution_es = "{tiles} × 0,3 × {scan_s} s + {tiles} × 0,7 × {hit_s} s ≈ {answer} huecos (ley de Little). Una instancia por defecto tiene 8 y dos tienen 16, así que las dos hacen cola y rechazan mosaicos. Con Concurrencia por instancia 32, dos instancias tienen 64 huecos sin coste extra."
+
+[[drill]]
+id = "scan-without-cache"
+kind = "bandwidth"
+prompt = "{tiles} small tiles arrive a second, each reading {gb} GB when it scans. With the result cache off, every tile scans. How many GB per second must the warehouse scan?"
+prompt_es = "Llegan {tiles} mosaicos pequeños por segundo, y cada uno lee {gb} GB cuando escanea. Con la caché de resultados desactivada, todos escanean. ¿Cuántos GB por segundo tiene que escanear el almacén?"
+inputs = { tiles = 150, gb = 0.03 }
+formula = "tiles * gb"
+unit = "GB"
+solution = "{tiles} × {gb} GB = {answer} GB every second, which needs five instances at 1 GB/s each. With the result cache answering the 70% that repeat, only 45 tiles a second scan: 1.35 GB/s, which two instances handle."
+solution_es = "{tiles} × {gb} GB = {answer} GB cada segundo, lo que necesita cinco instancias a 1 GB/s cada una. Con la caché de resultados respondiendo el 70 % que se repite, solo escanean 45 mosaicos por segundo: 1,35 GB/s, que dos instancias aguantan."

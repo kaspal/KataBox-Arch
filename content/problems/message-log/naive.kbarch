@@ -1,0 +1,133 @@
+{
+  "schema_version": 4,
+  "id": "message-log-naive",
+  "name": "Message log (first try)",
+  "problem_id": "message-log",
+  "nodes": [
+    {
+      "id": "svc",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Account services",
+      "position": {
+        "x": 260,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Producer API",
+      "position": {
+        "x": 260,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "log",
+      "kind": "stream",
+      "flavour": "kafka",
+      "label": "Account event log",
+      "position": {
+        "x": 260,
+        "y": 340
+      },
+      "props": {
+        "partitions": 24
+      },
+      "group_id": null
+    },
+    {
+      "id": "c1",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Ledger consumers A",
+      "position": {
+        "x": 110,
+        "y": 510
+      },
+      "props": {
+        "instances": 2,
+        "service_ms": 10
+      },
+      "group_id": null
+    },
+    {
+      "id": "c2",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Ledger consumers B",
+      "position": {
+        "x": 410,
+        "y": 510
+      },
+      "props": {
+        "instances": 2,
+        "service_ms": 10
+      },
+      "group_id": null
+    },
+    {
+      "id": "db",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Ledger DB",
+      "position": {
+        "x": 260,
+        "y": 680
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-svc-api-http",
+      "from": "svc",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api-log-publish",
+      "from": "api",
+      "to": "log",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-log-c1-consume",
+      "from": "log",
+      "to": "c1",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-log-c2-consume",
+      "from": "log",
+      "to": "c2",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-c1-db-query",
+      "from": "c1",
+      "to": "db",
+      "protocol": "query"
+    },
+    {
+      "id": "e-c2-db-query",
+      "from": "c2",
+      "to": "db",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

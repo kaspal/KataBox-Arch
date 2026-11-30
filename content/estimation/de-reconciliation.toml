@@ -1,0 +1,25 @@
+# Estimation drills for Financial Reconciliation.
+
+[[drill]]
+id = "hot-merchant"
+kind = "capacity"
+prompt = "The reconciliation is {work_s} executor-seconds of work, and one merchant holds {hot_percent}% of the transactions, all in one task. How many seconds is that task on its own executor?"
+prompt_es = "La conciliación son {work_s} segundos-ejecutor de trabajo, y un comercio tiene el {hot_percent} % de las transacciones, todas en una tarea. ¿Cuántos segundos dura esa tarea en su ejecutor?"
+inputs = { work_s = 3200, hot_percent = 12.2 }
+formula = "work_s * hot_percent / 100"
+unit = "s"
+tolerance = 0.1
+solution = "{work_s} × {hot_percent}% ≈ {answer} s on one executor, before any noise. On an ordinary night that fits in 720 s; when the file is four hours late the window is 240 s, and no number of nodes makes one task shorter."
+solution_es = "{work_s} × {hot_percent} % ≈ {answer} s en un solo ejecutor, antes de cualquier ruido. En una noche normal eso cabe en 720 s; cuando el fichero llega cuatro horas tarde la ventana es de 240 s, y ningún número de nodos acorta una sola tarea."
+
+[[drill]]
+id = "salted-job-time"
+kind = "capacity"
+prompt = "With the hot tasks salted, the job's {work_s} executor-seconds spread evenly. The cluster has {nodes} nodes with {executors} executors each. About how long does the job take, ignoring overhead?"
+prompt_es = "Con las tareas calientes divididas por salting, los {work_s} segundos-ejecutor del trabajo se reparten por igual. El clúster tiene {nodes} nodos con {executors} ejecutores cada uno. ¿Cuánto tarda más o menos el trabajo, sin contar la sobrecarga?"
+inputs = { work_s = 3200, nodes = 8, executors = 4 }
+formula = "work_s / (nodes * executors)"
+unit = "s"
+tolerance = 0.1
+solution = "{work_s} / ({nodes} × {executors}) = {answer} s. The reference measures about 150 s with the task overhead and the noise, well inside the 240 s of a late night. Without salting the same 8 nodes take about 416 s: the hot task, not the cluster, sets the time."
+solution_es = "{work_s} / ({nodes} × {executors}) = {answer} s. La referencia mide unos 150 s con la sobrecarga por tarea y el ruido, muy dentro de los 240 s de una noche tardía. Sin salting los mismos 8 nodos tardan unos 416 s: la tarea caliente, no el clúster, marca el tiempo."

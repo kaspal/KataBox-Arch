@@ -1,0 +1,85 @@
+{
+  "schema_version": 4,
+  "id": "ai-support-handoff-naive",
+  "name": "Support bot with hand-off (first try)",
+  "problem_id": "ai-support-handoff",
+  "nodes": [
+    {
+      "id": "customers",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Customers in the chat",
+      "position": {
+        "x": 300,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Chat API",
+      "position": {
+        "x": 300,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "model",
+      "kind": "infer",
+      "flavour": "claude_api",
+      "label": "Chat model",
+      "position": {
+        "x": 0,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "helpdesk",
+      "kind": "external",
+      "flavour": "generic",
+      "label": "Helpdesk API",
+      "position": {
+        "x": 600,
+        "y": 340
+      },
+      "props": {
+        "binding": "helpdesk"
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-customers-api-http",
+      "from": "customers",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api-model-http",
+      "from": "api",
+      "to": "model",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api-helpdesk-http",
+      "from": "api",
+      "to": "helpdesk",
+      "protocol": "http"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

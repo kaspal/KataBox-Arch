@@ -1,0 +1,23 @@
+# Estimation drills for Metrics Collector.
+
+[[drill]]
+id = "push-rate"
+kind = "qps"
+prompt = "An agent on each of {servers} servers pushes one batch of samples every {interval_s} seconds, and each batch is one write to the time-series database. How many writes a second does the database take?"
+prompt_es = "Un agente en cada uno de {servers} servidores envía un lote de muestras cada {interval_s} segundos, y cada lote es una escritura en la base de series temporales. ¿Cuántas escrituras por segundo recibe la base de datos?"
+inputs = { servers = 9500, interval_s = 5 }
+formula = "servers / interval_s"
+unit = "rps"
+solution = "{servers} / {interval_s} s = {answer} writes a second. A database node writes far more than that, so the write rate doesn't size this design: the series count does."
+solution_es = "{servers} / {interval_s} s = {answer} escrituras por segundo. Un nodo de base de datos escribe mucho más que eso, así que el ritmo de escritura no dimensiona este diseño: lo dimensiona el número de series."
+
+[[drill]]
+id = "series-per-node"
+kind = "capacity"
+prompt = "The platform holds {series} active series on {nodes} database nodes, spread evenly. A deploy puts a user id in a label and multiplies the series by {x}. How many series does each node hold during the explosion?"
+prompt_es = "La plataforma tiene {series} series activas en {nodes} nodos de base de datos, repartidas por igual. Un despliegue mete un id de usuario en una etiqueta y multiplica las series por {x}. ¿Cuántas series tiene cada nodo durante la explosión?"
+inputs = { series = 1500000, nodes = 2, x = 10 }
+formula = "series * x / nodes"
+unit = "count"
+solution = "{series} × {x} / {nodes} = {answer} series a node, far past the 2,000,000 at which a node with a limit of 1,000,000 refuses writes. Staying under it would take 8 nodes, more than the budget, for an accident that lasts seconds: buffer the writes in a stream instead, so they wait for the rollback."
+solution_es = "{series} × {x} / {nodes} = {answer} series por nodo, muy por encima de los 2 000 000 a partir de los que un nodo con un límite de 1 000 000 rechaza escrituras. Quedar por debajo exigiría 8 nodos, más que el presupuesto, para un accidente que dura segundos: guarda las escrituras en un stream, para que esperen a la reversión."

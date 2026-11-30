@@ -1,0 +1,66 @@
+id = "zero-downtime-migration"
+number = 75
+set = 5
+difficulty = "hard"
+title = "Zero-Downtime Schema Migration"
+title_es = "Migración de esquema sin parada"
+teaches = "Backfill a new column with a throttled job beside live traffic: few enough writers that the primary keeps its latency, enough that the backfill meets its deadline"
+teaches_es = "Rellenar una columna nueva con un trabajo limitado junto al tráfico en vivo: pocos escritores para que el primario mantenga su latencia, y suficientes para que el relleno cumpla su plazo"
+tags = ["batch", "deadlines", "workload-isolation", "capacity"]
+
+# Scaled time: the real backfill has a 5-hour window; here it is 300 simulated seconds
+# (1 simulated second stands for 1 real minute). The statement and editorial say so.
+# Each task updates one chunk of 200,000 rows: about 12.8 MB of new values, so its SQL
+# write takes about 1 s (SQL time scales with payload_kb).
+
+[nfr]
+peak_rps = 1000
+p95_ms = 100
+availability = 0.999
+budget_usd = 1150
+
+[[request_types]]
+id = "read"
+name = "Load an order"
+name_es = "Cargar un pedido"
+share = 0.7
+route = ["edge?", "compute", "datastore"]
+key_space = 50000000
+key_skew = { zipf = 0.9 }
+
+[[request_types]]
+id = "write"
+name = "Place or update an order"
+name_es = "Crear o actualizar un pedido"
+share = 0.3
+route = ["edge?", "compute", "datastore:write"]
+key_space = 50000000
+key_skew = { zipf = 0.9 }
+
+[[request_types]]
+id = "backfill"
+name = "Backfill the new column"
+name_es = "Rellenar la columna nueva"
+kind = "job"
+share = 0.0
+route = ["datastore:write:sql"]
+payload_kb = 25600
+job = { work_units = 30, tasks = 600, skew = 0, starts = [0] }
+
+[[tests]]
+id = "normal"
+name = "The backfill on a quiet night"
+name_es = "El relleno en una noche tranquila"
+duration_s = 420
+
+[[tests]]
+id = "morning"
+name = "The morning rush arrives mid-backfill"
+name_es = "La hora punta de la mañana llega a mitad del relleno"
+hidden = true
+duration_s = 420
+traffic = { steps = [[0, 1], [30, 3]] }
+
+[pass]
+error_rate = 0.001
+job_deadline_s = 360

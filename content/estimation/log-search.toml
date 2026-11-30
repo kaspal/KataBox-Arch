@@ -1,0 +1,25 @@
+# Estimation drills for Log Search.
+
+[[drill]]
+id = "flood-shards"
+kind = "servers"
+prompt = "On the day of a bad deploy, the index receives {writes} batch writes and {searches} searches a second. One Elasticsearch shard handles about {per_shard} operations a second. How many shards does the index need just to keep up, at 100% busy?"
+prompt_es = "El día de un despliegue erróneo, el índice recibe {writes} escrituras de lotes y {searches} búsquedas por segundo. Un shard de Elasticsearch atiende unas {per_shard} operaciones por segundo. ¿Cuántos shards necesita el índice solo para seguir el ritmo, al 100 % de ocupación?"
+inputs = { writes = 2280, searches = 720, per_shard = 650 }
+formula = "(writes + searches) / per_shard"
+unit = "count"
+tolerance = 0.1
+solution = "({writes} + {searches}) ÷ {per_shard} ≈ {answer} shards. Writes and searches share the shards, so count both. Round up and leave headroom: 6 shards run at about 77% at the peak of the flood. With 2, the index falls behind by about 1,700 operations every second."
+solution_es = "({writes} + {searches}) ÷ {per_shard} ≈ {answer} shards. Las escrituras y las búsquedas comparten los shards, así que cuenta las dos. Redondea hacia arriba y deja margen: 6 shards van más o menos al 77 % en lo peor de la inundación. Con 2, el índice se retrasa unas 1700 operaciones cada segundo."
+
+[[drill]]
+id = "partitions-in-flight"
+kind = "capacity"
+prompt = "During the flood, {batches} batches a second reach the stream, and each one holds its partition for about {hold_ms} ms while an Indexer writes it. How many batches are in flight at once, on average?"
+prompt_es = "Durante la inundación llegan al stream {batches} lotes por segundo, y cada uno ocupa su partición unos {hold_ms} ms mientras un Indexer lo escribe. ¿Cuántos lotes hay en curso a la vez, de media?"
+inputs = { batches = 2280, hold_ms = 27 }
+formula = "batches * hold_ms / 1000"
+unit = "count"
+tolerance = 0.1
+solution = "{batches} × {hold_ms} ms ≈ {answer} batches in flight. A stream hands out one batch per partition at a time, so it needs at least that many partitions, with an Indexer slot for each, and more for bursts: 128. With 64, the stream itself becomes the bottleneck."
+solution_es = "{batches} × {hold_ms} ms ≈ {answer} lotes en curso. Un stream entrega un lote por partición cada vez, así que necesita al menos esas particiones, con un hueco de Indexer para cada una, y más para las ráfagas: 128. Con 64, el propio stream se convierte en el cuello de botella."

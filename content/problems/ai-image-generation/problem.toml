@@ -1,0 +1,65 @@
+id = "ai-image-generation"
+number = 27
+set = 2
+track = "ai"
+difficulty = "medium"
+title = "Image Generation Queue"
+title_es = "Cola de generación de imágenes"
+teaches = "Put paying users ahead of a free-tier rush: a priority queue in front of the GPUs, with exactly as many worker slots as GPU batch slots so the backlog waits in the queue and not on the GPU"
+teaches_es = "Poner a los usuarios de pago por delante de una avalancha del plan gratuito: una cola con prioridad delante de las GPU, con tantos huecos de worker como huecos de lote en las GPU para que la cola, y no la GPU, guarde lo que espera"
+tags = ["gpu", "queues", "priority", "batching", "ml-inference"]
+requires = ["queue", "infer"]
+
+[nfr]
+peak_rps = 8
+p95_ms = 20000
+availability = 0.999
+budget_usd = 2500
+
+[[request_types]]
+id = "paid"
+name = "Generate an image (paid plan)"
+name_es = "Generar una imagen (plan de pago)"
+share = 0.5
+route = ["edge?", "compute", "broker", "worker", "model:chat"]
+key_space = 100000
+measure = "completion"
+tokens_in = { mean = 80, p95 = 150 }
+tokens_out = { mean = 400, p95 = 480 }
+
+[[request_types]]
+id = "free"
+name = "Generate an image (free plan)"
+name_es = "Generar una imagen (plan gratuito)"
+share = 0.5
+route = ["edge?", "compute", "broker", "worker", "model:chat"]
+key_space = 100000
+# Free images land in the user's gallery when a GPU is free; nobody watches the spinner, so
+# they are measured by the submission's answer and the p95 limit is decided by paid images.
+bulk = true
+tokens_in = { mean = 80, p95 = 150 }
+tokens_out = { mean = 400, p95 = 480 }
+
+[[tests]]
+id = "normal"
+name = "A normal evening"
+name_es = "Una tarde normal"
+
+[[tests]]
+id = "rush"
+name = "A free-tier rush: five times the free images"
+name_es = "Una avalancha del plan gratuito: cinco veces las imágenes gratis"
+hidden = true
+duration_s = 120
+type_multipliers = { free = 5 }
+
+[[tests]]
+id = "promo"
+name = "A paid-plan promotion: twice the paid images"
+name_es = "Una promoción del plan de pago: el doble de imágenes de pago"
+hidden = true
+duration_s = 120
+type_multipliers = { paid = 2 }
+
+[pass]
+error_rate = 0.001

@@ -1,0 +1,51 @@
+id = "de-reconciliation"
+number = 36
+set = 2
+track = "de"
+difficulty = "hard"
+title = "Financial Reconciliation"
+title_es = "Conciliación financiera"
+teaches = "Salt the one giant merchant key of a nightly reconciliation join, so the job's length is its total work over the cluster and not one task, and a late input file still meets the bank's cut-off; a bigger cluster can't do that"
+teaches_es = "Aplicar salting a la clave del comercio gigante de una conciliación nocturna, para que la duración del trabajo sea su trabajo total entre el clúster y no una sola tarea, y un fichero de entrada que llega tarde aún cumpla el corte del banco; un clúster más grande no puede hacerlo"
+tags = ["batch", "skew", "salting", "deadlines", "data-warehouse"]
+requires = ["batch", "warehouse"]
+
+# Scaled time: 1 simulated second stands for 30 real seconds. The job normally has 6 hours
+# (720 s) from the settlement file's arrival to the bank's cut-off; when the file is four hours
+# late it has 2 hours (240 s). The job's skew is fixed per request type, so the hidden test
+# shortens the window (a per-test job_deadline_s) instead. 2,000 merchant tasks, Zipf 1.0: the
+# biggest merchant is 3,200 / 8.18, about 391 executor-seconds in one task.
+
+challenge_ratio = 0.65
+[nfr]
+peak_rps = 0
+p95_ms = 1000
+availability = 0.999
+budget_usd = 2600
+
+[[request_types]]
+id = "reconcile"
+name = "Reconcile last night's settlements against the ledger"
+name_es = "Conciliar las liquidaciones de anoche con el libro mayor"
+kind = "job"
+share = 0.0
+route = ["datastore:object", "datastore:write:warehouse"]
+job = { work_units = 3200, tasks = 2000, skew = 1.0, starts = [0] }
+
+[[tests]]
+id = "normal"
+name = "An ordinary night"
+name_es = "Una noche normal"
+duration_s = 800
+
+[[tests]]
+id = "late-file"
+name = "The settlement file arrives four hours late, and the bank's cut-off doesn't move"
+name_es = "El fichero de liquidación llega cuatro horas tarde, y el corte del banco no se mueve"
+hidden = true
+duration_s = 800
+pass = { job_deadline_s = 240 }
+
+[pass]
+error_rate = 0.001
+job_deadline_s = 720

@@ -1,0 +1,54 @@
+id = "de-retention-policies"
+number = 23
+set = 2
+track = "de"
+difficulty = "easy"
+title = "Retention and Deletion Policies"
+title_es = "Políticas de retención y borrado"
+teaches = "Partition a lake table by day so the nightly retention run drops whole old days instead of rewriting the table and starving the dashboards"
+teaches_es = "Particionar una tabla del lago por día para que la tarea nocturna de retención elimine días viejos enteros en vez de reescribir la tabla y dejar sin recursos a los paneles"
+tags = ["lakehouse", "partitioning", "data-warehouse", "scheduler"]
+requires = ["warehouse", "lakehouse", "scheduler"]
+
+[nfr]
+peak_rps = 2
+p95_ms = 5000
+availability = 0.999
+budget_usd = 7000
+
+[[request_types]]
+id = "trend"
+name = "Open a 90-day trend chart"
+name_es = "Abrir un gráfico de tendencia de 90 días"
+share = 0.5
+route = ["edge?", "compute", "datastore:warehouse"]
+scan = { gb = 1.5, range_share = 1.0, span_days = 90 }
+
+[[request_types]]
+# The nightly retention run, scaled: a test simulates 90 s of it. One delete per event table,
+# for the day that just turned 91 days old. Off during the day (normal sets it to 0).
+id = "expire"
+name = "Delete one table's oldest day"
+name_es = "Borrar el día más viejo de una tabla"
+share = 0.5
+route = ["broker", "worker", "datastore:write:warehouse"]
+source = "scheduler"
+scan = { gb = 36, range_share = 0.0111, span_days = 90 }
+measure = "completion"
+
+[[tests]]
+id = "normal"
+name = "A working day"
+name_es = "Un día de trabajo"
+duration_s = 90
+type_multipliers = { expire = 0 }
+
+[[tests]]
+id = "retention-run"
+name = "The nightly retention run"
+name_es = "La tarea nocturna de retención"
+hidden = true
+duration_s = 90
+
+[pass]
+error_rate = 0.01

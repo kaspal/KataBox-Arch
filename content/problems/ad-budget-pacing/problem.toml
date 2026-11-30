@@ -1,0 +1,73 @@
+id = "ad-budget-pacing"
+number = 58
+set = 4
+difficulty = "hard"
+title = "Ad Budget Pacing"
+title_es = "Ritmo de gasto de anuncios"
+teaches = "Keep a campaign's budget out of the hot path: count spend in 1 s windows on a stream and let the ad servers read the remainder from a cache"
+teaches_es = "Saca el presupuesto de la campaña del camino crítico: suma el gasto en ventanas de 1 s sobre un stream y deja que los servidores de anuncios lean lo que queda de una caché"
+tags = ["stream-processing", "windows", "hot-keys", "late-data"]
+
+[nfr]
+peak_rps = 20000
+p95_ms = 50
+availability = 0.999
+budget_usd = 1100
+
+[[request_types]]
+id = "check"
+name = "Check a campaign's budget before bidding"
+name_es = "Mirar el presupuesto de una campaña antes de pujar"
+share = 0.96
+route = ["edge?", "compute", "cache|datastore"]
+key_space = 20000
+key_skew = { zipf = 1.0 }
+
+[[request_types]]
+id = "spend"
+name = "Record a won impression's price"
+name_es = "Apuntar el precio de una impresión ganada"
+share = 0.036
+route = ["edge?", "compute", "broker?", "worker:streamproc", "cache:write|datastore:write"]
+key_space = 20000
+key_skew = { zipf = 1.0 }
+measure = "completion"
+event_delay = { median_ms = 200, p99_ms = 1500 }
+
+[[request_types]]
+id = "spend-app"
+name = "Record an in-app impression reported late"
+name_es = "Apuntar una impresión en app notificada tarde"
+share = 0.004
+route = ["edge?", "compute", "broker?", "worker:streamproc", "cache:write|datastore:write"]
+key_space = 20000
+key_skew = { zipf = 1.0 }
+measure = "completion"
+event_delay = { median_ms = 3000, p99_ms = 20000 }
+
+[[tests]]
+id = "normal"
+name = "A normal hour"
+name_es = "Una hora normal"
+
+[[tests]]
+id = "big-launch"
+name = "A big brand launches at prime time"
+name_es = "Una gran marca lanza en horario de máxima audiencia"
+hidden = true
+traffic = { spike = { at = 20, x = 2, for = 20 } }
+key_skew_override = { zipf = 1.6 }
+
+[[tests]]
+id = "apps-reconnect"
+name = "Phones come back online"
+name_es = "Los móviles recuperan la conexión"
+hidden = true
+type_multipliers = { spend-app = 20 }
+pass = { p95_ms = 10000 }
+
+[pass]
+error_rate = 0.001
+lost = 0
+late_rate = 0.01
+p99_ms = 5000
