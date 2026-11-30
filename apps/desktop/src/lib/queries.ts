@@ -24,6 +24,7 @@ export const queryKeys = {
   reviewsDue: ["reviews-due"] as const,
   quiz: (page: string) => ["quiz", page] as const,
   history: ["history"] as const,
+  watched: ["samples-watched"] as const,
 };
 
 export function useAppInfo() {
@@ -123,6 +124,11 @@ export function useSample(id: string) {
 
 export function useProgress() {
   return useQuery({ queryKey: queryKeys.progress, queryFn: () => api.progress(localDay()) });
+}
+
+/** U4/U5: the ids of the lessons played to their last step. */
+export function useWatched() {
+  return useQuery({ queryKey: queryKeys.watched, queryFn: api.watchedSamples });
 }
 
 /** U1: Progress → History (refetched whenever the tab opens). */

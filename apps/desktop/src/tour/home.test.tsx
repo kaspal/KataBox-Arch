@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { setFakeApi, useFakeApi } from "@/test/mockApi";
 import { renderApp } from "@/test/renderApp";
-import { ONE } from "@/test/fakeSamples";
+import { FAKE_SAMPLE_SUMMARY, ONE } from "@/test/fakeSamples";
 import { isActive, useRun } from "@/solve/run/runStore";
 
 vi.mock("@/lib/api", async () => (await import("@/test/mockApi")).apiModule);
@@ -10,6 +10,20 @@ vi.mock("@/lib/api", async () => (await import("@/test/mockApi")).apiModule);
 const fake = useFakeApi();
 
 describe("Home's samples", () => {
+  it("U4: at most five, the tour first until it's watched, then the unwatched ones", async () => {
+    const many = Array.from({ length: 9 }, (_, i) => ({ ...structuredClone(FAKE_SAMPLE_SUMMARY), id: `lesson-${i}`, title: `Lesson ${i}`, tour: i === 6 }));
+    setFakeApi({ watched: ["lesson-0", "lesson-1", "lesson-2", "lesson-3", "lesson-4"] });
+    vi.mocked(fake().api.listSamples).mockResolvedValue(many);
+    renderApp("/");
+    await waitFor(() => expect(screen.getAllByTestId("home-sample")).toHaveLength(5));
+    const titles = screen.getAllByTestId("home-sample").map((c) => c.querySelector("h3")!.textContent);
+    expect(titles[0]).toBe("Lesson 6");
+    // Lessons 5, 7 and 8 are the other unwatched ones; one watched lesson fills the row.
+    expect(new Set(titles.slice(1, 4))).toEqual(new Set(["Lesson 5", "Lesson 7", "Lesson 8"]));
+    expect(screen.getByTestId("home-all-samples")).toHaveAttribute("href", "/samples");
+  });
+
+
   it("shows the gallery; the card under the pointer plays live, the others stay still", async () => {
     renderApp("/");
     const card = await screen.findByTestId("home-sample");

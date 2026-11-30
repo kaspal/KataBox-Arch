@@ -226,6 +226,8 @@ export const api = {
   badges: (): Promise<Badge[]> => call(commands.badges()),
   /** U1: the newest runs, lessons and interviews (Progress → History). */
   history: (): Promise<History> => call(commands.history()),
+  /** U4/U5: the lessons played to their last step. */
+  watchedSamples: (): Promise<string[]> => call(commands.watchedSamples()),
   // U3: Settings → Data (dialogs open in Rust; the UI never names a path) and About.
   exportProgress: (): Promise<TransferCounts | null> => call(commands.exportProgress()),
   importPreview: (): Promise<ImportPreview | null> => call(commands.importPreview()),

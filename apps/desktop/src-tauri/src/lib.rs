@@ -982,6 +982,13 @@ async fn third_party_notices(app: tauri::AppHandle) -> Res<Option<String>> {
         .map_err(|e| AppError::new(AppErrorCode::Internal, e.to_string()))?
 }
 
+/// U4/U5: the lessons played to their last step.
+#[tauri::command]
+#[specta::specta]
+async fn watched_samples(state: State<'_, AppState>) -> Res<Vec<String>> {
+    state.app()?.watched_samples().await
+}
+
 /// U1: Progress → History (the newest runs, lessons and interviews).
 #[tauri::command]
 #[specta::specta]
@@ -1192,6 +1199,7 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         design_costs,
         badges,
         history,
+        watched_samples,
         export_progress,
         import_preview,
         import_apply,

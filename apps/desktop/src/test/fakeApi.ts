@@ -34,6 +34,8 @@ export type FakeOptions = {
   devData?: boolean;
   /** I5: KataBox isn't installed (opening a link fails). */
   kataboxMissing?: boolean;
+  /** U4/U5: lessons played to the end. */
+  watched?: string[];
   /** U3: the user cancels the file or folder dialog. */
   dialogCancelled?: boolean;
   /** U3: Import fails with this error code. */
@@ -294,6 +296,7 @@ export function createFakeApi(opts: FakeOptions = {}) {
     aboutInfo: vi.fn(async (): Promise<AboutInfo> => ({ version: "0.2.1", dev_data: false, problems: 85, lessons: 37, replays: 20, data_folder: "C:/Users/me/AppData/Roaming/katabox-arch" })),
     diagnostics: vi.fn(async () => "KataBox Arch 0.2.1\nOS: windows x86_64\n"),
     thirdPartyNotices: vi.fn(async (): Promise<string | null> => (opts.devData ? null : "serde: MIT OR Apache-2.0")),
+    watchedSamples: vi.fn(async (): Promise<string[]> => opts.watched ?? []),
     // U1: Progress → History.
     history: vi.fn(async (): Promise<History> => ({
       runs: problemState.status

@@ -239,6 +239,17 @@ async history() : Promise<Result<History, AppError>> {
 }
 },
 /**
+ * U4/U5: the lessons played to their last step.
+ */
+async watchedSamples() : Promise<Result<string[], AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("watched_samples") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * Settings → Data → Export: a Save dialog, then every exportable record into one file.
  * `None` when cancelled.
  */
