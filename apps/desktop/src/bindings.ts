@@ -239,6 +239,129 @@ async history() : Promise<Result<History, AppError>> {
 }
 },
 /**
+ * Settings → Data → Export: a Save dialog, then every exportable record into one file.
+ * `None` when cancelled.
+ */
+async exportProgress() : Promise<Result<TransferCounts | null, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("export_progress") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Settings → Data → Import: an Open dialog; the file is read, checked and kept pending.
+ * `None` when cancelled.
+ */
+async importPreview() : Promise<Result<ImportPreview | null, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("import_preview") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Merge the pending import (the newer record wins; progress never goes back).
+ */
+async importApply(id: number) : Promise<Result<ImportResult, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("import_apply", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async importCancel(id: number) : Promise<Result<null, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("import_cancel", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async backupStatus() : Promise<Result<BackupStatus, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("backup_status") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async setBackupOptions(everyDays: number, keep: number) : Promise<Result<BackupStatus, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("set_backup_options", { everyDays, keep }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async backupNow() : Promise<Result<BackupStatus, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("backup_now") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Settings → Data: choose the backup folder in a native dialog. `None` (cancelled) leaves it
+ * unchanged.
+ */
+async chooseBackupFolder() : Promise<Result<BackupStatus | null, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("choose_backup_folder") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Turn automatic backups off (the files already written stay).
+ */
+async clearBackupFolder() : Promise<Result<BackupStatus, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("clear_backup_folder") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Settings → About: version, content counts and the data folder.
+ */
+async aboutInfo() : Promise<Result<AboutInfo, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("about_info") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Settings → About → Copy diagnostics (versions and counts; no paths or designs).
+ */
+async diagnostics() : Promise<Result<string, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("diagnostics") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Settings → About → Third-party notices (the bundled text; `None` in development builds).
+ */
+async thirdPartyNotices() : Promise<Result<string | null, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("third_party_notices") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * I5: open a page's KataBox link in KataBox (`katabox://`, option A of the cross-links
  * proposal). The URL is built in Rust from the content's snapshot; the system opener starts
  * KataBox if it's installed, else the answer is `katabox_missing` (`open_unsupported` off Windows).
@@ -774,6 +897,15 @@ async uninstallPack(id: string) : Promise<Result<null, AppError>> {
 
 /** user-defined types **/
 
+export type AboutInfo = { version: string; dev_data: boolean; 
+/**
+ * Built-in problems (installed packs not counted).
+ */
+problems: number; lessons: number; replays: number; 
+/**
+ * The folder that holds user.db and installed packs.
+ */
+data_folder: string }
 /**
  * One line of a list answer (a request type, an external provider).
  */
@@ -919,8 +1051,41 @@ export type AppErrorCode =
 /**
  * F8: this system can't open KataBox links yet (only Windows can).
  */
-"open_unsupported"
+"open_unsupported" | 
+/**
+ * U3: the file isn't a KataBox Arch progress export, or a record in it fails its checks.
+ */
+"import_invalid" | 
+/**
+ * U3: a progress file is larger than the import cap.
+ */
+"import_too_large" | 
+/**
+ * U3: a progress file in a newer format than this version reads.
+ */
+"import_newer_format" | 
+/**
+ * U3: automatic backups need a folder, and the chosen one is missing.
+ */
+"backup_folder"
 export type AppInfo = { version: string; dev_data: boolean }
+export type BackupStatus = { 
+/**
+ * The chosen folder (None: automatic backups are off).
+ */
+folder: string | null; every_days: number; keep: number; 
+/**
+ * UTC ms of the last backup.
+ */
+last: number | null; 
+/**
+ * UTC ms when the next one is due (with a folder).
+ */
+next_due: number | null; 
+/**
+ * Why the last attempt failed, if it did.
+ */
+error: string | null }
 /**
  * One badge: earned, or how far along.
  */
@@ -1426,6 +1591,22 @@ runs: SubmissionSummary[]; lessons: HistoryItem[]; interviews: HistoryItem[] }
  * A lesson or interview, and when it was last done (UTC ms).
  */
 export type HistoryItem = { id: string; at: number }
+/**
+ * What Import found in a file, before merging.
+ */
+export type ImportPreview = { 
+/**
+ * Pass back to `import_apply` / `import_cancel`.
+ */
+id: number; counts: TransferCounts; 
+/**
+ * Records that already exist here (the newer one is kept).
+ */
+conflicts: number; exported_at: number; app_version: string }
+/**
+ * What Import changed.
+ */
+export type ImportResult = { added: number; updated: number; unchanged: number }
 /**
  * What the brief answers. `value`/`unit` for a number, `items` for a list; neither for a
  * question that doesn't change the design ("it doesn't matter here").
@@ -2319,6 +2500,10 @@ limits: PassCriteria; bottleneck: Bottleneck | null;
  * bottleneck appears, or at the start).
  */
 replay_at_s: number | null; seed: number }
+/**
+ * How many records of each kind a file holds.
+ */
+export type TransferCounts = { submissions: number; problems: number; drafts: number; hints: number; runs: number; days: number; reads: number; estimates: number; quiz: number; reviews: number; challenges: number; settings: number }
 export type TypeResult = { id: string; requests: number; errors: number; latency: Percentiles; response: Percentiles; completion: Percentiles | null; 
 /**
  * S2: time to first token, for types that call a model.

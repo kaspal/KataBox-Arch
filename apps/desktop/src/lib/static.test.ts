@@ -79,6 +79,10 @@ describe("i18n resources", () => {
       lesson_invalid: true,
       katabox_missing: true,
       open_unsupported: true,
+      import_invalid: true,
+      import_too_large: true,
+      import_newer_format: true,
+      backup_folder: true,
     } satisfies Record<AppErrorCode, true>;
     expect(Object.keys(codes).filter((c) => !has(en, `errors.${c}`))).toEqual([]);
   });

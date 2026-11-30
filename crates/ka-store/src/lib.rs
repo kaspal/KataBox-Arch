@@ -13,6 +13,7 @@ mod migration_tests;
 pub mod packs;
 pub mod practice;
 pub mod progress;
+pub mod transfer;
 pub mod user;
 
 pub use challenges::ChallengeResult;
@@ -23,6 +24,7 @@ pub use content::{
 pub use packs::PackRow;
 pub use practice::{EstimateStatus, ReviewCardRow};
 pub use progress::{NewSubmission, ProblemStatus, Submission, SubmissionSummary, day_number};
+pub use transfer::{ExportData, MergeStats};
 pub use user::{BACKUPS_KEPT, RECENT_KEPT, RecentFile, UserDb};
 
 #[derive(Debug, thiserror::Error)]

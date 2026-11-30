@@ -62,6 +62,11 @@ import {
   KataboxLink,
   PackInfo,
   PackPreview,
+  AboutInfo,
+  BackupStatus,
+  ImportPreview,
+  ImportResult,
+  TransferCounts,
 } from "@/bindings";
 
 /** What an export saves (`ka_app::ExportFormat`). */
@@ -221,6 +226,19 @@ export const api = {
   badges: (): Promise<Badge[]> => call(commands.badges()),
   /** U1: the newest runs, lessons and interviews (Progress → History). */
   history: (): Promise<History> => call(commands.history()),
+  // U3: Settings → Data (dialogs open in Rust; the UI never names a path) and About.
+  exportProgress: (): Promise<TransferCounts | null> => call(commands.exportProgress()),
+  importPreview: (): Promise<ImportPreview | null> => call(commands.importPreview()),
+  importApply: (id: number): Promise<ImportResult> => call(commands.importApply(id)),
+  importCancel: (id: number): Promise<null> => call(commands.importCancel(id)),
+  backupStatus: (): Promise<BackupStatus> => call(commands.backupStatus()),
+  setBackupOptions: (everyDays: number, keep: number): Promise<BackupStatus> => call(commands.setBackupOptions(everyDays, keep)),
+  backupNow: (): Promise<BackupStatus> => call(commands.backupNow()),
+  chooseBackupFolder: (): Promise<BackupStatus | null> => call(commands.chooseBackupFolder()),
+  clearBackupFolder: (): Promise<BackupStatus> => call(commands.clearBackupFolder()),
+  aboutInfo: (): Promise<AboutInfo> => call(commands.aboutInfo()),
+  diagnostics: (): Promise<string> => call(commands.diagnostics()),
+  thirdPartyNotices: (): Promise<string | null> => call(commands.thirdPartyNotices()),
   /** I5: open one of a page's KataBox links in KataBox (`katabox_missing` if it isn't installed). */
   openInKatabox: (target: string, kind: KataboxKind, id: string): Promise<void> =>
     call(commands.openInKatabox(target, kind, id)).then(() => undefined),

@@ -352,13 +352,12 @@ impl UserDb {
 
     /// The marks of `kind` with their times, newest first (at most `limit`).
     pub async fn reads_dated(&self, kind: &str, limit: i64) -> Result<Vec<(String, i64)>> {
-        let rows = sqlx::query(
-            "SELECT id, at FROM reads WHERE kind = ? ORDER BY at DESC, id LIMIT ?",
-        )
-        .bind(kind)
-        .bind(limit)
-        .fetch_all(&self.pool)
-        .await?;
+        let rows =
+            sqlx::query("SELECT id, at FROM reads WHERE kind = ? ORDER BY at DESC, id LIMIT ?")
+                .bind(kind)
+                .bind(limit)
+                .fetch_all(&self.pool)
+                .await?;
         rows.iter()
             .map(|r| Ok((r.try_get("id")?, r.try_get("at")?)))
             .collect()

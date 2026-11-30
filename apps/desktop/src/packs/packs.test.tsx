@@ -61,7 +61,7 @@ describe("problem packs", () => {
   it("Settings lists installed packs, uninstalls one and sets whether packs are recommended", async () => {
     setFakeApi({ pack: "ok" });
     vi.spyOn(window, "confirm").mockReturnValue(true);
-    const { user } = renderApp("/settings");
+    const { user } = renderApp("/settings?section=packs");
     const section = await screen.findByTestId("packs-settings");
     expect(section).toHaveTextContent("No packs installed.");
     await user.click(within(section).getByTestId("import-pack"));

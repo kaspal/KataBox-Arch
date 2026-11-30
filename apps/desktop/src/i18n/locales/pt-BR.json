@@ -82,7 +82,11 @@
     "challenge_locked": "O desafio de custo abre quando o problema for resolvido.",
     "katabox_missing": "O KataBox não está instalado, então isto não pode ser aberto. Instale o KataBox para praticar.",
     "unavailable_web": "Isto não está no visualizador web: abra o design no aplicativo KataBox Arch.",
-    "open_unsupported": "Abrir o KataBox ainda não é possível neste sistema."
+    "open_unsupported": "Abrir o KataBox ainda não é possível neste sistema.",
+    "import_invalid": "Este não é um arquivo de progresso válido do KataBox Arch. Nada foi importado.",
+    "import_too_large": "O arquivo de progresso é grande demais para importar.",
+    "import_newer_format": "Este arquivo de progresso foi exportado por uma versão mais nova do KataBox Arch. Atualize o app para importá-lo.",
+    "backup_folder": "A pasta de backups não existe. Escolha uma pasta em Configurações → Dados."
   },
   "files": {
     "unsaved": {
@@ -350,7 +354,8 @@
     "lessonRecorderHint": "Grave lições nas páginas do Sandbox e dos problemas e escreva-as em content/samples (somente builds de desenvolvimento).",
     "runLength": "Duração da execução",
     "runLengthHint": "Só no Sandbox; os testes dos problemas mantêm a própria duração.",
-    "runLengthValue": "{{s}} s"
+    "runLengthValue": "{{s}} s",
+    "noMatch": "Nenhuma configuração corresponde."
   },
   "registry": {
     "category": {
@@ -1555,5 +1560,90 @@
       "changed": "Alterado"
     },
     "costWaterfall": "Onde o custo mudou (por mês)"
+  },
+  "data": {
+    "title": "Dados",
+    "transfer": "Exportar e importar",
+    "intro": "Seu progresso (problemas, envios, rascunhos, lições, revisões, estimativas e configurações) em um só arquivo, para levar a outro computador ou guardar. Importar combina: em cada registro vence o mais recente e nada do que você fez se perde.",
+    "export": "Exportar progresso…",
+    "import": "Importar progresso…",
+    "exported_one": "{{count}} registro exportado.",
+    "exported_other": "{{count}} registros exportados.",
+    "previewTitle": "Importar este progresso?",
+    "previewFrom": "Exportado em {{date}} pelo KataBox Arch {{version}}.",
+    "conflicts_one": "{{count}} registro já está aqui: o mais recente será mantido.",
+    "conflicts_other": "{{count}} registros já estão aqui: de cada um será mantido o mais recente.",
+    "noConflicts": "Nada disso está aqui ainda: tudo será adicionado.",
+    "cancel": "Cancelar",
+    "apply": "Importar",
+    "imported": "Importado: {{added}} adicionados, {{updated}} atualizados, {{unchanged}} já em dia.",
+    "kinds": {
+      "submissions": "Envios",
+      "problems": "Resultados de problemas",
+      "drafts": "Rascunhos",
+      "hints": "Dicas abertas",
+      "runs": "Execuções",
+      "days": "Dias ativos",
+      "reads": "Páginas, lições e entrevistas feitas",
+      "estimates": "Estimativas",
+      "quiz": "Respostas de perguntas",
+      "reviews": "Cartões de revisão",
+      "challenges": "Desafios de custo",
+      "settings": "Configurações"
+    },
+    "backups": "Backups automáticos",
+    "backupsIntro": "Quando o app abre e um backup está na hora, ele grava o mesmo arquivo de Exportar na pasta que você escolher. Lá só são apagados arquivos chamados katabox-arch-backup-…kbarch.json, os mais antigos primeiro, além do número a manter.",
+    "folder": "Pasta de backups",
+    "folderNone": "Nenhuma (backups desligados)",
+    "chooseFolder": "Escolher pasta…",
+    "turnOff": "Desligar",
+    "every": "Backup a cada",
+    "everyValue_one": "{{count}} dia",
+    "everyValue_other": "{{count}} dias",
+    "keep": "Backups a manter",
+    "keepValue_one": "{{count}} backup",
+    "keepValue_other": "{{count}} backups",
+    "last": "Último backup",
+    "never": "Nunca",
+    "next": "o próximo {{when}}",
+    "backupNow": "Fazer backup agora",
+    "backedUp": "Backup feito.",
+    "backupFailed": "O último backup falhou: {{reason}}"
+  },
+  "about": {
+    "content": "Conteúdo",
+    "contentValue": "{{problems}} problemas, {{lessons}} lições, {{replays}} replays de incidentes",
+    "dataFolder": "Pasta de dados",
+    "licence": "Licença",
+    "licenceValue": "Software livre sob MIT OR Apache-2.0",
+    "notices": "Avisos de terceiros",
+    "noticesView": "Avisos de terceiros",
+    "noticesIntro": "Os componentes de código aberto que o KataBox Arch inclui, cada um com sua licença.",
+    "noticesDev": "Builds de desenvolvimento não têm arquivo de avisos: execute pnpm notices.",
+    "close": "Fechar",
+    "docs": "Documentação",
+    "changelog": "Alterações",
+    "copy": "Copiar",
+    "copyLabel": "Copiar: {{what}}",
+    "copied": "Copiado.",
+    "copyFailed": "Não foi possível copiar: selecione o texto e copie à mão.",
+    "shortcuts": "Atalhos de teclado",
+    "shortcut": {
+      "palette": "Abrir a paleta de comandos",
+      "new": "Novo design",
+      "open": "Abrir um design",
+      "save": "Salvar",
+      "saveAs": "Salvar como",
+      "undo": "Desfazer (na tela)",
+      "redo": "Refazer (também Ctrl Shift Z)",
+      "librarySearch": "Buscar na biblioteca (tela vazia)",
+      "connect": "Conectar o cartão selecionado (depois setas ou Tab, Enter, Esc)",
+      "delete": "Excluir a seleção (também Backspace)",
+      "lessonSteps": "Passo anterior ou seguinte de uma lição"
+    },
+    "diagnostics": "Copiar diagnóstico…",
+    "diagnosticsHint": "Só versões e contagens, para colar em um relatório de erro.",
+    "diagnosticsTitle": "Diagnóstico",
+    "diagnosticsIntro": "Isto é exatamente o que será copiado: versões, contagens e configurações, sem designs, caminhos ou dados pessoais."
   }
 }

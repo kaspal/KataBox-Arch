@@ -46,7 +46,7 @@ async function openSandboxWithRecorder() {
 describe("lesson recorder (L0)", () => {
   it("is off by default and switched on in Settings → Developer", async () => {
     useRecorder.getState().reset();
-    renderApp("/settings");
+    renderApp("/settings?section=developer");
     const section = await screen.findByTestId("settings-developer");
     const toggle = within(section).getByRole("switch", { name: "Lesson recorder" });
     expect(toggle).toHaveAttribute("aria-checked", "false");

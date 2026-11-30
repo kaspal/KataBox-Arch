@@ -1,16 +1,17 @@
-// Settings (A4, screen 20): a section list with search on the left; Appearance (theme
-// previews, contrast, motion, the view designs open in), Canvas, Simulation, Language,
-// Problem packs and About on the right.
+// Settings (A4, screen 20; U3 like KataBox's): a section list with search on the left, and only
+// the chosen section on the right: Appearance (theme previews, contrast, motion, the view
+// designs open in), Canvas, Simulation, Language, Problem packs, Data (export, import,
+// automatic backups) and About. The section is in the route (`?section=`); a search shows
+// every section with a matching setting, and only those settings.
 import { createContext, useContext, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate, useSearch } from "@tanstack/react-router";
 import { Search } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Page } from "@/components/Page";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { UI_LANGS, type UiLangCode } from "@/i18n";
 import { CONTRASTS, MOTIONS, THEMES, usePrefs, type ContrastPref, type MotionPref, type ThemePref } from "@/lib/prefs";
-import { useAppInfo } from "@/lib/queries";
 import {
   CANVAS_VIEWS,
   EDGE_LABELS,
@@ -33,30 +34,44 @@ import { cn } from "@/lib/utils";
 import { PacksSettings } from "@/packs/PackImport";
 import { PRESETS } from "@/solve/run/RunControls";
 import { isActive, useRun } from "@/solve/run/runStore";
+import { AboutBody } from "@/pages/settings/AboutSection";
+import { DataBody } from "@/pages/settings/DataSection";
 
-type SectionId = "appearance" | "canvas" | "simulation" | "language" | "packs" | "about" | "developer";
+export const SETTINGS_SECTIONS = ["appearance", "canvas", "simulation", "language", "packs", "data", "about", "developer"] as const;
+export type SectionId = (typeof SETTINGS_SECTIONS)[number];
 // Developer tools (L0's lesson recorder) exist only in development builds.
-const SECTIONS: SectionId[] = ["appearance", "canvas", "simulation", "language", "packs", "about", ...(import.meta.env.DEV ? (["developer"] as const) : [])];
+const SECTIONS: SectionId[] = SETTINGS_SECTIONS.filter((s) => s !== "developer" || import.meta.env.DEV);
 
+/** The route's search: `?section=<id>` (Appearance has none). */
+export function validSettingsSearch(s: Record<string, unknown>): { section?: SectionId } {
+  return SECTIONS.includes(s.section as SectionId) && s.section !== "appearance" ? { section: s.section as SectionId } : {};
+}
+
+/** Lower case, without accents, so "aparencia" finds "Aparência". */
+const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const QueryContext = createContext("");
-const matches = (q: string, ...texts: string[]) => !q || texts.some((s) => s.toLowerCase().includes(q.toLowerCase()));
+const matches = (q: string, ...texts: string[]) => !q || texts.some((s) => fold(s).includes(fold(q)));
 
 function Section({ id, title, labels, children }: { id: SectionId; title: string; labels: string[]; children: React.ReactNode }) {
   const q = useContext(QueryContext);
   if (!matches(q, title, ...labels)) return null;
   return (
-    <section id={`settings-${id}`} aria-labelledby={`settings-${id}-h`} className="scroll-mt-6 space-y-5 rounded-xl border bg-card p-6" data-testid={`settings-${id}`}>
+    <section id={`settings-${id}`} aria-labelledby={`settings-${id}-h`} className="space-y-5 rounded-xl border bg-card p-6" data-testid={`settings-${id}`}>
       <h2 id={`settings-${id}-h`} className="font-display text-xl font-bold">
         {title}
       </h2>
-      {children}
+      <SectionMatch.Provider value={matches(q, title)}>{children}</SectionMatch.Provider>
     </section>
   );
 }
 
+/** A section whose title matches the search shows all its rows. */
+const SectionMatch = createContext(false);
+
 function Row({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   const q = useContext(QueryContext);
-  if (!matches(q, label, hint ?? "")) return null;
+  const whole = useContext(SectionMatch);
+  if (!whole && !matches(q, label, hint ?? "")) return null;
   return (
     <div className="grid grid-cols-[11rem_1fr] items-center gap-x-6 gap-y-1.5">
       <div className="text-[15px] text-muted-foreground">{label}</div>
@@ -134,7 +149,9 @@ function ThemePreview({ theme, selected, label, onSelect }: { theme: ThemePref; 
 export function Settings() {
   const { t } = useTranslation();
   const prefs = usePrefs();
-  const info = useAppInfo();
+  const search = useSearch({ from: "/settings" });
+  const navigate = useNavigate({ from: "/settings" });
+  const current: SectionId = validSettingsSearch(search).section ?? "appearance";
   const [snap, setSnap] = useSnap();
   const [view, setView] = useCanvasViewPref();
   const [labels, setLabels] = useEdgeLabels();
@@ -145,11 +162,30 @@ export function Settings() {
   const [runLength, setRunLength] = useRunLength();
   const [query, setQuery] = useState("");
   const themeOrder: ThemePref[] = useMemo(() => [...THEMES.filter((x) => x !== "system"), "system"], []);
-  const title = (s: SectionId) => (s === "packs" ? t("packs.title") : t(`settings.${s}`));
+  const title = (s: SectionId) => (s === "packs" ? t("packs.title") : s === "data" ? t("data.title") : t(`settings.${s}`));
+  const q = query.trim();
+  // Every setting's label, per section, for the search (the visible text of each row).
+  const rowLabels: Record<SectionId, string[]> = {
+    appearance: [t("settings.theme"), t("settings.contrast"), t("settings.motion"), t("settings.view")],
+    canvas: [t("canvas.snap"), t("settings.labels"), t("settings.cardLoad"), t("settings.packets")],
+    simulation: [t("settings.defaultTraffic"), t("settings.runLength"), t("settings.prices"), t("settings.seed")],
+    language: [t("settings.uiLanguage")],
+    packs: [t("packs.title"), t("packs.recommend")],
+    data: [t("data.export"), t("data.import"), t("data.backups"), t("data.folder"), t("data.backupNow")],
+    about: [t("settings.version"), t("about.dataFolder"), t("about.notices"), t("about.shortcuts"), t("about.diagnostics"), t("about.docs"), t("about.changelog")],
+    developer: [t("settings.lessonRecorder")],
+  };
+  const found = SECTIONS.filter((s) => matches(q, title(s), ...rowLabels[s]));
+  // No search: only the chosen section. A search: every section with a match.
+  const shown = (s: SectionId) => (q ? found.includes(s) : s === current);
+  const open = (s: SectionId) => {
+    setQuery("");
+    void navigate({ search: s === "appearance" ? {} : { section: s }, replace: true });
+  };
 
   return (
     <Page title={t("nav.settings")}>
-      <QueryContext.Provider value={query.trim()}>
+      <QueryContext.Provider value={q}>
         <div className="grid grid-cols-[13rem_1fr] items-start gap-8">
           <nav aria-label={t("settings.sections")} className="sticky top-0 flex flex-col gap-3">
             <label className="flex items-center gap-2 rounded-[10px] border border-line bg-chip px-3 py-1.5">
@@ -164,26 +200,29 @@ export function Settings() {
               />
             </label>
             <ul className="flex flex-col gap-0.5">
-              {SECTIONS.map((s) => (
+              {(q ? found : SECTIONS).map((s) => (
                 <li key={s}>
-                  <a
-                    href={`#settings-${s}`}
-                    onClick={(e) => {
-                      // The router uses the hash: scroll instead of navigating.
-                      e.preventDefault();
-                      document.getElementById(`settings-${s}`)?.scrollIntoView({ block: "start" });
-                    }}
-                    className="block rounded-lg px-3 py-1.5 text-[15px] text-muted-foreground hover:bg-accent hover:text-foreground"
+                  <button
+                    type="button"
+                    onClick={() => open(s)}
+                    aria-current={!q && s === current ? "page" : undefined}
+                    data-testid={`settings-nav-${s}`}
+                    className="block w-full rounded-lg border border-transparent px-3 py-1.5 text-left text-[15px] text-muted-foreground hover:bg-accent hover:text-foreground aria-[current=page]:border-line aria-[current=page]:bg-accent aria-[current=page]:font-semibold aria-[current=page]:text-foreground"
                   >
                     {title(s)}
-                  </a>
+                  </button>
                 </li>
               ))}
             </ul>
+            {q && found.length === 0 && (
+              <p className="px-3 text-sm text-muted-foreground" data-testid="settings-no-match">
+                {t("settings.noMatch")}
+              </p>
+            )}
           </nav>
 
-          <div className="grid gap-6">
-            <Section
+          <div className="grid min-w-0 gap-6">
+            {shown("appearance") && <Section
               id="appearance"
               title={t("settings.appearance")}
               labels={[t("settings.theme"), t("settings.contrast"), t("settings.motion"), t("settings.view")]}
@@ -204,9 +243,9 @@ export function Settings() {
               <Row label={t("settings.view")} hint={t("settings.viewHint")}>
                 <Segmented label={t("settings.view")} value={view} values={CANVAS_VIEWS} onChange={(v: CanvasViewPref) => setView(v)} text={(v) => t(`settings.viewValue.${v}`)} />
               </Row>
-            </Section>
+            </Section>}
 
-            <Section
+            {shown("canvas") && <Section
               id="canvas"
               title={t("settings.canvas")}
               labels={[t("canvas.snap"), t("settings.labels"), t("settings.cardLoad"), t("settings.packets")]}
@@ -223,9 +262,9 @@ export function Settings() {
               <Row label={t("settings.packets")}>
                 <Segmented label={t("settings.packets")} value={density} values={PACKET_DENSITIES} onChange={(v: PacketDensity) => setDensity(v)} text={(v) => t(`settings.packetsValue.${v}`)} />
               </Row>
-            </Section>
+            </Section>}
 
-            <Section id="simulation" title={t("settings.simulation")} labels={[t("settings.defaultTraffic"), t("settings.prices"), t("settings.seed")]}>
+            {shown("simulation") && <Section id="simulation" title={t("settings.simulation")} labels={rowLabels.simulation}>
               <Row label={t("settings.defaultTraffic")} hint={t("settings.defaultTrafficHint")}>
                 <Select
                   value={preset}
@@ -265,32 +304,33 @@ export function Settings() {
               <Row label={t("settings.seed")}>
                 <span className="text-sm text-muted-foreground">{t("settings.seedValue")}</span>
               </Row>
-            </Section>
+            </Section>}
 
-            <Section id="language" title={t("settings.language")} labels={[t("settings.uiLanguage")]}>
+            {shown("language") && <Section id="language" title={t("settings.language")} labels={[t("settings.uiLanguage")]}>
               <Row label={t("settings.uiLanguage")}>
                 <Segmented label={t("settings.uiLanguage")} value={prefs.lang} values={UI_LANGS} onChange={(v: UiLangCode) => prefs.setLang(v)} text={(l) => t(`language.${l}`)} />
               </Row>
-            </Section>
+            </Section>}
 
-            {matches(query.trim(), t("packs.title")) && (
-              <div id="settings-packs" className="scroll-mt-6">
+            {shown("packs") && (
+              <div id="settings-section-packs">
                 <PacksSettings />
               </div>
             )}
 
-            <Section id="about" title={t("settings.about")} labels={[t("settings.version")]}>
-              <Row label={t("settings.version")}>
-                <span className="flex items-center gap-2 font-mono text-sm">
-                  {info.data?.version ?? "…"}
-                  {info.data?.dev_data && <Badge className="bg-dev-badge text-dev-badge-foreground">{t("app.devData")}</Badge>}
-                </span>
-              </Row>
-              <p className="text-sm text-muted-foreground">{t("settings.privacy")}</p>
-              <p className="text-sm text-muted-foreground">{t("settings.trademarks")}</p>
-            </Section>
+            {shown("data") && (
+              <Section id="data" title={t("data.title")} labels={rowLabels.data}>
+                <DataBody />
+              </Section>
+            )}
 
-            {import.meta.env.DEV && (
+            {shown("about") && (
+              <Section id="about" title={t("settings.about")} labels={rowLabels.about}>
+                <AboutBody />
+              </Section>
+            )}
+
+            {import.meta.env.DEV && shown("developer") && (
               <Section id="developer" title={t("settings.developer")} labels={[t("settings.lessonRecorder")]}>
                 <Row label={t("settings.lessonRecorder")} hint={t("settings.lessonRecorderHint")}>
                   <Switch label={t("settings.lessonRecorder")} checked={recorder} onChange={setRecorder} />

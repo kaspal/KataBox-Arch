@@ -286,10 +286,11 @@ describe("command palette", () => {
 
 describe("settings", () => {
   it("switches language and contrast, saving both", async () => {
-    const { user } = renderApp("/settings");
+    const { user } = renderApp("/settings?section=language");
     await user.click(await screen.findByRole("radio", { name: "Español" }));
     expect(await screen.findByRole("heading", { level: 1, name: "Ajustes" })).toBeInTheDocument();
-    await user.click(screen.getByRole("radio", { name: "Alto" }));
+    await user.click(screen.getByTestId("settings-nav-appearance"));
+    await user.click(await screen.findByRole("radio", { name: "Alto" }));
     expect(document.documentElement).toHaveClass("hc");
     expect(fake().api.setSetting).toHaveBeenCalledWith("ui_lang", "es");
     expect(fake().api.setSetting).toHaveBeenCalledWith("ui.contrast", "high");
@@ -310,14 +311,16 @@ describe("settings (A4, screen 20)", () => {
   });
 
   it("writes the canvas settings onto <html> and saves them", async () => {
-    const { user } = renderApp("/settings");
+    const { user } = renderApp("/settings?section=canvas");
     await user.click(await screen.findByRole("radio", { name: "Never" }));
     await waitFor(() => expect(document.documentElement.dataset.edgeLabels).toBe("never"));
     await user.click(screen.getByRole("switch", { name: "Load on cards" }));
     await waitFor(() => expect(document.documentElement.dataset.cardLoad).toBe("off"));
     await user.click(screen.getByRole("radio", { name: "Few" }));
     await waitFor(() => expect(document.documentElement.dataset.packets).toBe("few"));
-    await user.click(screen.getByRole("radio", { name: "Watch · Iso" }));
+    // The view designs open in is under Appearance.
+    await user.click(screen.getByTestId("settings-nav-appearance"));
+    await user.click(await screen.findByRole("radio", { name: "Watch · Iso" }));
     expect(fake().api.setSetting).toHaveBeenCalledWith("canvas.labels", "never");
     expect(fake().api.setSetting).toHaveBeenCalledWith("canvas.load", false);
     expect(fake().api.setSetting).toHaveBeenCalledWith("canvas.packets", "few");

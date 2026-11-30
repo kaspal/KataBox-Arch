@@ -76,6 +76,14 @@ pub enum AppErrorCode {
     KataboxMissing,
     /// F8: this system can't open KataBox links yet (only Windows can).
     OpenUnsupported,
+    /// U3: the file isn't a KataBox Arch progress export, or a record in it fails its checks.
+    ImportInvalid,
+    /// U3: a progress file is larger than the import cap.
+    ImportTooLarge,
+    /// U3: a progress file in a newer format than this version reads.
+    ImportNewerFormat,
+    /// U3: automatic backups need a folder, and the chosen one is missing.
+    BackupFolder,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, thiserror::Error)]
