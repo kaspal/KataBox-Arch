@@ -6,6 +6,45 @@ All notable changes to KataBox Arch are recorded in this file. The format follow
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-30
+
+Eight new ways to practise: see your runs on a cost vs latency chart, learn the numbers with flashcards, export a
+design document, take on "what if" twists, write and share your own problems, run a class, go on call in game days,
+and grow one product from 100 users to 100 million. Every problem from 0.3.0 grades exactly as before.
+
+### Added
+- **Cost vs latency chart.** Every judged run is kept (p95, p99, errors, cost). A problem's page and Progress ›
+  History plot your runs against the reference and naive designs, with the budget and SLO lines and your best run
+  marked.
+- **Numbers flashcards.** A daily mini-deck on Home, from the numbers cheat sheet (latency, throughput, sizes, cost).
+  Cards come back through the review queue, and each card links to the estimation drills that use it.
+- **Design document export.** Any design becomes a document: the 2D and isometric diagrams, the requirements and SLOs,
+  what it measured (with the chart), cost by card, trade-offs and open risks. It saves as Markdown with SVG pictures,
+  or as a PDF.
+- **"What if" twists.** Every problem has two (340 in all): ten times the traffic, a lost Region, half the budget, an
+  EU data rule, a provider outage, or a sharper version of one of its tests. A twist opens once you solve its problem
+  and starts from your own design. Twists count toward a new badge group.
+- **Problem editor.** Write a problem in the app: the brief, the numbers, the traffic, the tests (from presets), and a
+  reference and a naive design from the canvas. Verify checks it like a built-in problem (20 seeds and the
+  half-cost search). Export packs it as a `.kbpack` anyone can install. No Developer setting is needed.
+- **Classroom mode.** A teacher writes an assignment and saves it as a file. Students import it, solve, and save a
+  hand-in. The teacher imports the hand-ins and sees a results table in which every design is judged again. Files
+  only: no server, no accounts, nothing sent anywhere.
+- **Game days.** Twelve live incident drills from the outage replays. Something fails at a moment you don't know;
+  alerts fire from the metrics; you follow a runbook and pick mitigations while the clock runs. You're scored on time
+  to act, time to recover, failed requests and cost. A timeline shows what happened, and past plays replay exactly.
+- **Story mode: from 100 users to 100 million.** One link shortener over eight chapters: a launch, a first article,
+  hot links, a million users, a lost Region, European customers, a viral week, a hundred million users. Each chapter
+  starts from your own design of the one before, with a lesson before it and a game day after it. The chapter map is
+  on Home.
+- **Simulator** (ADR 0023): a `scale` event (an operator adding instances at a moment). An autoscaling group keeps an
+  operator's scale-out. Designs that don't use it run exactly as before.
+
+### Fixed
+- **API Key Service's reference** keeps its cached keys for 2 seconds instead of 5. In a full, unsampled run of the
+  hidden "everyone rotates their keys" test it served 3.7% revoked keys, over the 3% limit; the app's (sampled) runs
+  showed 1%. The editorial and hints say 2 seconds.
+
 ### Added
 - **Design documents:** Export → Design document (Markdown or PDF) writes the design up. It includes:
   - the 2D and isometric diagrams and, for a problem, the requirements and SLOs;

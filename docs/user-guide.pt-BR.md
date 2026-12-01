@@ -109,7 +109,8 @@ Na primeira vez que você passa em todos os testes, os Resultados dizem "Resolvi
 O Enunciado ganha uma seção **Comparar**:
 
 - **Comparar com a referência** abre o seu design ao lado do design de referência. **Lado a lado** mostra os dois em painéis que dão zoom e se movem juntos; **Sobreposto** desenha a referência em tom claro atrás do seu.
-- Um gráfico mostra os seus envios aceitos por custo mensal e latência p95, ao lado da referência. Embaixo à esquerda é melhor: mais barato e mais rápido.
+- **Custo vs. latência** mostra cada execução que você enviou (custo mensal contra p95) com os designs de referência e ingênuo, o orçamento e a meta de p95 como linhas e a sua melhor execução marcada. Embaixo à esquerda é melhor: mais barato e mais rápido. Progresso › Histórico tem o mesmo gráfico para qualquer problema.
+- **E se…?** lista as reviravoltas do problema. Cada uma muda o problema de um jeito (dez vezes o tráfego, uma região perdida, metade do orçamento, uma regra de dados da UE, a queda de um provedor, um teste mais difícil) e abre com o seu próprio design aceito na tela. Uma reviravolta é um problema próprio: tem seus testes, sua pontuação e suas insígnias.
 
 ### Modo entrevista
 
@@ -261,6 +262,7 @@ Os designs são salvos como arquivos `.kbarch`. As ações de arquivo ficam na b
 
 O menu **Exportar** na barra de ferramentas transforma o design em:
 
+- **Documento de design (Markdown)…** e **Documento de design (PDF)…**: o design como um documento para guardar ou compartilhar: os diagramas 2D e isométrico, os requisitos e metas, o que ele mediu em cada teste (com o gráfico de custo vs. latência), quanto custa cada cartão, os trade-offs e os riscos em aberto (testes que falharam, cartões acima de 80% de ocupação, pontos únicos de falha). Em Markdown, as imagens são salvas como arquivos SVG ao lado do documento.
 - **Copiar como Mermaid** e **Salvar como Mermaid…**: um diagrama Mermaid que você pode colar em documentos Markdown.
 - **Copiar link de compartilhamento**: um link que contém o design inteiro (veja abaixo).
 - **Salvar como imagem SVG…** e **Salvar como imagem PNG…**: uma imagem do design.
@@ -325,6 +327,10 @@ Uma lição conta como concluída quando você a reproduz até o último passo. 
 
 Velocidades e tamanhos aproximados para estimativas: memória, armazenamento e bancos de dados, rede, servidores, tamanhos, tempo e tráfego. São ordens de grandeza, não benchmarks. Os valores marcados como do próprio simulador são os que o simulador usa, então as suas estimativas e as execuções dele batem.
 
+### Cartões de números
+
+A tela inicial mostra um baralho diário de cartões da cola de números: "quanto é, mais ou menos…?" com quatro respostas. Um cartão que você erra volta mais cedo, pela mesma fila de revisão das perguntas. Cada cartão leva aos exercícios de estimativa que usam o seu número.
+
 ### Exercícios de estimativa
 
 Prática de conta de guardanapo para cada problema. Abra **Exercícios de estimativa** pela paleta de comandos ou pelo cartão **Cálculo de guardanapo** do Início. Escolha um **Problema** (ou pressione **Exercício aleatório**) e calcule o número. As perguntas e soluções aparecem em inglês por enquanto.
@@ -344,6 +350,23 @@ Dez designs que parecem bons e passam em um dia normal, mas cada um tem uma falh
 ### Trilhas de aprendizado
 
 As **Trilhas de aprendizado** são oito percursos ordenados: Foundations, Async systems, Data at scale, Reliability, Real-time, Incident response, AI systems e Data engineering (os nomes aparecem em inglês por enquanto). Cada uma mistura lições, entradas do Guia, cartões de conceito, padrões, problemas, replays de incidentes, exercícios de estimativa e de Encontre a falha, e quizzes. O progresso vem do que você já fez em qualquer parte do app. Pressione **Seguir esta trilha** e o cartão **Próximo recomendado** do Início mostra o próximo passo da trilha.
+
+## Modo história
+
+**De 100 usuários a 100 milhões** faz um encurtador de links crescer ao longo de oito capítulos: um fim de semana de lançamento, o primeiro artigo, os links quentes, um milhão de usuários, uma região perdida, clientes europeus, uma semana viral e cem milhões de usuários. A tela inicial mostra o mapa de capítulos e onde continuar; a página **História** lista todos os capítulos.
+
+- Um capítulo abre quando você resolve o anterior e começa do seu próprio design dele: o que você construiu continua com você, pontos fracos incluídos.
+- Antes de cada capítulo há uma lição curta e, depois, um dia de jogo.
+- Cada capítulo testa a sua própria mudança (mais tráfego, uma região perdida, uma regra nova), com o seu próprio orçamento.
+
+## Dias de jogo
+
+Um dia de jogo coloca você de plantão. Escolha um simulado na página **Dias de jogo** (a partir de **Replays** ou da paleta de comandos), leia o briefing e comece o plantão.
+
+- Algo falha em um momento que você não sabe. O painel desenha a taxa de erros, o p95 e as requisições enquanto o relógio corre, com o cartão mais ocupado de cada tipo; os **Alertas** disparam quando uma métrica cruza a sua linha.
+- O **runbook** diz o que observar e o que cada ação faz. As **Mitigações** são as ações disponíveis: reverter, reiniciar, fazer failover, mudar para uma alternativa, adicionar instâncias, descartar tráfego. Algumas não ajudam.
+- Pause quando quiser e avance de 1× a 8×. Uma ação vale a partir do segundo em que você a toma.
+- No fim você recebe uma pontuação de 0 a 100 (tempo até agir 25, tempo até se recuperar 35, requisições que falharam ou foram recusadas 30, custo 10) e uma linha do tempo: quando o incidente começou, os alertas, as suas ações e a recuperação. As partidas anteriores repetem de forma exata.
 
 ## Revisão
 
@@ -421,6 +444,25 @@ A lista à esquerda abre uma seção por vez: **Aparência**, **Canvas**, **Simu
 - **Backups automáticos**: **Escolher pasta…** escolhe uma pasta; depois, quando o app abre e um backup está na hora (**Backup a cada** 1 a 30 dias), ele grava lá o mesmo arquivo de Exportar, com o nome `katabox-arch-backup-AAAAMMDD-HHMMSS.kbarch.json` (UTC). **Backups a manter** define quantos ficam; os mais antigos são apagados, e só são apagados arquivos com exatamente esse nome. O primeiro backup também grava um README que explica isso. **Fazer backup agora** grava um na hora; **Desligar** para os backups (os arquivos ficam). Se um backup falhar, a seção diz por quê.
 
 **Sobre**: a versão, o conteúdo (problemas, lições e replays de incidentes), a pasta de dados, a licença e os **Avisos de terceiros**, os endereços da documentação e das alterações com botões **Copiar**, os atalhos de teclado, **Copiar diagnóstico…** (mostra exatamente o que copia: versões e contagens, sem designs nem caminhos) e a declaração de privacidade.
+
+## Escrever os seus próprios problemas
+
+Clique em **Escreva o seu** na página de Problemas (ou abra **Seus problemas** pela paleta de comandos), dê um nome ao problema e preencha:
+
+- **Enunciado:** o nome, o que ensina, a dificuldade, o enunciado, três dicas e a solução comentada, em inglês e espanhol.
+- **Números:** o pico de requisições por segundo, a meta de p95, a disponibilidade, o orçamento e o limite de erros.
+- **Tráfego:** tipos de requisição com a sua proporção e rota: uma leitura (passando por um cache se o design tiver um), uma escrita, trabalho em fila, um download de arquivo ou uma chamada a um modelo.
+- **Testes:** tráfego normal, um pico, um cartão que cai, um cartão que fica lento ou uma região perdida. Os testes ocultos são onde o design ingênuo deve falhar.
+- **Designs:** o de referência (deve passar) e o ingênuo (a primeira tentativa óbvia, que deve falhar), tirados da tela ou de um arquivo salvo.
+
+**Verificar** confere o problema como os incluídos são conferidos: a referência deve passar em todos os testes em 20 sementes, o design ingênuo deve falhar em um teste oculto em 20 sementes, e a busca da metade do custo é executada. Ele diz o que corrigir em frases simples. **Exportar** empacota os problemas que você marcar como um `.kbpack` que qualquer pessoa pode importar (abaixo).
+
+## Sala de aula
+
+A página **Sala de aula** tem duas abas. Tudo viaja como arquivos que você envia como quiser; não há servidor nem contas.
+
+- **Professor(a):** escreva uma tarefa (um título, uma nota, uma data de entrega, problemas ou reviravoltas e lições para assistir antes) e clique em **Salvar arquivo da tarefa…**. Quando as entregas voltarem, **Importar entregas…** (várias de uma vez). O app julga de novo cada design entregue, então a tabela de resultados mostra o que cada design conquista; uma entrega cujas declarações não batem com os designs é marcada como **Declarações diferentes**.
+- **Estudante:** **Importar tarefa…**, resolva os problemas como sempre, digite o seu nome e clique em **Salvar entrega…** para devolvê-la. Um problema de um pacote que você não tem avisa; instale o pacote antes.
 
 ## Pacotes de problemas
 

@@ -108,7 +108,8 @@ The first time you pass every test, the Results say "Solved! The editorial is no
 The Brief gains a **Compare** section:
 
 - **Compare with reference** opens your design next to the reference design. **Side by side** shows them in two panes that zoom and pan together; **Overlay** draws the reference faintly behind yours.
-- A chart plots your accepted submissions by cost per month against p95 latency, next to the reference. Lower left is better: cheaper and faster.
+- **Cost vs latency** plots every run you submitted (cost per month against p95) with the reference and naive designs, the budget and the p95 target as lines, and your best run marked. Lower left is better: cheaper and faster. Progress › History has the same chart for any problem.
+- **What if…** lists the problem's twists. Each changes the problem one way (ten times the traffic, a lost Region, half the budget, an EU data rule, a provider outage, a sharper test) and opens with your own accepted design on the canvas. A twist is a problem of its own: it has its tests, its score and its badges.
 
 ### Interview mode
 
@@ -260,6 +261,7 @@ Designs are saved as `.kbarch` files. The file actions are in the toolbar (or it
 
 The **Export** menu in the toolbar turns the design into:
 
+- **Design document (Markdown)…** and **Design document (PDF)…**: the design as a document to keep or share: the 2D and isometric diagrams, the requirements and targets, what it measured on each test (with the cost vs latency chart), what each card costs, the trade-offs and the open risks (failed tests, cards over 80% busy, single points of failure). Markdown saves the pictures as SVG files next to the document.
 - **Copy as Mermaid** and **Save as Mermaid…**: a Mermaid diagram you can paste into Markdown documents.
 - **Copy share link**: a link that holds the whole design (see below).
 - **Save as SVG image…** and **Save as PNG image…**: a picture of the design.
@@ -324,6 +326,10 @@ A lesson counts as done once you have played it to its last step. Done lessons c
 
 Rough speeds and sizes for estimates: memory, storage and databases, network, servers, sizes, time and traffic. These are orders of magnitude, not benchmarks. Figures marked as the simulator's own are the ones the simulator uses, so your estimates and its runs agree.
 
+### Numbers flashcards
+
+Home shows a daily mini-deck of flashcards from the cheat sheet: "roughly how much is…?" with four answers. A card you miss comes back sooner, through the same review queue as the quizzes. Each card links to the estimation drills that use its figure.
+
 ### Estimation drills
 
 Back-of-the-envelope practice for each problem. Open **Estimation drills** from the command palette or from Home's **Back of the envelope** card. Pick a **Problem** (or press **Random drill**) and work out the number.
@@ -343,6 +349,23 @@ Ten designs that look fine and pass a normal day, but each has one flaw a test e
 ### Learning paths
 
 **Learning paths** are eight ordered tracks: Foundations, Async systems, Data at scale, Reliability, Real-time, Incident response, AI systems and Data engineering. Each mixes lessons, Guide entries, concept cards, patterns, problems, outage replays, estimation and Find the flaw drills, and quizzes. Progress comes from what you have already done anywhere in the app. Press **Follow this path** and Home's **Recommended next** card shows the path's next step.
+
+## Story mode
+
+**From 100 users to 100 million** grows one link shortener over eight chapters: a launch weekend, the first article, hot links, a million users, a lost Region, European customers, a viral week and a hundred million users. Home shows the chapter map and where to continue; the **Story** page lists every chapter.
+
+- A chapter opens when you solve the one before, and starts from your own design of it: what you built carries forward, weak spots included.
+- A short lesson comes before each chapter, and a game day after it.
+- Each chapter tests its own change (more traffic, a lost Region, a new rule), with its own budget.
+
+## Game days
+
+A game day puts you on call. Pick a drill on the **Game days** page (from **Replays**, or the command palette), read the briefing and start the shift.
+
+- Something fails at a moment you don't know. The dashboard charts the error rate, p95 and requests as the clock runs, with each kind of card's busiest card; **Alerts** fire when a metric crosses its line.
+- The **runbook** says what to look at and what each action does. **Mitigations** are the actions on offer: roll back, restart, fail over, switch to a fallback, add instances, shed traffic. Some don't help.
+- Pause whenever you like, and run at 1× to 8×. An action takes effect from the second you take it.
+- At the end you get a score out of 100 (time to act 25, time to recover 35, failed or turned-away requests 30, cost 10) and a timeline: when the incident started, the alerts, your actions and the recovery. Past plays replay exactly.
 
 ## Review
 
@@ -420,6 +443,25 @@ The list on the left opens one section at a time: **Appearance**, **Canvas**, **
 - **Automatic backups**: **Choose folder…** picks a folder; then, when the app starts and a backup is due (**Back up every** 1 to 30 days), it writes the same file as Export there, named `katabox-arch-backup-YYYYMMDD-HHMMSS.kbarch.json` (UTC). **Backups to keep** sets how many stay; older ones are deleted, and only files with exactly that name are ever deleted. The first backup also writes a README explaining this. **Back up now** writes one at once; **Turn off** stops backups (the files stay). If a backup fails, the section says why.
 
 **About**: the version, the content (problems, lessons and outage replays), the data folder, the licence and **Third-party notices**, the documentation and changelog addresses with **Copy** buttons, the keyboard shortcuts, **Copy diagnostics…** (shows exactly what it copies: versions and counts, no designs or paths), and the privacy statement.
+
+## Writing your own problems
+
+Press **Write your own** on the Problems page (or open **Your problems** from the command palette), name the problem and fill it in:
+
+- **Brief:** the name, what it teaches, the difficulty, the brief, three hints and the editorial, in English and Spanish.
+- **Numbers:** the peak requests per second, the p95 target, availability, the budget and the error limit.
+- **Traffic:** request types with their share and route: a read (through a cache when the design has one), a write, queued work, a file download or a model call.
+- **Tests:** normal traffic, a spike, a card that dies, a card that slows down, or a lost Region. Hidden tests are where the naive design should fail.
+- **Designs:** the reference (it should pass) and the naive design (the obvious first try that should fail), taken from the canvas or a saved file.
+
+**Verify** checks the problem the way the built-in ones are checked: the reference must pass every test on 20 seeds, the naive design must fail a hidden test on 20 seeds, and the half-cost search runs. It says what to fix in plain sentences. **Export** packs the problems you tick as a `.kbpack` that anyone can import (below).
+
+## Classroom
+
+The **Classroom** page has two tabs. Everything travels as files you send however you like; there is no server and no account.
+
+- **Teacher:** write an assignment (a title, a note, a due date, problems or twists, and lessons to watch first) and **Save assignment file…**. When hand-ins come back, **Import hand-ins…** (several at once). The app judges every handed-in design again, so the results table shows what each design earns; a hand-in whose claims don't match its designs is marked **Claims differ**.
+- **Student:** **Import assignment…**, solve its problems as usual, then type your name and **Save hand-in…** to send it back. A problem from a pack you don't have says so; install the pack first.
 
 ## Problem packs
 
