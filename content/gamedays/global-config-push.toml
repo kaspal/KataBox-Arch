@@ -1,0 +1,91 @@
+id = "global-config-push"
+number = 2
+outage = "global-config-push"
+title = "Every Region at once"
+title_es = "Todas las Regiones a la vez"
+brief = "You're on call for the storefront: three Regions (US, Europe and Asia-Pacific), each with three App Servers and its own PostgreSQL database, behind one global load balancer. Every App Server reads its settings from a hosted feature-flag service. Product teams change settings during the day. Watch the dashboard, and when something goes wrong, find out what and fix it."
+brief_es = "Estás de guardia para la tienda en línea: tres Regiones (EE. UU., Europa y Asia-Pacífico), cada una con tres App Servers y su propia base de datos PostgreSQL, detrás de un único balanceador de carga global. Cada App Server lee su configuración de un servicio de feature flags alojado. Los equipos de producto cambian ajustes durante el día. Vigila el panel y, cuando algo vaya mal, averigua qué es y arréglalo."
+runbook = """
+## Errors in every Region
+
+1. Compare the Regions. A failure in one Region (a database, a host) shows up there first and alone. Errors that start in the same second in every Region point to something all Regions share.
+2. Look at the cards. Are the App Servers or the databases busy, or is anything down? If every card is calm while requests fail, more instances or shedding won't help: the servers are doing the wrong thing, not too much.
+3. Check what changed. A release goes through the deploy pipeline; a settings change in the flag service reaches every App Server in seconds and leaves no trace in it.
+4. Revert the change you find in the flag service's history. Reverting a setting by hand takes a few seconds to find and save, and every App Server picks it up at once.
+5. Shedding traffic only turns away customers who would have succeeded.
+"""
+runbook_es = """
+## Errores en todas las Regiones
+
+1. Compara las Regiones. Un fallo en una Región (una base de datos, un host) aparece primero ahí y solo ahí. Errores que empiezan en el mismo segundo en todas las Regiones apuntan a algo que todas comparten.
+2. Mira las tarjetas. ¿Están ocupados los App Servers o las bases de datos, o hay algo caído? Si todas las tarjetas están tranquilas mientras fallan las peticiones, más instancias o descartar tráfico no ayudarán: los servidores hacen algo mal, no demasiado.
+3. Revisa qué cambió. Una versión pasa por el pipeline de despliegue; un cambio de ajustes en el servicio de flags llega a todos los App Servers en segundos y no deja rastro en él.
+4. Revierte el cambio que encuentres en el historial del servicio de flags. Revertir un ajuste a mano lleva unos segundos entre encontrarlo y guardarlo, y todos los App Servers lo toman a la vez.
+5. Descartar tráfico solo rechaza a clientes que habrían tenido éxito.
+"""
+duration_s = 120
+onset_from_s = 20
+onset_to_s = 45
+recovered_below = 0.01
+solution = ["revert-flag"]
+
+[[incidents]]
+config_push = { at = 0, error_rate = 0.5 }
+
+[[alerts]]
+id = "errors"
+name = "Error rate above 5%"
+name_es = "Tasa de errores por encima del 5 %"
+metric = "error_rate"
+above = 0.05
+for_s = 3
+
+[[alerts]]
+id = "app-busy"
+name = "App Servers above 85% busy"
+name_es = "App Servers por encima del 85 % de ocupación"
+metric = "busy"
+kind = "app"
+above = 0.85
+for_s = 5
+
+[[alerts]]
+id = "slow"
+name = "p95 above 100 ms"
+name_es = "p95 por encima de 100 ms"
+metric = "p95_ms"
+above = 100
+for_s = 5
+
+[[mitigations]]
+id = "revert-flag"
+name = "Revert the last settings change"
+name_es = "Revertir el último cambio de ajustes"
+do = "end"
+incident = 0
+delay_s = 10
+
+[[mitigations]]
+id = "scale-app"
+name = "Double the App Servers in every Region"
+name_es = "Duplicar los App Servers en todas las Regiones"
+do = "scale"
+kind = "app"
+x = 2
+delay_s = 30
+
+[[mitigations]]
+id = "scale-db"
+name = "Double the database instances"
+name_es = "Duplicar las instancias de las bases de datos"
+do = "scale"
+kind = "sql"
+x = 2
+delay_s = 60
+
+[[mitigations]]
+id = "shed"
+name = "Shed 50% of the traffic"
+name_es = "Descartar el 50 % del tráfico"
+do = "shed"
+share = 0.5

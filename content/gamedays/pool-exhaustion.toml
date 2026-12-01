@@ -1,0 +1,91 @@
+id = "pool-exhaustion"
+number = 9
+outage = "pool-exhaustion"
+title = "Even the cart is failing"
+title_es = "Hasta el carrito está fallando"
+brief = "You're on call for the shop: four App Servers with 64 request slots each, in front of PostgreSQL. Product pages also ask a small recommendations service what to show next; cart views only read the database. Watch the dashboard, and when something goes wrong, find out what and fix it."
+brief_es = "Estás de guardia para la tienda: cuatro App Servers con 64 slots de petición cada uno, delante de PostgreSQL. Las páginas de producto también le preguntan a un pequeño servicio de recomendaciones qué mostrar después; las vistas del carrito solo leen la base de datos. Vigila el panel y, cuando algo vaya mal, averigua qué es y arréglalo."
+runbook = """
+## Pages time out across the shop
+
+1. Check p95 and errors together. Requests that wait seconds and then fail are being held by something, not crashing.
+2. Look at every card's busy figure. A full App Server with an idle database means the slots are taken by calls waiting on something else. Find which other card is pegged.
+3. The App Servers have no timeout on outgoing calls: a slow dependency holds a slot for as long as it takes, and requests that never call it queue behind.
+4. Recommendations are optional. Their feature flag lets product pages render without them; it reaches every server in a few seconds.
+5. More slots or more recommendation instances don't shorten a slow call: new slots fill the same way.
+"""
+runbook_es = """
+## Las páginas expiran en toda la tienda
+
+1. Revisa el p95 y los errores juntos. Si las peticiones esperan segundos y luego fallan, algo las retiene; no se están cayendo.
+2. Mira la ocupación de cada tarjeta. Un App Server lleno con la base de datos ociosa indica que los slots están tomados por llamadas que esperan otra cosa. Busca qué otra tarjeta está al tope.
+3. Los App Servers no tienen timeout en sus llamadas salientes: una dependencia lenta retiene un slot todo lo que tarde, y las peticiones que nunca la llaman hacen cola detrás.
+4. Las recomendaciones son opcionales. Su flag permite mostrar las páginas de producto sin ellas; llega a todos los servidores en pocos segundos.
+5. Más slots o más instancias de recomendaciones no acortan una llamada lenta: los slots nuevos se llenan igual.
+"""
+duration_s = 120
+onset_from_s = 20
+onset_to_s = 45
+recovered_below = 0.01
+solution = ["recs-off"]
+
+[[incidents]]
+latency = { kind = "micro", at = 0, add_ms = 3000 }
+
+[[alerts]]
+id = "errors"
+name = "Error rate above 5%"
+name_es = "Tasa de errores por encima del 5 %"
+metric = "error_rate"
+above = 0.05
+for_s = 3
+
+[[alerts]]
+id = "slow"
+name = "p95 above 1 s"
+name_es = "p95 por encima de 1 s"
+metric = "p95_ms"
+above = 1000
+for_s = 3
+
+[[alerts]]
+id = "app-busy"
+name = "App Servers above 90% busy"
+name_es = "App Servers por encima del 90 % de ocupación"
+metric = "busy"
+kind = "app"
+above = 0.9
+for_s = 3
+
+[[mitigations]]
+id = "recs-off"
+name = "Turn off recommendations on product pages"
+name_es = "Desactivar las recomendaciones en las páginas de producto"
+do = "end"
+incident = 0
+delay_s = 5
+
+[[mitigations]]
+id = "scale-app"
+name = "Double the App Servers"
+name_es = "Duplicar los App Servers"
+do = "scale"
+kind = "app"
+x = 2
+delay_s = 30
+
+[[mitigations]]
+id = "scale-recs"
+name = "Double the recommendations instances"
+name_es = "Duplicar las instancias de recomendaciones"
+do = "scale"
+kind = "micro"
+x = 2
+delay_s = 30
+
+[[mitigations]]
+id = "shed"
+name = "Shed 30% of the traffic"
+name_es = "Descartar el 30 % del tráfico"
+do = "shed"
+share = 0.3

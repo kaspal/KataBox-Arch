@@ -1,7 +1,7 @@
 // An in-memory backend with the same shape as `api`, for UI tests. The registry is the
 // fixture Rust exports (`src/test/fixtures/registry.json`), so tests see the real data.
 import { vi } from "vitest";
-import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, History, HistoryItem, AboutInfo, BackupStatus, ImportPreview, ImportResult, TransferCounts, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult, TradeOff, NumberCard , DesignDoc, ProblemDraft, VerifyReport, Assignment, AssignmentDraft, AssignmentView, ClassResults, HandInImport } from "@/bindings";
+import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, History, HistoryItem, AboutInfo, BackupStatus, ImportPreview, ImportResult, TransferCounts, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult, TradeOff, NumberCard , DesignDoc, ProblemDraft, VerifyReport, Assignment, AssignmentDraft, AssignmentView, ClassResults, HandInImport, DrillAction, DrillBriefing, DrillResultRow, DrillRun } from "@/bindings";
 import { emptyDraft } from "@/test/fakeAuthor";
 import { FAKE_BRIEF, FAKE_REFERENCE, fakeJudgement } from "@/test/fakeProblems";
 import { fakeFrames } from "@/test/fakeFrames";
@@ -80,6 +80,41 @@ export const FAKE_ASSIGNMENT: Assignment = {
   lessons: [],
 };
 
+export const FAKE_DRILL: DrillBriefing = {
+  id: "bad-deploy",
+  number: 1,
+  title: "Something just shipped",
+  title_es: "Algo se acaba de desplegar",
+  brief: "You're on call for checkout.",
+  brief_es: "Estás de guardia para el pago.",
+  runbook: "1. Look at the errors.",
+  runbook_es: "1. Mira los errores.",
+  duration_s: 60,
+  alerts: [{ id: "errors", name: "Error rate above 5%", name_es: "Tasa de errores por encima del 5 %", metric: "error_rate", above: 0.05, for_s: 2 }],
+  mitigations: [
+    { id: "rollback", name: "Roll back the last release", name_es: "Revertir la última versión", do: "end", incident: 0, delay_s: 5 },
+    { id: "scale-app", name: "Double the App Servers", name_es: "Duplicar los App Servers", do: "scale", kind: "app", x: 2, delay_s: 30 },
+  ],
+  design: FAKE_REFERENCE,
+  next_seed: 1,
+};
+
+/** The fake drill's run: errors of 30% from 20 s, ending 5 s after a rollback. */
+export function fakeDrillRun(seed: number, actions: DrillAction[]): DrillRun {
+  const rollback = actions.find((a) => a.mitigation === "rollback");
+  const end = rollback ? rollback.at_s + 5 : Infinity;
+  const series = Array.from({ length: 60 }, (_, t) => ({ t, requests: 100, errors: t >= 20 && t < end ? 30 : 0, p95_ms: 40, busy: [["app", 0.4]] as [string, number][], down: [] as string[] })) as DrillRun["series"];
+  const first = actions.length ? Math.min(...actions.map((a) => a.at_s)) : null;
+  const recovered = rollback ? end - 20 : null;
+  return {
+    seed,
+    duration_s: 60,
+    series,
+    alerts: [{ id: "errors", at_s: 21 }],
+    score: { onset_s: 20, notice_s: first != null ? first - 20 : null, mitigate_s: recovered, error_share: rollback ? 0.1 : 0.3, cost_month: 700, points: rollback ? 90 : 10 },
+  };
+}
+
 const FAKE_HINTS = { en: ["Look at the reads.", "Cache them.", "Redis in front of the database."], es: ["Mira las lecturas.", "Cachéalas.", "Redis delante de la base de datos."] };
 
 export function createFakeApi(opts: FakeOptions = {}) {
@@ -92,6 +127,7 @@ export function createFakeApi(opts: FakeOptions = {}) {
     added_at: 1,
     handins: handins.length,
   });
+  const drillPlays: DrillResultRow[] = [];
   const drafts = new Map((opts.drafts ?? []).map((d) => [d.id, d] as const));
   const files = new Map(Object.entries(opts.files ?? {}).map(([p, d]) => [p, structuredClone(d)]));
   let recent: RecentEntry[] = opts.recent ?? [];
@@ -247,6 +283,19 @@ export function createFakeApi(opts: FakeOptions = {}) {
     // N3: the design document's data, and saving it (the path, as Rust would return).
     designDoc: vi.fn(async (): Promise<DesignDoc> => ({ name: "Design", problem: null, measured_on: "Normal traffic (Sandbox)", measured_on_es: "Tráfico normal (Sandbox)", cards: [], cost_month: 0, tests: [], risks: [], trade_off: null })),
     saveDesignDoc: vi.fn(async (_md: string, _images: unknown[], name: string): Promise<string | null> => (opts.dialogCancelled ? null : `C:\\docs\\${name}`)),
+    // N7: one drill. Its run: errors of 30% from 20 s, stopping 5 s after a rollback.
+    gameDays: vi.fn(async () => [{ id: "bad-deploy", number: 1, title: "Something just shipped", title_es: "Algo se acaba de desplegar", outage: "bad-deploy", plays: drillPlays.length, best: drillPlays.length ? Math.max(...drillPlays.map((r) => r.points)) : null }]),
+    gameDay: vi.fn(async (id: string): Promise<DrillBriefing> => {
+      if (id !== "bad-deploy") throw err("not_found", id);
+      return { ...FAKE_DRILL, next_seed: drillPlays.length + 1 };
+    }),
+    gameDayRun: vi.fn(async (_id: string, seed: number, actions: DrillAction[]) => fakeDrillRun(seed, actions)),
+    gameDayFinish: vi.fn(async (id: string, seed: number, actions: DrillAction[]) => {
+      const r = fakeDrillRun(seed, actions);
+      drillPlays.unshift({ id: drillPlays.length + 1, drill_id: id, seed, actions: JSON.stringify(actions), points: r.score.points, notice_s: r.score.notice_s, mitigate_s: r.score.mitigate_s, error_share: r.score.error_share, cost_month: r.score.cost_month, finished_at: 1_700_000_000_000 });
+      return r;
+    }),
+    gameDayResults: vi.fn(async () => drillPlays),
     // N6: classroom, in memory. Importing an assignment gives FAKE_ASSIGNMENT; importing
     // hand-ins adds one verified and one mismatched student.
     classAssignments: vi.fn(async (role: "student" | "teacher") => classes[role].map(view)),

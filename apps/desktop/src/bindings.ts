@@ -608,6 +608,53 @@ async classResults(id: string) : Promise<Result<ClassResults, AppError>> {
     else return { status: "error", error: e  as any };
 }
 },
+async gameDays() : Promise<Result<DrillSummary[], AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("game_days") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async gameDay(id: string) : Promise<Result<DrillBriefing, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("game_day", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Play a drill with the player's actions so far (deterministic: the run up to the last
+ * action is the same as before it).
+ */
+async gameDayRun(id: string, seed: number, actions: DrillAction[]) : Promise<Result<DrillRun, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("game_day_run", { id, seed, actions }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Finish a drill: judged again and kept for its best score and replay.
+ */
+async gameDayFinish(id: string, seed: number, actions: DrillAction[]) : Promise<Result<DrillRun, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("game_day_finish", { id, seed, actions }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async gameDayResults(id: string) : Promise<Result<DrillResultRow[], AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("game_day_results", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
 /**
  * N3: show the Save dialog and write a Markdown design document with its SVG pictures next
  * to it. `None` when cancelled.
@@ -1121,6 +1168,35 @@ problems: number; lessons: number; replays: number;
  */
 data_folder: string }
 /**
+ * One alert firing.
+ */
+export type AlertFired = { id: string; at_s: number }
+export type AlertRule = (
+/**
+ * The whole design's p95 in the second, ms.
+ */
+{ metric: "p95_ms" } | 
+/**
+ * Errors over requests in the second, 0–1.
+ */
+{ metric: "error_rate" } | 
+/**
+ * The busiest card of a kind, 0–1.
+ */
+{ metric: "busy"; kind: ComponentKind } | 
+/**
+ * A card of a kind is down.
+ */
+{ metric: "down"; kind: ComponentKind }) & { id: string; name: string; name_es: string; 
+/**
+ * Fires when the metric is above this (Down ignores it).
+ */
+above?: number; 
+/**
+ * For this many seconds in a row.
+ */
+for_s?: number }
+/**
  * One line of a list answer (a request type, an external provider).
  */
 export type AnswerItem = { name: string; name_es: string; 
@@ -1596,7 +1672,12 @@ export type ChaosEvent =
  * stream with `schema_check` refuses it at publish instead, failing the publishing
  * request.
  */
-{ schema_change: { target: Selector; at: number; share?: number; for?: number | null } }
+{ schema_change: { target: Selector; at: number; share?: number; for?: number | null } } | 
+/**
+ * N7: the selected cards run `x` times their instances from `at` (an operator
+ * scaling out by hand in a game day; new instances serve once `at` is reached).
+ */
+{ scale: { target: Selector; x: number; at: number } }
 /**
  * One problem of an assignment, as the student's or teacher's list shows it.
  */
@@ -1837,6 +1918,18 @@ export type DraftTestKind =
  * A drill as the UI gets it before answering: no answer, no formula, no solution.
  */
 export type Drill = { problem_id: string; id: string; kind: DrillKind; prompt: string; prompt_es: string; inputs: Partial<{ [key in string]: number }>; unit: string }
+/**
+ * One thing the player did: a mitigation (by id) at a second of the run.
+ */
+export type DrillAction = { at_s: number; mitigation: string }
+/**
+ * What the player sees before and during a drill: never the incidents themselves.
+ */
+export type DrillBriefing = { id: string; number: number; title: string; title_es: string; brief: string; brief_es: string; runbook: string; runbook_es: string; duration_s: number; alerts: AlertRule[]; mitigations: MitigationDef[]; design: Design; 
+/**
+ * The seed of the next play (each play's onset differs).
+ */
+next_seed: number }
 export type DrillKind = "qps" | "storage" | "bandwidth" | "servers" | 
 /**
  * How much a part must hold at once: a queue's depth, connections, calls in flight.
@@ -1846,6 +1939,42 @@ export type DrillKind = "qps" | "storage" | "bandwidth" | "servers" |
  * N2: an estimation drill, by problem and drill id.
  */
 export type DrillLink = { problem_id: string; drill_id: string }
+export type DrillResultRow = { id: number; drill_id: string; seed: number; 
+/**
+ * The actions as JSON (`[{at_s, mitigation}]`), as the app wrote them.
+ */
+actions: string; points: number; notice_s: number | null; mitigate_s: number | null; error_share: number; cost_month: number; finished_at: number }
+/**
+ * One play of a drill: every second's numbers, the alerts, and the score (the UI shows the
+ * numbers as the clock reaches them, and the score at the end).
+ */
+export type DrillRun = { seed: number; duration_s: number; series: DrillSecond[]; alerts: AlertFired[]; score: DrillScore }
+/**
+ * The drill's score and its parts.
+ */
+export type DrillScore = { onset_s: number; 
+/**
+ * From the onset to the player's first action (None: never acted).
+ */
+notice_s: number | null; 
+/**
+ * From the onset to the first second of 5 in a row under `recovered_below` (None:
+ * never recovered).
+ */
+mitigate_s: number | null; 
+/**
+ * Failed and shed requests over all requests after the onset.
+ */
+error_share: number; cost_month: number; points: number }
+/**
+ * What a drill measured each second (what the alerts and the charts read).
+ */
+export type DrillSecond = { t: number; requests: number; errors: number; p95_ms: number; 
+/**
+ * Busiest card of each kind the alerts watch, and whether one is down.
+ */
+busy: ([ComponentKind, number])[]; down: ComponentKind[] }
+export type DrillSummary = { id: string; number: number; title: string; title_es: string; outage: string; plays: number; best: number | null }
 export type Edge = { id: string; from: string; to: string; protocol: Protocol }
 export type EstimateCheck = { ok: boolean; closeness: Closeness; answer: number; 
 /**
@@ -2196,6 +2325,21 @@ conn_minutes_m: number;
  * Per million messages sent to connections.
  */
 messages_m: number }
+export type MitigationDef = (
+/**
+ * The drill's failure `incident` (an index into its chaos) ends `delay_s` later: a
+ * rollback, a restart, a failover, a switch to the fallback.
+ */
+{ do: "end"; incident: number; delay_s: number } | 
+/**
+ * Cards of `kind` get `x` times their instances `delay_s` later (new instances boot).
+ */
+{ do: "scale"; kind: ComponentKind; x: number; delay_s: number } | 
+/**
+ * `share` of the incoming traffic is turned away at the edge (counted as failed
+ * requests in the score), for `for` seconds (to the end when absent).
+ */
+{ do: "shed"; share: number; for?: number | null }) & { id: string; name: string; name_es: string }
 /**
  * H2: a hosted model's account limits, set by the problem (the tier its statement names):
  * every hosted Model Inference card of this flavour gets them, whatever its own props say.

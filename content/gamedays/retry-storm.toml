@@ -1,0 +1,91 @@
+id = "retry-storm"
+number = 8
+outage = "retry-storm"
+title = "The account pages went dark"
+title_es = "Las páginas de cuenta se apagaron"
+brief = "You're on call for the account service in the evening peak: six App Servers in front of one PostgreSQL database, which usually runs about a third busy. The web client gives up on a call after 500 ms and tries again. Watch the dashboard, and when something goes wrong, find out what and fix it."
+brief_es = "Estás de guardia para el servicio de cuentas en la hora punta de la tarde: seis App Servers delante de una base de datos PostgreSQL, que suele estar ocupada un tercio del tiempo. El cliente web abandona una llamada a los 500 ms y vuelve a intentarlo. Vigila el panel y, cuando algo vaya mal, averigua qué es y arréglalo."
+runbook = """
+## Errors that don't stop
+
+1. Look at what started it and whether it is still there. A slow disk or a slow query shows as p95 climbing before the errors. If the trigger is gone but the errors stay, something else is keeping the system down.
+2. Compare the request count with what the cards are doing. Every timed-out call comes back as more calls. If the cards are pegged while visitors arrive at the usual rate, the extra work is retries.
+3. Fixing the trigger again (a failover, a restart) does nothing once the trigger is gone: the retries alone keep the cards full.
+4. A retry loop ends when there is enough room to answer calls before they time out. New App Servers boot in about twenty seconds; new database instances take about a minute.
+5. Shedding traffic stays on until someone turns it off, and every shed request counts as failed.
+"""
+runbook_es = """
+## Errores que no paran
+
+1. Mira qué lo empezó y si sigue ahí. Un disco lento o una consulta lenta se ve como un p95 que sube antes que los errores. Si el disparador ya no está pero los errores siguen, otra cosa mantiene caído el sistema.
+2. Compara la cantidad de peticiones con lo que hacen las tarjetas. Cada llamada que expira vuelve como más llamadas. Si las tarjetas están al tope mientras los visitantes llegan al ritmo de siempre, el trabajo extra son reintentos.
+3. Volver a arreglar el disparador (un failover, un reinicio) no sirve cuando el disparador ya no está: los reintentos solos mantienen llenas las tarjetas.
+4. Un ciclo de reintentos termina cuando hay margen para responder las llamadas antes de que expiren. Los App Servers nuevos arrancan en unos veinte segundos; las instancias nuevas de la base de datos, en cerca de un minuto.
+5. Descartar tráfico sigue activo hasta que alguien lo apaga, y cada petición descartada cuenta como fallida.
+"""
+duration_s = 180
+onset_from_s = 20
+onset_to_s = 45
+recovered_below = 0.01
+solution = ["scale-app"]
+
+[[incidents]]
+latency = { kind = "sql", at = 0, add_ms = 100, for = 10 }
+
+[[alerts]]
+id = "errors"
+name = "Error rate above 5%"
+name_es = "Tasa de errores por encima del 5 %"
+metric = "error_rate"
+above = 0.05
+for_s = 3
+
+[[alerts]]
+id = "slow"
+name = "p95 above 300 ms"
+name_es = "p95 por encima de 300 ms"
+metric = "p95_ms"
+above = 300
+for_s = 3
+
+[[alerts]]
+id = "db-busy"
+name = "Database above 90% busy"
+name_es = "Base de datos por encima del 90 % de ocupación"
+metric = "busy"
+kind = "sql"
+above = 0.9
+for_s = 5
+
+[[mitigations]]
+id = "scale-app"
+name = "Double the App Servers"
+name_es = "Duplicar los App Servers"
+do = "scale"
+kind = "app"
+x = 2
+delay_s = 20
+
+[[mitigations]]
+id = "failover"
+name = "Fail over the database to its standby"
+name_es = "Hacer failover de la base de datos a su réplica en espera"
+do = "end"
+incident = 0
+delay_s = 30
+
+[[mitigations]]
+id = "scale-db"
+name = "Double the database instances"
+name_es = "Duplicar las instancias de la base de datos"
+do = "scale"
+kind = "sql"
+x = 2
+delay_s = 60
+
+[[mitigations]]
+id = "shed"
+name = "Shed 50% of the traffic"
+name_es = "Descartar el 50 % del tráfico"
+do = "shed"
+share = 0.5

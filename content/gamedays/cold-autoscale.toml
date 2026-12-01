@@ -1,0 +1,92 @@
+id = "cold-autoscale"
+number = 5
+outage = "cold-autoscale"
+title = "Prime time"
+title_es = "Horario estelar"
+brief = "You're on call for the shop's product pages on a campaign evening: ten App Servers in an autoscaling group (a new instance takes about a minute to boot and join) behind a load balancer, and one PostgreSQL database. Marketing has a warm pool of pre-booted instances ready for tonight. Watch the dashboard, and when something goes wrong, find out what and fix it."
+brief_es = "Estás de guardia para las páginas de producto de la tienda en una tarde de campaña: diez App Servers en un grupo de autoescalado (una instancia nueva tarda cerca de un minuto en arrancar y entrar en servicio) detrás de un balanceador, y una base de datos PostgreSQL. Marketing dejó listo para esta noche un warm pool de instancias ya arrancadas. Vigila el panel y, cuando algo vaya mal, averigua qué es y arréglalo."
+runbook = """
+## Pages failing under load
+
+1. Look at the request count first. If it jumped several times over in a few seconds while the code and the database are unchanged, the system is short of capacity, not broken.
+2. Find the card that is full. The App Servers turn requests away when every slot is busy; the database only needs help if it is the one near 100%.
+3. Count the time each fix needs. The autoscaling group reacts to load it has already seen, and an instance it starts takes about a minute to boot. A wave that started a few seconds ago keeps failing customers for that whole minute.
+4. Instances in a warm pool are already booted: they join in seconds, but you only get what was set aside.
+5. Shedding traffic keeps the servers responsive for the rest, but every shed request is a customer who saw an error.
+"""
+runbook_es = """
+## Las páginas fallan bajo carga
+
+1. Mira primero el número de peticiones. Si se multiplicó en pocos segundos y ni el código ni la base de datos cambiaron, al sistema le falta capacidad, no está roto.
+2. Busca la tarjeta que está llena. Los App Servers rechazan peticiones cuando todos sus slots están ocupados; la base de datos solo necesita ayuda si es ella la que está cerca del 100 %.
+3. Cuenta el tiempo que necesita cada arreglo. El grupo de autoescalado reacciona a la carga que ya vio, y una instancia que arranca tarda cerca de un minuto. Una ola que empezó hace unos segundos sigue fallando clientes durante todo ese minuto.
+4. Las instancias de un warm pool ya están arrancadas: entran en servicio en segundos, pero solo tienes las que se reservaron.
+5. Descartar tráfico mantiene los servidores ágiles para el resto, pero cada petición descartada es un cliente que vio un error.
+"""
+duration_s = 180
+onset_from_s = 20
+onset_to_s = 45
+recovered_below = 0.01
+solution = ["warm-pool"]
+
+[[incidents]]
+traffic = { x = 5.5, at = 0 }
+
+[[alerts]]
+id = "errors"
+name = "Error rate above 5%"
+name_es = "Tasa de errores por encima del 5 %"
+metric = "error_rate"
+above = 0.05
+for_s = 3
+
+[[alerts]]
+id = "app-busy"
+name = "App Servers above 90% busy"
+name_es = "App Servers por encima del 90 % de ocupación"
+metric = "busy"
+kind = "app"
+above = 0.9
+for_s = 5
+
+[[alerts]]
+id = "slow"
+name = "p95 above 200 ms"
+name_es = "p95 por encima de 200 ms"
+metric = "p95_ms"
+above = 200
+for_s = 5
+
+[[mitigations]]
+id = "warm-pool"
+name = "Bring in the warm pool (five times the App Servers)"
+name_es = "Sumar el warm pool (cinco veces los App Servers)"
+do = "scale"
+kind = "app"
+x = 5
+delay_s = 20
+
+[[mitigations]]
+id = "asg-max"
+name = "Raise the autoscaling group to 50 instances"
+name_es = "Subir el grupo de autoescalado a 50 instancias"
+do = "scale"
+kind = "app"
+x = 5
+delay_s = 60
+
+[[mitigations]]
+id = "scale-db"
+name = "Double the database instances"
+name_es = "Duplicar las instancias de la base de datos"
+do = "scale"
+kind = "sql"
+x = 2
+delay_s = 60
+
+[[mitigations]]
+id = "shed"
+name = "Shed 50% of the traffic"
+name_es = "Descartar el 50 % del tráfico"
+do = "shed"
+share = 0.5

@@ -1,0 +1,75 @@
+id = "backlog-recovery"
+number = 10
+outage = "backlog-recovery"
+title = "Order emails running late"
+title_es = "Los correos de pedidos llegan tarde"
+brief = "You're on call for the shop's background work: one RabbitMQ queue carries order confirmations and this week's thumbnail backfill, and two Celery workers write the results to S3. The backfill is paced to use the workers' spare room. Watch the dashboard, and when something goes wrong, find out what and fix it."
+brief_es = "Estás de guardia para el trabajo en segundo plano de la tienda: una cola de RabbitMQ lleva las confirmaciones de pedidos y el relleno de miniaturas de esta semana, y dos workers de Celery escriben los resultados en S3. El relleno está ajustado para aprovechar la capacidad sobrante de los workers. Vigila el panel y, cuando algo vaya mal, averigua qué es y arréglalo."
+runbook = """
+## Messages late, nothing failing
+
+1. Look at the workers' busy line. A pool that sits at 100% while the request count hasn't changed is working off a pile, not new traffic.
+2. Check whether a dependency slowed down and came back. A pile built while it was slow stays after it recovers, and the queue is first in, first out: every new message waits behind it.
+3. A pile drains only with the room the pool has to spare. A pool that runs about 90% busy has a tenth of its power for it, so the delay can last minutes. More workers add room to drain; new instances take 20 to 60 s to boot, and a warm pool about 10 s.
+4. Cards in front of the queue don't touch the pile. Shedding traffic turns customers away and counts as failures, even when it's brief.
+"""
+runbook_es = """
+## Mensajes tarde, nada falla
+
+1. Mira la línea de ocupación de los workers. Un grupo que se queda al 100 % sin que haya cambiado la cantidad de solicitudes está despachando un montón, no tráfico nuevo.
+2. Revisa si una dependencia se volvió lenta y se recuperó. El montón que se formó mientras iba lenta sigue ahí después, y la cola es FIFO: cada mensaje nuevo espera detrás de él.
+3. Un montón solo se vacía con la capacidad que le sobra al grupo. Un grupo ocupado alrededor del 90 % tiene una décima parte de su potencia para eso, así que el retraso puede durar minutos. Más workers dan margen para vaciarlo; las instancias nuevas tardan de 20 a 60 s en arrancar, y las de un pool en caliente unos 10 s.
+4. Las tarjetas que están antes de la cola no tocan el montón. Descartar tráfico rechaza clientes y cuenta como fallos, aunque sea por poco tiempo.
+"""
+duration_s = 120
+onset_from_s = 20
+onset_to_s = 45
+recovered_below = 0.01
+recovered_p95_ms = 1000
+solution = ["scale-workers"]
+
+[[incidents]]
+latency = { kind = "object", at = 0, add_ms = 2000, for = 20 }
+
+[[alerts]]
+id = "slow"
+name = "p95 above 5 s"
+name_es = "p95 por encima de 5 s"
+metric = "p95_ms"
+above = 5000
+for_s = 3
+
+[[alerts]]
+id = "workers-busy"
+name = "Workers above 99% busy"
+name_es = "Workers por encima del 99 % de ocupación"
+metric = "busy"
+kind = "worker"
+above = 0.99
+for_s = 5
+
+[[mitigations]]
+id = "scale-workers"
+name = "Triple the workers from the warm pool"
+name_es = "Triplicar los workers desde el pool en caliente"
+do = "scale"
+kind = "worker"
+x = 3
+delay_s = 10
+
+[[mitigations]]
+id = "scale-app"
+name = "Double the App Servers"
+name_es = "Duplicar los App Servers"
+do = "scale"
+kind = "app"
+x = 2
+delay_s = 30
+
+[[mitigations]]
+id = "shed-brief"
+name = "Shed 30% of the traffic for 30 s"
+name_es = "Descartar el 30 % del tráfico durante 30 s"
+do = "shed"
+share = 0.3
+for = 30

@@ -580,6 +580,14 @@ pub enum ChaosEvent {
         #[serde(default, rename = "for")]
         for_s: Option<f64>,
     },
+    /// N7: the selected cards run `x` times their instances from `at` (an operator
+    /// scaling out by hand in a game day; new instances serve once `at` is reached).
+    Scale {
+        #[serde(flatten)]
+        target: Selector,
+        x: f64,
+        at: f64,
+    },
 }
 
 fn one() -> f64 {
@@ -604,7 +612,54 @@ impl ChaosEvent {
             | ChaosEvent::Spot { at, .. }
             | ChaosEvent::CacheNodes { at, .. }
             | ChaosEvent::SchemaChange { at, .. }
+            | ChaosEvent::Scale { at, .. }
             | ChaosEvent::Cardinality { at, .. } => *at,
+        }
+    }
+
+    /// N7: the start time, to move it.
+    pub fn at_mut(&mut self) -> &mut f64 {
+        match self {
+            ChaosEvent::Kill { at, .. }
+            | ChaosEvent::Latency { at, .. }
+            | ChaosEvent::Partition { at, .. }
+            | ChaosEvent::Split { at, .. }
+            | ChaosEvent::Traffic { at, .. }
+            | ChaosEvent::Flush { at, .. }
+            | ChaosEvent::External { at, .. }
+            | ChaosEvent::ModelRate { at, .. }
+            | ChaosEvent::Deploy { at, .. }
+            | ChaosEvent::ConfigPush { at, .. }
+            | ChaosEvent::DnsOutage { at, .. }
+            | ChaosEvent::ControlPlane { at, .. }
+            | ChaosEvent::Spot { at, .. }
+            | ChaosEvent::CacheNodes { at, .. }
+            | ChaosEvent::SchemaChange { at, .. }
+            | ChaosEvent::Scale { at, .. }
+            | ChaosEvent::Cardinality { at, .. } => at,
+        }
+    }
+
+    /// N7: how long the event lasts (`None` inside: to the end of the run); `None` for an
+    /// event that is a moment (a flush, a scale).
+    pub fn for_mut(&mut self) -> Option<&mut Option<f64>> {
+        match self {
+            ChaosEvent::Kill { for_s, .. }
+            | ChaosEvent::Latency { for_s, .. }
+            | ChaosEvent::Partition { for_s, .. }
+            | ChaosEvent::Split { for_s, .. }
+            | ChaosEvent::Traffic { for_s, .. }
+            | ChaosEvent::External { for_s, .. }
+            | ChaosEvent::ModelRate { for_s, .. }
+            | ChaosEvent::Deploy { for_s, .. }
+            | ChaosEvent::ConfigPush { for_s, .. }
+            | ChaosEvent::DnsOutage { for_s, .. }
+            | ChaosEvent::ControlPlane { for_s, .. }
+            | ChaosEvent::Spot { for_s, .. }
+            | ChaosEvent::CacheNodes { for_s, .. }
+            | ChaosEvent::SchemaChange { for_s, .. }
+            | ChaosEvent::Cardinality { for_s, .. } => Some(for_s),
+            ChaosEvent::Flush { .. } | ChaosEvent::Scale { .. } => None,
         }
     }
 }

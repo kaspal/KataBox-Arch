@@ -18,6 +18,9 @@ export const queryKeys = {
   draft: (id: string) => ["author-draft", id] as const,
   assignments: (role: "student" | "teacher") => ["class-assignments", role] as const,
   classResults: (id: string) => ["class-results", id] as const,
+  gameDays: ["game-days"] as const,
+  gameDay: (id: string) => ["game-day", id] as const,
+  gameDayResults: (id: string) => ["game-day-results", id] as const,
   samples: ["samples"] as const,
   guide: ["guide"] as const,
   guidePage: (kind: string) => ["guide", kind] as const,
@@ -169,4 +172,19 @@ export function useAssignments(role: "student" | "teacher") {
 /** N6: the teacher's results table for an assignment. */
 export function useClassResults(id: string) {
   return useQuery({ queryKey: queryKeys.classResults(id), queryFn: () => api.classResults(id) });
+}
+
+/** N7: the game-day drills with the player's best scores. */
+export function useGameDays() {
+  return useQuery({ queryKey: queryKeys.gameDays, queryFn: api.gameDays });
+}
+
+/** N7: one drill's briefing (never its hidden failures). */
+export function useGameDay(id: string) {
+  return useQuery({ queryKey: queryKeys.gameDay(id), queryFn: () => api.gameDay(id) });
+}
+
+/** N7: a drill's finished plays, newest first. */
+export function useGameDayResults(id: string) {
+  return useQuery({ queryKey: queryKeys.gameDayResults(id), queryFn: () => api.gameDayResults(id) });
 }
