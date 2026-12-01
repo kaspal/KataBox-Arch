@@ -14,6 +14,7 @@ pub mod challenge;
 pub mod decide;
 pub mod flaws;
 pub mod gamedays;
+pub mod growth;
 pub mod guide;
 pub mod kbpack;
 pub mod migrate;

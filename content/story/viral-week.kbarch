@@ -1,0 +1,147 @@
+{
+  "schema_version": 4,
+  "id": "url-shortener-story-viral-week",
+  "name": "URL Shortener (story: the viral week)",
+  "problem_id": "url-shortener",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Browsers",
+      "position": {
+        "x": 260,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "nginx",
+      "label": "",
+      "position": {
+        "x": 260,
+        "y": 170
+      },
+      "props": {
+        "instances": 2
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "",
+      "position": {
+        "x": 260,
+        "y": 340
+      },
+      "props": {
+        "instances": 40
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "cache",
+      "kind": "cache",
+      "flavour": "memcached",
+      "label": "",
+      "position": {
+        "x": 0,
+        "y": 510
+      },
+      "props": {
+        "memory_gb": 16
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "db",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "",
+      "position": {
+        "x": 260,
+        "y": 510
+      },
+      "props": {
+        "failover_s": 10,
+        "shards": 2
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "db-replica",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Replica",
+      "position": {
+        "x": 520,
+        "y": 510
+      },
+      "props": {
+        "failover_s": 10,
+        "shards": 2
+      },
+      "group_id": "eu"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "client",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "lb",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e2",
+      "from": "app",
+      "to": "cache",
+      "protocol": "query"
+    },
+    {
+      "id": "e3",
+      "from": "app",
+      "to": "db",
+      "protocol": "query"
+    },
+    {
+      "id": "e4",
+      "from": "db",
+      "to": "db-replica",
+      "protocol": "replicate"
+    }
+  ],
+  "groups": [
+    {
+      "id": "eu",
+      "kind": "region",
+      "label": "eu-west",
+      "position": {
+        "x": -28,
+        "y": 126
+      },
+      "size": {
+        "w": 784,
+        "h": 484
+      },
+      "parent_id": null,
+      "region_tag": "eu"
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

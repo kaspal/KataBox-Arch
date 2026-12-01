@@ -17,6 +17,7 @@ import { api } from "@/lib/api";
 import { useDrills, useEstimateStatuses, usePaths, useProblems, useProgress, useRecentFiles, useReviewsDue, useSamples } from "@/lib/queries";
 import { ItemLink, useActivePath, useItemLabel } from "@/practice/pathItems";
 import { NumbersDeck } from "@/practice/NumbersDeck";
+import { StoryMap } from "@/story/Story";
 import { useFileActions } from "@/solve/files";
 
 // The gallery draws designs with React Flow: load it apart from Home's own code.
@@ -286,6 +287,7 @@ export function Home() {
       </header>
       <TourOffer />
       <PracticeCards />
+      <StoryMap />
       <NumbersDeck />
       <Suspense fallback={<Skeleton className="h-56 w-full" />}>
         <HomeSamples />

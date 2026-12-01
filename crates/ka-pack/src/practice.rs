@@ -26,6 +26,8 @@ pub struct Practice {
     pub outages: Vec<crate::outages::OutageDir>,
     /// N7 game-day drills (`gamedays/<id>.toml`).
     pub gamedays: Vec<crate::gamedays::DrillFile>,
+    /// N8 story mode (`story/`), when present.
+    pub story: Option<crate::growth::StoryDir>,
     /// Learning paths (`paths.toml`), in file order.
     pub paths: Vec<ka_core::paths::PathDef>,
     /// What a path may point at: the concept cards and patterns that exist (folder names).
@@ -390,6 +392,7 @@ pub fn load_practice(root: &Path, registry: &Registry) -> Result<Practice, Vec<I
         flaws: crate::flaws::load_flaws(root, registry)?,
         outages: crate::outages::load_outages(root, registry)?,
         gamedays: crate::gamedays::load_gamedays(root)?,
+        story: crate::growth::load_story(root, registry)?,
         paths: load_paths(root)?,
         concept_ids: folder_names(&root.join("concepts")),
         sample_ids: folder_names(&root.join("samples")),
@@ -403,6 +406,10 @@ pub fn validate_practice(p: &Practice, problems: &[ProblemDir], registry: &Regis
     issues.extend(crate::flaws::validate_flaws(&p.flaws, registry));
     issues.extend(crate::outages::validate_outages(&p.outages, registry));
     issues.extend(crate::gamedays::validate_gamedays(&p.gamedays, &p.outages));
+    if let Some(story) = &p.story {
+        let drills = p.gamedays.iter().map(|g| g.def.id.clone()).collect();
+        issues.extend(crate::growth::validate_story(story, &p.sample_ids, &drills));
+    }
     issues.extend(validate_paths(p, problems, registry));
     issues.extend(validate_crosslinks(p, problems, registry));
     issues
@@ -452,6 +459,21 @@ pub fn run_practice(p: &Practice, registry: &Registry, verbose: bool) -> Vec<Iss
                     println!("{d}");
                 }
             }
+        }
+        issues.extend(found);
+    }
+    if let Some(story) = &p.story {
+        let (found, _) = crate::growth::check_story(story, registry, verbose);
+        if verbose || !found.is_empty() {
+            println!(
+                "story {}: {}",
+                story.def.id,
+                if found.is_empty() {
+                    "every chapter holds, every change bites"
+                } else {
+                    "FAILED"
+                }
+            );
         }
         issues.extend(found);
     }
@@ -534,6 +556,9 @@ pub fn practice_docs(p: &Practice, registry: &Registry) -> Result<Vec<DocRow>, S
             id: o.def.id.clone(),
             json: serde_json::to_string(&doc).map_err(|e| e.to_string())?,
         });
+    }
+    if let Some(story) = &p.story {
+        rows.extend(crate::growth::story_docs(story, registry)?);
     }
     for g in &p.gamedays {
         let doc = crate::gamedays::drill_doc(g, &p.outages)?;

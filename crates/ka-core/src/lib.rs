@@ -16,6 +16,7 @@ pub mod detmath;
 pub mod estimate;
 pub mod flaw;
 pub mod gameday;
+pub mod growth;
 pub mod guide;
 pub mod interview;
 pub mod kbarch;

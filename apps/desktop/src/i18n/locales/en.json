@@ -87,7 +87,8 @@
     "import_too_large": "The progress file is too large to import.",
     "import_newer_format": "This progress file was exported by a newer version of KataBox Arch. Update the app to import it.",
     "backup_folder": "The backup folder is missing. Choose a folder in Settings → Data.",
-    "twist_locked": "This twist opens once you solve its problem."
+    "twist_locked": "This twist opens once you solve its problem.",
+    "chapter_locked": "This chapter opens once you solve the one before it."
   },
   "files": {
     "unsaved": {
@@ -2040,5 +2041,35 @@
       "recovered": "Recovered and stayed recovered"
     },
     "again": "Play it again"
+  },
+  "story": {
+    "eyebrow": "Story mode",
+    "title": "Story",
+    "chapters": "Chapters",
+    "chapter": "Chapter {{n}}",
+    "progress": "{{solved}} of {{total}} chapters solved",
+    "stop": "Chapter {{n}}: {{title}} ({{status}})",
+    "status": {
+      "locked": "Locked",
+      "open": "Open",
+      "attempted": "Attempted",
+      "solved": "Solved"
+    },
+    "continue": "Continue: chapter {{n}}, {{title}}",
+    "finished": "Every chapter solved.",
+    "all": "All chapters",
+    "best": "best {{score}}",
+    "begin": "Begin",
+    "keepGoing": "Keep going",
+    "reopen": "Open again",
+    "startFrom": "Start from your chapter {{n}} design",
+    "lockedHint": "Opens when you solve the chapter before.",
+    "lesson": "Before you start: {{title}}",
+    "lessonDone": "Watched: {{title}}",
+    "gameDay": "Game day: {{title}}",
+    "gameDayDone": "Game day played: {{title}}",
+    "gameDayLater": "A game day opens after you solve this chapter.",
+    "noneTitle": "No story here",
+    "noneBody": "This content has no story mode."
   }
 }

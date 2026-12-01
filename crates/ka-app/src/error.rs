@@ -62,6 +62,8 @@ pub enum AppErrorCode {
     ChallengeLocked,
     /// N4: a problem's twists open once the problem is solved.
     TwistLocked,
+    /// N8: a story chapter opens once the previous chapter is solved.
+    ChapterLocked,
     /// A PDF request's token is unknown, used or expired (M7b.3).
     PdfToken,
     /// This system's web view can't print to PDF (an old WebView2, or Linux for now).

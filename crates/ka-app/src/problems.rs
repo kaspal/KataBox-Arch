@@ -292,6 +292,10 @@ impl App {
         if let Some(outage) = id.strip_prefix("outage--") {
             return self.outage_row(outage).await;
         }
+        // N8: a story chapter, `story--<chapter>`, open once the chapter before is solved.
+        if let Some(chapter) = ka_core::growth::chapter_of(id) {
+            return Box::pin(self.chapter_row(chapter)).await;
+        }
         // N4: a twist of a problem, `<problem>~<twist>`, open once the problem is solved.
         if let Some((base, twist)) = ka_core::twist::split_twist_id(id) {
             return Box::pin(self.twist_row(base, twist)).await;
@@ -453,6 +457,12 @@ impl App {
             && draft.as_ref().is_none_or(|d| d.nodes.is_empty())
         {
             draft = Some(self.outage_as_it_was(outage).await?);
+        }
+        // N8: a story chapter starts from the player's best design of the chapter before.
+        if let Some(chapter) = ka_core::growth::chapter_of(id)
+            && draft.as_ref().is_none_or(|d| d.nodes.is_empty())
+        {
+            draft = self.chapter_start(chapter).await?;
         }
         // N4: a twist starts from the player's best accepted design of its problem.
         if let Some((base, _)) = ka_core::twist::split_twist_id(id)
@@ -924,16 +934,12 @@ error_rate = 0.001
         d
     }
 
-    pub(crate) async fn app() -> App {
-        app_with(None).await
-    }
-
-    async fn app_with(challenge_ratio: Option<f64>) -> App {
-        let dir = temp_dir("problems");
+    /// The demo problem's content row (also the base of the story tests).
+    pub(crate) fn demo_row(challenge_ratio: Option<f64>) -> ka_store::ProblemRow {
         let def: ProblemDef = toml::from_str(PROBLEM).unwrap();
         let r = ka_core::registry();
         let reference = String::from_utf8(crate::kbarch::to_bytes(&design(), &r).unwrap()).unwrap();
-        let row = ka_store::ProblemRow {
+        ka_store::ProblemRow {
             id: "demo".into(),
             number: 1,
             set: 1,
@@ -956,7 +962,16 @@ error_rate = 0.001
             ref_p95_ms: 30.0,
             track: "core".into(),
             challenge_ratio,
-        };
+        }
+    }
+
+    pub(crate) async fn app() -> App {
+        app_with(None).await
+    }
+
+    async fn app_with(challenge_ratio: Option<f64>) -> App {
+        let dir = temp_dir("problems");
+        let row = demo_row(challenge_ratio);
         let content = dir.join("content.db");
         ka_store::write_content(
             &content,

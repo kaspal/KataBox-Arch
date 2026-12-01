@@ -1,7 +1,7 @@
 // An in-memory backend with the same shape as `api`, for UI tests. The registry is the
 // fixture Rust exports (`src/test/fixtures/registry.json`), so tests see the real data.
 import { vi } from "vitest";
-import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, History, HistoryItem, AboutInfo, BackupStatus, ImportPreview, ImportResult, TransferCounts, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult, TradeOff, NumberCard , DesignDoc, ProblemDraft, VerifyReport, Assignment, AssignmentDraft, AssignmentView, ClassResults, HandInImport, DrillAction, DrillBriefing, DrillResultRow, DrillRun } from "@/bindings";
+import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, History, HistoryItem, AboutInfo, BackupStatus, ImportPreview, ImportResult, TransferCounts, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult, TradeOff, NumberCard , DesignDoc, ProblemDraft, VerifyReport, Assignment, AssignmentDraft, AssignmentView, ClassResults, HandInImport, DrillAction, DrillBriefing, DrillResultRow, DrillRun, StoryView } from "@/bindings";
 import { emptyDraft } from "@/test/fakeAuthor";
 import { FAKE_BRIEF, FAKE_REFERENCE, fakeJudgement } from "@/test/fakeProblems";
 import { fakeFrames } from "@/test/fakeFrames";
@@ -41,6 +41,8 @@ export type FakeOptions = {
   numbersDeck?: NumberCard[];
   /** N5: drafts in the problem editor. */
   drafts?: ProblemDraft[];
+  /** N8: the story (absent: the content has none). */
+  story?: StoryView;
   /** N6: classroom assignments by role. */
   assignments?: { student?: Assignment[]; teacher?: Assignment[] };
   /** U3: the user cancels the file or folder dialog. */
@@ -283,6 +285,8 @@ export function createFakeApi(opts: FakeOptions = {}) {
     // N3: the design document's data, and saving it (the path, as Rust would return).
     designDoc: vi.fn(async (): Promise<DesignDoc> => ({ name: "Design", problem: null, measured_on: "Normal traffic (Sandbox)", measured_on_es: "Tráfico normal (Sandbox)", cards: [], cost_month: 0, tests: [], risks: [], trade_off: null })),
     saveDesignDoc: vi.fn(async (_md: string, _images: unknown[], name: string): Promise<string | null> => (opts.dialogCancelled ? null : `C:\\docs\\${name}`)),
+    // N8: story mode (opts.story, else none).
+    story: vi.fn(async (): Promise<StoryView | null> => opts.story ?? null),
     // N7: one drill. Its run: errors of 30% from 20 s, stopping 5 s after a rollback.
     gameDays: vi.fn(async () => [{ id: "bad-deploy", number: 1, title: "Something just shipped", title_es: "Algo se acaba de desplegar", outage: "bad-deploy", plays: drillPlays.length, best: drillPlays.length ? Math.max(...drillPlays.map((r) => r.points)) : null }]),
     gameDay: vi.fn(async (id: string): Promise<DrillBriefing> => {

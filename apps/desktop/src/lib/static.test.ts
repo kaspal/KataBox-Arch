@@ -76,6 +76,7 @@ describe("i18n resources", () => {
       pdf_timeout: true,
       challenge_locked: true,
       twist_locked: true,
+      chapter_locked: true,
       dev_only: true,
       lesson_invalid: true,
       katabox_missing: true,
