@@ -1,0 +1,23 @@
+# Estimation drills for Notification Digests.
+
+[[drill]]
+id = "build-executors"
+kind = "servers"
+prompt = "A morning job builds {digests} digests. Each one takes {build_s} executor-seconds to build plus {overhead_s} s to start the task. The job must finish building in {window_s} seconds, and you want to use only half of that window. How many executors do you need?"
+prompt_es = "Un trabajo de la mañana construye {digests} resúmenes. Cada uno tarda {build_s} segundos de ejecutor en construirse más {overhead_s} s en arrancar la tarea. El trabajo tiene que terminar de construir en {window_s} segundos, y quieres usar solo la mitad de esa ventana. ¿Cuántos ejecutores necesitas?"
+inputs = { digests = 30000, build_s = 0.3, overhead_s = 0.2, window_s = 600 }
+formula = "digests * (build_s + overhead_s) / (window_s / 2)"
+unit = "count"
+solution = "30,000 × 0.5 s = 15,000 executor-seconds, spread over 300 s: {answer} executors. At 4 per Batch instance that is 12 or 13 instances. Notice the 0.2 s overhead is 40% of each task: a tiny task pays almost as much to start as to run."
+solution_es = "30 000 × 0,5 s = 15 000 segundos de ejecutor, repartidos en 300 s: {answer} ejecutores. A 4 por instancia Batch son 12 o 13 instancias. Fíjate en que la sobrecarga de 0,2 s es el 40 % de cada tarea: una tarea pequeña paga casi lo mismo por arrancar que por ejecutarse."
+
+[[drill]]
+id = "inline-wait"
+kind = "capacity"
+prompt = "Instead of a queue, each task sends its own digest and waits for the email provider, which takes {wait_s} s on a slow morning. The job has {digests} digests, each with {work_s} executor-seconds of building and start-up, on {executors} executors. How many seconds does the job take?"
+prompt_es = "En vez de una cola, cada tarea envía su propio resumen y espera al proveedor de correo, que una mañana lenta tarda {wait_s} s. El trabajo tiene {digests} resúmenes, cada uno con {work_s} segundos de ejecutor de construcción y arranque, en {executors} ejecutores. ¿Cuántos segundos tarda el trabajo?"
+inputs = { wait_s = 0.5, digests = 30000, work_s = 0.5, executors = 48 }
+formula = "digests * (work_s + wait_s) / executors"
+unit = "s"
+solution = "Each task holds its executor for 0.5 + 0.5 = 1 s, so 30,000 tasks on 48 executors take {answer} s: past a 600 s deadline. Half of that time the expensive executors are just waiting. Publish the digest to a queue instead, and the build alone takes about 312 s, whatever the provider does."
+solution_es = "Cada tarea ocupa su ejecutor 0,5 + 0,5 = 1 s, así que 30 000 tareas en 48 ejecutores tardan {answer} s: más allá de un plazo de 600 s. La mitad de ese tiempo, los ejecutores caros solo esperan. Publica el resumen en una cola, y la construcción sola tarda unos 312 s, haga lo que haga el proveedor."

@@ -1,0 +1,233 @@
+{
+  "schema_version": 4,
+  "id": "smart-home-fleet-naive",
+  "name": "Smart-home fleet (first try)",
+  "problem_id": "smart-home-fleet",
+  "nodes": [
+    {
+      "id": "devices",
+      "kind": "client",
+      "flavour": "iot_device",
+      "label": "Devices",
+      "position": {
+        "x": 500,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "phones",
+      "kind": "client",
+      "flavour": "mobile",
+      "label": "Phone app",
+      "position": {
+        "x": 1300,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "mqtt-1",
+      "kind": "mqtt",
+      "flavour": "emqx",
+      "label": "MQTT broker 1",
+      "position": {
+        "x": 0,
+        "y": 170
+      },
+      "props": {
+        "instances": 1
+      },
+      "group_id": null
+    },
+    {
+      "id": "mqtt-2",
+      "kind": "mqtt",
+      "flavour": "emqx",
+      "label": "MQTT broker 2",
+      "position": {
+        "x": 220,
+        "y": 170
+      },
+      "props": {
+        "instances": 1
+      },
+      "group_id": null
+    },
+    {
+      "id": "mqtt-3",
+      "kind": "mqtt",
+      "flavour": "emqx",
+      "label": "MQTT broker 3",
+      "position": {
+        "x": 440,
+        "y": 170
+      },
+      "props": {
+        "instances": 1
+      },
+      "group_id": null
+    },
+    {
+      "id": "mqtt-4",
+      "kind": "mqtt",
+      "flavour": "emqx",
+      "label": "MQTT broker 4",
+      "position": {
+        "x": 660,
+        "y": 170
+      },
+      "props": {
+        "instances": 1
+      },
+      "group_id": null
+    },
+    {
+      "id": "mqtt-5",
+      "kind": "mqtt",
+      "flavour": "emqx",
+      "label": "MQTT broker 5",
+      "position": {
+        "x": 880,
+        "y": 170
+      },
+      "props": {
+        "instances": 1
+      },
+      "group_id": null
+    },
+    {
+      "id": "bridge",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Telemetry ingest",
+      "position": {
+        "x": 400,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "tsdb",
+      "kind": "tsdb",
+      "flavour": "influxdb",
+      "label": "Readings",
+      "position": {
+        "x": 400,
+        "y": 510
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer",
+      "position": {
+        "x": 1300,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Command API",
+      "position": {
+        "x": 1300,
+        "y": 340
+      },
+      "props": {
+        "instances": 4
+      },
+      "group_id": null
+    },
+    {
+      "id": "db",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Devices and commands",
+      "position": {
+        "x": 1100,
+        "y": 510
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-devices-mqtt-1-publish",
+      "from": "devices",
+      "to": "mqtt-1",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-devices-mqtt-2-publish",
+      "from": "devices",
+      "to": "mqtt-2",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-devices-mqtt-3-publish",
+      "from": "devices",
+      "to": "mqtt-3",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-devices-mqtt-4-publish",
+      "from": "devices",
+      "to": "mqtt-4",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-devices-mqtt-5-publish",
+      "from": "devices",
+      "to": "mqtt-5",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-devices-bridge-http",
+      "from": "devices",
+      "to": "bridge",
+      "protocol": "http"
+    },
+    {
+      "id": "e-bridge-tsdb-query",
+      "from": "bridge",
+      "to": "tsdb",
+      "protocol": "query"
+    },
+    {
+      "id": "e-phones-lb-http",
+      "from": "phones",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e-lb-api-http",
+      "from": "lb",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api-db-query",
+      "from": "api",
+      "to": "db",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

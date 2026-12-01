@@ -1,0 +1,68 @@
+id = "video-calls-sfu"
+number = 89
+set = 6
+difficulty = "hard"
+title = "Video Calls (SFU)"
+title_es = "Videollamadas (SFU)"
+teaches = "Forward group-call video with an SFU instead of transcoding it in an MCU, and run media servers in two Regions, each able to carry every call"
+teaches_es = "Reenviar el vídeo de las llamadas en grupo con una SFU en vez de transcodificarlo en una MCU, y tener servidores de medios en dos regiones, cada una capaz de llevar todas las llamadas"
+tags = ["live-video", "connections", "regions", "capacity", "websockets"]
+
+challenge_ratio = 0.8
+[nfr]
+peak_rps = 100
+p95_ms = 400
+availability = 0.999
+budget_usd = 3500
+
+[[request_types]]
+id = "signal"
+name = "Join a call, mute, or share the screen"
+name_es = "Unirse a una llamada, silenciarse o compartir pantalla"
+share = 1.0
+route = ["edge:ws", "compute", "datastore:write"]
+key_space = 1_500
+
+[[request_types]]
+id = "media"
+name = "Participants sending and receiving video"
+name_es = "Participantes que envían y reciben vídeo"
+share = 0.0
+kind = "connection"
+route = ["edge"]
+connected = 6000
+push_rps = 1
+
+[[tests]]
+id = "normal"
+name = "A normal working afternoon"
+name_es = "Una tarde de trabajo normal"
+
+[[tests]]
+id = "sfu-restart"
+name = "A media server card restarts during a deploy"
+name_es = "Una tarjeta de servidor de medios se reinicia durante un despliegue"
+duration_s = 90
+chaos = [{ kill = { kind = "media", at = 20, for = 30 } }]
+
+[[tests]]
+id = "region-down"
+name = "The Region with the call database goes dark"
+name_es = "Se apaga la región de la base de datos de llamadas"
+hidden = true
+duration_s = 120
+chaos = [{ partition = { zone = "@primary", at = 30 } }]
+pass = { error_rate = 0.1, availability = 0.92 }
+
+[[tests]]
+id = "other-region-down"
+name = "The other Region goes dark"
+name_es = "Se apaga la otra región"
+hidden = true
+duration_s = 120
+chaos = [{ partition = { zone = "@replica", at = 30 } }]
+pass = { error_rate = 0.1, availability = 0.92 }
+
+[pass]
+error_rate = 0.001
+connected_min = 0.98

@@ -1,0 +1,121 @@
+{
+  "schema_version": 4,
+  "id": "game-asset-downloads-naive",
+  "name": "Game asset downloads (first try)",
+  "problem_id": "game-asset-downloads",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Game launchers",
+      "position": {
+        "x": 260,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "cdn",
+      "kind": "cdn",
+      "flavour": "cloudfront",
+      "label": "Download CDN",
+      "position": {
+        "x": 260,
+        "y": 170
+      },
+      "props": {
+        "ttl_s": 60
+      },
+      "group_id": null
+    },
+    {
+      "id": "files",
+      "kind": "object",
+      "flavour": "s3",
+      "label": "Patch files",
+      "position": {
+        "x": 0,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer",
+      "position": {
+        "x": 520,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Update API",
+      "position": {
+        "x": 520,
+        "y": 510
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "db",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Builds and manifests",
+      "position": {
+        "x": 520,
+        "y": 680
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-client-cdn-http",
+      "from": "client",
+      "to": "cdn",
+      "protocol": "http"
+    },
+    {
+      "id": "e-cdn-files-http",
+      "from": "cdn",
+      "to": "files",
+      "protocol": "http"
+    },
+    {
+      "id": "e-cdn-lb-http",
+      "from": "cdn",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e-lb-api-http",
+      "from": "lb",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api-db-query",
+      "from": "api",
+      "to": "db",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

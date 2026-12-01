@@ -1,0 +1,23 @@
+# Estimation drills for Polls and Voting.
+
+[[drill]]
+id = "vote-now-backlog"
+kind = "capacity"
+prompt = "When the host says \"vote now\", {spike_votes} votes a second arrive for {spike_s} seconds. Your Workers record {drain_votes} votes a second. How many votes are waiting in the queue when the burst ends?"
+prompt_es = "Cuando el presentador dice «vota ahora», llegan {spike_votes} votos por segundo durante {spike_s} segundos. Tus Workers registran {drain_votes} votos por segundo. ¿Cuántos votos esperan en la cola cuando acaba la avalancha?"
+inputs = { spike_votes = 6000, spike_s = 20, drain_votes = 3500 }
+formula = "(spike_votes - drain_votes) * spike_s"
+unit = "count"
+solution = "The queue grows by 6,000 − 3,500 = 2,500 votes every second, so after {spike_s} seconds {answer} votes are waiting. At 3,500 a second the last of them is recorded about 14 seconds later: inside a 30-second limit, and far below the queue's 100,000-message maximum depth. Nobody's vote fails; it just waits."
+solution_es = "La cola crece 6000 − 3500 = 2500 votos cada segundo, así que tras {spike_s} segundos esperan {answer} votos. A 3500 por segundo, el último se registra unos 14 segundos después: dentro de un límite de 30 segundos, y muy por debajo de la profundidad máxima de 100 000 mensajes de la cola. No falla el voto de nadie; solo espera."
+
+[[drill]]
+id = "fan-club-copies"
+kind = "qps"
+prompt = "During the burst, {spike_votes} votes a second arrive, and a {script_share} share of them comes from {accounts} fan-club accounts running scripts. How many copies a second does each of those accounts send?"
+prompt_es = "Durante la avalancha llegan {spike_votes} votos por segundo, y una fracción {script_share} de ellos viene de {accounts} cuentas de clubes de fans que usan scripts. ¿Cuántas copias por segundo envía cada una de esas cuentas?"
+inputs = { spike_votes = 6000, script_share = 0.1, accounts = 300 }
+formula = "spike_votes * script_share / accounts"
+unit = "rps"
+solution = "10% of 6,000 is 600 votes a second, spread over {accounts} accounts: {answer} copies of each account's vote every second. Two copies of the same vote in flight at once is routine at that rate, so the only safe write is one that records the vote only if none exists yet for that viewer and poll."
+solution_es = "El 10 % de 6000 son 600 votos por segundo, repartidos entre {accounts} cuentas: {answer} copias del voto de cada cuenta cada segundo. A ese ritmo, tener a la vez dos copias del mismo voto en marcha es lo normal, así que la única escritura segura es la que registra el voto solo si todavía no hay uno de ese espectador en esa encuesta."

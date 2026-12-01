@@ -1,0 +1,25 @@
+# Estimation drills for Video Calls (SFU).
+
+[[drill]]
+id = "mcu-cost"
+kind = "servers"
+prompt = "{participants} people are in calls at once, and a transcoding server (an MCU) carries {streams} streams per instance at ${price} a month. What would the media servers cost a month to carry everyone?"
+prompt_es = "Hay {participants} personas en llamadas a la vez, y un servidor que transcodifica (una MCU) lleva {streams} flujos por instancia a {price} $ al mes. ¿Cuánto costarían al mes los servidores de medios para llevar a todos?"
+inputs = { participants = 6000, streams = 8, price = 250 }
+formula = "participants / streams * price"
+unit = "count"
+tolerance = 0.05
+solution = "{participants} / {streams} = 750 instances, and 750 × ${price} = ${answer} a month, more than 50 times the $3,500 budget. Transcoding every participant's video is the expensive part; forwarding it as it is (an SFU) carries 500 per instance for $70."
+solution_es = "{participants} / {streams} = 750 instancias, y 750 × {price} $ = {answer} $ al mes, más de 50 veces el presupuesto de 3500 $. Transcodificar el vídeo de cada participante es lo caro; reenviarlo tal cual (una SFU) lleva 500 por instancia por 70 $."
+
+[[drill]]
+id = "sfu-per-region"
+kind = "capacity"
+prompt = "Each Region must carry all {participants} participants on its own when the other goes dark, and one SFU instance carries {streams} streams. How many instances does each Region need to stay at {fill} of its capacity after a takeover?"
+prompt_es = "Cada región tiene que llevar sola a los {participants} participantes cuando la otra se apaga, y una instancia SFU lleva {streams} flujos. ¿Cuántas instancias necesita cada región para quedarse al {fill} de su capacidad tras un relevo?"
+inputs = { participants = 6000, streams = 500, fill = 0.8 }
+formula = "participants / (streams * fill)"
+unit = "count"
+tolerance = 0.05
+solution = "{participants} / ({streams} × {fill}) = {answer} instances per Region, 30 in all at $70: $2,100 a month. On a normal afternoon each Region is only 40% full; that spare half is what lets either one take over the other's calls."
+solution_es = "{participants} / ({streams} × {fill}) = {answer} instancias por región, 30 en total a 70 $: 2100 $ al mes. En una tarde normal cada región solo está llena al 40 %; esa mitad libre es la que permite a cualquiera de las dos tomar el relevo de las llamadas de la otra."

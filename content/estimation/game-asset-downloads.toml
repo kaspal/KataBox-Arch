@@ -1,0 +1,23 @@
+# Estimation drills for Game Asset Downloads.
+
+[[drill]]
+id = "patch-day-bandwidth"
+kind = "bandwidth"
+prompt = "On patch day, players download {rps} chunks a second, of {chunk_mb} MB each. How many gigabits a second leave the CDN?"
+prompt_es = "El día del parche, los jugadores descargan {rps} trozos por segundo, de {chunk_mb} MB cada uno. ¿Cuántos gigabits por segundo salen de la CDN?"
+inputs = { rps = 58200, chunk_mb = 8 }
+formula = "rps * chunk_mb * 8 / 1000"
+unit = "Gbps"
+solution = "{rps} × {chunk_mb} MB is about 466 GB a second, × 8 bits = {answer} Gbps, almost 4 Tbps. No origin can send that: it only works if nearly every chunk leaves from the edge, and the origin sends each chunk to the edge once."
+solution_es = "{rps} × {chunk_mb} MB son unos 466 GB por segundo, × 8 bits = {answer} Gbps, casi 4 Tbps. Ningún origen puede enviar eso: solo funciona si casi todos los trozos salen del borde, y el origen envía cada trozo al borde una vez."
+
+[[drill]]
+id = "origin-reads"
+kind = "qps"
+prompt = "On patch day, players ask for {rps} chunks a second. With a CDN TTL of one minute, about {miss_pct}% of the requests still miss and go to object storage. How many reads a second reach it?"
+prompt_es = "El día del parche, los jugadores piden {rps} trozos por segundo. Con un TTL de la CDN de un minuto, en torno al {miss_pct} % de las peticiones siguen fallando y van al almacenamiento de objetos. ¿Cuántas lecturas por segundo le llegan?"
+inputs = { rps = 58200, miss_pct = 29 }
+formula = "rps * miss_pct / 100"
+unit = "rps"
+solution = "{rps} × {miss_pct}% = {answer} reads a second, about all S3 can serve in this model: in the test it is 99% busy and drops reads. With a TTL of a week the misses fall to about 5%, near 3,000 a second, because a chunk then misses once instead of once a minute."
+solution_es = "{rps} × {miss_pct} % = {answer} lecturas por segundo, más o menos todo lo que S3 puede servir en este modelo: en la prueba está ocupado al 99 % y descarta lecturas. Con un TTL de una semana los fallos bajan a un 5 %, cerca de 3000 por segundo, porque entonces un trozo falla una vez en lugar de una vez por minuto."

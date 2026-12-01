@@ -1,0 +1,24 @@
+# Estimation drills for Online Auction.
+
+[[drill]]
+id = "closing-pushes"
+kind = "qps"
+prompt = "{watchers} bidders watch auctions, and each one receives a new top bid on average {push_rps} times a second. In the last seconds of the big auctions everything goes up {spike_x} times. How many messages a second must the push gateways send then?"
+prompt_es = "{watchers} pujadores siguen subastas, y cada uno recibe una nueva puja máxima de media {push_rps} veces por segundo. En los últimos segundos de las grandes subastas todo se multiplica por {spike_x}. ¿Cuántos mensajes por segundo tienen que enviar entonces los gateways de envío?"
+inputs = { watchers = 300000, push_rps = 0.2, spike_x = 5 }
+formula = "watchers * push_rps * spike_x"
+unit = "rps"
+solution = "{watchers} × {push_rps} = 60,000 messages a second on a normal evening, × {spike_x} = {answer} at the close. The number of connections doesn't change, but the messages do: gateways sized for the connections fall behind exactly when the price matters most."
+solution_es = "{watchers} × {push_rps} = 60 000 mensajes por segundo en una tarde normal, × {spike_x} = {answer} en el cierre. El número de conexiones no cambia, pero los mensajes sí: unos gateways dimensionados para las conexiones se quedan atrás justo cuando el precio más importa."
+
+[[drill]]
+id = "push-gateways"
+kind = "servers"
+prompt = "At the close the site pushes {msgs_per_s} messages a second. A Socket.IO instance sends {per_instance} messages a second, and you want it no more than {target_busy} busy. How many instances do you need?"
+prompt_es = "En el cierre el sitio envía {msgs_per_s} mensajes por segundo. Una instancia de Socket.IO envía {per_instance} mensajes por segundo, y quieres que no pase de una ocupación de {target_busy}. ¿Cuántas instancias necesitas?"
+inputs = { msgs_per_s = 300000, per_instance = 50000, target_busy = 0.7 }
+formula = "msgs_per_s / (per_instance * target_busy)"
+unit = "count"
+tolerance = 0.1
+solution = "{msgs_per_s} / ({per_instance} × {target_busy}) = {answer}, so about 9 instances. 3 would hold the 300,000 connections, and 4 carry a normal evening's pushes, but at the close 4 instances send 200,000 a second against 300,000 arriving, and the new top bids queue for seconds."
+solution_es = "{msgs_per_s} / ({per_instance} × {target_busy}) = {answer}, así que unas 9 instancias. 3 bastarían para mantener las 300 000 conexiones, y 4 llevan los envíos de una tarde normal, pero en el cierre 4 instancias envían 200 000 por segundo frente a 300 000 que llegan, y las nuevas pujas máximas esperan segundos en cola."

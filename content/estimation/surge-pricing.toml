@@ -1,0 +1,24 @@
+# Estimation drills for Surge Pricing.
+
+[[drill]]
+id = "recompute-connections"
+kind = "servers"
+prompt = "When a concert ends, {checks_rps} price checks arrive a second, and each one counts the area's last minute in SQL, holding a connection for {query_s} s. A PostgreSQL card has {connections} connections. How many cards would it take just to hold those queries, with every connection busy?"
+prompt_es = "Cuando termina un concierto llegan {checks_rps} consultas de precio por segundo, y cada una cuenta el último minuto de la zona en SQL, ocupando una conexión durante {query_s} s. Una tarjeta PostgreSQL tiene {connections} conexiones. ¿Cuántas tarjetas harían falta solo para sostener esas consultas, con todas las conexiones ocupadas?"
+inputs = { checks_rps = 7200, query_s = 0.02, connections = 100 }
+formula = "checks_rps * query_s / connections"
+unit = "count"
+tolerance = 0.1
+solution = "{checks_rps} × {query_s} s = 144 queries in flight at once, and 144 / {connections} = {answer} cards before any headroom. One card can't, and a second one puts the design over the budget, all to recompute 3,000 numbers that change every few seconds."
+solution_es = "{checks_rps} × {query_s} s = 144 consultas en curso a la vez, y 144 / {connections} = {answer} tarjetas sin ningún margen. Una tarjeta no puede, y una segunda deja el diseño por encima del presupuesto, todo para recalcular 3000 números que cambian cada pocos segundos."
+
+[[drill]]
+id = "results-per-second"
+kind = "qps"
+prompt = "A sliding window refreshes the count of each of {areas} areas every {slide_s} seconds. How many results a second does the Stream Processor write to the cache, at most, if every area has events?"
+prompt_es = "Una ventana deslizante renueva el recuento de cada una de las {areas} zonas cada {slide_s} segundos. ¿Cuántos resultados por segundo escribe el Stream Processor en la caché, como mucho, si todas las zonas tienen eventos?"
+inputs = { areas = 3000, slide_s = 10 }
+formula = "areas / slide_s"
+unit = "rps"
+solution = "{areas} / {slide_s} s = {answer} writes a second on average, against 2,400 price checks a second that become plain reads. They arrive together when a slide ends, though: a burst of up to {areas} writes, which is why the reference uses a multi-threaded cache."
+solution_es = "{areas} / {slide_s} s = {answer} escrituras por segundo de media, frente a 2400 consultas de precio por segundo que se convierten en lecturas simples. Pero llegan juntas cuando termina un desplazamiento: una ráfaga de hasta {areas} escrituras, y por eso la referencia usa una caché multihilo."

@@ -1,0 +1,103 @@
+{
+  "schema_version": 4,
+  "id": "video-calls-sfu-naive",
+  "name": "Video calls (first try)",
+  "problem_id": "video-calls-sfu",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Call Participants",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Signalling LB",
+      "position": {
+        "x": 304,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "sig",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Signalling",
+      "position": {
+        "x": 608,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "rooms",
+      "kind": "nosql",
+      "flavour": "dynamodb",
+      "label": "Rooms",
+      "position": {
+        "x": 912,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "mcu",
+      "kind": "media",
+      "flavour": "wowza",
+      "label": "Call Mixer (MCU)",
+      "position": {
+        "x": 304,
+        "y": 112
+      },
+      "props": {
+        "instances": 10
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-client-lb-ws",
+      "from": "client",
+      "to": "lb",
+      "protocol": "ws"
+    },
+    {
+      "id": "e-lb-sig-http",
+      "from": "lb",
+      "to": "sig",
+      "protocol": "http"
+    },
+    {
+      "id": "e-sig-rooms-query",
+      "from": "sig",
+      "to": "rooms",
+      "protocol": "query"
+    },
+    {
+      "id": "e-client-mcu-http",
+      "from": "client",
+      "to": "mcu",
+      "protocol": "http"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

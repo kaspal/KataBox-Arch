@@ -1,0 +1,109 @@
+{
+  "schema_version": 4,
+  "id": "notification-digests-reference",
+  "name": "Notification Digests (reference)",
+  "problem_id": "notification-digests",
+  "nodes": [
+    {
+      "id": "cron",
+      "kind": "scheduler",
+      "flavour": "cron",
+      "label": "6:50 trigger",
+      "position": {
+        "x": 260,
+        "y": 0
+      },
+      "props": {
+        "interval_s": 86400
+      },
+      "group_id": null
+    },
+    {
+      "id": "build",
+      "kind": "batch",
+      "flavour": "spark_emr",
+      "label": "Digest builders",
+      "position": {
+        "x": 260,
+        "y": 170
+      },
+      "props": {
+        "instances": 12
+      },
+      "group_id": null
+    },
+    {
+      "id": "db",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Notifications DB",
+      "position": {
+        "x": 440,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "queue",
+      "kind": "queue",
+      "flavour": "rabbitmq",
+      "label": "Outgoing digests",
+      "position": {
+        "x": 100,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "senders",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Digest senders",
+      "position": {
+        "x": 100,
+        "y": 510
+      },
+      "props": {
+        "instances": 3,
+        "concurrency": 16,
+        "service_ms": 10
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "cron",
+      "to": "build",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "build",
+      "to": "db",
+      "protocol": "query"
+    },
+    {
+      "id": "e2",
+      "from": "build",
+      "to": "queue",
+      "protocol": "publish"
+    },
+    {
+      "id": "e3",
+      "from": "queue",
+      "to": "senders",
+      "protocol": "consume"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

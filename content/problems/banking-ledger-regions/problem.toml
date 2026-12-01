@@ -1,0 +1,60 @@
+id = "banking-ledger-regions"
+number = 90
+set = 6
+difficulty = "hard"
+title = "Core Banking Ledger Across Regions"
+title_es = "Libro mayor bancario en varias regiones"
+teaches = "Commit every posting to a quorum across three Regions so losing one loses no money, and fence the cut-off side so a split can't create two ledgers"
+teaches_es = "Confirmar cada apunte en un quórum de tres regiones para que perder una no pierda dinero, y aislar con fencing el lado cortado para que una partición no cree dos libros mayores"
+tags = ["regions", "replication", "failover", "quorum", "split-brain"]
+replication_loss = true
+
+challenge_ratio = 0.6
+[nfr]
+peak_rps = 2000
+p95_ms = 800
+availability = 0.999
+budget_usd = 2600
+
+[[request_types]]
+id = "balance"
+name = "Read an account's balance"
+name_es = "Leer el saldo de una cuenta"
+share = 0.7
+route = ["edge?", "compute", "datastore:sql"]
+key_space = 10_000_000
+
+[[request_types]]
+id = "post"
+name = "Post a transfer"
+name_es = "Registrar una transferencia"
+share = 0.3
+route = ["edge?", "compute", "lock:coord?", "datastore:write:sql"]
+key_space = 10_000_000
+
+[[tests]]
+id = "normal"
+name = "A normal business day"
+name_es = "Un día laborable normal"
+
+[[tests]]
+id = "region-lost"
+name = "The primary's Region goes dark"
+name_es = "Se apaga la región del primario"
+hidden = true
+duration_s = 120
+chaos = [{ partition = { zone = "@primary", at = 30 } }]
+pass = { lost = 0, error_rate = 0.1, availability = 0.9, p95_ms = 1000 }
+
+[[tests]]
+id = "region-split"
+name = "The primary's Region is cut off for 30 s"
+name_es = "La región del primario queda aislada 30 s"
+hidden = true
+duration_s = 90
+chaos = [{ split = { zone = "@primary", at = 20, for = 30 } }]
+pass = { conflicts = 0, error_rate = 0.06, availability = 0.94, p95_ms = 1000 }
+
+[pass]
+error_rate = 0.001
+lost = 0

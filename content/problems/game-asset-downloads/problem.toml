@@ -1,0 +1,50 @@
+id = "game-asset-downloads"
+number = 78
+set = 6
+difficulty = "easy"
+title = "Game Asset Downloads"
+title_es = "Descargas de recursos de juegos"
+teaches = "Chunks that never change under their name belong at the edge for a long time: a short CDN TTL sends the long tail of a huge catalog back to the origin, and patch day multiplies it"
+teaches_es = "Los trozos que nunca cambian bajo su nombre deben quedarse en el borde mucho tiempo: un TTL corto en la CDN devuelve al origen la cola larga de un catálogo enorme, y el día del parche la multiplica"
+tags = ["cdn", "caching", "ttl", "bursts"]
+
+[nfr]
+peak_rps = 3000
+p95_ms = 200
+availability = 0.999
+budget_usd = 15000
+
+[[request_types]]
+id = "chunk"
+name = "Download a file chunk"
+name_es = "Descargar un trozo de archivo"
+share = 0.97
+route = ["edge?", "datastore:object"]
+key_space = 2_000_000
+key_skew = { zipf = 0.9 }
+cacheable = true
+
+[[request_types]]
+id = "check"
+name = "Check for updates"
+name_es = "Buscar actualizaciones"
+share = 0.03
+route = ["edge?", "compute", "datastore"]
+key_space = 20_000
+key_skew = { zipf = 0.9 }
+
+[[tests]]
+id = "normal"
+name = "A normal evening"
+name_es = "Una tarde normal"
+
+[[tests]]
+id = "patch-day"
+name = "Patch day"
+name_es = "Día de parche"
+hidden = true
+duration_s = 120
+type_multipliers = { chunk = 20, check = 4 }
+
+[pass]
+error_rate = 0.001

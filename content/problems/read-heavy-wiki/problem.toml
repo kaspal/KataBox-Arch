@@ -1,0 +1,75 @@
+id = "read-heavy-wiki"
+number = 76
+set = 6
+difficulty = "easy"
+title = "Read-Heavy Wiki"
+title_es = "Wiki con muchas lecturas"
+teaches = "Serve anonymous readers from a CDN, signed-in readers from a cache in front of SQL, and write every edit through to that cache"
+teaches_es = "Servir a los lectores anónimos desde una CDN, a los que han iniciado sesión desde una caché delante de SQL, y escribir cada edición también en esa caché"
+tags = ["cdn", "caching", "read-heavy", "staleness"]
+
+[nfr]
+peak_rps = 4000
+read_ratio = 0.998
+p95_ms = 150
+availability = 0.999
+budget_usd = 14000
+
+[[request_types]]
+id = "view"
+name = "Read an article (anonymous)"
+name_es = "Leer un artículo (anónimo)"
+share = 0.858
+route = ["edge?", "compute", "cache?", "datastore:sql"]
+key_space = 1_000_000
+key_skew = { zipf = 1.0 }
+cacheable = true
+payload_kb = 48
+value_kb = 48
+
+[[request_types]]
+id = "member-view"
+name = "Read an article (signed in)"
+name_es = "Leer un artículo (con sesión iniciada)"
+share = 0.14
+route = ["edge?", "compute", "cache?", "datastore:sql"]
+key_space = 1_000_000
+key_skew = { zipf = 1.0 }
+payload_kb = 48
+value_kb = 48
+
+[[request_types]]
+id = "edit"
+name = "Save an edit"
+name_es = "Guardar una edición"
+share = 0.002
+route = ["edge?", "compute", "datastore:write:sql", "cache:write?"]
+key_space = 1_000_000
+key_skew = { zipf = 1.0 }
+payload_kb = 48
+value_kb = 48
+
+[[tests]]
+id = "normal"
+name = "A normal evening"
+name_es = "Una tarde normal"
+
+[[tests]]
+id = "breaking"
+name = "A famous person dies"
+name_es = "Muere una persona famosa"
+hidden = true
+traffic = { spike = { at = 15, x = 6, for = 30 } }
+key_skew_override = { zipf = 1.3 }
+
+[[tests]]
+id = "edit-rush"
+name = "Editors rush to update the story"
+name_es = "Los editores corren a actualizar la noticia"
+hidden = true
+type_multipliers = { edit = 10, member-view = 2 }
+key_skew_override = { zipf = 1.3 }
+
+[pass]
+error_rate = 0.005
+stale_rate = 0.02
