@@ -1,0 +1,61 @@
+id = "de-metric-rollups"
+number = 24
+set = 2
+track = "de"
+difficulty = "easy"
+title = "Metric Rollups (Downsampling)"
+title_es = "Agregados de métricas (downsampling)"
+teaches = "Keep raw points in the time-series database for recent detail, and let a stream processor write per-minute rollups that long-range dashboards read instead of scanning a month of raw points"
+teaches_es = "Guardar los puntos en bruto en la base de series temporales para el detalle reciente, y dejar que un procesador de streams escriba agregados por minuto que los paneles de rango largo leen en vez de recorrer un mes de puntos en bruto"
+tags = ["time-series", "stream-processing", "aggregation", "read-heavy"]
+requires = ["tsdb"]
+
+challenge_ratio = 0.8
+[nfr]
+peak_rps = 1100
+p95_ms = 500
+availability = 0.999
+budget_usd = 1400
+
+[[request_types]]
+id = "push"
+name = "A host agent pushes a batch of points"
+name_es = "El agente de un servidor envía un lote de puntos"
+share = 0.9
+route = ["edge?", "compute", "broker?", "worker:streamproc", "datastore:write:tsdb", "datastore:write:sql|datastore:write:nosql?"]
+key_space = 10000
+measure = "completion"
+
+[[request_types]]
+id = "day"
+name = "Load a 6-hour dashboard panel"
+name_es = "Cargar un panel de 6 horas"
+share = 0.09
+route = ["edge?", "compute", "datastore:tsdb|datastore:sql|datastore:nosql"]
+key_space = 10000
+span_h = 6
+
+[[request_types]]
+id = "month"
+name = "Load a 30-day dashboard panel"
+name_es = "Cargar un panel de 30 días"
+share = 0.01
+route = ["edge?", "compute", "datastore:tsdb|datastore:sql|datastore:nosql"]
+key_space = 10000
+span_h = 720
+
+[[tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[tests]]
+id = "review"
+name = "Capacity review: everyone opens the 30-day dashboards"
+name_es = "Revisión de capacidad: todo el mundo abre los paneles de 30 días"
+hidden = true
+type_multipliers = { month = 6 }
+
+[pass]
+error_rate = 0.001
+lost = 0

@@ -1,0 +1,56 @@
+id = "de-reverse-etl"
+number = 22
+set = 2
+track = "de"
+difficulty = "easy"
+title = "Reverse ETL to a CRM"
+title_es = "ETL inverso hacia un CRM"
+teaches = "Pace a reverse-ETL sync to the CRM's rate limit with the connector's slots, and let the queue hold a burst instead of sending it as fast as the connector can"
+teaches_es = "Ajustar el ritmo de una sincronización de ETL inverso al límite del CRM con los huecos del conector, y dejar que la cola guarde una ráfaga en vez de enviarla tan rápido como pueda el conector"
+tags = ["etl", "rate-limits", "queues", "external-providers", "data-warehouse"]
+requires = ["connector", "warehouse"]
+
+# Real time, not scaled. A request is one batch of up to 100 customer records: the connector
+# reads it from the warehouse and upserts it with one CRM API call. The connector's "API rate
+# limit" prop is not simulated; the pace is set by its slots, which is what the problem teaches.
+
+[nfr]
+peak_rps = 4
+p95_ms = 30000
+availability = 0.999
+budget_usd = 2200
+
+[[externals]]
+name = "crm"
+median_ms = 250
+p99_ms = 1500
+rate_limit = 10
+
+[[request_types]]
+id = "batch"
+name = "Sync a batch of changed accounts"
+name_es = "Sincronizar un lote de cuentas cambiadas"
+share = 1.0
+route = ["broker", "worker:connector", "datastore:warehouse", "external:crm"]
+source = "scheduler"
+key_space = 500000
+measure = "completion"
+
+[[tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[tests]]
+id = "rescore"
+name = "A new churn model rescores every customer: 4 times the batches for 30 s"
+name_es = "Un nuevo modelo de abandono recalcula a todos los clientes: 4 veces los lotes durante 30 s"
+hidden = true
+duration_s = 150
+traffic = { spike = { at = 20, x = 4, for = 30 } }
+pass = { p95_ms = 60000 }
+
+[pass]
+error_rate = 0.001
+lost = 0
+dead_lettered = 0

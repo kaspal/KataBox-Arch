@@ -1,0 +1,25 @@
+# Estimation drills for Geo Tiles Pipeline.
+
+[[drill]]
+id = "hot-cell"
+kind = "capacity"
+prompt = "A render is {work_s} executor-seconds of work, and the densest city's cell holds {hot_percent}% of it in one task. How many seconds is that task on its own executor?"
+prompt_es = "Un renderizado son {work_s} segundos-ejecutor de trabajo, y la celda de la ciudad más densa tiene el {hot_percent} % en una tarea. ¿Cuántos segundos dura esa tarea en su ejecutor?"
+inputs = { work_s = 2700, hot_percent = 13.4 }
+formula = "work_s * hot_percent / 100"
+unit = "s"
+tolerance = 0.1
+solution = "{work_s} × {hot_percent}% ≈ {answer} s, more than the 300 s deadline before any noise. No number of nodes helps: the cell must be split (salted) into pieces that run on different executors."
+solution_es = "{work_s} × {hot_percent} % ≈ {answer} s, más que el plazo de 300 s antes de cualquier ruido. Ningún número de nodos ayuda: la celda tiene que dividirse (salting) en piezas que corran en ejecutores distintos."
+
+[[drill]]
+id = "cdn-monthly"
+kind = "qps"
+prompt = "Map apps load {rps} tiles a second, all month ({seconds} s), and the CDN charges ${price} per million requests. About how many dollars a month is the CDN?"
+prompt_es = "Las apps de mapas cargan {rps} teselas por segundo, todo el mes ({seconds} s), y la CDN cobra {price} $ por millón de peticiones. ¿Cuántos dólares al mes cuesta más o menos la CDN?"
+inputs = { rps = 500, price = 1, seconds = 2628000 }
+formula = "rps * seconds / 1000000 * price"
+unit = "count"
+tolerance = 0.1
+solution = "{rps} × {seconds} s ≈ 1,314 million requests, about ${answer} a month: most of the bill. It buys a p95 of about 14 ms whatever the bucket does, and cuts the bucket's reads to the CDN's misses."
+solution_es = "{rps} × {seconds} s ≈ 1314 millones de peticiones, unos {answer} $ al mes: la mayor parte de la factura. Compra un p95 de unos 14 ms haga lo que haga el bucket, y reduce las lecturas del bucket a los fallos de la CDN."

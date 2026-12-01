@@ -1,0 +1,23 @@
+# Estimation drills for Slowly Changing Dimensions.
+
+[[drill]]
+id = "merge-nodes"
+kind = "servers"
+prompt = "A CRM import sends {rate} customer changes a second. Each merge into the warehouse takes {merge_s} s, and a Redshift node takes {per_node} merges at once. How many nodes are just enough to keep up?"
+prompt_es = "Una importación del CRM envía {rate} cambios de clientes por segundo. Cada fusión en el almacén tarda {merge_s} s, y un nodo de Redshift acepta {per_node} fusiones a la vez. ¿Cuántos nodos bastan justo para no quedarse atrás?"
+inputs = { rate = 100, merge_s = 0.3, per_node = 8 }
+formula = "rate * merge_s / per_node"
+unit = "count"
+solution = "100 × 0.3 s = 30 merges in flight, over 8 per node: {answer} nodes, so 4 at 94% busy, with no room for a backlog. The reference uses 5 nodes, 40 processor slots and 40 partitions, about 39% busy during the import."
+solution_es = "100 × 0,3 s = 30 fusiones en curso, entre 8 por nodo: {answer} nodos, así que 4 ocupados al 94 %, sin sitio para una cola. La referencia usa 5 nodos, 40 huecos del procesador y 40 particiones, ocupados en torno al 39 % durante la importación."
+
+[[drill]]
+id = "replay-before-checkpoint"
+kind = "capacity"
+prompt = "A merge job checkpoints every 60 s and crashes {crash_s} s after it started, before its first checkpoint. Changes arrive at {rate} a second. Without an idempotent merge, how many changes are merged twice?"
+prompt_es = "Un trabajo de fusión hace un checkpoint cada 60 s y se cae {crash_s} s después de arrancar, antes de su primer checkpoint. Los cambios llegan a {rate} por segundo. Sin una fusión idempotente, ¿cuántos cambios se fusionan dos veces?"
+inputs = { crash_s = 50, rate = 20 }
+formula = "crash_s * rate"
+unit = "count"
+solution = "Everything since the start is replayed: 50 s × 20 = {answer} changes, each a customer with two current versions. A 10 s checkpoint cuts it to at most 200; only a merge keyed by the change's log position makes it zero."
+solution_es = "Se repite todo desde el principio: 50 s × 20 = {answer} cambios, cada uno un cliente con dos versiones actuales. Un checkpoint de 10 s lo reduce a 200 como mucho; solo una fusión con la posición del cambio en el log como clave lo deja en cero."

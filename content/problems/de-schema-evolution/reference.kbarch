@@ -1,0 +1,126 @@
+{
+  "schema_version": 4,
+  "id": "de-schema-evolution-reference",
+  "name": "Schema registry checked at publish (reference)",
+  "problem_id": "de-schema-evolution",
+  "nodes": [
+    {
+      "id": "couriers",
+      "kind": "client",
+      "flavour": "mobile",
+      "label": "Courier and restaurant apps",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer",
+      "position": {
+        "x": 0,
+        "y": 160
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "orders",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Order service",
+      "position": {
+        "x": 0,
+        "y": 320
+      },
+      "props": {
+        "instances": 2
+      },
+      "group_id": null
+    },
+    {
+      "id": "events",
+      "kind": "stream",
+      "flavour": "kafka",
+      "label": "Order events",
+      "position": {
+        "x": 0,
+        "y": 480
+      },
+      "props": {
+        "partitions": 96,
+        "schema_check": true
+      },
+      "group_id": null
+    },
+    {
+      "id": "tracker",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Tracking updater",
+      "position": {
+        "x": 0,
+        "y": 640
+      },
+      "props": {
+        "instances": 12
+      },
+      "group_id": null
+    },
+    {
+      "id": "tracking",
+      "kind": "nosql",
+      "flavour": "dynamodb",
+      "label": "Order tracking table",
+      "position": {
+        "x": 0,
+        "y": 800
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-couriers-lb-http",
+      "from": "couriers",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e-lb-orders-http",
+      "from": "lb",
+      "to": "orders",
+      "protocol": "http"
+    },
+    {
+      "id": "e-orders-events-publish",
+      "from": "orders",
+      "to": "events",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-events-tracker-consume",
+      "from": "events",
+      "to": "tracker",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-tracker-tracking-query",
+      "from": "tracker",
+      "to": "tracking",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

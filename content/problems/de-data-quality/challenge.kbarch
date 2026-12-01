@@ -1,0 +1,70 @@
+{
+  "schema_version": 4,
+  "id": "de-data-quality-challenge",
+  "name": "Checks over a day-partitioned table",
+  "problem_id": "de-data-quality",
+  "nodes": [
+    {
+      "id": "trigger",
+      "kind": "scheduler",
+      "flavour": "temporal",
+      "label": "Load landed trigger",
+      "position": {
+        "x": 260,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "checks",
+      "kind": "batch",
+      "flavour": "spark_emr",
+      "label": "Quality checks",
+      "position": {
+        "x": 260,
+        "y": 170
+      },
+      "props": {
+        "instances": 1
+      },
+      "group_id": null
+    },
+    {
+      "id": "orders",
+      "kind": "lakehouse",
+      "flavour": "iceberg",
+      "label": "Orders table",
+      "position": {
+        "x": 260,
+        "y": 340
+      },
+      "props": {
+        "partitioning": "day",
+        "stored_tb": 4.4
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-trigger-checks-http",
+      "from": "trigger",
+      "to": "checks",
+      "protocol": "http"
+    },
+    {
+      "id": "e-checks-orders-query",
+      "from": "checks",
+      "to": "orders",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 0.8
+  }
+}

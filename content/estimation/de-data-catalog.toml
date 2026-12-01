@@ -1,0 +1,25 @@
+# Estimation drills for Data Catalog.
+
+[[drill]]
+id = "like-connections"
+kind = "capacity"
+prompt = "On Monday morning, {rate} catalog searches arrive a second. On the SQL Database each one is a LIKE scan that holds a connection for about {scan_s} s. How many connections are busy at once, on average?"
+prompt_es = "El lunes por la mañana llegan {rate} búsquedas al catálogo por segundo. En la Base de datos SQL cada una es un escaneo LIKE que ocupa una conexión unos {scan_s} s. ¿Cuántas conexiones están ocupadas a la vez, de media?"
+inputs = { rate = 562, scan_s = 0.2 }
+formula = "rate * scan_s"
+unit = "count"
+tolerance = 0.05
+solution = "{rate} × {scan_s} s ≈ {answer} connections. A PostgreSQL card runs 100 at once, so the searches queue and then fail. On a Search Index, at about 0.02 s a search, the same traffic keeps about 11 of its 26 threads busy."
+solution_es = "{rate} × {scan_s} s ≈ {answer} conexiones. Una tarjeta PostgreSQL ejecuta 100 a la vez, así que las búsquedas se encolan y luego fallan. En un Índice de búsqueda, a unos 0,02 s por búsqueda, el mismo tráfico mantiene ocupados unos 11 de sus 26 hilos."
+
+[[drill]]
+id = "crawler-slots"
+kind = "servers"
+prompt = "A new warehouse is connected and the catalog crawls {rate} tables a second. A crawl holds a connector slot for about {crawl_s} s (the source's metadata API plus the write). You want the crawlers at most {target_pct}% busy. How many slots do you need?"
+prompt_es = "Se conecta un almacén de datos nuevo y el catálogo rastrea {rate} tablas por segundo. Un rastreo ocupa un hueco del conector unos {crawl_s} s (la API de metadatos de la fuente más la escritura). Quieres los rastreadores ocupados como mucho al {target_pct} %. ¿Cuántos huecos necesitas?"
+inputs = { rate = 125, crawl_s = 0.3, target_pct = 70 }
+formula = "rate * crawl_s / (target_pct / 100)"
+unit = "count"
+tolerance = 0.1
+solution = "{rate} × {crawl_s} s ≈ 38 crawls in flight, and at {target_pct}% busy that is {answer} slots. Two Kafka Connect instances with a concurrency of 32 give 64. With 32 slots the crawls queue, and the p95 reaches about 16 s."
+solution_es = "{rate} × {crawl_s} s ≈ 38 rastreos en curso, y con una ocupación del {target_pct} % eso son {answer} huecos. Dos instancias de Kafka Connect con una concurrencia de 32 dan 64. Con 32 huecos los rastreos se encolan, y el p95 llega a unos 16 s."

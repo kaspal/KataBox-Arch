@@ -1,0 +1,74 @@
+id = "de-data-catalog"
+number = 26
+set = 2
+track = "de"
+difficulty = "easy"
+title = "Data Catalog"
+title_es = "Catálogo de datos"
+teaches = "Fill a search index with the metadata that connectors crawl from every source, and search the catalog there instead of scanning a SQL table with LIKE"
+teaches_es = "Llenar un índice de búsqueda con los metadatos que los conectores rastrean en cada fuente, y buscar en el catálogo ahí en vez de recorrer una tabla SQL con LIKE"
+tags = ["search", "scheduler", "external-providers", "freshness"]
+requires = ["connector"]
+
+# No challenge: the search found nothing under 80% of the reference (best $555, 86%).
+
+[nfr]
+peak_rps = 250
+p95_ms = 1000
+availability = 0.999
+budget_usd = 900
+
+# The sources' metadata APIs (warehouse information schemas, database catalogs, lake table
+# metadata), called by the crawling connectors.
+[[externals]]
+name = "sources"
+median_ms = 150
+p99_ms = 1200
+
+[[request_types]]
+id = "search"
+name = "Search the catalog"
+name_es = "Buscar en el catálogo"
+share = 0.9
+route = ["edge?", "compute", "datastore:search|datastore:sql"]
+key_space = 2_000_000
+key_skew = { zipf = 0.6 }
+value_kb = 6
+# On the SQL Database, `LIKE '%term%'` reads every metadata row (about 2.5 MB of names and
+# descriptions): SQL time scales with this payload. A Search Index's time doesn't.
+payload_kb = 2496
+
+[[request_types]]
+id = "crawl"
+name = "Crawl a table's metadata"
+name_es = "Rastrear los metadatos de una tabla"
+share = 0.1
+route = ["broker", "worker:connector", "external:sources", "datastore:write:search|datastore:write:sql"]
+source = "scheduler"
+key_space = 200_000
+measure = "completion"
+
+[[tests]]
+id = "normal"
+name = "A normal working day"
+name_es = "Un día laborable normal"
+
+[[tests]]
+id = "monday"
+name = "Monday morning: two and a half times the searches"
+name_es = "Lunes por la mañana: dos veces y media las búsquedas"
+hidden = true
+duration_s = 90
+type_multipliers = { search = 2.5 }
+
+[[tests]]
+id = "new-source"
+name = "A new warehouse is connected: five times the crawls"
+name_es = "Se conecta un almacén de datos nuevo: cinco veces los rastreos"
+hidden = true
+duration_s = 90
+type_multipliers = { crawl = 5 }
+
+[pass]
+error_rate = 0.001
+lost = 0

@@ -1,0 +1,148 @@
+{
+  "schema_version": 4,
+  "id": "de-scd-challenge",
+  "name": "CDC with a per-change, idempotent merge",
+  "problem_id": "de-scd",
+  "nodes": [
+    {
+      "id": "crm",
+      "kind": "client",
+      "flavour": "web",
+      "label": "CRM users",
+      "position": {
+        "x": 260,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer",
+      "position": {
+        "x": 260,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Customer API",
+      "position": {
+        "x": 260,
+        "y": 340
+      },
+      "props": {
+        "instances": 1
+      },
+      "group_id": null
+    },
+    {
+      "id": "customers",
+      "kind": "sql",
+      "flavour": "aurora_postgresql",
+      "label": "Customers DB",
+      "position": {
+        "x": 260,
+        "y": 510
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "changes",
+      "kind": "stream",
+      "flavour": "kafka",
+      "label": "Customer changes",
+      "position": {
+        "x": 260,
+        "y": 680
+      },
+      "props": {
+        "partitions": 40
+      },
+      "group_id": null
+    },
+    {
+      "id": "merge",
+      "kind": "streamproc",
+      "flavour": "flink",
+      "label": "Dimension merge",
+      "position": {
+        "x": 260,
+        "y": 850
+      },
+      "props": {
+        "checkpoint_s": 10,
+        "concurrency": 20,
+        "instances": 1
+      },
+      "group_id": null
+    },
+    {
+      "id": "dim",
+      "kind": "warehouse",
+      "flavour": "clickhouse",
+      "label": "Customer dimension",
+      "position": {
+        "x": 260,
+        "y": 1020
+      },
+      "props": {
+        "dedup": true,
+        "instances": 3
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-crm-lb-http",
+      "from": "crm",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e-lb-api-http",
+      "from": "lb",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api-customers-query",
+      "from": "api",
+      "to": "customers",
+      "protocol": "query"
+    },
+    {
+      "id": "e-customers-changes-publish",
+      "from": "customers",
+      "to": "changes",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-changes-merge-consume",
+      "from": "changes",
+      "to": "merge",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-merge-dim-query",
+      "from": "merge",
+      "to": "dim",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 0.7
+  }
+}

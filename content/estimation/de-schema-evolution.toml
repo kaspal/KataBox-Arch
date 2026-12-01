@@ -1,0 +1,25 @@
+# Estimation drills for Schema Evolution in a Stream.
+
+[[drill]]
+id = "consumer-slots"
+kind = "servers"
+prompt = "The order service publishes {rps} events a second, and the tracking updater spends about {work_s} s on each. You want the consumer slots at most {target_util} busy. How many slots, and so how many Stream partitions at least, do you need? (Answer in slots.)"
+prompt_es = "El servicio de pedidos publica {rps} eventos por segundo, y el actualizador de seguimiento dedica unos {work_s} s a cada uno. Quieres los huecos consumidores ocupados como mucho al {target_util}. ¿Cuántos huecos, y por tanto cuántas particiones del Stream como mínimo, necesitas? (Responde en huecos.)"
+inputs = { rps = 400, work_s = 0.13, target_util = 0.6 }
+formula = "rps * work_s / target_util"
+unit = "count"
+tolerance = 0.15
+solution = "{rps} × {work_s} / {target_util} ≈ {answer} slots, and as many partitions: a slot without a partition does nothing. The reference uses 96 of each, about 55% busy. None of it helps against a bad release: a partition stuck behind an unreadable record stays stuck however many there are."
+solution_es = "{rps} × {work_s} / {target_util} ≈ {answer} huecos, y otras tantas particiones: un hueco sin partición no hace nada. La referencia usa 96 de cada, ocupados en torno al 55 %. Nada de eso ayuda contra una versión mala: una partición atascada detrás de un registro ilegible sigue atascada, haya las que haya."
+
+[[drill]]
+id = "refused-share"
+kind = "capacity"
+prompt = "A bad release writes {share} of the events in a new format for {bad_s} s of a {test_s}-second test, at a steady rate. With a schema check at publish, every one of them is refused. What share of the test's requests fail? (Answer in percent.)"
+prompt_es = "Una versión mala escribe {share} de los eventos en un formato nuevo durante {bad_s} s de una prueba de {test_s} segundos, a ritmo constante. Con validación de esquemas al publicar, todos se rechazan. ¿Qué porcentaje de las peticiones de la prueba falla? (Responde en porcentaje.)"
+inputs = { share = 0.2, bad_s = 20, test_s = 90 }
+formula = "share * bad_s / test_s * 100"
+unit = "count"
+tolerance = 0.1
+solution = "{share} × {bad_s} / {test_s} ≈ {answer}% of the requests; the reference measures about 4.5%. That is the visible cost of the check, and it lands on the team that shipped the change. Without the check the error rate is 0%, and the tracking table stops instead."
+solution_es = "{share} × {bad_s} / {test_s} ≈ {answer} % de las peticiones; la referencia mide en torno al 4,5 %. Ese es el coste visible de la validación, y recae en el equipo que publicó el cambio. Sin la validación la tasa de errores es del 0 %, y en su lugar se para la tabla de seguimiento."

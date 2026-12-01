@@ -1,0 +1,25 @@
+# Estimation drills for Reverse ETL to a CRM.
+
+[[drill]]
+id = "throttle-slots"
+kind = "servers"
+prompt = "The CRM allows {limit} calls a second. Each connector slot holds a batch for about {hold_s} s (a warehouse read and one CRM call), one batch at a time. What is the most slots you can run without ever going over the limit? (Answer in slots.)"
+prompt_es = "El CRM permite {limit} llamadas por segundo. Cada hueco del conector retiene un lote unos {hold_s} s (una lectura del almacén y una llamada al CRM), un lote a la vez. ¿Cuántos huecos como máximo puedes tener sin pasar nunca del límite? (Responde en huecos.)"
+inputs = { limit = 10, hold_s = 0.75 }
+formula = "limit * hold_s"
+unit = "count"
+tolerance = 0.1
+solution = "{limit} × {hold_s} = {answer} slots, so round down: 7 slots sit right at the limit and get refused now and then when calls come back fast. The reference runs 6 slots, about 8 calls a second, and the Queue holds the rest."
+solution_es = "{limit} × {hold_s} = {answer} huecos, así que redondea hacia abajo: 7 huecos quedan justo en el límite y de vez en cuando los rechazan cuando las llamadas vuelven rápido. La referencia usa 6 huecos, unas 8 llamadas por segundo, y la Cola guarda el resto."
+
+[[drill]]
+id = "rescore-backlog"
+kind = "capacity"
+prompt = "During a rescore the Scheduler publishes {burst_rps} batches a second for {burst_s} s. The connector sends {send_rps} a second. How many batches are waiting in the Queue when the rescore ends?"
+prompt_es = "Durante un recálculo el Planificador publica {burst_rps} lotes por segundo durante {burst_s} s. El conector envía {send_rps} por segundo. ¿Cuántos lotes esperan en la Cola cuando termina el recálculo?"
+inputs = { burst_rps = 16, burst_s = 30, send_rps = 8 }
+formula = "(burst_rps - send_rps) * burst_s"
+unit = "count"
+tolerance = 0.1
+solution = "({burst_rps} − {send_rps}) × {burst_s} = {answer} batches. Afterwards the normal 4 batches a second keep arriving, so the backlog drains at about 4 a second: about a minute. That is why the slots can't be far below the limit either: at 5 calls a second the backlog drains at 1 a second and the p95 passes 60 s."
+solution_es = "({burst_rps} − {send_rps}) × {burst_s} = {answer} lotes. Después siguen llegando los 4 lotes por segundo normales, así que el atasco se vacía a unos 4 por segundo: alrededor de un minuto. Por eso los huecos tampoco pueden quedar muy por debajo del límite: a 5 llamadas por segundo el atasco se vacía a 1 por segundo y el p95 pasa de 60 s."

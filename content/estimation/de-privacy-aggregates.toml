@@ -1,0 +1,25 @@
+# Estimation drills for Privacy-Safe Aggregates.
+
+[[drill]]
+id = "event-rate"
+kind = "qps"
+prompt = "{rides} scooter rides are on at once, and each sends an event every {interval_s} s. How many events arrive per second?"
+prompt_es = "Hay {rides} viajes en patinete a la vez, y cada uno envía un evento cada {interval_s} s. ¿Cuántos eventos llegan por segundo?"
+inputs = { rides = 30000, interval_s = 30 }
+formula = "rides / interval_s"
+unit = "rps"
+tolerance = 0.1
+solution = "{rides} / {interval_s} = {answer} events a second, every one of them personal data that must be stored in the EU. Twice that at the evening peak."
+solution_es = "{rides} / {interval_s} = {answer} eventos por segundo, todos datos personales que tienen que guardarse en la UE. El doble en el pico de la tarde."
+
+[[drill]]
+id = "flink-slots"
+kind = "servers"
+prompt = "At the evening peak {eps} events arrive a second, and each holds a stream-processor slot for {hold_ms} ms until it is in the lake. You want the slots at most {target_percent}% busy. How many Flink instances of 4 slots do you need?"
+prompt_es = "En el pico de la tarde llegan {eps} eventos por segundo, y cada uno ocupa un hueco del procesador de streams {hold_ms} ms hasta que está en el lago. Quieres los huecos ocupados como mucho al {target_percent} %. ¿Cuántas instancias de Flink de 4 huecos necesitas?"
+inputs = { eps = 2000, hold_ms = 60, target_percent = 75 }
+formula = "eps * hold_ms / 1000 / (target_percent / 100) / 4"
+unit = "count"
+tolerance = 0.1
+solution = "{eps} × {hold_ms} ms = 120 busy slots; at {target_percent}% that is 160 slots, or {answer} instances. The stream needs at least as many partitions as busy slots, so 256 partitions leave room."
+solution_es = "{eps} × {hold_ms} ms = 120 huecos ocupados; al {target_percent} % son 160 huecos, o {answer} instancias. El stream necesita al menos tantas particiones como huecos ocupados, así que 256 particiones dejan margen."

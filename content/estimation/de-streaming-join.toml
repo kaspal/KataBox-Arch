@@ -1,0 +1,23 @@
+# Estimation drills for Streaming Join (Orders × Payments).
+
+[[drill]]
+id = "join-state"
+kind = "storage"
+prompt = "A join receives {orders} orders a second and keeps each open order in its state, {state_kb} KB each, for a tumbling window of {window_s} s. How many GB of state does one window hold?"
+prompt_es = "Un join recibe {orders} pedidos por segundo y guarda cada pedido abierto en su estado, {state_kb} KB cada uno, durante una ventana tumbling de {window_s} s. ¿Cuántos GB de estado guarda una ventana?"
+inputs = { orders = 2500, state_kb = 32, window_s = 10 }
+formula = "orders * window_s * state_kb / 1024 / 1024"
+unit = "GB"
+solution = "2,500 × 10 = 25,000 open orders × 32 KB ≈ {answer} GB: far under 8 instances × 8 GB. A window of 600 s, long enough to wait for the slowest wallet payments, would hold 1.5 million orders, about 46 GB, and spill to disk; allowed lateness catches the same payments without holding a bigger window."
+solution_es = "2500 × 10 = 25 000 pedidos abiertos × 32 KB ≈ {answer} GB: muy por debajo de 8 instancias × 8 GB. Una ventana de 600 s, lo bastante larga para esperar a los pagos con billetera más lentos, guardaría 1,5 millones de pedidos, unos 46 GB, y se volcaría a disco; el retraso permitido recoge los mismos pagos sin guardar una ventana más grande."
+
+[[drill]]
+id = "join-slots"
+kind = "servers"
+prompt = "A flash sale sends {x} times the normal {rate} events a second to the join. A slot handles about {per_slot} events a second. How many busy slots does the sale need?"
+prompt_es = "Una venta flash envía {x} veces los {rate} eventos por segundo normales al join. Un hueco procesa unos {per_slot} eventos por segundo. ¿Cuántos huecos ocupados necesita la venta?"
+inputs = { x = 3, rate = 5000, per_slot = 800 }
+formula = "x * rate / per_slot"
+unit = "count"
+solution = "15,000 ÷ 800 ≈ {answer} slots busy. With 32 slots (8 instances of 4, and 32 partitions) the processor is about 37% busy at the peak of the sale, with room left."
+solution_es = "15 000 ÷ 800 ≈ {answer} huecos ocupados. Con 32 huecos (8 instancias de 4, y 32 particiones) el procesador está ocupado en torno al 37 % en el pico de la venta, con margen."

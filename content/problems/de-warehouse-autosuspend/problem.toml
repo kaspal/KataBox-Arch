@@ -1,0 +1,50 @@
+id = "de-warehouse-autosuspend"
+track = "de"
+number = 32
+set = 2
+difficulty = "medium"
+title = "Warehouse Auto-Suspend for Cost"
+title_es = "Suspensión automática del almacén para ahorrar"
+teaches = "Let a warehouse that is busy only in bursts suspend itself between them, so you can afford the size the busiest burst needs; an always-on warehouse pays for every idle minute"
+teaches_es = "Dejar que un almacén de datos que solo trabaja a ráfagas se suspenda entre ellas, para poder pagar el tamaño que necesita la ráfaga más fuerte; un almacén siempre encendido paga cada minuto ocioso"
+tags = ["data-warehouse", "cost", "bursts", "capacity", "dashboards"]
+requires = ["warehouse"]
+
+# Real time, not scaled. A test is 15 minutes of a working morning: two waves of dashboard
+# loads, one minute each, five minutes apart, and nothing in between. The monthly cost bills the
+# month as if every quarter hour looked like the test (an active_only warehouse bills its busy
+# seconds plus its auto-suspend delay). The month-end test keeps the same waves at 3.5 times
+# the queries.
+
+[nfr]
+peak_rps = 6
+p95_ms = 2000
+availability = 0.999
+budget_usd = 780
+
+[[request_types]]
+id = "tile"
+name = "A dashboard tile runs its query"
+name_es = "Un panel del dashboard lanza su consulta"
+share = 1.0
+route = ["edge?", "compute", "datastore:warehouse"]
+key_space = 100000
+scan = { gb = 0.2, repeat_share = 0.5 }
+
+[[tests]]
+id = "normal"
+name = "A regular morning: two waves of dashboard loads"
+name_es = "Una mañana normal: dos oleadas de carga de dashboards"
+duration_s = 1800
+traffic = { steps = [[0, 1], [30, 0], [900, 1], [930, 0]] }
+
+[[tests]]
+id = "month-end"
+name = "Month-end close: 3.5 times the queries in every wave"
+name_es = "Cierre de mes: 3,5 veces las consultas en cada oleada"
+hidden = true
+duration_s = 1800
+traffic = { steps = [[0, 3.5], [30, 0], [900, 3.5], [930, 0]] }
+
+[pass]
+error_rate = 0.01

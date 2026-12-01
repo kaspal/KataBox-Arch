@@ -1,0 +1,25 @@
+# Estimation drills for Training-Set Snapshots.
+
+[[drill]]
+id = "read-per-task"
+kind = "storage"
+prompt = "The events table holds {table_gb} GB over {days} days, and the snapshot job splits it into {tasks} tasks. The training set needs the last {window} days. With the table partitioned by day, how many GB does each task read?"
+prompt_es = "La tabla de eventos guarda {table_gb} GB a lo largo de {days} días, y el trabajo de la instantánea la divide en {tasks} tareas. El conjunto de entrenamiento necesita los últimos {window} días. Con la tabla particionada por día, ¿cuántos GB lee cada tarea?"
+inputs = { table_gb = 7300, days = 730, tasks = 900, window = 90 }
+formula = "table_gb / tasks * window / days"
+unit = "GB"
+tolerance = 0.05
+solution = "Each task's share is {table_gb} ÷ {tasks} ≈ 8.1 GB, and day partitions keep {window} of the {days} days: about {answer} GB, about 2 s at 0.5 GB/s. Without partitioning the task reads all 8.1 GB, about 16 s, for the same rows."
+solution_es = "La parte de cada tarea es {table_gb} ÷ {tasks} ≈ 8,1 GB, y las particiones por día se quedan con {window} de los {days} días: alrededor de {answer} GB, unos 2 s a 0,5 GB/s. Sin particionado la tarea lee los 8,1 GB, unos 16 s, para las mismas filas."
+
+[[drill]]
+id = "nodes-for-deadline"
+kind = "servers"
+prompt = "Each of the job's {tasks} tasks holds an executor for about {task_s} s. A node has {executors} executors, and the urgent snapshot must be ready within {deadline_s} s. You want the job to use at most {target_pct}% of that time. How many nodes do you need?"
+prompt_es = "Cada una de las {tasks} tareas del trabajo ocupa un ejecutor unos {task_s} s. Un nodo tiene {executors} ejecutores, y la instantánea urgente tiene que estar lista en {deadline_s} s. Quieres que el trabajo use como mucho el {target_pct} % de ese tiempo. ¿Cuántos nodos necesitas?"
+inputs = { tasks = 900, task_s = 4.3, executors = 4, deadline_s = 225, target_pct = 60 }
+formula = "tasks * task_s / (deadline_s * target_pct / 100) / executors"
+unit = "count"
+tolerance = 0.1
+solution = "{tasks} × {task_s} s ≈ 3,870 executor-seconds. In {target_pct}% of {deadline_s} s that needs about 29 executors, so about {answer} nodes: 8 in the reference, which finishes in about 125 s. Without partitioning a task takes about 18.6 s, and the same sum asks for about 31 nodes."
+solution_es = "{tasks} × {task_s} s ≈ 3870 segundos-ejecutor. En el {target_pct} % de {deadline_s} s hacen falta unos 29 ejecutores, así que unos {answer} nodos: 8 en la referencia, que termina en unos 125 s. Sin particionado una tarea tarda unos 18,6 s, y la misma cuenta pide unos 31 nodos."

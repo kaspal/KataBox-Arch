@@ -1,0 +1,23 @@
+# Estimation drills for Retention and Deletion Policies.
+
+[[drill]]
+id = "table-size"
+kind = "storage"
+prompt = "Each of your {tables} event tables grows by {gb_per_day} GB a day, and the policy keeps {days} days. How many TB does the lake hold?"
+prompt_es = "Cada una de tus {tables} tablas de eventos crece {gb_per_day} GB al día, y la política guarda {days} días. ¿Cuántos TB guarda el lago?"
+inputs = { tables = 200, gb_per_day = 0.4, days = 90 }
+formula = "tables * gb_per_day * days / 1000"
+unit = "TB"
+solution = "{tables} × {gb_per_day} GB × {days} days = 7,200 GB, about {answer} TB. Each table holds {days} × {gb_per_day} = 36 GB, and that is what an unpartitioned delete reads to remove a single day of 0.4 GB."
+solution_es = "{tables} × {gb_per_day} GB × {days} días = 7200 GB, unos {answer} TB. Cada tabla guarda {days} × {gb_per_day} = 36 GB, y eso es lo que lee un borrado sin particiones para quitar un solo día de 0,4 GB."
+
+[[drill]]
+id = "run-scan-rate"
+kind = "bandwidth"
+prompt = "During the retention run, {deletes} delete arrives per second. Unpartitioned, each reads the whole {table_gb} GB table; the charts add {chart_gbps} GB/s. How many GB per second must the warehouse scan to keep up?"
+prompt_es = "Durante la tarea de retención llega {deletes} borrado por segundo. Sin particiones, cada uno lee la tabla entera de {table_gb} GB; los gráficos añaden {chart_gbps} GB/s. ¿Cuántos GB por segundo tiene que escanear el almacén para no quedarse atrás?"
+inputs = { deletes = 1, table_gb = 36, chart_gbps = 1.5 }
+formula = "deletes * table_gb + chart_gbps"
+unit = "GB"
+solution = "{deletes} × {table_gb} GB + {chart_gbps} GB = {answer} GB every second, against 3 GB/s for three instances: the backlog grows by about 34.5 GB a second, and every chart waits behind it. Partitioned by day, a delete reads 0.4 GB and the run needs 1.9 GB/s."
+solution_es = "{deletes} × {table_gb} GB + {chart_gbps} GB = {answer} GB cada segundo, contra 3 GB/s de tres instancias: el atasco crece unos 34,5 GB por segundo, y cada gráfico espera detrás. Particionada por día, un borrado lee 0,4 GB y la tarea necesita 1,9 GB/s."

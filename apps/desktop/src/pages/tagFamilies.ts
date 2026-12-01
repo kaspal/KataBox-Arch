@@ -12,7 +12,7 @@ const FAMILY_TAGS: Record<(typeof TAG_FAMILIES)[number], string[]> = {
     "stateless", "connections", "connection-pooling", "concurrency", "gateway", "api", "cardinality", "catch-up", "gpu", "isolation",
   ],
   data: [
-    "replication", "quorum", "split-brain", "object-storage", "search", "vector-search", "time-series", "nosql", "sql", "databases", "data-warehouse",
+    "replication", "quorum", "split-brain", "schemas", "data-contracts", "object-storage", "search", "vector-search", "time-series", "nosql", "sql", "databases", "data-warehouse",
     "warehouse", "lakehouse", "cdc", "etl", "spark", "compaction", "small-files", "dedup", "freshness", "staleness",
     "read-replicas", "read-only-data", "graphs", "feature-store", "embeddings", "rag", "aggregation", "dashboards", "backfill",
     "reprocessing", "state", "ttl", "batch", "durability",

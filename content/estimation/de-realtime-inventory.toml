@@ -1,0 +1,23 @@
+# Estimation drills for Near-Real-Time Inventory.
+
+[[drill]]
+id = "stale-items"
+kind = "capacity"
+prompt = "During the sale, {changes} stock changes commit every second. If the read model is refreshed once a minute, each change waits about {lag_s} s on average before it lands. How many stock counts are stale at any moment? Answer as a count."
+prompt_es = "Durante las rebajas se confirman {changes} cambios de stock por segundo. Si el modelo de lectura se refresca una vez por minuto, cada cambio espera de media unos {lag_s} s antes de llegar. ¿Cuántos recuentos de stock están obsoletos en cada momento? Responde con un número (count)."
+inputs = { changes = 1000, lag_s = 35 }
+formula = "changes * lag_s"
+unit = "count"
+solution = "{changes} a second × {lag_s} s ≈ {answer} counts waiting for the next refresh (Little's law), out of 200,000. They are the popular items, the ones shoppers check most, so far more than {answer} / 200,000 of the reads are stale. Applied change by change, each waits about 10 ms, and about 10 counts are stale at a time."
+solution_es = "{changes} por segundo × {lag_s} s ≈ {answer} recuentos esperando el próximo refresco (ley de Little), de 200 000. Son los artículos populares, los que más consultan los compradores, así que muchas más lecturas que {answer} / 200 000 salen obsoletas. Aplicando cambio a cambio, cada uno espera unos 10 ms, y hay unos 10 recuentos obsoletos a la vez."
+
+[[drill]]
+id = "partitions-needed"
+kind = "servers"
+prompt = "During the sale {changes} changes arrive a second, and each holds a consumer slot and a stream partition for about {ms} ms. How many changes are in flight at once? Answer as a count of partitions."
+prompt_es = "Durante las rebajas llegan {changes} cambios por segundo, y cada uno ocupa un hueco del consumidor y una partición del stream unos {ms} ms. ¿Cuántos cambios hay en curso a la vez? Responde con un número de particiones (count)."
+inputs = { changes = 1000, ms = 10 }
+formula = "changes * ms / 1000"
+unit = "count"
+solution = "{changes} × {ms} ms = {answer} changes in flight. Kafka's default 6 partitions carry at most 6 at a time, about 600 a second, so the sale's changes pile up in the Stream and arrive late. 16 partitions and 16 consumer slots carry them at about 62% busy."
+solution_es = "{changes} × {ms} ms = {answer} cambios en curso. Las 6 particiones por defecto de Kafka llevan como mucho 6 a la vez, unos 600 por segundo, así que los cambios de las rebajas se acumulan en el Stream y llegan tarde. 16 particiones y 16 huecos del consumidor los llevan con un 62 % de ocupación."
