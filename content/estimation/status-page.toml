@@ -1,0 +1,23 @@
+# Estimation drills for Status Page.
+
+[[drill]]
+id = "incident-views"
+kind = "qps"
+prompt = "Your status page gets {quiet_rps} requests a second on a quiet day, and {view_pct}% of them are page views. When the product goes down, traffic rises {surge}-fold. How many page views a second must the page serve during the incident?"
+prompt_es = "Tu página de estado recibe {quiet_rps} peticiones por segundo en un día tranquilo, y el {view_pct} % son visitas. Cuando el producto cae, el tráfico se multiplica por {surge}. ¿Cuántas visitas por segundo tiene que servir la página durante el incidente?"
+inputs = { quiet_rps = 400, view_pct = 99, surge = 20 }
+formula = "quiet_rps * view_pct / 100 * surge"
+unit = "rps"
+solution = "{quiet_rps} × {view_pct}% × {surge} ≈ {answer} views a second, at the very moment the product is broken. Size for the incident, not the quiet day: an edge cache serves that load without any server of yours."
+solution_es = "{quiet_rps} × {view_pct} % × {surge} ≈ {answer} visitas por segundo, justo cuando el producto está roto. Dimensiona para el incidente, no para el día tranquilo: una caché en el borde sirve esa carga sin ningún servidor tuyo."
+
+[[drill]]
+id = "origin-misses"
+kind = "qps"
+prompt = "The status page has {pages} pages, and the CDN keeps each one for a TTL of {ttl_s} seconds. At most, how many requests a second reach the origin to refill the CDN, however many people are watching?"
+prompt_es = "La página de estado tiene {pages} páginas, y la CDN guarda cada una durante un TTL de {ttl_s} segundos. Como mucho, ¿cuántas peticiones por segundo llegan al origen para volver a llenar la CDN, la mire quien la mire?"
+inputs = { pages = 200, ttl_s = 30 }
+formula = "pages / ttl_s"
+unit = "rps"
+solution = "Each page expires once per TTL, and one miss refills it: {pages} / {ttl_s} s ≈ {answer} requests a second. The origin's load is set by the number of pages and the TTL, not by the crowd, so one small App Server is enough even during the incident."
+solution_es = "Cada página caduca una vez por TTL, y un fallo de caché la vuelve a llenar: {pages} / {ttl_s} s ≈ {answer} peticiones por segundo. La carga del origen la deciden el número de páginas y el TTL, no la multitud, así que un App Server pequeño basta incluso durante el incidente."

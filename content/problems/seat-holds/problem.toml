@@ -1,0 +1,68 @@
+id = "seat-holds"
+number = 51
+set = 4
+difficulty = "medium"
+title = "Ticket Seat Holds"
+title_es = "Reservas temporales de asientos"
+teaches = "Hold a seat with an atomic set-if-not-exists in an in-memory store, and spread the seat-map storm over a read replica"
+teaches_es = "Retener un asiento con un set-if-not-exists atómico en un almacén en memoria, y repartir la avalancha de planos de asientos en una réplica de lectura"
+tags = ["races", "in-memory", "ttl", "replication"]
+# Double holds need every hold simulated: run the front-row test (6,000 req/s) unsampled.
+sample_cap = 8000
+
+challenge_ratio = 0.8
+[nfr]
+peak_rps = 4000
+p95_ms = 150
+availability = 0.999
+budget_usd = 1500
+
+[[request_types]]
+id = "seatmap"
+name = "Show the seat map"
+name_es = "Mostrar el plano de asientos"
+share = 0.7
+route = ["edge?", "compute", "datastore:sql"]
+key_space = 2000
+key_skew = { zipf = 1.0 }
+payload_kb = 64
+
+[[request_types]]
+id = "hold"
+name = "Hold a seat"
+name_es = "Retener un asiento"
+share = 0.25
+route = ["edge?", "compute", "cache", "cache:write"]
+key_space = 50000
+contended = { keys = 20, share = 0.3 }
+
+[[request_types]]
+id = "purchase"
+name = "Buy a held seat"
+name_es = "Comprar un asiento retenido"
+share = 0.05
+route = ["edge?", "compute", "cache", "datastore:write:sql"]
+key_space = 50000
+
+[[tests]]
+id = "normal"
+name = "A normal on-sale hour"
+name_es = "Una hora normal de venta"
+
+[[tests]]
+id = "on-sale"
+name = "A stadium tour goes on sale"
+name_es = "Sale a la venta una gira de estadios"
+hidden = true
+traffic = { spike = { at = 15, x = 4, for = 30 } }
+
+[[tests]]
+id = "front-row"
+name = "Everyone clicks the front row"
+name_es = "Todos pulsan la primera fila"
+hidden = true
+type_multipliers = { hold = 3 }
+pass = { conflicts = 0 }
+
+[pass]
+error_rate = 0.01

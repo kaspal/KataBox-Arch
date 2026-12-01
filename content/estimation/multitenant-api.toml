@@ -1,0 +1,23 @@
+# Estimation drills for the Multi-Tenant SaaS API.
+
+[[drill]]
+id = "per-tenant-rate"
+kind = "qps"
+prompt = "At peak the API takes {calls_per_s} calls a second, spread over {tenants} tenants. How many calls a second does the average tenant send?"
+prompt_es = "En el pico la API recibe {calls_per_s} llamadas por segundo, repartidas entre {tenants} inquilinos. ¿Cuántas llamadas por segundo manda el inquilino medio?"
+inputs = { calls_per_s = 1_920, tenants = 300 }
+formula = "calls_per_s / tenants"
+unit = "rps"
+solution = "{calls_per_s} ÷ {tenants} = {answer} calls a second. The plan's limit of 50 is about 8 times that, so a normal tenant never meets it, even in a burst, while a script sending thousands a second is held to 50. A limit set near the average would refuse legitimate calls."
+solution_es = "{calls_per_s} ÷ {tenants} = {answer} llamadas por segundo. El límite del plan, 50, es unas 8 veces eso, así que un inquilino normal nunca lo alcanza, ni siquiera en una ráfaga, mientras que un script que manda miles por segundo se queda en 50. Un límite cerca de la media rechazaría llamadas legítimas."
+
+[[drill]]
+id = "slow-export-slots"
+kind = "capacity"
+prompt = "Exports arrive at {exports_per_s} a second. The report engine normally takes {engine_ms} ms, and today every export takes {extra_ms} ms longer. The App Server holds a slot for the whole wait. How many slots do the exports hold at once?"
+prompt_es = "Las exportaciones llegan a {exports_per_s} por segundo. El motor de informes tarda normalmente {engine_ms} ms, y hoy cada exportación tarda {extra_ms} ms más. El App Server retiene un hueco durante toda la espera. ¿Cuántos huecos retienen las exportaciones a la vez?"
+inputs = { exports_per_s = 60, engine_ms = 400, extra_ms = 3_000 }
+formula = "exports_per_s * (engine_ms + extra_ms) / 1000"
+unit = "count"
+solution = "Slots held = arrival rate × time held. {exports_per_s} × 3.4 s = {answer} slots, more than the 192 that three Node.js instances have. Without a bulkhead the exports take every slot and the plain calls starve; with one, they can hold only their half, 96."
+solution_es = "Huecos retenidos = ritmo de llegada × tiempo retenido. {exports_per_s} × 3,4 s = {answer} huecos, más de los 192 que tienen tres instancias de Node.js. Sin bulkhead, las exportaciones se quedan con todos los huecos y las llamadas normales se quedan sin ninguno; con él, solo pueden retener su mitad, 96."

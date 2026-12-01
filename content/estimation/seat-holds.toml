@@ -1,0 +1,24 @@
+# Estimation drills for Ticket Seat Holds.
+
+[[drill]]
+id = "front-row-holds"
+kind = "qps"
+prompt = "Holds are {hold_share} of {peak_rps} requests a second, and in the front-row test there are {hold_x} times as many. {front_share} of the holds are for one of {seats} front-row seats. How many holds a second race for each of those seats?"
+prompt_es = "Las retenciones son una fracción {hold_share} de {peak_rps} peticiones por segundo, y en la prueba de la primera fila hay {hold_x} veces más. Una fracción {front_share} de las retenciones son de uno de {seats} asientos de primera fila. ¿Cuántas retenciones por segundo compiten por cada uno de esos asientos?"
+inputs = { peak_rps = 4000, hold_share = 0.25, hold_x = 3, front_share = 0.3, seats = 20 }
+formula = "peak_rps * hold_share * hold_x * front_share / seats"
+unit = "rps"
+solution = "{peak_rps} × {hold_share} × {hold_x} × {front_share} / {seats} = {answer} holds a second on each seat. With that many, two holds read \"free\" within the same few milliseconds all the time. Only a set-if-not-exists, the check and the write in one command, lets exactly one of them win."
+solution_es = "{peak_rps} × {hold_share} × {hold_x} × {front_share} / {seats} = {answer} retenciones por segundo en cada asiento. Con tantas, dos retenciones leen \"libre\" en los mismos pocos milisegundos todo el rato. Solo un set-if-not-exists, la comprobación y la escritura en un comando, deja que gane exactamente una."
+
+[[drill]]
+id = "seat-map-bandwidth"
+kind = "bandwidth"
+prompt = "During the tour's on-sale, {map_rps} seat maps a second are read, and each is {map_kb} KB. How many MB a second leave the database for seat maps alone?"
+prompt_es = "Durante la salida a la venta de la gira se leen {map_rps} planos de asientos por segundo, y cada uno ocupa {map_kb} KB. ¿Cuántos MB por segundo salen de la base de datos solo en planos de asientos?"
+inputs = { map_rps = 11200, map_kb = 64 }
+formula = "map_rps * map_kb / 1000"
+unit = "MB/s"
+tolerance = 0.05
+solution = "{map_rps} × {map_kb} KB ≈ {answer} MB a second, from one database if nothing shares the load. Each of those reads also takes twice as long as a small one. A read replica halves what the primary serves, and the primary keeps its capacity for the orders."
+solution_es = "{map_rps} × {map_kb} KB ≈ {answer} MB por segundo, desde una sola base de datos si nada reparte la carga. Además, cada una de esas lecturas tarda el doble que una pequeña. Una réplica de lectura reduce a la mitad lo que sirve la primaria, y la primaria guarda su capacidad para los pedidos."

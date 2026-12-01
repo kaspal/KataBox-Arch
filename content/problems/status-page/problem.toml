@@ -1,0 +1,56 @@
+id = "status-page"
+number = 47
+set = 4
+difficulty = "easy"
+title = "Status Page"
+title_es = "Página de estado"
+teaches = "Keep the status page off the product's database, so it stays up exactly when the product is down"
+teaches_es = "Mantener la página de estado fuera de la base de datos del producto, para que siga en pie justo cuando el producto cae"
+tags = ["cdn", "isolation", "object-storage", "read-heavy"]
+
+[nfr]
+peak_rps = 400
+read_ratio = 0.99
+p95_ms = 100
+availability = 0.999
+budget_usd = 1600
+
+[[request_types]]
+id = "view"
+name = "Check the status page"
+name_es = "Consultar la página de estado"
+share = 0.99
+route = ["edge?", "compute", "cache?", "datastore"]
+key_space = 200
+key_skew = { zipf = 1.2 }
+cacheable = true
+
+[[request_types]]
+id = "report"
+name = "A monitor reports a component's status"
+name_es = "Un monitor informa del estado de un componente"
+share = 0.01
+route = ["edge?", "compute", "datastore:write"]
+key_space = 200
+
+[[tests]]
+id = "normal"
+name = "A quiet day"
+name_es = "Un día tranquilo"
+
+[[tests]]
+id = "word-spreads"
+name = "Word of a slowdown spreads"
+name_es = "Se corre la voz de una lentitud"
+traffic = { spike = { at = 20, x = 20, for = 30 } }
+
+[[tests]]
+id = "product-down"
+name = "The product's database goes down"
+name_es = "Cae la base de datos del producto"
+hidden = true
+traffic = { spike = { at = 20, x = 20, for = 40 } }
+chaos = [{ kill = { kind = "sql", all = true, at = 20 } }]
+
+[pass]
+error_rate = 0.001

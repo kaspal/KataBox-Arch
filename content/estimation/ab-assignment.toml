@@ -1,0 +1,23 @@
+# Estimation drills for A/B Test Assignment.
+
+[[drill]]
+id = "lookup-qps"
+kind = "qps"
+prompt = "Your site serves {peak_rps} requests a second at peak, and {assign_pct}% of them ask for a user's variants. On launch day traffic is {launch_x} times that. If every assignment is a database lookup, how many lookups a second does the database take on launch day?"
+prompt_es = "Tu web sirve {peak_rps} peticiones por segundo en el pico, y el {assign_pct} % pide las variantes de un usuario. El día de lanzamiento el tráfico es {launch_x} veces eso. Si cada asignación es una consulta a la base de datos, ¿cuántas consultas por segundo recibe la base de datos el día de lanzamiento?"
+inputs = { peak_rps = 10000, assign_pct = 98, launch_x = 2.5 }
+formula = "peak_rps * assign_pct / 100 * launch_x"
+unit = "rps"
+solution = "{peak_rps} × {assign_pct}% × {launch_x} = {answer} lookups a second, each holding an App Server slot while it waits. A hash of the user's id against rules held in memory gives the same sticky answer with no lookup at all, so this number becomes zero."
+solution_es = "{peak_rps} × {assign_pct} % × {launch_x} = {answer} consultas por segundo, cada una ocupando un hueco de App Server mientras espera. Un hash del id del usuario sobre reglas guardadas en memoria da la misma respuesta estable sin ninguna consulta, así que este número pasa a ser cero."
+
+[[drill]]
+id = "slow-lake-backlog"
+kind = "capacity"
+prompt = "{batch_rps} exposure batches a second arrive, and the lake table slows down so each write takes {write_s} s for a while. If the App Server writes each batch itself, how many App Server slots are held by those writes at once?"
+prompt_es = "Llegan {batch_rps} lotes de exposiciones por segundo, y la tabla del lago se ralentiza de modo que cada escritura tarda {write_s} s durante un rato. Si el App Server escribe él mismo cada lote, ¿cuántos huecos de App Server ocupan esas escrituras a la vez?"
+inputs = { batch_rps = 200, write_s = 2.05 }
+formula = "batch_rps * write_s"
+unit = "count"
+solution = "{batch_rps} × {write_s} s = {answer} slots, more than the 192 of 3 Go App Servers, so page views can't get a slot and fail. Published to a stream, the batches wait there instead, and the App Server is free again after the publish."
+solution_es = "{batch_rps} × {write_s} s = {answer} huecos, más que los 192 de 3 Go App Servers, así que las páginas vistas no consiguen hueco y fallan. Publicados en un stream, los lotes esperan allí, y el App Server queda libre tras publicar."

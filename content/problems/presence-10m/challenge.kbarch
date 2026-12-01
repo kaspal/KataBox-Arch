@@ -1,0 +1,233 @@
+{
+  "schema_version": 4,
+  "id": "presence-10m-challenge",
+  "name": "Presence for 10 million users (reference)",
+  "problem_id": "presence-10m",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "mobile",
+      "label": "Mobile app",
+      "position": {
+        "x": 300,
+        "y": 0
+      },
+      "props": {
+        "reconnect_jitter_s": 120
+      },
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "global_accelerator",
+      "label": "Load balancer",
+      "position": {
+        "x": 300,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "gw-1",
+      "kind": "ws",
+      "flavour": "phoenix",
+      "label": "Gateway 1",
+      "position": {
+        "x": 0,
+        "y": 340
+      },
+      "props": {
+        "instances": 2,
+        "memory_gb": 32
+      },
+      "group_id": null
+    },
+    {
+      "id": "gw-2",
+      "kind": "ws",
+      "flavour": "phoenix",
+      "label": "Gateway 2",
+      "position": {
+        "x": 220,
+        "y": 340
+      },
+      "props": {
+        "instances": 2,
+        "memory_gb": 32
+      },
+      "group_id": null
+    },
+    {
+      "id": "gw-3",
+      "kind": "ws",
+      "flavour": "phoenix",
+      "label": "Gateway 3",
+      "position": {
+        "x": 440,
+        "y": 340
+      },
+      "props": {
+        "instances": 3,
+        "memory_gb": 32
+      },
+      "group_id": null
+    },
+    {
+      "id": "gw-4",
+      "kind": "ws",
+      "flavour": "phoenix",
+      "label": "Gateway 4",
+      "position": {
+        "x": 660,
+        "y": 340
+      },
+      "props": {
+        "instances": 3,
+        "memory_gb": 32
+      },
+      "group_id": null
+    },
+    {
+      "id": "gw-5",
+      "kind": "ws",
+      "flavour": "phoenix",
+      "label": "Gateway 5",
+      "position": {
+        "x": 880,
+        "y": 340
+      },
+      "props": {
+        "instances": 3,
+        "memory_gb": 32
+      },
+      "group_id": null
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Presence API",
+      "position": {
+        "x": 900,
+        "y": 340
+      },
+      "props": {
+        "instances": 1
+      },
+      "group_id": null
+    },
+    {
+      "id": "store",
+      "kind": "cache",
+      "flavour": "redis",
+      "label": "Presence store",
+      "position": {
+        "x": 900,
+        "y": 510
+      },
+      "props": {
+        "memory_gb": 0.5
+      },
+      "group_id": null
+    },
+    {
+      "id": "bus",
+      "kind": "pubsub",
+      "flavour": "redis_pubsub",
+      "label": "Status bus",
+      "position": {
+        "x": 1120,
+        "y": 510
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "notifier",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Status notifier",
+      "position": {
+        "x": 1120,
+        "y": 680
+      },
+      "props": {
+        "concurrency": 32,
+        "instances": 1
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-client-lb-ws",
+      "from": "client",
+      "to": "lb",
+      "protocol": "ws"
+    },
+    {
+      "id": "e-lb-gw-1-ws",
+      "from": "lb",
+      "to": "gw-1",
+      "protocol": "ws"
+    },
+    {
+      "id": "e-lb-gw-2-ws",
+      "from": "lb",
+      "to": "gw-2",
+      "protocol": "ws"
+    },
+    {
+      "id": "e-lb-gw-3-ws",
+      "from": "lb",
+      "to": "gw-3",
+      "protocol": "ws"
+    },
+    {
+      "id": "e-lb-gw-4-ws",
+      "from": "lb",
+      "to": "gw-4",
+      "protocol": "ws"
+    },
+    {
+      "id": "e-lb-gw-5-ws",
+      "from": "lb",
+      "to": "gw-5",
+      "protocol": "ws"
+    },
+    {
+      "id": "e-client-app-http",
+      "from": "client",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-store-query",
+      "from": "app",
+      "to": "store",
+      "protocol": "query"
+    },
+    {
+      "id": "e-app-bus-publish",
+      "from": "app",
+      "to": "bus",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-bus-notifier-consume",
+      "from": "bus",
+      "to": "notifier",
+      "protocol": "consume"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

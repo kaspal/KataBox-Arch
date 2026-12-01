@@ -323,3 +323,42 @@ fn p0_lessons_hold_on_every_one_of_a_hundred_seeds() {
         cv * 100.0
     );
 }
+
+// --- Races on cache writes ---------------------------------------------------------------
+
+/// client → app → Redis holds (`cache` check, then `cache:write`), on 10 contended keys.
+fn holds(conditional: bool) -> (Design, Scenario) {
+    let mut cache = node("holds", K::Cache, Flavour::Redis, &[("ttl_s", 600.0)]);
+    if conditional {
+        cache
+            .props
+            .insert("conditional_writes".into(), PropValue::Bool(true));
+    }
+    let d = design(
+        vec![
+            node("client", K::Client, Flavour::Web, &[]),
+            node("app", K::App, Flavour::Go, &[("instances", 2.0)]),
+            cache,
+        ],
+        vec![
+            edge("client", "app", Protocol::Http),
+            edge("app", "holds", Protocol::Query),
+        ],
+    );
+    let mut hold = rtype("hold", 1.0, &["compute", "cache", "cache:write"]);
+    hold.key_space = 1_000;
+    hold.contended = Some(ka_core::scenario::Contended {
+        keys: 10,
+        share: 0.5,
+    });
+    (d, scenario(300.0, 20.0, vec![hold]))
+}
+
+#[test]
+fn holds_written_to_a_cache_race_unless_the_write_is_conditional() {
+    let (plain, s) = holds(false);
+    let (nx, _) = holds(true);
+    let raced = run(&plain, &s, 7).conflicts;
+    assert!(raced > 0.0, "read-then-write holds double-book: {raced}");
+    assert_eq!(run(&nx, &s, 7).conflicts, 0.0, "SET NX refuses the loser");
+}

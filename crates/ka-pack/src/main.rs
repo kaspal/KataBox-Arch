@@ -63,6 +63,8 @@ fn parse(mut it: impl Iterator<Item = String>) -> Result<Args, String> {
             }
             "--kind" => a.kind = Some(value("--kind")?),
             "--out" => a.out = Some(PathBuf::from(value("--out")?)),
+            // `challenge --write` (as the usage says) is the same as the bare `write`.
+            "--write" => a.rest.push("write".into()),
             s if s.starts_with("--") => return Err(format!("unknown option {s}")),
             _ => a.rest.push(arg),
         }

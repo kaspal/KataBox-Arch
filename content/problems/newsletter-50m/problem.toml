@@ -1,0 +1,64 @@
+id = "newsletter-50m"
+number = 60
+set = 4
+difficulty = "hard"
+title = "Newsletter to 50 Million Readers"
+title_es = "Newsletter para 50 millones de lectores"
+teaches = "Send bulk and transactional mail through one provider without making a password reset wait behind 50 million newsletters: a priority queue, and senders sized to the provider's limit"
+teaches_es = "Enviar correo masivo y transaccional por un mismo proveedor sin que un restablecimiento de contraseña espere detrás de 50 millones de newsletters: una cola con prioridad, y emisores dimensionados al límite del proveedor"
+tags = ["queues", "priority", "external-providers", "rate-limits", "scheduler"]
+
+challenge_ratio = 0.7
+[nfr]
+peak_rps = 700
+p95_ms = 5000
+availability = 0.999
+budget_usd = 1000
+
+[[externals]]
+name = "email"
+median_ms = 150
+p99_ms = 1200
+rate_limit = 1500
+
+[[request_types]]
+id = "transactional"
+name = "Send a transactional email (password reset, receipt, sign-in code)"
+name_es = "Enviar un correo transaccional (restablecer contraseña, recibo, código de acceso)"
+share = 0.3
+route = ["edge?", "compute", "broker", "worker", "external:email"]
+measure = "completion"
+
+[[request_types]]
+id = "newsletter"
+name = "Send one newsletter email"
+name_es = "Enviar un correo de la newsletter"
+share = 0.7
+route = ["broker", "worker", "external:email"]
+source = "scheduler"
+bulk = true
+
+[[tests]]
+id = "normal"
+name = "A normal day, newsletter trickling out"
+name_es = "Un día normal, con la newsletter saliendo poco a poco"
+
+[[tests]]
+id = "big-send"
+name = "The weekly newsletter goes out to 50 million readers"
+name_es = "La newsletter semanal sale para 50 millones de lectores"
+hidden = true
+duration_s = 90
+type_multipliers = { newsletter = 3 }
+
+[[tests]]
+id = "reset-wave"
+name = "A password-reset wave during the big send"
+name_es = "Una ola de restablecimientos de contraseña durante el gran envío"
+hidden = true
+duration_s = 90
+type_multipliers = { newsletter = 3, transactional = 2 }
+
+[pass]
+error_rate = 0.001
+lost = 0

@@ -1,0 +1,57 @@
+id = "email-verification"
+number = 49
+set = 4
+difficulty = "easy"
+title = "Email Verification"
+title_es = "Verificación de correo"
+teaches = "Put a queue in front of a rate-limited email provider and size the senders under its limit, so a signup burst waits in the queue instead of failing signups"
+teaches_es = "Poner una cola delante de un proveedor de correo con límite de envío y dimensionar los remitentes por debajo de ese límite, para que una avalancha de altas espere en la cola en vez de hacer fallar las altas"
+tags = ["queues", "external-providers", "rate-limits", "bursts"]
+
+challenge_ratio = 0.8
+[nfr]
+peak_rps = 100
+p95_ms = 10000
+availability = 0.999
+budget_usd = 900
+
+[[externals]]
+name = "email"
+median_ms = 200
+p99_ms = 1000
+rate_limit = 100
+
+[[request_types]]
+id = "signup"
+name = "Sign up and get a verification email"
+name_es = "Darse de alta y recibir un correo de verificación"
+share = 0.6
+route = ["edge?", "compute", "datastore:write", "broker?", "worker", "external:email"]
+key_space = 10000000
+measure = "completion"
+
+[[request_types]]
+id = "verify"
+name = "Click the link in the email"
+name_es = "Pulsar el enlace del correo"
+share = 0.4
+route = ["edge?", "compute", "datastore:write"]
+key_space = 10000000
+
+[[tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[tests]]
+id = "launch"
+name = "Launch day: twice the signups for a minute"
+name_es = "Día de lanzamiento: el doble de altas durante un minuto"
+hidden = true
+duration_s = 180
+traffic = { spike = { at = 20, x = 2, for = 60 } }
+pass = { p95_ms = 60000 }
+
+[pass]
+error_rate = 0.01
+lost = 0

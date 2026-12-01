@@ -23,7 +23,7 @@ const FAMILY_TAGS: Record<(typeof TAG_FAMILIES)[number], string[]> = {
     "agents",
   ],
   reliability: [
-    "failover", "retries", "timeouts", "redundancy", "graceful-degradation", "fallback", "circuit-breakers", "circuit-breaker",
+    "failover", "retries", "timeouts", "redundancy", "graceful-degradation", "fallback", "circuit-breakers", "circuit-breaker", "bulkheads",
     "availability", "dns", "observability", "regions", "multi-region", "external-providers",
   ],
   realtime: [

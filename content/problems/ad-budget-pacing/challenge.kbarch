@@ -1,0 +1,88 @@
+{
+  "schema_version": 4,
+  "id": "ad-budget-pacing-challenge",
+  "name": "Ad Budget Pacing (reference)",
+  "problem_id": "ad-budget-pacing",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "partner_server",
+      "label": "Ad exchanges",
+      "position": {
+        "x": 260,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer",
+      "position": {
+        "x": 260,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Ad servers",
+      "position": {
+        "x": 260,
+        "y": 340
+      },
+      "props": {
+        "instances": 5
+      },
+      "group_id": null
+    },
+    {
+      "id": "budgets",
+      "kind": "cache",
+      "flavour": "dragonfly",
+      "label": "Remaining budgets",
+      "position": {
+        "x": 0,
+        "y": 510
+      },
+      "props": {
+        "memory_gb": 0.5,
+        "ttl_s": 86400
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "client",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "lb",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e2",
+      "from": "app",
+      "to": "budgets",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}
