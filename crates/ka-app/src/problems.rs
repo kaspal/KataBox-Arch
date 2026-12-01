@@ -953,6 +953,29 @@ error_rate = 0.001
     }
 
     #[tokio::test]
+    async fn a_design_document_measures_every_test_and_lists_cards_and_risks() {
+        // N3: the document's numbers come from judging the design on the problem.
+        let app = app().await;
+        let doc = app.design_doc(&design(), Some("demo")).await.unwrap();
+        let p = doc.problem.as_ref().unwrap();
+        assert_eq!(p.title, "Demo");
+        assert_eq!(doc.tests.len(), 2);
+        // Not solved: the hidden test shows its verdict, not its numbers.
+        assert!(doc.tests[0].p95_ms.is_some() && doc.tests[1].p95_ms.is_none());
+        assert!(
+            doc.cards
+                .iter()
+                .all(|c| c.kind != ka_core::ComponentKind::Client)
+        );
+        let total: f64 = doc.cards.iter().map(|c| c.cost_month).sum();
+        assert!((doc.cost_month - total).abs() < 1e-9 && total > 0.0);
+        assert!(doc.trade_off.is_some());
+        // Without a problem it runs the Sandbox's normal traffic.
+        let free = app.design_doc(&design(), None).await.unwrap();
+        assert!(free.problem.is_none() && free.tests.is_empty() && free.cost_month > 0.0);
+    }
+
+    #[tokio::test]
     async fn the_trade_off_chart_shows_runs_and_after_solving_the_designs() {
         // N1: every judged run with its first-test summary; the reference and naive points
         // only once solved (they would give the answer away).

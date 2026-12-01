@@ -91,3 +91,30 @@ describe("the print-ready HTML", () => {
     expect(html).not.toMatch(/<\/style><script/);
   });
 });
+
+describe("design document (N3)", () => {
+  it("prints the design document from the store: its text, both pictures and its risks", async () => {
+    const { useDesignDocPrint } = await import("@/solve/export/designDoc");
+    useDesignDocPrint.setState({
+      doc: {
+        name: "My design",
+        problem: null,
+        measured_on: "Normal traffic (Sandbox)",
+        measured_on_es: "Tráfico normal (Sandbox)",
+        cards: [{ id: "a", label: "App", kind: "app", flavour: "go", instances: 1, cost_month: 70, utilisation: 0.5 }],
+        cost_month: 70,
+        tests: [],
+        risks: [{ kind: "single_point", card: "App" }],
+        trade_off: null,
+      },
+      diagram: '<svg data-testid="doc-2d"></svg>',
+      iso: '<svg data-testid="doc-iso"></svg>',
+    });
+    renderApp("/print?what=design&name=My%20design");
+    const doc = await screen.findByTestId("print-design-doc");
+    expect(doc).toHaveTextContent("My design");
+    expect(within(doc).getByTestId("doc-2d")).toBeInTheDocument();
+    expect(within(doc).getByTestId("doc-iso")).toBeInTheDocument();
+    expect(doc).toHaveTextContent("App stands alone");
+  });
+});

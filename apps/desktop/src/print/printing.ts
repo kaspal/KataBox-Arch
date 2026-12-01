@@ -8,10 +8,10 @@
 import { create } from "zustand";
 
 /** What to print: the whole Guide, one entry, one pattern, or one learning path. */
-export type PrintWhat = "guide" | `entry:${string}` | `pattern:${string}` | `path:${string}`;
+export type PrintWhat = "guide" | "design" | `entry:${string}` | `pattern:${string}` | `path:${string}`;
 
 export function validWhat(s: unknown): s is PrintWhat {
-  return typeof s === "string" && /^(guide|(entry|pattern|path):[a-z0-9_-]{1,64})$/.test(s);
+  return typeof s === "string" && /^(guide|design|(entry|pattern|path):[a-z0-9_-]{1,64})$/.test(s);
 }
 
 /** The "PDF didn't work, save HTML instead?" question, shown after going back. */

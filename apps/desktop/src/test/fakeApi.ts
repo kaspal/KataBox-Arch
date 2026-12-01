@@ -1,7 +1,7 @@
 // An in-memory backend with the same shape as `api`, for UI tests. The registry is the
 // fixture Rust exports (`src/test/fixtures/registry.json`), so tests see the real data.
 import { vi } from "vitest";
-import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, History, HistoryItem, AboutInfo, BackupStatus, ImportPreview, ImportResult, TransferCounts, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult, TradeOff, NumberCard } from "@/bindings";
+import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, History, HistoryItem, AboutInfo, BackupStatus, ImportPreview, ImportResult, TransferCounts, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult, TradeOff, NumberCard , DesignDoc } from "@/bindings";
 import { FAKE_BRIEF, FAKE_REFERENCE, fakeJudgement } from "@/test/fakeProblems";
 import { fakeFrames } from "@/test/fakeFrames";
 import { FAKE_SAMPLE, FAKE_SAMPLE_SUMMARY } from "@/test/fakeSamples";
@@ -219,6 +219,9 @@ export function createFakeApi(opts: FakeOptions = {}) {
       return { submission_id: submissionsCount, judgement, first_solve: first, best_score: problemState.best_score ?? 0 };
     }),
     submissions: vi.fn(async () => [...submitted]),
+    // N3: the design document's data, and saving it (the path, as Rust would return).
+    designDoc: vi.fn(async (): Promise<DesignDoc> => ({ name: "Design", problem: null, measured_on: "Normal traffic (Sandbox)", measured_on_es: "Tráfico normal (Sandbox)", cards: [], cost_month: 0, tests: [], risks: [], trade_off: null })),
+    saveDesignDoc: vi.fn(async (_md: string, _images: unknown[], name: string): Promise<string | null> => (opts.dialogCancelled ? null : `C:\\docs\\${name}`)),
     // N2: today's numbers flashcards (opts.numbersDeck, else two new cards).
     numbersDeck: vi.fn(async (): Promise<NumberCard[]> =>
       opts.numbersDeck ?? [

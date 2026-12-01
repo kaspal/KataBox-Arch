@@ -4,7 +4,10 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
-import { Check, Copy, FileDown, FileImage, Film, Link2, Share2 } from "lucide-react";
+import { Check, Copy, FileDown, FileImage, FileText, Film, Link2, Share2 } from "lucide-react";
+import { useRouter, useRouterState } from "@tanstack/react-router";
+import { designDocMarkdown, isoSvg, useDesignDocPrint } from "@/solve/export/designDoc";
+import { printFileName } from "@/print/printing";
 import type { Registry } from "@/bindings";
 import { useReportError } from "@/app/dialogs";
 import { Button } from "@/components/ui/button";
@@ -122,6 +125,44 @@ export function ExportMenu() {
     }
   };
 
+  // N3: the design document. Rust measures the design (the problem's tests, or the Sandbox's
+  // normal traffic) and saves the files; the words come from the user's language.
+  const router = useRouter();
+  const here = useRouterState({ select: (s) => s.location.href });
+  const [docBusy, setDocBusy] = useState(false);
+  const designDoc = async (format: "md" | "pdf") => {
+    if (!registry.data || docBusy) return;
+    setDocBusy(true);
+    try {
+      const d = design();
+      const doc = await api.designDoc(d, mode?.brief.summary.id ?? null);
+      const sceneNames: SceneNames = {
+        kind: (k) => kindName(t, k as never),
+        flavour: (f) => flavourName(t, f as never),
+        protocol: (p) => t(`protocol.${p}` as "protocol.http"),
+        zone: (z) => t(`canvas.zone.${z}` as "canvas.zone.region"),
+      };
+      await document.fonts?.ready;
+      const diagram = designSvg(d, registry.data, sceneNames, readPalette());
+      const iso = isoSvg(d, t);
+      const name = d.name || t("designDoc.untitled");
+      if (format === "md") {
+        const md = designDocMarkdown(doc, t, i18n.language);
+        const saved = await api.saveDesignDoc(md, [{ name: "diagram", svg: diagram }, { name: "iso", svg: iso }], `${name}.md`);
+        if (saved) showNotice(t("designDoc.saved"), saved);
+      } else {
+        const token = await api.pickPdfPath(printFileName(name, "pdf"));
+        if (token === null) return;
+        useDesignDocPrint.setState({ doc, diagram, iso });
+        void router.navigate({ to: "/print", search: { what: "design", name, back: here, pdf: token } });
+      }
+    } catch (e) {
+      report(e);
+    } finally {
+      setDocBusy(false);
+    }
+  };
+
   return (
     <>
       <DropdownMenu>
@@ -153,6 +194,14 @@ export function ExportMenu() {
           <DropdownMenuItem onSelect={() => void image("png")} className="gap-2">
             <FileImage aria-hidden className="size-4" />
             {t("export.savePng")}
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => void designDoc("md")} disabled={docBusy} className="gap-2" data-testid="export-design-doc-md">
+            <FileText aria-hidden className="size-4" />
+            {docBusy ? t("designDoc.working") : t("designDoc.menuMd")}
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => void designDoc("pdf")} disabled={docBusy} className="gap-2" data-testid="export-design-doc-pdf">
+            <FileText aria-hidden className="size-4" />
+            {t("designDoc.menuPdf")}
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={animate} disabled={!webm} className="items-start gap-2" data-testid="export-webm">
             <Film aria-hidden className="mt-0.5 size-4" />

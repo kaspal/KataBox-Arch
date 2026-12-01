@@ -735,7 +735,11 @@ pub(crate) mod tests {
             note_es: "por qué".into(),
             source: "arithmetic".into(),
         };
-        let sheet = vec![fig("seconds-per-day", 86_400.0), fig("peak-factor", 3.0), fig("uuid", 16.0)];
+        let sheet = vec![
+            fig("seconds-per-day", 86_400.0),
+            fig("peak-factor", 3.0),
+            fig("uuid", 16.0),
+        ];
         let drill = DrillDef {
             id: "daily".into(),
             kind: DrillKind::Qps,
@@ -793,11 +797,12 @@ pub(crate) mod tests {
             .unwrap();
         assert!(!r.correct && r.due_on.is_some());
         let right = ka_core::numbers::number_card(&sheet[1]).answer;
-        assert!(app
-            .answer_quiz("number:peak-factor:1", right, "2026-11-30")
-            .await
-            .unwrap()
-            .correct);
+        assert!(
+            app.answer_quiz("number:peak-factor:1", right, "2026-11-30")
+                .await
+                .unwrap()
+                .correct
+        );
         // The next day: the miss comes first, the right one is gone, the unseen one follows.
         let next = app.numbers_deck("2026-12-01", 5).await.unwrap();
         let ids: Vec<&str> = next.iter().map(|c| c.figure.as_str()).collect();

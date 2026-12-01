@@ -440,6 +440,30 @@ async numbersDeck(today: string) : Promise<Result<NumberCard[], AppError>> {
 }
 },
 /**
+ * N3: the data of a design document (measured on the problem's tests, or on the Sandbox's
+ * normal traffic without a problem).
+ */
+async designDoc(design: Design, problemId: string | null) : Promise<Result<DesignDoc, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("design_doc", { design, problemId }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * N3: show the Save dialog and write a Markdown design document with its SVG pictures next
+ * to it. `None` when cancelled.
+ */
+async saveDesignDoc(markdown: string, images: DocImage[], suggestedName: string) : Promise<Result<string | null, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("save_design_doc", { markdown, images, suggestedName }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * Solved and attempted per difficulty, the streak (from the user's `today`) and what next.
  */
 async progress(today: string) : Promise<Result<Progress, AppError>> {
@@ -1484,6 +1508,16 @@ problem_id: string | null; nodes: Node[]; edges: Edge[];
  * Region and AZ zones (drawn behind the cards).
  */
 groups: Group[]; notes: Note[]; viewport: Viewport }
+export type DesignDoc = { name: string; problem: DocProblem | null; 
+/**
+ * Which run the card numbers come from: the problem's first test, or the Sandbox's normal
+ * traffic.
+ */
+measured_on: string; measured_on_es: string; cards: DocCard[]; cost_month: number; tests: DocTest[]; risks: DocRisk[]; 
+/**
+ * N1's chart data for a problem (runs, limits, and the designs once solved).
+ */
+trade_off: TradeOff | null }
 export type DesignIssue = { code: IssueCode; 
 /**
  * The ids involved (cards, edges, zones, notes), or the prop key.
@@ -1495,6 +1529,42 @@ ids: string[] }
 export type DesignPoint = { cost_usd: number; p95_ms: number; p99_ms: number; error_rate: number }
 export type Difficulty = "easy" | "medium" | "hard"
 export type DifficultyCount = { total: number; attempted: number; solved: number }
+/**
+ * One card: what it is, what it costs a month and how busy it was on the measured run.
+ */
+export type DocCard = { id: string; label: string; kind: ComponentKind; flavour: Flavour; instances: number | null; cost_month: number; 
+/**
+ * Mean utilisation (0–1) on the measured run.
+ */
+utilisation: number }
+/**
+ * One picture of a design document: a short name (`diagram`, `iso`, `chart`) and its SVG.
+ */
+export type DocImage = { name: string; svg: string }
+export type DocProblem = { id: string; title: string; title_es: string; nfr: Nfr; request_types: DocRequestType[] }
+export type DocRequestType = { name: string; name_es: string; share: number }
+export type DocRisk = 
+/**
+ * A test the design doesn't pass.
+ */
+{ kind: "failed_test"; test: string; test_es: string; verdict: string } | 
+/**
+ * A card busier than `HOT_SPOT_UTIL` on the measured run.
+ */
+{ kind: "hot_spot"; card: string; utilisation: number } | 
+/**
+ * A service with one instance, or a data store with no replica: losing it stops the
+ * requests that need it.
+ */
+{ kind: "single_point"; card: string }
+/**
+ * One test's results. Hidden tests show their numbers only once the problem is solved.
+ */
+export type DocTest = { name: string; name_es: string; hidden: boolean; verdict: string; p95_ms: number | null; p99_ms: number | null; error_rate: number | null; cost_month: number | null; 
+/**
+ * The card that gave way first, when the test failed.
+ */
+bottleneck: string | null }
 /**
  * One recorded step: the design as it was on the canvas, and the step's fields.
  */

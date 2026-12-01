@@ -46,6 +46,8 @@ import {
   type Progress,
   type SubmissionSummary,
   type NumberCard,
+  type DesignDoc,
+  type DocImage,
   type TradeOff,
   type SubmitResult,
   type Design,
@@ -166,6 +168,8 @@ export const api = {
   submissions: (id: string): Promise<SubmissionSummary[]> => call(commands.submissions(id)),
   tradeOff: (id: string): Promise<TradeOff> => call(commands.tradeOff(id)),
   numbersDeck: (today: string): Promise<NumberCard[]> => call(commands.numbersDeck(today)),
+  designDoc: (design: Design, problemId: string | null): Promise<DesignDoc> => call(commands.designDoc(design, problemId)),
+  saveDesignDoc: (markdown: string, images: DocImage[], suggestedName: string): Promise<string | null> => call(commands.saveDesignDoc(markdown, images, suggestedName)),
   progress: (today: string): Promise<Progress> => call(commands.progress(today)),
   /** The Component Guide index: one-liners and read marks, in registry order. */
   listGuide: (): Promise<GuideSummary[]> => call(commands.listGuide()),

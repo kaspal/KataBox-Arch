@@ -2,6 +2,9 @@
 // the app around them. With `pdf=<token>` it prints itself to PDF through Rust once ready,
 // then goes back; with `html=1` it saves itself as a print-ready HTML file. A "Preparing…"
 // overlay shows meanwhile and never prints (review A8).
+import type { DesignDoc } from "@/bindings";
+import { designDocMarkdown, useDesignDocPrint } from "@/solve/export/designDoc";
+import { TradeOffChart } from "@/solve/problem/TradeOffChart";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQueries } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
@@ -131,7 +134,9 @@ function usePrintContent(what: PrintWhat) {
   const patterns = useQueries({
     queries: patternIds.map((p) => ({ queryKey: ["patterns", p], queryFn: () => api.pattern(p) })),
   });
+  const design = useDesignDocPrint();
   const waiting =
+    (kind === "design" && !design.doc) ||
     (kind === "guide" && !guide.data) ||
     (kind === "path" && !paths.data) ||
     !glossary.data ||
@@ -145,7 +150,31 @@ function usePrintContent(what: PrintWhat) {
     entries: entries.flatMap((q) => (q.data ? [q.data] : [])),
     patterns: patterns.flatMap((q) => (q.data ? [q.data] : [])),
     glossary: kind === "guide" ? (glossary.data ?? []) : [],
+    design: kind === "design" ? design : null,
   };
+}
+
+/** N3: the design document: its text, the two pictures and the N1 chart. The SVGs are the
+ * app's own drawings of the design (no content from outside). */
+function DesignDocPrint({ doc, diagram, iso }: { doc: DesignDoc; diagram: string; iso: string }) {
+  const { t, i18n } = useTranslation();
+  const md = designDocMarkdown(doc, t, i18n.language, { images: false });
+  const [head, ...rest] = md.split(/\n(?=## )/);
+  return (
+    <section className="print-section space-y-6" data-testid="print-design-doc">
+      <Markdown glossary={false}>{head}</Markdown>
+      <figure className="space-y-2">
+        <div className="[&>svg]:h-auto [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: diagram }} />
+        <figcaption className="text-xs text-[#4a4f49]">{t("designDoc.diagram2d")}</figcaption>
+      </figure>
+      <figure className="space-y-2">
+        <div className="[&>svg]:h-auto [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: iso }} />
+        <figcaption className="text-xs text-[#4a4f49]">{t("designDoc.diagramIso")}</figcaption>
+      </figure>
+      {doc.trade_off && doc.trade_off.runs.length > 0 && <TradeOffChart data={doc.trade_off} />}
+      <Markdown glossary={false}>{rest.join("\n")}</Markdown>
+    </section>
+  );
 }
 
 export function PrintPage({ search }: { search: PrintSearch }) {
@@ -235,6 +264,7 @@ export function PrintPage({ search }: { search: PrintSearch }) {
       <div ref={rootRef} className="mx-auto max-w-3xl space-y-10 px-10 py-10 text-[#1f2421]" data-testid="print-root" data-print-ready={ready ? "1" : undefined}>
         <header className="print-only-header border-b pb-3 text-xs text-[#4a4f49]">KataBox Arch · {name}</header>
         {content.path && <PathHeader path={content.path} />}
+        {content.design?.doc && <DesignDocPrint doc={content.design.doc} diagram={content.design.diagram} iso={content.design.iso} />}
         {content.entries.map((p) => (
           <EntrySection key={p.entry.kind} page={p} />
         ))}
