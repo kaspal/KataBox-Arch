@@ -36,13 +36,13 @@ Inicio es tu mesa de trabajo. De arriba abajo:
   - **Continuar**: el último problema en el que trabajaste.
   - **Siguiente recomendado**: si sigues un itinerario, su siguiente paso pendiente, con tu avance («2 de 9 hechos»). Si no, el siguiente problema que aún no has resuelto.
   - **Racha**: cuántos días seguidos has practicado, con una franja de los últimos siete días.
-  - **Cálculo rápido**: abre los **Ejercicios de estimación**, con cuántos has hecho («12 de 246 ejercicios hechos»).
+  - **Cálculo rápido**: abre los **Ejercicios de estimación**, con cuántos has hecho («12 de 416 ejercicios hechos»).
 - **Mira cómo funciona**: hasta cinco lecciones: el recorrido de bienvenida hasta que lo hayas visto, luego las lecciones que aún no has visto y después el resto, en un orden que cambia una vez al día. **Todos los ejemplos →** abre la lista completa.
 - **Diseños recientes**: los archivos que has abierto o guardado. **Abrir** vuelve a abrir uno; **Olvidar** lo quita de la lista (el archivo no se toca). Un archivo que se ha movido o borrado muestra «Archivo no encontrado».
 
 ## Problemas
 
-**Problemas** lista 85 problemas incluidos, en tres bloques. **Básico** tiene 45 en tres series: del #1 al #15 (serie 1, de Acortador de URLs a Juez en línea), del #16 al #30 (serie 2, de Miniaturas de imágenes a Bolsa con casamiento de órdenes) y del #31 al #45 (serie 3, de Proxy de una API del tiempo a Detección de fraude en pagos). **Sistemas de IA** e **Ingeniería de datos** tienen 20 cada uno. Cada fila muestra el número, el título, lo que enseña, la dificultad, tu estado (**Resuelto**, **Intentado** o **Sin empezar**), tu mejor puntuación y cuántos ejercicios de estimación has hecho para ese problema.
+**Problemas** lista 170 problemas incluidos, en tres bloques. **Básico** tiene 90 en seis series de 15: serie 1 (#1–#15, de Acortador de URLs a Juez en línea), serie 2 (#16–#30, de Miniaturas de imágenes a Bolsa con casamiento de órdenes), serie 3 (#31–#45, de Proxy de una API del tiempo a Detección de fraude en pagos), serie 4, funciones de producto (#46–#60, de Vistas previas de enlaces a Newsletter para 50 millones de lectores), serie 5, plataformas e infraestructura (#61–#75, de Monitor de disponibilidad a Migración de esquema sin parada) y serie 6, escala y resiliencia (#76–#90, de Wiki con muchas lecturas a Libro mayor bancario en varias regiones). **Sistemas de IA** e **Ingeniería de datos** tienen 40 cada uno, en dos series de 20. Cada fila muestra el número, el título, lo que enseña, la dificultad, tu estado (**Resuelto**, **Intentado** o **Sin empezar**), tu mejor puntuación y cuántos ejercicios de estimación has hecho para ese problema.
 
 Para acotar la lista:
 
@@ -363,7 +363,7 @@ La página **Progreso** tiene tres pestañas. La pestaña elegida se guarda en l
 **Resumen**, para los problemas incluidos:
 
 - Una tarjeta por bloque (**Básico**, **Sistemas de IA**, **Ingeniería de datos**) con cuántos problemas has resuelto, un dibujo con un bloque por problema resuelto y los resueltos de cada dificultad.
-- **Retos de coste**: una moneda por cada reto superado, sobre el total; tu racha; y cuántos ejercicios de estimación has hecho («12 de 246 estimaciones hechas»).
+- **Retos de coste**: una moneda por cada reto superado, sobre el total; tu racha; y cuántos ejercicios de estimación has hecho («12 de 416 estimaciones hechas»).
 - **Etiquetas más fuertes y más débiles**: los temas en los que has resuelto la mayor y la menor parte de los problemas (solo temas con al menos tres problemas).
 
 **Insignias**: ver más abajo.

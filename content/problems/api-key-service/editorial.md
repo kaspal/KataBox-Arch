@@ -8,16 +8,16 @@ Speed is easy with a Cache. The hard part is how long a cached key may live, bec
 
 ## The reference design
 
-An AWS ALB Load Balancer sends every check to a Go App Server, the Key check API, with 8 instances. It reads a Redis Cache first, with the TTL set to 5 seconds; a miss reads one PostgreSQL database and fills the Cache. Revocations write to that database. This costs about $869 per month, with a p95 near 24 ms and almost no stale checks on a normal day.
+An AWS ALB Load Balancer sends every check to a Go App Server, the Key check API, with 8 instances. It reads a Redis Cache first, with the TTL set to 2 seconds; a miss reads one PostgreSQL database and fills the Cache. Revocations write to that database. This costs about $869 per month, with a p95 near 24 ms and almost no stale checks on a normal day.
 
 The props that changed:
 
 - **App Server instances: 8** (default 2). Each instance has 64 slots, so 8 give 512. Over the launch test they are about half busy, which leaves room for the slots held while a miss waits for the database.
-- **Cache TTL: 5 seconds** (default 300). This is the lesson. Even at 5 seconds, the busy keys are read thousands of times per fill, so the database stays about a quarter busy on a normal day. A revoked key can be accepted for at most 5 seconds.
+- **Cache TTL: 2 seconds** (default 300). This is the lesson. Even at 2 seconds, the busy keys are read thousands of times per fill, so the database stays under a third busy on a normal day. A revoked key can be accepted for at most 2 seconds.
 
-"A customer's launch triples traffic" triples arrivals from 20 seconds, for 25 seconds. The Cache answers most checks, the database is about 37% busy over the run, and the p95 is about 23 ms with no errors.
+"A customer's launch triples traffic" triples arrivals from 20 seconds, for 25 seconds. The Cache answers most checks, the database is under half busy over the run, and the p95 is about 24 ms with no errors.
 
-"A leak: everyone rotates their keys" multiplies revocations by 20, to about 300 a second. More checks land on a key between its revocation and the end of its cached copy's life. With a TTL of 5 seconds about 1% of checks are stale, a third of the 3% limit. At 10 seconds it is about 1.4%. At 30 seconds it is about 4.9%, and at the default 300 seconds about 7.6%: both fail.
+"A leak: everyone rotates their keys" multiplies revocations by 20, to about 300 a second. More checks land on a key between its revocation and the end of its cached copy's life. With a TTL of 2 seconds about 0.3% of checks are stale, a tenth of the 3% limit. At 5 seconds it is about 1%, and at 10 seconds about 1.4%. At 30 seconds it is about 4.9%, and at the default 300 seconds about 7.6%: both fail.
 
 ## Why the first try breaks
 
