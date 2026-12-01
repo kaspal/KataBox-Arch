@@ -37,6 +37,8 @@ pub struct ProblemDir {
     pub naive: Design,
     /// M8.5: the "same SLO, half the cost" proof, when the problem has a challenge.
     pub challenge: Option<Design>,
+    /// N4: each twist's reference design (`twist-<id>.kbarch`), in `def.twists` order.
+    pub twist_refs: Vec<(String, Design)>,
     /// Every file's text, for the unfinished-template check.
     texts: Vec<(String, String)>,
 }
@@ -57,6 +59,7 @@ impl ProblemDir {
             reference: o.fixed.clone(),
             naive: o.as_it_was.clone(),
             challenge: None,
+            twist_refs: Vec::new(),
             texts: Vec::new(),
         }
     }
@@ -165,8 +168,31 @@ fn load_one(dir: &Path, rel: &str, registry: &Registry) -> Result<ProblemDir, Ve
             .map(|(_, t)| t.clone())
             .unwrap_or_default()
     };
-    let def: ProblemDef = toml::from_str(&text("problem.toml"))
+    let mut def: ProblemDef = toml::from_str(&text("problem.toml"))
         .map_err(|e| vec![issue(format!("{rel}/problem.toml"), e.to_string())])?;
+    // N4: twists, each with its reference design.
+    let mut twist_refs = Vec::new();
+    if let Ok(t) = std::fs::read_to_string(dir.join("twists.toml")) {
+        let file: ka_core::twist::TwistFile = toml::from_str(&t)
+            .map_err(|e| vec![issue(format!("{rel}/twists.toml"), e.to_string())])?;
+        for tw in &file.twist {
+            let f = format!("twist-{}.kbarch", tw.id);
+            let d = std::fs::read_to_string(dir.join(&f)).map_err(|e| {
+                vec![issue(
+                    format!("{rel}/{f}"),
+                    format!("missing or unreadable: {e}"),
+                )]
+            })?;
+            let d = ka_app::kbarch::parse(d.as_bytes(), registry).map_err(|e| {
+                vec![issue(
+                    format!("{rel}/{f}"),
+                    format!("{:?}: {}", e.code, e.message),
+                )]
+            })?;
+            twist_refs.push((tw.id.clone(), d));
+        }
+        def.twists = file.twist;
+    }
     let hints = |f: &str| parse_hints(&text(f)).map_err(|m| issue(format!("{rel}/{f}"), m));
     let design = |f: &str| {
         ka_app::kbarch::parse(text(f).as_bytes(), registry)
@@ -204,6 +230,7 @@ fn load_one(dir: &Path, rel: &str, registry: &Registry) -> Result<ProblemDir, Ve
     };
     Ok(ProblemDir {
         challenge,
+        twist_refs,
         dir: rel.into(),
         statement_en: text("statement.md"),
         statement_es: text("statement.es.md"),
@@ -223,8 +250,62 @@ fn load_one(dir: &Path, rel: &str, registry: &Registry) -> Result<ProblemDir, Ve
 /// serve files from the App Servers; changing the route would invalidate them).
 const OBJECT_OR_COMPUTE_OK: &[&str] = &["flash-sale", "static-site-cdn", "video-streaming"];
 
+/// N4: a problem's twists: two or three, kebab-case ids, titles and briefs in both languages,
+/// positive multipliers, and something that actually changes.
+fn validate_twists(p: &ProblemDir) -> Vec<Issue> {
+    let mut issues = Vec::new();
+    let file = format!("{}/twists.toml", p.dir);
+    let tw = &p.def.twists;
+    if tw.is_empty() {
+        return issues;
+    }
+    if !(2..=3).contains(&tw.len()) {
+        issues.push(issue(
+            &file,
+            format!("{} twists (two or three expected)", tw.len()),
+        ));
+    }
+    let mut seen = BTreeSet::new();
+    for t in tw {
+        let mut bad = |m: String| issues.push(issue(&file, format!("`{}`: {m}", t.id)));
+        let kebab = !t.id.is_empty()
+            && t.id
+                .bytes()
+                .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-');
+        if !kebab || !seen.insert(t.id.clone()) {
+            bad("ids are kebab-case and unique".into());
+        }
+        for (name, text) in [
+            ("title", &t.title),
+            ("title_es", &t.title_es),
+            ("brief", &t.brief),
+            ("brief_es", &t.brief_es),
+        ] {
+            if text.trim().is_empty() {
+                bad(format!("`{name}` is empty"));
+            }
+        }
+        if !(t.traffic_x > 0.0 && t.budget_x > 0.0) {
+            bad("multipliers must be positive".into());
+        }
+        let changes = t.traffic_x != 1.0
+            || t.budget_x != 1.0
+            || !t.chaos.is_empty()
+            || t.residency.is_some()
+            || !t.tests.is_empty()
+            || t.pass.is_some();
+        if !changes {
+            bad("changes nothing".into());
+        }
+    }
+    issues
+}
+
 pub fn validate_problems(problems: &[ProblemDir], registry: &Registry) -> Vec<Issue> {
     let mut issues = Vec::new();
+    for p in problems {
+        issues.extend(validate_twists(p));
+    }
     let mut numbers = BTreeSet::new();
     let mut ids = BTreeSet::new();
     for p in problems {
@@ -469,6 +550,37 @@ impl ProblemDir {
             id: d.id.clone(),
             json: serde_json::to_string(&points).map_err(|e| e.to_string())?,
         })
+    }
+
+    /// N4: each twist's reference as a `twist` docs row (`<problem>~<twist>`): its design and
+    /// its monthly cost on the twist's first test (the bar the cost score uses).
+    pub fn twist_docs(&self, registry: &Registry) -> Result<Vec<ka_store::DocRow>, String> {
+        let mut out = Vec::new();
+        for (tid, design) in &self.twist_refs {
+            let tw = self
+                .def
+                .twists
+                .iter()
+                .find(|t| &t.id == tid)
+                .ok_or("a twist reference without its twist")?;
+            let def = ka_core::twist::apply_twist(&self.def, tw);
+            let first = def.tests.first().ok_or("no tests")?;
+            let run =
+                ka_judge::run_test(&def, first, design, registry).map_err(|e| e.to_string())?;
+            let doc = ka_core::twist::TwistReference {
+                design: String::from_utf8(
+                    ka_app::kbarch::to_bytes(design, registry).map_err(|e| e.message)?,
+                )
+                .map_err(|e| e.to_string())?,
+                ref_cost: run.cost_month,
+            };
+            out.push(ka_store::DocRow {
+                kind: "twist".into(),
+                id: def.id.clone(),
+                json: serde_json::to_string(&doc).map_err(|e| e.to_string())?,
+            });
+        }
+        Ok(out)
     }
 
     /// The `content.db` row. `ref_cost` and `ref_p95_ms` are the reference's monthly cost and

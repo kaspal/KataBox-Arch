@@ -1,0 +1,15 @@
+[[twist]]
+id = "provider-down"
+title = "The model provider goes down"
+title_es = "El proveedor del modelo cae"
+brief = "The Claude API has an outage for 30 seconds, in every test. Your account's limits there don't change, and nothing stops you from holding an account with a second provider. The cache still answers the questions it has seen; think about the ones it hasn't, and about the customer who asked in the first seconds."
+brief_es = "La API de Claude sufre una caída de 30 segundos, en todas las pruebas. Los límites de tu cuenta allí no cambian, y nada te impide tener una cuenta con un segundo proveedor. La caché sigue respondiendo las preguntas que ya ha visto; piensa en las que no, y en el cliente que preguntó en los primeros segundos."
+chaos = [{ kill = { kind = "infer", same_flavour = true, at = 20, for = 30 } }]
+
+[[twist]]
+id = "eu-questions"
+title = "Questions stay in the EU"
+title_es = "Las preguntas se quedan en la UE"
+brief = "The help centre opens to customers in Europe, and the privacy team rules that their questions, and the answers kept for them, must stay in EU Regions. Nothing about the traffic changes. Think about every place a question is stored or sent on its way to an answer."
+brief_es = "El centro de ayuda se abre a clientes de Europa, y el equipo de privacidad decide que sus preguntas, y las respuestas que se guardan para ellos, tienen que quedarse en regiones de la UE. El tráfico no cambia. Piensa en cada sitio donde se guarda o a donde se envía una pregunta de camino a su respuesta."
+residency = "eu"

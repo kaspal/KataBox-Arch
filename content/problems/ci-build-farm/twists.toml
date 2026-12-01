@@ -1,0 +1,19 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the builds"
+title_es = "Diez veces los builds"
+brief = "The company merges its other engineering groups into your CI: ten times the merges and pull requests, all day, and a 10 a.m. rush ten times as big. Each runner still builds four jobs at a time, and a new one still takes minutes to boot. Work out how many runners the afternoon and the morning each need, and where the pool's floor and ceiling should sit inside the new budget."
+brief_es = "La empresa integra sus otros grupos de ingeniería en tu CI: diez veces los merges y las pull requests, todo el día, y una avalancha de las 10 diez veces mayor. Cada runner sigue compilando cuatro trabajos a la vez, y uno nuevo sigue tardando minutos en arrancar. Calcula cuántos runners necesitan la tarde y la mañana, y dónde deben quedar el suelo y el techo del grupo dentro del nuevo presupuesto."
+traffic_x = 10
+budget_x = 8
+
+[[twist]]
+id = "bigger-morning"
+title = "A bigger morning"
+title_es = "Una mañana más fuerte"
+brief = "It is release day, and at 10 a.m. pushes arrive eight times as fast as in the afternoon instead of five, for two minutes. Main-branch builds must still finish within 30 seconds; pull requests can wait. Work out how many slots the main-branch builds alone need at the peak, and whether your pool is allowed to grow that far."
+brief_es = "Es día de release, y a las 10 los push llegan ocho veces más rápido que por la tarde en lugar de cinco, durante dos minutos. Los builds de main tienen que seguir terminando en 30 segundos; las pull requests pueden esperar. Calcula cuántos huecos necesitan solo los builds de main en el pico, y si tu grupo puede crecer hasta ahí."
+tests = [
+  { id = "normal", name = "A normal afternoon", name_es = "Una tarde normal", duration_s = 120 },
+  { id = "morning", name = "Release day: everyone pushes at 10 a.m.", name_es = "Día de release: todo el mundo hace push a las 10", hidden = true, duration_s = 600, traffic = { spike = { at = 60, x = 8, for = 120 } } },
+]

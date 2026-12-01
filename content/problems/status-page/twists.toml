@@ -1,0 +1,15 @@
+[[twist]]
+id = "service-crash"
+title = "The status service crashes"
+title_es = "Se cae el servicio de estado"
+brief = "A bad deploy reaches the status service itself: in every test, the server behind the status page dies 20 seconds in and doesn't come back. Views must keep loading and the monitors must keep reporting while the product burns. Look for anything in the status page that exists only once."
+brief_es = "Un despliegue defectuoso llega al propio servicio de estado: en cada prueba, el servidor que hay detrás de la página de estado cae a los 20 segundos y no vuelve. Las vistas deben seguir cargando y los monitores deben seguir informando mientras el producto arde. Busca cualquier cosa de la página de estado que exista una sola vez."
+chaos = [{ kill = { kind = "app", at = 20 } }]
+
+[[twist]]
+id = "eu-status"
+title = "The status data stays in the EU"
+title_es = "Los datos de estado se quedan en la UE"
+brief = "Your company now sells only to European customers, and its security team rules that every piece of incident data, the status pages included, must be stored and served from Regions in the EU. The quiet day, the rumour and the database outage are the same as before. Decide where the status service and its storage run now."
+brief_es = "Tu empresa ahora solo vende a clientes europeos, y su equipo de seguridad decide que todos los datos de incidentes, incluidas las páginas de estado, deben guardarse y servirse desde regiones de la UE. El día tranquilo, el rumor y la caída de la base de datos son los mismos que antes. Decide dónde corren ahora el servicio de estado y su almacenamiento."
+residency = "eu"

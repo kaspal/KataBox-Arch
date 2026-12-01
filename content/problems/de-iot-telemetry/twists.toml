@@ -1,0 +1,37 @@
+[[twist]]
+id = "longer-outage"
+title = "A longer network outage"
+title_es = "Un corte de red más largo"
+brief = "A regional network outage lasts most of an hour, and when it ends every meter reconnects at once with a backlog of readings to send: eight times the usual rate for half a minute. Readings may arrive late, but none may be refused. Think about where the backlog waits, how fast it can drain, and what limits that pace."
+brief_es = "Un corte de red regional dura casi una hora, y cuando termina todos los contadores se reconectan a la vez con lecturas atrasadas que enviar: ocho veces el ritmo habitual durante medio minuto. Las lecturas pueden llegar tarde, pero no se puede rechazar ninguna. Piensa en dónde espera la acumulación, en lo rápido que puede vaciarse y en qué limita ese ritmo."
+
+[[twist.tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[twist.tests]]
+id = "reconnect-burst-8x"
+name = "The fleet reconnects after a long outage: 8 times the readings for 30 s"
+name_es = "La flota se reconecta tras un corte largo: 8 veces las lecturas durante 30 s"
+duration_s = 90
+traffic = { spike = { at = 20, x = 8, for = 30 } }
+pass = { p95_ms = 10000 }
+
+[[twist]]
+id = "worse-firmware"
+title = "A worse firmware bug"
+title_es = "Un fallo de firmware peor"
+brief = "A firmware bug tags every reading with a fresh device session, and this time the series multiply by 25, not 10, for twenty seconds. A database node past its series budget slows down, and the readings pile up behind it. Think about how many series each node can hold, and how many nodes the explosion needs."
+brief_es = "Un fallo de firmware etiqueta cada lectura con una sesión de dispositivo nueva, y esta vez las series se multiplican por 25, no por 10, durante veinte segundos. Un nodo de la base de datos que supera su presupuesto de series se ralentiza, y las lecturas se acumulan detrás de él. Piensa en cuántas series puede guardar cada nodo y en cuántos nodos necesita la explosión."
+
+[[twist.tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[twist.tests]]
+id = "cardinality-25"
+name = "A firmware update multiplies the series by 25"
+name_es = "Una actualización de firmware multiplica las series por 25"
+chaos = [{ cardinality = { x = 25, at = 20, for = 20 } }]

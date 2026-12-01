@@ -114,6 +114,24 @@ pub fn check_problem(p: &ProblemDir, registry: &Registry) -> (Vec<Issue>, Judgem
             ));
         }
     }
+    // N4: every twist's reference passes every test of the twisted problem.
+    for (tid, design) in &p.twist_refs {
+        let Some(tw) = p.def.twists.iter().find(|t| &t.id == tid) else {
+            continue;
+        };
+        let def = ka_core::twist::apply_twist(&p.def, tw);
+        let first = judge(&def, design, registry, 1.0);
+        let j = judge(&def, design, registry, first.cost_month);
+        if j.verdict != Verdict::Accepted {
+            issues.push(issue(
+                format!("{}/twist-{tid}.kbarch", p.dir),
+                format!(
+                    "must be Accepted on every test of the twist: {}",
+                    summary(&j)
+                ),
+            ));
+        }
+    }
     let naive = judge(&p.def, &p.naive, registry, reference.cost_month);
     if naive.verdict == Verdict::InvalidDesign {
         issues.push(issue(

@@ -3,7 +3,7 @@
 // by colour alone; a badge not earned yet shows how far along it is.
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { Award, Coins, History, ListChecks, Mic, Route, Ruler } from "lucide-react";
+import { Award, Coins, GitBranch, History, ListChecks, Mic, Route, Ruler } from "lucide-react";
 import type { Badge, BadgeGroup } from "@/bindings";
 import { api } from "@/lib/api";
 import { cn } from "@/lib/utils";
@@ -15,6 +15,7 @@ const ICON: Record<BadgeGroup, typeof Award> = {
   lessons: ListChecks,
   estimation: Ruler,
   interviews: Mic,
+  twists: GitBranch,
 };
 
 const TIER_FILL = ["", "bg-fam-orange", "bg-chip", "bg-fam-yellow"];

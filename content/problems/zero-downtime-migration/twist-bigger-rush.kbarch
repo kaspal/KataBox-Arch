@@ -1,0 +1,127 @@
+{
+  "schema_version": 4,
+  "id": "zero-downtime-migration-twist-bigger-rush",
+  "name": "Zero-Downtime Schema Migration (twist: A bigger morning rush)",
+  "problem_id": "zero-downtime-migration",
+  "nodes": [
+    {
+      "id": "users",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Shoppers",
+      "position": {
+        "x": 130,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Orders LB",
+      "position": {
+        "x": 130,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Orders service",
+      "position": {
+        "x": 130,
+        "y": 340
+      },
+      "props": {
+        "instances": 4
+      },
+      "group_id": null
+    },
+    {
+      "id": "db",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Orders DB (primary)",
+      "position": {
+        "x": 130,
+        "y": 510
+      },
+      "props": {
+        "concurrency": 32
+      },
+      "group_id": null
+    },
+    {
+      "id": "backfill",
+      "kind": "batch",
+      "flavour": "spark_emr",
+      "label": "Column backfill job",
+      "position": {
+        "x": 400,
+        "y": 340
+      },
+      "props": {
+        "instances": 2
+      },
+      "group_id": null
+    },
+    {
+      "props": {
+        "concurrency": 32
+      },
+      "group_id": null,
+      "position": {
+        "x": 390,
+        "y": 510
+      },
+      "id": "replica",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Orders DB replica"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "users",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "lb",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e2",
+      "from": "app",
+      "to": "db",
+      "protocol": "query"
+    },
+    {
+      "id": "e3",
+      "from": "backfill",
+      "to": "db",
+      "protocol": "query"
+    },
+    {
+      "id": "e-db-replica-replicate",
+      "from": "db",
+      "to": "replica",
+      "protocol": "replicate"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "schema_version": 4,
+  "id": "ai-rag-live-data-twist-long-stream-outage",
+  "name": "Live RAG index (twist: The stream is down for six minutes)",
+  "problem_id": "ai-rag-live-data",
+  "nodes": [
+    {
+      "id": "users",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Shoppers and merchants",
+      "position": {
+        "x": 400,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Assistant and catalogue API",
+      "position": {
+        "x": 400,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "chat",
+      "kind": "infer",
+      "flavour": "claude_api",
+      "label": "Answer model",
+      "position": {
+        "x": 0,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "embed",
+      "kind": "infer",
+      "flavour": "triton",
+      "label": "Embedding model (GPU)",
+      "position": {
+        "x": 400,
+        "y": 340
+      },
+      "props": {
+        "model_type": "embed"
+      },
+      "group_id": null
+    },
+    {
+      "id": "catalog",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Product catalogue",
+      "position": {
+        "x": 800,
+        "y": 340
+      },
+      "props": {
+        "cdc_buffer_s": 600
+      },
+      "group_id": null
+    },
+    {
+      "id": "vectors",
+      "kind": "vector",
+      "flavour": "qdrant",
+      "label": "Product vectors",
+      "position": {
+        "x": 400,
+        "y": 680
+      },
+      "props": {
+        "vectors_m": 2
+      },
+      "group_id": null
+    },
+    {
+      "id": "changes",
+      "kind": "stream",
+      "flavour": "kafka",
+      "label": "Catalogue changes (CDC)",
+      "position": {
+        "x": 800,
+        "y": 510
+      },
+      "props": {
+        "partitions": 48
+      },
+      "group_id": null
+    },
+    {
+      "id": "embedders",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Embedding workers",
+      "position": {
+        "x": 800,
+        "y": 680
+      },
+      "props": {
+        "concurrency": 32
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-users-api-http",
+      "from": "users",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api-chat-http",
+      "from": "api",
+      "to": "chat",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api-embed-http",
+      "from": "api",
+      "to": "embed",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api-vectors-query",
+      "from": "api",
+      "to": "vectors",
+      "protocol": "query"
+    },
+    {
+      "id": "e-api-catalog-query",
+      "from": "api",
+      "to": "catalog",
+      "protocol": "query"
+    },
+    {
+      "id": "e-catalog-changes-publish",
+      "from": "catalog",
+      "to": "changes",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-changes-embedders-consume",
+      "from": "changes",
+      "to": "embedders",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-embedders-embed-http",
+      "from": "embedders",
+      "to": "embed",
+      "protocol": "http"
+    },
+    {
+      "id": "e-embedders-vectors-query",
+      "from": "embedders",
+      "to": "vectors",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

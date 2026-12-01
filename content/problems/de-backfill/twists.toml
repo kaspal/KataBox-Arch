@@ -1,0 +1,34 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the events"
+title_es = "Diez veces los eventos"
+brief = "The product takes off: live batches and the backfill both grow tenfold, to 400 batches a second at peak, and the fast backfill and the live burst still come. Think about how many loads a second each test asks of the warehouse, and which cards must grow with it so the warehouse's slots never wait for work."
+brief_es = "El producto despega: los lotes en vivo y el relleno se multiplican por diez, hasta 400 lotes por segundo en el pico, y el relleno rápido y el pico en vivo siguen llegando. Piensa cuántas cargas por segundo pide cada prueba al almacén y qué tarjetas deben crecer con él para que sus huecos nunca esperen trabajo."
+traffic_x = 10
+budget_x = 7
+
+[[twist]]
+id = "bigger-burst"
+title = "A bigger live burst"
+title_es = "Un pico en vivo mayor"
+brief = "A partner starts sending its events through your pipeline, and the live burst is now 3.5 times the live events, while the backfill keeps running. Priority still puts live batches first, but only the warehouse can load them. Think about how many live batches a second the burst brings, and how much loading capacity that needs."
+brief_es = "Un socio empieza a enviar sus eventos por tu pipeline, y el pico en vivo ahora es de 3,5 veces los eventos en vivo, mientras el relleno sigue corriendo. La prioridad sigue poniendo primero los lotes en vivo, pero solo el almacén puede cargarlos. Piensa cuántos lotes en vivo por segundo trae el pico y cuánta capacidad de carga necesita."
+
+[[twist.tests]]
+id = "normal"
+name = "A normal peak hour, with the backfill at its pace"
+name_es = "Una hora punta normal, con el relleno a su ritmo"
+
+[[twist.tests]]
+id = "full-speed"
+name = "The backfill runs at 5 times its pace, at the peak"
+name_es = "El relleno corre a 5 veces su ritmo, en el pico"
+hidden = true
+type_multipliers = { backfill = 5 }
+
+[[twist.tests]]
+id = "bigger-burst"
+name = "A bigger live burst: 3.5 times the live events"
+name_es = "Un pico en vivo mayor: 3,5 veces los eventos en vivo"
+hidden = true
+type_multipliers = { event = 3.5 }

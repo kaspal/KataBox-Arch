@@ -1,0 +1,340 @@
+{
+  "schema_version": 4,
+  "id": "de-exactly-once-sink-twist-lose-region",
+  "name": "Both sinks idempotent (twist: Lose a Region)",
+  "problem_id": "de-exactly-once-sink",
+  "nodes": [
+    {
+      "id": "drivers",
+      "kind": "client",
+      "flavour": "mobile",
+      "label": "Driver app",
+      "position": {
+        "x": 720,
+        "y": 0
+      },
+      "props": {
+        "retries": 3,
+        "backoff_ms": 1000,
+        "jitter": "full"
+      },
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer (us-east)",
+      "position": {
+        "x": 260,
+        "y": 370
+      },
+      "props": {},
+      "group_id": "reg-a"
+    },
+    {
+      "id": "trips",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Trip service (us-east)",
+      "position": {
+        "x": 260,
+        "y": 540
+      },
+      "props": {
+        "instances": 2
+      },
+      "group_id": "reg-a"
+    },
+    {
+      "id": "finished",
+      "kind": "stream",
+      "flavour": "kafka",
+      "label": "Finished trips (us-east)",
+      "position": {
+        "x": 260,
+        "y": 710
+      },
+      "props": {
+        "partitions": 48,
+        "session_timeout_s": 10
+      },
+      "group_id": "reg-a"
+    },
+    {
+      "id": "earnings",
+      "kind": "streamproc",
+      "flavour": "flink",
+      "label": "Earnings processor (us-east)",
+      "position": {
+        "x": 260,
+        "y": 880
+      },
+      "props": {
+        "instances": 12,
+        "checkpoint_s": 10
+      },
+      "group_id": "reg-a"
+    },
+    {
+      "id": "balances",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Driver balances (us-east)",
+      "position": {
+        "x": 100,
+        "y": 1050
+      },
+      "props": {
+        "dedup": true,
+        "failover_s": 5
+      },
+      "group_id": "reg-a"
+    },
+    {
+      "id": "ledger",
+      "kind": "lakehouse",
+      "flavour": "iceberg",
+      "label": "Earnings ledger (us-east)",
+      "position": {
+        "x": 420,
+        "y": 1050
+      },
+      "props": {
+        "dedup": true,
+        "partitioning": "day",
+        "stored_tb": 2
+      },
+      "group_id": "reg-a"
+    },
+    {
+      "id": "dns",
+      "kind": "dns",
+      "flavour": "route53",
+      "label": "Trips DNS",
+      "position": {
+        "x": 720,
+        "y": 150
+      },
+      "props": {
+        "ttl_s": 30
+      },
+      "group_id": null
+    },
+    {
+      "id": "lb-b",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer (us-west)",
+      "position": {
+        "x": 1000,
+        "y": 370
+      },
+      "props": {},
+      "group_id": "reg-b"
+    },
+    {
+      "id": "trips-b",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Trip service (us-west)",
+      "position": {
+        "x": 1000,
+        "y": 540
+      },
+      "props": {
+        "instances": 2
+      },
+      "group_id": "reg-b"
+    },
+    {
+      "id": "finished-b",
+      "kind": "stream",
+      "flavour": "kafka",
+      "label": "Finished trips (us-west)",
+      "position": {
+        "x": 1000,
+        "y": 710
+      },
+      "props": {
+        "partitions": 48,
+        "session_timeout_s": 10
+      },
+      "group_id": "reg-b"
+    },
+    {
+      "id": "earnings-b",
+      "kind": "streamproc",
+      "flavour": "flink",
+      "label": "Earnings processor (us-west)",
+      "position": {
+        "x": 1000,
+        "y": 880
+      },
+      "props": {
+        "instances": 12,
+        "checkpoint_s": 10
+      },
+      "group_id": "reg-b"
+    },
+    {
+      "id": "balances-b",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Driver balances (us-west)",
+      "position": {
+        "x": 840,
+        "y": 1050
+      },
+      "props": {
+        "dedup": true,
+        "failover_s": 5
+      },
+      "group_id": "reg-b"
+    },
+    {
+      "id": "ledger-b",
+      "kind": "lakehouse",
+      "flavour": "iceberg",
+      "label": "Earnings ledger (us-west)",
+      "position": {
+        "x": 1160,
+        "y": 1050
+      },
+      "props": {
+        "dedup": true,
+        "partitioning": "day",
+        "stored_tb": 2
+      },
+      "group_id": "reg-b"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-lb-trips-http",
+      "from": "lb",
+      "to": "trips",
+      "protocol": "http"
+    },
+    {
+      "id": "e-trips-finished-publish",
+      "from": "trips",
+      "to": "finished",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-finished-earnings-consume",
+      "from": "finished",
+      "to": "earnings",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-earnings-balances-query",
+      "from": "earnings",
+      "to": "balances",
+      "protocol": "query"
+    },
+    {
+      "id": "e-earnings-ledger-query",
+      "from": "earnings",
+      "to": "ledger",
+      "protocol": "query"
+    },
+    {
+      "id": "e-drivers-dns-http",
+      "from": "drivers",
+      "to": "dns",
+      "protocol": "http"
+    },
+    {
+      "id": "e-dns-lb-http",
+      "from": "dns",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e-dns-lb-b-http",
+      "from": "dns",
+      "to": "lb-b",
+      "protocol": "http"
+    },
+    {
+      "id": "e-lb-b-trips-b-http",
+      "from": "lb-b",
+      "to": "trips-b",
+      "protocol": "http"
+    },
+    {
+      "id": "e-trips-b-finished-b-publish",
+      "from": "trips-b",
+      "to": "finished-b",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-finished-b-earnings-b-consume",
+      "from": "finished-b",
+      "to": "earnings-b",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-earnings-b-balances-b-query",
+      "from": "earnings-b",
+      "to": "balances-b",
+      "protocol": "query"
+    },
+    {
+      "id": "e-earnings-b-ledger-b-query",
+      "from": "earnings-b",
+      "to": "ledger-b",
+      "protocol": "query"
+    },
+    {
+      "id": "e-balances-balances-b-replicate",
+      "from": "balances",
+      "to": "balances-b",
+      "protocol": "replicate"
+    },
+    {
+      "id": "e-ledger-ledger-b-replicate",
+      "from": "ledger",
+      "to": "ledger-b",
+      "protocol": "replicate"
+    }
+  ],
+  "groups": [
+    {
+      "id": "reg-a",
+      "kind": "region",
+      "label": "us-east",
+      "position": {
+        "x": 40,
+        "y": 280
+      },
+      "size": {
+        "w": 620,
+        "h": 880
+      },
+      "parent_id": null
+    },
+    {
+      "id": "reg-b",
+      "kind": "region",
+      "label": "us-west",
+      "position": {
+        "x": 780,
+        "y": 280
+      },
+      "size": {
+        "w": 620,
+        "h": 880
+      },
+      "parent_id": null
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 0.8
+  }
+}

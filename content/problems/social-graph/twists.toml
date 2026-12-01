@@ -1,0 +1,35 @@
+[[twist]]
+id = "suggest-everywhere"
+title = "Suggestions everywhere"
+title_es = "Sugerencias en todas partes"
+brief = "The growth team puts \"People you may know\" in every notification and after every follow, and suggestion requests grow to eight times their old share. Each one still walks two hops of the graph, and none of them is the same as the last. Think about how much work one suggestion costs the graph, and how many of them it must run at once."
+brief_es = "El equipo de crecimiento pone «Personas que quizá conozcas» en cada notificación y después de cada seguimiento, y las peticiones de sugerencias crecen hasta ocho veces su parte anterior. Cada una sigue recorriendo dos saltos del grafo, y ninguna es igual a la anterior. Piensa cuánto trabajo le cuesta al grafo una sugerencia, y cuántas tiene que ejecutar a la vez."
+budget_x = 1.5
+
+[[twist.tests]]
+id = "normal"
+name = "A normal evening"
+name_es = "Una tarde normal"
+
+[[twist.tests]]
+id = "everywhere"
+name = "Suggestions in every notification"
+name_es = "Sugerencias en cada notificación"
+hidden = true
+type_multipliers = { suggest = 8 }
+
+[[twist.tests]]
+id = "celebrity"
+name = "A celebrity joins"
+name_es = "Llega una celebridad"
+hidden = true
+traffic = { spike = { at = 15, x = 3, for = 30 } }
+key_skew_override = { zipf = 1.4 }
+
+[[twist]]
+id = "eu-only"
+title = "Members stay in the EU"
+title_es = "Los miembros se quedan en la UE"
+brief = "The network launches as a European service, and its privacy rules say who follows whom is personal data that may only be stored in the EU. Every profile view, suggestion and follow must be served by caches and databases in Regions tagged `eu`. Think about every card that holds a member or a follow, even for a moment."
+brief_es = "La red se lanza como servicio europeo, y sus normas de privacidad dicen que quién sigue a quién es un dato personal que solo se puede guardar en la UE. Cada vista de perfil, sugerencia y seguimiento la tienen que servir cachés y bases de datos de Regiones con la etiqueta `eu`. Piensa en cada tarjeta que guarda un miembro o un seguimiento, aunque sea un momento."
+residency = "eu"

@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the predictions"
+title_es = "Diez veces las predicciones"
+brief = "The model now scores every page view, so feature reads, feature updates and training reads all grow tenfold, to 10,000 requests a second at peak. Predictions still need their features within 50 ms, and the sale and the slow processor still come. Think about which path each kind of request takes, and which of those paths gets expensive as it grows."
+brief_es = "El modelo ahora puntúa cada página vista, así que las lecturas de características, las actualizaciones y las lecturas de entrenamiento se multiplican por diez, hasta 10.000 peticiones por segundo en el pico. Las predicciones siguen necesitando sus características en 50 ms, y las rebajas y el procesador lento siguen llegando. Piensa qué camino sigue cada tipo de petición y cuál de esos caminos se encarece al crecer."
+traffic_x = 10
+budget_x = 7
+
+[[twist]]
+id = "eu-rule"
+title = "EU data stays in the EU"
+title_es = "Los datos de la UE se quedan en la UE"
+brief = "The company now serves only European users, and its lawyers rule that every user's features, online and for training, must be stored and processed in EU Regions. The traffic, the sale and the slow processor don't change. Think about which cards hold or move a user's features, and where each of them runs."
+brief_es = "La empresa ahora solo atiende a usuarios europeos, y su equipo legal decide que las características de cada usuario, en línea y para entrenar, deben guardarse y procesarse en regiones de la UE. El tráfico, las rebajas y el procesador lento no cambian. Piensa qué tarjetas guardan o mueven las características de un usuario y dónde corre cada una."
+residency = "eu"

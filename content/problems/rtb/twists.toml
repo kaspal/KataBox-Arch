@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the auctions"
+title_es = "Diez veces las subastas"
+brief = "A large publisher network joins your exchange, and auctions grow to 200,000 a second, 400,000 at prime time. The bidders are just as slow as before and can slow down just as badly. Check which parts of the auction path grow by adding instances and which one has a ceiling of its own."
+brief_es = "Una gran red de editores se une a tu plataforma, y las subastas suben a 200.000 por segundo, 400.000 en horario de máxima audiencia. Los pujadores son igual de lentos que antes y pueden volverse igual de lentos. Revisa qué partes del camino de la subasta crecen añadiendo instancias y cuál tiene un techo propio."
+traffic_x = 10
+budget_x = 6
+
+[[twist]]
+id = "bidders-down"
+title = "The bidders go dark"
+title_es = "Los pujadores desaparecen"
+brief = "The network link to the bidders fails for 30 seconds in every test, prime time included. Auctions must still close on time, with whatever bids arrive, and the exchange must not start returning errors. Think about how long each auction waits for an answer that is never coming."
+brief_es = "El enlace de red con los pujadores falla durante 30 segundos en cada prueba, incluido el horario de máxima audiencia. Las subastas deben seguir cerrándose a tiempo, con las pujas que lleguen, y la plataforma no debe empezar a devolver errores. Piensa en cuánto espera cada subasta una respuesta que nunca va a llegar."
+chaos = [{ external = { name = "bidders", at = 20, for = 30, down = true } }]

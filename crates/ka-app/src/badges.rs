@@ -54,7 +54,23 @@ impl App {
             .await
             .map_err(AppError::from)?
             .len() as u32;
+        // N4: twists of the built-in problems, solved as `<problem>~<twist>`.
+        let statuses = self.user.problem_statuses().await.map_err(AppError::from)?;
+        let mut twists = (0u32, 0u32);
+        for p in problems.iter().filter(|p| p.pack.is_none()) {
+            for t in &p.twists {
+                twists.1 += 1;
+                let id = ka_core::twist::twist_problem_id(&p.id, t);
+                if statuses
+                    .iter()
+                    .any(|s| s.problem_id == id && s.status == "solved")
+                {
+                    twists.0 += 1;
+                }
+            }
+        }
         Ok(badges(&Counts {
+            twists,
             tracks,
             challenges,
             replays,

@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the traffic"
+title_es = "Diez veces el tráfico"
+brief = "The platform team rolls the agents out to every cluster in the company: ten times the pushes, every second of every day. A label explosion now refuses ten times as many samples while it lasts, and they all have to land in the end. Work out how big the pile behind a refused write gets at this rate, and whether waiting it out is still the cheapest place to keep it."
+brief_es = "El equipo de plataforma instala los agentes en todos los clústeres de la empresa: diez veces los envíos, cada segundo de cada día. Una explosión de etiquetas rechaza ahora diez veces más muestras mientras dura, y todas tienen que llegar al final. Calcula lo grande que se hace la pila detrás de una escritura rechazada a este ritmo, y si esperar a que pase sigue siendo el sitio más barato donde guardarla."
+traffic_x = 10
+budget_x = 6
+
+[[twist]]
+id = "half-budget"
+title = "Half the budget"
+title_es = "La mitad del presupuesto"
+brief = "The observability budget is cut in half, and the collector still has to pass the agents' restart and the label explosion without losing a sample. Look at how busy each card really is on its worst test, and at which spare capacity protects a sample and which only protects a comfortable margin."
+brief_es = "El presupuesto de observabilidad se reduce a la mitad, y el recolector tiene que seguir pasando el reinicio de los agentes y la explosión de etiquetas sin perder ninguna muestra. Mira lo ocupada que está de verdad cada tarjeta en su peor prueba, y qué capacidad de sobra protege una muestra y cuál solo protege un margen cómodo."
+budget_x = 0.5

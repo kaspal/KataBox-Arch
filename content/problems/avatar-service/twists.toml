@@ -1,0 +1,26 @@
+[[twist]]
+id = "photo-day"
+title = "Everyone changes their photo"
+title_es = "Todos cambian su foto"
+brief = "A new-year campaign asks every user to upload a fresh profile photo, and all day uploads arrive at four times their usual rate while the avatars keep loading as usual. Each upload still has to be cropped and resized before it counts as done. Follow an upload from the API to the finished thumbnails and check where it waits."
+brief_es = "Una campaña de año nuevo pide a todos los usuarios que suban una foto de perfil nueva, y durante todo el día las subidas llegan a cuatro veces su ritmo habitual mientras los avatares siguen cargándose como siempre. Cada subida tiene que recortarse y redimensionarse antes de darse por terminada. Sigue una subida desde la API hasta las miniaturas terminadas y revisa dónde espera."
+
+[[twist.tests]]
+id = "normal"
+name = "Normal day"
+name_es = "Un día normal"
+
+[[twist.tests]]
+id = "photo-day"
+name = "Four times the uploads"
+name_es = "Cuatro veces las subidas"
+hidden = true
+type_multipliers = { upload = 4 }
+
+[[twist]]
+id = "eu-avatars"
+title = "Photos stay in the EU"
+title_es = "Las fotos se quedan en la UE"
+brief = "The app launches only in Europe, and the privacy team rules that users' photos, originals and resized copies alike, must be stored and processed only in Regions in the EU. Normal days, the morning rush and a cold CDN are the same as before. Decide where the storage, the queue and the resizers run now."
+brief_es = "La app se lanza solo en Europa, y el equipo de privacidad decide que las fotos de los usuarios, tanto los originales como las copias redimensionadas, solo se pueden guardar y procesar en regiones de la UE. Los días normales, la hora punta de la mañana y una CDN vacía son los mismos que antes. Decide dónde corren ahora el almacenamiento, la cola y los redimensionadores."
+residency = "eu"

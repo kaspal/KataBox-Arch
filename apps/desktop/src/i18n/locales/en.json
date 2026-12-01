@@ -86,7 +86,8 @@
     "import_invalid": "This is not a valid KataBox Arch progress file. Nothing was imported.",
     "import_too_large": "The progress file is too large to import.",
     "import_newer_format": "This progress file was exported by a newer version of KataBox Arch. Update the app to import it.",
-    "backup_folder": "The backup folder is missing. Choose a folder in Settings → Data."
+    "backup_folder": "The backup folder is missing. Choose a folder in Settings → Data.",
+    "twist_locked": "This twist opens once you solve its problem."
   },
   "files": {
     "unsaved": {
@@ -1544,7 +1545,8 @@
       "replays": "Outage replays",
       "lessons": "Lessons",
       "estimation": "Estimation",
-      "interviews": "Interviews"
+      "interviews": "Interviews",
+      "twists": "What-if twists"
     },
     "tier": {
       "1": "First step",
@@ -1766,5 +1768,13 @@
     "menuPdf": "Design document (PDF)…",
     "saved": "Design document saved",
     "working": "Measuring the design…"
+  },
+  "twists": {
+    "title": "What if…",
+    "intro": "The problem changed one way. Each twist starts from your best accepted design; adapt it and submit.",
+    "locked": "Solve the problem to open its twists.",
+    "start": "Start from your design →",
+    "continue": "Continue →",
+    "solved": "Solved"
   }
 }

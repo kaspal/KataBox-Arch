@@ -1,0 +1,17 @@
+[[twist]]
+id = "lose-a-region"
+title = "Lose a Region"
+title_es = "Perder una Región"
+brief = "The store now has to survive a whole Region going dark at peak. When the Region holding the database primary disappears for 30 seconds, every shopper must land somewhere that still works. Think about where a second copy of the data and of the cache should live, what that side must carry alone, and how writes keep going."
+brief_es = "La tienda ahora tiene que sobrevivir a que una Región entera se apague en el pico. Cuando la Región que tiene el primario de la base de datos desaparece durante 30 segundos, todos los compradores tienen que llegar a algún sitio que siga funcionando. Piensa dónde debería vivir una segunda copia de los datos y de la caché, qué tiene que aguantar solo ese lado y cómo siguen funcionando las escrituras."
+budget_x = 2
+chaos = [{ partition = { zone = "@primary", at = 20, for = 30 } }]
+pass = { error_rate = 0.05, availability = 0.95 }
+
+[[twist]]
+id = "eu-catalog"
+title = "The catalog stays in the EU"
+title_es = "El catálogo se queda en la UE"
+brief = "The shop moves its business to the EU, and its contracts now say that product data, cached copies included, is stored only in EU Regions. Every read and every update must be served by stores and caches in Regions tagged `eu`. Think about which parts of the design hold a product, even for an hour."
+brief_es = "La tienda traslada su negocio a la UE, y sus contratos ahora dicen que los datos de producto, copias en caché incluidas, se guardan solo en Regiones de la UE. Cada lectura y cada actualización tienen que servirlas almacenes y cachés de Regiones con la etiqueta `eu`. Piensa qué partes del diseño guardan un producto, aunque sea durante una hora."
+residency = "eu"

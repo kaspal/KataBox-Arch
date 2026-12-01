@@ -1,0 +1,29 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the typing"
+title_es = "Diez veces el tecleo"
+brief = "A large company rolls the plugin out to every developer: ten times the keystrokes, and a keystroke's budget is still 150 ms. GPUs are the expensive part, and the budget grows by less than the traffic. Think about which part of the design gets better, not just bigger, when it sees ten times as many prefixes."
+brief_es = "Una gran empresa instala el plugin a todos sus desarrolladores: diez veces las pulsaciones, y el presupuesto de una pulsación sigue siendo 150 ms. Las GPU son la parte cara, y el presupuesto crece menos que el tráfico. Piensa en qué parte del diseño mejora, y no solo crece, cuando ve diez veces más prefijos."
+traffic_x = 10
+budget_x = 2
+
+[[twist]]
+id = "gpu-lost-busy-hour"
+title = "A GPU card is lost in the busy hour"
+title_es = "Se pierde una tarjeta de GPU en la hora punta"
+brief = "The busy hour and a lost GPU card were tested apart; this time the card fails ten seconds into the busy hour and stays down. What is left must carry four times the typing on its own, inside the same budget. Think about how you split the GPUs so that losing one card leaves enough at the peak, not just on a normal day."
+brief_es = "La hora punta y la pérdida de una tarjeta de GPU se probaban por separado; esta vez la tarjeta falla diez segundos después de empezar la hora punta y no vuelve. Lo que queda debe llevar cuatro veces el tecleo por sí solo, con el mismo presupuesto. Piensa en cómo repartes las GPU para que perder una tarjeta deje suficiente en el pico, y no solo en un día normal."
+
+[[twist.tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[twist.tests]]
+id = "busy-gpu-lost"
+name = "A busy hour, and a GPU card is lost"
+name_es = "Una hora punta, y se pierde una tarjeta de GPU"
+duration_s = 90
+traffic = { spike = { at = 20, x = 4, for = 60 } }
+chaos = [{ kill = { kind = "infer", at = 30, for = 60 } }]
+pass = { error_rate = 0.02, availability = 0.98 }

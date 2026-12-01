@@ -1,0 +1,267 @@
+{
+  "schema_version": 4,
+  "id": "de-cdc-to-warehouse-twist-lose-region",
+  "name": "Orders to the warehouse (twist: Lose a Region)",
+  "problem_id": "de-cdc-to-warehouse",
+  "nodes": [
+    {
+      "id": "shoppers",
+      "kind": "client",
+      "flavour": "web",
+      "label": "shoppers",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "lb",
+      "position": {
+        "x": 304,
+        "y": 0
+      },
+      "props": {},
+      "group_id": "east"
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "app",
+      "position": {
+        "x": 608,
+        "y": 0
+      },
+      "props": {
+        "instances": 2
+      },
+      "group_id": "east"
+    },
+    {
+      "id": "orders",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "orders",
+      "position": {
+        "x": 1216,
+        "y": 0
+      },
+      "props": {
+        "failover_s": 7
+      },
+      "group_id": "east"
+    },
+    {
+      "id": "changes",
+      "kind": "stream",
+      "flavour": "kafka",
+      "label": "changes",
+      "position": {
+        "x": 912,
+        "y": 420
+      },
+      "props": {
+        "partitions": 24
+      },
+      "group_id": "west"
+    },
+    {
+      "id": "loader",
+      "kind": "streamproc",
+      "flavour": "flink",
+      "label": "loader",
+      "position": {
+        "x": 912,
+        "y": 540
+      },
+      "props": {
+        "instances": 2,
+        "concurrency": 12
+      },
+      "group_id": "west"
+    },
+    {
+      "id": "dwh",
+      "kind": "warehouse",
+      "flavour": "snowflake",
+      "label": "dwh",
+      "position": {
+        "x": 1216,
+        "y": 540
+      },
+      "props": {
+        "instances": 3
+      },
+      "group_id": "west"
+    },
+    {
+      "id": "dns",
+      "kind": "dns",
+      "flavour": "route53",
+      "label": "dns",
+      "position": {
+        "x": 152,
+        "y": 160
+      },
+      "props": {
+        "ttl_s": 30
+      },
+      "group_id": null
+    },
+    {
+      "id": "lb-w",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "lb-w",
+      "position": {
+        "x": 304,
+        "y": 300
+      },
+      "props": {},
+      "group_id": "west"
+    },
+    {
+      "id": "app-w",
+      "kind": "app",
+      "flavour": "go",
+      "label": "app-w",
+      "position": {
+        "x": 608,
+        "y": 300
+      },
+      "props": {
+        "instances": 2
+      },
+      "group_id": "west"
+    },
+    {
+      "id": "orders-w",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "orders-w",
+      "position": {
+        "x": 1216,
+        "y": 300
+      },
+      "props": {
+        "failover_s": 7
+      },
+      "group_id": "west"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-lb-app-http",
+      "from": "lb",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-orders-query",
+      "from": "app",
+      "to": "orders",
+      "protocol": "query"
+    },
+    {
+      "id": "e-orders-changes-publish",
+      "from": "orders",
+      "to": "changes",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-changes-loader-consume",
+      "from": "changes",
+      "to": "loader",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-loader-dwh-query",
+      "from": "loader",
+      "to": "dwh",
+      "protocol": "query"
+    },
+    {
+      "id": "e-shoppers-dns-http",
+      "from": "shoppers",
+      "to": "dns",
+      "protocol": "http"
+    },
+    {
+      "id": "e-dns-lb-http",
+      "from": "dns",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e-dns-lb-w-http",
+      "from": "dns",
+      "to": "lb-w",
+      "protocol": "http"
+    },
+    {
+      "id": "e-lb-w-app-w-http",
+      "from": "lb-w",
+      "to": "app-w",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-w-orders-w-query",
+      "from": "app-w",
+      "to": "orders-w",
+      "protocol": "query"
+    },
+    {
+      "id": "e-orders-orders-w-replicate",
+      "from": "orders",
+      "to": "orders-w",
+      "protocol": "replicate"
+    },
+    {
+      "id": "e-orders-w-changes-publish",
+      "from": "orders-w",
+      "to": "changes",
+      "protocol": "publish"
+    }
+  ],
+  "groups": [
+    {
+      "id": "east",
+      "kind": "region",
+      "label": "us-east",
+      "position": {
+        "x": 264,
+        "y": -48
+      },
+      "size": {
+        "w": 1120,
+        "h": 176
+      },
+      "parent_id": null
+    },
+    {
+      "id": "west",
+      "kind": "region",
+      "label": "us-west",
+      "position": {
+        "x": 264,
+        "y": 260
+      },
+      "size": {
+        "w": 1120,
+        "h": 380
+      },
+      "parent_id": null
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

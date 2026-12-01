@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the fleet's traffic"
+title_es = "Diez veces el tráfico de la flota"
+brief = "The company sells its hub to a big telecom, and the same three million homes now send ten times the readings and ten times the commands. The fleet's connections stay as they are. Think about which parts carry each message and which only hold a connection."
+brief_es = "La empresa vende su hub a una gran operadora, y los mismos tres millones de hogares envían ahora diez veces las lecturas y diez veces las órdenes. Las conexiones de la flota siguen igual. Piensa qué partes llevan cada mensaje y cuáles solo mantienen una conexión."
+traffic_x = 10
+budget_x = 4
+
+[[twist]]
+id = "eu-homes"
+title = "Home data stays in the EU"
+title_es = "Los datos del hogar se quedan en la UE"
+brief = "The company now sells only in Europe, and a new privacy rule says that readings, commands and the messages that carry them must stay in EU Regions. Nothing about the traffic changes. Think about every place a home's data rests or waits on its way."
+brief_es = "La empresa ahora vende solo en Europa, y una nueva norma de privacidad dice que las lecturas, las órdenes y los mensajes que las llevan tienen que quedarse en regiones de la UE. El tráfico no cambia. Piensa en cada sitio donde los datos de un hogar se guardan o esperan por el camino."
+residency = "eu"

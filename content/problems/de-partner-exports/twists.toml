@@ -1,0 +1,17 @@
+[[twist]]
+id = "ten-minutes"
+title = "Files due in ten minutes"
+title_es = "Ficheros listos en diez minutos"
+brief = "The partners move their own morning jobs earlier, and now every file must be written within 10 minutes of the export's start, on the slow-storage night too. The budget grows by half to pay for it. Think about how a delay paid once per file adds up, and what the biggest partner's file does to the finish line."
+brief_es = "Los socios adelantan sus propios procesos de la mañana, y ahora cada fichero debe estar escrito en los 10 minutos siguientes al inicio de la exportación, también la noche en que el almacenamiento va lento. El presupuesto crece a la mitad más para pagarlo. Piensa cómo se acumula un retraso que se paga una vez por fichero, y qué hace el fichero del socio más grande con la hora de llegada."
+budget_x = 1.5
+pass = { job_deadline_s = 600 }
+
+[[twist]]
+id = "half-budget"
+title = "Half the budget"
+title_es = "La mitad del presupuesto"
+brief = "Finance halves the export's budget, and the cheaper capacity on offer can be taken back by the cloud: on every night, half of any spot executors disappear two minutes in, for ten minutes. The 30-minute deadline doesn't move. Think about how much of the window the job really needs, and what a reclaimed executor costs a task that has to start again."
+brief_es = "Finanzas recorta a la mitad el presupuesto de la exportación, y la capacidad más barata que se ofrece puede reclamarla la nube: todas las noches, la mitad de los ejecutores spot desaparecen a los dos minutos, durante diez minutos. El plazo de 30 minutos no cambia. Piensa cuánto de la ventana necesita de verdad el trabajo, y qué le cuesta un ejecutor reclamado a una tarea que tiene que volver a empezar."
+budget_x = 0.5
+chaos = [{ spot = { kind = "batch", all = true, at = 120, share = 0.5, for = 600 } }]

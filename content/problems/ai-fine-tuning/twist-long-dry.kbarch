@@ -1,0 +1,105 @@
+{
+  "schema_version": 4,
+  "id": "ai-fine-tuning-twist-long-dry",
+  "name": "Fine-tuning pipeline (twist: The spot pool stays dry)",
+  "problem_id": "ai-fine-tuning",
+  "nodes": [
+    {
+      "id": "logs",
+      "kind": "nosql",
+      "flavour": "dynamodb",
+      "label": "Support conversations",
+      "position": {
+        "x": 130,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "prep",
+      "kind": "batch",
+      "flavour": "spark_emr",
+      "label": "Data prep (Spark)",
+      "position": {
+        "x": 130,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "data",
+      "kind": "object",
+      "flavour": "s3",
+      "label": "Training data bucket",
+      "position": {
+        "x": 130,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "train",
+      "kind": "batch",
+      "flavour": "sagemaker_training",
+      "label": "Adapter training",
+      "position": {
+        "x": 130,
+        "y": 510
+      },
+      "props": {
+        "instances": 40,
+        "spot_share": 75,
+        "checkpoint": true
+      },
+      "group_id": null
+    },
+    {
+      "id": "registry",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Model registry",
+      "position": {
+        "x": 130,
+        "y": 680
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-prep-logs-query",
+      "from": "prep",
+      "to": "logs",
+      "protocol": "query"
+    },
+    {
+      "id": "e-prep-data-query",
+      "from": "prep",
+      "to": "data",
+      "protocol": "query"
+    },
+    {
+      "id": "e-train-data-query",
+      "from": "train",
+      "to": "data",
+      "protocol": "query"
+    },
+    {
+      "id": "e-train-registry-query",
+      "from": "train",
+      "to": "registry",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

@@ -1,0 +1,39 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the shoppers"
+title_es = "Diez veces los compradores"
+brief = "The shop runs a nationwide sale, and peak traffic grows to 20,000 requests a second, with the influencer test six times that. The budget grows five times. Lookups can be spread and cached; think about what every single request still touches, and how much one card can answer."
+brief_es = "La tienda lanza una rebaja en todo el país y el tráfico pico sube a 20 000 peticiones por segundo, que la prueba de la influencer multiplica por seis. El presupuesto crece cinco veces. Las consultas se pueden repartir y cachear; piensa en qué toca todavía cada petición y cuánto puede responder una sola tarjeta."
+traffic_x = 10
+budget_x = 5
+
+[[twist]]
+id = "lose-a-region"
+title = "Lose a Region"
+title_es = "Perder una región"
+brief = "Checkout must keep working when a whole Region goes dark, not just when one database fails. In every test, the Region holding the codes database's primary is lost for 30 seconds. Think about where lookups are answered then, where redeems can still be written, and how long it takes before they can."
+brief_es = "El pago tiene que seguir funcionando cuando se apaga una región entera, no solo cuando falla una base de datos. En cada prueba, la región que tiene la primaria de la base de datos de códigos se pierde durante 30 segundos. Piensa en dónde se responden entonces las consultas, dónde se pueden seguir escribiendo los canjes y cuánto tarda en poder hacerse."
+budget_x = 2
+chaos = [{ partition = { zone = "@primary", at = 20, for = 30 } }]
+pass = { error_rate = 0.03, availability = 0.97 }
+
+[[twist.tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[twist.tests]]
+id = "influencer"
+name = "An influencer shares a code"
+name_es = "Una influencer comparte un código"
+hidden = true
+traffic = { spike = { at = 15, x = 6, for = 30 } }
+pass = { conflicts = 0 }
+
+[[twist.tests]]
+id = "db-failover"
+name = "The database primary fails"
+name_es = "Falla la primaria de la base de datos"
+hidden = true
+chaos = [{ kill = { kind = "sql", role = "primary", at = 20 } }]
+pass = { error_rate = 0.03, availability = 0.97 }

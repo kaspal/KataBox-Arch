@@ -1,0 +1,204 @@
+{
+  "schema_version": 4,
+  "id": "ai-document-parsing-twist-ten-x",
+  "name": "Document Parsing (twist: Ten times the documents)",
+  "problem_id": "ai-document-parsing",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Customer uploads",
+      "position": {
+        "x": 390,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Upload API",
+      "position": {
+        "x": 390,
+        "y": 170
+      },
+      "props": {
+        "instances": 4
+      },
+      "group_id": null
+    },
+    {
+      "id": "files",
+      "kind": "object",
+      "flavour": "s3",
+      "label": "Document files",
+      "position": {
+        "x": 130,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "queue",
+      "kind": "queue",
+      "flavour": "sqs",
+      "label": "Documents to parse",
+      "position": {
+        "x": 390,
+        "y": 340
+      },
+      "props": {
+        "max_retries": 6
+      },
+      "group_id": null
+    },
+    {
+      "id": "dlq",
+      "kind": "dlq",
+      "flavour": "generic",
+      "label": "Damaged documents",
+      "position": {
+        "x": 650,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "workers",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Parse workers",
+      "position": {
+        "x": 390,
+        "y": 510
+      },
+      "props": {
+        "concurrency": 32,
+        "instances": 16
+      },
+      "group_id": null
+    },
+    {
+      "id": "model",
+      "kind": "infer",
+      "flavour": "claude_api",
+      "label": "Claude API",
+      "position": {
+        "x": 390,
+        "y": 680
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "db",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Claims DB",
+      "position": {
+        "x": 650,
+        "y": 680
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "model2",
+      "kind": "infer",
+      "flavour": "claude_api",
+      "label": "Claude API (key 2)",
+      "position": {
+        "x": 790,
+        "y": 680
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "model3",
+      "kind": "infer",
+      "flavour": "claude_api",
+      "label": "Claude API (key 3)",
+      "position": {
+        "x": 990,
+        "y": 680
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-client-api-http",
+      "from": "client",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api-files-query",
+      "from": "api",
+      "to": "files",
+      "protocol": "query"
+    },
+    {
+      "id": "e-api-queue-publish",
+      "from": "api",
+      "to": "queue",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-queue-workers-consume",
+      "from": "queue",
+      "to": "workers",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-queue-dlq-publish",
+      "from": "queue",
+      "to": "dlq",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-workers-files-query",
+      "from": "workers",
+      "to": "files",
+      "protocol": "query"
+    },
+    {
+      "id": "e-workers-model-http",
+      "from": "workers",
+      "to": "model",
+      "protocol": "http"
+    },
+    {
+      "id": "e-workers-db-query",
+      "from": "workers",
+      "to": "db",
+      "protocol": "query"
+    },
+    {
+      "id": "e-workers-model2-http",
+      "from": "workers",
+      "to": "model2",
+      "protocol": "http"
+    },
+    {
+      "id": "e-workers-model3-http",
+      "from": "workers",
+      "to": "model3",
+      "protocol": "http"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

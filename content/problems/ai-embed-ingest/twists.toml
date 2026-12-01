@@ -1,0 +1,27 @@
+[[twist]]
+id = "provider-crawl"
+title = "The embeddings API crawls"
+title_es = "La API de embeddings va a paso de tortuga"
+brief = "The embeddings provider has a bad 40 seconds: every call still succeeds, but each one takes 15 seconds longer. Your account's limits don't change. Documents must still be searchable on time, and none may be lost. Think about how many documents are in flight at once when each one takes that long."
+brief_es = "El proveedor de embeddings tiene 40 segundos malos: cada llamada sigue saliendo bien, pero tarda 15 segundos más. Los límites de tu cuenta no cambian. Los documentos se tienen que poder buscar a tiempo, y no se puede perder ninguno. Piensa cuántos documentos hay en curso a la vez cuando cada uno tarda tanto."
+
+[[twist.tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[twist.tests]]
+id = "crawl"
+name = "The embeddings API takes 15 s longer for 40 s"
+name_es = "La API de embeddings tarda 15 s más durante 40 s"
+hidden = true
+duration_s = 120
+chaos = [{ latency = { kind = "infer", at = 20, for = 40, add_ms = 15000 } }]
+
+[[twist]]
+id = "eu-documents"
+title = "Documents stay in the EU"
+title_es = "Los documentos se quedan en la UE"
+brief = "A European customer signs up, and its contract says that its documents, and the vectors made from them, must stay in EU Regions. Nothing about the traffic changes. Think about every place a document rests or waits between the upload and the search index."
+brief_es = "Se apunta un cliente europeo, y su contrato dice que sus documentos, y los vectores que se hacen con ellos, tienen que quedarse en regiones de la UE. El tráfico no cambia. Piensa en cada sitio donde un documento se guarda o espera entre la subida y el índice de búsqueda."
+residency = "eu"

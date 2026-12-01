@@ -1,0 +1,44 @@
+[[twist]]
+id = "eu-logs"
+title = "Logs stay in the EU"
+title_es = "Los logs se quedan en la UE"
+brief = "Your customers' logs contain personal data, and a new contract says they may be stored and processed only in EU Regions. That covers every copy and every buffer on the way to the archive, not just the archive itself. Check where each card that holds a batch lives."
+brief_es = "Los logs de tus clientes contienen datos personales, y un nuevo contrato dice que solo pueden guardarse y procesarse en regiones de la UE. Eso incluye cada copia y cada búfer camino del archivo, no solo el archivo. Revisa dónde vive cada tarjeta que guarda un lote."
+residency = "eu"
+
+[[twist]]
+id = "slow-archive"
+title = "The archive slows down"
+title_es = "El archivo se vuelve lento"
+brief = "Object storage has a bad half-minute, and a new hidden test makes each write to the archive take 250 ms longer for 30 seconds while logs keep arriving at the same rate. Think about how many batches can be in flight at once, what limits that number, and how long the backlog takes to clear."
+brief_es = "El almacenamiento de objetos tiene medio minuto malo, y una nueva prueba oculta hace que cada escritura en el archivo tarde 250 ms más durante 30 segundos mientras los logs siguen llegando al mismo ritmo. Piensa en cuántos lotes pueden estar en curso a la vez, qué limita ese número y cuánto tarda en vaciarse el retraso."
+
+[[twist.tests]]
+id = "normal"
+name = "Normal day"
+name_es = "Un día normal"
+
+[[twist.tests]]
+id = "ingest-surge"
+name = "An incident triples the logs"
+name_es = "Un incidente triplica los logs"
+hidden = true
+traffic = { spike = { at = 20, x = 3, for = 10 } }
+pass = { p95_ms = 15000 }
+
+[[twist.tests]]
+id = "rebalance"
+name = "A consumer dies and the group rebalances"
+name_es = "Cae un consumidor y el grupo se rebalancea"
+hidden = true
+duration_s = 120
+chaos = [{ kill = { kind = "worker", at = 20 } }]
+pass = { p95_ms = 15000 }
+
+[[twist.tests]]
+id = "slow-archive"
+name = "The archive slows down for 30 s"
+name_es = "El archivo se vuelve lento durante 30 s"
+hidden = true
+chaos = [{ latency = { kind = "object", all = true, add_ms = 250, at = 20, for = 30 } }]
+pass = { p95_ms = 15000 }

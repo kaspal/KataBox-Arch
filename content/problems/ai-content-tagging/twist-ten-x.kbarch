@@ -1,0 +1,171 @@
+{
+  "schema_version": 4,
+  "id": "ai-content-tagging-twist-ten-x",
+  "name": "Content tagging (twist: Ten times the uploads)",
+  "problem_id": "ai-content-tagging",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "mobile",
+      "label": "Phone app",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {
+        "rps": 250
+      },
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer",
+      "position": {
+        "x": 0,
+        "y": 112
+      },
+      "props": {
+        "instances": 2
+      },
+      "group_id": null
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Upload API",
+      "position": {
+        "x": 0,
+        "y": 224
+      },
+      "props": {
+        "instances": 10
+      },
+      "group_id": null
+    },
+    {
+      "id": "photos",
+      "kind": "object",
+      "flavour": "s3",
+      "label": "Photo storage",
+      "position": {
+        "x": 304,
+        "y": 224
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "queue",
+      "kind": "queue",
+      "flavour": "rabbitmq",
+      "label": "Tagging queue",
+      "position": {
+        "x": 0,
+        "y": 336
+      },
+      "props": {
+        "max_depth": 1000000
+      },
+      "group_id": null
+    },
+    {
+      "id": "workers",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Tagging workers",
+      "position": {
+        "x": 0,
+        "y": 448
+      },
+      "props": {
+        "instances": 20,
+        "concurrency": 64
+      },
+      "group_id": null
+    },
+    {
+      "id": "tagger",
+      "kind": "infer",
+      "flavour": "triton",
+      "label": "Image tagger",
+      "position": {
+        "x": 0,
+        "y": 560
+      },
+      "props": {
+        "instances": 8,
+        "model_type": "classify"
+      },
+      "group_id": null
+    },
+    {
+      "id": "tags",
+      "kind": "nosql",
+      "flavour": "dynamodb",
+      "label": "Photo tags",
+      "position": {
+        "x": 304,
+        "y": 560
+      },
+      "props": {
+        "partitions": 16
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-client-lb-http",
+      "from": "client",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e-lb-api-http",
+      "from": "lb",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api-photos-query",
+      "from": "api",
+      "to": "photos",
+      "protocol": "query"
+    },
+    {
+      "id": "e-api-queue-publish",
+      "from": "api",
+      "to": "queue",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-queue-workers-consume",
+      "from": "queue",
+      "to": "workers",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-workers-tagger-grpc",
+      "from": "workers",
+      "to": "tagger",
+      "protocol": "grpc"
+    },
+    {
+      "id": "e-workers-tags-query",
+      "from": "workers",
+      "to": "tags",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

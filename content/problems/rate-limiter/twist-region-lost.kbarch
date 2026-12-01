@@ -1,0 +1,202 @@
+{
+  "schema_version": 4,
+  "id": "rate-limiter-twist-region-lost",
+  "name": "Rate Limiter (twist: A Region goes dark)",
+  "problem_id": "rate-limiter",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "API clients",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {
+        "retries": 2,
+        "backoff_ms": 1000,
+        "jitter": "full"
+      },
+      "group_id": null
+    },
+    {
+      "id": "limiter",
+      "kind": "ratelimit",
+      "flavour": "envoy",
+      "label": "",
+      "position": {
+        "x": 0,
+        "y": 170
+      },
+      "props": {
+        "burst": 400,
+        "limit_rps": 200
+      },
+      "group_id": "us"
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "",
+      "position": {
+        "x": 0,
+        "y": 340
+      },
+      "props": {},
+      "group_id": "us"
+    },
+    {
+      "id": "db",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "",
+      "position": {
+        "x": 0,
+        "y": 510
+      },
+      "props": {},
+      "group_id": "us"
+    },
+    {
+      "id": "limiter_b",
+      "kind": "ratelimit",
+      "flavour": "envoy",
+      "label": "",
+      "position": {
+        "x": 400,
+        "y": 170
+      },
+      "props": {
+        "burst": 400,
+        "limit_rps": 200
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "app_b",
+      "kind": "app",
+      "flavour": "go",
+      "label": "",
+      "position": {
+        "x": 400,
+        "y": 340
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "db_b",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Replica",
+      "position": {
+        "x": 400,
+        "y": 510
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "dns",
+      "kind": "dns",
+      "flavour": "route53",
+      "label": "DNS",
+      "position": {
+        "x": 0,
+        "y": 150
+      },
+      "props": {
+        "ttl_s": 30
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "client",
+      "to": "dns",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "limiter",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e2",
+      "from": "app",
+      "to": "db",
+      "protocol": "query"
+    },
+    {
+      "id": "e3",
+      "from": "limiter_b",
+      "to": "app_b",
+      "protocol": "http"
+    },
+    {
+      "id": "e4",
+      "from": "app_b",
+      "to": "db_b",
+      "protocol": "query"
+    },
+    {
+      "id": "e5",
+      "from": "db",
+      "to": "db_b",
+      "protocol": "replicate"
+    },
+    {
+      "id": "e6",
+      "from": "dns",
+      "to": "limiter",
+      "protocol": "http"
+    },
+    {
+      "id": "e7",
+      "from": "dns",
+      "to": "limiter_b",
+      "protocol": "http"
+    }
+  ],
+  "groups": [
+    {
+      "id": "us",
+      "kind": "region",
+      "label": "us-east",
+      "position": {
+        "x": -28,
+        "y": 126
+      },
+      "size": {
+        "w": 264,
+        "h": 484
+      },
+      "parent_id": null
+    },
+    {
+      "id": "eu",
+      "kind": "region",
+      "label": "eu-west",
+      "position": {
+        "x": 372,
+        "y": 126
+      },
+      "size": {
+        "w": 264,
+        "h": 484
+      },
+      "parent_id": null
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

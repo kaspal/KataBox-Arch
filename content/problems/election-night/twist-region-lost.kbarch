@@ -1,0 +1,202 @@
+{
+  "schema_version": 4,
+  "id": "election-night-twist-region-lost",
+  "name": "Election Night Results (twist: A Region goes dark)",
+  "problem_id": "election-night",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Voters and county feeds",
+      "position": {
+        "x": 620,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "cdn",
+      "kind": "cdn",
+      "flavour": "cloudfront",
+      "label": "Results CDN",
+      "position": {
+        "x": 620,
+        "y": 170
+      },
+      "props": {
+        "ttl_s": 5
+      },
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer",
+      "position": {
+        "x": 260,
+        "y": 340
+      },
+      "props": {},
+      "group_id": "east"
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Results service",
+      "position": {
+        "x": 260,
+        "y": 510
+      },
+      "props": {
+        "instances": 2,
+        "service_ms": 80
+      },
+      "group_id": "east"
+    },
+    {
+      "id": "db",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Results DB",
+      "position": {
+        "x": 260,
+        "y": 680
+      },
+      "props": {
+        "failover_s": 5
+      },
+      "group_id": "east"
+    },
+    {
+      "id": "lb-b",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer",
+      "position": {
+        "x": 980,
+        "y": 340
+      },
+      "props": {},
+      "group_id": "west"
+    },
+    {
+      "id": "api-b",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Results service",
+      "position": {
+        "x": 980,
+        "y": 510
+      },
+      "props": {
+        "instances": 2,
+        "service_ms": 80
+      },
+      "group_id": "west"
+    },
+    {
+      "id": "db-b",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Results DB",
+      "position": {
+        "x": 980,
+        "y": 680
+      },
+      "props": {
+        "failover_s": 5
+      },
+      "group_id": "west"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "client",
+      "to": "cdn",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "cdn",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e2",
+      "from": "lb",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e3",
+      "from": "api",
+      "to": "db",
+      "protocol": "query"
+    },
+    {
+      "id": "e7",
+      "from": "lb-b",
+      "to": "api-b",
+      "protocol": "http"
+    },
+    {
+      "id": "e8",
+      "from": "api-b",
+      "to": "db-b",
+      "protocol": "query"
+    },
+    {
+      "id": "e12",
+      "from": "cdn",
+      "to": "lb-b",
+      "protocol": "http"
+    },
+    {
+      "id": "e13",
+      "from": "db",
+      "to": "db-b",
+      "protocol": "replicate"
+    }
+  ],
+  "groups": [
+    {
+      "id": "east",
+      "kind": "region",
+      "label": "us-east",
+      "position": {
+        "x": 232,
+        "y": 296
+      },
+      "size": {
+        "w": 264,
+        "h": 522
+      },
+      "parent_id": null
+    },
+    {
+      "id": "west",
+      "kind": "region",
+      "label": "us-west",
+      "position": {
+        "x": 952,
+        "y": 296
+      },
+      "size": {
+        "w": 264,
+        "h": 522
+      },
+      "parent_id": null
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the riders"
+title_es = "Diez veces los pasajeros"
+brief = "The app launches in a much bigger city, and price checks and demand events both grow tenfold, concert nights included. Every rider in a hot area still asks about the same few multipliers. Think about which parts of the path see every request and which see only the events, and which single card every price check ends at."
+brief_es = "La app se lanza en una ciudad mucho más grande, y las consultas de precio y los eventos de demanda se multiplican por diez, noches de concierto incluidas. Cada pasajero de una zona caliente sigue preguntando por los mismos pocos multiplicadores. Piensa qué partes del camino ven cada petición y cuáles solo los eventos, y en qué tarjeta acaba cada consulta de precio."
+traffic_x = 10
+budget_x = 3
+
+[[twist]]
+id = "half-budget"
+title = "Half the budget"
+title_es = "La mitad del presupuesto"
+brief = "The finance team halves the pricing service's monthly budget. Prices must still be fresh within ten seconds, weak phones must still be counted, and the concert crowd must still get answers. Think about how much work a hundred events a second really is, and what each card in your design is billed for."
+brief_es = "El equipo de finanzas reduce a la mitad el presupuesto mensual del servicio de precios. Los precios tienen que seguir frescos en diez segundos, los móviles con poca cobertura se tienen que seguir contando, y el público del concierto tiene que seguir recibiendo respuesta. Piensa cuánto trabajo son de verdad cien eventos por segundo, y por qué se le cobra a cada tarjeta de tu diseño."
+budget_x = 0.5

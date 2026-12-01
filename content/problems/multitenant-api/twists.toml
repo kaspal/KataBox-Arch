@@ -1,0 +1,23 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the traffic"
+title_es = "Diez veces el tráfico"
+brief = "Your API wins a large marketplace deal: ten times the tenants' calls, ten times the exports, and the same runaway scripts. The plan's per-tenant limit was set for the old traffic, and every call still reads from the tenants' database. Work out which limits and which cards were sized for a smaller world, and what happens to the one database behind them."
+brief_es = "Tu API gana un gran acuerdo con un marketplace: diez veces las llamadas de los inquilinos, diez veces las exportaciones y los mismos scripts desbocados. El límite por inquilino del plan se fijó para el tráfico de antes, y cada llamada sigue leyendo de la base de datos de los inquilinos. Averigua qué límites y qué tarjetas estaban dimensionados para un mundo más pequeño, y qué le pasa a la única base de datos que tienen detrás."
+traffic_x = 10
+budget_x = 5
+
+[[twist]]
+id = "lose-region"
+title = "Lose a Region"
+title_es = "Perder una región"
+brief = "Twenty seconds into every test, the cloud Region that holds your database's primary goes dark for 30 seconds. Tenants expect the API to keep answering, apart from the few calls caught in the switch. Think about where a second copy of the data lives, how callers find the Region that is still up, and whether that Region can carry everyone alone."
+brief_es = "A los veinte segundos de cada prueba, la región de la nube que guarda el primario de tu base de datos se apaga durante 30 segundos. Los inquilinos esperan que la API siga respondiendo, salvo las pocas llamadas que pillen el cambio. Piensa en dónde vive una segunda copia de los datos, cómo encuentran los clientes la región que sigue en pie y si esa región puede atender sola a todos."
+budget_x = 2
+chaos = [{ partition = { zone = "@primary", at = 20, for = 30 } }]
+pass = { error_rate = 0.03, availability = 0.97 }
+tests = [
+  { id = "normal", name = "Normal day", name_es = "Un día normal" },
+  { id = "runaway-script", name = "One tenant's sync script runs wild", name_es = "El script de sincronización de un inquilino se desboca", hidden = true, type_multipliers = { sync = 400 } },
+  { id = "slow-reports", name = "The report engine slows down", name_es = "El motor de informes se vuelve lento", hidden = true, duration_s = 90, chaos = [{ latency = { kind = "micro", add_ms = 3000, at = 20, for = 30 } }], pass = { error_rate = 0.03, availability = 0.97 } },
+]

@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the uploads"
+title_es = "Diez veces las subidas"
+brief = "The app is preinstalled on a new phone line: ten times the uploads every day, and New Year's Eve still triples them at midnight. Some costs grow with every photo and some only with the peak you choose to serve at once. Think about which parts must grow tenfold and which the queue lets you size for an ordinary day."
+brief_es = "La app viene preinstalada en una nueva línea de teléfonos: diez veces las subidas cada día, y la Nochevieja sigue triplicándolas a medianoche. Algunos costes crecen con cada foto y otros solo con el pico que decides atender a la vez. Piensa en qué partes deben crecer diez veces y para cuáles la cola te deja dimensionar un día normal."
+traffic_x = 10
+budget_x = 8
+
+[[twist]]
+id = "gpu-lost"
+title = "The tagging GPU fails"
+title_es = "Falla la GPU de etiquetado"
+brief = "Twenty seconds in, the tagging GPU fails and is replaced 30 seconds later. Uploads keep arriving, and every photo must still be tagged, quickly on a normal day and without losing one. Think about what happens to the photos a worker was tagging when the GPU went away, and what carries the load while it is gone."
+brief_es = "A los veinte segundos falla la GPU de etiquetado, y se reemplaza 30 segundos después. Las subidas siguen llegando, y cada foto se debe seguir etiquetando, rápido en un día normal y sin perder ninguna. Piensa en qué pasa con las fotos que un worker estaba etiquetando cuando la GPU desapareció, y qué lleva la carga mientras no está."
+chaos = [{ kill = { kind = "infer", at = 20, for = 30 } }]

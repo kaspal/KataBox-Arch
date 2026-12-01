@@ -1,0 +1,160 @@
+{
+  "schema_version": 4,
+  "id": "de-data-catalog-twist-eu-only",
+  "name": "Data catalog (twist: EU data stays in the EU)",
+  "problem_id": "de-data-catalog",
+  "nodes": [
+    {
+      "id": "users",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Analysts",
+      "position": {
+        "x": 260,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer",
+      "position": {
+        "x": 260,
+        "y": 170
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Catalog API",
+      "position": {
+        "x": 260,
+        "y": 340
+      },
+      "props": {
+        "instances": 2
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "cron",
+      "kind": "scheduler",
+      "flavour": "airflow",
+      "label": "Crawl schedule",
+      "position": {
+        "x": 620,
+        "y": 0
+      },
+      "props": {
+        "interval_s": 1
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "queue",
+      "kind": "queue",
+      "flavour": "rabbitmq",
+      "label": "Crawl queue",
+      "position": {
+        "x": 620,
+        "y": 170
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "crawlers",
+      "kind": "connector",
+      "flavour": "kafka_connect",
+      "label": "Metadata crawlers",
+      "position": {
+        "x": 620,
+        "y": 340
+      },
+      "props": {
+        "instances": 2,
+        "concurrency": 32
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "index",
+      "kind": "search",
+      "flavour": "elasticsearch",
+      "label": "Catalog index",
+      "position": {
+        "x": 440,
+        "y": 510
+      },
+      "props": {},
+      "group_id": "eu"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "users",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "lb",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e2",
+      "from": "cron",
+      "to": "queue",
+      "protocol": "publish"
+    },
+    {
+      "id": "e3",
+      "from": "queue",
+      "to": "crawlers",
+      "protocol": "consume"
+    },
+    {
+      "id": "e4",
+      "from": "api",
+      "to": "index",
+      "protocol": "query"
+    },
+    {
+      "id": "e5",
+      "from": "crawlers",
+      "to": "index",
+      "protocol": "query"
+    }
+  ],
+  "groups": [
+    {
+      "id": "eu",
+      "kind": "region",
+      "label": "eu-central",
+      "position": {
+        "x": 200,
+        "y": -60
+      },
+      "size": {
+        "w": 680,
+        "h": 710
+      },
+      "parent_id": null,
+      "region_tag": "eu"
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

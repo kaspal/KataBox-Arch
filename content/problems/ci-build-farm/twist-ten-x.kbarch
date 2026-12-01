@@ -1,0 +1,112 @@
+{
+  "schema_version": 4,
+  "id": "ci-build-farm-twist-ten-x",
+  "name": "CI build farm (twist: Ten times the builds)",
+  "problem_id": "ci-build-farm",
+  "nodes": [
+    {
+      "id": "git",
+      "kind": "client",
+      "flavour": "partner_server",
+      "label": "Git host webhooks",
+      "position": {
+        "x": 260,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "CI API",
+      "position": {
+        "x": 260,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "queue",
+      "kind": "queue",
+      "flavour": "rabbitmq",
+      "label": "Build queue",
+      "position": {
+        "x": 260,
+        "y": 340
+      },
+      "props": {
+        "priority": true
+      },
+      "group_id": null
+    },
+    {
+      "id": "runners",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Build runners",
+      "position": {
+        "x": 260,
+        "y": 510
+      },
+      "props": {
+        "instances": 64,
+        "concurrency": 4,
+        "service_ms": 5000
+      },
+      "group_id": "runner-pool"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-git-api-http",
+      "from": "git",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api-queue-publish",
+      "from": "api",
+      "to": "queue",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-queue-runners-consume",
+      "from": "queue",
+      "to": "runners",
+      "protocol": "consume"
+    }
+  ],
+  "groups": [
+    {
+      "id": "runner-pool",
+      "kind": "autoscale",
+      "label": "Runner pool",
+      "position": {
+        "x": 228,
+        "y": 470
+      },
+      "size": {
+        "w": 272,
+        "h": 136
+      },
+      "parent_id": null,
+      "scaling": {
+        "flavour": "aws_asg",
+        "props": {
+          "min_instances": 64,
+          "max_instances": 200,
+          "scale_delay_s": 5
+        }
+      }
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

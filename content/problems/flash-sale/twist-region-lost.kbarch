@@ -1,0 +1,326 @@
+{
+  "schema_version": 4,
+  "id": "flash-sale-twist-region-lost",
+  "name": "Flash Sale (twist: A Region goes dark)",
+  "problem_id": "flash-sale",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Fans",
+      "position": {
+        "x": 130,
+        "y": 0
+      },
+      "props": {
+        "retries": 2,
+        "backoff_ms": 1000,
+        "jitter": "full"
+      },
+      "group_id": null
+    },
+    {
+      "id": "cdn",
+      "kind": "cdn",
+      "flavour": "cloudfront",
+      "label": "",
+      "position": {
+        "x": 130,
+        "y": 170
+      },
+      "props": {
+        "ttl_s": 60
+      },
+      "group_id": null
+    },
+    {
+      "id": "pages",
+      "kind": "object",
+      "flavour": "s3",
+      "label": "Event pages",
+      "position": {
+        "x": 0,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "",
+      "position": {
+        "x": 260,
+        "y": 510
+      },
+      "props": {},
+      "group_id": "us"
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Checkout API",
+      "position": {
+        "x": 260,
+        "y": 680
+      },
+      "props": {
+        "instances": 4
+      },
+      "group_id": "us"
+    },
+    {
+      "id": "orders",
+      "kind": "queue",
+      "flavour": "sqs",
+      "label": "Orders",
+      "position": {
+        "x": 520,
+        "y": 680
+      },
+      "props": {
+        "max_depth": 1000000,
+        "max_retries": 10
+      },
+      "group_id": "us"
+    },
+    {
+      "id": "workers",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Payment workers",
+      "position": {
+        "x": 260,
+        "y": 850
+      },
+      "props": {
+        "concurrency": 64,
+        "instances": 8
+      },
+      "group_id": "us"
+    },
+    {
+      "id": "db",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Tickets",
+      "position": {
+        "x": 520,
+        "y": 850
+      },
+      "props": {
+        "failover_s": 10
+      },
+      "group_id": "us"
+    },
+    {
+      "id": "dns",
+      "kind": "dns",
+      "flavour": "route53",
+      "label": "Checkout DNS",
+      "position": {
+        "x": 390,
+        "y": 340
+      },
+      "props": {
+        "ttl_s": 30
+      },
+      "group_id": null
+    },
+    {
+      "id": "lb_b",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "",
+      "position": {
+        "x": 820,
+        "y": 510
+      },
+      "props": {},
+      "group_id": "eu"
+    },
+    {
+      "id": "api_b",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Checkout API",
+      "position": {
+        "x": 820,
+        "y": 680
+      },
+      "props": {
+        "instances": 4
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "orders_b",
+      "kind": "queue",
+      "flavour": "sqs",
+      "label": "Orders",
+      "position": {
+        "x": 1080,
+        "y": 680
+      },
+      "props": {
+        "max_depth": 1000000,
+        "max_retries": 10
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "workers_b",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Payment workers",
+      "position": {
+        "x": 820,
+        "y": 850
+      },
+      "props": {
+        "concurrency": 64,
+        "instances": 8
+      },
+      "group_id": "eu"
+    },
+    {
+      "id": "db_b",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Replica",
+      "position": {
+        "x": 1080,
+        "y": 850
+      },
+      "props": {
+        "failover_s": 10
+      },
+      "group_id": "eu"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "client",
+      "to": "cdn",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "cdn",
+      "to": "pages",
+      "protocol": "http"
+    },
+    {
+      "id": "e2",
+      "from": "lb",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e3",
+      "from": "api",
+      "to": "orders",
+      "protocol": "publish"
+    },
+    {
+      "id": "e4",
+      "from": "orders",
+      "to": "workers",
+      "protocol": "consume"
+    },
+    {
+      "id": "e5",
+      "from": "workers",
+      "to": "db",
+      "protocol": "query"
+    },
+    {
+      "id": "e6",
+      "from": "cdn",
+      "to": "dns",
+      "protocol": "http"
+    },
+    {
+      "id": "e7",
+      "from": "dns",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e8",
+      "from": "dns",
+      "to": "lb_b",
+      "protocol": "http"
+    },
+    {
+      "id": "e9",
+      "from": "lb_b",
+      "to": "api_b",
+      "protocol": "http"
+    },
+    {
+      "id": "e10",
+      "from": "api_b",
+      "to": "orders_b",
+      "protocol": "publish"
+    },
+    {
+      "id": "e11",
+      "from": "orders_b",
+      "to": "workers_b",
+      "protocol": "consume"
+    },
+    {
+      "id": "e12",
+      "from": "workers_b",
+      "to": "db_b",
+      "protocol": "query"
+    },
+    {
+      "id": "e13",
+      "from": "db",
+      "to": "db_b",
+      "protocol": "replicate"
+    }
+  ],
+  "groups": [
+    {
+      "id": "us",
+      "kind": "region",
+      "label": "us-east",
+      "position": {
+        "x": 232,
+        "y": 466
+      },
+      "size": {
+        "w": 524,
+        "h": 484
+      },
+      "parent_id": null
+    },
+    {
+      "id": "eu",
+      "kind": "region",
+      "label": "eu-west",
+      "position": {
+        "x": 792,
+        "y": 466
+      },
+      "size": {
+        "w": 524,
+        "h": 484
+      },
+      "parent_id": null
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

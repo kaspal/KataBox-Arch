@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { Calculator, CheckCircle2, ChevronDown, Lightbulb, Lock, Mic, Ruler, Wallet } from "lucide-react";
+import { Calculator, CheckCircle2, ChevronDown, GitBranch, Lightbulb, Lock, Mic, Ruler, Wallet } from "lucide-react";
 import type { ProblemBrief } from "@/bindings";
 import { useReportError } from "@/app/dialogs";
 import { Markdown } from "@/components/Markdown";
@@ -227,6 +227,7 @@ export function BriefPanel({ brief }: { brief: ProblemBrief }) {
         )}
       </Section>
       <RunsSection brief={brief} />
+      <TwistsSection brief={brief} />
       {brief.solved && (loc.es ? brief.editorial_es : brief.editorial_en) && (
         <Section title={t("brief.editorial")}>
           <Markdown trust={trust}>{(loc.es ? brief.editorial_es : brief.editorial_en) ?? ""}</Markdown>
@@ -274,6 +275,45 @@ function EstimateFirst({ problemId }: { problemId: string }) {
         </div>
       )}
     </section>
+  );
+}
+
+/** N4: the problem's "what if" twists: locked until it is solved, then each opens like a
+ * problem of its own (`<problem>~<twist>`) starting from your best accepted design. */
+function TwistsSection({ brief }: { brief: ProblemBrief }) {
+  const { t, i18n } = useTranslation();
+  const es = i18n.language.startsWith("es");
+  if (brief.twists.length === 0) return null;
+  return (
+    <Section title={t("twists.title")}>
+      <p className="text-xs text-muted-foreground">{t(brief.solved ? "twists.intro" : "twists.locked")}</p>
+      <ul className="space-y-2" data-testid="twists">
+        {brief.twists.map((tw) => (
+          <li key={tw.id} className="rounded-md border bg-card p-3" data-testid="twist">
+            <div className="flex items-center justify-between gap-2">
+              <span className="flex items-center gap-2 font-semibold">
+                {tw.locked ? <Lock aria-hidden className="size-4 text-muted-foreground" /> : <GitBranch aria-hidden className="size-4 text-primary" />}
+                {es ? tw.title_es : tw.title}
+              </span>
+              {tw.status === "solved" && (
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-green">
+                  <CheckCircle2 aria-hidden className="size-3.5" />
+                  {t("twists.solved")}
+                </span>
+              )}
+            </div>
+            {!tw.locked && (
+              <>
+                <p className="mt-1 text-sm text-muted-foreground">{(es ? tw.brief_es : tw.brief) ?? ""}</p>
+                <Link to="/problems/$id" params={{ id: tw.id }} className="mt-2 inline-flex text-sm font-medium text-primary hover:underline" data-testid="twist-open">
+                  {t(tw.status ? "twists.continue" : "twists.start")}
+                </Link>
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }
 

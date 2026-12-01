@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the hosts"
+title_es = "Diez veces los servidores"
+brief = "The company buys three others and points every one of their servers at your log search. Batches and searches both grow tenfold, and a bad deploy now floods the index from ten times as many hosts. Think about how far one index can grow, and what else in the pipeline has to grow with it."
+brief_es = "La empresa compra otras tres y apunta todos sus servidores a tu búsqueda de logs. Los lotes y las búsquedas se multiplican por diez, y un despliegue erróneo ahora inunda el índice desde diez veces más servidores. Piensa hasta dónde puede crecer un índice y qué más tiene que crecer con él en el pipeline."
+traffic_x = 10
+budget_x = 4
+
+[[twist]]
+id = "eu-logs"
+title = "Logs stay in the EU"
+title_es = "Los logs se quedan en la UE"
+brief = "Log lines carry user IDs and IP addresses, and the legal team rules that they are personal data under EU law. From now on every batch and every search must be stored and served only in Regions tagged `eu`. Think about where each part of the pipeline that holds a log line lives."
+brief_es = "Las líneas de log llevan IDs de usuario y direcciones IP, y el equipo legal decide que son datos personales según la ley de la UE. A partir de ahora, cada lote y cada búsqueda se deben guardar y servir solo en Regiones con la etiqueta `eu`. Piensa dónde vive cada parte del pipeline que guarda una línea de log."
+residency = "eu"

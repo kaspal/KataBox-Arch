@@ -1,0 +1,21 @@
+[[twist]]
+id = "lose-region"
+title = "Lose a Region"
+title_es = "Perder una región"
+brief = "Twenty seconds into every test, the cloud Region that holds your keys database's primary goes dark for 30 seconds. Every API call your customers serve waits on a key check, so checks must keep answering from somewhere, and a revoked key must still stop working. Think about where a second copy of the keys lives, how the gateways find it, and what happens to revocations while the primary is gone."
+brief_es = "A los veinte segundos de cada prueba, la región de la nube que guarda el primario de tu base de datos de claves se apaga durante 30 segundos. Cada llamada a la API que atienden tus clientes espera una comprobación de clave, así que las comprobaciones tienen que seguir respondiendo desde algún sitio, y una clave revocada tiene que seguir dejando de funcionar. Piensa en dónde vive una segunda copia de las claves, cómo la encuentran las pasarelas y qué pasa con las revocaciones mientras falta el primario."
+budget_x = 2
+chaos = [{ partition = { zone = "@primary", at = 20, for = 30 } }]
+pass = { error_rate = 0.05, availability = 0.95 }
+
+[[twist]]
+id = "bigger-leak"
+title = "A bigger leak"
+title_es = "Una filtración mayor"
+brief = "A popular open-source project leaks a config file full of keys, and the rotation wave comes three times as fast as before: 900 revocations a second. Every check that still accepts a revoked key counts against the 3% limit. Look at how long a revoked key can stay valid in your design, and at what shortening that window costs the database."
+brief_es = "Un proyecto de código abierto muy usado filtra un archivo de configuración lleno de claves, y la ola de rotaciones llega tres veces más rápido que antes: 900 revocaciones por segundo. Cada comprobación que todavía acepta una clave revocada cuenta para el límite del 3%. Mira cuánto tiempo puede seguir siendo válida una clave revocada en tu diseño y qué le cuesta a la base de datos acortar ese plazo."
+tests = [
+  { id = "normal", name = "Normal day", name_es = "Un día normal" },
+  { id = "spike", name = "A customer's launch triples traffic", name_es = "El lanzamiento de un cliente triplica el tráfico", hidden = true, traffic = { spike = { at = 20, x = 3, for = 25 } } },
+  { id = "leak", name = "A big leak: everyone rotates their keys, three times as fast", name_es = "Una gran filtración: todos rotan sus claves, tres veces más rápido", hidden = true, type_multipliers = { revoke = 60 } },
+]

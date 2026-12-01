@@ -141,6 +141,9 @@ pub struct ProblemDef {
     /// M10: async SQL failovers lose the lag window's writes (see `Scenario`).
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub replication_loss: bool,
+    /// N4: "what if" twists (from `twists.toml`, merged in by `ka-pack`).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub twists: Vec<crate::twist::TwistDef>,
 }
 
 impl ProblemDef {

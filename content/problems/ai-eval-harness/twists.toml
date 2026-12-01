@@ -1,0 +1,29 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the evaluations"
+title_es = "Diez veces las evaluaciones"
+brief = "Every model team in the company moves onto the harness: ten times the CI smoke tests and ten times the nightly suite. The real-time account keeps the limits it has. Think about what each path needs more of, whether the real-time account still has room for the CI, and what the warehouse sees when every score lands at once."
+brief_es = "Todos los equipos de modelos de la empresa pasan al banco de evaluación: diez veces las pruebas de humo de la CI y diez veces la batería nocturna. La cuenta en tiempo real mantiene sus límites. Piensa en qué necesita más cada camino, en si a la cuenta en tiempo real le queda sitio para la CI y en qué ve el almacén cuando todas las puntuaciones llegan a la vez."
+traffic_x = 10
+budget_x = 10
+
+[[twist]]
+id = "very-slow-night"
+title = "A very slow provider night"
+title_es = "Una noche muy lenta del proveedor"
+brief = "The provider has a bad night: every model call takes 8 seconds longer than usual for the whole suite run, on both accounts. The morning report still needs every case scored on time, and the CI runners still give each smoke case 30 seconds. Think about how many cases are in flight at once now, and what each path has to hold while it waits."
+brief_es = "El proveedor tiene una mala noche: cada llamada al modelo tarda 8 segundos más de lo normal durante toda la batería, en las dos cuentas. El informe de la mañana sigue necesitando todos los casos puntuados a tiempo, y los runners de la CI siguen dando 30 segundos a cada caso de humo. Piensa en cuántos casos hay en curso a la vez ahora y en qué tiene que mantener cada camino mientras espera."
+
+[[twist.tests]]
+id = "normal"
+name = "A short eval run during the working day"
+name_es = "Una evaluación corta durante la jornada"
+duration_s = 120
+type_multipliers = { suite = 0.1 }
+
+[[twist.tests]]
+id = "nightly-very-slow"
+name = "The full nightly suite, with every model call 8 s slower"
+name_es = "La batería nocturna completa, con cada llamada al modelo 8 s más lenta"
+duration_s = 120
+chaos = [{ latency = { kind = "infer", all = true, at = 0, for = 120, add_ms = 8000 } }]

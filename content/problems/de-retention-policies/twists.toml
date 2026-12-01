@@ -1,0 +1,16 @@
+[[twist]]
+id = "half-budget"
+title = "Half the budget"
+title_es = "La mitad del presupuesto"
+brief = "The analytics budget is cut in half, to $3,500 a month, and the trend charts must stay just as fast, on a working day and during the nightly retention run. Think about which card is most of the bill, and what you pay for each gigabyte a second it scans."
+brief_es = "El presupuesto de analítica se recorta a la mitad, hasta 3.500 $ al mes, y los gráficos de tendencia deben seguir igual de rápidos, en un día de trabajo y durante la tarea nocturna de retención. Piensa qué tarjeta es la mayor parte de la factura y cuánto pagas por cada gigabyte por segundo que lee."
+budget_x = 0.5
+
+[[twist]]
+id = "ten-x"
+title = "Ten times the analysts"
+title_es = "Diez veces los analistas"
+brief = "Every team now opens the 90-day trend charts, and the retention run grows with the number of event tables: ten times the requests of both kinds. Each chart still has to answer within 5 seconds, also while old days are being deleted. Think about how much data the charts scan each second, and what the deletes take from them."
+brief_es = "Ahora todos los equipos abren los gráficos de tendencia de 90 días, y la tarea de retención crece con el número de tablas de eventos: diez veces las peticiones de ambos tipos. Cada gráfico debe seguir respondiendo en 5 segundos, también mientras se borran los días viejos. Piensa cuántos datos leen los gráficos cada segundo y qué les quitan los borrados."
+traffic_x = 10
+budget_x = 6

@@ -1,0 +1,26 @@
+[[twist]]
+id = "personal-codes"
+title = "A code for every reader"
+title_es = "Un código para cada lector"
+brief = "Marketing changes the campaign: every email now carries its own personal QR code instead of one shared code. The burst is the same size, ten times the traffic for 20 seconds, but almost every reader asks for a code nobody has loaded before. Think about what the edge can still do for you, and what reaches the renderers now."
+brief_es = "Marketing cambia la campaña: cada correo lleva ahora su propio código QR personal en vez de un código compartido. La ráfaga tiene el mismo tamaño, diez veces el tráfico durante 20 segundos, pero casi cada lector pide un código que nadie ha cargado antes. Piensa en lo que el borde aún puede hacer por ti, y en lo que llega ahora a los renderizadores."
+
+[[twist.tests]]
+id = "normal"
+name = "Normal day"
+name_es = "Un día normal"
+
+[[twist.tests]]
+id = "personal-codes"
+name = "A campaign with a personal code in every email"
+name_es = "Una campaña con un código personal en cada correo"
+hidden = true
+traffic = { spike = { at = 20, x = 10, for = 20 } }
+
+[[twist]]
+id = "eu-codes"
+title = "Codes stay in the EU"
+title_es = "Los códigos se quedan en la UE"
+brief = "A European ticketing company becomes your biggest customer, and its contract says the codes, and what they point to, must be stored and rendered only in Regions in the EU. Normal days and campaigns are the same as before. Decide where the renderers and the storage run now."
+brief_es = "Una empresa europea de entradas se convierte en tu mayor cliente, y su contrato dice que los códigos, y aquello a lo que apuntan, solo se pueden guardar y generar en regiones de la UE. Los días normales y las campañas son los mismos que antes. Decide dónde corren ahora los renderizadores y el almacenamiento."
+residency = "eu"

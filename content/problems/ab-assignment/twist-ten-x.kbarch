@@ -1,0 +1,144 @@
+{
+  "schema_version": 4,
+  "id": "ab-assignment-twist-ten-x",
+  "name": "A/B test assignment (twist: Ten times the traffic)",
+  "problem_id": "ab-assignment",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Web pages",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer",
+      "position": {
+        "x": 0,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Experiments API",
+      "position": {
+        "x": 0,
+        "y": 340
+      },
+      "props": {
+        "instances": 30
+      },
+      "group_id": null
+    },
+    {
+      "id": "flags",
+      "kind": "config",
+      "flavour": "launchdarkly",
+      "label": "Experiment rules",
+      "position": {
+        "x": 300,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "events",
+      "kind": "stream",
+      "flavour": "kafka",
+      "label": "Exposure stream",
+      "position": {
+        "x": 0,
+        "y": 510
+      },
+      "props": {
+        "partitions": 960
+      },
+      "group_id": null
+    },
+    {
+      "id": "sink",
+      "kind": "connector",
+      "flavour": "kafka_connect",
+      "label": "Lake loader",
+      "position": {
+        "x": 0,
+        "y": 680
+      },
+      "props": {
+        "instances": 10,
+        "concurrency": 96
+      },
+      "group_id": null
+    },
+    {
+      "id": "lake",
+      "kind": "lakehouse",
+      "flavour": "iceberg",
+      "label": "Exposure table",
+      "position": {
+        "x": 0,
+        "y": 850
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-client-lb-http",
+      "from": "client",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e-lb-app-http",
+      "from": "lb",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-flags-http",
+      "from": "app",
+      "to": "flags",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-events-publish",
+      "from": "app",
+      "to": "events",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-events-sink-consume",
+      "from": "events",
+      "to": "sink",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-sink-lake-query",
+      "from": "sink",
+      "to": "lake",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

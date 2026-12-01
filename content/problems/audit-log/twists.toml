@@ -1,0 +1,15 @@
+[[twist]]
+id = "half-budget"
+title = "Half the budget"
+title_es = "La mitad del presupuesto"
+brief = "Finance halves the audit service's budget, from $2,200 to $1,100 a month. Events still arrive at the same rate, the batch job still logs everything at once, and the search cluster can still go down. Find what the design pays for that it doesn't really need, and what it can't do without."
+brief_es = "Finanzas reduce a la mitad el presupuesto del servicio de auditoría, de 2.200 $ a 1.100 $ al mes. Los eventos siguen llegando al mismo ritmo, el proceso por lotes sigue registrándolo todo de golpe y el clúster de búsqueda puede seguir cayendo. Encuentra qué paga el diseño que en realidad no necesita, y qué no puede dejar."
+budget_x = 0.5
+
+[[twist]]
+id = "eu-audit"
+title = "The audit trail stays in the EU"
+title_es = "El registro se queda en la UE"
+brief = "Your biggest customer is a European bank, and its regulator says its audit trail may only be stored and searched in Regions in the EU. The events, the batch job and the search outage are the same as before. Decide where the stream, the indexers and the search cluster run now."
+brief_es = "Tu cliente más grande es un banco europeo, y su regulador dice que su registro de auditoría solo se puede guardar y consultar en regiones de la UE. Los eventos, el proceso por lotes y la caída de la búsqueda son los mismos que antes. Decide dónde corren ahora el stream, los indexadores y el clúster de búsqueda."
+residency = "eu"

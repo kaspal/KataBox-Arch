@@ -1,0 +1,272 @@
+{
+  "schema_version": 4,
+  "id": "cache-consistent-hashing-twist-lose-a-region",
+  "name": "Cache Cluster with Consistent Hashing (twist: Lose a Region)",
+  "problem_id": "cache-consistent-hashing",
+  "nodes": [
+    {
+      "id": "shoppers",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Shoppers",
+      "position": {
+        "x": 460,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Catalog LB",
+      "position": {
+        "x": 130,
+        "y": 340
+      },
+      "props": {},
+      "group_id": "region_a"
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Catalog service",
+      "position": {
+        "x": 130,
+        "y": 510
+      },
+      "props": {
+        "instances": 6
+      },
+      "group_id": "region_a"
+    },
+    {
+      "id": "cache",
+      "kind": "cache",
+      "flavour": "redis",
+      "label": "Product cache cluster",
+      "position": {
+        "x": 0,
+        "y": 680
+      },
+      "props": {
+        "memory_gb": 16,
+        "ttl_s": 3600,
+        "nodes": 8,
+        "hashing": "consistent"
+      },
+      "group_id": "region_a"
+    },
+    {
+      "id": "db",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Catalog DB",
+      "position": {
+        "x": 260,
+        "y": 680
+      },
+      "props": {
+        "service_ms": 20
+      },
+      "group_id": "region_a"
+    },
+    {
+      "id": "replica",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Catalog DB replica",
+      "position": {
+        "x": 260,
+        "y": 850
+      },
+      "props": {
+        "service_ms": 20
+      },
+      "group_id": "region_a"
+    },
+    {
+      "id": "lb_b",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Catalog LB (us-west)",
+      "position": {
+        "x": 790,
+        "y": 340
+      },
+      "props": {},
+      "group_id": "region_b"
+    },
+    {
+      "id": "app_b",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Catalog service (us-west)",
+      "position": {
+        "x": 790,
+        "y": 510
+      },
+      "props": {
+        "instances": 6
+      },
+      "group_id": "region_b"
+    },
+    {
+      "id": "cache_b",
+      "kind": "cache",
+      "flavour": "redis",
+      "label": "Product cache cluster (us-west)",
+      "position": {
+        "x": 660,
+        "y": 680
+      },
+      "props": {
+        "memory_gb": 16,
+        "ttl_s": 3600,
+        "nodes": 8,
+        "hashing": "consistent"
+      },
+      "group_id": "region_b"
+    },
+    {
+      "id": "db_b",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Catalog DB (us-west)",
+      "position": {
+        "x": 920,
+        "y": 680
+      },
+      "props": {
+        "service_ms": 20
+      },
+      "group_id": "region_b"
+    },
+    {
+      "id": "dns",
+      "kind": "dns",
+      "flavour": "route53",
+      "label": "DNS",
+      "position": {
+        "x": 460,
+        "y": 170
+      },
+      "props": {
+        "ttl_s": 30
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "lb",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e2",
+      "from": "app",
+      "to": "cache",
+      "protocol": "query"
+    },
+    {
+      "id": "e3",
+      "from": "app",
+      "to": "db",
+      "protocol": "query"
+    },
+    {
+      "id": "e4",
+      "from": "db",
+      "to": "replica",
+      "protocol": "replicate"
+    },
+    {
+      "id": "e-lb_b-app_b-http",
+      "from": "lb_b",
+      "to": "app_b",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app_b-cache_b-query",
+      "from": "app_b",
+      "to": "cache_b",
+      "protocol": "query"
+    },
+    {
+      "id": "e-app_b-db_b-query",
+      "from": "app_b",
+      "to": "db_b",
+      "protocol": "query"
+    },
+    {
+      "id": "e-db-db_b-replicate",
+      "from": "db",
+      "to": "db_b",
+      "protocol": "replicate"
+    },
+    {
+      "id": "e-shoppers-dns-http",
+      "from": "shoppers",
+      "to": "dns",
+      "protocol": "http"
+    },
+    {
+      "id": "e-dns-lb-http",
+      "from": "dns",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e-dns-lb_b-http",
+      "from": "dns",
+      "to": "lb_b",
+      "protocol": "http"
+    },
+    {
+      "id": "e-cache-cache_b-replicate",
+      "from": "cache",
+      "to": "cache_b",
+      "protocol": "replicate"
+    }
+  ],
+  "groups": [
+    {
+      "id": "region_a",
+      "kind": "region",
+      "label": "us-east",
+      "position": {
+        "x": -40,
+        "y": 300
+      },
+      "size": {
+        "w": 580,
+        "h": 670
+      },
+      "parent_id": null
+    },
+    {
+      "id": "region_b",
+      "kind": "region",
+      "label": "us-west",
+      "position": {
+        "x": 620,
+        "y": 300
+      },
+      "size": {
+        "w": 580,
+        "h": 500
+      },
+      "parent_id": null
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

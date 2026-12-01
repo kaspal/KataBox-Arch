@@ -1,0 +1,326 @@
+{
+  "schema_version": 4,
+  "id": "file-transfer-links-twist-lose-region",
+  "name": "Large File Transfer Links (twist: Lose a Region)",
+  "problem_id": "file-transfer-links",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Senders and recipients",
+      "position": {
+        "x": 520,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "files",
+      "kind": "object",
+      "flavour": "s3",
+      "label": "Files",
+      "position": {
+        "x": 0,
+        "y": 310
+      },
+      "props": {},
+      "group_id": "ra"
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer (us-east)",
+      "position": {
+        "x": 520,
+        "y": 310
+      },
+      "props": {},
+      "group_id": "ra"
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Link API",
+      "position": {
+        "x": 520,
+        "y": 480
+      },
+      "props": {},
+      "group_id": "ra"
+    },
+    {
+      "id": "db",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Links and uploads",
+      "position": {
+        "x": 260,
+        "y": 650
+      },
+      "props": {
+        "failover_s": 5
+      },
+      "group_id": "ra"
+    },
+    {
+      "id": "queue",
+      "kind": "queue",
+      "flavour": "sqs",
+      "label": "Scan jobs",
+      "position": {
+        "x": 780,
+        "y": 650
+      },
+      "props": {},
+      "group_id": "ra"
+    },
+    {
+      "id": "scanners",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Scan workers",
+      "position": {
+        "x": 780,
+        "y": 820
+      },
+      "props": {
+        "instances": 3,
+        "concurrency": 64
+      },
+      "group_id": "ra"
+    },
+    {
+      "id": "dns",
+      "kind": "dns",
+      "flavour": "route53",
+      "label": "DNS",
+      "position": {
+        "x": 520,
+        "y": 110
+      },
+      "props": {
+        "ttl_s": 30
+      },
+      "group_id": null
+    },
+    {
+      "id": "files_b",
+      "kind": "object",
+      "flavour": "s3",
+      "label": "Files (replica)",
+      "position": {
+        "x": 0,
+        "y": 1050
+      },
+      "props": {},
+      "group_id": "rb"
+    },
+    {
+      "id": "lb_b",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer (us-west)",
+      "position": {
+        "x": 520,
+        "y": 1050
+      },
+      "props": {},
+      "group_id": "rb"
+    },
+    {
+      "id": "api_b",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Link API",
+      "position": {
+        "x": 520,
+        "y": 1220
+      },
+      "props": {},
+      "group_id": "rb"
+    },
+    {
+      "id": "db_b",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Links and uploads (replica)",
+      "position": {
+        "x": 260,
+        "y": 1390
+      },
+      "props": {},
+      "group_id": "rb"
+    },
+    {
+      "id": "queue_b",
+      "kind": "queue",
+      "flavour": "sqs",
+      "label": "Scan jobs",
+      "position": {
+        "x": 780,
+        "y": 1390
+      },
+      "props": {},
+      "group_id": "rb"
+    },
+    {
+      "id": "scanners_b",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Scan workers",
+      "position": {
+        "x": 780,
+        "y": 1560
+      },
+      "props": {
+        "instances": 3,
+        "concurrency": 64
+      },
+      "group_id": "rb"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "client",
+      "to": "files",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "client",
+      "to": "files_b",
+      "protocol": "http"
+    },
+    {
+      "id": "e2",
+      "from": "client",
+      "to": "dns",
+      "protocol": "http"
+    },
+    {
+      "id": "e3",
+      "from": "dns",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e4",
+      "from": "dns",
+      "to": "lb_b",
+      "protocol": "http"
+    },
+    {
+      "id": "e5",
+      "from": "lb",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e6",
+      "from": "api",
+      "to": "db",
+      "protocol": "query"
+    },
+    {
+      "id": "e7",
+      "from": "api",
+      "to": "queue",
+      "protocol": "publish"
+    },
+    {
+      "id": "e8",
+      "from": "queue",
+      "to": "scanners",
+      "protocol": "consume"
+    },
+    {
+      "id": "e9",
+      "from": "scanners",
+      "to": "db",
+      "protocol": "query"
+    },
+    {
+      "id": "e10",
+      "from": "lb_b",
+      "to": "api_b",
+      "protocol": "http"
+    },
+    {
+      "id": "e11",
+      "from": "api_b",
+      "to": "db_b",
+      "protocol": "query"
+    },
+    {
+      "id": "e12",
+      "from": "api_b",
+      "to": "queue_b",
+      "protocol": "publish"
+    },
+    {
+      "id": "e13",
+      "from": "queue_b",
+      "to": "scanners_b",
+      "protocol": "consume"
+    },
+    {
+      "id": "e14",
+      "from": "scanners_b",
+      "to": "db_b",
+      "protocol": "query"
+    },
+    {
+      "id": "e15",
+      "from": "db",
+      "to": "db_b",
+      "protocol": "replicate"
+    },
+    {
+      "id": "e16",
+      "from": "files",
+      "to": "files_b",
+      "protocol": "replicate"
+    }
+  ],
+  "groups": [
+    {
+      "id": "ra",
+      "kind": "region",
+      "label": "us-east",
+      "position": {
+        "x": -28,
+        "y": 266
+      },
+      "size": {
+        "w": 1044,
+        "h": 654
+      },
+      "parent_id": null
+    },
+    {
+      "id": "rb",
+      "kind": "region",
+      "label": "us-west",
+      "position": {
+        "x": -28,
+        "y": 1006
+      },
+      "size": {
+        "w": 1044,
+        "h": 654
+      },
+      "parent_id": null
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

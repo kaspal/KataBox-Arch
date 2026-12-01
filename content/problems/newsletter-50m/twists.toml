@@ -1,0 +1,16 @@
+[[twist]]
+id = "email-outage"
+title = "The email provider goes down"
+title_es = "Se cae el proveedor de correo"
+brief = "Twenty seconds into every test, the email provider stops answering for 30 seconds, in the middle of the weekly send. Mail that is accepted must still go out once the provider is back, password resets included, even if it goes out late: the delivery limit is 45 seconds for this twist. Think about what your senders do with an email the provider refuses, and how many times they get to try."
+brief_es = "A los veinte segundos de cada prueba, el proveedor de correo deja de responder durante 30 segundos, en pleno envío semanal. El correo aceptado tiene que salir igualmente cuando el proveedor vuelva, también los restablecimientos de contraseña, aunque salga tarde: el límite de entrega es de 45 segundos en esta variante. Piensa en qué hacen tus emisores con un correo que el proveedor rechaza, y cuántas veces pueden intentarlo."
+chaos = [{ external = { name = "email", at = 20, for = 30, down = true } }]
+pass = { p95_ms = 45000 }
+
+[[twist]]
+id = "eu-data"
+title = "Mail stays in the EU"
+title_es = "El correo se queda en la UE"
+brief = "The newsletter's readers are in Europe, and their addresses and the mail you send them are personal data. A new policy says it is stored and handled only in EU Regions, on every card that holds an email on its way to the provider. Decide where your design runs, with the same weekly send and the same password resets."
+brief_es = "Los lectores de la newsletter están en Europa, y sus direcciones y el correo que les envías son datos personales. Una nueva política dice que solo se guardan y se tratan en regiones de la UE, en cada tarjeta que guarda un correo de camino al proveedor. Decide dónde funciona tu diseño, con el mismo envío semanal y los mismos restablecimientos de contraseña."
+residency = "eu"

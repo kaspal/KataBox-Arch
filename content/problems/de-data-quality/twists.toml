@@ -1,0 +1,15 @@
+[[twist]]
+id = "half-budget"
+title = "Half the budget"
+title_es = "La mitad del presupuesto"
+brief = "The data team's budget is cut in half, to $550 a month, and the checks must still finish in 15 minutes on an ordinary night and in 5 when the load lands late. Think about how long the checks take now, how much of the window they use, and what you pay for the part they don't."
+brief_es = "El presupuesto del equipo de datos se recorta a la mitad, hasta 550 $ al mes, y los controles deben seguir terminando en 15 minutos en una noche normal y en 5 cuando la carga llega tarde. Piensa cuánto tardan ahora los controles, qué parte de la ventana usan y cuánto pagas por la parte que no usan."
+budget_x = 0.5
+
+[[twist]]
+id = "eu-rule"
+title = "EU data stays in the EU"
+title_es = "Los datos de la UE se quedan en la UE"
+brief = "The shop's orders now belong to European customers, and the lawyers rule that the orders table, and every job that reads it, must stay in EU Regions. The checks and their windows don't change. Think about which cards hold or read the orders, and where each of them runs."
+brief_es = "Los pedidos de la tienda ahora son de clientes europeos, y el equipo legal decide que la tabla de pedidos, y cada trabajo que la lee, deben quedarse en regiones de la UE. Los controles y sus ventanas no cambian. Piensa qué tarjetas guardan o leen los pedidos y dónde corre cada una."
+residency = "eu"

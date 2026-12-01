@@ -128,6 +128,10 @@ pub fn build_content(
             p.points_doc(registry)
                 .map_err(|m| vec![issue(p.dir.clone(), m)])?,
         );
+        points.extend(
+            p.twist_docs(registry)
+                .map_err(|m| vec![issue(p.dir.clone(), m)])?,
+        );
     }
     let mut sample_rows = Vec::new();
     for s in &samples {

@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the conversations"
+title_es = "Diez veces las conversaciones"
+brief = "The bot now answers for every brand the company owns, and ten times as many customers write to it. The model account and the helpdesk keep the limits they had. Think about which of those limits the new traffic meets, and what a slow helpdesk now does to the tickets waiting for it."
+brief_es = "El bot responde ahora por todas las marcas de la empresa, y le escriben diez veces más clientes. La cuenta del modelo y el helpdesk mantienen los límites que tenían. Piensa en cuál de esos límites encuentra el tráfico nuevo y en qué les hace ahora un helpdesk lento a los tickets que lo esperan."
+traffic_x = 10
+budget_x = 10
+
+[[twist]]
+id = "model-limit-cut"
+title = "The model provider cuts your limit"
+title_es = "El proveedor del modelo te recorta el límite"
+brief = "During a busy hour the model provider throttles your account to 100,000 tokens a minute for 30 seconds. The card stays up but refuses most calls, and a customer whose message is refused sees an error. Think about where else those calls could go, and what gives a refused message a second chance before the customer gives up."
+brief_es = "En una hora de mucho trabajo, el proveedor del modelo limita tu cuenta a 100.000 tokens por minuto durante 30 segundos. La tarjeta sigue activa pero rechaza la mayoría de las llamadas, y un cliente cuyo mensaje se rechaza ve un error. Piensa a dónde más podrían ir esas llamadas y qué le da una segunda oportunidad a un mensaje rechazado antes de que el cliente se rinda."
+chaos = [{ model_rate = { kind = "infer", same_flavour = true, at = 20, for = 30, tpm = 100000 } }]

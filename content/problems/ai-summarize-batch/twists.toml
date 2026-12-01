@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the documents"
+title_es = "Diez veces los documentos"
+brief = "The company buys a competitor, and every night's backlog is now ten times as large, with the same deadline. Your account's per-minute tier stays where it is. Think about which limit this backlog actually meets, and where the documents wait while they are summarised."
+brief_es = "La empresa compra a un competidor, y el atraso de cada noche es ahora diez veces mayor, con el mismo plazo. El nivel por minuto de tu cuenta sigue donde está. Piensa con qué límite se encuentra de verdad este atraso, y dónde esperan los documentos mientras se resumen."
+traffic_x = 10
+budget_x = 6
+
+[[twist]]
+id = "provider-down"
+title = "The batch API goes down"
+title_es = "La API por lotes cae"
+brief = "Tonight the model provider's batch API is down for 40 seconds, just as the backlog lands. Every document must still be summarised within its deadline, and none may end up in the dead-letter queue. Think about what waiting and trying again costs against a deadline."
+brief_es = "Esta noche la API por lotes del proveedor del modelo cae durante 40 segundos, justo cuando llega el atraso. Cada documento se tiene que resumir dentro de su plazo, y ninguno puede acabar en la cola de mensajes fallidos. Piensa cuánto cuesta esperar y reintentar frente a un plazo."
+chaos = [{ kill = { kind = "infer", at = 10, for = 40 } }]

@@ -1,0 +1,29 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the messages"
+title_es = "Diez veces los mensajes"
+brief = "A launch campaign works: the same million users now send ten times as many messages each evening. The GPUs are still yours, and the time to first token still has to stay under a second at the peak. Think about which parts of the fleet grow with the messages and which with the open connections, and where a bigger batch would or wouldn't help."
+brief_es = "Una campaña de lanzamiento funciona: el mismo millón de usuarios envía ahora diez veces más mensajes cada tarde. Las GPU siguen siendo tuyas, y el tiempo hasta el primer token tiene que seguir por debajo de un segundo en el pico. Piensa en qué partes de la flota crecen con los mensajes y cuáles con las conexiones abiertas, y en dónde ayudaría o no un lote más grande."
+traffic_x = 10
+budget_x = 8
+
+[[twist]]
+id = "node-lost"
+title = "A GPU node fails at the peak"
+title_es = "Un nodo de GPU falla en el pico"
+brief = "Forty seconds into the evening peak, one of the GPU nodes loses its host and doesn't come back that night. The messages it was serving have to go somewhere, and so does every message after them. Think about how much room the fleet has left at the peak once a node is gone, and what that does to the time to first token."
+brief_es = "A los cuarenta segundos del pico de la tarde, uno de los nodos de GPU pierde su host y no vuelve en toda la noche. Los mensajes que atendía tienen que ir a algún sitio, y también todos los que llegan después. Piensa en cuánto margen le queda a la flota en el pico sin ese nodo y en qué le hace eso al tiempo hasta el primer token."
+
+[[twist.tests]]
+id = "normal"
+name = "A normal evening"
+name_es = "Una tarde normal"
+
+[[twist.tests]]
+id = "peak-node-lost"
+name = "The evening peak, and a GPU node fails 40 s in"
+name_es = "El pico de la tarde, y un nodo de GPU falla a los 40 s"
+duration_s = 210
+traffic = { spike = { at = 20, x = 1.5, for = 180 } }
+chaos = [{ kill = { kind = "infer", at = 60 } }]
+pass = { error_rate = 0.01 }

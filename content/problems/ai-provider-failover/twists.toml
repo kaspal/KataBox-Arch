@@ -1,0 +1,15 @@
+[[twist]]
+id = "backup-squeezed"
+title = "The backup is squeezed too"
+title_es = "El respaldo también se queda corto"
+brief = "This time the Claude API goes down for a minute, and the same minute OpenAI, short of capacity, cuts your account to 300,000 tokens a minute. Your accounts' normal limits don't change. Think about how many tokens a minute your chats need, and who can still serve them while both of your providers are in trouble."
+brief_es = "Esta vez la API de Claude cae durante un minuto, y en ese mismo minuto OpenAI, sin capacidad suficiente, recorta tu cuenta a 300.000 tokens por minuto. Los límites normales de tus cuentas no cambian. Piensa cuántos tokens por minuto necesitan tus chats, y quién puede seguir atendiéndolos mientras tus dos proveedores tienen problemas."
+chaos = [{ kill = { kind = "infer", flavour = "claude_api", same_flavour = true, at = 20, for = 60 } }, { model_rate = { kind = "infer", flavour = "openai_api", same_flavour = true, at = 20, for = 60, tpm = 300000 } }]
+
+[[twist]]
+id = "eu-chats"
+title = "Chats stay in the EU"
+title_es = "Los chats se quedan en la UE"
+brief = "The product launches for European businesses, and their contracts say that chat messages must be processed only in EU Regions, by the app and by the model providers alike. Nothing about the traffic or the outages changes. Think about where each part of a chat's path runs."
+brief_es = "El producto se lanza para empresas europeas, y sus contratos dicen que los mensajes del chat solo se pueden procesar en regiones de la UE, tanto en la aplicación como en los proveedores de modelos. El tráfico y las caídas no cambian. Piensa dónde funciona cada parte del camino de un chat."
+residency = "eu"

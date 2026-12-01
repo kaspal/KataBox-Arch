@@ -1,0 +1,16 @@
+[[twist]]
+id = "ten-x"
+title = "Ten times the payments"
+title_es = "Diez veces los pagos"
+brief = "A large card network moves its fraud checks to you, and payments grow to 30,000 requests a second, 90,000 on Black Friday. Every score still has the same 60 ms to finish, and the model can still slow down. Check which parts had room to spare, and which ones need more than just extra instances."
+brief_es = "Una gran red de tarjetas te pasa sus comprobaciones de fraude, y los pagos suben a 30.000 peticiones por segundo, 90.000 en Black Friday. Cada puntuación sigue teniendo los mismos 60 ms para terminar, y el modelo puede seguir volviéndose lento. Revisa qué partes tenían margen de sobra y cuáles necesitan algo más que instancias extra."
+traffic_x = 10
+budget_x = 5
+
+[[twist]]
+id = "eu-payments"
+title = "Payments stay in the EU"
+title_es = "Los pagos se quedan en la UE"
+brief = "Your customers are now European banks, and their regulator requires card data, features and scores to be stored and processed only in Regions in the EU. The payments, the slow model and Black Friday are the same as before. Decide where the feature store, the stream and the model run now."
+brief_es = "Tus clientes son ahora bancos europeos, y su regulador exige que los datos de las tarjetas, las características y las puntuaciones solo se guarden y procesen en regiones de la UE. Los pagos, el modelo lento y el Black Friday son los mismos que antes. Decide dónde corren ahora el almacén de características, el stream y el modelo."
+residency = "eu"

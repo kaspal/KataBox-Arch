@@ -1,0 +1,88 @@
+{
+  "schema_version": 4,
+  "id": "de-embedded-analytics-twist-ten-x",
+  "name": "One warehouse sized in slots, with its result cache (twist: Ten times the merchants)",
+  "problem_id": "de-embedded-analytics",
+  "nodes": [
+    {
+      "id": "merchants",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Merchant Admin Pages",
+      "position": {
+        "x": 130,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load Balancer",
+      "position": {
+        "x": 130,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Embedded Analytics API",
+      "position": {
+        "x": 130,
+        "y": 340
+      },
+      "props": {
+        "instances": 12
+      },
+      "group_id": null
+    },
+    {
+      "id": "wh",
+      "kind": "warehouse",
+      "flavour": "clickhouse",
+      "label": "Tenant Analytics Warehouse",
+      "position": {
+        "x": 130,
+        "y": 510
+      },
+      "props": {
+        "instances": 18,
+        "concurrency": 32
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-merchants-lb-http",
+      "from": "merchants",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e-lb-api-http",
+      "from": "lb",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api-wh-query",
+      "from": "api",
+      "to": "wh",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

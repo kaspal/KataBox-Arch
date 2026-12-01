@@ -29,6 +29,7 @@ pub mod review;
 pub mod rng;
 pub mod scenario;
 pub mod story;
+pub mod twist;
 pub mod validate;
 pub mod wiring;
 
