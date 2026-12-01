@@ -52,7 +52,7 @@ costs_es = [
 ]
 
 works_with = ["app", "cache", "worker", "object", "search"]
-practice = ["url-shortener"]
+practice = ["url-shortener", "de-metric-rollups"]
 
 interview_tip = "Say what is read and written per second, whether one primary takes the writes, and what you add for reads first: a cache or replicas."
 interview_tip_es = "Di cuánto se lee y se escribe por segundo, si una principal aguanta las escrituras y qué añades primero para las lecturas: una caché o réplicas."

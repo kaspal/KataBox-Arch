@@ -48,7 +48,7 @@ costs_es = [
 ]
 
 works_with = ["queue", "worker", "stream", "app"]
-practice = ["job-scheduler", "web-crawler"]
+practice = ["job-scheduler", "web-crawler", "calendar-reminders", "uptime-checker"]
 
 interview_tip = "Say what happens when many jobs are due at once, and what stops a job from running twice."
 interview_tip_es = "Di qué pasa cuando muchas tareas vencen a la vez, y qué impide que una tarea se ejecute dos veces."

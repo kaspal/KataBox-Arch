@@ -46,7 +46,7 @@ costs_es = [
 ]
 
 works_with = ["cdn", "object", "lb", "ws", "client"]
-practice = []
+practice = ["video-calls-sfu"]
 
 interview_tip = "First say whether viewers talk back. Two-way calls need an SFU and sub-second latency; broadcasts can use segments and a CDN and accept a few seconds. Then size streams per server."
 interview_tip_es = "Di primero si los espectadores responden. Las llamadas bidireccionales necesitan una SFU y latencia por debajo del segundo; las emisiones pueden usar segmentos y una CDN y aceptar unos segundos. Luego dimensiona los flujos por servidor."

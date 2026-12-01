@@ -48,7 +48,7 @@ costs_es = [
 ]
 
 works_with = ["sql", "stream", "warehouse", "search", "external", "lakehouse"]
-practice = []
+practice = ["ab-assignment"]
 
 interview_tip = "Say where the changes come from (a log or a poll), how far behind the sink may be, and what the sink does with a change it sees twice."
 interview_tip_es = "Di de dónde salen los cambios (un registro o un sondeo), cuánto puede ir por detrás el destino y qué hace el destino con un cambio que ve dos veces."

@@ -48,7 +48,7 @@ costs_es = [
 ]
 
 works_with = ["infer", "app", "worker", "search", "cache"]
-practice = []
+practice = ["ai-multimodal-search", "ai-agent-memory"]
 
 interview_tip = "Say where the embeddings come from, how many vectors each shard holds, and how you keep top_k small; mention that the index trades a little recall for speed."
 interview_tip_es = "Di de dónde salen los embeddings, cuántos vectores guarda cada shard y cómo mantienes top_k pequeño; menciona que el índice cambia un poco de exhaustividad por velocidad."

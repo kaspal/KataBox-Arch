@@ -48,7 +48,7 @@ costs_es = [
 ]
 
 works_with = ["app", "micro", "gateway", "metrics", "serverless"]
-practice = []
+practice = ["ab-assignment"]
 
 interview_tip = "Treat a config change like a deploy: say how it is staged, what error signal halts it, and how fast it rolls back."
 interview_tip_es = "Trata un cambio de configuración como un despliegue: di cómo se escalona, qué señal de error lo detiene y lo rápido que se revierte."

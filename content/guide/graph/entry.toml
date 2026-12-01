@@ -46,7 +46,7 @@ costs_es = [
 ]
 
 works_with = ["app", "cache", "sql", "connector", "search"]
-practice = []
+practice = ["social-graph"]
 
 interview_tip = "Say how many hops the query needs and how many links each node has, then estimate the edges visited before you pick a graph database."
 interview_tip_es = "Di cuántos saltos necesita la consulta y cuántos vínculos tiene cada nodo, y estima las aristas visitadas antes de elegir una base de datos de grafos."

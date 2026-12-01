@@ -50,7 +50,7 @@ costs_es = [
 ]
 
 works_with = ["cdn", "cache", "app", "worker", "sql"]
-practice = ["pastebin", "static-site-cdn", "video-streaming", "flash-sale"]
+practice = ["pastebin", "static-site-cdn", "video-streaming", "flash-sale", "status-page"]
 
 interview_tip = "Keep the bytes in object storage and the metadata in a database, and say how clients reach the files: through your app, a CDN or signed URLs."
 interview_tip_es = "Guarda los bytes en almacenamiento de objetos y los metadatos en una base de datos, y di cómo llegan los clientes a los ficheros: por tu aplicación, por una CDN o con URL firmadas."

@@ -52,7 +52,7 @@ costs_es = [
 ]
 
 works_with = ["app", "sql", "nosql", "cdn"]
-practice = ["url-shortener", "leaderboard", "typeahead", "news-feed"]
+practice = ["url-shortener", "leaderboard", "typeahead", "news-feed", "link-previews", "delivery-tracking", "inventory-warehouses"]
 
 interview_tip = "Say what you cache, for how long, and what happens on a miss and on a write."
 interview_tip_es = "Di qué cacheas, durante cuánto tiempo y qué pasa en un fallo y en una escritura."

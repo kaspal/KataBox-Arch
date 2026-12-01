@@ -50,7 +50,7 @@ costs_es = [
 ]
 
 works_with = ["stream", "nosql", "warehouse", "tsdb", "cache", "mqtt"]
-practice = []
+practice = ["ad-budget-pacing", "de-metric-rollups"]
 
 interview_tip = "Name the window, the watermark and what happens to a late event, then say how a restart avoids double counting at the sink."
 interview_tip_es = "Nombra la ventana, la marca de agua y qué pasa con un evento tardío, y luego di cómo un reinicio evita contar dos veces en el destino."

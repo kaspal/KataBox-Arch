@@ -52,7 +52,7 @@ costs_es = [
 ]
 
 works_with = ["app", "worker", "dlq", "scheduler", "autoscale"]
-practice = ["flash-sale", "job-scheduler", "notifications", "online-judge", "video-streaming", "web-crawler"]
+practice = ["flash-sale", "job-scheduler", "notifications", "online-judge", "video-streaming", "web-crawler", "email-verification", "file-transfer-links", "polls-voting"]
 
 interview_tip = "Say who publishes, who consumes, how many retries there are, and where a message goes when it keeps failing."
 interview_tip_es = "Di quién publica, quién consume, cuántos reintentos hay y adónde va un mensaje que sigue fallando."
