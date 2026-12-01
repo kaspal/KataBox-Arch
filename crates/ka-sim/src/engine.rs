@@ -194,6 +194,9 @@ struct Req {
     contended: bool,
     /// M10: a poison message: every consumer attempt fails.
     poison: bool,
+    /// P0: poison because its publisher shipped an incompatible schema. On a stream it
+    /// stops its partition (a consumer can't skip a record it can't read).
+    schema_bad: bool,
     read_at: u64,
     call_lock: bool,
     call_atomic: bool,
@@ -348,6 +351,8 @@ struct NodeRt {
     /// M8 identity providers: the login bucket and when it was last refilled.
     login_tokens: f64,
     login_at: u64,
+    /// P0 `schema_change`: the share of this service's publishes that are incompatible.
+    bad_schema: f64,
 }
 
 #[derive(Debug, Clone, Default)]
@@ -361,6 +366,11 @@ struct CacheRt {
     /// S8d `stampede_guard`: misses in flight per (type, key), with the requests waiting on
     /// them.
     inflight: BTreeMap<(u16, u64), Vec<u32>>,
+    /// P0: the node count the keys are spread over now (0: the card's `nodes`), and the
+    /// rehashes since the last flush: (when, share of keys moved, salt). A moved key misses
+    /// as if the cache had been flushed at that time.
+    nodes: u32,
+    rehash: Vec<(u64, f64, u64)>,
 }
 
 #[derive(Debug, Clone, Default)]
@@ -447,6 +457,8 @@ pub struct Engine {
     trace: Option<Vec<Packet>>,
     /// The cards each chaos event hit (resolved when it starts).
     chaos_targets: Vec<Vec<u32>>,
+    /// P0 `cache_nodes`: each target's node count before the event, restored at `for`.
+    cache_nodes_prev: Vec<Vec<(u32, u32)>>,
     /// The last write time per tracked key rank (index = rank; i64::MIN: never). Keys are
     /// shared across request types: rank k is the same item for reads and writes. Empty
     /// until the first write.
@@ -707,6 +719,8 @@ impl Engine {
                         flushed_at: None,
                         seen: 0.0,
                         inflight: BTreeMap::new(),
+                        nodes: 0,
+                        rehash: Vec::new(),
                     })
                 })
                 .collect(),
@@ -737,6 +751,7 @@ impl Engine {
             max_mult,
             trace: None,
             chaos_targets: vec![Vec::new(); c.scenario.chaos.len()],
+            cache_nodes_prev: vec![Vec::new(); c.scenario.chaos.len()],
             last_write: Vec::new(),
             scale_pending: vec![false; c.scaling.len()],
             splits: Vec::new(),
@@ -1138,6 +1153,7 @@ impl Engine {
             bad: false,
             contended: false,
             poison: false,
+            schema_bad: false,
             read_at: u64::MAX,
             call_lock: false,
             call_atomic: false,
@@ -1700,6 +1716,7 @@ impl Engine {
         {
             w = w.min(self.now.saturating_sub(at));
         }
+        w = w.min(self.rehashed_window(node, key));
         let p = 1.0 - detmath::exp(-t.rate * pmf * w as f64 / 1e6);
         self.rng_misc.uniform() < p
     }
@@ -2986,6 +3003,33 @@ impl Engine {
             self.publish_failed(r, b);
             return;
         }
+        // P0 `schema_change`: a message from a service shipping an incompatible schema is
+        // refused here when the broker checks schemas, and otherwise fails at every consumer
+        // (drawn only while a change is live, so other runs keep their draws).
+        let publisher = {
+            let q = &self.reqs[r as usize];
+            if q.cdc_pending {
+                NONE
+            } else if q.caller != NONE {
+                q.caller
+            } else {
+                q.from
+            }
+        };
+        if publisher != NONE {
+            let bad = self.nodes[publisher as usize].bad_schema;
+            if bad > 0.0 && (bad >= 1.0 || self.rng_s8.uniform() < bad) {
+                if self.c.nodes[b as usize].spec.schema_check {
+                    let w = self.c.weight;
+                    self.nodes[b as usize].drops += w;
+                    self.nodes[b as usize].sec_drops += w;
+                    self.publish_failed(r, b);
+                    return;
+                }
+                self.reqs[r as usize].poison = true;
+                self.reqs[r as usize].schema_bad = true;
+            }
+        }
         self.check_residency(r, b);
         let depth = self.brokers[b as usize].queue.len() as f64;
         if depth >= (self.c.nodes[b as usize].spec.max_depth * self.c.sample).max(1.0) {
@@ -3279,6 +3323,16 @@ impl Engine {
             self.finish(r);
             return;
         }
+        // P0: a record a stream's consumers can't read stops its partition for good: it keeps
+        // its in-flight slot and is never retried past (it counts as unfinished at the end).
+        let b = self.reqs[r as usize].broker;
+        if self.reqs[r as usize].schema_bad
+            && b != NONE
+            && self.c.nodes[b as usize].kind == ComponentKind::Stream
+        {
+            self.release_caller(r);
+            return;
+        }
         // An async message failed: retry, then dead-letter, else lost.
         self.release_caller(r);
         self.message_done(r);
@@ -3389,6 +3443,7 @@ impl Engine {
         {
             window_us = window_us.min(self.now.saturating_sub(at));
         }
+        window_us = window_us.min(self.rehashed_window(node, key));
         let window = window_us as f64 / 1e6;
         let p = 1.0 - detmath::exp(-t.rate * pmf * window);
         self.rng_misc.uniform() < p
@@ -3975,6 +4030,43 @@ impl Engine {
                 self.spot_start(i, &t, *share);
                 for_s = *f;
             }
+            C::CacheNodes {
+                target,
+                nodes,
+                for_s: f,
+                ..
+            } => {
+                targets = self
+                    .resolve(target)
+                    .into_iter()
+                    .filter(|&n| self.caches[n as usize].is_some())
+                    .collect();
+                let mut prev = Vec::new();
+                for &n in &targets {
+                    let cur = self.caches[n as usize].as_ref().map_or(0, |c| c.nodes);
+                    let old = if cur == 0 {
+                        self.c.nodes[n as usize].spec.cache_nodes
+                    } else {
+                        cur
+                    };
+                    prev.push((n, old));
+                    self.rehash_cache(n, *nodes, 2 * i as u64 + 1);
+                }
+                self.cache_nodes_prev[i as usize] = prev;
+                for_s = *f;
+            }
+            C::SchemaChange {
+                target,
+                share,
+                for_s: f,
+                ..
+            } => {
+                targets = self.resolve(target);
+                for &n in &targets {
+                    self.nodes[n as usize].bad_schema = share.clamp(0.0, 1.0);
+                }
+                for_s = *f;
+            }
         }
         self.chaos_targets[i as usize] = targets;
         if let Some(f) = for_s {
@@ -4008,6 +4100,16 @@ impl Engine {
             }
             C::DnsOutage { .. } => self.dns_out_since = None,
             C::Spot { .. } => self.spot_end(i),
+            C::CacheNodes { .. } => {
+                for (n, old) in std::mem::take(&mut self.cache_nodes_prev[i as usize]) {
+                    self.rehash_cache(n, old, 2 * i as u64 + 2);
+                }
+            }
+            C::SchemaChange { .. } => {
+                for n in targets {
+                    self.nodes[n as usize].bad_schema = 0.0;
+                }
+            }
             C::Cardinality { x, .. } => {
                 if *x > 0.0 {
                     self.series_x /= x;
@@ -4925,7 +5027,77 @@ impl Engine {
             }
             cache.flushed_at = Some(now);
             cache.seen = 0.0;
+            cache.rehash.clear();
         }
+    }
+
+    /// P0: the share of keys that change node when a cache goes from `old` to `new` nodes:
+    /// `hash mod n` moves all but about 1 / max of them, a hash ring only the difference.
+    fn moved_share(old: u32, new: u32, consistent: bool) -> f64 {
+        let (lo, hi) = (old.min(new).max(1) as f64, old.max(new).max(1) as f64);
+        if old == new {
+            0.0
+        } else if consistent {
+            (hi - lo) / hi
+        } else {
+            1.0 - 1.0 / hi
+        }
+    }
+
+    /// P0: where a key falls in [0, 1) for a rehash (fixed per key and salt, no draw).
+    fn key_frac(key: u64, salt: u64) -> f64 {
+        let mut z = key
+            .wrapping_add(salt.wrapping_mul(0x9E37_79B9_7F4A_7C15))
+            .wrapping_add(0x9E37_79B9_7F4A_7C15);
+        z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+        z ^= z >> 31;
+        (z >> 11) as f64 / (1u64 << 53) as f64
+    }
+
+    /// P0 `cache_nodes`: the cache's keys move to `new` nodes. The moved keys miss: tracked
+    /// ones lose their fill, colder ones count as unrequested since now.
+    fn rehash_cache(&mut self, n: u32, new: u32, salt: u64) {
+        let now = self.now;
+        let spec = &self.c.nodes[n as usize].spec;
+        let (spec_nodes, consistent) = (spec.cache_nodes, spec.consistent_hashing);
+        let Some(cache) = self.caches[n as usize].as_mut() else {
+            return;
+        };
+        let old = if cache.nodes == 0 {
+            spec_nodes
+        } else {
+            cache.nodes
+        };
+        let new = new.max(1);
+        cache.nodes = new;
+        let share = Self::moved_share(old, new, consistent);
+        if share <= 0.0 {
+            return;
+        }
+        for f in &mut cache.fills {
+            for (k, fill) in f.iter_mut().enumerate() {
+                if Self::key_frac(k as u64 + 1, salt) < share {
+                    *fill = i64::MIN;
+                }
+            }
+        }
+        cache.rehash.push((now, share, salt));
+    }
+
+    /// P0: how long a cold key has had to be requested since a rehash moved it (u64::MAX
+    /// when no rehash moved it).
+    fn rehashed_window(&self, node: u32, key: u64) -> u64 {
+        let Some(cache) = self.caches[node as usize].as_ref() else {
+            return u64::MAX;
+        };
+        cache
+            .rehash
+            .iter()
+            .filter(|&&(_, share, salt)| Self::key_frac(key, salt) < share)
+            .map(|&(at, _, _)| self.now.saturating_sub(at))
+            .min()
+            .unwrap_or(u64::MAX)
     }
 
     /// Health checks: a card whose state differs from what routing believes for two checks

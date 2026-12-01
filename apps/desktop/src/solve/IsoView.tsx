@@ -64,7 +64,7 @@ export function isoScene(
   edges: { from: string; to: string }[],
   health: Record<string, NodeHealth>,
   running: boolean,
-  name: (n: { kind: string; label: string }) => string,
+  name: (n: { id: string; kind: string; label: string }) => string,
   /** A player's spotlight: cards outside it are dimmed. */
   focus?: ReadonlySet<string> | null,
   /** A8.2: which cards get a name tag (all when absent). */
@@ -151,7 +151,7 @@ export function declutter(
   at: Map<string, Pt>,
   health: Record<string, NodeHealth>,
   running: boolean,
-  name: (n: { kind: string; label: string }) => string,
+  name: (n: { id: string; kind: string; label: string }) => string,
   tagFor?: ((id: string) => boolean) | null,
   pinned?: ((id: string) => boolean) | null,
   scale = 1,

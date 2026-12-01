@@ -107,25 +107,25 @@ note = "A monthly price per node, the same for every flavour. No spot discount i
 note_es = "Un precio mensual por nodo, igual para todos los sabores. Aún no se aplica descuento spot."
 
 [flavours_compared]
-flavours = ["spark_emr", "dataproc", "databricks"]
+flavours = ["spark_emr", "dataproc", "databricks", "sagemaker_training"]
 
 [[flavours_compared.rows]]
 label = "Cloud"
 label_es = "Nube"
-cells = ["AWS", "Google Cloud", "AWS, Azure or Google Cloud"]
-cells_es = ["AWS", "Google Cloud", "AWS, Azure o Google Cloud"]
+cells = ["AWS", "Google Cloud", "AWS, Azure or Google Cloud", "AWS"]
+cells_es = ["AWS", "Google Cloud", "AWS, Azure o Google Cloud", "AWS"]
 
 [[flavours_compared.rows]]
 label = "Engine"
 label_es = "Motor"
-cells = ["Open-source Spark", "Open-source Spark and Hadoop", "Spark with Databricks' own runtime"]
-cells_es = ["Spark de código abierto", "Spark y Hadoop de código abierto", "Spark con el runtime propio de Databricks"]
+cells = ["Open-source Spark", "Open-source Spark and Hadoop", "Spark with Databricks' own runtime", "Your training script on GPU instances, one GPU per executor"]
+cells_es = ["Spark de código abierto", "Spark y Hadoop de código abierto", "Spark con el runtime propio de Databricks", "Tu script de entrenamiento en instancias con GPU, una GPU por ejecutor"]
 
 [[flavours_compared.rows]]
 label = "What you manage"
 label_es = "Qué gestionas"
-cells = ["Cluster sizing and settings", "Cluster sizing and settings", "Less: the platform tunes much of it"]
-cells_es = ["El tamaño y los ajustes del clúster", "El tamaño y los ajustes del clúster", "Menos: la plataforma ajusta buena parte"]
+cells = ["Cluster sizing and settings", "Cluster sizing and settings", "Less: the platform tunes much of it", "Instance type and count; managed spot and checkpoint storage"]
+cells_es = ["El tamaño y los ajustes del clúster", "El tamaño y los ajustes del clúster", "Menos: la plataforma ajusta buena parte", "El tipo y número de instancias; spot gestionado y dónde guardar los checkpoints"]
 
 [[pitfalls]]
 title = "Skew makes one task the whole job"
@@ -167,6 +167,12 @@ checked = false
 flavour = "databricks"
 title = "Databricks documentation"
 url = "https://docs.databricks.com/"
+checked = false
+
+[[sources]]
+flavour = "sagemaker_training"
+title = "Amazon SageMaker AI: managed spot training"
+url = "https://docs.aws.amazon.com/sagemaker/latest/dg/model-managed-spot-training.html"
 checked = false
 
 [[quiz]]

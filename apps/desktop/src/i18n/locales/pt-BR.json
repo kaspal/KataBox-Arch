@@ -569,7 +569,8 @@
       "dagster": "Dagster",
       "k8s_cronjob": "Kubernetes CronJob",
       "iot_device": "Dispositivo IoT",
-      "partner_server": "Servidor de parceiro (B2B)"
+      "partner_server": "Servidor de parceiro (B2B)",
+      "sagemaker_training": "SageMaker Training"
     },
     "prop": {
       "rps": "Requisições por segundo",
@@ -699,7 +700,10 @@
       "sync": "Commit espera por",
       "binding": "Provedor",
       "serve_stale_s": "Servir dados antigos em caso de erro por",
-      "stampede_guard": "Agrupar misses (proteção contra stampede)"
+      "stampede_guard": "Agrupar misses (proteção contra stampede)",
+      "nodes": "Nós",
+      "hashing": "Distribuição das chaves",
+      "schema_check": "Validar esquemas ao publicar (registro de esquemas)"
     },
     "choice": {
       "quorum": "Uma maioria (quórum)",
@@ -745,7 +749,9 @@
       "manual": "Só quando o primário cai",
       "auto": "Automático (risco de split-brain)",
       "exact": "Chaves exatas",
-      "semantic": "Semântico (quase repetições)"
+      "semantic": "Semântico (quase repetições)",
+      "modulo": "Hash módulo nós",
+      "consistent": "Hashing consistente (anel)"
     }
   },
   "units": {

@@ -68,6 +68,11 @@ note = "How long the group waits for a consumer that stopped answering. Its mess
 note_es = "Cuánto espera el grupo a un consumidor que dejó de responder. Sus mensajes, y las plazas de partición que ocupan, vuelven a los demás pasado este tiempo."
 
 [[sim]]
+prop = "schema_check"
+note = "Publishes are checked against a schema registry. Without it, one record the consumers can't read stops its partition: they can't skip it, and everything behind it waits."
+note_es = "Lo publicado se valida contra un registro de esquemas. Sin él, un registro que los consumidores no pueden leer detiene su partición: no pueden saltárselo y todo lo que viene detrás espera."
+
+[[sim]]
 sim = "service_ms"
 note = "How long the broker takes to store a publish before it acknowledges it. A Kinesis put is slower than a Kafka produce."
 note_es = "Lo que tarda el broker en guardar una publicación antes de confirmarla. Un put de Kinesis es más lento que un produce de Kafka."

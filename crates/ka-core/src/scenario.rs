@@ -251,10 +251,6 @@ pub struct Fanout {
     pub heavy_x: f64,
 }
 
-fn one() -> f64 {
-    1.0
-}
-
 /// Response latency (until the client gets its answer, or the publish is acknowledged), or
 /// completion latency (until the last async step is done).
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -552,6 +548,37 @@ pub enum ChaosEvent {
         #[serde(default, rename = "for")]
         for_s: Option<f64>,
     },
+    /// P0: the selected caches now spread their keys over `nodes` nodes (a node added, or a
+    /// node lost and not replaced). The keys whose node changed miss once: with the cache's
+    /// `hashing = modulo` that is 1 − 1/max(old, new) of them, with `consistent`
+    /// |new − old| / max(old, new). Until `for` ends, then back to the old count (moving keys
+    /// again).
+    CacheNodes {
+        #[serde(flatten)]
+        target: Selector,
+        at: f64,
+        nodes: u32,
+        #[serde(default, rename = "for")]
+        for_s: Option<f64>,
+    },
+    /// P0: the selected services ship a schema change their consumers can't read: `share` of
+    /// the messages they publish (default all) are incompatible until `for` ends (a rollback).
+    /// A consumer fails such a message on every attempt (like `poison_share`); a queue or
+    /// stream with `schema_check` refuses it at publish instead, failing the publishing
+    /// request.
+    SchemaChange {
+        #[serde(flatten)]
+        target: Selector,
+        at: f64,
+        #[serde(default = "one")]
+        share: f64,
+        #[serde(default, rename = "for")]
+        for_s: Option<f64>,
+    },
+}
+
+fn one() -> f64 {
+    1.0
 }
 
 impl ChaosEvent {
@@ -570,6 +597,8 @@ impl ChaosEvent {
             | ChaosEvent::DnsOutage { at, .. }
             | ChaosEvent::ControlPlane { at, .. }
             | ChaosEvent::Spot { at, .. }
+            | ChaosEvent::CacheNodes { at, .. }
+            | ChaosEvent::SchemaChange { at, .. }
             | ChaosEvent::Cardinality { at, .. } => *at,
         }
     }

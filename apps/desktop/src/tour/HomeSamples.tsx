@@ -16,7 +16,7 @@ import { localDay } from "@/lib/dates";
 import { useRegistry, useSamples, useWatched } from "@/lib/queries";
 import { SceneView } from "@/scenes/SceneView";
 import { isoScene } from "@/solve/IsoView";
-import { kindName } from "@/solve/registry";
+import { sceneName } from "@/solve/registry";
 import { isActive, useRun } from "@/solve/run/runStore";
 import { startTelemetry, useTelemetry } from "@/solve/run/telemetry";
 import { DesignThumb } from "@/tour/SamplesPage";
@@ -55,7 +55,7 @@ function LivePreview({ s }: { s: SampleSummary }) {
   const health = useTelemetry((r) => r.byId);
   const running = isActive(status) || status === "finished";
   const scene = useMemo(
-    () => isoScene(s.preview.nodes, s.preview.edges, health, running, (n) => n.label.trim() || kindName(t, n.kind as never)),
+    () => isoScene(s.preview.nodes, s.preview.edges, health, running, (n) => sceneName(t, n)),
     [s.preview, health, running, t],
   );
   useEffect(() => {
@@ -81,7 +81,7 @@ function LivePreview({ s }: { s: SampleSummary }) {
       useRun.setState({ preset, problemTest, speed });
     };
   }, [s]);
-  return <SceneView scene={scene} className="pointer-events-none h-40 overflow-hidden rounded-md border bg-canvas" pad={12} testId="live-preview" />;
+  return <SceneView scene={scene} className="pointer-events-none h-40 overflow-hidden rounded-md border bg-canvas" pad={12} testId="live-preview" containTags />;
 }
 
 export function HomeSamples() {

@@ -15373,6 +15373,40 @@
               "service_ms": 1000.0,
               "write_slots": 1.0
             }
+          },
+          {
+            "cost": {
+              "active_only": false,
+              "meters": {
+                "conn_minutes_m": 0.0,
+                "messages_m": 0.0,
+                "tb_scanned": 0.0,
+                "tokens_in_m": 0.0,
+                "tokens_out_m": 0.0
+              },
+              "per_gb_month": 0.0,
+              "per_instance_month": 1029.0,
+              "per_lane_month": 0.0,
+              "per_million": 0.0,
+              "per_million_write": 0.0,
+              "unit_kb": 0.0
+            },
+            "flavour": "sagemaker_training",
+            "hidden_props": [],
+            "overrides": [
+              {
+                "key": "executors",
+                "value": 1
+              }
+            ],
+            "sim": {
+              "failover_s": 0.0,
+              "p99_ratio": 3.0,
+              "queue_per_server": 64.0,
+              "servers_per_instance": 4.0,
+              "service_ms": 1000.0,
+              "write_slots": 1.0
+            }
           }
         ],
         "icon": "batch",
@@ -16665,6 +16699,31 @@
             "key": "conditional_writes",
             "ty": {
               "type": "bool"
+            },
+            "unit": "none"
+          },
+          {
+            "calibration": null,
+            "default": 1,
+            "key": "nodes",
+            "ty": {
+              "max": 1024.0,
+              "min": 1.0,
+              "step": 1.0,
+              "type": "int"
+            },
+            "unit": "count"
+          },
+          {
+            "calibration": null,
+            "default": "modulo",
+            "key": "hashing",
+            "ty": {
+              "options": [
+                "modulo",
+                "consistent"
+              ],
+              "type": "choice"
             },
             "unit": "none"
           }
@@ -18518,6 +18577,15 @@
               "type": "bool"
             },
             "unit": "none"
+          },
+          {
+            "calibration": null,
+            "default": false,
+            "key": "schema_check",
+            "ty": {
+              "type": "bool"
+            },
+            "unit": "none"
           }
         ]
       },
@@ -18719,6 +18787,15 @@
             "calibration": null,
             "default": false,
             "key": "priority",
+            "ty": {
+              "type": "bool"
+            },
+            "unit": "none"
+          },
+          {
+            "calibration": null,
+            "default": false,
+            "key": "schema_check",
             "ty": {
               "type": "bool"
             },

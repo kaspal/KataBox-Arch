@@ -9,7 +9,8 @@ use serde::Serialize;
 
 use crate::{App, AppError, AppErrorCode, Result};
 
-/// A gallery card: the text, and the first step's design and traffic for the preview.
+/// A gallery card: the text, and the last step's design and traffic for the preview (C0: the
+/// lesson's answer, so thumbnails of lessons that start from the same design differ).
 #[derive(Debug, Clone, PartialEq, Serialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 pub struct SampleSummary {
@@ -59,16 +60,16 @@ impl App {
         let mut out = Vec::new();
         for row in &rows {
             let s = self.sample_from_row(row)?;
-            let first = s
+            let last = s
                 .def
                 .steps
-                .first()
+                .last()
                 .ok_or_else(|| bad_content(format!("sample {} has no steps", s.def.id)))?;
             let preview = s
                 .snapshots
-                .get(&first.snapshot)
+                .get(&last.snapshot)
                 .cloned()
-                .ok_or_else(|| bad_content(format!("{} is missing", first.snapshot)))?;
+                .ok_or_else(|| bad_content(format!("{} is missing", last.snapshot)))?;
             out.push(SampleSummary {
                 id: s.def.id.clone(),
                 number: s.def.number,
@@ -81,7 +82,7 @@ impl App {
                 tour: s.def.tour,
                 steps: s.def.steps.len() as u32,
                 problem: s.def.problem.clone(),
-                preview_run: s.def.steps.iter().find_map(|x| x.run.clone()),
+                preview_run: s.def.steps.iter().rev().find_map(|x| x.run.clone()),
                 preview,
             });
         }
@@ -159,6 +160,14 @@ title_es = "Uno"
 caption = "c"
 caption_es = "c"
 run = { preset = "normal" }
+
+[[step]]
+snapshot = "two.kbarch"
+title = "Two"
+title_es = "Dos"
+caption = "c"
+caption_es = "c"
+run = { preset = "spike" }
 "#;
 
     #[tokio::test]
@@ -167,6 +176,10 @@ run = { preset = "normal" }
         let r = ka_core::registry();
         let def: SampleDef = toml::from_str(DEF).unwrap();
         let kbarch = String::from_utf8(crate::kbarch::to_bytes(&design(), &r).unwrap()).unwrap();
+        let mut two = design();
+        two.nodes.truncate(1);
+        two.edges.clear();
+        let kbarch_two = String::from_utf8(crate::kbarch::to_bytes(&two, &r).unwrap()).unwrap();
         let content = dir.join("content.db");
         ka_store::write_content(
             &content,
@@ -177,7 +190,11 @@ run = { preset = "normal" }
                     id: "hello".into(),
                     number: 1,
                     def: serde_json::to_string(&def).unwrap(),
-                    snapshots: [("one.kbarch".to_string(), kbarch)].into(),
+                    snapshots: [
+                        ("one.kbarch".to_string(), kbarch),
+                        ("two.kbarch".to_string(), kbarch_two),
+                    ]
+                    .into(),
                 }],
                 guide: vec![],
                 concepts: vec![],
@@ -200,11 +217,12 @@ run = { preset = "normal" }
         let list = app.list_samples().await.unwrap();
         assert_eq!(list.len(), 1);
         assert!(list[0].tour);
-        assert_eq!(list[0].steps, 1);
-        assert_eq!(list[0].preview.nodes.len(), 2);
+        assert_eq!(list[0].steps, 2);
+        // C0: the preview is the last step (the lesson's answer) and its run.
+        assert_eq!(list[0].preview.nodes.len(), 1);
         assert_eq!(
             list[0].preview_run.as_ref().unwrap().preset.as_deref(),
-            Some("normal")
+            Some("spike")
         );
         let s = app.sample("hello").await.unwrap();
         assert_eq!(s.def.steps[0].snapshot, "one.kbarch");
