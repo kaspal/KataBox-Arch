@@ -5,7 +5,7 @@
 import { Fragment, memo, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
-import { CheckCircle2, CircleDashed, CircleDot, CircleDollarSign, List, Package, Play, Ruler, Search, Shuffle, Tags, X } from "lucide-react";
+import { CheckCircle2, CircleDashed, CircleDot, CircleDollarSign, List, Package, PencilLine, Play, Ruler, Search, Shuffle, Tags, X } from "lucide-react";
 import type { Difficulty, ProblemSummary } from "@/bindings";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -295,6 +295,12 @@ export function ProblemsPage() {
             {t("problems.random")}
           </Button>
           <ImportPackButton />
+          <Button variant="outline" className="gap-2 bg-card" asChild>
+            <Link to="/author">
+              <PencilLine aria-hidden className="size-4" />
+              {t("author.write")}
+            </Link>
+          </Button>
         </>
       }
     >

@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { BookOpen, Bug, Calculator, CalendarCheck, FileInput, FilePlus2, History, Route as RouteIcon, Ruler, FileText, FolderOpen, Gauge, Languages, Monitor, Moon, Save, SaveAll, Sun } from "lucide-react";
+import { BookOpen, Bug, Calculator, CalendarCheck, FileInput, FilePlus2, History, Route as RouteIcon, Ruler, FileText, FolderOpen, Gauge, Languages, Monitor, Moon, PencilLine, Save, SaveAll, Sun } from "lucide-react";
 import {
   CommandDialog,
   CommandEmpty,
@@ -79,6 +79,10 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
           <CommandItem value={`page ${t("numbers.title")}`} onSelect={() => run(() => void navigate({ to: "/numbers" }))}>
             <Calculator aria-hidden />
             {t("numbers.title")}
+          </CommandItem>
+          <CommandItem value={`page ${t("author.title")}`} onSelect={() => run(() => void navigate({ to: "/author" }))}>
+            <PencilLine aria-hidden />
+            {t("author.title")}
           </CommandItem>
           <CommandItem value={`page ${t("estimate.title")}`} onSelect={() => run(() => void navigate({ to: "/estimate", search: {} }))}>
             <Ruler aria-hidden />

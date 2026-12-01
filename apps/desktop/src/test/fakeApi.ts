@@ -1,7 +1,8 @@
 // An in-memory backend with the same shape as `api`, for UI tests. The registry is the
 // fixture Rust exports (`src/test/fixtures/registry.json`), so tests see the real data.
 import { vi } from "vitest";
-import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, History, HistoryItem, AboutInfo, BackupStatus, ImportPreview, ImportResult, TransferCounts, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult, TradeOff, NumberCard , DesignDoc } from "@/bindings";
+import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, History, HistoryItem, AboutInfo, BackupStatus, ImportPreview, ImportResult, TransferCounts, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult, TradeOff, NumberCard , DesignDoc, ProblemDraft, VerifyReport } from "@/bindings";
+import { emptyDraft } from "@/test/fakeAuthor";
 import { FAKE_BRIEF, FAKE_REFERENCE, fakeJudgement } from "@/test/fakeProblems";
 import { fakeFrames } from "@/test/fakeFrames";
 import { FAKE_SAMPLE, FAKE_SAMPLE_SUMMARY } from "@/test/fakeSamples";
@@ -38,6 +39,8 @@ export type FakeOptions = {
   watched?: string[];
   /** N2: today's numbers flashcards. */
   numbersDeck?: NumberCard[];
+  /** N5: drafts in the problem editor. */
+  drafts?: ProblemDraft[];
   /** U3: the user cancels the file or folder dialog. */
   dialogCancelled?: boolean;
   /** U3: Import fails with this error code. */
@@ -68,6 +71,7 @@ const FAKE_HINTS = { en: ["Look at the reads.", "Cache them.", "Redis in front o
 
 export function createFakeApi(opts: FakeOptions = {}) {
   const settings = new Map(Object.entries(opts.settings ?? {}));
+  const drafts = new Map((opts.drafts ?? []).map((d) => [d.id, d] as const));
   const files = new Map(Object.entries(opts.files ?? {}).map(([p, d]) => [p, structuredClone(d)]));
   let recent: RecentEntry[] = opts.recent ?? [];
   const known = new Set<string>();
@@ -222,6 +226,37 @@ export function createFakeApi(opts: FakeOptions = {}) {
     // N3: the design document's data, and saving it (the path, as Rust would return).
     designDoc: vi.fn(async (): Promise<DesignDoc> => ({ name: "Design", problem: null, measured_on: "Normal traffic (Sandbox)", measured_on_es: "Tráfico normal (Sandbox)", cards: [], cost_month: 0, tests: [], risks: [], trade_off: null })),
     saveDesignDoc: vi.fn(async (_md: string, _images: unknown[], name: string): Promise<string | null> => (opts.dialogCancelled ? null : `C:\\docs\\${name}`)),
+    // N5: the problem editor, drafts kept in memory.
+    authorList: vi.fn(async () => [...drafts.values()].map((d) => ({ id: d.id, title: d.title, title_es: d.title_es, updated_at: d.updated_at ?? 0, has_reference: d.reference !== null, has_naive: d.naive !== null }))),
+    authorGet: vi.fn(async (id: string): Promise<ProblemDraft> => {
+      const d = drafts.get(id);
+      if (!d) throw err("not_found", id);
+      return d;
+    }),
+    authorNew: vi.fn(async (id: string): Promise<ProblemDraft> => {
+      if (drafts.has(id)) throw err("invalid_input", id);
+      const d = emptyDraft(id);
+      drafts.set(id, d);
+      return d;
+    }),
+    authorSave: vi.fn(async (d: ProblemDraft): Promise<ProblemDraft> => {
+      const saved = { ...d, updated_at: (d.updated_at ?? 0) + 1 };
+      drafts.set(d.id, saved);
+      return saved;
+    }),
+    authorDelete: vi.fn(async (id: string): Promise<null> => {
+      drafts.delete(id);
+      return null;
+    }),
+    authorImportDesign: vi.fn(async (id: string, naive: boolean): Promise<ProblemDraft | null> => {
+      const d = drafts.get(id);
+      if (!d || opts.dialogCancelled) return null;
+      const next = naive ? { ...d, naive: FAKE_REFERENCE } : { ...d, reference: FAKE_REFERENCE };
+      drafts.set(id, next);
+      return next;
+    }),
+    authorVerify: vi.fn(async (): Promise<VerifyReport> => ({ issues: [], reference: [{ id: "normal", hidden: false, verdict: "accepted", p95_ms: 80, error_rate: 0, cost_month: 1200 }], naive: [], reference_cost: 1200, reference_seeds: 20, naive_seeds: 20, seeds_total: 20, challenge_ratio: null })),
+    authorExport: vi.fn(async (_ids: string[], info: { id: string }): Promise<[string, string] | null> => (opts.dialogCancelled ? null : [`C:\\packs\\${info.id}.kbpack`, "ab".repeat(32)])),
     // N2: today's numbers flashcards (opts.numbersDeck, else two new cards).
     numbersDeck: vi.fn(async (): Promise<NumberCard[]> =>
       opts.numbersDeck ?? [

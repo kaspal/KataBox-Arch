@@ -1776,5 +1776,147 @@
     "start": "Empieza desde tu diseño →",
     "continue": "Continuar →",
     "solved": "Resuelto"
+  },
+  "author": {
+    "eyebrow": "Escribe un problema",
+    "title": "Tus problemas",
+    "write": "Escribe el tuyo",
+    "intro": "Escribe un problema propio: el enunciado, las cifras, el tráfico y las pruebas, elegidos de opciones que el simulador entiende. Verificar lo comprueba como un problema incluido (la referencia pasa todas las pruebas en 20 semillas y el diseño ingenuo falla una oculta), y Exportar lo empaqueta como un .kbpack que cualquiera puede instalar desde Ajustes → Paquetes de contenido.",
+    "new": {
+      "title": "Problema nuevo",
+      "name": "Nombre",
+      "placeholder": "Limitador de peticiones para una API pública",
+      "create": "Crear",
+      "id": "Su id será {{id}}.",
+      "badId": "Usa un nombre que empiece por una letra (al menos 3 letras o dígitos).",
+      "hint": "El id sale del nombre; no se puede cambiar después."
+    },
+    "empty": {
+      "title": "Aún no hay problemas",
+      "body": "Ponle nombre a tu primer problema arriba. Se guarda en la carpeta de datos de la app hasta que lo exportes."
+    },
+    "drafts": "Borradores",
+    "pick": "Elegir {{title}} para el paquete",
+    "pickHint": "Marca borradores para exportarlos como paquete.",
+    "delete": "Borrar {{title}}",
+    "deleteConfirm": "¿Borrar el borrador {{id}}? No se puede deshacer.",
+    "designsReady": "Ambos diseños",
+    "designsMissing": "Faltan diseños",
+    "back": "Tus problemas",
+    "save": "Guardar",
+    "saved": "Guardado",
+    "check": "Antes de que esté listo",
+    "missing": {
+      "title": "Ponle un nombre en inglés.",
+      "titleEs": "Ponle un nombre en español.",
+      "statement": "Escribe el enunciado en inglés.",
+      "statementEs": "Escribe el enunciado en español.",
+      "shares": "Las proporciones del tráfico deberían sumar 100 %.",
+      "hidden": "Añade al menos una prueba oculta: ahí es donde falla el diseño ingenuo.",
+      "reference": "Elige el diseño de referencia (el que debería pasar).",
+      "naive": "Elige el diseño ingenuo (el primer intento obvio que debería fallar)."
+    },
+    "verify": {
+      "run": "Verificar",
+      "busy": "Verificando…",
+      "ok": "Listo: se comprueba como un problema incluido.",
+      "issues_one": "{{count}} cosa por arreglar",
+      "issues_other": "{{count}} cosas por arreglar",
+      "seeds": "La referencia pasa en {{ref}} de {{total}} semillas; el ingenuo falla una prueba oculta en {{naive}} de {{total}}. La referencia cuesta ${{cost}} al mes.",
+      "challenge": "Reto: un diseño al {{pct}} % del coste de la referencia todavía pasa."
+    },
+    "brief": {
+      "title": "Enunciado",
+      "name": "Nombre (inglés)",
+      "nameEs": "Nombre (español)",
+      "teaches": "Qué enseña (inglés)",
+      "teachesEs": "Qué enseña (español)",
+      "difficulty": "Dificultad",
+      "tags": "Etiquetas (separadas por comas)",
+      "statement": "Enunciado (inglés, Markdown)",
+      "statementEs": "Enunciado (español, Markdown)",
+      "hint": "Pista {{n}} (inglés)",
+      "hintEs": "Pista {{n}} (español)",
+      "editorial": "Solución comentada (inglés)",
+      "editorialEs": "Solución comentada (español)"
+    },
+    "numbers": {
+      "title": "Cifras",
+      "peak": "Pico de peticiones por segundo",
+      "p95": "Objetivo de latencia p95 (ms)",
+      "availability": "Disponibilidad (0–1, p. ej. 0.999)",
+      "budget": "Presupuesto (dólares al mes)",
+      "errors": "Límite de errores (%)"
+    },
+    "traffic": {
+      "title": "Tráfico",
+      "name": "Petición (inglés)",
+      "nameEs": "Petición (español)",
+      "share": "Proporción (%)",
+      "route": "Ruta",
+      "add": "Añadir un tipo de petición",
+      "remove": "Quitar {{name}}",
+      "total": "Las proporciones suman {{pct}} %"
+    },
+    "route": {
+      "read": "Lectura",
+      "write": "Escritura",
+      "queued": "Trabajo en cola",
+      "file": "Descarga de archivo",
+      "model": "Llamada a un modelo"
+    },
+    "routeHelp": {
+      "read": "Un servicio lee un almacén, a través de una caché si el diseño la tiene.",
+      "write": "Un servicio escribe en un almacén.",
+      "queued": "Un servicio pasa el trabajo a una cola; un worker escribe en el almacén después (se juzga cuando el trabajo termina).",
+      "file": "Un archivo directo desde el almacenamiento de objetos, cacheable en una CDN.",
+      "model": "Un servicio llama a un modelo."
+    },
+    "tests": {
+      "title": "Pruebas",
+      "body": "El tráfico normal siempre se prueba. Las pruebas ocultas se revelan tras enviar: pon ahí el giro que el diseño ingenuo no ve.",
+      "name": "Prueba (inglés)",
+      "nameEs": "Prueba (español)",
+      "kind": "Tipo",
+      "x": "Tráfico ×",
+      "cardKind": "Tipo de tarjeta (p. ej. sql)",
+      "addMs": "Latencia extra (ms)",
+      "forS": "Durante (segundos)",
+      "hidden": "Oculta",
+      "add": "Añadir una prueba",
+      "remove": "Quitar {{name}}"
+    },
+    "testKind": {
+      "normal": "Tráfico normal",
+      "spike": "Pico de tráfico",
+      "kill": "Cae una tarjeta",
+      "slow": "Una tarjeta se ralentiza",
+      "region_lost": "Se pierde una región"
+    },
+    "designs": {
+      "title": "Diseños",
+      "body": "Construye ambos en el lienzo (el Sandbox) y usa el diseño del lienzo o elige un archivo guardado. La referencia debería pasar todas las pruebas; el ingenuo debería fallar una oculta.",
+      "reference": "Diseño de referencia",
+      "naive": "Diseño ingenuo",
+      "none": "Aún sin elegir",
+      "cards_one": "{{count}} tarjeta",
+      "cards_other": "{{count}} tarjetas",
+      "pick": "Elegir {{name}}…",
+      "canvas_one": "Usar el lienzo ({{count}} tarjeta)",
+      "canvas_other": "Usar el lienzo ({{count}} tarjetas)"
+    },
+    "export": {
+      "title_one": "Exportar {{count}} problema como paquete",
+      "title_other": "Exportar {{count}} problemas como paquete",
+      "body": "Cada problema se vuelve a comprobar antes de empaquetarlo. Cualquiera puede instalar el .kbpack desde Ajustes → Paquetes de contenido.",
+      "id": "Id del paquete",
+      "name": "Nombre del paquete",
+      "author": "Autor",
+      "version": "Versión (1.0.0)",
+      "licence": "Licencia",
+      "save": "Guardar paquete…",
+      "busy": "Empaquetando…",
+      "done": "Guardado {{path}} (SHA-256 {{sha}}…)."
+    }
   }
 }

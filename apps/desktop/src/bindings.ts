@@ -452,6 +452,85 @@ async designDoc(design: Design, problemId: string | null) : Promise<Result<Desig
 }
 },
 /**
+ * N5: the editor's drafts, newest first.
+ */
+async authorList() : Promise<Result<DraftSummary[], AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("author_list") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async authorGet(id: string) : Promise<Result<ProblemDraft, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("author_get", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async authorNew(id: string) : Promise<Result<ProblemDraft, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("author_new", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async authorSave(draft: ProblemDraft) : Promise<Result<ProblemDraft, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("author_save", { draft }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async authorDelete(id: string) : Promise<Result<null, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("author_delete", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * N5: pick a saved design (Open dialog) as the draft's reference or naive design and save
+ * the draft. `None` when cancelled.
+ */
+async authorImportDesign(id: string, naive: boolean) : Promise<Result<ProblemDraft | null, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("author_import_design", { id, naive }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * N5: check a draft like any problem (structure, both languages, the judged rule, 20 seeds,
+ * the half-cost search), off the UI thread.
+ */
+async authorVerify(id: string) : Promise<Result<VerifyReport, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("author_verify", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * N5: pack drafts as a `.kbpack` (Save dialog in Rust). `None` when cancelled; else the path
+ * and the pack's SHA-256.
+ */
+async authorExport(ids: string[], info: AuthorPack) : Promise<Result<[string, string] | null, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("author_export", { ids, info }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * N3: show the Save dialog and write a Markdown design document with its SVG pictures next
  * to it. `None` when cancelled.
  */
@@ -1130,6 +1209,11 @@ export type AppErrorCode =
  */
 "backup_folder"
 export type AppInfo = { version: string; dev_data: boolean }
+/**
+ * N5: what a pack says about itself, as the editor's Export asks for it (the app fills in the
+ * oldest app version that opens it).
+ */
+export type AuthorPack = { id: string; name: string; author: string; version: string; licence: string }
 export type BackupStatus = { 
 /**
  * The chosen folder (None: automatic backups are off).
@@ -1573,6 +1657,19 @@ export type DocTest = { name: string; name_es: string; hidden: boolean; verdict:
  * The card that gave way first, when the test failed.
  */
 bottleneck: string | null }
+export type DraftRequestType = { id: string; name: string; name_es: string; 
+/**
+ * Share of the traffic, 0–1.
+ */
+share: number; route: RoutePreset; 
+/**
+ * Distinct keys (users, items); 0 = the simulator's default.
+ */
+key_space?: number; 
+/**
+ * Zipf skew of the keys (0 = uniform).
+ */
+skew?: number }
 /**
  * One recorded step: the design as it was on the canvas, and the step's fields.
  */
@@ -1582,6 +1679,39 @@ export type DraftStep = { design: Design;
  * they must carry the same design.
  */
 snapshot: string; title: string; title_es: string; title_pt?: string | null; caption: string; caption_es: string; caption_pt?: string | null; focus?: string[]; camera?: Camera | null; run?: StepRun | null; callout?: Callout | null }
+/**
+ * One draft in the editor's list.
+ */
+export type DraftSummary = { id: string; title: string; title_es: string; updated_at: number; has_reference: boolean; has_naive: boolean }
+export type DraftTest = { id: string; name: string; name_es: string; hidden: boolean; test: DraftTestKind; 
+/**
+ * A looser error limit for this test (e.g. during a failover), 0–0.1; None = the problem's.
+ */
+error_rate?: number | null }
+/**
+ * A test, as the editor offers it (the Sandbox's presets and a few more).
+ */
+export type DraftTestKind = 
+/**
+ * Steady traffic at the peak.
+ */
+{ kind: "normal" } | 
+/**
+ * Traffic × `x` from 20 s, for `for_s` seconds.
+ */
+{ kind: "spike"; x: number; for_s: number } | 
+/**
+ * The first card of `card_kind` (a kind id such as `sql`) dies at 20 s for `for_s`.
+ */
+{ kind: "kill"; card_kind: string; for_s: number } | 
+/**
+ * The first card of `card_kind` takes `add_ms` longer from 20 s for `for_s`.
+ */
+{ kind: "slow"; card_kind: string; add_ms: number; for_s: number } | 
+/**
+ * The Region holding the main database's primary is lost at 20 s for `for_s`.
+ */
+{ kind: "region_lost"; for_s: number }
 /**
  * A drill as the UI gets it before answering: no answer, no formula, no solution.
  */
@@ -2208,6 +2338,22 @@ reference_point: ReferencePoint | null;
  */
 twists: TwistBrief[]; draft: Design | null; runs: number }
 /**
+ * A problem as the editor holds it.
+ */
+export type ProblemDraft = { id: string; title: string; title_es: string; teaches: string; teaches_es: string; difficulty: Difficulty; tags?: string[]; nfr: Nfr; 
+/**
+ * The problem's error limit (0–0.1).
+ */
+error_rate: number; request_types: DraftRequestType[]; tests: DraftTest[]; 
+/**
+ * Markdown: the brief, three hints and the editorial, in English and Spanish.
+ */
+statement: string; statement_es: string; hints: [string, string, string]; hints_es: [string, string, string]; editorial: string; editorial_es: string; reference: Design | null; naive: Design | null; 
+/**
+ * When the draft was last saved (UTC ms), set by the app.
+ */
+updated_at?: number }
+/**
  * N1: the reference and naive designs' points, built into `content.db` as `docs` rows of
  * kind `points` (no schema change, so installed packs' databases keep opening).
  */
@@ -2335,6 +2481,31 @@ export type Registry = { categories: Category[]; kinds: KindSpec[]; meta: MetaSp
 mesh_props: PropSpec[]; wiring: WiringTable; limits: Limits }
 export type RequestTypeBrief = { id: string; name: string | null; name_es: string | null; share: number }
 export type Role = "primary" | "replica" | "any"
+/**
+ * How a request type moves through the design, as the editor offers it.
+ */
+export type RoutePreset = 
+/**
+ * A service reads a store, through a cache when the design has one.
+ */
+"read" | 
+/**
+ * A service writes a store.
+ */
+"write" | 
+/**
+ * A service hands the work to a queue or stream; a worker writes the store later
+ * (judged when the work is done).
+ */
+"queued" | 
+/**
+ * A file straight from object storage, cacheable at a CDN.
+ */
+"file" | 
+/**
+ * A service calls a model (Model Inference).
+ */
+"model"
 /**
  * A control sent to the live run.
  */
@@ -2748,6 +2919,28 @@ export type Verdict =
  * Costs more per month than the budget.
  */
 "over_budget" | "accepted"
+/**
+ * What Verify found. The draft is ready to pack when `issues` is empty.
+ */
+export type VerifyReport = { 
+/**
+ * Everything that keeps the draft from being a problem, in words.
+ */
+issues: string[]; 
+/**
+ * The reference and naive designs' results on each test (empty until both exist).
+ */
+reference: VerifyTest[]; naive: VerifyTest[]; reference_cost: number; 
+/**
+ * Seeds (of `seeds_total`) on which the reference passes every test, and on which the
+ * naive design fails a hidden test.
+ */
+reference_seeds: number; naive_seeds: number; seeds_total: number; 
+/**
+ * The proven half-cost challenge ratio, when a cheaper design passes (≤ 0.8).
+ */
+challenge_ratio: number | null }
+export type VerifyTest = { id: string; hidden: boolean; verdict: string; p95_ms: number; error_rate: number; cost_month: number }
 export type Viewport = { x: number; y: number; zoom: number }
 /**
  * Why a pair with no allowed protocol is refused (the first matching denial wins).
