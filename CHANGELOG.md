@@ -7,6 +7,9 @@ All notable changes to KataBox Arch are recorded in this file. The format follow
 ## [Unreleased]
 
 ### Added
+- **Numbers to know:** flashcards from the numbers cheat sheet on Home, up to five a day. Ones you missed come back
+  for review first, then new ones, in an order that changes daily. Each card asks roughly how big a number is (four
+  choices a factor of ten apart), explains it, and links to the estimation drills that use it (ADR 0018).
 - **Cost against latency:** every judged run of a problem on one chart, from your first run. Passed runs are dots and
   failed runs crosses; the cheapest passing run is ringed "Best". The budget and the p95 limit are dashed lines.
   Once solved, the reference (a star) and the naive design (a square) join it. The same numbers are in a table. It

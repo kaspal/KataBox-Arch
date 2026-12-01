@@ -1,7 +1,7 @@
 // An in-memory backend with the same shape as `api`, for UI tests. The registry is the
 // fixture Rust exports (`src/test/fixtures/registry.json`), so tests see the real data.
 import { vi } from "vitest";
-import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, History, HistoryItem, AboutInfo, BackupStatus, ImportPreview, ImportResult, TransferCounts, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult, TradeOff } from "@/bindings";
+import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, History, HistoryItem, AboutInfo, BackupStatus, ImportPreview, ImportResult, TransferCounts, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult, TradeOff, NumberCard } from "@/bindings";
 import { FAKE_BRIEF, FAKE_REFERENCE, fakeJudgement } from "@/test/fakeProblems";
 import { fakeFrames } from "@/test/fakeFrames";
 import { FAKE_SAMPLE, FAKE_SAMPLE_SUMMARY } from "@/test/fakeSamples";
@@ -36,6 +36,8 @@ export type FakeOptions = {
   kataboxMissing?: boolean;
   /** U4/U5: lessons played to the end. */
   watched?: string[];
+  /** N2: today's numbers flashcards. */
+  numbersDeck?: NumberCard[];
   /** U3: the user cancels the file or folder dialog. */
   dialogCancelled?: boolean;
   /** U3: Import fails with this error code. */
@@ -217,6 +219,23 @@ export function createFakeApi(opts: FakeOptions = {}) {
       return { submission_id: submissionsCount, judgement, first_solve: first, best_score: problemState.best_score ?? 0 };
     }),
     submissions: vi.fn(async () => [...submitted]),
+    // N2: today's numbers flashcards (opts.numbersDeck, else two new cards).
+    numbersDeck: vi.fn(async (): Promise<NumberCard[]> =>
+      opts.numbersDeck ?? [
+        {
+          item: { id: "number:seconds-per-day:1", q: "Roughly how much: Seconds in a day?", q_es: "¿Cuánto, más o menos: Segundos en un día?", q_pt: null, options: ["864", "8,640", "86,400", "864,000"], options_es: ["864", "8640", "86\u202f400", "864\u202f000"], options_pt: [] },
+          figure: "seconds-per-day",
+          due: true,
+          drills: [{ problem_id: "url-shortener", drill_id: "redirect-qps" }],
+        },
+        {
+          item: { id: "number:uuid:1", q: "Roughly how much: A UUID?", q_es: "¿Cuánto, más o menos: Un UUID?", q_pt: null, options: ["16 B", "160 B", "1,600 B", "16,000 B"], options_es: ["16 B", "160 B", "1600 B", "16\u202f000 B"], options_pt: [] },
+          figure: "uuid",
+          due: false,
+          drills: [],
+        },
+      ],
+    ),
     // N1: the cost vs latency chart; the designs' points once solved.
     tradeOff: vi.fn(async (id: string): Promise<TradeOff> => ({
       problem_id: id,

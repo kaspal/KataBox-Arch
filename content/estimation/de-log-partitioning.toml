@@ -19,6 +19,7 @@ prompt_es = "Los ingenieros lanzan {qps} búsquedas por segundo, todo el mes ({m
 inputs = { qps = 2, month_s = 2628000, year_gb = 36.5 }
 formula = "qps * month_s * year_gb / 1024"
 unit = "TB"
+figures = ["seconds-per-month", "bigquery-tb-price"]
 solution = "{qps} × {month_s} s × {year_gb} GB / 1024 ≈ {answer} TB. At $6.25 per TB that is over $1.1 million a month. Partitioned by day, each search reads 0.1 GB, and the same month is about 513 TB, about $3,200."
 solution_es = "{qps} × {month_s} s × {year_gb} GB / 1024 ≈ {answer} TB. A 6,25 $ por TB, más de 1,1 millones de dólares al mes. Particionada por día, cada búsqueda lee 0,1 GB, y el mismo mes son unos 513 TB, unos 3200 $."
 

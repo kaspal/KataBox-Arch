@@ -9,6 +9,7 @@ inputs = { searches_rps = 1800, scan_s = 0.2, connections = 100 }
 formula = "searches_rps * scan_s / connections"
 unit = "count"
 tolerance = 0.1
+figures = ["postgres-connections"]
 solution = "{searches_rps} × {scan_s} s = 360 searches in flight at once, and 360 / {connections} = {answer} cards, before any headroom. At $260 each, the database alone would cost about as much as the whole $1,000 budget, and every card would still read all the recipe text for every search."
 solution_es = "{searches_rps} × {scan_s} s = 360 búsquedas en curso a la vez, y 360 / {connections} = {answer} tarjetas, sin ningún margen. A 260 $ cada una, solo la base de datos costaría casi todo el presupuesto de 1000 $, y cada tarjeta seguiría leyendo todo el texto de las recetas en cada búsqueda."
 

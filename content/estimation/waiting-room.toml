@@ -9,6 +9,7 @@ inputs = { slots = 100, ms = 20 }
 formula = "slots * 1000 / ms"
 unit = "rps"
 tolerance = 0.1
+figures = ["postgres-connections"]
 solution = "About {answer} a second, and fewer in practice, since some transactions run long. When the sale opens, 20,000 buyers a second arrive. No design changes the ceiling; it decides whether the buyers above it get an error or a place in line."
 solution_es = "Unos {answer} por segundo, y menos en la práctica, porque algunas transacciones se alargan. Cuando se abre la venta llegan 20 000 compradores por segundo. Ningún diseño cambia ese techo; decide si los compradores que lo superan reciben un error o un puesto en la fila."
 

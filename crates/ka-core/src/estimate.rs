@@ -40,6 +40,10 @@ pub struct DrillDef {
     /// The worked solution; `{name}` shows an input, `{answer}` the result.
     pub solution: String,
     pub solution_es: String,
+    /// N2: the numbers cheat-sheet figures this drill uses (`numbers.toml` ids), so a number's
+    /// flashcard can link to the drills that need it.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub figures: Vec<String>,
 }
 
 fn default_tolerance() -> f64 {

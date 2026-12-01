@@ -8,6 +8,7 @@ prompt_es = "En el pico, la gente sube {uploads_per_s} fotos por segundo, de uno
 inputs = { uploads_per_s = 300, photo_mb = 2 }
 formula = "uploads_per_s * photo_mb"
 unit = "MB/s"
+figures = ["photo"]
 solution = "{uploads_per_s} × {photo_mb} MB = {answer} MB/s, close to 5 Gbps. That is fine for object storage, which is built for it, but it is a lot to push through a single app server's memory, so the Upload API stores the photo and hands the rest of the work to a queue."
 solution_es = "{uploads_per_s} × {photo_mb} MB = {answer} MB/s, cerca de 5 Gbps. Para el almacenamiento de objetos no es problema, está hecho para eso, pero es mucho para pasarlo por la memoria de un solo servidor de aplicaciones; por eso la Upload API guarda la foto y le pasa el resto del trabajo a una cola."
 

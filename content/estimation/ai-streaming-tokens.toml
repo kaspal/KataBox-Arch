@@ -9,6 +9,7 @@ inputs = { users = 1000000, conn_kb = 20 }
 formula = "users * conn_kb / 1024 / 1024"
 unit = "GB"
 tolerance = 0.05
+figures = ["ws-memory-per-conn"]
 solution = "{users} × {conn_kb} KB ≈ {answer} GB. Two gateway instances at the default 8 GB hold only about 838,000 connections; at 16 GB each they hold about 1.68 million, so a million leave about 40% free for a busy night."
 solution_es = "{users} × {conn_kb} KB ≈ {answer} GB. Dos instancias de pasarela con los 8 GB por defecto solo mantienen unas 838 000 conexiones; con 16 GB cada una mantienen unos 1,68 millones, así que un millón deja libre alrededor del 40 % para una noche con mucho trabajo."
 

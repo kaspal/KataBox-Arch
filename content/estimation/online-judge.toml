@@ -8,6 +8,7 @@ prompt_es = "Los usuarios hacen {submissions_per_day} envíos al día, y la hora
 inputs = { submissions_per_day = 1_150_000, peak_factor = 3 }
 formula = "submissions_per_day / 86400 * peak_factor"
 unit = "rps"
+figures = ["seconds-per-day", "peak-factor"]
 solution = "{submissions_per_day} ÷ 86,400 s ≈ 13.3 submissions a second on average. × {peak_factor} at peak gives about {answer} a second, this problem's 40. A contest start can bring several times that."
 solution_es = "{submissions_per_day} ÷ 86 400 s ≈ 13,3 envíos por segundo de media. × {peak_factor} en el pico da unos {answer} por segundo, los 40 de este problema. El inicio de un concurso puede traer varias veces eso."
 

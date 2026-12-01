@@ -8,6 +8,7 @@ prompt_es = "La gente hace {searches_per_day} búsquedas al día y pulsa {keystr
 inputs = { searches_per_day = 43_200_000, keystrokes_per_search = 4, peak_factor = 3 }
 formula = "searches_per_day * keystrokes_per_search / 86400 * peak_factor"
 unit = "rps"
+figures = ["seconds-per-day", "peak-factor"]
 solution = "{searches_per_day} × {keystrokes_per_search} ≈ 173 million keystrokes a day. ÷ 86,400 s = 2,000 a second on average, × {peak_factor} at peak gives {answer} a second. Waiting for a short pause in typing before asking would cut that a lot."
 solution_es = "{searches_per_day} × {keystrokes_per_search} ≈ 173 millones de pulsaciones al día. ÷ 86 400 s = 2000 por segundo de media, × {peak_factor} en el pico da {answer} por segundo. Esperar una breve pausa al escribir antes de preguntar lo reduciría mucho."
 

@@ -9,6 +9,7 @@ inputs = { rps = 1000, ms = 150, slots = 64 }
 formula = "rps * ms / 1000 / slots"
 unit = "count"
 tolerance = 0.1
+figures = ["rtt-cross-region"]
 solution = "{rps} × {ms} ms = 150 slots busy at once, ÷ {slots} ≈ {answer} instances. That is the floor, at 100% busy: round up and add headroom (4 instances, about half busy). The same load needs about a tenth of that in us-east, which is why the standby is the bigger card."
 solution_es = "{rps} × {ms} ms = 150 huecos ocupados a la vez, ÷ {slots} ≈ {answer} instancias. Es el mínimo, al 100 % de ocupación: redondea hacia arriba y deja margen (4 instancias, ocupadas más o menos la mitad). La misma carga necesita una décima parte en us-east, y por eso la copia en espera es la tarjeta más grande."
 

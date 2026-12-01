@@ -239,6 +239,7 @@ fn placeholders(text: &str) -> Vec<String> {
 pub fn validate_estimation(
     sets: &[(String, Vec<DrillDef>)],
     problems: &[ProblemDir],
+    figures: &[NumberFigure],
 ) -> Vec<Issue> {
     let mut issues = Vec::new();
     for (pid, drills) in sets {
@@ -282,6 +283,12 @@ pub fn validate_estimation(
             }
             if !NUMBER_UNITS.contains(&d.unit.as_str()) {
                 bad(format!("unknown unit `{}`", d.unit));
+            }
+            // N2: figures a drill uses must be on the numbers sheet.
+            for f in &d.figures {
+                if !figures.iter().any(|x| &x.id == f) {
+                    bad(format!("unknown figure `{f}` (not in numbers.toml)"));
+                }
             }
             if !(0.05..=2.0).contains(&d.tolerance) {
                 bad(format!("tolerance {} outside 0.05–2", d.tolerance));
@@ -389,7 +396,7 @@ pub fn load_practice(root: &Path, registry: &Registry) -> Result<Practice, Vec<I
 
 pub fn validate_practice(p: &Practice, problems: &[ProblemDir], registry: &Registry) -> Vec<Issue> {
     let mut issues = validate_numbers(&p.numbers);
-    issues.extend(validate_estimation(&p.estimation, problems));
+    issues.extend(validate_estimation(&p.estimation, problems, &p.numbers));
     issues.extend(crate::flaws::validate_flaws(&p.flaws, registry));
     issues.extend(crate::outages::validate_outages(&p.outages, registry));
     issues.extend(validate_paths(p, problems, registry));

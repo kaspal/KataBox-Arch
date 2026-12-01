@@ -19,5 +19,6 @@ prompt_es = "Los destinatarios descargan {parts} partes de archivo por segundo, 
 inputs = { parts = 300, part_mb = 16 }
 formula = "parts * part_mb * 8 / 1000"
 unit = "Gbps"
+figures = ["nic-bandwidth"]
 solution = "{parts} × {part_mb} MB = 4,800 MB a second, × 8 bits = {answer} Gbps. Two app instances can't push that, and each download would hold a connection for as long as it takes. With signed links the object store serves the bytes, and the app only signs."
 solution_es = "{parts} × {part_mb} MB = 4800 MB por segundo, × 8 bits = {answer} Gbps. Dos instancias de la app no pueden enviar eso, y cada descarga ocuparía una conexión mientras dure. Con enlaces firmados, el almacenamiento de objetos sirve los bytes, y la app solo firma."

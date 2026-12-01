@@ -8,6 +8,7 @@ prompt_es = "Los sitios web envían {requests_per_day} peticiones al día, la ho
 inputs = { requests_per_day = 86_400_000, peak_factor = 3, view_pct = 99 }
 formula = "requests_per_day / 86400 * peak_factor * view_pct / 100"
 unit = "rps"
+figures = ["seconds-per-day", "peak-factor"]
 solution = "{requests_per_day} ÷ 86,400 s = 1,000 requests a second on average, × {peak_factor} = 3,000 at peak. {view_pct}% of those are views: about {answer} a second to count. The 30 dashboard reads a second are small next to them."
 solution_es = "{requests_per_day} ÷ 86 400 s = 1000 peticiones por segundo de media, × {peak_factor} = 3000 en el pico. El {view_pct} % son visitas: unas {answer} por segundo que contar. Las 30 lecturas del panel por segundo son poca cosa a su lado."
 

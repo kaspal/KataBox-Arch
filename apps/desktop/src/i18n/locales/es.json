@@ -1219,6 +1219,17 @@
       "arithmetic": "Aritmética",
       "simulator": "La cifra del propio simulador",
       "ruleOfThumb": "Una regla práctica"
+    },
+    "deck": {
+      "title": "Cifras que conviene saber",
+      "count": "Tarjeta {{n}} de {{total}}",
+      "doneCount": "{{right}} de {{total}} bien",
+      "done": "Hecho por hoy: {{right}} de {{total}} bien. Las que fallaste vuelven para repasar.",
+      "again": "Fallada antes: otra vez",
+      "usedIn": "Se usa en los ejercicios de estimación de",
+      "next": "Siguiente tarjeta",
+      "finish": "Terminar",
+      "sheet": "Toda la hoja de cifras"
     }
   },
   "packs": {

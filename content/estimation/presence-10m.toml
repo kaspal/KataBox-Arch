@@ -8,6 +8,7 @@ prompt_es = "{users} usuarios mantienen una conexión abierta, y cada una ocupa 
 inputs = { users = 10000000, conn_kb = 20 }
 formula = "users * conn_kb / 1000000"
 unit = "GB"
+figures = ["ws-memory-per-conn"]
 solution = "{users} × {conn_kb} KB = {answer} GB. With the default 8 GB an instance holds only 400,000 connections, far under its limit of 1,000,000; at 32 GB it holds the full million. Idle connections are sized by memory, not by messages."
 solution_es = "{users} × {conn_kb} KB = {answer} GB. Con los 8 GB por defecto una instancia solo mantiene 400 000 conexiones, muy por debajo de su límite de 1 000 000; con 32 GB mantiene el millón completo. Las conexiones inactivas se dimensionan por memoria, no por mensajes."
 

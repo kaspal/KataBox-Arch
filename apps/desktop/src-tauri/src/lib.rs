@@ -1077,6 +1077,16 @@ async fn submissions(
     state.app()?.submissions(&id).await
 }
 
+/// N2: today's numbers flashcards (due ones first, then new ones), each with its drills.
+#[tauri::command]
+#[specta::specta]
+async fn numbers_deck(
+    state: State<'_, AppState>,
+    today: String,
+) -> Res<Vec<ka_app::practice::NumberCard>> {
+    state.app()?.numbers_deck(&today, 5).await
+}
+
 /// N1: a problem's cost vs latency chart.
 #[tauri::command]
 #[specta::specta]
@@ -1224,6 +1234,7 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         submit_challenge,
         submissions,
         trade_off,
+        numbers_deck,
         progress,
         list_samples,
         sample,

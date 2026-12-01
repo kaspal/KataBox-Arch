@@ -8,6 +8,7 @@ prompt_es = "Hay {couriers} repartidores en la calle, y cada móvil envía su po
 inputs = { couriers = 38400, interval_s = 4, rush = 2.5 }
 formula = "couriers / interval_s * rush"
 unit = "rps"
+figures = ["sql-query"]
 solution = "{couriers} / {interval_s} s × {rush} = {answer} writes a second, each one replacing the last. At about 5 ms each, a database write holds an App Server slot far longer than a write into memory, so the store you pick decides how many App Servers you need."
 solution_es = "{couriers} / {interval_s} s × {rush} = {answer} escrituras por segundo, y cada una sustituye a la anterior. A unos 5 ms cada una, una escritura en base de datos retiene un hueco de App Server mucho más que una escritura en memoria, así que el almacén que elijas decide cuántos App Servers necesitas."
 

@@ -8,6 +8,7 @@ prompt_es = "El libro mayor recibe {peak_rps} transferencias por segundo en el p
 inputs = { peak_rps = 1_000, row_bytes = 200 }
 formula = "peak_rps * 86400 * row_bytes / 1000000000"
 unit = "GB"
+figures = ["seconds-per-day"]
 solution = "{peak_rps} × 86,400 s = 86.4 million transfers a day, × {row_bytes} bytes ≈ {answer} GB a day. A ledger only grows, and its replica holds a full copy, so both need the same disk. The balances stay small: one row per account, 5 million in all."
 solution_es = "{peak_rps} × 86 400 s = 86,4 millones de transferencias al día, × {row_bytes} bytes ≈ {answer} GB al día. Un libro mayor solo crece, y su réplica guarda una copia completa, así que las dos necesitan el mismo disco. Los saldos siguen siendo pequeños: una fila por cuenta, 5 millones en total."
 

@@ -19,6 +19,7 @@ prompt_es = "Una GPU escribe {tokens_per_s} tokens por segundo para una respuest
 inputs = { tokens_per_s = 80, batch_slots = 64 }
 formula = "batch_slots * tokens_per_s / 2"
 unit = "count"
+figures = ["llm-output-tps"]
 solution = "{batch_slots} answers × 40 tokens a second = {answer} tokens a second. That is the most one GPU can do, not 64 × 80: the batch multiplies how many answers run at once, and each of them slows down. At that point every answer is at its slowest and the next message waits."
 solution_es = "{batch_slots} respuestas × 40 tokens por segundo = {answer} tokens por segundo. Es lo máximo que puede hacer una GPU, no 64 × 80: el lote multiplica cuántas respuestas van a la vez, y cada una se frena. En ese punto cada respuesta va a su velocidad más lenta y el siguiente mensaje espera."
 

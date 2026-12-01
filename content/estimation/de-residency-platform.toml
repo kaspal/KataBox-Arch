@@ -19,6 +19,7 @@ prompt_es = "Un procesador de streams atiende {rps} eventos por segundo. Cada ev
 inputs = { rps = 1000, local_ms = 65, hop_ms = 70 }
 formula = "rps * (local_ms + 2 * hop_ms) / 1000"
 unit = "count"
+figures = ["rtt-cross-region"]
 solution = "Each event holds its slot for {local_ms} + 2 × {hop_ms} ms, so {rps} × that ÷ 1,000 ≈ {answer} slots, about three times the {rps} × {local_ms} ÷ 1,000 = 65 of a local lookup. Kafka hands out one record per partition at a time, so the stream needs at least as many partitions as busy slots."
 solution_es = "Cada evento ocupa su hueco {local_ms} + 2 × {hop_ms} ms, así que {rps} × eso ÷ 1000 ≈ {answer} huecos, unas tres veces los {rps} × {local_ms} ÷ 1000 = 65 de una consulta local. Kafka entrega un registro por partición a la vez, así que el stream necesita al menos tantas particiones como huecos ocupados."
 

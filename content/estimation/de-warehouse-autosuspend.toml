@@ -9,6 +9,7 @@ inputs = { qps = 21, gb = 0.2, cached_percent = 50 }
 formula = "qps * gb * (1 - cached_percent / 100)"
 unit = "count"
 tolerance = 0.1
+figures = ["warehouse-scan-rate"]
 solution = "{qps} × {gb} × 0.5 = {answer} GB/s. One instance scans 1 GB/s, so two can't keep up (the queue grows all wave) and three can, at about 70% of their rate."
 solution_es = "{qps} × {gb} × 0,5 = {answer} GB/s. Una instancia escanea 1 GB/s, así que dos no dan abasto (la cola crece toda la oleada) y tres sí, a un 70 % de su velocidad."
 

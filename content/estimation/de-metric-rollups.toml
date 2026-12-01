@@ -19,5 +19,6 @@ prompt_es = "La serie de un servidor recibe un punto en bruto cada {interval_s} 
 inputs = { interval_s = 10, days = 30 }
 formula = "(days * 86400 / interval_s) / (days * 1440)"
 unit = "count"
+figures = ["seconds-per-day"]
 solution = "Raw: {days} × 86,400 / {interval_s} = 259,200 points per series. Rollups: {days} × 1,440 = 43,200 rows. That is {answer} times fewer, and the rollups are already added up, so a long panel reads rows instead of walking every hour of raw data."
 solution_es = "En bruto: {days} × 86 400 / {interval_s} = 259 200 puntos por serie. Agregados: {days} × 1440 = 43 200 filas. Son {answer} veces menos, y los agregados ya están sumados, así que un panel largo lee filas en vez de recorrer cada hora de datos en bruto."

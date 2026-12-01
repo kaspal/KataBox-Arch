@@ -31,5 +31,6 @@ inputs = { days = 30, avg_rps = 150, deadline_h = 48, per_instance = 270 }
 formula = "days * 86400 * avg_rps / (deadline_h * 3600) / per_instance"
 unit = "count"
 tolerance = 0.15
+figures = ["seconds-per-day"]
 solution = "{days} days × 86,400 s × {avg_rps} ≈ 389 million events, over {deadline_h} × 3,600 s, is about 2,250 events a second, or about {answer} instances: 9 in practice. On its own consumer group the replay can be sized for its deadline, and the live group doesn't change. On the live group, every one of those events would sit in the same queue as the live ones."
 solution_es = "{days} días × 86 400 s × {avg_rps} ≈ 389 millones de eventos, en {deadline_h} × 3600 s, son unos 2250 eventos por segundo, o unas {answer} instancias: 9 en la práctica. En su propio grupo de consumidores el reproceso se puede dimensionar para su plazo, y el grupo en vivo no cambia. En el grupo en vivo, cada uno de esos eventos estaría en la misma cola que los en vivo."

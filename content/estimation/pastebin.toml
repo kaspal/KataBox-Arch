@@ -8,6 +8,7 @@ prompt_es = "Los usuarios crean {pastes_per_day} pastes al día, y la hora de m�
 inputs = { pastes_per_day = 8_600_000, peak_factor = 3 }
 formula = "pastes_per_day / 86400 * peak_factor"
 unit = "rps"
+figures = ["seconds-per-day", "peak-factor"]
 solution = "{pastes_per_day} ÷ 86,400 s ≈ 100 creates a second on average. × {peak_factor} at peak gives about {answer} a second: the 15% of 2,000 requests/s in this problem."
 solution_es = "{pastes_per_day} ÷ 86 400 s ≈ 100 creaciones por segundo de media. × {peak_factor} en el pico da unas {answer} por segundo: el 15 % de las 2000 peticiones/s de este problema."
 
@@ -30,5 +31,6 @@ prompt_es = "En el pico, los lectores abren {read_rps} pastes por segundo, y el 
 inputs = { read_rps = 1_700, avg_paste_kb = 10 }
 formula = "read_rps * avg_paste_kb / 1000"
 unit = "MB/s"
+figures = ["nic-bandwidth"]
 solution = "{read_rps} × {avg_paste_kb} KB = 17,000 KB a second, about {answer} MB/s, or roughly 136 Mbps. One server's 10 Gbps link carries that easily; the cost is in the reads behind it, not the network."
 solution_es = "{read_rps} × {avg_paste_kb} KB = 17 000 KB por segundo, unos {answer} MB/s, o unos 136 Mbps. El enlace de 10 Gbps de un solo servidor lo lleva sin problema; el coste está en las lecturas que hay detrás, no en la red."

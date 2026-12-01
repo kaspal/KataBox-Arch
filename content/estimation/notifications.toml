@@ -8,6 +8,7 @@ prompt_es = "Las apps cliente piden {notifications_per_day} notificaciones al d�
 inputs = { notifications_per_day = 43_200_000, peak_factor = 3, push_pct = 60 }
 formula = "notifications_per_day / 86400 * peak_factor * push_pct / 100"
 unit = "rps"
+figures = ["seconds-per-day", "peak-factor"]
 solution = "{notifications_per_day} ÷ 86,400 s = 500 a second on average, × {peak_factor} = 1,500 at peak. {push_pct}% of those are push: about {answer} a second. Email takes 450 and SMS 150 of the rest."
 solution_es = "{notifications_per_day} ÷ 86 400 s = 500 por segundo de media, × {peak_factor} = 1500 en el pico. El {push_pct} % de ellas son push: unas {answer} por segundo. El correo se lleva 450 y los SMS 150 del resto."
 

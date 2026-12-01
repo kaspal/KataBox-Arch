@@ -8,6 +8,7 @@ prompt_es = "La app tiene {users} usuarios. Cada uno abre el feed {opens_per_use
 inputs = { users = 1_000_000, opens_per_user = 28, pages_per_open = 10, peak_factor = 3 }
 formula = "users * opens_per_user * pages_per_open / 86400 * peak_factor"
 unit = "rps"
+figures = ["seconds-per-day", "peak-factor"]
 solution = "{users} × {opens_per_user} × {pages_per_open} = 280 million page reads a day. ÷ 86,400 s ≈ 3,240 a second on average, × {peak_factor} at peak gives about {answer} a second: the 97% of 10,000 requests/s in this problem."
 solution_es = "{users} × {opens_per_user} × {pages_per_open} = 280 millones de lecturas de página al día. ÷ 86 400 s ≈ 3240 por segundo de media, × {peak_factor} en el pico da unas {answer} por segundo: el 97 % de las 10 000 peticiones/s de este problema."
 
@@ -19,6 +20,7 @@ prompt_es = "Los usuarios publican {posts_per_day} posts al día, la hora de má
 inputs = { posts_per_day = 8_640_000, peak_factor = 3, avg_followers = 10 }
 formula = "posts_per_day / 86400 * peak_factor * avg_followers"
 unit = "rps"
+figures = ["seconds-per-day", "peak-factor"]
 solution = "{posts_per_day} ÷ 86,400 s = 100 posts a second on average, × {peak_factor} = 300 at peak. Each one lands in {avg_followers} feeds, so about {answer} feed writes a second, ten times the posts. A queue in front of the workers keeps that work off the author's request."
 solution_es = "{posts_per_day} ÷ 86 400 s = 100 posts por segundo de media, × {peak_factor} = 300 en el pico. Cada uno llega a {avg_followers} feeds, así que unas {answer} escrituras de feed por segundo, diez veces los posts. Una cola delante de los workers saca ese trabajo de la petición del autor."
 

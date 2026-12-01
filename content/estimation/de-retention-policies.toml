@@ -19,5 +19,6 @@ prompt_es = "Durante la tarea de retención llega {deletes} borrado por segundo.
 inputs = { deletes = 1, table_gb = 36, chart_gbps = 1.5 }
 formula = "deletes * table_gb + chart_gbps"
 unit = "GB"
+figures = ["warehouse-scan-rate"]
 solution = "{deletes} × {table_gb} GB + {chart_gbps} GB = {answer} GB every second, against 3 GB/s for three instances: the backlog grows by about 34.5 GB a second, and every chart waits behind it. Partitioned by day, a delete reads 0.4 GB and the run needs 1.9 GB/s."
 solution_es = "{deletes} × {table_gb} GB + {chart_gbps} GB = {answer} GB cada segundo, contra 3 GB/s de tres instancias: el atasco crece unos 34,5 GB por segundo, y cada gráfico espera detrás. Particionada por día, un borrado lee 0,4 GB y la tarea necesita 1,9 GB/s."

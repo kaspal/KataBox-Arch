@@ -8,6 +8,7 @@ prompt_es = "Un App Server en eu-west tarda unos {app_ms} ms por petición, y el
 inputs = { app_ms = 5, hop_ms = 70, db_ms = 5 }
 formula = "app_ms + 2 * hop_ms + db_ms"
 unit = "ms"
+figures = ["rtt-intercontinental", "sql-query"]
 solution = "{app_ms} ms + 2 × {hop_ms} ms + {db_ms} ms = {answer} ms. A local read takes about 10 ms. The cross-region writes are about 6.7% of all requests, more than 5%, so the p95 lands on them: still under the 250 ms target, with room for a little queueing."
 solution_es = "{app_ms} ms + 2 × {hop_ms} ms + {db_ms} ms = {answer} ms. Una lectura local tarda unos 10 ms. Las escrituras entre regiones son cerca del 6,7 % de todas las peticiones, más del 5 %, así que el p95 cae en ellas: aun así, por debajo del objetivo de 250 ms, con margen para algo de cola."
 

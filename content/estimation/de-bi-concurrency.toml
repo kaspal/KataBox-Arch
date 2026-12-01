@@ -8,6 +8,7 @@ prompt_es = "Los analistas mandan {qps} consultas ad hoc por segundo. Cada una t
 inputs = { qps = 12, overhead_s = 0.3, gb = 0.1, scan_gbps = 1 }
 formula = "qps * (overhead_s + gb / scan_gbps)"
 unit = "count"
+figures = ["warehouse-scan-rate"]
 solution = "Each query holds a slot for {overhead_s} + {gb} / {scan_gbps} = 0.4 s, so {qps} a second keep {answer} slots busy (Little's law). One cluster has 8, so a normal hour fits. The few repeats the result cache answers make it a little less."
 solution_es = "Cada consulta ocupa un hueco durante {overhead_s} + {gb} / {scan_gbps} = 0,4 s, así que {qps} por segundo mantienen {answer} huecos ocupados (ley de Little). Un clúster tiene 8, así que una hora normal cabe. Las pocas repeticiones que responde la caché de resultados lo bajan un poco."
 
@@ -31,5 +32,6 @@ prompt_es = "El equipo de ciencia de datos manda {explore_qps} consultas de expl
 inputs = { explore_qps = 0.48, gb = 60, scan_gbps = 1 }
 formula = "explore_qps * gb / scan_gbps"
 unit = "count"
+figures = ["warehouse-scan-rate"]
 solution = "Each query holds a slot for {gb} / {scan_gbps} = 60 s, so {explore_qps} a second hold about {answer} slots: more than three clusters' worth. On a warehouse the analysts share, their queries wait behind these. On a warehouse of its own that auto-suspends, the notebooks pay only while they explore."
 solution_es = "Cada consulta ocupa un hueco durante {gb} / {scan_gbps} = 60 s, así que {explore_qps} por segundo ocupan unos {answer} huecos: más de lo que dan tres clústeres. En un almacén que comparten los analistas, sus consultas esperan detrás de estas. En un almacén propio que se suspende solo, los notebooks pagan solo mientras exploran."
