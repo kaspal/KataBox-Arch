@@ -190,7 +190,7 @@ pub fn check_story(s: &StoryDir, registry: &Registry, verbose: bool) -> (Vec<Iss
             ch.change.id,
             ref_cost,
             p.nfr.budget_usd,
-            prev.as_ref().map_or("-".to_owned(), |j| crate::run::summary(j))
+            prev.as_ref().map_or("-".to_owned(), crate::run::summary)
         ));
         if passed < STORY_SEEDS {
             issues.push(issue(
