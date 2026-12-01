@@ -1,0 +1,23 @@
+# Estimation drills for the Multi-Region Database.
+
+[[drill]]
+id = "async-loss"
+kind = "capacity"
+prompt = "The store commits {writes_per_s} orders a second at peak. With asynchronous replication, the replicas are {lag_ms} ms behind the primary. If the primary's Region goes dark, how many confirmed orders exist nowhere else?"
+prompt_es = "La tienda confirma {writes_per_s} pedidos por segundo en el pico. Con replicación asíncrona, las réplicas van {lag_ms} ms por detrás del primario. Si la región del primario se apaga, ¿cuántos pedidos confirmados no existen en ningún otro sitio?"
+inputs = { writes_per_s = 300, lag_ms = 50 }
+formula = "writes_per_s * lag_ms / 1000"
+unit = "count"
+solution = "{writes_per_s} × {lag_ms} ms = about {answer} orders, every time the primary's Region is lost. The rule here is none. A quorum commit closes the gap: an order is confirmed only after another Region has it, so the lag window holds nothing that was confirmed."
+solution_es = "{writes_per_s} × {lag_ms} ms = unos {answer} pedidos, cada vez que se pierde la región del primario. La regla aquí es ninguno. Un commit con quórum cierra el hueco: un pedido se confirma solo cuando otra región lo tiene, así que la ventana del retraso no guarda nada confirmado."
+
+[[drill]]
+id = "remote-writes"
+kind = "qps"
+prompt = "The store serves {peak_rps} requests a second, spread evenly over {regions} Regions, and {write_pct}% of them are writes. The primary is in one Region. How many writes a second come from the other Regions and must cross to the primary?"
+prompt_es = "La tienda atiende {peak_rps} peticiones por segundo, repartidas por igual entre {regions} regiones, y el {write_pct} % son escrituras. El primario está en una región. ¿Cuántas escrituras por segundo vienen de las otras regiones y tienen que cruzar hasta el primario?"
+inputs = { peak_rps = 3_000, regions = 3, write_pct = 10 }
+formula = "peak_rps * write_pct / 100 * (regions - 1) / regions"
+unit = "rps"
+solution = "{write_pct}% of {peak_rps} = 300 writes a second, and two in three come from other Regions: {answer} a second. That is about 6.7% of all requests, more than 5%, so the p95 is one of them: a crossing to the primary plus the quorum's round trip, about 290 ms."
+solution_es = "El {write_pct} % de {peak_rps} = 300 escrituras por segundo, y dos de cada tres vienen de otras regiones: {answer} por segundo. Es cerca del 6,7 % de todas las peticiones, más del 5 %, así que el p95 es una de ellas: un cruce hasta el primario más el viaje de ida y vuelta del quórum, unos 290 ms."

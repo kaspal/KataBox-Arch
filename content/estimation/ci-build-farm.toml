@@ -1,0 +1,24 @@
+# Estimation drills for CI Build Farm.
+
+[[drill]]
+id = "runners-in-the-morning"
+kind = "servers"
+prompt = "At 10 a.m. {builds_per_min} builds start every minute, and a build holds a runner slot for about {build_min} minutes on average. A runner machine has {slots} slots. How many runner machines are busy at once?"
+prompt_es = "A las 10 de la mañana empiezan {builds_per_min} builds cada minuto, y un build ocupa un hueco de runner unos {build_min} minutos de media. Una máquina runner tiene {slots} huecos. ¿Cuántas máquinas runner están ocupadas a la vez?"
+inputs = { builds_per_min = 25, build_min = 6, slots = 4 }
+formula = "builds_per_min * build_min / slots"
+unit = "count"
+tolerance = 0.1
+solution = "{builds_per_min} × {build_min} min = 150 builds running at once, and 150 / {slots} ≈ {answer} machines. A pool of 12 sized for the afternoon has a third of that, so the rest waits in the queue. Half of those builds are main-branch builds, about 19 machines' worth: with priority, that is the part the pool must cover on time."
+solution_es = "{builds_per_min} × {build_min} min = 150 builds corriendo a la vez, y 150 / {slots} ≈ {answer} máquinas. Un grupo de 12 dimensionado para la tarde tiene un tercio de eso, así que el resto espera en la cola. La mitad de esos builds son de main, unas 19 máquinas: con prioridad, esa es la parte que el grupo debe cubrir a tiempo."
+
+[[drill]]
+id = "morning-backlog"
+kind = "capacity"
+prompt = "A fixed pool can finish {capacity_per_min} builds a minute. At 10 a.m. {arrivals_per_min} builds arrive every minute for {burst_min} minutes. How many builds are waiting in the queue when the burst ends?"
+prompt_es = "Un grupo fijo puede terminar {capacity_per_min} builds por minuto. A las 10 de la mañana llegan {arrivals_per_min} builds cada minuto durante {burst_min} minutos. ¿Cuántos builds esperan en la cola cuando acaba la ráfaga?"
+inputs = { capacity_per_min = 8, arrivals_per_min = 25, burst_min = 120 }
+formula = "(arrivals_per_min - capacity_per_min) * burst_min"
+unit = "count"
+solution = "({arrivals_per_min} - {capacity_per_min}) × {burst_min} = {answer} builds. In the afternoon only 5 builds a minute arrive, so the pool clears just 3 extra a minute: that backlog takes most of the day. In a first-in, first-out queue every main-branch build waits behind it; a priority queue lets main skip the pile, and an autoscaled pool keeps the pile from growing that big."
+solution_es = "({arrivals_per_min} - {capacity_per_min}) × {burst_min} = {answer} builds. Por la tarde solo llegan 5 builds por minuto, así que el grupo vacía solo 3 de más por minuto: esa cola tarda casi todo el día. En una cola por orden de llegada, cada build de main espera detrás de ella; una cola con prioridad deja a main saltarse el montón, y un grupo con autoescalado evita que el montón crezca tanto."

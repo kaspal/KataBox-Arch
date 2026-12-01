@@ -1,0 +1,88 @@
+{
+  "schema_version": 4,
+  "id": "uptime-checker-challenge",
+  "name": "Uptime checker (reference)",
+  "problem_id": "uptime-checker",
+  "nodes": [
+    {
+      "id": "sched",
+      "kind": "scheduler",
+      "flavour": "temporal",
+      "label": "Check clock",
+      "position": {
+        "x": 260,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "queue",
+      "kind": "queue",
+      "flavour": "rabbitmq",
+      "label": "Due checks",
+      "position": {
+        "x": 260,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "checkers",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Checkers",
+      "position": {
+        "x": 260,
+        "y": 340
+      },
+      "props": {
+        "call_timeout_ms": 2000,
+        "concurrency": 64,
+        "instances": 5,
+        "service_ms": 5
+      },
+      "group_id": null
+    },
+    {
+      "id": "results",
+      "kind": "tsdb",
+      "flavour": "influxdb",
+      "label": "Check results",
+      "position": {
+        "x": 260,
+        "y": 510
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-sched-queue-publish",
+      "from": "sched",
+      "to": "queue",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-queue-checkers-consume",
+      "from": "queue",
+      "to": "checkers",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-checkers-results-query",
+      "from": "checkers",
+      "to": "results",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "schema_version": 4,
+  "id": "service-discovery-reference",
+  "name": "Internal Service Discovery (reference)",
+  "problem_id": "service-discovery",
+  "nodes": [
+    {
+      "id": "callers",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Checkout and cart services",
+      "position": {
+        "x": 200,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "registry",
+      "kind": "dns",
+      "flavour": "route53",
+      "label": "Service registry (internal DNS)",
+      "position": {
+        "x": 200,
+        "y": 140
+      },
+      "props": {
+        "ttl_s": 30,
+        "routing": "failover"
+      },
+      "group_id": null
+    },
+    {
+      "id": "pricing_main",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Pricing, main",
+      "position": {
+        "x": 40,
+        "y": 300
+      },
+      "props": {},
+      "group_id": "east"
+    },
+    {
+      "id": "pricing_standby",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Pricing, standby",
+      "position": {
+        "x": 400,
+        "y": 300
+      },
+      "props": {
+        "instances": 4
+      },
+      "group_id": "west"
+    },
+    {
+      "id": "price_db",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Price DB",
+      "position": {
+        "x": 40,
+        "y": 460
+      },
+      "props": {},
+      "group_id": "east"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-callers-registry-http",
+      "from": "callers",
+      "to": "registry",
+      "protocol": "http"
+    },
+    {
+      "id": "e-registry-pricing_main-http",
+      "from": "registry",
+      "to": "pricing_main",
+      "protocol": "http"
+    },
+    {
+      "id": "e-registry-pricing_standby-http",
+      "from": "registry",
+      "to": "pricing_standby",
+      "protocol": "http"
+    },
+    {
+      "id": "e-pricing_main-price_db-query",
+      "from": "pricing_main",
+      "to": "price_db",
+      "protocol": "query"
+    },
+    {
+      "id": "e-pricing_standby-price_db-query",
+      "from": "pricing_standby",
+      "to": "price_db",
+      "protocol": "query"
+    }
+  ],
+  "groups": [
+    {
+      "id": "east",
+      "kind": "region",
+      "label": "us-east",
+      "position": {
+        "x": 0,
+        "y": 260
+      },
+      "size": {
+        "w": 300,
+        "h": 300
+      },
+      "parent_id": null
+    },
+    {
+      "id": "west",
+      "kind": "region",
+      "label": "us-west",
+      "position": {
+        "x": 360,
+        "y": 260
+      },
+      "size": {
+        "w": 300,
+        "h": 160
+      },
+      "parent_id": null
+    }
+  ],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

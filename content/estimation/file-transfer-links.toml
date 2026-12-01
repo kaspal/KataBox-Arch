@@ -1,0 +1,23 @@
+# Estimation drills for Large File Transfer Links.
+
+[[drill]]
+id = "scan-slots"
+kind = "capacity"
+prompt = "{finishes} uploads finish each second, and each scan takes about {scan_s} seconds. The provider slows down by {extra_s} seconds a scan. How many scans are in flight at once while it is slow?"
+prompt_es = "Cada segundo terminan {finishes} subidas, y cada análisis tarda unos {scan_s} segundos. El proveedor se ralentiza {extra_s} segundos por análisis. ¿Cuántos análisis hay en curso a la vez mientras está lento?"
+inputs = { finishes = 50, scan_s = 1.5, extra_s = 4 }
+formula = "finishes * (scan_s + extra_s)"
+unit = "count"
+solution = "{finishes} × ({scan_s} + {extra_s}) s = {answer} scans in flight. Inline, each one holds an app slot, and the app has 128: the app fills up and every request behind it waits. From a queue, the scan workers hold them instead, and 192 worker slots plus a short queue absorb it."
+solution_es = "{finishes} × ({scan_s} + {extra_s}) s = {answer} análisis en curso. En línea, cada uno ocupa un hueco de la app, y la app tiene 128: se llena y todas las peticiones detrás esperan. Desde una cola, los ocupan los workers de análisis, y 192 huecos de worker más una cola corta lo absorben."
+
+[[drill]]
+id = "bytes-off-servers"
+kind = "bandwidth"
+prompt = "Recipients download {parts} file parts a second, each {part_mb} MB. How many gigabits a second would your app servers carry if they proxied the downloads?"
+prompt_es = "Los destinatarios descargan {parts} partes de archivo por segundo, de {part_mb} MB cada una. ¿Cuántos gigabits por segundo llevarían tus servidores de aplicaciones si hicieran de intermediarios en las descargas?"
+inputs = { parts = 300, part_mb = 16 }
+formula = "parts * part_mb * 8 / 1000"
+unit = "Gbps"
+solution = "{parts} × {part_mb} MB = 4,800 MB a second, × 8 bits = {answer} Gbps. Two app instances can't push that, and each download would hold a connection for as long as it takes. With signed links the object store serves the bytes, and the app only signs."
+solution_es = "{parts} × {part_mb} MB = 4800 MB por segundo, × 8 bits = {answer} Gbps. Dos instancias de la app no pueden enviar eso, y cada descarga ocuparía una conexión mientras dure. Con enlaces firmados, el almacenamiento de objetos sirve los bytes, y la app solo firma."

@@ -1,0 +1,68 @@
+id = "global-rate-limiter"
+number = 74
+set = 5
+difficulty = "hard"
+title = "Global Rate Limiter"
+title_es = "Limitador de tasa global"
+teaches = "Enforce one global limit per key from several Regions by splitting it between local limiters, with no cross-Region call per request, and fail open when a limiter's store is lost"
+teaches_es = "Aplicar un único límite global por clave desde varias regiones repartiéndolo entre limitadores locales, sin una llamada entre regiones por petición, y dejar pasar cuando se pierde el almacén de un limitador"
+tags = ["rate-limits", "multi-region", "api", "external-providers"]
+
+challenge_ratio = 0.6
+[nfr]
+peak_rps = 1000
+p95_ms = 150
+availability = 0.999
+budget_usd = 450
+
+[[externals]]
+name = "mapdata"
+median_ms = 30
+p99_ms = 90
+rate_limit = 1700
+
+[[request_types]]
+id = "lookup"
+name = "Look up an address"
+name_es = "Buscar una dirección"
+share = 0.6
+route = ["edge", "compute", "external:mapdata"]
+api_keys = 20
+
+[[request_types]]
+id = "fleet"
+name = "The largest customer geocodes its deliveries"
+name_es = "El cliente más grande geocodifica sus entregas"
+share = 0.39
+route = ["edge", "compute", "external:mapdata"]
+api_keys = 1
+
+[[request_types]]
+id = "runaway"
+name = "Calls from one customer's runaway job"
+name_es = "Llamadas del trabajo desbocado de un cliente"
+share = 0.01
+route = ["edge", "compute", "external:mapdata"]
+api_keys = 1
+abusive = true
+
+[[tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[tests]]
+id = "store-lost"
+name = "A limiter loses its counter store"
+name_es = "Un limitador pierde su almacén de contadores"
+chaos = [{ kill = { kind = "ratelimit", at = 20, for = 30 } }]
+
+[[tests]]
+id = "runaway"
+name = "One customer's job runs away worldwide"
+name_es = "El trabajo de un cliente se desboca en todo el mundo"
+hidden = true
+type_multipliers = { runaway = 300 }
+
+[pass]
+error_rate = 0.001

@@ -1,0 +1,24 @@
+# Estimation drills for Internal Service Discovery.
+
+[[drill]]
+id = "standby-slots"
+kind = "servers"
+prompt = "When the main Pricing instance dies, the standby in us-west takes all {rps} quotes a second. Each quote holds an App Server slot for about {ms} ms, because its write crosses to the database in us-east and back. One instance has {slots} slots. How many instances does the standby need just to hold the slots busy at once?"
+prompt_es = "Cuando muere la instancia principal de Pricing, la copia en espera de us-west recibe las {rps} cotizaciones por segundo. Cada cotización ocupa un hueco del App Server unos {ms} ms, porque su escritura cruza hasta la base de datos de us-east y vuelve. Una instancia tiene {slots} huecos. ¿Cuántas instancias necesita la copia en espera solo para los huecos ocupados a la vez?"
+inputs = { rps = 1000, ms = 150, slots = 64 }
+formula = "rps * ms / 1000 / slots"
+unit = "count"
+tolerance = 0.1
+solution = "{rps} × {ms} ms = 150 slots busy at once, ÷ {slots} ≈ {answer} instances. That is the floor, at 100% busy: round up and add headroom (4 instances, about half busy). The same load needs about a tenth of that in us-east, which is why the standby is the bigger card."
+solution_es = "{rps} × {ms} ms = 150 huecos ocupados a la vez, ÷ {slots} ≈ {answer} instancias. Es el mínimo, al 100 % de ocupación: redondea hacia arriba y deja margen (4 instancias, ocupadas más o menos la mitad). La misma carga necesita una décima parte en us-east, y por eso la copia en espera es la tarjeta más grande."
+
+[[drill]]
+id = "outage-errors"
+kind = "capacity"
+prompt = "The registry is down for {outage_s} s, and callers keep its answer for a TTL of {ttl_s} s, with every cache age equally likely. At the end of the outage, what share of callers (in %) has lost its answer and can't find Pricing?"
+prompt_es = "El registro cae durante {outage_s} s, y quienes llaman guardan su respuesta durante un TTL de {ttl_s} s, con todas las edades de caché igual de probables. Al final de la caída, ¿qué parte de quienes llaman (en %) ha perdido su respuesta y no puede encontrar Pricing?"
+inputs = { outage_s = 20, ttl_s = 30 }
+formula = "outage_s / ttl_s * 100"
+unit = "count"
+solution = "Answers expire at a steady rate, so after {outage_s} s of a {ttl_s} s TTL about {answer}% of callers have lost theirs; on average over the outage it is half that. With a TTL of 5 s, everyone would be lost after 5 s, and stay lost for the other 15 s of the outage."
+solution_es = "Las respuestas caducan a un ritmo constante, así que tras {outage_s} s con un TTL de {ttl_s} s más o menos un {answer} % de quienes llaman ha perdido la suya; de media, durante la caída, es la mitad. Con un TTL de 5 s, todos estarían perdidos a los 5 s, y lo seguirían estando los otros 15 s de la caída."

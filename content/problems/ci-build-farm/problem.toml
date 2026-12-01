@@ -1,0 +1,49 @@
+id = "ci-build-farm"
+number = 66
+set = 5
+difficulty = "medium"
+title = "CI Build Farm"
+title_es = "Granja de builds de CI"
+teaches = "Long builds arrive in a morning burst: put them in a queue, let the runner pool autoscale, and let main-branch builds jump ahead of pull requests"
+teaches_es = "Los builds largos llegan en una ráfaga por la mañana: ponlos en una cola, deja que el grupo de runners escale solo, y que los builds de main pasen por delante de las pull requests"
+tags = ["queues", "autoscaling", "priority", "bursts"]
+
+[nfr]
+peak_rps = 5
+p95_ms = 30000
+availability = 0.999
+budget_usd = 1800
+
+[[request_types]]
+id = "main"
+name = "Build a merge to main"
+name_es = "Compilar un merge a main"
+share = 0.5
+route = ["edge?", "compute", "broker", "worker"]
+measure = "completion"
+
+[[request_types]]
+id = "pr"
+name = "Build a pull request"
+name_es = "Compilar una pull request"
+share = 0.5
+route = ["edge?", "compute", "broker", "worker"]
+bulk = true
+
+[[tests]]
+id = "normal"
+name = "A normal afternoon"
+name_es = "Una tarde normal"
+duration_s = 120
+
+[[tests]]
+id = "morning"
+name = "10 a.m.: everyone pushes"
+name_es = "Las 10 de la mañana: todo el mundo hace push"
+hidden = true
+duration_s = 600
+traffic = { spike = { at = 60, x = 5, for = 120 } }
+
+[pass]
+error_rate = 0.001
+lost = 0

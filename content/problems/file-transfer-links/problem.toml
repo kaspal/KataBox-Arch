@@ -1,0 +1,75 @@
+id = "file-transfer-links"
+number = 62
+set = 5
+difficulty = "easy"
+title = "Large File Transfer Links"
+title_es = "Enlaces para transferir archivos grandes"
+teaches = "The app only signs and records: the bytes go straight to object storage, and the slow malware scan runs from a queue instead of inside the request"
+teaches_es = "La app solo firma y registra: los bytes van directos al almacenamiento de objetos, y el análisis de malware, que es lento, se hace desde una cola en lugar de dentro de la petición"
+tags = ["object-storage", "queues", "external-providers", "async"]
+
+challenge_ratio = 0.75
+[nfr]
+peak_rps = 500
+p95_ms = 10000
+availability = 0.999
+budget_usd = 1600
+
+[[externals]]
+name = "scanner"
+median_ms = 1500
+p99_ms = 4000
+rate_limit = 300
+
+[[request_types]]
+id = "download"
+name = "Download a file part with a signed link"
+name_es = "Descargar una parte de un archivo con un enlace firmado"
+share = 0.6
+route = ["edge?", "datastore:object"]
+key_space = 5_000_000
+key_skew = { zipf = 0.9 }
+
+[[request_types]]
+id = "upload"
+name = "Upload a file part with a signed link"
+name_es = "Subir una parte de un archivo con un enlace firmado"
+share = 0.2
+route = ["edge?", "datastore:write:object"]
+key_space = 5_000_000
+
+[[request_types]]
+id = "create-link"
+name = "Create a share link"
+name_es = "Crear un enlace para compartir"
+share = 0.1
+route = ["edge?", "compute", "datastore:write"]
+key_space = 5_000_000
+
+[[request_types]]
+id = "finish"
+name = "Finish an upload (scan, then publish the link)"
+name_es = "Terminar una subida (analizar y publicar el enlace)"
+share = 0.1
+route = ["edge?", "compute", "datastore:write", "broker?", "worker", "external:scanner", "datastore:write"]
+key_space = 5_000_000
+measure = "completion"
+
+[[tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[tests]]
+id = "slow-scanner"
+name = "The scanning provider slows down"
+name_es = "El proveedor de análisis se vuelve lento"
+hidden = true
+duration_s = 120
+chaos = [{ external = { name = "scanner", at = 20, for = 40, add_ms = 4000 } }]
+pass = { p95_ms = 60000 }
+
+[pass]
+error_rate = 0.001
+lost = 0
+dead_lettered = 0

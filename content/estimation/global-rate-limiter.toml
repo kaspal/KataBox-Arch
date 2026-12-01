@@ -1,0 +1,23 @@
+# Estimation drills for Global Rate Limiter.
+
+[[drill]]
+id = "provider-load-doubled"
+kind = "qps"
+prompt = "Everyone else sends {others} calls a second. A runaway job's key calls from {regions} Regions, and each Region's limiter lets a key through at the full plan of {plan} a second. How many calls a second reach the map data provider?"
+prompt_es = "Todos los demás envían {others} llamadas por segundo. La clave de un trabajo desbocado llama desde {regions} regiones, y el limitador de cada región deja pasar a una clave al plan completo de {plan} por segundo. ¿Cuántas llamadas por segundo llegan al proveedor de datos de mapas?"
+inputs = { others = 990, regions = 2, plan = 500 }
+formula = "others + regions * plan"
+unit = "rps"
+solution = "{others} + {regions} × {plan} = {answer} calls a second, against the provider's 1,700: about 290 a second are refused, mostly other customers' lookups. Each limiter enforced the plan; together they allowed it twice."
+solution_es = "{others} + {regions} × {plan} = {answer} llamadas por segundo, frente a las 1700 del proveedor: se rechazan unas 290 por segundo, la mayoría búsquedas de otros clientes. Cada limitador aplicó el plan; juntos lo permitieron dos veces."
+
+[[drill]]
+id = "regional-share"
+kind = "capacity"
+prompt = "A key's plan allows {plan} calls a second worldwide, and {share_pct}% of every key's calls arrive in us-east. What limit per key should the us-east limiter use, so that the Regions' limits add up to the plan?"
+prompt_es = "El plan de una clave permite {plan} llamadas por segundo en todo el mundo, y el {share_pct} % de las llamadas de cada clave llega a us-east. ¿Qué límite por clave debe usar el limitador de us-east, para que los límites de las regiones sumen el plan?"
+inputs = { plan = 500, share_pct = 50 }
+formula = "plan * share_pct / 100"
+unit = "rps"
+solution = "{plan} × {share_pct}% = {answer} a second in us-east, and the rest in eu-west. Check it against real customers: the largest sends about 195 a second in each Region, which fits under {answer} with room for bursts."
+solution_es = "{plan} × {share_pct} % = {answer} por segundo en us-east, y el resto en eu-west. Compruébalo con los clientes reales: el más grande envía unas 195 por segundo en cada región, que caben por debajo de {answer} con margen para las ráfagas."

@@ -1,0 +1,24 @@
+# Estimation drills for Zero-Downtime Schema Migration.
+
+[[drill]]
+id = "live-slots"
+kind = "capacity"
+prompt = "In the morning the orders service sends {rps} requests a second to the primary, and each statement holds one of its slots for about {ms} ms. How many of the primary's 32 slots does the live traffic keep busy, on average?"
+prompt_es = "Por la mañana el servicio de pedidos envía {rps} peticiones por segundo al primario, y cada sentencia ocupa uno de sus huecos durante unos {ms} ms. ¿Cuántos de los 32 huecos del primario mantiene ocupados el tráfico en vivo, de media?"
+inputs = { rps = 3000, ms = 5 }
+formula = "rps * ms / 1000"
+unit = "count"
+solution = "{rps} × {ms} ms = {answer} slots, about half of 32. Every executor writing a chunk holds one more slot for about 2 s. The backfill can take a few of the rest, not all of them: 16 executors leave the live traffic almost nothing to absorb its own bursts."
+solution_es = "{rps} × {ms} ms = {answer} huecos, más o menos la mitad de 32. Cada ejecutor que escribe un trozo ocupa un hueco más durante unos 2 s. El relleno puede quedarse con algunos de los que quedan, no con todos: 16 ejecutores casi no le dejan al tráfico en vivo sitio para sus propias ráfagas."
+
+[[drill]]
+id = "min-executors"
+kind = "servers"
+prompt = "The backfill has {tasks} tasks. Each one takes about {task_s} s on an executor, most of it waiting for its 2 s write to the primary. The deadline is {deadline_s} s. At the very least, how many executors must run at once?"
+prompt_es = "El relleno tiene {tasks} tareas. Cada una tarda unos {task_s} s en un ejecutor, casi todo esperando su escritura de 2 s en el primario. El plazo es de {deadline_s} s. Como mínimo, ¿cuántos ejecutores tienen que trabajar a la vez?"
+inputs = { tasks = 600, task_s = 2.25, deadline_s = 360 }
+formula = "tasks * task_s / deadline_s"
+unit = "count"
+tolerance = 0.1
+solution = "{tasks} × {task_s} s / {deadline_s} s ≈ {answer} executors, with no room at all. Real writes have a slow tail, so 4 executors miss the deadline. Plan for about twice the minimum: 8 executors finish in about 200 to 230 s and hold only about 8 of the primary's slots."
+solution_es = "{tasks} × {task_s} s / {deadline_s} s ≈ {answer} ejecutores, sin ningún margen. Las escrituras reales tienen una cola lenta, así que 4 ejecutores no cumplen el plazo. Planifica en torno al doble del mínimo: 8 ejecutores terminan en unos 200 a 230 s y solo ocupan unos 8 huecos del primario."
