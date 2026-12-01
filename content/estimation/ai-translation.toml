@@ -1,0 +1,23 @@
+# Estimation drills for Translation Service.
+
+[[drill]]
+id = "sale-tokens-per-minute"
+kind = "capacity"
+prompt = "During a sale your shop asks for {texts_rps} short translations a second. Each one is {tokens} tokens (prompt and answer). If every one went to the model, how many tokens a minute would that be?"
+prompt_es = "Durante una rebaja tu tienda pide {texts_rps} traducciones cortas por segundo. Cada una son {tokens} tokens (prompt y respuesta). Si todas fueran al modelo, ¿cuántos tokens por minuto serían?"
+inputs = { texts_rps = 77.6, tokens = 180 }
+formula = "texts_rps * tokens * 60"
+unit = "count"
+solution = "{texts_rps} × {tokens} × 60 ≈ {answer} tokens a minute, almost twice the account's 450,000 before a single description is translated. With a cache that answers four texts in five, the model sees a fifth of it, about 168,000."
+solution_es = "{texts_rps} × {tokens} × 60 ≈ {answer} tokens por minuto, casi el doble de los 450 000 de la cuenta antes de traducir una sola descripción. Con una caché que responde cuatro textos de cada cinco, el modelo ve una quinta parte, unos 168 000."
+
+[[drill]]
+id = "import-workers-in-flight"
+kind = "servers"
+prompt = "A catalogue import sends {docs_per_s} descriptions a second to the batch model, and each call takes about {call_s} s. A Worker holds a slot for the whole call. How many slots are busy at once? (Answer as a count of slots.)"
+prompt_es = "Una importación de catálogo envía {docs_per_s} descripciones por segundo al modelo por lotes, y cada llamada tarda unos {call_s} s. Un Worker mantiene un hueco durante toda la llamada. ¿Cuántos huecos están ocupados a la vez? (Responde con un número de huecos.)"
+inputs = { docs_per_s = 4.8, call_s = 17 }
+formula = "docs_per_s * call_s"
+unit = "count"
+solution = "{docs_per_s} × {call_s} ≈ {answer} slots (Little's law). 2 Celery instances at the default 8 slots each hold only 16, so the descriptions would queue; at 64 slots each, 128 slots run about two-thirds full."
+solution_es = "{docs_per_s} × {call_s} ≈ {answer} huecos (la ley de Little). 2 instancias Celery con los 8 huecos por defecto solo tienen 16, así que las descripciones harían cola; con 64 huecos cada una, 128 huecos van llenos en unos dos tercios."

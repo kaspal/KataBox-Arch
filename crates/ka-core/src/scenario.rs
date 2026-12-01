@@ -170,6 +170,11 @@ pub struct JobSpec {
     pub tasks: u32,
     #[serde(default)]
     pub skew: f64,
+    /// P4: the work needs GPUs (model training). On a Batch card that isn't a GPU flavour
+    /// (SageMaker Training), each task takes `CPU_FOR_GPU_SLOWDOWN` times as long, so a cheap
+    /// CPU cluster can't stand in for GPUs.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub gpu: bool,
     #[serde(default = "default_starts")]
     pub starts: Vec<f64>,
 }

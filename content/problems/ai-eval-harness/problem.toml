@@ -1,0 +1,74 @@
+id = "ai-eval-harness"
+track = "ai"
+number = 37
+set = 2
+difficulty = "hard"
+title = "Evaluation Harness at Scale"
+title_es = "Banco de evaluación a escala"
+teaches = "Split model evaluations by who waits: the nightly suite goes through the batch API with workers and a warehouse sized for its deadline, and CI smoke tests keep the real-time account to themselves"
+teaches_es = "Separar las evaluaciones de modelos según quién espera: la batería nocturna va por la API por lotes con workers y un almacén de datos dimensionados para su plazo, y las pruebas de humo de la CI tienen la cuenta en tiempo real para ellas solas"
+tags = ["llm", "batch-api", "rate-limits", "deadlines", "data-warehouse"]
+requires = ["infer", "warehouse"]
+
+# Scaled time: the real nightly suite runs for hours before the morning report; here its
+# cases arrive for two minutes and "by the morning report" is a p95 of 30 s from queued to
+# scored (the statement says so). The p95 is over both types; the suite is 94% of the calls.
+[nfr]
+peak_rps = 64
+p95_ms = 30000
+availability = 0.999
+budget_usd = 135000
+
+[[model_limits]]
+flavour = "claude_api"
+rpm = 4000
+tpm = 2000000
+
+[[request_types]]
+id = "smoke"
+name = "A CI smoke test case"
+name_es = "Un caso de prueba de humo de la CI"
+share = 0.0625
+route = ["edge?", "compute", "model:chat", "datastore:write:warehouse"]
+tokens_in = { mean = 600, p95 = 1500 }
+tokens_out = { mean = 150, p95 = 400 }
+
+[[request_types]]
+id = "suite"
+name = "A case from the nightly eval suite"
+name_es = "Un caso de la batería de evaluación nocturna"
+share = 0.9375
+route = ["broker", "worker", "model:chat", "datastore:write:warehouse"]
+source = "scheduler"
+measure = "completion"
+# Read in the morning: nobody waits for a single case, so the batch API may serve it.
+batch_ok = true
+tokens_in = { mean = 1200, p95 = 3000 }
+tokens_out = { mean = 250, p95 = 700 }
+
+[[tests]]
+id = "normal"
+name = "A short eval run during the working day"
+name_es = "Una evaluación corta durante la jornada"
+duration_s = 120
+type_multipliers = { suite = 0.1 }
+
+[[tests]]
+id = "nightly"
+name = "The full nightly suite"
+name_es = "La batería nocturna completa"
+hidden = true
+duration_s = 120
+
+[[tests]]
+id = "nightly-slow"
+name = "The full nightly suite on a slow provider night"
+name_es = "La batería nocturna completa en una noche lenta del proveedor"
+hidden = true
+duration_s = 120
+chaos = [{ latency = { kind = "infer", all = true, at = 0, for = 120, add_ms = 2000 } }]
+
+[pass]
+error_rate = 0.001
+lost = 0
+dead_lettered = 0

@@ -1,0 +1,161 @@
+{
+  "schema_version": 4,
+  "id": "ai-usage-quotas-reference",
+  "name": "Usage Quotas and Billing (reference)",
+  "problem_id": "ai-usage-quotas",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "partner_server",
+      "label": "Customer apps",
+      "position": {
+        "x": 390,
+        "y": 0
+      },
+      "props": {
+        "timeout_ms": 30000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gw",
+      "kind": "gateway",
+      "flavour": "litellm",
+      "label": "LLM gateway",
+      "position": {
+        "x": 390,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "limiter",
+      "kind": "ratelimit",
+      "flavour": "redis_token_bucket",
+      "label": "Quota limiter",
+      "position": {
+        "x": 650,
+        "y": 170
+      },
+      "props": {
+        "unit": "tokens",
+        "limit_rps": 1000,
+        "burst": 15000
+      },
+      "group_id": null
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Completion service",
+      "position": {
+        "x": 390,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "model",
+      "kind": "infer",
+      "flavour": "claude_api",
+      "label": "Claude API",
+      "position": {
+        "x": 130,
+        "y": 510
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "usage",
+      "kind": "stream",
+      "flavour": "kafka",
+      "label": "Usage events",
+      "position": {
+        "x": 650,
+        "y": 510
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "meter",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Usage loader",
+      "position": {
+        "x": 650,
+        "y": 680
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "wh",
+      "kind": "warehouse",
+      "flavour": "clickhouse",
+      "label": "Billing warehouse",
+      "position": {
+        "x": 650,
+        "y": 850
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-client-gw-http",
+      "from": "client",
+      "to": "gw",
+      "protocol": "http"
+    },
+    {
+      "id": "e-gw-limiter-http",
+      "from": "gw",
+      "to": "limiter",
+      "protocol": "http"
+    },
+    {
+      "id": "e-limiter-api-http",
+      "from": "limiter",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api-model-http",
+      "from": "api",
+      "to": "model",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api-usage-publish",
+      "from": "api",
+      "to": "usage",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-usage-meter-consume",
+      "from": "usage",
+      "to": "meter",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-meter-wh-query",
+      "from": "meter",
+      "to": "wh",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

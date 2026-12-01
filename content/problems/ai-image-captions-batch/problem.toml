@@ -1,0 +1,65 @@
+id = "ai-image-captions-batch"
+track = "ai"
+number = 24
+set = 2
+difficulty = "easy"
+title = "Image Captions in Batch"
+title_es = "Pies de foto por lotes"
+teaches = "Caption images that nobody is waiting for through the model's batch API: images are token-heavy prompts, and half the token price is most of the bill"
+teaches_es = "Poner pie de foto a imágenes que nadie está esperando a través de la API por lotes del modelo: las imágenes son prompts con muchos tokens, y la mitad del precio por token es casi toda la factura"
+tags = ["llm", "batch-api", "token-cost", "queues", "object-storage"]
+requires = ["infer"]
+
+# Scaled time: a caption may be a day late; here "by tomorrow" is 60 s from queued to stored
+# (the statement says so). The batch API's delivery window is not simulated (ADR 0006 S2).
+[nfr]
+peak_rps = 12
+p95_ms = 60000
+availability = 0.999
+budget_usd = 80000
+
+[[model_limits]]
+flavour = "claude_api"
+rpm = 10000
+tpm = 4000000
+
+[[request_types]]
+id = "caption"
+name = "Caption a new photo"
+name_es = "Poner pie de foto a una foto nueva"
+share = 1.0
+route = ["broker", "worker", "datastore:object", "model:chat", "datastore:write"]
+source = "scheduler"
+measure = "completion"
+key_space = 1000000
+# Nobody waits for a caption: it may arrive tomorrow, so the batch API may serve it.
+batch_ok = true
+tokens_in = { mean = 1600, p95 = 1700 }
+tokens_out = { mean = 60, p95 = 120 }
+
+[[tests]]
+id = "normal"
+name = "A normal day's uploads"
+name_es = "Las subidas de un día normal"
+duration_s = 120
+
+[[tests]]
+id = "holiday"
+name = "Twice the uploads after a holiday"
+name_es = "El doble de subidas después de un festivo"
+hidden = true
+duration_s = 120
+traffic = { spike = { at = 20, x = 2, for = 60 } }
+
+[[tests]]
+id = "provider-down"
+name = "The model provider is down for 30 s"
+name_es = "El proveedor del modelo cae durante 30 s"
+hidden = true
+duration_s = 120
+chaos = [{ kill = { kind = "infer", at = 20, for = 30 } }]
+
+[pass]
+error_rate = 0.001
+lost = 0
+dead_lettered = 0

@@ -1,0 +1,24 @@
+# Estimation drills for Canary Rollout of a New Model.
+
+[[drill]]
+id = "failed-suggestions"
+kind = "capacity"
+prompt = "Your service gets {rps} requests a second. A new model that fails {fail_pct}% of its answers goes to every instance at once and is rolled back by hand after {minutes} minutes. How many requests fail? Answer in requests."
+prompt_es = "Tu servicio recibe {rps} peticiones por segundo. Un modelo nuevo que falla el {fail_pct} % de sus respuestas llega a todas las instancias a la vez y se revierte a mano a los {minutes} minutos. ¿Cuántas peticiones fallan? Responde en peticiones."
+inputs = { rps = 60, fail_pct = 50, minutes = 10 }
+formula = "rps * fail_pct / 100 * minutes * 60"
+unit = "count"
+solution = "{rps} × {fail_pct}% × {minutes} × 60 s = {answer} failed requests: every user who opened an email in those minutes had a one-in-two chance of an error. A 10% canary rolled back by the health checks after 2 s fails about {rps} × 10% × {fail_pct}% × 2 s = 6."
+solution_es = "{rps} × {fail_pct} % × {minutes} × 60 s = {answer} peticiones fallidas: cada usuario que abrió un correo en esos minutos tuvo una probabilidad entre dos de ver un error. Un canario del 10 % que los health checks revierten a los 2 s falla en unas {rps} × 10 % × {fail_pct} % × 2 s = 6."
+
+[[drill]]
+id = "gpu-slots"
+kind = "servers"
+prompt = "Your service gets {rps} requests a second, and a model call takes about {call_s} s on vLLM. Each GPU instance has {slots} Batch slots. How many GPU instances do you need to keep the slots at most half busy? Answer in instances."
+prompt_es = "Tu servicio recibe {rps} peticiones por segundo, y una llamada al modelo tarda unos {call_s} s en vLLM. Cada instancia de GPU tiene {slots} Huecos de lote. ¿Cuántas instancias de GPU necesitas para que los huecos estén ocupados como mucho a la mitad? Responde en instancias."
+inputs = { rps = 60, call_s = 0.75, slots = 64 }
+formula = "rps * call_s / (slots * 0.5)"
+unit = "count"
+tolerance = 0.25
+solution = "{rps} × {call_s} s = 45 requests in flight; at half of {slots} slots per instance that is {answer}, so 2 instances. Decoding slows as the GPU fills up, so running near full makes every call longer, which keeps even more requests in flight."
+solution_es = "{rps} × {call_s} s = 45 peticiones en curso; con la mitad de {slots} huecos por instancia salen {answer}, así que 2 instancias. La decodificación se ralentiza a medida que la GPU se llena, así que ir casi al límite alarga cada llamada, y eso mantiene todavía más peticiones en curso."

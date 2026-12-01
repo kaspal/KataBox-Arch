@@ -1237,6 +1237,7 @@ fn job(
         tasks,
         skew,
         starts: vec![0.0],
+        gpu: false,
     });
     (d, scenario(0.0, duration, vec![t]))
 }

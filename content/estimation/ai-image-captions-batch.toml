@@ -1,0 +1,24 @@
+# Estimation drills for Image Captions in Batch.
+
+[[drill]]
+id = "caption-bill"
+kind = "capacity"
+prompt = "Each photo costs {tin} prompt tokens at ${pin} per million and {tout} answer tokens at ${pout} per million. At {rps} photos a second for a {days}-day month, about how many dollars a month do the tokens cost in real time?"
+prompt_es = "Cada foto cuesta {tin} tokens de prompt a {pin} $ por millón y {tout} tokens de respuesta a {pout} $ por millón. A {rps} fotos por segundo durante un mes de {days} días, ¿cuántos dólares al mes cuestan más o menos los tokens en tiempo real?"
+inputs = { tin = 1600, pin = 2, tout = 60, pout = 10, rps = 12, days = 30 }
+formula = "(tin * pin + tout * pout) / 1000000 * rps * days * 86400"
+unit = "count"
+tolerance = 0.1
+solution = "({tin} × {pin} + {tout} × {pout}) / 1,000,000 ≈ $0.0038 a photo, and {rps} × {days} × 86,400 ≈ 31 million photos: about ${answer} a month, well over the $80,000 budget. The image is $0.0032 of each $0.0038, so a shorter caption saves almost nothing. The batch API halves the whole price, to about $59,000."
+solution_es = "({tin} × {pin} + {tout} × {pout}) / 1 000 000 ≈ 0,0038 $ por foto, y {rps} × {days} × 86 400 ≈ 31 millones de fotos: unos {answer} $ al mes, muy por encima del presupuesto de 80 000 $. La imagen es 0,0032 $ de cada 0,0038 $, así que un pie de foto más corto casi no ahorra nada. La API por lotes reduce a la mitad todo el precio, a unos 59 000 $."
+
+[[drill]]
+id = "worker-slots"
+kind = "servers"
+prompt = "A caption call holds a Worker slot for about {call_s} s. During the holiday {rps} photos a second arrive. About how many Worker slots are busy at once?"
+prompt_es = "Una llamada para un pie de foto ocupa un hueco de Worker unos {call_s} s. Durante el festivo llegan {rps} fotos por segundo. ¿Cuántos huecos de Worker están ocupados a la vez, más o menos?"
+inputs = { call_s = 2.2, rps = 24 }
+formula = "call_s * rps"
+unit = "count"
+solution = "{rps} × {call_s} ≈ {answer} slots in use. Two Celery Workers at the default Concurrency per instance of 8 have 16, so the Queue would grow without end. At 32 each they have 64, enough for the holiday's peak with some room (on a normal day the simulator shows them about 42% busy). The batch API doesn't change this: a batch call holds the slot just as long."
+solution_es = "{rps} × {call_s} ≈ {answer} huecos en uso. Dos Workers de Celery con la Concurrencia por instancia por defecto, 8, tienen 16, así que la Cola crecería sin fin. Con 32 cada uno tienen 64, suficiente para el pico del festivo con algo de margen (en un día normal el simulador los muestra ocupados un 42 % del tiempo). La API por lotes no cambia esto: una llamada por lotes ocupa el hueco el mismo tiempo."

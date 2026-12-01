@@ -1,0 +1,23 @@
+# Estimation drills for Content Tagging.
+
+[[drill]]
+id = "gpu-slots-at-midnight"
+kind = "servers"
+prompt = "At midnight your app receives {uploads} photo uploads a second, and the classifier spends {call_ms} ms on each photo. How many GPU Batch slots are busy at once if every photo is tagged as it arrives? Answer in slots."
+prompt_es = "A medianoche tu app recibe {uploads} subidas de fotos por segundo, y el clasificador dedica {call_ms} ms a cada foto. ¿Cuántos Huecos de lote de GPU están ocupados a la vez si cada foto se etiqueta en cuanto llega? Responde en huecos."
+inputs = { uploads = 750, call_ms = 130 }
+formula = "uploads * call_ms / 1000"
+unit = "count"
+solution = "{uploads} × {call_ms} ms ≈ {answer} slots. One Triton instance has 64, so tagging inline needs a second GPU that sits half idle the rest of the year. With a queue, the 64 slots stay full during the burst and the rest of the photos wait their turn."
+solution_es = "{uploads} × {call_ms} ms ≈ {answer} huecos. Una instancia de Triton tiene 64, así que etiquetar en línea necesita una segunda GPU que pasa medio ociosa el resto del año. Con una cola, los 64 huecos están llenos durante la ráfaga y el resto de las fotos espera su turno."
+
+[[drill]]
+id = "backlog-drain"
+kind = "capacity"
+prompt = "The GPU finishes about {capacity} photos a second. For {burst_s} s, {burst_rps} photos a second arrive; afterwards the normal {normal_rps} a second. How many seconds after the burst ends is the queue empty again?"
+prompt_es = "La GPU termina unas {capacity} fotos por segundo. Durante {burst_s} s llegan {burst_rps} fotos por segundo; después, las {normal_rps} normales por segundo. ¿Cuántos segundos después de que acabe la ráfaga vuelve a estar vacía la cola?"
+inputs = { capacity = 480, burst_s = 40, burst_rps = 750, normal_rps = 250 }
+formula = "(burst_rps - capacity) * burst_s / (capacity - normal_rps)"
+unit = "s"
+solution = "The backlog grows by {burst_rps} − {capacity} = 270 photos a second for {burst_s} s, about 10,800 photos. Afterwards the GPU has {capacity} − {normal_rps} = 230 a second to spare, so it clears in about {answer} s. That is a delay of under a minute for some tags, and no upload fails."
+solution_es = "El atraso crece {burst_rps} − {capacity} = 270 fotos por segundo durante {burst_s} s, unas 10 800 fotos. Después a la GPU le sobran {capacity} − {normal_rps} = 230 por segundo, así que lo despeja en unos {answer} s. Es un retraso de menos de un minuto para algunas etiquetas, y no falla ninguna subida."

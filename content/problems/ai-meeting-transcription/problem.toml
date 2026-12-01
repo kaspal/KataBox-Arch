@@ -1,0 +1,55 @@
+id = "ai-meeting-transcription"
+number = 28
+set = 2
+track = "ai"
+difficulty = "medium"
+title = "Meeting Transcription in Real Time"
+title_es = "Transcripción de reuniones en tiempo real"
+teaches = "Many small model calls hit a hosted API's requests-per-minute limit long before its token limit; at a steady, high volume, size your own GPUs by the chunks in flight instead"
+teaches_es = "Muchas llamadas pequeñas a un modelo chocan con el límite de peticiones por minuto de una API alojada mucho antes que con el de tokens; con un volumen alto y constante, dimensiona tus propias GPU por los fragmentos en curso"
+tags = ["ml-inference", "rate-limits", "gpu", "self-hosting", "latency"]
+requires = ["infer"]
+
+[nfr]
+peak_rps = 80
+p95_ms = 2000
+availability = 0.99
+budget_usd = 160000
+
+# The statement's account tier with each speech-to-text provider: every hosted card of that
+# flavour has it, whatever its own props say.
+[[model_limits]]
+flavour = "openai_api"
+rpm = 8000
+tpm = 6000000
+
+[[model_limits]]
+flavour = "gemini_api"
+rpm = 8000
+tpm = 6000000
+
+[[request_types]]
+id = "chunk"
+name = "Transcribe 5 seconds of a meeting"
+name_es = "Transcribir 5 segundos de una reunión"
+share = 1.0
+route = ["edge?", "compute", "model:chat"]
+key_space = 400
+tokens_in = { mean = 250, p95 = 300 }
+tokens_out = { mean = 15, p95 = 30 }
+
+[[tests]]
+id = "normal"
+name = "A normal hour"
+name_es = "Una hora normal"
+
+[[tests]]
+id = "nine-am"
+name = "9 a.m.: three times the meetings"
+name_es = "Las 9 de la mañana: el triple de reuniones"
+hidden = true
+duration_s = 150
+traffic = { spike = { at = 20, x = 3, for = 120 } }
+
+[pass]
+error_rate = 0.01

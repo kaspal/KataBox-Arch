@@ -1,0 +1,135 @@
+{
+  "schema_version": 4,
+  "id": "ai-streaming-tokens-naive",
+  "name": "Streaming tokens (first try)",
+  "problem_id": "ai-streaming-tokens",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "mobile",
+      "label": "Assistant apps",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {
+        "timeout_ms": 60000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gw",
+      "kind": "ws",
+      "flavour": "phoenix",
+      "label": "Stream gateways",
+      "position": {
+        "x": 0,
+        "y": 112
+      },
+      "props": {
+        "memory_gb": 16
+      },
+      "group_id": null
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Chat API",
+      "position": {
+        "x": 0,
+        "y": 224
+      },
+      "props": {
+        "instances": 4,
+        "concurrency": 512
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu-a",
+      "kind": "infer",
+      "flavour": "vllm",
+      "label": "GPU node A",
+      "position": {
+        "x": 0,
+        "y": 336
+      },
+      "props": {
+        "instances": 6,
+        "batch_slots": 64
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu-b",
+      "kind": "infer",
+      "flavour": "vllm",
+      "label": "GPU node B",
+      "position": {
+        "x": 304,
+        "y": 336
+      },
+      "props": {
+        "instances": 6,
+        "batch_slots": 64
+      },
+      "group_id": null
+    },
+    {
+      "id": "gpu-c",
+      "kind": "infer",
+      "flavour": "vllm",
+      "label": "GPU node C",
+      "position": {
+        "x": 608,
+        "y": 336
+      },
+      "props": {
+        "instances": 6,
+        "batch_slots": 64
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-client-gw-ws",
+      "from": "client",
+      "to": "gw",
+      "protocol": "ws"
+    },
+    {
+      "id": "e-gw-app-http",
+      "from": "gw",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-gpu-a-http",
+      "from": "app",
+      "to": "gpu-a",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-gpu-b-http",
+      "from": "app",
+      "to": "gpu-b",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-gpu-c-http",
+      "from": "app",
+      "to": "gpu-c",
+      "protocol": "http"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

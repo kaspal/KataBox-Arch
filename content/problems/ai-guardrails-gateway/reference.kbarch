@@ -1,0 +1,124 @@
+{
+  "schema_version": 4,
+  "id": "ref-guardrails",
+  "name": "Guardrails gateway (reference)",
+  "problem_id": "ai-guardrails-gateway",
+  "nodes": [
+    {
+      "id": "users",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Assistant users",
+      "position": {
+        "x": 130,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "gw",
+      "kind": "gateway",
+      "flavour": "kong",
+      "label": "API gateway",
+      "position": {
+        "x": 130,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Assistant service",
+      "position": {
+        "x": 130,
+        "y": 340
+      },
+      "props": {
+        "call_timeout_ms": 3000,
+        "breaker_errors_pct": 50
+      },
+      "group_id": null
+    },
+    {
+      "id": "guard",
+      "kind": "infer",
+      "flavour": "triton",
+      "label": "Safety and PII classifier",
+      "position": {
+        "x": 130,
+        "y": 510
+      },
+      "props": {
+        "model_type": "classify"
+      },
+      "group_id": null
+    },
+    {
+      "id": "llm",
+      "kind": "infer",
+      "flavour": "claude_api",
+      "label": "Claude API",
+      "position": {
+        "x": 400,
+        "y": 510
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "db",
+      "kind": "nosql",
+      "flavour": "dynamodb",
+      "label": "Conversations DB",
+      "position": {
+        "x": 670,
+        "y": 510
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-users-gw-http",
+      "from": "users",
+      "to": "gw",
+      "protocol": "http"
+    },
+    {
+      "id": "e-gw-app-http",
+      "from": "gw",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-guard-http",
+      "from": "app",
+      "to": "guard",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-llm-http",
+      "from": "app",
+      "to": "llm",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-db-query",
+      "from": "app",
+      "to": "db",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

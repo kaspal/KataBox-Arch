@@ -1,0 +1,24 @@
+# Estimation drills for Guardrails and PII Redaction Gateway.
+
+[[drill]]
+id = "stalled-slots"
+kind = "servers"
+prompt = "{msg_rps} messages a second arrive, and while the classifier hangs each one holds an App Server slot until the client gives up after {timeout_s} s. How many slots do the messages hold? Give the answer as a count of slots."
+prompt_es = "Llegan {msg_rps} mensajes por segundo, y mientras el clasificador está colgado cada uno ocupa un hueco de Servidor de aplicaciones hasta que el cliente se rinde a los {timeout_s} s. ¿Cuántos huecos ocupan los mensajes? Da la respuesta como un número de huecos."
+inputs = { msg_rps = 40, timeout_s = 5 }
+formula = "msg_rps * timeout_s"
+unit = "count"
+solution = "{msg_rps} × {timeout_s} s = {answer} slots, against 128 on two Go App Servers. The slots fill with messages that are already lost, and the conversations queue behind them. With a 3 s call timeout it is 120, still too many; with a breaker open, a refused message holds its slot for a few milliseconds."
+solution_es = "{msg_rps} × {timeout_s} s = {answer} huecos, frente a 128 en dos Servidores de aplicaciones Go. Los huecos se llenan de mensajes que ya están perdidos, y las conversaciones hacen cola detrás. Con un tiempo límite de llamada de 3 s son 120, todavía demasiados; con el cortocircuito abierto, un mensaje rechazado ocupa su hueco unos pocos milisegundos."
+
+[[drill]]
+id = "refused-share"
+kind = "capacity"
+prompt = "Messages are {msg_pct}% of the traffic. The classifier is slow for {slow_s} s of a {run_s} s test, and every message in that time must be refused. What share of the test's requests fails, at the least? Give the answer as a percentage."
+prompt_es = "Los mensajes son el {msg_pct} % del tráfico. El clasificador está lento durante {slow_s} s de una prueba de {run_s} s, y todos los mensajes de ese tiempo deben rechazarse. ¿Qué parte de las peticiones de la prueba falla, como mínimo? Da la respuesta como porcentaje."
+inputs = { msg_pct = 4, slow_s = 40, run_s = 120 }
+formula = "msg_pct * slow_s / run_s"
+unit = "count"
+tolerance = 0.1
+solution = "{msg_pct}% × {slow_s} / {run_s} ≈ {answer}% of the requests. That is the price of failing closed, and the test allows 3%. Everything above it is collateral: conversations that failed because the messages held their servers."
+solution_es = "{msg_pct} % × {slow_s} / {run_s} ≈ {answer} % de las peticiones. Ese es el precio de fallar cerrado, y la prueba permite un 3 %. Todo lo que pase de ahí son daños colaterales: conversaciones que fallaron porque los mensajes ocupaban sus servidores."

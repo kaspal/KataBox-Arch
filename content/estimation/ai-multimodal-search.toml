@@ -1,0 +1,24 @@
+# Estimation drills for Multimodal Search.
+
+[[drill]]
+id = "one-shard-ceiling"
+kind = "capacity"
+prompt = "A search over 100 million vectors in one shard takes about {search_ms} ms, and a shard runs {slots} searches at a time. How many searches a second can one shard finish at most? Answer in searches a second."
+prompt_es = "Una búsqueda sobre 100 millones de vectores en un shard tarda unos {search_ms} ms, y un shard ejecuta {slots} búsquedas a la vez. ¿Cuántas búsquedas por segundo puede terminar un shard como mucho? Responde en búsquedas por segundo."
+inputs = { search_ms = 48, slots = 16 }
+formula = "slots * 1000 / search_ms"
+unit = "rps"
+solution = "{slots} ÷ {search_ms} ms ≈ {answer} searches a second, and fewer once the slow tail counts. Holiday traffic is 450 a second, so one shard can't carry it however idle the GPUs are; with queries that never repeat, only more shards add slots."
+solution_es = "{slots} ÷ {search_ms} ms ≈ {answer} búsquedas por segundo, y menos cuando cuenta la cola lenta. El tráfico de temporada son 450 por segundo, así que un shard no puede con él por ociosas que estén las GPU; con consultas que nunca se repiten, solo más shards añaden huecos."
+
+[[drill]]
+id = "photo-share-of-gpu"
+kind = "servers"
+prompt = "Each second brings {text_rps} text searches of {text_ms} ms on the encoder GPU and {photo_rps} photo searches of {photo_ms} ms. How many of the GPU's slots are busy at once? Answer in slots."
+prompt_es = "Cada segundo llegan {text_rps} búsquedas de texto de {text_ms} ms en la GPU del codificador y {photo_rps} búsquedas por foto de {photo_ms} ms. ¿Cuántos huecos de la GPU están ocupados a la vez? Responde en huecos."
+inputs = { text_rps = 105, text_ms = 9, photo_rps = 45, photo_ms = 125 }
+formula = "(text_rps * text_ms + photo_rps * photo_ms) / 1000"
+unit = "count"
+tolerance = 0.1
+solution = "105 × 9 ms ≈ 0.9 slots for text and 45 × 125 ms ≈ 5.6 for photos: about {answer} of 64. Photos are 30% of the searches and about 85% of the GPU work, so a surge of photo searches is what to size the GPUs for, and even six times the photos fits one instance."
+solution_es = "105 × 9 ms ≈ 0,9 huecos para texto y 45 × 125 ms ≈ 5,6 para fotos: unos {answer} de 64. Las fotos son el 30 % de las búsquedas y en torno al 85 % del trabajo de la GPU, así que las GPU se dimensionan para una oleada de búsquedas por foto, e incluso seis veces más fotos caben en una instancia."

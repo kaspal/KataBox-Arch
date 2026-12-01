@@ -1,0 +1,24 @@
+# Estimation drills for Training with Spot GPUs (Checkpoints).
+
+[[drill]]
+id = "mixed-cost"
+kind = "capacity"
+prompt = "A GPU costs ${price} a month on demand, and a spot GPU {spot_pct}% of that. Your cluster has {od} on-demand GPUs and {spot} spot GPUs. What does it cost per month, in dollars?"
+prompt_es = "Una GPU cuesta {price} $ al mes bajo demanda, y una GPU spot el {spot_pct} % de eso. Tu clúster tiene {od} GPU bajo demanda y {spot} GPU spot. ¿Cuánto cuesta al mes, en dólares?"
+inputs = { price = 1029, spot_pct = 35, od = 15, spot = 45 }
+formula = "od * price + spot * price * spot_pct / 100"
+unit = "count"
+solution = "{od} × $1,029 ≈ $15,435 plus {spot} × $360 ≈ $16,200: about ${answer}, under the $38,000 budget. The same 60 GPUs all on demand cost $61,740, so the spot share is what makes the budget possible."
+solution_es = "{od} × 1029 $ ≈ 15 435 $ más {spot} × 360 $ ≈ 16 200 $: unos {answer} $, por debajo del presupuesto de 38 000 $. Las mismas 60 GPU todas bajo demanda cuestan 61 740 $, así que la proporción spot es lo que hace posible el presupuesto."
+
+[[drill]]
+id = "on-demand-floor"
+kind = "servers"
+prompt = "Spot runs out with {runs} runs stopped. Each resumes from its last checkpoint with at most {left_s} s of work left. Your on-demand GPUs are free from about second {free_s}, and the deadline is {deadline_s} s. How many on-demand GPUs do you need at least?"
+prompt_es = "Las spot se agotan con {runs} entrenamientos parados. Cada uno se reanuda desde su último checkpoint con como mucho {left_s} s de trabajo pendiente. Tus GPU bajo demanda quedan libres hacia el segundo {free_s}, y el plazo es de {deadline_s} s. ¿Cuántas GPU bajo demanda necesitas como mínimo?"
+inputs = { runs = 45, left_s = 100, free_s = 900, deadline_s = 1300 }
+formula = "runs * left_s / (deadline_s - free_s)"
+unit = "count"
+tolerance = 0.1
+solution = "{runs} × {left_s} s = 4,500 GPU-seconds to do in {deadline_s} − {free_s} = 400 s: about {answer} GPUs, so 12 at the very least. The reference keeps 15 for room. Without checkpoints each run would need its whole 500 s again: 22,500 GPU-seconds, about 56 GPUs, nearly the whole cluster on demand."
+solution_es = "{runs} × {left_s} s = 4500 segundos de GPU que hacer en {deadline_s} − {free_s} = 400 s: unas {answer} GPU, así que 12 como mínimo absoluto. La referencia mantiene 15 para tener margen. Sin checkpoints cada entrenamiento necesitaría otra vez sus 500 s enteros: 22 500 segundos de GPU, unas 56 GPU, casi todo el clúster bajo demanda."

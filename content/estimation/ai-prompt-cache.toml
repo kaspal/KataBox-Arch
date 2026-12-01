@@ -1,0 +1,23 @@
+# Estimation drills for Prompt Cache.
+
+[[drill]]
+id = "campaign-tokens"
+kind = "capacity"
+prompt = "During the campaign, {rps} translation requests a second arrive, and each call to the model uses {tokens} tokens. With no cache, how many tokens a minute would reach the model?"
+prompt_es = "Durante la campaña llegan {rps} peticiones de traducción por segundo, y cada llamada al modelo usa {tokens} tokens. Sin caché, ¿cuántos tokens por minuto llegarían al modelo?"
+inputs = { rps = 61.25, tokens = 1320 }
+formula = "rps * tokens * 60"
+unit = "count"
+solution = "{rps} × {tokens} × 60 s ≈ {answer} tokens a minute, about 1.6 times the account's 3,000,000. The token bucket covers the first minute and a half; after that about a third of the calls are refused with a 429. The same prompts repeat every few seconds, so an exact cache sends only the first of each to the model."
+solution_es = "{rps} × {tokens} × 60 s ≈ {answer} tokens por minuto, unas 1,6 veces los 3 000 000 de la cuenta. El cubo de tokens cubre el primer minuto y medio; después, alrededor de un tercio de las llamadas se rechaza con un 429. Los mismos prompts se repiten cada pocos segundos, así que una caché exacta solo envía al modelo el primero de cada uno."
+
+[[drill]]
+id = "cache-memory"
+kind = "storage"
+prompt = "Your cache keeps one translation per listing and language pair: {pairs} pairs at about {entry_kb} KB each. How many GB of memory does it need to hold them all?"
+prompt_es = "Tu caché guarda una traducción por par de anuncio e idioma: {pairs} pares de unos {entry_kb} KB cada uno. ¿Cuántos GB de memoria necesita para guardarlos todos?"
+inputs = { pairs = 1000000, entry_kb = 2 }
+formula = "pairs * entry_kb / 1000000"
+unit = "GB"
+solution = "{pairs} × {entry_kb} KB = 2,000,000 KB ≈ {answer} GB. A 2 GB Redis can hold every pair; what limits the hit rate here is not memory but the TTL, because most of the long tail isn't asked twice within an hour."
+solution_es = "{pairs} × {entry_kb} KB = 2 000 000 KB ≈ {answer} GB. Un Redis de 2 GB puede guardar todos los pares; lo que limita la tasa de aciertos aquí no es la memoria sino el TTL, porque la mayor parte de la cola larga no se pide dos veces en una hora."

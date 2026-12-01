@@ -1,0 +1,143 @@
+{
+  "schema_version": 4,
+  "id": "ai-translation-ref",
+  "name": "Translation service (reference)",
+  "problem_id": "ai-translation",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Shoppers' browsers",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Translation API",
+      "position": {
+        "x": 0,
+        "y": 112
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "cache",
+      "kind": "cache",
+      "flavour": "redis",
+      "label": "Translations cache",
+      "position": {
+        "x": 304,
+        "y": 112
+      },
+      "props": {
+        "ttl_s": 86400
+      },
+      "group_id": null
+    },
+    {
+      "id": "live",
+      "kind": "infer",
+      "flavour": "claude_api",
+      "label": "Claude API (real time)",
+      "position": {
+        "x": 0,
+        "y": 224
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "queue",
+      "kind": "queue",
+      "flavour": "sqs",
+      "label": "Descriptions queue",
+      "position": {
+        "x": 304,
+        "y": 224
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "workers",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Description workers",
+      "position": {
+        "x": 304,
+        "y": 336
+      },
+      "props": {
+        "concurrency": 64
+      },
+      "group_id": null
+    },
+    {
+      "id": "batch",
+      "kind": "infer",
+      "flavour": "claude_api",
+      "label": "Claude API (batch)",
+      "position": {
+        "x": 304,
+        "y": 448
+      },
+      "props": {
+        "api_mode": "batch"
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-client-app-http",
+      "from": "client",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-cache-query",
+      "from": "app",
+      "to": "cache",
+      "protocol": "query"
+    },
+    {
+      "id": "e-app-live-http",
+      "from": "app",
+      "to": "live",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-queue-publish",
+      "from": "app",
+      "to": "queue",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-queue-workers-consume",
+      "from": "queue",
+      "to": "workers",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-workers-batch-http",
+      "from": "workers",
+      "to": "batch",
+      "protocol": "http"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

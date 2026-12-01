@@ -1,0 +1,143 @@
+{
+  "schema_version": 4,
+  "id": "ai-image-captions-batch-reference",
+  "name": "Image Captions in Batch (reference)",
+  "problem_id": "ai-image-captions-batch",
+  "nodes": [
+    {
+      "id": "sched",
+      "kind": "scheduler",
+      "flavour": "airflow",
+      "label": "Nightly caption job",
+      "position": {
+        "x": 390,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "queue",
+      "kind": "queue",
+      "flavour": "sqs",
+      "label": "Photos to caption",
+      "position": {
+        "x": 390,
+        "y": 170
+      },
+      "props": {
+        "max_retries": 10
+      },
+      "group_id": null
+    },
+    {
+      "id": "dlq",
+      "kind": "dlq",
+      "flavour": "generic",
+      "label": "Failed photos",
+      "position": {
+        "x": 650,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "workers",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Caption workers",
+      "position": {
+        "x": 390,
+        "y": 340
+      },
+      "props": {
+        "concurrency": 32
+      },
+      "group_id": null
+    },
+    {
+      "id": "photos",
+      "kind": "object",
+      "flavour": "s3",
+      "label": "Photo store",
+      "position": {
+        "x": 130,
+        "y": 510
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "model",
+      "kind": "infer",
+      "flavour": "claude_api",
+      "label": "Claude API (batch)",
+      "position": {
+        "x": 390,
+        "y": 510
+      },
+      "props": {
+        "api_mode": "batch"
+      },
+      "group_id": null
+    },
+    {
+      "id": "db",
+      "kind": "nosql",
+      "flavour": "dynamodb",
+      "label": "Captions table",
+      "position": {
+        "x": 650,
+        "y": 510
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-sched-queue-publish",
+      "from": "sched",
+      "to": "queue",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-queue-workers-consume",
+      "from": "queue",
+      "to": "workers",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-queue-dlq-publish",
+      "from": "queue",
+      "to": "dlq",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-workers-photos-query",
+      "from": "workers",
+      "to": "photos",
+      "protocol": "query"
+    },
+    {
+      "id": "e-workers-model-http",
+      "from": "workers",
+      "to": "model",
+      "protocol": "http"
+    },
+    {
+      "id": "e-workers-db-query",
+      "from": "workers",
+      "to": "db",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

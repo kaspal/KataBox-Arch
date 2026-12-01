@@ -1,0 +1,168 @@
+{
+  "schema_version": 4,
+  "id": "ai-eval-harness-naive",
+  "name": "Evaluation Harness at Scale (first try)",
+  "problem_id": "ai-eval-harness",
+  "nodes": [
+    {
+      "id": "ci",
+      "kind": "client",
+      "flavour": "web",
+      "label": "CI runners",
+      "position": {
+        "x": 130,
+        "y": 0
+      },
+      "props": {
+        "timeout_ms": 30000
+      },
+      "group_id": null
+    },
+    {
+      "id": "sched",
+      "kind": "scheduler",
+      "flavour": "airflow",
+      "label": "Nightly suite",
+      "position": {
+        "x": 650,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "smoke",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Smoke test runner",
+      "position": {
+        "x": 130,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "queue",
+      "kind": "queue",
+      "flavour": "sqs",
+      "label": "Eval cases",
+      "position": {
+        "x": 650,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "dlq",
+      "kind": "dlq",
+      "flavour": "generic",
+      "label": "Failed cases",
+      "position": {
+        "x": 910,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "rt",
+      "kind": "infer",
+      "flavour": "claude_api",
+      "label": "Claude API",
+      "position": {
+        "x": 130,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "workers",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Eval workers",
+      "position": {
+        "x": 650,
+        "y": 340
+      },
+      "props": {
+        "instances": 6,
+        "concurrency": 64
+      },
+      "group_id": null
+    },
+    {
+      "id": "wh",
+      "kind": "warehouse",
+      "flavour": "clickhouse",
+      "label": "Eval results",
+      "position": {
+        "x": 390,
+        "y": 680
+      },
+      "props": {
+        "instances": 4
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-ci-smoke-http",
+      "from": "ci",
+      "to": "smoke",
+      "protocol": "http"
+    },
+    {
+      "id": "e-smoke-rt-http",
+      "from": "smoke",
+      "to": "rt",
+      "protocol": "http"
+    },
+    {
+      "id": "e-smoke-wh-query",
+      "from": "smoke",
+      "to": "wh",
+      "protocol": "query"
+    },
+    {
+      "id": "e-sched-queue-publish",
+      "from": "sched",
+      "to": "queue",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-queue-workers-consume",
+      "from": "queue",
+      "to": "workers",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-queue-dlq-publish",
+      "from": "queue",
+      "to": "dlq",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-workers-rt-http",
+      "from": "workers",
+      "to": "rt",
+      "protocol": "http"
+    },
+    {
+      "id": "e-workers-wh-query",
+      "from": "workers",
+      "to": "wh",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

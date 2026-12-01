@@ -1,0 +1,122 @@
+{
+  "schema_version": 4,
+  "id": "ref-agent-memory",
+  "name": "Agent memory (reference)",
+  "problem_id": "ai-agent-memory",
+  "nodes": [
+    {
+      "id": "agents",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Agent runtime",
+      "position": {
+        "x": 130,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Memory API LB",
+      "position": {
+        "x": 130,
+        "y": 170
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Memory service",
+      "position": {
+        "x": 130,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "cache",
+      "kind": "cache",
+      "flavour": "redis",
+      "label": "Recent turns cache",
+      "position": {
+        "x": 130,
+        "y": 510
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "vec",
+      "kind": "vector",
+      "flavour": "qdrant",
+      "label": "Long-term memories",
+      "position": {
+        "x": 400,
+        "y": 510
+      },
+      "props": {
+        "vectors_m": 800,
+        "shards": 4
+      },
+      "group_id": null
+    },
+    {
+      "id": "db",
+      "kind": "nosql",
+      "flavour": "dynamodb",
+      "label": "Episodes DB",
+      "position": {
+        "x": 130,
+        "y": 680
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-agents-lb-http",
+      "from": "agents",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e-lb-app-http",
+      "from": "lb",
+      "to": "app",
+      "protocol": "http"
+    },
+    {
+      "id": "e-app-cache-query",
+      "from": "app",
+      "to": "cache",
+      "protocol": "query"
+    },
+    {
+      "id": "e-app-vec-query",
+      "from": "app",
+      "to": "vec",
+      "protocol": "query"
+    },
+    {
+      "id": "e-app-db-query",
+      "from": "app",
+      "to": "db",
+      "protocol": "query"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

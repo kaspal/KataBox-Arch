@@ -362,3 +362,49 @@ fn holds_written_to_a_cache_race_unless_the_write_is_conditional() {
     assert!(raced > 0.0, "read-then-write holds double-book: {raced}");
     assert_eq!(run(&nx, &s, 7).conflicts, 0.0, "SET NX refuses the loser");
 }
+
+// --- GPU work (P4) -------------------------------------------------------------------------
+
+/// One training job of 400 GPU-seconds in 40 tasks on a Batch card of the given flavour,
+/// with 10 executors.
+fn training(flavour: Flavour, gpu: bool) -> (Design, Scenario) {
+    let d = design(
+        vec![node(
+            "trainer",
+            K::Batch,
+            flavour,
+            &[("instances", 10.0), ("executors", 1.0)],
+        )],
+        vec![],
+    );
+    let mut t = rtype("train", 0.0, &[]);
+    t.kind = ka_core::scenario::TypeKind::Job;
+    t.job = Some(ka_core::scenario::JobSpec {
+        work_units: 400.0,
+        tasks: 40,
+        skew: 0.0,
+        starts: vec![0.0],
+        gpu,
+    });
+    (d, scenario(0.0, 3000.0, vec![t]))
+}
+
+#[test]
+fn gpu_work_on_a_cpu_cluster_takes_far_longer() {
+    let time = |f, gpu| {
+        let (d, s) = training(f, gpu);
+        run(&d, &s, 5).jobs[0].completion_s.expect("finished")
+    };
+    let gpu_on_gpu = time(Flavour::SagemakerTraining, true);
+    let gpu_on_cpu = time(Flavour::SparkEmr, true);
+    let cpu_on_cpu = time(Flavour::SparkEmr, false);
+    assert!(
+        gpu_on_cpu > 20.0 * gpu_on_gpu,
+        "{gpu_on_cpu} vs {gpu_on_gpu}"
+    );
+    // Without the flag nothing changes: a Spark job runs as before.
+    assert!(
+        (cpu_on_cpu - gpu_on_gpu).abs() < 0.5 * gpu_on_gpu,
+        "{cpu_on_cpu} vs {gpu_on_gpu}"
+    );
+}

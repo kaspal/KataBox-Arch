@@ -1,0 +1,56 @@
+id = "ai-guardrails-gateway"
+track = "ai"
+number = 29
+set = 2
+difficulty = "medium"
+title = "Guardrails and PII Redaction Gateway"
+title_es = "Gateway de guardarraíles y redacción de datos personales"
+teaches = "Make a mandatory safety check fail closed and fail fast: a call timeout and a circuit breaker on the guardrail, so a slow classifier refuses messages instead of stalling the whole service"
+teaches_es = "Hacer que una comprobación de seguridad obligatoria falle cerrada y rápido: un tiempo límite de llamada y un cortocircuito en el guardarraíl, para que un clasificador lento rechace mensajes en lugar de atascar todo el servicio"
+tags = ["llm", "timeouts", "circuit-breakers", "graceful-degradation"]
+
+[nfr]
+peak_rps = 1000
+p95_ms = 500
+availability = 0.99
+budget_usd = 200000
+
+[[model_limits]]
+flavour = "claude_api"
+rpm = 4000
+tpm = 2000000
+
+[[request_types]]
+id = "send"
+name = "Send a message to the assistant"
+name_es = "Enviar un mensaje al asistente"
+share = 0.04
+route = ["edge?", "compute", "model:classify", "model:chat"]
+tokens_in = { mean = 400, p95 = 900 }
+tokens_out = { mean = 50, p95 = 100 }
+
+[[request_types]]
+id = "history"
+name = "Open a past conversation"
+name_es = "Abrir una conversación anterior"
+share = 0.96
+route = ["edge?", "compute", "datastore"]
+key_space = 2000000
+key_skew = { zipf = 0.8 }
+
+[[tests]]
+id = "normal"
+name = "A normal day"
+name_es = "Un día normal"
+
+[[tests]]
+id = "slow-guard"
+name = "The safety classifier slows to a crawl"
+name_es = "El clasificador de seguridad se vuelve lentísimo"
+hidden = true
+duration_s = 120
+chaos = [{ latency = { kind = "infer", flavour = "triton", add_ms = 4000, at = 30, for = 40 } }]
+pass = { error_rate = 0.03, availability = 0.97 }
+
+[pass]
+error_rate = 0.01
