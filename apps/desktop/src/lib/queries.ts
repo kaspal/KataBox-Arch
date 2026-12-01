@@ -16,6 +16,8 @@ export const queryKeys = {
   numbersDeck: (today: string) => ["numbersDeck", today] as const,
   drafts: ["author-drafts"] as const,
   draft: (id: string) => ["author-draft", id] as const,
+  assignments: (role: "student" | "teacher") => ["class-assignments", role] as const,
+  classResults: (id: string) => ["class-results", id] as const,
   samples: ["samples"] as const,
   guide: ["guide"] as const,
   guidePage: (kind: string) => ["guide", kind] as const,
@@ -157,4 +159,14 @@ export function useDrafts() {
 /** N5: one draft, as saved. */
 export function useDraft(id: string) {
   return useQuery({ queryKey: queryKeys.draft(id), queryFn: () => api.authorGet(id) });
+}
+
+/** N6: a role's assignments (newest first). */
+export function useAssignments(role: "student" | "teacher") {
+  return useQuery({ queryKey: queryKeys.assignments(role), queryFn: () => api.classAssignments(role) });
+}
+
+/** N6: the teacher's results table for an assignment. */
+export function useClassResults(id: string) {
+  return useQuery({ queryKey: queryKeys.classResults(id), queryFn: () => api.classResults(id) });
 }

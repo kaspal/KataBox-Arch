@@ -530,6 +530,84 @@ async authorExport(ids: string[], info: AuthorPack) : Promise<Result<[string, st
     else return { status: "error", error: e  as any };
 }
 },
+async classAssignments(role: string) : Promise<Result<AssignmentView[], AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("class_assignments", { role }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async classCreate(draft: AssignmentDraft) : Promise<Result<Assignment, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("class_create", { draft }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async classDelete(id: string, role: string) : Promise<Result<null, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("class_delete", { id, role }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Save a teacher's assignment as a `.kbclass` file. `None` when cancelled.
+ */
+async classSaveAssignment(id: string) : Promise<Result<string | null, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("class_save_assignment", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * A student imports a `.kbclass` file. `None` when cancelled.
+ */
+async classImportAssignment() : Promise<Result<AssignmentView | null, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("class_import_assignment") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * A student saves a hand-in (`.kbhandin`). `None` when cancelled; else the path and how
+ * many problems it holds.
+ */
+async classSaveHandin(assignmentId: string, student: string) : Promise<Result<[string, number] | null, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("class_save_handin", { assignmentId, student }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * A teacher imports hand-ins (several files at once); each is judged again. `None` when
+ * cancelled; a file that can't be imported says why in its row.
+ */
+async classImportHandins() : Promise<Result<HandInImport[] | null, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("class_import_handins") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async classResults(id: string) : Promise<Result<ClassResults, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("class_results", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
 /**
  * N3: show the Save dialog and write a Markdown design document with its SVG pictures next
  * to it. `None` when cancelled.
@@ -1209,6 +1287,36 @@ export type AppErrorCode =
  */
 "backup_folder"
 export type AppInfo = { version: string; dev_data: boolean }
+export type Assignment = { format: string; version: number; 
+/**
+ * Chosen by the app when the teacher saves it (`<slug>-<millis>`); a hand-in names it.
+ */
+id: string; title: string; 
+/**
+ * The teacher's note to the class (shown as written).
+ */
+note?: string; 
+/**
+ * Due date, `YYYY-MM-DD` (shown, not enforced: the files carry no trusted clock).
+ */
+due?: string | null; 
+/**
+ * Problems to solve: built-in or pack problem ids, or twists (`<problem>~<twist>`).
+ */
+problems: string[]; 
+/**
+ * Lessons to watch first (ids), shown as links.
+ */
+lessons?: string[] }
+/**
+ * What a teacher fills in; the app gives it an id and checks the problems exist.
+ */
+export type AssignmentDraft = { title: string; note: string; due: string | null; problems: string[]; lessons: string[] }
+export type AssignmentView = { assignment: Assignment; items: ClassItem[]; added_at: number; 
+/**
+ * Teacher's view only: how many hand-ins were imported.
+ */
+handins: number }
 /**
  * N5: what a pack says about itself, as the editor's Export asks for it (the app fills in the
  * oldest app version that opens it).
@@ -1489,6 +1597,19 @@ export type ChaosEvent =
  * request.
  */
 { schema_change: { target: Selector; at: number; share?: number; for?: number | null } }
+/**
+ * One problem of an assignment, as the student's or teacher's list shows it.
+ */
+export type ClassItem = { problem_id: string; 
+/**
+ * None when the problem isn't installed here (a pack the student lacks).
+ */
+title: string | null; title_es: string | null; 
+/**
+ * This app's own progress on it: "solved", "attempted" or "new".
+ */
+status: string; best_score: number }
+export type ClassResults = { assignment: Assignment; items: ClassItem[]; rows: StudentRow[] }
 /**
  * How close an answer was.
  */
@@ -1851,6 +1972,22 @@ export type GuidePage = { entry: GuideEntry; md_en: string; md_es: string; read:
  * An index card: the one-line definition and whether it was read.
  */
 export type GuideSummary = { kind: ComponentKind; one_liner: string; one_liner_es: string; read: boolean }
+/**
+ * What importing hand-ins did, per file.
+ */
+export type HandInImport = { file: string; student: string | null; verified: boolean; 
+/**
+ * Why the file was refused (None when it was imported).
+ */
+error: string | null }
+/**
+ * The app's own judgement of one handed-in design.
+ */
+export type HandInResult = { problem_id: string; found: RunClaim; 
+/**
+ * The file's claim matched this judgement.
+ */
+matches: boolean }
 export type History = { 
 /**
  * Judged submissions, newest first.
@@ -2507,6 +2644,14 @@ export type RoutePreset =
  */
 "model"
 /**
+ * What a design measured, as the hand-in claims it and the teacher's app finds it.
+ */
+export type RunClaim = { 
+/**
+ * The judge's verdict name (`accepted`, `wrong_answer`, …).
+ */
+verdict: string; score: number; p95_ms: number; error_rate: number; cost_month: number }
+/**
  * A control sent to the live run.
  */
 export type RunControl = "pause" | "resume" | 
@@ -2810,6 +2955,10 @@ focus?: string[];
  * None: fit the design (or the focused cards).
  */
 camera?: Camera | null; run?: StepRun | null; callout?: Callout | null }
+/**
+ * One student's row in the results table (cells in the assignment's problem order).
+ */
+export type StudentRow = { student: string; verified: boolean; written_at: number; cells: (HandInResult | null)[]; solved: number; total_score: number }
 export type SubmissionSummary = { id: number; problem_id: string; created_at: number; verdict: string; score: number; correctness: number; cost_score: number; latency_score: number; cost_usd: number; p95_ms: number; 
 /**
  * N1 (migration 0008): the first test's p99 and error rate; None for a run stored before

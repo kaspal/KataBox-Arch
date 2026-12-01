@@ -1918,5 +1918,74 @@
       "busy": "Packing…",
       "done": "Saved {{path}} (SHA-256 {{sha}}…)."
     }
+  },
+  "classroom": {
+    "eyebrow": "Teach and learn",
+    "title": "Classroom",
+    "roles": "Who you are here",
+    "role": {
+      "student": "Student",
+      "teacher": "Teacher"
+    },
+    "offline": "Files only: assignments and hand-ins travel as files you send however you like. Nothing is uploaded.",
+    "status": {
+      "solved": "Solved",
+      "attempted": "Attempted",
+      "new": "Not started"
+    },
+    "twist": "twist",
+    "notInstalled": "Not installed here: install its pack first",
+    "due": "Due {{date}}",
+    "lessons": "Watch first:",
+    "remove": "Remove {{title}}",
+    "removeConfirm": "Remove the assignment {{title}}? Your solutions stay.",
+    "removeConfirmTeacher": "Remove the assignment {{title}} and the hand-ins imported for it?",
+    "student": {
+      "intro": "Import the assignment file your teacher sent, solve its problems as usual, then save a hand-in to send back.",
+      "import": "Import assignment…",
+      "emptyTitle": "No assignments yet",
+      "emptyBody": "When your teacher sends a .kbclass file, import it here."
+    },
+    "handin": {
+      "name": "Your name (as your teacher knows you)",
+      "save": "Save hand-in…",
+      "progress": "{{solved}} of {{total}} solved",
+      "saved_one": "Saved {{path}} with {{count}} solution. Send it to your teacher.",
+      "saved_other": "Saved {{path}} with {{count}} solutions. Send it to your teacher."
+    },
+    "teacher": {
+      "intro": "Write an assignment, save it as a file for your class, then import their hand-ins. Every design is judged again here, so the table shows what each design earns.",
+      "new": "New assignment",
+      "title": "Title",
+      "due": "Due date (optional)",
+      "note": "Note to the class (optional)",
+      "problems_one": "Problems ({{count}} picked)",
+      "problems_other": "Problems ({{count}} picked)",
+      "search": "Find a problem or twist",
+      "unpick": "Remove {{name}}",
+      "lessons_one": "Lessons to watch first ({{count}} picked)",
+      "lessons_other": "Lessons to watch first ({{count}} picked)",
+      "create": "Create assignment",
+      "save": "Save assignment file…",
+      "saved": "Saved {{path}}. Send it to your class.",
+      "import": "Import hand-ins…",
+      "imported": "{{file}}: {{student}}, verified.",
+      "importedMismatch": "{{file}}: {{student}}, but a claimed result doesn't match what the design measures.",
+      "importFailed": "{{file}}: not imported ({{reason}})"
+    },
+    "results": {
+      "title_one": "Results ({{count}} hand-in)",
+      "title_other": "Results ({{count}} hand-ins)",
+      "none": "No hand-ins yet.",
+      "caption": "Results for {{title}}",
+      "student": "Student",
+      "check": "Check",
+      "verified": "Verified",
+      "mismatch": "Claims differ",
+      "claimDiffers": "claim differs",
+      "missing": "Not handed in",
+      "total": "Total",
+      "totalCell": "{{solved}}/{{total}} · {{score}} points"
+    }
   }
 }

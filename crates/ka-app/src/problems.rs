@@ -639,7 +639,7 @@ impl App {
     }
 
     /// N4: where a twist starts: the player's best accepted design of the base problem.
-    async fn best_design(&self, base: &str) -> Result<Option<Design>> {
+    pub(crate) async fn best_design(&self, base: &str) -> Result<Option<Design>> {
         let Some(best) = self
             .user
             .problem_statuses()
@@ -825,7 +825,7 @@ impl App {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use std::sync::mpsc::channel;
 
     use super::*;
@@ -903,7 +903,7 @@ error_rate = 0.001
         }
     }
 
-    fn design() -> Design {
+    pub(crate) fn design() -> Design {
         let mut d = Design::empty("d", "D");
         d.problem_id = Some("demo".into());
         d.nodes = vec![
@@ -924,7 +924,7 @@ error_rate = 0.001
         d
     }
 
-    async fn app() -> App {
+    pub(crate) async fn app() -> App {
         app_with(None).await
     }
 

@@ -1,7 +1,7 @@
 // An in-memory backend with the same shape as `api`, for UI tests. The registry is the
 // fixture Rust exports (`src/test/fixtures/registry.json`), so tests see the real data.
 import { vi } from "vitest";
-import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, History, HistoryItem, AboutInfo, BackupStatus, ImportPreview, ImportResult, TransferCounts, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult, TradeOff, NumberCard , DesignDoc, ProblemDraft, VerifyReport } from "@/bindings";
+import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, History, HistoryItem, AboutInfo, BackupStatus, ImportPreview, ImportResult, TransferCounts, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult, TradeOff, NumberCard , DesignDoc, ProblemDraft, VerifyReport, Assignment, AssignmentDraft, AssignmentView, ClassResults, HandInImport } from "@/bindings";
 import { emptyDraft } from "@/test/fakeAuthor";
 import { FAKE_BRIEF, FAKE_REFERENCE, fakeJudgement } from "@/test/fakeProblems";
 import { fakeFrames } from "@/test/fakeFrames";
@@ -41,6 +41,8 @@ export type FakeOptions = {
   numbersDeck?: NumberCard[];
   /** N5: drafts in the problem editor. */
   drafts?: ProblemDraft[];
+  /** N6: classroom assignments by role. */
+  assignments?: { student?: Assignment[]; teacher?: Assignment[] };
   /** U3: the user cancels the file or folder dialog. */
   dialogCancelled?: boolean;
   /** U3: Import fails with this error code. */
@@ -67,10 +69,29 @@ export const FAKE_PACK_PREVIEW: PackPreview = {
   change: { kind: "new" },
 };
 
+export const FAKE_ASSIGNMENT: Assignment = {
+  format: "katabox-arch-assignment",
+  version: 1,
+  id: "caching-week-1",
+  title: "Caching week",
+  note: "Read the brief twice.",
+  due: "2026-12-07",
+  problems: [FAKE_BRIEF.summary.id, "drills--missing"],
+  lessons: [],
+};
+
 const FAKE_HINTS = { en: ["Look at the reads.", "Cache them.", "Redis in front of the database."], es: ["Mira las lecturas.", "Cachéalas.", "Redis delante de la base de datos."] };
 
 export function createFakeApi(opts: FakeOptions = {}) {
   const settings = new Map(Object.entries(opts.settings ?? {}));
+  const classes: Record<"student" | "teacher", Assignment[]> = { student: [...(opts.assignments?.student ?? [])], teacher: [...(opts.assignments?.teacher ?? [])] };
+  const handins: ClassResults["rows"] = [];
+  const view = (a: Assignment): AssignmentView => ({
+    assignment: a,
+    items: a.problems.map((id) => ({ problem_id: id, title: id === FAKE_BRIEF.summary.id ? FAKE_BRIEF.summary.title_en : null, title_es: id === FAKE_BRIEF.summary.id ? FAKE_BRIEF.summary.title_es : null, status: "new", best_score: 0 })),
+    added_at: 1,
+    handins: handins.length,
+  });
   const drafts = new Map((opts.drafts ?? []).map((d) => [d.id, d] as const));
   const files = new Map(Object.entries(opts.files ?? {}).map(([p, d]) => [p, structuredClone(d)]));
   let recent: RecentEntry[] = opts.recent ?? [];
@@ -226,6 +247,43 @@ export function createFakeApi(opts: FakeOptions = {}) {
     // N3: the design document's data, and saving it (the path, as Rust would return).
     designDoc: vi.fn(async (): Promise<DesignDoc> => ({ name: "Design", problem: null, measured_on: "Normal traffic (Sandbox)", measured_on_es: "Tráfico normal (Sandbox)", cards: [], cost_month: 0, tests: [], risks: [], trade_off: null })),
     saveDesignDoc: vi.fn(async (_md: string, _images: unknown[], name: string): Promise<string | null> => (opts.dialogCancelled ? null : `C:\\docs\\${name}`)),
+    // N6: classroom, in memory. Importing an assignment gives FAKE_ASSIGNMENT; importing
+    // hand-ins adds one verified and one mismatched student.
+    classAssignments: vi.fn(async (role: "student" | "teacher") => classes[role].map(view)),
+    classCreate: vi.fn(async (d: AssignmentDraft): Promise<Assignment> => {
+      const a: Assignment = { format: "katabox-arch-assignment", version: 1, id: `week-${classes.teacher.length + 1}`, title: d.title, note: d.note, due: d.due, problems: d.problems, lessons: d.lessons };
+      classes.teacher.unshift(a);
+      return a;
+    }),
+    classDelete: vi.fn(async (id: string, role: "student" | "teacher"): Promise<null> => {
+      classes[role] = classes[role].filter((a) => a.id !== id);
+      return null;
+    }),
+    classSaveAssignment: vi.fn(async (id: string) => (opts.dialogCancelled ? null : `C:\\class\\${id}.kbclass`)),
+    classImportAssignment: vi.fn(async (): Promise<AssignmentView | null> => {
+      if (opts.dialogCancelled) return null;
+      classes.student.unshift(FAKE_ASSIGNMENT);
+      return view(FAKE_ASSIGNMENT);
+    }),
+    classSaveHandin: vi.fn(async (id: string, student: string): Promise<[string, number] | null> => (opts.dialogCancelled ? null : [`C:\\class\\${id} - ${student}.kbhandin`, 1])),
+    classImportHandins: vi.fn(async (): Promise<HandInImport[] | null> => {
+      if (opts.dialogCancelled) return null;
+      const found = { verdict: "accepted", score: 88, p95_ms: 41, error_rate: 0, cost_month: 1320 };
+      handins.splice(0, handins.length,
+        { student: "Ana", verified: true, written_at: 1, cells: [{ problem_id: FAKE_BRIEF.summary.id, found, matches: true }], solved: 1, total_score: 88 },
+        { student: "Bo", verified: false, written_at: 2, cells: [{ problem_id: FAKE_BRIEF.summary.id, found, matches: false }], solved: 1, total_score: 88 },
+      );
+      return [
+        { file: "ana.kbhandin", student: "Ana", verified: true, error: null },
+        { file: "bo.kbhandin", student: "Bo", verified: false, error: null },
+        { file: "old.kbhandin", student: null, verified: false, error: "newer_file_schema" },
+      ];
+    }),
+    classResults: vi.fn(async (id: string): Promise<ClassResults> => {
+      const a = classes.teacher.find((x) => x.id === id);
+      if (!a) throw err("not_found", id);
+      return { assignment: a, items: view(a).items, rows: handins };
+    }),
     // N5: the problem editor, drafts kept in memory.
     authorList: vi.fn(async () => [...drafts.values()].map((d) => ({ id: d.id, title: d.title, title_es: d.title_es, updated_at: d.updated_at ?? 0, has_reference: d.reference !== null, has_naive: d.naive !== null }))),
     authorGet: vi.fn(async (id: string): Promise<ProblemDraft> => {

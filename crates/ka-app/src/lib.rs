@@ -6,6 +6,7 @@ pub mod about;
 pub mod authoring;
 pub mod backup;
 pub mod badges;
+pub mod classroom;
 pub mod compare;
 pub mod compose;
 pub mod decide;

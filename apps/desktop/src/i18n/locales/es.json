@@ -1918,5 +1918,74 @@
       "busy": "Empaquetando…",
       "done": "Guardado {{path}} (SHA-256 {{sha}}…)."
     }
+  },
+  "classroom": {
+    "eyebrow": "Enseña y aprende",
+    "title": "Aula",
+    "roles": "Quién eres aquí",
+    "role": {
+      "student": "Estudiante",
+      "teacher": "Docente"
+    },
+    "offline": "Solo archivos: las tareas y las entregas viajan como archivos que envías como quieras. No se sube nada.",
+    "status": {
+      "solved": "Resuelto",
+      "attempted": "Intentado",
+      "new": "Sin empezar"
+    },
+    "twist": "giro",
+    "notInstalled": "No instalado aquí: instala antes su paquete",
+    "due": "Entrega: {{date}}",
+    "lessons": "Mira antes:",
+    "remove": "Quitar {{title}}",
+    "removeConfirm": "¿Quitar la tarea {{title}}? Tus soluciones se quedan.",
+    "removeConfirmTeacher": "¿Quitar la tarea {{title}} y las entregas importadas para ella?",
+    "student": {
+      "intro": "Importa el archivo de tarea que te envió tu docente, resuelve sus problemas como siempre y guarda una entrega para devolverla.",
+      "import": "Importar tarea…",
+      "emptyTitle": "Aún no hay tareas",
+      "emptyBody": "Cuando tu docente te envíe un archivo .kbclass, impórtalo aquí."
+    },
+    "handin": {
+      "name": "Tu nombre (como te conoce tu docente)",
+      "save": "Guardar entrega…",
+      "progress": "{{solved}} de {{total}} resueltos",
+      "saved_one": "Guardado {{path}} con {{count}} solución. Envíaselo a tu docente.",
+      "saved_other": "Guardado {{path}} con {{count}} soluciones. Envíaselo a tu docente."
+    },
+    "teacher": {
+      "intro": "Escribe una tarea, guárdala como archivo para tu clase y luego importa sus entregas. Cada diseño se vuelve a juzgar aquí, así que la tabla muestra lo que gana cada diseño.",
+      "new": "Tarea nueva",
+      "title": "Título",
+      "due": "Fecha de entrega (opcional)",
+      "note": "Nota para la clase (opcional)",
+      "problems_one": "Problemas ({{count}} elegido)",
+      "problems_other": "Problemas ({{count}} elegidos)",
+      "search": "Busca un problema o un giro",
+      "unpick": "Quitar {{name}}",
+      "lessons_one": "Lecciones para ver antes ({{count}} elegida)",
+      "lessons_other": "Lecciones para ver antes ({{count}} elegidas)",
+      "create": "Crear tarea",
+      "save": "Guardar archivo de tarea…",
+      "saved": "Guardado {{path}}. Envíaselo a tu clase.",
+      "import": "Importar entregas…",
+      "imported": "{{file}}: {{student}}, verificada.",
+      "importedMismatch": "{{file}}: {{student}}, pero un resultado declarado no coincide con lo que mide el diseño.",
+      "importFailed": "{{file}}: no importada ({{reason}})"
+    },
+    "results": {
+      "title_one": "Resultados ({{count}} entrega)",
+      "title_other": "Resultados ({{count}} entregas)",
+      "none": "Aún no hay entregas.",
+      "caption": "Resultados de {{title}}",
+      "student": "Estudiante",
+      "check": "Comprobación",
+      "verified": "Verificada",
+      "mismatch": "Declaraciones distintas",
+      "claimDiffers": "lo declarado difiere",
+      "missing": "Sin entregar",
+      "total": "Total",
+      "totalCell": "{{solved}}/{{total}} · {{score}} puntos"
+    }
   }
 }

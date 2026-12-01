@@ -1077,6 +1077,173 @@ async fn submissions(
     state.app()?.submissions(&id).await
 }
 
+// --- N6: classroom mode (files only; dialogs here) -------------------------------------
+
+use ka_app::classroom::{AssignmentDraft, AssignmentView, ClassResults, HandInImport};
+
+/// A file the user picks or names in a dialog with one extension. `None` when cancelled.
+async fn class_dialog(
+    app: tauri::AppHandle,
+    label: &'static str,
+    ext: &'static str,
+    save_as: Option<String>,
+) -> Res<Option<PathBuf>> {
+    use tauri_plugin_dialog::DialogExt;
+    let picked = tauri::async_runtime::spawn_blocking(move || {
+        let d = app.dialog().file().add_filter(label, &[ext]);
+        match save_as {
+            Some(name) => d.set_file_name(name).blocking_save_file(),
+            None => d.blocking_pick_file(),
+        }
+    })
+    .await
+    .map_err(|e| AppError::new(AppErrorCode::Internal, e.to_string()))?;
+    picked
+        .map(|p| {
+            p.into_path()
+                .map_err(|e| AppError::new(AppErrorCode::Internal, e.to_string()))
+        })
+        .transpose()
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn class_assignments(state: State<'_, AppState>, role: String) -> Res<Vec<AssignmentView>> {
+    state.app()?.assignments(&role).await
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn class_create(
+    state: State<'_, AppState>,
+    draft: AssignmentDraft,
+) -> Res<ka_core::classroom::Assignment> {
+    state.app()?.create_assignment(draft).await
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn class_delete(state: State<'_, AppState>, id: String, role: String) -> Res<()> {
+    state.app()?.delete_assignment(&id, &role).await
+}
+
+/// Save a teacher's assignment as a `.kbclass` file. `None` when cancelled.
+#[tauri::command]
+#[specta::specta]
+async fn class_save_assignment(
+    app: tauri::AppHandle,
+    state: State<'_, AppState>,
+    id: String,
+) -> Res<Option<String>> {
+    let svc = state.app()?;
+    let bytes = svc.assignment_file(&id).await?;
+    let Some(path) = class_dialog(
+        app,
+        "KataBox Arch assignment",
+        "kbclass",
+        Some(format!("{id}.kbclass")),
+    )
+    .await?
+    else {
+        return Ok(None);
+    };
+    std::fs::write(&path, bytes).map_err(AppError::from)?;
+    Ok(Some(path.to_string_lossy().into_owned()))
+}
+
+/// A student imports a `.kbclass` file. `None` when cancelled.
+#[tauri::command]
+#[specta::specta]
+async fn class_import_assignment(
+    app: tauri::AppHandle,
+    state: State<'_, AppState>,
+) -> Res<Option<AssignmentView>> {
+    let svc = state.app()?;
+    match class_dialog(app, "KataBox Arch assignment", "kbclass", None).await? {
+        Some(path) => Ok(Some(svc.import_assignment(&path).await?)),
+        None => Ok(None),
+    }
+}
+
+/// A student saves a hand-in (`.kbhandin`). `None` when cancelled; else the path and how
+/// many problems it holds.
+#[tauri::command]
+#[specta::specta]
+async fn class_save_handin(
+    app: tauri::AppHandle,
+    state: State<'_, AppState>,
+    assignment_id: String,
+    student: String,
+) -> Res<Option<(String, u32)>> {
+    let svc = state.app()?;
+    let (bytes, n) = svc.handin_file(&assignment_id, &student).await?;
+    let name: String = student
+        .chars()
+        .filter(|c| c.is_alphanumeric() || *c == ' ' || *c == '-')
+        .collect();
+    let suggested = format!("{} - {}.kbhandin", assignment_id, name.trim());
+    let Some(path) = class_dialog(app, "KataBox Arch hand-in", "kbhandin", Some(suggested)).await?
+    else {
+        return Ok(None);
+    };
+    std::fs::write(&path, bytes).map_err(AppError::from)?;
+    Ok(Some((path.to_string_lossy().into_owned(), n)))
+}
+
+/// A teacher imports hand-ins (several files at once); each is judged again. `None` when
+/// cancelled; a file that can't be imported says why in its row.
+#[tauri::command]
+#[specta::specta]
+async fn class_import_handins(
+    app: tauri::AppHandle,
+    state: State<'_, AppState>,
+) -> Res<Option<Vec<HandInImport>>> {
+    let svc = state.app()?;
+    use tauri_plugin_dialog::DialogExt;
+    let picked = tauri::async_runtime::spawn_blocking(move || {
+        app.dialog()
+            .file()
+            .add_filter("KataBox Arch hand-in", &["kbhandin"])
+            .blocking_pick_files()
+    })
+    .await
+    .map_err(|e| AppError::new(AppErrorCode::Internal, e.to_string()))?;
+    let Some(files) = picked else {
+        return Ok(None);
+    };
+    let mut out = Vec::new();
+    for f in files.into_iter().take(200) {
+        let path = f
+            .into_path()
+            .map_err(|e| AppError::new(AppErrorCode::Internal, e.to_string()))?;
+        let file = path
+            .file_name()
+            .map(|n| n.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        out.push(match svc.import_handin(&path).await {
+            Ok(r) => r,
+            Err(e) => HandInImport {
+                file,
+                student: None,
+                verified: false,
+                error: Some(
+                    serde_json::to_value(e.code)
+                        .ok()
+                        .and_then(|v| v.as_str().map(str::to_owned))
+                        .unwrap_or_default(),
+                ),
+            },
+        });
+    }
+    Ok(Some(out))
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn class_results(state: State<'_, AppState>, id: String) -> Res<ClassResults> {
+    state.app()?.class_results(&id).await
+}
+
 /// N5: the editor's drafts, newest first.
 #[tauri::command]
 #[specta::specta]
@@ -1417,6 +1584,14 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         author_import_design,
         author_verify,
         author_export,
+        class_assignments,
+        class_create,
+        class_delete,
+        class_save_assignment,
+        class_import_assignment,
+        class_save_handin,
+        class_import_handins,
+        class_results,
         save_design_doc,
         progress,
         list_samples,

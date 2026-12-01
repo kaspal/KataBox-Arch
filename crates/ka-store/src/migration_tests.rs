@@ -68,6 +68,12 @@ fn seeds(version: i64) -> Vec<String> {
                  ('pastebin', NULL, NULL, 1)"
                 .into(),
         ],
+        9 => vec![
+            "INSERT INTO class_assignments VALUES ('caching-1', 'student', '{\"title\":\"Cachés ñ\"}', 1700000021000),
+                 ('caching-1', 'teacher', '{\"title\":\"Cachés ñ\"}', 1700000022000)"
+                .into(),
+            "INSERT INTO class_handins VALUES ('caching-1', 'Ana Pérez', '{}', '[]', 1, 1700000023000, 1700000024000)".into(),
+        ],
         _ => vec![],
     }
 }
