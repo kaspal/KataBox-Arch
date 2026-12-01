@@ -6,6 +6,13 @@ All notable changes to KataBox Arch are recorded in this file. The format follow
 
 ## [Unreleased]
 
+### Added
+- **Cost against latency:** every judged run of a problem on one chart, from your first run. Passed runs are dots and
+  failed runs crosses; the cheapest passing run is ringed "Best". The budget and the p95 limit are dashed lines.
+  Once solved, the reference (a star) and the naive design (a square) join it. The same numbers are in a table. It
+  appears on the problem's Brief and in Progress › History, for any problem you have run. Runs now keep their p99 and
+  error rate too (`user.db` migration 0008, filled in for older runs from their judgement; ADR 0017).
+
 ## [0.3.0] - 2026-11-30
 
 Eighty-five new problems, which doubles the catalogue to 170. Every problem that shipped in 0.2.1 grades exactly as

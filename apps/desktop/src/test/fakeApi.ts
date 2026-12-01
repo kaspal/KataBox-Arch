@@ -1,7 +1,7 @@
 // An in-memory backend with the same shape as `api`, for UI tests. The registry is the
 // fixture Rust exports (`src/test/fixtures/registry.json`), so tests see the real data.
 import { vi } from "vitest";
-import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, History, HistoryItem, AboutInfo, BackupStatus, ImportPreview, ImportResult, TransferCounts, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult } from "@/bindings";
+import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, History, HistoryItem, AboutInfo, BackupStatus, ImportPreview, ImportResult, TransferCounts, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult, TradeOff } from "@/bindings";
 import { FAKE_BRIEF, FAKE_REFERENCE, fakeJudgement } from "@/test/fakeProblems";
 import { fakeFrames } from "@/test/fakeFrames";
 import { FAKE_SAMPLE, FAKE_SAMPLE_SUMMARY } from "@/test/fakeSamples";
@@ -211,10 +211,27 @@ export function createFakeApi(opts: FakeOptions = {}) {
         latency_score: judgement.score.latency,
         cost_usd: judgement.cost_month,
         p95_ms: judgement.tests[0].p95_ms,
+        p99_ms: judgement.tests[0].p99_ms,
+        error_rate: judgement.tests[0].error_rate,
       });
       return { submission_id: submissionsCount, judgement, first_solve: first, best_score: problemState.best_score ?? 0 };
     }),
     submissions: vi.fn(async () => [...submitted]),
+    // N1: the cost vs latency chart; the designs' points once solved.
+    tradeOff: vi.fn(async (id: string): Promise<TradeOff> => ({
+      problem_id: id,
+      title: FAKE_BRIEF.summary.title_en,
+      title_es: FAKE_BRIEF.summary.title_es,
+      budget_usd: FAKE_BRIEF.nfr.budget_usd,
+      p95_ms: FAKE_BRIEF.nfr.p95_ms,
+      p99_ms: null,
+      error_rate: 0.01,
+      runs: submitted.filter((x) => x.problem_id === id),
+      points:
+        problemState.status === "solved"
+          ? { reference: { cost_usd: 1600, p95_ms: 24.5, p99_ms: 51, error_rate: 0 }, naive: { cost_usd: 700, p95_ms: 2400, p99_ms: 4900, error_rate: 0.12 } }
+          : null,
+    })),
     listGuide: vi.fn(async () =>
       FAKE_GUIDE.map((e) => ({ kind: e.kind, one_liner: e.one_liner, one_liner_es: e.one_liner_es, read: read.has(e.kind) })),
     ),
@@ -300,7 +317,7 @@ export function createFakeApi(opts: FakeOptions = {}) {
     // U1: Progress → History.
     history: vi.fn(async (): Promise<History> => ({
       runs: problemState.status
-        ? [{ id: 7, problem_id: FAKE_BRIEF.summary.id, created_at: Date.UTC(2026, 10, 29, 15), verdict: problemState.status === "solved" ? "accepted" : "slo_breach", score: problemState.status === "solved" ? 92 : 40, correctness: 0, cost_score: 0, latency_score: 0, cost_usd: 0, p95_ms: 0 }]
+        ? [{ id: 7, problem_id: FAKE_BRIEF.summary.id, created_at: Date.UTC(2026, 10, 29, 15), verdict: problemState.status === "solved" ? "accepted" : "slo_breach", score: problemState.status === "solved" ? 92 : 40, correctness: 0, cost_score: 0, latency_score: 0, cost_usd: 0, p95_ms: 0, p99_ms: null, error_rate: null }]
         : [],
       lessons: opts.history?.lessons ?? [],
       interviews: opts.history?.interviews ?? [],

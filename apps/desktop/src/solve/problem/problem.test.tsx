@@ -238,10 +238,15 @@ describe("solving a problem", () => {
     await user.keyboard("{Escape}");
     await waitFor(() => expect(screen.queryByTestId("compare")).not.toBeInTheDocument());
     await user.keyboard("{Escape}");
-    // The Brief's solved section: Compare again, and where the accepted designs sit.
+    // The Brief's solved section: Compare again, and (N1) every run on cost and latency with
+    // the budget and p95 lines, the best run, and the reference and naive designs.
     const brief = await screen.findByTestId("brief");
-    expect(await within(brief).findByTestId("chart-best")).toHaveTextContent("Your cheapest accepted design: $1,850 a month at 31.2 ms p95 (1 accepted).");
-    expect(within(brief).getByTestId("chart-reference")).toHaveTextContent("The reference: $1,600 a month at 24.5 ms p95.");
+    expect(await within(brief).findByTestId("tradeoff-best-text")).toHaveTextContent("Your best run (the cheapest that passed): $1,850 · p95 31.2 ms");
+    expect(within(brief).getAllByTestId("tradeoff-run")).toHaveLength(1);
+    expect(within(brief).getByTestId("tradeoff-reference")).toBeInTheDocument();
+    expect(within(brief).getByTestId("tradeoff-naive")).toBeInTheDocument();
+    expect(within(brief).getByTestId("tradeoff-budget")).toHaveTextContent("Budget");
+    expect(within(brief).getByTestId("tradeoff-slo")).toHaveTextContent("p95 limit");
     expect(within(brief).getByRole("button", { name: "Compare with reference" })).toBeInTheDocument();
   });
 });

@@ -1077,6 +1077,13 @@ async fn submissions(
     state.app()?.submissions(&id).await
 }
 
+/// N1: a problem's cost vs latency chart.
+#[tauri::command]
+#[specta::specta]
+async fn trade_off(state: State<'_, AppState>, id: String) -> Res<ka_app::problems::TradeOff> {
+    state.app()?.trade_off(&id).await
+}
+
 /// Solved and attempted per difficulty, the streak (from the user's `today`) and what next.
 #[tauri::command]
 #[specta::specta]
@@ -1216,6 +1223,7 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         interview_debrief,
         submit_challenge,
         submissions,
+        trade_off,
         progress,
         list_samples,
         sample,

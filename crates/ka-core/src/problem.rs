@@ -273,3 +273,24 @@ error_rate = 0.001
         assert!(toml::from_str::<ProblemDef>(&bad).is_err());
     }
 }
+
+/// N1: one design's place on the cost vs latency chart, measured on a problem's first test.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+#[cfg_attr(feature = "specta", derive(specta::Type))]
+#[serde(deny_unknown_fields)]
+pub struct DesignPoint {
+    pub cost_usd: f64,
+    pub p95_ms: f64,
+    pub p99_ms: f64,
+    pub error_rate: f64,
+}
+
+/// N1: the reference and naive designs' points, built into `content.db` as `docs` rows of
+/// kind `points` (no schema change, so installed packs' databases keep opening).
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+#[cfg_attr(feature = "specta", derive(specta::Type))]
+#[serde(deny_unknown_fields)]
+pub struct ProblemPoints {
+    pub reference: DesignPoint,
+    pub naive: DesignPoint,
+}

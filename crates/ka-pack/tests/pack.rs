@@ -185,6 +185,16 @@ fn a_valid_problem_loads_validates_and_builds() {
     assert_eq!(row.difficulty, "easy");
     assert!(row.ref_cost > 0.0);
     assert!(row.ref_p95_ms > 0.0);
+    // N1: the reference and naive designs' points, as a docs row (no schema change).
+    let pts = data
+        .docs
+        .iter()
+        .find(|d| d.kind == "points" && d.id == row.id)
+        .expect("points row");
+    let pts: ka_core::problem::ProblemPoints = serde_json::from_str(&pts.json).unwrap();
+    assert_eq!(pts.reference.cost_usd, row.ref_cost);
+    assert_eq!(pts.reference.p95_ms, row.ref_p95_ms);
+    assert!(pts.naive.cost_usd > 0.0 && pts.naive.p99_ms >= pts.naive.p95_ms);
     assert!(
         data.meta
             .iter()

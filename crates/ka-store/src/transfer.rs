@@ -407,9 +407,13 @@ impl UserDb {
                 continue;
             }
             sqlx::query(
+                // N1: the run summary columns come from the judgement, as migration 0008 did, so
+                // the export format (v1) doesn't change.
                 "INSERT INTO submissions (problem_id, created_at, design, verdict, score, correctness,
-                 cost_score, latency_score, cost_usd, p95_ms, results)
-                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                 cost_score, latency_score, cost_usd, p95_ms, results, p99_ms, error_rate)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11,
+                   CASE WHEN json_valid(?11) THEN json_extract(?11, '$.tests[0].p99_ms') END,
+                   CASE WHEN json_valid(?11) THEN json_extract(?11, '$.tests[0].error_rate') END)",
             )
             .bind(&s.problem_id)
             .bind(s.created_at)
@@ -762,6 +766,8 @@ mod tests {
             latency_score: 0,
             cost_usd: 100.0,
             p95_ms: 20.0,
+            p99_ms: 35.0,
+            error_rate: 0.0,
             results: "{}".into(),
             solved,
             local_day: day.into(),

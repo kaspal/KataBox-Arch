@@ -191,6 +191,25 @@ pub struct ReferencePoint {
     pub p95_ms: f64,
 }
 
+/// N1: a problem's cost vs latency chart. Every judged run (submission) on the first test,
+/// the limits it is judged against, and once solved the reference and naive designs.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[cfg_attr(feature = "specta", derive(specta::Type))]
+pub struct TradeOff {
+    pub problem_id: String,
+    pub title: String,
+    pub title_es: String,
+    pub budget_usd: f64,
+    /// The first test's limits (the problem's, unless the test overrides them).
+    pub p95_ms: Option<f64>,
+    pub p99_ms: Option<f64>,
+    pub error_rate: Option<f64>,
+    /// Newest first.
+    pub runs: Vec<ka_store::SubmissionSummary>,
+    /// Only once solved (the reference is part of the editorial); None for packs and replays.
+    pub points: Option<ka_core::problem::ProblemPoints>,
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 pub struct SubmitResult {
@@ -510,6 +529,43 @@ impl App {
         self.user.submissions(id).await.map_err(store)
     }
 
+    /// N1: the cost vs latency chart of a problem.
+    pub async fn trade_off(&self, id: &str) -> Result<TradeOff> {
+        let row = self.problem_row(id).await?;
+        let def: ProblemDef = serde_json::from_str(&row.def).map_err(bad_content)?;
+        let solved = self
+            .user
+            .problem_statuses()
+            .await
+            .map_err(store)?
+            .iter()
+            .any(|s| s.problem_id == id && s.status == "solved");
+        let limits = def
+            .tests
+            .first()
+            .map(|t| def.pass_for(t))
+            .unwrap_or_default();
+        let points = if solved && !id.contains("--") {
+            match self.content()?.doc("points", id).await.map_err(store)? {
+                Some(doc) => Some(serde_json::from_str(&doc.json).map_err(bad_content)?),
+                None => None,
+            }
+        } else {
+            None
+        };
+        Ok(TradeOff {
+            problem_id: id.into(),
+            title: row.title_en.clone(),
+            title_es: row.title_es.clone(),
+            budget_usd: def.nfr.budget_usd,
+            p95_ms: limits.p95_ms,
+            p99_ms: limits.p99_ms,
+            error_rate: limits.error_rate,
+            runs: self.user.submissions(id).await.map_err(store)?,
+            points,
+        })
+    }
+
     pub async fn record_problem_run(&self, id: &str) -> Result<()> {
         self.user.record_run(id).await.map_err(store)
     }
@@ -532,6 +588,10 @@ impl App {
             .and_then(|v| v.as_str().map(str::to_owned))
             .unwrap_or_default();
         let p95 = judgement.tests.first().map_or(0.0, |t| t.p95_ms);
+        let (p99, error_rate) = judgement
+            .tests
+            .first()
+            .map_or((0.0, 0.0), |t| (t.p99_ms, t.error_rate));
         let design_json = serde_json::to_string(design)
             .map_err(|e| AppError::new(AppErrorCode::Internal, e.to_string()))?;
         let results = serde_json::to_string(&judgement)
@@ -548,6 +608,8 @@ impl App {
                 latency_score: i64::from(judgement.score.latency),
                 cost_usd: judgement.cost_month,
                 p95_ms: p95,
+                p99_ms: p99,
+                error_rate,
                 results,
                 solved,
                 local_day: local_day.into(),
@@ -775,7 +837,13 @@ error_rate = 0.001
                 patterns: vec![],
                 decide: vec![],
                 glossary: vec![],
-                docs: vec![],
+                docs: vec![ka_store::DocRow {
+                    kind: "points".into(),
+                    id: "demo".into(),
+                    json: r#"{"reference":{"cost_usd":500.0,"p95_ms":30.0,"p99_ms":55.0,"error_rate":0.0},
+                        "naive":{"cost_usd":210.0,"p95_ms":900.0,"p99_ms":2400.0,"error_rate":0.08}}"#
+                        .into(),
+                }],
             },
         )
         .await
@@ -882,6 +950,33 @@ error_rate = 0.001
         assert_eq!(p.streak, 1);
         assert_eq!(p.recommended, None);
         assert!(app.problem_brief("nope").await.is_err());
+    }
+
+    #[tokio::test]
+    async fn the_trade_off_chart_shows_runs_and_after_solving_the_designs() {
+        // N1: every judged run with its first-test summary; the reference and naive points
+        // only once solved (they would give the answer away).
+        let app = app().await;
+        let t = app.trade_off("demo").await.unwrap();
+        assert!(t.runs.is_empty() && t.points.is_none());
+        let def: ProblemDef = toml::from_str(PROBLEM).unwrap();
+        assert_eq!(t.budget_usd, def.nfr.budget_usd);
+        assert_eq!(t.p95_ms, Some(def.nfr.p95_ms));
+
+        let (def, ref_cost) = app.problem_for_judging("demo").await.unwrap();
+        let j = judge_design(&def, &design(), app.registry(), ref_cost);
+        let first = j.tests[0].clone();
+        app.record_submission(&design(), j, "2026-11-22")
+            .await
+            .unwrap();
+        let t = app.trade_off("demo").await.unwrap();
+        assert_eq!(t.runs.len(), 1);
+        assert_eq!(t.runs[0].p99_ms, Some(first.p99_ms));
+        assert_eq!(t.runs[0].error_rate, Some(first.error_rate));
+        let pts = t.points.expect("solved: the designs show");
+        assert_eq!(pts.reference.p99_ms, 55.0);
+        assert_eq!(pts.naive.error_rate, 0.08);
+        assert!(app.trade_off("nope").await.is_err());
     }
 
     struct Collect(std::sync::mpsc::Sender<Vec<u8>>);

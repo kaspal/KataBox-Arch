@@ -121,8 +121,13 @@ pub fn build_content(
     let hash =
         content_hash(root).map_err(|e| vec![issue(root.display().to_string(), e.to_string())])?;
     let mut rows = Vec::new();
+    let mut points = Vec::new();
     for p in &problems {
         rows.push(p.row(registry).map_err(|m| vec![issue(p.dir.clone(), m)])?);
+        points.push(
+            p.points_doc(registry)
+                .map_err(|m| vec![issue(p.dir.clone(), m)])?,
+        );
     }
     let mut sample_rows = Vec::new();
     for s in &samples {
@@ -173,7 +178,10 @@ pub fn build_content(
             .collect::<Result<_, _>>()
             .map_err(|m| vec![issue("guide", m)])?,
         docs: practice::practice_docs(&practice, registry)
-            .map_err(|m| vec![issue("practice", m)])?,
+            .map_err(|m| vec![issue("practice", m)])?
+            .into_iter()
+            .chain(points)
+            .collect(),
     })
 }
 

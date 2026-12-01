@@ -12,6 +12,7 @@ export const queryKeys = {
   brief: (id: string) => ["problem-brief", id] as const,
   progress: ["progress"] as const,
   submissions: (id: string) => ["submissions", id] as const,
+  tradeOff: (id: string) => ["tradeOff", id] as const,
   samples: ["samples"] as const,
   guide: ["guide"] as const,
   guidePage: (kind: string) => ["guide", kind] as const,
@@ -46,6 +47,11 @@ export function useProblemBrief(id: string) {
 
 export function useSubmissions(id: string) {
   return useQuery({ queryKey: queryKeys.submissions(id), queryFn: () => api.submissions(id) });
+}
+
+/** N1: a problem's cost vs latency chart (null id: nothing to load). */
+export function useTradeOff(id: string | null) {
+  return useQuery({ queryKey: queryKeys.tradeOff(id ?? ""), queryFn: () => api.tradeOff(id!), enabled: !!id });
 }
 
 export function useGuide() {

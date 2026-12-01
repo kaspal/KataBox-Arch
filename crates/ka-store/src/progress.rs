@@ -19,6 +19,9 @@ pub struct NewSubmission {
     pub latency_score: i64,
     pub cost_usd: f64,
     pub p95_ms: f64,
+    /// N1: the first test's p99 and error rate.
+    pub p99_ms: f64,
+    pub error_rate: f64,
     pub results: String,
     /// Every test Accepted.
     pub solved: bool,
@@ -39,6 +42,10 @@ pub struct SubmissionSummary {
     pub latency_score: i64,
     pub cost_usd: f64,
     pub p95_ms: f64,
+    /// N1 (migration 0008): the first test's p99 and error rate; None for a run stored before
+    /// whose judgement lacked them.
+    pub p99_ms: Option<f64>,
+    pub error_rate: Option<f64>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -91,11 +98,13 @@ fn summary(r: &sqlx::sqlite::SqliteRow) -> Result<SubmissionSummary> {
         latency_score: r.try_get("latency_score")?,
         cost_usd: r.try_get("cost_usd")?,
         p95_ms: r.try_get("p95_ms")?,
+        p99_ms: r.try_get("p99_ms")?,
+        error_rate: r.try_get("error_rate")?,
     })
 }
 
 const SUMMARY_COLUMNS: &str = "id, problem_id, created_at, verdict, score, correctness, \
-    cost_score, latency_score, cost_usd, p95_ms";
+    cost_score, latency_score, cost_usd, p95_ms, p99_ms, error_rate";
 
 impl UserDb {
     /// Store a submission and update the problem's status (solved once any submission is
@@ -111,8 +120,8 @@ impl UserDb {
         let mut tx = self.pool.begin().await?;
         let id: i64 = sqlx::query_scalar(
             "INSERT INTO submissions (problem_id, created_at, design, verdict, score, correctness,
-             cost_score, latency_score, cost_usd, p95_ms, results)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id",
+             cost_score, latency_score, cost_usd, p95_ms, results, p99_ms, error_rate)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id",
         )
         .bind(&s.problem_id)
         .bind(now)
@@ -125,6 +134,8 @@ impl UserDb {
         .bind(s.cost_usd)
         .bind(s.p95_ms)
         .bind(&s.results)
+        .bind(s.p99_ms)
+        .bind(s.error_rate)
         .fetch_one(&mut *tx)
         .await?;
         sqlx::query(
@@ -390,6 +401,8 @@ mod tests {
             latency_score: 0,
             cost_usd: 1200.0,
             p95_ms: 42.0,
+            p99_ms: 80.0,
+            error_rate: 0.001,
             results: "{\"tests\":[]}".into(),
             solved,
             local_day: day.into(),

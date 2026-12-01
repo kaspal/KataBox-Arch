@@ -12,12 +12,12 @@ import { RelatedInKatabox } from "@/guide/RelatedInKatabox";
 import { formatMs, percentileLabel } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
-import { queryKeys, useDrills, useEstimateStatuses, useSubmissions } from "@/lib/queries";
+import { queryKeys, useDrills, useEstimateStatuses, useTradeOff } from "@/lib/queries";
 import { EstimateDrill } from "@/practice/EstimateDrill";
 import { DifficultyBadge, problemNumber, StatusMark, useLocalized } from "@/pages/Problems";
 import { toDesign, useEditor } from "@/solve/store";
 import { CompareButton } from "@/solve/compare/CompareButton";
-import { CostSpeedChart } from "@/solve/problem/CostSpeedChart";
+import { TradeOffChart } from "@/solve/problem/TradeOffChart";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -226,7 +226,7 @@ export function BriefPanel({ brief }: { brief: ProblemBrief }) {
           </Button>
         )}
       </Section>
-      {brief.solved && <SolvedSection brief={brief} />}
+      <RunsSection brief={brief} />
       {brief.solved && (loc.es ? brief.editorial_es : brief.editorial_en) && (
         <Section title={t("brief.editorial")}>
           <Markdown trust={trust}>{(loc.es ? brief.editorial_es : brief.editorial_en) ?? ""}</Markdown>
@@ -277,14 +277,16 @@ function EstimateFirst({ problemId }: { problemId: string }) {
   );
 }
 
-/** Once solved: compare with the reference, and where your accepted designs sit on cost and speed. */
-function SolvedSection({ brief }: { brief: ProblemBrief }) {
+/** N1: where your judged runs sit on cost and latency (from the first one), and once solved a
+ * comparison with the reference, whose design and the naive one join the chart. */
+function RunsSection({ brief }: { brief: ProblemBrief }) {
   const { t } = useTranslation();
-  const subs = useSubmissions(brief.summary.id);
+  const chart = useTradeOff(brief.summary.id);
+  if (!brief.solved && !chart.data?.runs.length) return null;
   return (
-    <Section title={t("brief.compare")}>
-      {brief.reference && <CompareButton reference={brief.reference} />}
-      <CostSpeedChart submissions={subs.data ?? []} reference={brief.reference_point} />
+    <Section title={t(brief.solved ? "brief.compare" : "tradeoff.title")}>
+      {brief.solved && brief.reference && <CompareButton reference={brief.reference} />}
+      {chart.data && <TradeOffChart data={chart.data} />}
     </Section>
   );
 }
