@@ -136,3 +136,20 @@ Four gaps the backlog carried since M7b. Each was to be modelled only if it fits
   instance and a new failure ("session lost"); left out rather than approximated.
 - **Tests:** `s6_a_worker_that_batches_its_archive_writes_pays_one_put_per_batch_and_waits_for_it`
   (`ka-sim/tests/billing.rs`).
+
+### S7 · Authoring tools
+- **`seeds` worst-% covers every limit.** It used to read only p95 and error limits, so a reference one seed away
+  from a job deadline, a stale-read limit or a connected share looked safe. `ka_judge::limit_use` reads every limit
+  the verdict checks (ceilings as measured ÷ limit; floors such as availability and connected share as the
+  shortfall against the allowed one; a deadline as the slowest job ÷ the deadline; zero limits as 0 or infinity),
+  and `seeds` prints the closest one with its kind, e.g. `worst 77% (job_deadline)`. The judged verdicts don't
+  change: this is a read of the same run.
+- **`--problems` loads only those folders** in `seeds`, `try` and `challenge`, so a draft elsewhere that doesn't
+  load yet no longer blocks them. `validate` still loads every problem (samples, the Guide and unique numbers read
+  the whole list).
+- **`try` shows per-lane busy** for cards with partitions or shards (NoSQL, SQL/search/vector shards, streams):
+  the busiest three, the mean and the idle count, from `Engine::lane_busy` through `ka_sim::simulate_with_lanes`.
+  A hot key that fills one partition while the card's average looks idle is now visible while tuning. Not part of
+  `RunResult`, so the app and `bindings.ts` are unchanged.
+- **Tests:** `s7_every_limit_kind_reads_as_a_share_of_its_limit` (`ka-judge/tests/limit_use.rs`) and
+  `s7_problems_only_loads_the_named_folders_and_ignores_a_broken_draft_elsewhere` (`ka-pack/tests/pack.rs`).

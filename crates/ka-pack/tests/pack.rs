@@ -329,3 +329,23 @@ fn run_checks_judge_the_reference_and_the_naive_design() {
         "{issues:#?}"
     );
 }
+
+#[test]
+fn s7_problems_only_loads_the_named_folders_and_ignores_a_broken_draft_elsewhere() {
+    let root = temp("only");
+    write_problem(&root, "demo", TOML);
+    let draft = write_problem(
+        &root,
+        "draft",
+        &TOML.replace("id = \"demo\"", "id = \"draft\""),
+    );
+    std::fs::remove_file(draft.join("naive.kbarch")).unwrap();
+    assert!(
+        load_problems(&root, &registry()).is_err(),
+        "the draft breaks a full load"
+    );
+    let only = ["demo".to_string()];
+    let p = ka_pack::problems::load_problems_only(&root, &registry(), Some(&only)).unwrap();
+    assert_eq!(p.len(), 1);
+    assert_eq!(p[0].def.id, "demo");
+}

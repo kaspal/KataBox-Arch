@@ -115,7 +115,11 @@ fn main() -> ExitCode {
                 .iter()
                 .find_map(|a| a.strip_prefix("evals=").and_then(|v| v.parse().ok()))
                 .unwrap_or(400);
-            let mut problems = match load_problems(&args.content, &registry) {
+            let mut problems = match ka_pack::problems::load_problems_only(
+                &args.content,
+                &registry,
+                args.problems.as_deref(),
+            ) {
                 Ok(p) => p,
                 Err(issues) => return report(&issues),
             };
@@ -246,7 +250,11 @@ fn main() -> ExitCode {
                 .iter()
                 .find_map(|a| a.strip_prefix("n=").and_then(|v| v.parse().ok()))
                 .unwrap_or(20);
-            let mut problems = match load_problems(&args.content, &registry) {
+            let mut problems = match ka_pack::problems::load_problems_only(
+                &args.content,
+                &registry,
+                args.problems.as_deref(),
+            ) {
                 Ok(p) => p,
                 Err(issues) => return report(&issues),
             };
@@ -263,11 +271,13 @@ fn main() -> ExitCode {
             let mut weak = 0;
             for p in &problems {
                 // Per test: reference passes, naive fails, and the reference's worst use of
-                // its p95 and error limits (1.0 = at the limit).
+                // any of its limits (1.0 = at the limit; S7: every limit kind the verdict
+                // checks, `ka_judge::limit_use`), with the kind that came closest.
                 let tests = p.def.tests.len();
                 let mut ref_pass = vec![0usize; tests];
                 let mut naive_fail = vec![0usize; tests];
                 let mut worst = vec![0.0f64; tests];
+                let mut worst_kind = vec![""; tests];
                 let mut naive_hidden_fail = 0usize;
                 for k in 0..n {
                     let mut def = p.def.clone();
@@ -275,7 +285,12 @@ fn main() -> ExitCode {
                         def.id = format!("{}~{k}", p.def.id);
                     }
                     let first = ka_judge::judge(&def, &p.reference, &registry, 1.0);
-                    let r = ka_judge::judge(&def, &p.reference, &registry, first.cost_month);
+                    let (r, uses) = ka_judge::judge_with_margins(
+                        &def,
+                        &p.reference,
+                        &registry,
+                        first.cost_month,
+                    );
                     let nv = ka_judge::judge(&def, &p.naive, &registry, first.cost_month);
                     for (i, t) in r.tests.iter().enumerate() {
                         if t.verdict == ka_judge::Verdict::Accepted {
@@ -291,15 +306,12 @@ fn main() -> ExitCode {
                                 t.lost
                             );
                         }
-                        let l = &t.limits;
-                        let mut m = 0.0f64;
-                        if let Some(lim) = l.p95_ms.filter(|x| *x > 0.0) {
-                            m = m.max(t.p95_ms / lim);
+                        for u in uses.get(i).into_iter().flatten() {
+                            if u.used > worst[i] {
+                                worst[i] = u.used;
+                                worst_kind[i] = u.kind;
+                            }
                         }
-                        if let Some(lim) = l.error_rate.filter(|x| *x > 0.0) {
-                            m = m.max(t.error_rate / lim);
-                        }
-                        worst[i] = worst[i].max(m);
                     }
                     for (i, t) in nv.tests.iter().enumerate() {
                         if t.verdict != ka_judge::Verdict::Accepted {
@@ -322,10 +334,11 @@ fn main() -> ExitCode {
                     .enumerate()
                     .map(|(i, t)| {
                         format!(
-                            "{} ref {}/{n} worst {:.0}% naive-fails {}/{n}",
+                            "{} ref {}/{n} worst {:.0}%{} naive-fails {}/{n}",
                             t.id,
                             ref_pass[i],
                             worst[i] * 100.0,
+                            kind_note(worst_kind[i]),
                             naive_fail[i]
                         )
                     })
@@ -348,24 +361,24 @@ fn main() -> ExitCode {
                     let twisted = ka_core::twist::apply_twist(&p.def, tw);
                     let mut passed = 0usize;
                     let mut worst = 0.0f64;
+                    let mut worst_kind = "";
                     for k in 0..n {
                         let mut def = twisted.clone();
                         if k > 0 {
                             def.id = format!("{}~{k}", twisted.id);
                         }
                         let first = ka_judge::judge(&def, design, &registry, 1.0);
-                        let j = ka_judge::judge(&def, design, &registry, first.cost_month);
+                        let (j, uses) =
+                            ka_judge::judge_with_margins(&def, design, &registry, first.cost_month);
                         if j.verdict == ka_judge::Verdict::Accepted {
                             passed += 1;
                         } else if args.verbose {
                             println!("  {} seed {k}: {}", twisted.id, ka_pack::run::summary(&j));
                         }
-                        for t in &j.tests {
-                            if let Some(lim) = t.limits.p95_ms.filter(|x| *x > 0.0) {
-                                worst = worst.max(t.p95_ms / lim);
-                            }
-                            if let Some(lim) = t.limits.error_rate.filter(|x| *x > 0.0) {
-                                worst = worst.max(t.error_rate / lim);
+                        for u in uses.iter().flatten() {
+                            if u.used > worst {
+                                worst = u.used;
+                                worst_kind = u.kind;
                             }
                         }
                     }
@@ -373,10 +386,11 @@ fn main() -> ExitCode {
                         weak += 1;
                     }
                     println!(
-                        "{}: {} twist reference {passed}/{n} worst {:.0}%",
+                        "{}: {} twist reference {passed}/{n} worst {:.0}%{}",
                         twisted.id,
                         if passed == n { "ok" } else { "WEAK" },
-                        worst * 100.0
+                        worst * 100.0,
+                        kind_note(worst_kind)
                     );
                 }
             }
@@ -507,7 +521,11 @@ fn main() -> ExitCode {
                 eprintln!("try needs --problems a,b\n{USAGE}");
                 return ExitCode::FAILURE;
             };
-            let mut problems = match load_problems(&args.content, &registry) {
+            let mut problems = match ka_pack::problems::load_problems_only(
+                &args.content,
+                &registry,
+                args.problems.as_deref(),
+            ) {
                 Ok(p) => p,
                 Err(issues) => return report(&issues),
             };
@@ -530,7 +548,13 @@ fn main() -> ExitCode {
             for p in &problems {
                 for t in &p.def.tests {
                     for (name, d) in [("reference", &p.reference), ("naive", &p.naive)] {
-                        if let Ok(r) = ka_judge::run_test(&p.def, t, d, &registry) {
+                        if let Ok((r, lanes)) = ka_sim::simulate_with_lanes(
+                            d,
+                            &registry,
+                            &p.def.scenario(t),
+                            ka_judge::test_seed(&p.def.id, &t.id),
+                            &ka_judge::options_for(&p.def, t),
+                        ) {
                             let cards = r
                                 .nodes
                                 .iter()
@@ -550,6 +574,13 @@ fn main() -> ExitCode {
                                 .collect::<Vec<_>>()
                                 .join(", ");
                             println!("  {name} cards ({}): {cards}", t.id);
+                            // S7: a card with partitions or shards shows how evenly they work
+                            // (a hot key fills one lane while the card's average looks idle).
+                            for (n, l) in r.nodes.iter().zip(&lanes) {
+                                if l.len() > 1 {
+                                    println!("    {}", lane_line(&n.id, l));
+                                }
+                            }
                         }
                     }
                 }
@@ -946,4 +977,33 @@ fn main() -> ExitCode {
             ExitCode::FAILURE
         }
     }
+}
+
+/// S7: the limit kind a `seeds` worst-% belongs to, as " (kind)" (nothing when no limit
+/// was used).
+fn kind_note(kind: &str) -> String {
+    if kind.is_empty() {
+        String::new()
+    } else {
+        format!(" ({kind})")
+    }
+}
+
+/// S7: one card's lanes for `try`: the busiest three, the mean, and how many are idle.
+fn lane_line(id: &str, lanes: &[f64]) -> String {
+    let mut by_busy: Vec<(usize, f64)> = lanes.iter().copied().enumerate().collect();
+    by_busy.sort_by(|a, b| b.1.total_cmp(&a.1).then(a.0.cmp(&b.0)));
+    let top = by_busy
+        .iter()
+        .take(3)
+        .map(|(i, u)| format!("#{i} {:.0}%", u * 100.0))
+        .collect::<Vec<_>>()
+        .join(", ");
+    let mean = lanes.iter().sum::<f64>() / lanes.len() as f64;
+    let idle = lanes.iter().filter(|u| **u < 0.01).count();
+    format!(
+        "{id} lanes ({}): busiest {top}; mean {:.0}%; idle {idle}",
+        lanes.len(),
+        mean * 100.0
+    )
 }

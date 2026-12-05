@@ -952,6 +952,28 @@ impl Engine {
         &self.c
     }
 
+    /// S7 (0.5.0), authoring tools: each card's per-lane busy share so far (a NoSQL
+    /// partition, a SQL, search or vector shard, a stream partition; one entry for cards
+    /// without lanes), over the time elapsed and the lane's servers now.
+    pub fn lane_busy(&self) -> Vec<Vec<f64>> {
+        let now = self.now;
+        let elapsed = now.min(self.c.duration_us).max(1) as f64;
+        self.nodes
+            .iter()
+            .map(|rt| {
+                let servers = f64::from(rt.lane_servers.max(1));
+                rt.lanes
+                    .iter()
+                    .map(|l| {
+                        let busy = l.busy_integral
+                            + f64::from(l.busy) * now.saturating_sub(l.busy_since) as f64;
+                        (busy / (servers * elapsed)).min(1.0)
+                    })
+                    .collect()
+            })
+            .collect()
+    }
+
     /// The state of every card now, and the last completed second.
     pub fn snapshot(&self) -> Snapshot {
         let c = &self.c;

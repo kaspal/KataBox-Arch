@@ -120,6 +120,17 @@ fn sections(md: &str) -> usize {
 
 /// Read every problem folder under `root/problems`. Missing or unreadable files are issues.
 pub fn load_problems(root: &Path, registry: &Registry) -> Result<Vec<ProblemDir>, Vec<Issue>> {
+    load_problems_only(root, registry, None)
+}
+
+/// S7 (0.5.0): `load_problems`, reading only the folders named in `only` (a problem's folder
+/// is its id). Authoring commands that judge a few problems (`seeds`, `try`, `challenge`)
+/// no longer parse the other 169, nor stop on a draft elsewhere that doesn't load yet.
+pub fn load_problems_only(
+    root: &Path,
+    registry: &Registry,
+    only: Option<&[String]>,
+) -> Result<Vec<ProblemDir>, Vec<Issue>> {
     let base = root.join("problems");
     if !base.exists() {
         return Ok(Vec::new());
@@ -129,6 +140,7 @@ pub fn load_problems(root: &Path, registry: &Registry) -> Result<Vec<ProblemDir>
         .filter_map(|e| e.ok())
         .filter(|e| e.path().is_dir())
         .map(|e| e.file_name().to_string_lossy().into_owned())
+        .filter(|name| only.is_none_or(|o| o.iter().any(|x| x == name)))
         .collect();
     dirs.sort();
     let mut out = Vec::new();
