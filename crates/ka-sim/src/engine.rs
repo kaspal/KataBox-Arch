@@ -245,6 +245,8 @@ struct Req {
     /// (`record_response`), and whether it leads a coalesced miss there (`stampede_guard`).
     cdn_fill: u32,
     cdn_leads: bool,
+    /// S4 (0.5.0): the first card a client's request reached (its answer's egress).
+    first_hop: u32,
 }
 
 /// S4: no job.
@@ -492,6 +494,8 @@ pub struct Engine {
     /// S3 (0.5.0) bounded staleness: per key, its latest write at least `stale_after_s` old
     /// (each write arrives here that much later, `Ev::SeenWrite`).
     seen_write: Vec<i64>,
+    /// S4 (0.5.0): per request type, the KB its answer carries to the client.
+    resp_kb: Vec<f64>,
     /// Autoscaling: a decision waiting for its delay, per group.
     scale_pending: Vec<bool>,
     /// Network splits in progress.
@@ -783,6 +787,18 @@ impl Engine {
             cache_nodes_prev: vec![Vec::new(); c.scenario.chaos.len()],
             last_write: Vec::new(),
             seen_write: Vec::new(),
+            resp_kb: c
+                .types
+                .iter()
+                .map(|t| {
+                    let r = &t.route;
+                    let writes = r.entry.as_ref().is_some_and(|e| e.writes())
+                        || r.segments
+                            .iter()
+                            .any(|g| g.calls.iter().any(|s| s.writes()));
+                    if writes { 0.0 } else { t.def.value_kb.max(0.0) }
+                })
+                .collect(),
             scale_pending: vec![false; c.scaling.len()],
             splits: Vec::new(),
             cdc_backlog: vec![VecDeque::new(); c.nodes.len()],
@@ -1082,7 +1098,6 @@ impl Engine {
                     self.maybe_free(r);
                 } else if filled {
                     self.reads += self.c.weight;
-                    self.egress(node, self.reqs[r as usize].ty as usize);
                     self.succeed_sync(r);
                 } else {
                     self.hop_from(r, node);
@@ -1226,6 +1241,7 @@ impl Engine {
             leads: false,
             cdn_fill: NONE,
             cdn_leads: false,
+            first_hop: NONE,
         };
         if let Some(i) = self.free.pop() {
             self.reqs[i as usize] = req;
@@ -1527,6 +1543,9 @@ impl Engine {
         if self.reqs[r as usize].dead {
             self.maybe_free(r);
             return;
+        }
+        if self.reqs[r as usize].first_hop == NONE {
+            self.reqs[r as usize].first_hop = node;
         }
         let from = self.reqs[r as usize].from;
         let unreachable = self.cut(from, node);
@@ -2031,14 +2050,6 @@ impl Engine {
                 .entry
                 .as_ref()
                 .is_some_and(|e| e.writes());
-        if q.phase == Phase::Entry
-            && !entry_write
-            && self.c.nodes[node as usize].kind == ComponentKind::Object
-        {
-            // S4: a client reading object storage directly: the bytes leave for the internet.
-            self.egress(node, q.ty as usize);
-        }
-        let q = &self.reqs[r as usize];
         if (q.phase == Phase::Call && q.call_write) || entry_write {
             self.nodes[node as usize].bill_w += units;
         } else {
@@ -2128,7 +2139,6 @@ impl Engine {
                 if !self.c.types[ty].def.immutable && self.fill_before_write(node, ty, key) {
                     self.stale_reads += w;
                 }
-                self.egress(node, ty);
                 self.succeed_sync(r);
                 return;
             }
@@ -3317,7 +3327,6 @@ impl Engine {
         let (ty, key) = (self.reqs[r as usize].ty, self.reqs[r as usize].key);
         if filled {
             self.fill(node, ty as usize, key);
-            self.egress(node, ty as usize);
         }
         if !std::mem::take(&mut self.reqs[r as usize].cdn_leads) {
             return;
@@ -3334,6 +3343,7 @@ impl Engine {
 
     fn record_response(&mut self, r: u32, at: u64) {
         self.cdn_answered(r, true);
+        self.egress(r);
         let w = self.c.weight;
         let q = &mut self.reqs[r as usize];
         q.resp_sent = true;
@@ -5410,10 +5420,16 @@ impl Engine {
             + m.gb_out * rt.bill_gb_out * 1e6
     }
 
-    /// S4 (0.5.0): one response of type `ty` leaves card `node` for the internet: its value,
-    /// in GB, for the card's `gb_out` price.
-    fn egress(&mut self, node: u32, ty: usize) {
-        let gb = self.c.types[ty].def.value_kb.max(0.0) / (1024.0 * 1024.0);
+    /// S4 (0.5.0): a client's answer leaves for the internet from the card the client reached
+    /// first (a CDN, a load balancer, a bucket, an App Server), billed at that card's `gb_out`
+    /// price: the value read, for a type that only reads; writes answer with an ack.
+    fn egress(&mut self, r: u32) {
+        let q = &self.reqs[r as usize];
+        let (node, ty) = (q.first_hop, q.ty as usize);
+        if node == NONE || q.src == NONE {
+            return;
+        }
+        let gb = self.resp_kb[ty] / (1024.0 * 1024.0);
         self.nodes[node as usize].bill_gb_out += gb * self.c.weight;
     }
 

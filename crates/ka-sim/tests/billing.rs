@@ -252,4 +252,21 @@ fn s4_bytes_sent_to_clients_are_billed_at_the_edge_and_from_a_public_bucket() {
         "{} vs {want}",
         cost(&r, "bucket")
     );
+    // Served by the design's own servers, behind a load balancer: transfer from servers isn't
+    // billed (ADR 0025, S4 "not covered"), so neither card pays for the bytes.
+    let (mut d, mut s2) = golden_a();
+    d.nodes.insert(1, node("lb", K::Lb, Flavour::AwsAlb, &[]));
+    d.edges[0] = edge("client", "lb", Protocol::Http);
+    d.edges.push(edge("lb", "app", Protocol::Http));
+    for t in &mut s2.request_types {
+        t.value_kb = 1024.0;
+        t.route.insert(0, "edge?".into());
+    }
+    let r = run(&d, &s2);
+    assert!((cost(&r, "lb") - 25.0).abs() < 1e-6, "{}", cost(&r, "lb"));
+    assert!(
+        (cost(&r, "app") - 140.0).abs() < 1e-6,
+        "{}",
+        cost(&r, "app")
+    );
 }

@@ -19,7 +19,7 @@ requires = ["batch", "object"]
 peak_rps = 500
 p95_ms = 250
 availability = 0.999
-budget_usd = 2900
+budget_usd = 5650
 
 [[request_types]]
 id = "tile"

@@ -45,7 +45,7 @@
     {
       "id": "cron",
       "kind": "scheduler",
-      "flavour": "temporal",
+      "flavour": "k8s_cronjob",
       "label": "cron",
       "position": {
         "x": 0,

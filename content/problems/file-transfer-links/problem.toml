@@ -8,12 +8,12 @@ teaches = "The app only signs and records: the bytes go straight to object stora
 teaches_es = "La app solo firma y registra: los bytes van directos al almacenamiento de objetos, y el análisis de malware, que es lento, se hace desde una cola en lugar de dentro de la petición"
 tags = ["object-storage", "queues", "external-providers", "async"]
 
-challenge_ratio = 0.75
+challenge_ratio = 0.8
 [nfr]
 peak_rps = 500
 p95_ms = 10000
 availability = 0.999
-budget_usd = 1600
+budget_usd = 3300
 
 [[externals]]
 name = "scanner"

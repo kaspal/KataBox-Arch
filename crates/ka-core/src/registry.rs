@@ -1384,6 +1384,19 @@ fn flavour_sim(flavour: Flavour, s: &mut SimDefaults) {
     }
 }
 
+/// S4 (0.5.0): internet egress a flavour bills differently from its kind (`gb_out`).
+fn flavour_gb_out(flavour: Flavour) -> Option<f64> {
+    use Flavour as F;
+    match flavour {
+        // Cloudflare doesn't meter bandwidth; R2 has no egress fee; MinIO is self-hosted.
+        F::CloudflareCdn | F::CloudflareR2 | F::Minio => Some(0.0),
+        F::Fastly | F::Gcs => Some(0.12),
+        F::Akamai => Some(0.05),
+        F::AzureBlob => Some(0.087),
+        _ => None,
+    }
+}
+
 /// The kind's default price (flavours depart from it in `flavour_cost`).
 fn kind_cost(kind: ComponentKind) -> Cost {
     use ComponentKind as K;
@@ -1646,6 +1659,8 @@ fn kind(kind: ComponentKind, mut flavours: Vec<FlavourSpec>, mut props: Vec<Prop
     for f in &mut flavours {
         if f.cost == Cost::default() {
             f.cost = flavour_cost(f.flavour).unwrap_or_else(|| kind_cost(kind));
+            f.cost.meters.gb_out = flavour_gb_out(f.flavour)
+                .unwrap_or_else(|| f.cost.meters.gb_out.max(kind_cost(kind).meters.gb_out));
         }
         f.sim = kind_sim(kind).map(|mut s| {
             flavour_sim(f.flavour, &mut s);

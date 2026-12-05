@@ -15,7 +15,7 @@ peak_rps = 4000
 read_ratio = 0.998
 p95_ms = 150
 availability = 0.999
-budget_usd = 14000
+budget_usd = 66000
 
 [[request_types]]
 id = "view"

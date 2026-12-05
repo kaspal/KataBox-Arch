@@ -7,7 +7,7 @@
     {
       "id": "sched",
       "kind": "scheduler",
-      "flavour": "temporal",
+      "flavour": "k8s_cronjob",
       "label": "Sync schedule",
       "position": {
         "x": 0,
