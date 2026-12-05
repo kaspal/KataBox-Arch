@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F6 (ADR 0032): katabox-arch:// links for the user who installs, in HKCU (the bundler's own
+     deep-link entry would write HKLM). The component's key path is the HKCU value, so uninstall
+     removes the key. -->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Fragment>
+    <DirectoryRef Id="INSTALLDIR">
+      <Component Id="KataBoxArchProtocol" Guid="{6F0B7C1E-3D52-4B8A-9E2F-5A7C4D1B9E30}">
+        <RegistryKey Root="HKCU" Key="Software\Classes\katabox-arch">
+          <RegistryValue Type="string" Value="URL:KataBox Arch" KeyPath="yes"/>
+          <RegistryValue Type="string" Name="URL Protocol" Value=""/>
+          <RegistryKey Key="DefaultIcon">
+            <RegistryValue Type="string" Value="&quot;[#Path]&quot;,0"/>
+          </RegistryKey>
+          <RegistryKey Key="shell\open\command">
+            <RegistryValue Type="string" Value="&quot;[#Path]&quot; &quot;%1&quot;"/>
+          </RegistryKey>
+        </RegistryKey>
+      </Component>
+    </DirectoryRef>
+  </Fragment>
+</Wix>

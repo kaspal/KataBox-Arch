@@ -60,6 +60,13 @@ struct CloseGuard {
 /// The event the UI listens for when a close was held back by unsaved changes.
 const CLOSE_REQUESTED_EVENT: &str = "close-requested";
 
+/// F6: the event that carries a `katabox-arch://` link opened while the app runs.
+#[cfg(not(debug_assertions))]
+const OPEN_LINK_EVENT: &str = "open-link";
+
+/// F6: the link the app was started with, until the UI takes it.
+struct LaunchLink(std::sync::Mutex<Option<ka_app::links::AppLink>>);
+
 const KBARCH_FILTER: &str = "KataBox Arch design";
 const KBARCH_EXTENSIONS: &[&str] = &["kbarch"];
 const KBPACK_FILTER: &str = "KataBox Arch problem pack";
@@ -682,6 +689,13 @@ async fn open_dropped(
     text: String,
 ) -> Res<ka_core::Design> {
     state.app()?.open_dropped(&name, &text)
+}
+
+/// F6: the `katabox-arch://` link the app was started with, once (ADR 0032).
+#[tauri::command]
+#[specta::specta]
+async fn take_launch_link(link: State<'_, LaunchLink>) -> Res<Option<ka_app::links::AppLink>> {
+    Ok(link.0.lock().map(|mut l| l.take()).unwrap_or(None))
 }
 
 /// F2: each request type's sample path in the run the editor would play, with each hop's
@@ -1747,6 +1761,7 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         daily_kata,
         daily_time,
         open_dropped,
+        take_launch_link,
         list_patterns,
         pattern,
         set_pattern_read,
@@ -1870,9 +1885,23 @@ pub fn run_app() {
         export_frame_fixture();
     }
 
-    let app = tauri::Builder::default()
-        // File pickers, used only from Rust commands: the webview gets no dialog permission.
-        .plugin(tauri_plugin_dialog::init());
+    let app = tauri::Builder::default();
+    // F6 (ADR 0032): one app at a time. A second start (a `katabox-arch://` link from a browser)
+    // hands its arguments to the running app and exits. Release builds only, so a development
+    // build never hands off to an installed app. It must be the first plugin.
+    #[cfg(not(debug_assertions))]
+    let app = app.plugin(tauri_plugin_single_instance::init(|handle, argv, _cwd| {
+        if let Some(window) = handle.get_webview_window("main") {
+            let _ = window.unminimize();
+            let _ = window.show();
+            let _ = window.set_focus();
+        }
+        if let Some(link) = ka_app::links::link_in_args(argv.iter().skip(1)) {
+            let _ = handle.emit_to("main", OPEN_LINK_EVENT, link);
+        }
+    }));
+    // File pickers, used only from Rust commands: the webview gets no dialog permission.
+    let app = app.plugin(tauri_plugin_dialog::init());
     // Auto-update is prepared but off: only a build with `--features updater` (and
     // tauri.updater.conf.json's key and endpoint) registers the plugin.
     #[cfg(feature = "updater")]
@@ -1904,6 +1933,9 @@ pub fn run_app() {
             });
         }
         app.manage(CloseGuard::default());
+        app.manage(LaunchLink(std::sync::Mutex::new(
+            ka_app::links::link_in_args(std::env::args().skip(1)),
+        )));
         // The main window starts hidden: place it where it was, then show it.
         app.manage(window_state::Saved::default());
         if let Some(window) = app.get_webview_window("main") {
