@@ -167,7 +167,7 @@ impl App {
                     s,
                     ka_judge::test_seed(&def.id, &test.id),
                     shown,
-                    ka_judge::options(&def),
+                    ka_judge::options_for(&def, test),
                 )
             }
         };

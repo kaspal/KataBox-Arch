@@ -299,7 +299,7 @@ pub fn run_test(
     design: &Design,
     registry: &Registry,
 ) -> Result<RunResult, SimError> {
-    run_test_with(problem, test, design, registry, &options(problem))
+    run_test_with(problem, test, design, registry, &options_for(problem, test))
 }
 
 /// `run_test` with explicit simulator options (the accuracy check runs unsampled).
@@ -327,7 +327,23 @@ pub fn judge(
     registry: &Registry,
     ref_cost: f64,
 ) -> Judgement {
-    judge_with(problem, design, registry, ref_cost, &options(problem))
+    judge_by(problem, design, registry, ref_cost, |t| {
+        options_for(problem, t)
+    })
+}
+
+/// The simulator options for one test (S1, ADR 0025): a test that limits stale reads runs
+/// unsampled. A sampled run simulates only a share of the writes, so its keys' write history
+/// is thinner than the real one and it under-counts stale reads (about 3× at 15k
+/// requests/s); unsampled, the count is exact. Other tests use `options(problem)`.
+pub fn options_for(problem: &ProblemDef, test: &TestDef) -> SimOptions {
+    if problem.pass_for(test).stale_rate.is_some() {
+        SimOptions {
+            sample_cap: f64::INFINITY,
+        }
+    } else {
+        options(problem)
+    }
 }
 
 /// The simulator options for a problem: its own `sample_cap` if it sets one (review A1).
@@ -346,6 +362,16 @@ pub fn judge_with(
     registry: &Registry,
     ref_cost: f64,
     opts: &SimOptions,
+) -> Judgement {
+    judge_by(problem, design, registry, ref_cost, |_| *opts)
+}
+
+fn judge_by(
+    problem: &ProblemDef,
+    design: &Design,
+    registry: &Registry,
+    ref_cost: f64,
+    opts_for: impl Fn(&TestDef) -> SimOptions,
 ) -> Judgement {
     let lint = lint(problem, design, registry);
     let invalid = |t: &TestDef| TestResult {
@@ -383,7 +409,7 @@ pub fn judge_with(
     let runs: Vec<Result<RunResult, SimError>> = problem
         .tests
         .iter()
-        .map(|t| run_test_with(problem, t, design, registry, opts))
+        .map(|t| run_test_with(problem, t, design, registry, &opts_for(t)))
         .collect();
     // Budget and the cost score use the first test's steady cost.
     let cost = runs

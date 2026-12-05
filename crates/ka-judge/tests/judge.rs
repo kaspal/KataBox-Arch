@@ -282,3 +282,21 @@ fn a_p99_limit_is_judged_once_there_are_enough_samples() {
         Verdict::Accepted
     );
 }
+
+#[test]
+fn s1_a_test_that_limits_stale_reads_runs_unsampled() {
+    // ADR 0025: sampling thins the write history, so stale-limited tests run in full.
+    let plain = problem(|s| s.to_string());
+    let stale = problem(|s| s.replace("[pass]\n", "[pass]\nstale_rate = 0.02\n"));
+    let one = problem(|s| {
+        s.replace(
+            "traffic = { spike = { at = 3, x = 4, for = 8 } }\n",
+            "traffic = { spike = { at = 3, x = 4, for = 8 } }\npass = { stale_rate = 0.02 }\n",
+        )
+    });
+    let capped = |p: &ProblemDef, t: usize| ka_judge::options_for(p, &p.tests[t]).sample_cap;
+    assert_eq!(capped(&plain, 0), ka_judge::options(&plain).sample_cap);
+    assert!(capped(&plain, 0).is_finite());
+    assert!(capped(&stale, 0).is_infinite() && capped(&stale, 1).is_infinite());
+    assert!(capped(&one, 0).is_finite() && capped(&one, 1).is_infinite());
+}
