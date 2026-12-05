@@ -10,6 +10,10 @@ use ka_core::{Design, Registry};
 
 use crate::{Issue, TODO_MARKER, issue};
 
+/// ADR 0026: the Brazilian Portuguese twins, optional (English shows where one is missing;
+/// `ka-pack coverage` lists them).
+pub const PT_FILES: [&str; 3] = ["statement.pt.md", "hints.pt.md", "editorial.pt.md"];
+
 pub const FILES: [&str; 9] = [
     "problem.toml",
     "statement.md",
@@ -33,6 +37,10 @@ pub struct ProblemDir {
     pub hints_es: Vec<String>,
     pub editorial_en: String,
     pub editorial_es: String,
+    /// ADR 0026: empty when the problem has no Portuguese twin yet.
+    pub statement_pt: String,
+    pub hints_pt: Vec<String>,
+    pub editorial_pt: String,
     pub reference: Design,
     pub naive: Design,
     /// M8.5: the "same SLO, half the cost" proof, when the problem has a challenge.
@@ -52,6 +60,9 @@ impl ProblemDir {
             def: o.def.problem(),
             statement_en: String::new(),
             statement_es: String::new(),
+            statement_pt: String::new(),
+            hints_pt: Vec::new(),
+            editorial_pt: String::new(),
             hints_en: o.hints_en.clone(),
             hints_es: o.hints_es.clone(),
             editorial_en: String::new(),
@@ -170,6 +181,11 @@ fn load_one(dir: &Path, rel: &str, registry: &Registry) -> Result<ProblemDir, Ve
             )),
         }
     }
+    for f in PT_FILES {
+        if let Ok(t) = std::fs::read_to_string(dir.join(f)) {
+            texts.push((format!("{rel}/{f}"), t));
+        }
+    }
     if !issues.is_empty() {
         return Err(issues);
     }
@@ -210,6 +226,14 @@ fn load_one(dir: &Path, rel: &str, registry: &Registry) -> Result<ProblemDir, Ve
         ka_app::kbarch::parse(text(f).as_bytes(), registry)
             .map_err(|e| issue(format!("{rel}/{f}"), format!("{:?}: {}", e.code, e.message)))
     };
+    let hints_pt = if text("hints.pt.md").trim().is_empty() {
+        Ok(Vec::new())
+    } else {
+        hints("hints.pt.md")
+    };
+    if let Err(e) = &hints_pt {
+        issues.push(e.clone());
+    }
     let (hints_en, hints_es, reference, naive) = (
         hints("hints.md"),
         hints("hints.es.md"),
@@ -248,6 +272,9 @@ fn load_one(dir: &Path, rel: &str, registry: &Registry) -> Result<ProblemDir, Ve
         statement_es: text("statement.es.md"),
         editorial_en: text("editorial.md"),
         editorial_es: text("editorial.es.md"),
+        statement_pt: text("statement.pt.md"),
+        editorial_pt: text("editorial.pt.md"),
+        hints_pt: hints_pt.unwrap_or_default(),
         hints_en: hints_en.unwrap_or_default(),
         hints_es: hints_es.unwrap_or_default(),
         reference: reference.expect("checked"),
@@ -479,6 +506,32 @@ pub fn validate_problems(problems: &[ProblemDir], registry: &Registry) -> Vec<Is
         if !d.tests.iter().any(|t| !t.hidden) {
             bad("problem.toml", "needs at least one visible test".into());
         }
+        // ADR 0026: a Portuguese twin, where there is one, has the English's sections and hints.
+        for (en, pt, f) in [
+            (&p.statement_en, &p.statement_pt, "statement.pt.md"),
+            (&p.editorial_en, &p.editorial_pt, "editorial.pt.md"),
+        ] {
+            if !pt.trim().is_empty() && sections(en) != sections(pt) {
+                bad(
+                    f,
+                    format!(
+                        "{} sections, the English has {}",
+                        sections(pt),
+                        sections(en)
+                    ),
+                );
+            }
+        }
+        if !p.hints_pt.is_empty() && p.hints_pt.len() != p.hints_en.len() {
+            bad(
+                "hints.pt.md",
+                format!(
+                    "{} hints, the English has {}",
+                    p.hints_pt.len(),
+                    p.hints_en.len()
+                ),
+            );
+        }
         // EN/ES parity of the prose.
         for (en, es, f) in [
             (&p.statement_en, &p.statement_es, "statement.es.md"),
@@ -612,8 +665,10 @@ impl ProblemDir {
                 .unwrap_or_default(),
             title_en: d.title.clone(),
             title_es: d.title_es.clone(),
+            title_pt: d.title_pt.clone(),
             teaches_en: d.teaches.clone(),
             teaches_es: d.teaches_es.clone(),
+            teaches_pt: d.teaches_pt.clone(),
             tags: d.tags.clone(),
             nfr: serde_json::to_string(&d.nfr).map_err(|e| e.to_string())?,
             def: serde_json::to_string(d).map_err(|e| e.to_string())?,
@@ -623,6 +678,9 @@ impl ProblemDir {
             hints_es: self.hints_es.clone(),
             editorial_en: self.editorial_en.clone(),
             editorial_es: self.editorial_es.clone(),
+            statement_pt: self.statement_pt.clone(),
+            hints_pt: self.hints_pt.clone(),
+            editorial_pt: self.editorial_pt.clone(),
             reference: String::from_utf8(
                 ka_app::kbarch::to_bytes(&self.reference, registry).map_err(|e| e.message)?,
             )

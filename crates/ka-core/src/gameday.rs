@@ -32,6 +32,9 @@ pub struct AlertRule {
     pub id: String,
     pub name: String,
     pub name_es: String,
+    /// ADR 0026: the Brazilian Portuguese twin (English when empty).
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub name_pt: String,
     #[serde(flatten)]
     pub metric: AlertMetric,
     /// Fires when the metric is above this (Down ignores it).
@@ -76,6 +79,9 @@ pub struct MitigationDef {
     pub id: String,
     pub name: String,
     pub name_es: String,
+    /// ADR 0026: the Brazilian Portuguese twin (English when empty).
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub name_pt: String,
     #[serde(flatten)]
     pub effect: MitigationEffect,
 }
@@ -91,11 +97,20 @@ pub struct DrillDef {
     pub outage: String,
     pub title: String,
     pub title_es: String,
+    /// ADR 0026: the Brazilian Portuguese twin (English when empty).
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub title_pt: String,
     pub brief: String,
     pub brief_es: String,
+    /// ADR 0026: the Brazilian Portuguese twin (English when empty).
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub brief_pt: String,
     /// The runbook (Markdown), shown beside the run.
     pub runbook: String,
     pub runbook_es: String,
+    /// ADR 0026: the Brazilian Portuguese twin (English when empty).
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub runbook_pt: String,
     pub duration_s: f64,
     /// The failures, with `at` measured from the onset; they last until mitigated.
     pub incidents: Vec<ChaosEvent>,
@@ -325,10 +340,13 @@ mod tests {
             outage: "bad-deploy".into(),
             title: "T".into(),
             title_es: "T".into(),
+            title_pt: Default::default(),
             brief: String::new(),
             brief_es: String::new(),
+            brief_pt: Default::default(),
             runbook: String::new(),
             runbook_es: String::new(),
+            runbook_pt: Default::default(),
             duration_s: 120.0,
             incidents: vec![ChaosEvent::Deploy {
                 target: Selector {
@@ -346,6 +364,7 @@ mod tests {
                 id: "errors".into(),
                 name: "Errors".into(),
                 name_es: "Errores".into(),
+                name_pt: Default::default(),
                 metric: AlertMetric::ErrorRate,
                 above: 0.05,
                 for_s: 2,
@@ -355,6 +374,7 @@ mod tests {
                     id: "rollback".into(),
                     name: "Roll back".into(),
                     name_es: "Revertir".into(),
+                    name_pt: Default::default(),
                     effect: MitigationEffect::End {
                         incident: 0,
                         delay_s: 5.0,
@@ -364,6 +384,7 @@ mod tests {
                     id: "scale".into(),
                     name: "Scale".into(),
                     name_es: "Escalar".into(),
+                    name_pt: Default::default(),
                     effect: MitigationEffect::Scale {
                         kind: ComponentKind::App,
                         x: 2.0,
@@ -374,6 +395,7 @@ mod tests {
                     id: "shed".into(),
                     name: "Shed".into(),
                     name_es: "Descartar".into(),
+                    name_pt: Default::default(),
                     effect: MitigationEffect::Shed {
                         share: 0.25,
                         for_s: None,

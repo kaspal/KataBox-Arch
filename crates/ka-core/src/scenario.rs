@@ -19,6 +19,8 @@ pub struct RequestType {
     pub name: Option<String>,
     #[serde(default)]
     pub name_es: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub name_pt: Option<String>,
     /// Share of the problem's traffic, 0..=1 (the shares of a scenario sum to 1).
     pub share: f64,
     /// The route policy (ADR 0006): steps like `"edge?"`, `"compute"`, `"cache?"`,

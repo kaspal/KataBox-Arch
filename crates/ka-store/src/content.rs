@@ -10,6 +10,10 @@
 //! - **Schema 3 (M8):** problems gain `track` (`core`, `ai`, `de`) and `challenge_ratio` (the
 //!   "same SLO, half the cost" budget as a share of `ref_cost`; NULL = no challenge). Outage
 //!   replays are `docs` rows of kind `outage`.
+//! - **Schema 4 (0.6.0, ADR 0026):** problems gain Brazilian Portuguese twins (`title_pt`,
+//!   `teaches_pt`, `statement_pt`, `hints_pt`, `editorial_pt`; empty = show the English).
+//!   Schema 3 files (problem packs installed by 0.5 and earlier) still open: their rows read
+//!   with empty twins.
 
 use std::path::Path;
 
@@ -19,7 +23,9 @@ use sqlx::{Connection, Row, SqliteConnection};
 
 use crate::{Result, StoreError};
 
-pub const CONTENT_SCHEMA: i64 = 3;
+pub const CONTENT_SCHEMA: i64 = 4;
+/// The oldest schema `ContentDb::open` still reads (packs installed by an older app).
+pub const CONTENT_SCHEMA_MIN: i64 = 3;
 
 const SCHEMA_SQL: &str = r#"
 CREATE TABLE meta (
@@ -48,7 +54,12 @@ CREATE TABLE problems (
   ref_cost     REAL NOT NULL,
   ref_p95_ms   REAL NOT NULL,
   track        TEXT NOT NULL DEFAULT 'core',
-  challenge_ratio REAL
+  challenge_ratio REAL,
+  title_pt     TEXT NOT NULL DEFAULT '',
+  teaches_pt   TEXT NOT NULL DEFAULT '',
+  statement_pt TEXT NOT NULL DEFAULT '',
+  hints_pt     TEXT NOT NULL DEFAULT '[]',
+  editorial_pt TEXT NOT NULL DEFAULT ''
 );
 CREATE TABLE guide (
   kind  TEXT PRIMARY KEY,
@@ -121,6 +132,17 @@ pub struct ProblemRow {
     pub track: String,
     /// The half-cost challenge's budget as a share of `ref_cost`; None = no challenge.
     pub challenge_ratio: Option<f64>,
+    /// Schema 4 (ADR 0026): the Portuguese twins; empty where there is none.
+    #[serde(default)]
+    pub title_pt: String,
+    #[serde(default)]
+    pub teaches_pt: String,
+    #[serde(default)]
+    pub statement_pt: String,
+    #[serde(default)]
+    pub hints_pt: Vec<String>,
+    #[serde(default)]
+    pub editorial_pt: String,
 }
 
 /// One sample (a walkthrough story). `def` is the `SampleDef` as JSON; `snapshots` maps each
@@ -217,8 +239,9 @@ pub async fn write_content(path: &Path, data: &ContentData) -> Result<()> {
             r#"INSERT INTO problems (id, number, "set", difficulty, title_en, title_es, teaches_en,
                teaches_es, tags, nfr, def, statement_en, statement_es, hints_en, hints_es,
                editorial_en, editorial_es, reference, ref_cost, ref_p95_ms, track,
-               challenge_ratio)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"#,
+               challenge_ratio, title_pt, teaches_pt, statement_pt, hints_pt, editorial_pt)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+               ?)"#,
         )
         .bind(&p.id)
         .bind(p.number)
@@ -242,6 +265,11 @@ pub async fn write_content(path: &Path, data: &ContentData) -> Result<()> {
         .bind(p.ref_p95_ms)
         .bind(&p.track)
         .bind(p.challenge_ratio)
+        .bind(&p.title_pt)
+        .bind(&p.teaches_pt)
+        .bind(&p.statement_pt)
+        .bind(serde_json::to_string(&p.hints_pt)?)
+        .bind(&p.editorial_pt)
         .execute(&mut *tx)
         .await?;
     }
@@ -317,11 +345,22 @@ pub async fn write_content(path: &Path, data: &ContentData) -> Result<()> {
 #[derive(Debug, Clone)]
 pub struct ContentDb {
     pool: SqlitePool,
+    /// The file's schema (`CONTENT_SCHEMA_MIN..=CONTENT_SCHEMA`).
+    version: i64,
 }
 
 const PROBLEM_COLUMNS: &str = r#"id, number, "set", difficulty, title_en, title_es, teaches_en,
     teaches_es, tags, nfr, def, statement_en, statement_es, hints_en, hints_es, editorial_en,
     editorial_es, reference, ref_cost, ref_p95_ms, track, challenge_ratio"#;
+
+/// The Portuguese columns, or empty stand-ins for a schema 3 file (ADR 0026).
+fn pt_columns(version: i64) -> &'static str {
+    if version >= 4 {
+        "title_pt, teaches_pt, statement_pt, hints_pt, editorial_pt"
+    } else {
+        "'' AS title_pt, '' AS teaches_pt, '' AS statement_pt, '[]' AS hints_pt, '' AS editorial_pt"
+    }
+}
 
 fn problem_row(r: &sqlx::sqlite::SqliteRow) -> Result<ProblemRow> {
     let json_list = |col: &str| -> Result<Vec<String>> {
@@ -351,6 +390,11 @@ fn problem_row(r: &sqlx::sqlite::SqliteRow) -> Result<ProblemRow> {
         ref_p95_ms: r.try_get("ref_p95_ms")?,
         track: r.try_get("track")?,
         challenge_ratio: r.try_get("challenge_ratio")?,
+        title_pt: r.try_get("title_pt")?,
+        teaches_pt: r.try_get("teaches_pt")?,
+        statement_pt: r.try_get("statement_pt")?,
+        hints_pt: json_list("hints_pt")?,
+        editorial_pt: r.try_get("editorial_pt")?,
     })
 }
 
@@ -374,13 +418,13 @@ impl ContentDb {
                 supported: CONTENT_SCHEMA,
             });
         }
-        if version != CONTENT_SCHEMA {
+        if version < CONTENT_SCHEMA_MIN {
             pool.close().await;
             return Err(StoreError::Corrupt(format!(
-                "content.db schema {version}, expected {CONTENT_SCHEMA}"
+                "content.db schema {version}, expected {CONTENT_SCHEMA_MIN} to {CONTENT_SCHEMA}"
             )));
         }
-        Ok(ContentDb { pool })
+        Ok(ContentDb { pool, version })
     }
 
     pub async fn meta(&self, key: &str) -> Result<Option<String>> {
@@ -394,9 +438,10 @@ impl ContentDb {
     /// within a track by set, then number.
     pub async fn problems(&self) -> Result<Vec<ProblemRow>> {
         let rows = sqlx::query(&format!(
-            r#"SELECT {PROBLEM_COLUMNS} FROM problems ORDER BY
+            r#"SELECT {PROBLEM_COLUMNS}, {} FROM problems ORDER BY
                CASE track WHEN 'core' THEN 0 WHEN 'ai' THEN 1 WHEN 'de' THEN 2 ELSE 3 END,
-               "set", number"#
+               "set", number"#,
+            pt_columns(self.version)
         ))
         .fetch_all(&self.pool)
         .await?;
@@ -405,7 +450,8 @@ impl ContentDb {
 
     pub async fn problem(&self, id: &str) -> Result<Option<ProblemRow>> {
         let row = sqlx::query(&format!(
-            "SELECT {PROBLEM_COLUMNS} FROM problems WHERE id = ?"
+            "SELECT {PROBLEM_COLUMNS}, {} FROM problems WHERE id = ?",
+            pt_columns(self.version)
         ))
         .bind(id)
         .fetch_optional(&self.pool)
@@ -572,17 +618,22 @@ mod tests {
             difficulty: "easy".into(),
             title_en: format!("Title {number}"),
             title_es: format!("Título {number}"),
+            title_pt: Default::default(),
             teaches_en: "Caching".into(),
             teaches_es: "Caché".into(),
+            teaches_pt: Default::default(),
             tags: vec!["caching".into()],
             nfr: r#"{"peak_rps":1000}"#.into(),
             def: r#"{"id":"x"}"#.into(),
             statement_en: "# Statement\nñ".into(),
             statement_es: "# Enunciado".into(),
+            statement_pt: Default::default(),
             hints_en: vec!["a".into(), "b".into(), "c".into()],
             hints_es: vec!["a".into(), "b".into(), "c".into()],
+            hints_pt: Default::default(),
             editorial_en: "Editorial".into(),
             editorial_es: "Editorial".into(),
+            editorial_pt: Default::default(),
             reference: "{}".into(),
             ref_cost: 1234.5,
             track: "core".into(),
@@ -716,5 +767,71 @@ mod tests {
             ContentDb::open(&path).await.unwrap_err(),
             StoreError::NewerSchema { found, .. } if found == CONTENT_SCHEMA + 1
         ));
+    }
+    fn problem_pt(id: &str, number: i64) -> ProblemRow {
+        ProblemRow {
+            title_pt: format!("Título {number} (pt)"),
+            teaches_pt: "Cache".into(),
+            statement_pt: "# Enunciado (pt)".into(),
+            hints_pt: vec!["um".into(), "dois".into(), "três".into()],
+            editorial_pt: "Solução comentada".into(),
+            ..problem(id, number)
+        }
+    }
+
+    /// ADR 0026: the Portuguese columns round-trip, and a schema 3 file (an older pack, without
+    /// them) still opens, reading them as empty (the app then shows the English).
+    #[tokio::test]
+    async fn portuguese_round_trips_and_schema_3_reads_without_it() {
+        let path = temp_dir("content-pt").join("content.db");
+        let data = ContentData {
+            problems: vec![problem_pt("a", 1)],
+            ..ContentData::default()
+        };
+        write_content(&path, &data).await.unwrap();
+        let db = ContentDb::open(&path).await.unwrap();
+        assert_eq!(db.problem("a").await.unwrap(), Some(problem_pt("a", 1)));
+        db.close().await;
+        {
+            let opts = SqliteConnectOptions::new().filename(&path);
+            let mut conn = SqliteConnection::connect_with(&opts).await.unwrap();
+            for col in [
+                "title_pt",
+                "teaches_pt",
+                "statement_pt",
+                "hints_pt",
+                "editorial_pt",
+            ] {
+                sqlx::raw_sql(&format!("ALTER TABLE problems DROP COLUMN {col}"))
+                    .execute(&mut conn)
+                    .await
+                    .unwrap();
+            }
+            sqlx::raw_sql("PRAGMA user_version = 3")
+                .execute(&mut conn)
+                .await
+                .unwrap();
+            conn.close().await.unwrap();
+        }
+        let db = ContentDb::open(&path).await.unwrap();
+        assert_eq!(db.problem("a").await.unwrap(), Some(problem("a", 1)));
+        assert_eq!(db.problems().await.unwrap(), vec![problem("a", 1)]);
+        db.close().await;
+    }
+
+    #[tokio::test]
+    async fn an_older_schema_than_3_is_refused() {
+        let path = temp_dir("content-older").join("content.db");
+        write_content(&path, &ContentData::default()).await.unwrap();
+        {
+            let opts = SqliteConnectOptions::new().filename(&path);
+            let mut conn = SqliteConnection::connect_with(&opts).await.unwrap();
+            sqlx::raw_sql(&format!("PRAGMA user_version = {}", CONTENT_SCHEMA_MIN - 1))
+                .execute(&mut conn)
+                .await
+                .unwrap();
+            conn.close().await.unwrap();
+        }
+        assert!(ContentDb::open(&path).await.is_err());
     }
 }

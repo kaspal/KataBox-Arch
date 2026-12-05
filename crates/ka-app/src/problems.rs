@@ -19,8 +19,12 @@ pub struct ProblemSummary {
     pub difficulty: Difficulty,
     pub title_en: String,
     pub title_es: String,
+    /// ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+    pub title_pt: Option<String>,
     pub teaches_en: String,
     pub teaches_es: String,
+    /// ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+    pub teaches_pt: Option<String>,
     pub tags: Vec<String>,
     /// None until a submission; then "attempted" or "solved".
     pub status: Option<String>,
@@ -102,6 +106,8 @@ pub struct TestBrief {
     pub id: String,
     pub name: String,
     pub name_es: String,
+    /// ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+    pub name_pt: Option<String>,
     pub hidden: bool,
     pub duration_s: f64,
     /// The test's own availability limit, when it differs from the problem's (visible
@@ -142,6 +148,8 @@ pub struct RequestTypeBrief {
     pub id: String,
     pub name: Option<String>,
     pub name_es: Option<String>,
+    /// ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+    pub name_pt: Option<String>,
     pub share: f64,
 }
 
@@ -152,6 +160,11 @@ pub struct ExternalBrief {
     pub median_ms: f64,
     pub p99_ms: f64,
     pub rate_limit: Option<f64>,
+}
+
+/// ADR 0026: a Portuguese text for the UI, None when the content has none (it shows English).
+pub(crate) fn pt(s: &str) -> Option<String> {
+    (!s.is_empty()).then(|| s.to_owned())
 }
 
 /// What the Solve page shows. Hidden tests come with their names only; hints only up to the
@@ -167,6 +180,8 @@ pub struct ProblemBrief {
     pub judged_on: LatencyMeasure,
     pub statement_en: String,
     pub statement_es: String,
+    /// ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+    pub statement_pt: Option<String>,
     pub request_types: Vec<RequestTypeBrief>,
     pub externals: Vec<ExternalBrief>,
     /// H2: hosted model limits the problem pins (shown read-only on those cards).
@@ -176,9 +191,13 @@ pub struct ProblemBrief {
     pub hints_unlocked: i64,
     pub hints_en: Vec<String>,
     pub hints_es: Vec<String>,
+    /// ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+    pub hints_pt: Option<Vec<String>>,
     pub solved: bool,
     pub editorial_en: Option<String>,
     pub editorial_es: Option<String>,
+    /// ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+    pub editorial_pt: Option<String>,
     pub reference: Option<Design>,
     /// The reference's monthly cost and first-test p95, once solved (the cost vs speed chart).
     pub reference_point: Option<ReferencePoint>,
@@ -196,9 +215,13 @@ pub struct TwistBrief {
     pub id: String,
     pub title: String,
     pub title_es: String,
+    /// ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+    pub title_pt: Option<String>,
     /// What changes; only once the problem is solved.
     pub brief: Option<String>,
     pub brief_es: Option<String>,
+    /// ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+    pub brief_pt: Option<String>,
     pub locked: bool,
     /// "attempted" or "solved", when tried.
     pub status: Option<String>,
@@ -219,6 +242,8 @@ pub struct TradeOff {
     pub problem_id: String,
     pub title: String,
     pub title_es: String,
+    /// ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+    pub title_pt: Option<String>,
     pub budget_usd: f64,
     /// The first test's limits (the problem's, unless the test overrides them).
     pub p95_ms: Option<f64>,
@@ -340,8 +365,10 @@ impl App {
             difficulty: def.difficulty,
             title_en: row.title_en.clone(),
             title_es: row.title_es.clone(),
+            title_pt: pt(&row.title_pt),
             teaches_en: row.teaches_en.clone(),
             teaches_es: row.teaches_es.clone(),
+            teaches_pt: pt(&row.teaches_pt),
             tags: row.tags.clone(),
             status: status.map(|s| s.status.clone()),
             best_score: status.map(|s| s.best_score),
@@ -494,6 +521,7 @@ impl App {
             judged_on: LatencyMeasure::of(&def),
             statement_en: row.statement_en.clone(),
             statement_es: row.statement_es.clone(),
+            statement_pt: pt(&row.statement_pt),
             request_types: def
                 .request_types
                 .iter()
@@ -501,6 +529,7 @@ impl App {
                     id: t.id.clone(),
                     name: t.name.clone(),
                     name_es: t.name_es.clone(),
+                    name_pt: t.name_pt.clone().filter(|n| !n.is_empty()),
                     share: t.share,
                 })
                 .collect(),
@@ -522,6 +551,7 @@ impl App {
                     id: t.id.clone(),
                     name: t.name.clone(),
                     name_es: t.name_es.clone(),
+                    name_pt: pt(&t.name_pt),
                     hidden: t.hidden,
                     duration_s: t.duration_s,
                     availability: def
@@ -533,9 +563,11 @@ impl App {
             hints_unlocked: unlocked,
             hints_en: take(&row.hints_en),
             hints_es: take(&row.hints_es),
+            hints_pt: (!row.hints_pt.is_empty()).then(|| take(&row.hints_pt)),
             solved,
             editorial_en: solved.then(|| row.editorial_en.clone()),
             editorial_es: solved.then(|| row.editorial_es.clone()),
+            editorial_pt: if solved { pt(&row.editorial_pt) } else { None },
             reference,
             reference_point: solved.then_some(ReferencePoint {
                 cost_usd: row.ref_cost,
@@ -603,10 +635,23 @@ impl App {
         r.id = twisted.id.clone();
         r.title_en = twisted.title.clone();
         r.title_es = twisted.title_es.clone();
+        r.title_pt = twisted.title_pt.clone();
         r.nfr = serde_json::to_string(&twisted.nfr).map_err(bad_content)?;
         r.def = serde_json::to_string(&twisted).map_err(bad_content)?;
         r.statement_en = format!("## What if…\n\n{}\n\n{}", tw.brief, row.statement_en);
         r.statement_es = format!("## ¿Y si…?\n\n{}\n\n{}", tw.brief_es, row.statement_es);
+        r.statement_pt = if tw.brief_pt.is_empty() || row.statement_pt.is_empty() {
+            String::new()
+        } else {
+            format!(
+                "## E se…?
+
+{}
+
+{}",
+                tw.brief_pt, row.statement_pt
+            )
+        };
         r.challenge_ratio = None;
         if let Some(reference) = reference {
             r.reference = reference.design;
@@ -640,8 +685,10 @@ impl App {
                     id: tid,
                     title: t.title.clone(),
                     title_es: t.title_es.clone(),
+                    title_pt: pt(&t.title_pt),
                     brief: solved.then(|| t.brief.clone()),
                     brief_es: solved.then(|| t.brief_es.clone()),
+                    brief_pt: if solved { pt(&t.brief_pt) } else { None },
                     locked: !solved,
                 }
             })
@@ -699,6 +746,7 @@ impl App {
             problem_id: id.into(),
             title: row.title_en.clone(),
             title_es: row.title_es.clone(),
+            title_pt: pt(&row.title_pt),
             budget_usd: def.nfr.budget_usd,
             p95_ms: limits.p95_ms,
             p99_ms: limits.p99_ms,
@@ -946,17 +994,22 @@ error_rate = 0.001
             difficulty: "easy".into(),
             title_en: "Demo".into(),
             title_es: "Demo".into(),
+            title_pt: Default::default(),
             teaches_en: "Scaling".into(),
             teaches_es: "Escalar".into(),
+            teaches_pt: Default::default(),
             tags: vec!["scaling".into()],
             nfr: serde_json::to_string(&def.nfr).unwrap(),
             def: serde_json::to_string(&def).unwrap(),
             statement_en: "# Demo".into(),
             statement_es: "# Demo".into(),
+            statement_pt: Default::default(),
             hints_en: vec!["one".into(), "two".into(), "three".into()],
             hints_es: vec!["uno".into(), "dos".into(), "tres".into()],
+            hints_pt: Default::default(),
             editorial_en: "Editorial".into(),
             editorial_es: "Editorial".into(),
+            editorial_pt: Default::default(),
             reference,
             ref_cost: 500.0,
             ref_p95_ms: 30.0,
@@ -1108,8 +1161,10 @@ error_rate = 0.001
             id: "double".into(),
             title: "Twice the traffic".into(),
             title_es: "El doble de tráfico".into(),
+            title_pt: Default::default(),
             brief: "A partner launch.".into(),
             brief_es: "Un lanzamiento.".into(),
+            brief_pt: Default::default(),
             traffic_x: 2.0,
             budget_x: 1.5,
             chaos: vec![],
@@ -1126,17 +1181,22 @@ error_rate = 0.001
             difficulty: "easy".into(),
             title_en: "Demo".into(),
             title_es: "Demo".into(),
+            title_pt: Default::default(),
             teaches_en: "Scaling".into(),
             teaches_es: "Escalar".into(),
+            teaches_pt: Default::default(),
             tags: vec![],
             nfr: serde_json::to_string(&def.nfr).unwrap(),
             def: serde_json::to_string(&def).unwrap(),
             statement_en: "# Demo".into(),
             statement_es: "# Demo".into(),
+            statement_pt: Default::default(),
             hints_en: vec!["a".into(), "b".into(), "c".into()],
             hints_es: vec!["a".into(), "b".into(), "c".into()],
+            hints_pt: Default::default(),
             editorial_en: "E".into(),
             editorial_es: "E".into(),
+            editorial_pt: Default::default(),
             reference: reference.clone(),
             ref_cost: 500.0,
             ref_p95_ms: 30.0,

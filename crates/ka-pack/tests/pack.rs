@@ -349,3 +349,12 @@ fn s7_problems_only_loads_the_named_folders_and_ignores_a_broken_draft_elsewhere
     assert_eq!(p.len(), 1);
     assert_eq!(p[0].def.id, "demo");
 }
+
+/// ADR 0026: the shipped briefs, twists, game days and story have every Portuguese twin.
+#[test]
+fn t_the_shipped_content_has_every_portuguese_twin() {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content");
+    let missing =
+        ka_pack::coverage::pt_missing(&root, &ka_core::registry()).expect("content loads");
+    assert!(missing.is_empty(), "missing pt-BR: {missing:#?}");
+}

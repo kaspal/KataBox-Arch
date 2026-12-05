@@ -71,6 +71,9 @@ pub struct TestDef {
     pub id: String,
     pub name: String,
     pub name_es: String,
+    /// ADR 0026: the Brazilian Portuguese twin (English when empty).
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub name_pt: String,
     /// Hidden tests show their name only until the problem is solved.
     #[serde(default)]
     pub hidden: bool,
@@ -109,8 +112,14 @@ pub struct ProblemDef {
     pub difficulty: Difficulty,
     pub title: String,
     pub title_es: String,
+    /// ADR 0026: the Brazilian Portuguese twin (English when empty).
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub title_pt: String,
     pub teaches: String,
     pub teaches_es: String,
+    /// ADR 0026: the Brazilian Portuguese twin (English when empty).
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub teaches_pt: String,
     #[serde(default)]
     pub tags: Vec<String>,
     /// Kinds a valid design must contain (e.g. metrics), checked by the judge's lint.
