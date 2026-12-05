@@ -26,3 +26,17 @@ wide margins or, as API Key Service did, a TTL tuned against the full run.
   invalidation): a left-out write would have refilled the cache too, and modelling that per design is not clean.
 - **Cost:** seven problems limit stale reads. Their tests run unsampled (timings in the diff report).
 - **Not covered:** a sandbox run or a test without a stale limit still shows the sampled (low) stale rate.
+
+### S2 · A key picks its partition alone
+A partitioned or sharded store (NoSQL `partitions`; SQL, search and vector `shards`) gives each lane its own
+servers and queue, and a key always lands in the same lane. The lane was picked by hashing the key together with the
+request type, so the reads and the writes of one hot key took two different lanes: the hot key had twice the room it
+has in the real system, where the partition key alone routes a request.
+
+- **Decision:** the lane is `mix(key) % lanes`. A key read and written by different request types queues on one
+  partition.
+- **Test:** `s2_one_key_lands_on_one_partition_whatever_its_request_type` (ka-sim): one key at 1,500/s on four
+  60 ms shards keeps one shard busy whether it comes as one request type or as reads plus writes (before: a second
+  shard took the writes).
+- **Effect:** only designs whose request types share a key space on a multi-lane store, and only where one key is
+  hot enough to fill a lane (diff report).

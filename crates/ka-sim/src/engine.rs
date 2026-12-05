@@ -1462,8 +1462,11 @@ impl Engine {
         if lanes <= 1 {
             return 0;
         }
+        // S2 (0.5.0, ADR 0025): the key alone picks the partition, so a key read and written
+        // by different request types lands on the same one (it hashed `key ^ type << 48`,
+        // which spread one hot key over a partition per type).
         let q = &self.reqs[r as usize];
-        (mix(q.key ^ (u64::from(q.ty) << 48)) % u64::from(lanes)) as u16
+        (mix(q.key) % u64::from(lanes)) as u16
     }
 
     fn set_busy(&mut self, node: u32, lane: u16, delta: i32) {
