@@ -695,6 +695,8 @@
       "reconnect_jitter_s": "Reconnect jitter",
       "reconnect_backoff_s": "Reconnect backoff",
       "dedup": "Idempotent writes (dedup)",
+      "batch_items": "Results per write (batch)",
+      "batch_wait_ms": "Batch wait",
       "conditional_writes": "Conditional writes (check and set in one step)",
       "on_failure": "When the limiter fails",
       "unit": "Count",

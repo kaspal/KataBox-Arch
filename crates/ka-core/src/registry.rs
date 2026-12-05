@@ -1952,6 +1952,11 @@ pub fn registry() -> Registry {
                         100.0,
                         Unit::Ms,
                     ),
+                    // S6 (0.5.0): writes to object storage grouped into one object of up
+                    // to `batch_items` results, flushed at the latest after `batch_wait_ms`
+                    // (ADR 0025). 1 = every result is its own PUT, the behaviour before.
+                    int("batch_items", 1.0, 1000.0, 1.0, Unit::Count),
+                    int("batch_wait_ms", 0.0, 60_000.0, 1000.0, Unit::Ms),
                 ],
                 resilience(),
             ]

@@ -270,3 +270,62 @@ fn s4_bytes_sent_to_clients_are_billed_at_the_edge_and_from_a_public_bucket() {
         cost(&r, "app")
     );
 }
+
+#[test]
+fn s6_a_worker_that_batches_its_archive_writes_pays_one_put_per_batch_and_waits_for_it() {
+    use ka_core::scenario::Measure;
+    // app → queue → worker → S3: each result is a PUT ($5.00 per million), unless the worker
+    // groups 100 results into one object, flushed within a second.
+    let site = |batch: f64| {
+        design(
+            vec![
+                node("client", K::Client, Flavour::Web, &[]),
+                node("app", K::App, Flavour::Go, &[]),
+                node("queue", K::Queue, Flavour::Sqs, &[]),
+                node(
+                    "worker",
+                    K::Worker,
+                    Flavour::Celery,
+                    &[
+                        ("batch_items", batch),
+                        ("batch_wait_ms", 1000.0),
+                        ("concurrency", 256.0),
+                    ],
+                ),
+                node("s3", K::Object, Flavour::S3, &[]),
+            ],
+            vec![
+                edge("client", "app", Protocol::Http),
+                edge("app", "queue", Protocol::Publish),
+                edge("queue", "worker", Protocol::Consume),
+                edge("worker", "s3", Protocol::Query),
+            ],
+        )
+    };
+    let mut log = rtype(
+        "log",
+        1.0,
+        &["compute", "broker", "worker", "datastore:write:object"],
+    );
+    log.measure = Measure::Completion;
+    let s = scenario(200.0, 30.0, vec![log]);
+    let (one, many) = (run(&site(1.0), &s), run(&site(100.0), &s));
+    let want = per_month(5.0, one.requests, 30.0);
+    assert!(
+        (cost(&one, "s3") - want).abs() / want < 0.05,
+        "{} vs {want}",
+        cost(&one, "s3")
+    );
+    assert!(
+        (cost(&many, "s3") - want / 100.0).abs() / want < 0.01,
+        "a hundredth of the PUTs: {} vs {}",
+        cost(&many, "s3"),
+        want / 100.0
+    );
+    // The price of a batch: each result waits up to a second for it (about half on average).
+    let (a, b) = (
+        one.completion.expect("measured").p50_ms,
+        many.completion.expect("measured").p50_ms,
+    );
+    assert!(b - a > 350.0 && b - a < 650.0, "{a} → {b}");
+}

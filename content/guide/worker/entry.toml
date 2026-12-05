@@ -67,8 +67,18 @@ note_es = "Trabajos que una instancia ejecuta a la vez. Un trabajo conserva su h
 
 [[sim]]
 prop = "service_ms"
-note = "The median time of one job's own work, not counting its calls. Fan-out jobs take longer per unit of work."
-note_es = "La mediana del trabajo propio de un trabajo, sin contar sus llamadas. Los trabajos con reparto tardan más por cada unidad de trabajo."
+note = "The median time of one job's own work, not counting its calls, up to an hour. Fan-out jobs take longer per unit of work."
+note_es = "La mediana del trabajo propio de un trabajo, sin contar sus llamadas, hasta una hora. Los trabajos con reparto tardan más por cada unidad de trabajo."
+
+[[sim]]
+prop = "batch_items"
+note = "Results grouped into one object-storage write. A hundred results per object pay one PUT instead of a hundred; 1 writes each result on its own."
+note_es = "Resultados agrupados en una sola escritura al almacenamiento de objetos. Cien resultados por objeto pagan un PUT en lugar de cien; con 1 cada resultado se escribe por separado."
+
+[[sim]]
+prop = "batch_wait_ms"
+note = "The longest a result waits for its batch to be written, holding its slot. Each waits a random share of it, half on average."
+note_es = "Lo máximo que un resultado espera a que se escriba su lote, ocupando su hueco. Cada uno espera una parte al azar, la mitad de media."
 
 [[sim]]
 sim = "p99_ratio"

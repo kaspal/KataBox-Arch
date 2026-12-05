@@ -14588,6 +14588,30 @@
           },
           {
             "calibration": null,
+            "default": 1,
+            "key": "batch_items",
+            "ty": {
+              "max": 1000.0,
+              "min": 1.0,
+              "step": 1.0,
+              "type": "int"
+            },
+            "unit": "count"
+          },
+          {
+            "calibration": null,
+            "default": 1000,
+            "key": "batch_wait_ms",
+            "ty": {
+              "max": 60000.0,
+              "min": 0.0,
+              "step": 1.0,
+              "type": "int"
+            },
+            "unit": "ms"
+          },
+          {
+            "calibration": null,
             "default": 0,
             "key": "call_timeout_ms",
             "ty": {

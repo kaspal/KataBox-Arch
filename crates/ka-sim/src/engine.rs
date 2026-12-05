@@ -237,6 +237,9 @@ struct Req {
     call_login: bool,
     extra_us: u64,
     call_tries: u32,
+    /// S6 (0.5.0): results that share the object-storage write in progress (the caller's
+    /// `batch_items`; 1 when it doesn't batch).
+    call_batch: f64,
     /// S8d: the cache-aside miss found an expired copy within `serve_stale_s` (used if the
     /// origin fails), and this request leads a coalesced miss (`stampede_guard`).
     stale_copy: bool,
@@ -455,6 +458,9 @@ pub struct Engine {
     rng_key: Vec<Rng>,
     rng_svc: Vec<Rng>,
     rng_misc: Rng,
+    /// S6 (0.5.0): how long each result waits for its batch (its own stream, so designs
+    /// that don't batch draw exactly as before).
+    rng_batch: Rng,
     nodes: Vec<NodeRt>,
     caches: Vec<Option<CacheRt>>,
     buckets: Vec<BTreeMap<u64, (f64, u64)>>,
@@ -686,6 +692,7 @@ impl Engine {
                 .map(|n| Rng::stream(seed, &format!("svc:{}", n.id)))
                 .collect(),
             rng_misc: Rng::stream(seed, "misc"),
+            rng_batch: Rng::stream(seed, "batch"),
             rng_retry: Rng::stream(seed, "retry"),
             retry_window: vec![[(u64::MAX, 0.0, 0.0); 10]; c.sources.len()],
             breakers: BTreeMap::new(),
@@ -1237,6 +1244,7 @@ impl Engine {
             call_login: false,
             extra_us: 0,
             call_tries: 0,
+            call_batch: 1.0,
             stale_copy: false,
             leads: false,
             cdn_fill: NONE,
@@ -2051,7 +2059,12 @@ impl Engine {
                 .as_ref()
                 .is_some_and(|e| e.writes());
         if (q.phase == Phase::Call && q.call_write) || entry_write {
-            self.nodes[node as usize].bill_w += units;
+            let share = if q.phase == Phase::Call {
+                q.call_batch
+            } else {
+                1.0
+            };
+            self.nodes[node as usize].bill_w += units / share;
         } else {
             self.nodes[node as usize].bill_r += units;
         }
@@ -2312,6 +2325,17 @@ impl Engine {
                 // M10: a synchronous commit waits for its replicas' acknowledgement.
                 let ack = self.sync_ack_us(node);
                 self.reqs[r as usize].extra_us += ack;
+            }
+            // S6 (0.5.0): a worker that batches its object-storage writes holds each result
+            // until its batch is written: up to `batch_wait_ms` (uniform, the flush bound),
+            // and the batch is one PUT shared by `batch_items` results.
+            let batch = self.c.nodes[caller as usize].spec.batch_items;
+            let batched =
+                writes && batch > 1.0 && self.c.nodes[node as usize].kind == ComponentKind::Object;
+            self.reqs[r as usize].call_batch = if batched { batch } else { 1.0 };
+            if batched {
+                let wait = self.c.nodes[caller as usize].spec.batch_wait_us;
+                self.reqs[r as usize].extra_us += (self.rng_batch.uniform() * wait) as u64;
             }
             let now = self.now;
             let q = &mut self.reqs[r as usize];

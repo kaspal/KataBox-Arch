@@ -22,7 +22,7 @@ Donde falla es en la prueba del rebalanceo. Cuando cae la única tarjeta de Ship
 
 ## Lo que el simulador deja fuera
 
-Los shippers reales comprimen los logs y juntan muchos lotes en un objeto más grande, lo que reduce tanto los bytes como el número de escrituras; aquí cada lote es una escritura. La retención de los logs también está simplificada. El índice de búsqueda es un almacén aparte que leen las consultas: el simulador no indexa cada lote, así que este problema mide el camino hacia el archivo y sus consumidores.
+Los shippers reales comprimen los logs y juntan muchos lotes en un objeto más grande, lo que reduce tanto los bytes como el número de escrituras; aquí cada lote es una escritura, salvo que una tarjeta de Shippers fije "Resultados por escritura (lote)": con 100 lotes por objeto, el archivo paga un PUT por cada cien, y cada lote espera hasta la "Espera del lote" a que se escriba su objeto, ocupando su hueco. La retención de los logs también está simplificada. El índice de búsqueda es un almacén aparte que leen las consultas: el simulador no indexa cada lote, así que este problema mide el camino hacia el archivo y sus consumidores.
 
 ## Para probar
 

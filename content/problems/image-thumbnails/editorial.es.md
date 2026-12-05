@@ -8,7 +8,7 @@ Con una cola en medio, la Upload API responde rápido y los trabajos esperan su 
 
 ## El diseño de referencia
 
-Un Load Balancer (AWS ALB) envía las subidas a la Upload API, con 2 instancias Go. Esta escribe el original en S3 y publica un trabajo en una Queue SQS con sus valores por defecto. Dos tarjetas de Workers Celery consumen esa cola: Thumbnailers A y Thumbnailers B, con 12 instancias cada una y la concurrencia por defecto de 8, así que 96 huecos por tarjeta y 192 en total. Cuesta unos 10 717 $ al mes, peticiones a S3 y SQS incluidas, la mayor parte por las escrituras en S3 a 5 $ por millón, con un p95 de cerca de 0,7 s en un día normal.
+Un Load Balancer (AWS ALB) envía las subidas a la Upload API, con 2 instancias Go. Esta escribe el original en S3 y publica un trabajo en una Queue SQS con sus valores por defecto. Dos tarjetas de Workers Celery consumen esa cola: Thumbnailers A y Thumbnailers B, con 12 instancias cada una y la concurrencia por defecto de 8, así que 96 huecos por tarjeta y 192 en total. Cuesta unos 10 717 $ al mes, peticiones a S3 y SQS incluidas, la mayor parte por las escrituras en S3 a 5 $ por millón, con un p95 de cerca de 0,7 s en un día normal. Cada miniatura es su propio objeto, así que sus escrituras no se pueden agrupar; es en archivos de muchos registros pequeños, como los logs, donde "Resultados por escritura (lote)" reduce la factura de PUT.
 
 «Una avalancha de subidas» manda 3 veces el tráfico durante 10 segundos, a partir del segundo 20, y admite un p95 de 20 s. 900 trabajos por segundo necesitan unos 225 huecos, algo más de los 192 que hay, así que se forma una cola corta que se vacía pocos segundos después de la avalancha. El p95 queda en unos 4 s.
 

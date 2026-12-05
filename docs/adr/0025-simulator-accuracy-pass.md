@@ -110,3 +110,29 @@ reported as 66,352 ms, however long it really took.
   minutes long, not hours). A queue's visibility timeout (up to 12 h) already allowed hour-long tasks.
 - **Tests:** `s5_a_worker_takes_an_hour_long_task_and_a_large_fleet_a_server_does_not` (`ka-core` validate) and
   `s5_a_two_minute_task_on_a_worker_completes_in_two_minutes` (`ka-sim/tests/additions.rs`).
+
+### S6 · Older gaps: request batching modelled; three others recorded
+Four gaps the backlog carried since M7b. Each was to be modelled only if it fits the engine cleanly.
+
+- **Request batching (modelled).** A Background Worker has `batch_items` (1–1,000, default 1) and `batch_wait_ms`
+  (default 1,000). Its writes to object storage share one PUT per batch, so the store bills `1 ÷ batch_items` of a
+  write for each, and each result waits for its batch, a uniform share of `batch_wait_ms` (the flush bound; a real
+  batch that fills sooner flushes sooner, so this is the upper end), holding its worker slot as a synchronous flush
+  does. Only object storage: DynamoDB's and SQL's batch writes still bill per item, so there is nothing to save
+  there. The wait draws from its own random stream, so a design that doesn't batch runs exactly as before. Default
+  1 keeps every shipped design unchanged. The logs-pipeline and image-thumbnails editorials can now say that
+  batching is how to cut the PUT bill (the maintainer's M7b note).
+- **Idempotency keys and duplicate submits (not modelled).** Duplicates exist only where the engine creates them
+  (stream-processor replay into sinks without `dedup`, S5 of M8). A client's double submit would need a second copy
+  of a request that shares the first one's identity, a per-key "already applied" set at the store, and a pass
+  criterion on duplicated effects; none of that fits the request model without a new outcome kind. Recorded for a
+  later milestone.
+- **Per-customer isolation at external providers (not modelled).** It needs a provider whose latency or failures
+  differ by customer key, and workers with per-key queues or concurrency limits; the engine's externals are one
+  pool with one latency curve and one rate limit. The closest honest substitute, a bulkhead per dependency (M8 S8),
+  already exists.
+- **In-memory sticky sessions (not modelled).** Key-hash load balancing pins a key to an instance (ADR 0006), but
+  nothing records state on that instance, so killing it can't log anyone out. Modelling it means a session table per
+  instance and a new failure ("session lost"); left out rather than approximated.
+- **Tests:** `s6_a_worker_that_batches_its_archive_writes_pays_one_put_per_batch_and_waits_for_it`
+  (`ka-sim/tests/billing.rs`).
