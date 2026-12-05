@@ -94,3 +94,19 @@ Four prices the simulator left out, each found while authoring a problem that le
   transfer (below).
 - **Not covered:** egress from servers and load balancers, and transfer between Regions.
 - **Tests:** four in `ka-sim/tests/billing.rs` (`s4_*`).
+
+### S5 · Worker caps and the latency range
+Background work was squeezed into request-server limits: a Background Worker's Service time stopped at 10 s and
+its fleet at 64 instances, so problems about batch or media work had to scale time ("1 simulated second stands for
+36 real seconds") to fit. And the latency histogram's top bucket was about 66 s, so any longer completion was
+reported as 66,352 ms, however long it really took.
+
+- A Background Worker's `service_ms` now goes up to 3,600,000 (an hour per task) and `instances` up to 512
+  (`WORKER_MAX_SERVICE_MS`, `WORKER_MAX_INSTANCES` in `ka-core`). Request servers keep 10 s and 64: a request that
+  takes longer is a design error the inspector should refuse. Defaults are unchanged, so no shipped design moves.
+- The histogram now spans 1 µs to about 2 hours (1,150 buckets of 2%, from 910). Percentiles under 66 s are
+  bit-for-bit the same; figures that were clipped at 66,352 ms now show their real value.
+- **Not changed:** problems that already scale time keep doing so (their briefs explain it, and their tests are
+  minutes long, not hours). A queue's visibility timeout (up to 12 h) already allowed hour-long tasks.
+- **Tests:** `s5_a_worker_takes_an_hour_long_task_and_a_large_fleet_a_server_does_not` (`ka-core` validate) and
+  `s5_a_two_minute_task_on_a_worker_completes_in_two_minutes` (`ka-sim/tests/additions.rs`).

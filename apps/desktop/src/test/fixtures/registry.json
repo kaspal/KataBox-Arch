@@ -14549,7 +14549,7 @@
             "default": 2,
             "key": "instances",
             "ty": {
-              "max": 64.0,
+              "max": 512.0,
               "min": 1.0,
               "step": 1.0,
               "type": "int"
@@ -14579,7 +14579,7 @@
             "default": 100,
             "key": "service_ms",
             "ty": {
-              "max": 10000.0,
+              "max": 3600000.0,
               "min": 0.01,
               "step": 0.01,
               "type": "float"

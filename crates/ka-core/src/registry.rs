@@ -1693,6 +1693,11 @@ fn kind(kind: ComponentKind, mut flavours: Vec<FlavourSpec>, mut props: Vec<Prop
 }
 
 // Shared prop sets.
+/// S5 (0.5.0): a Background Worker's caps: one task may run for an hour, on up to 512
+/// instances. Request servers keep 10 s and 64.
+pub const WORKER_MAX_SERVICE_MS: f64 = 3_600_000.0;
+pub const WORKER_MAX_INSTANCES: f64 = 512.0;
+
 fn instances(default: f64) -> PropSpec {
     int("instances", 1.0, 64.0, default, Unit::Count)
 }
@@ -1934,9 +1939,19 @@ pub fn registry() -> Registry {
             ],
             [
                 vec![
-                    instances(2.0),
+                    // S5 (0.5.0): background work runs for minutes and on fleets of
+                    // hundreds, so a worker's caps are wider than a request server's
+                    // (ADR 0025).
+                    int("instances", 1.0, WORKER_MAX_INSTANCES, 2.0, Unit::Count),
                     int("concurrency", 1.0, 1024.0, 8.0, Unit::Count),
-                    service_ms(100.0),
+                    float(
+                        "service_ms",
+                        0.01,
+                        WORKER_MAX_SERVICE_MS,
+                        0.01,
+                        100.0,
+                        Unit::Ms,
+                    ),
                 ],
                 resilience(),
             ]

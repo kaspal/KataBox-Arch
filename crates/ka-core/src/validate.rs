@@ -474,6 +474,35 @@ mod tests {
     }
 
     #[test]
+    fn s5_a_worker_takes_an_hour_long_task_and_a_large_fleet_a_server_does_not() {
+        // A request server keeps its 10 s and 64-instance caps.
+        let mut d = valid();
+        d.nodes[1]
+            .props
+            .insert("service_ms".into(), PropValue::Number(20_000.0));
+        assert_eq!(codes(&d), vec![IssueCode::PropOutOfRange]);
+        // A Background Worker runs background work: up to an hour per task, 512 instances.
+        let mut d = valid();
+        let mut w = node("w", ComponentKind::Worker, Flavour::Celery);
+        w.props
+            .insert("service_ms".into(), PropValue::Number(3_600_000.0));
+        w.props.insert("instances".into(), PropValue::Number(512.0));
+        d.nodes.push(w);
+        assert_eq!(codes(&d), vec![]);
+        d.nodes[3]
+            .props
+            .insert("service_ms".into(), PropValue::Number(3_600_001.0));
+        assert_eq!(codes(&d), vec![IssueCode::PropOutOfRange]);
+        d.nodes[3]
+            .props
+            .insert("service_ms".into(), PropValue::Number(600_000.0));
+        d.nodes[3]
+            .props
+            .insert("instances".into(), PropValue::Number(513.0));
+        assert_eq!(codes(&d), vec![IssueCode::PropOutOfRange]);
+    }
+
+    #[test]
     fn zones_must_exist_and_not_loop() {
         let mut d = valid();
         d.nodes[1].group_id = Some("nowhere".into());

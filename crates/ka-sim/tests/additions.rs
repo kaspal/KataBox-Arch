@@ -552,3 +552,41 @@ fn an_optional_broker_lets_a_caller_work_inline_or_hand_off() {
     let mailer = b.nodes.iter().find(|n| n.id == "mailer").unwrap();
     assert!(mailer.served > 500.0);
 }
+
+// --- S5 (0.5.0): worker caps ------------------------------------------------------------
+
+#[test]
+fn s5_a_two_minute_task_on_a_worker_completes_in_two_minutes() {
+    // A worker's Service time may now run past 10 s (up to an hour, ADR 0025 S5): a
+    // 2-minute task, with a visibility timeout longer than the task, completes about two
+    // minutes after it is queued, and nothing is delivered twice.
+    let q = node(
+        "q",
+        K::Queue,
+        Flavour::Sqs,
+        &[("visibility_timeout_s", 600.0)],
+    );
+    let (mut d, mut s) = jobs(q);
+    for w in ["w1", "w2"] {
+        let n = d.nodes.iter_mut().find(|n| n.id == w).expect("worker");
+        n.props
+            .insert("service_ms".into(), PropValue::Number(120_000.0));
+        n.props
+            .insert("concurrency".into(), PropValue::Number(1024.0));
+    }
+    s.peak_rps = 2.0;
+    // Long enough that the tasks queued near the end (only the short ones finish in time)
+    // barely move the median.
+    s.duration_s = 1200.0;
+    let r = run(&d, &s);
+    assert_eq!(r.lost, 0.0);
+    let c = r.completion.expect("completion measured");
+    // Service time is the median of the draw; the histogram no longer stops at ~66 s, so
+    // the tail shows the long tasks.
+    assert!(
+        (110_000.0..135_000.0).contains(&c.p50_ms),
+        "a 2-minute task: p50 {}",
+        c.p50_ms
+    );
+    assert!(c.p99_ms > 150_000.0, "p99 {}", c.p99_ms);
+}
