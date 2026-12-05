@@ -16,7 +16,7 @@ Finance has one rule above all others: **every event is in the ledger exactly on
 | Errors | 0.1% or less |
 | Lost events | none |
 | Duplicate rows in the ledger | none |
-| Budget | $4,000 per month |
+| Budget | $4,900 per month |
 
 ## The traffic
 

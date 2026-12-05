@@ -8,21 +8,21 @@ Then there is the crash, and the one number that cannot be anything but zero. A 
 
 ## The reference design
 
-2 Go App Servers write the events to an Apache Kafka Stream with 64 partitions. An Apache Flink Stream Processor with 2 instances and Concurrency per instance 32 (64 slots, one per partition) reads it, with Window `none` and Checkpoint interval 10 s. It writes each event to a ClickHouse Data Warehouse with 8 instances (64 writes at a time, about 210 a second) and "Idempotent writes (dedup)" on. This costs about $2,433 per month: $140 for the App Servers, $153 for Kafka, $140 for Flink and $2,000 for ClickHouse.
+2 Go App Servers write the events to an Apache Kafka Stream with 80 partitions. An Apache Flink Stream Processor with 2 instances and Concurrency per instance 40 (80 slots, one per partition) reads it, with Window `none` and Checkpoint interval 10 s. It writes each event to a ClickHouse Data Warehouse with 10 instances (80 writes at a time, about 265 a second) and "Idempotent writes (dedup)" on. This costs about $4,193 per month: $140 for the App Servers, $153 for Kafka, $1,400 for Flink and $2,500 for ClickHouse.
 
-On a normal day the p95 from event to ledger is about 0.7 s, and the processor and the warehouse are each about 21% busy.
+On a normal day the p95 from event to ledger is about 0.67 s, and the processor and the warehouse are each about 17% busy.
 
-"The stream processor crashes" kills the Stream Processor 50 seconds in, for 10 seconds, in a run of 120 seconds. The events wait in Kafka and nothing is lost. On restart the processor replays from its last checkpoint and writes those events again, but the warehouse deduplicates them, so the ledger counts no duplicates. The p95 rises to about 6.2 s while the backlog drains.
+"The stream processor crashes" kills the Stream Processor 50 seconds in, for 10 seconds, in a run of 120 seconds. The events wait in Kafka and nothing is lost. On restart the processor replays from its last checkpoint and writes those events again, but the warehouse deduplicates them, so the ledger counts no duplicates. The p95 rises to about 5.8 s while the backlog drains.
 
-"A retry storm" sends 3 times the events (120 a second) from 30 s to 60 s, and kills the processor at 45 s, in the middle of it. The replay is bigger, and again the sink absorbs it: no duplicates. The backlog of the storm and the crash together takes a while to drain, and the p95 reaches about 21.9 s, under the 30 s limit. A smaller design with 6 warehouse nodes, 48 slots and 48 partitions keeps up on a normal day and through the crash, but not here: its p95 climbs to about 40 s.
+"A retry storm" sends 3 times the events (120 a second) from 30 s to 60 s, and kills the processor at 45 s, in the middle of it. The replay is bigger, and again the sink absorbs it: no duplicates. The backlog of the storm and the crash together takes a while to drain, and the p95 reaches about 11.2 s, well under the 30 s limit. A smaller design with 6 warehouse nodes, 48 slots and 48 partitions keeps up on a normal day and through the crash, but not here: its p95 climbs to about 40 s. With 8 nodes, 64 slots and 64 partitions it reaches about 22 s, and on some runs more than 30 s: too close to the limit to count on.
 
 The Checkpoint interval of 10 s does not change the count of duplicates here (dedup makes it zero at any interval). It sets how much work a crash redoes, and in a real cluster how long recovery takes and how much a checkpoint costs; 10 s is a usual middle ground.
 
-For the cost challenge, the search found a design at about 53% of the reference's cost ($1,293): one App Server, one Flink instance of 32 slots and 4 ClickHouse nodes, still with dedup. The target is 55% of the reference's cost. It works because the storm lasts only 30 s and Kafka holds the backlog; it has far less room for a longer storm.
+For the cost challenge, the search found a design at about 43% of the reference's cost ($1,783): one App Server, one Flink instance of 32 slots and 4 ClickHouse nodes, still with dedup, and the Stream's 64 partitions. The target is 55% of the reference's cost. It works because the storm lasts only 30 s and Kafka holds the backlog; it has far less room for a longer storm.
 
 ## Why the first try breaks
 
-A common first try has the same shape and the same capacity, and knows about crashes: "checkpoint often and little is replayed". It sets the Checkpoint interval to 5 s and leaves "Idempotent writes (dedup)" off. It costs the same $2,433 and passes "A normal day" with a p95 of about 0.7 s: with no crash there is nothing to replay.
+A common first try has the same shape and the same capacity, and knows about crashes: "checkpoint often and little is replayed". It sets the Checkpoint interval to 5 s and leaves "Idempotent writes (dedup)" off. It costs the same $4,193 and passes "A normal day" with a p95 of about 0.67 s: with no crash there is nothing to replay.
 
 In "The stream processor crashes" the processor restarts from a checkpoint a few seconds old and writes those events again: about 186 rows in the ledger twice (verdict "Dropped requests"; the limit is 0). In the retry storm the processor is busier when it dies, so the same few seconds hold more events: about 599 duplicates.
 

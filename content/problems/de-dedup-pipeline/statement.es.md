@@ -16,7 +16,7 @@ Finanzas tiene una regla por encima de todas: **cada evento está en el libro ex
 | Errores | 0,1 % o menos |
 | Eventos perdidos | ninguno |
 | Filas duplicadas en el libro | ninguna |
-| Presupuesto | 4000 $ al mes |
+| Presupuesto | 4900 $ al mes |
 
 ## El tráfico
 

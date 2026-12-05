@@ -13,8 +13,7 @@ En la vida real, caídas así duran decenas de minutos, y la recuperación una h
 | Objetivo | Valor |
 | --- | --- |
 | Tráfico | 30 lotes/s en una hora con mucho movimiento, 45 en el pico de la tarde |
-| Frescura en un día normal (p95, desde el recolector hasta que el lote está en el almacén) | 10 s o menos |
-| Frescura en una prueba con caída (p95 de toda la prueba) | 60 s o menos |
+| Frescura (p95 de toda la prueba, desde el recolector hasta que el lote está en el almacén) | 10 s o menos |
 | Recuperación tras una caída en el pico | desde 50 s después de que vuelva el almacén, en cada segundo, el 95 % de los lotes cargados esperó menos de 60 s |
 | Disponibilidad | 99,9 % o más |
 | Errores (lotes rechazados) | 0,1 % o menos |
@@ -37,4 +36,4 @@ Hay una prueba visible. Puedes ejecutarla tantas veces como quieras:
 
 - **Un día normal**: 30 lotes por segundo durante 60 s.
 
-Hay dos pruebas ocultas más, de las que solo ves el nombre: **El almacén de datos cae durante 60 s** y **El almacén de datos cae durante 60 s en el pico de la tarde: 1,5 veces los eventos**. Las dos duran 600 s, y la caída empieza a los 20 s, así que el límite de recuperación de arriba se aplica desde los 130 s. Tu diseño tiene que superar las tres.
+Hay dos pruebas ocultas más, de las que solo ves el nombre: **El almacén de datos cae durante 60 s** y **El almacén de datos cae durante 60 s en el pico de la tarde: 1,5 veces los eventos**. Las dos duran 2400 s (40 minutos), y la caída empieza a los 20 s, así que el límite de recuperación de arriba se aplica desde los 130 s. Tu diseño tiene que superar las tres.

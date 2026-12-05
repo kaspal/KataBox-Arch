@@ -17,7 +17,7 @@ On "A normal evening" it costs about $11,017 per month: $10,567 for the CDN, $26
 
 "A famous person dies" runs with a p95 of about 23.2 ms and no errors; the App Servers rise to about 25% busy. "Editors rush to update the story" has a p95 of about 28.8 ms and about 0.75% stale reads. Those few come from the moment between the database commit and the Redis write, a millisecond or two in which a signed-in reader can still get the old text. With 80 edits a second, most of them on one article, that window is open often enough to count, and it stays well under the 2% limit.
 
-The CDN is most of the bill, because it charges for every request it answers. That is the trade: you pay per read at the edge, and in return a crowd reading one article costs your servers almost nothing. For the cost challenge, the search found nothing under 80% of the reference's cost: the best design it proved came in at 99%.
+The CDN is most of the bill, because it charges for every request it answers. That is the trade: you pay per read at the edge, and in return a crowd reading one article costs your servers almost nothing. For the cost challenge, there is a design at about 8% of the reference's cost ($869): no CDN at all, the ALB in front of 8 Node.js App Servers, with the same Redis and PostgreSQL. Redis already holds the famous article, so the App Servers only pass its text along, and 8 of them carry the 24,000 requests a second at about 38% busy. The target is 50% of the reference's cost. It passes here because the simulator bills neither the bandwidth your servers send to readers nor the distance to readers far from your region; a real wiki pays for both, and that is where a CDN earns its price (see below).
 
 ## Why the first try breaks
 A common first try is an AWS ALB in front of 3 Node.js App Servers, each reading every article from PostgreSQL. It costs about $495 per month and passes "A normal evening" with a p95 of about 49.1 ms, but the App Servers are already about 51% busy and the database about 44%.
@@ -29,7 +29,7 @@ A second try is to keep every read on the database but spread the reads over rea
 The point: when most reads are the same, answer them from a copy, as far out as the copy can go. Shared pages go to the edge; shared text goes to memory. Then make sure an edit replaces the copy, instead of waiting for it to expire.
 
 ## What the simulator leaves out
-The CDN's purge on every edit is not simulated, and CDN copies are never counted as stale; a real purge takes a moment to reach every edge location. The CDN is one shared cache with unlimited room, and bandwidth is not billed. A real wiki also caches the parsed HTML (not just the text), keeps a history of every revision, and handles edit conflicts; none of that is modelled here.
+The CDN's purge on every edit is not simulated, and CDN copies are never counted as stale; a real purge takes a moment to reach every edge location. The CDN is one shared cache with unlimited room, and bandwidth is not billed, neither the CDN's nor your servers'. At 48 KB a read, 4,000 reads a second is about 500 TB a month, which a real origin pays for at internet egress prices; that is why the challenge design without a CDN comes out so cheap here. A real wiki also caches the parsed HTML (not just the text), keeps a history of every revision, and handles edit conflicts; none of that is modelled here.
 
 ## Things to try
 - Replace Redis with two PostgreSQL read replicas and run "Editors rush to update the story". Watch the stale reads.

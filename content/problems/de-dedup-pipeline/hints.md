@@ -8,4 +8,4 @@ On a crash the processor goes back to its last checkpoint and writes every event
 
 ## 3
 
-Keep 2 Go App Servers and an Apache Kafka Stream with 64 partitions. Use an Apache Flink Stream Processor with 2 instances, Concurrency per instance 32 and Checkpoint interval 10 s. Write to a ClickHouse Data Warehouse with 8 instances and "Idempotent writes (dedup)" on.
+Keep 2 Go App Servers and an Apache Kafka Stream with 80 partitions. Use an Apache Flink Stream Processor with 2 instances, Concurrency per instance 40 and Checkpoint interval 10 s. Write to a ClickHouse Data Warehouse with 10 instances and "Idempotent writes (dedup)" on.
