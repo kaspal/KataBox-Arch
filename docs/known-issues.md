@@ -32,8 +32,7 @@ it matters.
 - **Story chapters each test their own change.** Chapter 6, for example, doesn't test chapter 5's lost Region
   again.
 - **Linux builds** are configured but not yet built or tested (they need a Linux host).
-- **Automatic backups run when the app starts** (when one is due) or on **Back up now**; there is no backup on exit
-  yet. Progress exports and backups leave out recent files and installed packs (they hold paths and files of this
+- **Progress exports and backups leave out recent files and installed packs** (they hold paths and files of this
   computer); reinstall packs from their `.kbpack` files.
 
 ## Languages and sharing

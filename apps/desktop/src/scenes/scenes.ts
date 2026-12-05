@@ -100,6 +100,78 @@ export function heroScene(step: number, alts: readonly [string, string, string])
   };
 }
 
+/** One region of a story chapter: a crowd, then tiers of kinds wired left to right. */
+type Region = { crowd: number; tiers: readonly (readonly string[])[]; down?: boolean };
+
+/**
+ * Q3: each story chapter's art, an original scene of the link shortener at that stage of its
+ * growth (the chapter's situation, never its answer: every scene shows only what the story's
+ * brief already says). Decorative: the chapter's title and headline say the same in words.
+ */
+export const CHAPTER_ART: Record<string, readonly Region[]> = {
+  launch: [{ crowd: 3, tiers: [["app"], ["sql"]] }],
+  "first-press": [{ crowd: 9, tiers: [["app"], ["sql"]] }],
+  "read-heavy": [{ crowd: 12, tiers: [["lb"], ["app", "app"], ["sql"]] }],
+  "one-million": [{ crowd: 16, tiers: [["lb"], ["app", "app", "app"], ["sql"]] }],
+  "two-regions": [
+    { crowd: 8, tiers: [["lb"], ["app", "app"], ["sql"]] },
+    { crowd: 8, tiers: [["lb"], ["app", "app"], ["sql"]], down: true },
+  ],
+  "eu-customers": [
+    { crowd: 8, tiers: [["lb"], ["app", "app"], ["sql"]] },
+    { crowd: 6, tiers: [["lb"], ["app"], ["sql"]] },
+  ],
+  "viral-week": [{ crowd: 24, tiers: [["lb"], ["app", "app", "app", "app"], ["sql"]] }],
+  "hundred-million": [
+    { crowd: 18, tiers: [["lb"], ["app", "app", "app", "app"], ["sql"]] },
+    { crowd: 18, tiers: [["lb"], ["app", "app", "app", "app"], ["sql"]] },
+  ],
+};
+
+export function chapterScene(id: string) {
+  return ({ theme }: { theme: Theme }): SceneOut => {
+    const sc = new Scene(theme);
+    const regions = CHAPTER_ART[id] ?? CHAPTER_ART.launch!;
+    const stepX = 3.4;
+    const gapY = 2.4;
+    const regionY = (r: number) => (regions.length === 1 ? 0 : (r - (regions.length - 1) / 2) * 7.5);
+    const streams: Stream[] = [];
+    const bodies: Parameters<Scene["prism"]>[0][] = [];
+    regions.forEach((reg, r) => {
+      const y0 = regionY(r);
+      const lanes = Math.max(...reg.tiers.map((t) => t.length));
+      const x0 = -(reg.tiers.length * stepX) / 2;
+      sc.floor({ x0: x0 - 2.4, x1: x0 + reg.tiers.length * stepX + 1.6, y0: y0 - (lanes * gapY) / 2 - 1.4, y1: y0 + (lanes * gapY) / 2 + 1.4 });
+      const crowd: Pt = [x0, y0];
+      let prev: Pt[] = [crowd];
+      reg.tiers.forEach((tier, i) => {
+        const pts = tier.map((_, j) => [x0 + (i + 1) * stepX, y0 + (j - (tier.length - 1) / 2) * gapY] as Pt);
+        for (const a of prev)
+          for (const b of pts) {
+            if (prev.length > 1 && pts.length > 1) continue; // many to many: skip the mesh, keep it readable
+            const live = !reg.down;
+            const path = sc.wire(a, b, { ra: a === crowd ? 1.6 : undefined, flow: live, col: live ? theme.pkt.req : null, dim: !live });
+            if (live && i === 0) streams.push({ path, n: Math.min(5, 1 + Math.round(reg.crowd / 6)), col: theme.pkt.req, rate: 0.5 });
+          }
+        tier.forEach((k, j) => {
+          const look = lookOf(k);
+          const [x, y] = pts[j]!;
+          bodies.push({ x, y, ring: ringFor(look, 0.8), h: look.h * 0.85, fam: look.family, icon: look.icon, iconSize: 0.5, down: reg.down, dim: reg.down });
+        });
+        prev = pts;
+      });
+      sc.crowd(crowd[0], crowd[1], reg.crowd);
+    });
+    if (regions.length > 1) {
+      // The regions' databases copy to each other (dashed: idle when one is dark).
+      const xs = regions.map((reg) => -(reg.tiers.length * stepX) / 2 + reg.tiers.length * stepX);
+      sc.wire([xs[0]!, regionY(0) + 1.2], [xs[1]!, regionY(1) - 1.2], { dim: true });
+    }
+    for (const b of bodies) sc.prism(b);
+    return { layers: layersOf(sc.build()), streams, alt: "" };
+  };
+}
+
 /** A track's platform (screen 11): a slab with a slot per problem; solved ones are blocks in
  * their difficulty's colour (easy green, medium yellow, hard orange). */
 export function platformScene(problems: readonly { solved: boolean; difficulty: "easy" | "medium" | "hard" }[], alt: string) {

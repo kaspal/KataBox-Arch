@@ -55,8 +55,10 @@ describe("screens 16–18 (A8.4)", () => {
     const result = await screen.findByTestId("decide-result");
     const using = await within(result).findByTestId("decide-problems");
     expect(within(using).getByRole("link", { name: /URL Shortener/ })).toBeInTheDocument();
-    // F6: each chip's glyph is at least 44 px tall (h-11).
-    expect(within(using).getAllByRole("link")[0]!.querySelector(".h-11")).not.toBeNull();
+    // F6: each chip's glyph is at least 44 px tall (h-11). Q3: one kind per chip.
+    const first = within(using).getAllByRole("link")[0]!;
+    expect(first.querySelector(".h-11")).not.toBeNull();
+    expect(within(first).getAllByTestId("decide-chip-glyph")).toHaveLength(1);
   });
 
   it("17: while traffic plays, a second card shows the busiest card in the spotlight", async () => {

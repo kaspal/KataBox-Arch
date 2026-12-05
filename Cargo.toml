@@ -55,3 +55,9 @@ lto = true
 opt-level = 3
 panic = "abort"
 strip = true
+
+# The desktop build script builds resources/content.db with ka-pack, which simulates every
+# reference for the trade-off points and twist costs (minutes optimized, hours unoptimized).
+# Build scripts and their dependencies compile optimized in dev builds too (0.4.1).
+[profile.dev.build-override]
+opt-level = 3
