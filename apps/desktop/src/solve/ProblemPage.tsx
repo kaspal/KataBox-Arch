@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
-import { useParams } from "@tanstack/react-router";
+import { useParams, useSearch } from "@tanstack/react-router";
 import { List } from "lucide-react";
 import type { Design, SubmitResult, TestResult } from "@/bindings";
 import { useReportError } from "@/app/dialogs";
@@ -42,6 +42,7 @@ function freshDesign(problemId: string, name: string): Design {
 export function ProblemPage() {
   const { t, i18n } = useTranslation();
   const { id } = useParams({ from: "/problems/$id" });
+  const { start } = useSearch({ from: "/problems/$id" });
   const brief = useProblemBrief(id);
   const qc = useQueryClient();
   const report = useReportError();
@@ -58,13 +59,31 @@ export function ProblemPage() {
     const b = brief.data;
     if (!b || loaded.current === id) return;
     loaded.current = id;
+    const name = pick(lang, b.summary.title_en, b.summary.title_es, b.summary.title_pt);
+    // F1 re-solve: a fresh canvas, or (a twist) your best design of the base problem.
+    if (start === "fresh") {
+      useEditor.getState().load(freshDesign(id, name), null);
+      return;
+    }
+    if (start === "mine") {
+      const base = id.split("~")[0] ?? id;
+      void api
+        .resolveDesign(base)
+        .catch(() => null)
+        .then((d) => {
+          if (loaded.current !== id) return;
+          useEditor.getState().load(d ? { ...d, id: newId("design"), name, problem_id: id } : freshDesign(id, name), null);
+          if (d) useEditor.getState().requestFit();
+        });
+      return;
+    }
     const open = useEditor.getState().doc;
     if (open.problem_id !== id || (open.nodes.length === 0 && (b.draft?.nodes.length ?? 0) > 0)) {
-      useEditor.getState().load(b.draft ?? freshDesign(id, pick(lang, b.summary.title_en, b.summary.title_es, b.summary.title_pt)), null);
+      useEditor.getState().load(b.draft ?? freshDesign(id, name), null);
       // H6: a draft (a replay's design as it was, a flaw drill's broken design) opens in view.
       if (b.draft) useEditor.getState().requestFit();
     }
-  }, [brief.data, id, es]);
+  }, [brief.data, id, es, start]);
   // The test a run plays: the first visible one, unless one of this problem's is chosen. Kept
   // apart from the load-once guard so a remount (StrictMode) can't leave it empty (F5).
   useEffect(() => {
@@ -110,6 +129,7 @@ export function ProblemPage() {
         qc.invalidateQueries({ queryKey: queryKeys.brief(id) }),
         qc.invalidateQueries({ queryKey: queryKeys.problems }),
         qc.invalidateQueries({ queryKey: queryKeys.progress }),
+        qc.invalidateQueries({ queryKey: queryKeys.resolveQueue }),
         qc.invalidateQueries({ queryKey: queryKeys.submissions(id) }),
         qc.invalidateQueries({ queryKey: queryKeys.tradeOff(id) }),
       ]);

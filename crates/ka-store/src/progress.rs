@@ -205,6 +205,19 @@ impl UserDb {
         .transpose()
     }
 
+    /// F1 (ADR 0027): every Accepted submission's problem and time (UTC ms), oldest first.
+    pub async fn accepted_times(&self) -> Result<Vec<(String, i64)>> {
+        let rows = sqlx::query(
+            "SELECT problem_id, created_at FROM submissions WHERE verdict = 'accepted'
+             ORDER BY created_at, id",
+        )
+        .fetch_all(&self.pool)
+        .await?;
+        rows.iter()
+            .map(|r| Ok((r.try_get("problem_id")?, r.try_get("created_at")?)))
+            .collect()
+    }
+
     pub async fn problem_statuses(&self) -> Result<Vec<ProblemStatus>> {
         let rows = sqlx::query(
             "SELECT problem_id, status, best_score, best_submission_id, first_solved_at,

@@ -29,6 +29,7 @@ pub mod pattern;
 pub mod problem;
 pub mod quiz;
 pub mod registry;
+pub mod resolve;
 pub mod review;
 pub mod rng;
 pub mod scenario;

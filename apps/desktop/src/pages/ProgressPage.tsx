@@ -21,6 +21,7 @@ import type { HistoryItem, Verdict } from "@/bindings";
 import { cn } from "@/lib/utils";
 import { BadgesSection } from "@/pages/Badges";
 import { DifficultyBadge, TRACKS } from "@/pages/Problems";
+import { ResolvePanel } from "@/practice/Resolve";
 
 export const PROGRESS_TABS = ["overview", "badges", "history"] as const;
 export type ProgressTab = (typeof PROGRESS_TABS)[number];
@@ -326,6 +327,7 @@ export function Progress() {
         </TabsList>
         <TabsContent value="overview" className="flex flex-col gap-4">
           <Overview />
+          <ResolvePanel />
         </TabsContent>
         <TabsContent value="badges">
           <BadgesSection />

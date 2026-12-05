@@ -26,6 +26,9 @@ const routeTree = rootRoute.addChildren([
   createRoute({
     getParentRoute: () => rootRoute,
     path: "/problems/$id",
+    // F1: `?start=fresh` opens an empty canvas, `?start=mine` a twist with your best design.
+    validateSearch: (s: Record<string, unknown>): { start?: "fresh" | "mine" } =>
+      s.start === "fresh" || s.start === "mine" ? { start: s.start } : {},
     component: lazyRouteComponent(() => import("@/solve/ProblemPage"), "ProblemPage"),
   }),
   createRoute({

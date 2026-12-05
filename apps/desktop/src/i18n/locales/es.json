@@ -1780,6 +1780,28 @@
     "continue": "Continuar →",
     "solved": "Resuelto"
   },
+  "resolve": {
+    "dueTitle": "Toca volver a resolver",
+    "dueCount_one": "{{count}} problema",
+    "dueCount_other": "{{count}} problemas",
+    "body": "Resuélvelo otra vez sin mirar: en un lienzo vacío, o un giro que parte de tu propio diseño.",
+    "fromScratch": "Desde cero",
+    "fromScratchLabel": "Volver a resolver {{title}} desde cero",
+    "twist": "Giro: {{title}}",
+    "step": "Repaso {{n}} de {{total}}",
+    "late_one": "{{count}} día de retraso",
+    "late_other": "{{count}} días de retraso",
+    "today": "Toca hoy",
+    "in_one": "Vuelve en {{count}} día",
+    "in_other": "Vuelve en {{count}} días",
+    "all_one": "Verlo en Progreso",
+    "all_other": "Ver los {{count}} en Progreso",
+    "upcoming": "Vuelven pronto",
+    "none": "Resuelve un problema y volverá aquí a los 3 días, después a la semana, a las tres semanas, a los dos meses y al medio año.",
+    "progressTitle": "Repasos",
+    "retired_one": "{{count}} problema ha hecho todos sus repasos.",
+    "retired_other": "{{count}} problemas han hecho todos sus repasos."
+  },
   "author": {
     "eyebrow": "Escribe un problema",
     "title": "Tus problemas",

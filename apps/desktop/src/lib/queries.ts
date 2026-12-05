@@ -32,6 +32,7 @@ export const queryKeys = {
   outageStory: (id: string) => ["outage-story", id] as const,
   paths: ["paths"] as const,
   reviewsDue: ["reviews-due"] as const,
+  resolveQueue: ["resolve-queue"] as const,
   quiz: (page: string) => ["quiz", page] as const,
   history: ["history"] as const,
   watched: ["samples-watched"] as const,
@@ -95,6 +96,11 @@ export function useQuiz(page: string) {
 /** Today's due questions (the local date is read when the query runs). */
 export function useReviewsDue() {
   return useQuery({ queryKey: queryKeys.reviewsDue, queryFn: () => api.reviewsDue(localDay()) });
+}
+
+/** F1: the re-solve queue (ADR 0027). */
+export function useResolveQueue() {
+  return useQuery({ queryKey: queryKeys.resolveQueue, queryFn: () => api.resolveQueue(localDay()) });
 }
 
 export function usePaths() {

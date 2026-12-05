@@ -1,7 +1,7 @@
 // An in-memory backend with the same shape as `api`, for UI tests. The registry is the
 // fixture Rust exports (`src/test/fixtures/registry.json`), so tests see the real data.
 import { vi } from "vitest";
-import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, History, HistoryItem, AboutInfo, BackupStatus, ImportPreview, ImportResult, TransferCounts, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult, TradeOff, NumberCard , DesignDoc, ProblemDraft, VerifyReport, Assignment, AssignmentDraft, AssignmentView, ClassResults, HandInImport, DrillAction, DrillBriefing, DrillResultRow, DrillRun, StoryView } from "@/bindings";
+import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, History, HistoryItem, AboutInfo, BackupStatus, ImportPreview, ImportResult, TransferCounts, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult, TradeOff, NumberCard , DesignDoc, ProblemDraft, VerifyReport, Assignment, AssignmentDraft, AssignmentView, ClassResults, HandInImport, DrillAction, DrillBriefing, DrillResultRow, DrillRun, StoryView, ResolveQueue } from "@/bindings";
 import { emptyDraft } from "@/test/fakeAuthor";
 import { FAKE_BRIEF, FAKE_REFERENCE, fakeJudgement } from "@/test/fakeProblems";
 import { fakeFrames } from "@/test/fakeFrames";
@@ -57,6 +57,8 @@ export type FakeOptions = {
   verdict?: SubmitResult["judgement"]["verdict"];
   /** What the pack dialog picks: a pack that passes, one that fails its checks, or nothing. */
   pack?: "ok" | "refused" | null;
+  /** F1: the re-solve queue (absent: nothing solved yet). */
+  resolve?: ResolveQueue;
 };
 
 export const FAKE_PACK_PREVIEW: PackPreview = {
@@ -526,6 +528,8 @@ export function createFakeApi(opts: FakeOptions = {}) {
       if (!correct) due.add(questionId);
       return { correct, answer: q.answer, why: q.why, why_es: q.why_es, why_pt: null, due_on: correct ? null : "2026-11-23" };
     }),
+    resolveQueue: vi.fn(async (): Promise<ResolveQueue> => opts.resolve ?? { due: [], upcoming: [], retired: 0 }),
+    resolveDesign: vi.fn(async (): Promise<Design | null> => FAKE_REFERENCE),
     reviewsDue: vi.fn(async () =>
       [...due].map((id) => {
         const q = FAKE_QUIZ[Number(id.split(":").pop()) - 1]!;

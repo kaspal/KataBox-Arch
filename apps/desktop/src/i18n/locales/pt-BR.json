@@ -1780,6 +1780,28 @@
     "continue": "Continuar →",
     "solved": "Resolvido"
   },
+  "resolve": {
+    "dueTitle": "Hora de resolver de novo",
+    "dueCount_one": "{{count}} problema",
+    "dueCount_other": "{{count}} problemas",
+    "body": "Resolva de novo sem espiar: numa tela em branco, ou uma reviravolta que parte do seu próprio design.",
+    "fromScratch": "Do zero",
+    "fromScratchLabel": "Resolver {{title}} de novo, do zero",
+    "twist": "Reviravolta: {{title}}",
+    "step": "Revisão {{n}} de {{total}}",
+    "late_one": "{{count}} dia de atraso",
+    "late_other": "{{count}} dias de atraso",
+    "today": "Para hoje",
+    "in_one": "Volta em {{count}} dia",
+    "in_other": "Volta em {{count}} dias",
+    "all_one": "Ver em Progresso",
+    "all_other": "Ver os {{count}} em Progresso",
+    "upcoming": "Voltam em breve",
+    "none": "Resolva um problema e ele volta aqui depois de 3 dias, depois de uma semana, três semanas, dois meses e meio ano.",
+    "progressTitle": "Revisões",
+    "retired_one": "{{count}} problema fez todas as revisões.",
+    "retired_other": "{{count}} problemas fizeram todas as revisões."
+  },
   "author": {
     "eyebrow": "Escreva um problema",
     "title": "Seus problemas",
