@@ -954,6 +954,22 @@ async requestSequence(source: SequenceSource) : Promise<Result<RequestSequence, 
     else return { status: "error", error: e  as any };
 }
 },
+async dailyKata(today: string, tzOffsetMin: number) : Promise<Result<DailyKata, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("daily_kata", { today, tzOffsetMin }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async dailyTime(today: string, seconds: number) : Promise<Result<null, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("daily_time", { today, seconds }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
 /**
  * The pattern library, in order (each with its template for the preview).
  */
@@ -1849,6 +1865,9 @@ active_only?: boolean }
  * Points out of a maximum.
  */
 export type Criterion = { points: number; max: number }
+export type DailyDrill = { drill: Drill; problem_title: string; problem_title_es: string; problem_title_pt: string | null; done: boolean }
+export type DailyKata = { day: string; problem: DailyProblem; twist: DailyProblem | null; drill: DailyDrill | null; done: boolean; streak: number; days_done: number; seconds: number | null; best_seconds: number | null }
+export type DailyProblem = { id: string; number: number; title: string; title_es: string; title_pt: string | null; base_title: string | null; base_title_es: string | null; base_title_pt: string | null; difficulty: Difficulty; done: boolean }
 export type DecideFlow = { id: string; number: number; title: string; title_es: string; title_pt?: string | null; intro: string; intro_es: string; intro_pt?: string | null; 
 /**
  * The first question's id.

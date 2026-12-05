@@ -14,7 +14,7 @@ import { api } from "@/lib/api";
 import { localDay } from "@/lib/dates";
 import { describeError } from "@/lib/errors";
 import { contentLang, pick } from "@/lib/lang";
-import { queryKeys, useProblemBrief } from "@/lib/queries";
+import { queryKeys, refreshDaily, useProblemBrief } from "@/lib/queries";
 import { ProblemContext } from "@/solve/problem/context";
 import { ResultsDialog } from "@/solve/problem/ResultsDialog";
 import { usePulse, useRunHistory } from "@/solve/problem/runHistory";
@@ -125,6 +125,7 @@ export function ProblemPage() {
       // A8.3: the run compare looks back one judged run.
       useRunHistory.getState().record(id, { design: judged, judgement: r.judgement });
       setResult(r);
+      refreshDaily(qc);
       await Promise.all([
         qc.invalidateQueries({ queryKey: queryKeys.brief(id) }),
         qc.invalidateQueries({ queryKey: queryKeys.problems }),

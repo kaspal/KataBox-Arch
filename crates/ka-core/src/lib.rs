@@ -10,6 +10,7 @@ pub mod author;
 pub mod badges;
 pub mod classroom;
 pub mod crosslinks;
+pub mod daily;
 pub mod decide;
 pub mod design;
 pub mod detmath;

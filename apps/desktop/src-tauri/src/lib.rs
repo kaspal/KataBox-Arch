@@ -653,6 +653,25 @@ async fn resolve_design(
     state.app()?.resolve_design(&problem_id).await
 }
 
+/// F3: today's daily kata (the user's local date and `getTimezoneOffset`), with what is done;
+/// a kata found done is kept for the streak (ADR 0029).
+#[tauri::command]
+#[specta::specta]
+async fn daily_kata(
+    state: State<'_, AppState>,
+    today: String,
+    tz_offset_min: i32,
+) -> Res<ka_app::daily::DailyKata> {
+    state.app()?.daily_kata(&today, tz_offset_min).await
+}
+
+/// F3: keep a timed kata's clock for a done day (the first time, or a faster one).
+#[tauri::command]
+#[specta::specta]
+async fn daily_time(state: State<'_, AppState>, today: String, seconds: u32) -> Res<()> {
+    state.app()?.daily_time(&today, seconds).await
+}
+
 /// F2: each request type's sample path in the run the editor would play, with each hop's
 /// latency (ADR 0028).
 #[tauri::command]
@@ -1713,6 +1732,8 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         resolve_queue,
         resolve_design,
         request_sequence,
+        daily_kata,
+        daily_time,
         list_patterns,
         pattern,
         set_pattern_read,

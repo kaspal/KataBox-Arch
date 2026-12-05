@@ -1,16 +1,17 @@
 // One estimation drill (M5.2): the question with its inputs, an answer box, and after a check
 // the verdict, the computed answer and the worked solution. Answers are judged in Rust, which
 // only then reveals the answer; a drill can be tried again.
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
-import { CheckCircle2, CircleAlert, RotateCcw } from "lucide-react";
+import { CheckCircle2, CircleAlert, RotateCcw, Timer } from "lucide-react";
 import type { Drill, EstimateCheck } from "@/bindings";
 import { useReportError } from "@/app/dialogs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { api } from "@/lib/api";
-import { queryKeys } from "@/lib/queries";
+import { queryKeys, refreshDaily } from "@/lib/queries";
+import { clockNow, clockText } from "@/practice/dailyClock";
 
 /** `{name}` → the input's value and `{answer}` → the answer, in the reader's number format. */
 export function fillText(text: string, inputs: Partial<Record<string, number>>, lang: string, answer?: number): string {
@@ -100,7 +101,7 @@ function Solution({ steps, shown, onMore }: { steps: string[]; shown: number; on
   );
 }
 
-export function EstimateDrill({ drill, done }: { drill: Drill; done?: boolean }) {
+export function EstimateDrill({ drill, done, timeLimitS }: { drill: Drill; done?: boolean; /** F3: a countdown, in seconds. */ timeLimitS?: number }) {
   const { t, i18n } = useTranslation();
   const es = i18n.language.startsWith("es");
   const report = useReportError();
@@ -110,9 +111,12 @@ export function EstimateDrill({ drill, done }: { drill: Drill; done?: boolean })
   const [result, setResult] = useState<EstimateCheck | null>(null);
   const [busy, setBusy] = useState(false);
   const [shownSteps, setShownSteps] = useState(1);
+  const [round, setRound] = useState(0);
+  const left = useCountdown(timeLimitS, round, result != null);
+  const timeUp = left === 0 && !result;
   const unit = unitLabel(t, drill.unit);
   const parsed = Number(value.replace(/[\s,_]/g, ""));
-  const valid = value.trim() !== "" && Number.isFinite(parsed) && parsed > 0;
+  const valid = value.trim() !== "" && Number.isFinite(parsed) && parsed > 0 && !timeUp;
 
   const check = async () => {
     if (!valid) return;
@@ -120,6 +124,7 @@ export function EstimateDrill({ drill, done }: { drill: Drill; done?: boolean })
     try {
       setResult(await api.checkEstimate(drill.problem_id, drill.id, parsed));
       setShownSteps(1);
+      refreshDaily(qc);
       await qc.invalidateQueries({ queryKey: queryKeys.estimateStatuses });
     } catch (e) {
       report(e);
@@ -153,6 +158,12 @@ export function EstimateDrill({ drill, done }: { drill: Drill; done?: boolean })
     <div className="space-y-3 rounded-lg border bg-card p-4" data-testid="estimate-drill">
       <div className="flex items-start justify-between gap-3">
         <p className="text-sm leading-relaxed">{fillText(es ? drill.prompt_es : drill.prompt, drill.inputs, i18n.language)}</p>
+        {left != null && !result && (
+          <span role="timer" className={left <= 10 ? "inline-flex shrink-0 items-center gap-1 font-mono text-xs font-semibold text-amber-ink" : "inline-flex shrink-0 items-center gap-1 font-mono text-xs"} data-testid="estimate-clock">
+            <Timer aria-hidden className="size-3.5" />
+            {t("estimate.timeLeft", { time: clockText(left) })}
+          </span>
+        )}
         {done && (
           <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-green" data-testid="estimate-done">
             <CheckCircle2 aria-hidden className="size-3.5" />
@@ -189,7 +200,7 @@ export function EstimateDrill({ drill, done }: { drill: Drill; done?: boolean })
         <Button type="submit" size="sm" disabled={!valid || busy}>
           {t("estimate.check")}
         </Button>
-        {result && (
+        {(result || timeUp) && (
           <Button
             type="button"
             size="sm"
@@ -198,6 +209,7 @@ export function EstimateDrill({ drill, done }: { drill: Drill; done?: boolean })
             onClick={() => {
               setResult(null);
               setValue("");
+              setRound((r) => r + 1);
             }}
           >
             <RotateCcw aria-hidden className="size-3.5" />
@@ -205,7 +217,34 @@ export function EstimateDrill({ drill, done }: { drill: Drill; done?: boolean })
           </Button>
         )}
       </form>
+      {timeUp && (
+        <p role="status" className="flex items-center gap-1.5 text-sm font-semibold text-amber-ink" data-testid="estimate-timeup">
+          <Timer aria-hidden className="size-4" />
+          {t("estimate.timeUp")}
+        </p>
+      )}
       {verdict}
     </div>
   );
+}
+
+/** F3: seconds left on a drill's clock (null without one); it stops once answered and restarts with `round`. */
+function useCountdown(limit: number | undefined, round: number, stopped: boolean): number | null {
+  const [left, setLeft] = useState<number | null>(limit ?? null);
+  useEffect(() => {
+    if (limit == null) {
+      setLeft(null);
+      return;
+    }
+    const start = clockNow.ms();
+    setLeft(limit);
+    if (stopped) return;
+    const id = window.setInterval(() => {
+      const l = Math.max(0, limit - Math.floor((clockNow.ms() - start) / 1000));
+      setLeft(l);
+      if (l === 0) window.clearInterval(id);
+    }, 250);
+    return () => window.clearInterval(id);
+  }, [limit, round, stopped]);
+  return left;
 }

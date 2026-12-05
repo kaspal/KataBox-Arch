@@ -9,6 +9,7 @@ pub mod badges;
 pub mod classroom;
 pub mod compare;
 pub mod compose;
+pub mod daily;
 pub mod decide;
 pub mod design_doc;
 pub mod error;

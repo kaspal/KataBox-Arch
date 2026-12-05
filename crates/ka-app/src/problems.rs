@@ -832,10 +832,8 @@ impl App {
             easy: DifficultyCount::default(),
             medium: DifficultyCount::default(),
             hard: DifficultyCount::default(),
-            streak: self.user.streak(today).await.map_err(|e| match e {
-                ka_store::StoreError::Corrupt(m) => AppError::new(AppErrorCode::InvalidInput, m),
-                other => store(other),
-            })?,
+            // F3 (ADR 0029): days in a row with the daily kata done.
+            streak: i64::from(self.daily_streak(today).await?),
             recommended: all
                 .iter()
                 .filter(|s| packs_too || s.pack.is_none())
@@ -1140,7 +1138,8 @@ error_rate = 0.001
         assert!(list[0].best_cost.is_some());
         let p = app.progress("2026-11-22").await.unwrap();
         assert_eq!((p.easy.total, p.easy.solved), (1, 1));
-        assert_eq!(p.streak, 1);
+        // F3: the streak counts days with the daily kata done, not days with a submission.
+        assert_eq!(p.streak, 0);
         assert_eq!(p.recommended, None);
         assert!(app.problem_brief("nope").await.is_err());
     }
@@ -1699,5 +1698,64 @@ error_rate = 0.001
             .await
             .unwrap_err();
         assert_eq!(missing.code, AppErrorCode::NotFound);
+    }
+
+    // --- Daily kata (F3) ---------------------------------------------------------------
+
+    #[tokio::test]
+    async fn the_daily_kata_is_done_by_todays_accepted_submission_and_counts_for_the_streak() {
+        let app = app().await;
+        let now = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_millis();
+        let today = ka_core::resolve::local_day(i64::try_from(now).unwrap(), 0);
+        let k = app.daily_kata(&today.iso(), 0).await.unwrap();
+        // The demo content has one problem, no twists and no drills.
+        assert_eq!(k.problem.id, "demo");
+        assert!(k.twist.is_none() && k.drill.is_none());
+        assert!(!k.done && k.streak == 0 && k.days_done == 0);
+        assert_eq!(
+            app.daily_kata(&today.iso(), 0).await.unwrap(),
+            k,
+            "the same all day"
+        );
+        // No time for a kata that isn't done.
+        assert_eq!(
+            app.daily_time(&today.iso(), 600).await.unwrap_err().code,
+            AppErrorCode::InvalidInput
+        );
+
+        let (def, ref_cost) = app.problem_for_judging("demo").await.unwrap();
+        let j = judge_design(&def, &design(), app.registry(), ref_cost);
+        app.record_submission(&design(), j, &today.iso())
+            .await
+            .unwrap();
+        let k = app.daily_kata(&today.iso(), 0).await.unwrap();
+        assert!(k.problem.done && k.done);
+        assert_eq!((k.streak, k.days_done, k.seconds), (1, 1, None));
+        app.daily_time(&today.iso(), 754).await.unwrap();
+        app.daily_time(&today.iso(), 900).await.unwrap();
+        let k = app.daily_kata(&today.iso(), 0).await.unwrap();
+        assert_eq!((k.seconds, k.best_seconds), (Some(754), Some(754)));
+        // The streak in Progress is the daily streak, and still holds tomorrow.
+        assert_eq!(app.progress(&today.iso()).await.unwrap().streak, 1);
+        assert_eq!(app.progress(&today.plus(1).iso()).await.unwrap().streak, 1);
+        assert_eq!(app.progress(&today.plus(2).iso()).await.unwrap().streak, 0);
+        // Tomorrow's kata isn't done by today's submission.
+        assert!(!app.daily_kata(&today.plus(1).iso(), 0).await.unwrap().done);
+
+        assert_eq!(
+            app.daily_kata("2026-13-01", 0).await.unwrap_err().code,
+            AppErrorCode::InvalidInput
+        );
+        assert_eq!(
+            app.daily_kata(&today.iso(), 900).await.unwrap_err().code,
+            AppErrorCode::InvalidInput
+        );
+        assert_eq!(
+            app.daily_time(&today.iso(), 90_000).await.unwrap_err().code,
+            AppErrorCode::InvalidInput
+        );
     }
 }

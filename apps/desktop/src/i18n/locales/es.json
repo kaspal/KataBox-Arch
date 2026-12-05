@@ -295,7 +295,10 @@
       "failure": "Web 2 caída · p95 1,9 s",
       "scaled": "Escalado a 3 · p95 52 ms"
     },
-    "estimateTitle": "Cálculo rápido"
+    "estimateTitle": "Cálculo rápido",
+    "dailyTitle": "Kata diaria",
+    "dailyBody": "{{done}} de {{total}} hechos hoy",
+    "dailyDone": "Hecha hoy"
   },
   "settings": {
     "appearance": "Apariencia",
@@ -1207,7 +1210,10 @@
     "sliderEmpty": "aún sin estimación",
     "nextStep": "Siguiente paso ({{n}} de {{total}})",
     "allSteps": "Mostrar todos los pasos",
-    "unavailable": "La estimación no está disponible"
+    "unavailable": "La estimación no está disponible",
+    "timed": "Con reloj: {{s}} s cada una",
+    "timeLeft": "Quedan {{time}}",
+    "timeUp": "Se acabó el tiempo. La respuesta sigue oculta: vuelve a intentarlo con el reloj a cero."
   },
   "numbers": {
     "title": "Chuleta de números",
@@ -1819,6 +1825,30 @@
     "legend": "Las flechas continuas son llamadas, con su tiempo de red; las discontinuas que vuelven son respuestas; las discontinuas que avanzan no esperan respuesta. La barra en una línea de vida es el tiempo que una tarjeta dedicó a la petición, entre cola y servicio.",
     "sandboxRead": "Lectura",
     "sandboxWrite": "Escritura"
+  },
+  "daily": {
+    "title": "Kata diaria",
+    "unavailable": "La kata diaria no está disponible",
+    "description": "Un problema, un giro y una estimación, los mismos para todos hoy. Termina los tres para mantener tu racha.",
+    "partDone": "Hecho hoy",
+    "partOpen": "Pendiente",
+    "twistOf": "{{twist}} (un giro de {{problem}})",
+    "allDone": "La kata de hoy está hecha",
+    "progress": "{{done}} de {{total}} hechos",
+    "streak_one": "Racha de {{count}} día",
+    "streak_other": "Racha de {{count}} días",
+    "doneIn": "Hecha en {{time}}",
+    "best": "Mejor: {{time}}",
+    "clockLabel": "Tiempo en el reloj",
+    "target": "Objetivo: {{min}} min",
+    "over": "Pasado el objetivo de {{min}} minutos",
+    "startClock": "Poner el reloj",
+    "stopClock": "Parar el reloj",
+    "clockHint": "Cronometra la kata entera: el reloj sigue mientras resuelves, y una kata terminada guarda su tiempo. Objetivo: {{min}} min.",
+    "problem": "Problema",
+    "twist": "Giro",
+    "estimate": "Estimación: {{problem}}",
+    "chip": "Kata diaria: {{time}}"
   },
   "author": {
     "eyebrow": "Escribe un problema",

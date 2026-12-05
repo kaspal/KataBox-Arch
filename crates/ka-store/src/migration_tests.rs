@@ -80,6 +80,11 @@ fn seeds(version: i64) -> Vec<String> {
                         ('bad-deploy', 3, '[]', 10, NULL, NULL, 0.29, 700.0, 1700000026000)"
                 .into(),
         ],
+        11 => vec![
+            "INSERT INTO daily_days VALUES ('2026-12-04', 'url-shortener', 'pastebin~burst', 'chat/qps', 1700000027000, 2710),
+                 ('2026-12-05', 'pastebin', NULL, NULL, 1700000028000, NULL)"
+                .into(),
+        ],
         _ => vec![],
     }
 }

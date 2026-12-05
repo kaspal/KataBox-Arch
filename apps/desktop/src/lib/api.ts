@@ -9,6 +9,7 @@ import {
   type AppInfo,
   type Badge,
   type ResolveQueue,
+  type DailyKata,
   type RequestSequence,
   type SequenceSource,
   type History,
@@ -247,6 +248,9 @@ export const api = {
   // F1: re-solve reminders (ADR 0027).
   resolveQueue: (today: string): Promise<ResolveQueue> => call(commands.resolveQueue(today, new Date().getTimezoneOffset())),
   resolveDesign: (problemId: string): Promise<Design | null> => call(commands.resolveDesign(problemId)),
+  // F3 (ADR 0029): today's kata with the UI's time zone (Rust picks it and checks what is done).
+  dailyKata: (today: string): Promise<DailyKata> => call(commands.dailyKata(today, new Date().getTimezoneOffset())),
+  dailyTime: (today: string, seconds: number): Promise<null> => call(commands.dailyTime(today, seconds)),
   // F2 (ADR 0028): each request type's path in the run the editor would play, with hop latency.
   requestSequence: (source: SequenceSource): Promise<RequestSequence> => call(commands.requestSequence(source)),
   // KataBox practice related to an Arch page (M6.7): `guide:<kind>`, `pattern:<id>`, `problem:<id>`.
