@@ -5,8 +5,10 @@ track = "ai"
 difficulty = "medium"
 title = "Recommendations: Retrieve, Then Re-rank"
 title_es = "Recomendaciones: recuperar y reordenar"
+title_pt = "Recomendações: recuperar e depois reordenar"
 teaches = "Shard the vector search that finds candidate items so it keeps up with traffic, and cache finished recommendation lists so a viral item doesn't melt the one shard that holds it"
 teaches_es = "Repartir en shards la búsqueda vectorial que encuentra los artículos candidatos para que aguante el tráfico, y cachear las listas de recomendaciones terminadas para que un artículo viral no funda el único shard que lo contiene"
+teaches_pt = "Dividir em shards a busca vetorial que encontra os itens candidatos para que ela acompanhe o tráfego, e guardar em cache as listas de recomendações prontas para que um item viral não derreta o único shard que o guarda"
 tags = ["recommendations", "vector-search", "sharding", "caching", "hot-keys", "ml-inference"]
 
 [nfr]
@@ -19,6 +21,7 @@ budget_usd = 3000
 id = "recommend"
 name = "Show \"you may also like\" for an item"
 name_es = "Mostrar «también te puede gustar» para un artículo"
+name_pt = "Mostrar \"talvez você também goste\" para um item"
 share = 1.0
 route = ["edge?", "compute", "cache?", "datastore:vector", "model:classify"]
 key_space = 5000000
@@ -31,11 +34,13 @@ tokens_in = { mean = 50, p95 = 100 }
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "sale"
 name = "A sale triples traffic"
 name_es = "Una rebaja triplica el tráfico"
+name_pt = "Uma promoção triplica o tráfego"
 hidden = true
 traffic = { flat = 3 }
 
@@ -43,6 +48,7 @@ traffic = { flat = 3 }
 id = "viral"
 name = "One item goes viral"
 name_es = "Un artículo se hace viral"
+name_pt = "Um item viraliza"
 hidden = true
 key_skew_override = { zipf = 2.0 }
 traffic = { spike = { at = 15, x = 6, for = 30 } }

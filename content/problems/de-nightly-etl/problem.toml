@@ -5,8 +5,10 @@ track = "de"
 difficulty = "easy"
 title = "Nightly Export from PostgreSQL"
 title_es = "Exportación nocturna desde PostgreSQL"
+title_pt = "Exportação noturna do PostgreSQL"
 teaches = "Run a heavy export against a read replica, not the primary, so the live app keeps its latency while the export runs"
 teaches_es = "Lanzar una exportación pesada contra una réplica de lectura, no contra la principal, para que la app en vivo conserve su latencia mientras corre la exportación"
+teaches_pt = "Rodar uma exportação pesada contra uma réplica de leitura, não contra o primário, para que o app ao vivo mantenha sua latência enquanto a exportação roda"
 tags = ["etl", "read-replicas", "batch", "scheduler"]
 requires = ["sql", "scheduler"]
 
@@ -21,6 +23,7 @@ budget_usd = 1700
 id = "view"
 name = "Open an order"
 name_es = "Abrir un pedido"
+name_pt = "Abrir um pedido"
 share = 0.6
 route = ["edge?", "compute", "datastore"]
 key_space = 2000000
@@ -30,6 +33,7 @@ key_skew = { zipf = 0.8 }
 id = "update"
 name = "Update an order"
 name_es = "Actualizar un pedido"
+name_pt = "Atualizar um pedido"
 share = 0.1
 route = ["edge?", "compute", "datastore:write"]
 key_space = 2000000
@@ -43,6 +47,7 @@ payload_kb = 2
 id = "export"
 name = "Export a page of orders"
 name_es = "Exportar una página de pedidos"
+name_pt = "Exportar uma página de pedidos"
 share = 0.3
 route = ["broker", "worker", "datastore"]
 source = "scheduler"
@@ -54,11 +59,13 @@ measure = "completion"
 id = "normal"
 name = "A night with the export running"
 name_es = "Una noche con la exportación en marcha"
+name_pt = "Uma noite com a exportação rodando"
 
 [[tests]]
 id = "triple"
 name = "The export carries 3× the data"
 name_es = "La exportación lleva el triple de datos"
+name_pt = "A exportação leva 3× os dados"
 hidden = true
 type_multipliers = { export = 3 }
 
@@ -66,6 +73,7 @@ type_multipliers = { export = 3 }
 id = "replica-down"
 name = "A replica fails during the export"
 name_es = "Una réplica cae durante la exportación"
+name_pt = "Uma réplica falha durante a exportação"
 hidden = true
 duration_s = 90
 chaos = [{ kill = { kind = "sql", role = "replica", at = 20, for = 40 } }]

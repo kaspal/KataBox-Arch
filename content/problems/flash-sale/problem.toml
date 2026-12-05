@@ -4,8 +4,10 @@ set = 1
 difficulty = "hard"
 title = "Flash-Sale Ticketing"
 title_es = "Venta flash de entradas"
+title_pt = "Venda relâmpago de ingressos"
 teaches = "Queue-based load levelling for a burst; cache the browsing"
 teaches_es = "Nivelar la carga con una cola ante una ráfaga; cachear la navegación"
+teaches_pt = "Nivelar a carga com uma fila diante de uma rajada; colocar a navegação em cache"
 tags = ["queues", "cdn", "bursts", "external-providers"]
 
 [nfr]
@@ -25,6 +27,7 @@ rate_limit = 2000
 id = "browse"
 name = "Browse the event page"
 name_es = "Ver la página del evento"
+name_pt = "Ver a página do evento"
 share = 0.9
 route = ["edge?", "compute|datastore:object"]
 key_space = 200
@@ -35,6 +38,7 @@ cacheable = true
 id = "buy"
 name = "Buy a ticket"
 name_es = "Comprar una entrada"
+name_pt = "Comprar um ingresso"
 share = 0.1
 route = ["edge?", "compute", "broker", "worker", "external:payment", "datastore:write"]
 
@@ -42,11 +46,13 @@ route = ["edge?", "compute", "broker", "worker", "external:payment", "datastore:
 id = "normal"
 name = "Before the sale"
 name_es = "Antes de la venta"
+name_pt = "Antes da venda"
 
 [[tests]]
 id = "open"
 name = "The sale opens"
 name_es = "Se abre la venta"
+name_pt = "A venda abre"
 hidden = true
 traffic = { spike = { at = 5, x = 25, for = 10 } }
 
@@ -54,6 +60,7 @@ traffic = { spike = { at = 5, x = 25, for = 10 } }
 id = "slow-payments"
 name = "The payment provider slows down"
 name_es = "El proveedor de pagos se ralentiza"
+name_pt = "O provedor de pagamentos fica lento"
 hidden = true
 chaos = [{ external = { name = "payment", at = 10, for = 30, add_ms = 3000 } }]
 

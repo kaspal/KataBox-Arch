@@ -2,18 +2,22 @@
 id = "charity-gala"
 title = "The charity gala closes"
 title_es = "Cierra la gala benéfica"
+title_pt = "A gala beneficente encerra"
 brief = "A televised charity gala sells its lots on your platform, and in the last seconds the traffic jumps to six and a half times a busy evening instead of five. Bidders are racing on the same few lots, and every one of them must still see the right top bid. Think about which card has to settle every single bid, and how close it is to full."
 brief_es = "Una gala benéfica televisada vende sus lotes en tu plataforma, y en los últimos segundos el tráfico salta a seis veces y media una tarde con mucho movimiento en lugar de cinco. Los pujadores compiten por los mismos pocos lotes, y cada uno tiene que ver igualmente la puja más alta correcta. Piensa qué tarjeta tiene que resolver cada puja, y lo cerca que está de llenarse."
+brief_pt = "Uma gala beneficente televisionada vende seus lotes na sua plataforma, e nos últimos segundos o tráfego salta para seis vezes e meia uma noite movimentada em vez de cinco. Os participantes disputam os mesmos poucos lotes, e cada um deles ainda precisa ver o maior lance correto. Pense em qual cartão precisa resolver cada lance, e em quão perto ele está de lotar."
 
 [[twist.tests]]
 id = "normal"
 name = "A busy evening"
 name_es = "Una tarde con mucho movimiento"
+name_pt = "Uma noite movimentada"
 
 [[twist.tests]]
 id = "gala-close"
 name = "The gala's last seconds"
 name_es = "Los últimos segundos de la gala"
+name_pt = "Os últimos segundos da gala"
 hidden = true
 traffic = { spike = { at = 20, x = 6.5, for = 20 } }
 pass = { conflicts = 0 }
@@ -22,6 +26,8 @@ pass = { conflicts = 0 }
 id = "eu-only"
 title = "Bids stay in the EU"
 title_es = "Las pujas se quedan en la UE"
+title_pt = "Os lances ficam na UE"
 brief = "The platform becomes the official sales channel of a European auction house, whose regulator requires every bid and every bidder's record to be stored only in the EU. Every page view and every bid must be served by caches and databases in Regions tagged `eu`. Think about every card that holds an auction or a bid, even a cached copy."
 brief_es = "La plataforma pasa a ser el canal de venta oficial de una casa de subastas europea, cuyo regulador exige que cada puja y cada registro de pujador se guarden solo en la UE. Cada vista de página y cada puja la tienen que servir cachés y bases de datos de Regiones con la etiqueta `eu`. Piensa en cada tarjeta que guarda una subasta o una puja, aunque sea una copia en caché."
+brief_pt = "A plataforma passa a ser o canal oficial de vendas de uma casa de leilões europeia, cujo regulador exige que cada lance e o registro de cada participante sejam guardados só na UE. Cada visualização de página e cada lance precisam ser atendidos por caches e bancos de dados em regiões com a tag `eu`. Pense em cada cartão que guarda um leilão ou um lance, mesmo uma cópia em cache."
 residency = "eu"

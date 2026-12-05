@@ -4,8 +4,10 @@ set = 5
 difficulty = "medium"
 title = "Container Registry"
 title_es = "Registro de contenedores"
+title_pt = "Registro de contêineres"
 teaches = "A deploy makes thousands of nodes pull the same new layers at once: put a CDN in front of the registry so identical pulls stop at the edge"
 teaches_es = "Un despliegue hace que miles de nodos descarguen las mismas capas nuevas a la vez: pon una CDN delante del registro para que las descargas idénticas se queden en el borde"
+teaches_pt = "Uma implantação faz milhares de nós baixarem as mesmas camadas novas ao mesmo tempo: coloque uma CDN na frente do registro para que os downloads idênticos parem na borda"
 tags = ["cdn", "caching", "object-storage", "bursts"]
 
 [nfr]
@@ -18,6 +20,7 @@ budget_usd = 3600
 id = "layer"
 name = "Pull a layer chunk"
 name_es = "Descargar un trozo de capa"
+name_pt = "Baixar um pedaço de camada"
 share = 0.8
 route = ["edge?", "compute", "datastore:object"]
 key_space = 3_000_000
@@ -28,6 +31,7 @@ cacheable = true
 id = "manifest"
 name = "Resolve a tag to a manifest"
 name_es = "Resolver una etiqueta a un manifiesto"
+name_pt = "Resolver uma tag para um manifesto"
 share = 0.17
 route = ["edge?", "compute", "datastore"]
 key_space = 200_000
@@ -37,6 +41,7 @@ key_skew = { zipf = 0.9 }
 id = "push"
 name = "Push a layer chunk"
 name_es = "Subir un trozo de capa"
+name_pt = "Enviar um pedaço de camada"
 share = 0.03
 route = ["edge?", "compute", "datastore:write:object", "datastore:write"]
 
@@ -44,11 +49,13 @@ route = ["edge?", "compute", "datastore:write:object", "datastore:write"]
 id = "normal"
 name = "A normal working day"
 name_es = "Un día de trabajo normal"
+name_pt = "Um dia de trabalho normal"
 
 [[tests]]
 id = "deploy-storm"
 name = "3,000 nodes roll out a new image"
 name_es = "3000 nodos despliegan una imagen nueva"
+name_pt = "3.000 nós implantam uma imagem nova"
 hidden = true
 duration_s = 30
 type_multipliers = { layer = 40, manifest = 4 }

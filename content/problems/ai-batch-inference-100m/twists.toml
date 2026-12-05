@@ -2,26 +2,32 @@
 id = "eu-items"
 title = "The items stay in the EU"
 title_es = "Los elementos se quedan en la UE"
+title_pt = "Os itens ficam na UE"
 brief = "Tonight's items now include the shop's European customers, and the contract says their data must never be stored or processed outside the EU. The job reads the items and writes the scores every night. Think about where the data sits, and where the cluster that reads it runs."
 brief_es = "Los elementos de esta noche ahora incluyen a los clientes europeos de la tienda, y el contrato dice que sus datos nunca se pueden guardar ni procesar fuera de la UE. El trabajo lee los elementos y escribe las puntuaciones cada noche. Piensa en dónde están los datos y dónde se ejecuta el clúster que los lee."
+brief_pt = "Os itens desta noite agora incluem os clientes europeus da loja, e o contrato diz que os dados deles nunca podem ser armazenados nem processados fora da UE. O trabalho lê os itens e grava as pontuações toda noite. Pense em onde os dados ficam e em onde roda o cluster que os lê."
 residency = "eu"
 
 [[twist]]
 id = "spot-squeeze"
 title = "The cloud takes back three quarters"
 title_es = "La nube se lleva tres cuartas partes"
+title_pt = "A nuvem toma de volta três quartos"
 brief = "A busy night elsewhere in the cloud: early on, three quarters of your spot executors are taken back, and they don't come back before the deadline. Half a cluster in reserve was enough for losing half; it isn't for this. Think about what kind of capacity can't be taken back, and how much of it the job needs."
 brief_es = "Una noche ajetreada en otra parte de la nube: al principio te quitan tres cuartas partes de los ejecutores spot, y no vuelven antes del plazo. Medio clúster de reserva bastaba para perder la mitad; para esto no. Piensa en qué tipo de capacidad no te pueden quitar, y cuánta necesita el trabajo."
+brief_pt = "Uma noite movimentada em outra parte da nuvem: logo no começo, três quartos dos seus executores spot são tomados de volta, e eles não voltam antes do prazo. Meio cluster de reserva bastava para perder metade; para isto, não basta. Pense em que tipo de capacidade não pode ser tomada de volta e em quanto dela o trabalho precisa."
 
 [[twist.tests]]
 id = "normal"
 name = "A quiet night"
 name_es = "Una noche tranquila"
+name_pt = "Uma noite tranquila"
 duration_s = 700
 
 [[twist.tests]]
 id = "spot-squeeze"
 name = "Three quarters of the spot executors are taken back early in the night"
 name_es = "Te quitan tres cuartas partes de los ejecutores spot al principio de la noche"
+name_pt = "Tomam de volta três quartos dos executores spot no começo da noite"
 duration_s = 700
 chaos = [{ spot = { kind = "batch", all = true, at = 60, share = 0.75, for = 540 } }]

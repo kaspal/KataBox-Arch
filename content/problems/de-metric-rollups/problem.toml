@@ -5,8 +5,10 @@ track = "de"
 difficulty = "easy"
 title = "Metric Rollups (Downsampling)"
 title_es = "Agregados de métricas (downsampling)"
+title_pt = "Agregados de métricas (downsampling)"
 teaches = "Keep raw points in the time-series database for recent detail, and let a stream processor write per-minute rollups that long-range dashboards read instead of scanning a month of raw points"
 teaches_es = "Guardar los puntos en bruto en la base de series temporales para el detalle reciente, y dejar que un procesador de streams escriba agregados por minuto que los paneles de rango largo leen en vez de recorrer un mes de puntos en bruto"
+teaches_pt = "Guardar os pontos brutos no banco de séries temporais para o detalhe recente, e deixar um processador de streams gravar agregados por minuto que os dashboards de longo alcance leem em vez de percorrer um mês de pontos brutos"
 tags = ["time-series", "stream-processing", "aggregation", "read-heavy"]
 requires = ["tsdb"]
 
@@ -21,6 +23,7 @@ budget_usd = 1400
 id = "push"
 name = "A host agent pushes a batch of points"
 name_es = "El agente de un servidor envía un lote de puntos"
+name_pt = "O agente de um servidor envia um lote de pontos"
 share = 0.9
 route = ["edge?", "compute", "broker?", "worker:streamproc", "datastore:write:tsdb", "datastore:write:sql|datastore:write:nosql?"]
 key_space = 10000
@@ -30,6 +33,7 @@ measure = "completion"
 id = "day"
 name = "Load a 6-hour dashboard panel"
 name_es = "Cargar un panel de 6 horas"
+name_pt = "Carregar um painel de 6 horas"
 share = 0.09
 route = ["edge?", "compute", "datastore:tsdb|datastore:sql|datastore:nosql"]
 key_space = 10000
@@ -39,6 +43,7 @@ span_h = 6
 id = "month"
 name = "Load a 30-day dashboard panel"
 name_es = "Cargar un panel de 30 días"
+name_pt = "Carregar um painel de 30 dias"
 share = 0.01
 route = ["edge?", "compute", "datastore:tsdb|datastore:sql|datastore:nosql"]
 key_space = 10000
@@ -48,11 +53,13 @@ span_h = 720
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "review"
 name = "Capacity review: everyone opens the 30-day dashboards"
 name_es = "Revisión de capacidad: todo el mundo abre los paneles de 30 días"
+name_pt = "Revisão de capacidade: todo mundo abre os painéis de 30 dias"
 hidden = true
 type_multipliers = { month = 6 }
 

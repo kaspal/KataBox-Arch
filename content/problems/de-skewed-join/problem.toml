@@ -5,8 +5,10 @@ set = 1
 difficulty = "hard"
 title = "A Join with One Giant Key"
 title_es = "Un join con una clave gigante"
+title_pt = "Um join com uma chave gigante"
 teaches = "Split the hot key of a skewed join (salting) so no single task sets the job's length; more executors and speculative execution don't help"
 teaches_es = "Dividir la clave caliente de un join sesgado (salting) para que ninguna tarea sola marque la duración del trabajo; más ejecutores y la ejecución especulativa no ayudan"
+teaches_pt = "Dividir a chave quente de um join desbalanceado (salting) para que nenhuma tarefa sozinha defina a duração do trabalho; mais executores e a execução especulativa não ajudam"
 tags = ["batch", "spark", "skew", "salting", "spot", "checkpoints", "deadlines"]
 
 # Scaled time: the real job has a 4-hour window; here it is 480 simulated seconds
@@ -26,6 +28,7 @@ budget_usd = 1880
 id = "join"
 name = "Join tonight's orders with sellers"
 name_es = "Unir los pedidos de esta noche con los vendedores"
+name_pt = "Fazer o join dos pedidos desta noite com os vendedores"
 kind = "job"
 share = 0.0
 route = ["datastore:object", "datastore:write:warehouse"]
@@ -37,12 +40,14 @@ job = { work_units = 2700, tasks = 2000, skew = 1.0, starts = [0] }
 id = "normal"
 name = "A regular night"
 name_es = "Una noche normal"
+name_pt = "Uma noite normal"
 duration_s = 700
 
 [[tests]]
 id = "spot-early"
 name = "All spot executors are taken back for two hours, early in the night"
 name_es = "Te quitan todos los ejecutores spot durante dos horas, al principio de la noche"
+name_pt = "Todos os executores spot são retirados por duas horas, no início da noite"
 hidden = true
 duration_s = 700
 chaos = [{ spot = { kind = "batch", all = true, at = 60, share = 1.0, for = 240 } }]
@@ -51,6 +56,7 @@ chaos = [{ spot = { kind = "batch", all = true, at = 60, share = 1.0, for = 240 
 id = "spot-late"
 name = "All spot executors are taken back for 15 minutes, late in the night"
 name_es = "Te quitan todos los ejecutores spot durante 15 minutos, al final de la noche"
+name_pt = "Todos os executores spot são retirados por 15 minutos, no fim da noite"
 hidden = true
 duration_s = 700
 chaos = [{ spot = { kind = "batch", all = true, at = 270, share = 1.0, for = 30 } }]

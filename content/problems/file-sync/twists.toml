@@ -2,8 +2,10 @@
 id = "index-dies"
 title = "The chunk index crashes"
 title_es = "Se cae el índice de bloques"
+title_pt = "O índice de chunks cai"
 brief = "The node holding the chunk index crashes in every test, at 20 seconds, and stays down for 30 seconds. Without it, every upload looks new and takes the expensive path, and the month's bill is judged at the rate you pay during the test. Think about what keeps the index answering, and what a few seconds of failover cost you."
 brief_es = "El nodo que guarda el índice de bloques se cae en cada prueba a los 20 segundos y sigue caído durante 30 segundos. Sin él, cada subida parece nueva y toma el camino caro, y la factura del mes se juzga al ritmo que pagas durante la prueba. Piensa en qué mantiene el índice respondiendo y en lo que te cuestan unos segundos de conmutación."
+brief_pt = "O nó que guarda o índice de chunks cai em todos os testes, aos 20 segundos, e fica fora do ar por 30 segundos. Sem ele, todo upload parece novo e faz o caminho caro, e a conta do mês é julgada pela taxa que você paga durante o teste. Pense no que mantém o índice respondendo, e no que alguns segundos de failover custam a você."
 chaos = [{ kill = { kind = "cache", at = 20, for = 30 } }]
 pass = { error_rate = 0.025, availability = 0.975 }
 
@@ -11,6 +13,8 @@ pass = { error_rate = 0.025, availability = 0.975 }
 id = "eu-files"
 title = "Files stay in the EU"
 title_es = "Los archivos se quedan en la UE"
+title_pt = "Os arquivos ficam na UE"
 brief = "A large European customer signs up, and its contract says its files, their metadata and every notice about them may be stored and processed only in EU Regions. Every card that holds a chunk, a record or a message counts. Find each one in your design and decide where it lives."
 brief_es = "Se suma un gran cliente europeo y su contrato dice que sus archivos, sus metadatos y cada aviso sobre ellos solo pueden guardarse y procesarse en regiones de la UE. Cuenta cada tarjeta que guarda un bloque, un registro o un mensaje. Encuentra cada una en tu diseño y decide dónde vive."
+brief_pt = "Um grande cliente europeu assina, e o contrato dele diz que os arquivos dele, os metadados deles e todo aviso sobre eles só podem ser guardados e processados em regiões da UE. Todo card que guarda um chunk, um registro ou uma mensagem conta. Encontre cada um no seu design e decida onde ele fica."
 residency = "eu"

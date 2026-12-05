@@ -2,8 +2,10 @@
 id = "bigger-rush"
 title = "A bigger morning rush"
 title_es = "Una hora punta más grande"
+title_pt = "Um pico da manhã maior"
 brief = "A marketing campaign lands on the morning the backfill runs, and the rush is five times the night's traffic instead of three. The primary still has the same 32 connections, and the backfill still has to finish inside its window. There is a little more money for it. Think about which of the requests really need the primary, and how much room that leaves the backfill."
 brief_es = "Una campaña de marketing cae la mañana en que corre el relleno, y la hora punta es cinco veces el tráfico de la noche en lugar de tres. El primario sigue teniendo las mismas 32 conexiones, y el relleno tiene que terminar igualmente dentro de su ventana. Hay algo más de dinero para ello. Piensa qué peticiones necesitan de verdad el primario, y cuánto margen le deja eso al relleno."
+brief_pt = "Uma campanha de marketing cai na manhã em que o backfill roda, e o pico é cinco vezes o tráfego da noite em vez de três. O primário ainda tem as mesmas 32 conexões, e o backfill ainda precisa terminar dentro da janela. Há um pouco mais de dinheiro para isso. Pense em quais requisições realmente precisam do primário, e em quanto espaço isso deixa para o backfill."
 
 budget_x = 1.25
 
@@ -11,12 +13,14 @@ budget_x = 1.25
 id = "normal"
 name = "The backfill on a quiet night"
 name_es = "El relleno en una noche tranquila"
+name_pt = "O backfill em uma noite tranquila"
 duration_s = 420
 
 [[twist.tests]]
 id = "big-morning"
 name = "A five-fold morning rush arrives mid-backfill"
 name_es = "Una hora punta cinco veces mayor llega a mitad del relleno"
+name_pt = "Um pico da manhã cinco vezes maior chega no meio do backfill"
 hidden = true
 duration_s = 420
 traffic = { steps = [[0, 1], [30, 5]] }
@@ -25,6 +29,8 @@ traffic = { steps = [[0, 1], [30, 5]] }
 id = "shorter-window"
 title = "A shorter window"
 title_es = "Una ventana más corta"
+title_pt = "Uma janela mais curta"
 brief = "The release that needs the new column moves up, and the backfill now has to finish within 200 seconds (200 minutes in real time) instead of 360. The morning rush still arrives in the middle of it. Think about how fast the backfill can go before it starts taking the live traffic's room on the primary."
 brief_es = "El lanzamiento que necesita la columna nueva se adelanta, y el relleno ahora tiene que terminar en 200 segundos (200 minutos en tiempo real) en lugar de 360. La hora punta sigue llegando en medio. Piensa a qué velocidad puede ir el relleno antes de empezar a quitarle espacio al tráfico en vivo en el primario."
+brief_pt = "O lançamento que precisa da coluna nova é antecipado, e o backfill agora precisa terminar em 200 segundos (200 minutos em tempo real) em vez de 360. O pico da manhã ainda chega no meio dele. Pense em quão rápido o backfill pode ir antes de começar a tomar o espaço do tráfego ao vivo no primário."
 pass = { job_deadline_s = 200 }

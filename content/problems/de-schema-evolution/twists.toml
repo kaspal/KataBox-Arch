@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the orders"
 title_es = "Diez veces los pedidos"
+title_pt = "Dez vezes os pedidos"
 brief = "The delivery app expands to every city in the country, and order status changes grow tenfold, to 4,000 a second. Releases still go wrong now and then. Think about how many events must be in flight at once, what caps the number of consumers that can work, and how the tracking table spreads its writes."
 brief_es = "La app de reparto llega a todas las ciudades del país, y los cambios de estado de los pedidos se multiplican por diez, hasta 4.000 por segundo. De vez en cuando, una versión sigue saliendo mal. Piensa cuántos eventos deben estar en curso a la vez, qué limita el número de consumidores que pueden trabajar y cómo reparte sus escrituras la tabla de seguimiento."
+brief_pt = "O app de delivery chega a todas as cidades do país, e as mudanças de status dos pedidos crescem dez vezes, para 4.000 por segundo. De vez em quando, uma versão ainda dá errado. Pense em quantos eventos precisam estar em andamento ao mesmo tempo, no que limita o número de consumidores que podem trabalhar e em como a tabela de rastreamento distribui suas escritas."
 traffic_x = 10
 budget_x = 6
 
@@ -11,6 +13,8 @@ budget_x = 6
 id = "eu-only"
 title = "EU data stays in the EU"
 title_es = "Los datos de la UE se quedan en la UE"
+title_pt = "Dados da UE ficam na UE"
 brief = "The delivery app launches in Europe, and its data protection officer rules that order events and the tracking table may only be stored and processed in EU Regions. Every status change must keep its data in Regions tagged eu, from the stream to the table. Think about where each card lives, not only what it does."
 brief_es = "La app de reparto se lanza en Europa, y su delegado de protección de datos decide que los eventos de pedidos y la tabla de seguimiento solo pueden guardarse y procesarse en regiones de la UE. Cada cambio de estado debe mantener sus datos en regiones etiquetadas eu, del stream a la tabla. Piensa dónde vive cada tarjeta, no solo qué hace."
+brief_pt = "O app de delivery é lançado na Europa, e seu encarregado de proteção de dados decide que os eventos de pedidos e a tabela de rastreamento só podem ser armazenados e processados em regiões da UE. Cada mudança de status precisa manter seus dados em regiões marcadas como eu, do stream até a tabela. Pense em onde cada card vive, não só no que ele faz."
 residency = "eu"

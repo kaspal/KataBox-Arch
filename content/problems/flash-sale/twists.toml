@@ -2,15 +2,19 @@
 id = "payment-outage"
 title = "The payment provider goes down"
 title_es = "Se cae el proveedor de pagos"
+title_pt = "O provedor de pagamentos cai"
 brief = "Twenty seconds into every test, the payment provider stops answering for half a minute. Buyers have already been told their order is in, so every one of those orders still has to be charged and recorded once the provider is back. Think about what happens to an order that fails, how many times it is tried again, and how long it waits between tries."
 brief_es = "A los veinte segundos de cada prueba, el proveedor de pagos deja de responder durante medio minuto. A los compradores ya se les dijo que su pedido está dentro, así que cada uno de esos pedidos tiene que cobrarse y registrarse cuando vuelva el proveedor. Piensa qué le pasa a un pedido que falla, cuántas veces se vuelve a intentar y cuánto espera entre intentos."
+brief_pt = "Vinte segundos depois do início de cada teste, o provedor de pagamentos para de responder por meio minuto. Os compradores já ouviram que o pedido entrou, então cada um desses pedidos ainda precisa ser cobrado e registrado quando o provedor voltar. Pense no que acontece com um pedido que falha, quantas vezes ele é tentado de novo e quanto tempo espera entre as tentativas."
 chaos = [{ external = { name = "payment", at = 20, for = 30, down = true } }]
 
 [[twist]]
 id = "region-lost"
 title = "A Region goes dark"
 title_es = "Se apaga una región"
+title_pt = "Uma região apaga"
 brief = "Twenty seconds into every test, the Region that holds your orders database drops off the network for half a minute. Fans keep buying, and the orders already waiting in that Region can't be charged until it returns. Think about where checkout and the order records could continue, how buyers would reach them, and what happens to orders caught on the dark side."
 brief_es = "A los veinte segundos de cada prueba, la región que aloja tu base de datos de pedidos se cae de la red durante medio minuto. Los fans siguen comprando, y los pedidos que ya esperaban en esa región no pueden cobrarse hasta que vuelva. Piensa dónde podrían continuar el pago y los registros de pedidos, cómo llegarían a ellos los compradores y qué pasa con los pedidos atrapados en el lado apagado."
+brief_pt = "Vinte segundos depois do início de cada teste, a região que guarda o seu banco de dados de pedidos sai da rede por meio minuto. Os fãs continuam comprando, e os pedidos que já esperam nessa região não podem ser cobrados até ela voltar. Pense em onde o checkout e os registros de pedidos poderiam continuar, como os compradores chegariam até eles e o que acontece com os pedidos presos do lado apagado."
 budget_x = 2
 chaos = [{ partition = { zone = "@primary", at = 20, for = 30 } }]

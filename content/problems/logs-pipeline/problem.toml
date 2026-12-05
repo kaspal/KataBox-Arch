@@ -4,8 +4,10 @@ set = 2
 difficulty = "medium"
 title = "Logs & Metrics Pipeline"
 title_es = "Pipeline de logs y métricas"
+title_pt = "Pipeline de logs e métricas"
 teaches = "Ingest through a partitioned stream with spare consumer capacity, so a burst or a rebalance only delays data"
 teaches_es = "Ingerir a través de un stream particionado con capacidad de consumo de sobra, para que un pico o un rebalanceo solo retrasen los datos"
+teaches_pt = "Ingerir por um stream particionado com capacidade de consumo de sobra, para que um pico ou um rebalanceamento só atrase os dados"
 tags = ["streams", "partitioning", "workers", "object-storage", "search"]
 
 [nfr]
@@ -18,6 +20,7 @@ budget_usd = 18500
 id = "ingest"
 name = "Ship a batch of log lines"
 name_es = "Enviar un lote de líneas de log"
+name_pt = "Enviar um lote de linhas de log"
 share = 0.99
 route = ["edge?", "compute", "broker", "worker", "datastore:write:object"]
 key_space = 5_000
@@ -28,6 +31,7 @@ measure = "completion"
 id = "query"
 name = "Search the logs"
 name_es = "Buscar en los logs"
+name_pt = "Buscar nos logs"
 share = 0.01
 route = ["edge?", "compute", "datastore:search"]
 key_space = 100_000
@@ -36,11 +40,13 @@ key_space = 100_000
 id = "normal"
 name = "Normal day"
 name_es = "Un día normal"
+name_pt = "Dia normal"
 
 [[tests]]
 id = "ingest-surge"
 name = "An incident triples the logs"
 name_es = "Un incidente triplica los logs"
+name_pt = "Um incidente triplica os logs"
 hidden = true
 traffic = { spike = { at = 20, x = 3, for = 10 } }
 pass = { p95_ms = 15000 }
@@ -49,6 +55,7 @@ pass = { p95_ms = 15000 }
 id = "rebalance"
 name = "A consumer dies and the group rebalances"
 name_es = "Cae un consumidor y el grupo se rebalancea"
+name_pt = "Um consumidor morre e o grupo é rebalanceado"
 hidden = true
 duration_s = 120
 chaos = [{ kill = { kind = "worker", at = 20 } }]

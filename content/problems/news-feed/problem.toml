@@ -4,8 +4,10 @@ set = 1
 difficulty = "medium"
 title = "News Feed"
 title_es = "Feed de noticias"
+title_pt = "Feed de notícias"
 teaches = "Fan-out on write: precompute feeds asynchronously, read them from a cache"
 teaches_es = "Fan-out en escritura: precalcular los feeds de forma asíncrona y leerlos de una caché"
+teaches_pt = "Fan-out na escrita: pré-calcular os feeds de forma assíncrona e lê-los de um cache"
 tags = ["fan-out", "async", "caching", "queues"]
 # The A1 accuracy check: sampling at 5,000 changed the naive design's verdict near saturation.
 sample_cap = 10000
@@ -21,6 +23,7 @@ budget_usd = 3000
 id = "read"
 name = "Open your feed"
 name_es = "Abrir tu feed"
+name_pt = "Abrir o seu feed"
 share = 0.97
 route = ["edge?", "compute", "cache?", "datastore"]
 key_space = 1_000_000
@@ -31,6 +34,7 @@ payload_kb = 16
 id = "post"
 name = "Publish a post"
 name_es = "Publicar un post"
+name_pt = "Publicar um post"
 share = 0.03
 route = ["edge?", "compute", "datastore:write", "broker", "worker", "cache:write|datastore:write"]
 key_space = 1_000_000
@@ -40,11 +44,13 @@ fanout = { mean = 10, heavy_share = 0.01, heavy_x = 50 }
 id = "normal"
 name = "Normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "read-storm"
 name = "Everyone opens the app at once"
 name_es = "Todos abren la app a la vez"
+name_pt = "Todo mundo abre o app ao mesmo tempo"
 hidden = true
 traffic = { spike = { at = 20, x = 3, for = 15 } }
 
@@ -52,6 +58,7 @@ traffic = { spike = { at = 20, x = 3, for = 15 } }
 id = "breaking-news"
 name = "Breaking news"
 name_es = "Noticia de última hora"
+name_pt = "Notícia de última hora"
 hidden = true
 type_multipliers = { post = 4 }
 

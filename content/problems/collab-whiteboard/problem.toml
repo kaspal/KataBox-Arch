@@ -4,8 +4,10 @@ set = 6
 difficulty = "medium"
 title = "Collaborative Whiteboard"
 title_es = "Pizarra colaborativa"
+title_pt = "Quadro branco colaborativo"
 teaches = "Every stroke and cursor move goes to everyone else on the board, so pushes grow with the square of a board's size: size the WebSocket gateways by the messages they send, not by the connections they hold"
 teaches_es = "Cada trazo y cada movimiento del cursor van a todos los demás de la pizarra, así que los envíos crecen con el cuadrado del tamaño de la pizarra: dimensiona las pasarelas WebSocket por los mensajes que envían, no por las conexiones que mantienen"
+teaches_pt = "Cada traço e cada movimento de cursor vão para todos os outros no quadro, então os envios crescem com o quadrado do tamanho do quadro: dimensione os gateways WebSocket pelas mensagens que eles enviam, não pelas conexões que mantêm"
 tags = ["websockets", "fan-out", "pub-sub", "capacity"]
 
 challenge_ratio = 0.7
@@ -19,6 +21,7 @@ budget_usd = 2800
 id = "viewers"
 name = "People with a board open"
 name_es = "Personas con una pizarra abierta"
+name_pt = "Pessoas com um quadro aberto"
 share = 0.0
 kind = "connection"
 route = ["edge"]
@@ -29,6 +32,7 @@ push_rps = 3
 id = "stroke"
 name = "Draw a stroke"
 name_es = "Dibujar un trazo"
+name_pt = "Desenhar um traço"
 share = 0.8
 route = ["edge:ws", "compute", "datastore:write", "broker", "compute"]
 key_space = 200_000
@@ -38,6 +42,7 @@ measure = "completion"
 id = "open"
 name = "Open a board"
 name_es = "Abrir una pizarra"
+name_pt = "Abrir um quadro"
 share = 0.2
 route = ["edge:ws", "compute", "datastore"]
 key_space = 200_000
@@ -47,11 +52,13 @@ key_skew = { zipf = 0.8 }
 id = "normal"
 name = "A normal workday"
 name_es = "Una jornada normal"
+name_pt = "Uma jornada de trabalho normal"
 
 [[tests]]
 id = "workshop"
 name = "Workshop day: boards fill up"
 name_es = "Día de talleres: las pizarras se llenan"
+name_pt = "Dia de workshop: os quadros enchem"
 hidden = true
 type_multipliers = { viewers = 4 }
 

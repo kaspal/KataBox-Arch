@@ -5,8 +5,10 @@ set = 2
 difficulty = "easy"
 title = "Prompt Cache"
 title_es = "Caché de prompts"
+title_pt = "Cache de prompts"
 teaches = "Keep the model's answers to prompts that repeat word for word in an exact cache, so a burst of identical prompts never reaches the model's limits"
 teaches_es = "Guardar en una caché exacta las respuestas del modelo a los prompts que se repiten palabra por palabra, para que una ráfaga de prompts idénticos nunca llegue a los límites del modelo"
+teaches_pt = "Guardar em um cache exato as respostas do modelo para prompts que se repetem palavra por palavra, para que um pico de prompts idênticos nunca chegue aos limites do modelo"
 tags = ["llm", "caching", "rate-limits", "token-cost"]
 requires = ["infer"]
 
@@ -25,6 +27,7 @@ tpm = 3000000
 id = "translate"
 name = "Translate a listing"
 name_es = "Traducir un anuncio"
+name_pt = "Traduzir um anúncio"
 share = 0.95
 route = ["edge?", "compute", "cache?", "model"]
 key_space = 1000000
@@ -37,6 +40,7 @@ tokens_out = { mean = 120, p95 = 220 }
 id = "featured"
 name = "Translate a featured listing"
 name_es = "Traducir un anuncio destacado"
+name_pt = "Traduzir um anúncio em destaque"
 share = 0.05
 route = ["edge?", "compute", "cache?", "model"]
 key_space = 400
@@ -48,11 +52,13 @@ tokens_out = { mean = 120, p95 = 220 }
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "campaign"
 name = "A holiday campaign puts 50 listings on the home page"
 name_es = "Una campaña de vacaciones pone 50 anuncios en la portada"
+name_pt = "Uma campanha de férias coloca 50 anúncios na página inicial"
 hidden = true
 duration_s = 180
 type_multipliers = { featured = 30 }

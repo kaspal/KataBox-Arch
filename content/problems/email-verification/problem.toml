@@ -4,8 +4,10 @@ set = 4
 difficulty = "easy"
 title = "Email Verification"
 title_es = "Verificación de correo"
+title_pt = "Verificação de e-mail"
 teaches = "Put a queue in front of a rate-limited email provider and size the senders under its limit, so a signup burst waits in the queue instead of failing signups"
 teaches_es = "Poner una cola delante de un proveedor de correo con límite de envío y dimensionar los remitentes por debajo de ese límite, para que una avalancha de altas espere en la cola en vez de hacer fallar las altas"
+teaches_pt = "Colocar uma fila na frente de um provedor de e-mail com limite de taxa e dimensionar os remetentes abaixo desse limite, para que um pico de cadastros espere na fila em vez de fazer os cadastros falharem"
 tags = ["queues", "external-providers", "rate-limits", "bursts"]
 
 challenge_ratio = 0.8
@@ -25,6 +27,7 @@ rate_limit = 100
 id = "signup"
 name = "Sign up and get a verification email"
 name_es = "Darse de alta y recibir un correo de verificación"
+name_pt = "Cadastrar-se e receber um e-mail de verificação"
 share = 0.6
 route = ["edge?", "compute", "datastore:write", "broker?", "worker", "external:email"]
 key_space = 10000000
@@ -34,6 +37,7 @@ measure = "completion"
 id = "verify"
 name = "Click the link in the email"
 name_es = "Pulsar el enlace del correo"
+name_pt = "Clicar no link do e-mail"
 share = 0.4
 route = ["edge?", "compute", "datastore:write"]
 key_space = 10000000
@@ -42,11 +46,13 @@ key_space = 10000000
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "launch"
 name = "Launch day: twice the signups for a minute"
 name_es = "Día de lanzamiento: el doble de altas durante un minuto"
+name_pt = "Dia de lançamento: o dobro de cadastros por um minuto"
 hidden = true
 duration_s = 180
 traffic = { spike = { at = 20, x = 2, for = 60 } }

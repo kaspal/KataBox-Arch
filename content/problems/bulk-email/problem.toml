@@ -4,8 +4,10 @@ set = 2
 difficulty = "medium"
 title = "Bulk Email Campaigns"
 title_es = "Campañas de correo masivo"
+title_pt = "Campanhas de e-mail em massa"
 teaches = "Send through a queue with retries and a dead-letter queue, so a provider's rate limit only slows a campaign down"
 teaches_es = "Enviar a través de una cola con reintentos y una cola de mensajes fallidos, para que el límite de un proveedor solo frene la campaña"
+teaches_pt = "Enviar por meio de uma fila com novas tentativas e uma fila de mensagens mortas, para que o limite de taxa de um provedor só deixe a campanha mais lenta"
 tags = ["queues", "retries", "dlq", "rate-limiting", "scheduler"]
 
 [nfr]
@@ -24,6 +26,7 @@ rate_limit = 800
 id = "send"
 name = "Send a campaign email"
 name_es = "Enviar un correo de campaña"
+name_pt = "Enviar um e-mail de campanha"
 share = 1.0
 route = ["broker", "worker", "external:email"]
 source = "scheduler"
@@ -33,11 +36,13 @@ measure = "completion"
 id = "normal"
 name = "Normal campaign"
 name_es = "Una campaña normal"
+name_pt = "Uma campanha normal"
 
 [[tests]]
 id = "rate-cut"
 name = "The provider cuts your rate limit"
 name_es = "El proveedor te baja el límite"
+name_pt = "O provedor reduz o seu limite de taxa"
 hidden = true
 duration_s = 120
 chaos = [{ external = { name = "email", at = 20, for = 40, rate = 250 } }]
@@ -47,6 +52,7 @@ pass = { p95_ms = 120000 }
 id = "overlap"
 name = "Two campaigns overlap"
 name_es = "Se solapan dos campañas"
+name_pt = "Duas campanhas se sobrepõem"
 hidden = true
 duration_s = 120
 traffic = { spike = { at = 20, x = 2, for = 30 } }

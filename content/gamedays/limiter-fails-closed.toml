@@ -3,8 +3,10 @@ number = 7
 outage = "limiter-fails-closed"
 title = "Every API call is refused"
 title_es = "Se rechazan todas las llamadas a la API"
+title_pt = "Toda chamada à API é recusada"
 brief = "You're on call for the public API: a load balancer, a token-bucket rate limiter that keeps its counters in Redis, four App Servers and one PostgreSQL database. About two hundred customer keys call it all day. Watch the dashboard, and when something goes wrong, find out what and fix it."
 brief_es = "Estás de guardia para la API pública: un balanceador, un limitador de tasa con cubetas de tokens que guarda sus contadores en Redis, cuatro App Servers y una base de datos PostgreSQL. Unas doscientas claves de clientes la llaman todo el día. Vigila el panel y, cuando algo vaya mal, averigua qué es y arréglalo."
+brief_pt = "Você está de plantão na API pública: um load balancer, um rate limiter de token bucket que guarda seus contadores no Redis, quatro App Servers e um banco de dados PostgreSQL. Cerca de duzentas chaves de clientes chamam a API o dia todo. Observe o painel e, quando algo der errado, descubra o que é e corrija."
 runbook = """
 ## The API returns errors
 
@@ -23,6 +25,15 @@ runbook_es = """
 4. Más App Servers o más instancias de la base de datos solo ayudan cuando esas tarjetas están ocupadas.
 5. Descartar tráfico rechaza clientes en la entrada, además de lo que ya está fallando.
 """
+runbook_pt = """
+## A API retorna erros
+
+1. Quantas requisições falham, e desde quando? Um salto repentino para quase todas as requisições aponta para algo por onde toda requisição passa.
+2. Verifique os cartões ocupados e fora do ar. Se os App Servers e o banco de dados estão ociosos enquanto os clientes recebem erros, as requisições nunca chegam até eles: olhe o que está na frente.
+3. O rate limiter precisa do Redis dele para contar. O que ele faz quando não consegue contar é uma configuração: fechado recusa a requisição, aberto a deixa passar sem contar. Mudar a configuração leva alguns segundos.
+4. Mais App Servers ou instâncias do banco de dados só ajudam quando esses cartões estão ocupados.
+5. Descartar tráfego recusa clientes na borda, além do que já está falhando.
+"""
 duration_s = 120
 onset_from_s = 20
 onset_to_s = 45
@@ -36,6 +47,7 @@ kill = { kind = "ratelimit", at = 0 }
 id = "errors"
 name = "Error rate above 5%"
 name_es = "Tasa de errores por encima del 5 %"
+name_pt = "Taxa de erros acima de 5%"
 metric = "error_rate"
 above = 0.05
 for_s = 3
@@ -44,6 +56,7 @@ for_s = 3
 id = "limiter-down"
 name = "Rate limiter down"
 name_es = "Limitador de tasa caído"
+name_pt = "Rate limiter fora do ar"
 metric = "down"
 kind = "ratelimit"
 for_s = 2
@@ -52,6 +65,7 @@ for_s = 2
 id = "app-busy"
 name = "App Servers above 85% busy"
 name_es = "App Servers por encima del 85 % de ocupación"
+name_pt = "App Servers acima de 85% de ocupação"
 metric = "busy"
 kind = "app"
 above = 0.85
@@ -61,6 +75,7 @@ for_s = 5
 id = "fail-open"
 name = "Switch the rate limiter to fail open"
 name_es = "Configurar el limitador de tasa para que falle abierto"
+name_pt = "Mudar o rate limiter para falhar aberto"
 do = "end"
 incident = 0
 delay_s = 5
@@ -69,6 +84,7 @@ delay_s = 5
 id = "scale-app"
 name = "Double the App Servers"
 name_es = "Duplicar los App Servers"
+name_pt = "Dobrar os App Servers"
 do = "scale"
 kind = "app"
 x = 2
@@ -78,6 +94,7 @@ delay_s = 30
 id = "scale-db"
 name = "Double the database instances"
 name_es = "Duplicar las instancias de la base de datos"
+name_pt = "Dobrar as instâncias do banco de dados"
 do = "scale"
 kind = "sql"
 x = 2
@@ -87,5 +104,6 @@ delay_s = 60
 id = "shed"
 name = "Shed 30% of the traffic"
 name_es = "Descartar el 30 % del tráfico"
+name_pt = "Descartar 30% do tráfego"
 do = "shed"
 share = 0.3

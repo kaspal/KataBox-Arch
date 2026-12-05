@@ -5,8 +5,10 @@ set = 2
 difficulty = "medium"
 title = "Document Parsing (PDFs and Scans)"
 title_es = "Análisis de documentos (PDF y escaneos)"
+title_pt = "Análise de documentos (PDFs e digitalizações)"
 teaches = "Set damaged documents aside in a dead-letter queue after a few tries, with enough retries for real outages, so poison files are neither lost nor retried forever"
 teaches_es = "Apartar los documentos dañados en una cola de mensajes fallidos tras unos pocos intentos, con reintentos suficientes para las caídas reales, para que los ficheros envenenados ni se pierdan ni se reintenten para siempre"
+teaches_pt = "Separar os documentos danificados em uma dead-letter queue depois de poucas tentativas, com novas tentativas suficientes para as quedas reais, para que os arquivos envenenados não se percam nem sejam tentados de novo para sempre"
 tags = ["llm", "queues", "dlq", "retries", "external-providers"]
 requires = ["infer"]
 
@@ -31,6 +33,7 @@ p99_ms = 5000
 id = "document"
 name = "Upload a document"
 name_es = "Subir un documento"
+name_pt = "Enviar um documento"
 share = 0.95
 route = ["edge?", "compute", "datastore:write:object", "broker", "worker", "datastore:object", "external:ocr", "model:chat", "datastore:write:sql"]
 key_space = 1000000
@@ -43,6 +46,7 @@ tokens_out = { mean = 150, p95 = 300 }
 id = "damaged"
 name = "Upload a damaged document"
 name_es = "Subir un documento dañado"
+name_pt = "Enviar um documento danificado"
 share = 0.05
 route = ["edge?", "compute", "datastore:write:object", "broker", "worker", "datastore:object", "external:ocr", "model:chat", "datastore:write:sql"]
 key_space = 1000000
@@ -56,6 +60,7 @@ tokens_out = { mean = 150, p95 = 300 }
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 duration_s = 120
 type_multipliers = { damaged = 0 }
 
@@ -63,6 +68,7 @@ type_multipliers = { damaged = 0 }
 id = "damaged-batch"
 name = "A partner's scanner sends damaged files"
 name_es = "El escáner de un socio envía ficheros dañados"
+name_pt = "O scanner de um parceiro envia arquivos danificados"
 hidden = true
 duration_s = 180
 type_multipliers = { damaged = 2 }
@@ -72,6 +78,7 @@ pass = { dead_lettered = 160 }
 id = "ocr-down"
 name = "The OCR service is down for 30 s"
 name_es = "El servicio de OCR cae durante 30 s"
+name_pt = "O serviço de OCR fica fora do ar por 30 s"
 hidden = true
 duration_s = 120
 type_multipliers = { damaged = 0 }

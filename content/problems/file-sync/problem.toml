@@ -4,8 +4,10 @@ set = 2
 difficulty = "hard"
 title = "Cloud File Sync"
 title_es = "Sincronización de archivos en la nube"
+title_pt = "Sincronização de arquivos na nuvem"
 teaches = "Skip chunks you already have, store the rest in object storage, and tell the other devices through a queue"
 teaches_es = "Saltarse los bloques que ya tienes, guardar el resto en almacenamiento de objetos y avisar a los demás dispositivos a través de una cola"
+teaches_pt = "Pular os chunks que você já tem, guardar o resto no armazenamento de objetos e avisar os outros dispositivos por meio de uma fila"
 tags = ["object-storage", "dedup", "caching", "queues"]
 
 challenge_ratio = 0.6
@@ -19,6 +21,7 @@ budget_usd = 5500
 id = "chunk"
 name = "Upload a changed chunk"
 name_es = "Subir un bloque modificado"
+name_pt = "Enviar um chunk modificado"
 share = 0.85
 route = ["edge?", "compute", "cache?", "datastore:write:object", "datastore:write:sql", "broker", "worker"]
 key_space = 2_000_000
@@ -31,6 +34,7 @@ measure = "completion"
 id = "list"
 name = "List a folder"
 name_es = "Listar una carpeta"
+name_pt = "Listar uma pasta"
 share = 0.15
 route = ["edge?", "compute", "datastore:sql"]
 key_space = 2_000_000
@@ -39,11 +43,13 @@ key_space = 2_000_000
 id = "normal"
 name = "Normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "first-sync"
 name = "A new laptop syncs everything"
 name_es = "Un portátil nuevo lo sincroniza todo"
+name_pt = "Um notebook novo sincroniza tudo"
 hidden = true
 type_multipliers = { chunk = 2 }
 key_skew_override = { zipf = 0.7 }
@@ -53,6 +59,7 @@ pass = { p95_ms = 1000 }
 id = "slow-storage"
 name = "The object store slows down"
 name_es = "El almacenamiento de objetos se ralentiza"
+name_pt = "O armazenamento de objetos fica lento"
 hidden = true
 chaos = [{ latency = { kind = "object", all = true, add_ms = 150, at = 15, for = 30 } }]
 pass = { p95_ms = 1000 }

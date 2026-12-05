@@ -5,8 +5,10 @@ track = "de"
 difficulty = "hard"
 title = "Near-Real-Time Inventory"
 title_es = "Inventario casi en tiempo real"
+title_pt = "Estoque quase em tempo real"
 teaches = "Keep a stock read model fresh within seconds by applying every committed change from the database log as it happens, with a stream and consumers sized for a sale"
 teaches_es = "Mantener un modelo de lectura de stock fresco en segundos aplicando cada cambio confirmado del log de la base de datos en cuanto ocurre, con un stream y unos consumidores dimensionados para unas rebajas"
+teaches_pt = "Manter um modelo de leitura de estoque atualizado em segundos aplicando cada mudança confirmada do log do banco de dados assim que ela acontece, com um stream e consumidores dimensionados para uma promoção"
 tags = ["cdc", "freshness", "streams", "caching", "staleness"]
 requires = ["sql", "stream", "cache"]
 
@@ -20,6 +22,7 @@ budget_usd = 1200
 id = "check"
 name = "Check an item's stock at a store"
 name_es = "Consultar el stock de un artículo en una tienda"
+name_pt = "Consultar o estoque de um item em uma loja"
 share = 0.9901
 route = ["edge?", "compute", "cache?", "datastore:sql"]
 key_space = 200000
@@ -29,6 +32,7 @@ key_skew = { zipf = 0.6 }
 id = "change"
 name = "A sale or delivery changes an item's stock"
 name_es = "Una venta o una entrega cambia el stock de un artículo"
+name_pt = "Uma venda ou entrega muda o estoque de um item"
 share = 0.0099
 route = ["edge?", "compute", "datastore:write:sql", "cdc", "worker", "datastore:sql", "cache:write"]
 key_space = 200000
@@ -39,11 +43,13 @@ measure = "completion"
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "sale"
 name = "Weekend sale: twenty times the stock changes"
 name_es = "Rebajas de fin de semana: veinte veces los cambios de stock"
+name_pt = "Promoção de fim de semana: vinte vezes as mudanças de estoque"
 hidden = true
 type_multipliers = { check = 2, change = 20 }
 

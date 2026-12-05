@@ -5,8 +5,10 @@ set = 2
 difficulty = "hard"
 title = "Geo Tiles Pipeline"
 title_es = "Pipeline de teselas de mapa"
+title_pt = "Pipeline de tiles de mapa"
 teaches = "Salt the dense-city tasks of a tile render so one city can't set the job's length, and serve the tiles through a CDN so the map stays fast when the tile bucket is slow"
 teaches_es = "Aplicar salting a las tareas de las ciudades densas de un renderizado de teselas para que una ciudad no marque la duración del trabajo, y servir las teselas con una CDN para que el mapa siga rápido cuando el bucket de teselas va lento"
+teaches_pt = "Aplicar salting às tarefas das cidades densas de uma renderização de tiles para que uma cidade não defina a duração do trabalho, e servir os tiles por uma CDN para que o mapa continue rápido quando o bucket de tiles estiver lento"
 tags = ["batch", "skew", "salting", "cdn", "object-storage"]
 requires = ["batch", "object"]
 
@@ -25,6 +27,7 @@ budget_usd = 5650
 id = "tile"
 name = "A map app loads a traffic tile"
 name_es = "Una app de mapas carga una tesela de tráfico"
+name_pt = "Um app de mapa carrega um tile de trânsito"
 share = 1.0
 route = ["edge?", "datastore:object"]
 cacheable = true
@@ -36,6 +39,7 @@ value_kb = 20
 id = "render"
 name = "Render the traffic layer's tiles"
 name_es = "Renderizar las teselas de la capa de tráfico"
+name_pt = "Renderizar os tiles da camada de trânsito"
 kind = "job"
 share = 0.0
 route = ["datastore:write:object"]
@@ -47,12 +51,14 @@ job = { work_units = 2700, tasks = 1000, skew = 1.0, starts = [0] }
 id = "normal"
 name = "A regular render, with map traffic"
 name_es = "Un renderizado normal, con tráfico del mapa"
+name_pt = "Uma renderização normal, com tráfego do mapa"
 duration_s = 330
 
 [[tests]]
 id = "slow-bucket"
 name = "The tile bucket is slow: every read takes 300 ms longer"
 name_es = "El bucket de teselas va lento: cada lectura tarda 300 ms más"
+name_pt = "O bucket de tiles está lento: cada leitura demora 300 ms a mais"
 hidden = true
 duration_s = 330
 chaos = [{ latency = { kind = "object", add_ms = 300, at = 0 } }]

@@ -5,8 +5,10 @@ set = 2
 difficulty = "hard"
 title = "Evaluation Harness at Scale"
 title_es = "Banco de evaluación a escala"
+title_pt = "Banco de avaliação em escala"
 teaches = "Split model evaluations by who waits: the nightly suite goes through the batch API with workers and a warehouse sized for its deadline, and CI smoke tests keep the real-time account to themselves"
 teaches_es = "Separar las evaluaciones de modelos según quién espera: la batería nocturna va por la API por lotes con workers y un almacén de datos dimensionados para su plazo, y las pruebas de humo de la CI tienen la cuenta en tiempo real para ellas solas"
+teaches_pt = "Separar as avaliações de modelos por quem espera: a suíte noturna vai pela API em lote, com workers e um data warehouse dimensionados para o seu prazo, e os testes de fumaça da CI ficam com a conta em tempo real só para eles"
 tags = ["llm", "batch-api", "rate-limits", "deadlines", "data-warehouse"]
 requires = ["infer", "warehouse"]
 
@@ -28,6 +30,7 @@ tpm = 2000000
 id = "smoke"
 name = "A CI smoke test case"
 name_es = "Un caso de prueba de humo de la CI"
+name_pt = "Um caso de teste de fumaça da CI"
 share = 0.0625
 route = ["edge?", "compute", "model:chat", "datastore:write:warehouse"]
 tokens_in = { mean = 600, p95 = 1500 }
@@ -37,6 +40,7 @@ tokens_out = { mean = 150, p95 = 400 }
 id = "suite"
 name = "A case from the nightly eval suite"
 name_es = "Un caso de la batería de evaluación nocturna"
+name_pt = "Um caso da suíte de avaliação noturna"
 share = 0.9375
 route = ["broker", "worker", "model:chat", "datastore:write:warehouse"]
 source = "scheduler"
@@ -50,6 +54,7 @@ tokens_out = { mean = 250, p95 = 700 }
 id = "normal"
 name = "A short eval run during the working day"
 name_es = "Una evaluación corta durante la jornada"
+name_pt = "Uma avaliação curta durante o expediente"
 duration_s = 120
 type_multipliers = { suite = 0.1 }
 
@@ -57,6 +62,7 @@ type_multipliers = { suite = 0.1 }
 id = "nightly"
 name = "The full nightly suite"
 name_es = "La batería nocturna completa"
+name_pt = "A suíte noturna completa"
 hidden = true
 duration_s = 120
 
@@ -64,6 +70,7 @@ duration_s = 120
 id = "nightly-slow"
 name = "The full nightly suite on a slow provider night"
 name_es = "La batería nocturna completa en una noche lenta del proveedor"
+name_pt = "A suíte noturna completa em uma noite lenta do provedor"
 hidden = true
 duration_s = 120
 chaos = [{ latency = { kind = "infer", all = true, at = 0, for = 120, add_ms = 2000 } }]

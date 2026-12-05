@@ -2,26 +2,32 @@
 id = "eu-data"
 title = "Match data stays in the EU"
 title_es = "Los datos de los partidos se quedan en la UE"
+title_pt = "Os dados das partidas ficam na UE"
 brief = "A European football league buys the service, and its contract says that match data and anything about its fans must be stored and served only from Regions in the EU. Nothing else changes: the same fans, the same goals, the same gateway failure. Decide where each part of the design now runs."
 brief_es = "Una liga de fútbol europea compra el servicio, y su contrato dice que los datos de los partidos y todo lo que tenga que ver con sus aficionados solo se pueden guardar y servir desde regiones de la UE. Nada más cambia: los mismos aficionados, los mismos goles, la misma caída de una pasarela. Decide dónde corre ahora cada parte del diseño."
+brief_pt = "Uma liga de futebol europeia compra o serviço, e o contrato dela diz que os dados das partidas e tudo o que diz respeito aos torcedores dela devem ser armazenados e servidos somente a partir de regiões da UE. Nada mais muda: os mesmos torcedores, os mesmos gols, a mesma falha de gateway. Decida onde cada parte do design roda agora."
 residency = "eu"
 
 [[twist]]
 id = "goal-on-failure"
 title = "A goal as a gateway dies"
 title_es = "Un gol mientras cae una pasarela"
+title_pt = "Um gol enquanto um gateway cai"
 brief = "A gateway dies seconds after a goal in stoppage time of a cup final, and the burst is bigger and longer than any goal before: fourteen times the updates, for a whole minute. The fans it held reconnect to the gateways that are left while every connection gets all those updates, and the match pages get fourteen times the visits. Check what the survivors can push, not just what they can hold."
 brief_es = "Una pasarela cae segundos después de un gol en el tiempo añadido de una final de copa, y la ráfaga es mayor y más larga que con cualquier gol anterior: catorce veces las actualizaciones, durante un minuto entero. Los aficionados que tenía se reconectan a las pasarelas que quedan mientras cada conexión recibe todas esas actualizaciones, y las páginas de los partidos reciben catorce veces las visitas. Revisa lo que pueden enviar las que quedan, no solo lo que pueden sostener."
+brief_pt = "Um gateway cai segundos depois de um gol nos acréscimos de uma final de copa, e a rajada é maior e mais longa do que a de qualquer gol anterior: catorze vezes as atualizações, durante um minuto inteiro. Os torcedores que ele mantinha se reconectam aos gateways que restam enquanto cada conexão recebe todas essas atualizações, e as páginas das partidas recebem catorze vezes as visitas. Verifique o que os sobreviventes conseguem enviar, não só o que conseguem manter."
 
 [[twist.tests]]
 id = "normal"
 name = "A busy match day"
 name_es = "Una jornada con mucho partido"
+name_pt = "Um dia de jogos movimentado"
 
 [[twist.tests]]
 id = "goal-on-failure"
 name = "A goal, then a gateway dies"
 name_es = "Un gol y después cae una pasarela"
+name_pt = "Um gol, e depois um gateway cai"
 hidden = true
 duration_s = 120
 traffic = { spike = { at = 20, x = 14, for = 60 } }

@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the merchants"
 title_es = "Diez veces los comercios"
+title_pt = "Dez vezes mais lojistas"
 brief = "A partnership with a payments provider brings ten times the merchants, and ten times the tiles. Next year's growth and the largest merchant's rollout still come on top. Think about how much data the warehouse must scan each second once the result cache has done its part, and what each unit of scanning costs you."
 brief_es = "Un acuerdo con un proveedor de pagos trae diez veces los comercios, y diez veces los mosaicos. El crecimiento del año que viene y el despliegue del comercio más grande siguen llegando encima. Piensa cuántos datos debe leer el almacén cada segundo cuando la caché de resultados ya ha hecho su parte, y cuánto te cuesta cada unidad de lectura."
+brief_pt = "Uma parceria com um provedor de pagamentos traz dez vezes mais lojistas, e dez vezes mais blocos. O crescimento do ano que vem e a distribuição do maior lojista ainda vêm por cima. Pense em quantos dados o warehouse precisa varrer a cada segundo depois que o cache de resultados fez a parte dele, e em quanto cada unidade de varredura custa para você."
 traffic_x = 10
 budget_x = 5
 
@@ -11,6 +13,8 @@ budget_x = 5
 id = "eu-only"
 title = "EU data stays in the EU"
 title_es = "Los datos de la UE se quedan en la UE"
+title_pt = "Os dados da UE ficam na UE"
 brief = "The product launches for European merchants, and their sales data may only be stored and queried in EU Regions. Every tile must keep its data in Regions tagged eu. Think about where the warehouse and everything in front of it live, not only how they are sized."
 brief_es = "El producto se lanza para comercios europeos, y sus datos de ventas solo pueden guardarse y consultarse en regiones de la UE. Cada mosaico debe mantener sus datos en regiones etiquetadas eu. Piensa dónde viven el almacén y todo lo que tiene delante, no solo cómo están dimensionados."
+brief_pt = "O produto é lançado para lojistas europeus, e os dados de vendas deles só podem ser guardados e consultados em regiões da UE. Todo bloco precisa manter seus dados em regiões marcadas como eu. Pense em onde ficam o warehouse e tudo o que está na frente dele, não só em como estão dimensionados."
 residency = "eu"

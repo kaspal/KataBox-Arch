@@ -3,8 +3,10 @@ number = 10
 outage = "backlog-recovery"
 title = "Order emails running late"
 title_es = "Los correos de pedidos llegan tarde"
+title_pt = "Os e-mails de pedidos estão atrasando"
 brief = "You're on call for the shop's background work: one RabbitMQ queue carries order confirmations and this week's thumbnail backfill, and two Celery workers write the results to S3. The backfill is paced to use the workers' spare room. Watch the dashboard, and when something goes wrong, find out what and fix it."
 brief_es = "Estás de guardia para el trabajo en segundo plano de la tienda: una cola de RabbitMQ lleva las confirmaciones de pedidos y el relleno de miniaturas de esta semana, y dos workers de Celery escriben los resultados en S3. El relleno está ajustado para aprovechar la capacidad sobrante de los workers. Vigila el panel y, cuando algo vaya mal, averigua qué es y arréglalo."
+brief_pt = "Você está de plantão no trabalho em segundo plano da loja: uma fila do RabbitMQ leva as confirmações de pedidos e o backfill de miniaturas desta semana, e dois workers do Celery gravam os resultados no S3. O backfill está dosado para usar a folga dos workers. Observe o painel e, quando algo der errado, descubra o que é e corrija."
 runbook = """
 ## Messages late, nothing failing
 
@@ -21,6 +23,14 @@ runbook_es = """
 3. Un montón solo se vacía con la capacidad que le sobra al grupo. Un grupo ocupado alrededor del 90 % tiene una décima parte de su potencia para eso, así que el retraso puede durar minutos. Más workers dan margen para vaciarlo; las instancias nuevas tardan de 20 a 60 s en arrancar, y las de un pool en caliente unos 10 s.
 4. Las tarjetas que están antes de la cola no tocan el montón. Descartar tráfico rechaza clientes y cuenta como fallos, aunque sea por poco tiempo.
 """
+runbook_pt = """
+## Mensagens atrasadas, nada falhando
+
+1. Olhe a linha de ocupação dos workers. Um pool que fica em 100% sem que o número de requisições tenha mudado está consumindo uma pilha, não tráfego novo.
+2. Verifique se uma dependência ficou lenta e voltou. Uma pilha formada enquanto ela estava lenta continua lá depois que ela se recupera, e a fila atende por ordem de chegada: cada mensagem nova espera atrás dela.
+3. Uma pilha só esvazia com a folga que o pool tem de sobra. Um pool que roda em torno de 90% ocupado tem um décimo da sua capacidade para isso, então o atraso pode durar minutos. Mais workers dão folga para esvaziar; instâncias novas levam de 20 a 60 s para iniciar, e as de um warm pool cerca de 10 s.
+4. Cartões antes da fila não mexem na pilha. Descartar tráfego recusa clientes e conta como falha, mesmo quando é por pouco tempo.
+"""
 duration_s = 120
 onset_from_s = 20
 onset_to_s = 45
@@ -35,6 +45,7 @@ latency = { kind = "object", at = 0, add_ms = 2000, for = 20 }
 id = "slow"
 name = "p95 above 5 s"
 name_es = "p95 por encima de 5 s"
+name_pt = "p95 acima de 5 s"
 metric = "p95_ms"
 above = 5000
 for_s = 3
@@ -43,6 +54,7 @@ for_s = 3
 id = "workers-busy"
 name = "Workers above 99% busy"
 name_es = "Workers por encima del 99 % de ocupación"
+name_pt = "Workers acima de 99% de ocupação"
 metric = "busy"
 kind = "worker"
 above = 0.99
@@ -52,6 +64,7 @@ for_s = 5
 id = "scale-workers"
 name = "Triple the workers from the warm pool"
 name_es = "Triplicar los workers desde el pool en caliente"
+name_pt = "Triplicar os workers a partir do warm pool"
 do = "scale"
 kind = "worker"
 x = 3
@@ -61,6 +74,7 @@ delay_s = 10
 id = "scale-app"
 name = "Double the App Servers"
 name_es = "Duplicar los App Servers"
+name_pt = "Dobrar os App Servers"
 do = "scale"
 kind = "app"
 x = 2
@@ -70,6 +84,7 @@ delay_s = 30
 id = "shed-brief"
 name = "Shed 30% of the traffic for 30 s"
 name_es = "Descartar el 30 % del tráfico durante 30 s"
+name_pt = "Descartar 30% do tráfego por 30 s"
 do = "shed"
 share = 0.3
 for = 30

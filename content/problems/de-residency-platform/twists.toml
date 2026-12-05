@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the events"
 title_es = "Diez veces los eventos"
+title_pt = "Dez vezes os eventos"
 brief = "The app launches across both continents and events grow tenfold, to 10,000 a second at peak, with ten times the dashboard loads. Each EU Region must still be able to carry every EU and US event alone when the other is lost, without a single EU event leaving the EU. Think about what each Region must hold on its own, and which part of the bill grows fastest."
 brief_es = "La app se lanza en los dos continentes y los eventos se multiplican por diez, hasta 10.000 por segundo en el pico, con diez veces las cargas del panel. Cada región de la UE debe seguir pudiendo llevar sola todos los eventos de la UE y de EE. UU. cuando se pierde la otra, sin que un solo evento de la UE salga de la UE. Piensa qué debe tener cada región por su cuenta y qué parte de la factura crece más rápido."
+brief_pt = "O app é lançado nos dois continentes e os eventos crescem dez vezes, para 10.000 por segundo no pico, com dez vezes as cargas do painel. Cada região da UE ainda precisa conseguir levar sozinha todos os eventos da UE e dos EUA quando a outra é perdida, sem que um único evento da UE saia da UE. Pense no que cada região precisa ter por conta própria, e em qual parte da conta cresce mais rápido."
 traffic_x = 10
 budget_x = 6
 
@@ -11,18 +13,22 @@ budget_x = 6
 id = "busy-day-loss"
 title = "Lose a Region on the busiest day"
 title_es = "Perder una región en el día más intenso"
+title_pt = "Perder uma região no dia mais movimentado"
 brief = "A Region fails on the year's busiest day, when twice the usual events arrive. The Region that survives must take every event alone, at double the rate, and still keep EU data in the EU. Think about how busy the survivor gets, and how much spare capacity each Region must carry on a normal day for that."
 brief_es = "Una región falla en el día más intenso del año, cuando llegan el doble de eventos de lo habitual. La región que sobrevive debe asumir sola todos los eventos, al doble de ritmo, y seguir manteniendo los datos de la UE en la UE. Piensa lo ocupada que queda la superviviente y cuánta capacidad de sobra debe tener cada región en un día normal para eso."
+brief_pt = "Uma região falha no dia mais movimentado do ano, quando chega o dobro dos eventos de costume. A região que sobrevive precisa assumir sozinha todos os eventos, no dobro do ritmo, e ainda manter os dados da UE na UE. Pense em quão ocupada a sobrevivente fica, e em quanta capacidade de sobra cada região precisa ter em um dia normal para isso."
 
 [[twist.tests]]
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[twist.tests]]
 id = "region-lost"
 name = "The Region with the consent table's primary is lost, on a day with twice the app events"
 name_es = "Se pierde la región del primario de la tabla de consentimientos, en un día con el doble de eventos de las apps"
+name_pt = "A região do primário da tabela de consentimentos é perdida, em um dia com o dobro de eventos dos apps"
 hidden = true
 duration_s = 180
 type_multipliers = { us-events = 2, eu-events = 2 }
@@ -33,6 +39,7 @@ pass = { error_rate = 0.08, availability = 0.92 }
 id = "other-region-lost"
 name = "The other EU Region is lost, on a day with twice the app events"
 name_es = "Se pierde la otra región de la UE, en un día con el doble de eventos de las apps"
+name_pt = "A outra região da UE é perdida, em um dia com o dobro de eventos dos apps"
 hidden = true
 duration_s = 180
 type_multipliers = { us-events = 2, eu-events = 2 }

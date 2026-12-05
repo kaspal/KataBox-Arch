@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the traffic"
 title_es = "Diez veces el tráfico"
+title_pt = "Dez vezes o tráfego"
 brief = "The service is sold to ten times as many teams: the big tenant, the small ones and the flooding script all grow tenfold. A per-tenant limit that fit before may now refuse a well-behaved tenant, or let a flood through that the shared cards can't absorb. Think about which limit and which shared card stop fitting first."
 brief_es = "El servicio se vende a diez veces más equipos: el inquilino grande, los pequeños y el script que inunda crecen diez veces. Un límite por inquilino que antes encajaba ahora puede rechazar a un inquilino que se porta bien, o dejar pasar una inundación que las tarjetas compartidas no pueden absorber. Piensa en qué límite y qué tarjeta compartida dejan de encajar primero."
+brief_pt = "O serviço é vendido para dez vezes mais times: o inquilino grande, os pequenos e o script que inunda crescem dez vezes. Um limite por inquilino que antes cabia agora pode recusar um inquilino bem-comportado, ou deixar passar uma enxurrada que os cartões compartilhados não conseguem absorver. Pense em qual limite e qual cartão compartilhado deixam de caber primeiro."
 traffic_x = 10
 budget_x = 6
 
@@ -11,16 +13,20 @@ budget_x = 6
 id = "onboard-during-flood"
 title = "The flood hits on onboarding day"
 title_es = "La inundación llega el día de la incorporación"
+title_pt = "A enxurrada chega no dia da entrada"
 brief = "The big tenant moves all its teams over on the same morning the flooding script runs wild. Each event alone was planned for; together, two tenants are at their quota at once. Think about what the shared search and GPUs must hold when more than one neighbour is loud."
 brief_es = "El inquilino grande trae a todos sus equipos la misma mañana en que el script se descontrola. Cada evento por separado estaba previsto; juntos, dos inquilinos están en su cuota a la vez. Piensa en lo que deben aguantar la búsqueda y las GPU compartidas cuando más de un vecino hace ruido."
+brief_pt = "O inquilino grande traz todos os seus times na mesma manhã em que o script sai do controle. Cada evento sozinho estava previsto; juntos, dois inquilinos estão na cota ao mesmo tempo. Pense no que a busca e as GPUs compartilhadas precisam aguentar quando mais de um vizinho faz barulho."
 
 [[twist.tests]]
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[twist.tests]]
 id = "onboard-flood"
 name = "The big tenant moves over while a script floods"
 name_es = "El inquilino grande se incorpora mientras un script inunda"
+name_pt = "O inquilino grande entra enquanto um script inunda"
 type_multipliers = { big = 4, noisy = 50 }

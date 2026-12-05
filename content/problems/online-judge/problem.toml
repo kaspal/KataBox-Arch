@@ -4,8 +4,10 @@ set = 1
 difficulty = "hard"
 title = "Online Judge"
 title_es = "Juez en línea"
+title_pt = "Juiz online"
 teaches = "Slow jobs belong on workers that autoscale with the queue"
 teaches_es = "Las tareas lentas van a workers que escalan con la cola"
+teaches_pt = "Jobs lentos ficam em workers que escalam com a fila"
 tags = ["queues", "autoscaling", "async", "bursts"]
 
 [nfr]
@@ -18,6 +20,7 @@ budget_usd = 3000
 id = "submit"
 name = "Judge a submission"
 name_es = "Evaluar un envío"
+name_pt = "Julgar uma submissão"
 share = 1.0
 route = ["edge", "compute", "broker", "worker", "datastore:write"]
 measure = "completion"
@@ -26,11 +29,13 @@ measure = "completion"
 id = "normal"
 name = "A quiet afternoon"
 name_es = "Una tarde tranquila"
+name_pt = "Uma tarde tranquila"
 
 [[tests]]
 id = "contest"
 name = "The contest starts"
 name_es = "Empieza el concurso"
+name_pt = "A competição começa"
 hidden = true
 traffic = { ramp = { from = 1, to = 6 } }
 pass = { p95_ms = 30000 }
@@ -39,6 +44,7 @@ pass = { p95_ms = 30000 }
 id = "worker-crash"
 name = "A judge machine crashes"
 name_es = "Se cae una máquina de evaluación"
+name_pt = "Uma máquina do juiz cai"
 hidden = true
 chaos = [{ kill = { kind = "worker", at = 20, for = 20 } }]
 pass = { p95_ms = 30000 }

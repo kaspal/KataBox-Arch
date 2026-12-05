@@ -4,8 +4,10 @@ set = 5
 difficulty = "hard"
 title = "Zero-Downtime Schema Migration"
 title_es = "Migración de esquema sin parada"
+title_pt = "Migração de esquema sem parada"
 teaches = "Backfill a new column with a throttled job beside live traffic: few enough writers that the primary keeps its latency, enough that the backfill meets its deadline"
 teaches_es = "Rellenar una columna nueva con un trabajo limitado junto al tráfico en vivo: pocos escritores para que el primario mantenga su latencia, y suficientes para que el relleno cumpla su plazo"
+teaches_pt = "Fazer o backfill de uma coluna nova com um job de ritmo limitado ao lado do tráfego ao vivo: poucos escritores, para que o primário mantenha a latência, e suficientes para que o backfill cumpra o prazo"
 tags = ["batch", "deadlines", "workload-isolation", "capacity"]
 
 # Scaled time: the real backfill has a 5-hour window; here it is 300 simulated seconds
@@ -23,6 +25,7 @@ budget_usd = 1150
 id = "read"
 name = "Load an order"
 name_es = "Cargar un pedido"
+name_pt = "Carregar um pedido"
 share = 0.7
 route = ["edge?", "compute", "datastore"]
 key_space = 50000000
@@ -32,6 +35,7 @@ key_skew = { zipf = 0.9 }
 id = "write"
 name = "Place or update an order"
 name_es = "Crear o actualizar un pedido"
+name_pt = "Criar ou atualizar um pedido"
 share = 0.3
 route = ["edge?", "compute", "datastore:write"]
 key_space = 50000000
@@ -41,6 +45,7 @@ key_skew = { zipf = 0.9 }
 id = "backfill"
 name = "Backfill the new column"
 name_es = "Rellenar la columna nueva"
+name_pt = "Fazer o backfill da coluna nova"
 kind = "job"
 share = 0.0
 route = ["datastore:write:sql"]
@@ -51,12 +56,14 @@ job = { work_units = 30, tasks = 600, skew = 0, starts = [0] }
 id = "normal"
 name = "The backfill on a quiet night"
 name_es = "El relleno en una noche tranquila"
+name_pt = "O backfill em uma noite tranquila"
 duration_s = 420
 
 [[tests]]
 id = "morning"
 name = "The morning rush arrives mid-backfill"
 name_es = "La hora punta de la mañana llega a mitad del relleno"
+name_pt = "O pico da manhã chega no meio do backfill"
 hidden = true
 duration_s = 420
 traffic = { steps = [[0, 1], [30, 3]] }

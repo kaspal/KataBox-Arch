@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the shoppers"
 title_es = "Diez veces los compradores"
+title_pt = "Dez vezes os compradores"
 brief = "The shop opens in twelve new countries at once, and peak traffic grows to 40,000 requests a second, 8,000 of them orders. The budget grows four times. Look at which costs grow with every message and every order, and which parts of the path have a ceiling of their own."
 brief_es = "La tienda abre en doce países nuevos a la vez y el tráfico pico sube a 40 000 peticiones por segundo, 8000 de ellas pedidos. El presupuesto crece cuatro veces. Mira qué costes crecen con cada mensaje y cada pedido, y qué partes del camino tienen un techo propio."
+brief_pt = "A loja abre em doze países novos ao mesmo tempo, e o tráfego de pico cresce para 40.000 requisições por segundo, 8.000 delas pedidos. O orçamento cresce quatro vezes. Veja quais custos crescem com cada mensagem e cada pedido, e quais partes do caminho têm um teto próprio."
 traffic_x = 10
 budget_x = 4
 
@@ -11,18 +13,22 @@ budget_x = 4
 id = "payments-down"
 title = "The payment provider goes down"
 title_es = "El proveedor de pagos se cae"
+title_pt = "O provedor de pagamentos cai"
 brief = "The payment provider has a real outage: for two and a half minutes every charge fails. Shoppers were already told their order is placed, so every one of those charges must still go through once the provider is back, and none may be parked in a dead-letter queue. Think about how long an order can keep waiting for its charge."
 brief_es = "El proveedor de pagos sufre una caída real: durante dos minutos y medio falla cada cobro. A los compradores ya se les dijo que su pedido está hecho, así que cada uno de esos cobros tiene que pasar igualmente cuando el proveedor vuelva, y ninguno puede quedarse aparcado en una cola de mensajes muertos. Piensa en cuánto tiempo puede esperar un pedido su cobro."
+brief_pt = "O provedor de pagamentos tem uma queda real: por dois minutos e meio, toda cobrança falha. Os compradores já foram avisados de que o pedido foi feito, então cada uma dessas cobranças ainda precisa passar quando o provedor voltar, e nenhuma pode ficar parada em uma fila de mensagens mortas. Pense em quanto tempo um pedido pode continuar esperando pela cobrança."
 
 [[twist.tests]]
 id = "normal"
 name = "Normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[twist.tests]]
 id = "payments-down"
 name = "The payment provider is down for 150 s"
 name_es = "El proveedor de pagos cae durante 150 s"
+name_pt = "O provedor de pagamentos fica fora do ar por 150 s"
 hidden = true
 duration_s = 240
 chaos = [{ external = { name = "payment", at = 20, for = 150, down = true } }]
@@ -32,6 +38,7 @@ pass = { dead_lettered = 0 }
 id = "slow-payments"
 name = "The payment provider slows down"
 name_es = "El proveedor de pagos se ralentiza"
+name_pt = "O provedor de pagamentos fica lento"
 hidden = true
 chaos = [{ external = { name = "payment", at = 15, for = 30, add_ms = 2500 } }]
 
@@ -39,5 +46,6 @@ chaos = [{ external = { name = "payment", at = 15, for = 30, add_ms = 2500 } }]
 id = "double-click"
 name = "Double-click storm (orders ×2)"
 name_es = "Tormenta de doble clic (pedidos ×2)"
+name_pt = "Tempestade de cliques duplos (pedidos ×2)"
 hidden = true
 type_multipliers = { order = 2 }

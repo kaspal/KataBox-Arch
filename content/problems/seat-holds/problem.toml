@@ -4,8 +4,10 @@ set = 4
 difficulty = "medium"
 title = "Ticket Seat Holds"
 title_es = "Reservas temporales de asientos"
+title_pt = "Reservas temporárias de assentos"
 teaches = "Hold a seat with an atomic set-if-not-exists in an in-memory store, and spread the seat-map storm over a read replica"
 teaches_es = "Retener un asiento con un set-if-not-exists atómico en un almacén en memoria, y repartir la avalancha de planos de asientos en una réplica de lectura"
+teaches_pt = "Reservar um assento com um set-if-not-exists atômico em um armazenamento em memória, e espalhar a tempestade de mapas de assentos por uma réplica de leitura"
 tags = ["races", "in-memory", "ttl", "replication"]
 # Double holds need every hold simulated: run the front-row test (6,000 req/s) unsampled.
 sample_cap = 8000
@@ -21,6 +23,7 @@ budget_usd = 1500
 id = "seatmap"
 name = "Show the seat map"
 name_es = "Mostrar el plano de asientos"
+name_pt = "Mostrar o mapa de assentos"
 share = 0.7
 route = ["edge?", "compute", "datastore:sql"]
 key_space = 2000
@@ -31,6 +34,7 @@ payload_kb = 64
 id = "hold"
 name = "Hold a seat"
 name_es = "Retener un asiento"
+name_pt = "Reservar um assento"
 share = 0.25
 route = ["edge?", "compute", "cache", "cache:write"]
 key_space = 50000
@@ -40,6 +44,7 @@ contended = { keys = 20, share = 0.3 }
 id = "purchase"
 name = "Buy a held seat"
 name_es = "Comprar un asiento retenido"
+name_pt = "Comprar um assento reservado"
 share = 0.05
 route = ["edge?", "compute", "cache", "datastore:write:sql"]
 key_space = 50000
@@ -48,11 +53,13 @@ key_space = 50000
 id = "normal"
 name = "A normal on-sale hour"
 name_es = "Una hora normal de venta"
+name_pt = "Uma hora normal de vendas"
 
 [[tests]]
 id = "on-sale"
 name = "A stadium tour goes on sale"
 name_es = "Sale a la venta una gira de estadios"
+name_pt = "Uma turnê de estádios começa a ser vendida"
 hidden = true
 traffic = { spike = { at = 15, x = 4, for = 30 } }
 
@@ -60,6 +67,7 @@ traffic = { spike = { at = 15, x = 4, for = 30 } }
 id = "front-row"
 name = "Everyone clicks the front row"
 name_es = "Todos pulsan la primera fila"
+name_pt = "Todo mundo clica na primeira fila"
 hidden = true
 type_multipliers = { hold = 3 }
 pass = { conflicts = 0 }

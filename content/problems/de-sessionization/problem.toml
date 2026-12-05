@@ -5,8 +5,10 @@ track = "de"
 difficulty = "medium"
 title = "Clickstream Sessionization"
 title_es = "Sesionización de clics"
+title_pt = "Sessionização de clickstream"
 teaches = "Size a stream processor's keyed state against its memory, and checkpoint often enough that a crash replays seconds of results, not minutes"
 teaches_es = "Dimensionar el estado por clave de un procesador de streams frente a su memoria, y hacer checkpoints tan a menudo que una caída repita segundos de resultados, no minutos"
+teaches_pt = "Dimensionar o estado por chave de um processador de streams em relação à memória dele, e fazer checkpoints com frequência suficiente para que uma queda repita segundos de resultados, não minutos"
 tags = ["streams", "stream-processing", "state", "checkpoints"]
 
 [nfr]
@@ -19,6 +21,7 @@ budget_usd = 2500
 id = "click"
 name = "Record a click"
 name_es = "Registrar un clic"
+name_pt = "Registrar um clique"
 share = 1.0
 route = ["edge?", "compute", "broker", "worker:streamproc", "datastore:write"]
 key_space = 1_000_000
@@ -29,11 +32,13 @@ measure = "completion"
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "crash"
 name = "The stream processor crashes"
 name_es = "El procesador de streams se cae"
+name_pt = "O processador de streams cai"
 hidden = true
 duration_s = 120
 chaos = [{ kill = { kind = "streamproc", at = 50, for = 10 } }]
@@ -42,6 +47,7 @@ chaos = [{ kill = { kind = "streamproc", at = 50, for = 10 } }]
 id = "four-x"
 name = "Four times as many users"
 name_es = "Cuatro veces más usuarios"
+name_pt = "Quatro vezes mais usuários"
 hidden = true
 traffic = { flat = 4 }
 

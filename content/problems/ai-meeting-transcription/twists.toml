@@ -2,14 +2,18 @@
 id = "ten-x"
 title = "Ten times the meetings"
 title_es = "Diez veces las reuniones"
+title_pt = "Dez vezes as reuniões"
 brief = "A large bank rolls the notetaker out to every employee: ten times the meetings, and 9 a.m. still triples them. The hosted providers' tiers stay where they are. Think about how many chunks are in flight at once at the new peak, and which parts of the path hold a slot for each of them."
 brief_es = "Un gran banco instala el asistente de notas a todos sus empleados: diez veces las reuniones, y las 9 de la mañana siguen triplicándolas. Los niveles de los proveedores alojados siguen donde estaban. Piensa en cuántos fragmentos hay en curso a la vez en el nuevo pico, y qué partes del camino ocupan un hueco por cada uno."
+brief_pt = "Um grande banco libera o assistente de notas para todos os funcionários: dez vezes as reuniões, e as 9h ainda as triplicam. Os níveis dos provedores hospedados continuam onde estão. Pense em quantos trechos estão em andamento ao mesmo tempo no novo pico, e quais partes do caminho seguram um slot para cada um deles."
 traffic_x = 10
 
 [[twist]]
 id = "gpu-lost"
 title = "A GPU card fails"
 title_es = "Falla una tarjeta de GPU"
+title_pt = "Um card de GPU falha"
 brief = "Twenty seconds in, a GPU card fails and stays down for a minute, and live captions can't pause while it is replaced. Think about how your GPUs are split into cards, and whether what is left can carry the busiest moment of the morning on its own."
 brief_es = "A los veinte segundos falla una tarjeta de GPU y sigue caída durante un minuto, y los subtítulos en directo no pueden pararse mientras se reemplaza. Piensa en cómo se reparten tus GPU en tarjetas, y si lo que queda puede llevar por sí solo el momento de más carga de la mañana."
+brief_pt = "Aos vinte segundos, um card de GPU falha e fica fora do ar por um minuto, e as legendas ao vivo não podem pausar enquanto ele é substituído. Pense em como suas GPUs estão divididas em cards, e se o que sobra consegue aguentar sozinho o momento mais movimentado da manhã."
 chaos = [{ kill = { kind = "infer", at = 20, for = 60 } }]

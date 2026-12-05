@@ -5,8 +5,10 @@ set = 1
 difficulty = "easy"
 title = "Clickstream into a Lakehouse"
 title_es = "Clickstream hacia un lakehouse"
+title_pt = "Clickstream para um lakehouse"
 teaches = "Stream click events into a lake table, compact its small files so every scan stays short, and let the stream hold the events while the processor is down"
 teaches_es = "Llevar los clics por un stream a una tabla del lago, compactar sus archivos pequeños para que cada escaneo sea corto, y dejar que el stream guarde los eventos mientras el procesador está caído"
+teaches_pt = "Levar eventos de clique por um stream até uma tabela do lago, compactar os arquivos pequenos dela para que cada varredura continue curta, e deixar o stream guardar os eventos enquanto o processador está fora do ar"
 tags = ["streams", "lakehouse", "warehouse", "small-files", "compaction", "partitioning"]
 
 [nfr]
@@ -19,6 +21,7 @@ budget_usd = 30000
 id = "clicks"
 name = "Send a batch of click events"
 name_es = "Enviar un lote de eventos de clic"
+name_pt = "Enviar um lote de eventos de clique"
 share = 0.9
 route = ["edge?", "compute", "broker", "worker:streamproc", "datastore:write:lakehouse"]
 key_space = 1_000_000
@@ -29,6 +32,7 @@ measure = "completion"
 id = "dashboard"
 name = "Refresh a dashboard chart"
 name_es = "Refrescar un gráfico del panel"
+name_pt = "Atualizar um gráfico do painel"
 share = 0.1
 route = ["edge?", "compute", "datastore:warehouse"]
 key_space = 20_000
@@ -38,11 +42,13 @@ scan = { gb = 730, range_share = 0.000114, span_days = 365, small_file_mb = 0.05
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "launch"
 name = "A launch day brings 5× the traffic"
 name_es = "Un día de lanzamiento trae 5× el tráfico"
+name_pt = "Um dia de lançamento traz 5× o tráfego"
 hidden = true
 traffic = { spike = { at = 20, x = 5, for = 20 } }
 
@@ -50,6 +56,7 @@ traffic = { spike = { at = 20, x = 5, for = 20 } }
 id = "processor-down"
 name = "The stream processor is down for 20 s"
 name_es = "El procesador de streams cae durante 20 s"
+name_pt = "O processador de streams cai por 20 s"
 hidden = true
 duration_s = 90
 chaos = [{ kill = { kind = "streamproc", at = 20, for = 20 } }]

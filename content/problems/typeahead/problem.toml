@@ -4,8 +4,10 @@ set = 1
 difficulty = "medium"
 title = "Typeahead"
 title_es = "Autocompletado"
+title_pt = "Autocompletar"
 teaches = "Cache popular prefixes in front of a search index"
 teaches_es = "Cachear los prefijos populares delante de un índice de búsqueda"
+teaches_pt = "Fazer cache dos prefixos populares na frente de um índice de busca"
 tags = ["search", "caching", "latency"]
 
 [nfr]
@@ -18,6 +20,7 @@ budget_usd = 3000
 id = "keystroke"
 name = "Suggestions for a prefix"
 name_es = "Sugerencias para un prefijo"
+name_pt = "Sugestões para um prefixo"
 share = 1.0
 route = ["edge?", "compute", "cache?", "datastore:search"]
 key_space = 200_000
@@ -28,11 +31,13 @@ cacheable = true
 id = "normal"
 name = "Normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "trending"
 name = "Everyone types the same thing"
 name_es = "Todos escriben lo mismo"
+name_pt = "Todo mundo digita a mesma coisa"
 hidden = true
 traffic = { spike = { at = 20, x = 3, for = 20 } }
 key_skew_override = { zipf = 1.5 }
@@ -41,6 +46,7 @@ key_skew_override = { zipf = 1.5 }
 id = "reindex"
 name = "The index rebuilds"
 name_es = "El índice se reconstruye"
+name_pt = "O índice é reconstruído"
 hidden = true
 chaos = [{ latency = { kind = "search", all = true, add_ms = 200, at = 10, for = 40 } }]
 

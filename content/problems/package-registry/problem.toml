@@ -4,8 +4,10 @@ set = 5
 difficulty = "medium"
 title = "Package Registry"
 title_es = "Registro de paquetes"
+title_pt = "Registro de pacotes"
 teaches = "Serve immutable tarballs from a CDN and keep cached metadata fresh by writing it through on publish"
 teaches_es = "Servir los tarballs inmutables desde una CDN y mantener fresca la metadata en caché escribiéndola al publicar"
+teaches_pt = "Servir os tarballs imutáveis a partir de uma CDN e manter atualizados os metadados em cache gravando-os ao publicar"
 tags = ["cdn", "caching", "freshness", "staleness", "object-storage"]
 
 [nfr]
@@ -19,6 +21,7 @@ budget_usd = 4500
 id = "metadata"
 name = "Resolve a package's versions"
 name_es = "Resolver las versiones de un paquete"
+name_pt = "Resolver as versões de um pacote"
 share = 0.5
 route = ["edge?", "compute", "cache?", "datastore:sql"]
 key_space = 500_000
@@ -29,6 +32,7 @@ value_kb = 20
 id = "download"
 name = "Download a tarball"
 name_es = "Descargar un tarball"
+name_pt = "Baixar um tarball"
 share = 0.499
 route = ["edge?", "datastore:object"]
 key_space = 2_000_000
@@ -41,6 +45,7 @@ immutable = true
 id = "publish"
 name = "Publish a version"
 name_es = "Publicar una versión"
+name_pt = "Publicar uma versão"
 share = 0.001
 route = ["edge?", "compute", "datastore:write:object", "datastore:write:sql", "cache:write?"]
 key_space = 500_000
@@ -50,11 +55,13 @@ key_skew = { zipf = 0.6 }
 id = "normal"
 name = "Normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "release-day"
 name = "Release day: a wave of publishes"
 name_es = "Día de lanzamientos: una ola de publicaciones"
+name_pt = "Dia de lançamentos: uma onda de publicações"
 hidden = true
 type_multipliers = { publish = 20 }
 pass = { stale_rate = 0.02 }

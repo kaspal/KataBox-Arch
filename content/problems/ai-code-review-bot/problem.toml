@@ -5,8 +5,10 @@ set = 2
 difficulty = "medium"
 title = "Code Review Bot on Pull Requests"
 title_es = "Bot de revisión de código en pull requests"
+title_pt = "Bot de revisão de código em pull requests"
 teaches = "Answer the Git host's webhook at once and review from a queue, with retries that outlast a cut in the provider's token limit, because the review takes longer than the sender will wait"
 teaches_es = "Responder al webhook del servicio Git al momento y revisar desde una cola, con reintentos que duren más que un recorte del límite de tokens del proveedor, porque la revisión tarda más de lo que el emisor espera"
+teaches_pt = "Responder ao webhook do serviço Git na hora e revisar a partir de uma fila, com novas tentativas que durem mais que um corte no limite de tokens do provedor, porque a revisão demora mais do que o remetente espera"
 tags = ["llm", "queues", "rate-limits", "timeouts"]
 
 [nfr]
@@ -29,6 +31,7 @@ p99_ms = 1500
 id = "pull-request"
 name = "Review a pull request"
 name_es = "Revisar una pull request"
+name_pt = "Revisar uma pull request"
 share = 1.0
 route = ["edge?", "compute", "broker?", "worker", "model:chat", "external:git-host"]
 tokens_in = { mean = 4000, p95 = 9000 }
@@ -39,11 +42,13 @@ measure = "completion"
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "tier-cut"
 name = "The provider cuts your token limit"
 name_es = "El proveedor recorta tu límite de tokens"
+name_pt = "O provedor corta seu limite de tokens"
 hidden = true
 duration_s = 120
 chaos = [{ model_rate = { kind = "infer", same_flavour = true, at = 20, for = 60, tpm = 200000 } }]
@@ -53,6 +58,7 @@ pass = { p95_ms = 180000 }
 id = "slow-provider"
 name = "The model API slows down"
 name_es = "La API del modelo se vuelve lenta"
+name_pt = "A API do modelo fica lenta"
 hidden = true
 duration_s = 120
 chaos = [{ latency = { kind = "infer", at = 20, for = 40, add_ms = 8000 } }]

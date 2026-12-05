@@ -5,8 +5,10 @@ set = 2
 difficulty = "medium"
 title = "Canary Rollout of a New Model"
 title_es = "Despliegue canario de un modelo nuevo"
+title_pt = "Rollout canário de um modelo novo"
 teaches = "Ship a new model version to a small share of the serving instances first, and let the health checks roll it back, so a bad model reaches a few users for a few seconds"
 teaches_es = "Llevar una versión nueva del modelo primero a una parte pequeña de las instancias que sirven, y dejar que los health checks la reviertan, para que un modelo malo llegue a pocos usuarios durante pocos segundos"
+teaches_pt = "Levar uma versão nova do modelo primeiro a uma pequena parcela das instâncias que servem, e deixar que as verificações de saúde a revertam, para que um modelo ruim chegue a poucos usuários por poucos segundos"
 tags = ["ml-inference", "deploys", "self-hosted-llm", "availability"]
 
 [nfr]
@@ -19,6 +21,7 @@ budget_usd = 2200
 id = "suggest"
 name = "Suggest replies to an email"
 name_es = "Sugerir respuestas a un correo"
+name_pt = "Sugerir respostas a um e-mail"
 share = 1.0
 route = ["edge?", "compute:micro", "model:chat"]
 tokens_in = { mean = 400, p95 = 900 }
@@ -28,11 +31,13 @@ tokens_out = { mean = 30, p95 = 60 }
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "bad-model"
 name = "The new model breaks its output format"
 name_es = "El modelo nuevo rompe su formato de salida"
+name_pt = "O modelo novo quebra o formato de saída"
 hidden = true
 duration_s = 90
 chaos = [{ deploy = { kind = "micro", all = true, at = 20, error_rate = 0.5, for = 60 } }]
@@ -42,6 +47,7 @@ pass = { error_rate = 0.005, availability = 0.99 }
 id = "slow-model"
 name = "The new model is much slower"
 name_es = "El modelo nuevo es mucho más lento"
+name_pt = "O modelo novo é muito mais lento"
 hidden = true
 duration_s = 90
 chaos = [{ deploy = { kind = "micro", all = true, at = 20, add_ms = 1500, for = 60 } }]

@@ -3,8 +3,10 @@ number = 11
 outage = "metastable-retries"
 title = "Profile pages still failing"
 title_es = "Las páginas de perfil siguen fallando"
+title_pt = "As páginas de perfil continuam falhando"
 brief = "You're on call for the profile page: six App Servers call a Profile microservice through a service mesh, then read PostgreSQL. Marketing sends push notifications to every user during the day. Watch the dashboard, and when something goes wrong, find out what and fix it."
 brief_es = "Estás de guardia para la página de perfil: seis App Servers llaman a un microservicio de perfiles a través de una service mesh y después leen de PostgreSQL. Marketing envía notificaciones push a todos los usuarios durante el día. Vigila el panel y, cuando algo vaya mal, averigua qué es y arréglalo."
+brief_pt = "Você está de plantão na página de perfil: seis App Servers chamam um microsserviço Profile por meio de um service mesh e depois leem o PostgreSQL. O marketing envia notificações push para todos os usuários durante o dia. Observe o painel e, quando algo der errado, descubra o que é e corrija."
 runbook = """
 ## Errors that don't go away
 
@@ -21,6 +23,14 @@ runbook_es = """
 3. Agrega capacidad donde se acumula el trabajo, no a su alrededor: una tarjeta lejos de estar ocupada no gana nada con más instancias. Las instancias nuevas tardan de 20 a 60 s en arrancar.
 4. Descartar tráfico rechaza a usuarios reales y cuenta como fallos. Mientras sigan llegando los reintentos, descartar una parte pequeña puede no bastar para cortar el ciclo.
 """
+runbook_pt = """
+## Erros que não vão embora
+
+1. Compare o número de requisições com os erros. Um pico de tráfego que acaba sozinho deveria deixar erros para trás por alguns segundos, no máximo. Se as requisições voltaram ao normal e os erros continuam, o sistema está ocupado com outra coisa que não os usuários.
+2. Encontre o cartão mais ocupado. O mesh e os clientes repetem na hora uma chamada que falhou, então um cartão preso em 100% pode estar fazendo várias vezes o trabalho real, a maior parte para quem já desistiu.
+3. Adicione capacidade onde o trabalho se acumula, não ao redor: um cartão longe de estar ocupado não ganha nada com mais instâncias. Instâncias novas levam de 20 a 60 s para iniciar.
+4. Descartar tráfego recusa usuários reais e conta como falha. Enquanto as novas tentativas continuam chegando, uma parcela pequena pode não bastar para quebrar o ciclo.
+"""
 duration_s = 120
 onset_from_s = 20
 onset_to_s = 45
@@ -34,6 +44,7 @@ traffic = { x = 3, at = 0, for = 5 }
 id = "errors"
 name = "Error rate above 5%"
 name_es = "Tasa de errores por encima del 5 %"
+name_pt = "Taxa de erros acima de 5%"
 metric = "error_rate"
 above = 0.05
 for_s = 3
@@ -42,6 +53,7 @@ for_s = 3
 id = "slow"
 name = "p95 above 250 ms"
 name_es = "p95 por encima de 250 ms"
+name_pt = "p95 acima de 250 ms"
 metric = "p95_ms"
 above = 250
 for_s = 5
@@ -50,6 +62,7 @@ for_s = 5
 id = "profile-busy"
 name = "Profile service above 90% busy"
 name_es = "Servicio de perfiles por encima del 90 % de ocupación"
+name_pt = "Serviço Profile acima de 90% de ocupação"
 metric = "busy"
 kind = "micro"
 above = 0.9
@@ -59,6 +72,7 @@ for_s = 5
 id = "scale-profile"
 name = "Double the Profile service"
 name_es = "Duplicar el servicio de perfiles"
+name_pt = "Dobrar o serviço Profile"
 do = "scale"
 kind = "micro"
 x = 2
@@ -68,6 +82,7 @@ delay_s = 20
 id = "scale-app"
 name = "Double the App Servers"
 name_es = "Duplicar los App Servers"
+name_pt = "Dobrar os App Servers"
 do = "scale"
 kind = "app"
 x = 2
@@ -77,6 +92,7 @@ delay_s = 30
 id = "scale-db"
 name = "Double the database instances"
 name_es = "Duplicar las instancias de la base de datos"
+name_pt = "Dobrar as instâncias do banco de dados"
 do = "scale"
 kind = "sql"
 x = 2
@@ -86,5 +102,6 @@ delay_s = 60
 id = "shed"
 name = "Shed 30% of the traffic"
 name_es = "Descartar el 30 % del tráfico"
+name_pt = "Descartar 30% do tráfego"
 do = "shed"
 share = 0.3

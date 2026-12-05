@@ -4,8 +4,10 @@ set = 5
 difficulty = "hard"
 title = "Global Rate Limiter"
 title_es = "Limitador de tasa global"
+title_pt = "Limitador de taxa global"
 teaches = "Enforce one global limit per key from several Regions by splitting it between local limiters, with no cross-Region call per request, and fail open when a limiter's store is lost"
 teaches_es = "Aplicar un único límite global por clave desde varias regiones repartiéndolo entre limitadores locales, sin una llamada entre regiones por petición, y dejar pasar cuando se pierde el almacén de un limitador"
+teaches_pt = "Aplicar um único limite global por chave a partir de várias regiões dividindo-o entre limitadores locais, sem uma chamada entre regiões por requisição, e falhar aberto quando o armazenamento de um limitador se perde"
 tags = ["rate-limits", "multi-region", "api", "external-providers"]
 
 challenge_ratio = 0.6
@@ -25,6 +27,7 @@ rate_limit = 1700
 id = "lookup"
 name = "Look up an address"
 name_es = "Buscar una dirección"
+name_pt = "Buscar um endereço"
 share = 0.6
 route = ["edge", "compute", "external:mapdata"]
 api_keys = 20
@@ -33,6 +36,7 @@ api_keys = 20
 id = "fleet"
 name = "The largest customer geocodes its deliveries"
 name_es = "El cliente más grande geocodifica sus entregas"
+name_pt = "O maior cliente geocodifica suas entregas"
 share = 0.39
 route = ["edge", "compute", "external:mapdata"]
 api_keys = 1
@@ -41,6 +45,7 @@ api_keys = 1
 id = "runaway"
 name = "Calls from one customer's runaway job"
 name_es = "Llamadas del trabajo desbocado de un cliente"
+name_pt = "Chamadas do job descontrolado de um cliente"
 share = 0.01
 route = ["edge", "compute", "external:mapdata"]
 api_keys = 1
@@ -50,17 +55,20 @@ abusive = true
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "store-lost"
 name = "A limiter loses its counter store"
 name_es = "Un limitador pierde su almacén de contadores"
+name_pt = "Um limitador perde seu armazenamento de contadores"
 chaos = [{ kill = { kind = "ratelimit", at = 20, for = 30 } }]
 
 [[tests]]
 id = "runaway"
 name = "One customer's job runs away worldwide"
 name_es = "El trabajo de un cliente se desboca en todo el mundo"
+name_pt = "O job de um cliente sai do controle no mundo todo"
 hidden = true
 type_multipliers = { runaway = 300 }
 

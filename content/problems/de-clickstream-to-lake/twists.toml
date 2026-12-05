@@ -2,15 +2,19 @@
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
+title_pt = "Metade do orçamento"
 brief = "The analytics team's budget is cut in half for next year. Clicks still have to land in the lake, none may be lost, and the dashboards still have to refresh in time on a launch day. Think about what the dashboards really pay for when they scan the lake, and whether the card that does the scanning has to be the one you picked."
 brief_es = "El presupuesto del equipo de analítica se reduce a la mitad para el año que viene. Los clics tienen que seguir llegando al lago, no se puede perder ninguno, y los paneles tienen que seguir refrescándose a tiempo en un día de lanzamiento. Piensa en qué pagan de verdad los paneles cuando escanean el lago y en si la tarjeta que escanea tiene que ser la que elegiste."
+brief_pt = "O orçamento da equipe de analytics é cortado pela metade para o ano que vem. Os cliques ainda precisam chegar ao lago, nenhum pode se perder, e os painéis ainda precisam atualizar a tempo em um dia de lançamento. Pense no que os painéis realmente pagam quando varrem o lago, e se o cartão que faz a varredura precisa ser o que você escolheu."
 budget_x = 0.5
 
 [[twist]]
 id = "ten-x"
 title = "Ten times the clicks"
 title_es = "Diez veces los clics"
+title_pt = "Dez vezes os cliques"
 brief = "The tracking snippet ships on every partner site: ten times the click batches and ten times the dashboard refreshes, launch days included. The table still holds the same year of history per refresh. Think about which costs follow the clicks and which follow the scans, and what Kafka and Flink need so a launch day's backlog never builds."
 brief_es = "El fragmento de seguimiento se instala en todos los sitios de los socios: diez veces los lotes de clics y diez veces los refrescos de los paneles, días de lanzamiento incluidos. Cada refresco sigue leyendo el mismo año de historial de la tabla. Piensa en qué costes siguen a los clics y cuáles a los escaneos, y en qué necesitan Kafka y Flink para que en un día de lanzamiento nunca se acumule trabajo."
+brief_pt = "O snippet de rastreamento é instalado em todos os sites parceiros: dez vezes os lotes de cliques e dez vezes as atualizações dos painéis, dias de lançamento incluídos. Cada atualização ainda lê o mesmo ano de histórico da tabela. Pense em quais custos acompanham os cliques e quais acompanham as varreduras, e no que o Kafka e o Flink precisam para que a fila acumulada de um dia de lançamento nunca se forme."
 traffic_x = 10
 budget_x = 8

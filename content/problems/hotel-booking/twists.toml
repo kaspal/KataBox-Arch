@@ -2,8 +2,10 @@
 id = "region-lost"
 title = "A Region goes dark"
 title_es = "Se apaga una región"
+title_pt = "Uma região fica fora do ar"
 brief = "Your cloud provider loses the Region that holds your bookings database for 30 seconds, in every test, holiday rush included. Travellers must still be able to search and book, and the last room must still be sold only once. Think about where a second copy of everything lives and who takes over the bookings."
 brief_es = "Tu proveedor de nube pierde durante 30 segundos la región que tiene tu base de datos de reservas, en cada prueba, incluida la avalancha de vacaciones. Los viajeros deben poder seguir buscando y reservando, y la última habitación debe seguir vendiéndose una sola vez. Piensa dónde vive una segunda copia de todo y quién se queda con las reservas."
+brief_pt = "Seu provedor de nuvem perde por 30 segundos a região que hospeda seu banco de dados de reservas, em todos os testes, incluindo a corrida do feriado. Os viajantes ainda precisam conseguir buscar e reservar, e o último quarto ainda precisa ser vendido uma única vez. Pense em onde vive uma segunda cópia de tudo e em quem assume as reservas."
 budget_x = 2
 chaos = [{ partition = { zone = "@primary", at = 20, for = 30 } }]
 pass = { error_rate = 0.05, availability = 0.95 }
@@ -12,6 +14,8 @@ pass = { error_rate = 0.05, availability = 0.95 }
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
+title_pt = "Metade do orçamento"
 brief = "The travel company is cutting costs, and your monthly budget drops from $1,800 to $900. The same travellers search the same popular trips, holidays still open in a rush, and the last room still draws a crowd. Find what the design pays for that it doesn't really need."
 brief_es = "La empresa de viajes recorta gastos, y tu presupuesto mensual baja de 1.800 $ a 900 $. Los mismos viajeros buscan los mismos viajes populares, las vacaciones se siguen abriendo de golpe y la última habitación sigue atrayendo a una multitud. Encuentra qué paga el diseño que en realidad no necesita."
+brief_pt = "A empresa de viagens está cortando custos, e seu orçamento mensal cai de US$ 1.800 para US$ 900. Os mesmos viajantes buscam as mesmas viagens populares, os feriados ainda abrem com uma corrida, e o último quarto ainda atrai uma multidão. Descubra pelo que o design paga e de que ele não precisa de verdade."
 budget_x = 0.5

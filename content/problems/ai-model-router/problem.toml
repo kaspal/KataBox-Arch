@@ -5,8 +5,10 @@ set = 1
 difficulty = "medium"
 title = "Model Router"
 title_es = "Enrutador de modelos"
+title_pt = "Roteador de modelos"
 teaches = "Send each kind of question to the cheapest model that can take it: a small self-hosted model for the easy majority, a large hosted one only for the hard ones"
 teaches_es = "Enviar cada tipo de pregunta al modelo más barato que pueda con ella: un modelo pequeño propio para la mayoría fácil y uno grande alojado solo para las difíciles"
+teaches_pt = "Enviar cada tipo de pergunta ao modelo mais barato que consegue atendê-la: um modelo pequeno auto-hospedado para a maioria fácil e um grande hospedado só para as difíceis"
 tags = ["llm", "cost", "model-routing", "self-hosting"]
 requires = ["infer"]
 
@@ -25,6 +27,7 @@ tpm = 1500000
 id = "easy"
 name = "Ask an easy question"
 name_es = "Hacer una pregunta fácil"
+name_pt = "Fazer uma pergunta fácil"
 share = 0.8
 route = ["edge?", "compute:app", "model:chat"]
 key_space = 100000
@@ -35,6 +38,7 @@ tokens_out = { mean = 100, p95 = 220 }
 id = "hard"
 name = "Ask a hard question"
 name_es = "Hacer una pregunta difícil"
+name_pt = "Fazer uma pergunta difícil"
 share = 0.2
 route = ["edge?", "compute:micro", "model:chat"]
 key_space = 100000
@@ -45,11 +49,13 @@ tokens_out = { mean = 1200, p95 = 2400 }
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "hard-doubles"
 name = "Twice as many hard questions"
 name_es = "El doble de preguntas difíciles"
+name_pt = "O dobro de perguntas difíceis"
 hidden = true
 duration_s = 120
 type_multipliers = { hard = 2 }
@@ -58,6 +64,7 @@ type_multipliers = { hard = 2 }
 id = "easy-surge"
 name = "A newsletter brings three times the easy questions"
 name_es = "Un boletín trae el triple de preguntas fáciles"
+name_pt = "Uma newsletter traz o triplo de perguntas fáceis"
 hidden = true
 duration_s = 180
 type_multipliers = { easy = 3 }

@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the suggestions"
 title_es = "Diez veces las sugerencias"
+title_pt = "Dez vezes as sugestões"
 brief = "Reply suggestions are switched on for every mailbox, and ten times as many requests arrive. New model versions still ship the same way. Think about what the GPUs and the service in front of them need now, and how many users a bad first stage reaches at this size."
 brief_es = "Las sugerencias de respuesta se activan en todos los buzones, y llegan diez veces más peticiones. Las versiones nuevas del modelo se siguen desplegando igual. Piensa en qué necesitan ahora las GPU y el servicio que tienen delante, y en a cuántos usuarios llega una primera etapa mala con este tamaño."
+brief_pt = "As sugestões de resposta são ligadas em todas as caixas de entrada, e chegam dez vezes mais requisições. As versões novas do modelo continuam saindo do mesmo jeito. Pense no que as GPUs e o serviço na frente delas precisam agora, e em quantos usuários uma primeira etapa ruim alcança neste tamanho."
 traffic_x = 10
 budget_x = 8
 
@@ -11,19 +13,23 @@ budget_x = 8
 id = "ship-at-peak"
 title = "A bad model ships at the peak"
 title_es = "Un modelo malo sale en plena hora punta"
+title_pt = "Um modelo ruim sai no pico"
 brief = "A release goes out on a Monday morning, just as everyone opens their inbox and traffic doubles. The new model is both slow and broken. Think about how much room the GPUs and the service have when the busiest minute and a bad stage arrive together."
 brief_es = "Una versión sale un lunes por la mañana, justo cuando todos abren el correo y el tráfico se duplica. El modelo nuevo es lento y además está roto. Piensa en cuánto margen tienen las GPU y el servicio cuando el minuto de más trabajo y una etapa mala llegan a la vez."
+brief_pt = "Uma versão sai numa segunda-feira de manhã, bem quando todo mundo abre a caixa de entrada e o tráfego dobra. O modelo novo é lento e, além disso, está quebrado. Pense em quanta folga as GPUs e o serviço têm quando o minuto mais movimentado e uma etapa ruim chegam juntos."
 budget_x = 1.5
 
 [[twist.tests]]
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[twist.tests]]
 id = "peak-release"
 name = "Monday 9:00: traffic doubles as a slow, broken model ships"
 name_es = "Lunes a las 9:00: el tráfico se duplica mientras sale un modelo lento y roto"
+name_pt = "Segunda às 9:00: o tráfego dobra enquanto sai um modelo lento e quebrado"
 duration_s = 90
 traffic = { spike = { at = 15, x = 2, for = 60 } }
 chaos = [{ deploy = { kind = "micro", all = true, at = 20, error_rate = 0.5, add_ms = 1500, for = 60 } }]

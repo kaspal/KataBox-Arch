@@ -4,8 +4,10 @@ set = 6
 difficulty = "hard"
 title = "Core Banking Ledger Across Regions"
 title_es = "Libro mayor bancario en varias regiones"
+title_pt = "Livro-razão bancário entre regiões"
 teaches = "Commit every posting to a quorum across three Regions so losing one loses no money, and fence the cut-off side so a split can't create two ledgers"
 teaches_es = "Confirmar cada apunte en un quórum de tres regiones para que perder una no pierda dinero, y aislar con fencing el lado cortado para que una partición no cree dos libros mayores"
+teaches_pt = "Confirmar cada lançamento em um quórum de três regiões para que perder uma não perca dinheiro, e fazer fencing do lado isolado para que uma partição não crie dois livros-razão"
 tags = ["regions", "replication", "failover", "quorum", "split-brain"]
 replication_loss = true
 
@@ -20,6 +22,7 @@ budget_usd = 2600
 id = "balance"
 name = "Read an account's balance"
 name_es = "Leer el saldo de una cuenta"
+name_pt = "Ler o saldo de uma conta"
 share = 0.7
 route = ["edge?", "compute", "datastore:sql"]
 key_space = 10_000_000
@@ -28,6 +31,7 @@ key_space = 10_000_000
 id = "post"
 name = "Post a transfer"
 name_es = "Registrar una transferencia"
+name_pt = "Lançar uma transferência"
 share = 0.3
 route = ["edge?", "compute", "lock:coord?", "datastore:write:sql"]
 key_space = 10_000_000
@@ -36,11 +40,13 @@ key_space = 10_000_000
 id = "normal"
 name = "A normal business day"
 name_es = "Un día laborable normal"
+name_pt = "Um dia útil normal"
 
 [[tests]]
 id = "region-lost"
 name = "The primary's Region goes dark"
 name_es = "Se apaga la región del primario"
+name_pt = "A região do primário apaga"
 hidden = true
 duration_s = 120
 chaos = [{ partition = { zone = "@primary", at = 30 } }]
@@ -50,6 +56,7 @@ pass = { lost = 0, error_rate = 0.1, availability = 0.9, p95_ms = 1000 }
 id = "region-split"
 name = "The primary's Region is cut off for 30 s"
 name_es = "La región del primario queda aislada 30 s"
+name_pt = "A região do primário fica isolada por 30 s"
 hidden = true
 duration_s = 90
 chaos = [{ split = { zone = "@primary", at = 20, for = 30 } }]

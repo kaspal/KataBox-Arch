@@ -2,8 +2,10 @@
 id = "provider-down"
 title = "The large model's provider goes down"
 title_es = "Cae el proveedor del modelo grande"
+title_pt = "O provedor do modelo grande cai"
 brief = "The Claude API goes down for 30 seconds, in every test. Your account's limits there don't change, and you may also hold an account with a second provider, at the same tier; the budget grows by a fifth to pay for it. For those seconds, 99% availability is enough. Think about which questions depend on that provider, and where they can go instead."
 brief_es = "La API de Claude cae durante 30 segundos, en todas las pruebas. Los límites de tu cuenta allí no cambian, y también puedes tener una cuenta con un segundo proveedor, con el mismo nivel; el presupuesto crece una quinta parte para pagarla. Durante esos segundos basta con un 99% de disponibilidad. Piensa qué preguntas dependen de ese proveedor, y a dónde pueden ir en su lugar."
+brief_pt = "A Claude API cai por 30 segundos, em todos os testes. Os limites da sua conta lá não mudam, e você também pode ter uma conta em um segundo provedor, no mesmo nível; o orçamento cresce um quinto para pagar por ela. Durante esses segundos, 99% de disponibilidade basta. Pense em quais perguntas dependem desse provedor e para onde elas podem ir no lugar dele."
 chaos = [{ kill = { kind = "infer", flavour = "claude_api", same_flavour = true, at = 20, for = 30 } }]
 pass = { availability = 0.99 }
 budget_x = 1.2
@@ -12,7 +14,9 @@ budget_x = 1.2
 id = "small-card-lost"
 title = "The small model's card is lost"
 title_es = "Se pierde la tarjeta del modelo pequeño"
+title_pt = "O card do modelo pequeno se perde"
 brief = "The card that runs the small model fails for 40 seconds, in every test, the newsletter surge included. For those seconds, 99% availability is enough. Think about how your GPUs are grouped, and what is left to answer the easy questions while one group is gone."
 brief_es = "La tarjeta que ejecuta el modelo pequeño falla durante 40 segundos, en todas las pruebas, el pico del boletín incluido. Durante esos segundos basta con un 99% de disponibilidad. Piensa cómo están agrupadas tus GPU, y qué queda para responder las preguntas fáciles mientras falta un grupo."
+brief_pt = "O card que roda o modelo pequeno falha por 40 segundos, em todos os testes, incluindo o pico da newsletter. Durante esses segundos, 99% de disponibilidade basta. Pense em como as suas GPUs estão agrupadas e no que sobra para responder às perguntas fáceis enquanto um grupo está fora."
 chaos = [{ kill = { kind = "infer", flavour = "vllm", at = 20, for = 40 } }]
 pass = { availability = 0.99 }

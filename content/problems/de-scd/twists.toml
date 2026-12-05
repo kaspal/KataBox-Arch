@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the changes"
 title_es = "Diez veces los cambios"
+title_pt = "Dez vezes as mudanças"
 brief = "Customer service moves onto the same customer database, and changes grow tenfold, to 200 a second; a CRM import now brings 1,000 a second for half a minute. Every change must still reach the dimension once, within 30 s. Think about what one merge costs the warehouse, how many must be in flight at the import's peak, and what a backlog in the stream does to freshness."
 brief_es = "Atención al cliente pasa a usar la misma base de datos de clientes, y los cambios se multiplican por diez, hasta 200 por segundo; una importación del CRM trae ahora 1.000 por segundo durante medio minuto. Cada cambio debe seguir llegando a la dimensión una sola vez y en 30 s. Piensa cuánto le cuesta una fusión al almacén, cuántas deben estar en curso en el pico de la importación y qué hace una cola acumulada en el stream con la frescura."
+brief_pt = "O atendimento ao cliente passa a usar o mesmo banco de dados de clientes, e as mudanças crescem dez vezes, para 200 por segundo; uma importação do CRM agora traz 1.000 por segundo durante meio minuto. Toda mudança ainda precisa chegar à dimensão uma vez, em até 30 s. Pense no que uma mesclagem custa ao warehouse, em quantas precisam estar em andamento no pico da importação, e no que uma fila acumulada no stream faz com o frescor."
 traffic_x = 10
 budget_x = 4
 
@@ -11,6 +13,8 @@ budget_x = 4
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
+title_pt = "Metade do orçamento"
 brief = "The data platform's budget is cut, and the dimension pipeline must now cost half as much. The changes, the import, the crash and the rule of every change exactly once stay the same. Think about which cards are sized for the import's peak and which are simply the most expensive way to get the same slots."
 brief_es = "Recortan el presupuesto de la plataforma de datos, y el pipeline de la dimensión debe costar ahora la mitad. Los cambios, la importación, la caída y la regla de cada cambio exactamente una vez siguen igual. Piensa qué tarjetas están dimensionadas para el pico de la importación y cuáles son simplemente la forma más cara de conseguir las mismas plazas."
+brief_pt = "O orçamento da plataforma de dados é cortado, e o pipeline da dimensão agora precisa custar a metade. As mudanças, a importação, a queda e a regra de toda mudança exatamente uma vez continuam iguais. Pense em quais cards estão dimensionados para o pico da importação e quais são simplesmente o jeito mais caro de conseguir os mesmos slots."
 budget_x = 0.5

@@ -5,8 +5,10 @@ set = 1
 difficulty = "hard"
 title = "Schedule Jobs on a Shared GPU Cluster"
 title_es = "Planificar trabajos en un clúster de GPU compartido"
+title_pt = "Agendar jobs em um cluster de GPU compartilhado"
 teaches = "Let urgent jobs jump the queue on a busy GPU pool: a priority queue sends them ahead of bulk work, and headroom keeps them on time when the urgent load surges"
 teaches_es = "Dejar que los trabajos urgentes se salten la cola en un grupo de GPU ocupado: una cola con prioridad los adelanta al trabajo masivo, y el margen los mantiene a tiempo cuando la carga urgente se dispara"
+teaches_pt = "Deixar jobs urgentes furarem a fila em um pool de GPU ocupado: uma fila com prioridade os coloca à frente do trabalho em massa, e a folga os mantém no prazo quando a carga urgente dispara"
 tags = ["gpu", "queues", "priority", "capacity", "headroom"]
 requires = ["queue", "worker"]
 
@@ -24,6 +26,7 @@ budget_usd = 4500
 id = "urgent"
 name = "Submit an urgent eval job"
 name_es = "Enviar un trabajo de evaluación urgente"
+name_pt = "Enviar um job de avaliação urgente"
 share = 0.5
 route = ["edge?", "compute", "broker", "worker"]
 key_space = 100000
@@ -33,6 +36,7 @@ measure = "completion"
 id = "bulk"
 name = "Submit a bulk job (sweep or scheduled fine-tune)"
 name_es = "Enviar un trabajo masivo (barrido o ajuste fino programado)"
+name_pt = "Enviar um job em massa (varredura ou fine-tune agendado)"
 share = 0.5
 route = ["edge?", "compute", "broker", "worker"]
 key_space = 100000
@@ -45,12 +49,14 @@ bulk = true
 id = "normal"
 name = "A normal working day"
 name_es = "Un día de trabajo normal"
+name_pt = "Um dia de trabalho normal"
 duration_s = 120
 
 [[tests]]
 id = "urgent-surge"
 name = "Release day: four times the urgent jobs"
 name_es = "Día de lanzamiento: el cuádruple de trabajos urgentes"
+name_pt = "Dia de lançamento: quatro vezes os jobs urgentes"
 hidden = true
 duration_s = 120
 type_multipliers = { urgent = 4 }
@@ -59,6 +65,7 @@ type_multipliers = { urgent = 4 }
 id = "node-lost"
 name = "Release day, and a GPU node fails for 80 s"
 name_es = "Día de lanzamiento, y un nodo de GPU falla durante 80 s"
+name_pt = "Dia de lançamento, e um nó de GPU falha por 80 s"
 hidden = true
 duration_s = 120
 type_multipliers = { urgent = 4 }

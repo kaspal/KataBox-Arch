@@ -5,8 +5,10 @@ set = 2
 difficulty = "medium"
 title = "Warehouse Auto-Suspend for Cost"
 title_es = "Suspensión automática del almacén para ahorrar"
+title_pt = "Suspensão automática do warehouse para economizar"
 teaches = "Let a warehouse that is busy only in bursts suspend itself between them, so you can afford the size the busiest burst needs; an always-on warehouse pays for every idle minute"
 teaches_es = "Dejar que un almacén de datos que solo trabaja a ráfagas se suspenda entre ellas, para poder pagar el tamaño que necesita la ráfaga más fuerte; un almacén siempre encendido paga cada minuto ocioso"
+teaches_pt = "Deixar um warehouse que só fica ocupado em rajadas se suspender entre elas, para que você possa pagar o tamanho que a rajada mais intensa exige; um warehouse sempre ligado paga cada minuto ocioso"
 tags = ["data-warehouse", "cost", "bursts", "capacity", "dashboards"]
 requires = ["warehouse"]
 
@@ -26,6 +28,7 @@ budget_usd = 780
 id = "tile"
 name = "A dashboard tile runs its query"
 name_es = "Un panel del dashboard lanza su consulta"
+name_pt = "Um bloco do dashboard roda a sua consulta"
 share = 1.0
 route = ["edge?", "compute", "datastore:warehouse"]
 key_space = 100000
@@ -35,6 +38,7 @@ scan = { gb = 0.2, repeat_share = 0.5 }
 id = "normal"
 name = "A regular morning: two waves of dashboard loads"
 name_es = "Una mañana normal: dos oleadas de carga de dashboards"
+name_pt = "Uma manhã comum: duas ondas de carregamentos do dashboard"
 duration_s = 1800
 traffic = { steps = [[0, 1], [30, 0], [900, 1], [930, 0]] }
 
@@ -42,6 +46,7 @@ traffic = { steps = [[0, 1], [30, 0], [900, 1], [930, 0]] }
 id = "month-end"
 name = "Month-end close: 3.5 times the queries in every wave"
 name_es = "Cierre de mes: 3,5 veces las consultas en cada oleada"
+name_pt = "Fechamento do mês: 3,5 vezes as consultas em cada onda"
 hidden = true
 duration_s = 1800
 traffic = { steps = [[0, 3.5], [30, 0], [900, 3.5], [930, 0]] }

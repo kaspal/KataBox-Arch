@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the traffic"
 title_es = "Diez veces el tráfico"
+title_pt = "Dez vezes o tráfego"
 brief = "A large ad network makes you its only location source, and lookups grow to 300,000 a second. The IP table is the same size, but every Region must now carry ten times the load on its own when the other goes dark. Check which parts of the design grow with the traffic and which bills grow with it too."
 brief_es = "Una gran red de anuncios te elige como su única fuente de ubicación, y las consultas suben a 300.000 por segundo. La tabla de IP tiene el mismo tamaño, pero cada región debe llevar ahora diez veces la carga por sí sola cuando la otra se apaga. Revisa qué partes del diseño crecen con el tráfico y qué facturas crecen también."
+brief_pt = "Uma grande rede de anúncios faz de você sua única fonte de localização, e as consultas crescem para 300.000 por segundo. A tabela de IP tem o mesmo tamanho, mas cada região agora precisa carregar sozinha dez vezes a carga quando a outra apaga. Veja quais partes do design crescem com o tráfego e quais contas crescem junto."
 traffic_x = 10
 budget_x = 6
 
@@ -11,19 +13,23 @@ budget_x = 6
 id = "dark-at-peak"
 title = "Dark in the busiest hour"
 title_es = "Apagón en la hora punta"
+title_pt = "Apagão na hora mais movimentada"
 brief = "Outages don't wait for a quiet moment. This time a Region goes dark in the middle of the busiest hour of the week, while traffic is twice the normal peak. The Region that is left must carry all of it until the hour ends."
 brief_es = "Las caídas no esperan a un momento tranquilo. Esta vez una región se apaga en plena hora más ocupada de la semana, con el tráfico al doble del pico normal. La región que queda debe llevarlo todo hasta que acabe la hora."
+brief_pt = "Quedas não esperam um momento tranquilo. Desta vez uma região apaga no meio da hora mais movimentada da semana, com o tráfego no dobro do pico normal. A região que sobra precisa carregar tudo até a hora acabar."
 budget_x = 1.5
 
 [[twist.tests]]
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[twist.tests]]
 id = "dark-at-peak"
 name = "A Region goes dark in the busiest hour"
 name_es = "Se apaga una región en la hora más ocupada"
+name_pt = "Uma região apaga na hora mais movimentada"
 hidden = true
 duration_s = 120
 traffic = { spike = { at = 15, x = 2, for = 90 } }

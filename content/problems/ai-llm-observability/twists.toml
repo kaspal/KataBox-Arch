@@ -2,14 +2,18 @@
 id = "model-limit-cut"
 title = "The model provider cuts your limit"
 title_es = "El proveedor del modelo te recorta el límite"
+title_pt = "O provedor do modelo corta o seu limite"
 brief = "Twenty seconds in, the model provider cuts your account to 100,000 tokens a minute for 40 seconds. The card stays up and its health checks look fine, but it refuses most calls, and a refused call is a chat message with no answer. Think about where else a message could go, and who tries it again."
 brief_es = "A los veinte segundos, el proveedor del modelo recorta tu cuenta a 100.000 tokens por minuto durante 40 segundos. La tarjeta sigue activa y sus comprobaciones de salud parecen correctas, pero rechaza la mayoría de las llamadas, y una llamada rechazada es un mensaje del chat sin respuesta. Piensa a dónde más podría ir un mensaje y quién lo vuelve a intentar."
+brief_pt = "Aos vinte segundos, o provedor do modelo corta a sua conta para 100.000 tokens por minuto durante 40 segundos. O cartão continua no ar e as verificações de saúde parecem normais, mas ele recusa a maioria das chamadas, e uma chamada recusada é uma mensagem do chat sem resposta. Pense em para onde mais uma mensagem poderia ir, e em quem tenta de novo."
 chaos = [{ model_rate = { kind = "infer", same_flavour = true, at = 20, for = 40, tpm = 100000 } }]
 
 [[twist]]
 id = "eu-traces"
 title = "Chat data stays in the EU"
 title_es = "Los datos del chat se quedan en la UE"
+title_pt = "Os dados do chat ficam na UE"
 brief = "Your users are in Europe, and a new contract says their conversations must never be stored or processed outside the EU. A trace carries the prompt and the answer, so it is conversation data too, wherever it lands. Think about every place a message and its trace pass through on the way to the dashboards."
 brief_es = "Tus usuarios están en Europa, y un contrato nuevo dice que sus conversaciones nunca se pueden guardar ni procesar fuera de la UE. Una traza lleva el prompt y la respuesta, así que también son datos de la conversación, acabe donde acabe. Piensa en cada lugar por el que pasan un mensaje y su traza camino de los paneles."
+brief_pt = "Os seus usuários estão na Europa, e um novo contrato diz que as conversas deles nunca podem ser armazenadas nem processadas fora da UE. Um trace leva o prompt e a resposta, então também é dado da conversa, onde quer que vá parar. Pense em cada lugar por onde uma mensagem e o seu trace passam a caminho dos dashboards."
 residency = "eu"

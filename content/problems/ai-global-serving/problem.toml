@@ -5,8 +5,10 @@ track = "ai"
 difficulty = "hard"
 title = "An Assistant for the US and the EU"
 title_es = "Un asistente para EE. UU. y la UE"
+title_pt = "Um assistente para os EUA e a UE"
 teaches = "Keep EU conversations in EU Regions, both the stored history and the GPUs that answer them, with two EU Regions that can each carry the whole peak when the other fails"
 teaches_es = "Mantener las conversaciones de la UE en regiones de la UE, tanto el historial guardado como las GPU que las responden, con dos regiones de la UE que pueden llevar cada una el pico entero cuando la otra falla"
+teaches_pt = "Manter as conversas da UE em regiões da UE, tanto o histórico guardado quanto as GPUs que as respondem, com duas regiões da UE que conseguem levar cada uma o pico inteiro quando a outra falha"
 tags = ["llm", "gpu", "regions", "data-residency", "failover"]
 requires = ["infer"]
 
@@ -20,6 +22,7 @@ budget_usd = 12000
 id = "chat-us"
 name = "A US user sends a message"
 name_es = "Un usuario de EE. UU. envía un mensaje"
+name_pt = "Um usuário dos EUA envia uma mensagem"
 share = 0.6
 route = ["edge?", "compute", "datastore:write", "model:chat", "datastore:write"]
 key_space = 200000
@@ -30,6 +33,7 @@ tokens_out = { mean = 250, p95 = 600 }
 id = "chat-eu"
 name = "An EU user sends a message"
 name_es = "Un usuario de la UE envía un mensaje"
+name_pt = "Um usuário da UE envia uma mensagem"
 share = 0.4
 route = ["edge?", "compute", "datastore:write", "model:chat", "datastore:write"]
 key_space = 200000
@@ -41,11 +45,13 @@ residency = "eu"
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "eu-dark"
 name = "The Region with the history database goes dark"
 name_es = "Se apaga la región de la base de datos del historial"
+name_pt = "A região do banco de dados do histórico fica fora do ar"
 hidden = true
 duration_s = 300
 chaos = [{ partition = { zone = "@primary", at = 30 } }]
@@ -55,6 +61,7 @@ pass = { error_rate = 0.08, availability = 0.92 }
 id = "eu-audit"
 name = "An EU-only audit day: the database primary fails, then the Region it moved to"
 name_es = "Un día de auditoría solo con la UE: falla el primario de la base de datos y después la región a la que pasó"
+name_pt = "Um dia de auditoria só com a UE: o primário do banco de dados falha, e depois a região para onde ele passou"
 hidden = true
 duration_s = 450
 type_multipliers = { chat-us = 0, chat-eu = 2.5 }

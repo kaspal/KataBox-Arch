@@ -2,14 +2,18 @@
 id = "ten-x"
 title = "Ten times the cooks, same budget"
 title_es = "Diez veces los cocineros, el mismo presupuesto"
+title_pt = "Dez vezes mais cozinheiros, mesmo orçamento"
 brief = "A cooking show starts linking to your search every episode, and searches grow tenfold, Sunday rush and lost nodes included. The budget does not grow at all. Think about which parts of the path really see ten times the work, and which ones the popular words never reach."
 brief_es = "Un programa de cocina empieza a enlazar a tu búsqueda en cada episodio, y las búsquedas se multiplican por diez, con la avalancha del domingo y los nodos caídos incluidos. El presupuesto no crece nada. Piensa qué partes del camino ven de verdad diez veces más trabajo, y a cuáles no llegan nunca las palabras populares."
+brief_pt = "Um programa de culinária começa a linkar a sua busca em todo episódio, e as buscas crescem dez vezes, incluindo o pico de domingo e os nós perdidos. O orçamento não cresce nada. Pense em quais partes do caminho realmente veem dez vezes o trabalho, e em quais as palavras populares nunca chegam."
 traffic_x = 10
 
 [[twist]]
 id = "eu-only"
 title = "Recipes stay in the EU"
 title_es = "Las recetas se quedan en la UE"
+title_pt = "As receitas ficam na UE"
 brief = "The site is bought by a European publisher, and its contracts say that the search index and every cached result must be stored only in the EU. Every search must be answered by caches and indexes in Regions tagged `eu`. Think about every card on the search path that keeps a copy of something."
 brief_es = "Una editorial europea compra la web, y sus contratos dicen que el índice de búsqueda y cada resultado en caché se deben guardar solo en la UE. Cada búsqueda la tienen que responder cachés e índices de Regiones con la etiqueta `eu`. Piensa en cada tarjeta del camino de búsqueda que guarda una copia de algo."
+brief_pt = "O site é comprado por uma editora europeia, e os contratos dela dizem que o índice de busca e todo resultado em cache só podem ser armazenados na UE. Toda busca precisa ser respondida por caches e índices em regiões marcadas como `eu`. Pense em cada card no caminho da busca que guarda uma cópia de alguma coisa."
 residency = "eu"

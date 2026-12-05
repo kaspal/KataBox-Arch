@@ -2,20 +2,24 @@
 id = "long-dry"
 title = "The spot pool stays dry"
 title_es = "El grupo spot sigue seco"
+title_pt = "O grupo spot continua seco"
 brief = "A large model launch elsewhere in the cloud takes every spot GPU in the region late in the night, and they don't come back for almost two hours. Saved progress alone can't finish the training if there is nothing to run it on. Think about what keeps some training moving while spot capacity is gone, and what that costs."
 brief_es = "Un gran lanzamiento de modelos en otra parte de la nube se lleva todas las GPU spot de la región al final de la noche, y no vuelven en casi dos horas. El progreso guardado no basta para terminar el entrenamiento si no hay dónde ejecutarlo. Piensa en qué mantiene en marcha parte del entrenamiento mientras no hay capacidad spot, y en lo que cuesta."
+brief_pt = "Um grande lançamento de modelo em outra parte da nuvem leva todas as GPUs spot da região no fim da noite, e elas não voltam por quase duas horas. Progresso salvo, sozinho, não consegue terminar o treino se não há onde rodá-lo. Pense no que mantém parte do treino andando enquanto a capacidade spot está fora, e no que isso custa."
 budget_x = 1.5
 
 [[twist.tests]]
 id = "normal"
 name = "A quiet night"
 name_es = "Una noche tranquila"
+name_pt = "Uma noite tranquila"
 duration_s = 600
 
 [[twist.tests]]
 id = "spot-dry-long"
 name = "Spot GPUs run out late in the training and stay out"
 name_es = "Las GPU spot se agotan al final del entrenamiento y no vuelven"
+name_pt = "As GPUs spot acabam no fim do treino e não voltam"
 duration_s = 600
 chaos = [{ spot = { kind = "batch", all = true, at = 330, share = 1.0, for = 190 } }]
 
@@ -23,6 +27,8 @@ chaos = [{ spot = { kind = "batch", all = true, at = 330, share = 1.0, for = 190
 id = "eu-data"
 title = "Customer data stays in the EU"
 title_es = "Los datos de los clientes se quedan en la UE"
+title_pt = "Os dados dos clientes ficam na UE"
 brief = "The product now fine-tunes adapters for EU customers, whose conversations may only be held in EU Regions. That covers the raw conversations, the training sets made from them and the registry that records each adapter. Think about where each store of tonight's pipeline lives."
 brief_es = "El producto ajusta ahora adaptadores para clientes de la UE, cuyas conversaciones solo pueden guardarse en regiones de la UE. Eso abarca las conversaciones originales, los conjuntos de entrenamiento que salen de ellas y el registro que apunta cada adaptador. Piensa en dónde vive cada almacén del pipeline de esta noche."
+brief_pt = "O produto agora faz o ajuste fino de adaptadores para clientes da UE, cujas conversas só podem ficar em regiões da UE. Isso vale para as conversas brutas, para os conjuntos de treino feitos a partir delas e para o registro que guarda cada adaptador. Pense em onde fica cada repositório do pipeline desta noite."
 residency = "eu"

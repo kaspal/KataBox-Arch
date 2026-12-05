@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the refreshes"
 title_es = "Diez veces las recargas"
+title_pt = "Dez vezes mais atualizações"
 brief = "This time the whole country is watching one close race, and ten times as many people refresh the results, while ten times as many counties report. The pages must stay as fresh and as fast as before. Think about which costs grow with every refresh and which grow only with the pages and the reports."
 brief_es = "Esta vez todo el país sigue una carrera reñida, y diez veces más gente recarga los resultados, mientras informan diez veces más condados. Las páginas tienen que seguir igual de frescas y rápidas que antes. Piensa qué costes crecen con cada recarga y cuáles solo con las páginas y los recuentos."
+brief_pt = "Desta vez o país inteiro está acompanhando uma disputa acirrada, e dez vezes mais pessoas atualizam os resultados, enquanto dez vezes mais condados enviam contagens. As páginas precisam continuar tão atualizadas e tão rápidas quanto antes. Pense em quais custos crescem com cada atualização e quais crescem só com as páginas e os envios."
 traffic_x = 10
 budget_x = 7
 
@@ -11,8 +13,10 @@ budget_x = 7
 id = "region-lost"
 title = "A Region goes dark"
 title_es = "Se apaga una región"
+title_pt = "Uma região apaga"
 brief = "The cloud Region that runs your results service goes dark for 30 seconds on election night. Viewers must keep getting results, and the counties' reports must still be written. For those seconds, 98% availability is enough. Think about where a page can be built when its usual home is gone, and who takes the counts."
 brief_es = "La región de la nube donde funciona tu servicio de resultados se apaga durante 30 segundos en la noche electoral. Los espectadores tienen que seguir recibiendo resultados, y los recuentos de los condados se tienen que seguir escribiendo. Durante esos segundos basta con un 98% de disponibilidad. Piensa dónde se puede construir una página cuando su sitio habitual no está, y quién recibe los recuentos."
+brief_pt = "A região da nuvem que roda seu serviço de resultados apaga por 30 segundos na noite da eleição. Os espectadores precisam continuar recebendo resultados, e os envios dos condados ainda precisam ser gravados. Durante esses segundos, 98% de disponibilidade basta. Pense em onde uma página pode ser montada quando a casa habitual dela sumiu, e em quem recebe as contagens."
 budget_x = 2
 chaos = [{ partition = { zone = "@primary", at = 20, for = 30 } }]
 pass = { availability = 0.98 }

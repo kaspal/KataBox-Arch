@@ -4,8 +4,10 @@ set = 3
 difficulty = "medium"
 title = "Audit Log"
 title_es = "Registro de auditoría"
+title_pt = "Log de auditoria"
 teaches = "Acknowledge an audit event once it is safely in a stream, and index it from there, so a storage outage delays events instead of losing them"
 teaches_es = "Confirmar un evento de auditoría en cuanto está a salvo en un stream, e indexarlo desde ahí, para que una caída del almacenamiento retrase los eventos en vez de perderlos"
+teaches_pt = "Confirmar um evento de auditoria assim que ele está seguro em um stream, e indexá-lo a partir dali, para que uma queda do armazenamento atrase os eventos em vez de perdê-los"
 tags = ["streams", "durability", "search", "buffering"]
 
 challenge_ratio = 0.8
@@ -19,6 +21,7 @@ budget_usd = 2200
 id = "append"
 name = "Record an audit event"
 name_es = "Registrar un evento de auditoría"
+name_pt = "Registrar um evento de auditoria"
 share = 0.97
 route = ["edge?", "compute", "broker?", "worker", "datastore:write:search"]
 key_space = 10000000
@@ -27,6 +30,7 @@ key_space = 10000000
 id = "search"
 name = "Search the audit trail"
 name_es = "Buscar en el registro"
+name_pt = "Pesquisar a trilha de auditoria"
 share = 0.03
 route = ["edge?", "compute", "datastore:search"]
 key_space = 100000
@@ -35,11 +39,13 @@ key_space = 100000
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "burst"
 name = "A batch job logs everything at once"
 name_es = "Un proceso por lotes lo registra todo de golpe"
+name_pt = "Um job em lote registra tudo de uma vez"
 hidden = true
 traffic = { spike = { at = 15, x = 3, for = 20 } }
 
@@ -47,6 +53,7 @@ traffic = { spike = { at = 15, x = 3, for = 20 } }
 id = "search-down"
 name = "The search cluster is down for 30 s"
 name_es = "El clúster de búsqueda cae durante 30 s"
+name_pt = "O cluster de busca fica fora do ar por 30 s"
 hidden = true
 duration_s = 120
 chaos = [{ kill = { kind = "search", at = 20, for = 30 } }]

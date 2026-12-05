@@ -5,8 +5,10 @@ track = "de"
 difficulty = "easy"
 title = "Retention and Deletion Policies"
 title_es = "Políticas de retención y borrado"
+title_pt = "Políticas de retenção e exclusão"
 teaches = "Partition a lake table by day so the nightly retention run drops whole old days instead of rewriting the table and starving the dashboards"
 teaches_es = "Particionar una tabla del lago por día para que la tarea nocturna de retención elimine días viejos enteros en vez de reescribir la tabla y dejar sin recursos a los paneles"
+teaches_pt = "Particionar uma tabela de lake por dia para que a execução noturna de retenção descarte dias antigos inteiros em vez de reescrever a tabela e deixar os painéis sem recursos"
 tags = ["lakehouse", "partitioning", "data-warehouse", "scheduler"]
 requires = ["warehouse", "lakehouse", "scheduler"]
 
@@ -20,6 +22,7 @@ budget_usd = 7000
 id = "trend"
 name = "Open a 90-day trend chart"
 name_es = "Abrir un gráfico de tendencia de 90 días"
+name_pt = "Abrir um gráfico de tendência de 90 dias"
 share = 0.5
 route = ["edge?", "compute", "datastore:warehouse"]
 scan = { gb = 1.5, range_share = 1.0, span_days = 90 }
@@ -30,6 +33,7 @@ scan = { gb = 1.5, range_share = 1.0, span_days = 90 }
 id = "expire"
 name = "Delete one table's oldest day"
 name_es = "Borrar el día más viejo de una tabla"
+name_pt = "Excluir o dia mais antigo de uma tabela"
 share = 0.5
 route = ["broker", "worker", "datastore:write:warehouse"]
 source = "scheduler"
@@ -40,6 +44,7 @@ measure = "completion"
 id = "normal"
 name = "A working day"
 name_es = "Un día de trabajo"
+name_pt = "Um dia de trabalho"
 duration_s = 90
 type_multipliers = { expire = 0 }
 
@@ -47,6 +52,7 @@ type_multipliers = { expire = 0 }
 id = "retention-run"
 name = "The nightly retention run"
 name_es = "La tarea nocturna de retención"
+name_pt = "A execução noturna de retenção"
 hidden = true
 duration_s = 90
 

@@ -5,8 +5,10 @@ set = 1
 difficulty = "easy"
 title = "Summarise a Document Backlog"
 title_es = "Resumir un atraso de documentos"
+title_pt = "Resumir uma fila acumulada de documentos"
 teaches = "Send work that can wait through a model's batch API: half the token price and no per-minute limits, so the backlog is limited only by your own workers"
 teaches_es = "Enviar el trabajo que puede esperar por la API por lotes del modelo: mitad del precio por token y sin límites por minuto, así que el atraso solo lo limitan tus propios workers"
+teaches_pt = "Enviar o trabalho que pode esperar pela API em lote do modelo: metade do preço do token e nenhum limite por minuto, então a fila acumulada só é limitada pelos seus próprios workers"
 tags = ["llm", "batch-api", "rate-limits", "queues", "deadlines", "scheduler"]
 
 # Scaled time: the real backlog is summarised overnight; here it lands in 30 s and the
@@ -27,6 +29,7 @@ tpm = 400000
 id = "summarise"
 name = "Summarise a document"
 name_es = "Resumir un documento"
+name_pt = "Resumir um documento"
 share = 1.0
 route = ["broker", "worker", "model:chat"]
 source = "scheduler"
@@ -40,6 +43,7 @@ tokens_out = { mean = 100, p95 = 200 }
 id = "normal"
 name = "Tonight's backlog"
 name_es = "El atraso de esta noche"
+name_pt = "A fila acumulada desta noite"
 duration_s = 120
 traffic = { steps = [[0, 1], [30, 0]] }
 
@@ -47,6 +51,7 @@ traffic = { steps = [[0, 1], [30, 0]] }
 id = "triple"
 name = "Three times the backlog"
 name_es = "El triple de atraso"
+name_pt = "Três vezes a fila acumulada"
 hidden = true
 duration_s = 120
 traffic = { steps = [[0, 3], [30, 0]] }
@@ -55,6 +60,7 @@ traffic = { steps = [[0, 3], [30, 0]] }
 id = "slow-provider"
 name = "The model provider slows down"
 name_es = "El proveedor del modelo se vuelve lento"
+name_pt = "O provedor do modelo fica lento"
 hidden = true
 duration_s = 120
 traffic = { steps = [[0, 1], [30, 0]] }

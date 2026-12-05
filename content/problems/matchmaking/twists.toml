@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the players"
 title_es = "Diez veces los jugadores"
+title_pt = "Dez vezes os jogadores"
 brief = "Your game becomes a hit, and 10,000 players a second now ask for a match on a weekday evening. Saturday night still doubles that, and a lost Region still sends all of its players to the other one. Check which parts grow by adding instances, and which ones have a limit or a bill of their own."
 brief_es = "Tu juego se vuelve un éxito, y ahora 10.000 jugadores por segundo piden partida en una tarde entre semana. El sábado por la noche eso se sigue duplicando, y una región perdida sigue mandando a todos sus jugadores a la otra. Revisa qué partes crecen añadiendo instancias y cuáles tienen un límite o una factura propios."
+brief_pt = "Seu jogo vira um sucesso, e agora 10.000 jogadores por segundo pedem uma partida em uma noite durante a semana. O sábado à noite ainda dobra isso, e uma região perdida ainda manda todos os seus jogadores para a outra. Verifique quais partes crescem adicionando instâncias e quais têm um limite ou uma conta próprios."
 traffic_x = 10
 budget_x = 4
 
@@ -11,18 +13,22 @@ budget_x = 4
 id = "dark-on-saturday"
 title = "Dark on Saturday night"
 title_es = "Apagón el sábado por la noche"
+title_pt = "Queda no sábado à noite"
 brief = "A Region goes dark at the worst time: in the middle of Saturday night, while twice the usual players are looking for a match. The Region that is left takes all of them, for the rest of the evening. Players may wait a little longer than usual, but none may be dropped."
 brief_es = "Una región se apaga en el peor momento: en pleno sábado por la noche, mientras el doble de los jugadores de siempre busca partida. La región que queda se los lleva a todos durante el resto de la noche. Los jugadores pueden esperar algo más de lo normal, pero no se puede perder a ninguno."
+brief_pt = "Uma região fica fora do ar na pior hora: no meio do sábado à noite, enquanto o dobro dos jogadores de sempre procura uma partida. A região que sobra recebe todos eles pelo resto da noite. Os jogadores podem esperar um pouco mais que o normal, mas nenhum pode ser descartado."
 
 [[twist.tests]]
 id = "normal"
 name = "A weekday evening"
 name_es = "Una tarde entre semana"
+name_pt = "Uma noite durante a semana"
 
 [[twist.tests]]
 id = "dark-on-saturday"
 name = "A Region goes dark on Saturday night"
 name_es = "Se apaga una región el sábado por la noche"
+name_pt = "Uma região fica fora do ar no sábado à noite"
 hidden = true
 duration_s = 120
 traffic = { spike = { at = 15, x = 2, for = 90 } }

@@ -5,8 +5,10 @@ track = "de"
 difficulty = "easy"
 title = "IoT Fleet Telemetry"
 title_es = "Telemetría de una flota IoT"
+title_pt = "Telemetria de uma frota IoT"
 teaches = "Put a stream between the devices and the time-series database, size its ingest for bursts, and budget series so a cardinality explosion slows writes instead of refusing them"
 teaches_es = "Poner un stream entre los dispositivos y la base de series temporales, dimensionar su ingesta para las ráfagas y presupuestar las series para que una explosión de cardinalidad frene las escrituras en vez de rechazarlas"
+teaches_pt = "Colocar um stream entre os dispositivos e o banco de séries temporais, dimensionar a ingestão para as rajadas e orçar as séries para que uma explosão de cardinalidade deixe as escritas mais lentas em vez de recusá-las"
 tags = ["iot", "mqtt", "time-series", "streams", "cardinality"]
 
 [nfr]
@@ -19,6 +21,7 @@ budget_usd = 2600
 id = "devices"
 name = "Devices connected over MQTT"
 name_es = "Dispositivos conectados por MQTT"
+name_pt = "Dispositivos conectados via MQTT"
 share = 0.0
 kind = "connection"
 route = ["edge"]
@@ -28,6 +31,7 @@ connected = 25000
 id = "points"
 name = "Write a reading"
 name_es = "Escribir una lectura"
+name_pt = "Gravar uma leitura"
 share = 1.0
 route = ["edge?", "compute", "broker:stream?", "worker", "datastore:write:tsdb"]
 series = 250000
@@ -37,11 +41,13 @@ measure = "completion"
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "reconnect-burst"
 name = "The fleet reconnects after a network outage"
 name_es = "La flota se reconecta tras un corte de red"
+name_pt = "A frota se reconecta depois de uma queda de rede"
 hidden = true
 traffic = { spike = { at = 20, x = 4, for = 20 } }
 pass = { p95_ms = 10000 }
@@ -50,6 +56,7 @@ pass = { p95_ms = 10000 }
 id = "cardinality"
 name = "A firmware update multiplies the series by 10"
 name_es = "Una actualización de firmware multiplica las series por 10"
+name_pt = "Uma atualização de firmware multiplica as séries por 10"
 hidden = true
 chaos = [{ cardinality = { x = 10, at = 20, for = 20 } }]
 

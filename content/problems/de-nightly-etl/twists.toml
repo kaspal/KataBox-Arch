@@ -2,16 +2,20 @@
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
+title_pt = "Metade do orçamento"
 brief = "Finance halves the monthly budget for the shop's database and export. The export still has to survive a night with three times the data, and shoppers still can't feel it. Think about what each card really has to do on the busiest night, and which ones are paid for capacity nobody uses."
 brief_es = "Finanzas reduce a la mitad el presupuesto mensual de la base de datos y la exportación de la tienda. La exportación tiene que seguir aguantando una noche con el triple de datos, y los compradores siguen sin poder notarla. Piensa en qué tiene que hacer de verdad cada tarjeta la noche de más trabajo y cuáles se pagan por una capacidad que nadie usa."
+brief_pt = "O financeiro corta pela metade o orçamento mensal do banco de dados e da exportação da loja. A exportação ainda precisa aguentar uma noite com o triplo de dados, e os clientes ainda não podem senti-la. Pense no que cada card realmente precisa fazer na noite mais movimentada, e em quais são pagos por uma capacidade que ninguém usa."
 budget_x = 0.5
 
 [[twist]]
 id = "lose-region"
 title = "A Region goes dark"
 title_es = "Se apaga una región"
+title_pt = "Uma região apaga"
 brief = "The cloud Region that holds the shop's primary database loses power for 30 seconds in the middle of every test, export included. Shoppers who can't open or update an order leave. Think about where the other copy of the orders lives, how shoppers reach it, and what has to happen before an update can be written there."
 brief_es = "La región de la nube que tiene la base de datos principal de la tienda se queda sin corriente durante 30 segundos en mitad de cada prueba, con la exportación incluida. Los compradores que no pueden abrir ni actualizar un pedido se van. Piensa en dónde vive la otra copia de los pedidos, en cómo llegan a ella los compradores y en qué tiene que pasar antes de poder escribir ahí una actualización."
+brief_pt = "A região da nuvem que tem o banco de dados primário da loja fica sem energia por 30 segundos no meio de cada teste, incluindo a exportação. Os clientes que não conseguem abrir ou atualizar um pedido vão embora. Pense em onde vive a outra cópia dos pedidos, em como os clientes chegam até ela, e no que precisa acontecer antes que uma atualização possa ser gravada lá."
 budget_x = 2
 chaos = [{ partition = { zone = "@primary", at = 20, for = 30 } }]
 pass = { error_rate = 0.05, availability = 0.95 }

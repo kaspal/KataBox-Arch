@@ -2,8 +2,10 @@
 id = "ten-minutes"
 title = "Files due in ten minutes"
 title_es = "Ficheros listos en diez minutos"
+title_pt = "Arquivos prontos em dez minutos"
 brief = "The partners move their own morning jobs earlier, and now every file must be written within 10 minutes of the export's start, on the slow-storage night too. The budget grows by half to pay for it. Think about how a delay paid once per file adds up, and what the biggest partner's file does to the finish line."
 brief_es = "Los socios adelantan sus propios procesos de la mañana, y ahora cada fichero debe estar escrito en los 10 minutos siguientes al inicio de la exportación, también la noche en que el almacenamiento va lento. El presupuesto crece a la mitad más para pagarlo. Piensa cómo se acumula un retraso que se paga una vez por fichero, y qué hace el fichero del socio más grande con la hora de llegada."
+brief_pt = "Os parceiros antecipam seus próprios jobs da manhã, e agora cada arquivo precisa estar gravado em até 10 minutos após o início da exportação, também na noite do armazenamento lento. O orçamento cresce pela metade para pagar por isso. Pense em como se acumula um atraso pago uma vez por arquivo, e no que o arquivo do maior parceiro faz com a linha de chegada."
 budget_x = 1.5
 pass = { job_deadline_s = 600 }
 
@@ -11,7 +13,9 @@ pass = { job_deadline_s = 600 }
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
+title_pt = "Metade do orçamento"
 brief = "Finance halves the export's budget, and the cheaper capacity on offer can be taken back by the cloud: on every night, half of any spot executors disappear two minutes in, for ten minutes. The 30-minute deadline doesn't move. Think about how much of the window the job really needs, and what a reclaimed executor costs a task that has to start again."
 brief_es = "Finanzas recorta a la mitad el presupuesto de la exportación, y la capacidad más barata que se ofrece puede reclamarla la nube: todas las noches, la mitad de los ejecutores spot desaparecen a los dos minutos, durante diez minutos. El plazo de 30 minutos no cambia. Piensa cuánto de la ventana necesita de verdad el trabajo, y qué le cuesta un ejecutor reclamado a una tarea que tiene que volver a empezar."
+brief_pt = "O financeiro corta pela metade o orçamento da exportação, e a capacidade mais barata oferecida pode ser retomada pela nuvem: todas as noites, metade dos executores spot desaparece aos dois minutos, por dez minutos. O prazo de 30 minutos não muda. Pense em quanto da janela o job realmente precisa, e no que um executor retomado custa a uma tarefa que precisa recomeçar."
 budget_x = 0.5
 chaos = [{ spot = { kind = "batch", all = true, at = 120, share = 0.5, for = 600 } }]

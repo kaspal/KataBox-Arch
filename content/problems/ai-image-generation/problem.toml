@@ -5,8 +5,10 @@ track = "ai"
 difficulty = "medium"
 title = "Image Generation Queue"
 title_es = "Cola de generación de imágenes"
+title_pt = "Fila de geração de imagens"
 teaches = "Put paying users ahead of a free-tier rush: a priority queue in front of the GPUs, with exactly as many worker slots as GPU batch slots so the backlog waits in the queue and not on the GPU"
 teaches_es = "Poner a los usuarios de pago por delante de una avalancha del plan gratuito: una cola con prioridad delante de las GPU, con tantos huecos de worker como huecos de lote en las GPU para que la cola, y no la GPU, guarde lo que espera"
+teaches_pt = "Coloque os usuários pagantes à frente de uma corrida do plano gratuito: uma fila com prioridade na frente das GPUs, com exatamente tantos slots de worker quanto slots de lote de GPU, para que a fila acumulada espere na fila e não na GPU"
 tags = ["gpu", "queues", "priority", "batching", "ml-inference"]
 requires = ["queue", "infer"]
 
@@ -20,6 +22,7 @@ budget_usd = 2500
 id = "paid"
 name = "Generate an image (paid plan)"
 name_es = "Generar una imagen (plan de pago)"
+name_pt = "Gerar uma imagem (plano pago)"
 share = 0.5
 route = ["edge?", "compute", "broker", "worker", "model:chat"]
 key_space = 100000
@@ -31,6 +34,7 @@ tokens_out = { mean = 400, p95 = 480 }
 id = "free"
 name = "Generate an image (free plan)"
 name_es = "Generar una imagen (plan gratuito)"
+name_pt = "Gerar uma imagem (plano gratuito)"
 share = 0.5
 route = ["edge?", "compute", "broker", "worker", "model:chat"]
 key_space = 100000
@@ -44,11 +48,13 @@ tokens_out = { mean = 400, p95 = 480 }
 id = "normal"
 name = "A normal evening"
 name_es = "Una tarde normal"
+name_pt = "Uma noite normal"
 
 [[tests]]
 id = "rush"
 name = "A free-tier rush: five times the free images"
 name_es = "Una avalancha del plan gratuito: cinco veces las imágenes gratis"
+name_pt = "Uma corrida do plano gratuito: cinco vezes as imagens gratuitas"
 hidden = true
 duration_s = 120
 type_multipliers = { free = 5 }
@@ -57,6 +63,7 @@ type_multipliers = { free = 5 }
 id = "promo"
 name = "A paid-plan promotion: twice the paid images"
 name_es = "Una promoción del plan de pago: el doble de imágenes de pago"
+name_pt = "Uma promoção do plano pago: o dobro das imagens pagas"
 hidden = true
 duration_s = 120
 type_multipliers = { paid = 2 }

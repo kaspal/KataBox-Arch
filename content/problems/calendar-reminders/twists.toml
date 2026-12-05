@@ -2,14 +2,18 @@
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
+title_pt = "Metade do orçamento"
 brief = "The reminder service has to run on half its budget, and every reminder still has to land within 30 seconds, on the hour too. Look at what a sender does with most of each send: is it working, or waiting? Pay only for what the burst needs, and stay under the provider's limit."
 brief_es = "El servicio de recordatorios tiene que funcionar con la mitad de su presupuesto, y cada recordatorio tiene que llegar en 30 segundos, también a la hora en punto. Fíjate en qué hace un envío durante la mayor parte de su tiempo: ¿trabaja o espera? Paga solo lo que la ráfaga necesita y no pases del límite del proveedor."
+brief_pt = "O serviço de lembretes precisa rodar com metade do orçamento, e cada lembrete ainda precisa chegar em até 30 segundos, também na hora cheia. Veja o que um sender faz durante a maior parte de cada envio: está trabalhando ou esperando? Pague só pelo que a rajada precisa, e fique abaixo do limite do provedor."
 budget_x = 0.5
 
 [[twist]]
 id = "eu-data"
 title = "Reminders stay in the EU"
 title_es = "Los recordatorios se quedan en la UE"
+title_pt = "Os lembretes ficam na UE"
 brief = "A large European customer signs up, and its contract says that reminders, with their meeting titles and attendees, are processed only in EU Regions. The rule covers every card that holds a reminder, even for a moment. Decide where each card of your design runs, without losing the 30-second window."
 brief_es = "Se suma un gran cliente europeo, y su contrato dice que los recordatorios, con los títulos de las reuniones y sus asistentes, solo se procesan en regiones de la UE. La regla abarca cada tarjeta que guarda un recordatorio, aunque sea un momento. Decide dónde funciona cada tarjeta de tu diseño sin perder la ventana de 30 segundos."
+brief_pt = "Um grande cliente europeu assina, e o contrato dele diz que os lembretes, com os títulos das reuniões e os participantes, só são processados em regiões da UE. A regra vale para todo cartão que guarda um lembrete, mesmo que por um instante. Decida onde cada cartão do seu design roda, sem perder a janela de 30 segundos."
 residency = "eu"

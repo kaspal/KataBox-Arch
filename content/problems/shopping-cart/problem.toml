@@ -4,8 +4,10 @@ set = 3
 difficulty = "medium"
 title = "Shopping Cart"
 title_es = "Carrito de la compra"
+title_pt = "Carrinho de compras"
 teaches = "Put a connection pooler between an autoscaled app tier and the database, so scaling out on sale day doesn't run the database out of connections"
 teaches_es = "Poner un pooler de conexiones entre una capa de aplicación autoescalada y la base de datos, para que escalar el día de rebajas no deje a la base de datos sin conexiones"
+teaches_pt = "Colocar um pool de conexões entre uma camada de aplicação com autoscaling e o banco de dados, para que escalar no dia da liquidação não deixe o banco de dados sem conexões"
 tags = ["connection-pooling", "autoscaling", "databases", "caching"]
 connections = true
 
@@ -19,6 +21,7 @@ budget_usd = 1800
 id = "view"
 name = "View the cart"
 name_es = "Ver el carrito"
+name_pt = "Ver o carrinho"
 share = 0.6
 route = ["edge?", "compute", "cache?", "datastore"]
 key_space = 2000000
@@ -27,6 +30,7 @@ key_space = 2000000
 id = "update"
 name = "Add or remove an item"
 name_es = "Añadir o quitar un artículo"
+name_pt = "Adicionar ou remover um item"
 share = 0.3
 route = ["edge?", "compute", "datastore:write", "cache:write?"]
 key_space = 2000000
@@ -35,6 +39,7 @@ key_space = 2000000
 id = "checkout"
 name = "Check out"
 name_es = "Pagar"
+name_pt = "Finalizar a compra"
 share = 0.1
 route = ["edge?", "compute", "datastore:write"]
 key_space = 2000000
@@ -43,11 +48,13 @@ key_space = 2000000
 id = "normal"
 name = "A normal afternoon"
 name_es = "Una tarde normal"
+name_pt = "Uma tarde normal"
 
 [[tests]]
 id = "sale"
 name = "The sale starts"
 name_es = "Empiezan las rebajas"
+name_pt = "A liquidação começa"
 hidden = true
 duration_s = 180
 traffic = { ramp = { from = 1, to = 5 } }
@@ -56,6 +63,7 @@ traffic = { ramp = { from = 1, to = 5 } }
 id = "noon-spike"
 name = "A flash deal at noon"
 name_es = "Una oferta relámpago a mediodía"
+name_pt = "Uma oferta relâmpago ao meio-dia"
 hidden = true
 duration_s = 120
 traffic = { steps = [[0, 1], [20, 2.5]] }

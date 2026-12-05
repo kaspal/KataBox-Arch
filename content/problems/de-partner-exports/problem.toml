@@ -5,8 +5,10 @@ set = 2
 difficulty = "easy"
 title = "Daily Partner Exports"
 title_es = "Exportaciones diarias para socios"
+title_pt = "Exportações diárias para parceiros"
 teaches = "Run a nightly export as many parallel tasks, one file per partner, so the job fits its window with room for a slow night; one worker writing the files in turn has none"
 teaches_es = "Ejecutar una exportación nocturna como muchas tareas en paralelo, un fichero por socio, para que el trabajo quepa en su ventana con margen para una noche lenta; un solo proceso que escribe los ficheros de uno en uno no tiene ninguno"
+teaches_pt = "Rodar uma exportação noturna como muitas tarefas paralelas, um arquivo por parceiro, para que o job caiba na sua janela com folga para uma noite lenta; um único worker gravando os arquivos um por vez não tem nenhuma"
 tags = ["batch", "deadlines", "object-storage", "scheduler", "etl"]
 requires = ["batch"]
 
@@ -25,6 +27,7 @@ budget_usd = 280
 id = "export"
 name = "Write tonight's sales file for each partner"
 name_es = "Escribir el fichero de ventas de esta noche para cada socio"
+name_pt = "Gravar o arquivo de vendas desta noite para cada parceiro"
 kind = "job"
 share = 0.0
 route = ["datastore:write:object"]
@@ -36,12 +39,14 @@ job = { work_units = 1200, tasks = 600, skew = 0.5, starts = [0] }
 id = "normal"
 name = "A regular night"
 name_es = "Una noche normal"
+name_pt = "Uma noite normal"
 duration_s = 1900
 
 [[tests]]
 id = "slow-uploads"
 name = "Partner storage is slow tonight: each upload takes 2 s longer"
 name_es = "El almacenamiento de los socios va lento esta noche: cada subida tarda 2 s más"
+name_pt = "O armazenamento dos parceiros está lento esta noite: cada upload leva 2 s a mais"
 hidden = true
 duration_s = 1900
 chaos = [{ latency = { kind = "object", add_ms = 2000, at = 0 } }]

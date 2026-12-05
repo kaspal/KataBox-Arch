@@ -2,15 +2,19 @@
 id = "provider-down-launch"
 title = "A provider goes down at launch"
 title_es = "Un proveedor cae en el lanzamiento"
+title_pt = "Um provedor cai no lançamento"
 brief = "On launch day, one of your model providers has an outage that lasts the whole launch. The other tests still happen as before. Think about how much of the launch traffic each provider you still have can take on its own."
 brief_es = "El día del lanzamiento, uno de tus proveedores de modelos tiene una caída que dura todo el lanzamiento. Las demás pruebas siguen igual que antes. Piensa cuánto del tráfico del lanzamiento puede llevar por sí solo cada proveedor que te queda."
+brief_pt = "No dia do lançamento, um dos seus provedores de modelos tem uma queda que dura o lançamento inteiro. Os outros testes continuam como antes. Pense em quanto do tráfego do lançamento cada provedor que ainda resta consegue levar sozinho."
 chaos = [{ kill = { kind = "infer", same_flavour = true, at = 30, for = 240 } }]
 
 [[twist]]
 id = "ten-x"
 title = "Ten times the chats"
 title_es = "Diez veces los chats"
+title_pt = "Dez vezes os chats"
 brief = "A big retailer embeds your chatbot, and ten times as many messages arrive, on normal days and at launch. Your account is already at each provider's top tier, and that doesn't change: every key still gets 4,000 requests and 1,000,000 tokens a minute. Think about what limits you, how many keys that takes, and what still happens when a provider fails."
 brief_es = "Una gran cadena de tiendas integra tu chatbot, y llegan diez veces más mensajes, en los días normales y en el lanzamiento. Tu cuenta ya está en el nivel más alto de cada proveedor, y eso no cambia: cada clave sigue teniendo 4.000 peticiones y 1.000.000 de tokens por minuto. Piensa qué te limita, cuántas claves hacen falta y qué pasa todavía cuando falla un proveedor."
+brief_pt = "Uma grande rede varejista incorpora o seu chatbot, e chegam dez vezes mais mensagens, nos dias normais e no lançamento. A sua conta já está no nível mais alto de cada provedor, e isso não muda: cada chave continua com 4.000 requisições e 1.000.000 de tokens por minuto. Pense no que limita você, em quantas chaves isso exige e no que ainda acontece quando um provedor falha."
 traffic_x = 10
 budget_x = 8

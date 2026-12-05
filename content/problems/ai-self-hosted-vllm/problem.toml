@@ -5,8 +5,10 @@ track = "ai"
 difficulty = "medium"
 title = "Chat on Your Own GPUs"
 title_es = "Chat en tus propias GPU"
+title_pt = "Chat nas suas próprias GPUs"
 teaches = "Size a self-hosted vLLM pool from its real throughput: a full batch serves more answers, each one slower, so plan GPUs for the peak with a card lost"
 teaches_es = "Dimensionar un grupo de vLLM propio por su rendimiento real: un lote lleno sirve más respuestas, cada una más lenta, así que planifica las GPU para el pico con una tarjeta perdida"
+teaches_pt = "Dimensionar um pool de vLLM auto-hospedado pela vazão real dele: um lote cheio serve mais respostas, cada uma mais lenta, então planeje as GPUs para o pico com um card a menos"
 tags = ["llm", "gpu", "batching", "capacity", "redundancy"]
 requires = ["infer"]
 
@@ -20,6 +22,7 @@ budget_usd = 8000
 id = "chat"
 name = "Send a chat message"
 name_es = "Enviar un mensaje al chat"
+name_pt = "Enviar uma mensagem ao chat"
 share = 1.0
 route = ["edge?", "compute", "model:chat"]
 key_space = 100000
@@ -30,11 +33,13 @@ tokens_out = { mean = 250, p95 = 600 }
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "double"
 name = "Twice the traffic for 2 minutes"
 name_es = "El doble de tráfico durante 2 minutos"
+name_pt = "O dobro do tráfego por 2 minutos"
 hidden = true
 duration_s = 150
 traffic = { spike = { at = 20, x = 2, for = 120 } }
@@ -43,6 +48,7 @@ traffic = { spike = { at = 20, x = 2, for = 120 } }
 id = "gpu-lost"
 name = "A GPU card is lost"
 name_es = "Se pierde una tarjeta de GPU"
+name_pt = "Um card de GPU cai"
 hidden = true
 duration_s = 120
 chaos = [{ kill = { kind = "infer", at = 20, for = 100 } }]

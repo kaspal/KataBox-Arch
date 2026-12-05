@@ -4,8 +4,10 @@ set = 4
 difficulty = "medium"
 title = "Calendar Reminders"
 title_es = "Recordatorios de calendario"
+title_pt = "Lembretes de calendário"
 teaches = "Reminders all fire on the same minute: queue the burst and size the senders to clear it inside the delivery window"
 teaches_es = "Los recordatorios saltan todos en el mismo minuto: encola la ráfaga y dimensiona los envíos para vaciarla dentro de la ventana de entrega"
+teaches_pt = "Os lembretes disparam todos no mesmo minuto: coloque a rajada em uma fila e dimensione os envios para esvaziá-la dentro da janela de entrega"
 tags = ["queues", "scheduler", "bursts", "deadlines"]
 
 challenge_ratio = 0.55
@@ -25,6 +27,7 @@ rate_limit = 6000
 id = "reminder"
 name = "Send a reminder"
 name_es = "Enviar un recordatorio"
+name_pt = "Enviar um lembrete"
 share = 1.0
 route = ["broker", "worker", "external:push"]
 source = "scheduler"
@@ -34,11 +37,13 @@ measure = "completion"
 id = "normal"
 name = "A quiet minute"
 name_es = "Un minuto tranquilo"
+name_pt = "Um minuto tranquilo"
 
 [[tests]]
 id = "top-of-hour"
 name = "The top of the hour"
 name_es = "La hora en punto"
+name_pt = "A hora cheia"
 hidden = true
 duration_s = 90
 traffic = { spike = { at = 20, x = 15, for = 6 } }

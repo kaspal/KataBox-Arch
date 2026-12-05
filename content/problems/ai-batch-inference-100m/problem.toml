@@ -5,8 +5,10 @@ set = 1
 difficulty = "hard"
 title = "Score 100 Million Items Overnight"
 title_es = "Puntuar 100 millones de elementos en una noche"
+title_pt = "Pontuar 100 milhões de itens em uma noite"
 teaches = "Run a huge batch inference job on interruptible capacity and still meet the deadline: checkpoint each task and keep enough executors in reserve"
 teaches_es = "Ejecutar un trabajo enorme de inferencia por lotes en capacidad interrumpible y cumplir el plazo igualmente: hacer checkpoints de cada tarea y tener ejecutores de reserva"
+teaches_pt = "Executar um trabalho enorme de inferência em lote em capacidade interrompível e ainda cumprir o prazo: fazer checkpoints de cada tarefa e manter executores de reserva suficientes"
 tags = ["batch-inference", "spot", "checkpoints", "deadlines", "capacity"]
 
 # Scaled time: the real job has a 6-hour window; here it is 600 simulated seconds
@@ -23,6 +25,7 @@ budget_usd = 5300
 id = "score"
 name = "Score tonight's items"
 name_es = "Puntuar los elementos de esta noche"
+name_pt = "Pontuar os itens desta noite"
 kind = "job"
 share = 0.0
 route = ["datastore:object", "datastore:object:write"]
@@ -34,12 +37,14 @@ job = { work_units = 30000, tasks = 100, skew = 0, starts = [0] }
 id = "normal"
 name = "A quiet night"
 name_es = "Una noche tranquila"
+name_pt = "Uma noite tranquila"
 duration_s = 700
 
 [[tests]]
 id = "spot-early"
 name = "Half the spot executors are taken back early in the night"
 name_es = "Te quitan la mitad de los ejecutores spot al principio de la noche"
+name_pt = "Tomam de volta metade dos executores spot no começo da noite"
 hidden = true
 duration_s = 700
 chaos = [{ spot = { kind = "batch", all = true, at = 60, share = 0.5, for = 540 } }]
@@ -48,6 +53,7 @@ chaos = [{ spot = { kind = "batch", all = true, at = 60, share = 0.5, for = 540 
 id = "spot-late"
 name = "Half the spot executors are taken back late in the night"
 name_es = "Te quitan la mitad de los ejecutores spot al final de la noche"
+name_pt = "Tomam de volta metade dos executores spot no fim da noite"
 hidden = true
 duration_s = 700
 chaos = [{ spot = { kind = "batch", all = true, at = 240, share = 0.5, for = 360 } }]

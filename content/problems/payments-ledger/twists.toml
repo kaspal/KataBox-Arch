@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the transfers"
 title_es = "Diez veces las transferencias"
+title_pt = "Dez vezes mais transferências"
 brief = "A large bank moves its instant payments onto your ledger, and peak traffic grows to 10,000 transfers a second. The budget grows five times. Every transfer still starts as a commit and ends as a balance update; look at what each of those writes costs you, and what can carry them at this rate."
 brief_es = "Un banco grande traslada sus pagos inmediatos a tu libro mayor y el tráfico pico sube a 10 000 transferencias por segundo. El presupuesto crece cinco veces. Cada transferencia sigue empezando con un commit y terminando en una actualización de saldo; mira cuánto te cuesta cada una de esas escrituras y qué puede soportarlas a este ritmo."
+brief_pt = "Um grande banco move seus pagamentos instantâneos para o seu livro-razão, e o tráfego de pico cresce para 10.000 transferências por segundo. O orçamento cresce cinco vezes. Toda transferência ainda começa como um commit e termina como uma atualização de saldo; veja quanto cada uma dessas escritas custa para você, e o que consegue carregá-las nesse ritmo."
 traffic_x = 10
 budget_x = 5
 
@@ -11,6 +13,8 @@ budget_x = 5
 id = "eu-ledger"
 title = "The ledger stays in the EU"
 title_es = "El libro mayor se queda en la UE"
+title_pt = "O livro-razão fica na UE"
 brief = "Your payments licence now comes from an EU regulator, and every transfer, every copy of it and every balance built from it must be stored and processed in EU Regions. That includes the change stream and the standby, not just the ledger. Find every card that holds a transfer and decide where it lives."
 brief_es = "Tu licencia de pagos ahora la otorga un regulador de la UE, y cada transferencia, cada copia de ella y cada saldo construido a partir de ella deben guardarse y procesarse en regiones de la UE. Eso incluye el flujo de cambios y la réplica de reserva, no solo el libro mayor. Encuentra cada tarjeta que guarda una transferencia y decide dónde vive."
+brief_pt = "Sua licença de pagamentos agora vem de um regulador da UE, e toda transferência, toda cópia dela e todo saldo construído a partir dela precisam ser guardados e processados em regiões da UE. Isso inclui o stream de mudanças e a réplica de reserva, não só o livro-razão. Encontre cada cartão que guarda uma transferência e decida onde ele fica."
 residency = "eu"

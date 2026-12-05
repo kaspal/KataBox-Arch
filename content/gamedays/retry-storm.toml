@@ -3,8 +3,10 @@ number = 8
 outage = "retry-storm"
 title = "The account pages went dark"
 title_es = "Las páginas de cuenta se apagaron"
+title_pt = "As páginas de conta apagaram"
 brief = "You're on call for the account service in the evening peak: six App Servers in front of one PostgreSQL database, which usually runs about a third busy. The web client gives up on a call after 500 ms and tries again. Watch the dashboard, and when something goes wrong, find out what and fix it."
 brief_es = "Estás de guardia para el servicio de cuentas en la hora punta de la tarde: seis App Servers delante de una base de datos PostgreSQL, que suele estar ocupada un tercio del tiempo. El cliente web abandona una llamada a los 500 ms y vuelve a intentarlo. Vigila el panel y, cuando algo vaya mal, averigua qué es y arréglalo."
+brief_pt = "Você está de plantão no serviço de contas no pico da noite: seis App Servers na frente de um banco de dados PostgreSQL, que costuma rodar com cerca de um terço de ocupação. O cliente web desiste de uma chamada depois de 500 ms e tenta de novo. Observe o painel e, quando algo der errado, descubra o que é e corrija."
 runbook = """
 ## Errors that don't stop
 
@@ -23,6 +25,15 @@ runbook_es = """
 4. Un ciclo de reintentos termina cuando hay margen para responder las llamadas antes de que expiren. Los App Servers nuevos arrancan en unos veinte segundos; las instancias nuevas de la base de datos, en cerca de un minuto.
 5. Descartar tráfico sigue activo hasta que alguien lo apaga, y cada petición descartada cuenta como fallida.
 """
+runbook_pt = """
+## Erros que não param
+
+1. Veja o que começou tudo e se ainda está lá. Um disco lento ou uma consulta lenta aparece como o p95 subindo antes dos erros. Se o gatilho sumiu mas os erros continuam, outra coisa está mantendo o sistema derrubado.
+2. Compare o número de requisições com o que os cartões estão fazendo. Toda chamada que deu timeout volta como mais chamadas. Se os cartões estão no limite enquanto os visitantes chegam no ritmo de sempre, o trabalho extra são novas tentativas.
+3. Corrigir o gatilho de novo (um failover, uma reinicialização) não adianta depois que o gatilho sumiu: só as novas tentativas já mantêm os cartões lotados.
+4. Um ciclo de novas tentativas termina quando há folga suficiente para responder às chamadas antes do timeout. App Servers novos iniciam em cerca de vinte segundos; instâncias novas do banco de dados levam cerca de um minuto.
+5. Descartar tráfego fica ligado até alguém desligar, e cada requisição descartada conta como falha.
+"""
 duration_s = 180
 onset_from_s = 20
 onset_to_s = 45
@@ -36,6 +47,7 @@ latency = { kind = "sql", at = 0, add_ms = 100, for = 10 }
 id = "errors"
 name = "Error rate above 5%"
 name_es = "Tasa de errores por encima del 5 %"
+name_pt = "Taxa de erros acima de 5%"
 metric = "error_rate"
 above = 0.05
 for_s = 3
@@ -44,6 +56,7 @@ for_s = 3
 id = "slow"
 name = "p95 above 300 ms"
 name_es = "p95 por encima de 300 ms"
+name_pt = "p95 acima de 300 ms"
 metric = "p95_ms"
 above = 300
 for_s = 3
@@ -52,6 +65,7 @@ for_s = 3
 id = "db-busy"
 name = "Database above 90% busy"
 name_es = "Base de datos por encima del 90 % de ocupación"
+name_pt = "Banco de dados acima de 90% de ocupação"
 metric = "busy"
 kind = "sql"
 above = 0.9
@@ -61,6 +75,7 @@ for_s = 5
 id = "scale-app"
 name = "Double the App Servers"
 name_es = "Duplicar los App Servers"
+name_pt = "Dobrar os App Servers"
 do = "scale"
 kind = "app"
 x = 2
@@ -70,6 +85,7 @@ delay_s = 20
 id = "failover"
 name = "Fail over the database to its standby"
 name_es = "Hacer failover de la base de datos a su réplica en espera"
+name_pt = "Fazer failover do banco de dados para o standby"
 do = "end"
 incident = 0
 delay_s = 30
@@ -78,6 +94,7 @@ delay_s = 30
 id = "scale-db"
 name = "Double the database instances"
 name_es = "Duplicar las instancias de la base de datos"
+name_pt = "Dobrar as instâncias do banco de dados"
 do = "scale"
 kind = "sql"
 x = 2
@@ -87,5 +104,6 @@ delay_s = 60
 id = "shed"
 name = "Shed 50% of the traffic"
 name_es = "Descartar el 50 % del tráfico"
+name_pt = "Descartar 50% do tráfego"
 do = "shed"
 share = 0.5

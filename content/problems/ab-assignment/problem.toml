@@ -4,8 +4,10 @@ set = 4
 difficulty = "medium"
 title = "A/B Test Assignment"
 title_es = "Asignación de pruebas A/B"
+title_pt = "Atribuição de testes A/B"
 teaches = "Assign variants in the app by hashing the user against experiment rules it keeps in memory, with no lookup per request, and send the exposure log through a stream to the lake, not into the main database"
 teaches_es = "Asignar variantes en la aplicación con un hash del usuario sobre reglas de experimento que guarda en memoria, sin consulta por petición, y enviar el registro de exposiciones por un stream al lago, no a la base de datos principal"
+teaches_pt = "Atribuir variantes no app com um hash do usuário sobre regras de experimento que ele mantém em memória, sem consulta por requisição, e enviar o log de exposições por um stream até o lake, não para o banco de dados principal"
 tags = ["read-heavy", "availability", "streams", "lakehouse"]
 
 [nfr]
@@ -18,6 +20,7 @@ budget_usd = 1200
 id = "assign"
 name = "Pick the variants for a page view"
 name_es = "Elegir las variantes de una página vista"
+name_pt = "Escolher as variantes de uma visualização de página"
 share = 0.98
 route = ["edge?", "compute", "datastore:sql|datastore:nosql?"]
 key_space = 5000000
@@ -26,6 +29,7 @@ key_space = 5000000
 id = "exposures"
 name = "Log a batch of exposures"
 name_es = "Registrar un lote de exposiciones"
+name_pt = "Registrar um lote de exposições"
 share = 0.02
 route = ["edge?", "compute", "broker?", "worker", "datastore:write:lakehouse|datastore:write:sql|datastore:write:nosql"]
 key_space = 5000000
@@ -36,11 +40,13 @@ measure = "completion"
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "launch"
 name = "A big launch: 2.5 times the traffic for 30 s"
 name_es = "Un gran lanzamiento: 2,5 veces el tráfico durante 30 s"
+name_pt = "Um grande lançamento: 2,5 vezes o tráfego por 30 s"
 hidden = true
 traffic = { spike = { at = 20, x = 2.5, for = 30 } }
 
@@ -48,6 +54,7 @@ traffic = { spike = { at = 20, x = 2.5, for = 30 } }
 id = "db-down"
 name = "The database is down for 20 s"
 name_es = "La base de datos cae durante 20 s"
+name_pt = "O banco de dados cai por 20 s"
 hidden = true
 chaos = [
   { kill = { kind = "sql", all = true, at = 20, for = 20 } },
@@ -58,6 +65,7 @@ chaos = [
 id = "lake-slow"
 name = "The lake table is slow for 20 s"
 name_es = "La tabla del lago va lenta durante 20 s"
+name_pt = "A tabela do lake fica lenta por 20 s"
 hidden = true
 chaos = [{ latency = { kind = "lakehouse", all = true, add_ms = 2000, at = 20, for = 20 } }]
 

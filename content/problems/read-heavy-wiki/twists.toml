@@ -2,18 +2,22 @@
 id = "world-news"
 title = "The whole world reads at once"
 title_es = "Todo el mundo lee a la vez"
+title_pt = "O mundo inteiro lê ao mesmo tempo"
 brief = "This time the death is the biggest news in years: traffic jumps to twenty times a normal evening and stays there for half a minute, and almost everyone reads the same few articles. Many readers are signed in, and the editors are still rushing on another day. Think about which readers the edge can answer for you, and which ones always reach your servers."
 brief_es = "Esta vez la muerte es la noticia más grande en años: el tráfico salta a veinte veces una tarde normal y se queda así medio minuto, y casi todo el mundo lee los mismos pocos artículos. Muchos lectores tienen la sesión iniciada, y los editores siguen corriendo otro día. Piensa a qué lectores puede responder el borde por ti, y cuáles llegan siempre a tus servidores."
+brief_pt = "Desta vez a morte é a maior notícia em anos: o tráfego salta para vinte vezes uma noite normal e fica assim por meio minuto, e quase todo mundo lê os mesmos poucos artigos. Muitos leitores estão logados, e os editores ainda correm em outro dia. Pense em quais leitores a borda pode responder por você, e quais sempre chegam aos seus servidores."
 
 [[twist.tests]]
 id = "normal"
 name = "A normal evening"
 name_es = "Una tarde normal"
+name_pt = "Uma noite normal"
 
 [[twist.tests]]
 id = "world-news"
 name = "The biggest news in years"
 name_es = "La noticia más grande en años"
+name_pt = "A maior notícia em anos"
 hidden = true
 traffic = { spike = { at = 15, x = 20, for = 30 } }
 key_skew_override = { zipf = 1.3 }
@@ -22,6 +26,7 @@ key_skew_override = { zipf = 1.3 }
 id = "edit-rush"
 name = "Editors rush to update the story"
 name_es = "Los editores corren a actualizar la noticia"
+name_pt = "Os editores correm para atualizar a notícia"
 hidden = true
 type_multipliers = { edit = 10, member-view = 2 }
 key_skew_override = { zipf = 1.3 }
@@ -30,6 +35,8 @@ key_skew_override = { zipf = 1.3 }
 id = "eu-only"
 title = "Articles stay in the EU"
 title_es = "Los artículos se quedan en la UE"
+title_pt = "Os artigos ficam na UE"
 brief = "The wiki becomes the official encyclopedia of an EU programme, and the funding comes with a rule: every article your own servers keep, in the database or in a cache, must be held only in EU Regions. Readers still expect the same speed, and the famous person still dies. Think about every card in your design that keeps a copy of an article."
 brief_es = "La wiki pasa a ser la enciclopedia oficial de un programa de la UE, y la financiación llega con una norma: cada artículo que guarden tus propios servidores, en la base de datos o en una caché, se debe guardar solo en Regiones de la UE. Los lectores siguen esperando la misma velocidad, y la persona famosa sigue muriendo. Piensa en cada tarjeta de tu diseño que guarda una copia de un artículo."
+brief_pt = "A wiki vira a enciclopédia oficial de um programa da UE, e o financiamento vem com uma regra: todo artigo que os seus próprios servidores guardam, no banco de dados ou em um cache, só pode ser guardado em regiões da UE. Os leitores ainda esperam a mesma velocidade, e a pessoa famosa ainda morre. Pense em cada card do seu design que guarda uma cópia de um artigo."
 residency = "eu"

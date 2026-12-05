@@ -2,8 +2,10 @@
 id = "lose-region"
 title = "Lose a Region"
 title_es = "Se pierde una región"
+title_pt = "Perder uma região"
 brief = "The ride app's earnings must keep flowing even when a whole cloud Region goes dark: in every test, the Region holding the balances database's primary is lost for 30 s. Every trip must still be counted exactly once in both the balances and the ledger. Think about where the drivers' requests go while the Region is gone, who takes over the writes, and what happens to the trips that were already on their way."
 brief_es = "Las ganancias de la app de viajes deben seguir fluyendo aunque se apague una región entera de la nube: en cada prueba, la región que tiene el primario de la base de datos de saldos se pierde durante 30 s. Cada viaje debe seguir contándose exactamente una vez en los saldos y en el libro mayor. Piensa adónde van las peticiones de los conductores mientras la región no está, quién se hace cargo de las escrituras y qué pasa con los viajes que ya estaban en camino."
+brief_pt = "Os ganhos do app de corridas precisam continuar fluindo mesmo quando uma região inteira da nuvem apaga: em todo teste, a região que tem o primário do banco de dados de saldos se perde por 30 s. Toda corrida ainda precisa ser contada exatamente uma vez nos saldos e no livro-razão. Pense em para onde vão as requisições dos motoristas enquanto a região está fora, quem assume as escritas, e o que acontece com as corridas que já estavam a caminho."
 budget_x = 2
 chaos = [{ partition = { zone = "@primary", at = 20, for = 30 } }]
 
@@ -11,6 +13,8 @@ chaos = [{ partition = { zone = "@primary", at = 20, for = 30 } }]
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
+title_pt = "Metade do orçamento"
 brief = "The finance team halves the earnings pipeline's budget. The crashes, the Friday rush and the rule that no trip is counted twice all stay. Think about how many slots the processor really needs to catch up after a crash, and which products do the same job for less."
 brief_es = "El equipo de finanzas recorta a la mitad el presupuesto del pipeline de ganancias. Las caídas, la noche del viernes y la regla de que ningún viaje se cuenta dos veces siguen ahí. Piensa cuántas plazas necesita de verdad el procesador para ponerse al día tras una caída, y qué productos hacen el mismo trabajo por menos."
+brief_pt = "O financeiro corta pela metade o orçamento do pipeline de ganhos. As quedas, o pico da sexta e a regra de que nenhuma corrida é contada duas vezes continuam. Pense em quantos slots o processador realmente precisa para se recuperar depois de uma queda, e em quais produtos fazem o mesmo trabalho por menos."
 budget_x = 0.5

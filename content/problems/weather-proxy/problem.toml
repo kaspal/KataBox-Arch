@@ -4,8 +4,10 @@ set = 3
 difficulty = "easy"
 title = "Weather API Proxy"
 title_es = "Proxy de una API del tiempo"
+title_pt = "Proxy de uma API de clima"
 teaches = "Cache a paid, rate-limited API in front of your users, and keep answering from stale copies when it fails"
 teaches_es = "Cachear una API de pago y limitada delante de tus usuarios, y seguir respondiendo con copias caducadas cuando falla"
+teaches_pt = "Colocar em cache uma API paga e com limite de taxa na frente dos seus usuários, e continuar respondendo com cópias antigas quando ela falha"
 tags = ["caching", "external-providers", "rate-limits", "stale-while-revalidate"]
 requires = ["cache"]
 
@@ -26,6 +28,7 @@ rate_limit = 200
 id = "forecast"
 name = "Get a city's forecast"
 name_es = "Pedir la previsión de una ciudad"
+name_pt = "Pedir a previsão de uma cidade"
 share = 1.0
 route = ["edge?", "compute", "cache?", "external:weather"]
 key_space = 40000
@@ -35,11 +38,13 @@ key_skew = { zipf = 1.0 }
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "outage"
 name = "The weather provider is down for 40 s"
 name_es = "El proveedor del tiempo cae durante 40 s"
+name_pt = "O provedor de clima cai por 40 s"
 hidden = true
 duration_s = 90
 chaos = [{ external = { name = "weather", at = 20, for = 40, down = true } }]
@@ -48,6 +53,7 @@ chaos = [{ external = { name = "weather", at = 20, for = 40, down = true } }]
 id = "restart"
 name = "A cache node restarts"
 name_es = "Un nodo de caché se reinicia"
+name_pt = "Um nó de cache reinicia"
 hidden = true
 chaos = [{ kill = { kind = "cache", at = 20, for = 5 } }]
 pass = { error_rate = 0.03, availability = 0.97 }

@@ -3,8 +3,10 @@ number = 6
 outage = "hot-key-melt"
 title = "Product pages are failing"
 title_es = "Las páginas de producto están fallando"
+title_pt = "As páginas de produto estão falhando"
 brief = "You're on call for the shop's product pages: eight App Servers reading from a Cassandra cluster with four partitions, keyed by product id. Marketing has creators streaming today, so traffic may move. Watch the dashboard, and when something goes wrong, find out what and fix it."
 brief_es = "Estás de guardia para las páginas de producto de la tienda: ocho App Servers que leen de un clúster Cassandra con cuatro particiones, por id de producto. Hoy marketing tiene creadores transmitiendo en directo, así que el tráfico puede moverse. Vigila el panel y, cuando algo vaya mal, averigua qué es y arréglalo."
+brief_pt = "Você está de plantão nas páginas de produto da loja: oito App Servers lendo de um cluster Cassandra com quatro partições, com chave pelo id do produto. O marketing tem criadores fazendo transmissões hoje, então o tráfego pode mudar. Observe o painel e, quando algo der errado, descubra o que é e corrija."
 runbook = """
 ## Errors on product pages
 
@@ -23,6 +25,15 @@ runbook_es = """
 4. Los App Servers tienen una caché de productos populares detrás de un flag. Guarda en memoria los productos más pedidos, así sus lecturas dejan de llegar a la base de datos. Tarda unos diez segundos en calentarse.
 5. Descartar tráfico rechaza visitantes en la puerta: es un último recurso, no un arreglo.
 """
+runbook_pt = """
+## Erros nas páginas de produto
+
+1. Olhe primeiro o número de requisições. Se ele saltou e continuou alto, algo mandou gente para a loja, e você precisa saber quais páginas elas abrem.
+2. Compare os cartões. Se o cartão do banco de dados está no limite e os App Servers têm folga depois que você adiciona alguns, o gargalo é o armazenamento, não o código.
+3. Em um armazenamento com chave pelo id do produto, um produto sempre fica em uma partição. Quando a maioria dos visitantes quer o mesmo produto, essa partição lota não importa o que você faça com as outras.
+4. Os App Servers têm um cache de produtos quentes atrás de uma flag. Ele guarda na memória os produtos mais pedidos, então as leituras deles param de chegar ao banco de dados. Ele leva cerca de dez segundos para aquecer.
+5. Descartar tráfego recusa visitantes na porta: um último recurso, não uma correção.
+"""
 duration_s = 120
 onset_from_s = 20
 onset_to_s = 45
@@ -36,6 +47,7 @@ traffic = { at = 0, x = 3.5 }
 id = "errors"
 name = "Error rate above 5%"
 name_es = "Tasa de errores por encima del 5 %"
+name_pt = "Taxa de erros acima de 5%"
 metric = "error_rate"
 above = 0.05
 for_s = 3
@@ -44,6 +56,7 @@ for_s = 3
 id = "db-busy"
 name = "Cassandra above 95% busy"
 name_es = "Cassandra por encima del 95 % de ocupación"
+name_pt = "Cassandra acima de 95% de ocupação"
 metric = "busy"
 kind = "nosql"
 above = 0.95
@@ -53,6 +66,7 @@ for_s = 5
 id = "slow"
 name = "p95 above 60 ms"
 name_es = "p95 por encima de 60 ms"
+name_pt = "p95 acima de 60 ms"
 metric = "p95_ms"
 above = 60
 for_s = 5
@@ -61,6 +75,7 @@ for_s = 5
 id = "hot-cache"
 name = "Turn on the hot-product cache"
 name_es = "Activar la caché de productos populares"
+name_pt = "Ligar o cache de produtos quentes"
 do = "end"
 incident = 0
 delay_s = 10
@@ -69,6 +84,7 @@ delay_s = 10
 id = "scale-app"
 name = "Double the App Servers"
 name_es = "Duplicar los App Servers"
+name_pt = "Dobrar os App Servers"
 do = "scale"
 kind = "app"
 x = 2
@@ -78,5 +94,6 @@ delay_s = 30
 id = "shed"
 name = "Shed 30% of the traffic"
 name_es = "Descartar el 30 % del tráfico"
+name_pt = "Descartar 30% do tráfego"
 do = "shed"
 share = 0.3

@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the documents"
 title_es = "Diez veces los documentos"
+title_pt = "Dez vezes os documentos"
 brief = "The company buys a competitor, and every night's backlog is now ten times as large, with the same deadline. Your account's per-minute tier stays where it is. Think about which limit this backlog actually meets, and where the documents wait while they are summarised."
 brief_es = "La empresa compra a un competidor, y el atraso de cada noche es ahora diez veces mayor, con el mismo plazo. El nivel por minuto de tu cuenta sigue donde está. Piensa con qué límite se encuentra de verdad este atraso, y dónde esperan los documentos mientras se resumen."
+brief_pt = "A empresa compra um concorrente, e a fila acumulada de cada noite agora é dez vezes maior, com o mesmo prazo. O nível por minuto da sua conta continua onde está. Pense em qual limite essa fila acumulada realmente encontra, e onde os documentos esperam enquanto são resumidos."
 traffic_x = 10
 budget_x = 6
 
@@ -11,6 +13,8 @@ budget_x = 6
 id = "provider-down"
 title = "The batch API goes down"
 title_es = "La API por lotes cae"
+title_pt = "A API em lote cai"
 brief = "Tonight the model provider's batch API is down for 40 seconds, just as the backlog lands. Every document must still be summarised within its deadline, and none may end up in the dead-letter queue. Think about what waiting and trying again costs against a deadline."
 brief_es = "Esta noche la API por lotes del proveedor del modelo cae durante 40 segundos, justo cuando llega el atraso. Cada documento se tiene que resumir dentro de su plazo, y ninguno puede acabar en la cola de mensajes fallidos. Piensa cuánto cuesta esperar y reintentar frente a un plazo."
+brief_pt = "Esta noite a API em lote do provedor do modelo fica fora do ar por 40 segundos, bem quando a fila acumulada chega. Cada documento ainda precisa ser resumido dentro do prazo, e nenhum pode acabar na fila de mensagens mortas. Pense em quanto custa esperar e tentar de novo diante de um prazo."
 chaos = [{ kill = { kind = "infer", at = 10, for = 40 } }]

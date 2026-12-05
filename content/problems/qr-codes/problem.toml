@@ -4,8 +4,10 @@ set = 4
 difficulty = "easy"
 title = "QR Codes"
 title_es = "Códigos QR"
+title_pt = "Códigos QR"
 teaches = "A code is rendered once and shown many times: let the edge keep the image so a campaign never reaches your renderers"
 teaches_es = "Un código se genera una vez y se muestra muchas: deja que el borde guarde la imagen para que una campaña nunca llegue a tus renderizadores"
+teaches_pt = "Um código é gerado uma vez e mostrado muitas vezes: deixe a borda guardar a imagem para que uma campanha nunca chegue aos seus renderizadores"
 tags = ["cdn", "caching", "read-heavy", "bursts"]
 
 [nfr]
@@ -19,6 +21,7 @@ budget_usd = 7500
 id = "show"
 name = "Show a code's image"
 name_es = "Mostrar la imagen de un código"
+name_pt = "Mostrar a imagem de um código"
 share = 0.995
 route = ["edge?", "compute", "datastore:object"]
 key_space = 5_000_000
@@ -29,6 +32,7 @@ cacheable = true
 id = "create"
 name = "Create a code"
 name_es = "Crear un código"
+name_pt = "Criar um código"
 share = 0.005
 route = ["edge?", "compute", "datastore:write:object"]
 
@@ -36,11 +40,13 @@ route = ["edge?", "compute", "datastore:write:object"]
 id = "normal"
 name = "Normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "campaign"
 name = "A campaign email goes out"
 name_es = "Sale un correo de campaña"
+name_pt = "Sai um e-mail de campanha"
 hidden = true
 traffic = { spike = { at = 20, x = 10, for = 20 } }
 key_skew_override = { zipf = 1.4 }

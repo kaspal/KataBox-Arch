@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the traffic"
 title_es = "Diez veces el tráfico"
+title_pt = "Dez vezes o tráfego"
 brief = "The site merges with a bigger one, and signed-in page loads arrive ten times as fast. Every one of them reads a session, and every sign-in writes one. Before multiplying the app servers, check what each request costs them in time, and how the session store does its work."
 brief_es = "El sitio se fusiona con otro más grande, y las cargas de página con sesión llegan diez veces más rápido. Cada una lee una sesión, y cada inicio de sesión escribe una. Antes de multiplicar los servidores de aplicación, comprueba cuánto tiempo les cuesta cada petición y cómo hace su trabajo el almacén de sesiones."
+brief_pt = "O site se funde com outro maior, e os carregamentos de página logada chegam dez vezes mais rápido. Cada um deles lê uma sessão, e cada login escreve uma. Antes de multiplicar os app servers, verifique quanto tempo cada requisição custa a eles, e como o armazenamento de sessões faz o trabalho dele."
 traffic_x = 10
 budget_x = 5
 
@@ -11,6 +13,8 @@ budget_x = 5
 id = "eu-only"
 title = "Sessions stay in the EU"
 title_es = "Las sesiones se quedan en la UE"
+title_pt = "As sessões ficam na UE"
 brief = "A new privacy rule says that session data for European users may only be stored in the EU, even when it lives only in memory and expires within a day. The traffic and the budget are the same. Decide where each card that holds a session belongs, the copies included."
 brief_es = "Una norma de privacidad nueva dice que los datos de sesión de los usuarios europeos solo pueden guardarse en la UE, aunque vivan solo en memoria y caduquen en un día. El tráfico y el presupuesto son los mismos. Decide dónde va cada tarjeta que guarda una sesión, incluidas las copias."
+brief_pt = "Uma nova regra de privacidade diz que os dados de sessão dos usuários europeus só podem ser guardados na UE, mesmo quando ficam só em memória e expiram em um dia. O tráfego e o orçamento são os mesmos. Decida onde fica cada cartão que guarda uma sessão, inclusive as cópias."
 residency = "eu"

@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the engineers"
 title_es = "Diez veces los ingenieros"
+title_pt = "Dez vezes os engenheiros"
 brief = "The log search is opened to every engineering team: ten times the searches, ten times the year-long queries, and audits and incidents ten times bigger. The table and its year of logs stay the same. Think about what each kind of query costs now, and how many of them have to run side by side when an audit and the usual searches arrive together."
 brief_es = "La búsqueda de logs se abre a todos los equipos de ingeniería: diez veces las búsquedas, diez veces las consultas del año entero, y auditorías e incidentes diez veces mayores. La tabla y su año de logs siguen igual. Piensa en lo que cuesta ahora cada tipo de consulta y en cuántas tienen que ejecutarse a la vez cuando una auditoría y las búsquedas de siempre llegan juntas."
+brief_pt = "A busca de logs é aberta a todos os times de engenharia: dez vezes as buscas, dez vezes as consultas de um ano inteiro, e auditorias e incidentes dez vezes maiores. A tabela e o seu ano de logs continuam os mesmos. Pense no que cada tipo de consulta custa agora, e em quantas delas precisam rodar lado a lado quando uma auditoria e as buscas de sempre chegam juntas."
 traffic_x = 10
 budget_x = 8
 
@@ -11,6 +13,8 @@ budget_x = 8
 id = "eu-logs"
 title = "Logs stay in the EU"
 title_es = "Los logs se quedan en la UE"
+title_pt = "Os logs ficam na UE"
 brief = "The company's logs now include EU customers' requests, and the data protection officer rules that the logs, and any copy a query engine reads them into, may only be held in EU Regions. Think about which cards hold the logs or work on them while a search runs, and where each one lives."
 brief_es = "Los logs de la empresa incluyen ahora peticiones de clientes de la UE, y el delegado de protección de datos decide que los logs, y cualquier copia que un motor de consultas lea de ellos, solo pueden guardarse en regiones de la UE. Piensa en qué tarjetas guardan los logs o trabajan con ellos mientras se ejecuta una búsqueda, y en dónde vive cada una."
+brief_pt = "Os logs da empresa agora incluem requisições de clientes da UE, e o encarregado de proteção de dados decide que os logs, e qualquer cópia para a qual um motor de consultas os leia, só podem ficar em regiões da UE. Pense em quais cartões guardam os logs ou trabalham com eles enquanto uma busca roda, e onde cada um fica."
 residency = "eu"

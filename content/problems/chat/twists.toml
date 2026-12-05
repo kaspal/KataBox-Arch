@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the messages"
 title_es = "Diez veces los mensajes"
+title_pt = "Dez vezes as mensagens"
 brief = "A school district rolls the app out to every student, and the evening now carries ten times the messages, with a peak to match. Each message still crosses a gateway, the bus and a gateway again. Find out which of those parts grows by adding copies and which is a single shared piece, and check how much room each has left."
 brief_es = "Un distrito escolar despliega la app para todos sus alumnos, y la tarde lleva ahora diez veces los mensajes, con un pico a la altura. Cada mensaje sigue cruzando un gateway, el bus y otra vez un gateway. Averigua qué partes crecen añadiendo copias y cuál es una sola pieza compartida, y comprueba cuánto margen le queda a cada una."
+brief_pt = "Um distrito escolar libera o app para todos os alunos, e a noite agora carrega dez vezes as mensagens, com um pico à altura. Cada mensagem ainda passa por um gateway, pelo bus e de novo por um gateway. Descubra quais dessas partes crescem adicionando cópias e qual é uma única peça compartilhada, e verifique quanta folga resta a cada uma."
 traffic_x = 10
 budget_x = 5
 
@@ -11,10 +13,12 @@ budget_x = 5
 id = "dies-at-peak"
 title = "A gateway dies at the peak"
 title_es = "Se cae un gateway en el pico"
+title_pt = "Um gateway cai no pico"
 brief = "Failures don't wait for a quiet moment. This time a gateway dies five seconds into the evening peak, while three times the usual messages are flowing. Whatever survives has to carry the whole peak by itself until the dead one is replaced, so size it for the worst minute, not the average one, and think about the messages that were in flight on the gateway that died."
 brief_es = "Los fallos no esperan a un momento tranquilo. Esta vez un gateway se cae cinco segundos después de que empiece el pico de la noche, con el triple de los mensajes habituales circulando. Lo que sobreviva tiene que llevar todo el pico solo hasta que se reemplace el caído, así que dimensiónalo para el peor minuto, no para el promedio, y piensa en los mensajes que estaban en camino en el gateway que se cayó."
+brief_pt = "Falhas não esperam um momento tranquilo. Desta vez um gateway cai cinco segundos depois do início do pico da noite, enquanto o triplo das mensagens habituais está circulando. O que sobreviver tem que carregar o pico inteiro sozinho até o que caiu ser substituído, então dimensione para o pior minuto, não para o médio, e pense nas mensagens que estavam em trânsito no gateway que caiu."
 tests = [
-  { id = "normal", name = "Normal evening", name_es = "Una tarde normal" },
-  { id = "evening-peak", name = "Evening peak", name_es = "Pico de la noche", hidden = true, traffic = { spike = { at = 15, x = 3, for = 25 } } },
-  { id = "dies-at-peak", name = "A gateway dies at the peak", name_es = "Se cae un gateway en el pico", hidden = true, traffic = { spike = { at = 15, x = 3, for = 25 } }, chaos = [{ kill = { kind = "app", at = 20 } }], pass = { error_rate = 0.02, availability = 0.98, p95_ms = 2000 } },
+  { id = "normal", name = "Normal evening", name_es = "Una tarde normal", name_pt = "Uma noite normal" },
+  { id = "evening-peak", name = "Evening peak", name_es = "Pico de la noche", name_pt = "Pico da noite", hidden = true, traffic = { spike = { at = 15, x = 3, for = 25 } } },
+  { id = "dies-at-peak", name = "A gateway dies at the peak", name_es = "Se cae un gateway en el pico", name_pt = "Um gateway cai no pico", hidden = true, traffic = { spike = { at = 15, x = 3, for = 25 } }, chaos = [{ kill = { kind = "app", at = 20 } }], pass = { error_rate = 0.02, availability = 0.98, p95_ms = 2000 } },
 ]

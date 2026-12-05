@@ -5,8 +5,10 @@ track = "de"
 difficulty = "medium"
 title = "Slowly Changing Dimensions"
 title_es = "Dimensiones lentamente cambiantes"
+title_pt = "Dimensões de mudança lenta"
 teaches = "Keep a history dimension fresh with change data capture, merging each change as it arrives and idempotently, so a burst stays fresh and a restart opens no second version"
 teaches_es = "Mantener fresca una dimensión con historial mediante captura de cambios, fusionando cada cambio en cuanto llega y de forma idempotente, para que un pico siga fresco y un reinicio no abra una segunda versión"
+teaches_pt = "Manter fresca uma dimensão com histórico usando change data capture, mesclando cada mudança assim que chega e de forma idempotente, para que um pico continue fresco e um reinício não abra uma segunda versão"
 tags = ["cdc", "data-warehouse", "freshness", "idempotence", "stream-processing"]
 requires = ["streamproc", "warehouse"]
 
@@ -20,6 +22,7 @@ budget_usd = 4400
 id = "change"
 name = "Change a customer"
 name_es = "Cambiar un cliente"
+name_pt = "Alterar um cliente"
 share = 1.0
 route = ["edge?", "compute", "datastore:write:sql", "cdc", "worker:streamproc", "datastore:write:warehouse"]
 key_space = 5_000_000
@@ -29,11 +32,13 @@ measure = "completion"
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "crm-import"
 name = "Sales imports a CRM list: 5 times the changes for 30 s"
 name_es = "Ventas importa una lista del CRM: 5 veces los cambios durante 30 s"
+name_pt = "Vendas importa uma lista do CRM: 5 vezes as mudanças por 30 s"
 hidden = true
 duration_s = 90
 traffic = { spike = { at = 20, x = 5, for = 30 } }
@@ -42,6 +47,7 @@ traffic = { spike = { at = 20, x = 5, for = 30 } }
 id = "merge-restart"
 name = "The merge job crashes and restarts"
 name_es = "El trabajo de fusión se cae y se reinicia"
+name_pt = "O job de mesclagem cai e reinicia"
 hidden = true
 duration_s = 120
 chaos = [{ kill = { kind = "streamproc", at = 50, for = 10 } }]

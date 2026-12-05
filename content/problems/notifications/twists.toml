@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the notifications"
 title_es = "Diez veces las notificaciones"
+title_pt = "Dez vezes as notificações"
 brief = "The company signs a retail chain, and peak traffic grows to ten times what it was, with the marketing blast scaled to match. Each send still waits on a provider for tens or hundreds of milliseconds. Work out how many sends are in flight at once at this rate, and whether one card of senders can even hold that many."
 brief_es = "La empresa firma con una cadena de tiendas, y el tráfico pico crece a diez veces el de antes, con el envío masivo de marketing a la misma escala. Cada envío sigue esperando a un proveedor decenas o cientos de milisegundos. Calcula cuántos envíos hay en curso a la vez a este ritmo y si una sola tarjeta de remitentes puede siquiera contener tantos."
+brief_pt = "A empresa fecha contrato com uma rede de varejo, e o tráfego de pico cresce para dez vezes o que era, com o disparo de marketing em massa na mesma escala. Cada envio ainda espera um provedor por dezenas ou centenas de milissegundos. Calcule quantos envios estão em andamento ao mesmo tempo nesse ritmo, e se um único cartão de remetentes consegue sequer comportar tantos."
 traffic_x = 10
 budget_x = 8
 
@@ -11,6 +13,8 @@ budget_x = 8
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
+title_pt = "Metade do orçamento"
 brief = "Finance cuts the budget for notifications in half, and the traffic and the providers stay the same. Look at where each dollar goes per message, not only per card. The same work might cost much less on a different kind of product."
 brief_es = "Finanzas recorta a la mitad el presupuesto de notificaciones, y el tráfico y los proveedores siguen igual. Mira a dónde va cada dólar por mensaje, no solo por tarjeta. El mismo trabajo podría costar mucho menos en otro tipo de producto."
+brief_pt = "O financeiro corta pela metade o orçamento de notificações, e o tráfego e os provedores continuam iguais. Veja para onde vai cada dólar por mensagem, não só por cartão. O mesmo trabalho pode custar muito menos em outro tipo de produto."
 budget_x = 0.5

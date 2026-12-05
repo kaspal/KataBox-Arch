@@ -4,8 +4,10 @@ set = 3
 difficulty = "easy"
 title = "Comment Threads"
 title_es = "Hilos de comentarios"
+title_pt = "Threads de comentários"
 teaches = "Put a cache in front of a sharded store so a viral thread doesn't melt the one shard that holds it"
 teaches_es = "Poner una caché delante de un almacén particionado para que un hilo viral no funda la partición que lo guarda"
+teaches_pt = "Colocar um cache na frente de um armazenamento com shards para que uma thread viral não derreta o único shard que a guarda"
 tags = ["caching", "hot-keys", "sharding", "read-heavy"]
 
 [nfr]
@@ -18,6 +20,7 @@ budget_usd = 1200
 id = "read"
 name = "Load a thread's comments"
 name_es = "Cargar los comentarios de un hilo"
+name_pt = "Carregar os comentários de uma thread"
 share = 0.96
 route = ["edge?", "compute", "cache?", "datastore"]
 key_space = 100000
@@ -27,6 +30,7 @@ key_skew = { zipf = 0.9 }
 id = "write"
 name = "Post a comment"
 name_es = "Publicar un comentario"
+name_pt = "Publicar um comentário"
 share = 0.04
 route = ["edge?", "compute", "datastore:write", "cache:write?"]
 key_space = 100000
@@ -36,11 +40,13 @@ key_skew = { zipf = 0.9 }
 id = "normal"
 name = "A normal evening"
 name_es = "Una tarde normal"
+name_pt = "Uma noite normal"
 
 [[tests]]
 id = "viral"
 name = "One thread goes viral"
 name_es = "Un hilo se hace viral"
+name_pt = "Uma thread viraliza"
 hidden = true
 traffic = { spike = { at = 15, x = 3, for = 30 } }
 key_skew_override = { zipf = 1.4 }
@@ -49,6 +55,7 @@ key_skew_override = { zipf = 1.4 }
 id = "flush"
 name = "The cache is flushed on a busy evening"
 name_es = "Se vacía la caché en una tarde con mucho tráfico"
+name_pt = "O cache é esvaziado em uma noite movimentada"
 hidden = true
 traffic = { flat = 2 }
 key_skew_override = { zipf = 1.2 }

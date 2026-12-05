@@ -5,8 +5,10 @@ track = "ai"
 difficulty = "easy"
 title = "Support Chatbot"
 title_es = "Chatbot de soporte"
+title_pt = "Chatbot de suporte"
 teaches = "Size a hosted model's per-minute limits for your peak, and survive 429s and provider outages with client retries and a second provider"
 teaches_es = "Dimensionar los límites por minuto de un modelo alojado para tu pico, y sobrevivir a los 429 y a las caídas del proveedor con reintentos en el cliente y un segundo proveedor"
+teaches_pt = "Dimensionar os limites por minuto de um modelo hospedado para o seu pico, e sobreviver aos 429 e às quedas do provedor com novas tentativas no cliente e um segundo provedor"
 tags = ["llm", "rate-limits", "retries", "fallback"]
 requires = ["infer"]
 
@@ -20,6 +22,7 @@ budget_usd = 100000
 id = "chat"
 name = "Send a chat message"
 name_es = "Enviar un mensaje al chat"
+name_pt = "Enviar uma mensagem no chat"
 share = 1.0
 route = ["edge?", "compute", "model:chat"]
 key_space = 100000
@@ -52,11 +55,13 @@ tpm = 1000000
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "launch"
 name = "Launch day: 4 times the traffic for 4 minutes"
 name_es = "Día de lanzamiento: 4 veces el tráfico durante 4 minutos"
+name_pt = "Dia de lançamento: 4 vezes o tráfego durante 4 minutos"
 hidden = true
 duration_s = 300
 traffic = { spike = { at = 30, x = 4, for = 240 } }
@@ -66,6 +71,7 @@ pass = { error_rate = 0.05, availability = 0.95 }
 id = "overloaded"
 name = "The model provider is overloaded for 20 s"
 name_es = "El proveedor del modelo se satura durante 20 s"
+name_pt = "O provedor do modelo fica sobrecarregado por 20 s"
 hidden = true
 duration_s = 90
 chaos = [{ kill = { kind = "infer", same_flavour = true, at = 20, for = 20 } }]
@@ -75,6 +81,7 @@ pass = { error_rate = 0.02, availability = 0.98 }
 id = "rate-cut"
 name = "The model provider cuts your limit for 40 s"
 name_es = "El proveedor del modelo te recorta el límite durante 40 s"
+name_pt = "O provedor do modelo corta o seu limite por 40 s"
 hidden = true
 duration_s = 90
 chaos = [{ model_rate = { kind = "infer", same_flavour = true, at = 20, for = 40, tpm = 50000 } }]

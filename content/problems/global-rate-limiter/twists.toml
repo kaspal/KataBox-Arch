@@ -2,14 +2,18 @@
 id = "quota-cut"
 title = "The provider cuts your quota"
 title_es = "El proveedor recorta tu cuota"
+title_pt = "O provedor corta sua cota"
 brief = "The map provider moves you to a cheaper contract, and your account's limit drops from 1,700 to 1,460 calls a second. Your customers' plans don't change, and the runaway job can still start anywhere in the world. Think about how much of the new quota each Region may hand to one key, and who pays when the sum is too big."
 brief_es = "El proveedor de mapas te pasa a un contrato más barato, y el límite de tu cuenta baja de 1.700 a 1.460 llamadas por segundo. Los planes de tus clientes no cambian, y el trabajo desbocado aún puede arrancar en cualquier parte del mundo. Piensa cuánto de la nueva cuota puede darle cada Región a una sola clave, y quién paga cuando la suma es demasiado grande."
+brief_pt = "O provedor de mapas passa você para um contrato mais barato, e o limite da sua conta cai de 1.700 para 1.460 chamadas por segundo. Os planos dos seus clientes não mudam, e o job descontrolado ainda pode começar em qualquer lugar do mundo. Pense em quanto da nova cota cada região pode entregar a uma única chave, e em quem paga quando a soma é grande demais."
 chaos = [{ external = { name = "mapdata", at = 0, rate = 1460 } }]
 
 [[twist]]
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
+title_pt = "Metade do orçamento"
 brief = "The geocoding product is moved to a cost-cutting plan, and its monthly budget is halved. The SLOs, the plans and the runaway job all stay. Think about how much capacity each Region's path really uses, and what a limiter in front of it already saves you."
 brief_es = "El producto de geocodificación entra en un plan de recorte de costes, y su presupuesto mensual se reduce a la mitad. Los SLO, los planes y el trabajo desbocado se quedan igual. Piensa cuánta capacidad usa de verdad el camino de cada Región, y qué te ahorra ya el limitador que tiene delante."
+brief_pt = "O produto de geocodificação entra em um plano de corte de custos, e seu orçamento mensal cai pela metade. Os SLOs, os planos e o job descontrolado continuam. Pense em quanta capacidade o caminho de cada região realmente usa, e no que um limitador na frente dele já economiza para você."
 budget_x = 0.5

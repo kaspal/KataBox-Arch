@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the orders"
 title_es = "Diez veces los pedidos"
+title_pt = "Dez vezes os pedidos"
 brief = "The shop signs a marketplace deal, and orders and invoice views grow tenfold, to 6,000 requests a second. The Orders team still ships canaries that break the contract now and then. Think about how many invoices are being written at any moment, which card holds a slot for each one, and what the one Billing database now has to absorb."
 brief_es = "La tienda firma un acuerdo con un marketplace, y los pedidos y las consultas de facturas se multiplican por diez, hasta 6.000 peticiones por segundo. El equipo de Pedidos sigue publicando de vez en cuando canarios que rompen el contrato. Piensa cuántas facturas se están escribiendo en cada momento, qué tarjeta ocupa una plaza por cada una y qué tiene que absorber ahora la única base de datos de Facturación."
+brief_pt = "A loja fecha um acordo com um marketplace, e os pedidos e as consultas de fatura crescem dez vezes, para 6.000 requisições por segundo. O time de Pedidos ainda publica de vez em quando canários que quebram o contrato. Pense em quantas faturas estão sendo gravadas a cada momento, em qual card segura um slot para cada uma e no que o único banco de dados do Faturamento precisa absorver agora."
 traffic_x = 10
 budget_x = 5
 
@@ -11,6 +13,8 @@ budget_x = 5
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
+title_pt = "Metade do orçamento"
 brief = "Both teams' budgets are halved. The contract still has to be enforced at the door, the canary still renames a field, and nothing may be lost or dead-lettered. Think about how much headroom each tier really needs, and which products do the same job for less."
 brief_es = "Recortan a la mitad el presupuesto de los dos equipos. El contrato sigue teniendo que hacerse cumplir en la puerta, el canario sigue renombrando un campo y no se puede perder ni mandar a la cola de mensajes fallidos nada. Piensa cuánto margen necesita de verdad cada capa, y qué productos hacen el mismo trabajo por menos."
+brief_pt = "O orçamento dos dois times é cortado pela metade. O contrato ainda precisa ser imposto na porta, o canário ainda renomeia um campo, e nada pode se perder nem ir para a fila de mensagens mortas. Pense em quanta folga cada camada realmente precisa, e em quais produtos fazem o mesmo trabalho por menos."
 budget_x = 0.5

@@ -2,18 +2,22 @@
 id = "bigger-open"
 title = "A bigger open"
 title_es = "Una apertura más fuerte"
+title_pt = "Uma abertura maior"
 brief = "After a weekend of big news, the open brings six times the usual orders, and the rush lasts 20 seconds instead of 10. A new hidden test replaces the usual open, with the same limits. Work out how many orders a second each part of the path can take, and which one runs out first."
 brief_es = "Tras un fin de semana de grandes noticias, la apertura trae seis veces las órdenes habituales y la avalancha dura 20 segundos en lugar de 10. Una nueva prueba oculta sustituye a la apertura habitual, con los mismos límites. Calcula cuántas órdenes por segundo aguanta cada parte del camino y cuál se agota primero."
+brief_pt = "Depois de um fim de semana de grandes notícias, a abertura traz seis vezes as ordens de costume, e a corrida dura 20 segundos em vez de 10. Um novo teste oculto substitui a abertura de costume, com os mesmos limites. Calcule quantas ordens por segundo cada parte do caminho aguenta, e qual se esgota primeiro."
 
 [[twist.tests]]
 id = "normal"
 name = "Normal session"
 name_es = "Una sesión normal"
+name_pt = "Uma sessão normal"
 
 [[twist.tests]]
 id = "bigger-open"
 name = "The market opens after big news"
 name_es = "Abre el mercado tras grandes noticias"
+name_pt = "O mercado abre depois de grandes notícias"
 hidden = true
 traffic = { spike = { at = 20, x = 6, for = 20 } }
 pass = { p95_ms = 1000, p99_ms = 3000 }
@@ -22,6 +26,7 @@ pass = { p95_ms = 1000, p99_ms = 3000 }
 id = "matcher-dies"
 name = "A matcher dies"
 name_es = "Se cae un matcher"
+name_pt = "Um matcher morre"
 hidden = true
 duration_s = 90
 chaos = [{ kill = { kind = "worker", at = 20 } }]
@@ -31,6 +36,8 @@ pass = { p95_ms = 100, p99_ms = 1000 }
 id = "eu-exchange"
 title = "Orders stay in the EU"
 title_es = "Las órdenes se quedan en la UE"
+title_pt = "As ordens ficam na UE"
 brief = "The exchange is now licensed by an EU regulator, and every order, every copy of it and the order book itself must be stored and processed in EU Regions. The order log counts as much as the book. Check where each card that holds an order lives, and keep the matching path as short as before."
 brief_es = "La bolsa ahora tiene licencia de un regulador de la UE, y cada orden, cada copia de ella y el propio libro de órdenes deben guardarse y procesarse en regiones de la UE. El registro de órdenes cuenta tanto como el libro. Revisa dónde vive cada tarjeta que guarda una orden y mantén el camino de casamiento tan corto como antes."
+brief_pt = "A bolsa agora tem licença de um regulador da UE, e cada ordem, cada cópia dela e o próprio livro de ofertas precisam ser guardados e processados em regiões da UE. O registro de ordens conta tanto quanto o livro. Verifique onde fica cada cartão que guarda uma ordem, e mantenha o caminho de casamento tão curto quanto antes."
 residency = "eu"

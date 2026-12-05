@@ -5,8 +5,10 @@ track = "de"
 difficulty = "hard"
 title = "Turbine Anomaly Alerts"
 title_es = "Alertas de anomalías en turbinas"
+title_pt = "Alertas de anomalias em turbinas"
 teaches = "Score sensor points with a classifier in the stream path instead of inline at ingest, size the model server for a storm's burst, and budget time-series so a cardinality explosion doesn't stop the alerts"
 teaches_es = "Puntuar los puntos de los sensores con un clasificador en el camino del stream en lugar de en línea al recibirlos, dimensionar el servidor del modelo para la ráfaga de una tormenta y presupuestar las series para que una explosión de cardinalidad no pare las alertas"
+teaches_pt = "Pontuar os pontos dos sensores com um classificador no caminho do stream em vez de em linha na ingestão, dimensionar o servidor do modelo para o pico de uma tempestade e orçar as séries para que uma explosão de cardinalidade não pare os alertas"
 tags = ["iot", "anomaly-detection", "ml-inference", "stream-processing", "time-series", "cardinality"]
 
 challenge_ratio = 0.8
@@ -20,6 +22,7 @@ budget_usd = 7600
 id = "sensors"
 name = "Sensors connected over MQTT"
 name_es = "Sensores conectados por MQTT"
+name_pt = "Sensores conectados por MQTT"
 share = 0.0
 kind = "connection"
 route = ["edge"]
@@ -29,6 +32,7 @@ connected = 30000
 id = "points"
 name = "Score and store a point"
 name_es = "Puntuar y guardar un punto"
+name_pt = "Pontuar e guardar um ponto"
 share = 1.0
 route = ["edge?", "compute", "broker?", "worker", "model:classify", "datastore:write:tsdb"]
 tokens_in = { mean = 30, p95 = 60 }
@@ -39,11 +43,13 @@ measure = "completion"
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "storm"
 name = "A storm: the sensors send 5 times as many points"
 name_es = "Una tormenta: los sensores envían 5 veces más puntos"
+name_pt = "Uma tempestade: os sensores enviam 5 vezes mais pontos"
 hidden = true
 traffic = { spike = { at = 20, x = 5, for = 20 } }
 
@@ -51,6 +57,7 @@ traffic = { spike = { at = 20, x = 5, for = 20 } }
 id = "cardinality"
 name = "A firmware update multiplies the series by 8"
 name_es = "Una actualización de firmware multiplica las series por 8"
+name_pt = "Uma atualização de firmware multiplica as séries por 8"
 hidden = true
 chaos = [{ cardinality = { x = 8, at = 20, for = 20 } }]
 

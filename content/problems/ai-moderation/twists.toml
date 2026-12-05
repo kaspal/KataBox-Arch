@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the posts"
 title_es = "Diez veces las publicaciones"
+title_pt = "Dez vezes as publicações"
 brief = "The network signs a deal with a big messaging app, and ten times as many posts arrive, with the same viral spikes on top. Every post must still be checked before it appears. The classifier runs on your own GPUs, so no provider limit is in the way: think about what each GPU can do with more posts at once."
 brief_es = "La red firma un acuerdo con una gran aplicación de mensajería, y llegan diez veces más publicaciones, con los mismos picos virales encima. Cada publicación se tiene que revisar antes de aparecer. El clasificador funciona en tus propias GPU, así que ningún límite de proveedor estorba: piensa qué puede hacer cada GPU con más publicaciones a la vez."
+brief_pt = "A rede fecha um acordo com um grande app de mensagens, e chegam dez vezes mais publicações, com os mesmos picos virais por cima. Toda publicação ainda precisa ser verificada antes de aparecer. O classificador roda nas suas próprias GPUs, então nenhum limite de provedor atrapalha: pense no que cada GPU consegue fazer com mais publicações ao mesmo tempo."
 traffic_x = 10
 budget_x = 4
 
@@ -11,6 +13,8 @@ budget_x = 4
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
+title_pt = "Metade do orçamento"
 brief = "Finance halves the moderation budget. The posts, the viral spikes and the rule that losing a model server mustn't stop moderation all stay. Think about what your spare capacity is for, and how little of it each test really needs."
 brief_es = "Finanzas recorta a la mitad el presupuesto de moderación. Las publicaciones, los picos virales y la regla de que perder un servidor del modelo no puede parar la moderación se mantienen. Piensa para qué sirve tu capacidad de sobra, y cuánta necesita de verdad cada prueba."
+brief_pt = "O financeiro corta o orçamento de moderação pela metade. As publicações, os picos virais e a regra de que perder um servidor do modelo não pode parar a moderação continuam. Pense em para que serve a sua capacidade de sobra, e em quão pouco dela cada teste realmente precisa."
 budget_x = 0.5

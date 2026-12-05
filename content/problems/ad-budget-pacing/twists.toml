@@ -2,14 +2,18 @@
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
+title_pt = "Metade do orçamento"
 brief = "The ad platform's infrastructure budget is cut in half, and the pacing still has to keep up with every launch and every phone that comes back online. Keep the spend log: billing and audits still need to replay it. Look at what you pay for each card when it is mostly idle, and at whether every card is priced the way your traffic uses it."
 brief_es = "El presupuesto de infraestructura de la plataforma de anuncios se reduce a la mitad, y el control del ritmo tiene que seguir el paso de cada lanzamiento y de cada móvil que recupera la conexión. Conserva el registro de gasto: la facturación y las auditorías todavía tienen que poder reproducirlo. Mira lo que pagas por cada tarjeta cuando está casi ociosa y si cada una tiene un precio acorde con el uso que hace tu tráfico."
+brief_pt = "O orçamento de infraestrutura da plataforma de anúncios é cortado pela metade, e o controle de ritmo ainda precisa acompanhar cada lançamento e cada celular que volta a ficar online. Mantenha o registro de gasto: a cobrança e as auditorias ainda precisam reproduzi-lo. Veja quanto você paga por cada cartão quando ele está quase ocioso, e se cada cartão tem um preço de acordo com o modo como seu tráfego o usa."
 budget_x = 0.5
 
 [[twist]]
 id = "eu-data"
 title = "Bids stay in the EU"
 title_es = "Las pujas se quedan en la UE"
+title_pt = "Os lances ficam na UE"
 brief = "Your exchanges now send bid requests from European users, and those requests carry personal data. Under the new contract, every card that holds a bid check or a spend record, from the first hop to the budget store, must run in an EU Region. Decide where your pacing system lives, with the same launches and the same late phones."
 brief_es = "Tus plataformas de intercambio envían ahora peticiones de puja de usuarios europeos, y esas peticiones llevan datos personales. Con el nuevo contrato, cada tarjeta que guarda una consulta de puja o un registro de gasto, desde el primer salto hasta el almacén de presupuestos, tiene que funcionar en una región de la UE. Decide dónde vive tu sistema de ritmo, con los mismos lanzamientos y los mismos móviles que llegan tarde."
+brief_pt = "Suas exchanges agora enviam requisições de lance de usuários europeus, e essas requisições trazem dados pessoais. Pelo novo contrato, cada cartão que guarda uma verificação de lance ou um registro de gasto, do primeiro salto ao armazenamento de orçamentos, precisa rodar em uma região da UE. Decida onde vive seu sistema de controle de ritmo, com os mesmos lançamentos e os mesmos celulares atrasados."
 residency = "eu"

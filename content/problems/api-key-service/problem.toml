@@ -4,8 +4,10 @@ set = 5
 difficulty = "easy"
 title = "API Key Service"
 title_es = "Servicio de claves de API"
+title_pt = "Serviço de chaves de API"
 teaches = "Cache key checks to survive a spike, and keep the TTL short enough that a revoked key stops working within seconds"
 teaches_es = "Cachear la comprobación de claves para aguantar un pico, con un TTL lo bastante corto para que una clave revocada deje de funcionar en segundos"
+teaches_pt = "Colocar em cache as verificações de chave para aguentar um pico, com um TTL curto o bastante para que uma chave revogada pare de funcionar em segundos"
 tags = ["caching", "ttl", "staleness", "bursts", "read-heavy"]
 
 [nfr]
@@ -19,6 +21,7 @@ budget_usd = 1200
 id = "check"
 name = "Check an API key"
 name_es = "Comprobar una clave de API"
+name_pt = "Verificar uma chave de API"
 share = 0.999
 route = ["edge", "compute", "cache?", "datastore"]
 key_space = 200_000
@@ -29,6 +32,7 @@ value_kb = 1
 id = "revoke"
 name = "Revoke or rotate a key"
 name_es = "Revocar o rotar una clave"
+name_pt = "Revogar ou rotacionar uma chave"
 share = 0.001
 route = ["edge", "compute", "datastore:write"]
 key_space = 200_000
@@ -38,11 +42,13 @@ key_skew = { zipf = 0.3 }
 id = "normal"
 name = "Normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "spike"
 name = "A customer's launch triples traffic"
 name_es = "El lanzamiento de un cliente triplica el tráfico"
+name_pt = "O lançamento de um cliente triplica o tráfego"
 hidden = true
 traffic = { spike = { at = 20, x = 3, for = 25 } }
 
@@ -50,6 +56,7 @@ traffic = { spike = { at = 20, x = 3, for = 25 } }
 id = "leak"
 name = "A leak: everyone rotates their keys"
 name_es = "Una filtración: todos rotan sus claves"
+name_pt = "Um vazamento: todos rotacionam suas chaves"
 hidden = true
 type_multipliers = { revoke = 20 }
 

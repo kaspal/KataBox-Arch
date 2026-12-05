@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the riders"
 title_es = "Diez veces los pasajeros"
+title_pt = "Dez vezes os passageiros"
 brief = "The app launches in a much bigger city, and price checks and demand events both grow tenfold, concert nights included. Every rider in a hot area still asks about the same few multipliers. Think about which parts of the path see every request and which see only the events, and which single card every price check ends at."
 brief_es = "La app se lanza en una ciudad mucho más grande, y las consultas de precio y los eventos de demanda se multiplican por diez, noches de concierto incluidas. Cada pasajero de una zona caliente sigue preguntando por los mismos pocos multiplicadores. Piensa qué partes del camino ven cada petición y cuáles solo los eventos, y en qué tarjeta acaba cada consulta de precio."
+brief_pt = "O app é lançado em uma cidade muito maior, e as consultas de preço e os eventos de demanda crescem dez vezes, incluindo as noites de show. Cada passageiro em uma área quente ainda pergunta pelos mesmos poucos multiplicadores. Pense em quais partes do caminho veem cada requisição e quais veem só os eventos, e em qual cartão termina cada consulta de preço."
 traffic_x = 10
 budget_x = 3
 
@@ -11,6 +13,8 @@ budget_x = 3
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
+title_pt = "Metade do orçamento"
 brief = "The finance team halves the pricing service's monthly budget. Prices must still be fresh within ten seconds, weak phones must still be counted, and the concert crowd must still get answers. Think about how much work a hundred events a second really is, and what each card in your design is billed for."
 brief_es = "El equipo de finanzas reduce a la mitad el presupuesto mensual del servicio de precios. Los precios tienen que seguir frescos en diez segundos, los móviles con poca cobertura se tienen que seguir contando, y el público del concierto tiene que seguir recibiendo respuesta. Piensa cuánto trabajo son de verdad cien eventos por segundo, y por qué se le cobra a cada tarjeta de tu diseño."
+brief_pt = "O time financeiro corta pela metade o orçamento mensal do serviço de preços. Os preços ainda precisam estar atualizados em até dez segundos, os celulares com sinal fraco ainda precisam ser contados, e o público do show ainda precisa receber respostas. Pense em quanto trabalho cem eventos por segundo realmente são, e pelo que cada cartão do seu design é cobrado."
 budget_x = 0.5

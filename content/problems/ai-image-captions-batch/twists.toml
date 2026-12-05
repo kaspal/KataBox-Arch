@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the photos"
 title_es = "Diez veces las fotos"
+title_pt = "Dez vezes as fotos"
 brief = "The site buys a rival and takes over its sellers: ten times the photos every day, and the holiday and the provider outage still happen. The account keeps its per-minute limits, and the batch API keeps its price per token, so the bill grows with the photos. Think about which part of the pipeline was sized for the old volume, and what a photo waits for when it fills up."
 brief_es = "El sitio compra a un competidor y se queda con sus vendedores: diez veces las fotos cada día, y el festivo y la caída del proveedor siguen ocurriendo. La cuenta mantiene sus límites por minuto y la API por lotes mantiene su precio por token, así que la factura crece con las fotos. Piensa en qué parte del pipeline estaba dimensionada para el volumen antiguo, y qué espera una foto cuando se llena."
+brief_pt = "O site compra um concorrente e assume os vendedores dele: dez vezes as fotos todo dia, e o feriado e a queda do provedor continuam acontecendo. A conta mantém seus limites por minuto, e a API de lote mantém seu preço por token, então a conta cresce com as fotos. Pense em qual parte do pipeline foi dimensionada para o volume antigo, e no que uma foto espera quando ela enche."
 traffic_x = 10
 budget_x = 8
 
@@ -11,6 +13,8 @@ budget_x = 8
 id = "eu-photos"
 title = "Photos stay in the EU"
 title_es = "Las fotos se quedan en la UE"
+title_pt = "As fotos ficam na UE"
 brief = "The site now serves European sellers, and their photos count as personal data: they, and anything computed from them, must be stored and processed only in the EU. A photo travels through several cards between upload and caption. Think about every one that holds or processes it."
 brief_es = "El sitio ahora da servicio a vendedores europeos, y sus fotos cuentan como datos personales: ellas, y todo lo que se calcula a partir de ellas, se deben guardar y procesar solo en la UE. Una foto pasa por varias tarjetas entre la subida y el pie de foto. Piensa en cada una que la guarda o la procesa."
+brief_pt = "O site agora atende vendedores europeus, e as fotos deles contam como dados pessoais: elas, e tudo o que é calculado a partir delas, só podem ser armazenadas e processadas na UE. Uma foto passa por vários cards entre o upload e a legenda. Pense em cada um que a guarda ou a processa."
 residency = "eu"

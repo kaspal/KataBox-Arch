@@ -4,8 +4,10 @@ set = 1
 difficulty = "medium"
 title = "Chat"
 title_es = "Chat"
+title_pt = "Chat"
 teaches = "WebSocket gateways behind a load balancer, joined by pub/sub"
 teaches_es = "Gateways de WebSocket tras un balanceador, unidos por pub/sub"
+teaches_pt = "Gateways de WebSocket atrás de um load balancer, conectados por pub/sub"
 tags = ["websockets", "pub-sub", "availability"]
 
 [nfr]
@@ -18,6 +20,7 @@ budget_usd = 800
 id = "message"
 name = "Send a message"
 name_es = "Enviar un mensaje"
+name_pt = "Enviar uma mensagem"
 share = 1.0
 route = ["edge:ws", "compute", "broker", "compute"]
 measure = "completion"
@@ -26,11 +29,13 @@ measure = "completion"
 id = "normal"
 name = "Normal evening"
 name_es = "Una tarde normal"
+name_pt = "Uma noite normal"
 
 [[tests]]
 id = "gateway-dies"
 name = "A gateway dies"
 name_es = "Se cae un gateway"
+name_pt = "Um gateway cai"
 hidden = true
 chaos = [{ kill = { kind = "app", at = 20 } }]
 pass = { error_rate = 0.02, availability = 0.98, p95_ms = 2000 }
@@ -39,6 +44,7 @@ pass = { error_rate = 0.02, availability = 0.98, p95_ms = 2000 }
 id = "evening-peak"
 name = "Evening peak"
 name_es = "Pico de la noche"
+name_pt = "Pico da noite"
 hidden = true
 traffic = { spike = { at = 15, x = 3, for = 25 } }
 

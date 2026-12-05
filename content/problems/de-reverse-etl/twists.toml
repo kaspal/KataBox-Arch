@@ -2,26 +2,32 @@
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
+title_pt = "Metade do orçamento"
 brief = "The sales operations budget is cut in half, to $1,100 a month, for the same sync, the same CRM limit and the same rescore. Think about which card is most of the bill, and whether the sync needs everything it pays for there."
 brief_es = "El presupuesto de operaciones de ventas se recorta a la mitad, hasta 1.100 $ al mes, para la misma sincronización, el mismo límite del CRM y el mismo recálculo. Piensa qué tarjeta es la mayor parte de la factura y si la sincronización necesita todo lo que paga allí."
+brief_pt = "O orçamento de operações de vendas é cortado pela metade, para US$ 1.100 por mês, para a mesma sincronização, o mesmo limite do CRM e o mesmo recálculo. Pense em qual cartão é a maior parte da conta, e se a sincronização precisa de tudo o que paga ali."
 budget_x = 0.5
 
 [[twist]]
 id = "crm-down"
 title = "The CRM goes down"
 title_es = "El CRM se cae"
+title_pt = "O CRM cai"
 brief = "The CRM vendor has outages now: a new hidden test takes its API down for 40 seconds on a normal day. No batch may be lost or end up dead-lettered, and once the CRM is back the sync must catch up without going over its rate limit. Think about what happens to a batch whose call fails, how long it waits before its next try, and how many tries it gets."
 brief_es = "El proveedor del CRM ahora sufre caídas: una nueva prueba oculta tumba su API durante 40 segundos en un día normal. Ningún lote se puede perder ni acabar en la cola de mensajes fallidos, y cuando vuelva el CRM la sincronización debe ponerse al día sin pasarse de su límite. Piensa qué le pasa a un lote cuya llamada falla, cuánto espera hasta el siguiente intento y cuántos intentos tiene."
+brief_pt = "O fornecedor do CRM agora tem quedas: um novo teste oculto derruba a API dele por 40 segundos em um dia normal. Nenhum lote pode se perder nem acabar na fila de mensagens mortas, e quando o CRM voltar a sincronização precisa se atualizar sem passar do limite de taxa. Pense no que acontece com um lote cuja chamada falha, quanto tempo ele espera até a próxima tentativa e quantas tentativas ele tem."
 
 [[twist.tests]]
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[twist.tests]]
 id = "rescore"
 name = "A new churn model rescores every customer: 4 times the batches for 30 s"
 name_es = "Un nuevo modelo de abandono recalcula a todos los clientes: 4 veces los lotes durante 30 s"
+name_pt = "Um novo modelo de churn recalcula todos os clientes: 4 vezes os lotes durante 30 s"
 hidden = true
 duration_s = 150
 traffic = { spike = { at = 20, x = 4, for = 30 } }
@@ -31,6 +37,7 @@ pass = { p95_ms = 60000 }
 id = "crm-down"
 name = "The CRM's API is down for 40 s"
 name_es = "La API del CRM cae durante 40 s"
+name_pt = "A API do CRM cai por 40 s"
 hidden = true
 duration_s = 600
 chaos = [{ external = { name = "crm", at = 20, for = 40, down = true } }]

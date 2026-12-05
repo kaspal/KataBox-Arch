@@ -4,8 +4,10 @@ set = 6
 difficulty = "easy"
 title = "Polls and Voting"
 title_es = "Encuestas y votaciones"
+title_pt = "Enquetes e votações"
 teaches = "Take votes through a queue so a burst waits instead of failing, and record each one with a conditional write keyed by voter, so nobody votes twice"
 teaches_es = "Recibir los votos a través de una cola para que una avalancha espere en vez de fallar, y guardar cada uno con una escritura condicional por votante, para que nadie vote dos veces"
+teaches_pt = "Receber os votos por uma fila para que uma rajada espere em vez de falhar, e registrar cada um com uma escrita condicional com o espectador como chave, para que ninguém vote duas vezes"
 tags = ["queues", "races", "bursts", "nosql"]
 # Double votes need every vote simulated: run the "vote now" spike (7,500 req/s) unsampled.
 sample_cap = 10000
@@ -20,6 +22,7 @@ budget_usd = 2400
 id = "vote"
 name = "Cast a vote"
 name_es = "Emitir un voto"
+name_pt = "Votar"
 share = 0.8
 route = ["edge?", "compute", "broker?", "worker", "datastore", "datastore:write"]
 key_space = 5_000_000
@@ -30,6 +33,7 @@ measure = "completion"
 id = "results"
 name = "See a poll's totals"
 name_es = "Ver los totales de una encuesta"
+name_pt = "Ver os totais de uma enquete"
 share = 0.2
 route = ["edge?", "compute", "cache?", "datastore"]
 key_space = 2000
@@ -39,11 +43,13 @@ key_skew = { zipf = 1.1 }
 id = "normal"
 name = "An evening with the show on air"
 name_es = "Una noche con el programa en directo"
+name_pt = "Uma noite com o programa no ar"
 
 [[tests]]
 id = "vote-now"
 name = "The host says \"vote now\""
 name_es = "El presentador dice «vota ahora»"
+name_pt = "O apresentador diz “votem agora”"
 hidden = true
 duration_s = 90
 traffic = { spike = { at = 20, x = 15, for = 20 } }

@@ -4,8 +4,10 @@ set = 2
 difficulty = "easy"
 title = "Webhook Delivery"
 title_es = "Entrega de webhooks"
+title_pt = "Entrega de webhooks"
 teaches = "Retry with backoff long enough to outlast an outage, keep what still fails, and size senders for slow endpoints"
 teaches_es = "Reintentar con espera creciente el tiempo suficiente para superar una caída, guardar lo que aún falla y dimensionar los emisores para endpoints lentos"
+teaches_pt = "Fazer novas tentativas com backoff por tempo suficiente para durar mais que uma queda, guardar o que ainda falha e dimensionar os senders para endpoints lentos"
 tags = ["queues", "retries", "dlq", "external-providers"]
 
 [nfr]
@@ -28,6 +30,7 @@ p99_ms = 800
 id = "event"
 name = "Deliver an event"
 name_es = "Entregar un evento"
+name_pt = "Entregar um evento"
 share = 0.7
 route = ["compute", "broker", "worker", "external:endpoints"]
 measure = "completion"
@@ -36,6 +39,7 @@ measure = "completion"
 id = "acme-event"
 name = "Deliver an event to Acme"
 name_es = "Entregar un evento a Acme"
+name_pt = "Entregar um evento à Acme"
 share = 0.3
 route = ["compute", "broker", "worker", "external:acme"]
 measure = "completion"
@@ -44,11 +48,13 @@ measure = "completion"
 id = "normal"
 name = "Normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "acme-down"
 name = "Acme's endpoint is down for a minute"
 name_es = "El endpoint de Acme cae durante un minuto"
+name_pt = "O endpoint da Acme cai por um minuto"
 hidden = true
 duration_s = 150
 chaos = [{ external = { name = "acme", at = 20, for = 60, down = true } }]
@@ -58,6 +64,7 @@ pass = { p95_ms = 120000 }
 id = "slow-endpoints"
 name = "Customers' endpoints slow down"
 name_es = "Los endpoints de los clientes se vuelven lentos"
+name_pt = "Os endpoints dos clientes ficam lentos"
 hidden = true
 chaos = [{ external = { name = "endpoints", at = 15, for = 30, add_ms = 1000 } }]
 pass = { p95_ms = 10000 }

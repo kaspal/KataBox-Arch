@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the orders"
 title_es = "Diez veces los pedidos"
+title_pt = "Dez vezes mais pedidos"
 brief = "A marketplace launch brings ten times the shoppers to every Region, and ten times the orders with them. Lookups can spread over the Regions, but every order still has to reach one primary and wait for a majority before it is confirmed. Think about what each order holds while it waits, and what a lost Region now puts on the others."
 brief_es = "El lanzamiento de un marketplace trae diez veces más compradores a cada Región, y con ellos diez veces más pedidos. Las consultas se pueden repartir entre las Regiones, pero cada pedido tiene que llegar igualmente a un único primario y esperar a una mayoría antes de confirmarse. Piensa qué retiene cada pedido mientras espera, y qué les carga ahora a las demás una Región perdida."
+brief_pt = "O lançamento de um marketplace traz dez vezes mais clientes a cada região, e dez vezes mais pedidos com eles. As consultas podem se espalhar pelas regiões, mas todo pedido ainda precisa chegar a um único primário e esperar uma maioria antes de ser confirmado. Pense no que cada pedido ocupa enquanto espera, e no que uma região perdida agora joga sobre as outras."
 traffic_x = 10
 budget_x = 3
 
@@ -11,6 +13,8 @@ budget_x = 3
 id = "eu-only"
 title = "Orders stay in the EU"
 title_es = "Los pedidos se quedan en la UE"
+title_pt = "Os pedidos ficam na UE"
 brief = "The shop is bought by a European group, and its data protection officer rules that order data may only be stored in the EU. Every lookup and every order must be served by databases in Regions tagged `eu`, and the shop must still survive losing any one Region. Think about where the members can live now, and what that does to the distance between them."
 brief_es = "Un grupo europeo compra la tienda, y su delegado de protección de datos decide que los datos de pedidos solo se pueden guardar en la UE. Cada consulta y cada pedido los tienen que servir bases de datos de Regiones con la etiqueta `eu`, y la tienda tiene que seguir sobreviviendo a la pérdida de cualquier Región. Piensa dónde pueden vivir ahora los miembros, y qué le hace eso a la distancia entre ellos."
+brief_pt = "A loja é comprada por um grupo europeu, e o seu encarregado de proteção de dados determina que os dados de pedidos só podem ser armazenados na UE. Toda consulta e todo pedido devem ser atendidos por bancos de dados em regiões marcadas como `eu`, e a loja ainda precisa sobreviver a perder qualquer região. Pense em onde os membros podem viver agora, e no que isso faz com a distância entre eles."
 residency = "eu"

@@ -4,8 +4,10 @@ set = 5
 difficulty = "easy"
 title = "Metrics Collector"
 title_es = "Recolector de métricas"
+title_pt = "Coletor de métricas"
 teaches = "Put a stream in front of the time-series database, so a label explosion it refuses makes samples late instead of lost"
 teaches_es = "Poner un stream delante de la base de series temporales, para que una explosión de etiquetas que rechaza retrase las muestras en vez de perderlas"
+teaches_pt = "Colocar um stream na frente do banco de dados de séries temporais, para que uma explosão de rótulos que ele recusa deixe as amostras atrasadas em vez de perdidas"
 tags = ["time-series", "cardinality", "streams", "workers"]
 
 challenge_ratio = 0.7
@@ -19,6 +21,7 @@ budget_usd = 1300
 id = "push"
 name = "An agent pushes a batch of samples"
 name_es = "Un agente envía un lote de muestras"
+name_pt = "Um agente envia um lote de amostras"
 share = 0.95
 route = ["edge?", "compute", "broker:stream?", "worker", "datastore:write:tsdb"]
 series = 1500000
@@ -28,6 +31,7 @@ measure = "completion"
 id = "query"
 name = "A dashboard or alert rule reads a series"
 name_es = "Un panel o una regla de alerta lee una serie"
+name_pt = "Um dashboard ou uma regra de alerta lê uma série"
 share = 0.05
 route = ["edge?", "compute", "datastore:tsdb"]
 span_h = 6
@@ -36,17 +40,20 @@ span_h = 6
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "agents-restart"
 name = "Every agent restarts and flushes its buffer"
 name_es = "Todos los agentes se reinician y vacían su búfer"
+name_pt = "Todos os agentes reiniciam e esvaziam o buffer"
 traffic = { spike = { at = 20, x = 3, for = 10 } }
 
 [[tests]]
 id = "label-explosion"
 name = "A deploy adds a label with a user id"
 name_es = "Un despliegue añade una etiqueta con un id de usuario"
+name_pt = "Um deploy adiciona um rótulo com um id de usuário"
 hidden = true
 chaos = [{ cardinality = { x = 10, at = 15, for = 20 } }]
 pass = { p95_ms = 60000 }

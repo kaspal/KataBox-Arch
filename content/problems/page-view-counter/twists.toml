@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the views"
 title_es = "Diez veces las visitas"
+title_pt = "Dez vezes mais visualizações"
 brief = "A news network adds the counter to all of its sites, and peak traffic grows to 30,000 views a second. The budget grows six times. Partitions and Counters can grow with the traffic; check what else sits on the path of every single view."
 brief_es = "Una red de noticias añade el contador a todos sus sitios y el tráfico pico sube a 30 000 visitas por segundo. El presupuesto crece seis veces. Las particiones y los Counters pueden crecer con el tráfico; revisa qué más está en el camino de cada visita."
+brief_pt = "Uma rede de notícias adiciona o contador a todos os seus sites, e o tráfego de pico cresce para 30.000 visualizações por segundo. O orçamento cresce seis vezes. Partições e Counters podem crescer com o tráfego; verifique o que mais está no caminho de cada visualização."
 traffic_x = 10
 budget_x = 6
 
@@ -11,18 +13,22 @@ budget_x = 6
 id = "viral-minute"
 title = "Viral for a whole minute"
 title_es = "Viral durante un minuto entero"
+title_pt = "Viral por um minuto inteiro"
 brief = "A story stays on every front page, and the doubled traffic now lasts a full minute instead of fifteen seconds. A backlog that a short burst leaves behind can be drained later; one that grows for a minute cannot hide. Think about how much counting capacity you have above the peak, not at it."
 brief_es = "Una noticia se queda en todas las portadas y el tráfico doble ahora dura un minuto entero en lugar de quince segundos. El retraso que deja un pico corto se puede vaciar después; uno que crece durante un minuto no se puede esconder. Piensa en cuánta capacidad de conteo tienes por encima del pico, no justo en él."
+brief_pt = "Uma notícia fica em todas as primeiras páginas, e o tráfego dobrado agora dura um minuto inteiro em vez de quinze segundos. Uma fila acumulada que uma rajada curta deixa para trás pode ser esvaziada depois; uma que cresce por um minuto não tem como se esconder. Pense em quanta capacidade de contagem você tem acima do pico, não no pico."
 
 [[twist.tests]]
 id = "normal"
 name = "Normal day"
 name_es = "Un día normal"
+name_pt = "Dia normal"
 
 [[twist.tests]]
 id = "viral-minute"
 name = "The homepage stays viral for a minute"
 name_es = "La portada sigue viral durante un minuto"
+name_pt = "A página inicial fica viral por um minuto"
 hidden = true
 duration_s = 120
 traffic = { spike = { at = 20, x = 2, for = 60 } }
@@ -32,6 +38,7 @@ pass = { p95_ms = 10000 }
 id = "consumer-lag"
 name = "Consumers slow down"
 name_es = "Los consumidores se ralentizan"
+name_pt = "Os consumidores ficam lentos"
 hidden = true
 chaos = [{ latency = { kind = "worker", all = true, add_ms = 10, at = 15, for = 20 } }]
 pass = { p95_ms = 10000 }

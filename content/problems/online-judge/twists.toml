@@ -2,18 +2,22 @@
 id = "crash-at-contest"
 title = "A crash during the contest"
 title_es = "Una caída durante el concurso"
+title_pt = "Uma queda durante a competição"
 brief = "A judge machine crashes twenty seconds into the contest, just as submissions are ramping up, and stays down for twenty seconds. The backlog it leaves behind meets a stream of submissions that keeps growing. Think about how quickly the pool can grow back, and from how small it starts."
 brief_es = "Una máquina de evaluación se cae a los veinte segundos del concurso, justo cuando los envíos están subiendo, y sigue caída veinte segundos. La cola pendiente que deja se encuentra con un flujo de envíos que no deja de crecer. Piensa en lo rápido que puede volver a crecer el grupo, y desde qué tamaño empieza."
+brief_pt = "Uma máquina do juiz cai vinte segundos depois do início da competição, bem quando as submissões estão subindo, e fica fora do ar por vinte segundos. A fila acumulada que ela deixa encontra um fluxo de submissões que não para de crescer. Pense em quão rápido o pool consegue crescer de novo, e de que tamanho ele parte."
 tests = [
-  { id = "normal", name = "A quiet afternoon", name_es = "Una tarde tranquila" },
-  { id = "contest", name = "The contest starts", name_es = "Empieza el concurso", hidden = true, traffic = { ramp = { from = 1, to = 6 } }, pass = { p95_ms = 30000 } },
-  { id = "crash-at-contest", name = "A judge machine crashes during the contest", name_es = "Se cae una máquina de evaluación durante el concurso", hidden = true, traffic = { ramp = { from = 1, to = 6 } }, chaos = [{ kill = { kind = "worker", at = 20, for = 20 } }], pass = { p95_ms = 30000 } },
+  { id = "normal", name = "A quiet afternoon", name_es = "Una tarde tranquila", name_pt = "Uma tarde tranquila" },
+  { id = "contest", name = "The contest starts", name_es = "Empieza el concurso", name_pt = "A competição começa", hidden = true, traffic = { ramp = { from = 1, to = 6 } }, pass = { p95_ms = 30000 } },
+  { id = "crash-at-contest", name = "A judge machine crashes during the contest", name_es = "Se cae una máquina de evaluación durante el concurso", name_pt = "Uma máquina do juiz cai durante a competição", hidden = true, traffic = { ramp = { from = 1, to = 6 } }, chaos = [{ kill = { kind = "worker", at = 20, for = 20 } }], pass = { p95_ms = 30000 } },
 ]
 
 [[twist]]
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
+title_pt = "Metade do orçamento"
 brief = "The school running the judge loses half its hosting budget, and the contests go ahead as planned. Look at what you pay for while the judges sit idle on a quiet afternoon, and at how each card bills for its capacity. The same judging might cost much less on a different product or a different floor."
 brief_es = "La escuela que mantiene el juez pierde la mitad de su presupuesto de hosting, y los concursos siguen según lo previsto. Mira lo que pagas mientras los jueces están parados en una tarde tranquila, y cómo cobra cada tarjeta por su capacidad. La misma evaluación podría costar mucho menos con otro producto o con otro mínimo."
+brief_pt = "A escola que mantém o juiz perde metade do orçamento de hospedagem, e as competições acontecem como planejado. Olhe pelo que você paga enquanto os juízes ficam parados em uma tarde tranquila, e como cada card cobra pela sua capacidade. O mesmo julgamento poderia custar muito menos com outro produto ou com outro mínimo."
 budget_x = 0.5

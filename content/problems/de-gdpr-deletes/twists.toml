@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the requests"
 title_es = "Diez veces las peticiones"
+title_pt = "Dez vezes as requisições"
 brief = "A new privacy law in a large market makes erasure a one-click button, and deletion requests grow tenfold, to 200 a second at peak. The viral story and the slow lake rewrites still happen, on top of it. Think about which store limits how fast deletions finish, and how many deletions are in flight when a store slows down."
 brief_es = "Una nueva ley de privacidad en un mercado grande convierte el borrado en un botón de un clic, y las peticiones se multiplican por diez, hasta 200 por segundo en el pico. La noticia viral y las reescrituras lentas del lago siguen ocurriendo, encima de eso. Piensa qué almacén limita lo rápido que terminan los borrados y cuántos borrados hay en curso cuando un almacén se ralentiza."
+brief_pt = "Uma nova lei de privacidade em um mercado grande transforma o apagamento em um botão de um clique, e as requisições de exclusão crescem dez vezes, para 200 por segundo no pico. A notícia viral e as reescritas lentas do lago continuam acontecendo, além disso. Pense em qual armazenamento limita a velocidade com que as exclusões terminam, e em quantas exclusões estão em andamento quando um armazenamento fica lento."
 traffic_x = 10
 budget_x = 6
 
@@ -11,6 +13,8 @@ budget_x = 6
 id = "eu-rule"
 title = "EU data stays in the EU"
 title_es = "Los datos de la UE se quedan en la UE"
+title_pt = "Os dados da UE ficam na UE"
 brief = "The regulator adds a condition: the deletion requests are personal data too, and they and every store they touch must stay in EU Regions. The volume, the viral story and the slow lake don't change. Think about every card a deletion passes through, not only the stores it deletes from."
 brief_es = "El regulador añade una condición: las peticiones de borrado también son datos personales, y ellas y cada almacén que tocan deben quedarse en regiones de la UE. El volumen, la noticia viral y el lago lento no cambian. Piensa en cada tarjeta por la que pasa un borrado, no solo en los almacenes de los que borra."
+brief_pt = "O regulador acrescenta uma condição: as requisições de exclusão também são dados pessoais, e elas e cada armazenamento que tocam precisam ficar em regiões da UE. O volume, a notícia viral e o lago lento não mudam. Pense em cada cartão por onde uma exclusão passa, não só nos armazenamentos de onde ela exclui."
 residency = "eu"

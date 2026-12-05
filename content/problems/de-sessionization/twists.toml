@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the clicks"
 title_es = "Diez veces los clics"
+title_pt = "Dez vezes os cliques"
 brief = "A marketing campaign brings ten times the users, 4,000 clicks a second at peak, and the hidden tests grow with them: the crash and the day with four times the users still come. Every open session is state the processor must keep. Think about what grows with the users besides the click rate, and what a crash replays at this volume."
 brief_es = "Una campaña de marketing trae diez veces los usuarios, 4.000 clics por segundo en el pico, y las pruebas ocultas crecen con ellos: la caída y el día con cuatro veces los usuarios siguen llegando. Cada sesión abierta es estado que el procesador debe guardar. Piensa qué crece con los usuarios además del ritmo de clics y qué repite una caída a este volumen."
+brief_pt = "Uma campanha de marketing traz dez vezes os usuários, 4.000 cliques por segundo no pico, e os testes ocultos crescem com eles: a queda e o dia com quatro vezes os usuários continuam vindo. Cada sessão aberta é estado que o processador precisa guardar. Pense no que cresce com os usuários além do ritmo de cliques, e no que uma queda repete nesse volume."
 traffic_x = 10
 budget_x = 5
 
@@ -11,6 +13,8 @@ budget_x = 5
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
+title_pt = "Metade do orçamento"
 brief = "The analytics team's budget is cut in half, to $1,250 a month, for the same clicks, the same crash and the same day with four times the users. Think about which card is most of the bill, and how much of it the sessions really use."
 brief_es = "El presupuesto del equipo de analítica se recorta a la mitad, hasta 1.250 $ al mes, para los mismos clics, la misma caída y el mismo día con cuatro veces los usuarios. Piensa qué tarjeta es la mayor parte de la factura y cuánto de ella usan de verdad las sesiones."
+brief_pt = "O orçamento da equipe de analytics é cortado pela metade, para US$ 1.250 por mês, para os mesmos cliques, a mesma queda e o mesmo dia com quatro vezes os usuários. Pense em qual cartão é a maior parte da conta, e em quanto dele as sessões realmente usam."
 budget_x = 0.5

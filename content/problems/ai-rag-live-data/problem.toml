@@ -5,8 +5,10 @@ track = "ai"
 difficulty = "hard"
 title = "RAG over Live Data (Freshness)"
 title_es = "RAG sobre datos en vivo (frescura)"
+title_pt = "RAG sobre dados ao vivo (atualidade)"
 teaches = "Keep a RAG index fresh: stream every committed change from the database (CDC) to embedding workers, and size the stream's partitions and the workers so a change reaches the answers within seconds, even in a burst"
 teaches_es = "Mantener fresco un índice RAG: enviar cada cambio confirmado de la base de datos (CDC) a workers de embeddings, y dimensionar las particiones del stream y los workers para que un cambio llegue a las respuestas en segundos, incluso en una ráfaga"
+teaches_pt = "Manter um índice RAG atualizado: enviar cada mudança confirmada do banco de dados (CDC) a workers de embeddings, e dimensionar as partições do stream e os workers para que uma mudança chegue às respostas em segundos, mesmo em uma rajada"
 tags = ["rag", "cdc", "freshness", "streams", "vector-search"]
 requires = ["infer", "vector"]
 
@@ -25,6 +27,7 @@ tpm = 1000000
 id = "ask"
 name = "A shopper asks the assistant about a product"
 name_es = "Un comprador pregunta al asistente por un producto"
+name_pt = "Um comprador pergunta ao assistente sobre um produto"
 share = 0.2
 route = ["edge?", "compute", "model:embed", "datastore:vector", "model:chat"]
 key_space = 2000000
@@ -36,6 +39,7 @@ top_k = 20
 id = "update"
 name = "A merchant changes a product's price, stock or description"
 name_es = "Un comerciante cambia el precio, el stock o la descripción de un producto"
+name_pt = "Um lojista muda o preço, o estoque ou a descrição de um produto"
 share = 0.8
 route = ["edge?", "compute", "datastore:write:sql", "cdc", "worker", "model:embed", "datastore:write:vector"]
 key_space = 2000000
@@ -46,11 +50,13 @@ measure = "completion"
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "price-import"
 name = "A big merchant imports a new price list: six times the changes"
 name_es = "Un gran comerciante importa una nueva lista de precios: seis veces los cambios"
+name_pt = "Um grande lojista importa uma nova tabela de preços: seis vezes as mudanças"
 hidden = true
 duration_s = 90
 type_multipliers = { update = 6 }
@@ -59,6 +65,7 @@ type_multipliers = { update = 6 }
 id = "stream-down"
 name = "The change stream is down for 20 s"
 name_es = "El stream de cambios cae durante 20 s"
+name_pt = "O stream de mudanças cai por 20 s"
 hidden = true
 duration_s = 120
 chaos = [{ kill = { kind = "stream", at = 20, for = 20 } }]

@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the auctions"
 title_es = "Diez veces las subastas"
+title_pt = "Dez vezes mais leilões"
 brief = "A large publisher network joins your exchange, and auctions grow to 200,000 a second, 400,000 at prime time. The bidders are just as slow as before and can slow down just as badly. Check which parts of the auction path grow by adding instances and which one has a ceiling of its own."
 brief_es = "Una gran red de editores se une a tu plataforma, y las subastas suben a 200.000 por segundo, 400.000 en horario de máxima audiencia. Los pujadores son igual de lentos que antes y pueden volverse igual de lentos. Revisa qué partes del camino de la subasta crecen añadiendo instancias y cuál tiene un techo propio."
+brief_pt = "Uma grande rede de publishers entra na sua exchange, e os leilões crescem para 200.000 por segundo, 400.000 no horário nobre. Os licitantes são tão lentos quanto antes e podem ficar tão lentos quanto antes. Veja quais partes do caminho do leilão crescem adicionando instâncias e qual tem um teto próprio."
 traffic_x = 10
 budget_x = 6
 
@@ -11,6 +13,8 @@ budget_x = 6
 id = "bidders-down"
 title = "The bidders go dark"
 title_es = "Los pujadores desaparecen"
+title_pt = "Os licitantes somem"
 brief = "The network link to the bidders fails for 30 seconds in every test, prime time included. Auctions must still close on time, with whatever bids arrive, and the exchange must not start returning errors. Think about how long each auction waits for an answer that is never coming."
 brief_es = "El enlace de red con los pujadores falla durante 30 segundos en cada prueba, incluido el horario de máxima audiencia. Las subastas deben seguir cerrándose a tiempo, con las pujas que lleguen, y la plataforma no debe empezar a devolver errores. Piensa en cuánto espera cada subasta una respuesta que nunca va a llegar."
+brief_pt = "O link de rede com os licitantes falha por 30 segundos em todo teste, incluindo o horário nobre. Os leilões ainda precisam fechar a tempo, com os lances que chegarem, e a exchange não pode começar a devolver erros. Pense em quanto tempo cada leilão espera por uma resposta que nunca vai chegar."
 chaos = [{ external = { name = "bidders", at = 20, for = 30, down = true } }]

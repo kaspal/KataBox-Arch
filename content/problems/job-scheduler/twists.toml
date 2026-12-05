@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the jobs"
 title_es = "Diez veces las tareas"
+title_pt = "Dez vezes os jobs"
 brief = "The platform takes on a large customer, and ten times as many jobs now fire every second, with a midnight rush ten times as big. The queue has room to wait, but the backlog still has to drain within the same limits. Work out how much the pool must be able to grow, how fast, and what every finished job writes to."
 brief_es = "La plataforma suma un cliente grande, y ahora se disparan diez veces más tareas cada segundo, con una avalancha de medianoche diez veces mayor. La cola tiene sitio para esperar, pero la cola pendiente tiene que vaciarse dentro de los mismos límites. Calcula cuánto tiene que poder crecer el grupo, a qué velocidad, y dónde escribe cada tarea terminada."
+brief_pt = "A plataforma ganha um cliente grande, e agora dez vezes mais jobs disparam a cada segundo, com uma corrida da meia-noite dez vezes maior. A fila tem espaço para esperar, mas a fila acumulada ainda precisa esvaziar dentro dos mesmos limites. Calcule quanto o pool precisa conseguir crescer, com que rapidez, e onde cada job concluído grava."
 traffic_x = 10
 budget_x = 5
 
@@ -11,6 +13,8 @@ budget_x = 5
 id = "eu-only"
 title = "Job data stays in the EU"
 title_es = "Los datos de las tareas se quedan en la UE"
+title_pt = "Os dados dos jobs ficam na UE"
 brief = "A European bank becomes a customer, and its contract says the jobs it schedules, and everything they record, may only be held in the EU. The load and the budget don't change. A job's data sits in more places than the table it ends up in; follow one from the moment it fires."
 brief_es = "Un banco europeo se hace cliente, y su contrato dice que las tareas que programa, y todo lo que registran, solo pueden guardarse en la UE. La carga y el presupuesto no cambian. Los datos de una tarea están en más sitios que la tabla donde terminan; sigue una desde el momento en que se dispara."
+brief_pt = "Um banco europeu vira cliente, e o contrato dele diz que os jobs que ele agenda, e tudo o que eles registram, só podem ficar na UE. A carga e o orçamento não mudam. Os dados de um job ficam em mais lugares do que a tabela onde ele termina; acompanhe um desde o momento em que dispara."
 residency = "eu"

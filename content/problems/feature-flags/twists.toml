@@ -2,18 +2,22 @@
 id = "flip-flood"
 title = "Twenty times the flips"
 title_es = "Veinte veces los cambios"
+title_pt = "Vinte vezes as mudanças"
 brief = "The product teams move their experiments onto your flags, and in the storm test flips now arrive twenty times as fast as usual: about 1,200 a second, so a flag changes every few seconds. Stale reads are still capped at 5%. Think about how long a cached flag may live now, and what that costs the database behind it."
 brief_es = "Los equipos de producto pasan sus experimentos a tus flags y, en la prueba de tormenta, los cambios llegan ahora veinte veces más rápido de lo habitual: unos 1200 por segundo, así que un flag cambia cada pocos segundos. Las lecturas obsoletas siguen limitadas al 5 %. Piensa en cuánto puede vivir ahora un flag en caché y qué le cuesta eso a la base de datos que hay detrás."
+brief_pt = "As equipes de produto passam seus experimentos para os seus flags e, no teste de tempestade, as mudanças agora chegam vinte vezes mais rápido que o normal: cerca de 1.200 por segundo, então um flag muda a cada poucos segundos. As leituras desatualizadas continuam limitadas a 5%. Pense em quanto tempo um flag em cache pode viver agora e quanto isso custa ao banco de dados por trás dele."
 
 [[twist.tests]]
 id = "normal"
 name = "Normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[twist.tests]]
 id = "flip-flood"
 name = "A flood of flips (×20)"
 name_es = "Una avalancha de cambios (×20)"
+name_pt = "Uma avalanche de mudanças (×20)"
 hidden = true
 type_multipliers = { flip = 20 }
 
@@ -21,6 +25,7 @@ type_multipliers = { flip = 20 }
 id = "db-down"
 name = "The config database is down for 20 s"
 name_es = "La base de datos de configuración cae 20 s"
+name_pt = "O banco de dados de configuração cai por 20 s"
 hidden = true
 chaos = [{ kill = { kind = "sql", role = "primary", at = 20, for = 20 } }]
 pass = { error_rate = 0.01, availability = 0.99 }
@@ -29,8 +34,10 @@ pass = { error_rate = 0.01, availability = 0.99 }
 id = "lose-a-region"
 title = "Lose a Region"
 title_es = "Perder una región"
+title_pt = "Perder uma região"
 brief = "Every service in the company reads its flags on each request, so a lost Region must not turn every feature off. In every test, the Region holding the flags database's primary goes dark for 30 seconds. Think about where reads are answered when it does, and what you can accept for flips meanwhile."
 brief_es = "Todos los servicios de la empresa leen sus flags en cada petición, así que perder una región no puede apagar todas las funciones. En cada prueba, la región que tiene el primario de la base de datos de flags se apaga durante 30 segundos. Piensa en dónde se responden las lecturas cuando pasa y qué puedes aceptar mientras tanto para los cambios."
+brief_pt = "Todos os serviços da empresa leem seus flags a cada requisição, então perder uma região não pode desligar todas as funcionalidades. Em todos os testes, a região que guarda o primário do banco de dados de flags fica fora do ar por 30 segundos. Pense em onde as leituras são respondidas quando isso acontece e no que você pode aceitar para as mudanças enquanto isso."
 budget_x = 2
 chaos = [{ partition = { zone = "@primary", at = 20, for = 30 } }]
 pass = { error_rate = 0.03, availability = 0.97 }
@@ -39,11 +46,13 @@ pass = { error_rate = 0.03, availability = 0.97 }
 id = "normal"
 name = "Normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[twist.tests]]
 id = "flip-storm"
 name = "A flip storm"
 name_es = "Una tormenta de cambios"
+name_pt = "Uma tempestade de mudanças"
 hidden = true
 type_multipliers = { flip = 5 }
 
@@ -51,6 +60,7 @@ type_multipliers = { flip = 5 }
 id = "db-down"
 name = "The config database is down for 20 s"
 name_es = "La base de datos de configuración cae 20 s"
+name_pt = "O banco de dados de configuração cai por 20 s"
 hidden = true
 chaos = [{ kill = { kind = "sql", role = "primary", at = 20, for = 20 } }]
 pass = { error_rate = 0.03, availability = 0.97 }

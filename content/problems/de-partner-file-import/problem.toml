@@ -5,8 +5,10 @@ set = 1
 difficulty = "easy"
 title = "Partner File Import"
 title_es = "Importación de ficheros de socios"
+title_pt = "Importação de arquivos de parceiros"
 teaches = "Load uploaded files through a queue whose retries outlast a database failover, with workers sized for giant files and a dead-letter queue for what still fails"
 teaches_es = "Cargar ficheros subidos a través de una cola cuyos reintentos duran más que un failover de la base de datos, con workers dimensionados para ficheros gigantes y una cola de mensajes fallidos para lo que aún falle"
+teaches_pt = "Carregar arquivos enviados por meio de uma fila cujas novas tentativas duram mais que um failover do banco de dados, com workers dimensionados para arquivos gigantes e uma fila de mensagens mortas para o que ainda falhar"
 tags = ["queues", "retries", "dlq", "failover", "object-storage"]
 
 [nfr]
@@ -19,6 +21,7 @@ budget_usd = 4200
 id = "file"
 name = "Upload a file"
 name_es = "Subir un fichero"
+name_pt = "Enviar um arquivo"
 share = 0.78
 route = ["edge?", "compute", "datastore:write:object", "broker", "worker", "datastore:object", "datastore:write:sql"]
 key_space = 100000
@@ -29,6 +32,7 @@ measure = "completion"
 id = "giant"
 name = "Upload a giant file"
 name_es = "Subir un fichero gigante"
+name_pt = "Enviar um arquivo gigante"
 share = 0.02
 route = ["edge?", "compute", "datastore:write:object", "broker", "worker", "datastore:object", "datastore:write:sql"]
 key_space = 100000
@@ -40,6 +44,7 @@ measure = "completion"
 id = "status"
 name = "Check an import's status"
 name_es = "Consultar el estado de una importación"
+name_pt = "Consultar o status de uma importação"
 share = 0.2
 route = ["edge?", "compute", "datastore:sql"]
 key_space = 100000
@@ -48,11 +53,13 @@ key_space = 100000
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "giant-files"
 name = "A partner sends a month of giant files"
 name_es = "Un socio envía un mes de ficheros gigantes"
+name_pt = "Um parceiro envia um mês de arquivos gigantes"
 hidden = true
 type_multipliers = { giant = 20 }
 
@@ -60,6 +67,7 @@ type_multipliers = { giant = 20 }
 id = "db-failover"
 name = "The database's primary dies"
 name_es = "Se cae la primaria de la base de datos"
+name_pt = "O primário do banco de dados morre"
 hidden = true
 duration_s = 120
 chaos = [{ kill = { kind = "sql", role = "primary", at = 20 } }]
