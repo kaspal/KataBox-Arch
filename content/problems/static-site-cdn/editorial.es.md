@@ -8,11 +8,11 @@ Así que la pregunta real no es cuántos servidores necesitas. Es cuán pocas so
 
 ## El diseño de referencia
 
-El Client habla solo con una CDN (CloudFront) con un TTL de un día. Detrás, un Object Storage (S3) guarda los archivos del sitio. Un acierto se responde en el borde en un par de milisegundos. Un fallo va una vez al Object Storage y llena la CDN, así que el siguiente visitante obtiene un acierto.
+El Client habla solo con una CDN (CloudFront) con un TTL de un día. Detrás, un Object Storage (S3) guarda los archivos del sitio. Un acierto se responde en el borde en un par de milisegundos. Un fallo va al Object Storage, y la CDN guarda una copia cuando este responde, así que el siguiente visitante obtiene un acierto.
 
 La CDN también reenvía el formulario de contacto a un Load Balancer, un App Server en Go y PostgreSQL. Con este volumen, un App Server basta de sobra.
 
-El diseño cuesta unos 4318 $ al mes. Casi todo son solicitudes a la CDN, que en este modelo cuestan 1,00 $ por millón. La p95 ronda los 7 ms.
+El diseño cuesta unos 4636 $ al mes. Casi todo es la CDN: sus solicitudes, que en este modelo cuestan 1,00 $ por millón, y los bytes que envía, a 0,085 $ por GB. La p95 ronda los 7 ms.
 
 Conecta el Client solo a la CDN. Si también lo conectas al Load Balancer, el tráfico se reparte y la mitad de las solicitudes de archivos se saltan la CDN.
 

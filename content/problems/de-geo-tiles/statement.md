@@ -16,7 +16,7 @@ The render splits the map into 1,000 cells, one task per cell. Cells are not equ
 | Render deadline | the new tiles are all written within 300 s of the render's start |
 | Availability | 99.9% or more |
 | Errors | 0.1% or less |
-| Budget | $2,900 per month |
+| Budget | $5,650 per month |
 
 ## The traffic
 
@@ -25,7 +25,7 @@ The render splits the map into 1,000 cells, one task per cell. Cells are not equ
 
 A Batch Compute node has 4 vCPUs, so keep "Executors per node" at 4: the number of nodes is what you size. One task runs on one executor: more executors never make a single task shorter. "Salting (split hot tasks)" splits each of the biggest 1% of tasks into that many equal pieces that run on different executors.
 
-A Batch Compute node costs $175 a month. A CDN costs $1 per million requests; Object Storage $0.40 per million reads. Prices are the registry's teaching prices.
+A Batch Compute node costs $175 a month. A CDN costs $1 per million requests and $0.085 per GB it sends to clients; Object Storage $0.40 per million reads and $0.09 per GB read directly by clients. Prices are the registry's teaching prices.
 
 ## The tests
 

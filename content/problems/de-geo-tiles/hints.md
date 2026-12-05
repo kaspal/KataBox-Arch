@@ -8,4 +8,4 @@ More nodes can't shorten one task; "Salting (split hot tasks)" can. Split the bi
 
 ## 3
 
-A Client (500 requests/s) calls an Amazon CloudFront CDN (TTL 600 s) wired with HTTP to an Amazon S3 Object Storage card. An Apache Spark on Amazon EMR Batch Compute card with 5 instances (4 executors per node) and "Salting (split hot tasks)" at 16 is wired with Query to the same bucket.
+A Client (500 requests/s) calls an Amazon CloudFront CDN (TTL 600 s, "Coalesce misses (stampede guard)" on) wired with HTTP to an Amazon S3 Object Storage card. An Apache Spark on Amazon EMR Batch Compute card with 5 instances (4 executors per node) and "Salting (split hot tasks)" at 16 is wired with Query to the same bucket.

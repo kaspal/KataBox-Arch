@@ -10,7 +10,7 @@ The tiles are a different problem. A tile load that goes straight to the bucket 
 
 ## The reference design
 
-A Client (500 requests/s) calls an Amazon CloudFront CDN with a TTL of 600 s, wired with HTTP to an Amazon S3 Object Storage card, the tile bucket. An Apache Spark on Amazon EMR Batch Compute card with 5 instances (20 executors) and "Salting (split hot tasks)" at 16 is wired with Query to the same bucket. It costs about $2,259 per month: $1,312 for the CDN, $875 for the five Batch nodes and $72 for the bucket.
+A Client (500 requests/s) calls an Amazon CloudFront CDN with a TTL of 600 s, wired with HTTP to an Amazon S3 Object Storage card, the tile bucket. An Apache Spark on Amazon EMR Batch Compute card with 5 instances (20 executors) and "Salting (split hot tasks)" at 16 is wired with Query to the same bucket. It costs about $4,385 per month: $3,439 for the CDN, $875 for the five Batch nodes and $72 for the bucket.
 
 "A regular render, with map traffic" finishes the render in about 150 s and serves tiles with a p95 of about 14 ms. "The tile bucket is slow: every read takes 300 ms longer" barely touches either: the CDN answers almost every load (p95 about 14 ms), and the render, whose writes also slow down, finishes in about 173 s.
 
@@ -18,15 +18,15 @@ Why these props:
 
 - **Salting at 16**: pieces of about 22 s keep any one piece far from setting the job's length. Salting at 4 also passes (about 199 s, and 237 s on the slow day), but each densest-city piece is still about 90 s.
 - **5 nodes, not the default 4**: with salting, more executors do shorten the render. Four nodes finish in about 187 s and about 216 s on the slow day; the fifth node, $175 a month, buys about 40 s of margin.
-- **TTL 600 s, not the default 3,600 s**: tiles change every render, so the statement allows a CDN copy at most one render interval. Shorter is worse here: with a TTL of 300 s, more loads miss, and the slow-bucket test reaches a p95 of about 335 ms; with 60 s, about 356 ms.
+- **"Coalesce misses (stampede guard)" on**: when a popular tile expires, the loads that miss it at the same moment wait for one answer from the bucket instead of all reaching it. tiles change every render, so the statement allows a CDN copy at most one render interval. Shorter is worse here: with a TTL of 300 s, more loads miss, and the slow-bucket test reaches a p95 of about 335 ms; with 60 s, about 356 ms.
 
-The CDN is most of the bill: $1 per million loads against the bucket's $0.40 per million reads. It is worth it for the latency, and it also cuts the bucket's read bill from about $565 a month to about $72.
+The CDN is most of the bill: $1 per million loads, plus $0.085 per GB for the 20 KB tiles it sends, about $2,100 of its $3,439. It is worth it for the latency, and it costs less than it seems: without it the bucket bills about $2,817 a month for the same reads and their bytes ($0.09 per GB), instead of about $72.
 
-There is no cost challenge for this problem: the cheapest design the search found that passes every test costs 84% of the reference, not under the 80% a challenge needs.
+There is no cost challenge for this problem.
 
 ## Why the first try breaks
 
-A common first try uses the default Batch card (4 nodes, 16 executors, no salting) and lets the apps read the tiles from the bucket. It costs about $1,265 a month.
+A common first try uses the default Batch card (4 nodes, 16 executors, no salting) and lets the apps read the tiles from the bucket. It costs about $3,517 a month, most of it the bucket's reads and the bytes they send.
 
 "A regular render, with map traffic" already shows the render problem: the densest cell alone needs about 360 s on one executor, and the render is still running when the test ends at 330 s (an SLO Breach on the deadline). The tiles are fine on a normal day: the p95 is about 135 ms, under the 250 ms target.
 
@@ -34,8 +34,8 @@ A common first try uses the default Batch card (4 nodes, 16 executors, no saltin
 
 Fixing only one half isn't enough:
 
-- **Salting without a CDN.** 5 nodes with salting at 16 and no CDN cost about $1,446 and pass the regular render (p95 about 135 ms), but the slow bucket still takes the p95 to about 434 ms.
-- **More nodes without salting.** 10 nodes cost about $3,128, over the budget, and the render is still late: the densest cell is still 360 s on one executor.
+- **Salting without a CDN.** 5 nodes with salting at 16 and no CDN pass the regular render (p95 about 135 ms), but the slow bucket still takes the p95 to about 434 ms.
+- **More nodes without salting.** 10 nodes still leave the render late: the densest cell is still 360 s on one executor.
 - **Speculative execution.** It copies a task that runs much longer than the typical one, but the copy has the same 360 s of work: the reference's design with speculation instead of salting is still late.
 
 ## What the simulator leaves out

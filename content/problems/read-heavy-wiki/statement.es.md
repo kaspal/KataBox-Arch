@@ -14,7 +14,7 @@ Un artículo ocupa unos 48 KB de texto, guardado en una base de datos SQL. Cuand
 | Disponibilidad | 99,9 % o más |
 | Errores | 0,5 % o menos |
 | Lecturas obsoletas | 2 % o menos |
-| Presupuesto | 14 000 $ al mes |
+| Presupuesto | 66 000 $ al mes |
 
 ## El tráfico
 Cada petición puede pasar por componentes de borde, como una CDN y un balanceador de carga, y luego llega a un App Server de la wiki.

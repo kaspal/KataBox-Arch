@@ -14,7 +14,7 @@ An article is about 48 KB of text, stored in an SQL database. When an editor sav
 | Availability | 99.9% or more |
 | Errors | 0.5% or less |
 | Stale reads | 2% or less |
-| Budget | $14,000 per month |
+| Budget | $66,000 per month |
 
 ## The traffic
 Every request may pass edge components, such as a CDN and a load balancer, and then reaches a wiki App Server.

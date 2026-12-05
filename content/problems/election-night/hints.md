@@ -8,4 +8,4 @@ When the polls close, how many times a second does the Results service build the
 
 ## 3
 
-Put a CloudFront CDN with a TTL of 5 s in front of an AWS ALB and the Results service (2 Go instances, Service time 80 ms), which reads a PostgreSQL database. Have the service publish county reports to a RabbitMQ queue, with 2 Celery Workers (Service time 10 ms) writing them to the database.
+Put a CloudFront CDN with a TTL of 5 s and "Coalesce misses (stampede guard)" on in front of an AWS ALB and the Results service (2 Go instances, Service time 80 ms), which reads a PostgreSQL database. Have the service publish county reports to a RabbitMQ queue, with 2 Celery Workers (Service time 10 ms) writing them to the database.

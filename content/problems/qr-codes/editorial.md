@@ -12,11 +12,11 @@ So the question is not how fast you can render. It is how rarely you need to.
 
 The clients are wired to a CloudFront CDN alone, with a TTL of 604,800 s (7 days, the longest it allows). A code never changes, so there is no reason to let a copy expire sooner. Behind the CDN, an AWS ALB sends misses and new codes to 2 Go App Servers with a service time of 30 ms, which read and write the codes in S3.
 
-On a normal day this costs about $5,885 per month: $5,252 for the CDN, $468 for S3, $140 for the App Servers and $25 for the ALB. The App Servers are about 25% busy. The p95 is about 117 ms: most views are answered at the edge in a few milliseconds, but codes nobody has loaded in a while still miss and pay the render and the read.
+On a normal day this costs about $6,309 per month: $5,675 for the CDN, $468 for S3, $140 for the App Servers and $25 for the ALB. The App Servers are about 25% busy. The p95 is about 117 ms: most views are answered at the edge in a few milliseconds, but codes nobody has loaded in a while still miss and pay the render and the read.
 
 "A campaign email goes out" sends 10 times the traffic from 20 s to 40 s, and the popularity sharpens to a Zipf of 1.4, so one code takes most of the views. Those views hit the CDN: the App Servers fall to about 9% busy, and the p95 drops to about 7.2 ms, with no errors.
 
-The CDN is most of the bill, because it charges for every request it answers. That is the trade: you pay per view at the edge so that you never pay for a crowd at the origin. For the cost challenge, the search found nothing under 80% of the reference's cost: the best design it proved came in at 98%.
+The CDN is most of the bill, because it charges for every request it answers and for the bytes it sends. That is the trade: you pay per view at the edge so that you never pay for a crowd at the origin. There is no cost challenge for this problem.
 
 ## Why the first try breaks
 
@@ -28,7 +28,7 @@ The point: when something is made once and read many times, keep the finished re
 
 ## What the simulator leaves out
 
-A real CDN has many edge locations, and each one fills on its own; here the CDN is one shared cache with unlimited room. Bandwidth and the image's size are not billed. A real service would often render the PNG once at creation and store it, so the origin only copies a file. The 7-day limit on the TTL is the card's; real CDNs allow longer.
+A real CDN has many edge locations, and each one fills on its own; here the CDN is one shared cache with unlimited room. The CDN bills the transfer of a small response for each view, not the image's real size. A real service would often render the PNG once at creation and store it, so the origin only copies a file. The 7-day limit on the TTL is the card's; real CDNs allow longer.
 
 ## Things to try
 

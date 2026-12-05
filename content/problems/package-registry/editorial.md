@@ -15,7 +15,7 @@ Tarballs and version lists need opposite treatment: one never changes, the other
 - **Lookups** go through an AWS ALB Load Balancer to the Registry API, a Go App Server with the default 2 instances. It reads a Redis Cache first and, on a miss, PostgreSQL.
 - **Publishes** go through the same Load Balancer to the Publish API, a second Go App Server with 2 instances. It stores the tarball in S3, writes the version to PostgreSQL, and then writes the new version list into the same Redis. That last call is a write-through: the Cache holds the new list the moment the publish is done.
 
-This costs about $3,307 per month, of which the CDN is about $2,615, with a p95 near 22 ms.
+This costs about $3,519 per month, of which the CDN is about $2,827, with a p95 near 22 ms.
 
 The one prop that changed is the **Cache TTL: 3,600 seconds** (default 300). With write-through, the TTL no longer decides how fresh a list is: every publish replaces its own entry. The TTL now only decides how long an unchanged list stays cached, so a longer one keeps more packages warm. With the default 300 seconds the design also passes, with a p95 near 25 ms.
 
@@ -23,19 +23,19 @@ The one prop that changed is the **Cache TTL: 3,600 seconds** (default 300). Wit
 
 ## Why the first try breaks
 
-A common first try looks almost the same: the CDN for tarballs, the Registry API with Redis at its default TTL of 300 seconds, and the Publish API. But the Publish API writes only S3 and PostgreSQL, and leaves the Cache alone. It costs the same, about $3,307, and passes "Normal day" with a p95 near 29 ms.
+A common first try looks almost the same: the CDN for tarballs, the Registry API with Redis at its default TTL of 300 seconds, and the Publish API. But the Publish API writes only S3 and PostgreSQL, and leaves the Cache alone. It costs the same, about $3,519, and passes "Normal day" with a p95 near 29 ms.
 
 On release day about 15% of lookups are stale, more than seven times the limit. A cache-aside Cache never learns of a write: a list cached just before a publish is served for up to 5 more minutes. The popular packages are both read most and published most, so their stale copies are the ones read thousands of times.
 
 A shorter TTL narrows the window, but it doesn't close it. At 30 seconds about 8% of lookups are stale. At 5 seconds it is about 2.0%, right at the limit, and the database now refills every popular list every 5 seconds. Raising the TTL to an hour without write-through makes it worse: about 16%.
 
-The other first try leaves out the CDN and sends downloads straight to S3. It costs only about $1,661, but its p95 on "Normal day" is about 109 ms, over the 80 ms target: half of the requests now wait for object storage.
+The other first try leaves out the CDN and sends downloads straight to S3. It costs less than the reference, but its p95 on "Normal day" is about 109 ms, over the 80 ms target: half of the requests now wait for object storage.
 
 The lesson: cache what never changes as long as you like, and when something changes, write the new value where readers look instead of waiting for the old one to expire.
 
 ## What the simulator leaves out
 
-The simulator bills a CDN per request and doesn't bill data transfer. In a real registry, tarball traffic is measured in terabytes, and serving it straight from object storage costs far more in transfer than the CDN does. Real registries also purge the CDN copy of a version list on publish; here the version lists don't go through the CDN.
+The simulator bills each download's transfer as a small response, not as a real tarball. In a real registry, tarball traffic is measured in terabytes, and transfer becomes most of the bill. Real registries also purge the CDN copy of a version list on publish; here the version lists don't go through the CDN.
 
 ## Things to try
 

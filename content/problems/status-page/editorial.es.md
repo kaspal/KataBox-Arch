@@ -10,7 +10,7 @@ Así que dos cosas deciden el diseño. Primero, la página no debe depender de n
 
 El Client habla solo con una CDN CloudFront con un TTL de 30 s. Detrás, un balanceador NGINX manda los fallos de caché y los informes de los monitores a un Go App Server, el servicio de estado. Lee las páginas de S3 Object Storage y escribe allí los resultados de los monitores. Nada del diseño se comparte con el producto: ni PostgreSQL, ni los App Servers del producto.
 
-Cuesta unos 1218 $ al mes: 1063 $ la CDN, 59 $ S3, 70 $ el App Server y 25 $ el balanceador. Un día tranquilo tiene un p95 de unos 7,9 ms.
+Cuesta unos 1304 $ al mes: 1149 $ la CDN, 60 $ S3, 70 $ el App Server y 25 $ el balanceador. Un día tranquilo tiene un p95 de unos 7,9 ms.
 
 «Se corre la voz de una lentitud» multiplica el tráfico por 20 durante 30 segundos. La CDN lo absorbe: el p95 queda en unos 7,1 ms, no hay errores y el App Server está ocupado como mucho un 5 %.
 
@@ -26,13 +26,13 @@ El primer intento obvio añade la página de estado al producto: el Client pasa 
 
 Entonces muere la base de datos del producto, y la página de estado muere con ella: falla un 97,5 % de las peticiones. Cada visita y cada informe necesitan PostgreSQL. La página se apaga justo cuando la gente la necesita, y ni siquiera puede registrar que el producto está caído.
 
-Una CDN delante del mismo diseño no lo salva. Cuesta unos 1488 $ y sigue fallando la prueba oculta, con un 1,0 % de errores: las visitas que tiene en caché sobreviven, pero cada fallo de caché y cada informe de un monitor siguen yendo a la base de datos muerta.
+Una CDN delante del mismo diseño no lo salva. Sigue fallando la prueba oculta, con un 1,0 % de errores: las visitas que tiene en caché sobreviven, pero cada fallo de caché y cada informe de un monitor siguen yendo a la base de datos muerta.
 
 La idea es esta: una página de estado es un sistema aparte, en una infraestructura aparte. Si comparte una base de datos, un servidor o un despliegue con el producto, comparte también sus caídas.
 
 ## Lo que el simulador deja fuera
 
-Una página de estado real suele estar alojada por otra empresa, o al menos en otra cuenta y otra región de la nube, para sobrevivir a un mal día del proveedor del producto; aquí el único fallo es la base de datos del producto. No se simulan las notas que publica el equipo durante un incidente, las suscripciones por correo o SMS, ni la invalidación de la CDN cuando cambia el estado. El TTL de la CDN decide la frescura, pero las visitas desactualizadas no se miden.
+Una página de estado real suele estar alojada por otra empresa, o al menos en otra cuenta y otra región de la nube, para sobrevivir a un mal día del proveedor del producto; aquí el único fallo es la base de datos del producto. No se simulan las notas que publica el equipo durante un incidente, las suscripciones por correo o SMS, ni la invalidación de la CDN cuando cambia el estado. El TTL de la CDN decide la frescura. El simulador cuenta como desactualizada una visita servida desde una copia anterior al último informe de los monitores, pero este problema no puntúa las visitas desactualizadas.
 
 ## Para probar
 

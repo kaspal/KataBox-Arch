@@ -15,7 +15,7 @@ Before a link goes live, the uploaded file must be checked for malware. You use 
 | Error rate | 0.1% or less |
 | Availability | 99.9% or more |
 | Lost or dead-lettered scans | none |
-| Budget | $1,600 per month |
+| Budget | $3,300 per month |
 
 ## The traffic
 

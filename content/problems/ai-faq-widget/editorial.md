@@ -12,7 +12,7 @@ The hidden tests push on that pool from two sides. "A script floods one site's w
 
 Page views go to a CloudFront CDN in front of an Amazon S3 bucket that holds the script. Questions go through a Redis token bucket Rate Limiter (a Limit of 4 per second and a Burst of 40 per site key) to Go App Servers (2 instances), which read a Redis Cache with Mode "Semantic (near-repeats)" and, on a miss, call a Claude API Model Inference card with its defaults.
 
-It costs about $24,930 per month: about $24,247 for the model's tokens, $489 for the CDN, $140 for the App Servers, $30 for the limiter and $24 for the cache. On a normal day the semantic cache answers most near-repeats, so about 6 questions a second reach the model, about 170,000 tokens a minute, 42% of the limit. The p95 is about 25 ms, because about 94% of the requests are script loads answered by the CDN; there are no errors.
+It costs about $24,970 per month: about $24,247 for the model's tokens, $528 for the CDN, $140 for the App Servers, $30 for the limiter and $24 for the cache. On a normal day the semantic cache answers most near-repeats, so about 6 questions a second reach the model, about 170,000 tokens a minute, 42% of the limit. The p95 is about 25 ms, because about 94% of the requests are script loads answered by the CDN; there are no errors.
 
 Each change from a default has a reason:
 - **The limiter's Limit of 4 per second** is per site key. The busiest real site sends about 2 questions a second at peak and 3 in the busiest hour, so 4 never refuses its visitors; the other sites send a few questions a minute each. A flooding key gets 4 a second, about one tenth of what the model can take.
@@ -25,7 +25,7 @@ The cost challenge found no design at 80% of this cost or less: the model's toke
 
 ## Why the first try breaks
 
-A common first try is the same design without the limiter: CDN, App Servers, semantic cache and model. It costs about $24,900 and passes "A normal day" with no errors, because on a normal day the script sends only half a question a second.
+A common first try is the same design without the limiter: CDN, App Servers, semantic cache and model. It costs about $24,940 and passes "A normal day" with no errors, because on a normal day the script sends only half a question a second.
 
 When the script floods one site's widget, all 30 of its questions a second reach the App Servers, miss the cache and go to the model. The model is asked for about 22 questions a second, about 625,000 tokens a minute, against a limit of 400,000. The bucket holds a minute's allowance, so the first seconds go through; then calls start getting 429s, and they fail for every site, not only the flooded one. The test ends with about 6.2% of all requests failing (almost all of them questions, since script loads never touch the model) and a p95 of about 1,994 ms, over its 2% limit.
 
@@ -36,12 +36,12 @@ The point is this: when many customers share one provider account, the provider'
 ## Trade-offs
 
 - **A tighter limit** of 1 a second with a Burst of 10 still passes every test here, but it refuses about three in ten questions from the busiest site's real visitors: about 0.29% of all requests on a normal day, and 0.57% in the busiest hour. Those are real customers. Size the limit from your largest honest site, then add room.
-- **The CDN.** Without it, the clients read the script straight from S3. The simulator still passes, at about $24,637 (S3 requests cost less than CDN requests here), but every script load then takes about 50 ms at S3 instead of about 2 ms at the CDN, and comes from one place: the p95 goes from 25 ms to 155 ms. On a real page the widget would appear later, and every visitor's request would cross the internet to your bucket.
+- **The CDN.** Without it, the clients read the script straight from S3. The simulator still passes, but every script load then takes about 50 ms at S3 instead of about 2 ms at the CDN, and comes from one place: the p95 goes from 25 ms to 155 ms. On a real page the widget would appear later, and every visitor's request would cross the internet to your bucket.
 - **A token limit instead of a request limit.** The limiter's Count can be "Tokens (prompt + answer)", which charges each question its tokens. Here all sites ask similar questions, so a request limit is simpler and close enough.
 
 ## What the simulator leaves out
 
-The simulator doesn't model answer quality or a site's FAQ content, and it doesn't check that a cached answer belongs to the site that asked: a real semantic cache must keep each site's answers apart (the site key belongs in the cache key). Each site key gets its own bucket of the given size; real products usually sell plans with different allowances. The abusive script is declared by the traffic; in real life you would also look at signs such as the source address or a missing page view before the question. Script loads are counted per request, not per byte. Prices are the registry's teaching prices for a Sonnet-class hosted model.
+The simulator doesn't model answer quality or a site's FAQ content, and it doesn't check that a cached answer belongs to the site that asked: a real semantic cache must keep each site's answers apart (the site key belongs in the cache key). Each site key gets its own bucket of the given size; real products usually sell plans with different allowances. The abusive script is declared by the traffic; in real life you would also look at signs such as the source address or a missing page view before the question. The CDN bills each script load as a small response, not as the script's 40 KB. Prices are the registry's teaching prices for a Sonnet-class hosted model.
 
 ## Things to try
 
