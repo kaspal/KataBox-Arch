@@ -36,6 +36,30 @@ pass = { error_rate = 0.08, availability = 0.92, p95_ms = 1000, stale_rate = 0.3
 id = "eu-only"
 title = "Accounts stay in the EU"
 title_es = "Las cuentas se quedan en la UE"
-brief = "The app now serves only European users, and a new regulation says account data may be stored and processed only in EU Regions. A whole Region can still go dark or be cut off. Think about which Regions you can use now, and whether your design still survives losing one."
-brief_es = "La app ahora atiende solo a usuarios europeos, y una nueva regulación dice que los datos de las cuentas solo pueden guardarse y procesarse en regiones de la UE. Una región entera puede seguir apagándose o quedarse aislada. Piensa en qué regiones puedes usar ahora y si tu diseño sigue sobreviviendo a perder una."
+brief = "The app now serves only European users, and a new regulation says account data may be stored and processed only in EU Regions. A whole Region can still go dark or be cut off. Think about which Regions you can use now, and whether your design still survives losing one. While a Region is cut off, up to 12% of reads may be stale."
+brief_es = "La app ahora atiende solo a usuarios europeos, y una nueva regulación dice que los datos de las cuentas solo pueden guardarse y procesarse en regiones de la UE. Una región entera puede seguir apagándose o quedarse aislada. Piensa en qué regiones puedes usar ahora y si tu diseño sigue sobreviviendo a perder una. Mientras una región está aislada, hasta un 12 % de las lecturas puede estar desactualizado."
 residency = "eu"
+
+[[twist.tests]]
+id = "normal"
+name = "Normal day"
+name_es = "Un día normal"
+
+[[twist.tests]]
+id = "region-lost"
+name = "The primary's region goes dark"
+name_es = "Se apaga la región del primario"
+hidden = true
+duration_s = 120
+chaos = [{ partition = { zone = "@primary", at = 30 } }]
+pass = { error_rate = 0.08, availability = 0.92, p95_ms = 1000 }
+
+# 0.5.0 release: judged unsampled since S1, the split's stale reads with three EU Regions land
+# between 7% and 10.6% over 20 seeds (one seed past the base's 10%), so this twist allows 12%.
+[[twist.tests]]
+id = "region-split"
+name = "The primary's region is cut off for 20 s"
+name_es = "La región del primario queda aislada 20 s"
+hidden = true
+chaos = [{ split = { zone = "@primary", at = 20, for = 20 } }]
+pass = { error_rate = 0.08, availability = 0.92, p95_ms = 1000, stale_rate = 0.12 }

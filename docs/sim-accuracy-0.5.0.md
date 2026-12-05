@@ -184,6 +184,10 @@ Since S3 a CDN miss fills only from the origin's answer, so while the bucket is 
 before fails, and no card in the route can avoid that. The twist now allows 99.8% availability and says why in its
 brief (EN/ES), as other outage twists do: 20/20, worst 54%.
 
+region-outage · eu-only held 19/20 since S1: judged unsampled, its split's stale reads with three EU Regions land
+between 7% and 10.6% over 20 seeds, and seed 13 passed the base's 10%. The twist now has its own tests, the base's
+with a split limit of 12%, and its brief (EN/ES) says so: 20/20, worst 88%.
+
 ## S6 · Request batching; three gaps recorded (ADR 0025)
 **Change:** a Background Worker can group its object-storage writes (`batch_items`, `batch_wait_ms`): one PUT per
 batch, and each result waits a uniform share of the flush bound. Default 1 (off), its own random stream.
