@@ -40,3 +40,20 @@ has in the real system, where the partition key alone routes a request.
   shard took the writes).
 - **Effect:** only designs whose request types share a key space on a multi-lane store, and only where one key is
   hot enough to fill a lane (diff report).
+
+### S3 · A CDN fills when the origin answers, and its hits can be stale
+A CDN miss filled the edge at once, before the request reached the origin: every later request for the object hit,
+even while the first was still on its way. That made every CDN collapse requests for free (a cold or expired object
+cost the origin one request, however many came), and it filled the edge even when the origin failed. CDN hits were
+never stale, however often the object changed.
+
+- **Decision:** a miss marks the request; the edge keeps a copy when the origin's answer comes back
+  (`record_response`), and only then. Until that answer, other misses for the object go to the origin too, unless
+  the CDN has the new `stampede_guard` (request collapsing, an origin shield): then they wait for the first answer,
+  and go to the origin themselves if it fails. A CDN hit counts as one read, stale if the object was written after
+  the edge filled it (as a cache-aside hit is).
+- **Tests:** `s3_a_cdn_fills_when_the_origin_answers_and_coalesces_only_with_a_guard` (a cold object behind a
+  200 ms origin: dozens of misses reach it without the guard, one with it);
+  `s3_cdn_hits_on_a_written_key_are_stale_reads`.
+- **Effect:** designs whose CDN takes a burst of misses on cold or expiring objects send more to the origin; designs
+  whose cached objects are also written count stale edge reads (diff report).

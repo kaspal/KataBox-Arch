@@ -12513,6 +12513,15 @@
               "type": "int"
             },
             "unit": "s"
+          },
+          {
+            "calibration": null,
+            "default": false,
+            "key": "stampede_guard",
+            "ty": {
+              "type": "bool"
+            },
+            "unit": "none"
           }
         ]
       },

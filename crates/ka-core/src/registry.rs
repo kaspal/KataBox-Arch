@@ -1711,7 +1711,13 @@ pub fn registry() -> Registry {
                 fl(F::Fastly),
                 fl(F::Akamai),
             ],
-            vec![int("ttl_s", 0.0, 604_800.0, 3600.0, Unit::S)],
+            vec![
+                int("ttl_s", 0.0, 604_800.0, 3600.0, Unit::S),
+                // S3 (0.5.0): request collapsing (an origin shield): concurrent misses for
+                // one object wait for the first one's answer instead of all going to the
+                // origin.
+                boolean("stampede_guard", false),
+            ],
         ),
         kind(
             K::Waf,

@@ -127,3 +127,75 @@ fn a_single_database_never_serves_stale_reads() {
     );
     assert_eq!(r.stale_reads, 0.0);
 }
+
+// --- S3 (0.5.0): CDN fills and stale edge copies ------------------------------------------
+
+fn edge_site(guard: bool, origin_ms: f64) -> ka_core::Design {
+    let mut cdn = node("cdn", K::Cdn, Flavour::Cloudfront, &[]);
+    cdn.props
+        .insert("stampede_guard".into(), ka_core::PropValue::Bool(guard));
+    design(
+        vec![
+            node("client", K::Client, Flavour::Web, &[]),
+            cdn,
+            node("app", K::App, Flavour::Go, &[("instances", 4.0)]),
+            node(
+                "db",
+                K::Sql,
+                Flavour::Postgresql,
+                &[("service_ms", origin_ms)],
+            ),
+        ],
+        vec![
+            edge("client", "cdn", Protocol::Http),
+            edge("client", "app", Protocol::Http),
+            edge("cdn", "app", Protocol::Http),
+            edge("app", "db", Protocol::Query),
+        ],
+    )
+}
+
+fn page(key_space: u64) -> ka_core::scenario::RequestType {
+    let mut t = rtype("page", 1.0, &["edge", "compute", "datastore"]);
+    t.cacheable = true;
+    t.key_space = key_space;
+    t
+}
+
+#[test]
+fn s3_a_cdn_fills_when_the_origin_answers_and_coalesces_only_with_a_guard() {
+    // One object, a cold edge and a 200 ms origin: every request in the first ~200 ms
+    // misses and goes to the origin, because the edge has nothing until the first answer
+    // comes back. With `stampede_guard` they wait for that one answer instead.
+    let mut s = scenario(1_000.0, 5.0, vec![page(1)]);
+    s.cold_caches = true;
+    let herd = run(&edge_site(false, 200.0), &s);
+    let guarded = run(&edge_site(true, 200.0), &s);
+    let origin = |r: &RunResult| r.nodes.iter().find(|n| n.id == "db").unwrap().served;
+    assert!(
+        origin(&herd) > 50.0,
+        "the herd reaches the origin: {}",
+        origin(&herd)
+    );
+    assert!(
+        origin(&guarded) < 5.0,
+        "one miss goes through: {}",
+        origin(&guarded)
+    );
+    assert_eq!(herd.errors, 0.0);
+    assert_eq!(guarded.errors, 0.0);
+}
+
+#[test]
+fn s3_cdn_hits_on_a_written_key_are_stale_reads() {
+    // Pages cached for an hour while their rows are edited: the edge serves the old copy.
+    let mut edit = rtype("edit", 0.1, &["compute", "datastore:write"]);
+    edit.key_space = 100;
+    let mut read = page(100);
+    read.share = 0.9;
+    let r = run(
+        &edge_site(false, 2.0),
+        &scenario(1_000.0, 20.0, vec![read, edit]),
+    );
+    assert!(r.stale_rate > 0.2, "{}", r.stale_rate);
+}

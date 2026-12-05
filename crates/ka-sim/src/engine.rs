@@ -74,6 +74,13 @@ enum Ev {
     Retry {
         r: u32,
     },
+    /// S3 (0.5.0): the miss a CDN with `stampede_guard` held this request behind ended:
+    /// filled, the edge answers it; otherwise it goes on to the origin itself.
+    CdnWake {
+        r: u32,
+        node: u32,
+        filled: bool,
+    },
     /// S8: rollout stage `stage` (1-based) of deploy or config push `chaos` reaches `node`
     /// (a config push stage: every node in stage `stage`'s Region; node = NONE).
     Stage {
@@ -229,6 +236,10 @@ struct Req {
     /// origin fails), and this request leads a coalesced miss (`stampede_guard`).
     stale_copy: bool,
     leads: bool,
+    /// S3 (0.5.0): the CDN this request missed, filled when the origin's answer comes back
+    /// (`record_response`), and whether it leads a coalesced miss there (`stampede_guard`).
+    cdn_fill: u32,
+    cdn_leads: bool,
 }
 
 /// S4: no job.
@@ -1047,6 +1058,17 @@ impl Engine {
                 self.reqs[r as usize].pending -= 1;
                 self.on_retry(r);
             }
+            Ev::CdnWake { r, node, filled } => {
+                self.reqs[r as usize].pending -= 1;
+                if self.reqs[r as usize].dead {
+                    self.maybe_free(r);
+                } else if filled {
+                    self.reads += self.c.weight;
+                    self.succeed_sync(r);
+                } else {
+                    self.hop_from(r, node);
+                }
+            }
             Ev::Stage { chaos, node, stage } => self.rollout_stage(chaos, node, stage),
             Ev::Noticed { chaos, node } => self.rollout_noticed(chaos, node),
             Ev::ConnTick => self.conn_tick(),
@@ -1183,6 +1205,8 @@ impl Engine {
             call_tries: 0,
             stale_copy: false,
             leads: false,
+            cdn_fill: NONE,
+            cdn_leads: false,
         };
         if let Some(i) = self.free.pop() {
             self.reqs[i as usize] = req;
@@ -2059,11 +2083,35 @@ impl Engine {
         if kind == ComponentKind::Cdn && self.c.types[ty].def.cacheable {
             let key = self.reqs[r as usize].key;
             if self.cache_hit(node, ty, key) {
+                // S3 (0.5.0): one read, answered by the edge: stale if the key was written
+                // after the edge filled it (a CDN keeps its copy for the TTL).
+                let w = self.c.weight;
+                self.reads += w;
+                if self.fill_before_write(node, ty, key) {
+                    self.stale_reads += w;
+                }
                 self.succeed_sync(r);
                 return;
             }
-            // The origin's answer fills the edge on its way back.
-            self.fill(node, ty, key);
+            // S3 (0.5.0): the origin's answer fills the edge on its way back
+            // (`record_response`), not the miss: until then, other misses for the key go to
+            // the origin too, unless the CDN coalesces them (`stampede_guard`).
+            self.reqs[r as usize].cdn_fill = node;
+            if self.c.nodes[node as usize].spec.stampede_guard {
+                let cache = self.caches[node as usize].as_mut().expect("cache state");
+                match cache.inflight.get_mut(&(ty as u16, key)) {
+                    Some(waiting) => {
+                        waiting.push(r);
+                        self.reqs[r as usize].pending += 1;
+                        self.reqs[r as usize].cdn_fill = NONE;
+                        return;
+                    }
+                    None => {
+                        cache.inflight.insert((ty as u16, key), Vec::new());
+                        self.reqs[r as usize].cdn_leads = true;
+                    }
+                }
+            }
         }
         if kind == ComponentKind::Ratelimit && !self.take_token(r, node) {
             self.shed(r);
@@ -3219,7 +3267,33 @@ impl Engine {
 
     // --- Outcomes ---------------------------------------------------------------------
 
+    /// S3 (0.5.0): the answer to a request that missed a CDN came back. Filled: the edge
+    /// keeps a copy, and the misses it held for the key are answered from it. Failed: no
+    /// copy, and they go to the origin themselves.
+    fn cdn_answered(&mut self, r: u32, filled: bool) {
+        let node = std::mem::replace(&mut self.reqs[r as usize].cdn_fill, NONE);
+        if node == NONE {
+            return;
+        }
+        let (ty, key) = (self.reqs[r as usize].ty, self.reqs[r as usize].key);
+        if filled {
+            self.fill(node, ty as usize, key);
+        }
+        if !std::mem::take(&mut self.reqs[r as usize].cdn_leads) {
+            return;
+        }
+        let waiting = self.caches[node as usize]
+            .as_mut()
+            .and_then(|c| c.inflight.remove(&(ty, key)))
+            .unwrap_or_default();
+        for x in waiting {
+            self.reqs[x as usize].pending -= 1;
+            self.push_req(self.now, Ev::CdnWake { r: x, node, filled }, x);
+        }
+    }
+
     fn record_response(&mut self, r: u32, at: u64) {
+        self.cdn_answered(r, true);
         let w = self.c.weight;
         let q = &mut self.reqs[r as usize];
         q.resp_sent = true;
@@ -3312,6 +3386,7 @@ impl Engine {
 
     fn fail(&mut self, r: u32) {
         let w = self.c.weight;
+        self.cdn_answered(r, false);
         self.end_call(r, false);
         if self.reqs[r as usize].leads {
             let fc = self.reqs[r as usize].fill_cache;
