@@ -1591,7 +1591,10 @@
       "invalid_design": "This design has problems the simulator can't run.",
       "too_many_nodes": "This design has more than 150 cards, more than a link may carry."
     },
-    "shared": "Shared design"
+    "shared": "Shared design",
+    "edit": "Edit",
+    "linkCopied": "Link copied",
+    "link": "Share link"
   },
   "why": {
     "title": "Why this verdict",

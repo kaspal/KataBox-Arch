@@ -1591,7 +1591,10 @@
       "invalid_design": "Este design tem problemas que o simulador não consegue executar.",
       "too_many_nodes": "Este design tem mais de 150 cartões, mais do que cabe em um link."
     },
-    "shared": "Design compartilhado"
+    "shared": "Design compartilhado",
+    "edit": "Editar",
+    "linkCopied": "Link copiado",
+    "link": "Link para compartilhar"
   },
   "why": {
     "title": "Por que este veredito",

@@ -4,7 +4,7 @@
 // browser's localStorage. Everything else (problems, files, user data) isn't in the viewer: it
 // throws `unavailable_web`, which the UI shows by its code.
 import type { AppError, AppInfo, Design, JsonValue, Registry, RunControl, RunInfo, RunResult } from "@/bindings";
-import { Viewer, parse_design, registry_json } from "@web/wasm/ka_web";
+import { Viewer, kbarch_bytes, parse_design, registry_json } from "@web/wasm/ka_web";
 
 // The desktop API's types (a type-only import: erased from the bundle, no Tauri code comes along).
 import type { Api as DesktopApi, RunOptions } from "../../desktop/src/lib/api";
@@ -77,6 +77,15 @@ const supported = {
   glossary: async () => [],
   kataboxLinks: async () => [],
   recentFiles: async () => [],
+  // F5: the payload of a share link, as on the desktop: the canonical `.kbarch` JSON (the same checks and
+  // serializer as Save, from the simulator compiled to wasm).
+  sharePayload: async (design: Design): Promise<string> => {
+    try {
+      return new TextDecoder().decode(kbarch_bytes(JSON.stringify(design)));
+    } catch (e) {
+      throw { code: "invalid_design", message: String(e) } satisfies AppError;
+    }
+  },
   startRun: async (design: Design, opts: RunOptions, onFrame: (frame: ArrayBuffer) => void): Promise<RunInfo> => {
     stopLive();
     const json = parse_design(new TextEncoder().encode(JSON.stringify(design)));

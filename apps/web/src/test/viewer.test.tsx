@@ -3,11 +3,14 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it, beforeEach } from "vitest";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { initI18n } from "@/i18n";
+import { unnamed as namedCheck } from "@/test/a11y";
 import { PrefsProvider } from "@/lib/prefs";
-import { shareLink } from "@/lib/share";
+import { readShareLink, shareLink } from "@/lib/share";
+import { useEditor } from "@/solve/store";
 import { initSync } from "@web/wasm/ka_web";
 import { ViewerApp } from "@web/ViewerApp";
 
@@ -24,7 +27,9 @@ function renderViewer() {
   return render(
     <QueryClientProvider client={qc}>
       <PrefsProvider>
-        <ViewerApp />
+        <TooltipProvider>
+          <ViewerApp />
+        </TooltipProvider>
       </PrefsProvider>
     </QueryClientProvider>,
   );
@@ -64,6 +69,41 @@ describe("the web viewer", () => {
     window.history.replaceState(null, "", "/#v1.AAAA");
     renderViewer();
     expect(await screen.findByTestId("web-error")).toHaveTextContent("Este enlace está dañado");
+  });
+
+  it("edits a design with the library, canvas and inspector, and shares it again (F5)", async () => {
+    initI18n("en");
+    const copied: string[] = [];
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async (s: string) => void copied.push(s) } });
+    renderViewer();
+    const viewer = await screen.findByTestId("web-viewer");
+    await waitFor(() => expect(screen.getByTestId("web-design-name")).not.toHaveTextContent(/^$/));
+    const before = useEditor.getState().doc.nodes.length;
+    fireEvent.click(screen.getByTestId("web-edit"));
+    const library = await screen.findByTestId("web-library");
+    expect(screen.getByTestId("web-inspector")).toBeInTheDocument();
+    // No Guide in the web: its links are gone.
+    expect(within(viewer).queryByText("Learn more")).toBeNull();
+    // Add a card from the library (a double click): the canvas asks for the flavour, then places and selects it.
+    fireEvent.doubleClick(within(library).getByRole("button", { name: /^Cache/ }));
+    const picker = await screen.findByTestId("floating-picker");
+    fireEvent.click(within(picker).getAllByRole("option")[0]!);
+    await waitFor(() => expect(useEditor.getState().doc.nodes.length).toBe(before + 1));
+    // Rename it in the inspector.
+    const label = await within(screen.getByTestId("web-inspector")).findByLabelText("Label");
+    fireEvent.change(label, { target: { value: "Edge cache" } });
+    fireEvent.blur(label);
+    // The inspector names its fields with <label for>: the desktop's check reads those.
+    expect(namedCheck(viewer)).toEqual([]);
+    // A new link carries the edited design, and the address bar shows it.
+    fireEvent.click(screen.getByTestId("web-share"));
+    await waitFor(() => expect(copied).toHaveLength(1));
+    expect(screen.getByTestId("web-share")).toHaveTextContent("Link copied");
+    expect(window.location.hash.startsWith("#v1.")).toBe(true);
+    expect(copied[0]!.endsWith(window.location.hash)).toBe(true);
+    const shared = JSON.parse(await readShareLink(copied[0]!));
+    expect(shared.nodes).toHaveLength(before + 1);
+    expect(shared.nodes.some((n: { label: string }) => n.label === "Edge cache")).toBe(true);
   });
 
   it("speaks Portuguese", async () => {
