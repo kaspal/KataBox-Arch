@@ -943,6 +943,18 @@ async resolveDesign(problemId: string) : Promise<Result<Design | null, AppError>
 }
 },
 /**
+ * F2: each request type's sample path in the run the editor would play, with each hop's
+ * latency (ADR 0028).
+ */
+async requestSequence(source: SequenceSource) : Promise<Result<RequestSequence, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("request_sequence", { source }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * The pattern library, in order (each with its template for the preview).
  */
 async listPatterns() : Promise<Result<PatternSummary[], AppError>> {
@@ -2868,6 +2880,7 @@ export type Registry = { categories: Category[]; kinds: KindSpec[]; meta: MetaSp
  * timeouts and circuit breaking off.
  */
 mesh_props: PropSpec[]; wiring: WiringTable; limits: Limits }
+export type RequestSequence = { types: SequenceType[] }
 export type RequestTypeBrief = { id: string; name: string | null; name_es: string | null; 
 /**
  * ADR 0026: Brazilian Portuguese; None when the content has none (show English).
@@ -3121,6 +3134,51 @@ same_flavour?: boolean;
  * Every matching card instead of the first (in id order).
  */
 all?: boolean }
+/**
+ * One hop of a request type's sample path.
+ */
+export type SequenceHop = { 
+/**
+ * Design node ids.
+ */
+from: string; to: string; 
+/**
+ * Publish, consume, or work after the answer left (no one waits on it).
+ */
+is_async: boolean; 
+/**
+ * Mean network latency of the hop over the whole run, in ms.
+ */
+net_ms: number; 
+/**
+ * Mean time from arriving at `to` to the end of its service (queue and service), in ms;
+ * `None` when no request of the type was served there (a cache hit or a drop ends it).
+ */
+at_ms: number | null }
+/**
+ * Which run to trace.
+ */
+export type SequenceSource = 
+/**
+ * The Sandbox design under a preset.
+ */
+{ type: "sandbox"; design: Design; preset: SandboxPreset } | 
+/**
+ * A design under one of a problem's tests.
+ */
+{ type: "test"; design: Design; problem_id: string; test_id: string }
+/**
+ * A request type's sample path: the hops of its first request that succeeded.
+ */
+export type SequenceType = { 
+/**
+ * The request type id (its names come with the brief or the sandbox preset).
+ */
+id: string; 
+/**
+ * Empty when no request of the type succeeded in the run.
+ */
+hops: SequenceHop[] }
 /**
  * How a flavour behaves as a server where it has no prop for it (ADR 0005, ADR 0006).
  */

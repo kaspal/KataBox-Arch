@@ -813,7 +813,9 @@
       "playing": "A execução está rodando.",
       "paused": "A execução está pausada.",
       "finished": "A execução terminou. A aba Métricas tem os resultados."
-    }
+    },
+    "sequence": "Sequência",
+    "sequenceLabel": "Mostrar a sequência de requisições desta execução"
   },
   "metrics": {
     "empty": "Execute o design para ver as métricas ao vivo.",
@@ -994,7 +996,9 @@
     "view": "Visão",
     "view2d": "2D",
     "viewIso": "Iso",
-    "busiest": "Mais ocupado: {{name}}"
+    "busiest": "Mais ocupado: {{name}}",
+    "sequence": "Sequência",
+    "sequenceLabel": "Mostrar a sequência de requisições desta execução"
   },
   "samples": {
     "steps_one": "{{count}} passo",
@@ -1801,6 +1805,20 @@
     "progressTitle": "Revisões",
     "retired_one": "{{count}} problema fez todas as revisões.",
     "retired_other": "{{count}} problemas fizeram todas as revisões."
+  },
+  "sequence": {
+    "title": "Sequência de uma requisição",
+    "description": "O caminho de cada tipo de requisição por este design na execução de {{run}}: os saltos da primeira requisição que teve sucesso, com tempos médios de toda a execução.",
+    "loading": "Repetindo a execução…",
+    "type": "Tipo de requisição",
+    "steps": "Saltos de {{type}}",
+    "hop": "{{from}} → {{to}}: {{net}} na rede",
+    "hopAsync": "{{from}} → {{to}} (ninguém espera): {{net}} na rede",
+    "at": "{{ms}} em {{card}}",
+    "none": "Nenhuma requisição de {{type}} teve sucesso nesta execução, então não há caminho para mostrar.",
+    "legend": "Setas contínuas são chamadas, com seu tempo de rede; setas tracejadas que voltam são respostas; setas tracejadas que avançam não esperam resposta. A barra numa linha de vida é o tempo que um cartão gastou com a requisição, entre fila e serviço.",
+    "sandboxRead": "Leitura",
+    "sandboxWrite": "Escrita"
   },
   "author": {
     "eyebrow": "Escreva um problema",

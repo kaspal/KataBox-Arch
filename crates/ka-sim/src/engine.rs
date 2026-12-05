@@ -250,6 +250,11 @@ struct Req {
     cdn_leads: bool,
     /// S4 (0.5.0): the first card a client's request reached (its answer's egress).
     first_hop: u32,
+    /// F2: when the request reached the card it is at (hop recording only).
+    arrived: u64,
+    /// F2: the hops it took so far, while its type has no sample path yet (hop recording
+    /// only; a fan-out copy carries its prefix).
+    path: Vec<HopStep>,
 }
 
 /// S4: no job.
@@ -489,6 +494,8 @@ pub struct Engine {
     max_mult: Vec<f64>,
     /// Forward hops recorded for the packet layer (live runs only; never read back).
     trace: Option<Vec<Packet>>,
+    /// F2: per-hop latency and one sample path per request type (never read back).
+    hops: Option<Hops>,
     /// The cards each chaos event hit (resolved when it starts).
     chaos_targets: Vec<Vec<u32>>,
     /// P0 `cache_nodes`: each target's node count before the event, restored at `for`.
@@ -578,6 +585,40 @@ const SEMANTIC_LOOKUP_MS: f64 = 15.0;
 /// S1: the connection model's step and its reconnect horizon (2 minutes of slots).
 const CONN_TICK_US: u64 = 100_000;
 const CONN_SLOTS: usize = 1200;
+
+/// F2: the longest sample path kept (a retry loop can't grow one without bound).
+const MAX_PATH: usize = 64;
+
+/// F2: one hop of a sample path.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct HopStep {
+    pub from: u32,
+    pub to: u32,
+    /// Publish, consume, or after the answer left.
+    pub is_async: bool,
+}
+
+/// F2: one hop's totals for a request type, weighted like every count in the result.
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub struct HopStat {
+    /// Times a request of the type took the hop.
+    pub sent: f64,
+    /// Network latency summed over those.
+    pub net_us: f64,
+    /// Times the card at its end finished serving one.
+    pub served: f64,
+    /// Time from arrival to the end of service (queue and service), summed over those.
+    pub at_us: f64,
+}
+
+/// F2: what hop recording collects (`Engine::set_hops`).
+#[derive(Debug, Clone, PartialEq)]
+pub struct Hops {
+    /// (type, from, to) → totals.
+    pub stats: BTreeMap<(u16, u32, u32), HopStat>,
+    /// Per type: the hops of its first request to succeed.
+    pub paths: Vec<Option<Vec<HopStep>>>,
+}
 
 /// One forward hop of a simulated request, for the live packet layer.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -790,6 +831,7 @@ impl Engine {
             reads: 0.0,
             max_mult,
             trace: None,
+            hops: None,
             chaos_targets: vec![Vec::new(); c.scenario.chaos.len()],
             cache_nodes_prev: vec![Vec::new(); c.scenario.chaos.len()],
             last_write: Vec::new(),
@@ -927,6 +969,20 @@ impl Engine {
     /// Record forward hops for the packet layer (live runs). Tracing never changes the run.
     pub fn set_trace(&mut self, on: bool) {
         self.trace = on.then(Vec::new);
+    }
+
+    /// F2: record each hop's latency per request type and the path of the first request of
+    /// each type that succeeds (the sequence view). Never changes the run.
+    pub fn set_hops(&mut self, on: bool) {
+        self.hops = on.then(|| Hops {
+            stats: BTreeMap::new(),
+            paths: vec![None; self.c.types.len()],
+        });
+    }
+
+    /// F2: what `set_hops` recorded.
+    pub fn hops(&self) -> Option<&Hops> {
+        self.hops.as_ref()
     }
 
     /// The hops recorded since the last call.
@@ -1272,6 +1328,8 @@ impl Engine {
             cdn_fill: NONE,
             cdn_leads: false,
             first_hop: NONE,
+            arrived: 0,
+            path: Vec::new(),
         };
         if let Some(i) = self.free.pop() {
             self.reqs[i as usize] = req;
@@ -1488,6 +1546,17 @@ impl Engine {
         let lat = hop_latency_us(&self.c, from, to, proto)
             + std::mem::take(&mut self.reqs[r as usize].extra_us);
         self.reqs[r as usize].from = from;
+        if let Some(h) = &mut self.hops {
+            let q = &mut self.reqs[r as usize];
+            let is_async = q.resp_sent || matches!(proto, Protocol::Publish | Protocol::Consume);
+            let w = self.c.weight;
+            let e = h.stats.entry((q.ty, from, to)).or_default();
+            e.sent += w;
+            e.net_us += w * lat as f64;
+            if h.paths[q.ty as usize].is_none() && q.path.len() < MAX_PATH {
+                q.path.push(HopStep { from, to, is_async });
+            }
+        }
         if let Some(trace) = &mut self.trace {
             let q = &self.reqs[r as usize];
             trace.push(Packet {
@@ -1577,6 +1646,7 @@ impl Engine {
         if self.reqs[r as usize].first_hop == NONE {
             self.reqs[r as usize].first_hop = node;
         }
+        self.reqs[r as usize].arrived = self.now;
         let from = self.reqs[r as usize].from;
         let unreachable = self.cut(from, node);
         if self.reqs[r as usize].phase == Phase::BrokerIn {
@@ -2060,6 +2130,12 @@ impl Engine {
 
     fn on_svc_done(&mut self, r: u32, node: u32, lane: u16) {
         let w = self.c.weight;
+        if let Some(h) = &mut self.hops {
+            let q = &self.reqs[r as usize];
+            let e = h.stats.entry((q.ty, q.from, node)).or_default();
+            e.served += w;
+            e.at_us += w * self.now.saturating_sub(q.arrived) as f64;
+        }
         self.nodes[node as usize].served += w;
         let units = w * self.bill_units(node, self.reqs[r as usize].ty as usize);
         if self.c.nodes[node as usize].kind == ComponentKind::Infer {
@@ -3412,6 +3488,7 @@ impl Engine {
     }
 
     fn succeed_sync(&mut self, r: u32) {
+        self.keep_path(r);
         self.record_response(r, self.now);
         let ty = self.reqs[r as usize].ty as usize;
         if self.c.types[ty].def.measure == Measure::Completion {
@@ -3427,7 +3504,19 @@ impl Engine {
         self.finish(r);
     }
 
+    /// F2: the first request of its type to succeed gives the type's sample path.
+    fn keep_path(&mut self, r: u32) {
+        if let Some(h) = &mut self.hops {
+            let q = &mut self.reqs[r as usize];
+            let slot = &mut h.paths[q.ty as usize];
+            if slot.is_none() && !q.path.is_empty() {
+                *slot = Some(std::mem::take(&mut q.path));
+            }
+        }
+    }
+
     fn complete_async(&mut self, r: u32) {
+        self.keep_path(r);
         if self.reqs[r as usize].job != NO_JOB {
             self.job_task_done(r);
         }

@@ -813,7 +813,9 @@
       "playing": "La ejecución está en marcha.",
       "paused": "La ejecución está en pausa.",
       "finished": "La ejecución ha terminado. La pestaña Métricas tiene los resultados."
-    }
+    },
+    "sequence": "Secuencia",
+    "sequenceLabel": "Mostrar la secuencia de peticiones de esta ejecución"
   },
   "metrics": {
     "empty": "Ejecuta el diseño para ver métricas en vivo.",
@@ -994,7 +996,9 @@
     "view": "Vista",
     "view2d": "2D",
     "viewIso": "Iso",
-    "busiest": "Más ocupado: {{name}}"
+    "busiest": "Más ocupado: {{name}}",
+    "sequence": "Secuencia",
+    "sequenceLabel": "Mostrar la secuencia de peticiones de esta ejecución"
   },
   "samples": {
     "steps_one": "{{count}} paso",
@@ -1801,6 +1805,20 @@
     "progressTitle": "Repasos",
     "retired_one": "{{count}} problema ha hecho todos sus repasos.",
     "retired_other": "{{count}} problemas han hecho todos sus repasos."
+  },
+  "sequence": {
+    "title": "Secuencia de una petición",
+    "description": "El camino de cada tipo de petición por este diseño en la ejecución de {{run}}: los saltos de su primera petición que tuvo éxito, con tiempos medios de toda la ejecución.",
+    "loading": "Repitiendo la ejecución…",
+    "type": "Tipo de petición",
+    "steps": "Saltos de {{type}}",
+    "hop": "{{from}} → {{to}}: {{net}} en la red",
+    "hopAsync": "{{from}} → {{to}} (nadie espera): {{net}} en la red",
+    "at": "{{ms}} en {{card}}",
+    "none": "Ninguna petición de {{type}} tuvo éxito en esta ejecución, así que no hay camino que mostrar.",
+    "legend": "Las flechas continuas son llamadas, con su tiempo de red; las discontinuas que vuelven son respuestas; las discontinuas que avanzan no esperan respuesta. La barra en una línea de vida es el tiempo que una tarjeta dedicó a la petición, entre cola y servicio.",
+    "sandboxRead": "Lectura",
+    "sandboxWrite": "Escritura"
   },
   "author": {
     "eyebrow": "Escribe un problema",
