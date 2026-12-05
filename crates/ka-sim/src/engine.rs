@@ -81,6 +81,11 @@ enum Ev {
         node: u32,
         filled: bool,
     },
+    /// S3 (0.5.0): a write to `key` at `at` is now `stale_after_s` old.
+    SeenWrite {
+        key: u64,
+        at: u64,
+    },
     /// S8: rollout stage `stage` (1-based) of deploy or config push `chaos` reaches `node`
     /// (a config push stage: every node in stage `stage`'s Region; node = NONE).
     Stage {
@@ -484,6 +489,9 @@ pub struct Engine {
     /// shared across request types: rank k is the same item for reads and writes. Empty
     /// until the first write.
     last_write: Vec<i64>,
+    /// S3 (0.5.0) bounded staleness: per key, its latest write at least `stale_after_s` old
+    /// (each write arrives here that much later, `Ev::SeenWrite`).
+    seen_write: Vec<i64>,
     /// Autoscaling: a decision waiting for its delay, per group.
     scale_pending: Vec<bool>,
     /// Network splits in progress.
@@ -774,6 +782,7 @@ impl Engine {
             chaos_targets: vec![Vec::new(); c.scenario.chaos.len()],
             cache_nodes_prev: vec![Vec::new(); c.scenario.chaos.len()],
             last_write: Vec::new(),
+            seen_write: Vec::new(),
             scale_pending: vec![false; c.scaling.len()],
             splits: Vec::new(),
             cdc_backlog: vec![VecDeque::new(); c.nodes.len()],
@@ -1059,6 +1068,13 @@ impl Engine {
             Ev::Retry { r } => {
                 self.reqs[r as usize].pending -= 1;
                 self.on_retry(r);
+            }
+            Ev::SeenWrite { key, at } => {
+                if self.seen_write.is_empty() {
+                    self.seen_write = vec![i64::MIN; TRACKED_KEYS as usize + 1];
+                }
+                let slot = &mut self.seen_write[key as usize];
+                *slot = (*slot).max(at as i64);
             }
             Ev::CdnWake { r, node, filled } => {
                 self.reqs[r as usize].pending -= 1;
@@ -2109,7 +2125,7 @@ impl Engine {
                 // after the edge filled it (a CDN keeps its copy for the TTL).
                 let w = self.c.weight;
                 self.reads += w;
-                if self.fill_before_write(node, ty, key) {
+                if !self.c.types[ty].def.immutable && self.fill_before_write(node, ty, key) {
                     self.stale_reads += w;
                 }
                 self.egress(node, ty);
@@ -2723,7 +2739,7 @@ impl Engine {
                     // One read, answered by the cache: stale if the key was written after
                     // the cache filled it (cache-aside doesn't invalidate).
                     self.reads += w;
-                    if self.fill_before_write(node, ty, key) {
+                    if !self.c.types[ty].def.immutable && self.fill_before_write(node, ty, key) {
                         self.stale_reads += w;
                     }
                     self.reqs[r as usize].hit_end = true;
@@ -2754,7 +2770,7 @@ impl Engine {
                     // One read, answered by the store: stale on a replica that hasn't caught
                     // up with the key's last write.
                     self.reads += w;
-                    if self.replica_behind(node, key) {
+                    if !self.c.types[ty].def.immutable && self.replica_behind(node, key) {
                         self.stale_reads += w;
                     }
                 }
@@ -3570,6 +3586,24 @@ impl Engine {
             self.last_write = vec![i64::MIN; TRACKED_KEYS as usize + 1];
         }
         self.last_write[key as usize] = self.now as i64;
+        let tau = self.c.scenario.stale_after_s;
+        if tau > 0.0 {
+            let at = self.now;
+            self.push(at + (tau * 1e6) as u64, Ev::SeenWrite { key, at });
+        }
+    }
+
+    /// The key's latest write a read must reflect: its last write, or with bounded
+    /// staleness its latest write at least `stale_after_s` old.
+    fn due_write_of(&self, key: u64) -> i64 {
+        if self.c.scenario.stale_after_s > 0.0 {
+            self.seen_write
+                .get(key as usize)
+                .copied()
+                .unwrap_or(i64::MIN)
+        } else {
+            self.last_write_of(key)
+        }
     }
 
     fn last_write_of(&self, key: u64) -> i64 {
@@ -3587,7 +3621,7 @@ impl Engine {
         if self.cluster_primary[cl as usize] == node {
             return false;
         }
-        let written = self.last_write_of(key);
+        let written = self.due_write_of(key);
         if written == i64::MIN {
             return false;
         }
@@ -3608,7 +3642,7 @@ impl Engine {
     /// Was the cached copy of `key` filled before the key's last write? (Tracked keys only:
     /// the analytic tail has no per-key fill times.)
     fn fill_before_write(&self, node: u32, ty: usize, key: u64) -> bool {
-        let written = self.last_write_of(key);
+        let written = self.due_write_of(key);
         if written == i64::MIN || key == 0 {
             return false;
         }

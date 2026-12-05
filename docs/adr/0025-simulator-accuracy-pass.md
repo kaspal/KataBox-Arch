@@ -57,6 +57,16 @@ never stale, however often the object changed.
   `s3_cdn_hits_on_a_written_key_are_stale_reads`.
 - **Effect:** designs whose CDN takes a burst of misses on cold or expiring objects send more to the origin; designs
   whose cached objects are also written count stale edge reads (diff report).
+- **Follow-up, from the re-tune:** counting edge copies exposed two things the strict rule ("a read is stale if it
+  misses any write") couldn't say. (1) **Bounded staleness:** Election Night's rule is "a page at most 5 seconds older
+  than the counts", and a wiki page may lag an edit by a moment; under the strict rule no edge copy of a page edited
+  every second is ever fresh. A problem may now set `stale_after_s`: a read is stale only if it misses a write made
+  more than that long before it. It is exact: each write reaches a per-key "due" time `stale_after_s` later (one
+  event per write, only when the bound is set), and cache, CDN and replica reads compare against it. 0 keeps the
+  strict rule. (2) **Immutable data:** keys are shared across request types, so a publish of package 7 made the CDN's
+  copy of tarball 7 look stale. A request type may set `immutable`: what it reads never changes once written, so no
+  copy of it is stale. Tests: `s3_bounded_staleness_counts_only_writes_older_than_the_bound`, and the immutable case
+  in `s3_cdn_hits_on_a_written_key_are_stale_reads`.
 
 ### S4 · Billing gaps
 Four prices the simulator left out, each found while authoring a problem that leaned on it.

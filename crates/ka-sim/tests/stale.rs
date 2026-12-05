@@ -195,7 +195,44 @@ fn s3_cdn_hits_on_a_written_key_are_stale_reads() {
     read.share = 0.9;
     let r = run(
         &edge_site(false, 2.0),
-        &scenario(1_000.0, 20.0, vec![read, edit]),
+        &scenario(1_000.0, 20.0, vec![read.clone(), edit.clone()]),
     );
     assert!(r.stale_rate > 0.2, "{}", r.stale_rate);
+    // Immutable objects (a published tarball) share key numbers with the writes but never
+    // change: their copies are never stale.
+    read.immutable = true;
+    let r = run(
+        &edge_site(false, 2.0),
+        &scenario(1_000.0, 20.0, vec![read, edit]),
+    );
+    assert_eq!(r.stale_rate, 0.0);
+}
+
+#[test]
+fn s3_bounded_staleness_counts_only_writes_older_than_the_bound() {
+    // Edge copies kept at most 5 s, on keys written about once a second: almost every hit
+    // misses a write, but none misses one older than 5 s.
+    let mut d = edge_site(false, 2.0);
+    d.nodes[1]
+        .props
+        .insert("ttl_s".into(), ka_core::PropValue::Number(5.0));
+    let mut edit = rtype("edit", 0.1, &["compute", "datastore:write"]);
+    edit.key_space = 100;
+    let mut read = page(100);
+    read.share = 0.9;
+    let mut s = scenario(1_000.0, 30.0, vec![read, edit]);
+    let strict = run(&d, &s);
+    s.stale_after_s = 5.0;
+    let bounded = run(&d, &s);
+    assert!(strict.stale_rate > 0.3, "{}", strict.stale_rate);
+    assert_eq!(bounded.stale_rate, 0.0);
+    // A bound shorter than the copies' age counts some of them again.
+    s.stale_after_s = 2.0;
+    let tight = run(&d, &s);
+    assert!(
+        tight.stale_rate > 0.05 && tight.stale_rate < strict.stale_rate,
+        "{} vs {}",
+        tight.stale_rate,
+        strict.stale_rate
+    );
 }

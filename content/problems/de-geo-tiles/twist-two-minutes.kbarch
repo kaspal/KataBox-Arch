@@ -28,7 +28,8 @@
         "y": 0
       },
       "props": {
-        "ttl_s": 600
+        "ttl_s": 600,
+        "stampede_guard": true
       },
       "group_id": null
     },

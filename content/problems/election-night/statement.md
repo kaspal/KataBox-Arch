@@ -25,7 +25,7 @@ Requests reach your Results service, an App Server, through an edge if you want 
 - **Refresh a results page** (99%). Building a page takes the Results service about 80 ms: it reads the counts from the database and renders the totals, the percentages and the map. There are 4,000 pages, and the national and big-state pages get most of the refreshes. A finished page is cacheable, so a CDN can serve it.
 - **A county reports new counts** (1%). The Results service takes the new counts, and they are written to the database, by the service itself or by a Worker behind a queue. Latency is measured until the counts are written. Big counties report often, so the busiest pages change many times a minute.
 
-A read is stale when it is answered from a copy made before the page's latest counts were written: a cache in front of the database, or a database replica that hasn't caught up. The simulator doesn't count a CDN's copies, so the 5-second rule for them is yours to keep.
+A read is stale when it is answered from a copy that misses counts written more than 5 seconds earlier: a CDN's copy, a cache in front of the database, or a database replica that hasn't caught up.
 
 ## The tests
 

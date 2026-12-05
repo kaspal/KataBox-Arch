@@ -7,6 +7,8 @@ title_es = "Resultados de la noche electoral"
 teaches = "Absorb a refresh storm with a CDN whose TTL is a few seconds: the origin builds each page once per TTL however many people refresh it, and the numbers stay fresh"
 teaches_es = "Absorber una tormenta de recargas con una CDN cuyo TTL es de unos pocos segundos: el origen construye cada página una vez por TTL por mucha gente que la recargue, y las cifras siguen frescas"
 tags = ["cdn", "bursts", "freshness", "read-heavy"]
+# S3 (0.5.0) bounded staleness: a read is stale only if it misses a write more than 5 s old.
+stale_after_s = 5
 
 [nfr]
 peak_rps = 500

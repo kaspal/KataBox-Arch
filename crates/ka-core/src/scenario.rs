@@ -113,6 +113,11 @@ pub struct RequestType {
     pub series: f64,
     #[serde(default, skip_serializing_if = "is_zero")]
     pub span_h: f64,
+    /// S3 (0.5.0): what this type reads never changes once written (a published tarball,
+    /// a content-addressed blob), so no copy of it is ever stale, whatever other types write
+    /// under the same key numbers.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub immutable: bool,
 }
 
 /// M8: a graph traversal.
@@ -780,6 +785,10 @@ pub struct Scenario {
     /// M10.
     #[serde(default, skip_serializing_if = "is_false")]
     pub replication_loss: bool,
+    /// S3 (0.5.0) bounded staleness: a read counts as stale only if it misses a write made
+    /// more than this many seconds before it. 0: any write it misses (the behaviour before).
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub stale_after_s: f64,
 }
 
 fn is_false(v: &bool) -> bool {
