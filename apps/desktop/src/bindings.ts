@@ -943,6 +943,18 @@ async resolveDesign(problemId: string) : Promise<Result<Design | null, AppError>
 }
 },
 /**
+ * F4: a `.kbarch` file dropped on the window, by its name and text (never a path); it
+ * opens unsaved (ADR 0030).
+ */
+async openDropped(name: string, text: string) : Promise<Result<Design, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("open_dropped", { name, text }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * F2: each request type's sample path in the run the editor would play, with each hop's
  * latency (ADR 0028).
  */

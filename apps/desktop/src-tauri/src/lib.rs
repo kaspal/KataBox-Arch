@@ -672,6 +672,18 @@ async fn daily_time(state: State<'_, AppState>, today: String, seconds: u32) -> 
     state.app()?.daily_time(&today, seconds).await
 }
 
+/// F4: a `.kbarch` file dropped on the window, by its name and text (never a path); it
+/// opens unsaved (ADR 0030).
+#[tauri::command]
+#[specta::specta]
+async fn open_dropped(
+    state: State<'_, AppState>,
+    name: String,
+    text: String,
+) -> Res<ka_core::Design> {
+    state.app()?.open_dropped(&name, &text)
+}
+
 /// F2: each request type's sample path in the run the editor would play, with each hop's
 /// latency (ADR 0028).
 #[tauri::command]
@@ -1734,6 +1746,7 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         request_sequence,
         daily_kata,
         daily_time,
+        open_dropped,
         list_patterns,
         pattern,
         set_pattern_read,

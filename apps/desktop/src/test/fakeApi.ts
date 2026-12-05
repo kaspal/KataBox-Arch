@@ -5,7 +5,7 @@ import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppEr
 import { emptyDraft } from "@/test/fakeAuthor";
 import { FAKE_BRIEF, FAKE_REFERENCE, fakeJudgement } from "@/test/fakeProblems";
 import { fakeFrames } from "@/test/fakeFrames";
-import { FAKE_SAMPLE, FAKE_SAMPLE_SUMMARY } from "@/test/fakeSamples";
+import { FAKE_SAMPLE, FAKE_SAMPLE_SUMMARY, ONE } from "@/test/fakeSamples";
 import { FAKE_DRILLS, FAKE_QUIZ, FAKE_FLOW, FAKE_GUIDE, FAKE_NUMBERS, FAKE_PATTERN, FAKE_TEMPLATE, FAKE_TERMS } from "@/test/fakeGuide";
 import type { Api, FramesRequest, RunOptions } from "@/lib/api";
 import fixture from "@/test/fixtures/registry.json";
@@ -547,6 +547,7 @@ export function createFakeApi(opts: FakeOptions = {}) {
     resolveDesign: vi.fn(async (): Promise<Design | null> => FAKE_REFERENCE),
     dailyKata: vi.fn(async (): Promise<DailyKata> => structuredClone(opts.daily ?? FAKE_DAILY)),
     dailyTime: vi.fn(async () => null),
+    openDropped: vi.fn(async (): Promise<Design> => structuredClone(ONE)),
     // F2: one "read" type whose path follows the design's edges in order.
     requestSequence: vi.fn(
       async (source: SequenceSource): Promise<RequestSequence> => ({
