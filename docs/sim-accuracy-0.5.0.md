@@ -178,6 +178,12 @@ behind it), so the base reference's slow-bucket worst rose to 55% and this twist
 600 s passes (tested at 1,800 s, worst 58%) but breaks the statement's 10-minute render, and a looser p95 would
 weaken the "a CDN hides a slow bucket" lesson. **Flagged for the maintainer.**
 
+**Found by the release's 20-seed run over everything** (`m8-guard/r050-*`): live-streaming · origin-down held
+9/20 since S3 (raid errors 0.100–0.109% against 0.1%). Validate's seed 0 passed, so the S3 guard didn't show it.
+Since S3 a CDN miss fills only from the origin's answer, so while the bucket is down every segment nobody fetched
+before fails, and no card in the route can avoid that. The twist now allows 99.8% availability and says why in its
+brief (EN/ES), as other outage twists do: 20/20, worst 54%.
+
 ## S6 · Request batching; three gaps recorded (ADR 0025)
 **Change:** a Background Worker can group its object-storage writes (`batch_items`, `batch_wait_ms`): one PUT per
 batch, and each result waits a uniform share of the flush bound. Default 1 (off), its own random stream.
