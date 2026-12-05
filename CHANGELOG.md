@@ -6,6 +6,34 @@ All notable changes to KataBox Arch are recorded in this file. The format follow
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-05
+
+Quality fixes. The simulator and the judge are unchanged; four problems were re-tuned or gained a cost challenge, and
+every other problem grades exactly as in 0.4.0.
+
+### Added
+- **Story page:** the chapter map, larger, with each chapter's title and a progress bar; every chapter has its own
+  picture of the link shortener at that point in its growth.
+- **Automatic backups on exit** too: when a backup folder is set and one is due, closing the app writes it (the same
+  schedule as at start, so many restarts in a day still write one).
+- **Cost challenges** for Read-Heavy Wiki (no CDN: in the simulator bandwidth isn't billed, so origin servers with a
+  cache carry the spike for a fraction of the CDN's request price) and Backfill Beside the Live Stream (a cheaper
+  warehouse, with the priority that makes it work).
+
+### Changed
+- **Billing Events, Exactly Once:** a larger reference (10 ClickHouse nodes, 80 partitions, 80 Flink slots) with room
+  in the retry storm on every seed; budget $4,000 → $4,900, twist budgets to match.
+- **The Warehouse Goes Down:** the outage tests run 40 minutes (as its twists do), so their p95 measures the ordinary
+  path instead of the outage's retry waits; the catch-up is still judged 50 s after the warehouse is back.
+- **Decision guides:** each problem chip shows one key piece, drawn large enough to read.
+- **Security:** `cargo deny check` runs every section (advisories, bans, licences, sources) in CI. Updated time, url
+  and plist (with quick-xml); the remaining advisories are recorded in `deny.toml` with a reason and a review date.
+
+### Fixed
+- Editorial costs in Backfill Beside the Live Stream and Billing Events, Exactly Once (they predated the Flink price
+  change), and the "no cost challenge" claims in Read-Heavy Wiki and Backfill Beside the Live Stream.
+- Desktop dev builds no longer take hours after a content change (the build script compiles optimized).
+
 ## [0.4.0] - 2026-11-30
 
 Eight new ways to practise: see your runs on a cost vs latency chart, learn the numbers with flashcards, export a
