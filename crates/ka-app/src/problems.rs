@@ -643,14 +643,7 @@ impl App {
         r.statement_pt = if tw.brief_pt.is_empty() || row.statement_pt.is_empty() {
             String::new()
         } else {
-            format!(
-                "## E se…?
-
-{}
-
-{}",
-                tw.brief_pt, row.statement_pt
-            )
+            format!("## E se…?\n\n{}\n\n{}", tw.brief_pt, row.statement_pt)
         };
         r.challenge_ratio = None;
         if let Some(reference) = reference {

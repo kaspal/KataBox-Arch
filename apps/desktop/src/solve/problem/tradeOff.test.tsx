@@ -23,6 +23,7 @@ const data = (runs: SubmissionSummary[], solved: boolean): TradeOff => ({
   problem_id: "url-shortener",
   title: "URL Shortener",
   title_es: "Acortador de URLs",
+  title_pt: null,
   budget_usd: 2000,
   p95_ms: 100,
   p99_ms: null,

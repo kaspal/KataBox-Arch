@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
 import { describeError } from "@/lib/errors";
+import { contentLang, pick } from "@/lib/lang";
 import { useProblemBrief } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 import { kindName } from "@/solve/registry";
@@ -226,7 +227,6 @@ export function InterviewPage() {
   const phase = useInterview((s) => s.phase);
   const rubric = useInterview((s) => s.rubric);
   const navigate = useNavigate();
-  const es = i18n.language.startsWith("es");
   // Arriving here starts this problem's interview (unless it is already under way).
   useEffect(() => {
     if (active !== id) useInterview.getState().start(id, Date.now());
@@ -239,7 +239,7 @@ export function InterviewPage() {
       </Page>
     );
   }
-  const title = brief.data ? (es ? brief.data.summary.title_es : brief.data.summary.title_en) : "…";
+  const title = brief.data ? pick(contentLang(i18n.language), brief.data.summary.title_en, brief.data.summary.title_es, brief.data.summary.title_pt) : "…";
   return (
     <Page title={t("interview.titleFor", { title })} actions={phase !== "debrief" && active === id ? <ClockBadge /> : undefined}>
       {active !== id ? (

@@ -13,6 +13,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState, Page } from "@/components/Page";
 import { describeError } from "@/lib/errors";
+import { contentLang, pick } from "@/lib/lang";
 import { useEstimateStatuses, useProblems, useProgress } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 import { familyOf, groupTags, parseTags } from "@/pages/tagFamilies";
@@ -25,10 +26,12 @@ const DIFFICULTIES: Difficulty[] = ["easy", "medium", "hard"];
 export function useLocalized() {
   const { i18n } = useTranslation();
   const es = i18n.language.startsWith("es");
+  const lang = contentLang(i18n.language);
   return {
     es,
-    title: (p: { title_en: string; title_es: string }) => (es ? p.title_es : p.title_en),
-    teaches: (p: { teaches_en: string; teaches_es: string }) => (es ? p.teaches_es : p.teaches_en),
+    lang,
+    title: (p: { title_en: string; title_es: string; title_pt?: string | null }) => pick(lang, p.title_en, p.title_es, p.title_pt),
+    teaches: (p: { teaches_en: string; teaches_es: string; teaches_pt?: string | null }) => pick(lang, p.teaches_en, p.teaches_es, p.teaches_pt),
   };
 }
 
@@ -260,7 +263,7 @@ export function ProblemsPage() {
       (selected.length === 0 || p.tags.some((g) => selected.includes(g))) &&
       (!challengeOnly || p.challenge !== null) &&
       (source === "all" || (source === "packs") === (p.pack !== null)) &&
-      (!q || normalise(`${p.title_en} ${p.title_es} ${p.teaches_en} ${p.teaches_es} ${p.tags.join(" ")}`).includes(q)),
+      (!q || normalise(`${p.title_en} ${p.title_es} ${p.title_pt ?? ""} ${p.teaches_en} ${p.teaches_es} ${p.tags.join(" ")}`).includes(q)),
   );
   const hasPacks = all.some((p) => p.pack !== null);
   const unsolved = all.filter((p) => p.status !== "solved");

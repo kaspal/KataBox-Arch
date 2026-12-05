@@ -1200,6 +1200,10 @@ export type AlertRule = (
  */
 { metric: "down"; kind: ComponentKind }) & { id: string; name: string; name_es: string; 
 /**
+ * ADR 0026: the Brazilian Portuguese twin (English when absent; the UI reads it as is).
+ */
+name_pt?: string | null; 
+/**
  * Fires when the metric is above this (Down ignores it).
  */
 above?: number; 
@@ -1697,7 +1701,19 @@ export type ChapterView = { id: string; number: number;
 /**
  * The problem to open: `story--<chapter>`.
  */
-problem_id: string; title: string; title_es: string; headline: string; headline_es: string; brief: string; brief_es: string; 
+problem_id: string; title: string; title_es: string; 
+/**
+ * ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+ */
+title_pt: string | null; headline: string; headline_es: string; 
+/**
+ * ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+ */
+headline_pt: string | null; brief: string; brief_es: string; 
+/**
+ * ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+ */
+brief_pt: string | null; 
 /**
  * "locked", "open", "attempted" or "solved".
  */
@@ -1949,7 +1965,19 @@ export type DrillAction = { at_s: number; mitigation: string }
 /**
  * What the player sees before and during a drill: never the incidents themselves.
  */
-export type DrillBriefing = { id: string; number: number; title: string; title_es: string; brief: string; brief_es: string; runbook: string; runbook_es: string; duration_s: number; alerts: AlertRule[]; mitigations: MitigationDef[]; design: Design; 
+export type DrillBriefing = { id: string; number: number; title: string; title_es: string; 
+/**
+ * ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+ */
+title_pt: string | null; brief: string; brief_es: string; 
+/**
+ * ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+ */
+brief_pt: string | null; runbook: string; runbook_es: string; 
+/**
+ * ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+ */
+runbook_pt: string | null; duration_s: number; alerts: AlertRule[]; mitigations: MitigationDef[]; design: Design; 
 /**
  * The seed of the next play (each play's onset differs).
  */
@@ -1999,7 +2027,11 @@ export type DrillSecond = { t: number; requests: number; errors: number; p95_ms:
  * Busiest card of each kind the alerts watch, and whether one is down.
  */
 busy: ([ComponentKind, number])[]; down: ComponentKind[] }
-export type DrillSummary = { id: string; number: number; title: string; title_es: string; outage: string; plays: number; best: number | null }
+export type DrillSummary = { id: string; number: number; title: string; title_es: string; 
+/**
+ * ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+ */
+title_pt: string | null; outage: string; plays: number; best: number | null }
 export type Edge = { id: string; from: string; to: string; protocol: Protocol }
 export type EstimateCheck = { ok: boolean; closeness: Closeness; answer: number; 
 /**
@@ -2369,7 +2401,11 @@ export type MitigationDef = (
  * `share` of the incoming traffic is turned away at the edge (counted as failed
  * requests in the score), for `for` seconds (to the end when absent).
  */
-{ do: "shed"; share: number; for?: number | null }) & { id: string; name: string; name_es: string }
+{ do: "shed"; share: number; for?: number | null }) & { id: string; name: string; name_es: string; 
+/**
+ * ADR 0026: the Brazilian Portuguese twin (English when absent; the UI reads it as is).
+ */
+name_pt?: string | null }
 /**
  * H2: a hosted model's account limits, set by the problem (the tier its statement names):
  * every hosted Model Inference card of this flavour gets them, whatever its own props say.
@@ -2631,7 +2667,11 @@ p99_ms: number | null;
 /**
  * What the latency limits measure: the answer, the finished async work, or both.
  */
-judged_on: LatencyMeasure; statement_en: string; statement_es: string; request_types: RequestTypeBrief[]; externals: ExternalBrief[]; 
+judged_on: LatencyMeasure; statement_en: string; statement_es: string; 
+/**
+ * ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+ */
+statement_pt: string | null; request_types: RequestTypeBrief[]; externals: ExternalBrief[]; 
 /**
  * H2: hosted model limits the problem pins (shown read-only on those cards).
  */
@@ -2639,7 +2679,15 @@ model_limits: ModelLimit[]; tests: TestBrief[];
 /**
  * Unlocked tiers (0–3) and their text.
  */
-hints_unlocked: number; hints_en: string[]; hints_es: string[]; solved: boolean; editorial_en: string | null; editorial_es: string | null; reference: Design | null; 
+hints_unlocked: number; hints_en: string[]; hints_es: string[]; 
+/**
+ * ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+ */
+hints_pt: string[] | null; solved: boolean; editorial_en: string | null; editorial_es: string | null; 
+/**
+ * ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+ */
+editorial_pt: string | null; reference: Design | null; 
 /**
  * The reference's monthly cost and first-test p95, once solved (the cost vs speed chart).
  */
@@ -2669,7 +2717,15 @@ updated_at?: number }
  * kind `points` (no schema change, so installed packs' databases keep opening).
  */
 export type ProblemPoints = { reference: DesignPoint; naive: DesignPoint }
-export type ProblemSummary = { id: string; number: number; set: number; difficulty: Difficulty; title_en: string; title_es: string; teaches_en: string; teaches_es: string; tags: string[]; 
+export type ProblemSummary = { id: string; number: number; set: number; difficulty: Difficulty; title_en: string; title_es: string; 
+/**
+ * ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+ */
+title_pt: string | null; teaches_en: string; teaches_es: string; 
+/**
+ * ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+ */
+teaches_pt: string | null; tags: string[]; 
 /**
  * None until a submission; then "attempted" or "solved".
  */
@@ -2790,7 +2846,11 @@ export type Registry = { categories: Category[]; kinds: KindSpec[]; meta: MetaSp
  * timeouts and circuit breaking off.
  */
 mesh_props: PropSpec[]; wiring: WiringTable; limits: Limits }
-export type RequestTypeBrief = { id: string; name: string | null; name_es: string | null; share: number }
+export type RequestTypeBrief = { id: string; name: string | null; name_es: string | null; 
+/**
+ * ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+ */
+name_pt: string | null; share: number }
 export type Role = "primary" | "replica" | "any"
 /**
  * How a request type moves through the design, as the editor offers it.
@@ -3117,6 +3177,10 @@ speed?: number }
  */
 export type StoryLink = { id: string; title: string; title_es: string; 
 /**
+ * ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+ */
+title_pt: string | null; 
+/**
  * Watched (a lesson) or played (a game day).
  */
 done: boolean }
@@ -3137,7 +3201,15 @@ focus?: string[];
  * None: fit the design (or the focused cards).
  */
 camera?: Camera | null; run?: StepRun | null; callout?: Callout | null }
-export type StoryView = { id: string; title: string; title_es: string; intro: string; intro_es: string; chapters: ChapterView[]; solved: number }
+export type StoryView = { id: string; title: string; title_es: string; 
+/**
+ * ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+ */
+title_pt: string | null; intro: string; intro_es: string; 
+/**
+ * ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+ */
+intro_pt: string | null; chapters: ChapterView[]; solved: number }
 /**
  * One student's row in the results table (cells in the assignment's problem order).
  */
@@ -3153,7 +3225,11 @@ export type SubmitResult = { submission_id: number; judgement: Judgement;
  * The problem was solved by this submission for the first time.
  */
 first_solve: boolean; best_score: number }
-export type TestBrief = { id: string; name: string; name_es: string; hidden: boolean; duration_s: number; 
+export type TestBrief = { id: string; name: string; name_es: string; 
+/**
+ * ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+ */
+name_pt: string | null; hidden: boolean; duration_s: number; 
 /**
  * The test's own availability limit, when it differs from the problem's (visible
  * tests only; a hidden test's limits show in Results after its verdict).
@@ -3181,7 +3257,11 @@ replay_at_s: number | null; seed: number }
  * N1: a problem's cost vs latency chart. Every judged run (submission) on the first test,
  * the limits it is judged against, and once solved the reference and naive designs.
  */
-export type TradeOff = { problem_id: string; title: string; title_es: string; budget_usd: number; 
+export type TradeOff = { problem_id: string; title: string; title_es: string; 
+/**
+ * ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+ */
+title_pt: string | null; budget_usd: number; 
 /**
  * The first test's limits (the problem's, unless the test overrides them).
  */
@@ -3207,9 +3287,17 @@ export type TwistBrief = {
  */
 id: string; title: string; title_es: string; 
 /**
+ * ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+ */
+title_pt: string | null; 
+/**
  * What changes; only once the problem is solved.
  */
-brief: string | null; brief_es: string | null; locked: boolean; 
+brief: string | null; brief_es: string | null; 
+/**
+ * ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+ */
+brief_pt: string | null; locked: boolean; 
 /**
  * "attempted" or "solved", when tried.
  */

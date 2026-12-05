@@ -32,9 +32,9 @@ pub struct AlertRule {
     pub id: String,
     pub name: String,
     pub name_es: String,
-    /// ADR 0026: the Brazilian Portuguese twin (English when empty).
-    #[serde(default, skip_serializing_if = "String::is_empty")]
-    pub name_pt: String,
+    /// ADR 0026: the Brazilian Portuguese twin (English when absent; the UI reads it as is).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub name_pt: Option<String>,
     #[serde(flatten)]
     pub metric: AlertMetric,
     /// Fires when the metric is above this (Down ignores it).
@@ -79,9 +79,9 @@ pub struct MitigationDef {
     pub id: String,
     pub name: String,
     pub name_es: String,
-    /// ADR 0026: the Brazilian Portuguese twin (English when empty).
-    #[serde(default, skip_serializing_if = "String::is_empty")]
-    pub name_pt: String,
+    /// ADR 0026: the Brazilian Portuguese twin (English when absent; the UI reads it as is).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub name_pt: Option<String>,
     #[serde(flatten)]
     pub effect: MitigationEffect,
 }

@@ -12,6 +12,7 @@ import { RelatedInKatabox } from "@/guide/RelatedInKatabox";
 import { formatMs, percentileLabel } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
+import { contentLang, pick, pickList } from "@/lib/lang";
 import { queryKeys, useDrills, useEstimateStatuses, useTradeOff } from "@/lib/queries";
 import { EstimateDrill } from "@/practice/EstimateDrill";
 import { DifficultyBadge, problemNumber, StatusMark, useLocalized } from "@/pages/Problems";
@@ -120,7 +121,7 @@ export function BriefPanel({ brief }: { brief: ProblemBrief }) {
   const n0 = new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 0 });
   const pct = new Intl.NumberFormat(i18n.language, { style: "percent", maximumFractionDigits: 2 });
   const usd = new Intl.NumberFormat(i18n.language, { style: "currency", currency: "USD", maximumFractionDigits: 0 });
-  const hints = loc.es ? brief.hints_es : brief.hints_en;
+  const hints = pickList(loc.lang, brief.hints_en, brief.hints_es, brief.hints_pt);
   // A Find-the-flaw drill (M5.3) runs as the problem `flaw--<id>`: no difficulty, no topic.
   const drill = p.id.startsWith("flaw--");
   // An outage replay (M10) runs as the problem `outage--<id>`.
@@ -139,7 +140,7 @@ export function BriefPanel({ brief }: { brief: ProblemBrief }) {
         </div>
         {drill ? <p className="text-xs text-muted-foreground">{t("flaws.task")}</p> : replay ? <p className="text-xs text-muted-foreground">{t("replays.task")}</p> : <p className="text-xs text-muted-foreground">{t("brief.teaches", { what: loc.teaches(p) })}</p>}
       </div>
-      <Markdown trust={trust}>{loc.es ? brief.statement_es : brief.statement_en}</Markdown>
+      <Markdown trust={trust}>{pick(loc.lang, brief.statement_en, brief.statement_es, brief.statement_pt)}</Markdown>
       <Section title={t("brief.targets")}>
         <div className="grid grid-cols-2 gap-2">
           <Stat label={t("brief.peak")} value={`${n0.format(brief.nfr.peak_rps)} ${t("units.rps")}`} />
@@ -170,7 +171,7 @@ export function BriefPanel({ brief }: { brief: ProblemBrief }) {
         <ul className="space-y-1 text-sm">
           {brief.request_types.map((r) => (
             <li key={r.id} className="flex justify-between gap-2">
-              <span>{(loc.es ? r.name_es : r.name) ?? r.id}</span>
+              <span>{pick(loc.lang, r.name, r.name_es, r.name_pt) ?? r.id}</span>
               <span className="font-mono tabular-nums text-muted-foreground">{pct.format(r.share)}</span>
             </li>
           ))}
@@ -195,7 +196,7 @@ export function BriefPanel({ brief }: { brief: ProblemBrief }) {
         <ul className="space-y-1 text-sm" data-testid="tests">
           {brief.tests.map((x) => (
             <li key={x.id} className="flex items-center justify-between gap-2">
-              <span>{loc.es ? x.name_es : x.name}</span>
+              <span>{pick(loc.lang, x.name, x.name_es, x.name_pt)}</span>
               {x.hidden ? (
                 <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
                   <Lock aria-hidden className="size-3" />
@@ -228,9 +229,9 @@ export function BriefPanel({ brief }: { brief: ProblemBrief }) {
       </Section>
       <RunsSection brief={brief} />
       <TwistsSection brief={brief} />
-      {brief.solved && (loc.es ? brief.editorial_es : brief.editorial_en) && (
+      {brief.solved && pick(loc.lang, brief.editorial_en, brief.editorial_es, brief.editorial_pt) && (
         <Section title={t("brief.editorial")}>
-          <Markdown trust={trust}>{(loc.es ? brief.editorial_es : brief.editorial_en) ?? ""}</Markdown>
+          <Markdown trust={trust}>{pick(loc.lang, brief.editorial_en, brief.editorial_es, brief.editorial_pt) ?? ""}</Markdown>
         </Section>
       )}
     </div>
@@ -282,7 +283,7 @@ function EstimateFirst({ problemId }: { problemId: string }) {
  * problem of its own (`<problem>~<twist>`) starting from your best accepted design. */
 function TwistsSection({ brief }: { brief: ProblemBrief }) {
   const { t, i18n } = useTranslation();
-  const es = i18n.language.startsWith("es");
+  const lang = contentLang(i18n.language);
   if (brief.twists.length === 0) return null;
   return (
     <Section title={t("twists.title")}>
@@ -293,7 +294,7 @@ function TwistsSection({ brief }: { brief: ProblemBrief }) {
             <div className="flex items-center justify-between gap-2">
               <span className="flex items-center gap-2 font-semibold">
                 {tw.locked ? <Lock aria-hidden className="size-4 text-muted-foreground" /> : <GitBranch aria-hidden className="size-4 text-primary" />}
-                {es ? tw.title_es : tw.title}
+                {pick(lang, tw.title, tw.title_es, tw.title_pt)}
               </span>
               {tw.status === "solved" && (
                 <span className="inline-flex items-center gap-1 text-xs font-semibold text-green">
@@ -304,7 +305,7 @@ function TwistsSection({ brief }: { brief: ProblemBrief }) {
             </div>
             {!tw.locked && (
               <>
-                <p className="mt-1 text-sm text-muted-foreground">{(es ? tw.brief_es : tw.brief) ?? ""}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{pick(lang, tw.brief, tw.brief_es, tw.brief_pt) ?? ""}</p>
                 <Link to="/problems/$id" params={{ id: tw.id }} className="mt-2 inline-flex text-sm font-medium text-primary hover:underline" data-testid="twist-open">
                   {t(tw.status ? "twists.continue" : "twists.start")}
                 </Link>

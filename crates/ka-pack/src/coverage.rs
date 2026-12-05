@@ -73,7 +73,7 @@ pub fn pt_missing(root: &Path, registry: &Registry) -> Result<Vec<String>, Vec<I
                 place,
                 &format!("alerts.{}.name_pt", a.id),
                 &a.name_es,
-                &a.name_pt,
+                a.name_pt.as_deref().unwrap_or(""),
             );
         }
         for m in &d.mitigations {
@@ -81,7 +81,7 @@ pub fn pt_missing(root: &Path, registry: &Registry) -> Result<Vec<String>, Vec<I
                 place,
                 &format!("mitigations.{}.name_pt", m.id),
                 &m.name_es,
-                &m.name_pt,
+                m.name_pt.as_deref().unwrap_or(""),
             );
         }
     }

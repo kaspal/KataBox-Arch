@@ -12,10 +12,11 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Markdown } from "@/components/Markdown";
 import { formatMs, percentileLabel } from "@/lib/format";
+import { contentLang, pickList } from "@/lib/lang";
 import { cn } from "@/lib/utils";
 import { CompareButton } from "@/solve/compare/CompareButton";
 import { useUnlockHint } from "@/solve/problem/BriefPanel";
-import { useProblemMode } from "@/solve/problem/context";
+import { useProblemMode, useTestName } from "@/solve/problem/context";
 import { flavourName, kindName } from "@/solve/registry";
 import { useEditor } from "@/solve/store";
 
@@ -56,7 +57,7 @@ function ScoreBar({ label, value, max }: { label: string; value: number; max: nu
 
 function TestRow({ test, onReplay, onExport }: { test: TestResult; onReplay: (t: TestResult) => void; onExport?: (t: TestResult) => void }) {
   const { t, i18n } = useTranslation();
-  const es = i18n.language.startsWith("es");
+  const testName = useTestName();
   const nodes = useEditor((s) => s.doc.nodes);
   // What the latency limits measure: the answer, or finished async work (review F2).
   const judged = useProblemMode()?.brief.judged_on ?? "response";
@@ -68,7 +69,7 @@ function TestRow({ test, onReplay, onExport }: { test: TestResult; onReplay: (t:
     <li className="space-y-2 rounded-md border p-3" data-testid="test-result">
       <div className="flex items-center justify-between gap-2">
         <span className="flex items-center gap-2 font-medium">
-          {es ? test.name_es : test.name}
+          {testName(test)}
           {test.hidden && (
             <span className="inline-flex items-center gap-1 text-xs font-normal text-muted-foreground">
               <Lock aria-hidden className="size-3" />
@@ -156,7 +157,7 @@ export function ResultsDialog({
 }) {
   const { t, i18n } = useTranslation();
   const usd = new Intl.NumberFormat(i18n.language, { style: "currency", currency: "USD", maximumFractionDigits: 0 });
-  const es = i18n.language.startsWith("es");
+  const testName = useTestName();
   const j = result?.judgement;
   const mode = useProblemMode();
   const history = useRunHistory((s) => (mode ? (s.byProblem[mode.id] ?? NO_RUNS) : NO_RUNS));
@@ -166,7 +167,7 @@ export function ResultsDialog({
     if (!result || test.replay_at_s === null) return;
     openAnimation({
       source: { type: "submission", submission_id: result.submission_id, test_id: test.id },
-      label: es ? test.name_es : test.name,
+      label: testName(test),
       minStart: test.replay_at_s,
       durationS: mode?.brief.tests.find((x) => x.id === test.id)?.duration_s ?? 60,
     });
@@ -207,7 +208,7 @@ export function ResultsDialog({
               <ScoreBar label={t("results.cost", { cost: usd.format(j.cost_month), ref: usd.format(j.ref_cost) })} value={j.score.cost} max={20} />
               <ScoreBar label={t("results.latency")} value={j.score.latency} max={10} />
               <p className="text-xs text-muted-foreground" data-testid="cost-note">
-                {t("results.costNote", { test: j.tests[0] ? (es ? j.tests[0].name_es : j.tests[0].name) : "" })}
+                {t("results.costNote", { test: j.tests[0] ? testName(j.tests[0]) : "" })}
               </p>
               <p className="text-xs text-muted-foreground">{t("results.best", { score: result.best_score })}</p>
               {mode?.brief.summary.challenge && j.verdict === "accepted" && (
@@ -245,7 +246,7 @@ function ResultsExtras({ accepted }: { accepted: boolean }) {
   const { unlock, busy } = useUnlockHint(problem?.id ?? "");
   if (!problem) return null;
   const { brief } = problem;
-  const hints = i18n.language.startsWith("es") ? brief.hints_es : brief.hints_en;
+  const hints = pickList(contentLang(i18n.language), brief.hints_en, brief.hints_es, brief.hints_pt);
   const last = hints.at(-1);
   const offerHint = !accepted && (brief.hints_unlocked < 3 || last);
   if (!offerHint && !(brief.solved && brief.reference)) return null;

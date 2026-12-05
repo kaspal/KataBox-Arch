@@ -13,6 +13,7 @@ import { EmptyState, Page } from "@/components/Page";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { describeError } from "@/lib/errors";
+import { contentLang, pick } from "@/lib/lang";
 import { useStory } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 import { SceneView } from "@/scenes/SceneView";
@@ -37,7 +38,7 @@ export function nextChapter(chapters: ChapterView[]): ChapterView | undefined {
 export function StoryMap({ variant = "home" }: { variant?: "home" | "page" }) {
   const { t, i18n } = useTranslation();
   const story = useStory();
-  const es = i18n.language.startsWith("es");
+  const lang = contentLang(i18n.language);
   if (!story.data) return null;
   const s = story.data;
   const next = nextChapter(s.chapters);
@@ -47,7 +48,7 @@ export function StoryMap({ variant = "home" }: { variant?: "home" | "page" }) {
     <section aria-labelledby="story-map-title" className="flex flex-col gap-3 rounded-xl border bg-card p-4" data-testid={page ? "story-map-page" : "story-map"}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="story-map-title" className="font-display text-xl font-semibold">
-          {page ? t("story.mapTitle") : es ? s.title_es : s.title}
+          {page ? t("story.mapTitle") : pick(lang, s.title, s.title_es, s.title_pt)}
         </h2>
         <span className="text-sm text-muted-foreground" data-testid={page ? "story-progress" : undefined}>
           {progress}
@@ -67,7 +68,7 @@ export function StoryMap({ variant = "home" }: { variant?: "home" | "page" }) {
       )}
       <ol className={cn("flex gap-1", page ? "items-start" : "items-center")} aria-label={t("story.chapters")}>
         {s.chapters.map((c, i) => {
-          const title = es ? c.title_es : c.title;
+          const title = pick(lang, c.title, c.title_es, c.title_pt);
           const label = t("story.stop", { n: c.number, title, status: t(`story.status.${c.status as Status}`) });
           return (
             <li key={c.id} className={cn("flex flex-1 gap-1", page ? "items-start" : "items-center")}>
@@ -102,7 +103,7 @@ export function StoryMap({ variant = "home" }: { variant?: "home" | "page" }) {
           <Button asChild>
             <Link to="/problems/$id" params={{ id: next.problem_id }}>
               <Play aria-hidden />
-              {t("story.continue", { n: next.number, title: es ? next.title_es : next.title })}
+              {t("story.continue", { n: next.number, title: pick(lang, next.title, next.title_es, next.title_pt) })}
             </Link>
           </Button>
         ) : (
@@ -123,7 +124,7 @@ export function StoryMap({ variant = "home" }: { variant?: "home" | "page" }) {
 
 function Chapter({ c }: { c: ChapterView }) {
   const { t, i18n } = useTranslation();
-  const es = i18n.language.startsWith("es");
+  const lang = contentLang(i18n.language);
   const locked = c.status === "locked";
   const art = useMemo(() => chapterScene(c.id), [c.id]);
   return (
@@ -131,7 +132,7 @@ function Chapter({ c }: { c: ChapterView }) {
       {c.lesson && (
         <Link to="/samples/$id" params={{ id: c.lesson.id }} className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
           <BookOpen aria-hidden className="size-4" />
-          {t(c.lesson.done ? "story.lessonDone" : "story.lesson", { title: es ? c.lesson.title_es : c.lesson.title })}
+          {t(c.lesson.done ? "story.lessonDone" : "story.lesson", { title: pick(lang, c.lesson.title, c.lesson.title_es, c.lesson.title_pt) })}
         </Link>
       )}
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -139,8 +140,8 @@ function Chapter({ c }: { c: ChapterView }) {
           <SceneView scene={art} className={cn("h-24 w-40 shrink-0", locked && "opacity-60")} testId="story-chapter-art" />
           <div className="flex flex-col gap-1">
             <span className="font-mono text-xs text-muted-foreground">{t("story.chapter", { n: c.number })}</span>
-            <h2 className="font-display text-xl font-semibold">{es ? c.title_es : c.title}</h2>
-            <p className="italic">{es ? c.headline_es : c.headline}</p>
+            <h2 className="font-display text-xl font-semibold">{pick(lang, c.title, c.title_es, c.title_pt)}</h2>
+            <p className="italic">{pick(lang, c.headline, c.headline_es, c.headline_pt)}</p>
           </div>
         </div>
         <span className="flex items-center gap-1 text-sm">
@@ -149,7 +150,7 @@ function Chapter({ c }: { c: ChapterView }) {
           {c.best_score != null && ` · ${t("story.best", { score: c.best_score })}`}
         </span>
       </div>
-      {!locked && <Markdown>{es ? c.brief_es : c.brief}</Markdown>}
+      {!locked && <Markdown>{pick(lang, c.brief, c.brief_es, c.brief_pt)}</Markdown>}
       <div className="flex flex-wrap items-center gap-2">
         {locked ? (
           <span className="text-sm text-muted-foreground">{t("story.lockedHint")}</span>
@@ -166,7 +167,7 @@ function Chapter({ c }: { c: ChapterView }) {
             <Button asChild variant="outline">
               <Link to="/gameday/$id" params={{ id: c.game_day.id }}>
                 <Siren aria-hidden />
-                {t(c.game_day.done ? "story.gameDayDone" : "story.gameDay", { title: es ? c.game_day.title_es : c.game_day.title })}
+                {t(c.game_day.done ? "story.gameDayDone" : "story.gameDay", { title: pick(lang, c.game_day.title, c.game_day.title_es, c.game_day.title_pt) })}
               </Link>
             </Button>
           ) : (
@@ -183,7 +184,7 @@ function Chapter({ c }: { c: ChapterView }) {
 export function StoryPage() {
   const { t, i18n } = useTranslation();
   const story = useStory();
-  const es = i18n.language.startsWith("es");
+  const lang = contentLang(i18n.language);
   if (story.error) {
     return (
       <Page title={t("story.title")}>
@@ -207,8 +208,8 @@ export function StoryPage() {
   }
   const s = story.data;
   return (
-    <Page eyebrow={t("story.eyebrow")} title={es ? s.title_es : s.title}>
-      <Markdown>{es ? s.intro_es : s.intro}</Markdown>
+    <Page eyebrow={t("story.eyebrow")} title={pick(lang, s.title, s.title_es, s.title_pt)}>
+      <Markdown>{pick(lang, s.intro, s.intro_es, s.intro_pt)}</Markdown>
       <StoryMap variant="page" />
       <ol className="flex flex-col gap-3">
         {s.chapters.map((c) => (

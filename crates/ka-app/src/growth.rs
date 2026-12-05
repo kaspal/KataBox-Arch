@@ -227,15 +227,7 @@ impl App {
             String::new()
         } else {
             format!(
-                "## Capítulo {}: {}
-
-*{}*
-
-{}
-
----
-
-{}",
+                "## Capítulo {}: {}\n\n*{}*\n\n{}\n\n---\n\n{}",
                 ch.number, ch.change.title_pt, ch.headline_pt, ch.change.brief_pt, row.statement_pt
             )
         };
