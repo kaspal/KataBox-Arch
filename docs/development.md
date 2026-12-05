@@ -61,7 +61,7 @@ cargo clippy -p katabox-arch-desktop --all-targets -- -D warnings   # and again 
 cargo test                       # library crates (the default members; the desktop shell is built with -p katabox-arch-desktop)
 pnpm build                       # UI build (tsc + vite)
 pnpm test                        # UI tests (Vitest + Testing Library)
-cargo deny check licenses
+cargo deny check                 # advisories, bans, licences, sources (ignores in deny.toml carry a review date)
 pnpm licenses:check              # npm licence allow-list
 pnpm versions:check              # the version matches across Cargo.toml, package.json and tauri.conf.json
 pnpm stage:check                 # packages/stage matches its VERSION (and the stage repo, when it sits next to this one)

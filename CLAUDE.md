@@ -25,7 +25,7 @@ cargo test                       # library crates (default-members)
 cargo clippy --all-targets -- -D warnings
 cargo clippy -p katabox-arch-desktop --all-targets -- -D warnings   # and again with --features updater
 cargo fmt --all
-cargo deny check licenses
+cargo deny check                 # advisories, bans, licences, sources (ignores in deny.toml carry a review date)
 KA_UPDATE_SNAPSHOTS=1 cargo test -p ka-core   # accept a reviewed change to the wiring matrix snapshot
 pnpm install && pnpm build       # UI build (tsc + vite)
 pnpm test                        # UI tests (Vitest + Testing Library; i18n parity, token contrast, routeEdge, wiring parity)
