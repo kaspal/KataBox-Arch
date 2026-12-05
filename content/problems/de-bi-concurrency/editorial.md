@@ -30,7 +30,7 @@ For the cost challenge, the search's cheap designs swap the analysts' warehouse 
 
 A common first try wires both the App Server and the Microservice to one Snowflake Data Warehouse with 1 instance. It costs about $1,740 and already fails "A normal working hour": about 1.14 GB/s arrive at a cluster that scans 1 GB/s, the queue grows all hour, and the p95 reaches about 11.4 s.
 
-At 9 a.m. about 4.6 GB/s arrive at 1 GB/s. The queue fills in the first seconds of the rush and the warehouse refuses what doesn't fit: about 68.5% of the queries fail, with a p95 of about 66 s.
+At 9 a.m. about 4.6 GB/s arrive at 1 GB/s. The queue fills in the first seconds of the rush and the warehouse refuses what doesn't fit: about 68.5% of the queries fail, with a p95 of about 88 s.
 
 When the notebooks start exploring, each exploration query puts a minute of scanning ahead of everyone. The analysts' queries wait behind them, the queue fills, and the warehouse refuses what doesn't fit: about 97.6% of the queries fail, with a p95 of about 61 s.
 

@@ -18,7 +18,7 @@ The Collector, 2 Go instances behind a Load Balancer, publishes each batch to a 
 
 A common first try uses 96 partitions and a single Shipper card of 12 instances: 96 slots, for about $14,254 per month. It passes "Normal day" with the same p95. It even passes the incident, though its bigger backlog drains more slowly and the p95 reaches about 10.5 s.
 
-The rebalance test is where it fails. When the only Shipper card dies, the stream has no one left to hand batches to. Nothing is archived from 20 seconds on; every batch waits until the run ends and counts at its age then. The p95 reaches about 66 seconds. No batch is lost; the stream keeps them all.
+The rebalance test is where it fails. When the only Shipper card dies, the stream has no one left to hand batches to. Nothing is archived from 20 seconds on; every batch waits until the run ends and counts at its age then. The p95 reaches about 125 seconds. No batch is lost; the stream keeps them all.
 
 ## What the simulator leaves out
 

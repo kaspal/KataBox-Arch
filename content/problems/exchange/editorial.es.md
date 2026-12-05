@@ -20,7 +20,7 @@ Un primer intento habitual usa 3 instancias en la pasarela, 48 particiones y una
 
 En la apertura se queda corto por dos lados. 3 instancias en la pasarela aguantan unas 38 400 órdenes por segundo, justo por debajo de las 40 000 que llegan, y 48 particiones solo casan unas 16 000. El atasco crece durante los 10 segundos: en torno al 16 % de las órdenes fallan y el p95 llega a unos 6,4 s.
 
-Cuando cae su única tarjeta de matchers, a partir del segundo 20 no se casa nada: en torno al 67 % de las órdenes cuentan como errores y el p95 llega a unos 66 segundos. No se pierde ninguna orden; el stream las guarda todas.
+Cuando cae su única tarjeta de matchers, a partir del segundo 20 no se casa nada: en torno al 67 % de las órdenes cuentan como errores y el p95 llega a unos 99 segundos. No se pierde ninguna orden; el stream las guarda todas.
 
 ## Lo que el simulador deja fuera
 

@@ -28,7 +28,7 @@ A common first try sizes the gateways the way you would for a chat app, by conne
 
 It passes "A normal workday": 4 instances send up to 200,000 messages a second, and 180,000 are needed, so nothing waits and the p95 is about 1.0 ms. That is 90% of what they can send, which the normal day doesn't punish.
 
-The workshop breaks it. 720,000 messages a second meet 200,000 a second of sending capacity. The other 520,000 a second wait in the gateways' backlogs, and the backlog only grows: an update waits behind everything before it. The p95 reaches about 66,352 ms, more than a minute, against a limit of 150 ms. No request fails and every person stays connected; cursors and strokes just arrive a minute late, which for a whiteboard is the same as broken.
+The workshop breaks it. 720,000 messages a second meet 200,000 a second of sending capacity. The other 520,000 a second wait in the gateways' backlogs, and the backlog only grows: an update waits behind everything before it. The p95 reaches about 149,439 ms, more than two minutes, against a limit of 150 ms. No request fails and every person stays connected; cursors and strokes just arrive minutes late, which for a whiteboard is the same as broken.
 
 Adding instances fixes it, but only enough of them: 2 cards of 7 (700,000 a second) still fall behind, with a p95 of about 1,635 ms. 3 cards of 5 (750,000 a second) pass, with little room left. The reference's 21 keep about 30% in hand for boards that are bigger still.
 

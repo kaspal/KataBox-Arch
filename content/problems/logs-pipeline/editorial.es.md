@@ -18,7 +18,7 @@ La Collector, con 2 instancias Go detrás de un Load Balancer, publica cada lote
 
 Un primer intento habitual usa 96 particiones y una sola tarjeta de Shippers con 12 instancias: 96 huecos, por unos 14 254 $ al mes. Supera «Un día normal» con el mismo p95. Incluso supera el incidente, aunque su atasco, mayor, se vacía más despacio y el p95 llega a unos 10,5 s.
 
-Donde falla es en la prueba del rebalanceo. Cuando cae la única tarjeta de Shippers, el stream ya no tiene a quién entregar los lotes. A partir del segundo 20 no se archiva nada; cada lote espera hasta que termina la ejecución y cuenta con la antigüedad que tenga entonces. El p95 llega a unos 66 segundos. No se pierde ningún lote; el stream los guarda todos.
+Donde falla es en la prueba del rebalanceo. Cuando cae la única tarjeta de Shippers, el stream ya no tiene a quién entregar los lotes. A partir del segundo 20 no se archiva nada; cada lote espera hasta que termina la ejecución y cuenta con la antigüedad que tenga entonces. El p95 llega a unos 125 segundos. No se pierde ningún lote; el stream los guarda todos.
 
 ## Lo que el simulador deja fuera
 

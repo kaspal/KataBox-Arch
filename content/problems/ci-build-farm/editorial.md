@@ -18,7 +18,7 @@ On "A normal afternoon" the group settles around 15 runners, about 50% busy, and
 
 At 10 a.m. the group sees its runners busy and adds more, up to 20, then gives them back when the morning is over. Averaged over the ten-hour test, the runners cost $1,307, and the design about $1,517, 84% of the budget. The runners are about 69% busy. The p95 is about 10.9 s: main-branch builds are barely slower than in the afternoon.
 
-That is priority at work. 20 runners have 80 slots, and the main-branch builds need about 75 of them during the morning. Every main-branch build goes ahead of every queued pull request, so it waits only for the next free slot. Pull requests take what is left, and they are the ones that wait: if you measure them to completion too, their p95 that morning is about 66 s, an hour in real time. That is the trade-off this budget makes, and the statement allows it. The build that blocks a release goes first; the build that one developer is curious about goes when there is room.
+That is priority at work. 20 runners have 80 slots, and the main-branch builds need about 75 of them during the morning. Every main-branch build goes ahead of every queued pull request, so it waits only for the next free slot. Pull requests take what is left, and they are the ones that wait: if you measure them to completion too, their p95 that morning is over a minute, more than an hour in real time. That is the trade-off this budget makes, and the statement allows it. The build that blocks a release goes first; the build that one developer is curious about goes when there is room.
 
 The minimum of 8 lets the pool shrink below the 12 it starts with when builds are quiet, and the maximum of 20 is what keeps the morning inside the budget. With a maximum of 14 the main-branch builds alone don't fit, and the p95 that morning is about 35.2 s.
 
@@ -28,11 +28,11 @@ There is no cost challenge for this problem: the search found no passing design 
 
 A common first try is the same API and queue with a fixed pool sized for the afternoon: 12 runners, no autoscaling, and a plain first-in, first-out queue. It costs about $1,050 and passes "A normal afternoon" with the same p95 of about 10.7 s, its runners about 60% busy.
 
-At 10 a.m. its 48 slots face about 150 builds' worth of work. The queue grows for the whole two hours, and every new main-branch build joins the back of it, behind every pull request already waiting. The runners are about 96% busy over the test, and the p95 is about 66 s: main-branch builds finish about an hour after the merge, twice the deadline. Nothing is lost or fails. The builds are just late, and nobody can ship until they finish.
+At 10 a.m. its 48 slots face about 150 builds' worth of work. The queue grows for the whole two hours, and every new main-branch build joins the back of it, behind every pull request already waiting. The runners are about 96% busy over the test, and the p95 is about 240 s: main-branch builds finish about four hours after the merge, eight times the deadline. Nothing is lost or fails. The builds are just late, and nobody can ship until they finish.
 
 Each half of the fix alone is not enough:
 - Priority with the fixed 12 runners still fails, with a p95 of about 57.8 s: the main-branch builds alone need more slots than 12 runners have.
-- The reference's Auto Scaling group without priority fails too, with a p95 of about 66 s: 20 runners can't build every pull request as well, and main-branch builds wait behind them. Without priority, the group needs a maximum of about 32 runners to pass, and the morning then costs about $1,841, over the budget.
+- The reference's Auto Scaling group without priority fails too, with a p95 of over a minute: 20 runners can't build every pull request as well, and main-branch builds wait behind them. Without priority, the group needs a maximum of about 32 runners to pass, and the morning then costs about $1,841, over the budget.
 
 A fixed pool of 16 runners with priority does pass, with a p95 of about 19.4 s in the morning and $1,330 a month. It pays for 16 runners every hour, though, including the quiet ones; the Auto Scaling group pays for what each hour needs, and over a real day with nights and weekends, most hours are quiet.
 

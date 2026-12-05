@@ -22,7 +22,7 @@ Cambian dos propiedades respecto a sus valores por defecto:
 
 Cuesta unos 82 262 $ al mes. Los tokens del modelo son 81 946 $; los App Servers y los Workers, 140 $ cada uno, el ALB 25 $ y SQS unos 10 $. En un día normal el p95 hasta completar es de unos 4580 ms, los Workers están ocupados en torno al 16 % y no hay errores.
 
-Cuando el proveedor recorta el límite, los Workers siguen sacando revisiones, y las rechazadas vuelven a la cola a esperar su turno. Las revisiones llegan tarde, pero llegan todas: un p95 hasta completar de unos 66 s (como mucho unos 67 s en 20 semillas, por debajo de los 180 s de la prueba), sin errores, sin pérdidas y sin ninguna en la cola de fallidos. Cuando el modelo se vuelve lento, los Workers llevan más revisiones a la vez (ocupados en torno al 27 % en la ejecución) y el p95 hasta completar es de unos 12,1 s, sin errores.
+Cuando el proveedor recorta el límite, los Workers siguen sacando revisiones, y las rechazadas vuelven a la cola a esperar su turno. Las revisiones llegan tarde, pero llegan todas: un p95 hasta completar de unos 69 s (por debajo de los 180 s de la prueba), sin errores, sin pérdidas y sin ninguna en la cola de fallidos. Cuando el modelo se vuelve lento, los Workers llevan más revisiones a la vez (ocupados en torno al 27 % en la ejecución) y el p95 hasta completar es de unos 12,1 s, sin errores.
 
 Para el reto de coste, la búsqueda de pruebas no encontró nada más barato que la referencia: casi toda la factura son tokens, y todos los diseños gastan los mismos tokens. Este problema no tiene reto de coste.
 

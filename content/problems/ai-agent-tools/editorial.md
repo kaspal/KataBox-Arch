@@ -26,7 +26,7 @@ There is no cost challenge for this problem. The tokens are more than 99% of the
 
 A common first try is the same chain with a Celery Worker of 3 Instances (24 slots) and no Call timeout. It costs about $63,142 and passes "A normal day" with the same p95 of about 12.1 s; its Worker is about 63% busy.
 
-When tracking slows down, it fails with a p95 of more than a minute. Every task waits the full 40 s for tracking, so each one holds its slot about 46 s instead of 6. The 24 slots fill within seconds, new tasks wait in the Queue behind them, and the wait grows for as long as the slowdown lasts. From about 64 seconds in, the tasks finishing each second have a p95 between 36 and 66 s. The Worker is about 86% busy. Nothing fails: tracking still answers, just too late to be useful, which is why the agent should stop asking.
+When tracking slows down, it fails with a p95 of more than a minute. Every task waits the full 40 s for tracking, so each one holds its slot about 46 s instead of 6. The 24 slots fill within seconds, new tasks wait in the Queue behind them, and the wait grows for as long as the slowdown lasts. From about 64 seconds in, the tasks finishing each second have a p95 between 36 s and over a minute. The Worker is about 86% busy. Nothing fails: tracking still answers, just too late to be useful, which is why the agent should stop asking.
 
 Returns week fails too, with a p95 of about 38.1 s: about 29 slots' worth of work arrives for 24 slots, so the Queue grows and the Worker is about 96% busy.
 

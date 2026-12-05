@@ -24,9 +24,9 @@ For the cost challenge, a proof design comes in at 77% of the reference's cost, 
 
 The first try is the same design without the schema check. It costs the same $1,813 and passes "A normal evening" with the same 0.29 s p95.
 
-"A release of the order service writes a fifth of its events in a new format, and is rolled back after 20 s" breaks it. Every bad event is accepted by the stream. Within seconds every partition is stuck behind one, the Workers fall to about 13% busy over the test (they keep retrying records they can't decode), and DynamoDB bills about $154 a month instead of about $629, because almost nothing reaches it. The p95 reaches about 66 s, the most the simulator measures: events published after 20 s wait until the end of the test and are counted at their age. The order service saw no errors at all (0%), so in a real company nobody would roll it back for a while.
+"A release of the order service writes a fifth of its events in a new format, and is rolled back after 20 s" breaks it. Every bad event is accepted by the stream. Within seconds every partition is stuck behind one, the Workers fall to about 13% busy over the test (they keep retrying records they can't decode), and DynamoDB bills about $154 a month instead of about $629, because almost nothing reaches it. The p95 reaches about 95 s: events published after 20 s wait until the end of the test and are counted at their age. The order service saw no errors at all (0%), so in a real company nobody would roll it back for a while.
 
-More consumers don't help. With 384 Partitions and 48 Workers (about $4,333 a month), the p95 is still about 66 s: more partitions only means more partitions to block.
+More consumers don't help. With 384 Partitions and 48 Workers (about $4,333 a month), the p95 is still over a minute: more partitions only means more partitions to block.
 
 The point is where the failure shows. Without a check, an incompatible change is accepted silently and breaks someone else's pipeline. With one, it fails at publish, in the producer's own error rate, during their own deploy.
 

@@ -26,7 +26,7 @@ A common first try keeps the Stream close to its defaults, with 24 partitions an
 
 On payday about 52 events want to be in flight and only 24 can. The backlog grows for the whole surge, and the p95 is about 46.5 s.
 
-The crash at the peak is worse. The surge backlog and the outage pile up, the partitions the dead consumers held stay locked for 45 s, and the log's buffer fills: it starts refusing appends. About 2.2% of the events fail at the Producer API, and the p95 of the rest is about 66 s.
+The crash at the peak is worse. The surge backlog and the outage pile up, the partitions the dead consumers held stay locked for 45 s, and the log's buffer fills: it starts refusing appends. About 2.2% of the events fail at the Producer API, and the p95 of the rest is about 89 s.
 
 Fixing one number is not enough:
 - Raising only the partitions to 96 still fails payday, with a p95 of about 24.2 s: the 32 consumer slots are now the ceiling, and they are 92% busy.

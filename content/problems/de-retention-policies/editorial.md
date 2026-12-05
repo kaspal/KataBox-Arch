@@ -28,7 +28,7 @@ For the cost challenge, a proof design costs about $1,060, 22% of the reference.
 
 A common first try is the same design with the table left at Partitioning None. It costs the same $4,850 and passes "A working day" exactly like the reference (p95 about 1.84 s): the charts read all 90 days either way, so nothing on a normal day says the layout is wrong.
 
-The retention run says it. Each delete reads the whole 36 GB table, and one arrives every second: the warehouse falls further behind by about 34.5 GB every second (36 + 1.5 − 3). Within seconds, every chart has minutes of scanning ahead of it, and the Client gives up after 5 s. About 90.4% of the requests fail, with a p95 of about 66 s. The Workers are 91% busy, holding their slots while deletes crawl through a backlog that only grows.
+The retention run says it. Each delete reads the whole 36 GB table, and one arrives every second: the warehouse falls further behind by about 34.5 GB every second (36 + 1.5 − 3). Within seconds, every chart has minutes of scanning ahead of it, and the Client gives up after 5 s. About 90.4% of the requests fail, with a p95 of about 109 s. The Workers are 91% busy, holding their slots while deletes crawl through a backlog that only grows.
 
 More instances don't fix it. With 12 instances (about $17,990 a month, over twice the budget), 72.9% of the requests still fail during the run: the deletes alone would need about 36 instances to keep up, before any chart runs.
 

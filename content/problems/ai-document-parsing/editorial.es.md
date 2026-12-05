@@ -43,7 +43,7 @@ Los ficheros dañados lo rompen. Cada uno falla, espera 1, 2 y 4 segundos, falla
 
 Arreglar solo una mitad tampoco funciona:
 - **Una Cola de mensajes fallidos con 3 reintentos** supera los ficheros dañados, pero en la caída los documentos legibles gastan sus intentos y acaban en la Cola de mensajes fallidos: siniestros que nadie procesó.
-- **20 reintentos y sin Cola de mensajes fallidos** aguantan la caída, pero ahora un documento dañado falla durante minutos antes de descartarse por fin. La prueba de los ficheros dañados llega a un p95 de unos 66,4 s, frente a 30 s.
+- **20 reintentos y sin Cola de mensajes fallidos** aguantan la caída, pero ahora un documento dañado falla durante minutos antes de descartarse por fin. La prueba de los ficheros dañados llega a un p95 de más de un minuto, frente a 30 s.
 
 La idea es esta: los reintentos son para los fallos que se pasan, y una cola de mensajes fallidos es para los que no. Dimensiona los reintentos a partir de las esperas para que duren más que las caídas que esperas, no mucho más, y dale a cada mensaje un sitio adonde ir tras su último intento, donde una persona pueda verlo.
 

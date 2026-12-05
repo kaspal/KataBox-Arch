@@ -24,9 +24,9 @@ Para el reto de coste, un diseño de prueba se queda en el 77 % del coste de la 
 
 El primer intento es el mismo diseño sin la validación de esquemas. Cuesta los mismos 1.813 $ y supera "Una tarde normal" con el mismo p95 de 0,29 s.
 
-"Una versión del servicio de pedidos escribe una quinta parte de sus eventos en un formato nuevo, y se revierte a los 20 s" lo rompe. El stream acepta todos los eventos malos. En cuestión de segundos todas las particiones están atascadas detrás de uno, los Workers bajan a un 13 % de ocupación a lo largo de la prueba (siguen reintentando registros que no saben decodificar) y DynamoDB factura unos 154 $ al mes en vez de unos 629 $, porque casi nada le llega. El p95 llega a unos 66 s, lo máximo que mide el simulador: los eventos publicados después de los 20 s esperan hasta el final de la prueba y cuentan con su edad. El servicio de pedidos no vio ningún error (0 %), así que en una empresa real nadie lo revertiría en un buen rato.
+"Una versión del servicio de pedidos escribe una quinta parte de sus eventos en un formato nuevo, y se revierte a los 20 s" lo rompe. El stream acepta todos los eventos malos. En cuestión de segundos todas las particiones están atascadas detrás de uno, los Workers bajan a un 13 % de ocupación a lo largo de la prueba (siguen reintentando registros que no saben decodificar) y DynamoDB factura unos 154 $ al mes en vez de unos 629 $, porque casi nada le llega. El p95 llega a unos 95 s: los eventos publicados después de los 20 s esperan hasta el final de la prueba y cuentan con su edad. El servicio de pedidos no vio ningún error (0 %), así que en una empresa real nadie lo revertiría en un buen rato.
 
-Más consumidores no ayudan. Con 384 Particiones y 48 Workers (unos 4.333 $ al mes), el p95 sigue en unos 66 s: más particiones solo significa más particiones que bloquear.
+Más consumidores no ayudan. Con 384 Particiones y 48 Workers (unos 4.333 $ al mes), el p95 sigue pasando de un minuto: más particiones solo significa más particiones que bloquear.
 
 La clave es dónde se ve el fallo. Sin validación, un cambio incompatible se acepta en silencio y rompe la tubería de otro. Con ella, falla al publicar, en la tasa de errores del propio productor, durante su propio despliegue.
 
