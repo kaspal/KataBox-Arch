@@ -25,12 +25,12 @@ snapshot = "naive.kbarch"
 title = "One tool slows down"
 title_es = "Una herramienta se vuelve lenta"
 title_pt = "Uma ferramenta fica lenta"
-caption = "At 20 seconds the carrier's tracking API starts taking 40 s a call. With no time limit, every task waits for it and keeps its slot. The 24 slots fill, new tasks wait in the Queue behind them, and p95 climbs to about 66 s."
-caption_es = "A los 20 segundos la API de seguimiento del transportista empieza a tardar 40 s por llamada. Sin tiempo límite, cada tarea la espera y conserva su hueco. Los 24 huecos se llenan, las tareas nuevas esperan en la cola detrás, y la p95 sube a unos 66 s."
-caption_pt = "Aos 20 segundos a API de rastreio da transportadora começa a levar 40 s por chamada. Sem limite de tempo, cada tarefa espera por ela e mantém seu slot. Os 24 slots se enchem, novas tarefas esperam na Queue atrás delas, e a p95 sobe para cerca de 66 s."
+caption = "At 20 seconds the carrier's tracking API starts taking 40 s a call. With no time limit, every task waits for it and keeps its slot. The 24 slots fill, new tasks wait in the Queue behind them, and p95 climbs to about 70 s."
+caption_es = "A los 20 segundos la API de seguimiento del transportista empieza a tardar 40 s por llamada. Sin tiempo límite, cada tarea la espera y conserva su hueco. Los 24 huecos se llenan, las tareas nuevas esperan en la cola detrás, y la p95 sube a unos 70 s."
+caption_pt = "Aos 20 segundos a API de rastreio da transportadora começa a levar 40 s por chamada. Sem limite de tempo, cada tarefa espera por ela e mantém seu slot. Os 24 slots se enchem, novas tarefas esperam na Queue atrás delas, e a p95 sobe para cerca de 70 s."
 focus = ["queue", "agents"]
 run = { test = "slow-tool", start_s = 16 }
-callout = { metric = "p95_ms", after = 66400, target = 25000 }
+callout = { metric = "p95_ms", after = 70400, target = 25000 }
 
 [[step]]
 snapshot = "timeout.kbarch"
@@ -42,7 +42,7 @@ caption_es = "Ahora el Worker pone un timeout a cada llamada: a los 8000 ms deja
 caption_pt = "Agora o Worker dá a cada chamada um timeout: depois de 8.000 ms ele para de esperar. O rastreio é opcional, então o agente responde com o registro do pedido e libera o slot. A mesma lentidão termina com a p95 em cerca de 19 s."
 focus = ["agents"]
 run = { test = "slow-tool", start_s = 16 }
-callout = { metric = "p95_ms", before = 66400, after = 19100 }
+callout = { metric = "p95_ms", before = 70400, after = 19100 }
 
 [[step]]
 snapshot = "timeout.kbarch"
