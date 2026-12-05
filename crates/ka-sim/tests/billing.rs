@@ -126,3 +126,130 @@ fn per_lane_prices_follow_partitions() {
     let want = per_month(0.125, served, s.duration_s);
     assert!((cost(&r, "db") - want).abs() < 0.02);
 }
+
+#[test]
+fn s4_a_client_s_direct_put_to_object_storage_is_billed_as_a_write() {
+    // A presigned upload: the client PUTs straight into S3 ($5.00 per million PUTs).
+    let d = design(
+        vec![
+            node("client", K::Client, Flavour::Web, &[]),
+            node("bucket", K::Object, Flavour::S3, &[]),
+        ],
+        vec![edge("client", "bucket", Protocol::Http)],
+    );
+    let s = scenario(
+        100.0,
+        20.0,
+        vec![rtype("upload", 1.0, &["datastore:write:object"])],
+    );
+    let r = run(&d, &s);
+    let puts = r.nodes.iter().find(|n| n.id == "bucket").unwrap().served;
+    let want = per_month(5.0, puts, 20.0);
+    let got = cost(&r, "bucket");
+    assert!((got - want).abs() / want < 0.05, "{got} vs {want}");
+}
+
+#[test]
+fn s4_a_temporal_scheduler_bills_each_run_it_starts() {
+    use ka_core::scenario::{Measure, Source};
+    // Temporal Cloud: $50 per million actions. A cron card's price doesn't follow its runs.
+    let site = |flavour| {
+        design(
+            vec![
+                node("sched", K::Scheduler, flavour, &[]),
+                node("queue", K::Queue, Flavour::Sqs, &[]),
+                node("worker", K::Worker, Flavour::Sidekiq, &[]),
+            ],
+            vec![
+                edge("sched", "queue", Protocol::Publish),
+                edge("queue", "worker", Protocol::Consume),
+            ],
+        )
+    };
+    let mut job = rtype("job", 1.0, &["broker", "worker"]);
+    job.source = Source::Scheduler;
+    job.measure = Measure::Completion;
+    let s = scenario(100.0, 20.0, vec![job]);
+    let temporal = run(&site(Flavour::Temporal), &s);
+    let want = per_month(50.0, temporal.requests, 20.0);
+    let got = cost(&temporal, "sched");
+    assert!((got - want).abs() / want < 0.05, "{got} vs {want}");
+    let mut busy = s.clone();
+    busy.peak_rps = 200.0;
+    assert_eq!(
+        cost(&run(&site(Flavour::Cron), &s), "sched"),
+        cost(&run(&site(Flavour::Cron), &busy), "sched"),
+        "a cron card isn't billed per run"
+    );
+}
+
+#[test]
+fn s4_sql_concurrency_above_the_default_is_billed_like_a_bigger_machine() {
+    let (d, s) = golden_a();
+    let base = cost(&run(&d, &s), "db");
+    let mut big = d.clone();
+    big.nodes[2] = node("db", K::Sql, Flavour::Postgresql, &[("concurrency", 300.0)]);
+    let mut small = d.clone();
+    small.nodes[2] = node("db", K::Sql, Flavour::Postgresql, &[("concurrency", 50.0)]);
+    let (b, sm) = (cost(&run(&big, &s), "db"), cost(&run(&small, &s), "db"));
+    assert!(
+        (b - 3.0 * base).abs() / base < 0.02,
+        "300 of 100 slots: {b} vs 3 × {base}"
+    );
+    assert!(
+        (sm - base).abs() < 1e-9,
+        "fewer slots cost the same: {sm} vs {base}"
+    );
+}
+
+#[test]
+fn s4_bytes_sent_to_clients_are_billed_at_the_edge_and_from_a_public_bucket() {
+    // 1 MB objects, 100 a second for 20 s.
+    let mut get = rtype("get", 1.0, &["edge?", "datastore:object"]);
+    get.cacheable = true;
+    get.value_kb = 1024.0;
+    get.key_space = 10;
+    let s = scenario(100.0, 20.0, vec![get]);
+    let gb_month = |r: &RunResult| r.requests / 20.0 * MONTH_S / 1024.0;
+    let behind_cdn = |flavour| {
+        design(
+            vec![
+                node("client", K::Client, Flavour::Web, &[]),
+                node("cdn", K::Cdn, flavour, &[]),
+                node("bucket", K::Object, Flavour::S3, &[]),
+            ],
+            vec![
+                edge("client", "cdn", Protocol::Http),
+                edge("cdn", "bucket", Protocol::Http),
+            ],
+        )
+    };
+    let cf = run(&behind_cdn(Flavour::Cloudfront), &s);
+    let requests = per_month(1.0, cf.requests, 20.0);
+    let want = requests + 0.085 * gb_month(&cf);
+    assert!(
+        (cost(&cf, "cdn") - want).abs() / want < 0.02,
+        "{} vs {want}",
+        cost(&cf, "cdn")
+    );
+    let flare = run(&behind_cdn(Flavour::CloudflareCdn), &s);
+    assert!(
+        (cost(&flare, "cdn") - requests).abs() / requests < 0.02,
+        "no metered bandwidth"
+    );
+    // Straight from the bucket: S3's egress.
+    let direct = design(
+        vec![
+            node("client", K::Client, Flavour::Web, &[]),
+            node("bucket", K::Object, Flavour::S3, &[]),
+        ],
+        vec![edge("client", "bucket", Protocol::Http)],
+    );
+    let r = run(&direct, &s);
+    let want = per_month(0.4, r.requests, 20.0) + 0.09 * gb_month(&r);
+    assert!(
+        (cost(&r, "bucket") - want).abs() / want < 0.02,
+        "{} vs {want}",
+        cost(&r, "bucket")
+    );
+}

@@ -384,7 +384,16 @@ pub fn node_spec(registry: &Registry, node: &Node) -> NodeSpec {
         cdc_buffer_s: n("cdc_buffer_s").unwrap_or(300.0),
         write_slots: d.write_slots.max(1.0),
         cost_lanes: match node.kind {
-            K::Sql | K::Search | K::Vector => f64::from(lanes) / default_lanes,
+            // S4 (0.5.0): concurrent queries above the flavour's default need a bigger
+            // machine: SQL is billed like one (`concurrency` ÷ default), per shard.
+            K::Sql => {
+                let conc = match (n("concurrency"), default_num(registry, node, "concurrency")) {
+                    (Some(v), Some(d)) if d > 0.0 => (v / d).max(1.0),
+                    _ => 1.0,
+                };
+                f64::from(lanes) / default_lanes * conc
+            }
+            K::Search | K::Vector => f64::from(lanes) / default_lanes,
             K::Batch => {
                 let spot = n("spot_share").unwrap_or(0.0).clamp(0.0, 100.0) / 100.0;
                 slot_price_factor(registry, node) * (1.0 - spot * (1.0 - SPOT_PRICE))

@@ -1050,6 +1050,10 @@ pub struct Meters {
     pub conn_minutes_m: f64,
     /// Per million messages sent to connections.
     pub messages_m: f64,
+    /// S4 (0.5.0): per GB sent out to the internet (a CDN's responses, object storage read
+    /// straight by a client).
+    #[serde(default)]
+    pub gb_out: f64,
 }
 
 /// The kind's behaviour where it has no prop (`docs/calibration.md`, rows `<kind>.<field>`).
@@ -1279,10 +1283,14 @@ fn flavour_cost(flavour: Flavour) -> Option<Cost> {
             ..Cost::default()
         },
         F::Meilisearch => node(300.0),
-        // Azure Blob hot: reads $0.44, writes $5.50 per million.
+        // Azure Blob hot: reads $0.44, writes $5.50 per million; internet egress $0.087/GB.
         F::AzureBlob => Cost {
             per_million: 0.44,
             per_million_write: Some(5.5),
+            meters: Meters {
+                gb_out: 0.087,
+                ..Meters::default()
+            },
             ..Cost::default()
         },
         // Cloudflare R2: class B $0.36, class A $4.50 per million; no egress fee.
@@ -1300,7 +1308,37 @@ fn flavour_cost(flavour: Flavour) -> Option<Cost> {
             per_million: 1.5,
             ..Cost::default()
         },
-        F::Akamai => per_call(1.2),
+        F::Akamai => Cost {
+            meters: Meters {
+                gb_out: 0.05,
+                ..Meters::default()
+            },
+            ..per_call(1.2)
+        },
+        // S4: Cloudflare's plans don't meter bandwidth; Fastly bills $0.12/GB.
+        F::CloudflareCdn => Cost {
+            per_million: 1.0,
+            ..Cost::default()
+        },
+        F::Fastly => Cost {
+            per_million: 1.0,
+            meters: Meters {
+                gb_out: 0.12,
+                ..Meters::default()
+            },
+            ..Cost::default()
+        },
+        // S4: Cloud Storage's internet egress (North America, first TB), with S3's request
+        // prices.
+        F::Gcs => Cost {
+            per_million: 0.4,
+            per_million_write: Some(5.0),
+            meters: Meters {
+                gb_out: 0.12,
+                ..Meters::default()
+            },
+            ..Cost::default()
+        },
         // API Management Standard unit.
         F::AzureApim => node(686.0),
         F::Litellm | F::ApolloRouter => node(70.0),
@@ -1364,7 +1402,15 @@ fn kind_cost(kind: ComponentKind) -> Cost {
     match kind {
         K::Client | K::Autoscale => c(0.0, 0.0, 0.0),
         K::Dns => c(0.0, 0.0, 0.4),
-        K::Cdn => c(0.0, 0.0, 1.0),
+        // S4: CloudFront's data transfer out, first 10 TB a month.
+        K::Cdn => Cost {
+            per_million: 1.0,
+            meters: Meters {
+                gb_out: 0.085,
+                ..Meters::default()
+            },
+            ..Cost::default()
+        },
         K::Waf => c(20.0, 0.0, 0.6),
         K::Lb => c(25.0, 0.0, 0.0),
         K::Gateway => c(60.0, 0.0, 1.0),
@@ -1376,7 +1422,14 @@ fn kind_cost(kind: ComponentKind) -> Cost {
         K::Nosql => rw(0.125, 0.625),
         K::Cache => c(0.0, 12.2, 0.0),
         // S3: GET $0.40, PUT $5.00 per million.
-        K::Object => rw(0.4, 5.0),
+        // S4: S3's data transfer out to the internet, first 10 TB a month.
+        K::Object => Cost {
+            meters: Meters {
+                gb_out: 0.09,
+                ..Meters::default()
+            },
+            ..rw(0.4, 5.0)
+        },
         K::Search => c(250.0, 0.0, 0.0),
         // SQS: $0.40 per million requests, three per message (send, receive, delete); a
         // retry is one more receive.
@@ -2491,6 +2544,7 @@ pub fn calibration_rows(registry: &Registry) -> Vec<CalibrationRow> {
                 ("meter.tb_scanned", c.meters.tb_scanned),
                 ("meter.conn_minutes", c.meters.conn_minutes_m),
                 ("meter.messages", c.meters.messages_m),
+                ("meter.gb_out", c.meters.gb_out),
             ]
         };
         let kc = kind_cost(k.kind);
@@ -2693,6 +2747,13 @@ mod tests {
         assert_eq!(cost(K::Stream, Flavour::Kafka).per_instance_month, 153.0);
         assert_eq!(cost(K::Stream, Flavour::Kinesis).unit_kb, 25.0);
         assert_eq!(cost(K::Queue, Flavour::Sqs).per_million_write, Some(1.2));
-        assert_eq!(cost(K::Object, Flavour::Gcs), cost(K::Object, Flavour::S3));
+        // Cloud Storage: S3's request prices, its own egress (S4).
+        let (gcs, s3) = (cost(K::Object, Flavour::Gcs), cost(K::Object, Flavour::S3));
+        assert_eq!(
+            (gcs.per_million, gcs.per_million_write),
+            (s3.per_million, s3.per_million_write)
+        );
+        assert_eq!((gcs.meters.gb_out, s3.meters.gb_out), (0.12, 0.09));
+        assert_eq!(cost(K::Cdn, Flavour::CloudflareCdn).meters.gb_out, 0.0);
     }
 }

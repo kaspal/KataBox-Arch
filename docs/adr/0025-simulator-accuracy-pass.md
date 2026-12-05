@@ -57,3 +57,25 @@ never stale, however often the object changed.
   `s3_cdn_hits_on_a_written_key_are_stale_reads`.
 - **Effect:** designs whose CDN takes a burst of misses on cold or expiring objects send more to the origin; designs
   whose cached objects are also written count stale edge reads (diff report).
+
+### S4 · Billing gaps
+Four prices the simulator left out, each found while authoring a problem that leaned on it.
+
+- **A client's direct PUT** (a presigned upload straight into object storage) was billed at the GET price, because
+  only a write *call* counted as a write. An entry step that writes now bills as a write ($5.00 against $0.40 per
+  million on S3).
+- **A Temporal scheduler** ($50 per million actions) never billed the runs it started: a scheduler-sourced request
+  begins at the scheduler without being served there. Each run it starts now counts one unit at its price. Cron,
+  Airflow, Dagster and Kubernetes CronJobs keep their flat prices.
+- **SQL `concurrency`** was free, so raising it was an escape from a hot-row lesson. Concurrent queries above the
+  flavour's default need a bigger machine, so a SQL card is billed `concurrency ÷ default` times its instance price
+  (per shard, as before); fewer slots cost the same. A cap would have refused designs the inspector allows; a price
+  keeps them honest.
+- **Egress** (a new usage meter, `gb_out`, $/GB): a CDN bills the bytes it sends to clients (each response's
+  `value_kb`: hits, answered misses and coalesced waiters), and object storage bills the bytes a client reads from it
+  directly. CloudFront $0.085, Fastly $0.12 (model), Akamai $0.05 (model), Cloudflare $0; S3 $0.09, Cloud Storage
+  $0.12, Azure Blob $0.087, R2 and MinIO $0 (`docs/calibration.md`). Transfer from a bucket to a CDN or within a
+  Region stays free, as on AWS.
+- **Not covered:** egress from App Servers and load balancers (a design that serves large responses through its own
+  servers pays no transfer), and responses of non-cacheable request types passing through a CDN.
+- **Tests:** four in `ka-sim/tests/billing.rs` (`s4_*`).

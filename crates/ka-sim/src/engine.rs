@@ -363,6 +363,8 @@ struct NodeRt {
     since_ckpt: f64,
     /// S6: terabytes scanned (billed by `tb_scanned`).
     bill_tb: f64,
+    /// S4 (0.5.0): gigabytes sent out to clients (billed by `gb_out`).
+    bill_gb_out: f64,
     /// M8 identity providers: the login bucket and when it was last refilled.
     login_tokens: f64,
     login_at: u64,
@@ -1064,6 +1066,7 @@ impl Engine {
                     self.maybe_free(r);
                 } else if filled {
                     self.reads += self.c.weight;
+                    self.egress(node, self.reqs[r as usize].ty as usize);
                     self.succeed_sync(r);
                 } else {
                     self.hop_from(r, node);
@@ -1244,7 +1247,10 @@ impl Engine {
         self.types[src.ty as usize].requests += w;
         self.second_mut().requests += w;
         if ty.def.source == Source::Scheduler {
-            // The scheduler is the first caller; nothing waits on a response.
+            // The scheduler is the first caller; nothing waits on a response. S4 (0.5.0): it
+            // bills each run it starts (Temporal Cloud prices actions per million).
+            let units = w * self.bill_units(src.node, src.ty as usize);
+            self.nodes[src.node as usize].bill_r += units;
             let req = &mut self.reqs[r as usize];
             req.resp_sent = true;
             req.caller = src.node;
@@ -2001,7 +2007,23 @@ impl Engine {
             rt.bill_tout += tout * w;
         }
         let q = &self.reqs[r as usize];
-        if q.phase == Phase::Call && q.call_write {
+        // S4 (0.5.0): an entry that is itself a write (a client's presigned PUT straight into
+        // object storage) bills as one, as a write call does.
+        let entry_write = q.phase == Phase::Entry
+            && self.c.types[q.ty as usize]
+                .route
+                .entry
+                .as_ref()
+                .is_some_and(|e| e.writes());
+        if q.phase == Phase::Entry
+            && !entry_write
+            && self.c.nodes[node as usize].kind == ComponentKind::Object
+        {
+            // S4: a client reading object storage directly: the bytes leave for the internet.
+            self.egress(node, q.ty as usize);
+        }
+        let q = &self.reqs[r as usize];
+        if (q.phase == Phase::Call && q.call_write) || entry_write {
             self.nodes[node as usize].bill_w += units;
         } else {
             self.nodes[node as usize].bill_r += units;
@@ -2090,6 +2112,7 @@ impl Engine {
                 if self.fill_before_write(node, ty, key) {
                     self.stale_reads += w;
                 }
+                self.egress(node, ty);
                 self.succeed_sync(r);
                 return;
             }
@@ -3278,6 +3301,7 @@ impl Engine {
         let (ty, key) = (self.reqs[r as usize].ty, self.reqs[r as usize].key);
         if filled {
             self.fill(node, ty as usize, key);
+            self.egress(node, ty as usize);
         }
         if !std::mem::take(&mut self.reqs[r as usize].cdn_leads) {
             return;
@@ -5348,6 +5372,15 @@ impl Engine {
             + m.messages_m * rt.bill_msgs
             // A price per TB, over per_month's per-million scale.
             + m.tb_scanned * rt.bill_tb * 1e6
+            // A price per GB, likewise.
+            + m.gb_out * rt.bill_gb_out * 1e6
+    }
+
+    /// S4 (0.5.0): one response of type `ty` leaves card `node` for the internet: its value,
+    /// in GB, for the card's `gb_out` price.
+    fn egress(&mut self, node: u32, ty: usize) {
+        let gb = self.c.types[ty].def.value_kb.max(0.0) / (1024.0 * 1024.0);
+        self.nodes[node as usize].bill_gb_out += gb * self.c.weight;
     }
 
     /// Billing units one request of type `ty` counts at card `node`.
