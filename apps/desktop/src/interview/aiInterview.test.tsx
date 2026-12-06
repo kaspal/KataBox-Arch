@@ -112,6 +112,7 @@ describe("the AI interviewer (A9.4)", () => {
     const list = await screen.findByTestId("history-ai-interviews");
     const link = await within(list).findByRole("link");
     expect(link).toHaveAttribute("href", "/interview/url-shortener/ai?session=1");
+    expect(list).toHaveTextContent("In progress");
     await user.click(link);
     expect(await screen.findByTestId("ai-interview-resume")).toHaveTextContent("under way (0 questions so far)");
   });

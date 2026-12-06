@@ -1685,6 +1685,7 @@
       "underWay_one": "This AI interview is under way ({{count}} question so far).",
       "underWay_other": "This AI interview is under way ({{count}} questions so far).",
       "resumeInterview": "Resume the interview",
+      "inProgress": "In progress",
       "history": "AI interviews",
       "historyEmpty": "No AI interviews yet."
     }

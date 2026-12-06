@@ -255,7 +255,10 @@ function AiInterviewHistory({ title }: { title: (id: string) => string }) {
           <Link to="/interview/$id/ai" params={{ id: x.problem_id }} search={{ session: x.id }} className={LINK}>
             {title(x.problem_id)}
           </Link>
-          <When ms={x.started_at} />
+          <span className="flex items-center gap-3">
+            {x.ended_at === null && <span className="text-xs font-semibold">{t("interview.ai.inProgress")}</span>}
+            <When ms={x.started_at} />
+          </span>
         </li>
       ))}
     </HistoryList>

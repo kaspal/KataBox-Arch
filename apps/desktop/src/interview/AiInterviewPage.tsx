@@ -177,7 +177,7 @@ function ResultView({ iv }: { iv: AiInterview }) {
   const pausedMs = iv.pauses.reduce((a, p) => a + Math.max(0, (p.to ?? p.from) - p.from), 0);
   return (
     <div className="space-y-6" data-testid="ai-interview-result">
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid items-start gap-6 lg:grid-cols-2">
         <section className="space-y-3 rounded-xl border bg-card p-5" aria-labelledby="ai-judge-h" data-testid="ai-judge-column">
           <h2 id="ai-judge-h" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
             {t("interview.ai.judgeColumn")}

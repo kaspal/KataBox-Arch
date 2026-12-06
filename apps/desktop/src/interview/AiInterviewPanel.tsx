@@ -41,6 +41,8 @@ function PhaseTimer({ iv, elapsed }: { iv: AiInterview; elapsed: number }) {
               className={cn(
                 "rounded-full border px-2 py-0.5 text-xs",
                 current ? "border-ol bg-foreground font-semibold text-background" : past ? "border-line text-muted-foreground line-through" : "border-line",
+                // Narrower windows show only the current phase; the others stay for screen readers.
+                !current && "sr-only min-[1600px]:not-sr-only",
               )}
             >
               {t(`interview.ai.phase.${p.id}`)} · {p.minutes}′
@@ -185,7 +187,7 @@ export function AiInterviewPanel({ problemId }: { problemId: string }) {
                 <span className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground">
                   {x.ai ? <Sparkles aria-hidden className="size-3" /> : <User aria-hidden className="size-3" />}
                   {x.ai ? t("interview.ai.interviewer") : t("interview.ai.you")}
-                  <span className="font-normal">· {t(`interview.ai.phase.${x.phase}`)}</span>
+                  {x.ai && <span className="font-normal">· {t(`interview.ai.phase.${x.phase}`)}</span>}
                 </span>
                 <p className="whitespace-pre-wrap">{x.text}</p>
                 {x.ai && <NodeChips ids={x.highlight} />}

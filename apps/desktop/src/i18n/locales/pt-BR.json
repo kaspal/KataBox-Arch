@@ -1685,6 +1685,7 @@
       "underWay_one": "Esta entrevista com IA está em andamento ({{count}} pergunta até agora).",
       "underWay_other": "Esta entrevista com IA está em andamento ({{count}} perguntas até agora).",
       "resumeInterview": "Retomar a entrevista",
+      "inProgress": "Em andamento",
       "history": "Entrevistas com IA",
       "historyEmpty": "Ainda não há entrevistas com IA."
     }
