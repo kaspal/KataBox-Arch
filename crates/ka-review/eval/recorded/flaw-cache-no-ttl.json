@@ -1,0 +1,42 @@
+{
+  "summary": "Cache-aside in front of PostgreSQL with a TTL of 0, so cached prices never refresh. (Hand-written stand-in for a recorded answer.)",
+  "strengths": [
+    "Readable layout."
+  ],
+  "issues": [
+    {
+      "title": "Cached prices never expire",
+      "detail": "With a TTL of 0 an entry stays until evicted, so every price change after the first read is invisible.",
+      "severity": "high",
+      "category": "reliability",
+      "nodes": [
+        "cache"
+      ],
+      "guide": null
+    }
+  ],
+  "rubric": {
+    "scalability": {
+      "score": 4,
+      "why": "Hand-written stand-in."
+    },
+    "reliability": {
+      "score": 2,
+      "why": "Hand-written stand-in."
+    },
+    "cost": {
+      "score": 4,
+      "why": "Hand-written stand-in."
+    },
+    "simplicity": {
+      "score": 4,
+      "why": "Hand-written stand-in."
+    }
+  },
+  "tradeoffs": [],
+  "followups": [
+    "What happens at ten times the traffic?",
+    "Which part fails first, and what do users see?",
+    "Where would you spend the next hundred dollars a month?"
+  ]
+}

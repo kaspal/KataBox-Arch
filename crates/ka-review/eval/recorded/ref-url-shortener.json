@@ -1,0 +1,42 @@
+{
+  "summary": "A balanced design: NGINX, eight Go servers, Redis for hot links and a replicated PostgreSQL. (Hand-written stand-in for a recorded answer.)",
+  "strengths": [
+    "Readable layout."
+  ],
+  "issues": [
+    {
+      "title": "Eight app servers may be generous",
+      "detail": "The peak might fit on fewer servers; check utilisation after a run.",
+      "severity": "medium",
+      "category": "cost",
+      "nodes": [
+        "app"
+      ],
+      "guide": null
+    }
+  ],
+  "rubric": {
+    "scalability": {
+      "score": 4,
+      "why": "Hand-written stand-in."
+    },
+    "reliability": {
+      "score": 4,
+      "why": "Hand-written stand-in."
+    },
+    "cost": {
+      "score": 3,
+      "why": "Hand-written stand-in."
+    },
+    "simplicity": {
+      "score": 4,
+      "why": "Hand-written stand-in."
+    }
+  },
+  "tradeoffs": [],
+  "followups": [
+    "What happens at ten times the traffic?",
+    "Which part fails first, and what do users see?",
+    "Where would you spend the next hundred dollars a month?"
+  ]
+}

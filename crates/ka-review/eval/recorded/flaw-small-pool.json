@@ -1,0 +1,42 @@
+{
+  "summary": "Two app servers in front of PostgreSQL. (Hand-written stand-in for a recorded answer.)",
+  "strengths": [
+    "Readable layout."
+  ],
+  "issues": [
+    {
+      "title": "The database will be the bottleneck",
+      "detail": "Every request runs a 20 ms query; the database will saturate first under load.",
+      "severity": "high",
+      "category": "scalability",
+      "nodes": [
+        "db"
+      ],
+      "guide": null
+    }
+  ],
+  "rubric": {
+    "scalability": {
+      "score": 2,
+      "why": "Hand-written stand-in."
+    },
+    "reliability": {
+      "score": 4,
+      "why": "Hand-written stand-in."
+    },
+    "cost": {
+      "score": 4,
+      "why": "Hand-written stand-in."
+    },
+    "simplicity": {
+      "score": 5,
+      "why": "Hand-written stand-in."
+    }
+  },
+  "tradeoffs": [],
+  "followups": [
+    "What happens at ten times the traffic?",
+    "Which part fails first, and what do users see?",
+    "Where would you spend the next hundred dollars a month?"
+  ]
+}

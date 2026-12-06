@@ -1,0 +1,42 @@
+{
+  "summary": "Pastes in S3 with a Redis cache in front, served by four Go servers behind NGINX. (Hand-written stand-in for a recorded answer.)",
+  "strengths": [
+    "Readable layout."
+  ],
+  "issues": [
+    {
+      "title": "No expiry policy shown",
+      "detail": "Old pastes stay in object storage forever; a lifecycle rule would trim storage costs.",
+      "severity": "low",
+      "category": "cost",
+      "nodes": [
+        "blobs"
+      ],
+      "guide": null
+    }
+  ],
+  "rubric": {
+    "scalability": {
+      "score": 4,
+      "why": "Hand-written stand-in."
+    },
+    "reliability": {
+      "score": 4,
+      "why": "Hand-written stand-in."
+    },
+    "cost": {
+      "score": 4,
+      "why": "Hand-written stand-in."
+    },
+    "simplicity": {
+      "score": 5,
+      "why": "Hand-written stand-in."
+    }
+  },
+  "tradeoffs": [],
+  "followups": [
+    "What happens at ten times the traffic?",
+    "Which part fails first, and what do users see?",
+    "Where would you spend the next hundred dollars a month?"
+  ]
+}

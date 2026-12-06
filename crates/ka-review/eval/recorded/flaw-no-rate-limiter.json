@@ -1,0 +1,42 @@
+{
+  "summary": "A load balancer, one app tier and PostgreSQL, shared by every API key. (Hand-written stand-in for a recorded answer.)",
+  "strengths": [
+    "Readable layout."
+  ],
+  "issues": [
+    {
+      "title": "One key can take everyone's capacity",
+      "detail": "Nothing limits a single key, so a flood from one customer saturates the shared app servers.",
+      "severity": "high",
+      "category": "reliability",
+      "nodes": [
+        "app"
+      ],
+      "guide": null
+    }
+  ],
+  "rubric": {
+    "scalability": {
+      "score": 3,
+      "why": "Hand-written stand-in."
+    },
+    "reliability": {
+      "score": 2,
+      "why": "Hand-written stand-in."
+    },
+    "cost": {
+      "score": 4,
+      "why": "Hand-written stand-in."
+    },
+    "simplicity": {
+      "score": 5,
+      "why": "Hand-written stand-in."
+    }
+  },
+  "tradeoffs": [],
+  "followups": [
+    "What happens at ten times the traffic?",
+    "Which part fails first, and what do users see?",
+    "Where would you spend the next hundred dollars a month?"
+  ]
+}

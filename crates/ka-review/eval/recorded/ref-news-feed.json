@@ -1,0 +1,52 @@
+{
+  "summary": "Writes publish to Kafka; workers fan out into Redis feeds; PostgreSQL with a replica holds posts. (Hand-written stand-in for a recorded answer.)",
+  "strengths": [
+    "Readable layout."
+  ],
+  "issues": [
+    {
+      "title": "A single database holds every post",
+      "detail": "If PostgreSQL fails, posting stops.",
+      "severity": "high",
+      "category": "reliability",
+      "nodes": [
+        "db"
+      ],
+      "guide": null
+    },
+    {
+      "title": "Fan-out to large followings",
+      "detail": "Accounts with millions of followers make fan-out expensive.",
+      "severity": "medium",
+      "category": "scalability",
+      "nodes": [
+        "fanout"
+      ],
+      "guide": null
+    }
+  ],
+  "rubric": {
+    "scalability": {
+      "score": 4,
+      "why": "Hand-written stand-in."
+    },
+    "reliability": {
+      "score": 3,
+      "why": "Hand-written stand-in."
+    },
+    "cost": {
+      "score": 3,
+      "why": "Hand-written stand-in."
+    },
+    "simplicity": {
+      "score": 3,
+      "why": "Hand-written stand-in."
+    }
+  },
+  "tradeoffs": [],
+  "followups": [
+    "What happens at ten times the traffic?",
+    "Which part fails first, and what do users see?",
+    "Where would you spend the next hundred dollars a month?"
+  ]
+}

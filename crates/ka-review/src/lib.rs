@@ -10,6 +10,7 @@
 //! - [`contract`]: the output shapes, validated against the design and content.db.
 //! - [`run`]: send, validate, one repair turn, cancel.
 //! - [`prompts`]: the versioned prompts in `content/review/`.
+//! - [`eval`]: the eval set's cases, scorer and report (A9.5; `ka-review eval`).
 //!
 //! Requests happen only when the user starts one: nothing here runs at startup or in the
 //! background.
@@ -17,6 +18,7 @@
 pub mod anthropic;
 pub mod contract;
 pub mod error;
+pub mod eval;
 #[cfg(debug_assertions)]
 pub mod fake;
 pub mod http;
