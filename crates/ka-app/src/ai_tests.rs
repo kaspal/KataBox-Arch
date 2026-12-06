@@ -745,6 +745,7 @@ async fn anthropic_requests_carry_the_key_header_and_version() {
     assert!(sent.contains("anthropic-version: 2023-06-01"));
 }
 
+#[cfg(debug_assertions)]
 #[tokio::test]
 async fn the_fake_provider_is_a_dev_data_tool() {
     let app = app_with_keys().await;
@@ -789,6 +790,18 @@ async fn the_fake_provider_is_a_dev_data_tool() {
         AppErrorCode::DevOnly
     );
     assert!(plain.ai_config().await.unwrap().fake_scenarios.is_empty());
+}
+
+/// A release build has no fake provider, even with dev data.
+#[cfg(not(debug_assertions))]
+#[tokio::test]
+async fn release_builds_refuse_the_fake_provider() {
+    let app = app_with_keys().await;
+    assert_eq!(
+        code(app.set_ai_fake(Some("ok".into())).await),
+        AppErrorCode::DevOnly
+    );
+    assert!(app.ai_config().await.unwrap().fake_scenarios.is_empty());
 }
 
 #[path = "ai_interview_tests.rs"]
