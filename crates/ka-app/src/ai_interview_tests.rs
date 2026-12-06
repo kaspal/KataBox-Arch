@@ -73,7 +73,7 @@ async fn an_interview_needs_ai_and_a_set_1_or_2_problem() {
 }
 
 #[tokio::test]
-async fn turns_send_the_design_then_its_diff_and_keep_the_transcript() {
+async fn turns_send_the_design_and_its_changes_and_keep_the_transcript() {
     let s = stub(vec![
         (
             200,
@@ -115,7 +115,7 @@ async fn turns_send_the_design_then_its_diff_and_keep_the_transcript() {
         AppErrorCode::InvalidInput
     );
     assert_eq!(s.hits.load(Ordering::SeqCst), 1);
-    // A small change goes as a diff.
+    // Later turns send the full design again (the ids stay known), then the change.
     let mut d = design();
     d.nodes[1].label = "API".into();
     let i = app
@@ -135,6 +135,7 @@ async fn turns_send_the_design_then_its_diff_and_keep_the_transcript() {
     assert_eq!(i.turns[2].highlight, ["db"]);
     assert_eq!(i.turns[2].phase, Phase::Design);
     let second = last_user_text(&s);
+    assert!(second.contains("Design (JSON):"));
     assert!(second.contains("Design changes since your last turn"));
     assert!(second.contains("Shoppers, about a million a day."));
     // It reads back the same.

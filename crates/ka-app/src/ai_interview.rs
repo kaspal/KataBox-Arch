@@ -5,8 +5,8 @@
 //!   design 20, deep dive 10, wrap-up 5 minutes), less the paused time; pauses are logged and go
 //!   into the debrief. The model hears the phase and the time left; its own `phase` is kept on
 //!   its turn for the transcript.
-//! - **Each turn** sends the transcript so far, the design (in full on the first turn, then as a
-//!   diff since the design the model last saw when that's smaller) and the clock. The model may
+//! - **Each turn** sends the transcript so far, the full design (plus what changed since the
+//!   design the model last saw, when anything did) and the clock. The model may
 //!   only highlight cards of the current design. At most 40 questions.
 //! - **The debrief** reads the judged submission the user made (hidden tests by name and verdict
 //!   only) and may link only to Guide entries, lessons and problems that exist. It never changes

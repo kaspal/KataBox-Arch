@@ -237,6 +237,18 @@ struct DesignDiff<'a> {
     notes: &'a [String],
 }
 
+impl DesignDiff<'_> {
+    fn is_empty(&self, prev: &DesignView, cur: &DesignView) -> bool {
+        self.added_nodes.is_empty()
+            && self.changed_nodes.is_empty()
+            && self.removed_nodes.is_empty()
+            && self.added_edges.is_empty()
+            && self.removed_edges.is_empty()
+            && prev.zones == cur.zones
+            && prev.notes == cur.notes
+    }
+}
+
 fn diff<'a>(prev: &'a DesignView, cur: &'a DesignView) -> DesignDiff<'a> {
     let old: BTreeMap<&str, &NodeView> = prev.nodes.iter().map(|n| (n.id.as_str(), n)).collect();
     let new: BTreeMap<&str, &NodeView> = cur.nodes.iter().map(|n| (n.id.as_str(), n)).collect();
@@ -272,19 +284,23 @@ fn diff<'a>(prev: &'a DesignView, cur: &'a DesignView) -> DesignDiff<'a> {
     }
 }
 
-/// The design block: full, or for an interview turn the diff since last turn when smaller.
+/// The design block: always the full design. Earlier messages carry only the conversation, so a
+/// diff alone would leave the interviewer without the cards' ids. For an interview turn, the
+/// changes since the last turn follow when there are any, so the model sees what was just drawn.
 fn design_block(input: &PayloadInput) -> String {
     let full = input.design.json();
+    let mut out = format!("Design (JSON):\n{}", fence("design", &Source::User, &full));
     if let Some(prev) = input.interview.as_ref().and_then(|i| i.previous.as_ref()) {
-        let d = serde_json::to_string(&diff(prev, &input.design)).unwrap_or_default();
-        if d.len() < full.len() {
-            return format!(
-                "Design changes since your last turn (JSON):\n{}",
+        let d = diff(prev, &input.design);
+        if !d.is_empty(prev, &input.design) {
+            let d = serde_json::to_string(&d).unwrap_or_default();
+            out.push_str(&format!(
+                "\n\nDesign changes since your last turn (JSON):\n{}",
                 fence("design_diff", &Source::User, &d)
-            );
+            ));
         }
     }
-    format!("Design (JSON):\n{}", fence("design", &Source::User, &full))
+    out
 }
 
 fn context(input: &PayloadInput) -> String {
@@ -684,7 +700,7 @@ pub(crate) mod tests {
     }
 
     #[test]
-    fn interview_turns_send_a_diff_when_smaller() {
+    fn interview_turns_send_the_design_and_what_changed() {
         let mut big = design();
         for n in 0..20 {
             big.nodes.push(NodeView {
@@ -720,8 +736,16 @@ pub(crate) mod tests {
         });
         let p = build(&i);
         let last = &p.request.messages.last().unwrap().text;
+        // The full design every turn (so the ids stay known), then what changed.
+        assert!(last.contains("<<<DATA name=\"design\""), "{last}");
         assert!(last.contains("design_diff"), "{last}");
+        assert!(last.contains("Renamed"));
         assert!(last.contains("Phase: design"));
+        // Nothing changed: no diff block.
+        i.interview.as_mut().unwrap().previous = Some(i.design.clone());
+        let last = build(&i).request.messages.last().unwrap().text.clone();
+        assert!(last.contains("<<<DATA name=\"design\""));
+        assert!(!last.contains("design_diff"), "{last}");
     }
 
     #[test]
