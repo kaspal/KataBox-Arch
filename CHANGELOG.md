@@ -6,6 +6,35 @@ All notable changes to KataBox Arch are recorded in this file. The format follow
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-05
+
+A simulator accuracy pass. Seven fixes to how the simulator counts, prices and measures, each recorded in
+ADR 0025, with the problems they affected re-tuned so every reference still passes and every first try still
+fails a hidden test.
+
+### Simulator changes
+What moved, problem by problem, is in [docs/sim-accuracy-0.5.0.md](docs/sim-accuracy-0.5.0.md).
+- **Stale reads are exact:** a test that limits stale reads runs every request, not a sample (sampling
+  under-counted them). Two twists re-tuned.
+- **A key picks its partition alone:** a key read by one request type and written by another now queues on the
+  same NoSQL partition or SQL shard.
+- **CDNs fill when the origin answers:** misses for one object all reach the origin unless the CDN's new
+  **"Coalesce misses (stampede guard)"** is on, and an edge copy of an object written since it was fetched counts
+  as a stale read. Problems can set how old a copy may be (`stale_after_s`), and request types can be immutable.
+- **Billing gaps closed:** a client's direct upload to object storage is billed as a PUT; a Temporal scheduler is
+  billed per run; SQL concurrency above the default costs a bigger machine; CDNs and buckets bill the bytes they
+  send to clients (CloudFront $0.085/GB, S3 $0.09/GB, Cloudflare and R2 free). Read-Heavy Wiki, Geo Tiles and Large
+  File Transfer Links have larger budgets; sixteen problems' costs moved.
+- **Longer background work:** a Background Worker's task may take up to an hour and its fleet 512 instances, and
+  latencies above 66 s are measured instead of shown as 66 s.
+- **Write batching:** a Background Worker can group its writes to object storage ("Results per write", "Batch
+  wait"), paying one PUT per batch.
+
+### Changed
+- Editorials, hints and statements of the affected problems re-measured in English and Spanish.
+- Authoring tools: `ka-pack seeds` reports the closest limit of any kind, `--problems` loads only those problems,
+  and `ka-pack try` shows how busy each partition is.
+
 ## [0.4.1] - 2026-12-05
 
 Quality fixes. The simulator and the judge are unchanged; four problems were re-tuned or gained a cost challenge, and

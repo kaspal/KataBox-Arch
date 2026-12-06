@@ -72,8 +72,8 @@ note_es = "La mediana del trabajo propio de un trabajo, sin contar sus llamadas,
 
 [[sim]]
 prop = "batch_items"
-note = "Results grouped into one object-storage write. A hundred results per object pay one PUT instead of a hundred; 1 writes each result on its own."
-note_es = "Resultados agrupados en una sola escritura al almacenamiento de objetos. Cien resultados por objeto pagan un PUT en lugar de cien; con 1 cada resultado se escribe por separado."
+note = "Results grouped into one object-storage write. A hundred results per object pay one PUT instead of a hundred; the default writes each result on its own."
+note_es = "Resultados agrupados en una sola escritura al almacenamiento de objetos. Cien resultados por objeto pagan un PUT en lugar de cien; el valor por defecto escribe cada resultado por separado."
 
 [[sim]]
 prop = "batch_wait_ms"

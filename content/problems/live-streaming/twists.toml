@@ -21,6 +21,7 @@ traffic = { spike = { at = 20, x = 10, for = 30 } }
 id = "origin-down"
 title = "The origin goes down"
 title_es = "Se cae el origen"
-brief = "The storage bucket that holds the live segments stops answering for 30 seconds, in every test, the raid included. Viewers keep asking for the next segment the whole time, and the chat must carry on as usual. Think about which fetches still need the origin and how to make there be fewer of them."
-brief_es = "El bucket de almacenamiento que guarda los segmentos del directo deja de responder durante 30 segundos, en cada prueba, incluida la raid. Los espectadores siguen pidiendo el siguiente segmento todo ese tiempo, y el chat debe seguir como siempre. Piensa en qué descargas siguen necesitando el origen y en cómo hacer que sean menos."
+brief = "The storage bucket that holds the live segments stops answering for 30 seconds, in every test, the raid included. Viewers keep asking for the next segment the whole time, and the chat must carry on as usual. Think about which fetches still need the origin and how to make there be fewer of them. A segment nobody fetched before the outage can't be served while it lasts, so 99.8% availability is enough."
+brief_es = "El bucket de almacenamiento que guarda los segmentos del directo deja de responder durante 30 segundos, en cada prueba, incluida la raid. Los espectadores siguen pidiendo el siguiente segmento todo ese tiempo, y el chat debe seguir como siempre. Piensa en qué descargas siguen necesitando el origen y en cómo hacer que sean menos. Un segmento que nadie descargó antes de la caída no se puede servir mientras dura, así que basta con un 99,8 % de disponibilidad."
 chaos = [{ kill = { kind = "object", at = 20, for = 30 } }]
+pass = { availability = 0.998 }
