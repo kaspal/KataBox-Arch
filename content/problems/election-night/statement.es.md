@@ -25,7 +25,7 @@ Las peticiones llegan a tu Results service, un App Server, a través de un edge 
 - **Recargar una página de resultados** (99 %). Construir una página le lleva al Results service unos 80 ms: lee los recuentos de la base de datos y dibuja los totales, los porcentajes y el mapa. Hay 4000 páginas, y las páginas nacional y de los estados grandes se llevan la mayoría de las recargas. Una página terminada se puede cachear, así que una CDN puede servirla.
 - **Un condado envía recuentos nuevos** (1 %). El Results service recibe los recuentos nuevos, y se escriben en la base de datos, por el propio servicio o por un Worker detrás de una cola. La latencia se mide hasta que los recuentos quedan escritos. Los condados grandes informan a menudo, así que las páginas más visitadas cambian muchas veces por minuto.
 
-Una lectura es obsoleta cuando se responde con una copia hecha antes de que se escribieran los últimos recuentos de la página: una caché delante de la base de datos, o una réplica de la base de datos que aún no se ha puesto al día. El simulador no cuenta las copias de una CDN, así que la regla de los 5 segundos para ellas te toca cumplirla a ti.
+Una lectura es obsoleta cuando se responde con una copia a la que le faltan recuentos escritos más de 5 segundos antes: la copia de una CDN, una caché delante de la base de datos, o una réplica de la base de datos que aún no se ha puesto al día.
 
 ## Las pruebas
 

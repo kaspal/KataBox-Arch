@@ -299,7 +299,7 @@ pub fn run_test(
     design: &Design,
     registry: &Registry,
 ) -> Result<RunResult, SimError> {
-    run_test_with(problem, test, design, registry, &options(problem))
+    run_test_with(problem, test, design, registry, &options_for(problem, test))
 }
 
 /// `run_test` with explicit simulator options (the accuracy check runs unsampled).
@@ -327,7 +327,23 @@ pub fn judge(
     registry: &Registry,
     ref_cost: f64,
 ) -> Judgement {
-    judge_with(problem, design, registry, ref_cost, &options(problem))
+    judge_by(problem, design, registry, ref_cost, |t| {
+        options_for(problem, t)
+    })
+}
+
+/// The simulator options for one test (S1, ADR 0025): a test that limits stale reads runs
+/// unsampled. A sampled run simulates only a share of the writes, so its keys' write history
+/// is thinner than the real one and it under-counts stale reads (about 3× at 15k
+/// requests/s); unsampled, the count is exact. Other tests use `options(problem)`.
+pub fn options_for(problem: &ProblemDef, test: &TestDef) -> SimOptions {
+    if problem.pass_for(test).stale_rate.is_some() {
+        SimOptions {
+            sample_cap: f64::INFINITY,
+        }
+    } else {
+        options(problem)
+    }
 }
 
 /// The simulator options for a problem: its own `sample_cap` if it sets one (review A1).
@@ -347,6 +363,124 @@ pub fn judge_with(
     ref_cost: f64,
     opts: &SimOptions,
 ) -> Judgement {
+    judge_by(problem, design, registry, ref_cost, |_| *opts)
+}
+
+fn judge_by(
+    problem: &ProblemDef,
+    design: &Design,
+    registry: &Registry,
+    ref_cost: f64,
+    opts_for: impl Fn(&TestDef) -> SimOptions,
+) -> Judgement {
+    judge_core(problem, design, registry, ref_cost, opts_for).0
+}
+
+/// S7 (0.5.0), authoring tools: how much of one limit a test used. 1.0 is at the limit; a
+/// limit of zero (lost, conflicts, …) reads 0 when met and infinity when broken.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct LimitUse {
+    pub kind: &'static str,
+    pub used: f64,
+}
+
+/// `judge`, plus every test's use of each of its limits (`limit_use`), for `ka-pack seeds`.
+pub fn judge_with_margins(
+    problem: &ProblemDef,
+    design: &Design,
+    registry: &Registry,
+    ref_cost: f64,
+) -> (Judgement, Vec<Vec<LimitUse>>) {
+    judge_core(problem, design, registry, ref_cost, |t| {
+        options_for(problem, t)
+    })
+}
+
+/// The share of each limit in `limits` that run `r` used, for every kind the verdict checks.
+/// Ceilings read measured ÷ limit; floors (availability, connected share) read the shortfall
+/// from 100% against the allowed one; a job deadline reads the slowest job ÷ the deadline.
+pub fn limit_use(r: &RunResult, limits: &PassCriteria) -> Vec<LimitUse> {
+    let ratio = |v: f64, l: f64| {
+        if l > 0.0 {
+            v / l
+        } else if v > 0.0 {
+            f64::INFINITY
+        } else {
+            0.0
+        }
+    };
+    let floor = |v: f64, l: f64| ratio((1.0 - v).max(0.0), (1.0 - l).max(0.0));
+    let mut out = Vec::new();
+    let mut push = |kind: &'static str, used: f64| out.push(LimitUse { kind, used });
+    if let Some(l) = limits.p95_ms {
+        push("p95", ratio(r.latency.p95_ms, l));
+    }
+    if let Some(l) = limits.p99_ms.filter(|_| p99_judged(r)) {
+        push("p99", ratio(r.latency.p99_ms, l));
+    }
+    if let Some(l) = limits.error_rate {
+        push("errors", ratio(r.error_rate, l));
+    }
+    push("lost", ratio(r.lost, limits.lost.unwrap_or(0.0)));
+    for (kind, v, l) in [
+        ("conflicts", r.conflicts, limits.conflicts),
+        ("duplicates", r.duplicates, limits.duplicates),
+        (
+            "residency",
+            r.residency_violations,
+            limits.residency_violations,
+        ),
+        ("dead_lettered", r.dead_lettered, limits.dead_lettered),
+        ("stale", r.stale_rate, limits.stale_rate),
+        ("late", r.late_rate, limits.late_rate),
+    ] {
+        if let Some(l) = l {
+            push(kind, ratio(v, l));
+        }
+    }
+    if let Some(l) = limits.availability {
+        push("availability", floor(r.availability, l));
+    }
+    if let Some(m) = limits.connected_min {
+        push("connected", floor(r.connected_min, m));
+    }
+    if let (Some(l), Some(t)) = (limits.ttft_p95_ms, r.ttft) {
+        push("ttft", ratio(t.p95_ms, l));
+    }
+    if let Some(d) = limits.job_deadline_s {
+        let slowest = r.jobs.iter().fold(0.0f64, |m, j| {
+            m.max(j.completion_s.unwrap_or(f64::INFINITY))
+        });
+        push("job_deadline", ratio(slowest, d));
+    }
+    if let Some(from) = limits.recovered_by_s {
+        let err_limit = limits.error_rate.unwrap_or(0.01);
+        let worst = r
+            .series
+            .iter()
+            .filter(|s| f64::from(s.t) >= from && f64::from(s.t) < r.duration_s)
+            .fold(0.0f64, |m, s| {
+                let done = s.ok + s.errors;
+                let e = if done > 0.0 {
+                    ratio(s.errors / done, err_limit)
+                } else {
+                    0.0
+                };
+                let p = limits.p95_ms.map_or(0.0, |l| ratio(s.p95_ms, l));
+                m.max(e).max(p)
+            });
+        push("recovered", worst);
+    }
+    out
+}
+
+fn judge_core(
+    problem: &ProblemDef,
+    design: &Design,
+    registry: &Registry,
+    ref_cost: f64,
+    opts_for: impl Fn(&TestDef) -> SimOptions,
+) -> (Judgement, Vec<Vec<LimitUse>>) {
     let lint = lint(problem, design, registry);
     let invalid = |t: &TestDef| TestResult {
         id: t.id.clone(),
@@ -370,7 +504,8 @@ pub fn judge_with(
     };
     if !lint.is_empty() {
         let tests: Vec<TestResult> = problem.tests.iter().map(invalid).collect();
-        return Judgement {
+        let none = vec![Vec::new(); tests.len()];
+        let j = Judgement {
             problem_id: problem.id.clone(),
             verdict: Verdict::InvalidDesign,
             lint,
@@ -379,11 +514,12 @@ pub fn judge_with(
             cost_month: 0.0,
             ref_cost,
         };
+        return (j, none);
     }
     let runs: Vec<Result<RunResult, SimError>> = problem
         .tests
         .iter()
-        .map(|t| run_test_with(problem, t, design, registry, opts))
+        .map(|t| run_test_with(problem, t, design, registry, &opts_for(t)))
         .collect();
     // Budget and the cost score use the first test's steady cost.
     let cost = runs
@@ -391,16 +527,19 @@ pub fn judge_with(
         .and_then(|r| r.as_ref().ok())
         .map_or(0.0, |r| r.cost_month);
     let mut tests = Vec::new();
+    let mut margins = Vec::new();
     let mut lint_late = Vec::new();
     for (t, r) in problem.tests.iter().zip(runs) {
         match r {
             Err(e) => {
                 lint_late.push(e.to_string());
                 tests.push(invalid(t));
+                margins.push(Vec::new());
             }
             Ok(r) => {
                 let limits = problem.pass_for(t);
                 let v = verdict(&r, &limits, cost, problem.nfr.budget_usd);
+                margins.push(limit_use(&r, &limits));
                 let b = if v == Verdict::Accepted {
                     None
                 } else {
@@ -438,7 +577,7 @@ pub fn judge_with(
         .map(|t| t.verdict)
         .min()
         .unwrap_or(Verdict::Accepted);
-    Judgement {
+    let j = Judgement {
         problem_id: problem.id.clone(),
         verdict,
         lint: lint_late,
@@ -446,5 +585,6 @@ pub fn judge_with(
         tests,
         cost_month: cost,
         ref_cost,
-    }
+    };
+    (j, margins)
 }

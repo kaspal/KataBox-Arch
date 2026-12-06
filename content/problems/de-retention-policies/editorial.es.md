@@ -28,7 +28,7 @@ Para el reto de coste, un diseño de prueba cuesta unos 1060 $, el 22 % de la re
 
 Un primer intento habitual es el mismo diseño con la tabla en Particionado Ninguno. Cuesta los mismos 4850 $ y supera «Un día de trabajo» exactamente igual que la referencia (p95 de unos 1,84 s): los gráficos leen los 90 días de todas formas, así que nada en un día normal dice que la organización esté mal.
 
-La tarea de retención lo dice. Cada borrado lee la tabla entera de 36 GB, y llega uno cada segundo: el almacén se retrasa unos 34,5 GB más cada segundo (36 + 1,5 − 3). En pocos segundos, cada gráfico tiene minutos de escaneo por delante, y el Cliente se rinde a los 5 s. Falla un 90,4 % de las peticiones, con un p95 de unos 66 s. Los Workers están ocupados un 91 %, reteniendo sus huecos mientras los borrados avanzan a paso de tortuga por un atasco que no para de crecer.
+La tarea de retención lo dice. Cada borrado lee la tabla entera de 36 GB, y llega uno cada segundo: el almacén se retrasa unos 34,5 GB más cada segundo (36 + 1,5 − 3). En pocos segundos, cada gráfico tiene minutos de escaneo por delante, y el Cliente se rinde a los 5 s. Falla un 90,4 % de las peticiones, con un p95 de unos 109 s. Los Workers están ocupados un 91 %, reteniendo sus huecos mientras los borrados avanzan a paso de tortuga por un atasco que no para de crecer.
 
 Más instancias no lo arreglan. Con 12 instancias (unos 17 990 $ al mes, más del doble del presupuesto), sigue fallando un 72,9 % de las peticiones durante la tarea: solo los borrados necesitarían unas 36 instancias para no quedarse atrás, antes de que se ejecute ningún gráfico.
 

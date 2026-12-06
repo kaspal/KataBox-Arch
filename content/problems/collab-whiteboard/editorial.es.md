@@ -28,7 +28,7 @@ Un primer intento habitual dimensiona las pasarelas como lo harías para una app
 
 Supera «Una jornada normal»: 4 instancias envían hasta 200 000 mensajes por segundo, y hacen falta 180 000, así que nada espera y el p95 es de unos 1,0 ms. Es el 90 % de lo que pueden enviar, y la jornada normal no lo castiga.
 
-El taller lo rompe. 720 000 mensajes por segundo se encuentran con 200 000 por segundo de capacidad de envío. Los otros 520 000 por segundo esperan en las colas de las pasarelas, y la cola no deja de crecer: una actualización espera detrás de todo lo anterior. El p95 llega a unos 66 352 ms, más de un minuto, frente a un límite de 150 ms. Ninguna petición falla y todo el mundo sigue conectado; los cursores y los trazos simplemente llegan con un minuto de retraso, que para una pizarra es lo mismo que estar rota.
+El taller lo rompe. 720 000 mensajes por segundo se encuentran con 200 000 por segundo de capacidad de envío. Los otros 520 000 por segundo esperan en las colas de las pasarelas, y la cola no deja de crecer: una actualización espera detrás de todo lo anterior. El p95 llega a unos 149 439 ms, más de dos minutos, frente a un límite de 150 ms. Ninguna petición falla y todo el mundo sigue conectado; los cursores y los trazos simplemente llegan con minutos de retraso, que para una pizarra es lo mismo que estar rota.
 
 Añadir instancias lo arregla, pero solo si son suficientes: 2 tarjetas de 7 (700 000 por segundo) siguen quedándose atrás, con un p95 de unos 1635 ms. 3 tarjetas de 5 (750 000 por segundo) pasan, con poco margen. Las 21 de la referencia guardan en torno a un 30 % para pizarras todavía más grandes.
 

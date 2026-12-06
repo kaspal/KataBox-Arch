@@ -43,7 +43,7 @@ The damaged files break it. Each one fails, waits 1, 2 and 4 seconds, fails its 
 
 Fixing only one half doesn't work either:
 - **A Dead-Letter Queue with 3 retries** passes the damaged files, but in the outage readable documents use up their tries and are dead-lettered: claims nobody processed.
-- **20 retries and no Dead-Letter Queue** survive the outage, but a damaged document now fails for minutes before it is finally dropped. The damaged-files test reaches a p95 of about 66.4 s, against 30 s.
+- **20 retries and no Dead-Letter Queue** survive the outage, but a damaged document now fails for minutes before it is finally dropped. The damaged-files test reaches a p95 of over a minute, against 30 s.
 
 The point is this: retries are for failures that go away, and a dead-letter queue is for the ones that don't. Size the retries from the backoff to outlast the outages you expect, no more, and give every message a place to go after its last try, where a person can see it.
 

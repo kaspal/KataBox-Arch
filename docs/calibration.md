@@ -60,6 +60,10 @@ Every behaviour figure the simulator uses, with its value, unit and source (ADR 
 | `cdn.queue_per_server` | 4 | slots per server | model: backlog slots |
 | `cdn.cost.million` | 1 | $/million requests | https://aws.amazon.com/cloudfront/pricing/pay-as-you-go — US HTTPS requests $0.0100 per 10,000 = $1.00/M (0.75 was the HTTP price) |
 | `cdn.cost.million@akamai` | 1.2 | $/million requests | model: Akamai publishes no list prices; context: https://blog.blazingcdn.com/en-us/what-is-the-price-per-gb-of-akamai-cdn |
+| `cdn.cost.meter.gb_out` | 0.085 | $/GB out | https://aws.amazon.com/cloudfront/pricing/pay-as-you-go — data transfer out to the internet, US/Europe, first 10 TB a month $0.085/GB (S4, 0.5.0) |
+| `cdn.cost.meter.gb_out@cloudflare_cdn` | 0 | $/GB out | https://www.cloudflare.com/plans/ — CDN bandwidth isn't metered on Cloudflare's plans |
+| `cdn.cost.meter.gb_out@fastly` | 0.12 | $/GB out | model: Fastly's former pay-as-you-go list price, North America/Europe first 10 TB $0.12/GB; it now sells packages; context: https://www.fastly.com/pricing |
+| `cdn.cost.meter.gb_out@akamai` | 0.05 | $/GB out | model: Akamai publishes no list prices; context: https://blog.blazingcdn.com/en-us/what-is-the-price-per-gb-of-akamai-cdn |
 
 ### `waf`
 
@@ -262,6 +266,11 @@ Every behaviour figure the simulator uses, with its value, unit and source (ADR 
 | `object.cost.instance@minio` | 70 | $/instance-month | model: self-hosted node; no list price (m5.large context) |
 | `object.cost.million@minio` | 0 | $/million requests | billed another way (see the other rows for this flavour) |
 | `object.cost.million_write@minio` | 0 | $/million writes | billed another way (see the other rows for this flavour) |
+| `object.cost.meter.gb_out` | 0.09 | $/GB out | https://aws.amazon.com/s3/pricing/ — data transfer out to the internet, first 10 TB a month $0.09/GB (to CloudFront and within the Region: free) (S4, 0.5.0) |
+| `object.cost.meter.gb_out@gcs` | 0.12 | $/GB out | https://cloud.google.com/storage/pricing — internet egress, premium tier, North America, first TB $0.12/GB |
+| `object.cost.meter.gb_out@azure_blob` | 0.087 | $/GB out | https://azure.microsoft.com/en-us/pricing/details/bandwidth/ — internet egress, first 10 TB a month after the free 100 GB, $0.087/GB |
+| `object.cost.meter.gb_out@cloudflare_r2` | 0 | $/GB out | https://www.cloudflare.com/developer-platform/products/r2/ — "zero egress fees" |
+| `object.cost.meter.gb_out@minio` | 0 | $/GB out | model: self-hosted; the host's network egress isn't modelled |
 
 ### `search`
 

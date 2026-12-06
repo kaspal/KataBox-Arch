@@ -30,9 +30,9 @@ The cost challenge found nothing at 80% of this cost or less: the chat model's t
 
 A common first try keeps the catalogue as the source of truth and re-embeds it in a batch every night: the same design, but the Stream is consumed by an Apache Flink card with a Tumbling Window whose Window length is 86,400 s, which embeds the day's changes when the window closes. It costs about the same, about $43,495 a month.
 
-It fails every test, the normal day included, because none of the changes in a test reaches the index before the window closes, the next night. The simulator counts each one at its age when the run and its drain end, and the p95 is about 66 s, the length of the run: in real life, it would be up to a day. Every answer about a product changed today is stale.
+It fails every test, the normal day included, because none of the changes in a test reaches the index before the window closes, the next night. The simulator counts each one at its age when the run and its drain end, so the p95 is about 86 s on a normal day, about 116 s in the price-list import and about 144 s in the stream outage: in real life, it would be up to a day. Every answer about a product changed today is stale.
 
-Streaming the changes isn't enough on its own. With CDC and Workers but the default sizes (6 partitions, Workers at Concurrency per instance 8), the normal day passes at about 2.8 s and the stream outage at about 18.3 s, but the price-list import fails: about 120 changes a second arrive and about 30 a second get through, so the backlog grows for the whole import and the p95 is about 66 s again.
+Streaming the changes isn't enough on its own. With CDC and Workers but the default sizes (6 partitions, Workers at Concurrency per instance 8), the normal day passes at about 2.8 s and the stream outage at about 18.3 s, but the price-list import fails: about 120 changes a second arrive and about 30 a second get through, so the backlog grows for the whole import and the p95 is over a minute again.
 
 The point is this: in RAG over live data, the index is a copy of the database, and its freshness is a latency like any other. Drive the copy from the database's own change stream so every committed change is embedded once, as it happens, and size the stream's partitions and its consumers for the busiest burst of changes you expect, not for the average.
 
@@ -44,7 +44,7 @@ The point is this: in RAG over live data, the index is a copy of the database, a
 
 ## What the simulator leaves out
 
-The simulator doesn't check what an answer says, so a stale answer shows only as the change's latency, not as a wrong price; the run counts unfinished changes at their age when it ends, so the first try's 66 s stands for "until tomorrow night". Changes to the same product keep their order through the Stream, as Kafka partitions keyed by product do; deletes, and re-chunking a long description into several vectors, are not simulated. The embedding card's speed is the registry's teaching figure for a Triton model.
+The simulator doesn't check what an answer says, so a stale answer shows only as the change's latency, not as a wrong price; the run counts unfinished changes at their age when it ends, so the first try's 86 s stands for "until tomorrow night". Changes to the same product keep their order through the Stream, as Kafka partitions keyed by product do; deletes, and re-chunking a long description into several vectors, are not simulated. The embedding card's speed is the registry's teaching figure for a Triton model.
 
 ## Things to try
 

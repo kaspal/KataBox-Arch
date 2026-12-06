@@ -27,7 +27,7 @@ Other designs that pass, and some that don't:
 
 - One consumer group for everything, sized for the worst case: two Flink cards with 5 instances each and 40 Partitions pass all three tests at about $1,298, 11% more than the reference. They pass only because the test stops at 6 times the pace: a replay that reads as fast as it can has no such limit, and a shared group never has enough.
 - The same with 4 instances per card ($1,158) passes the normal hour and the lost processor, but not the sped-up replay (p95 about 8.6 s).
-- The separate replay pipeline, but with one live Flink card of 4 instances instead of two of 2, costs the same as the reference and fails the lost processor with a p95 of about 66 s: the lost card was the only live one.
+- The separate replay pipeline, but with one live Flink card of 4 instances instead of two of 2, costs the same as the reference and fails the lost processor with a p95 of over a minute: the lost card was the only live one.
 - A replay card with 1 instance still passes (about $1,101). The replay just takes twice as long; the tests don't judge how long it takes.
 
 There is no cost challenge for this problem: the cheapest design the search found that passes every test costs about $1,031, 88% of the reference.

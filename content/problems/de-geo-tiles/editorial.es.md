@@ -10,7 +10,7 @@ Las teselas son otro problema. Una carga de tesela que va directa al bucket espe
 
 ## El diseño de referencia
 
-Un Cliente (500 peticiones/s) llama a una CDN Amazon CloudFront con un TTL de 600 s, conectada con HTTP a una tarjeta de Almacenamiento de objetos Amazon S3, el bucket de teselas. Una tarjeta de Cómputo por lotes Apache Spark en Amazon EMR con 5 instancias (20 ejecutores) y "Salting (dividir tareas calientes)" a 16 está conectada con Query al mismo bucket. Cuesta unos 2259 $ al mes: 1312 $ de la CDN, 875 $ de los cinco nodos de lotes y 72 $ del bucket.
+Un Cliente (500 peticiones/s) llama a una CDN Amazon CloudFront con un TTL de 600 s, conectada con HTTP a una tarjeta de Almacenamiento de objetos Amazon S3, el bucket de teselas. Una tarjeta de Cómputo por lotes Apache Spark en Amazon EMR con 5 instancias (20 ejecutores) y "Salting (dividir tareas calientes)" a 16 está conectada con Query al mismo bucket. Cuesta unos 4385 $ al mes: 3439 $ de la CDN, 875 $ de los cinco nodos de lotes y 72 $ del bucket.
 
 "Un renderizado normal, con tráfico del mapa" termina el renderizado en unos 150 s y sirve las teselas con un p95 de unos 14 ms. "El bucket de teselas va lento: cada lectura tarda 300 ms más" apenas toca ninguno de los dos: la CDN responde casi todas las cargas (p95 de unos 14 ms), y el renderizado, cuyas escrituras también van más lentas, termina en unos 173 s.
 
@@ -18,15 +18,15 @@ Por qué estos ajustes:
 
 - **Salting a 16**: piezas de unos 22 s hacen que ninguna pieza se acerque a marcar la duración del trabajo. Salting a 4 también pasa (unos 199 s, y 237 s el día lento), pero cada pieza de la ciudad más densa sigue siendo de unos 90 s.
 - **5 nodos, no los 4 por defecto**: con salting, más ejecutores sí acortan el renderizado. Cuatro nodos terminan en unos 187 s y unos 216 s el día lento; el quinto nodo, 175 $ al mes, compra unos 40 s de margen.
-- **TTL de 600 s, no los 3600 s por defecto**: las teselas cambian con cada renderizado, así que el enunciado permite una copia en la CDN como mucho un intervalo de renderizado. Más corto es peor aquí: con un TTL de 300 s fallan más cargas, y la prueba del bucket lento llega a un p95 de unos 335 ms; con 60 s, a unos 356 ms.
+- **"Agrupar fallos (protección de estampida)" activado**: cuando caduca una tesela popular, las cargas que fallan en ella en el mismo momento esperan una sola respuesta del bucket en lugar de llegar todas a él. las teselas cambian con cada renderizado, así que el enunciado permite una copia en la CDN como mucho un intervalo de renderizado. Más corto es peor aquí: con un TTL de 300 s fallan más cargas, y la prueba del bucket lento llega a un p95 de unos 335 ms; con 60 s, a unos 356 ms.
 
-La CDN es la mayor parte de la factura: 1 $ por millón de cargas frente a los 0,40 $ por millón de lecturas del bucket. Merece la pena por la latencia, y además baja la factura de lecturas del bucket de unos 565 $ al mes a unos 72 $.
+La CDN es la mayor parte de la factura: 1 $ por millón de cargas, más 0,085 $ por GB por las teselas de 20 KB que envía, unos 2100 $ de sus 3439 $. Merece la pena por la latencia, y cuesta menos de lo que parece: sin ella el bucket cobra unos 2817 $ al mes por las mismas lecturas y sus bytes (0,09 $ por GB), en lugar de unos 72 $.
 
-No hay reto de coste para este problema: el diseño más barato que encontró la búsqueda y que pasa todas las pruebas cuesta el 84 % de la referencia, no menos del 80 % que necesita un reto.
+No hay reto de coste para este problema.
 
 ## Por qué falla el primer intento
 
-Un primer intento habitual usa la tarjeta de lotes por defecto (4 nodos, 16 ejecutores, sin salting) y deja que las apps lean las teselas del bucket. Cuesta unos 1265 $ al mes.
+Un primer intento habitual usa la tarjeta de lotes por defecto (4 nodos, 16 ejecutores, sin salting) y deja que las apps lean las teselas del bucket. Cuesta unos 3517 $ al mes, casi todo por las lecturas del bucket y los bytes que envían.
 
 "Un renderizado normal, con tráfico del mapa" ya muestra el problema del renderizado: la celda más densa necesita por sí sola unos 360 s en un ejecutor, y el renderizado sigue en marcha cuando la prueba termina a los 330 s (un SLO Breach por el plazo). Las teselas van bien en un día normal: el p95 es de unos 135 ms, por debajo del objetivo de 250 ms.
 
@@ -34,8 +34,8 @@ Un primer intento habitual usa la tarjeta de lotes por defecto (4 nodos, 16 ejec
 
 Arreglar solo una mitad no basta:
 
-- **Salting sin CDN.** 5 nodos con salting a 16 y sin CDN cuestan unos 1446 $ y pasan el renderizado normal (p95 de unos 135 ms), pero el bucket lento sigue llevando el p95 a unos 434 ms.
-- **Más nodos sin salting.** 10 nodos cuestan unos 3128 $, por encima del presupuesto, y el renderizado sigue llegando tarde: la celda más densa sigue siendo 360 s en un ejecutor.
+- **Salting sin CDN.** 5 nodos con salting a 16 y sin CDN pasan el renderizado normal (p95 de unos 135 ms), pero el bucket lento sigue llevando el p95 a unos 434 ms.
+- **Más nodos sin salting.** 10 nodos siguen dejando que el renderizado llegue tarde: la celda más densa sigue siendo 360 s en un ejecutor.
 - **Ejecución especulativa.** Copia una tarea que tarda mucho más que la típica, pero la copia tiene los mismos 360 s de trabajo: el diseño de la referencia con ejecución especulativa en lugar de salting sigue llegando tarde.
 
 ## Lo que el simulador deja fuera

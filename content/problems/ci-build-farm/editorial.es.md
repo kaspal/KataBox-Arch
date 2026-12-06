@@ -18,7 +18,7 @@ En «Una tarde normal» el grupo se queda en torno a 15 runners, ocupados en tor
 
 A las 10 de la mañana el grupo ve sus runners ocupados y añade más, hasta 20, y los devuelve cuando acaba la mañana. Promediado sobre la prueba de diez horas, los runners cuestan 1307 $ y el diseño unos 1517 $, el 84 % del presupuesto. Los runners están ocupados en torno al 69 %. El p95 es de unos 10,9 s: los builds de main apenas van más lentos que por la tarde.
 
-Eso es la prioridad trabajando. 20 runners tienen 80 huecos, y los builds de main necesitan unos 75 durante la mañana. Cada build de main pasa por delante de todas las pull requests en cola, así que solo espera al siguiente hueco libre. Las pull requests se llevan lo que sobra, y son ellas las que esperan: si también las mides hasta que terminan, su p95 esa mañana es de unos 66 s, una hora en tiempo real. Ese es el compromiso que hace este presupuesto, y el enunciado lo permite. El build que bloquea una publicación va primero; el build por el que siente curiosidad un desarrollador va cuando hay sitio.
+Eso es la prioridad trabajando. 20 runners tienen 80 huecos, y los builds de main necesitan unos 75 durante la mañana. Cada build de main pasa por delante de todas las pull requests en cola, así que solo espera al siguiente hueco libre. Las pull requests se llevan lo que sobra, y son ellas las que esperan: si también las mides hasta que terminan, su p95 esa mañana es de más de un minuto, más de una hora en tiempo real. Ese es el compromiso que hace este presupuesto, y el enunciado lo permite. El build que bloquea una publicación va primero; el build por el que siente curiosidad un desarrollador va cuando hay sitio.
 
 El mínimo de 8 deja que el grupo baje de los 12 con los que empieza cuando hay pocos builds, y el máximo de 20 es lo que mantiene la mañana dentro del presupuesto. Con un máximo de 14 los builds de main ya no caben solos, y el p95 esa mañana es de unos 35,2 s.
 
@@ -28,11 +28,11 @@ No hay reto de coste para este problema: la búsqueda no encontró ningún dise�
 
 Un primer intento habitual es la misma API y la misma cola con un grupo fijo dimensionado para la tarde: 12 runners, sin autoescalado y con una cola normal, en orden de llegada. Cuesta unos 1050 $ y supera «Una tarde normal» con el mismo p95 de unos 10,7 s, con sus runners ocupados en torno al 60 %.
 
-A las 10 de la mañana sus 48 huecos se enfrentan a unos 150 builds de trabajo. La cola crece durante las dos horas enteras, y cada build de main nuevo se pone al final, detrás de todas las pull requests que ya esperan. Los runners están ocupados en torno al 96 % durante la prueba, y el p95 es de unos 66 s: los builds de main terminan una hora después del merge, el doble del plazo. Nada se pierde ni falla. Los builds simplemente llegan tarde, y nadie puede publicar hasta que terminen.
+A las 10 de la mañana sus 48 huecos se enfrentan a unos 150 builds de trabajo. La cola crece durante las dos horas enteras, y cada build de main nuevo se pone al final, detrás de todas las pull requests que ya esperan. Los runners están ocupados en torno al 96 % durante la prueba, y el p95 es de unos 240 s: los builds de main terminan unas cuatro horas después del merge, ocho veces el plazo. Nada se pierde ni falla. Los builds simplemente llegan tarde, y nadie puede publicar hasta que terminen.
 
 Cada mitad del arreglo por separado no basta:
 - La prioridad con los 12 runners fijos sigue fallando, con un p95 de unos 57,8 s: los builds de main por sí solos necesitan más huecos de los que tienen 12 runners.
-- El Auto Scaling group de la referencia sin prioridad también falla, con un p95 de unos 66 s: 20 runners no pueden compilar además todas las pull requests, y los builds de main esperan detrás de ellas. Sin prioridad, el grupo necesita un máximo de unos 32 runners para pasar, y entonces la mañana cuesta unos 1841 $, por encima del presupuesto.
+- El Auto Scaling group de la referencia sin prioridad también falla, con un p95 de más de un minuto: 20 runners no pueden compilar además todas las pull requests, y los builds de main esperan detrás de ellas. Sin prioridad, el grupo necesita un máximo de unos 32 runners para pasar, y entonces la mañana cuesta unos 1841 $, por encima del presupuesto.
 
 Un grupo fijo de 16 runners con prioridad sí pasa, con un p95 de unos 19,4 s por la mañana y 1330 $ al mes. Pero paga 16 runners todas las horas, también las tranquilas; el Auto Scaling group paga lo que necesita cada hora, y en un día real, con noches y fines de semana, la mayoría de las horas son tranquilas.
 

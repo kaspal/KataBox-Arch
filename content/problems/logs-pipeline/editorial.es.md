@@ -18,11 +18,11 @@ La Collector, con 2 instancias Go detrás de un Load Balancer, publica cada lote
 
 Un primer intento habitual usa 96 particiones y una sola tarjeta de Shippers con 12 instancias: 96 huecos, por unos 14 254 $ al mes. Supera «Un día normal» con el mismo p95. Incluso supera el incidente, aunque su atasco, mayor, se vacía más despacio y el p95 llega a unos 10,5 s.
 
-Donde falla es en la prueba del rebalanceo. Cuando cae la única tarjeta de Shippers, el stream ya no tiene a quién entregar los lotes. A partir del segundo 20 no se archiva nada; cada lote espera hasta que termina la ejecución y cuenta con la antigüedad que tenga entonces. El p95 llega a unos 66 segundos. No se pierde ningún lote; el stream los guarda todos.
+Donde falla es en la prueba del rebalanceo. Cuando cae la única tarjeta de Shippers, el stream ya no tiene a quién entregar los lotes. A partir del segundo 20 no se archiva nada; cada lote espera hasta que termina la ejecución y cuenta con la antigüedad que tenga entonces. El p95 llega a unos 125 segundos. No se pierde ningún lote; el stream los guarda todos.
 
 ## Lo que el simulador deja fuera
 
-Los shippers reales comprimen los logs y juntan muchos lotes en un objeto más grande, lo que reduce tanto los bytes como el número de escrituras; aquí cada lote es una escritura. La retención de los logs también está simplificada. El índice de búsqueda es un almacén aparte que leen las consultas: el simulador no indexa cada lote, así que este problema mide el camino hacia el archivo y sus consumidores.
+Los shippers reales comprimen los logs y juntan muchos lotes en un objeto más grande, lo que reduce tanto los bytes como el número de escrituras; aquí cada lote es una escritura, salvo que una tarjeta de Shippers fije "Resultados por escritura (lote)": con 100 lotes por objeto, el archivo paga un PUT por cada cien, y cada lote espera hasta la "Espera del lote" a que se escriba su objeto, ocupando su hueco. La retención de los logs también está simplificada. El índice de búsqueda es un almacén aparte que leen las consultas: el simulador no indexa cada lote, así que este problema mide el camino hacia el archivo y sus consumidores.
 
 ## Para probar
 

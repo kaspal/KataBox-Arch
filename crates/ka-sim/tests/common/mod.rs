@@ -73,6 +73,7 @@ pub fn rtype(id: &str, share: f64, route: &[&str]) -> RequestType {
         top_k: None,
         series: 0.0,
         span_h: 0.0,
+        immutable: false,
     }
 }
 
@@ -90,6 +91,7 @@ pub fn scenario(peak_rps: f64, duration_s: f64, types: Vec<RequestType>) -> Scen
         cold_caches: false,
         connections: false,
         replication_loss: false,
+        stale_after_s: 0.0,
     }
 }
 

@@ -16,7 +16,7 @@ El renderizado divide el mapa en 1000 celdas, una tarea por celda. Las celdas no
 | Plazo del renderizado | las teselas nuevas están todas escritas en 300 s desde que empieza el renderizado |
 | Disponibilidad | 99,9 % o más |
 | Errores | 0,1 % o menos |
-| Presupuesto | 2900 $ al mes |
+| Presupuesto | 5650 $ al mes |
 
 ## El tráfico
 
@@ -25,7 +25,7 @@ El renderizado divide el mapa en 1000 celdas, una tarea por celda. Las celdas no
 
 Un nodo de Cómputo por lotes tiene 4 vCPU, así que deja "Ejecutores por nodo" en 4: lo que dimensionas es el número de nodos. Una tarea corre en un solo ejecutor: más ejecutores nunca acortan una tarea concreta. "Salting (dividir tareas calientes)" divide cada una del 1 % de tareas más grandes en ese número de piezas iguales que corren en ejecutores distintos.
 
-Un nodo de Cómputo por lotes cuesta 175 $ al mes. Una CDN cuesta 1 $ por millón de peticiones; el Almacenamiento de objetos, 0,40 $ por millón de lecturas. Los precios son los precios didácticos del registro.
+Un nodo de Cómputo por lotes cuesta 175 $ al mes. Una CDN cuesta 1 $ por millón de peticiones y 0,085 $ por GB que envía a los clientes; el Almacenamiento de objetos, 0,40 $ por millón de lecturas y 0,09 $ por GB que los clientes leen directamente. Los precios son los precios didácticos del registro.
 
 ## Las pruebas
 

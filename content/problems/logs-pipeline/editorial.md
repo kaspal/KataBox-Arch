@@ -18,11 +18,11 @@ The Collector, 2 Go instances behind a Load Balancer, publishes each batch to a 
 
 A common first try uses 96 partitions and a single Shipper card of 12 instances: 96 slots, for about $14,254 per month. It passes "Normal day" with the same p95. It even passes the incident, though its bigger backlog drains more slowly and the p95 reaches about 10.5 s.
 
-The rebalance test is where it fails. When the only Shipper card dies, the stream has no one left to hand batches to. Nothing is archived from 20 seconds on; every batch waits until the run ends and counts at its age then. The p95 reaches about 66 seconds. No batch is lost; the stream keeps them all.
+The rebalance test is where it fails. When the only Shipper card dies, the stream has no one left to hand batches to. Nothing is archived from 20 seconds on; every batch waits until the run ends and counts at its age then. The p95 reaches about 125 seconds. No batch is lost; the stream keeps them all.
 
 ## What the simulator leaves out
 
-Real shippers compress the logs and group many batches into one larger object, which cuts both the bytes and the number of writes; here each batch is one write. Log retention is simplified too. The search index is a separate store that the queries read: the simulator does not index each batch, so this problem measures the archive path and its consumers.
+Real shippers compress the logs and group many batches into one larger object, which cuts both the bytes and the number of writes; here each batch is one write unless a Shipper card sets "Results per write (batch)": at 100 batches an object, the archive pays one PUT for each hundred, and every batch waits up to the "Batch wait" for its object to be written, holding its slot. Log retention is simplified too. The search index is a separate store that the queries read: the simulator does not index each batch, so this problem measures the archive path and its consumers.
 
 ## Things to try
 

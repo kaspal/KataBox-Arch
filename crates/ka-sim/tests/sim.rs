@@ -621,3 +621,73 @@ fn a_priority_stream_dispatches_live_messages_before_bulk_ones() {
         p95(&fifo, &live_id)
     );
 }
+
+#[test]
+fn s2_one_key_lands_on_one_partition_whatever_its_request_type() {
+    // A single hot key, read by one request type and written by another, queues on one
+    // DynamoDB partition: the key alone picks it. Before S2 the type was part of the hash,
+    // so the reads and the writes took two partitions and the hot key had twice the room.
+    let d = design(
+        vec![
+            node_with("client", K::Client, Flavour::Web, &[]),
+            node_with("app", K::App, Flavour::Go, &[("instances", 8.0)]),
+            node_with(
+                "store",
+                K::Sql,
+                Flavour::Postgresql,
+                &[("shards", 4.0), ("service_ms", 60.0)],
+            ),
+        ],
+        vec![
+            edge("client", "app", Protocol::Http),
+            edge("app", "store", Protocol::Query),
+        ],
+    );
+    let hot = |id: &str, share: f64, route: &[&str]| {
+        let mut t = rtype(id, share, route);
+        t.key_space = 1;
+        t
+    };
+    let rps = 1_500.0;
+    let one = run(
+        &d,
+        &scenario(rps, 20.0, vec![hot("read", 1.0, &["compute", "datastore"])]),
+        1,
+    );
+    let two = run(
+        &d,
+        &scenario(
+            rps,
+            20.0,
+            vec![
+                hot("read", 0.5, &["compute", "datastore"]),
+                hot("write", 0.5, &["compute", "datastore:write"]),
+            ],
+        ),
+        1,
+    );
+    let mut wide_s = scenario(
+        rps,
+        20.0,
+        vec![
+            rtype("read", 0.5, &["compute", "datastore"]),
+            rtype("write", 0.5, &["compute", "datastore:write"]),
+        ],
+    );
+    wide_s.request_types[0].key_space = 1_000_000;
+    let wide = run(&d, &wide_s, 1);
+    // 1,500/s on one key fills one shard of four (60 ms, a 100-request queue): about a
+    // quarter of the store busy, the rest turned away. Split by type, the same.
+    let (u1, u2) = (
+        node(&one, "store").utilisation,
+        node(&two, "store").utilisation,
+    );
+    assert!((0.2..0.3).contains(&u2), "one shard of four: {u2}");
+    assert!((u2 - u1).abs() < 0.02, "{u1} vs {u2}");
+    assert!(two.error_rate > 0.1 && (two.error_rate - one.error_rate).abs() < 0.02);
+    assert!(
+        wide.error_rate == 0.0,
+        "spread keys fit: {}",
+        wide.error_rate
+    );
+}

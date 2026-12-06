@@ -1,10 +1,11 @@
-//! Latency histograms with fixed log buckets (1 µs to ~60 s, about 2% wide), so
-//! percentiles are deterministic and cheap to merge.
+//! Latency histograms with fixed log buckets (1 µs to ~2 h, about 2% wide), so
+//! percentiles are deterministic and cheap to merge. S5 (0.5.0): the top bucket was
+//! ~66 s, which clipped long background tasks; it now holds an hour-long task and its wait.
 
 use ka_core::detmath;
 
 const GROWTH: f64 = 1.02;
-pub const BUCKETS: usize = 910; // 1.02^910 µs ≈ 66 s
+pub const BUCKETS: usize = 1150; // 1.02^1150 µs ≈ 2.1 h
 
 fn ln_growth() -> f64 {
     detmath::ln(GROWTH)
@@ -79,7 +80,14 @@ mod tests {
 
     #[test]
     fn buckets_are_about_two_percent_wide() {
-        for &us in &[10.0, 1_000.0, 80_000.0, 5_000_000.0] {
+        for &us in &[
+            10.0,
+            1_000.0,
+            80_000.0,
+            5_000_000.0,
+            120_000_000.0,
+            3_600_000_000.0,
+        ] {
             let v = bucket_value(bucket_of(us));
             assert!((v / us - 1.0).abs() < 0.02, "{us} -> {v}");
         }

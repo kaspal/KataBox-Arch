@@ -7,13 +7,15 @@ title_es = "Wiki con muchas lecturas"
 teaches = "Serve anonymous readers from a CDN, signed-in readers from a cache in front of SQL, and write every edit through to that cache"
 teaches_es = "Servir a los lectores anónimos desde una CDN, a los que han iniciado sesión desde una caché delante de SQL, y escribir cada edición también en esa caché"
 tags = ["cdn", "caching", "read-heavy", "staleness"]
+# S3 (0.5.0) bounded staleness: a read is stale only if it misses a write more than 5 s old.
+stale_after_s = 5
 
 [nfr]
 peak_rps = 4000
 read_ratio = 0.998
 p95_ms = 150
 availability = 0.999
-budget_usd = 14000
+budget_usd = 66000
 
 [[request_types]]
 id = "view"

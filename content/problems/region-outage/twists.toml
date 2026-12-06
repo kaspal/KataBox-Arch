@@ -2,10 +2,35 @@
 id = "ten-x"
 title = "Ten times the traffic"
 title_es = "Diez veces el tráfico"
-brief = "The app signs a deal with a large telecom, and peak traffic grows to 60,000 requests a second, 6,000 of them updates. The budget grows five times. Reads can be answered in every Region; think about where every write still has to go, how long it holds a slot on the way, and what is left when a Region is gone."
-brief_es = "La app firma un acuerdo con una gran operadora y el tráfico pico sube a 60 000 peticiones por segundo, 6000 de ellas actualizaciones. El presupuesto crece cinco veces. Las lecturas se pueden responder en cada región; piensa en adónde tiene que ir todavía cada escritura, cuánto tiempo ocupa un hueco por el camino y qué queda cuando falta una región."
+brief = "The app signs a deal with a large telecom, and peak traffic grows to 60,000 requests a second, 6,000 of them updates. The budget grows five times. Reads can be answered in every Region; think about where every write still has to go, how long it holds a slot on the way, and what is left when a Region is gone. With ten times the updates, more of what readers ask for changes while a Region is cut off, so the split test allows up to 30% stale reads."
+brief_es = "La app firma un acuerdo con una gran operadora y el tráfico pico sube a 60 000 peticiones por segundo, 6000 de ellas actualizaciones. El presupuesto crece cinco veces. Las lecturas se pueden responder en cada región; piensa en adónde tiene que ir todavía cada escritura, cuánto tiempo ocupa un hueco por el camino y qué queda cuando falta una región. Con diez veces las actualizaciones, cambia más de lo que piden los lectores mientras una región está aislada, así que la prueba del aislamiento admite hasta un 30 % de lecturas obsoletas."
 traffic_x = 10
 budget_x = 5
+
+[[twist.tests]]
+id = "normal"
+name = "Normal day"
+name_es = "Un día normal"
+
+[[twist.tests]]
+id = "region-lost"
+name = "The primary's region goes dark"
+name_es = "Se apaga la región del primario"
+hidden = true
+duration_s = 120
+chaos = [{ partition = { zone = "@primary", at = 30 } }]
+pass = { error_rate = 0.08, availability = 0.92, p95_ms = 1000 }
+
+# S1 (0.5.0): judged unsampled, the split's stale reads are exact. At ten times the updates the
+# primary's Region writes more of the hot keys while it is cut off (21.5% stale with the base's
+# design), so this twist's split allows 30% (the base allows 10%).
+[[twist.tests]]
+id = "region-split"
+name = "The primary's region is cut off for 20 s"
+name_es = "La región del primario queda aislada 20 s"
+hidden = true
+chaos = [{ split = { zone = "@primary", at = 20, for = 20 } }]
+pass = { error_rate = 0.08, availability = 0.92, p95_ms = 1000, stale_rate = 0.3 }
 
 [[twist]]
 id = "eu-only"

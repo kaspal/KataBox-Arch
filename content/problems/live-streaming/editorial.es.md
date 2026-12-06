@@ -12,7 +12,7 @@ Las pruebas ocultas aprietan cada lado. Una raid lo multiplica todo por cuatro d
 
 Los segmentos pasan por una CDN CloudFront con un TTL de 4 s hasta un bucket de Amazon S3. Los espectadores del chat se conectan desde el Cliente, con la Variación al reconectar en 10 s, a través de un AWS ALB a 2 tarjetas Gateway de WebSocket Socket.IO. Cada tarjeta tiene 2 instancias con Conexiones máximas 200 000, Mensajes por segundo 200 000 y Conexiones nuevas por segundo 20 000. Eso da 800 000 huecos de conexión para 200 000 espectadores y 800 000 mensajes por segundo para los 100 000 de una tarde normal. Los mensajes enviados van a 2 servidores de aplicaciones Go y a DynamoDB con 16 particiones.
 
-Cuesta 13 759 $ al mes. CloudFront es casi todo, 12 537 $, porque se factura por petición, a 4750 descargas de segmentos por segundo. Después vienen DynamoDB 412 $, S3 365 $, 140 $ por cada tarjeta de gateway, los servidores de aplicaciones 140 $ y el ALB 25 $.
+Cuesta 14 818 $ al mes. CloudFront es casi todo, 13 553 $, porque se factura por petición, a 4750 descargas de segmentos por segundo, y por los bytes que envía. Después vienen DynamoDB 412 $, S3 408 $, 140 $ por cada tarjeta de gateway, los servidores de aplicaciones 140 $ y el ALB 25 $.
 
 «Una tarde normal» se supera sin errores y con un p95 de alrededor de 1 ms: casi todas las descargas son aciertos de la CDN.
 
@@ -20,11 +20,11 @@ Cuesta 13 759 $ al mes. CloudFront es casi todo, 12 537 $, porque se factura por
 
 «El almacenamiento de origen se vuelve lento» añade 400 ms a cada llamada a S3 a partir del segundo 20, durante 30 segundos. Se supera sin errores: la CDN responde casi todas las descargas, y solo los fallos de caché ven el origen lento.
 
-Aquí no hay reto de coste. El mejor diseño más barato que se encontró costaba el 98 % de la referencia. La factura de la CDN manda, y cada descarga de segmento la necesita.
+Aquí no hay reto de coste. La factura de la CDN manda, y cada descarga de segmento la necesita.
 
 ## Por qué falla el primer intento
 
-Un primer intento habitual es el mismo diseño con una sola tarjeta de gateway para el chat (2 instancias con Conexiones máximas 150 000 y Mensajes por segundo 100 000 cada una) y sin variación al reconectar. Son 300 000 huecos y 200 000 mensajes por segundo. Cuesta 13 619 $ al mes, y «Una tarde normal» sale Aceptada: 100 000 mensajes por segundo caben en 200 000 por segundo de capacidad.
+Un primer intento habitual es el mismo diseño con una sola tarjeta de gateway para el chat (2 instancias con Conexiones máximas 150 000 y Mensajes por segundo 100 000 cada una) y sin variación al reconectar. Son 300 000 huecos y 200 000 mensajes por segundo. Cuesta 14 678 $ al mes, y «Una tarde normal» sale Aceptada: 100 000 mensajes por segundo caben en 200 000 por segundo de capacidad.
 
 «Una raid inunda un canal» falla con un p95 de 19 s. 400 000 mensajes por segundo se encuentran con 200 000 por segundo de capacidad, así que crece un atasco durante los 20 segundos de la raid, unos 4 000 000 de mensajes, y sigue vaciándose mucho después. El chat llega tarde a todos, no solo al canal de la raid. Las conexiones están bien; lo que no cabe son los mensajes.
 
@@ -32,7 +32,7 @@ La idea es esta: el vídeo en directo es casi todo lectura en el borde, así que
 
 ## Lo que el simulador deja fuera
 
-No se simulan la codificación del vídeo ni el camino de entrada (la subida del streamer y la transcodificación), ni las escaleras de bitrate. Quedan fuera el tamaño de los segmentos en bytes y el precio del ancho de banda de la CDN: la CDN se factura solo por petición. No hay salas de chat por canal: cada espectador recibe mensajes al ritmo medio de la plataforma, no solo los del canal que ve. Tampoco se simula la moderación.
+No se simulan la codificación del vídeo ni el camino de entrada (la subida del streamer y la transcodificación), ni las escaleras de bitrate. Queda fuera el tamaño de los segmentos en bytes: la CDN cobra su precio de transferencia sobre una respuesta pequeña por cada descarga, no sobre un segmento de vídeo real. No hay salas de chat por canal: cada espectador recibe mensajes al ritmo medio de la plataforma, no solo los del canal que ve. Tampoco se simula la moderación.
 
 ## Para probar
 

@@ -12,11 +12,11 @@ Así que la pregunta no es lo rápido que puedes generar. Es lo poco que necesit
 
 Los clientes se conectan solo a una CDN CloudFront, con un TTL de 604 800 s (7 días, el máximo que permite). Un código no cambia nunca, así que no hay motivo para dejar que una copia caduque antes. Detrás de la CDN, un AWS ALB manda los fallos de caché y los códigos nuevos a 2 Go App Servers con un tiempo de servicio de 30 ms, que leen y escriben los códigos en S3.
 
-En un día normal cuesta unos 5885 $ al mes: 5252 $ la CDN, 468 $ S3, 140 $ los App Servers y 25 $ el ALB. Los App Servers están ocupados alrededor de un 25 %. El p95 es de unos 117 ms: la mayoría de las vistas se responden en el borde en unos pocos milisegundos, pero los códigos que nadie ha cargado en un tiempo siguen fallando en la caché y pagan la generación y la lectura.
+En un día normal cuesta unos 6309 $ al mes: 5675 $ la CDN, 468 $ S3, 140 $ los App Servers y 25 $ el ALB. Los App Servers están ocupados alrededor de un 25 %. El p95 es de unos 117 ms: la mayoría de las vistas se responden en el borde en unos pocos milisegundos, pero los códigos que nadie ha cargado en un tiempo siguen fallando en la caché y pagan la generación y la lectura.
 
 «Sale un correo de campaña» manda 10 veces el tráfico entre los segundos 20 y 40, y la popularidad se afila hasta un Zipf de 1,4, así que un solo código se lleva la mayoría de las vistas. Esas vistas aciertan en la CDN: los App Servers bajan a un 9 % de ocupación, y el p95 cae a unos 7,2 ms, sin errores.
 
-La CDN es la mayor parte de la factura, porque cobra por cada petición que responde. Ese es el intercambio: pagas por vista en el borde para no pagar nunca por una multitud en el origen. Para el reto de coste, la búsqueda no encontró nada por debajo del 80 % del coste de la referencia: el mejor diseño que demostró se quedó en el 98 %.
+La CDN es la mayor parte de la factura, porque cobra por cada petición que responde y por los bytes que envía. Ese es el intercambio: pagas por vista en el borde para no pagar nunca por una multitud en el origen. No hay reto de coste para este problema.
 
 ## Por qué falla el primer intento
 
@@ -28,7 +28,7 @@ La idea: cuando algo se hace una vez y se lee muchas, guarda el resultado termin
 
 ## Lo que el simulador deja fuera
 
-Una CDN real tiene muchas ubicaciones de borde, y cada una se llena por su cuenta; aquí la CDN es una sola caché compartida con espacio ilimitado. No se cobran el ancho de banda ni el tamaño de la imagen. Un servicio real a menudo generaría el PNG una sola vez al crearlo y lo guardaría, de modo que el origen solo copiaría un archivo. El límite de 7 días del TTL es de la tarjeta; las CDN reales permiten más.
+Una CDN real tiene muchas ubicaciones de borde, y cada una se llena por su cuenta; aquí la CDN es una sola caché compartida con espacio ilimitado. La CDN cobra la transferencia de una respuesta pequeña por cada vista, no el tamaño real de la imagen. Un servicio real a menudo generaría el PNG una sola vez al crearlo y lo guardaría, de modo que el origen solo copiaría un archivo. El límite de 7 días del TTL es de la tarjeta; las CDN reales permiten más.
 
 ## Para probar
 

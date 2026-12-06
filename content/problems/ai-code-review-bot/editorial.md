@@ -22,7 +22,7 @@ Two props change from their defaults:
 
 It costs about $82,262 per month. The model's tokens are $81,946 of it; the App Servers and the Workers are $140 each, the ALB $25 and SQS about $10. On a normal day the p95 to completion is about 4,580 ms, the Workers are about 16% busy, and there are no errors.
 
-When the provider cuts the limit, the Workers keep pulling reviews, and the refused ones go back to the queue to wait their turn. Reviews arrive late but all arrive: a p95 to completion of about 66 s (at most about 67 s over 20 seeds, under the test's 180 s), with no errors, none lost and none dead-lettered. When the model slows down, the Workers carry more reviews at once (about 27% busy over the run) and the p95 to completion is about 12.1 s, with no errors.
+When the provider cuts the limit, the Workers keep pulling reviews, and the refused ones go back to the queue to wait their turn. Reviews arrive late but all arrive: a p95 to completion of about 69 s (under the test's 180 s), with no errors, none lost and none dead-lettered. When the model slows down, the Workers carry more reviews at once (about 27% busy over the run) and the p95 to completion is about 12.1 s, with no errors.
 
 For the cost challenge, the proof search found nothing cheaper than the reference: almost all of the bill is tokens, and every design spends the same tokens. This problem has no cost challenge.
 

@@ -19,7 +19,7 @@
     {
       "id": "sched",
       "kind": "scheduler",
-      "flavour": "temporal",
+      "flavour": "k8s_cronjob",
       "label": "Newsletter job",
       "position": {
         "x": 520,

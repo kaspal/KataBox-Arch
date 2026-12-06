@@ -1,7 +1,9 @@
 //! Review A1 at every gate: every problem's reference and naive design, and every
 //! Find-the-flaw drill's broken and fixed design, judged with sampling (the default) and
 //! without, gets the same verdict on every test; where a passing test was sampled, p95 is
-//! within 10%, and so is p99 on tests that judge it (review A4). Release only:
+//! within 10%, and so is p99 on tests that judge it (review A4). S1 (0.5.0): on tests that
+//! limit stale reads, the sampled stale rate is within 10% of the full run's (or 0.1
+//! percentage points, for rates near zero). Release only:
 //! `cargo test -p ka-pack --release --test accuracy -- --ignored --nocapture`.
 
 use ka_core::Design;
@@ -45,9 +47,10 @@ fn sampled_and_full_runs_agree_on_every_shipped_design() {
     };
     let mut worst = 0.0f64;
     let mut compared = 0;
+    let mut stale_compared = 0;
     let mut problems_found: Vec<String> = Vec::new();
     for (label, def, design) in &cases {
-        let a = judge_with(def, design, &r, 1.0, &ka_judge::options(def));
+        let a = ka_judge::judge(def, design, &r, 1.0);
         let b = judge_with(def, design, &r, 1.0, &full);
         for (x, y) in a.tests.iter().zip(&b.tests) {
             let line = format!(
@@ -78,6 +81,23 @@ fn sampled_and_full_runs_agree_on_every_shipped_design() {
                     problems_found.push(format!("p95 off by {:.1}%: {line}", d * 100.0));
                 }
             }
+            if x.limits.stale_rate.is_some() && (x.stale_rate > 0.0 || y.stale_rate > 0.0) {
+                let gap = (x.stale_rate - y.stale_rate).abs();
+                stale_compared += 1;
+                println!(
+                    "{label} {}: stale sampled {:.3}% full {:.3}%",
+                    x.id,
+                    x.stale_rate * 100.0,
+                    y.stale_rate * 100.0
+                );
+                if gap > (0.10 * y.stale_rate).max(0.001) {
+                    problems_found.push(format!(
+                        "stale rate off: {line} (stale {:.3}% sampled, {:.3}% full)",
+                        x.stale_rate * 100.0,
+                        y.stale_rate * 100.0
+                    ));
+                }
+            }
             if x.limits.p99_ms.is_some() && y.p99_ms > 0.0 {
                 let d = (x.p99_ms - y.p99_ms) / y.p99_ms;
                 println!(
@@ -94,7 +114,7 @@ fn sampled_and_full_runs_agree_on_every_shipped_design() {
         }
     }
     println!(
-        "{} designs; {compared} sampled tests differ from full runs; worst p95 gap {:.1}%",
+        "{} designs; {compared} sampled tests differ from full runs; worst p95 gap {:.1}%; {stale_compared} stale rates compared",
         cases.len(),
         worst * 100.0
     );

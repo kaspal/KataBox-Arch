@@ -2349,7 +2349,12 @@ conn_minutes_m: number;
 /**
  * Per million messages sent to connections.
  */
-messages_m: number }
+messages_m: number; 
+/**
+ * S4 (0.5.0): per GB sent out to the internet (a CDN's responses, object storage read
+ * straight by a client).
+ */
+gb_out?: number }
 export type MitigationDef = (
 /**
  * The drill's failure `incident` (an index into its chaos) ends `delay_s` later: a

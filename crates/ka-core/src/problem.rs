@@ -141,6 +141,10 @@ pub struct ProblemDef {
     /// M10: async SQL failovers lose the lag window's writes (see `Scenario`).
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub replication_loss: bool,
+    /// S3 (0.5.0): how old a missed write must be before a read counts as stale (see
+    /// `Scenario`). 0: strict.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub stale_after_s: f64,
     /// N4: "what if" twists (from `twists.toml`, merged in by `ka-pack`).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub twists: Vec<crate::twist::TwistDef>,
@@ -166,6 +170,7 @@ impl ProblemDef {
             cold_caches: test.cold_caches,
             connections: self.connections,
             replication_loss: self.replication_loss,
+            stale_after_s: self.stale_after_s,
         }
     }
 
@@ -296,4 +301,8 @@ pub struct DesignPoint {
 pub struct ProblemPoints {
     pub reference: DesignPoint,
     pub naive: DesignPoint,
+}
+
+fn is_zero(v: &f64) -> bool {
+    *v == 0.0
 }

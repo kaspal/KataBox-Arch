@@ -12079,6 +12079,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -12101,6 +12102,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -12123,6 +12125,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -12145,6 +12148,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -12276,6 +12280,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -12305,6 +12310,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -12386,6 +12392,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.085,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -12415,6 +12422,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -12444,6 +12452,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.12,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -12473,6 +12482,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.05,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -12513,6 +12523,15 @@
               "type": "int"
             },
             "unit": "s"
+          },
+          {
+            "calibration": null,
+            "default": false,
+            "key": "stampede_guard",
+            "ty": {
+              "type": "bool"
+            },
+            "unit": "none"
           }
         ]
       },
@@ -12526,6 +12545,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -12555,6 +12575,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -12623,6 +12644,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -12652,6 +12674,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -12681,6 +12704,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -12710,6 +12734,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -12744,6 +12769,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -12773,6 +12799,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -12802,6 +12829,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -12913,6 +12941,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -12942,6 +12971,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -12971,6 +13001,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -13000,6 +13031,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -13029,6 +13061,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -13129,6 +13162,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -13158,6 +13192,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -13249,6 +13284,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -13278,6 +13314,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.25,
+                "gb_out": 0.0,
                 "messages_m": 1.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -13307,6 +13344,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -13452,6 +13490,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -13481,6 +13520,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -13510,6 +13550,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -13539,6 +13580,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -13650,6 +13692,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -13672,6 +13715,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -13694,6 +13738,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -13716,6 +13761,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -13759,6 +13805,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -13788,6 +13835,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -13817,6 +13865,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -13851,6 +13900,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -13889,6 +13939,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -13923,6 +13974,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -14105,6 +14157,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -14278,6 +14331,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -14307,6 +14361,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -14341,6 +14396,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -14375,6 +14431,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -14409,6 +14466,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -14447,6 +14505,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -14490,7 +14549,7 @@
             "default": 2,
             "key": "instances",
             "ty": {
-              "max": 64.0,
+              "max": 512.0,
               "min": 1.0,
               "step": 1.0,
               "type": "int"
@@ -14520,10 +14579,34 @@
             "default": 100,
             "key": "service_ms",
             "ty": {
-              "max": 10000.0,
+              "max": 3600000.0,
               "min": 0.01,
               "step": 0.01,
               "type": "float"
+            },
+            "unit": "ms"
+          },
+          {
+            "calibration": null,
+            "default": 1,
+            "key": "batch_items",
+            "ty": {
+              "max": 1000.0,
+              "min": 1.0,
+              "step": 1.0,
+              "type": "int"
+            },
+            "unit": "count"
+          },
+          {
+            "calibration": null,
+            "default": 1000,
+            "key": "batch_wait_ms",
+            "ty": {
+              "max": 60000.0,
+              "min": 0.0,
+              "step": 1.0,
+              "type": "int"
             },
             "unit": "ms"
           },
@@ -14629,6 +14712,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -14658,6 +14742,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -14696,6 +14781,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -14734,6 +14820,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -14820,6 +14907,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -14842,6 +14930,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -14924,6 +15013,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 2.0,
@@ -14956,6 +15046,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 2.0,
@@ -14997,6 +15088,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 2.0,
@@ -15029,6 +15121,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 2.0,
@@ -15070,6 +15163,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -15108,6 +15202,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -15292,6 +15387,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -15321,6 +15417,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -15350,6 +15447,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -15379,6 +15477,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -15506,6 +15605,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -15535,6 +15635,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -15564,6 +15665,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -15602,6 +15704,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -15728,6 +15831,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -15757,6 +15861,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -15795,6 +15900,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -15829,6 +15935,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -15863,6 +15970,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -15897,6 +16005,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -15931,6 +16040,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -16147,6 +16257,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -16176,6 +16287,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -16205,6 +16317,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -16234,6 +16347,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -16263,6 +16377,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -16292,6 +16407,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -16437,6 +16553,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -16466,6 +16583,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -16495,6 +16613,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -16524,6 +16643,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -16553,6 +16673,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -16739,6 +16860,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.09,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -16768,6 +16890,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.12,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -16797,6 +16920,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.087,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -16826,6 +16950,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -16855,6 +16980,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -16911,6 +17037,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -16940,6 +17067,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -16969,6 +17097,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -16998,6 +17127,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -17083,6 +17213,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -17112,6 +17243,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -17141,6 +17273,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -17236,6 +17369,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -17265,6 +17399,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -17294,6 +17429,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -17323,6 +17459,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -17415,6 +17552,7 @@
               "active_only": true,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -17444,6 +17582,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 6.25,
                 "tokens_in_m": 0.0,
@@ -17473,6 +17612,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -17502,6 +17642,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -17531,6 +17672,7 @@
               "active_only": true,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -17659,6 +17801,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -17688,6 +17831,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -17717,6 +17861,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -17819,6 +17964,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -17848,6 +17994,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -17877,6 +18024,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -17906,6 +18054,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -18037,6 +18186,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -18066,6 +18216,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -18095,6 +18246,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -18124,6 +18276,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -18229,6 +18382,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -18258,6 +18412,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -18287,6 +18442,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -18385,6 +18541,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -18414,6 +18571,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -18443,6 +18601,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -18472,6 +18631,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -18501,6 +18661,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -18599,6 +18760,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -18628,6 +18790,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -18657,6 +18820,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -18686,6 +18850,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -18715,6 +18880,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -18813,6 +18979,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -18842,6 +19009,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -18871,6 +19039,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -18900,6 +19069,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -18934,6 +19104,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -18963,6 +19134,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -19019,6 +19191,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -19072,6 +19245,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -19094,6 +19268,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -19116,6 +19291,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -19138,6 +19314,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -19160,6 +19337,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -19206,6 +19384,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -19235,6 +19414,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -19264,6 +19444,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -19445,6 +19626,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -19474,6 +19656,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.08,
+                "gb_out": 0.0,
                 "messages_m": 1.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -19503,6 +19686,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -19532,6 +19716,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -19658,6 +19843,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -19687,6 +19873,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -19716,6 +19903,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -19745,6 +19933,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -19852,6 +20041,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -19898,6 +20088,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -19920,6 +20111,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -19966,6 +20158,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -20012,6 +20205,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -20034,6 +20228,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,
@@ -20056,6 +20251,7 @@
               "active_only": false,
               "meters": {
                 "conn_minutes_m": 0.0,
+                "gb_out": 0.0,
                 "messages_m": 0.0,
                 "tb_scanned": 0.0,
                 "tokens_in_m": 0.0,

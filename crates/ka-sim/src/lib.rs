@@ -42,3 +42,18 @@ pub fn simulate(
     engine.run();
     Ok(engine.result())
 }
+
+/// S7 (0.5.0): `simulate`, plus every card's per-lane busy share (`Engine::lane_busy`), for
+/// `ka-pack try`. Not part of the judged result.
+pub fn simulate_with_lanes(
+    design: &Design,
+    registry: &Registry,
+    scenario: &Scenario,
+    seed: u64,
+    opts: &SimOptions,
+) -> Result<(RunResult, Vec<Vec<f64>>), SimError> {
+    let compiled = Arc::new(compile(design, registry, scenario, opts)?);
+    let mut engine = Engine::new(compiled, seed);
+    engine.run();
+    Ok((engine.result(), engine.lane_busy()))
+}

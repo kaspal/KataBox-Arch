@@ -10,7 +10,7 @@ So two things decide the design. First, the page must not depend on anything the
 
 The Client talks only to a CloudFront CDN with a TTL of 30 s. Behind it, an NGINX Load Balancer sends misses and monitor reports to one Go App Server, the status service. It reads the pages from S3 Object Storage and writes the monitors' results there. Nothing in the design is shared with the product: no PostgreSQL, no product App Servers.
 
-It costs about $1,218 per month: $1,063 for the CDN, $59 for S3, $70 for the App Server and $25 for the Load Balancer. A quiet day has a p95 of about 7.9 ms.
+It costs about $1,304 per month: $1,149 for the CDN, $60 for S3, $70 for the App Server and $25 for the Load Balancer. A quiet day has a p95 of about 7.9 ms.
 
 "Word of a slowdown spreads" multiplies the traffic by 20 for 30 seconds. The CDN absorbs it: the p95 is about 7.1 ms, there are no errors, and the App Server is about 5% busy at most.
 
@@ -26,13 +26,13 @@ The obvious first try adds the status page to the product: the Client goes throu
 
 Then the product's database dies, and the status page dies with it: about 97.5% of requests fail. Every view and every report needs PostgreSQL. The page goes dark at the one moment people need it, and it can't even record that the product is down.
 
-A CDN in front of the same design doesn't save it. It costs about $1,488 and still fails the hidden test, with about 1.0% errors: the views it has cached survive, but every miss and every monitor report still goes to the dead database.
+A CDN in front of the same design doesn't save it. It still fails the hidden test, with about 1.0% errors: the views it has cached survive, but every miss and every monitor report still goes to the dead database.
 
 The point is this: a status page is a separate system, on separate infrastructure. If it shares a database, a server or a deploy with the product, it shares the product's outages.
 
 ## What the simulator leaves out
 
-A real status page is often hosted by another company, or at least in another cloud account and Region, so that it survives the product's provider having a bad day; here the only failure is the product's database. Staff posting incident notes, email and SMS subscriptions, and CDN invalidation when the status changes are not simulated. The CDN's TTL decides freshness, but stale views are not measured.
+A real status page is often hosted by another company, or at least in another cloud account and Region, so that it survives the product's provider having a bad day; here the only failure is the product's database. Staff posting incident notes, email and SMS subscriptions, and CDN invalidation when the status changes are not simulated. The CDN's TTL decides freshness. The simulator counts a view served from a copy older than the latest monitor report as stale, but this problem doesn't grade stale views.
 
 ## Things to try
 

@@ -15,7 +15,7 @@ Los tarballs y las listas de versiones necesitan un trato opuesto: uno no cambia
 - **Las consultas** pasan por un Load Balancer AWS ALB hasta la Registry API, un App Server Go con las 2 instancias por defecto. Lee primero una Cache Redis y, si falla, PostgreSQL.
 - **Las publicaciones** pasan por el mismo Load Balancer hasta la Publish API, un segundo App Server Go con 2 instancias. Guarda el tarball en S3, escribe la versión en PostgreSQL y después escribe la lista de versiones nueva en el mismo Redis. Esa última llamada es una escritura directa (write-through): la Cache tiene la lista nueva en cuanto termina la publicación.
 
-Cuesta unos 3307 $ al mes, de los que la CDN se lleva unos 2615 $, con un p95 de cerca de 22 ms.
+Cuesta unos 3519 $ al mes, de los que la CDN se lleva unos 2827 $, con un p95 de cerca de 22 ms.
 
 La única propiedad que cambia es el **TTL de la Cache: 3600 segundos** (por defecto 300). Con write-through, el TTL ya no decide lo fresca que está una lista: cada publicación reemplaza su propia entrada. El TTL solo decide cuánto tiempo sigue en caché una lista que no cambia, así que uno más largo mantiene más paquetes calientes. Con los 300 segundos por defecto el diseño también pasa, con un p95 de cerca de 25 ms.
 
@@ -23,19 +23,19 @@ La única propiedad que cambia es el **TTL de la Cache: 3600 segundos** (por def
 
 ## Por qué falla el primer intento
 
-Un primer intento habitual es casi igual: la CDN para los tarballs, la Registry API con Redis y su TTL por defecto de 300 segundos, y la Publish API. Pero la Publish API escribe solo en S3 y en PostgreSQL, y deja la Cache en paz. Cuesta lo mismo, unos 3307 $, y supera «Un día normal» con un p95 de cerca de 29 ms.
+Un primer intento habitual es casi igual: la CDN para los tarballs, la Registry API con Redis y su TTL por defecto de 300 segundos, y la Publish API. Pero la Publish API escribe solo en S3 y en PostgreSQL, y deja la Cache en paz. Cuesta lo mismo, unos 3519 $, y supera «Un día normal» con un p95 de cerca de 29 ms.
 
 En el día de lanzamientos cerca del 15 % de las consultas son obsoletas, más de siete veces el límite. Una Cache cache-aside nunca se entera de una escritura: una lista que se guardó en caché justo antes de una publicación se sirve hasta 5 minutos más. Los paquetes populares son los más leídos y también los que más publican, así que sus copias obsoletas son las que se leen miles de veces.
 
 Un TTL más corto estrecha la ventana, pero no la cierra. Con 30 segundos cerca del 8 % de las consultas son obsoletas. Con 5 segundos es cerca de un 2,0 %, justo en el límite, y la base de datos vuelve a cargar cada lista popular cada 5 segundos. Subir el TTL a una hora sin write-through lo empeora: cerca de un 16 %.
 
-El otro primer intento deja fuera la CDN y manda las descargas directamente a S3. Cuesta solo unos 1661 $, pero su p95 en «Un día normal» es de unos 109 ms, por encima del objetivo de 80 ms: la mitad de las peticiones esperan ahora al almacenamiento de objetos.
+El otro primer intento deja fuera la CDN y manda las descargas directamente a S3. Cuesta menos que la referencia, pero su p95 en «Un día normal» es de unos 109 ms, por encima del objetivo de 80 ms: la mitad de las peticiones esperan ahora al almacenamiento de objetos.
 
 La lección: cachea todo el tiempo que quieras lo que no cambia nunca, y cuando algo cambie, escribe el valor nuevo donde miran los lectores en vez de esperar a que caduque el viejo.
 
 ## Lo que el simulador deja fuera
 
-El simulador cobra la CDN por petición y no cobra la transferencia de datos. En un registro real, el tráfico de tarballs se mide en terabytes, y servirlo directamente desde el almacenamiento de objetos cuesta en transferencia mucho más que la CDN. Los registros reales también purgan en la CDN la copia de una lista de versiones al publicar; aquí las listas de versiones no pasan por la CDN.
+El simulador cobra la transferencia de cada descarga como una respuesta pequeña, no como un tarball real. En un registro real, el tráfico de tarballs se mide en terabytes, y la transferencia pasa a ser la mayor parte de la factura. Los registros reales también purgan en la CDN la copia de una lista de versiones al publicar; aquí las listas de versiones no pasan por la CDN.
 
 ## Para probar
 

@@ -8,4 +8,4 @@ Cuando cierran los colegios, ¿cuántas veces por segundo construye el Results s
 
 ## 3
 
-Pon una CDN CloudFront con un TTL de 5 s delante de un AWS ALB y del Results service (2 instancias Go, tiempo de servicio 80 ms), que lee de una base de datos PostgreSQL. Haz que el servicio publique los informes de los condados en una cola RabbitMQ, con 2 Workers Celery (tiempo de servicio 10 ms) que los escriben en la base de datos.
+Pon una CDN CloudFront con un TTL de 5 s y «Agrupar fallos (protección de estampida)» activado delante de un AWS ALB y del Results service (2 instancias Go, tiempo de servicio 80 ms), que lee de una base de datos PostgreSQL. Haz que el servicio publique los informes de los condados en una cola RabbitMQ, con 2 Workers Celery (tiempo de servicio 10 ms) que los escriben en la base de datos.

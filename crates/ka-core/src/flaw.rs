@@ -80,6 +80,7 @@ impl FlawDef {
             challenge_ratio: None,
             connections: false,
             replication_loss: self.scenario.replication_loss,
+            stale_after_s: 0.0,
             twists: Vec::new(),
         }
     }

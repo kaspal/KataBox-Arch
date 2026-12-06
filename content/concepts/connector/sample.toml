@@ -25,12 +25,12 @@ snapshot = "four-tasks.kbarch"
 title = "A flash sale piles up changes"
 title_es = "Una venta flash acumula cambios"
 title_pt = "Uma venda relâmpago acumula mudanças"
-caption = "A flash sale triples the changes for 30 seconds. Four tasks can't load them as fast as they arrive, so they wait in Kafka. Nothing is lost, but Snowflake falls about 66 s behind at p95, past the 15 s target."
-caption_es = "Una venta flash triplica los cambios durante 30 segundos. Cuatro tareas no pueden cargarlos tan rápido como llegan, así que esperan en Kafka. No se pierde nada, pero Snowflake se queda unos 66 s por detrás en la p95, por encima del objetivo de 15 s."
-caption_pt = "Uma venda relâmpago triplica as mudanças por 30 segundos. Quatro tarefas não conseguem carregá-las tão rápido quanto chegam, então elas esperam no Kafka. Nada se perde, mas o Snowflake fica cerca de 66 s atrás na p95, acima da meta de 15 s."
+caption = "A flash sale triples the changes for 30 seconds. Four tasks can't load them as fast as they arrive, so they wait in Kafka. Nothing is lost, but Snowflake falls about 69 s behind at p95, past the 15 s target."
+caption_es = "Una venta flash triplica los cambios durante 30 segundos. Cuatro tareas no pueden cargarlos tan rápido como llegan, así que esperan en Kafka. No se pierde nada, pero Snowflake se queda unos 69 s por detrás en la p95, por encima del objetivo de 15 s."
+caption_pt = "Uma venda relâmpago triplica as mudanças por 30 segundos. Quatro tarefas não conseguem carregá-las tão rápido quanto chegam, então elas esperam no Kafka. Nada se perde, mas o Snowflake fica cerca de 69 s atrás na p95, acima da meta de 15 s."
 focus = ["changes", "loader", "dwh"]
 run = { test = "write-burst", start_s = 16 }
-callout = { metric = "p95_ms", after = 66400, target = 15000 }
+callout = { metric = "p95_ms", after = 69000, target = 15000 }
 
 [[step]]
 snapshot = "more-tasks.kbarch"
@@ -42,4 +42,4 @@ caption_es = "Kafka Connect con dos instancias de 12 tareas carga 24 cambios a l
 caption_pt = "O Kafka Connect com duas instâncias de 12 tarefas carrega 24 mudanças de uma vez, uma por partição do Kafka. A venda relâmpago passa com o Snowflake cerca de 740 ms atrás na p95."
 focus = ["changes", "loader", "dwh"]
 run = { test = "write-burst", start_s = 16 }
-callout = { metric = "p95_ms", before = 66400, after = 741, target = 15000 }
+callout = { metric = "p95_ms", before = 69000, after = 741, target = 15000 }

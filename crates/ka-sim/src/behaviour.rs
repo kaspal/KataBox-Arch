@@ -125,6 +125,10 @@ pub struct NodeSpec {
     pub conn_capacity: f64,
     pub accept_per_s: f64,
     pub msgs_per_s: f64,
+    /// S6 (0.5.0) workers: results per object-storage write (1 = no batching), and the
+    /// longest a result waits for its batch, µs.
+    pub batch_items: f64,
+    pub batch_wait_us: f64,
     /// S1 clients: how reconnects spread after a drop, and the wait before retrying a
     /// refused connection.
     pub reconnect_jitter_s: f64,
@@ -384,7 +388,16 @@ pub fn node_spec(registry: &Registry, node: &Node) -> NodeSpec {
         cdc_buffer_s: n("cdc_buffer_s").unwrap_or(300.0),
         write_slots: d.write_slots.max(1.0),
         cost_lanes: match node.kind {
-            K::Sql | K::Search | K::Vector => f64::from(lanes) / default_lanes,
+            // S4 (0.5.0): concurrent queries above the flavour's default need a bigger
+            // machine: SQL is billed like one (`concurrency` ÷ default), per shard.
+            K::Sql => {
+                let conc = match (n("concurrency"), default_num(registry, node, "concurrency")) {
+                    (Some(v), Some(d)) if d > 0.0 => (v / d).max(1.0),
+                    _ => 1.0,
+                };
+                f64::from(lanes) / default_lanes * conc
+            }
+            K::Search | K::Vector => f64::from(lanes) / default_lanes,
             K::Batch => {
                 let spot = n("spot_share").unwrap_or(0.0).clamp(0.0, 100.0) / 100.0;
                 slot_price_factor(registry, node) * (1.0 - spot * (1.0 - SPOT_PRICE))
@@ -445,6 +458,8 @@ pub fn node_spec(registry: &Registry, node: &Node) -> NodeSpec {
             max.min(by_memory)
         },
         accept_per_s: n("accept_per_s").unwrap_or(10_000.0).max(0.0),
+        batch_items: n("batch_items").unwrap_or(1.0).max(1.0),
+        batch_wait_us: n("batch_wait_ms").unwrap_or(0.0).max(0.0) * 1000.0,
         msgs_per_s: n("msgs_per_s").unwrap_or(f64::INFINITY).max(0.0),
         reconnect_jitter_s: n("reconnect_jitter_s").unwrap_or(0.0).max(0.0),
         reconnect_backoff_s: n("reconnect_backoff_s").unwrap_or(1.0).max(0.0),

@@ -8,7 +8,7 @@ With a queue in between, the Upload API answers fast and the jobs wait their tur
 
 ## The reference design
 
-A Load Balancer (AWS ALB) sends uploads to the Upload API, 2 Go instances. It writes the original to S3 and publishes a job to an SQS Queue, left at its defaults. Two Celery Worker cards consume that queue: Thumbnailers A and Thumbnailers B, 12 instances each at the default concurrency of 8, so 96 slots per card and 192 in all. This costs about $10,717 per month, S3 and SQS requests included, most of it the S3 writes at $5 per million, with a p95 near 0.7 s on a normal day.
+A Load Balancer (AWS ALB) sends uploads to the Upload API, 2 Go instances. It writes the original to S3 and publishes a job to an SQS Queue, left at its defaults. Two Celery Worker cards consume that queue: Thumbnailers A and Thumbnailers B, 12 instances each at the default concurrency of 8, so 96 slots per card and 192 in all. This costs about $10,717 per month, S3 and SQS requests included, most of it the S3 writes at $5 per million, with a p95 near 0.7 s on a normal day. A thumbnail is its own object, so its writes can't be grouped; it is in archives of many small records, such as logs, that "Results per write (batch)" cuts the PUT bill.
 
 "Upload burst" sends 3 times the traffic for 10 seconds, starting at 20 seconds, and allows a p95 of 20 s. 900 jobs a second need about 225 slots, a little more than the 192 there are, so a short backlog builds and drains a few seconds after the burst. The p95 is about 4 s.
 

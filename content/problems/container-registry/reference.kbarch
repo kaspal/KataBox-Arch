@@ -25,7 +25,9 @@
         "x": 260,
         "y": 170
       },
-      "props": {},
+      "props": {
+        "stampede_guard": true
+      },
       "group_id": null
     },
     {

@@ -8,9 +8,9 @@ La carga de verdad son las lecturas. Son pequeñas, se repiten sin parar y cada 
 
 ## El diseño de referencia
 
-El Client manda las lecturas de avatares a una CDN (CloudFront, con sus valores por defecto) cuyo origen es S3. La mayoría de las lecturas se responden en el borde en pocos milisegundos. Un fallo va a S3 una vez y llena el borde, así que el siguiente que vea ese avatar tiene un acierto. Las subidas van por su propio camino: un Load Balancer (AWS ALB), una Upload API en Go con sus 2 instancias por defecto, el original escrito en S3 y un trabajo publicado en una Queue SQS. Cuatro instancias de Resizers Celery con la concurrencia por defecto de 8 toman los trabajos; su tiempo de servicio está en 150 ms porque recortar y redimensionar una foto de 1 MB es más lento que la tarea por defecto de 100 ms del Worker. Están ocupados en torno al 44 % en un día normal.
+El Client manda las lecturas de avatares a una CDN (CloudFront, con sus valores por defecto) cuyo origen es S3. La mayoría de las lecturas se responden en el borde en pocos milisegundos. Un fallo va a S3, y el borde guarda una copia cuando S3 responde, así que el siguiente que vea ese avatar tiene un acierto. Las subidas van por su propio camino: un Load Balancer (AWS ALB), una Upload API en Go con sus 2 instancias por defecto, el original escrito en S3 y un trabajo publicado en una Queue SQS. Cuatro instancias de Resizers Celery con la concurrencia por defecto de 8 toman los trabajos; su tiempo de servicio está en 150 ms porque recortar y redimensionar una foto de 1 MB es más lento que la tarea por defecto de 100 ms del Worker. Están ocupados en torno al 44 % en un día normal.
 
-El diseño cuesta unos 18 453 $ al mes. Casi todo es la CDN, unos 15 669 $, porque cada lectura es una petición a la CDN a 1,00 $ por millón en este modelo. S3 baja a unos 2154 $: las subidas y las lecturas que la CDN no acierta. El p95 es de unos 61 ms.
+El diseño cuesta unos 19 723 $ al mes. Casi todo es la CDN, unos 16 939 $: cada lectura es una petición a la CDN a 1,00 $ por millón en este modelo, y la CDN también cobra los bytes que envía, a 0,085 $ por GB. S3 baja a unos 2154 $: las subidas y las lecturas que la CDN no acierta. El p95 es de unos 61 ms.
 
 ¿Por qué 61 ms y no 5? La CDN no puede acertar lo que nadie ha pedido últimamente. Con 10 millones de avatares, una cola larga de ellos se ve solo de vez en cuando, y esas lecturas siguen yendo a S3. S3 está ocupado en torno al 4 % en lugar del 36 %, así que más o menos una lectura de cada nueve todavía le llega, suficiente para que el p95 sea la latencia de S3. No pasa nada: el objetivo es 200 ms, y lo que importa es que S3 ya no carga con los avatares populares.
 
@@ -20,7 +20,7 @@ El TTL de la CDN se queda en la hora por defecto. Los avatares nunca cambian en 
 
 ## Por qué falla el primer intento
 
-Un primer intento habitual conecta el Client directamente a S3 para los avatares, con el mismo camino de subidas. Cuesta solo unos 8441 $ al mes, porque una lectura de S3 cuesta 0,40 $ por millón frente a 1,00 $ de la CDN. Supera «Un día normal» con un p95 de unos 140 ms, y la prueba de la CDN fría igual, porque no tiene CDN que calentar.
+Un primer intento habitual conecta el Client directamente a S3 para los avatares, con el mismo camino de subidas. Cuesta solo unos 9786 $ al mes, porque una lectura de S3 cuesta 0,40 $ por millón frente a 1,00 $ de la CDN; los bytes cuestan más o menos lo mismo desde cualquiera de las dos (0,09 $ por GB desde S3, 0,085 $ desde CloudFront). Supera «Un día normal» con un p95 de unos 140 ms, y la prueba de la CDN fría igual, porque no tiene CDN que calentar.
 
 La hora punta lo rompe. Llegan a S3 unas 20 800 lecturas por segundo, más que sus 16 500 o así. Sus huecos se llenan, su cola se llena detrás, y S3 empieza a descartar lecturas: falla en torno al 12,8 % de todas las peticiones de la prueba, y el p95 llega a unos 356 ms. Todas las páginas muestran fotos rotas mientras dura la hora punta.
 
@@ -28,7 +28,7 @@ La lección: un archivo pequeño que se lee en cada página encaja perfecto en e
 
 ## Lo que el simulador deja fuera
 
-La transferencia de datos no se cobra. Un despliegue real paga por los bytes que envía a internet, y enviarlos desde una CDN suele ser más barato por GB que enviarlos desde el almacenamiento de objetos, lo que inclina el coste todavía más hacia la referencia. Tampoco se modela la caché del navegador: las apps reales guardan los avatares en el dispositivo, lo que quita muchas lecturas antes de que lleguen siquiera a la CDN.
+La transferencia de datos se cobra a precios de lista: 0,085 $ por GB enviado desde CloudFront, 0,09 $ por GB leído directamente de S3. Las CDN reales venden los grandes volúmenes de transferencia con descuento, lo que inclina el coste todavía más hacia la referencia. Tampoco se modela la caché del navegador: las apps reales guardan los avatares en el dispositivo, lo que quita muchas lecturas antes de que lleguen siquiera a la CDN.
 
 ## Cosas para probar
 

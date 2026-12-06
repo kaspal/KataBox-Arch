@@ -30,9 +30,9 @@ El reto de coste no encontró nada al 80 % de este coste o menos: los tokens del
 
 Un primer intento habitual mantiene el catálogo como fuente de verdad y vuelve a generar los embeddings en un lote cada noche: el mismo diseño, pero el Stream lo consume una tarjeta Apache Flink con una Ventana Fija (tumbling) cuya Duración de la ventana es de 86 400 s, que genera los embeddings de los cambios del día cuando se cierra la ventana. Cuesta más o menos lo mismo, unos 43 495 $ al mes.
 
-Falla todas las pruebas, incluido el día normal, porque ninguno de los cambios de una prueba llega al índice antes de que se cierre la ventana, la noche siguiente. El simulador cuenta cada uno con su antigüedad cuando terminan la ejecución y su vaciado, y el p95 es de unos 66 s, la duración de la ejecución: en la vida real sería de hasta un día. Cada respuesta sobre un producto cambiado hoy está desactualizada.
+Falla todas las pruebas, incluido el día normal, porque ninguno de los cambios de una prueba llega al índice antes de que se cierre la ventana, la noche siguiente. El simulador cuenta cada uno con su antigüedad cuando terminan la ejecución y su vaciado, así que el p95 es de unos 86 s en el día normal, unos 116 s en la importación de la lista de precios y unos 144 s en la caída del stream: en la vida real sería de hasta un día. Cada respuesta sobre un producto cambiado hoy está desactualizada.
 
-Enviar los cambios por un stream no basta por sí solo. Con CDC y Workers pero con los tamaños por defecto (6 particiones, Workers con Concurrencia por instancia 8), el día normal pasa con unos 2,8 s y la caída del stream con unos 18,3 s, pero la importación de la lista de precios falla: llegan unos 120 cambios por segundo y pasan unos 30 por segundo, así que la cola crece durante toda la importación y el p95 vuelve a ser de unos 66 s.
+Enviar los cambios por un stream no basta por sí solo. Con CDC y Workers pero con los tamaños por defecto (6 particiones, Workers con Concurrencia por instancia 8), el día normal pasa con unos 2,8 s y la caída del stream con unos 18,3 s, pero la importación de la lista de precios falla: llegan unos 120 cambios por segundo y pasan unos 30 por segundo, así que la cola crece durante toda la importación y el p95 vuelve a pasar de un minuto.
 
 La idea es esta: en un RAG sobre datos en vivo, el índice es una copia de la base de datos, y su frescura es una latencia como cualquier otra. Mueve la copia con el propio stream de cambios de la base de datos para que cada cambio confirmado se procese una vez, en el momento en que ocurre, y dimensiona las particiones del stream y sus consumidores para la mayor ráfaga de cambios que esperas, no para la media.
 
@@ -44,7 +44,7 @@ La idea es esta: en un RAG sobre datos en vivo, el índice es una copia de la ba
 
 ## Lo que el simulador deja fuera
 
-El simulador no comprueba lo que dice una respuesta, así que una respuesta desactualizada solo se ve como la latencia del cambio, no como un precio equivocado; la ejecución cuenta los cambios sin terminar con su antigüedad cuando acaba, así que los 66 s del primer intento representan "hasta mañana por la noche". Los cambios de un mismo producto mantienen su orden a través del Stream, como hacen las particiones de Kafka con clave por producto; los borrados y el troceado de una descripción larga en varios vectores no se simulan. La velocidad de la tarjeta de embeddings es la cifra didáctica del registro para un modelo en Triton.
+El simulador no comprueba lo que dice una respuesta, así que una respuesta desactualizada solo se ve como la latencia del cambio, no como un precio equivocado; la ejecución cuenta los cambios sin terminar con su antigüedad cuando acaba, así que los 86 s del primer intento representan "hasta mañana por la noche". Los cambios de un mismo producto mantienen su orden a través del Stream, como hacen las particiones de Kafka con clave por producto; los borrados y el troceado de una descripción larga en varios vectores no se simulan. La velocidad de la tarjeta de embeddings es la cifra didáctica del registro para un modelo en Triton.
 
 ## Para probar
 

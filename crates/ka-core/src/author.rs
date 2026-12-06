@@ -229,6 +229,7 @@ impl ProblemDraft {
             challenge_ratio: None,
             connections: false,
             replication_loss: false,
+            stale_after_s: 0.0,
             twists: Vec::new(),
         }
     }

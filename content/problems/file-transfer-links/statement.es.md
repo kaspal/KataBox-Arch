@@ -15,7 +15,7 @@ Antes de que un enlace quede activo, hay que comprobar que el archivo subido no 
 | Tasa de errores | 0,1 % o menos |
 | Disponibilidad | 99,9 % o más |
 | Análisis perdidos o enviados a la cola de mensajes muertos | ninguno |
-| Presupuesto | 1600 $ al mes |
+| Presupuesto | 3300 $ al mes |
 
 ## El tráfico
 

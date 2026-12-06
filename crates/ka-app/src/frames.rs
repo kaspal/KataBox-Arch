@@ -137,7 +137,7 @@ impl App {
                 }
                 let s = def.scenario(test);
                 let seed = ka_judge::test_seed(&def.id, &test.id);
-                (design, s, seed, ka_judge::options(&def), None)
+                (design, s, seed, ka_judge::options_for(&def, test), None)
             }
             FramesSource::Submission {
                 submission_id,
@@ -167,7 +167,13 @@ impl App {
                 })?;
                 let s = def.scenario(test);
                 let seed = ka_judge::test_seed(&def.id, &test.id);
-                (design, s, seed, ka_judge::options(&def), Some(start))
+                (
+                    design,
+                    s,
+                    seed,
+                    ka_judge::options_for(&def, test),
+                    Some(start),
+                )
             }
         };
         if let Some(start) = window

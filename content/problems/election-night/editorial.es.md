@@ -8,17 +8,17 @@ Pero la mayoría de esas recargas piden las mismas páginas. La página nacional
 
 ## El diseño de referencia
 
-Una CDN CloudFront con un TTL de 5 s está delante de un AWS ALB y del Results service: 2 instancias Go con un tiempo de servicio de 80 ms, el tiempo que da el enunciado para construir una página. El servicio lee los recuentos de PostgreSQL. Los informes de los condados van en sentido contrario: el servicio los publica en una cola RabbitMQ, y 2 Count loaders Celery (tiempo de servicio 10 ms: escribir unos pocos recuentos es poco trabajo) los escriben en la base de datos. Cuesta unos 1944 $ al mes: 1309 $ de la CDN, 260 $ de PostgreSQL, 140 $ del Results service y otros 140 $ de los loaders, 70 $ de la cola y 25 $ del ALB.
+Una CDN CloudFront con un TTL de 5 s y «Agrupar fallos (protección de estampida)» activado está delante de un AWS ALB y del Results service: 2 instancias Go con un tiempo de servicio de 80 ms, el tiempo que da el enunciado para construir una página. El servicio lee los recuentos de PostgreSQL. Los informes de los condados van en sentido contrario: el servicio los publica en una cola RabbitMQ, y 2 Count loaders Celery (tiempo de servicio 10 ms: escribir unos pocos recuentos es poco trabajo) los escriben en la base de datos. Cuesta unos 2049 $ al mes: 1414 $ de la CDN, 260 $ de PostgreSQL, 140 $ del Results service y otros 140 $ de los loaders, 70 $ de la cola y 25 $ del ALB.
 
 En «La tarde antes del cierre de los colegios» el p95 es de unos 164 ms, sobre todo las construcciones de 80 ms y su cola lenta, sin errores y sin lecturas obsoletas. El Results service está ocupado en torno a un 13 %: la CDN responde a la mayoría de las recargas.
 
-«Cierran los colegios electorales» dura 100 segundos y multiplica el tráfico por 40 a partir del segundo 20, durante 60 segundos. La CDN se lleva la tormenta. El servicio sigue construyendo cada página como mucho una vez por TTL, así que su carga crece mucho menos que el tráfico: está ocupado en torno a un 48 % durante la prueba. Unas pocas recargas fallan en el primer segundo del pico, mientras se construyen por primera vez páginas que nadie había pedido en los últimos 5 segundos: cerca de un 0,015 % de errores en total. El p95 baja a unos 14 ms, porque casi cada recarga es ahora un acierto de la CDN. Ninguna lectura es obsoleta: cada página se construye con los recuentos actuales de la primaria.
+«Cierran los colegios electorales» dura 100 segundos y multiplica el tráfico por 40 a partir del segundo 20, durante 60 segundos. La CDN se lleva la tormenta. El servicio sigue construyendo cada página como mucho una vez por TTL, porque la protección de estampida hace que las recargas que fallan en la misma página esperen una sola construcción, así que su carga crece mucho menos que el tráfico: está ocupado en torno a un 47 % durante la prueba. Unas pocas recargas fallan en el primer segundo del pico, mientras se construyen por primera vez páginas que nadie había pedido en los últimos 5 segundos: cerca de un 0,020 % de errores en total. El p95 baja a unos 70 ms, porque casi cada recarga es ahora un acierto de la CDN. Ninguna lectura es obsoleta: cada página se construye con los recuentos actuales de la primaria, y ninguna copia se guarda más de los 5 segundos que permite la regla.
 
-El TTL es un compromiso con un techo fijo. El enunciado permite 5 segundos, y 5 es lo que usa la referencia: la copia más larga que permite la regla es la que más construcciones ahorra. Con un TTL de 1 s, las mismas 2 instancias construyen mucho más a menudo (ocupadas en torno a un 20 % la tarde tranquila en vez de un 13 %), y falla cerca del 6 % de las peticiones de la prueba de la tormenta. Un TTL más largo saldría aún más barato en el origen, y el simulador no lo notaría, pero las cadenas estarían citando cifras de hasta un minuto de antigüedad.
+El TTL es un compromiso con un techo fijo. El enunciado permite 5 segundos, y 5 es lo que usa la referencia: la copia más larga que permite la regla es la que más construcciones ahorra. Con un TTL de 1 s, las mismas 2 instancias construyen mucho más a menudo (ocupadas en torno a un 20 % la tarde tranquila en vez de un 13 %), y falla cerca del 6 % de las peticiones de la prueba de la tormenta. Un TTL más largo saldría aún más barato en el origen, pero las cadenas estarían citando cifras de hasta un minuto de antigüedad, y el simulador cuenta esas copias como lecturas obsoletas.
 
 Los informes de los condados pasan por una cola para que una ráfaga de informes al cerrar los colegios espere un momento en vez de competir con las construcciones de páginas por los huecos del servicio. No es lo que permite sobrevivir a la tormenta, y un diseño sin ella puede pasar.
 
-Este problema no tiene reto de coste: el diseño más barato que encontró la búsqueda y que supera las dos pruebas cuesta unos 1664 $, el 86 % de la referencia. La CDN son dos tercios de la factura, y cobra cada recarga.
+Este problema no tiene reto de coste. La CDN es cerca del 69 % de la factura, y cobra cada recarga.
 
 ## Por qué falla el primer intento
 
@@ -34,7 +34,7 @@ La idea es esta: en una tormenta de recargas, la carga son muchas copias de las 
 
 ## Lo que el simulador deja fuera
 
-El simulador no cuenta las copias de una CDN como lecturas obsoletas, así que no puede comprobar la regla de los 5 segundos; esa regla está en el enunciado, y la referencia la cumple. Las CDN reales también juntan en una sola petición al origen los fallos simultáneos de la misma página, algo que el simulador solo hace en las tarjetas Cache con protección contra estampidas.
+El simulador cuenta la copia de una CDN como lectura obsoleta cuando le faltan recuentos escritos más de 5 segundos antes, la regla del enunciado, así que comprueba el TTL de la referencia. Las CDN reales suelen juntar en una sola petición al origen los fallos simultáneos de la misma página; en el simulador una CDN solo lo hace con su protección de estampida activada, como en la referencia.
 
 Las webs de resultados reales también usan `stale-while-revalidate`, de modo que una página que ha pasado su TTL se sirve una vez más mientras la CDN trae una nueva, y precalculan las páginas más visitadas cada vez que cambian los recuentos en vez de bajo demanda. Nada de eso se simula aquí.
 
@@ -42,4 +42,4 @@ Las webs de resultados reales también usan `stale-while-revalidate`, de modo qu
 
 - Pon el TTL de la CDN en 1 s y ejecuta «Cierran los colegios electorales». Mira lo ocupado que está el Results service y los errores.
 - Quita la CDN de la referencia y añade una Redis Cache delante de PostgreSQL. Mira las lecturas obsoletas y después cuenta las instancias que necesita la tormenta.
-- Pon el TTL de la CDN en 60 s. Las pruebas pasan y el servicio apenas trabaja. ¿Por qué sigue siendo la respuesta equivocada?
+- Pon el TTL de la CDN en 60 s. El servicio apenas trabaja. Mira las lecturas obsoletas: ¿por qué es la respuesta equivocada?

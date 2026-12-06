@@ -8,4 +8,4 @@ Más nodos no acortan una tarea; "Salting (dividir tareas calientes)" sí. Divid
 
 ## 3
 
-Un Cliente (500 peticiones/s) llama a una CDN Amazon CloudFront (TTL 600 s) conectada con HTTP a una tarjeta de Almacenamiento de objetos Amazon S3. Una tarjeta de Cómputo por lotes Apache Spark en Amazon EMR con 5 instancias (4 ejecutores por nodo) y "Salting (dividir tareas calientes)" a 16 está conectada con Query al mismo bucket.
+Un Cliente (500 peticiones/s) llama a una CDN Amazon CloudFront (TTL 600 s, "Agrupar fallos (protección de estampida)" activado) conectada con HTTP a una tarjeta de Almacenamiento de objetos Amazon S3. Una tarjeta de Cómputo por lotes Apache Spark en Amazon EMR con 5 instancias (4 ejecutores por nodo) y "Salting (dividir tareas calientes)" a 16 está conectada con Query al mismo bucket.

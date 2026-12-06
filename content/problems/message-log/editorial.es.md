@@ -26,7 +26,7 @@ Un primer intento habitual deja el Stream cerca de sus valores por defecto, con 
 
 El día de cobro unos 52 eventos quieren estar en curso y solo caben 24. La cola crece durante toda la ráfaga, y el p95 es de unos 46,5 s.
 
-La caída en el pico es peor. La cola de la ráfaga y la de la caída se suman, las particiones que tenían los consumidores muertos siguen bloqueadas 45 s, y el búfer del log se llena: empieza a rechazar eventos nuevos. Alrededor del 2,2 % de los eventos fallan en la Producer API, y el p95 del resto es de unos 66 s.
+La caída en el pico es peor. La cola de la ráfaga y la de la caída se suman, las particiones que tenían los consumidores muertos siguen bloqueadas 45 s, y el búfer del log se llena: empieza a rechazar eventos nuevos. Alrededor del 2,2 % de los eventos fallan en la Producer API, y el p95 del resto es de unos 89 s.
 
 Arreglar un solo número no basta:
 - Subir solo las particiones a 96 sigue fallando el día de cobro, con un p95 de unos 24,2 s: ahora el techo son los 32 huecos de consumidor, ocupados al 92 %.

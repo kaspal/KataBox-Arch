@@ -12,7 +12,7 @@ Object storage has its own limit in this model: an S3 card serves about 1,000 re
 
 The launchers talk only to a CDN (CloudFront) whose TTL is a week (604,800 s, the longest the card allows). Chunks come from S3 behind it. Update checks are not cacheable, so the CDN passes them on to an AWS ALB, the Update API (Go, its default 2 instances) and PostgreSQL, which holds the manifests.
 
-It costs about $8,492 per month: the CDN $7,908 (every request through it costs $1.00 per million in this model, the update checks included), PostgreSQL $260, the Update API $140, S3 $159 and the ALB $25. "A normal evening" passes with no errors and a p95 of about 27.1 ms. About 5% of the chunk requests still miss, about 150 reads a second, and S3 is about 1% busy: those are the chunks of old builds that almost nobody downloads, which the CDN has never been asked for.
+It costs about $9,133 per month: the CDN $8,549 (every request through it costs $1.00 per million in this model, the update checks included, and it also bills $0.085 per GB of the answers it sends), PostgreSQL $260, the Update API $140, S3 $159 and the ALB $25. "A normal evening" passes with no errors and a p95 of about 27.1 ms. About 5% of the chunk requests still miss, about 150 reads a second, and S3 is about 1% busy: those are the chunks of old builds that almost nobody downloads, which the CDN has never been asked for.
 
 "Patch day" runs 120 seconds at 20 times the downloads. It passes with no errors and a p95 of about 25.6 ms. S3 is about 19% busy: the misses grow with the traffic, but stay near 5% of it.
 
@@ -20,7 +20,7 @@ Why a week: a chunk is named by a hash of its bytes, so it can never change unde
 
 ## Why the first try breaks
 
-A common first try has the same cards, but sets the CDN's TTL to 60 seconds, so that "a fix reaches players within a minute". It passes "A normal evening" with a p95 of about 110.7 ms and no errors, and costs about $9,876 per month: more than the reference, because S3 now bills about half of the chunk requests, about 1,470 reads a second ($1,543), and is about 9% busy.
+A common first try has the same cards, but sets the CDN's TTL to 60 seconds, so that "a fix reaches players within a minute". It passes "A normal evening" with a p95 of about 110.7 ms and no errors, and costs about $10,519 per month: more than the reference, because S3 now bills about half of the chunk requests, about 1,470 reads a second ($1,545), and is about 9% busy.
 
 A one-minute TTL turns the CDN into a pass-through for the long tail. Any chunk that isn't asked for at least once a minute has expired before its next request, so that request goes to S3. With 2,000,000 chunks, that is most of them.
 
@@ -30,7 +30,7 @@ The point: a CDN only protects the origin from the copies it still holds. Conten
 
 ## What the simulator leaves out
 
-Bandwidth isn't modelled: a chunk costs one request, whatever its 8 MB, and the CDN bills per request only. In real life the bytes are what an origin runs out of first, and the CDN's bill is mostly data transfer. The CDN is one cache here; a real one has hundreds of points of presence, each with its own copy, and usually an origin shield (one middle tier) so that the origin sees one miss per chunk instead of one per location. Real launchers also download several chunks at once and resume after a failure, and many stores spread a patch over peer-to-peer or ISP caches.
+Bandwidth isn't modelled: a chunk costs one request, whatever its 8 MB, and the CDN bills the transfer of a small response, not of 8 MB. In real life the bytes are what an origin runs out of first, and the CDN's bill is mostly data transfer. The CDN is one cache here; a real one has hundreds of points of presence, each with its own copy, and usually an origin shield (one middle tier) so that the origin sees one miss per chunk instead of one per location. Real launchers also download several chunks at once and resume after a failure, and many stores spread a patch over peer-to-peer or ISP caches.
 
 ## Things to try
 

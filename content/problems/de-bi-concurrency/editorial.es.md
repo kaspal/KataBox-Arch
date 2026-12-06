@@ -30,7 +30,7 @@ Para el reto de coste, los diseños baratos que encontró la búsqueda cambian e
 
 Un primer intento habitual conecta el Servidor de aplicaciones y el Microservicio a un único Almacén de datos Snowflake con 1 instancia. Cuesta unos 1740 $ y ya falla "Una hora normal de trabajo": llegan unos 1,14 GB/s a un clúster que escanea 1 GB/s, la cola crece toda la hora y el p95 llega a unos 11,4 s.
 
-A las 9 de la mañana llegan unos 4,6 GB/s a 1 GB/s. La cola se llena en los primeros segundos de la avalancha y el almacén rechaza lo que no cabe: falla más o menos el 68,5 % de las consultas, con un p95 de unos 66 s.
+A las 9 de la mañana llegan unos 4,6 GB/s a 1 GB/s. La cola se llena en los primeros segundos de la avalancha y el almacén rechaza lo que no cabe: falla más o menos el 68,5 % de las consultas, con un p95 de unos 88 s.
 
 Cuando los notebooks se ponen a explorar, cada consulta de exploración pone un minuto de escaneo por delante de todos. Las consultas de los analistas esperan detrás, la cola se llena y el almacén rechaza lo que no cabe: falla más o menos el 97,6 % de las consultas, con un p95 de unos 61 s.
 

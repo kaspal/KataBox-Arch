@@ -20,7 +20,7 @@ A common first try uses 3 gateway instances, 48 partitions and one matcher card 
 
 At the open it runs short twice. 3 gateway instances take about 38,400 orders a second, just under the 40,000 that arrive, and 48 partitions match only about 16,000. The backlog grows for the whole 10 seconds: about 16% of the orders fail and the p95 reaches about 6.4 s.
 
-When its only matcher card dies, nothing is matched from 20 seconds on: about 67% of the orders count as errors and the p95 reaches about 66 seconds. No order is lost; the stream keeps them all.
+When its only matcher card dies, nothing is matched from 20 seconds on: about 67% of the orders count as errors and the p95 reaches about 99 seconds. No order is lost; the stream keeps them all.
 
 ## What the simulator leaves out
 

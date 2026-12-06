@@ -74,6 +74,18 @@ enum Ev {
     Retry {
         r: u32,
     },
+    /// S3 (0.5.0): the miss a CDN with `stampede_guard` held this request behind ended:
+    /// filled, the edge answers it; otherwise it goes on to the origin itself.
+    CdnWake {
+        r: u32,
+        node: u32,
+        filled: bool,
+    },
+    /// S3 (0.5.0): a write to `key` at `at` is now `stale_after_s` old.
+    SeenWrite {
+        key: u64,
+        at: u64,
+    },
     /// S8: rollout stage `stage` (1-based) of deploy or config push `chaos` reaches `node`
     /// (a config push stage: every node in stage `stage`'s Region; node = NONE).
     Stage {
@@ -225,10 +237,19 @@ struct Req {
     call_login: bool,
     extra_us: u64,
     call_tries: u32,
+    /// S6 (0.5.0): results that share the object-storage write in progress (the caller's
+    /// `batch_items`; 1 when it doesn't batch).
+    call_batch: f64,
     /// S8d: the cache-aside miss found an expired copy within `serve_stale_s` (used if the
     /// origin fails), and this request leads a coalesced miss (`stampede_guard`).
     stale_copy: bool,
     leads: bool,
+    /// S3 (0.5.0): the CDN this request missed, filled when the origin's answer comes back
+    /// (`record_response`), and whether it leads a coalesced miss there (`stampede_guard`).
+    cdn_fill: u32,
+    cdn_leads: bool,
+    /// S4 (0.5.0): the first card a client's request reached (its answer's egress).
+    first_hop: u32,
 }
 
 /// S4: no job.
@@ -352,6 +373,8 @@ struct NodeRt {
     since_ckpt: f64,
     /// S6: terabytes scanned (billed by `tb_scanned`).
     bill_tb: f64,
+    /// S4 (0.5.0): gigabytes sent out to clients (billed by `gb_out`).
+    bill_gb_out: f64,
     /// M8 identity providers: the login bucket and when it was last refilled.
     login_tokens: f64,
     login_at: u64,
@@ -435,6 +458,9 @@ pub struct Engine {
     rng_key: Vec<Rng>,
     rng_svc: Vec<Rng>,
     rng_misc: Rng,
+    /// S6 (0.5.0): how long each result waits for its batch (its own stream, so designs
+    /// that don't batch draw exactly as before).
+    rng_batch: Rng,
     nodes: Vec<NodeRt>,
     caches: Vec<Option<CacheRt>>,
     buckets: Vec<BTreeMap<u64, (f64, u64)>>,
@@ -471,6 +497,11 @@ pub struct Engine {
     /// shared across request types: rank k is the same item for reads and writes. Empty
     /// until the first write.
     last_write: Vec<i64>,
+    /// S3 (0.5.0) bounded staleness: per key, its latest write at least `stale_after_s` old
+    /// (each write arrives here that much later, `Ev::SeenWrite`).
+    seen_write: Vec<i64>,
+    /// S4 (0.5.0): per request type, the KB its answer carries to the client.
+    resp_kb: Vec<f64>,
     /// Autoscaling: a decision waiting for its delay, per group.
     scale_pending: Vec<bool>,
     /// Network splits in progress.
@@ -661,6 +692,7 @@ impl Engine {
                 .map(|n| Rng::stream(seed, &format!("svc:{}", n.id)))
                 .collect(),
             rng_misc: Rng::stream(seed, "misc"),
+            rng_batch: Rng::stream(seed, "batch"),
             rng_retry: Rng::stream(seed, "retry"),
             retry_window: vec![[(u64::MAX, 0.0, 0.0); 10]; c.sources.len()],
             breakers: BTreeMap::new(),
@@ -761,6 +793,19 @@ impl Engine {
             chaos_targets: vec![Vec::new(); c.scenario.chaos.len()],
             cache_nodes_prev: vec![Vec::new(); c.scenario.chaos.len()],
             last_write: Vec::new(),
+            seen_write: Vec::new(),
+            resp_kb: c
+                .types
+                .iter()
+                .map(|t| {
+                    let r = &t.route;
+                    let writes = r.entry.as_ref().is_some_and(|e| e.writes())
+                        || r.segments
+                            .iter()
+                            .any(|g| g.calls.iter().any(|s| s.writes()));
+                    if writes { 0.0 } else { t.def.value_kb.max(0.0) }
+                })
+                .collect(),
             scale_pending: vec![false; c.scaling.len()],
             splits: Vec::new(),
             cdc_backlog: vec![VecDeque::new(); c.nodes.len()],
@@ -907,6 +952,28 @@ impl Engine {
         &self.c
     }
 
+    /// S7 (0.5.0), authoring tools: each card's per-lane busy share so far (a NoSQL
+    /// partition, a SQL, search or vector shard, a stream partition; one entry for cards
+    /// without lanes), over the time elapsed and the lane's servers now.
+    pub fn lane_busy(&self) -> Vec<Vec<f64>> {
+        let now = self.now;
+        let elapsed = now.min(self.c.duration_us).max(1) as f64;
+        self.nodes
+            .iter()
+            .map(|rt| {
+                let servers = f64::from(rt.lane_servers.max(1));
+                rt.lanes
+                    .iter()
+                    .map(|l| {
+                        let busy = l.busy_integral
+                            + f64::from(l.busy) * now.saturating_sub(l.busy_since) as f64;
+                        (busy / (servers * elapsed)).min(1.0)
+                    })
+                    .collect()
+            })
+            .collect()
+    }
+
     /// The state of every card now, and the last completed second.
     pub fn snapshot(&self) -> Snapshot {
         let c = &self.c;
@@ -1047,6 +1114,24 @@ impl Engine {
                 self.reqs[r as usize].pending -= 1;
                 self.on_retry(r);
             }
+            Ev::SeenWrite { key, at } => {
+                if self.seen_write.is_empty() {
+                    self.seen_write = vec![i64::MIN; TRACKED_KEYS as usize + 1];
+                }
+                let slot = &mut self.seen_write[key as usize];
+                *slot = (*slot).max(at as i64);
+            }
+            Ev::CdnWake { r, node, filled } => {
+                self.reqs[r as usize].pending -= 1;
+                if self.reqs[r as usize].dead {
+                    self.maybe_free(r);
+                } else if filled {
+                    self.reads += self.c.weight;
+                    self.succeed_sync(r);
+                } else {
+                    self.hop_from(r, node);
+                }
+            }
             Ev::Stage { chaos, node, stage } => self.rollout_stage(chaos, node, stage),
             Ev::Noticed { chaos, node } => self.rollout_noticed(chaos, node),
             Ev::ConnTick => self.conn_tick(),
@@ -1181,8 +1266,12 @@ impl Engine {
             call_login: false,
             extra_us: 0,
             call_tries: 0,
+            call_batch: 1.0,
             stale_copy: false,
             leads: false,
+            cdn_fill: NONE,
+            cdn_leads: false,
+            first_hop: NONE,
         };
         if let Some(i) = self.free.pop() {
             self.reqs[i as usize] = req;
@@ -1220,7 +1309,10 @@ impl Engine {
         self.types[src.ty as usize].requests += w;
         self.second_mut().requests += w;
         if ty.def.source == Source::Scheduler {
-            // The scheduler is the first caller; nothing waits on a response.
+            // The scheduler is the first caller; nothing waits on a response. S4 (0.5.0): it
+            // bills each run it starts (Temporal Cloud prices actions per million).
+            let units = w * self.bill_units(src.node, src.ty as usize);
+            self.nodes[src.node as usize].bill_r += units;
             let req = &mut self.reqs[r as usize];
             req.resp_sent = true;
             req.caller = src.node;
@@ -1462,8 +1554,11 @@ impl Engine {
         if lanes <= 1 {
             return 0;
         }
+        // S2 (0.5.0, ADR 0025): the key alone picks the partition, so a key read and written
+        // by different request types lands on the same one (it hashed `key ^ type << 48`,
+        // which spread one hot key over a partition per type).
         let q = &self.reqs[r as usize];
-        (mix(q.key ^ (u64::from(q.ty) << 48)) % u64::from(lanes)) as u16
+        (mix(q.key) % u64::from(lanes)) as u16
     }
 
     fn set_busy(&mut self, node: u32, lane: u16, delta: i32) {
@@ -1478,6 +1573,9 @@ impl Engine {
         if self.reqs[r as usize].dead {
             self.maybe_free(r);
             return;
+        }
+        if self.reqs[r as usize].first_hop == NONE {
+            self.reqs[r as usize].first_hop = node;
         }
         let from = self.reqs[r as usize].from;
         let unreachable = self.cut(from, node);
@@ -1974,8 +2072,21 @@ impl Engine {
             rt.bill_tout += tout * w;
         }
         let q = &self.reqs[r as usize];
-        if q.phase == Phase::Call && q.call_write {
-            self.nodes[node as usize].bill_w += units;
+        // S4 (0.5.0): an entry that is itself a write (a client's presigned PUT straight into
+        // object storage) bills as one, as a write call does.
+        let entry_write = q.phase == Phase::Entry
+            && self.c.types[q.ty as usize]
+                .route
+                .entry
+                .as_ref()
+                .is_some_and(|e| e.writes());
+        if (q.phase == Phase::Call && q.call_write) || entry_write {
+            let share = if q.phase == Phase::Call {
+                q.call_batch
+            } else {
+                1.0
+            };
+            self.nodes[node as usize].bill_w += units / share;
         } else {
             self.nodes[node as usize].bill_r += units;
         }
@@ -2056,11 +2167,35 @@ impl Engine {
         if kind == ComponentKind::Cdn && self.c.types[ty].def.cacheable {
             let key = self.reqs[r as usize].key;
             if self.cache_hit(node, ty, key) {
+                // S3 (0.5.0): one read, answered by the edge: stale if the key was written
+                // after the edge filled it (a CDN keeps its copy for the TTL).
+                let w = self.c.weight;
+                self.reads += w;
+                if !self.c.types[ty].def.immutable && self.fill_before_write(node, ty, key) {
+                    self.stale_reads += w;
+                }
                 self.succeed_sync(r);
                 return;
             }
-            // The origin's answer fills the edge on its way back.
-            self.fill(node, ty, key);
+            // S3 (0.5.0): the origin's answer fills the edge on its way back
+            // (`record_response`), not the miss: until then, other misses for the key go to
+            // the origin too, unless the CDN coalesces them (`stampede_guard`).
+            self.reqs[r as usize].cdn_fill = node;
+            if self.c.nodes[node as usize].spec.stampede_guard {
+                let cache = self.caches[node as usize].as_mut().expect("cache state");
+                match cache.inflight.get_mut(&(ty as u16, key)) {
+                    Some(waiting) => {
+                        waiting.push(r);
+                        self.reqs[r as usize].pending += 1;
+                        self.reqs[r as usize].cdn_fill = NONE;
+                        return;
+                    }
+                    None => {
+                        cache.inflight.insert((ty as u16, key), Vec::new());
+                        self.reqs[r as usize].cdn_leads = true;
+                    }
+                }
+            }
         }
         if kind == ComponentKind::Ratelimit && !self.take_token(r, node) {
             self.shed(r);
@@ -2212,6 +2347,17 @@ impl Engine {
                 // M10: a synchronous commit waits for its replicas' acknowledgement.
                 let ack = self.sync_ack_us(node);
                 self.reqs[r as usize].extra_us += ack;
+            }
+            // S6 (0.5.0): a worker that batches its object-storage writes holds each result
+            // until its batch is written: up to `batch_wait_ms` (uniform, the flush bound),
+            // and the batch is one PUT shared by `batch_items` results.
+            let batch = self.c.nodes[caller as usize].spec.batch_items;
+            let batched =
+                writes && batch > 1.0 && self.c.nodes[node as usize].kind == ComponentKind::Object;
+            self.reqs[r as usize].call_batch = if batched { batch } else { 1.0 };
+            if batched {
+                let wait = self.c.nodes[caller as usize].spec.batch_wait_us;
+                self.reqs[r as usize].extra_us += (self.rng_batch.uniform() * wait) as u64;
             }
             let now = self.now;
             let q = &mut self.reqs[r as usize];
@@ -2649,7 +2795,7 @@ impl Engine {
                     // One read, answered by the cache: stale if the key was written after
                     // the cache filled it (cache-aside doesn't invalidate).
                     self.reads += w;
-                    if self.fill_before_write(node, ty, key) {
+                    if !self.c.types[ty].def.immutable && self.fill_before_write(node, ty, key) {
                         self.stale_reads += w;
                     }
                     self.reqs[r as usize].hit_end = true;
@@ -2680,7 +2826,7 @@ impl Engine {
                     // One read, answered by the store: stale on a replica that hasn't caught
                     // up with the key's last write.
                     self.reads += w;
-                    if self.replica_behind(node, key) {
+                    if !self.c.types[ty].def.immutable && self.replica_behind(node, key) {
                         self.stale_reads += w;
                     }
                 }
@@ -3216,7 +3362,34 @@ impl Engine {
 
     // --- Outcomes ---------------------------------------------------------------------
 
+    /// S3 (0.5.0): the answer to a request that missed a CDN came back. Filled: the edge
+    /// keeps a copy, and the misses it held for the key are answered from it. Failed: no
+    /// copy, and they go to the origin themselves.
+    fn cdn_answered(&mut self, r: u32, filled: bool) {
+        let node = std::mem::replace(&mut self.reqs[r as usize].cdn_fill, NONE);
+        if node == NONE {
+            return;
+        }
+        let (ty, key) = (self.reqs[r as usize].ty, self.reqs[r as usize].key);
+        if filled {
+            self.fill(node, ty as usize, key);
+        }
+        if !std::mem::take(&mut self.reqs[r as usize].cdn_leads) {
+            return;
+        }
+        let waiting = self.caches[node as usize]
+            .as_mut()
+            .and_then(|c| c.inflight.remove(&(ty, key)))
+            .unwrap_or_default();
+        for x in waiting {
+            self.reqs[x as usize].pending -= 1;
+            self.push_req(self.now, Ev::CdnWake { r: x, node, filled }, x);
+        }
+    }
+
     fn record_response(&mut self, r: u32, at: u64) {
+        self.cdn_answered(r, true);
+        self.egress(r);
         let w = self.c.weight;
         let q = &mut self.reqs[r as usize];
         q.resp_sent = true;
@@ -3309,6 +3482,7 @@ impl Engine {
 
     fn fail(&mut self, r: u32) {
         let w = self.c.weight;
+        self.cdn_answered(r, false);
         self.end_call(r, false);
         if self.reqs[r as usize].leads {
             let fc = self.reqs[r as usize].fill_cache;
@@ -3468,6 +3642,24 @@ impl Engine {
             self.last_write = vec![i64::MIN; TRACKED_KEYS as usize + 1];
         }
         self.last_write[key as usize] = self.now as i64;
+        let tau = self.c.scenario.stale_after_s;
+        if tau > 0.0 {
+            let at = self.now;
+            self.push(at + (tau * 1e6) as u64, Ev::SeenWrite { key, at });
+        }
+    }
+
+    /// The key's latest write a read must reflect: its last write, or with bounded
+    /// staleness its latest write at least `stale_after_s` old.
+    fn due_write_of(&self, key: u64) -> i64 {
+        if self.c.scenario.stale_after_s > 0.0 {
+            self.seen_write
+                .get(key as usize)
+                .copied()
+                .unwrap_or(i64::MIN)
+        } else {
+            self.last_write_of(key)
+        }
     }
 
     fn last_write_of(&self, key: u64) -> i64 {
@@ -3485,7 +3677,7 @@ impl Engine {
         if self.cluster_primary[cl as usize] == node {
             return false;
         }
-        let written = self.last_write_of(key);
+        let written = self.due_write_of(key);
         if written == i64::MIN {
             return false;
         }
@@ -3506,7 +3698,7 @@ impl Engine {
     /// Was the cached copy of `key` filled before the key's last write? (Tracked keys only:
     /// the analytic tail has no per-key fill times.)
     fn fill_before_write(&self, node: u32, ty: usize, key: u64) -> bool {
-        let written = self.last_write_of(key);
+        let written = self.due_write_of(key);
         if written == i64::MIN || key == 0 {
             return false;
         }
@@ -5270,6 +5462,21 @@ impl Engine {
             + m.messages_m * rt.bill_msgs
             // A price per TB, over per_month's per-million scale.
             + m.tb_scanned * rt.bill_tb * 1e6
+            // A price per GB, likewise.
+            + m.gb_out * rt.bill_gb_out * 1e6
+    }
+
+    /// S4 (0.5.0): a client's answer leaves for the internet from the card the client reached
+    /// first (a CDN, a load balancer, a bucket, an App Server), billed at that card's `gb_out`
+    /// price: the value read, for a type that only reads; writes answer with an ack.
+    fn egress(&mut self, r: u32) {
+        let q = &self.reqs[r as usize];
+        let (node, ty) = (q.first_hop, q.ty as usize);
+        if node == NONE || q.src == NONE {
+            return;
+        }
+        let gb = self.resp_kb[ty] / (1024.0 * 1024.0);
+        self.nodes[node as usize].bill_gb_out += gb * self.c.weight;
     }
 
     /// Billing units one request of type `ty` counts at card `node`.

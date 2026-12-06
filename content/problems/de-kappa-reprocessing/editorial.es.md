@@ -27,7 +27,7 @@ Otros diseños que pasan, y algunos que no:
 
 - Un solo grupo de consumidores para todo, dimensionado para el peor caso: dos tarjetas Flink con 5 instancias cada una y 40 Particiones superan las tres pruebas por unos 1298 $, un 11 % más que la referencia. Pasan solo porque la prueba se queda en 6 veces el ritmo: un reproceso que lee tan rápido como puede no tiene ese límite, y a un grupo compartido nunca le basta.
 - Lo mismo con 4 instancias por tarjeta (1158 $) supera la hora normal y la pérdida del procesador, pero no el reproceso acelerado (p95 de unos 8,6 s).
-- El pipeline de reproceso aparte, pero con una sola tarjeta Flink en vivo de 4 instancias en lugar de dos de 2, cuesta lo mismo que la referencia y falla la pérdida del procesador con un p95 de unos 66 s: la tarjeta perdida era la única en vivo.
+- El pipeline de reproceso aparte, pero con una sola tarjeta Flink en vivo de 4 instancias en lugar de dos de 2, cuesta lo mismo que la referencia y falla la pérdida del procesador con un p95 de más de un minuto: la tarjeta perdida era la única en vivo.
 - Una tarjeta de reproceso con 1 instancia sigue pasando (unos 1101 $). El reproceso solo tarda el doble; las pruebas no juzgan cuánto tarda.
 
 Este problema no tiene reto de coste: el diseño más barato que encontró la búsqueda y que supera todas las pruebas cuesta unos 1031 $, el 88 % de la referencia.

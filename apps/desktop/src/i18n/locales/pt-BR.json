@@ -695,6 +695,8 @@
       "reconnect_jitter_s": "Jitter de reconexão",
       "reconnect_backoff_s": "Backoff de reconexão",
       "dedup": "Escritas idempotentes (dedup)",
+      "batch_items": "Resultados por escrita (lote)",
+      "batch_wait_ms": "Espera do lote",
       "conditional_writes": "Escritas condicionais (verificar e gravar em um passo)",
       "on_failure": "Quando o limitador falha",
       "unit": "Contagem",
