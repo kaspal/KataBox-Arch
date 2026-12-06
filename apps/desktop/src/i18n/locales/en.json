@@ -105,7 +105,8 @@
     "openEllipsis": "Open…",
     "openShort": "Open",
     "save": "Save",
-    "saveAs": "Save as…"
+    "saveAs": "Save as…",
+    "dropHere": "Drop a .kbarch file to open it"
   },
   "edit": {
     "undo": "Undo",

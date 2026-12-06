@@ -12,6 +12,7 @@ pub mod compose;
 pub mod daily;
 pub mod decide;
 pub mod design_doc;
+pub mod dropped;
 pub mod error;
 pub mod frames;
 pub mod gameday;

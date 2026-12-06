@@ -14,6 +14,7 @@ import { ComposeSummary } from "@/solve/ComposeSummary";
 import { AnimationDialog } from "@/solve/export/AnimationDialog";
 import { SequenceDialog } from "@/solve/run/SequenceDialog";
 import { DailyClockChip } from "@/practice/DailyClockChip";
+import { FileDrop } from "@/app/FileDrop";
 import { PrintFallbackDialog } from "@/print/PrintMenu";
 import { NAV, SETTINGS_NAV, type NavItem } from "@/app/nav";
 import { api } from "@/lib/api";
@@ -131,6 +132,7 @@ export function Shell() {
       <AnimationDialog />
       <SequenceDialog />
       <DailyClockChip />
+      <FileDrop />
       <PrintFallbackDialog />
     </>
   );
