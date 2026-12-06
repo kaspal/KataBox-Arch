@@ -17,6 +17,7 @@ import { KIND_MIME } from "@/solve/Canvas";
 import { Glyph, GlyphTile } from "@/solve/icons";
 import { categoryName, flavourName, kindName } from "@/solve/registry";
 import { QuickLookPopover } from "@/solve/QuickLookPopover";
+import { useGuideLinks } from "@/solve/guideLinks";
 
 type Row = { key: string; label: string; icon: string; category: Category | "meta"; req: AddRequest; spec?: KindSpec };
 
@@ -185,6 +186,7 @@ export function LibraryPanel({ registry }: { registry: Registry }) {
 function QuickLookEntry({ kind, onOpen }: { kind: ComponentKind; onOpen: () => void }) {
   const { t, i18n } = useTranslation();
   const page = useGuidePage(kind);
+  const guideLinks = useGuideLinks();
   const es = i18n.language.startsWith("es");
   if (page.isLoading) return <Skeleton className="h-24 w-full" />;
   const e = page.data?.entry;
@@ -213,10 +215,12 @@ function QuickLookEntry({ kind, onOpen }: { kind: ComponentKind; onOpen: () => v
       )}
       <div className="flex items-center justify-between gap-3 border-t pt-3 text-xs text-muted-foreground">
         <span>{t("library.dragHint")}</span>
-        <Link to="/guide/$kind" params={{ kind }} onClick={onOpen} className="flex items-center gap-1 text-sm font-semibold text-primary underline underline-offset-4">
-          {t("library.openInGuide")}
-          <ChevronRight aria-hidden className="size-4" />
-        </Link>
+        {guideLinks && (
+          <Link to="/guide/$kind" params={{ kind }} onClick={onOpen} className="flex items-center gap-1 text-sm font-semibold text-primary underline underline-offset-4">
+            {t("library.openInGuide")}
+            <ChevronRight aria-hidden className="size-4" />
+          </Link>
+        )}
       </div>
     </div>
   );

@@ -17,6 +17,7 @@ import { useProblemMode } from "@/solve/problem/context";
 import { MetricsPanel } from "@/solve/run/MetricsPanel";
 import { useRun } from "@/solve/run/runStore";
 import { useEditor } from "@/solve/store";
+import { useGuideLinks } from "@/solve/guideLinks";
 import { checkWire, makeWiring } from "@/solve/wiring";
 
 function Field({
@@ -282,6 +283,7 @@ function NodeInspector({ registry, node }: { registry: Registry; node: Node }) {
   const pinned = (key: string): number | null | undefined => (key === "rpm" ? limits?.rpm : key === "tpm" ? limits?.tpm : undefined);
   // F5: props that mean nothing for this flavour (a hosted model's GPU instances) are hidden.
   const hidden = spec.flavours.find((f) => f.flavour === node.flavour)?.hidden_props ?? [];
+  const guideLinks = useGuideLinks();
   return (
     <div className="space-y-4" data-testid="inspector-node">
       <div className="flex items-center gap-3">
@@ -290,15 +292,17 @@ function NodeInspector({ registry, node }: { registry: Registry; node: Node }) {
           <div className="truncate font-semibold">{node.label.trim() || flavourName(t, node.flavour)}</div>
           <div className="text-xs text-muted-foreground">{kindName(t, node.kind)}</div>
         </div>
-        <Link
-          to="/guide/$kind"
-          params={{ kind: node.kind }}
-          search={{ section: "sim" }}
-          className="ml-auto flex shrink-0 items-center gap-1 text-xs font-semibold text-primary underline-offset-4 hover:underline"
-        >
-          <BookOpen aria-hidden className="size-3.5" />
-          {t("inspector.learnMore")}
-        </Link>
+        {guideLinks && (
+          <Link
+            to="/guide/$kind"
+            params={{ kind: node.kind }}
+            search={{ section: "sim" }}
+            className="ml-auto flex shrink-0 items-center gap-1 text-xs font-semibold text-primary underline-offset-4 hover:underline"
+          >
+            <BookOpen aria-hidden className="size-3.5" />
+            {t("inspector.learnMore")}
+          </Link>
+        )}
       </div>
       <TextField
         label={t("inspector.label")}
