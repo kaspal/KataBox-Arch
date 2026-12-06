@@ -2,7 +2,7 @@
 
 KataBox Arch es una aplicación de escritorio para practicar diseño de sistemas. Colocas componentes de productos reales (PostgreSQL, Redis, Kafka, NGINX y muchos más) en un lienzo libre, los conectas y ejecutas una simulación de tráfico que anima cada petición. Cuando trabajas en un problema, la app califica tu diseño frente a los objetivos del problema.
 
-Todo funciona en tu ordenador, sin conexión. Esta guía describe la versión 0.2.0 y usa los nombres de botones y pestañas de la app en español. También está en [inglés](user-guide.md) y en [portugués de Brasil](user-guide.pt-BR.md).
+Todo funciona en tu ordenador, sin conexión. Esta guía describe la versión 0.6.0 y usa los nombres de botones y pestañas de la app en español. También está en [inglés](user-guide.md) y en [portugués de Brasil](user-guide.pt-BR.md).
 
 ## Primeros pasos
 
@@ -35,7 +35,9 @@ Inicio es tu mesa de trabajo. De arriba abajo:
   - **Para repasar**: cuántas preguntas de cuestionario falladas tocan hoy (ver Repaso).
   - **Continuar**: el último problema en el que trabajaste.
   - **Siguiente recomendado**: si sigues un itinerario, su siguiente paso pendiente, con tu avance («2 de 9 hechos»). Si no, el siguiente problema que aún no has resuelto.
-  - **Racha**: cuántos días seguidos has practicado, con una franja de los últimos siete días.
+  - **Kata diaria**: cuánto llevas hecho de la kata de hoy (ver Kata diaria).
+  - **Toca volver a resolver**: problemas resueltos a los que les toca volver (ver Después de resolverlo).
+  - **Racha**: cuántos días seguidos has terminado la kata diaria, con una franja de los últimos siete días.
   - **Cálculo rápido**: abre los **Ejercicios de estimación**, con cuántos has hecho («12 de 416 ejercicios hechos»).
 - **Mira cómo funciona**: hasta cinco lecciones: el recorrido de bienvenida hasta que lo hayas visto, luego las lecciones que aún no has visto y después el resto, en un orden que cambia una vez al día. **Todos los ejemplos →** abre la lista completa.
 - **Diseños recientes**: los archivos que has abierto o guardado. **Abrir** vuelve a abrir uno; **Olvidar** lo quita de la lista (el archivo no se toca). Un archivo que se ha movido o borrado muestra «Archivo no encontrado».
@@ -131,6 +133,10 @@ La rúbrica:
 | Piezas clave presentes | 20 | En proporción a los componentes clave del diseño de referencia que usa tu diseño. |
 
 El reloj sigue corriendo pasados los 45 minutos y se pone en rojo; el repaso indica el tiempo usado, pero el tiempo no cambia la puntuación. Una entrevista no cuenta como envío, así que nunca cambia tu mejor puntuación ni si el problema está resuelto. Cada problema en el que terminas una entrevista cuenta para la insignia de Entrevistas.
+
+### Volver a resolverlo
+
+Un problema que resuelves vuelve para resolverlo otra vez a los 3 días, luego a la semana, a las tres semanas, a los dos meses y al medio año. La tarjeta **Toca volver a resolver** de Inicio y la lista **Repasos** de Progreso › Resumen muestran lo pendiente, cuánto retraso lleva y qué vuelve después. Cada problema pendiente ofrece **Desde cero** (un lienzo vacío) y **Giro: …** (uno de sus giros, empezando desde tu propio diseño). Cuenta un envío Aceptado el día que toca o después, en el problema o en cualquiera de sus giros; uno anterior es práctica y no mueve el calendario. Tras el quinto repaso, el problema se retira.
 
 ## Cómo se califica
 
@@ -245,6 +251,8 @@ Una ejecución en vivo anima cada petición a través de tu diseño, en tiempo s
 
 **Buscar el punto de ruptura** sube el tráfico en ejecuciones de 20 segundos hasta que el diseño se rompe, es decir, p95 por encima de 200 ms o más de un 1 % de errores. Indica cuánto aguanta («Aguanta unas 9600 solicitudes/s (2.4× el tráfico de los clientes)») y qué tarjeta cede primero. Si cambias el diseño después, vuelve a buscarlo.
 
+**Vista de secuencia.** **Secuencia** (en los controles de ejecución, y en un paso de lección que reproduce una ejecución) dibuja el camino que sigue una petición por el diseño, como un diagrama de secuencia: las tarjetas como líneas de vida, las llamadas como flechas continuas con su tiempo de red, las respuestas como flechas discontinuas de vuelta y una barra con el tiempo pasado en cada tarjeta (cola y servicio). Repite la ejecución elegida (el tráfico del Sandbox o la prueba de un problema) y muestra la primera petición de cada tipo que tuvo éxito, con tiempos medios de toda la ejecución. Elige un **Tipo de petición** cuando hay varios. Los mismos saltos se enumeran en palabras bajo el dibujo.
+
 ## Archivos y exportación
 
 Los diseños se guardan como archivos `.kbarch`. Las acciones de archivo están en la barra de herramientas (o en su menú **⋯**), en la paleta de comandos y en el teclado:
@@ -274,6 +282,12 @@ El menú **Exportar** de la barra de herramientas convierte el diseño en:
   muestra la repetición, también en pruebas ocultas (nunca se muestra nada antes de donde empieza la repetición).
 
 **Enlaces para compartir y el visor web.** **Copiar enlace para compartir** copia un enlace al portapapeles. El diseño va comprimido dentro del propio enlace, después del `#`, así que nunca se sube a ningún sitio. Un diseño demasiado grande para un enlace se rechaza con «Este diseño es demasiado grande para un enlace. Comparte el archivo .kbarch.». El enlace se abre en el visor web de KataBox Arch, una página de solo lectura que muestra el diseño en 2D o en Iso y lo ejecuta con los tráficos predefinidos del Sandbox, con el mismo simulador dentro del navegador. También tiene **Descargar .kbarch** y una galería con los diseños de las lecciones. El visor abre diseños de hasta 150 tarjetas. Los enlaces funcionan cuando el sitio del visor está publicado; hasta entonces no llevan a ninguna parte, y la forma de pasar un diseño es compartir el archivo `.kbarch`.
+
+**Editar en el visor web.** La vista **Editar** del visor tiene la biblioteca, el lienzo y el inspector, como el Sandbox, con Deshacer y Rehacer. No se guarda nada: el diseño editado vive en la página hasta que pulsas **Copiar enlace para compartir** (un enlace nuevo, que también aparece en la barra de direcciones) o **Descargar .kbarch**. Ejecutar reproduce el diseño editado.
+
+**Soltar para abrir.** Suelta un archivo `.kbarch` en cualquier parte de la ventana para abrirlo. Se abre como diseño sin guardar (Guardar pregunta dónde) y antes pregunta si el diseño actual tiene cambios sin guardar. Otros archivos se rechazan.
+
+**Enlaces que abren la app.** `katabox-arch://problem/url-shortener` abre ese problema y `katabox-arch://lesson/hello-traffic` esa lección, desde un navegador, un documento o un chat. Los instaladores registran estos enlaces para tu usuario de Windows y los quitan al desinstalar. Si la app ya está abierta, el enlace se abre en ella. Cualquier otro enlace se ignora.
 
 ## Aprender: la Guía, los patrones y el glosario
 
@@ -332,6 +346,12 @@ Velocidades y tamaños aproximados para estimar: memoria, almacenamiento y bases
 
 El Inicio muestra un mazo diario de tarjetas de la chuleta: «¿cuánto es, más o menos…?» con cuatro respuestas. Una tarjeta que fallas vuelve antes, por la misma cola de repaso que las preguntas. Cada tarjeta enlaza a los ejercicios de estimación que usan su cifra.
 
+### Kata diaria
+
+Cada día trae un problema, un giro de otro problema y un ejercicio de estimación, los mismos para todos el mismo día. Abre **Kata diaria** desde Inicio o la paleta de comandos. Una parte se completa con un envío Aceptado ese día (problema o giro) o con una estimación dentro de su margen; cuando las tres están hechas, el día cuenta para tu **racha**.
+
+**Poner el reloj** cronometra la kata entera (el objetivo es 60 minutos). El reloj sigue corriendo mientras resuelves y se ve como una etiqueta en la esquina de cada página; cuando la kata está hecha se guarda su tiempo y la página muestra tu mejor marca. El reloj dura hasta que cierras la app.
+
 ### Ejercicios de estimación
 
 Práctica de cálculo rápido para cada problema. Abre **Ejercicios de estimación** desde la paleta de comandos o desde la tarjeta **Cálculo rápido** de Inicio. Elige un **Problema** (o pulsa **Ejercicio al azar**) y calcula la cifra.
@@ -341,6 +361,7 @@ Práctica de cálculo rápido para cada problema. Abre **Ejercicios de estimaci�
 - El resultado muestra **La respuesta:**, cómo se compara tu estimación («Tu estimación fue ×2,3 la respuesta.» o «1/4») y una barra de 1/100 a ×100, con **exacto** en el centro, que marca dónde ha caído tu estimación.
 - Una solución resuelta muestra una forma de llegar, paso a paso: **Siguiente paso (2 de 5)** muestra el siguiente y **Mostrar todos los pasos** los muestra todos.
 - **Otra vez** limpia el ejercicio.
+- **Con reloj: 90 s cada una** da a cada ejercicio una cuenta atrás. Al llegar a cero el ejercicio se cierra sin respuesta (no se guarda ni se muestra ninguna); **Otra vez** empieza un reloj nuevo.
 
 La página cuenta los ejercicios que has hecho, igual que Inicio y Progreso. Los mismos ejercicios aparecen en la sección **Estima primero** de cada problema. Nunca cuentan para tu puntuación.
 
@@ -490,6 +511,7 @@ KataBox Arch funciona sin conexión. Nunca envía telemetría; Ajustes › Acerc
 
 - **Copiar enlace para compartir** no hace ninguna petición de red: el diseño va dentro del enlace, después del `#`, una parte de la dirección web que los navegadores no envían al servidor. Cualquiera a quien le des el enlace puede ver el diseño.
 - **Relacionado en KataBox** abre la app KataBox de tu ordenador; no se conecta a internet.
+- Un enlace `katabox-arch://` solo abre una página de la app; nunca edita, ejecuta ni envía nada.
 
 La barra de herramientas muestra un botón **Revisión con IA** que indica que llega en M4. Cuando llegue, explicará tus resultados y cuestionará tu diseño usando un proveedor de IA que tú elijas y configures, y solo cuando tú inicies una revisión. Nunca cambiará una puntuación: la calificación sigue en manos del juez determinista, y la puntuación de las entrevistas también.
 

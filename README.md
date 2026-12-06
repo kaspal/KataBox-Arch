@@ -22,14 +22,14 @@
 - **"Same SLO, half the cost":** 73 problems have a cost challenge that unlocks once you solve them: pass every test again on half the reference's budget (or 20–45% less, where half can't be done).
 - **Lessons:** 37 played lessons that build a design step by step with live traffic, call out the number that changed, explain terms as you read and end with a two-question check.
 - **Learn:** the Component Guide (42 entries, each with an animated concept card), 10 patterns, 8 decision guides, a glossary of 62 terms and a numbers cheat sheet of 43 figures.
-- **Practice:** 8 learning paths, 156 quiz questions with spaced review of the ones you miss, 416 back-of-the-envelope estimation drills with a trainer that shows how far off you were and the worked answer, numbers flashcards in a daily mini-deck, an interview mode with a timer and a debrief, and badges.
-- **Watch it run:** Edit · 2D or Watch · Iso, an isometric scene of the run with pan and zoom; Paper and Ink themes; after a submit, **Why this verdict** and a comparison with your previous run.
+- **Practice:** 8 learning paths, 156 quiz questions with spaced review of the ones you miss, 416 back-of-the-envelope estimation drills with a trainer that shows how far off you were and the worked answer, numbers flashcards in a daily mini-deck, an interview mode with a timer and a debrief, and badges. **Daily kata:** one problem, one twist and one estimation a day, with an optional clock and a streak; timed estimation drills; and **re-solve reminders** that bring solved problems back on a spaced schedule.
+- **Watch it run:** Edit · 2D or Watch · Iso, an isometric scene of the run with pan and zoom; Paper and Ink themes; after a submit, **Why this verdict** and a comparison with your previous run; a **sequence view** of the route one request takes, with each hop's time.
 - **Write your own problems** in the app and check them like built-in ones, then share them as packs. **Problem packs:** share problem sets as `.kbpack` files. A pack holds only text and designs, and every import is checked first (checksums, sizes, markup) and judged before anything is installed.
 - **Classroom mode:** assignments and hand-ins as files; the teacher's app judges every handed-in design again. No server, no accounts.
-- **Export:** a design document (diagrams, requirements, measured numbers, costs, risks) as Markdown or PDF, PNG and SVG images, a WebM video of a run, Mermaid diagrams, the Guide printed to PDF or print-ready HTML, and a share link that a read-only web viewer plays in the browser.
-- **Import a `docker-compose.yml`** as a starting design.
+- **Export:** a design document (diagrams, requirements, measured numbers, costs, risks) as Markdown or PDF, PNG and SVG images, a WebM video of a run, Mermaid diagrams, the Guide printed to PDF or print-ready HTML, and a share link that the web viewer plays and edits in the browser (an edited design goes into a new link).
+- **Import a `docker-compose.yml`** as a starting design, drop a `.kbarch` on the window to open it, or open a problem or lesson from a `katabox-arch://problem/<id>` or `katabox-arch://lesson/<id>` link.
 - **Accessibility:** keyboard wiring, high contrast, reduced motion, and colours that always come with an icon or a label.
-- **Three interface languages:** English and Spanish, including every problem, hint and Guide entry, and Brazilian Portuguese for the app, the lessons and the decision guides.
+- **Three interface languages:** English and Spanish, including every problem, hint and Guide entry, and Brazilian Portuguese for the app, every problem, hint, editorial and twist, the game days, the story, the lessons and the decision guides.
 
 ## Screenshots
 

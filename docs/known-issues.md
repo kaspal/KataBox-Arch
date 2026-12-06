@@ -36,8 +36,9 @@ it matters.
   computer); reinstall packs from their `.kbpack` files.
 
 ## Languages and sharing
-- **Brazilian Portuguese** covers the app, the lessons and their checks, the concept cards, the decision guides and the glossary. Guide
-  prose, problem statements, hints and editorials are shown in English when the app is in Portuguese.
+- **Brazilian Portuguese** covers the app, every problem's statement, hints and editorial, the twists, the game days, the
+  story, the lessons and their checks, the concept cards, the decision guides and the glossary. Guide prose, outage
+  replays and Find-the-flaw drills are shown in English when the app is in Portuguese.
 - **The web viewer** that opens share links is built but goes live only once the project's GitHub Pages site is
   turned on; until then a copied link opens a "not found" page.
 - **The run comparison** in Results looks back one submit on the same problem and is kept only until the app closes.

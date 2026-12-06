@@ -6,6 +6,38 @@ All notable changes to KataBox Arch are recorded in this file. The format follow
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-05
+
+A features release. Problem briefs in Brazilian Portuguese, plus six features for practising more often: re-solve
+reminders, a request sequence view, a daily kata, opening a design by dropping it, editing in the web viewer, and
+`katabox-arch://` links. The simulator and the judge grade exactly as in 0.5.0.
+
+### Added
+- **Problems in Brazilian Portuguese:** every problem's statement, hints and editorial, every twist, the 12 game days
+  and the story, with English as the fallback (ADR 0026). Outage replays, Find-the-flaw drills and Guide prose stay
+  in English.
+- **Re-solve reminders:** solved problems come back for a fresh attempt on a spaced schedule (3 days after the first solve, then 7, 21, 60 and 180), from
+  scratch or as a twist that starts from your own design; on Home and in Progress (ADR 0027).
+- **Request sequence view:** for any design and request type, a sequence diagram of the route one request takes,
+  with each hop's network time and time at the card from the last run; from the run controls and the lesson player
+  (ADR 0028).
+- **Daily kata:** one problem, one twist and one estimation drill a day, the same for everyone with the same date; an
+  optional 60-minute clock that follows you while you solve; timed estimation drills (90 s each) (ADR 0029).
+- **Drop to open:** drop a `.kbarch` file anywhere on the window to open it (ADR 0030).
+- **Web viewer editing:** the web viewer can edit a shared design with the library, canvas and inspector, and copy a
+  new link; nothing is stored beyond the link (ADR 0031).
+- **`katabox-arch://` links:** `katabox-arch://problem/<id>` and `katabox-arch://lesson/<id>` open that page; the
+  installers register the scheme for the current user and remove it on uninstall; a link opened while the app runs
+  reaches the open window (ADR 0032).
+
+### Changed
+- **The streak counts days with a daily kata done** (it counted days with any submission). It starts at 0 after the
+  upgrade.
+- Only one copy of the app runs at a time: starting it again brings the open window forward.
+
+### Database
+- `user.db` migration 0011 keeps the days a daily kata was done and its clock time.
+
 ## [0.5.0] - 2026-12-05
 
 A simulator accuracy pass. Seven fixes to how the simulator counts, prices and measures, each recorded in
