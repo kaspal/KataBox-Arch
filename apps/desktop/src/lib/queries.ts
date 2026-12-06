@@ -1,5 +1,5 @@
 // React Query hooks over `api`. Query keys live here so mutations can invalidate them.
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, type QueryClient } from "@tanstack/react-query";
 import type { ComponentKind } from "@/bindings";
 import { api } from "@/lib/api";
 import { localDay } from "@/lib/dates";
@@ -33,6 +33,7 @@ export const queryKeys = {
   paths: ["paths"] as const,
   reviewsDue: ["reviews-due"] as const,
   resolveQueue: ["resolve-queue"] as const,
+  daily: ["daily-kata"] as const,
   quiz: (page: string) => ["quiz", page] as const,
   history: ["history"] as const,
   watched: ["samples-watched"] as const,
@@ -99,6 +100,18 @@ export function useReviewsDue() {
 }
 
 /** F1: the re-solve queue (ADR 0027). */
+/** F3: today's kata (local date), with what is done. */
+export function useDailyKata() {
+  // Asked again each time a page shows it: a part can turn done anywhere, and the call is local.
+  return useQuery({ queryKey: queryKeys.daily, queryFn: () => api.dailyKata(localDay()), refetchOnMount: "always" });
+}
+
+/** F3: ask for today's kata again after a submission or an estimate, even with no page showing it:
+ * Rust keeps a kata that turned done, for the streak. */
+export function refreshDaily(qc: QueryClient): void {
+  qc.fetchQuery({ queryKey: queryKeys.daily, queryFn: () => api.dailyKata(localDay()), staleTime: 0 }).catch(() => undefined);
+}
+
 export function useResolveQueue() {
   return useQuery({ queryKey: queryKeys.resolveQueue, queryFn: () => api.resolveQueue(localDay()) });
 }

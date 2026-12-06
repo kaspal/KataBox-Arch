@@ -7,14 +7,14 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import type { ProblemSummary } from "@/bindings";
 import { DifficultyBadge, useLocalized } from "@/pages/Problems";
-import { FilePlus2, FileText, FolderOpen, PlayCircle, Ruler, Trash2, X } from "lucide-react";
+import { CalendarCheck, FilePlus2, FileText, FolderOpen, PlayCircle, Ruler, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Page } from "@/components/Page";
 import { SceneView, useLoop } from "@/scenes/SceneView";
 import { chainScene, heroScene, kindGlyph } from "@/scenes/scenes";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
-import { useDrills, useEstimateStatuses, usePaths, useProblems, useProgress, useRecentFiles, useReviewsDue, useSamples } from "@/lib/queries";
+import { useDailyKata, useDrills, useEstimateStatuses, usePaths, useProblems, useProgress, useRecentFiles, useReviewsDue, useSamples } from "@/lib/queries";
 import { ItemLink, useActivePath, useItemLabel } from "@/practice/pathItems";
 import { NumbersDeck } from "@/practice/NumbersDeck";
 import { DueForResolve } from "@/practice/Resolve";
@@ -163,6 +163,7 @@ function PracticeCards() {
         {t("home.practice")}
       </h2>
       <div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-4">
+        <DailyCard />
         <DueForReview />
         {cont && card(cont, t("home.continue"), "home-continue")}
         {following && <PathNext />}
@@ -171,6 +172,26 @@ function PracticeCards() {
         <EstimateCard />
       </div>
     </section>
+  );
+}
+
+/** F3: today's kata as a practice entry: how much of it is done, and the streak. */
+function DailyCard() {
+  const { t } = useTranslation();
+  const kata = useDailyKata();
+  const k = kata.data;
+  if (!k) return null;
+  const total = 1 + (k.twist ? 1 : 0) + (k.drill ? 1 : 0);
+  const done = (k.problem.done ? 1 : 0) + (k.twist?.done ? 1 : 0) + (k.drill?.done ? 1 : 0);
+  return (
+    <Link to="/daily" className="flex items-center gap-4 rounded-xl border bg-card p-4 shadow-[0_1px_0_var(--desk)] hover:bg-accent/50" data-testid="home-daily">
+      <CalendarCheck aria-hidden className="size-8 shrink-0 text-primary" />
+      <span className="flex min-w-0 flex-col gap-1">
+        <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("home.dailyTitle")}</span>
+        <span className="font-semibold">{k.done ? t("home.dailyDone") : t("home.dailyBody", { done, total })}</span>
+        <span className="text-xs text-muted-foreground">{t("daily.streak", { count: k.streak })}</span>
+      </span>
+    </Link>
   );
 }
 

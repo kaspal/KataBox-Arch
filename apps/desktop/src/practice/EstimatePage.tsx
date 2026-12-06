@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
-import { Calculator, Shuffle } from "lucide-react";
+import { Calculator, Shuffle, Timer } from "lucide-react";
 import { EmptyState, Page } from "@/components/Page";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -12,6 +12,10 @@ import { describeError } from "@/lib/errors";
 import { useDrills, useEstimateStatuses, useProblems } from "@/lib/queries";
 import { useLocalized } from "@/pages/Problems";
 import { EstimateDrill } from "@/practice/EstimateDrill";
+import { Toggle } from "@/components/ui/toggle";
+
+/** F3: a timed drill's clock, in seconds. */
+export const DRILL_SECONDS = 90;
 
 export function EstimatePage() {
   const { t, i18n } = useTranslation();
@@ -22,6 +26,7 @@ export function EstimatePage() {
   const problems = useProblems();
   const statuses = useEstimateStatuses();
   const [pick, setPick] = useState<string | null>(null);
+  const [timed, setTimed] = useState(false);
 
   const withDrills = useMemo(() => {
     const ids = new Set((drills.data ?? []).map((d) => d.problem_id));
@@ -81,6 +86,10 @@ export function EstimatePage() {
               ))}
             </SelectContent>
           </Select>
+          <Toggle variant="outline" pressed={timed} onPressedChange={setTimed} className="gap-2" data-testid="estimate-timed">
+            <Timer aria-hidden className="size-4" />
+            {t("estimate.timed", { s: DRILL_SECONDS })}
+          </Toggle>
           <Button variant="outline" className="gap-2" onClick={random}>
             <Shuffle aria-hidden className="size-4" />
             {t("estimate.random")}
@@ -100,7 +109,7 @@ export function EstimatePage() {
       </p>
       <div className="max-w-3xl space-y-4">
         {shown.map((d) => (
-          <EstimateDrill key={`${d.problem_id}/${d.id}`} drill={d} done={done.has(`${d.problem_id}/${d.id}`)} />
+          <EstimateDrill key={`${d.problem_id}/${d.id}/${timed}`} drill={d} done={done.has(`${d.problem_id}/${d.id}`)} timeLimitS={timed ? DRILL_SECONDS : undefined} />
         ))}
       </div>
     </Page>

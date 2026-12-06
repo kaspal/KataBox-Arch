@@ -295,7 +295,10 @@
       "failure": "Web 2 fora do ar · p95 1,9 s",
       "scaled": "Autoscaling para 3 · p95 52 ms"
     },
-    "estimateTitle": "Cálculo de guardanapo"
+    "estimateTitle": "Cálculo de guardanapo",
+    "dailyTitle": "Kata diária",
+    "dailyBody": "{{done}} de {{total}} feitos hoje",
+    "dailyDone": "Feita hoje"
   },
   "settings": {
     "appearance": "Aparência",
@@ -1207,7 +1210,10 @@
     "sliderEmpty": "ainda sem estimativa",
     "nextStep": "Próximo passo ({{n}} de {{total}})",
     "allSteps": "Mostrar todos os passos",
-    "unavailable": "A estimativa não está disponível"
+    "unavailable": "A estimativa não está disponível",
+    "timed": "Com relógio: {{s}} s cada",
+    "timeLeft": "Faltam {{time}}",
+    "timeUp": "O tempo acabou. A resposta continua escondida: tente de novo com o relógio zerado."
   },
   "numbers": {
     "title": "Colinha de números",
@@ -1819,6 +1825,30 @@
     "legend": "Setas contínuas são chamadas, com seu tempo de rede; setas tracejadas que voltam são respostas; setas tracejadas que avançam não esperam resposta. A barra numa linha de vida é o tempo que um cartão gastou com a requisição, entre fila e serviço.",
     "sandboxRead": "Leitura",
     "sandboxWrite": "Escrita"
+  },
+  "daily": {
+    "title": "Kata diária",
+    "unavailable": "A kata diária não está disponível",
+    "description": "Um problema, uma reviravolta e uma estimativa, os mesmos para todo mundo hoje. Termine os três para manter sua sequência.",
+    "partDone": "Feito hoje",
+    "partOpen": "A fazer",
+    "twistOf": "{{twist}} (uma reviravolta de {{problem}})",
+    "allDone": "A kata de hoje está feita",
+    "progress": "{{done}} de {{total}} feitos",
+    "streak_one": "Sequência de {{count}} dia",
+    "streak_other": "Sequência de {{count}} dias",
+    "doneIn": "Feita em {{time}}",
+    "best": "Melhor: {{time}}",
+    "clockLabel": "Tempo no relógio",
+    "target": "Meta: {{min}} min",
+    "over": "Passou da meta de {{min}} minutos",
+    "startClock": "Iniciar o relógio",
+    "stopClock": "Parar o relógio",
+    "clockHint": "Cronometre a kata inteira: o relógio continua enquanto você resolve, e uma kata terminada guarda seu tempo. Meta: {{min}} min.",
+    "problem": "Problema",
+    "twist": "Reviravolta",
+    "estimate": "Estimativa: {{problem}}",
+    "chip": "Kata diária: {{time}}"
   },
   "author": {
     "eyebrow": "Escreva um problema",

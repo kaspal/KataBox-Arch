@@ -955,6 +955,29 @@ async requestSequence(source: SequenceSource) : Promise<Result<RequestSequence, 
 }
 },
 /**
+ * F3: today's daily kata (the user's local date and `getTimezoneOffset`), with what is done;
+ * a kata found done is kept for the streak (ADR 0029).
+ */
+async dailyKata(today: string, tzOffsetMin: number) : Promise<Result<DailyKata, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("daily_kata", { today, tzOffsetMin }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * F3: keep a timed kata's clock for a done day (the first time, or a faster one).
+ */
+async dailyTime(today: string, seconds: number) : Promise<Result<null, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("daily_time", { today, seconds }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * The pattern library, in order (each with its template for the preview).
  */
 async listPatterns() : Promise<Result<PatternSummary[], AppError>> {
@@ -1849,6 +1872,55 @@ active_only?: boolean }
  * Points out of a maximum.
  */
 export type Criterion = { points: number; max: number }
+/**
+ * The estimation part: the drill itself (no answer), answered on the kata's page.
+ */
+export type DailyDrill = { drill: Drill; problem_title: string; problem_title_es: string; problem_title_pt: string | null; 
+/**
+ * Within its band today.
+ */
+done: boolean }
+export type DailyKata = { 
+/**
+ * The local day, `YYYY-MM-DD`.
+ */
+day: string; problem: DailyProblem; twist: DailyProblem | null; drill: DailyDrill | null; 
+/**
+ * Every part done today.
+ */
+done: boolean; 
+/**
+ * Days in a row with a kata done, ending today or yesterday.
+ */
+streak: number; 
+/**
+ * Days with a kata done, ever.
+ */
+days_done: number; 
+/**
+ * Today's timed kata, in seconds (a done kata only).
+ */
+seconds: number | null; 
+/**
+ * The fastest timed kata.
+ */
+best_seconds: number | null }
+/**
+ * A problem or twist part of the kata.
+ */
+export type DailyProblem = { 
+/**
+ * A problem id, or `<problem>~<twist>`: open it like a problem.
+ */
+id: string; number: number; title: string; title_es: string; title_pt: string | null; 
+/**
+ * For a twist: its base problem's title.
+ */
+base_title: string | null; base_title_es: string | null; base_title_pt: string | null; difficulty: Difficulty; 
+/**
+ * Accepted today.
+ */
+done: boolean }
 export type DecideFlow = { id: string; number: number; title: string; title_es: string; title_pt?: string | null; intro: string; intro_es: string; intro_pt?: string | null; 
 /**
  * The first question's id.

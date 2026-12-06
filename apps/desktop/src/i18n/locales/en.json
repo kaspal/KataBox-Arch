@@ -295,7 +295,10 @@
       "failure": "Web 2 down · p95 1.9 s",
       "scaled": "Autoscaled to 3 · p95 52 ms"
     },
-    "estimateTitle": "Back of the envelope"
+    "estimateTitle": "Back of the envelope",
+    "dailyTitle": "Daily kata",
+    "dailyBody": "{{done}} of {{total}} done today",
+    "dailyDone": "Done today"
   },
   "settings": {
     "appearance": "Appearance",
@@ -1207,7 +1210,10 @@
     "sliderEmpty": "no estimate yet",
     "nextStep": "Next step ({{n}} of {{total}})",
     "allSteps": "Show every step",
-    "unavailable": "Estimation is unavailable"
+    "unavailable": "Estimation is unavailable",
+    "timed": "Timed: {{s}} s each",
+    "timeLeft": "{{time}} left",
+    "timeUp": "Time's up. The answer stays hidden: try again with a fresh clock."
   },
   "numbers": {
     "title": "Numbers cheat sheet",
@@ -1819,6 +1825,30 @@
     "legend": "Solid arrows are calls, labelled with their network time; dashed arrows going back are answers; dashed arrows going forward wait for no answer. The bar on a lifeline is the time a card spent on the request, queue and service.",
     "sandboxRead": "Read",
     "sandboxWrite": "Write"
+  },
+  "daily": {
+    "title": "Daily kata",
+    "unavailable": "The daily kata is unavailable",
+    "description": "One problem, one twist and one estimation, the same for everyone today. Finish all three to keep your streak.",
+    "partDone": "Done today",
+    "partOpen": "To do",
+    "twistOf": "{{twist}} (a twist of {{problem}})",
+    "allDone": "Today's kata is done",
+    "progress": "{{done}} of {{total}} done",
+    "streak_one": "{{count}}-day streak",
+    "streak_other": "{{count}}-day streak",
+    "doneIn": "Done in {{time}}",
+    "best": "Best: {{time}}",
+    "clockLabel": "Time on the clock",
+    "target": "Target: {{min}} min",
+    "over": "Past the {{min}}-minute target",
+    "startClock": "Start the clock",
+    "stopClock": "Stop the clock",
+    "clockHint": "Time the whole kata: the clock keeps running while you solve, and a finished kata keeps its time. Target: {{min}} min.",
+    "problem": "Problem",
+    "twist": "Twist",
+    "estimate": "Estimation: {{problem}}",
+    "chip": "Daily kata: {{time}}"
   },
   "author": {
     "eyebrow": "Write a problem",

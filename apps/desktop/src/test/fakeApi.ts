@@ -1,7 +1,7 @@
 // An in-memory backend with the same shape as `api`, for UI tests. The registry is the
 // fixture Rust exports (`src/test/fixtures/registry.json`), so tests see the real data.
 import { vi } from "vitest";
-import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, History, HistoryItem, AboutInfo, BackupStatus, ImportPreview, ImportResult, TransferCounts, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult, TradeOff, NumberCard , DesignDoc, ProblemDraft, VerifyReport, Assignment, AssignmentDraft, AssignmentView, ClassResults, HandInImport, DrillAction, DrillBriefing, DrillResultRow, DrillRun, StoryView, ResolveQueue, RequestSequence, SequenceSource } from "@/bindings";
+import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, History, HistoryItem, AboutInfo, BackupStatus, ImportPreview, ImportResult, TransferCounts, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult, TradeOff, NumberCard , DesignDoc, ProblemDraft, VerifyReport, Assignment, AssignmentDraft, AssignmentView, ClassResults, HandInImport, DrillAction, DrillBriefing, DrillResultRow, DrillRun, StoryView, ResolveQueue, RequestSequence, SequenceSource, DailyKata } from "@/bindings";
 import { emptyDraft } from "@/test/fakeAuthor";
 import { FAKE_BRIEF, FAKE_REFERENCE, fakeJudgement } from "@/test/fakeProblems";
 import { fakeFrames } from "@/test/fakeFrames";
@@ -15,6 +15,19 @@ export const REGISTRY = fixture.registry as unknown as Registry;
 const UI_SETTINGS = ["theme", "ui_lang", "ui.contrast", "ui.motion", "sandbox.layout", "canvas.snap", "tour.offered", "paths.active", "packs.recommend", "dev.lessonRecorder", "sandbox.duration"];
 
 const err = (code: AppError["code"], message: string = code): AppError => ({ code, message });
+
+/** F3: a kata with nothing done yet: a problem, a twist and the first fake drill. */
+export const FAKE_DAILY: DailyKata = {
+  day: "2026-12-05",
+  problem: { id: "url-shortener", number: 1, title: "URL Shortener", title_es: "Acortador de URLs", title_pt: null, base_title: null, base_title_es: null, base_title_pt: null, difficulty: "easy", done: false },
+  twist: { id: "pastebin~viral", number: 2, title: "Ten times the traffic", title_es: "Diez veces el tráfico", title_pt: null, base_title: "Pastebin", base_title_es: "Pastebin", base_title_pt: null, difficulty: "easy", done: false },
+  drill: { drill: FAKE_DRILLS[0]!, problem_title: "URL Shortener", problem_title_es: "Acortador de URLs", problem_title_pt: null, done: false },
+  done: false,
+  streak: 0,
+  days_done: 0,
+  seconds: null,
+  best_seconds: null,
+};
 
 export type FakeOptions = {
   settings?: Record<string, JsonValue>;
@@ -59,6 +72,8 @@ export type FakeOptions = {
   pack?: "ok" | "refused" | null;
   /** F1: the re-solve queue (absent: nothing solved yet). */
   resolve?: ResolveQueue;
+  /** F3: today's kata (default FAKE_DAILY). */
+  daily?: DailyKata;
 };
 
 export const FAKE_PACK_PREVIEW: PackPreview = {
@@ -530,6 +545,8 @@ export function createFakeApi(opts: FakeOptions = {}) {
     }),
     resolveQueue: vi.fn(async (): Promise<ResolveQueue> => opts.resolve ?? { due: [], upcoming: [], retired: 0 }),
     resolveDesign: vi.fn(async (): Promise<Design | null> => FAKE_REFERENCE),
+    dailyKata: vi.fn(async (): Promise<DailyKata> => structuredClone(opts.daily ?? FAKE_DAILY)),
+    dailyTime: vi.fn(async () => null),
     // F2: one "read" type whose path follows the design's edges in order.
     requestSequence: vi.fn(
       async (source: SequenceSource): Promise<RequestSequence> => ({
