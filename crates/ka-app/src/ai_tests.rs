@@ -6,7 +6,6 @@ use super::*;
 use crate::AppPaths;
 use crate::problems::judge_design;
 use crate::problems::tests::{app as demo_app, design};
-use crate::testutil::temp_dir;
 use ka_review::MemoryKeyStore;
 use std::io::{BufRead, BufReader, Read, Write};
 use std::net::TcpListener;
@@ -776,7 +775,7 @@ async fn the_fake_provider_is_a_dev_data_tool() {
     );
     assert!(app.set_ai_fake(None).await.unwrap().fake.is_none());
     // Without dev data there's no fake.
-    let dir = temp_dir("ai-release-like");
+    let dir = crate::testutil::temp_dir("ai-release-like");
     let plain = App::open(AppPaths {
         user_db: dir.join("user.db"),
         dev_data: false,
