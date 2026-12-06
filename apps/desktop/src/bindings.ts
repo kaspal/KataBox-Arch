@@ -943,29 +943,6 @@ async resolveDesign(problemId: string) : Promise<Result<Design | null, AppError>
 }
 },
 /**
- * F6: the `katabox-arch://` link the app was started with, once (ADR 0032).
- */
-async takeLaunchLink() : Promise<Result<AppLink | null, AppError>> {
-    try {
-    return { status: "ok", data: await TAURI_INVOKE("take_launch_link") };
-} catch (e) {
-    if(e instanceof Error) throw e;
-    else return { status: "error", error: e  as any };
-}
-},
-/**
- * F4: a `.kbarch` file dropped on the window, by its name and text (never a path); it
- * opens unsaved (ADR 0030).
- */
-async openDropped(name: string, text: string) : Promise<Result<Design, AppError>> {
-    try {
-    return { status: "ok", data: await TAURI_INVOKE("open_dropped", { name, text }) };
-} catch (e) {
-    if(e instanceof Error) throw e;
-    else return { status: "error", error: e  as any };
-}
-},
-/**
  * F2: each request type's sample path in the run the editor would play, with each hop's
  * latency (ADR 0028).
  */
@@ -995,6 +972,29 @@ async dailyKata(today: string, tzOffsetMin: number) : Promise<Result<DailyKata, 
 async dailyTime(today: string, seconds: number) : Promise<Result<null, AppError>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("daily_time", { today, seconds }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * F4: a `.kbarch` file dropped on the window, by its name and text (never a path); it
+ * opens unsaved (ADR 0030).
+ */
+async openDropped(name: string, text: string) : Promise<Result<Design, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("open_dropped", { name, text }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * F6: the `katabox-arch://` link the app was started with, once (ADR 0032).
+ */
+async takeLaunchLink() : Promise<Result<AppLink | null, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("take_launch_link") };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
