@@ -13,7 +13,9 @@ import type { ProblemSummary } from "@/bindings";
 import { EmptyState, Page } from "@/components/Page";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useDrills, useEstimateStatuses, useHistory, useProblems, useProgress, useSamples, useTradeOff } from "@/lib/queries";
+import { useQuery } from "@tanstack/react-query";
+import { api } from "@/lib/api";
+import { queryKeys, useDrills, useEstimateStatuses, useHistory, useProblems, useProgress, useSamples, useTradeOff } from "@/lib/queries";
 import { TradeOffChart } from "@/solve/problem/TradeOffChart";
 import { contentLang, pick } from "@/lib/lang";
 import { VerdictChip } from "@/solve/problem/ResultsDialog";
@@ -240,6 +242,26 @@ function HistoryChart({ problemIds, title }: { problemIds: string[]; title: (id:
   );
 }
 
+/** A9.4: AI interviews, shown once there is one; each opens its result (or resumes it). */
+function AiInterviewHistory({ title }: { title: (id: string) => string }) {
+  const { t } = useTranslation();
+  const list = useQuery({ queryKey: queryKeys.aiInterviews, queryFn: api.aiInterviews });
+  const rows = list.data ?? [];
+  if (rows.length === 0) return null;
+  return (
+    <HistoryList id="ai-interviews" title={t("interview.ai.history")} empty={t("interview.ai.historyEmpty")} count={rows.length}>
+      {rows.map((x) => (
+        <li key={x.id} className={ROW}>
+          <Link to="/interview/$id/ai" params={{ id: x.problem_id }} search={{ session: x.id }} className={LINK}>
+            {title(x.problem_id)}
+          </Link>
+          <When ms={x.started_at} />
+        </li>
+      ))}
+    </HistoryList>
+  );
+}
+
 /** U1: History, newest first in each list. */
 function HistoryTab() {
   const { t, i18n } = useTranslation();
@@ -291,6 +313,7 @@ function HistoryTab() {
             ),
           )}
         </HistoryList>
+        <AiInterviewHistory title={problemTitle} />
         <HistoryList id="interviews" title={t("progress.history.interviews")} empty={t("progress.history.interviewsEmpty")} count={h.interviews.length}>
           {h.interviews.map((x) =>
             item(

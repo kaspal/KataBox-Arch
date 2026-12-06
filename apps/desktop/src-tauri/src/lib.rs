@@ -1664,7 +1664,8 @@ fn guard_close(window: &WebviewWindow) {
 
 // --- AI review (A9) ---------------------------------------------------------------------
 // Requests go out from Rust only when the user starts one (ai_run, ai_followup,
-// test_ai_connection). The key enters through set_ai_key and never comes back.
+// ai_interview_turn, ai_interview_debrief, test_ai_connection). The key enters through
+// set_ai_key and never comes back.
 
 #[tauri::command]
 #[specta::specta]
@@ -1772,6 +1773,69 @@ async fn ai_followup(
     state.app()?.ai_followup(request, request_id).await
 }
 
+// A9.4 the AI interviewer: each turn and the debrief connect only when the user sends them.
+
+#[tauri::command]
+#[specta::specta]
+async fn ai_interview_start(
+    state: State<'_, AppState>,
+    problem_id: String,
+    lang: String,
+) -> Res<ka_app::ai::AiInterview> {
+    state.app()?.ai_interview_start(problem_id, lang).await
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn ai_interview(state: State<'_, AppState>, id: i64) -> Res<ka_app::ai::AiInterview> {
+    state.app()?.ai_interview(id).await
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn ai_interviews(state: State<'_, AppState>) -> Res<Vec<ka_app::ai::AiInterviewSummary>> {
+    state.app()?.ai_interviews().await
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn ai_interview_pause(
+    state: State<'_, AppState>,
+    id: i64,
+    paused: bool,
+) -> Res<ka_app::ai::AiInterview> {
+    state.app()?.ai_interview_pause(id, paused).await
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn ai_interview_turn(
+    state: State<'_, AppState>,
+    id: i64,
+    answer: String,
+    design: ka_core::Design,
+    request_id: u32,
+) -> Res<ka_app::ai::AiInterview> {
+    state
+        .app()?
+        .ai_interview_turn(id, answer, design, request_id)
+        .await
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn ai_interview_debrief(
+    state: State<'_, AppState>,
+    id: i64,
+    submission_id: i64,
+    request_id: u32,
+) -> Res<ka_app::ai::AiInterview> {
+    state
+        .app()?
+        .ai_interview_debrief(id, submission_id, request_id)
+        .await
+}
+
 #[tauri::command]
 #[specta::specta]
 async fn ai_usage(state: State<'_, AppState>) -> Res<Vec<ka_app::ai::AiUsage>> {
@@ -1830,6 +1894,12 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         ai_latest,
         ai_thread,
         ai_followup,
+        ai_interview_start,
+        ai_interview,
+        ai_interviews,
+        ai_interview_pause,
+        ai_interview_turn,
+        ai_interview_debrief,
         ai_usage,
         clear_ai_history,
         backup_status,

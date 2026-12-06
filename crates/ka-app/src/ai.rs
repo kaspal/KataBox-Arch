@@ -1208,6 +1208,10 @@ impl App {
     }
 }
 
+#[path = "ai_interview.rs"]
+mod interview;
+pub use interview::{AiInterview, AiInterviewSummary, AiInterviewTurn, AiPause, MAX_ANSWER};
+
 #[cfg(test)]
 #[path = "ai_tests.rs"]
 mod tests;

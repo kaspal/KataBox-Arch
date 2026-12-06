@@ -396,6 +396,54 @@ async aiFollowup(request: AiFollowupRequest, requestId: number) : Promise<Result
     else return { status: "error", error: e  as any };
 }
 },
+async aiInterviewStart(problemId: string, lang: string) : Promise<Result<AiInterview, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("ai_interview_start", { problemId, lang }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async aiInterview(id: number) : Promise<Result<AiInterview, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("ai_interview", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async aiInterviews() : Promise<Result<AiInterviewSummary[], AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("ai_interviews") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async aiInterviewPause(id: number, paused: boolean) : Promise<Result<AiInterview, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("ai_interview_pause", { id, paused }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async aiInterviewTurn(id: number, answer: string, design: Design, requestId: number) : Promise<Result<AiInterview, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("ai_interview_turn", { id, answer, design, requestId }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async aiInterviewDebrief(id: number, submissionId: number, requestId: number) : Promise<Result<AiInterview, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("ai_interview_debrief", { id, submissionId, requestId }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
 async aiUsage() : Promise<Result<AiUsage[], AppError>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("ai_usage") };
@@ -1424,6 +1472,54 @@ question: number; text: string;
  */
 request: AiRequest }
 /**
+ * An interview as the page shows it, with its clock worked out at `now`.
+ */
+export type AiInterview = { id: number; problem_id: string; provider: string; model: string; lang: string; started_at: number; ended_at: number | null; 
+/**
+ * When the clock below was worked out.
+ */
+now: number; 
+/**
+ * Interview time so far, pauses excluded.
+ */
+elapsed_ms: number; paused: boolean; pauses: AiPause[]; 
+/**
+ * The clock's phase.
+ */
+phase: Phase; phase_left_ms: number; total_left_ms: number; turns: AiInterviewTurn[]; 
+/**
+ * Questions asked, out of `max_questions`.
+ */
+questions: number; max_questions: number; 
+/**
+ * The interviewer has finished, the time is up or the questions ran out: Submit is next.
+ */
+finished: boolean; submission_id: number | null; debrief: DebriefOut | null; input_tokens: number; output_tokens: number }
+/**
+ * One interview in the History list.
+ */
+export type AiInterviewSummary = { id: number; problem_id: string; started_at: number; ended_at: number | null; questions: number; has_debrief: boolean }
+/**
+ * One line of the interview transcript.
+ */
+export type AiInterviewTurn = { n: number; 
+/**
+ * The interviewer (true) or the candidate.
+ */
+ai: boolean; 
+/**
+ * The phase the turn belongs to: the model's own for its turns, the clock's for the user's.
+ */
+phase: Phase; text: string; 
+/**
+ * Cards the interviewer pointed at.
+ */
+highlight: string[]; 
+/**
+ * The interviewer said it has heard enough.
+ */
+done: boolean; created_at: number }
+/**
  * An Anthropic model the picker offers, with its list price (US dollars per million tokens).
  */
 export type AiModelPreset = { id: string; 
@@ -1443,6 +1539,10 @@ design_hash: string }
  * A validated answer for any feature.
  */
 export type AiOutput = { feature: "review"; output: ReviewOut } | { feature: "followup"; output: FollowupOut } | { feature: "explain"; output: ExplainOut } | { feature: "interview_turn"; output: InterviewTurnOut } | { feature: "debrief"; output: DebriefOut }
+/**
+ * A pause, from and (once resumed) to, in ms since the epoch.
+ */
+export type AiPause = { from: number; to: number | null }
 /**
  * Exactly what would be sent, before anything is.
  */

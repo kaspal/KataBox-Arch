@@ -790,3 +790,6 @@ async fn the_fake_provider_is_a_dev_data_tool() {
     );
     assert!(plain.ai_config().await.unwrap().fake_scenarios.is_empty());
 }
+
+#[path = "ai_interview_tests.rs"]
+mod interview_tests;

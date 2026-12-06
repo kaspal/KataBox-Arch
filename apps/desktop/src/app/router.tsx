@@ -128,6 +128,15 @@ const routeTree = rootRoute.addChildren([
   }),
   createRoute({
     getParentRoute: () => rootRoute,
+    path: "/interview/$id/ai",
+    validateSearch: (s: Record<string, unknown>): { session?: number } => {
+      const n = Number(s.session);
+      return Number.isInteger(n) && n > 0 ? { session: n } : {};
+    },
+    component: lazyRouteComponent(() => import("@/interview/AiInterviewPage"), "AiInterviewPage"),
+  }),
+  createRoute({
+    getParentRoute: () => rootRoute,
     path: "/daily",
     component: lazyRouteComponent(() => import("@/practice/DailyPage"), "DailyPage"),
   }),

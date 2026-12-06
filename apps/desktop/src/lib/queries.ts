@@ -41,6 +41,8 @@ export const queryKeys = {
   aiUsage: ["ai-usage"] as const,
   aiLatest: (feature: string, problemId: string | null, designKey: string) => ["ai-latest", feature, problemId, designKey] as const,
   aiThread: (id: number, q: number) => ["ai-thread", id, q] as const,
+  aiInterview: (id: number) => ["ai-interview", id] as const,
+  aiInterviews: ["ai-interviews"] as const,
 };
 
 export function useAppInfo() {

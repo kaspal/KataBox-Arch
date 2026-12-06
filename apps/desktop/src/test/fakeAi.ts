@@ -1,6 +1,7 @@
 // A9: the AI commands for UI tests, in memory. Off by default, like the app; `configured` turns a
 // provider on. Answers name the request design's own cards, so node chips find them.
 import { vi } from "vitest";
+import { createFakeInterview } from "@/test/fakeInterview";
 import type { AiConfig, AiConfigInput, AiFollowupRequest, AiOutcome, AiOutput, AiPreview, AiRequest, AiTurn, AiUsage, AppError, ExplainOut, ReviewOut } from "@/bindings";
 
 export type FakeAiOptions = {
@@ -189,5 +190,5 @@ export function createFakeAi(opts: FakeAiOptions = {}, devData = true) {
       return null;
     }),
   };
-  return ai;
+  return { ...ai, ...createFakeInterview(ready) };
 }

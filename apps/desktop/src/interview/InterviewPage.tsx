@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useParams } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { CheckCircle2, CircleHelp, Mic, Timer, XCircle } from "lucide-react";
+import { CheckCircle2, CircleHelp, Mic, Shuffle, Sparkles, Timer, XCircle } from "lucide-react";
 import type { InterviewAnswer, InterviewAsk, InterviewRubric } from "@/bindings";
 import { EmptyState, Page } from "@/components/Page";
 import { Button } from "@/components/ui/button";
@@ -13,7 +13,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
 import { describeError } from "@/lib/errors";
 import { contentLang, pick } from "@/lib/lang";
-import { useProblemBrief } from "@/lib/queries";
+import { useAiConfig, useProblemBrief, useProblems } from "@/lib/queries";
+import { aiReady } from "@/ai/useAiRequest";
 import { cn } from "@/lib/utils";
 import { kindName } from "@/solve/registry";
 import { INTERVIEW_MINUTES, clock, useInterview } from "./interviewStore";
@@ -219,6 +220,45 @@ function Debrief({ id, rubric }: { id: string; rubric: InterviewRubric }) {
   );
 }
 
+/** A9.4 (D12): with AI set up, the classic interview (the default, focused first) or the AI one. */
+function ChoiceCard({ id, onClassic }: { id: string; onClassic: () => void }) {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const problems = useProblems();
+  const random = () => {
+    const pool = (problems.data ?? []).filter((p) => p.set === 1 || p.set === 2);
+    const next = pool.length ? pool[Math.floor(Math.random() * pool.length)]!.id : id;
+    void navigate({ to: "/interview/$id/ai", params: { id: next }, search: {} });
+  };
+  return (
+    <section className="max-w-3xl space-y-4" aria-labelledby="interview-choice-h" data-testid="interview-choice">
+      <h2 id="interview-choice-h" className="font-display text-xl font-semibold">
+        {t("interview.ai.choiceTitle")}
+      </h2>
+      <div className="grid gap-3 md:grid-cols-2">
+        <button type="button" autoFocus onClick={onClassic} className="space-y-1 rounded-lg border bg-card p-4 text-left hover:bg-accent">
+          <span className="flex items-center gap-2 font-semibold">
+            <Mic aria-hidden className="size-4" />
+            {t("interview.ai.classic")}
+          </span>
+          <span className="block text-sm text-muted-foreground">{t("interview.ai.classicHint")}</span>
+        </button>
+        <Link to="/interview/$id/ai" params={{ id }} search={{}} className="space-y-1 rounded-lg border bg-card p-4 hover:bg-accent">
+          <span className="flex items-center gap-2 font-semibold">
+            <Sparkles aria-hidden className="size-4" />
+            {t("interview.ai.aiOption")}
+          </span>
+          <span className="block text-sm text-muted-foreground">{t("interview.ai.aiHint")}</span>
+        </Link>
+      </div>
+      <Button variant="outline" className="gap-2" onClick={random}>
+        <Shuffle aria-hidden className="size-4" />
+        {t("interview.ai.random")}
+      </Button>
+    </section>
+  );
+}
+
 export function InterviewPage() {
   const { t, i18n } = useTranslation();
   const { id } = useParams({ from: "/interview/$id" });
@@ -227,10 +267,16 @@ export function InterviewPage() {
   const phase = useInterview((s) => s.phase);
   const rubric = useInterview((s) => s.rubric);
   const navigate = useNavigate();
-  // Arriving here starts this problem's interview (unless it is already under way).
+  const config = useAiConfig();
+  const ai = aiReady(config.data);
+  const [chosen, setChosen] = useState<string | null>(null);
+  const choosing = active !== id && ai && chosen !== id;
+  // Arriving here starts this problem's interview (unless it is already under way). With AI
+  // set up, the choice comes first (A9.4); with AI off, it starts at once, as in I3.
   useEffect(() => {
-    if (active !== id) useInterview.getState().start(id, Date.now());
-  }, [active, id]);
+    if (active === id || config.isPending || (ai && chosen !== id)) return;
+    useInterview.getState().start(id, Date.now());
+  }, [active, id, ai, chosen, config.isPending]);
 
   if (brief.error) {
     return (
@@ -241,8 +287,10 @@ export function InterviewPage() {
   }
   const title = brief.data ? pick(contentLang(i18n.language), brief.data.summary.title_en, brief.data.summary.title_es, brief.data.summary.title_pt) : "…";
   return (
-    <Page title={t("interview.titleFor", { title })} actions={phase !== "debrief" && active === id ? <ClockBadge /> : undefined}>
-      {active !== id ? (
+    <Page title={t("interview.titleFor", { title })} actions={phase !== "debrief" && active === id && !choosing ? <ClockBadge /> : undefined}>
+      {choosing ? (
+        <ChoiceCard id={id} onClassic={() => setChosen(id)} />
+      ) : active !== id ? (
         <Skeleton className="h-64 w-full" />
       ) : phase === "debrief" && rubric ? (
         <Debrief id={id} rubric={rubric} />

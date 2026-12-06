@@ -67,6 +67,8 @@ import {
   type AiRequest,
   type AiTurn,
   type AiUsage,
+  type AiInterview,
+  type AiInterviewSummary,
   type DrillRun,
   type DrillSummary,
   type Assignment,
@@ -360,6 +362,15 @@ export const api = {
   aiFollowup: (request: AiFollowupRequest, requestId: number): Promise<AiTurn> => call(commands.aiFollowup(request, requestId)),
   aiUsage: (): Promise<AiUsage[]> => call(commands.aiUsage()),
   clearAiHistory: (): Promise<null> => call(commands.clearAiHistory()),
+  // A9.4 the AI interviewer: each turn and the debrief are sent only when the user asks.
+  aiInterviewStart: (problemId: string, lang: string): Promise<AiInterview> => call(commands.aiInterviewStart(problemId, lang)),
+  aiInterview: (id: number): Promise<AiInterview> => call(commands.aiInterview(id)),
+  aiInterviews: (): Promise<AiInterviewSummary[]> => call(commands.aiInterviews()),
+  aiInterviewPause: (id: number, paused: boolean): Promise<AiInterview> => call(commands.aiInterviewPause(id, paused)),
+  aiInterviewTurn: (id: number, answer: string, design: Design, requestId: number): Promise<AiInterview> =>
+    call(commands.aiInterviewTurn(id, answer, design, requestId)),
+  aiInterviewDebrief: (id: number, submissionId: number, requestId: number): Promise<AiInterview> =>
+    call(commands.aiInterviewDebrief(id, submissionId, requestId)),
 
   setWindowTitle: (title: string): Promise<null> => call(commands.setWindowTitle(title)),
   setDirty: (dirty: boolean): Promise<null> => call(commands.setDirty(dirty)),
