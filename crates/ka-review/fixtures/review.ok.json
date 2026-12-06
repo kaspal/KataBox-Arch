@@ -1,0 +1,37 @@
+{
+  "_marker": "KA_FAKE_PROVIDER_v1",
+  "summary": "A clear design that handles the normal day, but one component carries every request, and nothing absorbs a spike. (Fake provider: this is a recorded answer, not a real review.)",
+  "strengths": ["The request path is short and easy to follow.", "Reads and writes are kept apart."],
+  "issues": [
+    {
+      "title": "One component is a single point of failure",
+      "detail": "Every request passes through this card. If it slows down or stops, the whole design stops with it. A second instance behind the load balancer, or a replica, would keep the service up.",
+      "severity": "high", "category": "reliability", "nodes": ["$0"],
+      "guide": { "kind": "$kind0", "pitfall": null }
+    },
+    {
+      "title": "Nothing smooths a traffic spike",
+      "detail": "A burst goes straight to the busiest card. A queue or a cache in front of it would flatten the peak.",
+      "severity": "medium", "category": "scalability", "nodes": ["$1", "$2"],
+      "guide": null
+    },
+    {
+      "title": "Spare capacity you pay for",
+      "detail": "This card runs well below its limit even at peak; a smaller size would cost less.",
+      "severity": "low", "category": "cost", "nodes": ["$2"],
+      "guide": null
+    }
+  ],
+  "rubric": {
+    "scalability": { "score": 3, "why": "Holds today's load; the hot card caps growth." },
+    "reliability": { "score": 2, "why": "One failure takes the service down." },
+    "cost": { "score": 4, "why": "Lean, with a little unused headroom." },
+    "simplicity": { "score": 5, "why": "Few parts, clearly wired." }
+  },
+  "tradeoffs": ["A replica adds cost and replication lag in exchange for availability.", "A cache cuts latency but serves stale data for up to its TTL."],
+  "followups": [
+    "What happens to in-flight requests if the busiest card restarts?",
+    "How would you handle ten times today's traffic for one hour?",
+    "Which number in the run tells you where the first bottleneck is?"
+  ]
+}

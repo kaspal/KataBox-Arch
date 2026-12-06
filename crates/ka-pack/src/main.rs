@@ -2,7 +2,7 @@
 //!
 //! ```text
 //! ka-pack new <id>                       scaffold content/problems/<id>/ (with TODO markers)
-//! ka-pack validate [--run] [--problems a,b] [--kind problems|samples|guide|practice] [--content DIR]
+//! ka-pack validate [--run] [--problems a,b] [--kind problems|samples|guide|practice|review] [--content DIR]
 //! ka-pack build --out FILE [--content DIR]
 //! ```
 //!
@@ -19,7 +19,7 @@ use ka_pack::{
 
 const USAGE: &str = "usage:
   ka-pack new <id>
-  ka-pack validate [--run [--verbose]] [--problems a,b] [--kind problems|samples|guide|practice] [--content DIR]
+  ka-pack validate [--run [--verbose]] [--problems a,b] [--kind problems|samples|guide|practice|review] [--content DIR]
   ka-pack build --out FILE [--content DIR]
   ka-pack pack HEAD.toml --problems a,b --out FILE.kbpack [--content DIR]
   ka-pack try --problems a,b [seconds]   judge the designs only, cards per test (tuning drafts; not a check)
@@ -793,10 +793,21 @@ fn main() -> ExitCode {
         "validate" => {
             let kind = args.kind.as_deref();
             if let Some(k) = kind
-                && !["problems", "samples", "guide", "practice"].contains(&k)
+                && !["problems", "samples", "guide", "practice", "review"].contains(&k)
             {
-                eprintln!("--kind {k}: one of problems, samples, guide, practice");
+                eprintln!("--kind {k}: one of problems, samples, guide, practice, review");
                 return ExitCode::FAILURE;
+            }
+            // A9: the AI review prompts. Checked silently in a full run (its output is guarded).
+            if kind.is_none() || kind == Some("review") {
+                let issues = ka_pack::review::check_prompts(&args.content);
+                if !issues.is_empty() {
+                    return report(&issues);
+                }
+                if kind == Some("review") {
+                    println!("{} prompt(s) valid", ka_review::prompts::expected().len());
+                    return ExitCode::SUCCESS;
+                }
             }
             let mut problems = match load_problems(&args.content, &registry) {
                 Ok(p) => p,

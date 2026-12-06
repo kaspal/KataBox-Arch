@@ -1,0 +1,19 @@
+{
+  "phases": [
+    { "phase": "requirements", "note": "Asked about users and the main flows early; the latency target came only after a prompt. (Fake debrief.)" },
+    { "phase": "estimates", "note": "Reasonable peak estimate; storage growth wasn't worked out." },
+    { "phase": "design", "note": "A clean main path, drawn while talking it through." },
+    { "phase": "deep_dive", "note": "Good answer on read scaling; the failure case for the store stayed vague." },
+    { "phase": "wrap_up", "note": "Named the single point of failure as the first fix." }
+  ],
+  "rubric": {
+    "scalability": { "score": 3, "why": "Scales reads; writes still go to one place." },
+    "reliability": { "score": 2, "why": "No plan for the store failing." },
+    "cost": { "score": 4, "why": "Sized close to the load." },
+    "simplicity": { "score": 4, "why": "Easy to follow." }
+  },
+  "strengths": ["Talked through the design while drawing.", "Asked clarifying questions before designing."],
+  "practise": [
+    { "text": "Read the Guide entry for the busiest component, especially its pitfalls.", "target": { "type": "guide", "kind": "$kind0" } }
+  ]
+}

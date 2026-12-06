@@ -117,6 +117,70 @@ pub struct ChallengeRec {
     pub attempts: i64,
 }
 
+/// One turn of an exported follow-up thread or interview.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct AiTurnRec {
+    /// `user` or `ai`.
+    pub role: String,
+    pub text: String,
+    pub created_at: i64,
+    /// Interview turns only.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub phase: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub highlight: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct AiThreadRec {
+    pub question: i64,
+    pub turns: Vec<AiTurnRec>,
+}
+
+/// A cached AI review or explanation with its follow-up threads (export v2, A9).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct AiResponseRec {
+    pub cache_key: String,
+    pub feature: String,
+    pub provider: String,
+    pub model: String,
+    pub prompt_version: i64,
+    pub problem_id: Option<String>,
+    pub design_hash: String,
+    pub run_ref: Option<String>,
+    pub lang: String,
+    pub output: String,
+    pub input_tokens: i64,
+    pub output_tokens: i64,
+    pub created_at: i64,
+    #[serde(default)]
+    pub threads: Vec<AiThreadRec>,
+}
+
+/// An AI interview with its turns (export v2, A9). The submission id stays behind: it only
+/// means something on the machine that made it.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct AiInterviewRec {
+    pub problem_id: String,
+    pub provider: String,
+    pub model: String,
+    pub lang: String,
+    pub started_at: i64,
+    pub ended_at: Option<i64>,
+    pub paused_ms: i64,
+    pub pauses: String,
+    pub phase: String,
+    pub debrief: Option<String>,
+    pub input_tokens: i64,
+    pub output_tokens: i64,
+    #[serde(default)]
+    pub turns: Vec<AiTurnRec>,
+}
+
 /// Everything an export holds. Every section may be missing (an empty list).
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -145,6 +209,12 @@ pub struct ExportData {
     pub review_cards: Vec<ReviewCardRec>,
     #[serde(default)]
     pub challenges: Vec<ChallengeRec>,
+    /// AI reviews and explanations (export v2).
+    #[serde(default)]
+    pub ai_responses: Vec<AiResponseRec>,
+    /// AI interviews (export v2).
+    #[serde(default)]
+    pub ai_interviews: Vec<AiInterviewRec>,
 }
 
 /// What a merge did, per section: added, updated (the file's record was newer or better) and
@@ -311,6 +381,85 @@ impl UserDb {
                 attempts: r.try_get("attempts")?,
             });
         }
+        for r in sqlx::query(
+            "SELECT id, cache_key, feature, provider, model, prompt_version, problem_id, design_hash, run_ref, lang, output,
+                    input_tokens, output_tokens, created_at FROM ai_responses ORDER BY created_at, id",
+        )
+        .fetch_all(p)
+        .await?
+        {
+            let id: i64 = r.try_get("id")?;
+            let mut threads: Vec<AiThreadRec> = Vec::new();
+            for t in sqlx::query(
+                "SELECT h.question, t.role, t.text, t.created_at FROM ai_thread_turns t JOIN ai_threads h ON h.id = t.thread_id
+                 WHERE h.response_id = ? ORDER BY h.question, t.n",
+            )
+            .bind(id)
+            .fetch_all(p)
+            .await?
+            {
+                let q: i64 = t.try_get("question")?;
+                let turn = AiTurnRec { role: t.try_get("role")?, text: t.try_get("text")?, created_at: t.try_get("created_at")?, phase: None, highlight: None };
+                match threads.last_mut() {
+                    Some(th) if th.question == q => th.turns.push(turn),
+                    _ => threads.push(AiThreadRec { question: q, turns: vec![turn] }),
+                }
+            }
+            d.ai_responses.push(AiResponseRec {
+                cache_key: r.try_get("cache_key")?,
+                feature: r.try_get("feature")?,
+                provider: r.try_get("provider")?,
+                model: r.try_get("model")?,
+                prompt_version: r.try_get("prompt_version")?,
+                problem_id: r.try_get("problem_id")?,
+                design_hash: r.try_get("design_hash")?,
+                run_ref: r.try_get("run_ref")?,
+                lang: r.try_get("lang")?,
+                output: r.try_get("output")?,
+                input_tokens: r.try_get("input_tokens")?,
+                output_tokens: r.try_get("output_tokens")?,
+                created_at: r.try_get("created_at")?,
+                threads,
+            });
+        }
+        for r in sqlx::query(
+            "SELECT id, problem_id, provider, model, lang, started_at, ended_at, paused_ms, pauses, phase, debrief,
+                    input_tokens, output_tokens FROM ai_interviews ORDER BY started_at, id",
+        )
+        .fetch_all(p)
+        .await?
+        {
+            let id: i64 = r.try_get("id")?;
+            let mut turns = Vec::new();
+            for t in sqlx::query("SELECT role, phase, text, highlight, created_at FROM ai_interview_turns WHERE interview_id = ? ORDER BY n")
+                .bind(id)
+                .fetch_all(p)
+                .await?
+            {
+                turns.push(AiTurnRec {
+                    role: t.try_get("role")?,
+                    text: t.try_get("text")?,
+                    created_at: t.try_get("created_at")?,
+                    phase: Some(t.try_get("phase")?),
+                    highlight: Some(t.try_get("highlight")?),
+                });
+            }
+            d.ai_interviews.push(AiInterviewRec {
+                problem_id: r.try_get("problem_id")?,
+                provider: r.try_get("provider")?,
+                model: r.try_get("model")?,
+                lang: r.try_get("lang")?,
+                started_at: r.try_get("started_at")?,
+                ended_at: r.try_get("ended_at")?,
+                paused_ms: r.try_get("paused_ms")?,
+                pauses: r.try_get("pauses")?,
+                phase: r.try_get("phase")?,
+                debrief: r.try_get("debrief")?,
+                input_tokens: r.try_get("input_tokens")?,
+                output_tokens: r.try_get("output_tokens")?,
+                turns,
+            });
+        }
         Ok(d)
     }
 
@@ -352,6 +501,23 @@ impl UserDb {
                 .bind(&s.problem_id)
                 .fetch_one(p)
                 .await?
+                > 0) as u64;
+        }
+        for s in &d.ai_responses {
+            n += (count("SELECT count(*) FROM ai_responses WHERE cache_key = ?")
+                .bind(&s.cache_key)
+                .fetch_one(p)
+                .await?
+                > 0) as u64;
+        }
+        for s in &d.ai_interviews {
+            n += (count(
+                "SELECT count(*) FROM ai_interviews WHERE started_at = ? AND problem_id = ?",
+            )
+            .bind(s.started_at)
+            .bind(&s.problem_id)
+            .fetch_one(p)
+            .await?
                 > 0) as u64;
         }
         Ok(n)
@@ -744,6 +910,115 @@ impl UserDb {
             }
         }
 
+        // AI history (export v2): added once, matched by its key; this machine's copy wins.
+        let st = out.entry("ai_responses").or_default();
+        for s in &d.ai_responses {
+            let have: Option<i64> =
+                sqlx::query_scalar("SELECT id FROM ai_responses WHERE cache_key = ?")
+                    .bind(&s.cache_key)
+                    .fetch_optional(&mut *tx)
+                    .await?;
+            if have.is_some() {
+                st.unchanged += 1;
+                continue;
+            }
+            let id = sqlx::query(
+                "INSERT INTO ai_responses (cache_key, feature, provider, model, prompt_version, problem_id, design_hash, run_ref, lang, output, input_tokens, output_tokens, created_at)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            )
+            .bind(&s.cache_key)
+            .bind(&s.feature)
+            .bind(&s.provider)
+            .bind(&s.model)
+            .bind(s.prompt_version)
+            .bind(&s.problem_id)
+            .bind(&s.design_hash)
+            .bind(&s.run_ref)
+            .bind(&s.lang)
+            .bind(&s.output)
+            .bind(s.input_tokens)
+            .bind(s.output_tokens)
+            .bind(s.created_at)
+            .execute(&mut *tx)
+            .await?
+            .last_insert_rowid();
+            for th in &s.threads {
+                let created = th
+                    .turns
+                    .first()
+                    .map(|t| t.created_at)
+                    .unwrap_or(s.created_at);
+                let tid = sqlx::query(
+                    "INSERT INTO ai_threads (response_id, question, created_at) VALUES (?, ?, ?)",
+                )
+                .bind(id)
+                .bind(th.question)
+                .bind(created)
+                .execute(&mut *tx)
+                .await?
+                .last_insert_rowid();
+                for (i, t) in th.turns.iter().enumerate() {
+                    sqlx::query("INSERT INTO ai_thread_turns (thread_id, n, role, text, created_at) VALUES (?, ?, ?, ?, ?)")
+                        .bind(tid)
+                        .bind(i as i64 + 1)
+                        .bind(&t.role)
+                        .bind(&t.text)
+                        .bind(t.created_at)
+                        .execute(&mut *tx)
+                        .await?;
+                }
+            }
+            st.added += 1;
+        }
+        let st = out.entry("ai_interviews").or_default();
+        for s in &d.ai_interviews {
+            let have: Option<i64> = sqlx::query_scalar(
+                "SELECT id FROM ai_interviews WHERE started_at = ? AND problem_id = ?",
+            )
+            .bind(s.started_at)
+            .bind(&s.problem_id)
+            .fetch_optional(&mut *tx)
+            .await?;
+            if have.is_some() {
+                st.unchanged += 1;
+                continue;
+            }
+            let id = sqlx::query(
+                "INSERT INTO ai_interviews (problem_id, provider, model, lang, started_at, ended_at, paused_ms, pauses, phase, submission_id, debrief, input_tokens, output_tokens)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?)",
+            )
+            .bind(&s.problem_id)
+            .bind(&s.provider)
+            .bind(&s.model)
+            .bind(&s.lang)
+            .bind(s.started_at)
+            .bind(s.ended_at)
+            .bind(s.paused_ms)
+            .bind(&s.pauses)
+            .bind(&s.phase)
+            .bind(&s.debrief)
+            .bind(s.input_tokens)
+            .bind(s.output_tokens)
+            .execute(&mut *tx)
+            .await?
+            .last_insert_rowid();
+            for (i, t) in s.turns.iter().enumerate() {
+                sqlx::query(
+                    "INSERT INTO ai_interview_turns (interview_id, n, role, phase, text, highlight, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                )
+                .bind(id)
+                .bind(i as i64 + 1)
+                .bind(&t.role)
+                .bind(t.phase.as_deref().unwrap_or(&s.phase))
+                .bind(&t.text)
+                .bind(t.highlight.as_deref().unwrap_or("[]"))
+                .bind(t.created_at)
+                .execute(&mut *tx)
+                .await?;
+            }
+            st.added += 1;
+        }
+
         tx.commit().await?;
         Ok(out)
     }
@@ -833,6 +1108,91 @@ mod tests {
             "{again:?}"
         );
         assert_eq!(b.submissions("url").await.unwrap().len(), 2);
+    }
+
+    #[tokio::test]
+    async fn ai_history_travels_once_and_usage_stays_behind() {
+        let a = UserDb::open(&temp_dir("xfer-ai-a").join("user.db"))
+            .await
+            .unwrap();
+        let b = UserDb::open(&temp_dir("xfer-ai-b").join("user.db"))
+            .await
+            .unwrap();
+        let id = a
+            .put_ai_response(&crate::ai::NewAiResponse {
+                cache_key: "k1",
+                feature: "review",
+                provider: "anthropic",
+                model: "claude-sonnet-5-5",
+                prompt_version: 1,
+                problem_id: Some("url"),
+                design_hash: "h",
+                run_ref: None,
+                lang: "pt-BR",
+                output: "{\"summary\":\"Ótimo\"}",
+                input_tokens: 10,
+                output_tokens: 4,
+            })
+            .await
+            .unwrap();
+        a.push_ai_thread_turns(id, 2, &[("user", "Por quê?"), ("ai", "{\"answer\":\"x\"}")])
+            .await
+            .unwrap();
+        let iv = a
+            .create_ai_interview("pastebin", "anthropic", "m", "en", "requirements")
+            .await
+            .unwrap();
+        a.push_ai_interview_turn(
+            iv,
+            "ai",
+            "requirements",
+            "{\"say\":\"Hi\"}",
+            "[]",
+            None,
+            Some("{}"),
+        )
+        .await
+        .unwrap();
+        a.add_ai_usage("anthropic", "m", 99, 9).await.unwrap();
+
+        let d = a.export_all(|_| false).await.unwrap();
+        assert_eq!(d.ai_responses.len(), 1);
+        assert_eq!(d.ai_responses[0].threads[0].question, 2);
+        assert_eq!(d.ai_responses[0].threads[0].turns.len(), 2);
+        assert_eq!(
+            d.ai_interviews[0].turns[0].phase.as_deref(),
+            Some("requirements")
+        );
+        // Through JSON, as a file would go.
+        let d: ExportData = serde_json::from_str(&serde_json::to_string(&d).unwrap()).unwrap();
+        let stats = b.import_merge(&d).await.unwrap();
+        assert_eq!(stats["ai_responses"].added, 1);
+        assert_eq!(stats["ai_interviews"].added, 1);
+        assert_eq!(b.import_conflicts(&d).await.unwrap(), 2);
+        let again = b.import_merge(&d).await.unwrap();
+        assert_eq!(
+            (
+                again["ai_responses"].unchanged,
+                again["ai_interviews"].unchanged
+            ),
+            (1, 1)
+        );
+        let got = b.ai_response_by_key("k1").await.unwrap().unwrap();
+        assert_eq!(
+            b.ai_thread_turns(got.id, 2).await.unwrap()[0].text,
+            "Por quê?"
+        );
+        assert!(
+            b.ai_usage().await.unwrap().is_empty(),
+            "the token counter is per machine"
+        );
+        assert_eq!(b.ai_interviews().await.unwrap()[0].submission_id, None);
+    }
+
+    #[test]
+    fn a_v1_export_without_ai_sections_still_reads() {
+        let d: ExportData = serde_json::from_str("{\"settings\":[],\"challenges\":[]}").unwrap();
+        assert!(d.ai_responses.is_empty() && d.ai_interviews.is_empty());
     }
 
     #[tokio::test]

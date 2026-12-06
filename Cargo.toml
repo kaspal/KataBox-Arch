@@ -9,6 +9,7 @@ default-members = [
     "crates/ka-core",
     "crates/ka-judge",
     "crates/ka-pack",
+    "crates/ka-review",
     "crates/ka-sim",
     "crates/ka-store",
 ]
@@ -40,6 +41,7 @@ flate2 = "=1.1.11"
 yaml-rust2 = { version = "=0.13.0", default-features = false }
 ka-judge = { path = "crates/ka-judge" }
 ka-pack = { path = "crates/ka-pack" }
+ka-review = { path = "crates/ka-review" }
 sqlx = { version = "0.8", default-features = false, features = ["sqlite", "runtime-tokio"] }
 tokio = { version = "1", features = ["rt"] }
 

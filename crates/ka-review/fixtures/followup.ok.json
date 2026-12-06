@@ -1,0 +1,5 @@
+{
+  "answer": "Good instinct. Adding a second instance is the first step, but it only helps if traffic is spread across both and the state they share lives somewhere else. Where does the session data live today? (Fake provider: a recorded answer.)",
+  "nodes": ["$0"],
+  "guide": { "kind": "$kind0", "pitfall": null }
+}

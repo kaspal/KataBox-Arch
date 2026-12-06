@@ -482,13 +482,13 @@ export function createFakeApi(opts: FakeOptions = {}) {
     ]),
     // U3: Settings → Data and About.
     exportProgress: vi.fn(async (): Promise<TransferCounts | null> =>
-      opts.dialogCancelled ? null : { submissions: 2, problems: 1, drafts: 0, hints: 0, runs: 3, days: 1, reads: 4, estimates: 0, quiz: 0, reviews: 0, challenges: 0, settings: 2 },
+      opts.dialogCancelled ? null : { submissions: 2, problems: 1, drafts: 0, hints: 0, runs: 3, days: 1, reads: 4, estimates: 0, quiz: 0, reviews: 0, challenges: 0, ai_reviews: 0, ai_interviews: 0, settings: 2 },
     ),
     importPreview: vi.fn(async (): Promise<ImportPreview | null> => {
       if (opts.importError) throw err(opts.importError);
       return opts.dialogCancelled
         ? null
-        : { id: 3, counts: { submissions: 2, problems: 1, drafts: 0, hints: 0, runs: 0, days: 1, reads: 0, estimates: 0, quiz: 0, reviews: 0, challenges: 0, settings: 1 }, conflicts: 1, exported_at: Date.UTC(2026, 10, 28), app_version: "0.2.1" };
+        : { id: 3, counts: { submissions: 2, problems: 1, drafts: 0, hints: 0, runs: 0, days: 1, reads: 0, estimates: 0, quiz: 0, reviews: 0, challenges: 0, ai_reviews: 0, ai_interviews: 0, settings: 1 }, conflicts: 1, exported_at: Date.UTC(2026, 10, 28), app_version: "0.2.1" };
     }),
     importApply: vi.fn(async (): Promise<ImportResult> => ({ added: 3, updated: 1, unchanged: 1 })),
     importCancel: vi.fn(async () => null),

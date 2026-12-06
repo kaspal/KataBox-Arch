@@ -292,6 +292,126 @@ async importCancel(id: number) : Promise<Result<null, AppError>> {
     else return { status: "error", error: e  as any };
 }
 },
+async aiConfig() : Promise<Result<AiConfig, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("ai_config") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async setAiConfig(input: AiConfigInput) : Promise<Result<AiConfig, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("set_ai_config", { input }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async setAiFake(scenario: string | null) : Promise<Result<AiConfig, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("set_ai_fake", { scenario }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async setAiKey(key: string) : Promise<Result<AiConfig, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("set_ai_key", { key }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async removeAiKey() : Promise<Result<AiConfig, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("remove_ai_key") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async resetAiPreviews() : Promise<Result<AiConfig, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("reset_ai_previews") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async testAiConnection() : Promise<Result<AiConnection, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("test_ai_connection") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async aiPreview(request: AiRequest) : Promise<Result<AiPreview, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("ai_preview", { request }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async aiRun(request: AiRequest, requestId: number, force: boolean) : Promise<Result<AiOutcome, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("ai_run", { request, requestId, force }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async aiCancel(requestId: number) : Promise<Result<null, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("ai_cancel", { requestId }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async aiLatest(feature: string, problemId: string | null, design: Design) : Promise<Result<AiOutcome | null, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("ai_latest", { feature, problemId, design }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async aiThread(responseId: number, question: number) : Promise<Result<AiTurn[], AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("ai_thread", { responseId, question }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async aiFollowup(request: AiFollowupRequest, requestId: number) : Promise<Result<AiTurn, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("ai_followup", { request, requestId }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async aiUsage() : Promise<Result<AiUsage[], AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("ai_usage") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async clearAiHistory() : Promise<Result<null, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("clear_ai_history") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
 async backupStatus() : Promise<Result<BackupStatus, AppError>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("backup_status") };
@@ -1258,6 +1378,136 @@ problems: number; lessons: number; replays: number;
  * The folder that holds user.db and installed packs.
  */
 data_folder: string }
+export type AiCategory = "scalability" | "reliability" | "cost" | "simplicity" | "security"
+/**
+ * Settings › AI as the UI sees it. Never the key: only whether one is stored.
+ */
+export type AiConfig = { 
+/**
+ * `anthropic` or `openai-compat`; None while AI is off (the default).
+ */
+provider: string | null; model: string; base_url: string | null; connect_timeout_s: number; total_timeout_s: number; 
+/**
+ * "Don't show the preview again".
+ */
+preview_skip: boolean; has_key: boolean; 
+/**
+ * False where the system has no keychain this release can use.
+ */
+keychain_available: boolean; 
+/**
+ * Debug builds: the fake provider's scenario, when one is chosen. Always None in release.
+ */
+fake: string | null; 
+/**
+ * Debug builds: the scenarios Settings › Developer offers. Empty in release.
+ */
+fake_scenarios: string[]; models: AiModelPreset[]; servers: AiServerPreset[] }
+/**
+ * What Settings › AI sends to save.
+ */
+export type AiConfigInput = { provider: string | null; model: string; base_url: string | null; connect_timeout_s: number; total_timeout_s: number; preview_skip: boolean }
+/**
+ * "Test connection": the endpoint checked and the models the server lists.
+ */
+export type AiConnection = { endpoint: string; models: string[] }
+/**
+ * A follow-up question on one of a review's questions.
+ */
+export type AiFollowupRequest = { response_id: number; 
+/**
+ * Which of the review's follow-up questions (0–2).
+ */
+question: number; text: string; 
+/**
+ * The same inputs as the review (the design must still be the reviewed one).
+ */
+request: AiRequest }
+/**
+ * An Anthropic model the picker offers, with its list price (US dollars per million tokens).
+ */
+export type AiModelPreset = { id: string; 
+/**
+ * "balanced", "cheapest" or "deepest" (an i18n key).
+ */
+hint: string; input_usd: number | null; output_usd: number | null }
+/**
+ * A validated answer, fresh or from the cache.
+ */
+export type AiOutcome = { response_id: number; cached: boolean; output: AiOutput; provider: string; model: string; input_tokens: number; output_tokens: number; cost_usd: number | null; created_at: number; 
+/**
+ * The hash of the design it is about: the UI marks the answer stale when the canvas moves on.
+ */
+design_hash: string }
+/**
+ * A validated answer for any feature.
+ */
+export type AiOutput = { feature: "review"; output: ReviewOut } | { feature: "followup"; output: FollowupOut } | { feature: "explain"; output: ExplainOut } | { feature: "interview_turn"; output: InterviewTurnOut } | { feature: "debrief"; output: DebriefOut }
+/**
+ * Exactly what would be sent, before anything is.
+ */
+export type AiPreview = { feature: string; provider: string; model: string; 
+/**
+ * `scheme://host/path`; the API-key header is named in the UI, never shown.
+ */
+endpoint: string; 
+/**
+ * The exact JSON body.
+ */
+body: string; 
+/**
+ * About how many input tokens (a heuristic).
+ */
+est_input_tokens: number; max_output_tokens: number; 
+/**
+ * At most this much (Anthropic models with a listed price only).
+ */
+est_cost_usd: number | null; 
+/**
+ * A stored answer exists for these exact inputs: sending would reuse it.
+ */
+cached: boolean }
+/**
+ * A review or explanation request.
+ */
+export type AiRequest = { 
+/**
+ * `review` or `explain`.
+ */
+feature: string; 
+/**
+ * None in the Sandbox.
+ */
+problem_id: string | null; design: Design; 
+/**
+ * Solve: the submission whose results are sent (read from user.db, never from the UI).
+ */
+submission_id: number | null; 
+/**
+ * Sandbox: the run panel's numbers.
+ */
+sandbox_run: SandboxRunSummary | null; 
+/**
+ * The UI language: en, es or pt-BR.
+ */
+lang: string }
+export type AiScore = { score: number; why: string }
+/**
+ * An OpenAI-compatible server the picker offers.
+ */
+export type AiServerPreset = { id: string; base_url: string }
+/**
+ * One turn of a follow-up thread.
+ */
+export type AiTurn = { ai: boolean; 
+/**
+ * The user's words, or the model's answer.
+ */
+text: string; nodes: string[]; guide: GuideRef | null; created_at: number }
+/**
+ * Tokens spent per provider and model, with the cost where the model has a listed price.
+ */
+export type AiUsage = { provider: string; model: string; requests: number; input_tokens: number; output_tokens: number; cost_usd: number | null }
 /**
  * One alert firing.
  */
@@ -1460,7 +1710,59 @@ export type AppErrorCode =
 /**
  * U3: automatic backups need a folder, and the chosen one is missing.
  */
-"backup_folder"
+"backup_folder" | 
+/**
+ * A9: AI review is off, or its provider is not set up.
+ */
+"ai_not_configured" | 
+/**
+ * A9: no API key is stored for the provider.
+ */
+"ai_no_key" | 
+/**
+ * A9: the provider refused the API key.
+ */
+"ai_bad_key" | 
+/**
+ * A9: the provider is rate limiting; the message is the seconds to wait, when known.
+ */
+"ai_rate_limited" | 
+/**
+ * A9: the provider failed (5xx).
+ */
+"ai_server" | 
+/**
+ * A9: the provider refused the request (another 4xx: a wrong model name, for example).
+ */
+"ai_bad_request" | 
+/**
+ * A9: the provider took longer than the timeout.
+ */
+"ai_timeout" | 
+/**
+ * A9: the user cancelled the request.
+ */
+"ai_cancelled" | 
+/**
+ * A9: the provider can't be reached.
+ */
+"ai_unreachable" | 
+/**
+ * A9: the local server (Ollama, LM Studio) isn't running.
+ */
+"ai_unreachable_local" | 
+/**
+ * A9: the answer didn't pass validation, even after one repair.
+ */
+"ai_invalid_output" | 
+/**
+ * A9: a server URL breaks the rule (https, or http to this computer only).
+ */
+"ai_url_not_allowed" | 
+/**
+ * A9: the system keychain is missing or refused.
+ */
+"ai_keychain"
 export type AppInfo = { version: string; dev_data: boolean }
 /**
  * A page a link opens.
@@ -1956,6 +2258,7 @@ base_title: string | null; base_title_es: string | null; base_title_pt: string |
  * Accepted today.
  */
 done: boolean }
+export type DebriefOut = { phases: PhaseNote[]; rubric: Rubric; strengths?: string[]; practise?: PractiseLink[] }
 export type DecideFlow = { id: string; number: number; title: string; title_es: string; title_pt?: string | null; intro: string; intro_es: string; intro_pt?: string | null; 
 /**
  * The first question's id.
@@ -2184,6 +2487,7 @@ solution: string; solution_es: string; inputs: Partial<{ [key in string]: number
  * One drill's record: how many checks, and whether any was within its band.
  */
 export type EstimateStatus = { problem_id: string; drill_id: string; tries: number; done: boolean }
+export type ExplainOut = { overview: string; walkthroughs: Walkthrough[]; peak: Peak; look_at?: LookAt[] }
 export type ExternalBrief = { name: string; median_ms: number; p99_ms: number; rate_limit: number | null }
 /**
  * A test the design failed, by name.
@@ -2237,6 +2541,7 @@ export type FlavoursCompared = { flavours: Flavour[]; rows: CompareRow[] }
  * One row of the Find-the-flaw list.
  */
 export type FlawSummary = { id: string; number: number; title: string; title_es: string; kinds: ComponentKind[]; solved: boolean }
+export type FollowupOut = { answer: string; nodes?: string[]; guide?: GuideRef | null }
 export type GlossaryTerm = { id: string; term: string; term_es: string; term_pt?: string | null; definition: string; definition_es: string; definition_pt?: string | null; 
 /**
  * A Guide entry that explains it further.
@@ -2295,6 +2600,10 @@ quiz?: QuizQuestion[] }
  * A whole entry: the structured fields, the prose in both languages and the read mark.
  */
 export type GuidePage = { entry: GuideEntry; md_en: string; md_es: string; read: boolean }
+/**
+ * A Component Guide entry, optionally one of its pitfalls (by index: pitfalls have no ids).
+ */
+export type GuideRef = { kind: string; pitfall?: number | null }
 /**
  * An index card: the one-line definition and whether it was read.
  */
@@ -2358,6 +2667,8 @@ export type InterviewRubric = { total: number; requirements: Criterion; slos: Cr
  * Questions that matter and weren't asked; off-topic questions that were.
  */
 missed: InterviewAsk[]; off_topic: InterviewAsk[]; failed_tests: FailedTest[]; tests_total: number; cost_month: number; budget: number; missing_pieces: ComponentKind[] }
+export type InterviewTurnOut = { say: string; phase: Phase; highlight?: string[]; done?: boolean }
+export type Issue = { title: string; detail: string; severity: Severity; category: AiCategory; nodes?: string[]; guide?: GuideRef | null }
 export type IssueCode = 
 /**
  * An id is empty, too long, or uses characters outside `[A-Za-z0-9_-]`.
@@ -2484,6 +2795,8 @@ max_label: number;
  * Characters, for a note's text.
  */
 max_note: number }
+export type LinkTarget = { type: "guide"; kind: string } | { type: "lesson"; id: string } | { type: "problem"; id: string }
+export type LookAt = { text: string; nodes?: string[] }
 export type MappedService = { service: string; image: string | null; kind: ComponentKind; flavour: Flavour }
 /**
  * A zone's service mesh (v4): the product and its policy props (`registry.mesh_props`).
@@ -2593,6 +2906,10 @@ props: Partial<{ [key in string]: PropValue }>;
  * The innermost zone holding the card, if any.
  */
 group_id: string | null }
+/**
+ * One card's load in a Sandbox run.
+ */
+export type NodeLoad = { node: string; utilisation: number }
 export type NodeResult = { id: string; kind: ComponentKind; 
 /**
  * Busy time over capacity, 0..=1, over the whole run.
@@ -2777,7 +3094,14 @@ in_simulator: string; in_simulator_es: string;
 quiz?: QuizQuestion[] }
 export type PatternPage = { entry: PatternEntry; md_en: string; md_es: string; template: Design; read: boolean }
 export type PatternSummary = { id: string; number: number; title: string; title_es: string; one_liner: string; one_liner_es: string; kinds: ComponentKind[]; template: Design; read: boolean }
+export type Peak = { text: string; 
+/**
+ * True when there was no run and this is the model's estimate.
+ */
+estimated: boolean }
 export type Percentiles = { p50_ms: number; p95_ms: number; p99_ms: number }
+export type Phase = "requirements" | "estimates" | "design" | "deep_dive" | "wrap_up"
+export type PhaseNote = { phase: Phase; note: string }
 export type Pitfall = { title: string; title_es: string; body: string; body_es: string; fix: string; fix_es: string; 
 /**
  * A problem id where a test shows it, if any.
@@ -2796,6 +3120,7 @@ export type Placement =
  */
 "wrapper"
 export type Point = { x: number; y: number }
+export type PractiseLink = { text: string; target: LinkTarget }
 /**
  * What the Solve page shows. Hidden tests come with their names only; hints only up to the
  * unlocked tier; the editorial and the reference only once solved.
@@ -3031,6 +3356,7 @@ export type ResolveTwist = {
  * `<problem>~<twist>`: open it like a problem.
  */
 id: string; title: string; title_es: string; title_pt: string | null }
+export type ReviewOut = { summary: string; strengths?: string[]; issues?: Issue[]; rubric: Rubric; tradeoffs?: string[]; followups: string[] }
 export type Role = "primary" | "replica" | "any"
 /**
  * How a request type moves through the design, as the editor offers it.
@@ -3057,6 +3383,10 @@ export type RoutePreset =
  * A service calls a model (Model Inference).
  */
 "model"
+/**
+ * The four-area rubric. Always shown apart from the judge score, labelled "AI opinion".
+ */
+export type Rubric = { scalability: AiScore; reliability: AiScore; cost: AiScore; simplicity: AiScore }
 /**
  * What a design measured, as the hand-in claims it and the teacher's app finds it.
  */
@@ -3214,6 +3544,18 @@ export type SandboxPreset =
  */
 "kill_node"
 /**
+ * The Sandbox's run panel numbers (there's no submission there). Checked and trimmed in Rust.
+ */
+export type SandboxRunSummary = { p95_ms: number; p99_ms: number; error_rate: number; throughput_rps: number; cost_month: number; 
+/**
+ * The busiest cards (at most 5 are kept).
+ */
+busiest: NodeLoad[]; 
+/**
+ * Cards the run marked as bottlenecks.
+ */
+bottlenecks: string[] }
+/**
  * An autoscaling group's policy: the Autoscaling kind's flavour and props (v2).
  */
 export type Scaling = { flavour: Flavour; props: Partial<{ [key in string]: PropValue }> }
@@ -3286,6 +3628,7 @@ id: string;
  * Empty when no request of the type succeeded in the run.
  */
 hops: SequenceHop[] }
+export type Severity = "high" | "medium" | "low"
 /**
  * How a flavour behaves as a server where it has no prop for it (ADR 0005, ADR 0006).
  */
@@ -3380,6 +3723,7 @@ duration_s: number | null;
  * A `Channel` from `@tauri-apps/api/core`, serialized as its id.
  */
 on_frame: string }
+export type Step = { text: string; nodes?: string[] }
 /**
  * Every callout metric of one simulated step, measured the way `validate --run` measures it.
  */
@@ -3502,7 +3846,7 @@ points: ProblemPoints | null }
 /**
  * How many records of each kind a file holds.
  */
-export type TransferCounts = { submissions: number; problems: number; drafts: number; hints: number; runs: number; days: number; reads: number; estimates: number; quiz: number; reviews: number; challenges: number; settings: number }
+export type TransferCounts = { submissions: number; problems: number; drafts: number; hints: number; runs: number; days: number; reads: number; estimates: number; quiz: number; reviews: number; challenges: number; ai_reviews: number; ai_interviews: number; settings: number }
 /**
  * N4: one twist on a problem's brief.
  */
@@ -3587,6 +3931,7 @@ reference_seeds: number; naive_seeds: number; seeds_total: number;
 challenge_ratio: number | null }
 export type VerifyTest = { id: string; hidden: boolean; verdict: string; p95_ms: number; error_rate: number; cost_month: number }
 export type Viewport = { x: number; y: number; zoom: number }
+export type Walkthrough = { request_type: string; steps: Step[] }
 /**
  * Why a pair with no allowed protocol is refused (the first matching denial wins).
  */

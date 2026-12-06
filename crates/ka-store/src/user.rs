@@ -72,6 +72,10 @@ pub(crate) const MIGRATIONS: &[Migration] = &[
         version: 11,
         sql: include_str!("../migrations/0011_daily.sql"),
     },
+    Migration {
+        version: 12,
+        sql: include_str!("../migrations/0012_ai.sql"),
+    },
 ];
 
 /// A recently opened or saved `.kbarch` file.

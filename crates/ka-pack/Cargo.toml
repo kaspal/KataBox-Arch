@@ -11,6 +11,7 @@ rust-version.workspace = true
 ka-app.workspace = true
 ka-core.workspace = true
 ka-judge.workspace = true
+ka-review.workspace = true
 ka-sim.workspace = true
 ka-store.workspace = true
 serde.workspace = true

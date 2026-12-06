@@ -3,6 +3,7 @@
 //! lives here and in `ka-core`, with tests.
 
 pub mod about;
+pub mod ai;
 pub mod authoring;
 pub mod backup;
 pub mod badges;
@@ -53,6 +54,9 @@ pub use runs::{ProblemTest, RunControl, RunInfo, RunRequest, SANDBOX_SEED, break
 pub use sandbox::SandboxPreset;
 
 pub type Result<T, E = AppError> = std::result::Result<T, E>;
+
+/// The UI languages (kept equal to `UI_LANGS` in `apps/desktop/src/i18n/index.ts`).
+pub const UI_LANGS: [&str; 3] = ["en", "es", "pt-BR"];
 
 /// The largest image export the app writes (review A7).
 pub const MAX_EXPORT_BYTES: usize = 256 * 1024 * 1024;
@@ -187,6 +191,8 @@ pub struct App {
     pending_import: Mutex<Option<transfer::PendingImport>>,
     /// The folder holding user.db (Settings → About).
     data_dir: PathBuf,
+    /// A9: the key store and the AI requests in flight.
+    ai: ai::AiState,
 }
 
 /// How long a picked PDF path waits for its print (M7b.3).
@@ -229,6 +235,7 @@ impl App {
             pdf_paths: Mutex::new(HashMap::new()),
             next_pdf: std::sync::atomic::AtomicU32::new(1),
             pending_import: Mutex::new(None),
+            ai: ai::AiState::default(),
             data_dir: paths
                 .user_db
                 .parent()

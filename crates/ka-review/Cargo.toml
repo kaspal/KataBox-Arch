@@ -1,0 +1,35 @@
+[package]
+name = "ka-review"
+description = "KataBox Arch AI review: providers, keys, the output contract, payloads and prompts. It never changes a score"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+ka-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+specta = { workspace = true, optional = true }
+thiserror.workspace = true
+# HTTP to the provider the user configured, only when they start a request (ADR 0034). rustls with
+# ring, the TLS stack the updater already locks: no native-tls/OpenSSL, no aws-lc (plan D1).
+reqwest = { version = "=0.13.5", default-features = false, features = ["rustls-no-provider", "json"] }
+rustls = { version = "=0.23.46", default-features = false, features = ["ring", "std", "tls12"] }
+tokio = { workspace = true, features = ["rt", "macros", "time", "sync"] }
+
+# The OS keychain: Windows Credential Manager only (plan D2). Elsewhere the key store reports
+# that no system keychain is available yet.
+[target.'cfg(windows)'.dependencies]
+keyring = { version = "=4.2.0", default-features = false, features = ["v1"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "macros", "time", "net"] }
+
+[features]
+specta = ["dep:specta", "ka-core/specta"]
+
+[lints]
+workspace = true
