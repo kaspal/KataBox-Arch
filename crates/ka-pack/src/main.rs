@@ -26,6 +26,7 @@ const USAGE: &str = "usage:
   ka-pack migrate [--content DIR]   rewrite every .kbarch in the current format
   ka-pack challenge [--problems a,b] [--write] [--evals N]   search half-cost proofs (M8.5)
   ka-pack seeds [--problems a,b] [--verbose] [n=20]   reference and naive on n seeds per test (H8); --verbose prints failing seeds
+  ka-pack coverage [--content DIR]   Brazilian Portuguese texts the briefs, twists, game days and story lack (ADR 0026)
   ka-pack story   story mode: every chapter's reference on 20 seeds, and each change breaks the previous design (N8)
   ka-pack gameday [--problems a,b]   game-day drills: broken without action, fixed by the solution on 20 seeds (N7)
   ka-pack gameday --problems <id> try <mitigation>@<s after onset> …   one drill on seed 0, second by second
@@ -635,6 +636,21 @@ fn main() -> ExitCode {
             Ok((changed, total)) => {
                 println!("{changed} of {total} .kbarch file(s) rewritten");
                 ExitCode::SUCCESS
+            }
+            Err(issues) => report(&issues),
+        },
+        "coverage" => match ka_pack::coverage::pt_missing(&args.content, &registry) {
+            // ADR 0026: every missing Portuguese twin; a non-zero count fails.
+            Ok(missing) => {
+                for m in &missing {
+                    println!("missing {m}");
+                }
+                println!("pt-BR coverage: {} missing", missing.len());
+                if missing.is_empty() {
+                    ExitCode::SUCCESS
+                } else {
+                    ExitCode::FAILURE
+                }
             }
             Err(issues) => report(&issues),
         },

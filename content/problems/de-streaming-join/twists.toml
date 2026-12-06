@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the events"
 title_es = "Diez veces los eventos"
+title_pt = "Dez vezes os eventos"
 brief = "The marketplace opens to every country at once, and orders and payments grow tenfold, to 50,000 events a second; the flash sale now brings 150,000. Payments still arrive late, and every one must still find its order. Think about every card an event passes through on its way to the join, and which of them stops taking events when it falls behind."
 brief_es = "El marketplace abre a todos los países a la vez, y los pedidos y los pagos se multiplican por diez, hasta 50.000 eventos por segundo; la venta flash trae ahora 150.000. Los pagos siguen llegando tarde, y cada uno debe seguir encontrando su pedido. Piensa en cada tarjeta por la que pasa un evento camino de la unión, y cuál deja de aceptar eventos cuando se queda atrás."
+brief_pt = "O marketplace abre para todos os países de uma vez, e os pedidos e pagamentos crescem dez vezes, para 50.000 eventos por segundo; a venda relâmpago agora traz 150.000. Os pagamentos continuam chegando atrasados, e cada um ainda precisa encontrar seu pedido. Pense em cada card por onde um evento passa a caminho do join, e qual deles para de aceitar eventos quando fica para trás."
 traffic_x = 10
 budget_x = 6
 
@@ -11,6 +13,8 @@ budget_x = 6
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
+title_pt = "Metade do orçamento"
 brief = "The finance team halves the join's budget. The late payments, the wallet promotion and the flash sale all stay. Think about how busy each card really is at the worst moment, and which slots are paid for but never needed."
 brief_es = "El equipo de finanzas recorta a la mitad el presupuesto de la unión. Los pagos tardíos, la promoción de la billetera y la venta flash siguen ahí. Piensa en lo ocupada que está de verdad cada tarjeta en el peor momento, y qué plazas se pagan sin hacer falta nunca."
+brief_pt = "A equipe financeira corta pela metade o orçamento do join. Os pagamentos atrasados, a promoção da carteira e a venda relâmpago continuam. Pense em quão ocupado cada card realmente está no pior momento, e em quais slots são pagos mas nunca necessários."
 budget_x = 0.5

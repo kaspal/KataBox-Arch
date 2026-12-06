@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the events"
 title_es = "Diez veces los eventos"
+title_pt = "Dez vezes os eventos"
 brief = "The product grows tenfold: 3,000 live events a second at peak, and the replay reads a month that is ten times bigger at ten times the pace. The evening peak and the lost processor still come. Think about what each consumer group must carry on its own, including when one of its processors is gone."
 brief_es = "El producto crece diez veces: 3.000 eventos en vivo por segundo en el pico, y el reproceso lee un mes diez veces mayor a diez veces el ritmo. El pico de la tarde y el procesador perdido siguen llegando. Piensa qué debe llevar por su cuenta cada grupo de consumidores, también cuando falta uno de sus procesadores."
+brief_pt = "O produto cresce dez vezes: 3.000 eventos ao vivo por segundo no pico, e o reprocessamento lê um mês dez vezes maior a dez vezes o ritmo. O pico da noite e o processador perdido continuam vindo. Pense no que cada grupo de consumidores precisa carregar sozinho, inclusive quando falta um dos seus processadores."
 traffic_x = 10
 budget_x = 5
 
@@ -11,6 +13,8 @@ budget_x = 5
 id = "eu-rule"
 title = "EU data stays in the EU"
 title_es = "Los datos de la UE se quedan en la UE"
+title_pt = "Os dados da UE ficam na UE"
 brief = "The company's events are now ruled to be EU personal data: the live events and the replayed month must be stored and processed only in EU Regions. The live traffic, the replay and the lost processor don't change. Think about every card that holds or moves an event, the replay's included."
 brief_es = "Se decide que los eventos de la empresa son datos personales de la UE: los eventos en vivo y el mes reprocesado deben guardarse y procesarse solo en regiones de la UE. El tráfico en vivo, el reproceso y el procesador perdido no cambian. Piensa en cada tarjeta que guarda o mueve un evento, incluidas las del reproceso."
+brief_pt = "Os eventos da empresa agora são considerados dados pessoais da UE: os eventos ao vivo e o mês reprocessado precisam ser guardados e processados só em regiões da UE. O tráfego ao vivo, o reprocessamento e o processador perdido não mudam. Pense em cada card que guarda ou move um evento, inclusive os do reprocessamento."
 residency = "eu"

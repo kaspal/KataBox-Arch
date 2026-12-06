@@ -4,8 +4,10 @@ set = 6
 difficulty = "easy"
 title = "Game Asset Downloads"
 title_es = "Descargas de recursos de juegos"
+title_pt = "Downloads de arquivos de jogos"
 teaches = "Chunks that never change under their name belong at the edge for a long time: a short CDN TTL sends the long tail of a huge catalog back to the origin, and patch day multiplies it"
 teaches_es = "Los trozos que nunca cambian bajo su nombre deben quedarse en el borde mucho tiempo: un TTL corto en la CDN devuelve al origen la cola larga de un catálogo enorme, y el día del parche la multiplica"
+teaches_pt = "Pedaços que nunca mudam sob o seu nome devem ficar na borda por muito tempo: um TTL curto na CDN devolve à origem a cauda longa de um catálogo enorme, e o dia de patch a multiplica"
 tags = ["cdn", "caching", "ttl", "bursts"]
 
 [nfr]
@@ -18,6 +20,7 @@ budget_usd = 15000
 id = "chunk"
 name = "Download a file chunk"
 name_es = "Descargar un trozo de archivo"
+name_pt = "Baixar um pedaço de arquivo"
 share = 0.97
 route = ["edge?", "datastore:object"]
 key_space = 2_000_000
@@ -28,6 +31,7 @@ cacheable = true
 id = "check"
 name = "Check for updates"
 name_es = "Buscar actualizaciones"
+name_pt = "Verificar atualizações"
 share = 0.03
 route = ["edge?", "compute", "datastore"]
 key_space = 20_000
@@ -37,11 +41,13 @@ key_skew = { zipf = 0.9 }
 id = "normal"
 name = "A normal evening"
 name_es = "Una tarde normal"
+name_pt = "Uma noite normal"
 
 [[tests]]
 id = "patch-day"
 name = "Patch day"
 name_es = "Día de parche"
+name_pt = "Dia de patch"
 hidden = true
 duration_s = 120
 type_multipliers = { chunk = 20, check = 4 }

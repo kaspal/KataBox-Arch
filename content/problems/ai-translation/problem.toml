@@ -5,8 +5,10 @@ track = "ai"
 difficulty = "easy"
 title = "Translation Service"
 title_es = "Servicio de traducción"
+title_pt = "Serviço de tradução"
 teaches = "Translate each repeated text once: an exact cache with a long TTL in front of a hosted model keeps live calls under the token limit, and long texts nobody waits for go through the batch API at half price"
 teaches_es = "Traducir cada texto repetido una sola vez: una caché exacta con un TTL largo delante de un modelo alojado mantiene las llamadas en vivo por debajo del límite de tokens, y los textos largos que nadie espera van por la API por lotes a mitad de precio"
+teaches_pt = "Traduzir cada texto repetido uma única vez: um cache exato com um TTL longo na frente de um modelo hospedado mantém as chamadas ao vivo abaixo do limite de tokens, e os textos longos pelos quais ninguém espera vão pela API de lote pela metade do preço"
 tags = ["llm", "caching", "rate-limits", "batch-api", "token-cost"]
 requires = ["infer"]
 
@@ -26,6 +28,7 @@ tpm = 450000
 id = "text"
 name = "Show a title or a button in the buyer's language"
 name_es = "Mostrar un título o un botón en el idioma del comprador"
+name_pt = "Mostrar um título ou um botão no idioma do comprador"
 share = 0.97
 route = ["edge?", "compute", "cache?", "model:chat"]
 key_space = 500000
@@ -38,6 +41,7 @@ tokens_out = { mean = 30, p95 = 60 }
 id = "description"
 name = "Translate a new listing's description"
 name_es = "Traducir la descripción de un anuncio nuevo"
+name_pt = "Traduzir a descrição de um anúncio novo"
 share = 0.03
 route = ["edge?", "compute", "broker", "worker", "model:chat"]
 measure = "completion"
@@ -50,11 +54,13 @@ tokens_out = { mean = 1500, p95 = 3000 }
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "sale"
 name = "A big sale: four times the traffic for 2 minutes"
 name_es = "Una gran rebaja: cuatro veces el tráfico durante 2 minutos"
+name_pt = "Uma grande liquidação: quatro vezes o tráfego por 2 minutos"
 hidden = true
 duration_s = 150
 traffic = { spike = { at = 20, x = 4, for = 120 } }
@@ -66,6 +72,7 @@ pass = { error_rate = 0.02, availability = 0.98 }
 id = "import"
 name = "A big seller imports a catalogue: eight times the new listings"
 name_es = "Un gran vendedor importa un catálogo: ocho veces los anuncios nuevos"
+name_pt = "Um grande vendedor importa um catálogo: oito vezes os anúncios novos"
 hidden = true
 duration_s = 150
 type_multipliers = { description = 8 }

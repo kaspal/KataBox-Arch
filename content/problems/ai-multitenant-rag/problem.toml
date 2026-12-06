@@ -5,8 +5,10 @@ track = "ai"
 difficulty = "hard"
 title = "RAG for Many Tenants"
 title_es = "RAG para muchos inquilinos"
+title_pt = "RAG para muitos inquilinos"
 teaches = "Give every tenant of a shared RAG service its own quota, and size the shared vector search and GPUs for the normal traffic plus one tenant at its quota"
 teaches_es = "Dar a cada inquilino de un servicio RAG compartido su propia cuota, y dimensionar la búsqueda vectorial y las GPU compartidas para el tráfico normal más un inquilino en su cuota"
+teaches_pt = "Dar a cada inquilino de um serviço RAG compartilhado a própria cota, e dimensionar a busca vetorial e as GPUs compartilhadas para o tráfego normal mais um inquilino na cota"
 tags = ["rag", "multi-tenancy", "rate-limits", "noisy-neighbour", "ml-inference"]
 
 [nfr]
@@ -19,6 +21,7 @@ budget_usd = 15000
 id = "big"
 name = "A question from the big tenant"
 name_es = "Una pregunta del inquilino grande"
+name_pt = "Uma pergunta do inquilino grande"
 share = 0.2
 route = ["edge?", "compute", "model:embed", "datastore:vector", "model:chat"]
 api_keys = 1
@@ -30,6 +33,7 @@ top_k = 50
 id = "small"
 name = "A question from a small tenant"
 name_es = "Una pregunta de un inquilino pequeño"
+name_pt = "Uma pergunta de um inquilino pequeno"
 share = 0.7
 route = ["edge?", "compute", "model:embed", "datastore:vector", "model:chat"]
 api_keys = 400
@@ -41,6 +45,7 @@ top_k = 50
 id = "noisy"
 name = "A question from the tenant whose script floods"
 name_es = "Una pregunta del inquilino cuyo script inunda"
+name_pt = "Uma pergunta do inquilino cujo script inunda"
 share = 0.1
 route = ["edge?", "compute", "model:embed", "datastore:vector", "model:chat"]
 api_keys = 1
@@ -53,11 +58,13 @@ top_k = 50
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "onboard"
 name = "The big tenant moves all its teams over"
 name_es = "El inquilino grande trae a todos sus equipos"
+name_pt = "O inquilino grande traz todos os seus times"
 hidden = true
 type_multipliers = { big = 4 }
 
@@ -65,6 +72,7 @@ type_multipliers = { big = 4 }
 id = "flood"
 name = "A tenant's script floods the service"
 name_es = "El script de un inquilino inunda el servicio"
+name_pt = "O script de um inquilino inunda o serviço"
 hidden = true
 type_multipliers = { noisy = 50 }
 

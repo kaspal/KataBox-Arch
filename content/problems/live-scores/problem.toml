@@ -4,8 +4,10 @@ set = 3
 difficulty = "medium"
 title = "Live Sports Scores"
 title_es = "Resultados deportivos en directo"
+title_pt = "Placares esportivos ao vivo"
 teaches = "Hold millions of open connections with headroom to spare, and spread reconnects with jitter so losing a gateway isn't a storm"
 teaches_es = "Mantener millones de conexiones abiertas con margen de sobra, y repartir las reconexiones con jitter para que perder una pasarela no sea una tormenta"
+teaches_pt = "Manter milhões de conexões abertas com folga de sobra, e espalhar as reconexões com jitter para que perder um gateway não seja uma tempestade"
 tags = ["websockets", "connections", "fan-out", "reconnect-storms"]
 
 [nfr]
@@ -18,6 +20,7 @@ budget_usd = 1800
 id = "fans"
 name = "Fans following a match"
 name_es = "Aficionados siguiendo un partido"
+name_pt = "Torcedores acompanhando uma partida"
 share = 0.0
 kind = "connection"
 route = ["edge"]
@@ -28,6 +31,7 @@ push_rps = 0.02
 id = "page"
 name = "Open a match page"
 name_es = "Abrir la página de un partido"
+name_pt = "Abrir a página de uma partida"
 share = 1.0
 route = ["edge?", "compute", "cache?", "datastore"]
 key_space = 2000
@@ -37,11 +41,13 @@ key_skew = { zipf = 1.0 }
 id = "normal"
 name = "A busy match day"
 name_es = "Una jornada con mucho partido"
+name_pt = "Um dia de jogos movimentado"
 
 [[tests]]
 id = "late-goal"
 name = "A goal in the last minute"
 name_es = "Un gol en el último minuto"
+name_pt = "Um gol no último minuto"
 hidden = true
 traffic = { spike = { at = 20, x = 10, for = 10 } }
 
@@ -49,6 +55,7 @@ traffic = { spike = { at = 20, x = 10, for = 10 } }
 id = "gateway-lost"
 name = "A gateway dies at half-time"
 name_es = "Cae una pasarela en el descanso"
+name_pt = "Um gateway cai no intervalo"
 hidden = true
 duration_s = 120
 chaos = [{ kill = { kind = "ws", at = 20 } }]

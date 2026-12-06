@@ -2,8 +2,10 @@
 id = "primary-dies"
 title = "The database primary dies"
 title_es = "Muere el primario de la base de datos"
+title_pt = "O primário do banco de dados morre"
 brief = "In every test, the database primary that takes the orders dies 20 seconds in and doesn't come back, on-sale rush included. Fans must still see seat maps, hold seats and pay for them. Think about how long purchases fail before someone else takes the orders, and what decides that time."
 brief_es = "En cada prueba, el primario de la base de datos que recibe los pedidos muere a los 20 segundos y no vuelve, incluida la avalancha de la puesta a la venta. Los fans deben seguir viendo los planos de asientos, reteniendo asientos y pagándolos. Piensa en cuánto tiempo fallan las compras antes de que otro se quede con los pedidos, y en qué decide ese tiempo."
+brief_pt = "Em todo teste, o primário do banco de dados que recebe os pedidos morre aos 20 segundos e não volta, incluindo o pico de abertura das vendas. Os fãs ainda precisam ver os mapas de assentos, reservar assentos e pagar por eles. Pense em quanto tempo as compras falham antes que outro assuma os pedidos, e no que decide esse tempo."
 chaos = [{ kill = { kind = "sql", role = "primary", at = 20 } }]
 pass = { error_rate = 0.03, availability = 0.97 }
 
@@ -11,6 +13,8 @@ pass = { error_rate = 0.03, availability = 0.97 }
 id = "eu-tickets"
 title = "Tickets stay in the EU"
 title_es = "Las entradas se quedan en la UE"
+title_pt = "Os ingressos ficam na UE"
 brief = "A European festival moves its ticketing to you, and its contract says that fans' holds and orders must be stored and processed only in Regions in the EU. Normal hours, the stadium tour and the front-row rush are the same as before. Decide where the hold store and both databases run now."
 brief_es = "Un festival europeo traslada su venta de entradas a ti, y su contrato dice que las retenciones y los pedidos de los fans solo se pueden guardar y procesar en regiones de la UE. Las horas normales, la gira de estadios y la avalancha de la primera fila son las mismas que antes. Decide dónde corren ahora el almacén de retenciones y las dos bases de datos."
+brief_pt = "Um festival europeu passa a venda de ingressos para você, e o contrato dele diz que as reservas e os pedidos dos fãs só podem ser armazenados e processados em regiões da UE. As horas normais, a turnê de estádios e a corrida pela primeira fila são as mesmas de antes. Decida onde o armazenamento de reservas e os dois bancos de dados rodam agora."
 residency = "eu"

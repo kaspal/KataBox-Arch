@@ -4,8 +4,10 @@ set = 5
 difficulty = "hard"
 title = "Object Storage Service"
 title_es = "Servicio de almacenamiento de objetos"
+title_pt = "Serviço de armazenamento de objetos"
 teaches = "An object store's hardest part is its own metadata: partition the key index by the full object key, so a hot bucket's writes spread over many partitions instead of one database"
 teaches_es = "La parte más difícil de un almacén de objetos son sus propios metadatos: particiona el índice de claves por la clave completa del objeto, para que las escrituras de un bucket caliente se repartan entre muchas particiones en lugar de una sola base de datos"
+teaches_pt = "A parte mais difícil de um armazenamento de objetos são os próprios metadados: particione o índice de chaves pela chave completa do objeto, para que as escritas de um bucket quente se espalhem por muitas partições em vez de um único banco de dados"
 tags = ["object-storage", "partitioning", "hot-keys", "write-heavy", "nosql"]
 
 challenge_ratio = 0.7
@@ -19,6 +21,7 @@ budget_usd = 4800
 id = "get"
 name = "Read an object"
 name_es = "Leer un objeto"
+name_pt = "Ler um objeto"
 share = 0.6
 route = ["edge?", "compute", "datastore:sql|datastore:nosql", "datastore:object"]
 key_space = 500_000_000
@@ -28,6 +31,7 @@ key_skew = { zipf = 0.8 }
 id = "put"
 name = "Write an object"
 name_es = "Escribir un objeto"
+name_pt = "Escrever um objeto"
 share = 0.3
 route = ["edge?", "compute", "datastore:write:sql|datastore:write:nosql", "datastore:write:object", "datastore:write:sql|datastore:write:nosql"]
 key_space = 500_000_000
@@ -37,6 +41,7 @@ key_skew = { zipf = 0.8 }
 id = "head"
 name = "Check an object's metadata"
 name_es = "Consultar los metadatos de un objeto"
+name_pt = "Consultar os metadados de um objeto"
 share = 0.1
 route = ["edge?", "compute", "datastore:sql|datastore:nosql"]
 key_space = 500_000_000
@@ -46,11 +51,13 @@ key_skew = { zipf = 0.8 }
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "hot-bucket"
 name = "One customer floods a single bucket"
 name_es = "Un cliente inunda un solo bucket"
+name_pt = "Um cliente inunda um único bucket"
 hidden = true
 type_multipliers = { put = 5 }
 key_skew_override = { zipf = 1.0 }

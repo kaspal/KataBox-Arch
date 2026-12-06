@@ -5,8 +5,10 @@ track = "ai"
 difficulty = "medium"
 title = "LLM Usage Analytics"
 title_es = "Analítica de uso de un LLM"
+title_pt = "Analytics de uso de um LLM"
 teaches = "Record a trace of every model call for cost and latency analytics without putting the warehouse in the chat's path"
 teaches_es = "Registrar una traza de cada llamada al modelo para analizar coste y latencia sin poner el almacén de datos en el camino del chat"
+teaches_pt = "Registrar um trace de cada chamada ao modelo para analisar custo e latência sem colocar o data warehouse no caminho do chat"
 tags = ["llm", "observability", "streaming", "data-warehouse"]
 requires = ["infer", "warehouse"]
 
@@ -25,6 +27,7 @@ tpm = 2000000
 id = "chat"
 name = "Send a chat message"
 name_es = "Enviar un mensaje al chat"
+name_pt = "Enviar uma mensagem no chat"
 share = 1.0
 route = ["edge?", "compute", "model:chat", "broker?", "worker", "datastore:write:warehouse"]
 key_space = 100000
@@ -35,11 +38,13 @@ tokens_out = { mean = 300, p95 = 600 }
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "launch"
 name = "Launch day: 4 times the traffic for 2 minutes"
 name_es = "Día de lanzamiento: 4 veces el tráfico durante 2 minutos"
+name_pt = "Dia de lançamento: 4 vezes o tráfego durante 2 minutos"
 hidden = true
 duration_s = 180
 traffic = { spike = { at = 30, x = 4, for = 120 } }
@@ -48,6 +53,7 @@ traffic = { spike = { at = 30, x = 4, for = 120 } }
 id = "slow-warehouse"
 name = "The warehouse slows down: every write takes 8 s longer for 40 s"
 name_es = "El almacén de datos se ralentiza: cada escritura tarda 8 s más durante 40 s"
+name_pt = "O data warehouse fica lento: cada escrita leva 8 s a mais durante 40 s"
 hidden = true
 duration_s = 90
 chaos = [{ latency = { kind = "warehouse", at = 20, for = 40, add_ms = 8000 } }]

@@ -2,26 +2,32 @@
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
+title_pt = "Metade do orçamento"
 brief = "The marketing team's tools budget is cut, and the campaign sender must now run on $1,650 a month with the same goals. Look at what you pay for each email on its way to the provider, and how much sending capacity the provider's limit lets you use anyway."
 brief_es = "Recortan el presupuesto de herramientas del equipo de marketing y el emisor de campañas ahora debe funcionar con 1650 $ al mes y los mismos objetivos. Mira qué pagas por cada correo en su camino al proveedor y cuánta capacidad de envío te deja usar de todos modos el límite del proveedor."
+brief_pt = "O orçamento de ferramentas da equipe de marketing é cortado, e o remetente de campanhas agora precisa rodar com US$ 1.650 por mês e os mesmos objetivos. Veja o que você paga por cada e-mail no caminho até o provedor, e quanta capacidade de envio o limite do provedor deixa você usar de qualquer forma."
 budget_x = 0.5
 
 [[twist]]
 id = "provider-down"
 title = "The email provider goes down"
 title_es = "El proveedor de correo se cae"
+title_pt = "O provedor de e-mail cai"
 brief = "The email provider has a real outage: a new hidden test takes it down for four minutes in the middle of a campaign. No email may be lost or parked in the dead-letter queue. Think about how long each email can keep trying, where all the waiting emails are kept, and how long the backlog takes to clear once the provider's limit is the only way out."
 brief_es = "El proveedor de correo sufre una caída real: una nueva prueba oculta lo apaga durante cuatro minutos en plena campaña. No se puede perder ningún correo ni dejarlo aparcado en la cola de mensajes fallidos. Piensa en cuánto tiempo puede seguir intentándolo cada correo, dónde se guardan todos los correos que esperan y cuánto tarda en vaciarse el retraso cuando el límite del proveedor es la única salida."
+brief_pt = "O provedor de e-mail tem uma queda real: um novo teste oculto o derruba por quatro minutos no meio de uma campanha. Nenhum e-mail pode ser perdido nem ficar parado na fila de mensagens mortas. Pense em quanto tempo cada e-mail pode continuar tentando, onde todos os e-mails em espera ficam guardados, e quanto tempo a fila acumulada leva para se esvaziar quando o limite do provedor é a única saída."
 
 [[twist.tests]]
 id = "normal"
 name = "Normal campaign"
 name_es = "Una campaña normal"
+name_pt = "Uma campanha normal"
 
 [[twist.tests]]
 id = "rate-cut"
 name = "The provider cuts your rate limit"
 name_es = "El proveedor te baja el límite"
+name_pt = "O provedor reduz o seu limite de taxa"
 hidden = true
 duration_s = 120
 chaos = [{ external = { name = "email", at = 20, for = 40, rate = 250 } }]
@@ -31,6 +37,7 @@ pass = { p95_ms = 120000 }
 id = "overlap"
 name = "Two campaigns overlap"
 name_es = "Se solapan dos campañas"
+name_pt = "Duas campanhas se sobrepõem"
 hidden = true
 duration_s = 120
 traffic = { spike = { at = 20, x = 2, for = 30 } }
@@ -40,6 +47,7 @@ pass = { p95_ms = 120000 }
 id = "provider-down"
 name = "The email provider is down for four minutes"
 name_es = "El proveedor de correo cae durante cuatro minutos"
+name_pt = "O provedor de e-mail fica fora do ar por quatro minutos"
 hidden = true
 duration_s = 720
 chaos = [{ external = { name = "email", at = 20, for = 240, down = true } }]

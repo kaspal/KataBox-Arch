@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the couriers"
 title_es = "Diez veces los repartidores"
+title_pt = "Dez vezes os entregadores"
 brief = "The app launches in ten new cities at once: ten times the couriers sending positions, ten times the customers watching. Every card now carries ten times its old load, and some of them were built to be one machine. Find which ones stop scaling by adding instances, and keep the bill inside the larger budget."
 brief_es = "La app llega a diez ciudades nuevas a la vez: diez veces los repartidores enviando posiciones y diez veces los clientes mirando. Cada tarjeta lleva ahora diez veces su carga de antes, y algunas estaban pensadas como una sola máquina. Descubre cuáles dejan de escalar al añadir instancias y mantén la factura dentro del presupuesto mayor."
+brief_pt = "O app chega a dez cidades novas de uma vez: dez vezes os entregadores enviando posições, dez vezes os clientes acompanhando. Cada cartão agora carrega dez vezes a carga de antes, e alguns deles foram feitos para ser uma única máquina. Descubra quais deixam de escalar quando você adiciona instâncias, e mantenha a conta dentro do orçamento maior."
 traffic_x = 10
 budget_x = 5
 
@@ -11,6 +13,8 @@ budget_x = 5
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
+title_pt = "Metade do orçamento"
 brief = "Finance halves the tracking budget for the next quarter, and the rainy Friday rush still has to pass. Look at how busy each card really is at the worst moment, and at what each instance you keep is there for. Spare capacity costs money; the question is how much of it the rush actually needs."
 brief_es = "Finanzas reduce a la mitad el presupuesto del seguimiento para el próximo trimestre, y la avalancha del viernes lluvioso tiene que seguir pasando. Mira lo ocupada que está de verdad cada tarjeta en el peor momento y para qué está cada instancia que conservas. La capacidad de sobra cuesta dinero; la pregunta es cuánta necesita realmente la avalancha."
+brief_pt = "O financeiro corta pela metade o orçamento do rastreamento para o próximo trimestre, e o pico da sexta chuvosa ainda precisa passar. Veja quão ocupado cada cartão realmente fica no pior momento, e para que serve cada instância que você mantém. Capacidade de sobra custa dinheiro; a pergunta é quanto dela o pico realmente precisa."
 budget_x = 0.5

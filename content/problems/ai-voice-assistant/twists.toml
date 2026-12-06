@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the turns"
 title_es = "Diez veces los turnos"
+title_pt = "Dez vezes os turnos"
 brief = "The assistant ships on a popular smart speaker. The same 150,000 sessions now speak ten times as often, with the same surges and slowdowns. The budget grows only four times. Think about which of your three stages carries the weight of a turn, and which barely notices it."
 brief_es = "El asistente llega a un altavoz inteligente muy popular. Las mismas 150.000 sesiones hablan ahora diez veces más a menudo, con los mismos picos y ralentizaciones. El presupuesto solo crece cuatro veces. Piensa cuál de tus tres etapas carga con el peso de un turno, y cuál apenas lo nota."
+brief_pt = "O assistente chega a uma caixa de som inteligente muito popular. As mesmas 150.000 sessões agora falam dez vezes mais, com os mesmos picos e lentidões. O orçamento cresce só quatro vezes. Pense em qual das suas três etapas carrega o peso de um turno, e qual mal o percebe."
 traffic_x = 10
 budget_x = 4
 
@@ -11,7 +13,9 @@ budget_x = 4
 id = "llm-card-lost"
 title = "The language model's card is lost"
 title_es = "Se pierde la tarjeta del modelo de lenguaje"
+title_pt = "O cartão do modelo de linguagem se perde"
 brief = "The card that runs the language model fails for 30 seconds, in every test, the surge included. A turn that can't reach a language model is a failed turn. For those seconds, 99% availability is enough. Think about how your GPUs are grouped, and what a speaker hears in the first seconds after the failure."
 brief_es = "La tarjeta que ejecuta el modelo de lenguaje falla durante 30 segundos, en todas las pruebas, el pico incluido. Un turno que no llega a un modelo de lenguaje es un turno fallido. Durante esos segundos basta con un 99% de disponibilidad. Piensa cómo están agrupadas tus GPU, y qué oye un altavoz en los primeros segundos tras el fallo."
+brief_pt = "O cartão que roda o modelo de linguagem falha por 30 segundos, em todos os testes, inclusive no pico. Um turno que não chega a um modelo de linguagem é um turno que falhou. Durante esses segundos, 99% de disponibilidade basta. Pense em como as suas GPUs estão agrupadas, e no que uma caixa de som ouve nos primeiros segundos depois da falha."
 chaos = [{ kill = { kind = "infer", flavour = "vllm", at = 20, for = 30 } }]
 pass = { availability = 0.99 }

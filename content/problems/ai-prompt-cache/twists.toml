@@ -2,14 +2,18 @@
 id = "cache-lost"
 title = "The cache goes down mid-campaign"
 title_es = "La caché se cae en plena campaña"
+title_pt = "O cache cai no meio da campanha"
 brief = "Forty seconds in, the Redis node fails and stays down for a minute, in the middle of the holiday campaign. Every prompt it was answering now heads for the model, with the same account limits as before. Think about what keeps answers cached when one cache node dies, and what happens to the requests caught in the moment it fails."
 brief_es = "A los cuarenta segundos, el nodo de Redis falla y sigue caído durante un minuto, en plena campaña de vacaciones. Cada prompt que respondía va ahora hacia el modelo, con los mismos límites de cuenta que antes. Piensa en qué mantiene las respuestas en caché cuando muere un nodo de caché, y qué pasa con las peticiones atrapadas en el momento en que falla."
+brief_pt = "Aos quarenta segundos, o nó do Redis falha e fica fora do ar por um minuto, no meio da campanha de férias. Todo prompt que ele respondia agora vai para o modelo, com os mesmos limites de conta de antes. Pense no que mantém as respostas em cache quando um nó de cache morre, e no que acontece com as requisições pegas no momento em que ele falha."
 chaos = [{ kill = { kind = "cache", at = 40, for = 60 } }]
 
 [[twist]]
 id = "model-limit-cut"
 title = "The model provider cuts your limit"
 title_es = "El proveedor del modelo te recorta el límite"
+title_pt = "O provedor do modelo corta seu limite"
 brief = "Twenty seconds in, the model provider cuts your account to 600,000 tokens a minute for a full minute. The cache keeps answering the prompts it holds, but a miss now is most likely refused. Think about where a miss could be answered while your provider is short, and what turns a refusal into a second try."
 brief_es = "A los veinte segundos, el proveedor del modelo recorta tu cuenta a 600.000 tokens por minuto durante un minuto entero. La caché sigue respondiendo los prompts que guarda, pero ahora un fallo de caché lo más probable es que sea rechazado. Piensa dónde se podría responder un fallo mientras tu proveedor anda corto, y qué convierte un rechazo en un segundo intento."
+brief_pt = "Aos vinte segundos, o provedor do modelo reduz sua conta a 600.000 tokens por minuto durante um minuto inteiro. O cache continua respondendo os prompts que guarda, mas agora uma falha de cache provavelmente será recusada. Pense em onde uma falha de cache poderia ser respondida enquanto seu provedor está com pouca capacidade, e no que transforma uma recusa em uma segunda tentativa."
 chaos = [{ model_rate = { kind = "infer", same_flavour = true, at = 20, for = 60, tpm = 600000 } }]

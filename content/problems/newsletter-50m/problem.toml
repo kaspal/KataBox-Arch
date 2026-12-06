@@ -4,8 +4,10 @@ set = 4
 difficulty = "hard"
 title = "Newsletter to 50 Million Readers"
 title_es = "Newsletter para 50 millones de lectores"
+title_pt = "Newsletter para 50 milhões de leitores"
 teaches = "Send bulk and transactional mail through one provider without making a password reset wait behind 50 million newsletters: a priority queue, and senders sized to the provider's limit"
 teaches_es = "Enviar correo masivo y transaccional por un mismo proveedor sin que un restablecimiento de contraseña espere detrás de 50 millones de newsletters: una cola con prioridad, y emisores dimensionados al límite del proveedor"
+teaches_pt = "Enviar e-mail em volume e transacional pelo mesmo provedor sem fazer uma redefinição de senha esperar atrás de 50 milhões de newsletters: uma fila com prioridade, e senders dimensionados para o limite do provedor"
 tags = ["queues", "priority", "external-providers", "rate-limits", "scheduler"]
 
 challenge_ratio = 0.7
@@ -25,6 +27,7 @@ rate_limit = 1500
 id = "transactional"
 name = "Send a transactional email (password reset, receipt, sign-in code)"
 name_es = "Enviar un correo transaccional (restablecer contraseña, recibo, código de acceso)"
+name_pt = "Enviar um e-mail transacional (redefinição de senha, recibo, código de acesso)"
 share = 0.3
 route = ["edge?", "compute", "broker", "worker", "external:email"]
 measure = "completion"
@@ -33,6 +36,7 @@ measure = "completion"
 id = "newsletter"
 name = "Send one newsletter email"
 name_es = "Enviar un correo de la newsletter"
+name_pt = "Enviar um e-mail da newsletter"
 share = 0.7
 route = ["broker", "worker", "external:email"]
 source = "scheduler"
@@ -42,11 +46,13 @@ bulk = true
 id = "normal"
 name = "A normal day, newsletter trickling out"
 name_es = "Un día normal, con la newsletter saliendo poco a poco"
+name_pt = "Um dia normal, com a newsletter saindo aos poucos"
 
 [[tests]]
 id = "big-send"
 name = "The weekly newsletter goes out to 50 million readers"
 name_es = "La newsletter semanal sale para 50 millones de lectores"
+name_pt = "A newsletter semanal sai para 50 milhões de leitores"
 hidden = true
 duration_s = 90
 type_multipliers = { newsletter = 3 }
@@ -55,6 +61,7 @@ type_multipliers = { newsletter = 3 }
 id = "reset-wave"
 name = "A password-reset wave during the big send"
 name_es = "Una ola de restablecimientos de contraseña durante el gran envío"
+name_pt = "Uma onda de redefinições de senha durante o grande envio"
 hidden = true
 duration_s = 90
 type_multipliers = { newsletter = 3, transactional = 2 }

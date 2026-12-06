@@ -27,9 +27,15 @@ pub struct TwistDef {
     pub id: String,
     pub title: String,
     pub title_es: String,
+    /// ADR 0026: the Brazilian Portuguese twin (English when empty).
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub title_pt: String,
     /// What changed and why it matters, a short paragraph (Markdown).
     pub brief: String,
     pub brief_es: String,
+    /// ADR 0026: the Brazilian Portuguese twin (English when empty).
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub brief_pt: String,
     /// Every test's traffic is multiplied (the problem's peak rate).
     #[serde(default = "one", skip_serializing_if = "is_one")]
     pub traffic_x: f64,
@@ -86,6 +92,12 @@ pub fn apply_twist(def: &ProblemDef, tw: &TwistDef) -> ProblemDef {
     d.id = twist_problem_id(&def.id, &tw.id);
     d.title = format!("{} · {}", def.title, tw.title);
     d.title_es = format!("{} · {}", def.title_es, tw.title_es);
+    // ADR 0026: a Portuguese title only when both halves have one (otherwise the English shows).
+    d.title_pt = if def.title_pt.is_empty() || tw.title_pt.is_empty() {
+        String::new()
+    } else {
+        format!("{} · {}", def.title_pt, tw.title_pt)
+    };
     d.nfr.peak_rps *= tw.traffic_x;
     d.nfr.budget_usd *= tw.budget_x;
     if !tw.tests.is_empty() {

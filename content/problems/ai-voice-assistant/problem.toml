@@ -5,8 +5,10 @@ set = 1
 difficulty = "medium"
 title = "Voice Assistant"
 title_es = "Asistente de voz"
+title_pt = "Assistente de voz"
 teaches = "Budget a voice turn as the sum of three model stages, and keep every stage fast and its GPUs out of saturation, so one slow stage or a surge does not break the turn"
 teaches_es = "Presupuestar un turno de voz como la suma de tres etapas de modelo, y mantener cada etapa rápida y sus GPU lejos de la saturación, para que una etapa lenta o un pico no rompan el turno"
+teaches_pt = "Orçar um turno de voz como a soma de três etapas de modelo, e manter cada etapa rápida e as GPUs dela longe da saturação, para que uma etapa lenta ou um pico não quebrem o turno"
 tags = ["llm", "latency-budget", "websockets", "ml-inference"]
 requires = ["infer", "ws"]
 
@@ -21,6 +23,7 @@ budget_usd = 10000
 id = "sessions"
 name = "Devices with a session open"
 name_es = "Dispositivos con una sesión abierta"
+name_pt = "Dispositivos com uma sessão aberta"
 share = 0.0
 kind = "connection"
 route = ["edge"]
@@ -30,6 +33,7 @@ connected = 150000
 id = "turn"
 name = "A spoken turn"
 name_es = "Un turno hablado"
+name_pt = "Um turno falado"
 share = 1.0
 route = ["edge:ws", "compute", "model:embed", "model:chat", "model:classify"]
 key_space = 150000
@@ -40,11 +44,13 @@ tokens_out = { mean = 15, p95 = 30 }
 id = "normal"
 name = "A normal evening"
 name_es = "Una tarde normal"
+name_pt = "Uma noite normal"
 
 [[tests]]
 id = "slow-stage"
 name = "One model slows down by 300 ms"
 name_es = "Un modelo va 300 ms más lento"
+name_pt = "Um modelo fica 300 ms mais lento"
 hidden = true
 chaos = [{ latency = { kind = "infer", at = 15, for = 40, add_ms = 300 } }]
 
@@ -52,6 +58,7 @@ chaos = [{ latency = { kind = "infer", at = 15, for = 40, add_ms = 300 } }]
 id = "surge"
 name = "Three times the turns for 30 s"
 name_es = "El triple de turnos durante 30 s"
+name_pt = "O triplo de turnos por 30 s"
 hidden = true
 traffic = { spike = { at = 15, x = 3, for = 30 } }
 

@@ -4,8 +4,10 @@ set = 1
 difficulty = "hard"
 title = "Video Streaming"
 title_es = "Streaming de vídeo"
+title_pt = "Streaming de vídeo"
 teaches = "Serve segments from a CDN; transcode uploads asynchronously"
 teaches_es = "Servir los segmentos desde una CDN; transcodificar las subidas de forma asíncrona"
+teaches_pt = "Servir os segmentos a partir de uma CDN; transcodificar os envios de forma assíncrona"
 tags = ["cdn", "object-storage", "async", "queues"]
 
 [nfr]
@@ -19,6 +21,7 @@ budget_usd = 22000
 id = "segment"
 name = "Play a video segment"
 name_es = "Reproducir un segmento de vídeo"
+name_pt = "Reproduzir um segmento de vídeo"
 share = 0.99
 route = ["edge?", "compute|datastore:object"]
 key_space = 500_000
@@ -29,6 +32,7 @@ cacheable = true
 id = "upload"
 name = "Upload a video"
 name_es = "Subir un vídeo"
+name_pt = "Enviar um vídeo"
 share = 0.01
 route = ["edge?", "compute", "datastore:write", "broker", "worker", "datastore:write"]
 payload_kb = 64
@@ -37,11 +41,13 @@ payload_kb = 64
 id = "normal"
 name = "Normal evening"
 name_es = "Una tarde normal"
+name_pt = "Uma noite normal"
 
 [[tests]]
 id = "premiere"
 name = "A season premiere"
 name_es = "El estreno de una temporada"
+name_pt = "A estreia de uma temporada"
 hidden = true
 traffic = { spike = { at = 15, x = 10, for = 20 } }
 key_skew_override = { zipf = 1.4 }
@@ -50,6 +56,7 @@ key_skew_override = { zipf = 1.4 }
 id = "uploads"
 name = "Everyone uploads at once"
 name_es = "Todos suben a la vez"
+name_pt = "Todos enviam ao mesmo tempo"
 hidden = true
 type_multipliers = { upload = 6 }
 

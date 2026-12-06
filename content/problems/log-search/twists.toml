@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the hosts"
 title_es = "Diez veces los servidores"
+title_pt = "Dez vezes mais servidores"
 brief = "The company buys three others and points every one of their servers at your log search. Batches and searches both grow tenfold, and a bad deploy now floods the index from ten times as many hosts. Think about how far one index can grow, and what else in the pipeline has to grow with it."
 brief_es = "La empresa compra otras tres y apunta todos sus servidores a tu búsqueda de logs. Los lotes y las búsquedas se multiplican por diez, y un despliegue erróneo ahora inunda el índice desde diez veces más servidores. Piensa hasta dónde puede crecer un índice y qué más tiene que crecer con él en el pipeline."
+brief_pt = "A empresa compra outras três e aponta todos os servidores delas para a sua busca de logs. Os lotes e as buscas crescem dez vezes, e um deploy ruim agora inunda o índice a partir de dez vezes mais servidores. Pense em até onde um índice pode crescer, e no que mais no pipeline precisa crescer com ele."
 traffic_x = 10
 budget_x = 4
 
@@ -11,6 +13,8 @@ budget_x = 4
 id = "eu-logs"
 title = "Logs stay in the EU"
 title_es = "Los logs se quedan en la UE"
+title_pt = "Os logs ficam na UE"
 brief = "Log lines carry user IDs and IP addresses, and the legal team rules that they are personal data under EU law. From now on every batch and every search must be stored and served only in Regions tagged `eu`. Think about where each part of the pipeline that holds a log line lives."
 brief_es = "Las líneas de log llevan IDs de usuario y direcciones IP, y el equipo legal decide que son datos personales según la ley de la UE. A partir de ahora, cada lote y cada búsqueda se deben guardar y servir solo en Regiones con la etiqueta `eu`. Piensa dónde vive cada parte del pipeline que guarda una línea de log."
+brief_pt = "As linhas de log levam IDs de usuário e endereços IP, e o jurídico decide que são dados pessoais pela lei da UE. Daqui em diante, todo lote e toda busca precisam ser guardados e servidos só em regiões marcadas como `eu`. Pense em onde fica cada parte do pipeline que guarda uma linha de log."
 residency = "eu"

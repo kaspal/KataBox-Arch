@@ -5,8 +5,10 @@ set = 1
 difficulty = "easy"
 title = "LLM Gateway for Many Teams"
 title_es = "Pasarela de LLM para muchos equipos"
+title_pt = "Gateway de LLM para muitas equipes"
 teaches = "Give each tenant its own token limit at a shared LLM gateway, so one team's flood can't spend everyone's provider quota, and run more than one gateway"
 teaches_es = "Dar a cada inquilino su propio límite de tokens en una pasarela de LLM compartida, para que la avalancha de un equipo no gaste la cuota de todos con el proveedor, y tener más de una pasarela"
+teaches_pt = "Dar a cada tenant o próprio limite de tokens em um gateway de LLM compartilhado, para que a inundação de uma equipe não gaste a cota de todos com o provedor, e rodar mais de um gateway"
 tags = ["llm", "rate-limits", "multi-tenancy", "gateway"]
 requires = ["infer", "gateway"]
 
@@ -25,6 +27,7 @@ tpm = 400000
 id = "chat"
 name = "A team's chat completion"
 name_es = "Una petición de chat de un equipo"
+name_pt = "Um chat completion de uma equipe"
 share = 0.9
 route = ["edge", "compute", "model:chat"]
 api_keys = 9
@@ -35,6 +38,7 @@ tokens_out = { mean = 60, p95 = 120 }
 id = "batch-team"
 name = "Calls from the team that floods"
 name_es = "Llamadas del equipo que inunda"
+name_pt = "Chamadas da equipe que inunda"
 share = 0.1
 route = ["edge", "compute", "model:chat"]
 api_keys = 1
@@ -46,11 +50,13 @@ tokens_out = { mean = 60, p95 = 120 }
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "flood"
 name = "One team runs a script that floods the gateway"
 name_es = "Un equipo lanza un script que inunda la pasarela"
+name_pt = "Uma equipe roda um script que inunda o gateway"
 hidden = true
 duration_s = 120
 type_multipliers = { batch-team = 40 }
@@ -59,6 +65,7 @@ type_multipliers = { batch-team = 40 }
 id = "gateway-lost"
 name = "A gateway node is lost"
 name_es = "Se pierde un nodo de la pasarela"
+name_pt = "Um nó do gateway se perde"
 hidden = true
 chaos = [{ kill = { kind = "gateway", at = 20, for = 20 } }]
 pass = { error_rate = 0.05, availability = 0.95 }

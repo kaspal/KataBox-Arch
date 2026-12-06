@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the images"
 title_es = "Diez veces las imágenes"
+title_pt = "Dez vezes as imagens"
 brief = "The generator is featured in a phone maker's keyboard app: ten times the prompts, paid and free, and the free rush and the paid promotion still come. The GPUs have to grow, and so does everything that decides how many jobs sit on them at once. Think about which numbers must grow together for the paid jobs to keep jumping the queue."
 brief_es = "El generador aparece en la app de teclado de un fabricante de teléfonos: diez veces los prompts, de pago y gratuitos, y la avalancha gratuita y la promoción de pago siguen llegando. Las GPU tienen que crecer, y también todo lo que decide cuántos trabajos hay en ellas a la vez. Piensa en qué números deben crecer juntos para que los trabajos de pago sigan saltándose la cola."
+brief_pt = "O gerador aparece em destaque no app de teclado de uma fabricante de celulares: dez vezes os prompts, pagos e gratuitos, e a corrida gratuita e a promoção paga continuam vindo. As GPUs precisam crescer, e também tudo o que decide quantos jobs ficam nelas ao mesmo tempo. Pense em quais números precisam crescer juntos para que os jobs pagos continuem furando a fila."
 traffic_x = 10
 budget_x = 8
 
@@ -11,6 +13,8 @@ budget_x = 8
 id = "gpu-lost"
 title = "A GPU card fails"
 title_es = "Falla una tarjeta de GPU"
+title_pt = "Um cartão de GPU falha"
 brief = "Twenty seconds in, a GPU card fails and stays down for a minute. Paid images must still come back in time, and no job may fail. Think about how the GPUs are split into cards, what the paid jobs need from whatever is left, and what happens to the jobs that were running on the card that failed."
 brief_es = "A los veinte segundos falla una tarjeta de GPU, y sigue caída durante un minuto. Las imágenes de pago deben seguir llegando a tiempo, y ningún trabajo puede fallar. Piensa en cómo se reparten las GPU en tarjetas, qué necesitan los trabajos de pago de lo que queda, y qué pasa con los trabajos que se estaban ejecutando en la tarjeta que falló."
+brief_pt = "Aos vinte segundos, um cartão de GPU falha e fica fora do ar por um minuto. As imagens pagas ainda precisam voltar a tempo, e nenhum job pode falhar. Pense em como as GPUs estão divididas em cartões, no que os jobs pagos precisam do que sobrar, e no que acontece com os jobs que estavam rodando no cartão que falhou."
 chaos = [{ kill = { kind = "infer", at = 20, for = 60 } }]

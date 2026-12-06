@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
 import { describeError } from "@/lib/errors";
+import { contentLang, pick } from "@/lib/lang";
 import { queryKeys, useGameDay, useGameDayResults, useGameDays } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 import { kindName } from "@/solve/registry";
@@ -23,7 +24,7 @@ import { SPEEDS, act, clock, errorRate, firedBy, polyline, seen, timeline } from
 export function GameDaysPage() {
   const { t, i18n } = useTranslation();
   const list = useGameDays();
-  const es = i18n.language.startsWith("es");
+  const lang = contentLang(i18n.language);
   return (
     <Page eyebrow={t("gameday.eyebrow")} title={t("gameday.title")}>
       <p className="max-w-3xl text-muted-foreground">{t("gameday.intro")}</p>
@@ -37,7 +38,7 @@ export function GameDaysPage() {
             <li key={d.id}>
               <Link to="/gameday/$id" params={{ id: d.id }} className="flex h-full flex-col gap-2 rounded-xl border bg-card p-4 hover:border-ol" data-testid="drill-card">
                 <span className="font-mono text-xs text-muted-foreground">{t("gameday.number", { n: d.number })}</span>
-                <span className="font-display text-lg font-semibold">{es ? d.title_es : d.title}</span>
+                <span className="font-display text-lg font-semibold">{pick(lang, d.title, d.title_es, d.title_pt)}</span>
                 <span className="mt-auto flex items-center gap-1 text-sm text-muted-foreground">
                   {d.best != null ? <CheckCircle2 aria-hidden className="size-4 text-ok" /> : <CircleDot aria-hidden className="size-4" />}
                   {d.best != null ? t("gameday.best", { points: d.best, count: d.plays }) : t("gameday.notPlayed")}
@@ -69,7 +70,7 @@ function Chart({ run, t, value, max, label, limit }: { run: DrillRun; t: number;
 
 function Dashboard({ b, run, t }: { b: DrillBriefing; run: DrillRun; t: number }) {
   const { t: tr, i18n } = useTranslation();
-  const es = i18n.language.startsWith("es");
+  const lang = contentLang(i18n.language);
   const now = run.series[Math.min(Math.floor(t), run.series.length - 1)];
   const peakP95 = Math.max(200, ...run.series.map((s) => s.p95_ms));
   const peakReq = Math.max(1, ...run.series.map((s) => s.requests));
@@ -137,7 +138,7 @@ function Dashboard({ b, run, t }: { b: DrillBriefing; run: DrillRun; t: number }
                 <li key={`${a.id}-${a.at_s}`} className="flex items-center gap-2 text-destructive">
                   <Siren aria-hidden className="size-4" />
                   <span className="font-mono text-xs">{clock(a.at_s)}</span>
-                  {rule ? (es ? rule.name_es : rule.name) : a.id}
+                  {rule ? pick(lang, rule.name, rule.name_es, rule.name_pt) : a.id}
                 </li>
               );
             })}
@@ -156,7 +157,7 @@ export function DrillPlayer() {
   const qc = useQueryClient();
   const brief = useGameDay(id);
   const results = useGameDayResults(id);
-  const es = i18n.language.startsWith("es");
+  const lang = contentLang(i18n.language);
   const [phase, setPhase] = useState<Phase>({ kind: "brief" });
   const [actions, setActions] = useState<DrillAction[]>([]);
   const [run, setRun] = useState<DrillRun | null>(null);
@@ -211,10 +212,10 @@ export function DrillPlayer() {
     );
   }
   const b = brief.data;
-  const title = es ? b.title_es : b.title;
+  const title = pick(lang, b.title, b.title_es, b.title_pt);
   const mitigationName = (mid: string) => {
     const m = b.mitigations.find((x) => x.id === mid);
-    return m ? (es ? m.name_es : m.name) : mid;
+    return m ? pick(lang, m.name, m.name_es, m.name_pt) : mid;
   };
 
   async function start(seed: number, replay?: DrillResultRow) {
@@ -261,7 +262,7 @@ export function DrillPlayer() {
   if (phase.kind === "brief") {
     return (
       <Page eyebrow={t("gameday.number", { n: b.number })} title={title} actions={back}>
-        <p className="max-w-3xl">{es ? b.brief_es : b.brief}</p>
+        <p className="max-w-3xl">{pick(lang, b.brief, b.brief_es, b.brief_pt)}</p>
         <div className="flex flex-wrap items-center gap-3">
           <Button onClick={() => void start(b.next_seed)} disabled={busy}>
             <Play aria-hidden />
@@ -344,7 +345,7 @@ export function DrillPlayer() {
                 {e.kind === "alert" && (
                   <>
                     <Siren aria-hidden className="size-4" />
-                    {t("gameday.tl.alert", { name: (() => { const rule = b.alerts.find((x) => x.id === e.id); return rule ? (es ? rule.name_es : rule.name) : e.id; })() })}
+                    {t("gameday.tl.alert", { name: (() => { const rule = b.alerts.find((x) => x.id === e.id); return rule ? pick(lang, rule.name, rule.name_es, rule.name_pt) : e.id; })() })}
                   </>
                 )}
                 {e.kind === "action" && (
@@ -402,7 +403,7 @@ export function DrillPlayer() {
           <h2 id="gd-runbook" className="mb-2 font-semibold">
             {t("gameday.runbook")}
           </h2>
-          <Markdown>{es ? b.runbook_es : b.runbook}</Markdown>
+          <Markdown>{pick(lang, b.runbook, b.runbook_es, b.runbook_pt)}</Markdown>
         </section>
         <section aria-labelledby="gd-actions" className="flex flex-col gap-2 rounded-xl border bg-card p-4">
           <h2 id="gd-actions" className="flex items-center gap-2 font-semibold">
@@ -413,7 +414,7 @@ export function DrillPlayer() {
             const done = actions.filter((a) => a.mitigation === m.id);
             return (
               <Button key={m.id} variant="outline" className="justify-start" disabled={busy || !!replay || clockS >= b.duration_s} onClick={() => void mitigate(m.id)}>
-                {es ? m.name_es : m.name}
+                {pick(lang, m.name, m.name_es, m.name_pt)}
                 {done.length > 0 && <span className="ml-auto font-mono text-xs">{done.map((a) => clock(a.at_s)).join(", ")}</span>}
               </Button>
             );

@@ -4,8 +4,10 @@ set = 6
 difficulty = "hard"
 title = "Video Calls (SFU)"
 title_es = "Videollamadas (SFU)"
+title_pt = "Videochamadas (SFU)"
 teaches = "Forward group-call video with an SFU instead of transcoding it in an MCU, and run media servers in two Regions, each able to carry every call"
 teaches_es = "Reenviar el vídeo de las llamadas en grupo con una SFU en vez de transcodificarlo en una MCU, y tener servidores de medios en dos regiones, cada una capaz de llevar todas las llamadas"
+teaches_pt = "Encaminhar o vídeo das chamadas em grupo com um SFU em vez de transcodificá-lo em um MCU, e rodar servidores de mídia em duas regiões, cada uma capaz de carregar todas as chamadas"
 tags = ["live-video", "connections", "regions", "capacity", "websockets"]
 
 challenge_ratio = 0.8
@@ -19,6 +21,7 @@ budget_usd = 3500
 id = "signal"
 name = "Join a call, mute, or share the screen"
 name_es = "Unirse a una llamada, silenciarse o compartir pantalla"
+name_pt = "Entrar em uma chamada, silenciar ou compartilhar a tela"
 share = 1.0
 route = ["edge:ws", "compute", "datastore:write"]
 key_space = 1_500
@@ -27,6 +30,7 @@ key_space = 1_500
 id = "media"
 name = "Participants sending and receiving video"
 name_es = "Participantes que envían y reciben vídeo"
+name_pt = "Participantes enviando e recebendo vídeo"
 share = 0.0
 kind = "connection"
 route = ["edge"]
@@ -37,11 +41,13 @@ push_rps = 1
 id = "normal"
 name = "A normal working afternoon"
 name_es = "Una tarde de trabajo normal"
+name_pt = "Uma tarde de trabalho normal"
 
 [[tests]]
 id = "sfu-restart"
 name = "A media server card restarts during a deploy"
 name_es = "Una tarjeta de servidor de medios se reinicia durante un despliegue"
+name_pt = "Um cartão de servidor de mídia reinicia durante um deploy"
 duration_s = 90
 chaos = [{ kill = { kind = "media", at = 20, for = 30 } }]
 
@@ -49,6 +55,7 @@ chaos = [{ kill = { kind = "media", at = 20, for = 30 } }]
 id = "region-down"
 name = "The Region with the call database goes dark"
 name_es = "Se apaga la región de la base de datos de llamadas"
+name_pt = "A região do banco de dados de chamadas apaga"
 hidden = true
 duration_s = 120
 chaos = [{ partition = { zone = "@primary", at = 30 } }]
@@ -58,6 +65,7 @@ pass = { error_rate = 0.1, availability = 0.92 }
 id = "other-region-down"
 name = "The other Region goes dark"
 name_es = "Se apaga la otra región"
+name_pt = "A outra região apaga"
 hidden = true
 duration_s = 120
 chaos = [{ partition = { zone = "@replica", at = 30 } }]

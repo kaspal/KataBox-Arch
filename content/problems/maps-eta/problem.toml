@@ -4,8 +4,10 @@ set = 3
 difficulty = "hard"
 title = "Maps and Arrival Times"
 title_es = "Mapas y horas de llegada"
+title_pt = "Mapas e horários de chegada"
 teaches = "Serve map tiles from a CDN, and treat the live traffic feed as optional: a short timeout and a circuit breaker turn its outage into slightly worse ETAs instead of failed routes"
 teaches_es = "Servir los mosaicos del mapa desde una CDN y tratar el feed de tráfico en vivo como opcional: un timeout corto y un circuit breaker convierten su caída en horas de llegada algo peores en vez de rutas fallidas"
+teaches_pt = "Servir os tiles do mapa a partir de uma CDN e tratar o feed de trânsito ao vivo como opcional: um timeout curto e um circuit breaker transformam a queda dele em horários de chegada um pouco piores em vez de rotas que falham"
 tags = ["cdn", "graphs", "circuit-breakers", "graceful-degradation"]
 
 [nfr]
@@ -23,6 +25,7 @@ p99_ms = 200
 id = "tile"
 name = "Load a map tile"
 name_es = "Cargar un mosaico del mapa"
+name_pt = "Carregar um tile do mapa"
 share = 0.7
 route = ["edge?", "datastore:object"]
 key_space = 2000000
@@ -33,6 +36,7 @@ cacheable = true
 id = "route"
 name = "Plan a route with an arrival time"
 name_es = "Planificar una ruta con hora de llegada"
+name_pt = "Planejar uma rota com horário de chegada"
 share = 0.3
 route = ["edge?", "compute", "datastore:graph", "external:traffic?"]
 key_space = 1000000
@@ -42,11 +46,13 @@ traversal = { hops = 6, fanout = 3 }
 id = "normal"
 name = "A normal afternoon"
 name_es = "Una tarde normal"
+name_pt = "Uma tarde normal"
 
 [[tests]]
 id = "rush-hour"
 name = "Rush hour"
 name_es = "Hora punta"
+name_pt = "Horário de pico"
 hidden = true
 traffic = { spike = { at = 15, x = 2.5, for = 30 } }
 
@@ -54,6 +60,7 @@ traffic = { spike = { at = 15, x = 2.5, for = 30 } }
 id = "feed-down"
 name = "The traffic feed goes down"
 name_es = "Cae el feed de tráfico"
+name_pt = "O feed de trânsito cai"
 hidden = true
 duration_s = 90
 chaos = [{ external = { name = "traffic", at = 20, for = 40, down = true } }]

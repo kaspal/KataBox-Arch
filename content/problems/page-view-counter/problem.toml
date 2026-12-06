@@ -4,8 +4,10 @@ set = 2
 difficulty = "easy"
 title = "Page-View Counter"
 title_es = "Contador de visitas"
+title_pt = "Contador de visualizações de página"
 teaches = "Count through a stream: partitions and consumers sized for bursts and slow consumers, reads from a cache"
 teaches_es = "Contar a través de un stream: particiones y consumidores dimensionados para picos y consumidores lentos, lecturas desde una caché"
+teaches_pt = "Contar por meio de um stream: partições e consumidores dimensionados para rajadas e consumidores lentos, leituras a partir de um cache"
 tags = ["streams", "partitioning", "workers", "caching"]
 
 challenge_ratio = 0.75
@@ -19,6 +21,7 @@ budget_usd = 1600
 id = "view"
 name = "Count a page view"
 name_es = "Contar una visita"
+name_pt = "Contar uma visualização de página"
 share = 0.99
 route = ["edge?", "compute", "broker", "worker", "datastore:write"]
 key_space = 1_000_000
@@ -29,6 +32,7 @@ measure = "completion"
 id = "dashboard"
 name = "Open the stats dashboard"
 name_es = "Abrir el panel de estadísticas"
+name_pt = "Abrir o dashboard de estatísticas"
 share = 0.01
 route = ["edge?", "compute", "cache?", "datastore"]
 key_space = 1_000_000
@@ -38,11 +42,13 @@ key_skew = { zipf = 1.0 }
 id = "normal"
 name = "Normal day"
 name_es = "Un día normal"
+name_pt = "Dia normal"
 
 [[tests]]
 id = "viral"
 name = "The homepage goes viral"
 name_es = "La portada se hace viral"
+name_pt = "A página inicial viraliza"
 hidden = true
 traffic = { spike = { at = 20, x = 2, for = 15 } }
 pass = { p95_ms = 10000 }
@@ -51,6 +57,7 @@ pass = { p95_ms = 10000 }
 id = "consumer-lag"
 name = "Consumers slow down"
 name_es = "Los consumidores se ralentizan"
+name_pt = "Os consumidores ficam lentos"
 hidden = true
 chaos = [{ latency = { kind = "worker", all = true, add_ms = 10, at = 15, for = 20 } }]
 pass = { p95_ms = 10000 }

@@ -4,8 +4,10 @@ set = 2
 difficulty = "easy"
 title = "Session Store"
 title_es = "Almacén de sesiones"
+title_pt = "Armazenamento de sessões"
 teaches = "Keep sessions out of the app servers, in a replicated store that survives a failover"
 teaches_es = "Guardar las sesiones fuera de los servidores de aplicación, en un almacén replicado que sobrevive a una conmutación"
+teaches_pt = "Manter as sessões fora dos app servers, em um armazenamento replicado que sobrevive a um failover"
 tags = ["caching", "replication", "failover", "stateless"]
 
 challenge_ratio = 0.8
@@ -19,6 +21,7 @@ budget_usd = 1400
 id = "page"
 name = "Load a signed-in page"
 name_es = "Cargar una página con sesión"
+name_pt = "Carregar uma página logada"
 share = 0.9
 route = ["edge", "compute", "cache"]
 key_space = 2_000_000
@@ -28,6 +31,7 @@ value_kb = 2
 id = "login"
 name = "Sign in"
 name_es = "Iniciar sesión"
+name_pt = "Fazer login"
 share = 0.1
 route = ["edge", "compute", "cache:write"]
 key_space = 2_000_000
@@ -37,11 +41,13 @@ value_kb = 2
 id = "normal"
 name = "Normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "app-dies"
 name = "An app server dies"
 name_es = "Se cae un servidor de aplicación"
+name_pt = "Um app server morre"
 hidden = true
 chaos = [{ kill = { kind = "app", at = 20 } }]
 pass = { availability = 0.97, error_rate = 0.03, p95_ms = 100 }
@@ -50,6 +56,7 @@ pass = { availability = 0.97, error_rate = 0.03, p95_ms = 100 }
 id = "redis-failover"
 name = "The session store's primary fails"
 name_es = "Falla el primario del almacén de sesiones"
+name_pt = "O primário do armazenamento de sessões falha"
 hidden = true
 duration_s = 120
 chaos = [{ kill = { kind = "cache", role = "primary", at = 20 } }]

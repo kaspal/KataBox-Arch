@@ -4,8 +4,10 @@ set = 6
 difficulty = "hard"
 title = "Virtual Waiting Room for a 1M-Person Sale"
 title_es = "Sala de espera virtual para una venta de 1 millón de personas"
+title_pt = "Sala de espera virtual para uma venda de 1 milhão de pessoas"
 teaches = "Turn a stampede into an orderly line: queue every buyer, and admit them to checkout at a rate the database can take"
 teaches_es = "Convertir una estampida en una fila ordenada: poner en cola a cada comprador y dejarlos pasar al pago al ritmo que aguanta la base de datos"
+teaches_pt = "Transformar um estouro de manada em uma fila ordenada: colocar todo comprador na fila e admiti-los no checkout a uma taxa que o banco de dados aguenta"
 tags = ["queues", "bursts", "workers", "completion-time"]
 
 [nfr]
@@ -18,6 +20,7 @@ budget_usd = 1000
 id = "checkout"
 name = "Join the sale and check out"
 name_es = "Entrar en la venta y pagar"
+name_pt = "Entrar na venda e fazer o checkout"
 share = 1.0
 route = ["edge?", "compute", "broker?", "worker", "datastore:write:sql"]
 key_space = 1_000_000
@@ -28,11 +31,13 @@ measure = "completion"
 id = "normal"
 name = "The day before the sale"
 name_es = "El día antes de la venta"
+name_pt = "A véspera da venda"
 
 [[tests]]
 id = "doors-open"
 name = "The sale opens"
 name_es = "Se abre la venta"
+name_pt = "A venda abre"
 hidden = true
 duration_s = 90
 traffic = { spike = { at = 10, x = 50, for = 6 } }

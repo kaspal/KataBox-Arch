@@ -2,14 +2,18 @@
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
+title_pt = "Metade do orçamento"
 brief = "The company cuts infrastructure spending in half, and drivers keep pinging just as often. Almost all of your bill is the location store, paid per node. Ask how many writes a second one node of each product can really take, and whether the stadium's hot partition still holds with fewer of them."
 brief_es = "La empresa recorta a la mitad el gasto en infraestructura, y los conductores siguen enviando pings igual de a menudo. Casi toda tu factura es el almacén de ubicaciones, que se paga por nodo. Pregúntate cuántas escrituras por segundo aguanta de verdad un nodo de cada producto, y si la partición caliente del estadio sigue resistiendo con menos nodos."
+brief_pt = "A empresa corta os gastos com infraestrutura pela metade, e os motoristas continuam enviando pings com a mesma frequência. Quase toda a sua conta é o armazenamento de localizações, pago por nó. Pergunte-se quantas escritas por segundo um nó de cada produto realmente aguenta, e se a partição quente do estádio ainda resiste com menos deles."
 budget_x = 0.5
 
 [[twist]]
 id = "eu-only"
 title = "Locations stay in the EU"
 title_es = "Las ubicaciones se quedan en la UE"
+title_pt = "As localizações ficam na UE"
 brief = "The service launches in Europe under a regulator that treats every driver's position as personal data: it may only be stored in the EU. The traffic and the budget don't change. Check every card that keeps a location, including the one that only holds who is nearby for a moment."
 brief_es = "El servicio se lanza en Europa bajo un regulador que trata la posición de cada conductor como un dato personal: solo puede guardarse en la UE. El tráfico y el presupuesto no cambian. Revisa cada tarjeta que guarda una ubicación, incluida la que solo tiene por un momento quién está cerca."
+brief_pt = "O serviço é lançado na Europa sob um regulador que trata a posição de cada motorista como dado pessoal: ela só pode ser guardada na UE. O tráfego e o orçamento não mudam. Confira cada cartão que guarda uma localização, incluindo o que só mantém por um instante quem está por perto."
 residency = "eu"

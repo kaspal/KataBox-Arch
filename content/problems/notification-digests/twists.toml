@@ -2,19 +2,23 @@
 id = "very-slow-provider"
 title = "A very slow provider"
 title_es = "Un proveedor muy lento"
+title_pt = "Um provedor muito lento"
 brief = "The email provider has a bad morning: every send takes about two seconds longer than usual, from the first digest to the last. It still accepts 200 calls a second, and the digests must still be in every inbox by 7:00. Think about how many sends have to be in flight at once to keep up, and what holds each one while it waits."
 brief_es = "El proveedor de correo tiene una mala mañana: cada envío tarda unos dos segundos más de lo normal, del primer resumen al último. Sigue aceptando 200 llamadas por segundo, y los resúmenes tienen que estar igualmente en cada bandeja antes de las 7:00. Piensa cuántos envíos tienen que estar en curso a la vez para seguir el ritmo, y qué retiene a cada uno mientras espera."
+brief_pt = "O provedor de e-mail tem uma manhã ruim: todo envio leva cerca de dois segundos a mais que o normal, do primeiro resumo ao último. Ele ainda aceita 200 chamadas por segundo, e os resumos ainda precisam estar em toda caixa de entrada até as 7:00. Pense em quantos envios precisam estar em andamento ao mesmo tempo para acompanhar, e no que segura cada um enquanto espera."
 
 [[twist.tests]]
 id = "normal"
 name = "An ordinary morning"
 name_es = "Una mañana normal"
+name_pt = "Uma manhã comum"
 duration_s = 700
 
 [[twist.tests]]
 id = "very-slow-provider"
 name = "The email provider is very slow this morning"
 name_es = "El proveedor de correo va muy lento esta mañana"
+name_pt = "O provedor de e-mail está muito lento esta manhã"
 hidden = true
 duration_s = 700
 chaos = [{ external = { name = "email", at = 0, add_ms = 2000 } }]
@@ -23,6 +27,8 @@ chaos = [{ external = { name = "email", at = 0, add_ms = 2000 } }]
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
+title_pt = "Metade do orçamento"
 brief = "The product's infrastructure budget is cut in half, and the morning send must still be in every inbox by 7:00, slow provider included. Think about how much of the ten-minute window your design really needs, and which part of it is paid for but idle."
 brief_es = "El presupuesto de infraestructura del producto se recorta a la mitad, y el envío de la mañana tiene que estar igualmente en cada bandeja antes de las 7:00, proveedor lento incluido. Piensa cuánto de la ventana de diez minutos necesita de verdad tu diseño, y qué parte se paga pero está parada."
+brief_pt = "O orçamento de infraestrutura do produto é cortado pela metade, e o envio da manhã ainda precisa estar em toda caixa de entrada até as 7:00, incluindo o provedor lento. Pense em quanto da janela de dez minutos seu design realmente precisa, e em qual parte dele é paga mas fica ociosa."
 budget_x = 0.5

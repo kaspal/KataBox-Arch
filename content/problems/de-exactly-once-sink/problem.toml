@@ -5,8 +5,10 @@ track = "de"
 difficulty = "hard"
 title = "Exactly-Once Streaming Sink"
 title_es = "Destino de streaming exactamente una vez"
+title_pt = "Destino de streaming exatamente uma vez"
 teaches = "A processor restarted from its checkpoint replays records into every sink it writes: exactly once holds only when each sink, including the running balance, applies a replayed record as a no-op"
 teaches_es = "Un procesador que se reinicia desde su checkpoint repite registros en cada destino en el que escribe: exactamente una vez solo se cumple cuando cada destino, incluido el saldo acumulado, aplica un registro repetido sin efecto"
+teaches_pt = "Um processador reiniciado a partir do seu checkpoint repete registros em todo destino que grava: exatamente uma vez só vale quando cada destino, incluindo o saldo acumulado, aplica um registro repetido sem efeito"
 tags = ["stream-processing", "exactly-once", "idempotence", "checkpoints", "lakehouse"]
 requires = ["streamproc", "lakehouse", "sql"]
 
@@ -21,6 +23,7 @@ budget_usd = 2000
 id = "trip"
 name = "Record a finished trip"
 name_es = "Registrar un viaje terminado"
+name_pt = "Registrar uma corrida finalizada"
 share = 1.0
 route = ["edge?", "compute", "broker", "worker:streamproc", "datastore:write:sql", "datastore:write:lakehouse"]
 key_space = 2_000_000
@@ -30,11 +33,13 @@ measure = "completion"
 id = "normal"
 name = "A normal evening"
 name_es = "Una tarde normal"
+name_pt = "Uma noite normal"
 
 [[tests]]
 id = "crash"
 name = "The earnings processor crashes"
 name_es = "El procesador de ganancias se cae"
+name_pt = "O processador de ganhos cai"
 hidden = true
 duration_s = 120
 chaos = [{ kill = { kind = "streamproc", at = 50, for = 10 } }]
@@ -43,6 +48,7 @@ chaos = [{ kill = { kind = "streamproc", at = 50, for = 10 } }]
 id = "rush-crash"
 name = "Friday night: twice the trips, and the processor crashes twice"
 name_es = "Viernes por la noche: el doble de viajes, y el procesador se cae dos veces"
+name_pt = "Sexta à noite: o dobro de corridas, e o processador cai duas vezes"
 hidden = true
 duration_s = 120
 traffic = { spike = { at = 20, x = 2, for = 50 } }

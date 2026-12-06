@@ -2,18 +2,22 @@
 id = "photo-day"
 title = "Everyone changes their photo"
 title_es = "Todos cambian su foto"
+title_pt = "Todo mundo troca a foto"
 brief = "A new-year campaign asks every user to upload a fresh profile photo, and all day uploads arrive at four times their usual rate while the avatars keep loading as usual. Each upload still has to be cropped and resized before it counts as done. Follow an upload from the API to the finished thumbnails and check where it waits."
 brief_es = "Una campaña de año nuevo pide a todos los usuarios que suban una foto de perfil nueva, y durante todo el día las subidas llegan a cuatro veces su ritmo habitual mientras los avatares siguen cargándose como siempre. Cada subida tiene que recortarse y redimensionarse antes de darse por terminada. Sigue una subida desde la API hasta las miniaturas terminadas y revisa dónde espera."
+brief_pt = "Uma campanha de ano-novo pede a todos os usuários que enviem uma foto de perfil nova, e o dia inteiro os uploads chegam a quatro vezes o ritmo habitual enquanto os avatares continuam carregando como sempre. Cada upload ainda precisa ser recortado e redimensionado antes de contar como concluído. Siga um upload da API até as miniaturas prontas e veja onde ele espera."
 
 [[twist.tests]]
 id = "normal"
 name = "Normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[twist.tests]]
 id = "photo-day"
 name = "Four times the uploads"
 name_es = "Cuatro veces las subidas"
+name_pt = "Quatro vezes os uploads"
 hidden = true
 type_multipliers = { upload = 4 }
 
@@ -21,6 +25,8 @@ type_multipliers = { upload = 4 }
 id = "eu-avatars"
 title = "Photos stay in the EU"
 title_es = "Las fotos se quedan en la UE"
+title_pt = "As fotos ficam na UE"
 brief = "The app launches only in Europe, and the privacy team rules that users' photos, originals and resized copies alike, must be stored and processed only in Regions in the EU. Normal days, the morning rush and a cold CDN are the same as before. Decide where the storage, the queue and the resizers run now."
 brief_es = "La app se lanza solo en Europa, y el equipo de privacidad decide que las fotos de los usuarios, tanto los originales como las copias redimensionadas, solo se pueden guardar y procesar en regiones de la UE. Los días normales, la hora punta de la mañana y una CDN vacía son los mismos que antes. Decide dónde corren ahora el almacenamiento, la cola y los redimensionadores."
+brief_pt = "O app é lançado só na Europa, e o time de privacidade determina que as fotos dos usuários, tanto os originais quanto as cópias redimensionadas, só podem ser guardadas e processadas em regiões da UE. Os dias normais, o pico da manhã e uma CDN fria são os mesmos de antes. Decida onde rodam agora o armazenamento, a fila e os redimensionadores."
 residency = "eu"

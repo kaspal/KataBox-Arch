@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the documents"
 title_es = "Diez veces los documentos"
+title_pt = "Dez vezes os documentos"
 brief = "The insurer signs three large partners, and ten times as many documents arrive, damaged ones included. The model account's limits stay where they were. Think about which limit the pipeline now meets first, and how the documents keep flowing when one account can't take them all."
 brief_es = "La aseguradora firma con tres socios grandes y llegan diez veces más documentos, dañados incluidos. Los límites de la cuenta del modelo siguen donde estaban. Piensa en qué límite encuentra ahora antes el flujo y en cómo siguen pasando los documentos cuando una sola cuenta no puede con todos."
+brief_pt = "A seguradora fecha contrato com três parceiros grandes, e chegam dez vezes mais documentos, incluindo os danificados. Os limites da conta do modelo continuam onde estavam. Pense em qual limite o pipeline encontra primeiro agora, e em como os documentos continuam fluindo quando uma única conta não dá conta de todos."
 traffic_x = 10
 budget_x = 10.5
 
@@ -11,6 +13,7 @@ budget_x = 10.5
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 duration_s = 120
 type_multipliers = { damaged = 0 }
 
@@ -18,6 +21,7 @@ type_multipliers = { damaged = 0 }
 id = "damaged-batch"
 name = "A partner's scanner sends damaged files"
 name_es = "El escáner de un socio envía ficheros dañados"
+name_pt = "O scanner de um parceiro envia arquivos danificados"
 duration_s = 180
 type_multipliers = { damaged = 2 }
 pass = { dead_lettered = 1600 }
@@ -26,6 +30,7 @@ pass = { dead_lettered = 1600 }
 id = "ocr-down"
 name = "The OCR service is down for 30 s"
 name_es = "El servicio de OCR cae durante 30 s"
+name_pt = "O serviço de OCR fica fora do ar por 30 s"
 duration_s = 120
 type_multipliers = { damaged = 0 }
 chaos = [{ external = { name = "ocr", at = 20, for = 30, down = true } }]
@@ -35,6 +40,8 @@ pass = { p95_ms = 75000 }
 id = "eu-data"
 title = "Claims stay in the EU"
 title_es = "Los siniestros se quedan en la UE"
+title_pt = "Os sinistros ficam na UE"
 brief = "The insurer now serves customers in the EU, and its regulator says their claim documents, and everything read out of them, must never leave EU Regions. That covers every place a document's content is held or processed, not only where it is stored. Think about each card a document passes through on its way to the claims database."
 brief_es = "La aseguradora atiende ahora a clientes de la UE, y su regulador exige que sus documentos de siniestros, y todo lo que se extrae de ellos, no salgan nunca de regiones de la UE. Eso abarca todos los lugares donde se guarda o se procesa el contenido de un documento, no solo donde se almacena. Piensa en cada tarjeta por la que pasa un documento de camino a la base de datos de siniestros."
+brief_pt = "A seguradora agora atende clientes na UE, e o regulador dela exige que os documentos de sinistro desses clientes, e tudo o que for extraído deles, nunca saiam de regiões da UE. Isso abrange todo lugar onde o conteúdo de um documento é mantido ou processado, não só onde ele é armazenado. Pense em cada cartão pelo qual um documento passa a caminho do banco de dados de sinistros."
 residency = "eu"

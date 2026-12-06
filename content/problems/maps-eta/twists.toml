@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the drivers"
 title_es = "Diez veces los conductores"
+title_pt = "Dez vezes os motoristas"
 brief = "A car maker builds your maps into every new dashboard, and traffic grows to 40,000 requests a second, 100,000 at rush hour. The traffic feed is no faster than before and can still go down for 40 seconds. Check which bills grow with every request, and which parts need more room to walk the road graph."
 brief_es = "Un fabricante de coches integra tus mapas en todos sus salpicaderos nuevos, y el tráfico sube a 40.000 peticiones por segundo, 100.000 en hora punta. El feed de tráfico no es más rápido que antes y puede seguir cayendo durante 40 segundos. Revisa qué facturas crecen con cada petición y qué partes necesitan más margen para recorrer el grafo de carreteras."
+brief_pt = "Uma montadora coloca seus mapas em todos os painéis novos, e o tráfego cresce para 40.000 requisições por segundo, 100.000 no horário de pico. O feed de trânsito não está mais rápido que antes e ainda pode cair por 40 segundos. Verifique quais contas crescem a cada requisição, e quais partes precisam de mais espaço para percorrer o grafo de ruas."
 traffic_x = 10
 budget_x = 8
 
@@ -11,6 +13,8 @@ budget_x = 8
 id = "eu-maps"
 title = "Routes stay in the EU"
 title_es = "Las rutas se quedan en la UE"
+title_pt = "As rotas ficam na UE"
 brief = "A European fleet company becomes your main customer, and its contract says its drivers' routes and the map data behind them must stay in Regions in the EU. Tiles, routes, rush hour and the feed outage are the same as before. Decide where the map storage, the road graph and the routers run now."
 brief_es = "Una empresa europea de flotas se convierte en tu cliente principal, y su contrato dice que las rutas de sus conductores y los datos del mapa que hay detrás deben quedarse en regiones de la UE. Los mosaicos, las rutas, la hora punta y la caída del feed son los mismos que antes. Decide dónde corren ahora el almacenamiento del mapa, el grafo de carreteras y los routers."
+brief_pt = "Uma empresa europeia de frotas se torna seu principal cliente, e o contrato dela diz que as rotas dos motoristas e os dados do mapa por trás delas precisam ficar em regiões da UE. Os tiles, as rotas, o horário de pico e a queda do feed são os mesmos de antes. Decida onde rodam agora o armazenamento do mapa, o grafo de ruas e os roteadores."
 residency = "eu"

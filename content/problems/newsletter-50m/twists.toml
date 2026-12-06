@@ -2,8 +2,10 @@
 id = "email-outage"
 title = "The email provider goes down"
 title_es = "Se cae el proveedor de correo"
+title_pt = "O provedor de e-mail cai"
 brief = "Twenty seconds into every test, the email provider stops answering for 30 seconds, in the middle of the weekly send. Mail that is accepted must still go out once the provider is back, password resets included, even if it goes out late: the delivery limit is 45 seconds for this twist. Think about what your senders do with an email the provider refuses, and how many times they get to try."
 brief_es = "A los veinte segundos de cada prueba, el proveedor de correo deja de responder durante 30 segundos, en pleno envío semanal. El correo aceptado tiene que salir igualmente cuando el proveedor vuelva, también los restablecimientos de contraseña, aunque salga tarde: el límite de entrega es de 45 segundos en esta variante. Piensa en qué hacen tus emisores con un correo que el proveedor rechaza, y cuántas veces pueden intentarlo."
+brief_pt = "Aos vinte segundos de cada teste, o provedor de e-mail para de responder por 30 segundos, no meio do envio semanal. O e-mail aceito ainda precisa sair quando o provedor voltar, incluindo as redefinições de senha, mesmo que saia atrasado: o limite de entrega é de 45 segundos nesta reviravolta. Pense no que seus senders fazem com um e-mail que o provedor recusa, e em quantas vezes eles podem tentar."
 chaos = [{ external = { name = "email", at = 20, for = 30, down = true } }]
 pass = { p95_ms = 45000 }
 
@@ -11,6 +13,8 @@ pass = { p95_ms = 45000 }
 id = "eu-data"
 title = "Mail stays in the EU"
 title_es = "El correo se queda en la UE"
+title_pt = "O e-mail fica na UE"
 brief = "The newsletter's readers are in Europe, and their addresses and the mail you send them are personal data. A new policy says it is stored and handled only in EU Regions, on every card that holds an email on its way to the provider. Decide where your design runs, with the same weekly send and the same password resets."
 brief_es = "Los lectores de la newsletter están en Europa, y sus direcciones y el correo que les envías son datos personales. Una nueva política dice que solo se guardan y se tratan en regiones de la UE, en cada tarjeta que guarda un correo de camino al proveedor. Decide dónde funciona tu diseño, con el mismo envío semanal y los mismos restablecimientos de contraseña."
+brief_pt = "Os leitores da newsletter estão na Europa, e os endereços deles e os e-mails que você envia a eles são dados pessoais. Uma nova política diz que eles só são guardados e tratados em regiões da UE, em todo cartão que guarda um e-mail a caminho do provedor. Decida onde seu design roda, com o mesmo envio semanal e as mesmas redefinições de senha."
 residency = "eu"

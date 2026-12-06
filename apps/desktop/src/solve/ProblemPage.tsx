@@ -13,6 +13,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
 import { localDay } from "@/lib/dates";
 import { describeError } from "@/lib/errors";
+import { contentLang, pick } from "@/lib/lang";
 import { queryKeys, useProblemBrief } from "@/lib/queries";
 import { ProblemContext } from "@/solve/problem/context";
 import { ResultsDialog } from "@/solve/problem/ResultsDialog";
@@ -48,6 +49,7 @@ export function ProblemPage() {
   const [result, setResult] = useState<SubmitResult | null>(null);
   const loaded = useRef<string | null>(null);
   const es = i18n.language.startsWith("es");
+  const lang = contentLang(i18n.language);
 
   // Load the editor once per problem: a design for this problem already open (from a file, or
   // left from earlier) stays unless it is empty; otherwise the saved draft (for a Find-the-flaw
@@ -58,7 +60,7 @@ export function ProblemPage() {
     loaded.current = id;
     const open = useEditor.getState().doc;
     if (open.problem_id !== id || (open.nodes.length === 0 && (b.draft?.nodes.length ?? 0) > 0)) {
-      useEditor.getState().load(b.draft ?? freshDesign(id, es ? b.summary.title_es : b.summary.title_en), null);
+      useEditor.getState().load(b.draft ?? freshDesign(id, pick(lang, b.summary.title_en, b.summary.title_es, b.summary.title_pt)), null);
       // H6: a draft (a replay's design as it was, a flaw drill's broken design) opens in view.
       if (b.draft) useEditor.getState().requestFit();
     }

@@ -2,20 +2,24 @@
 id = "gone-early"
 title = "Spot runs out early"
 title_es = "Las spot se agotan pronto"
+title_pt = "O spot acaba cedo"
 brief = "Another team's launch takes the region's spot GPUs barely an hour into the night, and they stay gone until morning. The runs have saved only a little of their progress by then. Think about how much work is left for the GPUs that remain, and what a floor sized for that work costs."
 brief_es = "El lanzamiento de otro equipo se lleva las GPU spot de la región apenas una hora después de empezar la noche, y no vuelven hasta la mañana. Para entonces los entrenamientos han guardado muy poco de su progreso. Piensa en cuánto trabajo les queda a las GPU que siguen y en lo que cuesta una base dimensionada para ese trabajo."
+brief_pt = "O lançamento de outra equipe leva as GPUs spot da região com a noite mal passando da primeira hora, e elas ficam fora até de manhã. Até lá, as execuções salvaram só um pouco do seu progresso. Pense em quanto trabalho sobra para as GPUs que restam e no que custa um piso dimensionado para esse trabalho."
 budget_x = 1.4
 
 [[twist.tests]]
 id = "normal"
 name = "A quiet night"
 name_es = "Una noche tranquila"
+name_pt = "Uma noite tranquila"
 duration_s = 1400
 
 [[twist.tests]]
 id = "spot-half"
 name = "Half the spot GPUs are taken back early in the night"
 name_es = "Te quitan la mitad de las GPU spot al principio de la noche"
+name_pt = "Tomam de volta metade das GPUs spot no começo da noite"
 duration_s = 1400
 chaos = [{ spot = { kind = "batch", all = true, at = 300, share = 0.5, for = 1050 } }]
 
@@ -23,6 +27,7 @@ chaos = [{ spot = { kind = "batch", all = true, at = 300, share = 0.5, for = 105
 id = "spot-gone-early"
 name = "Spot GPUs run out an hour into the night"
 name_es = "Las GPU spot se agotan una hora después de empezar la noche"
+name_pt = "As GPUs spot acabam uma hora depois do início da noite"
 duration_s = 1400
 chaos = [{ spot = { kind = "batch", all = true, at = 120, share = 1.0, for = 1230 } }]
 
@@ -30,6 +35,8 @@ chaos = [{ spot = { kind = "batch", all = true, at = 120, share = 1.0, for = 123
 id = "eu-data"
 title = "Training data stays in the EU"
 title_es = "Los datos de entrenamiento se quedan en la UE"
+title_pt = "Os dados de treino ficam na UE"
 brief = "The company now retrains models for EU customers, and their training data and the models made from it may only be held in EU Regions. The GPUs can stay where they are cheapest, but the data they read and write cannot. Think about where the night's inputs and outputs live."
 brief_es = "La empresa reentrena ahora modelos para clientes de la UE, y sus datos de entrenamiento y los modelos que salen de ellos solo pueden guardarse en regiones de la UE. Las GPU pueden quedarse donde sean más baratas, pero los datos que leen y escriben no. Piensa en dónde viven las entradas y las salidas de la noche."
+brief_pt = "A empresa agora retreina modelos para clientes da UE, e os dados de treino deles e os modelos feitos a partir deles só podem ficar em regiões da UE. As GPUs podem ficar onde são mais baratas, mas os dados que elas leem e gravam, não. Pense em onde ficam as entradas e as saídas da noite."
 residency = "eu"

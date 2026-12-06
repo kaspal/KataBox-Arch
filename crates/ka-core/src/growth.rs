@@ -20,6 +20,9 @@ pub struct ChapterDef {
     /// One line: what the users (or the company) want now.
     pub headline: String,
     pub headline_es: String,
+    /// ADR 0026: the Brazilian Portuguese twin (English when empty).
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub headline_pt: String,
     /// The change from the base problem: its `id` is the chapter's id, its `title` and
     /// `brief` the chapter's.
     pub change: TwistDef,
@@ -38,9 +41,15 @@ pub struct StoryDef {
     pub id: String,
     pub title: String,
     pub title_es: String,
+    /// ADR 0026: the Brazilian Portuguese twin (English when empty).
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub title_pt: String,
     /// The opening (Markdown).
     pub intro: String,
     pub intro_es: String,
+    /// ADR 0026: the Brazilian Portuguese twin (English when empty).
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub intro_pt: String,
     /// The problem every chapter changes.
     pub base: String,
     #[serde(rename = "chapter")]
@@ -63,6 +72,7 @@ pub fn chapter_problem(base: &ProblemDef, ch: &ChapterDef) -> ProblemDef {
     d.id = chapter_problem_id(&ch.change.id);
     d.title = ch.change.title.clone();
     d.title_es = ch.change.title_es.clone();
+    d.title_pt = ch.change.title_pt.clone();
     // A chapter is a stop on the story, not a problem with its own "what if"s.
     d.twists.clear();
     d

@@ -2,18 +2,22 @@
 id = "very-slow-hosts"
 title = "Very slow hosts"
 title_es = "Servidores muy lentos"
+title_pt = "Servidores muito lentos"
 brief = "A big slice of the web now sits behind overloaded hosts, and for forty seconds every fetch takes five seconds longer than usual. The pages still have to be crawled at the same rate. Think about how many fetches are waiting on the network at the same moment when each one takes that long, and what has to hold all of them."
 brief_es = "Una buena parte de la web está ahora detrás de servidores saturados, y durante cuarenta segundos cada descarga tarda cinco segundos más de lo habitual. Las páginas tienen que seguir rastreándose al mismo ritmo. Piensa cuántas descargas están esperando a la red en el mismo momento cuando cada una tarda tanto, y qué tiene que sostenerlas a todas."
+brief_pt = "Uma grande fatia da web agora fica atrás de servidores sobrecarregados, e por quarenta segundos toda busca leva cinco segundos a mais que o normal. As páginas ainda precisam ser rastreadas na mesma taxa. Pense em quantas buscas estão esperando a rede ao mesmo tempo quando cada uma leva tanto tempo, e no que precisa segurar todas elas."
 tests = [
-  { id = "normal", name = "Normal crawl", name_es = "Un rastreo normal" },
-  { id = "duplicates", name = "A site full of duplicate links", name_es = "Un sitio lleno de enlaces duplicados", hidden = true, key_skew_override = { zipf = 1.6 }, traffic = { flat = 2 } },
-  { id = "very-slow-hosts", name = "Very slow hosts", name_es = "Servidores muy lentos", hidden = true, chaos = [{ external = { name = "web", at = 15, for = 40, add_ms = 5000 } }], pass = { p95_ms = 12000 } },
+  { id = "normal", name = "Normal crawl", name_es = "Un rastreo normal", name_pt = "Rastreamento normal" },
+  { id = "duplicates", name = "A site full of duplicate links", name_es = "Un sitio lleno de enlaces duplicados", name_pt = "Um site cheio de links duplicados", hidden = true, key_skew_override = { zipf = 1.6 }, traffic = { flat = 2 } },
+  { id = "very-slow-hosts", name = "Very slow hosts", name_es = "Servidores muy lentos", name_pt = "Servidores muito lentos", hidden = true, chaos = [{ external = { name = "web", at = 15, for = 40, add_ms = 5000 } }], pass = { p95_ms = 12000 } },
 ]
 
 [[twist]]
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
+title_pt = "Metade do orçamento"
 brief = "The crawl loses half its budget, and it still has to cover the same pages at the same pace. Check how busy each card really is, and how each one bills: some charge for the hours they run, others for every request they serve. The cheapest product for this traffic may not be the one you started with."
 brief_es = "El rastreo pierde la mitad de su presupuesto, y aun así tiene que cubrir las mismas páginas al mismo ritmo. Comprueba lo ocupada que está de verdad cada tarjeta, y cómo cobra cada una: algunas cobran por las horas que funcionan y otras por cada petición que atienden. El producto más barato para este tráfico quizá no sea el que elegiste al principio."
+brief_pt = "O rastreamento perde metade do orçamento, e ainda precisa cobrir as mesmas páginas no mesmo ritmo. Verifique quão ocupado cada card realmente está, e como cada um cobra: alguns cobram pelas horas em que rodam, outros por cada requisição que atendem. O produto mais barato para este tráfego pode não ser aquele com que você começou."
 budget_x = 0.5

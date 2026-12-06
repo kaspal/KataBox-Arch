@@ -3,8 +3,10 @@ number = 1
 outage = "bad-deploy"
 title = "Something just shipped"
 title_es = "Algo se acaba de desplegar"
+title_pt = "Algo acabou de ir para produção"
 brief = "You're on call for checkout: six App Servers behind a load balancer and one PostgreSQL database. Releases go out during the day. Watch the dashboard, and when something goes wrong, find out what and fix it."
 brief_es = "Estás de guardia para el pago: seis App Servers detrás de un balanceador de carga y una base de datos PostgreSQL. Las versiones salen durante el día. Vigila el panel y, cuando algo vaya mal, averigua qué es y arréglalo."
+brief_pt = "Você está de plantão no checkout: seis App Servers atrás de um load balancer e um banco de dados PostgreSQL. As versões saem durante o dia. Observe o painel e, quando algo der errado, descubra o que é e corrija."
 runbook = """
 ## Errors after a release
 
@@ -21,6 +23,14 @@ runbook_es = """
 3. Primero revierte, después investiga. Una reversión tarda unos segundos en llegar a todos los servidores.
 4. Descartar carga solo rechaza a clientes que habrían tenido éxito.
 """
+runbook_pt = """
+## Erros depois de uma versão
+
+1. Os erros saltaram de uma vez, em todos os servidores? Aqui uma versão chega a todos os servidores no mesmo instante, então um degrau repentino é a assinatura da versão.
+2. Algo está ocupado ou fora do ar? Se os cartões estão calmos e o banco de dados está bem, mais capacidade não vai ajudar: quem está falhando é o código, não os servidores.
+3. Reverta primeiro, investigue depois. Uma reversão leva alguns segundos para chegar a todos os servidores.
+4. Descartar carga só recusa clientes que teriam sido atendidos.
+"""
 duration_s = 120
 onset_from_s = 20
 onset_to_s = 45
@@ -34,6 +44,7 @@ deploy = { kind = "app", at = 0, error_rate = 0.3 }
 id = "errors"
 name = "Error rate above 5%"
 name_es = "Tasa de errores por encima del 5 %"
+name_pt = "Taxa de erros acima de 5%"
 metric = "error_rate"
 above = 0.05
 for_s = 3
@@ -42,6 +53,7 @@ for_s = 3
 id = "slow"
 name = "p95 above 100 ms"
 name_es = "p95 por encima de 100 ms"
+name_pt = "p95 acima de 100 ms"
 metric = "p95_ms"
 above = 100
 for_s = 5
@@ -50,6 +62,7 @@ for_s = 5
 id = "db-busy"
 name = "Database above 85% busy"
 name_es = "Base de datos por encima del 85 % de ocupación"
+name_pt = "Banco de dados acima de 85% de ocupação"
 metric = "busy"
 kind = "sql"
 above = 0.85
@@ -59,6 +72,7 @@ for_s = 5
 id = "rollback"
 name = "Roll back the last release"
 name_es = "Revertir la última versión"
+name_pt = "Reverter a última versão"
 do = "end"
 incident = 0
 delay_s = 5
@@ -67,6 +81,7 @@ delay_s = 5
 id = "scale-app"
 name = "Double the App Servers"
 name_es = "Duplicar los App Servers"
+name_pt = "Dobrar os App Servers"
 do = "scale"
 kind = "app"
 x = 2
@@ -76,6 +91,7 @@ delay_s = 30
 id = "scale-db"
 name = "Double the database instances"
 name_es = "Duplicar las instancias de la base de datos"
+name_pt = "Dobrar as instâncias do banco de dados"
 do = "scale"
 kind = "sql"
 x = 2
@@ -85,5 +101,6 @@ delay_s = 60
 id = "shed"
 name = "Shed 30% of the traffic"
 name_es = "Descartar el 30 % del tráfico"
+name_pt = "Descartar 30% do tráfego"
 do = "shed"
 share = 0.3

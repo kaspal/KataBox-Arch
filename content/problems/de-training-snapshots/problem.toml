@@ -5,8 +5,10 @@ track = "de"
 difficulty = "medium"
 title = "Training-Set Snapshots"
 title_es = "Instantáneas de conjuntos de entrenamiento"
+title_pt = "Snapshots de conjuntos de treinamento"
 teaches = "Partition the lake table by day so a batch job that builds a training set reads only the days it needs, instead of copying the whole history every time"
 teaches_es = "Particionar por día la tabla del lago para que un trabajo por lotes que construye un conjunto de entrenamiento lea solo los días que necesita, en vez de copiar todo el histórico cada vez"
+teaches_pt = "Particionar a tabela do lake por dia para que um job de lote que monta um conjunto de treinamento leia só os dias de que precisa, em vez de copiar o histórico inteiro toda vez"
 tags = ["lakehouse", "batch", "partitioning", "deadlines"]
 requires = ["batch", "lakehouse"]
 
@@ -26,6 +28,7 @@ budget_usd = 2200
 id = "snapshot"
 name = "Build the training set from the last 90 days"
 name_es = "Construir el conjunto de entrenamiento con los últimos 90 días"
+name_pt = "Montar o conjunto de treinamento com os últimos 90 dias"
 kind = "job"
 share = 0.0
 route = ["datastore:lakehouse", "datastore:write:object"]
@@ -38,12 +41,14 @@ scan = { gb = 7300, range_share = 0.1233, span_days = 730 }
 id = "normal"
 name = "Tonight's snapshot"
 name_es = "La instantánea de esta noche"
+name_pt = "O snapshot desta noite"
 duration_s = 960
 
 [[tests]]
 id = "urgent"
 name = "A model regression: retrain now, the snapshot is needed within 30 minutes"
 name_es = "Un modelo empeora: hay que reentrenar ya, y la instantánea hace falta en 30 minutos"
+name_pt = "Um modelo piora: retreine agora, o snapshot é necessário em até 30 minutos"
 hidden = true
 duration_s = 300
 pass = { job_deadline_s = 225 }

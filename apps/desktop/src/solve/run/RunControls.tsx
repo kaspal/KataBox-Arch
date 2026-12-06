@@ -20,6 +20,7 @@ import { chaos } from "@/solve/run/chaos";
 import { useProblemMode } from "@/solve/problem/context";
 import { isActive, useRun } from "@/solve/run/runStore";
 import { toDesign, useEditor } from "@/solve/store";
+import { contentLang, pick } from "@/lib/lang";
 
 export const PRESETS: SandboxPreset[] = ["normal", "spike", "kill_node"];
 
@@ -127,7 +128,7 @@ function RunControlsInner() {
               .filter((x) => !x.hidden || x.id === testId)
               .map((x) => (
                 <SelectItem key={x.id} value={x.id}>
-                  {i18n.language.startsWith("es") ? x.name_es : x.name}
+                  {pick(contentLang(i18n.language), x.name, x.name_es, x.name_pt)}
                 </SelectItem>
               ))}
           </SelectContent>

@@ -5,8 +5,10 @@ set = 2
 difficulty = "medium"
 title = "Agent Memory Store"
 title_es = "Almacén de memoria para agentes"
+title_pt = "Armazenamento de memória para agentes"
 teaches = "Recall long-term memories by meaning from a vector database, and give it shards for parallel searches, not faster ones, so a burst of agent planning steps doesn't queue on one shard"
 teaches_es = "Recordar las memorias a largo plazo por su significado desde una base de datos vectorial, y darle shards para hacer búsquedas en paralelo, no más rápidas, para que una ráfaga de pasos de planificación de agentes no haga cola en un solo shard"
+teaches_pt = "Recuperar as memórias de longo prazo pelo significado em um banco de dados vetorial, e dar a ele shards para buscas em paralelo, não mais rápidas, para que um pico de etapas de planejamento de agentes não fique na fila em um único shard"
 tags = ["llm", "vector-search", "sharding", "nosql", "bursts"]
 
 [nfr]
@@ -19,6 +21,7 @@ budget_usd = 2500
 id = "recall"
 name = "Recall long-term memories"
 name_es = "Recordar memorias a largo plazo"
+name_pt = "Recuperar memórias de longo prazo"
 share = 0.35
 route = ["edge?", "compute", "datastore:vector"]
 key_space = 20000000
@@ -29,6 +32,7 @@ top_k = 20
 id = "episode"
 name = "Load the session's recent turns"
 name_es = "Cargar los últimos turnos de la sesión"
+name_pt = "Carregar os turnos recentes da sessão"
 share = 0.4
 route = ["edge?", "compute", "cache?", "datastore:nosql"]
 key_space = 5000000
@@ -39,6 +43,7 @@ value_kb = 8
 id = "remember"
 name = "Save a turn"
 name_es = "Guardar un turno"
+name_pt = "Salvar um turno"
 share = 0.25
 route = ["edge?", "compute", "datastore:nosql:write", "cache:write?"]
 key_space = 5000000
@@ -49,11 +54,13 @@ payload_kb = 4
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "routines"
 name = "At 9:00, scheduled routines plan for every user"
 name_es = "A las 9:00, las rutinas programadas planifican para todos los usuarios"
+name_pt = "Às 9:00, as rotinas agendadas planejam para todos os usuários"
 hidden = true
 duration_s = 90
 traffic = { spike = { at = 20, x = 2, for = 40 } }

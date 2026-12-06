@@ -5,8 +5,10 @@ set = 2
 difficulty = "easy"
 title = "Usage Quotas and Billing"
 title_es = "Cuotas de uso y facturación"
+title_pt = "Cotas de uso e cobrança"
 teaches = "Hold each paying customer to its token quota at your own edge, so one customer can't spend the shared provider account, and meter every call's tokens into the warehouse the invoices are built from"
 teaches_es = "Mantener a cada cliente de pago dentro de su cuota de tokens en tu propio borde, para que un cliente no pueda gastar la cuenta compartida del proveedor, y medir los tokens de cada llamada en el almacén de datos del que salen las facturas"
+teaches_pt = "Segure cada cliente pagante na sua cota de tokens na sua própria borda, para que um cliente não consiga gastar a conta compartilhada do provedor, e meça os tokens de cada chamada no warehouse a partir do qual as faturas são geradas"
 tags = ["llm", "rate-limits", "multi-tenancy", "data-warehouse", "streams"]
 requires = ["infer", "warehouse"]
 
@@ -27,6 +29,7 @@ tpm = 1000000
 id = "call"
 name = "A customer's API call"
 name_es = "Una llamada a la API de un cliente"
+name_pt = "A chamada de API de um cliente"
 share = 0.95
 route = ["edge", "compute", "model:chat", "broker", "worker", "datastore:write:warehouse"]
 api_keys = 19
@@ -38,6 +41,7 @@ tokens_out = { mean = 150, p95 = 400 }
 id = "runaway"
 name = "Calls from the customer whose agent runs away"
 name_es = "Llamadas del cliente cuyo agente se desboca"
+name_pt = "Chamadas do cliente cujo agente sai de controle"
 share = 0.05
 route = ["edge", "compute", "model:chat", "broker", "worker", "datastore:write:warehouse"]
 api_keys = 1
@@ -50,11 +54,13 @@ tokens_out = { mean = 150, p95 = 400 }
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "runaway"
 name = "One customer's agent calls the API in a loop"
 name_es = "El agente de un cliente llama a la API en bucle"
+name_pt = "O agente de um cliente chama a API em loop"
 hidden = true
 duration_s = 120
 type_multipliers = { runaway = 60 }
@@ -63,6 +69,7 @@ type_multipliers = { runaway = 60 }
 id = "warehouse-down"
 name = "The billing warehouse is unreachable for 30 s"
 name_es = "El almacén de facturación no responde durante 30 s"
+name_pt = "O warehouse de cobrança fica inacessível por 30 s"
 hidden = true
 duration_s = 120
 chaos = [{ kill = { kind = "warehouse", at = 20, for = 30 } }]

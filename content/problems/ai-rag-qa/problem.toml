@@ -5,8 +5,10 @@ track = "ai"
 difficulty = "medium"
 title = "Ask the Docs (RAG)"
 title_es = "Pregunta a la documentación (RAG)"
+title_pt = "Pergunte à documentação (RAG)"
 teaches = "Size the vector search in a retrieval pipeline with shards and a replica, so a traffic surge or a lost node doesn't turn questions into errors"
 teaches_es = "Dimensionar la búsqueda vectorial de un pipeline de recuperación con shards y una réplica, para que un pico de tráfico o un nodo perdido no conviertan las preguntas en errores"
+teaches_pt = "Dimensionar a busca vetorial de um pipeline de recuperação com shards e uma réplica, para que um pico de tráfego ou um nó perdido não transformem as perguntas em erros"
 tags = ["rag", "vector-search", "sharding", "replication", "ml-inference"]
 
 [nfr]
@@ -19,6 +21,7 @@ budget_usd = 20000
 id = "ask"
 name = "Ask a question"
 name_es = "Hacer una pregunta"
+name_pt = "Fazer uma pergunta"
 share = 1.0
 route = ["edge?", "compute", "model:embed", "datastore:vector", "model:chat"]
 key_space = 1000000
@@ -30,11 +33,13 @@ top_k = 100
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "surge"
 name = "Questions double for 30 s"
 name_es = "Las preguntas se duplican durante 30 s"
+name_pt = "As perguntas dobram por 30 s"
 hidden = true
 traffic = { spike = { at = 15, x = 2, for = 30 } }
 
@@ -42,6 +47,7 @@ traffic = { spike = { at = 15, x = 2, for = 30 } }
 id = "node-lost"
 name = "A vector search node is lost on launch day"
 name_es = "Se pierde un nodo de búsqueda vectorial el día del lanzamiento"
+name_pt = "Um nó de busca vetorial é perdido no dia do lançamento"
 hidden = true
 traffic = { flat = 1.5 }
 chaos = [{ kill = { kind = "vector", at = 20, for = 30 } }]

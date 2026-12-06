@@ -1,0 +1,44 @@
+# Solução comentada
+
+## Para onde vai a carga
+
+30.000 sensores enviam um ponto a cada 10 segundos: 3.000 pontos por segundo. Cada ponto faz duas chamadas: uma ao classificador pela sua pontuação, e depois uma gravação no Time-Series Database. Pontuar um ponto segura um slot de lote do Triton por cerca de 12 ms (o tempo até o primeiro token para cerca de 30 tokens de entrada; a única pontuação de saída vem junto), então 3.000 × 0,012 s mantém cerca de 36 pontuações em andamento. Quem chama o classificador também espera esses 12 ms, segurando um dos seus próprios slots. O banco de dados é fácil em um dia normal: um nó grava 20.000 pontos por segundo.
+
+Os testes ocultos pressionam dois lugares diferentes. Na tempestade os pontos chegam 5 vezes mais rápido por 20 segundos (a partir dos 20 s): 15.000 por segundo e cerca de 180 pontuações em andamento, o que precisa de cerca de 3 GPUs com 64 slots de lote cada antes de qualquer folga. Com a atualização de firmware as 300.000 séries viram 2.400.000 por 20 segundos. Um nó indexa 1.000.000; acima de 2.000.000 ele recusa as gravações, e um ponto que não é guardado não dispara alerta.
+
+Então as perguntas são: quem espera pelo modelo, quantas GPUs uma tempestade precisa e quantos nós de banco de dados as séries precisam?
+
+## O design de referência
+
+Os sensores mantêm as suas conexões MQTT em um IoT Broker EMQX com as 2 instâncias padrão. Os pontos entram por um App Server Go (2 instâncias), que só publica cada um em um Stream Apache Kafka com 384 partições. Um Worker Celery com 6 instâncias, Concorrência 64 por instância (384 threads, uma por partição) e um Tempo de serviço de 1 ms consome o stream, chama um cartão Model Inference NVIDIA Triton (Tipo de modelo Classificador) com 4 instâncias e grava o ponto e a sua pontuação em um Time-Series Database InfluxDB com 3 instâncias de 20.000 pontos por segundo cada. Custa cerca de US$ 4.341 por mês, e as GPUs são a maior parte: o Triton custa US$ 2.936, o InfluxDB US$ 552, os workers US$ 420, o Kafka US$ 153, e o broker e os App Servers US$ 140 cada. Um dia normal tem um p95 de latência do alerta de cerca de 38 ms e nenhum erro; as GPUs ficam cerca de 14% ocupadas, os workers cerca de 16%, os App Servers cerca de 14%.
+
+Por que um Worker e não um Stream Processor? O consumidor quase não faz nada sozinho: ele segura um slot enquanto espera o modelo e o banco de dados, cerca de 20 ms por ponto, então uma tempestade mantém cerca de 300 slots ocupados. Uma thread de worker que espera é barata, e 64 delas cabem em uma instância. Os slots de um Stream Processor são núcleos: o Apache Flink custa US$ 70 a cada 4 slots, e a tempestade precisa de perto de 300 deles: 36 instâncias com Concorrência 8 (288 slots) passam, mas custam US$ 5.040 por mês, e o design passa do orçamento.
+
+"Uma tempestade: os sensores enviam 5 vezes mais pontos" é onde o dimensionamento aparece. Os App Servers só publicam, então cinco vezes os pontos os levam a cerca de 70% de ocupação, não além do limite. As threads dos workers e as GPUs carregam a pontuação: cerca de 180 pontuações em andamento em 256 slots de lote dão cerca de 70% de ocupação, então nenhum ponto espera por um slot. Os workers ficam cerca de 80% ocupados. O p95 se mantém em cerca de 38 ms, sem erros. Três GPUs também passariam, com cerca de 94% de ocupação na tempestade; a quarta é folga, para uma tempestade um pouco mais forte que esta.
+
+"Uma atualização de firmware multiplica as séries por 8" é o orçamento de séries. Com 3 instâncias, cada nó guarda 2.400.000 / 3 = 800.000 séries durante a explosão, abaixo do seu limite de 1.000.000. As gravações mantêm a velocidade normal, e o p95 se mantém em cerca de 39 ms sem erros. Os pontos por segundo nunca precisaram de 3 nós; as séries precisaram. Dois nós guardariam 1.200.000 cada: acima do limite, mas abaixo do dobro dele, então gravam quatro vezes mais devagar em vez de recusar. Esta carga sobrevive a isso (o p95 sobe para cerca de 50 ms), mas um orçamento mantido abaixo do limite deixa espaço para um rótulo pior.
+
+Para o desafio de custo, um design de prova fica logo abaixo de 80% do custo da referência (US$ 3.467), a meta. Ele mantém o stream e os 3 nós de banco de dados, mas roda 3 GPUs Triton, 5 workers e 1 instância de broker; na tempestade as GPUs dele rodam a cerca de 94%, sem folga para uma mais forte. As GPUs definem o piso: três delas são necessárias para a tempestade, mude o que mudar.
+
+## Por que a primeira tentativa quebra
+
+Uma primeira tentativa comum tem o mesmo IoT Broker e os mesmos App Servers, com o App Server pontuando cada ponto em linha: ele chama o Triton com as 2 instâncias padrão e depois grava em um único nó InfluxDB. Sem stream. Custa cerca de US$ 1.932 e passa em "Um dia normal" com um p95 de cerca de 35 ms. Mas os App Servers já ficam cerca de 56% ocupados: cada um segura um slot enquanto o seu ponto é pontuado e gravado, não só enquanto publica.
+
+Na tempestade, cinco vezes isso passa muito do que dois App Servers aguentam. Os slots deles enchem, novos pontos são recusados, e cerca de 64% dos pontos falham em cada segundo da tempestade: 45,4% de erros no teste, contra um limite de 1%. As duas GPUs também ficam curtas (cerca de 135% dos seus slots na tempestade). Corrigir só uma das duas não ajuda muito: com 4 instâncias de Triton os erros ficam em 45,4%, porque os App Servers são a primeira barreira; com 8 App Servers e 2 Tritons eles caem para 17,8%, porque agora a barreira são as GPUs.
+
+A atualização de firmware quebra o nó único: 2.400.000 séries passam do dobro do limite dele, então ele recusa cada gravação por 20 segundos. São 33,3% de erros no teste, e nenhum alerta enquanto isso dura.
+
+Um design em linha pode passar se for dimensionado para a tempestade em todos os lugares: 8 App Servers, 4 instâncias de Triton e 3 nós de banco de dados passam nos três testes por cerca de US$ 4.188. O design com stream custa mais ou menos o mesmo; o que ele compra é o lugar onde a espera acontece. Com um stream, os App Servers nunca esperam pelo modelo, e um classificador que falta em uma tempestade atrasa os alertas em vez de perder pontos. Defina o Triton com 2 instâncias na referência e rode a tempestade: não há erros, mas a latência do alerta sobe para cerca de 7 s e o p95 fica em cerca de 6,8 s, então o teste falha por tempo, com cada ponto ainda guardado. Em linha, a mesma falta perde os pontos.
+
+A lição é esta: coloque a chamada ao modelo onde esperar é barato. Um stream e um consumidor na frente do classificador mantêm a ingestão rápida e transformam uma falta em atraso, não em dados perdidos. Depois dimensione o classificador para a tempestade que você espera, com folga, porque um alerta atrasado em uma tempestade é justamente o que importa. E dimensione um banco de dados de séries temporais pelas séries, além dos pontos.
+
+## O que o simulador deixa de fora
+
+A qualidade do classificador não é simulada: se uma pontuação encontra uma anomalia real, os falsos alarmes e os alarmes perdidos não fazem parte deste problema, e um ponto conta igual qualquer que seja a sua pontuação. O próprio alerta (o pager, o agrupamento e o silenciamento de alertas) também não é simulado; a latência do alerta aqui termina quando o ponto pontuado é guardado. Um ponto entra por um cartão App Server que representa a ponte do broker, porque o simulador começa cada requisição em um serviço; a taxa de mensagens e o QoS do broker não tocam os pontos. Uma tempestade e um firmware ruim duram horas na vida real; os testes rodam 20 segundos de cada. Cada ponto é pontuado sozinho; pontuadores reais costumam juntar a janela de pontos de um sensor em uma chamada. Um job Flink real chamaria o modelo com Async I/O, então um slot manteria muitas chamadas em andamento; o simulador segura um slot de Stream Processor para cada chamada, e é por isso que a referência espera em threads de worker. O preço da GPU é o número didático do registro para um nó da classe g5.xlarge, e os pontos por segundo e o limite de séries são o que você digita no cartão, não um tamanho de nó medido, por isso o enunciado os fixa. A retenção, o downsampling e o preço de guardar os pontos não são simulados.
+
+## Coisas para experimentar
+
+- Defina o Triton com 2 instâncias na referência e rode a tempestade. Veja o stream encher e a latência do alerta subir, sem erros.
+- Defina o Triton com 3 instâncias e rode a tempestade. Passa, mas veja quão ocupadas as GPUs ficam, e pergunte-se a quanto mais de tempestade ele sobreviveria.
+- Defina o banco de dados com 2 instâncias e rode a atualização de firmware. Cada nó guarda 1.200.000 séries e grava quatro vezes mais devagar; com 1.500 pontos por segundo por nó ainda passa, com um p95 de cerca de 50 ms. Depois tente com 1 instância.
+- Substitua o Worker por um Stream Processor Apache Flink e descubra quantos slots a tempestade precisa. Compare o preço dele com o dos workers.

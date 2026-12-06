@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the jobs"
 title_es = "Diez veces los trabajos"
+title_pt = "Dez vezes os jobs"
 brief = "The whole company moves its training and evals onto the shared cluster: ten times the jobs, urgent and bulk alike, and release day still quadruples the urgent ones while a GPU node fails. Think about how much spare room the pool needs now, and how much of it one failed node takes away."
 brief_es = "Toda la empresa pasa sus entrenamientos y evaluaciones al clúster compartido: diez veces los trabajos, urgentes y masivos por igual, y el día de lanzamiento sigue cuadruplicando los urgentes mientras falla un nodo de GPU. Piensa en cuánto margen necesita ahora el grupo, y cuánto de él se lleva un solo nodo caído."
+brief_pt = "A empresa inteira leva os seus treinamentos e avaliações para o cluster compartilhado: dez vezes os jobs, urgentes e em massa, e o dia de lançamento ainda quadruplica os urgentes enquanto um nó de GPU falha. Pense em quanta folga o pool precisa agora, e quanto dela um único nó que falha leva embora."
 traffic_x = 10
 budget_x = 6
 
@@ -11,19 +13,23 @@ budget_x = 6
 id = "big-release"
 title = "The biggest release of the year"
 title_es = "El mayor lanzamiento del año"
+title_pt = "O maior lançamento do ano"
 brief = "This release ships three models at once, so release day brings six times the usual urgent jobs instead of four, and a GPU node still fails in the middle of it. The bulk jobs can wait; the urgent ones can't. Think about how many GPUs the urgent work alone needs, and how many you have left once a node is gone."
 brief_es = "Este lanzamiento publica tres modelos a la vez, así que el día de lanzamiento trae seis veces los trabajos urgentes habituales en lugar de cuatro, y un nodo de GPU sigue fallando en plena jornada. Los trabajos masivos pueden esperar; los urgentes no. Piensa en cuántas GPU necesita solo el trabajo urgente, y cuántas te quedan cuando cae un nodo."
+brief_pt = "Este lançamento publica três modelos de uma vez, então o dia de lançamento traz seis vezes os jobs urgentes de sempre em vez de quatro, e um nó de GPU ainda falha no meio dele. Os jobs em massa podem esperar; os urgentes não. Pense em quantas GPUs só o trabalho urgente precisa, e quantas sobram quando um nó cai."
 
 [[twist.tests]]
 id = "normal"
 name = "A normal working day"
 name_es = "Un día de trabajo normal"
+name_pt = "Um dia de trabalho normal"
 duration_s = 120
 
 [[twist.tests]]
 id = "big-release"
 name = "Release day with six times the urgent jobs, and a GPU node fails for 80 s"
 name_es = "Día de lanzamiento con seis veces los trabajos urgentes, y un nodo de GPU falla durante 80 s"
+name_pt = "Dia de lançamento com seis vezes os jobs urgentes, e um nó de GPU falha por 80 s"
 duration_s = 120
 type_multipliers = { urgent = 6 }
 chaos = [{ kill = { kind = "worker", at = 20, for = 80 } }]

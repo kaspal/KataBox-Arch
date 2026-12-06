@@ -4,8 +4,10 @@ set = 2
 difficulty = "medium"
 title = "Checkout & Inventory"
 title_es = "Checkout e inventario"
+title_pt = "Checkout e estoque"
 teaches = "Take the order, reserve stock, and charge the card behind a queue, so a slow payment provider can't drag the shop down"
 teaches_es = "Aceptar el pedido, reservar stock y cobrar detrás de una cola, para que un proveedor de pagos lento no hunda la tienda"
+teaches_pt = "Aceitar o pedido, reservar o estoque e cobrar o cartão atrás de uma fila, para que um provedor de pagamentos lento não derrube a loja"
 tags = ["queues", "external-providers", "caching"]
 
 [nfr]
@@ -24,6 +26,7 @@ p99_ms = 1500
 id = "browse"
 name = "Browse products"
 name_es = "Ver productos"
+name_pt = "Ver produtos"
 share = 0.8
 route = ["edge?", "compute", "cache?", "datastore"]
 key_space = 50_000
@@ -34,6 +37,7 @@ cacheable = true
 id = "order"
 name = "Place an order"
 name_es = "Hacer un pedido"
+name_pt = "Fazer um pedido"
 share = 0.2
 route = ["edge?", "compute", "datastore:write", "broker?", "worker", "external:payment"]
 key_space = 50_000
@@ -43,11 +47,13 @@ key_skew = { zipf = 1.1 }
 id = "normal"
 name = "Normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "slow-payments"
 name = "The payment provider slows down"
 name_es = "El proveedor de pagos se ralentiza"
+name_pt = "O provedor de pagamentos fica lento"
 hidden = true
 chaos = [{ external = { name = "payment", at = 15, for = 30, add_ms = 2500 } }]
 
@@ -55,6 +61,7 @@ chaos = [{ external = { name = "payment", at = 15, for = 30, add_ms = 2500 } }]
 id = "double-click"
 name = "Double-click storm (orders ×2)"
 name_es = "Tormenta de doble clic (pedidos ×2)"
+name_pt = "Tempestade de cliques duplos (pedidos ×2)"
 hidden = true
 type_multipliers = { order = 2 }
 

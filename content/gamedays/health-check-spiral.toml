@@ -3,8 +3,10 @@ number = 12
 outage = "health-check-spiral"
 title = "A busy evening"
 title_es = "Una tarde con mucho tráfico"
+title_pt = "Uma noite movimentada"
 brief = "You're on call for a web service: six Spring Boot app cards, two instances each, behind one nginx load balancer that checks their health. A campaign goes out this evening. Watch the dashboard, and when something goes wrong, find out what and fix it."
 brief_es = "Estás de guardia para un servicio web: seis tarjetas de app con Spring Boot, de dos instancias cada una, detrás de un balanceador nginx que revisa su salud. Esta tarde sale una campaña. Vigila el panel y, cuando algo vaya mal, averigua qué es y arréglalo."
+brief_pt = "Você está de plantão em um serviço web: seis cartões de app Spring Boot, com duas instâncias cada, atrás de um load balancer nginx que verifica a saúde deles. Uma campanha sai esta noite. Observe o painel e, quando algo der errado, descubra o que é e corrija."
 runbook = """
 ## Errors that come and go
 
@@ -21,6 +23,14 @@ runbook_es = """
 3. Una tarjeta cerca del 100 % de ocupación mantiene colas largas y sigue fallando el chequeo. El margen en las tarjetas ocupadas mantiene las colas lo bastante cortas para pasarlo; las instancias nuevas tardan unos 30 s en arrancar.
 4. El balanceador solo reenvía solicitudes: tener más no acorta la cola de nadie. Descartar tráfico rechaza clientes y cuenta como fallos.
 """
+runbook_pt = """
+## Erros que vêm e vão
+
+1. Verifique primeiro o número de requisições. Se ele saltou, a pergunta é se os servidores aguentam: quão ocupado está o cartão de app mais ocupado?
+2. Erros que vêm em ondas, enquanto o próprio load balancer está calmo, apontam para os health checks dele. Um cartão cuja fila espera demais é tirado do rodízio, e a parte dele cai sobre os outros, que então também esperam mais.
+3. Um cartão mantido perto de 100% ocupado mantém filas longas e continua falhando na verificação. Folga nos cartões ocupados deixa as filas curtas o bastante para passar; instâncias novas levam cerca de 30 s para iniciar.
+4. O load balancer só repassa requisições: mais dele não encurta a fila de ninguém. Descartar tráfego recusa clientes e conta como falha.
+"""
 duration_s = 120
 onset_from_s = 20
 onset_to_s = 45
@@ -34,6 +44,7 @@ traffic = { x = 2, at = 0 }
 id = "errors"
 name = "Error rate above 5%"
 name_es = "Tasa de errores por encima del 5 %"
+name_pt = "Taxa de erros acima de 5%"
 metric = "error_rate"
 above = 0.05
 for_s = 3
@@ -42,6 +53,7 @@ for_s = 3
 id = "app-busy"
 name = "An app card above 95% busy"
 name_es = "Una tarjeta de app por encima del 95 % de ocupación"
+name_pt = "Um cartão de app acima de 95% de ocupação"
 metric = "busy"
 kind = "app"
 above = 0.95
@@ -51,6 +63,7 @@ for_s = 5
 id = "slow"
 name = "p95 above 1 s"
 name_es = "p95 por encima de 1 s"
+name_pt = "p95 acima de 1 s"
 metric = "p95_ms"
 above = 1000
 for_s = 5
@@ -59,6 +72,7 @@ for_s = 5
 id = "scale-app"
 name = "Double the app instances"
 name_es = "Duplicar las instancias de app"
+name_pt = "Dobrar as instâncias de app"
 do = "scale"
 kind = "app"
 x = 2
@@ -68,6 +82,7 @@ delay_s = 30
 id = "scale-lb"
 name = "Double the load balancer"
 name_es = "Duplicar el balanceador de carga"
+name_pt = "Dobrar o load balancer"
 do = "scale"
 kind = "lb"
 x = 2
@@ -77,5 +92,6 @@ delay_s = 20
 id = "shed"
 name = "Shed 30% of the traffic"
 name_es = "Descartar el 30 % del tráfico"
+name_pt = "Descartar 30% do tráfego"
 do = "shed"
 share = 0.3

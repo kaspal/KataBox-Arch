@@ -4,8 +4,10 @@ set = 2
 difficulty = "medium"
 title = "Marketplace Search"
 title_es = "Búsqueda en un marketplace"
+title_pt = "Busca em um marketplace"
 teaches = "Serve search from a search engine fed by change data capture, with a cache for the hottest queries"
 teaches_es = "Servir la búsqueda desde un motor de búsqueda alimentado por captura de cambios, con una caché para las consultas más populares"
+teaches_pt = "Servir a busca a partir de um mecanismo de busca alimentado por change data capture, com um cache para as consultas mais quentes"
 tags = ["search", "cdc", "streams", "caching"]
 
 challenge_ratio = 0.75
@@ -20,6 +22,7 @@ budget_usd = 2400
 id = "search"
 name = "Search listings"
 name_es = "Buscar anuncios"
+name_pt = "Buscar anúncios"
 share = 0.95
 route = ["edge?", "compute", "cache?", "datastore:search"]
 key_space = 200_000
@@ -30,6 +33,7 @@ value_kb = 8
 id = "update"
 name = "Update a listing"
 name_es = "Actualizar un anuncio"
+name_pt = "Atualizar um anúncio"
 share = 0.05
 route = ["edge?", "compute", "datastore:write:sql", "cdc", "worker", "datastore:write:search"]
 key_space = 1_000_000
@@ -39,11 +43,13 @@ measure = "completion"
 id = "normal"
 name = "Normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "reindex"
 name = "A reindex at peak"
 name_es = "Una reindexación en hora punta"
+name_pt = "Uma reindexação no horário de pico"
 hidden = true
 chaos = [{ latency = { kind = "search", all = true, add_ms = 30, at = 15, for = 30 } }]
 pass = { p95_ms = 400 }
@@ -52,6 +58,7 @@ pass = { p95_ms = 400 }
 id = "hot-query"
 name = "Everyone searches for the same thing"
 name_es = "Todo el mundo busca lo mismo"
+name_pt = "Todo mundo busca a mesma coisa"
 hidden = true
 key_skew_override = { zipf = 1.5 }
 

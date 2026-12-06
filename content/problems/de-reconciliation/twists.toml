@@ -2,8 +2,10 @@
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
+title_pt = "Metade do orçamento"
 brief = "The finance platform's budget is halved, and the nodes that would fit it are spot capacity the cloud can take back: in every run, half of any spot executors disappear 30 s in, for five minutes. The bank's cut-off on a late night doesn't move. Think about what an interrupted task has to redo, how much capacity is left while half of it is gone, and what the results store costs while the job runs."
 brief_es = "Recortan a la mitad el presupuesto de la plataforma financiera, y los nodos que caben en él son capacidad spot que la nube puede reclamar: en cada ejecución, la mitad de los ejecutores spot desaparecen a los 30 s, durante cinco minutos. El corte del banco en una noche con retraso no se mueve. Piensa qué tiene que repetir una tarea interrumpida, cuánta capacidad queda mientras falta la mitad y cuánto cuesta el almacén de resultados mientras corre el trabajo."
+brief_pt = "O orçamento da plataforma financeira é cortado pela metade, e os nós que caberiam nele são capacidade spot que a nuvem pode tomar de volta: em toda execução, metade dos executores spot que houver desaparece aos 30 s, por cinco minutos. O horário de corte do banco em uma noite atrasada não muda. Pense no que uma tarefa interrompida precisa refazer, em quanta capacidade sobra enquanto metade dela está fora e no que o repositório de resultados custa enquanto o trabalho roda."
 budget_x = 0.5
 chaos = [{ spot = { kind = "batch", all = true, at = 30, share = 0.5, for = 300 } }]
 
@@ -11,6 +13,8 @@ chaos = [{ spot = { kind = "batch", all = true, at = 30, share = 0.5, for = 300 
 id = "eu-only"
 title = "EU data stays in the EU"
 title_es = "Los datos de la UE se quedan en la UE"
+title_pt = "Dados da UE ficam na UE"
 brief = "The platform starts settling payments for European drivers and merchants, and the regulator requires that settlement files, the ledger extract and the results are only stored and processed in EU Regions. The reconciliation must keep its data in Regions tagged eu. Think about where each card lives, not only how big it is."
 brief_es = "La plataforma empieza a liquidar pagos de conductores y comercios europeos, y el regulador exige que los ficheros de liquidación, el extracto del libro mayor y los resultados solo se guarden y procesen en regiones de la UE. La conciliación debe mantener sus datos en regiones etiquetadas eu. Piensa dónde vive cada tarjeta, no solo qué tamaño tiene."
+brief_pt = "A plataforma começa a liquidar pagamentos de motoristas e lojistas europeus, e o regulador exige que os arquivos de liquidação, o extrato do livro-razão e os resultados só sejam armazenados e processados em regiões da UE. A conciliação precisa manter os seus dados em regiões marcadas como eu. Pense em onde cada card vive, não só em quão grande ele é."
 residency = "eu"

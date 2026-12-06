@@ -4,8 +4,10 @@ set = 1
 difficulty = "medium"
 title = "Distributed Job Scheduler"
 title_es = "Planificador de tareas distribuido"
+title_pt = "Agendador de jobs distribuído"
 teaches = "A durable queue absorbs bursts; workers scale to drain it"
 teaches_es = "Una cola duradera absorbe las ráfagas; los workers escalan para vaciarla"
+teaches_pt = "Uma fila durável absorve as rajadas; os workers escalam para esvaziá-la"
 tags = ["queues", "scheduler", "autoscaling", "async"]
 
 challenge_ratio = 0.55
@@ -19,6 +21,7 @@ budget_usd = 2800
 id = "job"
 name = "Run a scheduled job"
 name_es = "Ejecutar una tarea programada"
+name_pt = "Rodar um job agendado"
 share = 1.0
 route = ["broker", "worker", "datastore:write"]
 source = "scheduler"
@@ -28,11 +31,13 @@ measure = "completion"
 id = "normal"
 name = "Normal hour"
 name_es = "Una hora normal"
+name_pt = "Uma hora normal"
 
 [[tests]]
 id = "workers-lost"
 name = "The worker pool is lost"
 name_es = "Se pierde el grupo de workers"
+name_pt = "O pool de workers se perde"
 hidden = true
 chaos = [{ kill = { kind = "worker", all = true, at = 20, for = 20 } }]
 pass = { p95_ms = 40000 }
@@ -41,6 +46,7 @@ pass = { p95_ms = 40000 }
 id = "midnight"
 name = "Midnight"
 name_es = "Medianoche"
+name_pt = "Meia-noite"
 hidden = true
 traffic = { spike = { at = 20, x = 10, for = 10 } }
 pass = { p95_ms = 40000 }

@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the catalog"
 title_es = "Diez veces el catálogo"
+title_pt = "Dez vezes o catálogo"
 brief = "The catalog becomes the front door for the whole group's data: ten times the analysts searching and ten times the tables to crawl. Monday mornings and new warehouses still come on top. Think about which cards hold a slot for the whole length of a call, and how many slots each one needs at the new peak."
 brief_es = "El catálogo pasa a ser la puerta de entrada a los datos de todo el grupo: diez veces los analistas que buscan y diez veces las tablas que rastrear. Los lunes por la mañana y los almacenes nuevos siguen llegando encima. Piensa qué tarjetas ocupan una plaza durante toda una llamada, y cuántas plazas necesita cada una en el nuevo pico."
+brief_pt = "O catálogo vira a porta de entrada para os dados do grupo inteiro: dez vezes os analistas buscando e dez vezes as tabelas a rastrear. As segundas de manhã e os novos data warehouses continuam vindo por cima. Pense em quais cards seguram um slot durante toda a duração de uma chamada, e de quantos slots cada um precisa no novo pico."
 traffic_x = 10
 budget_x = 5
 
@@ -11,6 +13,8 @@ budget_x = 5
 id = "eu-only"
 title = "EU data stays in the EU"
 title_es = "Los datos de la UE se quedan en la UE"
+title_pt = "Dados da UE ficam na UE"
 brief = "The group's European companies join the catalog, and their lawyers require that table names and descriptions are only stored and processed in EU Regions. Every search and every crawl must keep its data in Regions tagged eu. Think about where the index, the queue and the crawlers live, not only how big they are."
 brief_es = "Las empresas europeas del grupo se suman al catálogo, y sus abogados exigen que los nombres y las descripciones de las tablas solo se guarden y procesen en regiones de la UE. Cada búsqueda y cada rastreo deben mantener sus datos en regiones etiquetadas eu. Piensa dónde viven el índice, la cola y los rastreadores, no solo qué tamaño tienen."
+brief_pt = "As empresas europeias do grupo entram no catálogo, e os advogados delas exigem que nomes e descrições de tabelas só sejam guardados e processados em regiões da UE. Toda busca e todo rastreamento precisam manter seus dados em regiões marcadas com eu. Pense em onde ficam o índice, a fila e os crawlers, não só no tamanho deles."
 residency = "eu"

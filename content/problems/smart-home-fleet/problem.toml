@@ -4,8 +4,10 @@ set = 6
 difficulty = "hard"
 title = "Smart-Home Fleet"
 title_es = "Flota de hogar inteligente"
+title_pt = "Frota de casa inteligente"
 teaches = "Run a device fleet over MQTT: size the brokers to lose one, spread the reconnects with jitter, and send commands through a queue so a slow acknowledgement waits there instead of in the API"
 teaches_es = "Llevar una flota de dispositivos por MQTT: dimensionar los brokers para perder uno, repartir las reconexiones con jitter y mandar las órdenes por una cola para que un acuse de recibo lento espere ahí y no en la API"
+teaches_pt = "Operar uma frota de dispositivos sobre MQTT: dimensionar os brokers para perder um, espalhar as reconexões com jitter e enviar os comandos por uma fila para que uma confirmação lenta espere ali e não na API"
 tags = ["iot", "mqtt", "queues", "reconnect-storms", "time-series"]
 
 [nfr]
@@ -23,6 +25,7 @@ p99_ms = 800
 id = "devices"
 name = "Devices online"
 name_es = "Dispositivos conectados"
+name_pt = "Dispositivos online"
 share = 0.0
 kind = "connection"
 route = ["edge"]
@@ -33,6 +36,7 @@ push_rps = 0.0002
 id = "reading"
 name = "Send a reading"
 name_es = "Enviar una lectura"
+name_pt = "Enviar uma leitura"
 share = 0.9
 route = ["edge?", "compute", "datastore:write:tsdb"]
 key_space = 3000000
@@ -41,6 +45,7 @@ key_space = 3000000
 id = "command"
 name = "Send a command to a device"
 name_es = "Enviar una orden a un dispositivo"
+name_pt = "Enviar um comando a um dispositivo"
 share = 0.1
 route = ["edge?", "compute", "datastore:write:sql", "broker?", "worker", "external:devices", "datastore:write:sql"]
 key_space = 3000000
@@ -50,11 +55,13 @@ measure = "completion"
 id = "normal"
 name = "A normal evening"
 name_es = "Una tarde normal"
+name_pt = "Uma noite normal"
 
 [[tests]]
 id = "broker-restart"
 name = "A broker node restarts for an upgrade"
 name_es = "Un nodo del broker se reinicia para una actualización"
+name_pt = "Um nó de broker reinicia para uma atualização"
 hidden = true
 duration_s = 150
 chaos = [{ kill = { kind = "mqtt", at = 20, for = 30 } }]
@@ -64,6 +71,7 @@ pass = { connected_min = 0.75 }
 id = "slow-acks"
 name = "Home networks slow down"
 name_es = "Las redes domésticas se vuelven lentas"
+name_pt = "As redes domésticas ficam lentas"
 hidden = true
 duration_s = 120
 chaos = [{ external = { name = "devices", at = 20, for = 30, add_ms = 2000 } }]

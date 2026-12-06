@@ -2,14 +2,18 @@
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
+title_pt = "Metade do orçamento"
 brief = "The data platform's budget is cut in half, to $35,850 a month, and the analysts expect the same interactive queries, sale day and month-end included. The warehouse is almost the whole bill. Think about what each gigabyte a second of scanning costs you, and which test sets how many you need."
 brief_es = "El presupuesto de la plataforma de datos se recorta a la mitad, hasta 35.850 $ al mes, y los analistas esperan las mismas consultas interactivas, incluidos el día de rebajas y el cierre de mes. El warehouse es casi toda la factura. Piensa cuánto te cuesta cada gigabyte por segundo de lectura y qué prueba fija cuántos necesitas."
+brief_pt = "O orçamento da plataforma de dados é cortado pela metade, para US$ 35.850 por mês, e os analistas esperam as mesmas consultas interativas, incluindo o dia de promoção e o fim do mês. O warehouse é quase a conta inteira. Pense no que cada gigabyte por segundo de varredura custa e em qual teste define quantos você precisa."
 budget_x = 0.5
 
 [[twist]]
 id = "eu-rule"
 title = "EU data stays in the EU"
 title_es = "Los datos de la UE se quedan en la UE"
+title_pt = "Dados da UE ficam na UE"
 brief = "The shop now sells only in Europe, and its lawyers rule that product events and every query over them must be stored and processed in EU Regions. The analysts and the sale day don't change. Think about which cards hold or move the events, and where each of them runs."
 brief_es = "La tienda ahora solo vende en Europa, y su equipo legal decide que los eventos de producto y cada consulta sobre ellos deben guardarse y procesarse en regiones de la UE. Los analistas y el día de rebajas no cambian. Piensa qué tarjetas guardan o mueven los eventos y dónde corre cada una."
+brief_pt = "A loja agora vende só na Europa, e os advogados determinam que os eventos do produto e toda consulta sobre eles devem ser armazenados e processados em regiões da UE. Os analistas e o dia de promoção não mudam. Pense em quais cards guardam ou movem os eventos, e onde cada um deles roda."
 residency = "eu"

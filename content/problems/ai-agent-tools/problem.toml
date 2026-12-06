@@ -5,8 +5,10 @@ set = 1
 difficulty = "medium"
 title = "Support Agent with Tools"
 title_es = "Agente de soporte con herramientas"
+title_pt = "Agente de suporte com ferramentas"
 teaches = "Give every call an agent makes a time limit, let it carry on without the tools it can do without, and leave the workers room, so one slow tool can't hold every task"
 teaches_es = "Poner un tiempo límite a cada llamada que hace un agente, dejar que siga sin las herramientas de las que puede prescindir y dar margen a los workers, para que una herramienta lenta no retenga todas las tareas"
+teaches_pt = "Dar a cada chamada que um agente faz um limite de tempo, deixá-lo seguir sem as ferramentas de que pode abrir mão e dar folga aos workers, para que uma ferramenta lenta não segure todas as tarefas"
 tags = ["llm", "agents", "timeouts", "fallback", "queues"]
 requires = ["infer"]
 
@@ -43,6 +45,7 @@ tpm = 2000000
 id = "question"
 name = "Answer an order question"
 name_es = "Responder una pregunta sobre un pedido"
+name_pt = "Responder uma pergunta sobre um pedido"
 share = 0.8
 route = ["edge?", "compute", "broker", "worker", "model:chat", "external:orders", "external:tracking?", "model:chat"]
 measure = "completion"
@@ -54,6 +57,7 @@ tokens_out = { mean = 100, p95 = 250 }
 id = "refund"
 name = "Handle a refund"
 name_es = "Tramitar un reembolso"
+name_pt = "Processar um reembolso"
 share = 0.2
 route = ["edge?", "compute", "broker", "worker", "model:chat", "external:orders", "model:chat", "external:tracking?", "model:chat", "external:payments", "model:chat"]
 measure = "completion"
@@ -65,12 +69,14 @@ tokens_out = { mean = 100, p95 = 250 }
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 duration_s = 120
 
 [[tests]]
 id = "slow-tool"
 name = "The carrier's tracking API slows to 40 s a call"
 name_es = "La API de seguimiento del transportista tarda 40 s por llamada"
+name_pt = "A API de rastreamento da transportadora demora 40 s por chamada"
 hidden = true
 duration_s = 120
 chaos = [{ external = { name = "tracking", at = 20, for = 60, add_ms = 40000 } }]
@@ -79,6 +85,7 @@ chaos = [{ external = { name = "tracking", at = 20, for = 60, add_ms = 40000 } }
 id = "refunds"
 name = "Returns week: five times the refunds"
 name_es = "Semana de devoluciones: cinco veces los reembolsos"
+name_pt = "Semana de devoluções: cinco vezes os reembolsos"
 hidden = true
 duration_s = 120
 type_multipliers = { refund = 5 }

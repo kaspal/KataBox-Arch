@@ -5,8 +5,10 @@ track = "de"
 difficulty = "hard"
 title = "Data Mesh Across Domains"
 title_es = "Data mesh entre dominios"
+title_pt = "Data mesh entre domínios"
 teaches = "Give each domain its own stream, connector and warehouse, so one domain's outage or heavy month-end stays inside that domain instead of stalling every team on a shared platform"
 teaches_es = "Dar a cada dominio su propio stream, conector y almacén de datos, para que la caída o el cierre de mes pesado de un dominio se quede dentro de ese dominio en vez de atascar a todos los equipos en una plataforma compartida"
+teaches_pt = "Dar a cada domínio o seu próprio stream, conector e warehouse, para que a queda ou o fechamento do mês pesado de um domínio fique dentro desse domínio em vez de travar todas as equipes em uma plataforma compartilhada"
 tags = ["data-warehouse", "isolation", "noisy-neighbour", "streams", "availability"]
 requires = ["stream", "connector", "warehouse"]
 
@@ -24,6 +26,7 @@ budget_usd = 7000
 id = "orders-load"
 name = "Orders: load a batch of order events"
 name_es = "Pedidos: cargar un lote de eventos de pedidos"
+name_pt = "Pedidos: carregar um lote de eventos de pedidos"
 share = 0.2411
 route = ["edge?", "compute:app", "broker", "worker", "datastore:write:warehouse"]
 key_space = 1_000_000
@@ -33,6 +36,7 @@ measure = "completion"
 id = "orders-query"
 name = "Orders: run a dashboard query"
 name_es = "Pedidos: lanzar una consulta de panel"
+name_pt = "Pedidos: rodar uma consulta de dashboard"
 share = 0.2411
 route = ["edge?", "compute:app", "datastore:warehouse"]
 key_space = 1_000_000
@@ -42,6 +46,7 @@ scan = { gb = 0.05, repeat_share = 0.0 }
 id = "logistics-load"
 name = "Logistics: load a batch of shipment events"
 name_es = "Logística: cargar un lote de eventos de envíos"
+name_pt = "Logística: carregar um lote de eventos de envios"
 share = 0.2411
 route = ["edge?", "compute:serverless", "broker", "worker", "datastore:write:warehouse"]
 key_space = 1_000_000
@@ -51,6 +56,7 @@ measure = "completion"
 id = "logistics-query"
 name = "Logistics: run a dashboard query"
 name_es = "Logística: lanzar una consulta de panel"
+name_pt = "Logística: rodar uma consulta de dashboard"
 share = 0.2412
 route = ["edge?", "compute:serverless", "datastore:warehouse"]
 key_space = 1_000_000
@@ -60,6 +66,7 @@ scan = { gb = 0.05, repeat_share = 0.0 }
 id = "marketing-load"
 name = "Marketing: load a batch of campaign events"
 name_es = "Marketing: cargar un lote de eventos de campañas"
+name_pt = "Marketing: carregar um lote de eventos de campanhas"
 share = 0.0175
 route = ["edge?", "compute:micro", "broker", "worker", "datastore:write:warehouse"]
 key_space = 1_000_000
@@ -69,6 +76,7 @@ measure = "completion"
 id = "marketing-query"
 name = "Marketing: run a dashboard query"
 name_es = "Marketing: lanzar una consulta de panel"
+name_pt = "Marketing: rodar uma consulta de dashboard"
 share = 0.0175
 route = ["edge?", "compute:micro", "datastore:warehouse"]
 key_space = 1_000_000
@@ -78,6 +86,7 @@ scan = { gb = 0.05, repeat_share = 0.0 }
 id = "marketing-close"
 name = "Marketing: run a month-end analysis over a year of campaigns"
 name_es = "Marketing: lanzar un análisis de cierre de mes sobre un año de campañas"
+name_pt = "Marketing: rodar uma análise de fechamento do mês sobre um ano de campanhas"
 share = 0.0005
 route = ["edge?", "compute:micro", "datastore:warehouse"]
 key_space = 1_000_000
@@ -87,6 +96,7 @@ scan = { gb = 10, repeat_share = 0.0 }
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 # No month-end analysis on a normal day.
 type_multipliers = { marketing-close = 0 }
 
@@ -97,6 +107,7 @@ type_multipliers = { marketing-close = 0 }
 id = "warehouse-down"
 name = "A warehouse is down for 30 s"
 name_es = "Un almacén de datos cae durante 30 s"
+name_pt = "Um warehouse fica fora por 30 s"
 hidden = true
 duration_s = 120
 type_multipliers = { marketing-close = 0 }
@@ -107,6 +118,7 @@ pass = { p95_ms = 60000, error_rate = 0.1, availability = 0.9 }
 id = "month-end"
 name = "Month-end: Marketing analyses a year of campaigns"
 name_es = "Cierre de mes: Marketing analiza un año de campañas"
+name_pt = "Fechamento do mês: Marketing analisa um ano de campanhas"
 hidden = true
 duration_s = 180
 type_multipliers = { marketing-close = 3 }

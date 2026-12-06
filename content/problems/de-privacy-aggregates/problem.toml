@@ -5,8 +5,10 @@ set = 2
 difficulty = "hard"
 title = "Privacy-Safe Aggregates"
 title_es = "Agregados que respetan la privacidad"
+title_pt = "Agregados que respeitam a privacidade"
 teaches = "Aggregate personal events inside the Region they must stay in, and send only the aggregates to the central Region; copying the raw events to the central pipeline moves personal data across the border"
 teaches_es = "Agregar los eventos personales dentro de la región en la que tienen que quedarse, y mandar a la región central solo los agregados; copiar los eventos en bruto al pipeline central saca datos personales de la frontera"
+teaches_pt = "Agregar os eventos pessoais dentro da região em que eles precisam ficar e enviar à região central apenas os agregados; copiar os eventos brutos para o pipeline central leva dados pessoais para fora da fronteira"
 tags = ["data-residency", "aggregation", "regions", "streams", "batch"]
 requires = ["stream", "streamproc", "lakehouse", "batch", "warehouse"]
 
@@ -27,6 +29,7 @@ budget_usd = 6800
 id = "ride-events"
 name = "A scooter sends a ride event"
 name_es = "Un patinete envía un evento de viaje"
+name_pt = "Um patinete envia um evento de corrida"
 share = 0.998
 route = ["edge?", "compute", "broker", "worker:streamproc", "datastore:write:lakehouse"]
 key_space = 200000
@@ -38,6 +41,7 @@ residency = "eu"
 id = "kpi-dashboard"
 name = "A group analyst opens the KPI dashboard"
 name_es = "Un analista del grupo abre el dashboard de KPI"
+name_pt = "Um analista do grupo abre o dashboard de KPIs"
 share = 0.002
 route = ["edge?", "compute", "datastore:warehouse"]
 key_space = 5000
@@ -48,6 +52,7 @@ residency = "us"
 id = "hourly-rollup"
 name = "Roll up the last hour into city KPIs"
 name_es = "Resumir la última hora en KPI por ciudad"
+name_pt = "Consolidar a última hora em KPIs por cidade"
 kind = "job"
 share = 0.0
 route = ["datastore:lakehouse", "datastore:write:warehouse"]
@@ -59,12 +64,14 @@ job = { work_units = 600, tasks = 150, skew = 0.8, starts = [60] }
 id = "normal"
 name = "A regular afternoon, with the hourly rollup"
 name_es = "Una tarde normal, con el resumen de cada hora"
+name_pt = "Uma tarde normal, com a consolidação de cada hora"
 duration_s = 360
 
 [[tests]]
 id = "evening-peak"
 name = "Evening peak: twice the traffic for three minutes"
 name_es = "Pico de la tarde: el doble de tráfico durante tres minutos"
+name_pt = "Pico da noite: o dobro do tráfego por três minutos"
 hidden = true
 duration_s = 360
 traffic = { spike = { at = 30, x = 2, for = 180 } }

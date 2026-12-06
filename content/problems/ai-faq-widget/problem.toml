@@ -5,8 +5,10 @@ track = "ai"
 difficulty = "easy"
 title = "AI FAQ Widget for 1,000 Sites"
 title_es = "Widget de preguntas con IA para 1000 sitios"
+title_pt = "Widget de perguntas com IA para 1.000 sites"
 teaches = "Serve an embedded AI widget to many customer sites from one shared model account: the script from a CDN, repeats from a semantic cache, and a limit per site so one site's flood can't spend everyone's model quota"
 teaches_es = "Servir un widget de IA incrustado a muchos sitios de clientes desde una sola cuenta de modelo compartida: el script desde una CDN, las repeticiones desde una caché semántica y un límite por sitio para que la avalancha de un sitio no gaste la cuota del modelo de todos"
+teaches_pt = "Servir um widget de IA embutido a muitos sites de clientes a partir de uma única conta de modelo compartilhada: o script de uma CDN, as repetições de um cache semântico e um limite por site para que a inundação de um site não gaste a cota do modelo de todos"
 tags = ["llm", "rate-limits", "multi-tenancy", "semantic-cache", "cdn"]
 requires = ["cache", "infer"]
 
@@ -25,6 +27,7 @@ tpm = 400000
 id = "script"
 name = "Load the widget script on a page"
 name_es = "Cargar el script del widget en una página"
+name_pt = "Carregar o script do widget em uma página"
 share = 0.9375
 route = ["edge?", "datastore:object"]
 key_space = 1000
@@ -35,6 +38,7 @@ payload_kb = 40
 id = "ask"
 name = "A visitor asks a question on one of the sites"
 name_es = "Un visitante hace una pregunta en uno de los sitios"
+name_pt = "Um visitante faz uma pergunta em um dos sites"
 share = 0.05
 route = ["edge?", "compute", "cache?", "model"]
 api_keys = 998
@@ -48,6 +52,7 @@ semantic_repeat_share = 0.6
 id = "big-site"
 name = "A visitor asks a question on the busiest site"
 name_es = "Un visitante hace una pregunta en el sitio con más tráfico"
+name_pt = "Um visitante faz uma pergunta no site com mais tráfego"
 share = 0.01
 route = ["edge?", "compute", "cache?", "model"]
 api_keys = 1
@@ -61,6 +66,7 @@ semantic_repeat_share = 0.6
 id = "flood"
 name = "A script sends made-up questions through one site's widget"
 name_es = "Un script envía preguntas inventadas a través del widget de un sitio"
+name_pt = "Um script envia perguntas inventadas pelo widget de um site"
 share = 0.0025
 route = ["edge?", "compute", "cache?", "model"]
 api_keys = 1
@@ -75,11 +81,13 @@ semantic_repeat_share = 0.05
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "flood"
 name = "A script floods one site's widget with made-up questions"
 name_es = "Un script inunda el widget de un sitio con preguntas inventadas"
+name_pt = "Um script inunda o widget de um site com perguntas inventadas"
 hidden = true
 duration_s = 120
 type_multipliers = { flood = 60 }
@@ -89,6 +97,7 @@ pass = { error_rate = 0.02, availability = 0.98 }
 id = "busy"
 name = "The busiest hour: every site gets 1.5 times the visitors"
 name_es = "La hora de más tráfico: todos los sitios reciben 1,5 veces los visitantes"
+name_pt = "A hora de mais tráfego: todos os sites recebem 1,5 vez os visitantes"
 hidden = true
 duration_s = 120
 traffic = { flat = 1.5 }

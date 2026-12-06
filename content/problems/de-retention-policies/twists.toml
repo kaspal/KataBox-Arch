@@ -2,15 +2,19 @@
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
+title_pt = "Metade do orçamento"
 brief = "The analytics budget is cut in half, to $3,500 a month, and the trend charts must stay just as fast, on a working day and during the nightly retention run. Think about which card is most of the bill, and what you pay for each gigabyte a second it scans."
 brief_es = "El presupuesto de analítica se recorta a la mitad, hasta 3.500 $ al mes, y los gráficos de tendencia deben seguir igual de rápidos, en un día de trabajo y durante la tarea nocturna de retención. Piensa qué tarjeta es la mayor parte de la factura y cuánto pagas por cada gigabyte por segundo que lee."
+brief_pt = "O orçamento de analytics é cortado pela metade, para US$ 3.500 por mês, e os gráficos de tendência precisam continuar tão rápidos quanto antes, em um dia de trabalho e durante a execução noturna de retenção. Pense em qual cartão é a maior parte da conta, e quanto você paga por cada gigabyte por segundo que ele varre."
 budget_x = 0.5
 
 [[twist]]
 id = "ten-x"
 title = "Ten times the analysts"
 title_es = "Diez veces los analistas"
+title_pt = "Dez vezes os analistas"
 brief = "Every team now opens the 90-day trend charts, and the retention run grows with the number of event tables: ten times the requests of both kinds. Each chart still has to answer within 5 seconds, also while old days are being deleted. Think about how much data the charts scan each second, and what the deletes take from them."
 brief_es = "Ahora todos los equipos abren los gráficos de tendencia de 90 días, y la tarea de retención crece con el número de tablas de eventos: diez veces las peticiones de ambos tipos. Cada gráfico debe seguir respondiendo en 5 segundos, también mientras se borran los días viejos. Piensa cuántos datos leen los gráficos cada segundo y qué les quitan los borrados."
+brief_pt = "Agora todos os times abrem os gráficos de tendência de 90 dias, e a execução de retenção cresce com o número de tabelas de eventos: dez vezes as requisições dos dois tipos. Cada gráfico ainda precisa responder em até 5 segundos, também enquanto os dias antigos são excluídos. Pense em quantos dados os gráficos varrem a cada segundo, e no que as exclusões tiram deles."
 traffic_x = 10
 budget_x = 6

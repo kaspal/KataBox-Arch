@@ -2,8 +2,10 @@
 id = "region-lost"
 title = "A Region goes dark"
 title_es = "Se apaga una región"
+title_pt = "Uma região apaga"
 brief = "Twenty seconds into every test, the Region that holds the contact form's database drops off the network for half a minute, and everything else in that Region goes with it. The edge keeps answering for files it already holds, but files it doesn't hold and every contact form still need an origin. Think about what a second origin would need and how the edge would find it."
 brief_es = "A los veinte segundos de cada prueba, la región que aloja la base de datos del formulario de contacto se cae de la red durante medio minuto, y todo lo demás de esa región se va con ella. El borde sigue respondiendo con los archivos que ya tiene, pero los que no tiene y cada formulario de contacto siguen necesitando un origen. Piensa qué necesitaría un segundo origen y cómo lo encontraría el borde."
+brief_pt = "Vinte segundos depois do início de cada teste, a região que guarda o banco de dados do formulário de contato sai da rede por meio minuto, e todo o resto dessa região vai junto. A borda continua respondendo pelos arquivos que já tem, mas os arquivos que ela não tem e todo formulário de contato ainda precisam de uma origem. Pense no que uma segunda origem precisaria e em como a borda a encontraria."
 budget_x = 2
 chaos = [{ partition = { zone = "@primary", at = 20, for = 30 } }]
 pass = { error_rate = 0.003, availability = 0.997 }
@@ -12,6 +14,8 @@ pass = { error_rate = 0.003, availability = 0.997 }
 id = "eu-only"
 title = "The data stays in the EU"
 title_es = "Los datos se quedan en la UE"
+title_pt = "Os dados ficam na UE"
 brief = "The site now belongs to a European public body, and its rules say the site's files and every contact form must be stored only in the EU. The traffic and the budget are unchanged. Go through the cards that store something and decide where each one lives."
 brief_es = "El sitio pertenece ahora a un organismo público europeo, y sus normas dicen que los archivos del sitio y cada formulario de contacto deben guardarse solo en la UE. El tráfico y el presupuesto no cambian. Recorre las tarjetas que guardan algo y decide dónde vive cada una."
+brief_pt = "O site agora pertence a um órgão público europeu, e as regras dele dizem que os arquivos do site e todo formulário de contato só podem ser armazenados na UE. O tráfego e o orçamento não mudam. Passe pelos cards que guardam alguma coisa e decida onde cada um vive."
 residency = "eu"

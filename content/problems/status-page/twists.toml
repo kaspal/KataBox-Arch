@@ -2,14 +2,18 @@
 id = "service-crash"
 title = "The status service crashes"
 title_es = "Se cae el servicio de estado"
+title_pt = "O serviço de status cai"
 brief = "A bad deploy reaches the status service itself: in every test, the server behind the status page dies 20 seconds in and doesn't come back. Views must keep loading and the monitors must keep reporting while the product burns. Look for anything in the status page that exists only once."
 brief_es = "Un despliegue defectuoso llega al propio servicio de estado: en cada prueba, el servidor que hay detrás de la página de estado cae a los 20 segundos y no vuelve. Las vistas deben seguir cargando y los monitores deben seguir informando mientras el producto arde. Busca cualquier cosa de la página de estado que exista una sola vez."
+brief_pt = "Uma implantação ruim chega ao próprio serviço de status: em todo teste, o servidor por trás da página de status morre aos 20 segundos e não volta. As visualizações precisam continuar carregando e os monitores precisam continuar informando enquanto o produto pega fogo. Procure qualquer coisa na página de status que exista uma vez só."
 chaos = [{ kill = { kind = "app", at = 20 } }]
 
 [[twist]]
 id = "eu-status"
 title = "The status data stays in the EU"
 title_es = "Los datos de estado se quedan en la UE"
+title_pt = "Os dados de status ficam na UE"
 brief = "Your company now sells only to European customers, and its security team rules that every piece of incident data, the status pages included, must be stored and served from Regions in the EU. The quiet day, the rumour and the database outage are the same as before. Decide where the status service and its storage run now."
 brief_es = "Tu empresa ahora solo vende a clientes europeos, y su equipo de seguridad decide que todos los datos de incidentes, incluidas las páginas de estado, deben guardarse y servirse desde regiones de la UE. El día tranquilo, el rumor y la caída de la base de datos son los mismos que antes. Decide dónde corren ahora el servicio de estado y su almacenamiento."
+brief_pt = "A sua empresa agora vende só para clientes europeus, e a equipe de segurança dela decide que todo dado de incidente, incluindo as páginas de status, deve ser armazenado e servido a partir de regiões da UE. O dia tranquilo, o boato e a queda do banco de dados são os mesmos de antes. Decida onde o serviço de status e o armazenamento dele rodam agora."
 residency = "eu"

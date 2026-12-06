@@ -4,8 +4,10 @@ set = 6
 difficulty = "easy"
 title = "Event Check-In"
 title_es = "Control de acceso a eventos"
+title_pt = "Check-in de eventos"
 teaches = "Keep the night's valid tickets in a cache sized for all of them, and admit with a conditional write so a copied ticket gets in once"
 teaches_es = "Guardar las entradas válidas de la noche en una caché con sitio para todas, y dar acceso con una escritura condicional para que una entrada copiada entre una sola vez"
+teaches_pt = "Guardar os ingressos válidos da noite em um cache dimensionado para todos eles, e liberar a entrada com uma escrita condicional para que um ingresso copiado entre uma única vez"
 tags = ["caching", "races", "spikes", "read-heavy"]
 # Double admissions need every scan simulated: run the doors-open test (12,000 req/s) unsampled.
 sample_cap = 15000
@@ -21,6 +23,7 @@ budget_usd = 850
 id = "check"
 name = "Check a scanned ticket"
 name_es = "Comprobar una entrada escaneada"
+name_pt = "Verificar um ingresso lido"
 share = 0.5
 route = ["edge?", "compute", "cache?", "datastore"]
 key_space = 3_000_000
@@ -30,6 +33,7 @@ value_kb = 1
 id = "admit"
 name = "Admit at the turnstile"
 name_es = "Dar acceso en el torniquete"
+name_pt = "Liberar na catraca"
 share = 0.5
 route = ["edge?", "compute", "datastore", "datastore:write"]
 key_space = 3_000_000
@@ -39,11 +43,13 @@ contended = { keys = 200, share = 0.05 }
 id = "normal"
 name = "A busy Saturday night"
 name_es = "Un sábado por la noche con mucho movimiento"
+name_pt = "Um sábado à noite movimentado"
 
 [[tests]]
 id = "doors-open"
 name = "The stadium opens its doors"
 name_es = "El estadio abre sus puertas"
+name_pt = "O estádio abre os portões"
 hidden = true
 traffic = { spike = { at = 15, x = 3, for = 30 } }
 pass = { conflicts = 0 }

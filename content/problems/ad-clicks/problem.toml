@@ -4,8 +4,10 @@ set = 2
 difficulty = "hard"
 title = "Ad Click Aggregator"
 title_es = "Agregador de clics en anuncios"
+title_pt = "Agregador de cliques em anúncios"
 teaches = "Count clicks through a stream into in-memory counters, with partitions and consumers for the bursts"
 teaches_es = "Contar clics a través de un stream en contadores en memoria, con particiones y consumidores para los picos"
+teaches_pt = "Contar cliques através de um stream em contadores em memória, com partições e consumidores para os picos"
 tags = ["streams", "partitioning", "caching", "aggregation"]
 
 [nfr]
@@ -18,6 +20,7 @@ budget_usd = 2000
 id = "click"
 name = "Record a click"
 name_es = "Registrar un clic"
+name_pt = "Registrar um clique"
 share = 0.99
 route = ["edge?", "compute", "broker", "worker", "cache:write|datastore:write"]
 key_space = 100_000
@@ -28,6 +31,7 @@ measure = "completion"
 id = "report"
 name = "Read an ad's totals"
 name_es = "Leer los totales de un anuncio"
+name_pt = "Ler os totais de um anúncio"
 share = 0.01
 route = ["edge?", "compute", "cache|datastore"]
 key_space = 100_000
@@ -37,11 +41,13 @@ key_skew = { zipf = 1.1 }
 id = "normal"
 name = "Normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "hot-ad"
 name = "One ad goes viral"
 name_es = "Un anuncio se hace viral"
+name_pt = "Um anúncio viraliza"
 hidden = true
 traffic = { spike = { at = 20, x = 2, for = 20 } }
 key_skew_override = { zipf = 1.8 }
@@ -51,6 +57,7 @@ pass = { p95_ms = 10000 }
 id = "backfill"
 name = "Late events arrive all at once"
 name_es = "Los eventos atrasados llegan de golpe"
+name_pt = "Eventos atrasados chegam de uma vez"
 hidden = true
 traffic = { spike = { at = 20, x = 4, for = 10 } }
 pass = { p95_ms = 30000 }

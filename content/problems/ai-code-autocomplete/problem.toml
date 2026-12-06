@@ -5,8 +5,10 @@ track = "ai"
 difficulty = "hard"
 title = "Code Autocomplete as You Type"
 title_es = "Autocompletado de código mientras escribes"
+title_pt = "Autocompletar código enquanto você digita"
 teaches = "Fit a model call into a keystroke's budget: a small fast model on GPUs with room to spare, a cache that answers repeated prefixes before they reach a GPU, and cards split so the loss of one leaves enough"
 teaches_es = "Hacer caber una llamada a un modelo en el presupuesto de una pulsación: un modelo pequeño y rápido en GPU con margen, una caché que responde a los prefijos repetidos antes de que lleguen a una GPU, y tarjetas repartidas para que la pérdida de una deje suficiente"
+teaches_pt = "Fazer uma chamada a um modelo caber no orçamento de uma tecla: um modelo pequeno e rápido em GPUs com folga, um cache que responde aos prefixos repetidos antes que cheguem a uma GPU, e cartões divididos para que a perda de um deixe o suficiente"
 tags = ["llm", "gpu", "latency", "caching", "capacity", "redundancy"]
 requires = ["infer"]
 
@@ -20,6 +22,7 @@ budget_usd = 7000
 id = "complete"
 name = "Suggest the rest of the line"
 name_es = "Sugerir el resto de la línea"
+name_pt = "Sugerir o resto da linha"
 share = 1.0
 route = ["edge?", "compute", "cache?", "model:chat"]
 key_space = 15000000
@@ -32,11 +35,13 @@ tokens_out = { mean = 10, p95 = 30 }
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "busy"
 name = "A busy hour: four times the typing"
 name_es = "Una hora punta: cuatro veces más tecleo"
+name_pt = "Um horário de pico: quatro vezes mais digitação"
 hidden = true
 duration_s = 90
 traffic = { spike = { at = 20, x = 4, for = 60 } }
@@ -45,6 +50,7 @@ traffic = { spike = { at = 20, x = 4, for = 60 } }
 id = "gpu-lost"
 name = "A GPU card is lost"
 name_es = "Se pierde una tarjeta de GPU"
+name_pt = "Um cartão de GPU é perdido"
 hidden = true
 duration_s = 90
 chaos = [{ kill = { kind = "infer", at = 20, for = 70 } }]

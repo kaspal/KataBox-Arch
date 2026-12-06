@@ -2,20 +2,24 @@
 id = "two-minutes"
 title = "Snapshot in two minutes"
 title_es = "Instantánea en dos minutos"
+title_pt = "Snapshot em dois minutos"
 brief = "The model team now retrains within minutes of spotting a regression, so the urgent snapshot is needed within 2 minutes instead of 30. The budget grows by half to pay for it. Think about how the job's length depends on the executors, which part of the work no extra executor can shorten, and how much margin you leave."
 brief_es = "El equipo de modelos reentrena ahora a los pocos minutos de detectar que un modelo empeora, así que la instantánea urgente hace falta en 2 minutos en vez de 30. El presupuesto crece a la mitad más para pagarlo. Piensa cómo depende la duración del trabajo de los ejecutores, qué parte del trabajo no acorta ningún ejecutor de más y cuánto margen dejas."
+brief_pt = "O time de modelos agora retreina poucos minutos depois de perceber que um modelo piorou, então o snapshot urgente é necessário em até 2 minutos em vez de 30. O orçamento cresce pela metade para pagar por isso. Pense em como a duração do job depende dos executores, em qual parte do trabalho nenhum executor extra consegue encurtar, e em quanta margem você deixa."
 budget_x = 1.5
 
 [[twist.tests]]
 id = "normal"
 name = "Tonight's snapshot"
 name_es = "La instantánea de esta noche"
+name_pt = "O snapshot desta noite"
 duration_s = 960
 
 [[twist.tests]]
 id = "urgent"
 name = "A model regression: retrain now, the snapshot is needed within 2 minutes"
 name_es = "Un modelo empeora: hay que reentrenar ya, y la instantánea hace falta en 2 minutos"
+name_pt = "Um modelo piora: retreine agora, o snapshot é necessário em até 2 minutos"
 hidden = true
 duration_s = 300
 pass = { job_deadline_s = 120 }
@@ -24,7 +28,9 @@ pass = { job_deadline_s = 120 }
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
+title_pt = "Metade do orçamento"
 brief = "The ML platform's budget is halved, and the nodes that would fit it are spot capacity the cloud can take back: in every run, half of any spot executors disappear 30 s in, for five minutes. The nightly and the urgent deadlines don't change. Think about what an interrupted task costs, and how much spare capacity the urgent snapshot needs while half of it is gone."
 brief_es = "Recortan a la mitad el presupuesto de la plataforma de ML, y los nodos que caben en él son capacidad spot que la nube puede reclamar: en cada ejecución, la mitad de los ejecutores spot desaparecen a los 30 s, durante cinco minutos. Los plazos de la noche y de la urgencia no cambian. Piensa qué cuesta una tarea interrumpida, y cuánta capacidad de sobra necesita la instantánea urgente mientras falta la mitad."
+brief_pt = "O orçamento da plataforma de ML é cortado pela metade, e os nós que cabem nele são capacidade spot que a nuvem pode tomar de volta: em toda execução, metade dos executores spot some aos 30 s, por cinco minutos. Os prazos da noite e da urgência não mudam. Pense no que custa uma tarefa interrompida, e em quanta capacidade de sobra o snapshot urgente precisa enquanto metade dela some."
 budget_x = 0.5
 chaos = [{ spot = { kind = "batch", all = true, at = 30, share = 0.5, for = 300 } }]

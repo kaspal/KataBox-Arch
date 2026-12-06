@@ -2,26 +2,32 @@
 id = "eu-logs"
 title = "Logs stay in the EU"
 title_es = "Los logs se quedan en la UE"
+title_pt = "Os logs ficam na UE"
 brief = "Your customers' logs contain personal data, and a new contract says they may be stored and processed only in EU Regions. That covers every copy and every buffer on the way to the archive, not just the archive itself. Check where each card that holds a batch lives."
 brief_es = "Los logs de tus clientes contienen datos personales, y un nuevo contrato dice que solo pueden guardarse y procesarse en regiones de la UE. Eso incluye cada copia y cada búfer camino del archivo, no solo el archivo. Revisa dónde vive cada tarjeta que guarda un lote."
+brief_pt = "Os logs dos seus clientes contêm dados pessoais, e um novo contrato diz que eles só podem ser armazenados e processados em regiões da UE. Isso vale para toda cópia e todo buffer no caminho até o arquivo, não só para o arquivo em si. Confira onde vive cada card que guarda um lote."
 residency = "eu"
 
 [[twist]]
 id = "slow-archive"
 title = "The archive slows down"
 title_es = "El archivo se vuelve lento"
+title_pt = "O arquivo fica lento"
 brief = "Object storage has a bad half-minute, and a new hidden test makes each write to the archive take 250 ms longer for 30 seconds while logs keep arriving at the same rate. Think about how many batches can be in flight at once, what limits that number, and how long the backlog takes to clear."
 brief_es = "El almacenamiento de objetos tiene medio minuto malo, y una nueva prueba oculta hace que cada escritura en el archivo tarde 250 ms más durante 30 segundos mientras los logs siguen llegando al mismo ritmo. Piensa en cuántos lotes pueden estar en curso a la vez, qué limita ese número y cuánto tarda en vaciarse el retraso."
+brief_pt = "O armazenamento de objetos tem meio minuto ruim, e um novo teste oculto faz cada escrita no arquivo levar 250 ms a mais por 30 segundos enquanto os logs continuam chegando no mesmo ritmo. Pense em quantos lotes podem estar em andamento ao mesmo tempo, no que limita esse número, e em quanto tempo a fila acumulada leva para esvaziar."
 
 [[twist.tests]]
 id = "normal"
 name = "Normal day"
 name_es = "Un día normal"
+name_pt = "Dia normal"
 
 [[twist.tests]]
 id = "ingest-surge"
 name = "An incident triples the logs"
 name_es = "Un incidente triplica los logs"
+name_pt = "Um incidente triplica os logs"
 hidden = true
 traffic = { spike = { at = 20, x = 3, for = 10 } }
 pass = { p95_ms = 15000 }
@@ -30,6 +36,7 @@ pass = { p95_ms = 15000 }
 id = "rebalance"
 name = "A consumer dies and the group rebalances"
 name_es = "Cae un consumidor y el grupo se rebalancea"
+name_pt = "Um consumidor morre e o grupo é rebalanceado"
 hidden = true
 duration_s = 120
 chaos = [{ kill = { kind = "worker", at = 20 } }]
@@ -39,6 +46,7 @@ pass = { p95_ms = 15000 }
 id = "slow-archive"
 name = "The archive slows down for 30 s"
 name_es = "El archivo se vuelve lento durante 30 s"
+name_pt = "O arquivo fica lento por 30 s"
 hidden = true
 chaos = [{ latency = { kind = "object", all = true, add_ms = 250, at = 20, for = 30 } }]
 pass = { p95_ms = 15000 }

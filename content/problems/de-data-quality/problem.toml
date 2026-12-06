@@ -5,8 +5,10 @@ track = "de"
 difficulty = "easy"
 title = "Data Quality Checks and Alerts"
 title_es = "Controles de calidad de datos y alertas"
+title_pt = "Verificações de qualidade de dados e alertas"
 teaches = "Partition the lake table by day so the nightly quality checks read only the day they check, not the whole year, and finish inside a short window"
 teaches_es = "Particionar la tabla del lago por día para que los controles de calidad nocturnos lean solo el día que controlan, no el año entero, y terminen dentro de una ventana corta"
+teaches_pt = "Particionar a tabela do lake por dia para que as verificações de qualidade noturnas leiam só o dia que verificam, não o ano inteiro, e terminem dentro de uma janela curta"
 tags = ["batch", "lakehouse", "partitioning", "deadlines", "scheduler"]
 requires = ["batch", "lakehouse"]
 
@@ -30,6 +32,7 @@ p99_ms = 400
 id = "checks"
 name = "Check yesterday's orders"
 name_es = "Controlar los pedidos de ayer"
+name_pt = "Verificar os pedidos de ontem"
 kind = "job"
 share = 0.0
 route = ["datastore:lakehouse", "external:alerting"]
@@ -42,12 +45,14 @@ scan = { gb = 4380, range_share = 0.00274, span_days = 365 }
 id = "normal"
 name = "An ordinary night: the checks have 15 minutes"
 name_es = "Una noche normal: los controles tienen 15 minutos"
+name_pt = "Uma noite normal: as verificações têm 15 minutos"
 duration_s = 1000
 
 [[tests]]
 id = "late-load"
 name = "The load lands late: the checks have 5 minutes"
 name_es = "La carga llega tarde: los controles tienen 5 minutos"
+name_pt = "A carga chega atrasada: as verificações têm 5 minutos"
 hidden = true
 duration_s = 400
 pass = { job_deadline_s = 300 }

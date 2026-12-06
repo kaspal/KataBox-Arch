@@ -4,8 +4,10 @@ set = 6
 difficulty = "easy"
 title = "Read-Heavy Wiki"
 title_es = "Wiki con muchas lecturas"
+title_pt = "Wiki com muitas leituras"
 teaches = "Serve anonymous readers from a CDN, signed-in readers from a cache in front of SQL, and write every edit through to that cache"
 teaches_es = "Servir a los lectores anónimos desde una CDN, a los que han iniciado sesión desde una caché delante de SQL, y escribir cada edición también en esa caché"
+teaches_pt = "Servir os leitores anônimos a partir de uma CDN, os logados a partir de um cache na frente do SQL, e gravar cada edição também nesse cache"
 tags = ["cdn", "caching", "read-heavy", "staleness"]
 # S3 (0.5.0) bounded staleness: a read is stale only if it misses a write more than 5 s old.
 stale_after_s = 5
@@ -21,6 +23,7 @@ budget_usd = 66000
 id = "view"
 name = "Read an article (anonymous)"
 name_es = "Leer un artículo (anónimo)"
+name_pt = "Ler um artigo (anônimo)"
 share = 0.858
 route = ["edge?", "compute", "cache?", "datastore:sql"]
 key_space = 1_000_000
@@ -33,6 +36,7 @@ value_kb = 48
 id = "member-view"
 name = "Read an article (signed in)"
 name_es = "Leer un artículo (con sesión iniciada)"
+name_pt = "Ler um artigo (logado)"
 share = 0.14
 route = ["edge?", "compute", "cache?", "datastore:sql"]
 key_space = 1_000_000
@@ -44,6 +48,7 @@ value_kb = 48
 id = "edit"
 name = "Save an edit"
 name_es = "Guardar una edición"
+name_pt = "Salvar uma edição"
 share = 0.002
 route = ["edge?", "compute", "datastore:write:sql", "cache:write?"]
 key_space = 1_000_000
@@ -55,11 +60,13 @@ value_kb = 48
 id = "normal"
 name = "A normal evening"
 name_es = "Una tarde normal"
+name_pt = "Uma noite normal"
 
 [[tests]]
 id = "breaking"
 name = "A famous person dies"
 name_es = "Muere una persona famosa"
+name_pt = "Uma pessoa famosa morre"
 hidden = true
 traffic = { spike = { at = 15, x = 6, for = 30 } }
 key_skew_override = { zipf = 1.3 }
@@ -68,6 +75,7 @@ key_skew_override = { zipf = 1.3 }
 id = "edit-rush"
 name = "Editors rush to update the story"
 name_es = "Los editores corren a actualizar la noticia"
+name_pt = "Os editores correm para atualizar a notícia"
 hidden = true
 type_multipliers = { edit = 10, member-view = 2 }
 key_skew_override = { zipf = 1.3 }

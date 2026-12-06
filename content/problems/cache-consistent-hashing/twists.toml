@@ -2,8 +2,10 @@
 id = "lose-a-region"
 title = "Lose a Region"
 title_es = "Perder una Región"
+title_pt = "Perder uma região"
 brief = "The store now has to survive a whole Region going dark at peak. When the Region holding the database primary disappears for 30 seconds, every shopper must land somewhere that still works. Think about where a second copy of the data and of the cache should live, what that side must carry alone, and how writes keep going."
 brief_es = "La tienda ahora tiene que sobrevivir a que una Región entera se apague en el pico. Cuando la Región que tiene el primario de la base de datos desaparece durante 30 segundos, todos los compradores tienen que llegar a algún sitio que siga funcionando. Piensa dónde debería vivir una segunda copia de los datos y de la caché, qué tiene que aguantar solo ese lado y cómo siguen funcionando las escrituras."
+brief_pt = "A loja agora precisa sobreviver a uma região inteira apagando no pico. Quando a região que tem o primário do banco de dados some por 30 segundos, cada comprador precisa chegar a algum lugar que ainda funcione. Pense em onde devem ficar uma segunda cópia dos dados e do cache, o que esse lado precisa aguentar sozinho e como as escritas continuam."
 budget_x = 2
 chaos = [{ partition = { zone = "@primary", at = 20, for = 30 } }]
 pass = { error_rate = 0.05, availability = 0.95 }
@@ -12,6 +14,8 @@ pass = { error_rate = 0.05, availability = 0.95 }
 id = "eu-catalog"
 title = "The catalog stays in the EU"
 title_es = "El catálogo se queda en la UE"
+title_pt = "O catálogo fica na UE"
 brief = "The shop moves its business to the EU, and its contracts now say that product data, cached copies included, is stored only in EU Regions. Every read and every update must be served by stores and caches in Regions tagged `eu`. Think about which parts of the design hold a product, even for an hour."
 brief_es = "La tienda traslada su negocio a la UE, y sus contratos ahora dicen que los datos de producto, copias en caché incluidas, se guardan solo en Regiones de la UE. Cada lectura y cada actualización tienen que servirlas almacenes y cachés de Regiones con la etiqueta `eu`. Piensa qué partes del diseño guardan un producto, aunque sea durante una hora."
+brief_pt = "A loja muda o seu negócio para a UE, e os contratos agora dizem que os dados de produto, incluindo as cópias em cache, ficam guardados só em regiões da UE. Cada leitura e cada atualização precisam ser atendidas por armazenamentos e caches em regiões com a tag `eu`. Pense em quais partes do design guardam um produto, mesmo que por uma hora."
 residency = "eu"

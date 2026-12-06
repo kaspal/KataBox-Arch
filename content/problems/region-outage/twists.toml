@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the traffic"
 title_es = "Diez veces el tráfico"
+title_pt = "Dez vezes o tráfego"
 brief = "The app signs a deal with a large telecom, and peak traffic grows to 60,000 requests a second, 6,000 of them updates. The budget grows five times. Reads can be answered in every Region; think about where every write still has to go, how long it holds a slot on the way, and what is left when a Region is gone. With ten times the updates, more of what readers ask for changes while a Region is cut off, so the split test allows up to 30% stale reads."
 brief_es = "La app firma un acuerdo con una gran operadora y el tráfico pico sube a 60 000 peticiones por segundo, 6000 de ellas actualizaciones. El presupuesto crece cinco veces. Las lecturas se pueden responder en cada región; piensa en adónde tiene que ir todavía cada escritura, cuánto tiempo ocupa un hueco por el camino y qué queda cuando falta una región. Con diez veces las actualizaciones, cambia más de lo que piden los lectores mientras una región está aislada, así que la prueba del aislamiento admite hasta un 30 % de lecturas obsoletas."
+brief_pt = "O app fecha um acordo com uma grande operadora de telecomunicações, e o tráfego de pico cresce para 60.000 requisições por segundo, 6.000 delas atualizações. O orçamento cresce cinco vezes. As leituras podem ser respondidas em todas as regiões; pense em para onde cada escrita ainda precisa ir, por quanto tempo ela segura um slot no caminho, e no que sobra quando uma região some. Com dez vezes as atualizações, muda mais daquilo que os leitores pedem enquanto uma região está isolada, então o teste de isolamento permite até 30% de leituras desatualizadas."
 traffic_x = 10
 budget_x = 5
 
@@ -11,11 +13,13 @@ budget_x = 5
 id = "normal"
 name = "Normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[twist.tests]]
 id = "region-lost"
 name = "The primary's region goes dark"
 name_es = "Se apaga la región del primario"
+name_pt = "A região do primário fica fora do ar"
 hidden = true
 duration_s = 120
 chaos = [{ partition = { zone = "@primary", at = 30 } }]
@@ -28,6 +32,7 @@ pass = { error_rate = 0.08, availability = 0.92, p95_ms = 1000 }
 id = "region-split"
 name = "The primary's region is cut off for 20 s"
 name_es = "La región del primario queda aislada 20 s"
+name_pt = "A região do primário fica isolada por 20 s"
 hidden = true
 chaos = [{ split = { zone = "@primary", at = 20, for = 20 } }]
 pass = { error_rate = 0.08, availability = 0.92, p95_ms = 1000, stale_rate = 0.3 }
@@ -36,19 +41,23 @@ pass = { error_rate = 0.08, availability = 0.92, p95_ms = 1000, stale_rate = 0.3
 id = "eu-only"
 title = "Accounts stay in the EU"
 title_es = "Las cuentas se quedan en la UE"
+title_pt = "As contas ficam na UE"
 brief = "The app now serves only European users, and a new regulation says account data may be stored and processed only in EU Regions. A whole Region can still go dark or be cut off. Think about which Regions you can use now, and whether your design still survives losing one. While a Region is cut off, up to 12% of reads may be stale."
 brief_es = "La app ahora atiende solo a usuarios europeos, y una nueva regulación dice que los datos de las cuentas solo pueden guardarse y procesarse en regiones de la UE. Una región entera puede seguir apagándose o quedarse aislada. Piensa en qué regiones puedes usar ahora y si tu diseño sigue sobreviviendo a perder una. Mientras una región está aislada, hasta un 12 % de las lecturas puede estar desactualizado."
+brief_pt = "O app agora atende só usuários europeus, e uma nova regulamentação diz que os dados das contas só podem ser armazenados e processados em regiões da UE. Uma região inteira ainda pode ficar fora do ar ou ficar isolada. Pense em quais regiões você pode usar agora, e se o seu design ainda sobrevive à perda de uma. Enquanto uma região está isolada, até 12% das leituras podem estar desatualizadas."
 residency = "eu"
 
 [[twist.tests]]
 id = "normal"
 name = "Normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[twist.tests]]
 id = "region-lost"
 name = "The primary's region goes dark"
 name_es = "Se apaga la región del primario"
+name_pt = "A região do primário fica fora do ar"
 hidden = true
 duration_s = 120
 chaos = [{ partition = { zone = "@primary", at = 30 } }]
@@ -60,6 +69,7 @@ pass = { error_rate = 0.08, availability = 0.92, p95_ms = 1000 }
 id = "region-split"
 name = "The primary's region is cut off for 20 s"
 name_es = "La región del primario queda aislada 20 s"
+name_pt = "A região do primário fica isolada por 20 s"
 hidden = true
 chaos = [{ split = { zone = "@primary", at = 20, for = 20 } }]
 pass = { error_rate = 0.08, availability = 0.92, p95_ms = 1000, stale_rate = 0.12 }

@@ -3,8 +3,10 @@ number = 3
 outage = "cache-stampede"
 title = "Product pages at peak"
 title_es = "Páginas de producto en la hora punta"
+title_pt = "Páginas de produto no pico"
 brief = "You're on call for the shop's product pages at the evening peak: twenty App Servers, a Redis cache that keeps each product for 30 seconds, and one PostgreSQL database behind it. About 10,000 pages load every second. Watch the dashboard, and when something goes wrong, find out what and fix it."
 brief_es = "Estás de guardia para las páginas de producto de la tienda en la hora punta de la tarde: veinte App Servers, una caché Redis que guarda cada producto 30 segundos y una base de datos PostgreSQL detrás. Cargan unas 10.000 páginas por segundo. Vigila el panel y, cuando algo vaya mal, averigua qué es y arréglalo."
+brief_pt = "Você está de plantão nas páginas de produto da loja no pico da noite: vinte App Servers, um cache Redis que guarda cada produto por 30 segundos e um banco de dados PostgreSQL atrás dele. Cerca de 10.000 páginas carregam a cada segundo. Observe o painel e, quando algo der errado, descubra o que é e corrija."
 runbook = """
 ## Product pages failing
 
@@ -21,6 +23,14 @@ runbook_es = """
 3. Más instancias de la base de datos tardan unos treinta segundos en arrancar y suman unos cientos de consultas por segundo cada una. Frente a toda la carga de lectura sin caché delante, no alcanzan ni de lejos; detrás de una caché que funciona, son el margen que necesita el rellenado. Descartar tráfico rechaza clientes y deja la base de datos muy por encima de su límite igualmente.
 4. Reiniciar la caché lleva unos segundos y la trae de vuelta vacía: espera una estampida corta mientras se vuelven a consultar los productos populares. Los productos que se consultan juntos caducan juntos, así que la misma estampida vuelve un TTL (30 s) después, más pequeña, salvo que la base de datos tenga margen para ella.
 """
+runbook_pt = """
+## Páginas de produto falhando
+
+1. Olhe o cartão do banco de dados. Uma consulta de produto leva cerca de 200 ms, então o banco de dados consegue responder umas 500 por segundo, um vigésimo do pico. Ele só aguenta porque o cache responde quase todas as páginas. Se de repente ele estiver lotado, pergunte por que tantas leituras chegam até ele.
+2. Olhe o cartão do cache. Ele está respondendo? Um cache fora do ar ou vazio manda todos os carregamentos de página para o banco de dados de uma vez.
+3. Mais instâncias do banco de dados levam cerca de trinta segundos para iniciar e somam algumas centenas de consultas por segundo cada uma. Contra toda a carga de leitura sem cache na frente, isso não chega nem perto; atrás de um cache que funciona, é a folga de que o reabastecimento precisa. Descartar tráfego recusa clientes e ainda deixa o banco de dados muito acima do limite.
+4. Reiniciar o cache leva alguns segundos e o traz de volta vazio: espere um stampede curto enquanto os produtos populares são buscados de novo. Produtos buscados juntos expiram juntos, então o mesmo stampede volta um TTL (30 s) depois, menor, a menos que o banco de dados tenha folga para ele.
+"""
 duration_s = 150
 onset_from_s = 20
 onset_to_s = 45
@@ -34,6 +44,7 @@ kill = { kind = "cache", at = 0 }
 id = "errors"
 name = "Error rate above 5%"
 name_es = "Tasa de errores por encima del 5 %"
+name_pt = "Taxa de erros acima de 5%"
 metric = "error_rate"
 above = 0.05
 for_s = 3
@@ -42,6 +53,7 @@ for_s = 3
 id = "db-busy"
 name = "Database above 90% busy"
 name_es = "Base de datos por encima del 90 % de ocupación"
+name_pt = "Banco de dados acima de 90% de ocupação"
 metric = "busy"
 kind = "sql"
 above = 0.9
@@ -51,6 +63,7 @@ for_s = 5
 id = "slow"
 name = "p95 above 100 ms"
 name_es = "p95 por encima de 100 ms"
+name_pt = "p95 acima de 100 ms"
 metric = "p95_ms"
 above = 100
 for_s = 5
@@ -59,6 +72,7 @@ for_s = 5
 id = "restart-cache"
 name = "Restart the cache"
 name_es = "Reiniciar la caché"
+name_pt = "Reiniciar o cache"
 do = "end"
 incident = 0
 delay_s = 5
@@ -67,6 +81,7 @@ delay_s = 5
 id = "scale-db"
 name = "Triple the database instances"
 name_es = "Triplicar las instancias de la base de datos"
+name_pt = "Triplicar as instâncias do banco de dados"
 do = "scale"
 kind = "sql"
 x = 3
@@ -76,6 +91,7 @@ delay_s = 30
 id = "scale-app"
 name = "Double the App Servers"
 name_es = "Duplicar los App Servers"
+name_pt = "Dobrar os App Servers"
 do = "scale"
 kind = "app"
 x = 2
@@ -85,5 +101,6 @@ delay_s = 30
 id = "shed"
 name = "Shed 50% of the traffic"
 name_es = "Descartar el 50 % del tráfico"
+name_pt = "Descartar 50% do tráfego"
 do = "shed"
 share = 0.5

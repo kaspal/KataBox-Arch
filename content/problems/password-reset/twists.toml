@@ -2,14 +2,18 @@
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
+title_pt = "Metade do orçamento"
 brief = "The identity team's budget is halved to $600 a month, and every goal and hidden test stays the same. Look at what each card actually does all day: how much of its time is real work and how much is waiting on the network, and what you are paying for that waiting."
 brief_es = "El presupuesto del equipo de identidad se reduce a la mitad, a 600 $ al mes, y todos los objetivos y pruebas ocultas siguen igual. Mira qué hace de verdad cada tarjeta durante el día: cuánto de su tiempo es trabajo real y cuánto es esperar a la red, y cuánto estás pagando por esa espera."
+brief_pt = "O orçamento da equipe de identidade é cortado pela metade, para US$ 600 por mês, e todos os objetivos e testes ocultos continuam iguais. Veja o que cada card realmente faz o dia inteiro: quanto do tempo dele é trabalho de verdade e quanto é espera pela rede, e o que você está pagando por essa espera."
 budget_x = 0.5
 
 [[twist]]
 id = "eu-accounts"
 title = "Accounts stay in the EU"
 title_es = "Las cuentas se quedan en la UE"
+title_pt = "As contas ficam na UE"
 brief = "Your users are now all in Europe, and a new privacy rule says reset tokens, account records and the queued emails that carry them may be stored and processed only in EU Regions. A queued email holds a token too. Check where each card that holds one lives."
 brief_es = "Ahora todos tus usuarios están en Europa, y una nueva norma de privacidad dice que los tokens de restablecimiento, los registros de las cuentas y los correos en cola que los llevan solo pueden guardarse y procesarse en regiones de la UE. Un correo en cola también guarda un token. Revisa dónde vive cada tarjeta que guarda uno."
+brief_pt = "Todos os seus usuários agora estão na Europa, e uma nova regra de privacidade diz que os tokens de redefinição, os registros das contas e os e-mails em fila que os carregam só podem ser armazenados e processados em regiões da UE. Um e-mail em fila também guarda um token. Verifique onde fica cada card que guarda um."
 residency = "eu"

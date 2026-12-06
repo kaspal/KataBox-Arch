@@ -5,8 +5,10 @@ track = "de"
 difficulty = "medium"
 title = "Real-Time Product Metrics"
 title_es = "Métricas de producto en tiempo real"
+title_pt = "Métricas de produto em tempo real"
 teaches = "Count app events in event-time windows, and size the allowed lateness for phones that send their events late"
 teaches_es = "Contar eventos de una app en ventanas de tiempo de evento, y dimensionar el retraso permitido para los móviles que envían tarde"
+teaches_pt = "Contar eventos de um app em janelas de tempo de evento, e dimensionar o atraso permitido para os celulares que enviam os seus eventos atrasados"
 tags = ["streaming", "windows", "late-data", "time-series"]
 requires = ["streamproc"]
 
@@ -21,6 +23,7 @@ budget_usd = 2100
 id = "web"
 name = "An event from the web app"
 name_es = "Un evento de la app web"
+name_pt = "Um evento do app web"
 share = 0.97
 route = ["edge?", "compute", "broker", "worker:streamproc"]
 key_space = 20000
@@ -31,6 +34,7 @@ event_delay = { median_ms = 300, p99_ms = 3000 }
 id = "mobile"
 name = "An event from the mobile app"
 name_es = "Un evento de la app móvil"
+name_pt = "Um evento do app móvel"
 share = 0.02
 route = ["edge?", "compute", "broker", "worker:streamproc"]
 key_space = 20000
@@ -41,6 +45,7 @@ event_delay = { median_ms = 5000, p99_ms = 120000 }
 id = "dashboard"
 name = "Open the live metrics dashboard"
 name_es = "Abrir el panel de métricas en vivo"
+name_pt = "Abrir o dashboard de métricas ao vivo"
 share = 0.01
 route = ["edge?", "compute", "datastore:tsdb"]
 key_space = 20000
@@ -49,11 +54,13 @@ key_space = 20000
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "phones-online"
 name = "Phones come back online: 20 times the mobile events"
 name_es = "Los móviles recuperan la conexión: 20 veces los eventos móviles"
+name_pt = "Os celulares voltam a ficar online: 20 vezes os eventos móveis"
 hidden = true
 type_multipliers = { mobile = 20 }
 
@@ -61,6 +68,7 @@ type_multipliers = { mobile = 20 }
 id = "launch"
 name = "Launch day: 3 times the events for 40 s"
 name_es = "Día de lanzamiento: 3 veces los eventos durante 40 s"
+name_pt = "Dia de lançamento: 3 vezes os eventos por 40 s"
 hidden = true
 duration_s = 90
 traffic = { spike = { at = 20, x = 3, for = 40 } }

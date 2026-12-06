@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the stores"
 title_es = "Diez veces las tiendas"
+title_pt = "Dez vezes as lojas"
 brief = "The chain buys a competitor and its stores join the same stock system: ten times the stock checks and ten times the sales and deliveries. The weekend sale still brings twenty times the changes. Think about which single cards every check and every change pass through, and which of them can't simply be given more instances."
 brief_es = "La cadena compra a un competidor y sus tiendas se suman al mismo sistema de stock: diez veces las consultas y diez veces las ventas y las entregas. Las rebajas de fin de semana siguen trayendo veinte veces los cambios. Piensa por qué tarjetas únicas pasan todas las consultas y todos los cambios, y a cuáles no basta con darles más instancias."
+brief_pt = "A rede compra um concorrente e as lojas dele entram no mesmo sistema de estoque: dez vezes as consultas de estoque e dez vezes as vendas e entregas. A promoção de fim de semana ainda traz vinte vezes as mudanças. Pense em por quais cards únicos passam toda consulta e toda mudança, e a quais deles não basta simplesmente dar mais instâncias."
 traffic_x = 10
 budget_x = 6
 
@@ -11,6 +13,8 @@ budget_x = 6
 id = "eu-only"
 title = "EU data stays in the EU"
 title_es = "Los datos de la UE se quedan en la UE"
+title_pt = "Dados da UE ficam na UE"
 brief = "The chain opens its first stores in Europe, and their stock and sales data may only be stored and processed in EU Regions. Every check and every change must keep its data in Regions tagged eu, through the database, the change stream and the read model. Think about where each card lives, not only what it does."
 brief_es = "La cadena abre sus primeras tiendas en Europa, y sus datos de stock y de ventas solo pueden guardarse y procesarse en regiones de la UE. Cada consulta y cada cambio deben mantener sus datos en regiones etiquetadas eu, a través de la base de datos, el stream de cambios y el modelo de lectura. Piensa dónde vive cada tarjeta, no solo qué hace."
+brief_pt = "A rede abre suas primeiras lojas na Europa, e os dados de estoque e de vendas delas só podem ser guardados e processados em regiões da UE. Toda consulta e toda mudança precisam manter seus dados em regiões marcadas com eu, passando pelo banco de dados, pelo stream de mudanças e pelo modelo de leitura. Pense em onde cada card fica, não só no que ele faz."
 residency = "eu"

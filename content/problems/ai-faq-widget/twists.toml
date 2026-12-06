@@ -2,27 +2,33 @@
 id = "model-limit-cut"
 title = "The model provider cuts your limit"
 title_es = "El proveedor del modelo te recorta el límite"
+title_pt = "O provedor do modelo corta o seu limite"
 brief = "Twenty seconds in, the model provider cuts the shared account to 20,000 tokens a minute for a full minute. The cache still answers the near-repeats, but every other question on a thousand sites now comes back refused. Think about where those questions could still be answered, and what asks again before a visitor sees an error."
 brief_es = "A los veinte segundos, el proveedor del modelo recorta la cuenta compartida a 20.000 tokens por minuto durante un minuto entero. La caché sigue respondiendo las casi repeticiones, pero cualquier otra pregunta de mil sitios vuelve ahora rechazada. Piensa dónde podrían responderse todavía esas preguntas, y qué vuelve a preguntar antes de que un visitante vea un error."
+brief_pt = "Aos vinte segundos, o provedor do modelo corta a conta compartilhada para 20.000 tokens por minuto durante um minuto inteiro. O cache ainda responde as quase repetições, mas qualquer outra pergunta de mil sites agora volta recusada. Pense em onde essas perguntas ainda poderiam ser respondidas, e no que pergunta de novo antes de um visitante ver um erro."
 chaos = [{ model_rate = { kind = "infer", same_flavour = true, at = 20, for = 60, tpm = 20000 } }]
 
 [[twist]]
 id = "viral-site"
 title = "The busiest site goes viral"
 title_es = "El sitio con más tráfico se hace viral"
+title_pt = "O site com mais tráfego viraliza"
 brief = "The busiest customer's product goes viral, and its visitors now ask eight times as many questions as before, all real. The flooding script hasn't gone away either. A limit per site that stops a script can also turn away a customer's genuine visitors. Think about a limit that fits both, and what the shared model account must hold if you raise it."
 brief_es = "El producto del cliente con más tráfico se hace viral, y sus visitantes ahora hacen ocho veces más preguntas que antes, todas reales. El script que inunda tampoco se ha ido. Un límite por sitio que frena un script también puede rechazar a los visitantes legítimos de un cliente. Piensa en un límite que sirva para los dos casos, y en lo que debe aguantar la cuenta compartida del modelo si lo subes."
+brief_pt = "O produto do cliente com mais tráfego viraliza, e os visitantes dele agora fazem oito vezes mais perguntas do que antes, todas reais. O script que inunda também não foi embora. Um limite por site que barra um script também pode recusar os visitantes legítimos de um cliente. Pense em um limite que sirva para os dois casos, e no que a conta compartilhada do modelo precisa aguentar se você o aumentar."
 
 [[twist.tests]]
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 duration_s = 120
 
 [[twist.tests]]
 id = "viral"
 name = "The busiest site gets eight times its questions"
 name_es = "El sitio con más tráfico recibe ocho veces sus preguntas"
+name_pt = "O site com mais tráfego recebe oito vezes as suas perguntas"
 duration_s = 120
 type_multipliers = { big-site = 8 }
 pass = { error_rate = 0.02, availability = 0.98 }
@@ -31,6 +37,7 @@ pass = { error_rate = 0.02, availability = 0.98 }
 id = "viral-flood"
 name = "The busiest site goes viral while a script floods another"
 name_es = "El sitio con más tráfico se hace viral mientras un script inunda otro"
+name_pt = "O site com mais tráfego viraliza enquanto um script inunda outro"
 duration_s = 120
 type_multipliers = { big-site = 8, flood = 60 }
 pass = { error_rate = 0.02, availability = 0.98 }

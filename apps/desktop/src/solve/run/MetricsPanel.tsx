@@ -2,6 +2,7 @@
 // Every value is text; colour only reinforces it (CLAUDE.md).
 import { useTranslation } from "react-i18next";
 import { percentileLabel } from "@/lib/format";
+import { contentLang, pick } from "@/lib/lang";
 import { useProblemMode } from "@/solve/problem/context";
 import { flavourName } from "@/solve/registry";
 import { useEditor } from "@/solve/store";
@@ -66,7 +67,7 @@ export function MetricsPanel() {
       <p className="text-xs text-muted-foreground">{t("metrics.lastSecond")}</p>
       {playingTest && (
         <p className="text-xs text-muted-foreground" data-testid="cost-test">
-          {t("metrics.costTest", { name: i18n.language.startsWith("es") ? playingTest.name_es : playingTest.name })}
+          {t("metrics.costTest", { name: pick(contentLang(i18n.language), playingTest.name, playingTest.name_es, playingTest.name_pt) })}
         </p>
       )}
       {series.length > 1 && (

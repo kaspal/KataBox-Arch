@@ -4,8 +4,10 @@ set = 1
 difficulty = "easy"
 title = "Pastebin"
 title_es = "Pastebin"
+title_pt = "Pastebin"
 teaches = "Blobs belong in object storage; caching reads"
 teaches_es = "Los blobs van al almacenamiento de objetos; caché de lecturas"
+teaches_pt = "Blobs pertencem ao armazenamento de objetos; cache de leituras"
 tags = ["object-storage", "caching", "write-heavy"]
 
 [nfr]
@@ -19,6 +21,7 @@ budget_usd = 8000
 id = "read"
 name = "Read a paste"
 name_es = "Leer un paste"
+name_pt = "Ler um paste"
 share = 0.85
 route = ["edge?", "compute", "cache?", "datastore"]
 key_space = 5_000_000
@@ -28,6 +31,7 @@ key_skew = { zipf = 1.0 }
 id = "create"
 name = "Create a paste (up to 1 MB)"
 name_es = "Crear un paste (hasta 1 MB)"
+name_pt = "Criar um paste (até 1 MB)"
 share = 0.15
 route = ["edge?", "compute", "datastore:write"]
 key_space = 5_000_000
@@ -37,11 +41,13 @@ payload_kb = 1024
 id = "normal"
 name = "Normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "paste-burst"
 name = "A burst of large pastes"
 name_es = "Una ráfaga de pastes grandes"
+name_pt = "Uma rajada de pastes grandes"
 hidden = true
 type_multipliers = { create = 5 }
 
@@ -49,6 +55,7 @@ type_multipliers = { create = 5 }
 id = "cold-cache"
 name = "Cold cache after a restart"
 name_es = "Caché fría tras un reinicio"
+name_pt = "Cache frio depois de um reinício"
 hidden = true
 cold_caches = true
 

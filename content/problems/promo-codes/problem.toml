@@ -4,8 +4,10 @@ set = 3
 difficulty = "easy"
 title = "Promo Codes"
 title_es = "Códigos promocionales"
+title_pt = "Cupons promocionais"
 teaches = "Cache the code lookups, make the limited redeem a conditional write, and keep a replica ready for the primary's failure"
 teaches_es = "Cachear la consulta de códigos, hacer del canje limitado una escritura condicional y tener una réplica lista para cuando falle la primaria"
+teaches_pt = "Pôr em cache as consultas de cupons, fazer do resgate limitado uma escrita condicional e manter uma réplica pronta para a falha do primário"
 tags = ["caching", "races", "failover", "read-heavy"]
 
 [nfr]
@@ -18,6 +20,7 @@ budget_usd = 1000
 id = "validate"
 name = "Check a code at checkout"
 name_es = "Comprobar un código al pagar"
+name_pt = "Verificar um cupom no checkout"
 share = 0.95
 route = ["edge?", "compute", "cache?", "datastore"]
 key_space = 5000
@@ -27,6 +30,7 @@ key_skew = { zipf = 1.0 }
 id = "redeem"
 name = "Redeem a code with limited uses"
 name_es = "Canjear un código de usos limitados"
+name_pt = "Resgatar um cupom de usos limitados"
 share = 0.05
 route = ["edge?", "compute", "datastore", "datastore:write"]
 key_space = 5000
@@ -36,11 +40,13 @@ contended = { keys = 1, share = 0.3 }
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "influencer"
 name = "An influencer shares a code"
 name_es = "Una influencer comparte un código"
+name_pt = "Uma influenciadora compartilha um cupom"
 hidden = true
 traffic = { spike = { at = 15, x = 6, for = 30 } }
 pass = { conflicts = 0 }
@@ -49,6 +55,7 @@ pass = { conflicts = 0 }
 id = "db-failover"
 name = "The database primary fails"
 name_es = "Falla la primaria de la base de datos"
+name_pt = "O primário do banco de dados falha"
 hidden = true
 chaos = [{ kill = { kind = "sql", role = "primary", at = 20 } }]
 pass = { error_rate = 0.02, availability = 0.98 }

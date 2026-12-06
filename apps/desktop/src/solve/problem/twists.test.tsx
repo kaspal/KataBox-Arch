@@ -12,8 +12,10 @@ const twist = (locked: boolean, status: string | null) => ({
   id: "url-shortener~ten-x",
   title: "Ten times the traffic",
   title_es: "Diez veces el tráfico",
+  title_pt: null,
   brief: locked ? null : "A partner embeds your links.",
   brief_es: locked ? null : "Un socio inserta tus enlaces.",
+  brief_pt: null,
   locked,
   status,
 });

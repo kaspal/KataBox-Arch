@@ -250,7 +250,7 @@ function HistoryTab() {
   const h = history.data ?? { runs: [], lessons: [], interviews: [] };
   const problemTitle = (id: string) => {
     const p = problems.data?.find((x) => x.id === id);
-    return p ? (lang === "es" ? p.title_es : p.title_en) : id;
+    return p ? pick(lang, p.title_en, p.title_es, p.title_pt) : id;
   };
   const sampleTitle = (id: string) => {
     const s = samples.data?.find((x) => x.id === id);

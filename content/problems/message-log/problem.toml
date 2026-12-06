@@ -4,8 +4,10 @@ set = 5
 difficulty = "hard"
 title = "Build Your Own Message Log"
 title_es = "Construye tu propio log de mensajes"
+title_pt = "Construa seu próprio log de mensagens"
 teaches = "A partitioned log reads one message per partition at a time: size the partitions above the consumers you will need, and keep the session timeout short so a crashed consumer doesn't freeze its partitions"
 teaches_es = "Un log particionado lee un mensaje por partición a la vez: dimensiona las particiones por encima de los consumidores que vas a necesitar, y mantén corto el session timeout para que un consumidor caído no congele sus particiones"
+teaches_pt = "Um log particionado lê uma mensagem por partição por vez: dimensione as partições acima dos consumidores de que você vai precisar, e mantenha o timeout de sessão curto para que um consumidor caído não congele suas partições"
 tags = ["streams", "partitioning", "leases", "workers"]
 
 challenge_ratio = 0.65
@@ -19,6 +21,7 @@ budget_usd = 1900
 id = "event"
 name = "Append an account event and apply it to the ledger"
 name_es = "Añadir un evento de cuenta y aplicarlo al libro mayor"
+name_pt = "Acrescentar um evento de conta e aplicá-lo ao livro-razão"
 share = 1.0
 route = ["edge?", "compute", "broker:stream", "worker", "datastore:write"]
 key_space = 1000000
@@ -28,11 +31,13 @@ measure = "completion"
 id = "normal"
 name = "A normal hour"
 name_es = "Una hora normal"
+name_pt = "Uma hora normal"
 
 [[tests]]
 id = "surge"
 name = "Payday: two and a half times the events"
 name_es = "Día de cobro: dos veces y media los eventos"
+name_pt = "Dia de pagamento: duas vezes e meia os eventos"
 duration_s = 90
 traffic = { spike = { at = 20, x = 2.5, for = 40 } }
 
@@ -40,6 +45,7 @@ traffic = { spike = { at = 20, x = 2.5, for = 40 } }
 id = "crash-at-peak"
 name = "The consumers crash and restart at the payday peak"
 name_es = "Los consumidores se caen y reinician en el pico del día de cobro"
+name_pt = "Os consumidores caem e reiniciam no pico do dia de pagamento"
 hidden = true
 duration_s = 120
 traffic = { spike = { at = 20, x = 2.5, for = 40 } }

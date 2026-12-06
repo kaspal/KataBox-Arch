@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the traffic"
 title_es = "Diez veces el tráfico"
+title_pt = "Dez vezes o tráfego"
 brief = "Your weather widget is now built into a popular phone, and peak traffic grows to 200,000 requests a second. The provider's limit stays at 200 calls a second, and the budget grows six times. Work out which parts of the load grow with your users and which only with the number of cities, and how much a single cache card can answer."
 brief_es = "Tu widget del tiempo ahora viene integrado en un teléfono popular y el tráfico pico sube a 200 000 peticiones por segundo. El límite del proveedor sigue en 200 llamadas por segundo y el presupuesto crece seis veces. Averigua qué partes de la carga crecen con tus usuarios y cuáles solo con el número de ciudades, y cuánto puede responder una sola tarjeta de caché."
+brief_pt = "O seu widget de clima agora vem embutido em um celular popular, e o tráfego de pico cresce para 200.000 requisições por segundo. O limite do provedor continua em 200 chamadas por segundo, e o orçamento cresce seis vezes. Descubra quais partes da carga crescem com os seus usuários e quais só com o número de cidades, e quanto um único card de cache consegue responder."
 traffic_x = 10
 budget_x = 6
 
@@ -11,6 +13,8 @@ budget_x = 6
 id = "eu-data"
 title = "Forecasts stay in the EU"
 title_es = "Las previsiones se quedan en la UE"
+title_pt = "As previsões ficam na UE"
 brief = "You sign a deal with a European broadcaster, and its contract says every request and every cached copy may be stored and processed only in EU Regions. The provider is outside your control; everything you run is not. Check where each card that holds a forecast lives."
 brief_es = "Firmas un acuerdo con una cadena europea, y su contrato dice que cada petición y cada copia en caché solo pueden guardarse y procesarse en regiones de la UE. El proveedor no está bajo tu control; todo lo que tú ejecutas, sí. Revisa dónde vive cada tarjeta que guarda una previsión."
+brief_pt = "Você fecha um acordo com uma emissora europeia, e o contrato dela diz que toda requisição e toda cópia em cache só podem ser guardadas e processadas em regiões da UE. O provedor está fora do seu controle; tudo o que você roda, não. Verifique onde fica cada card que guarda uma previsão."
 residency = "eu"

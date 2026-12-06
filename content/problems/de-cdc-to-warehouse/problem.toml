@@ -5,8 +5,10 @@ track = "de"
 difficulty = "medium"
 title = "Orders Into the Warehouse"
 title_es = "Pedidos hacia el almacén de datos"
+title_pt = "Pedidos para o data warehouse"
 teaches = "Copy every database change to the warehouse with change data capture through a stream, with enough parallel loaders for a burst and for a slow warehouse"
 teaches_es = "Copiar cada cambio de la base de datos al almacén de datos con captura de cambios a través de un stream, con suficientes cargadores en paralelo para un pico y para un almacén lento"
+teaches_pt = "Copiar cada alteração do banco de dados para o warehouse com captura de dados de alteração por meio de um stream, com carregadores paralelos suficientes para um pico e para um warehouse lento"
 tags = ["cdc", "streams", "data-warehouse", "freshness"]
 requires = ["warehouse"]
 
@@ -21,6 +23,7 @@ budget_usd = 7900
 id = "change"
 name = "Change an order"
 name_es = "Cambiar un pedido"
+name_pt = "Alterar um pedido"
 share = 1.0
 route = ["edge?", "compute", "datastore:write:sql", "cdc", "worker", "datastore:write:warehouse"]
 key_space = 1_000_000
@@ -30,11 +33,13 @@ measure = "completion"
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "write-burst"
 name = "A flash sale: 3 times the changes for 30 s"
 name_es = "Una venta flash: 3 veces los cambios durante 30 s"
+name_pt = "Uma venda relâmpago: 3 vezes as alterações durante 30 s"
 hidden = true
 duration_s = 90
 traffic = { spike = { at = 20, x = 3, for = 30 } }
@@ -43,6 +48,7 @@ traffic = { spike = { at = 20, x = 3, for = 30 } }
 id = "slow-warehouse"
 name = "The warehouse slows down: every write takes 1.5 s longer for 30 s"
 name_es = "El almacén de datos se ralentiza: cada escritura tarda 1,5 s más durante 30 s"
+name_pt = "O warehouse fica lento: cada escrita leva 1,5 s a mais durante 30 s"
 hidden = true
 duration_s = 90
 chaos = [{ latency = { kind = "warehouse", all = true, at = 20, for = 30, add_ms = 1500 } }]

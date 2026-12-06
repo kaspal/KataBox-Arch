@@ -2,27 +2,33 @@
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
+title_pt = "Metade do orçamento"
 brief = "Finance halves the billing pipeline's budget, to $2,450 a month. The ledger must still count every event exactly once, through the same crash and the same retry storm. Think about which guarantees cost money and which cost nothing, and how much spare capacity the storm really needs."
 brief_es = "Finanzas reduce a la mitad el presupuesto del pipeline de facturación, hasta 2450 $ al mes. El libro mayor debe seguir contando cada evento exactamente una vez, con la misma caída y la misma tormenta de reintentos. Piensa qué garantías cuestan dinero y cuáles no cuestan nada, y cuánta capacidad de sobra necesita de verdad la tormenta."
+brief_pt = "O financeiro corta o orçamento do pipeline de faturamento pela metade, para US$ 2.450 por mês. O livro-razão ainda precisa contar cada evento exatamente uma vez, com a mesma queda e a mesma tempestade de novas tentativas. Pense em quais garantias custam dinheiro e quais não custam nada, e quanta capacidade de sobra a tempestade realmente precisa."
 budget_x = 0.5
 
 [[twist]]
 id = "long-storm"
 title = "A longer, bigger storm"
 title_es = "Una tormenta más larga y mayor"
+title_pt = "Uma tempestade mais longa e maior"
 brief = "A payment provider's outage ends, and every merchant retries at once: four times the events for a whole minute, and the stream processor crashes in the middle of it. Nothing may be lost or counted twice, and the ledger must still catch up in time. Finance allows the budget to grow to $8,575 a month for it. Think about how big the backlog gets, and how fast the pipeline can drain it."
 brief_es = "Termina la caída de un proveedor de pagos y todos los comercios reintentan a la vez: cuatro veces los eventos durante un minuto entero, y el procesador de streams se cae en medio. No se puede perder ni contar dos veces nada, y el libro mayor debe ponerse al día a tiempo. Finanzas permite que el presupuesto suba hasta 8575 $ al mes para ello. Piensa cuánto crece la cola y lo rápido que el pipeline puede vaciarla."
+brief_pt = "A queda de um provedor de pagamentos termina, e todos os lojistas fazem novas tentativas ao mesmo tempo: quatro vezes os eventos por um minuto inteiro, e o processador de streams cai no meio. Nada pode ser perdido nem contado duas vezes, e o livro-razão ainda precisa se atualizar a tempo. O financeiro permite que o orçamento suba para US$ 8.575 por mês para isso. Pense em quanto a fila acumulada cresce, e em quão rápido o pipeline consegue esvaziá-la."
 budget_x = 1.75
 
 [[twist.tests]]
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[twist.tests]]
 id = "crash"
 name = "The stream processor crashes"
 name_es = "El procesador de streams se cae"
+name_pt = "O processador de streams cai"
 hidden = true
 duration_s = 120
 chaos = [{ kill = { kind = "streamproc", at = 50, for = 10 } }]
@@ -31,6 +37,7 @@ chaos = [{ kill = { kind = "streamproc", at = 50, for = 10 } }]
 id = "long-storm"
 name = "A long retry storm: 4 times the events for 60 s, and the processor crashes in the middle"
 name_es = "Una tormenta de reintentos larga: 4 veces los eventos durante 60 s, y el procesador se cae en medio"
+name_pt = "Uma tempestade de novas tentativas longa: 4 vezes os eventos por 60 s, e o processador cai no meio"
 hidden = true
 duration_s = 150
 traffic = { spike = { at = 30, x = 4, for = 60 } }

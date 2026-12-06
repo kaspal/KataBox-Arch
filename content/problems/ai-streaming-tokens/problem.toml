@@ -5,8 +5,10 @@ track = "ai"
 difficulty = "hard"
 title = "Streaming Tokens to 1M Users"
 title_es = "Enviar tokens en streaming a 1 millón de usuarios"
+title_pt = "Tokens em streaming para 1 milhão de usuários"
 teaches = "Size a self-hosted LLM fleet for the time to first token at the evening peak: a message waits only when every batch slot is busy, so keep slots free at the peak, and give the gateways and App Servers room for every stream they hold"
 teaches_es = "Dimensionar una flota de LLM propia para el tiempo hasta el primer token en el pico de la tarde: un mensaje solo espera cuando todos los huecos del lote están ocupados, así que mantén huecos libres en el pico, y da a las pasarelas y a los Servidores de aplicaciones sitio para cada stream que mantienen"
+teaches_pt = "Dimensionar uma frota de LLM própria para o tempo até o primeiro token no pico da noite: uma mensagem só espera quando todos os slots do lote estão ocupados, então mantenha slots livres no pico, e dê aos gateways e aos App Servers espaço para cada stream que eles mantêm"
 tags = ["llm", "gpu", "batching", "capacity", "websockets"]
 requires = ["infer", "ws"]
 
@@ -20,6 +22,7 @@ budget_usd = 28000
 id = "open"
 name = "Users with the assistant open"
 name_es = "Usuarios con el asistente abierto"
+name_pt = "Usuários com o assistente aberto"
 share = 0.0
 kind = "connection"
 route = ["edge"]
@@ -29,6 +32,7 @@ connected = 1000000
 id = "message"
 name = "Send a message and stream the answer"
 name_es = "Enviar un mensaje y recibir la respuesta en streaming"
+name_pt = "Enviar uma mensagem e receber a resposta em streaming"
 share = 1.0
 route = ["edge:ws", "compute", "model:chat"]
 key_space = 1000000
@@ -39,11 +43,13 @@ tokens_out = { mean = 300, p95 = 700 }
 id = "normal"
 name = "A normal evening"
 name_es = "Una tarde normal"
+name_pt = "Uma noite normal"
 
 [[tests]]
 id = "peak"
 name = "The evening peak: 1.5 times the messages for 3 minutes"
 name_es = "El pico de la tarde: 1,5 veces los mensajes durante 3 minutos"
+name_pt = "O pico da noite: 1,5 vez as mensagens durante 3 minutos"
 hidden = true
 duration_s = 210
 traffic = { spike = { at = 20, x = 1.5, for = 180 } }

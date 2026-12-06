@@ -2,8 +2,10 @@
 id = "lose-region"
 title = "Lose a Region"
 title_es = "Perder una región"
+title_pt = "Perder uma região"
 brief = "Twenty seconds into every test, the cloud Region that holds your tags database's primary goes dark for 30 seconds, in the middle of a rollout too. Nodes keep pulling layers and resolving tags, and CI keeps pushing. Think about which requests the edge can still answer on its own, where second copies of the tags and the layers live, and how the edge reaches the Region that is still up."
 brief_es = "A los veinte segundos de cada prueba, la región de la nube que guarda el primario de tu base de datos de etiquetas se apaga durante 30 segundos, también en pleno despliegue. Los nodos siguen descargando capas y resolviendo etiquetas, y la CI sigue subiendo. Piensa en qué peticiones puede seguir respondiendo el borde por sí solo, dónde viven las segundas copias de las etiquetas y de las capas, y cómo llega el borde a la región que sigue en pie."
+brief_pt = "Vinte segundos depois do início de cada teste, a região de nuvem que guarda o primário do seu banco de dados de tags fica fora do ar por 30 segundos, inclusive no meio de uma implantação. Os nós continuam baixando camadas e resolvendo tags, e a CI continua enviando. Pense em quais requisições a borda ainda consegue responder sozinha, onde ficam as segundas cópias das tags e das camadas, e como a borda chega à região que continua no ar."
 budget_x = 2
 chaos = [{ partition = { zone = "@primary", at = 20, for = 30 } }]
 pass = { error_rate = 0.03, availability = 0.97 }
@@ -12,7 +14,9 @@ pass = { error_rate = 0.03, availability = 0.97 }
 id = "ten-x"
 title = "Ten times the traffic"
 title_es = "Diez veces el tráfico"
+title_pt = "Dez vezes o tráfego"
 brief = "The registry becomes the company's only source of images: ten times the pulls, tag lookups and pushes on a normal day, and a rollout ten times as large. The edge still answers most pulls, but every miss, every tag lookup and every push goes through to the origin. Work out what reaches the origin during a cold rollout at this size, and which line of the bill grows fastest."
 brief_es = "El registro pasa a ser la única fuente de imágenes de la empresa: diez veces las descargas, las consultas de etiquetas y las subidas en un día normal, y un despliegue diez veces mayor. El borde sigue respondiendo la mayoría de las descargas, pero cada fallo de caché, cada consulta de etiqueta y cada subida llega al origen. Calcula qué llega al origen durante un despliegue en frío a este tamaño, y qué línea de la factura crece más deprisa."
+brief_pt = "O registro passa a ser a única fonte de imagens da empresa: dez vezes os downloads, as consultas de tag e os envios em um dia normal, e uma implantação dez vezes maior. A borda ainda responde à maioria dos downloads, mas toda falha de cache, toda consulta de tag e todo envio vai até a origem. Calcule o que chega à origem durante uma implantação a frio nesse tamanho, e qual linha da conta cresce mais rápido."
 traffic_x = 10
 budget_x = 7

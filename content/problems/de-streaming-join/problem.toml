@@ -5,8 +5,10 @@ track = "de"
 difficulty = "medium"
 title = "Streaming Join (Orders × Payments)"
 title_es = "Join en streaming (pedidos × pagos)"
+title_pt = "Join em streaming (pedidos × pagamentos)"
 teaches = "Join two streams in event-time windows: let late payments update the join with allowed lateness instead of a longer window, and size the window's state against the processor's memory"
 teaches_es = "Unir dos streams en ventanas de tiempo de evento: dejar que los pagos tardíos actualicen el join con el retraso permitido en vez de con una ventana más larga, y dimensionar el estado de la ventana frente a la memoria del procesador"
+teaches_pt = "Fazer o join de dois streams em janelas de tempo de evento: deixar os pagamentos atrasados atualizarem o join com atraso permitido em vez de uma janela mais longa, e dimensionar o estado da janela contra a memória do processador"
 tags = ["stream-processing", "windows", "late-data", "state", "streams"]
 requires = ["streamproc"]
 
@@ -21,6 +23,7 @@ budget_usd = 1200
 id = "order"
 name = "An order is placed"
 name_es = "Se hace un pedido"
+name_pt = "Um pedido é feito"
 share = 0.5
 route = ["edge?", "compute", "broker", "worker:streamproc"]
 key_space = 50_000_000
@@ -31,6 +34,7 @@ event_delay = { median_ms = 100, p99_ms = 1000 }
 id = "card"
 name = "A card payment is confirmed"
 name_es = "Se confirma un pago con tarjeta"
+name_pt = "Um pagamento com cartão é confirmado"
 share = 0.497
 route = ["edge?", "compute", "broker", "worker:streamproc"]
 key_space = 50_000_000
@@ -41,6 +45,7 @@ event_delay = { median_ms = 800, p99_ms = 6000 }
 id = "wallet"
 name = "A wallet payment is confirmed"
 name_es = "Se confirma un pago con billetera"
+name_pt = "Um pagamento com carteira é confirmado"
 share = 0.003
 route = ["edge?", "compute", "broker", "worker:streamproc"]
 key_space = 50_000_000
@@ -51,11 +56,13 @@ event_delay = { median_ms = 20000, p99_ms = 180000 }
 id = "normal"
 name = "A normal evening"
 name_es = "Una tarde normal"
+name_pt = "Uma noite normal"
 
 [[tests]]
 id = "wallet-day"
 name = "A wallet promotion: 30 times the wallet payments"
 name_es = "Una promoción de la billetera: 30 veces los pagos con billetera"
+name_pt = "Uma promoção da carteira: 30 vezes os pagamentos com carteira"
 hidden = true
 type_multipliers = { wallet = 30 }
 
@@ -63,6 +70,7 @@ type_multipliers = { wallet = 30 }
 id = "sale"
 name = "A flash sale: 3 times the orders and payments for 40 s"
 name_es = "Una venta flash: 3 veces los pedidos y los pagos durante 40 s"
+name_pt = "Uma venda relâmpago: 3 vezes os pedidos e pagamentos por 40 s"
 hidden = true
 duration_s = 90
 traffic = { spike = { at = 20, x = 3, for = 40 } }

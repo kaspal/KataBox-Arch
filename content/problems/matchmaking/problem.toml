@@ -4,8 +4,10 @@ set = 3
 difficulty = "medium"
 title = "Game Matchmaking"
 title_es = "Emparejamiento de partidas"
+title_pt = "Matchmaking de partidas"
 teaches = "Run a matchmaking queue in each Region with its own workers, so a lost Region only moves its players and a busy weekend has room to drain"
 teaches_es = "Tener una cola de emparejamiento en cada región con sus propios workers, para que perder una región solo mueva a sus jugadores y un fin de semana con mucho tráfico tenga margen para vaciarse"
+teaches_pt = "Ter uma fila de matchmaking em cada região com seus próprios workers, para que perder uma região só mova os jogadores dela e um fim de semana movimentado tenha folga para esvaziar a fila"
 tags = ["queues", "multi-region", "workers", "completion-time"]
 
 [nfr]
@@ -18,6 +20,7 @@ budget_usd = 3500
 id = "find"
 name = "Find a match"
 name_es = "Buscar partida"
+name_pt = "Buscar partida"
 share = 1.0
 route = ["edge?", "compute", "broker", "worker", "datastore:write"]
 key_space = 1000000
@@ -27,11 +30,13 @@ measure = "completion"
 id = "normal"
 name = "A weekday evening"
 name_es = "Una tarde entre semana"
+name_pt = "Uma noite durante a semana"
 
 [[tests]]
 id = "weekend"
 name = "Saturday night"
 name_es = "Sábado por la noche"
+name_pt = "Sábado à noite"
 hidden = true
 traffic = { spike = { at = 15, x = 2, for = 30 } }
 
@@ -39,6 +44,7 @@ traffic = { spike = { at = 15, x = 2, for = 30 } }
 id = "region-lost"
 name = "A Region goes dark"
 name_es = "Se apaga una región"
+name_pt = "Uma região fica fora do ar"
 hidden = true
 duration_s = 120
 chaos = [{ partition = { zone = "us", at = 30 } }]

@@ -2,7 +2,9 @@
 // problem's tests, and the inspector gains a Brief tab. Pages without a problem (the Sandbox)
 // provide nothing.
 import { createContext, useContext } from "react";
+import { useTranslation } from "react-i18next";
 import type { ProblemBrief } from "@/bindings";
+import { contentLang, pick } from "@/lib/lang";
 
 export type ProblemMode = {
   id: string;
@@ -15,4 +17,13 @@ export const ProblemContext = createContext<ProblemMode | null>(null);
 
 export function useProblemMode(): ProblemMode | null {
   return useContext(ProblemContext);
+}
+
+/** A judged test's name in the content language. Results carry English and Spanish; the
+ * Portuguese name comes from the brief's test of the same id (ADR 0026), else the English. */
+export function useTestName(): (x: { id: string; name: string; name_es: string }) => string {
+  const { i18n } = useTranslation();
+  const brief = useProblemMode()?.brief;
+  const lang = contentLang(i18n.language);
+  return (x) => pick(lang, x.name, x.name_es, brief?.tests.find((b) => b.id === x.id)?.name_pt);
 }

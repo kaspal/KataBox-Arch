@@ -4,8 +4,10 @@ set = 5
 difficulty = "easy"
 title = "Large File Transfer Links"
 title_es = "Enlaces para transferir archivos grandes"
+title_pt = "Links para transferir arquivos grandes"
 teaches = "The app only signs and records: the bytes go straight to object storage, and the slow malware scan runs from a queue instead of inside the request"
 teaches_es = "La app solo firma y registra: los bytes van directos al almacenamiento de objetos, y el análisis de malware, que es lento, se hace desde una cola en lugar de dentro de la petición"
+teaches_pt = "O app só assina e registra: os bytes vão direto para o armazenamento de objetos, e a análise de malware, que é lenta, roda a partir de uma fila em vez de dentro da requisição"
 tags = ["object-storage", "queues", "external-providers", "async"]
 
 challenge_ratio = 0.8
@@ -25,6 +27,7 @@ rate_limit = 300
 id = "download"
 name = "Download a file part with a signed link"
 name_es = "Descargar una parte de un archivo con un enlace firmado"
+name_pt = "Baixar uma parte de um arquivo com um link assinado"
 share = 0.6
 route = ["edge?", "datastore:object"]
 key_space = 5_000_000
@@ -34,6 +37,7 @@ key_skew = { zipf = 0.9 }
 id = "upload"
 name = "Upload a file part with a signed link"
 name_es = "Subir una parte de un archivo con un enlace firmado"
+name_pt = "Enviar uma parte de um arquivo com um link assinado"
 share = 0.2
 route = ["edge?", "datastore:write:object"]
 key_space = 5_000_000
@@ -42,6 +46,7 @@ key_space = 5_000_000
 id = "create-link"
 name = "Create a share link"
 name_es = "Crear un enlace para compartir"
+name_pt = "Criar um link de compartilhamento"
 share = 0.1
 route = ["edge?", "compute", "datastore:write"]
 key_space = 5_000_000
@@ -50,6 +55,7 @@ key_space = 5_000_000
 id = "finish"
 name = "Finish an upload (scan, then publish the link)"
 name_es = "Terminar una subida (analizar y publicar el enlace)"
+name_pt = "Concluir um upload (analisar e depois publicar o link)"
 share = 0.1
 route = ["edge?", "compute", "datastore:write", "broker?", "worker", "external:scanner", "datastore:write"]
 key_space = 5_000_000
@@ -59,11 +65,13 @@ measure = "completion"
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "slow-scanner"
 name = "The scanning provider slows down"
 name_es = "El proveedor de análisis se vuelve lento"
+name_pt = "O provedor de análise fica lento"
 hidden = true
 duration_s = 120
 chaos = [{ external = { name = "scanner", at = 20, for = 40, add_ms = 4000 } }]

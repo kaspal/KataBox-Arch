@@ -4,8 +4,10 @@ set = 4
 difficulty = "easy"
 title = "Status Page"
 title_es = "Página de estado"
+title_pt = "Página de status"
 teaches = "Keep the status page off the product's database, so it stays up exactly when the product is down"
 teaches_es = "Mantener la página de estado fuera de la base de datos del producto, para que siga en pie justo cuando el producto cae"
+teaches_pt = "Manter a página de status fora do banco de dados do produto, para que ela continue no ar exatamente quando o produto cai"
 tags = ["cdn", "isolation", "object-storage", "read-heavy"]
 
 [nfr]
@@ -19,6 +21,7 @@ budget_usd = 1600
 id = "view"
 name = "Check the status page"
 name_es = "Consultar la página de estado"
+name_pt = "Consultar a página de status"
 share = 0.99
 route = ["edge?", "compute", "cache?", "datastore"]
 key_space = 200
@@ -29,6 +32,7 @@ cacheable = true
 id = "report"
 name = "A monitor reports a component's status"
 name_es = "Un monitor informa del estado de un componente"
+name_pt = "Um monitor informa o status de um componente"
 share = 0.01
 route = ["edge?", "compute", "datastore:write"]
 key_space = 200
@@ -37,17 +41,20 @@ key_space = 200
 id = "normal"
 name = "A quiet day"
 name_es = "Un día tranquilo"
+name_pt = "Um dia tranquilo"
 
 [[tests]]
 id = "word-spreads"
 name = "Word of a slowdown spreads"
 name_es = "Se corre la voz de una lentitud"
+name_pt = "Espalha-se a notícia de uma lentidão"
 traffic = { spike = { at = 20, x = 20, for = 30 } }
 
 [[tests]]
 id = "product-down"
 name = "The product's database goes down"
 name_es = "Cae la base de datos del producto"
+name_pt = "O banco de dados do produto cai"
 hidden = true
 traffic = { spike = { at = 20, x = 20, for = 40 } }
 chaos = [{ kill = { kind = "sql", all = true, at = 20 } }]

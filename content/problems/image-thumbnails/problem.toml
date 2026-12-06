@@ -4,8 +4,10 @@ set = 2
 difficulty = "easy"
 title = "Image Thumbnails"
 title_es = "Miniaturas de imágenes"
+title_pt = "Miniaturas de imagens"
 teaches = "Hand slow work to a queue; leases bring back a crashed worker's jobs"
 teaches_es = "Pasar el trabajo lento a una cola; los leases recuperan los trabajos de un worker caído"
+teaches_pt = "Passar o trabalho lento para uma fila; os empréstimos (leases) trazem de volta os jobs de um worker que caiu"
 tags = ["queues", "workers", "object-storage", "leases"]
 
 [nfr]
@@ -18,6 +20,7 @@ budget_usd = 14500
 id = "upload"
 name = "Upload a photo"
 name_es = "Subir una foto"
+name_pt = "Enviar uma foto"
 share = 1.0
 route = ["edge?", "compute", "datastore:write:object", "broker", "worker", "datastore:write:object"]
 payload_kb = 2048
@@ -27,11 +30,13 @@ measure = "completion"
 id = "normal"
 name = "Normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "burst"
 name = "Upload burst"
 name_es = "Una avalancha de subidas"
+name_pt = "Uma avalanche de uploads"
 hidden = true
 traffic = { spike = { at = 20, x = 3, for = 10 } }
 pass = { p95_ms = 20000 }
@@ -40,6 +45,7 @@ pass = { p95_ms = 20000 }
 id = "worker-crash"
 name = "A worker crashes"
 name_es = "Se cae un worker"
+name_pt = "Um worker cai"
 hidden = true
 duration_s = 120
 chaos = [{ kill = { kind = "worker", at = 20, for = 30 } }]

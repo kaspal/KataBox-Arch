@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the pull requests"
 title_es = "Diez veces las pull requests"
+title_pt = "Dez vezes mais pull requests"
 brief = "The bot is switched on for every repository in the company, and ten times as many pull requests arrive. The provider's limits per account stay the same, and its cuts still hit every account you hold with it. Think about how many tokens a minute the reviews now need, where they can come from, and how long a backlog takes to clear after a cut."
 brief_es = "El bot se activa en todos los repositorios de la empresa, y llegan diez veces más pull requests. Los límites del proveedor por cuenta siguen igual, y sus recortes siguen afectando a todas las cuentas que tienes con él. Piensa en cuántos tokens por minuto necesitan ahora las revisiones, de dónde pueden salir y cuánto tarda en vaciarse una acumulación después de un recorte."
+brief_pt = "O bot é ativado em todos os repositórios da empresa, e chegam dez vezes mais pull requests. Os limites do provedor por conta continuam os mesmos, e os cortes dele continuam atingindo todas as contas que você tem com ele. Pense em quantos tokens por minuto as revisões precisam agora, de onde eles podem vir e quanto tempo uma fila acumulada leva para esvaziar depois de um corte."
 traffic_x = 10
 budget_x = 10
 
@@ -11,6 +13,8 @@ budget_x = 10
 id = "eu-code"
 title = "The code stays in the EU"
 title_es = "El código se queda en la UE"
+title_pt = "O código fica na UE"
 brief = "A large European customer signs up, and its contract says its source code may only be held or processed in EU Regions. A pull request's diff passes through more of the pipeline than the database you might expect. Think about every card that holds a diff or works on it before the review is posted."
 brief_es = "Se da de alta un gran cliente europeo, y su contrato dice que su código fuente solo puede guardarse o procesarse en regiones de la UE. El diff de una pull request pasa por más partes del flujo de lo que parece. Piensa en cada tarjeta que guarda un diff o trabaja con él antes de que se publique la revisión."
+brief_pt = "Um grande cliente europeu assina, e o contrato dele diz que seu código-fonte só pode ser guardado ou processado em regiões da UE. O diff de uma pull request passa por mais partes do pipeline do que o banco de dados que você poderia esperar. Pense em cada cartão que guarda um diff ou trabalha com ele antes de a revisão ser publicada."
 residency = "eu"

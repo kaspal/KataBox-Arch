@@ -2,8 +2,10 @@
 id = "provider-down"
 title = "The email provider goes down"
 title_es = "Se cae el proveedor de correo"
+title_pt = "O provedor de e-mail cai"
 brief = "The email provider stops accepting messages for a minute and a half, on a normal day and on launch day. Sign-ups must keep working, and every verification email must still go out once the provider is back, late but not lost. Think about what happens to a message each time its send fails, and how long it is willing to keep trying."
 brief_es = "El proveedor de correo deja de aceptar mensajes durante un minuto y medio, en un día normal y en el día de lanzamiento. Las altas deben seguir funcionando, y cada correo de verificación debe salir igualmente cuando el proveedor vuelva, tarde pero sin perderse. Piensa en qué le pasa a un mensaje cada vez que su envío falla, y cuánto tiempo está dispuesto a seguir intentándolo."
+brief_pt = "O provedor de e-mail para de aceitar mensagens por um minuto e meio, em um dia normal e no dia de lançamento. Os cadastros precisam continuar funcionando, e todo e-mail de verificação ainda precisa sair quando o provedor voltar, atrasado mas não perdido. Pense no que acontece com uma mensagem cada vez que o envio dela falha, e por quanto tempo ela está disposta a continuar tentando."
 chaos = [{ external = { name = "email", at = 20, for = 90, down = true } }]
 pass = { p95_ms = 180000 }
 
@@ -11,12 +13,14 @@ pass = { p95_ms = 180000 }
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 duration_s = 180
 
 [[twist.tests]]
 id = "launch"
 name = "Launch day: twice the signups for a minute"
 name_es = "Día de lanzamiento: el doble de altas durante un minuto"
+name_pt = "Dia de lançamento: o dobro de cadastros por um minuto"
 hidden = true
 duration_s = 180
 traffic = { spike = { at = 20, x = 2, for = 60 } }
@@ -25,6 +29,8 @@ traffic = { spike = { at = 20, x = 2, for = 60 } }
 id = "eu-accounts"
 title = "Accounts stay in the EU"
 title_es = "Las cuentas se quedan en la UE"
+title_pt = "As contas ficam na UE"
 brief = "The product launches only in Europe, and the privacy team rules that accounts, tokens and the emails waiting to be sent must be stored and processed only in Regions in the EU. Normal days and launch day are the same as before. Decide where the database, the queue and the mailers run now."
 brief_es = "El producto se lanza solo en Europa, y el equipo de privacidad decide que las cuentas, los tokens y los correos pendientes de envío solo se pueden guardar y procesar en regiones de la UE. Los días normales y el día de lanzamiento son los mismos que antes. Decide dónde corren ahora la base de datos, la cola y los mailers."
+brief_pt = "O produto é lançado só na Europa, e a equipe de privacidade decide que as contas, os tokens e os e-mails esperando para ser enviados só podem ser armazenados e processados em regiões da UE. Os dias normais e o dia de lançamento são os mesmos de antes. Decida onde o banco de dados, a fila e os mailers rodam agora."
 residency = "eu"

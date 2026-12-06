@@ -3,8 +3,10 @@ number = 5
 outage = "cold-autoscale"
 title = "Prime time"
 title_es = "Horario estelar"
+title_pt = "Horário nobre"
 brief = "You're on call for the shop's product pages on a campaign evening: ten App Servers in an autoscaling group (a new instance takes about a minute to boot and join) behind a load balancer, and one PostgreSQL database. Marketing has a warm pool of pre-booted instances ready for tonight. Watch the dashboard, and when something goes wrong, find out what and fix it."
 brief_es = "Estás de guardia para las páginas de producto de la tienda en una tarde de campaña: diez App Servers en un grupo de autoescalado (una instancia nueva tarda cerca de un minuto en arrancar y entrar en servicio) detrás de un balanceador, y una base de datos PostgreSQL. Marketing dejó listo para esta noche un warm pool de instancias ya arrancadas. Vigila el panel y, cuando algo vaya mal, averigua qué es y arréglalo."
+brief_pt = "Você está de plantão nas páginas de produto da loja em uma noite de campanha: dez App Servers em um grupo de autoscaling (uma instância nova leva cerca de um minuto para iniciar e entrar) atrás de um load balancer, e um banco de dados PostgreSQL. O marketing deixou um warm pool de instâncias já iniciadas pronto para esta noite. Observe o painel e, quando algo der errado, descubra o que é e corrija."
 runbook = """
 ## Pages failing under load
 
@@ -23,6 +25,15 @@ runbook_es = """
 4. Las instancias de un warm pool ya están arrancadas: entran en servicio en segundos, pero solo tienes las que se reservaron.
 5. Descartar tráfico mantiene los servidores ágiles para el resto, pero cada petición descartada es un cliente que vio un error.
 """
+runbook_pt = """
+## Páginas falhando sob carga
+
+1. Olhe primeiro o número de requisições. Se ele se multiplicou em poucos segundos enquanto o código e o banco de dados não mudaram, falta capacidade ao sistema; ele não está quebrado.
+2. Encontre o cartão que está lotado. Os App Servers recusam requisições quando todos os slots estão ocupados; o banco de dados só precisa de ajuda se for ele o que está perto de 100%.
+3. Conte o tempo que cada correção precisa. O grupo de autoscaling reage à carga que já viu, e uma instância que ele inicia leva cerca de um minuto para subir. Uma onda que começou há alguns segundos continua derrubando clientes durante esse minuto inteiro.
+4. Instâncias em um warm pool já estão iniciadas: entram em segundos, mas você só tem as que foram reservadas.
+5. Descartar tráfego mantém os servidores responsivos para o resto, mas cada requisição descartada é um cliente que viu um erro.
+"""
 duration_s = 180
 onset_from_s = 20
 onset_to_s = 45
@@ -36,6 +47,7 @@ traffic = { x = 5.5, at = 0 }
 id = "errors"
 name = "Error rate above 5%"
 name_es = "Tasa de errores por encima del 5 %"
+name_pt = "Taxa de erros acima de 5%"
 metric = "error_rate"
 above = 0.05
 for_s = 3
@@ -44,6 +56,7 @@ for_s = 3
 id = "app-busy"
 name = "App Servers above 90% busy"
 name_es = "App Servers por encima del 90 % de ocupación"
+name_pt = "App Servers acima de 90% de ocupação"
 metric = "busy"
 kind = "app"
 above = 0.9
@@ -53,6 +66,7 @@ for_s = 5
 id = "slow"
 name = "p95 above 200 ms"
 name_es = "p95 por encima de 200 ms"
+name_pt = "p95 acima de 200 ms"
 metric = "p95_ms"
 above = 200
 for_s = 5
@@ -61,6 +75,7 @@ for_s = 5
 id = "warm-pool"
 name = "Bring in the warm pool (five times the App Servers)"
 name_es = "Sumar el warm pool (cinco veces los App Servers)"
+name_pt = "Acionar o warm pool (cinco vezes os App Servers)"
 do = "scale"
 kind = "app"
 x = 5
@@ -70,6 +85,7 @@ delay_s = 20
 id = "asg-max"
 name = "Raise the autoscaling group to 50 instances"
 name_es = "Subir el grupo de autoescalado a 50 instancias"
+name_pt = "Subir o grupo de autoscaling para 50 instâncias"
 do = "scale"
 kind = "app"
 x = 5
@@ -79,6 +95,7 @@ delay_s = 60
 id = "scale-db"
 name = "Double the database instances"
 name_es = "Duplicar las instancias de la base de datos"
+name_pt = "Dobrar as instâncias do banco de dados"
 do = "scale"
 kind = "sql"
 x = 2
@@ -88,5 +105,6 @@ delay_s = 60
 id = "shed"
 name = "Shed 50% of the traffic"
 name_es = "Descartar el 50 % del tráfico"
+name_pt = "Descartar 50% do tráfego"
 do = "shed"
 share = 0.5

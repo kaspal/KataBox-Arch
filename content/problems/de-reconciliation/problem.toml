@@ -5,8 +5,10 @@ track = "de"
 difficulty = "hard"
 title = "Financial Reconciliation"
 title_es = "Conciliación financiera"
+title_pt = "Conciliação financeira"
 teaches = "Salt the one giant merchant key of a nightly reconciliation join, so the job's length is its total work over the cluster and not one task, and a late input file still meets the bank's cut-off; a bigger cluster can't do that"
 teaches_es = "Aplicar salting a la clave del comercio gigante de una conciliación nocturna, para que la duración del trabajo sea su trabajo total entre el clúster y no una sola tarea, y un fichero de entrada que llega tarde aún cumpla el corte del banco; un clúster más grande no puede hacerlo"
+teaches_pt = "Fazer salting da única chave gigante de lojista de um join noturno de conciliação, para que a duração do trabalho seja o seu trabalho total dividido pelo cluster e não uma tarefa, e um arquivo de entrada atrasado ainda cumpra o horário de corte do banco; um cluster maior não consegue isso"
 tags = ["batch", "skew", "salting", "deadlines", "data-warehouse"]
 requires = ["batch", "warehouse"]
 
@@ -27,6 +29,7 @@ budget_usd = 2600
 id = "reconcile"
 name = "Reconcile last night's settlements against the ledger"
 name_es = "Conciliar las liquidaciones de anoche con el libro mayor"
+name_pt = "Conciliar as liquidações da noite passada com o livro-razão"
 kind = "job"
 share = 0.0
 route = ["datastore:object", "datastore:write:warehouse"]
@@ -36,12 +39,14 @@ job = { work_units = 3200, tasks = 2000, skew = 1.0, starts = [0] }
 id = "normal"
 name = "An ordinary night"
 name_es = "Una noche normal"
+name_pt = "Uma noite comum"
 duration_s = 800
 
 [[tests]]
 id = "late-file"
 name = "The settlement file arrives four hours late, and the bank's cut-off doesn't move"
 name_es = "El fichero de liquidación llega cuatro horas tarde, y el corte del banco no se mueve"
+name_pt = "O arquivo de liquidação chega quatro horas atrasado, e o horário de corte do banco não muda"
 hidden = true
 duration_s = 800
 pass = { job_deadline_s = 240 }

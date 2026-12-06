@@ -4,8 +4,10 @@ set = 6
 difficulty = "easy"
 title = "Recipe Search"
 title_es = "Búsqueda de recetas"
+title_pt = "Busca de receitas"
 teaches = "Search text with a search engine, not with SQL LIKE scans, and give the index a replica so a lost node doesn't stop the searches"
 teaches_es = "Buscar texto con un motor de búsqueda, no con escaneos LIKE de SQL, y darle al índice una réplica para que perder un nodo no detenga las búsquedas"
+teaches_pt = "Buscar texto com um motor de busca, não com varreduras SQL LIKE, e dar ao índice uma réplica para que um nó perdido não pare as buscas"
 tags = ["search", "replication", "caching", "bursts"]
 
 [nfr]
@@ -19,6 +21,7 @@ budget_usd = 1000
 id = "search"
 name = "Search recipes by a word"
 name_es = "Buscar recetas por una palabra"
+name_pt = "Buscar receitas por uma palavra"
 share = 1.0
 route = ["edge?", "compute", "cache?", "datastore:search|datastore:sql"]
 key_space = 300_000
@@ -30,11 +33,13 @@ payload_kb = 2496
 id = "normal"
 name = "A normal evening"
 name_es = "Una tarde normal"
+name_pt = "Uma noite normal"
 
 [[tests]]
 id = "node-down"
 name = "A search node goes down"
 name_es = "Se cae un nodo de búsqueda"
+name_pt = "Um nó de busca cai"
 chaos = [{ kill = { kind = "search", at = 20 } }]
 pass = { error_rate = 0.02, availability = 0.98 }
 
@@ -42,6 +47,7 @@ pass = { error_rate = 0.02, availability = 0.98 }
 id = "sunday-rush"
 name = "Sunday evening: three times the searches, for new dishes"
 name_es = "Domingo por la tarde: el triple de búsquedas, de platos nuevos"
+name_pt = "Domingo à noite: o triplo de buscas, por pratos novos"
 hidden = true
 traffic = { spike = { at = 20, x = 3, for = 30 } }
 key_skew_override = { zipf = 0.7 }

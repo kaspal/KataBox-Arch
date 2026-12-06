@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the traffic"
 title_es = "Diez veces el tráfico"
+title_pt = "Dez vezes o tráfego"
 brief = "Every product team now runs its experiments on your service: ten times the page views, and ten times the exposure batches. Page views still have to answer fast on a launch, and exposures still have to reach the lake, even while it is slow. Check which parts grow with the traffic and which settings were sized for the old numbers."
 brief_es = "Ahora todos los equipos de producto lanzan sus experimentos en tu servicio: diez veces las páginas vistas y diez veces los lotes de exposiciones. Las páginas tienen que seguir respondiendo rápido en un lanzamiento, y las exposiciones tienen que seguir llegando al lago, también cuando va lento. Revisa qué partes crecen con el tráfico y qué ajustes estaban pensados para las cifras de antes."
+brief_pt = "Agora todas as equipes de produto rodam seus experimentos no seu serviço: dez vezes as visualizações de página e dez vezes os lotes de exposições. As páginas ainda precisam responder rápido em um lançamento, e as exposições ainda precisam chegar ao lake, mesmo enquanto ele está lento. Confira quais partes crescem com o tráfego e quais ajustes foram dimensionados para os números antigos."
 traffic_x = 10
 budget_x = 4
 
@@ -11,6 +13,8 @@ budget_x = 4
 id = "eu-data"
 title = "Exposures stay in the EU"
 title_es = "Las exposiciones se quedan en la UE"
+title_pt = "As exposições ficam na UE"
 brief = "Legal reviews the experiment data: an exposure says which user saw what, so it is personal data, and it must now be stored and processed only in EU Regions. That covers every card that holds a user's assignment or exposure, from the first hop to the lake. Decide where your design runs without slowing the page views."
 brief_es = "El equipo legal revisa los datos de los experimentos: una exposición dice qué usuario vio qué, así que es un dato personal, y ahora solo se puede guardar y procesar en regiones de la UE. Eso abarca cada tarjeta que guarda la asignación o la exposición de un usuario, desde el primer salto hasta el lago. Decide dónde funciona tu diseño sin ralentizar las páginas."
+brief_pt = "O jurídico revisa os dados dos experimentos: uma exposição diz qual usuário viu o quê, então é um dado pessoal, e agora só pode ser armazenada e processada em regiões da UE. Isso vale para todo card que guarda a atribuição ou a exposição de um usuário, do primeiro salto até o lake. Decida onde seu design roda sem deixar as páginas mais lentas."
 residency = "eu"

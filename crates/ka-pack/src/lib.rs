@@ -11,6 +11,7 @@
 
 pub mod author;
 pub mod challenge;
+pub mod coverage;
 pub mod decide;
 pub mod flaws;
 pub mod gamedays;

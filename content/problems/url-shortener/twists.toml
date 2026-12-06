@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the traffic"
 title_es = "Diez veces el tráfico"
+title_pt = "Dez vezes o tráfego"
 brief = "A messaging app now shortens every link its users share, and peak traffic is ten times what it was. Hot links still dominate, but the database's share of misses and new links grows with everything else. Look for the parts of your design that only grow by buying a bigger copy of themselves."
 brief_es = "Una app de mensajería ahora acorta cada enlace que comparten sus usuarios, y el tráfico pico es diez veces el de antes. Los enlaces calientes siguen dominando, pero la parte de fallos de caché y enlaces nuevos que llega a la base de datos crece con todo lo demás. Busca las piezas de tu diseño que solo crecen comprando una copia más grande de sí mismas."
+brief_pt = "Um app de mensagens agora encurta cada link que seus usuários compartilham, e o tráfego de pico é dez vezes o que era. Os links quentes ainda dominam, mas a parte de falhas de cache e links novos que chega ao banco de dados cresce junto com todo o resto. Procure as partes do seu design que só crescem comprando uma cópia maior de si mesmas."
 traffic_x = 10
 budget_x = 6
 
@@ -11,8 +13,10 @@ budget_x = 6
 id = "region-lost"
 title = "A Region goes dark"
 title_es = "Se apaga una región"
+title_pt = "Uma região se apaga"
 brief = "Twenty seconds into every test, the Region that holds your primary database drops off the network for half a minute. Short links are printed on posters and packaging, so they must keep resolving while it is gone. Think about where a second copy of the service and its data would live, how clients would find it, and what happens to the requests caught in the switch."
 brief_es = "A los veinte segundos de cada prueba, la región que aloja tu base de datos principal se cae de la red durante medio minuto. Los enlaces cortos están impresos en carteles y envases, así que deben seguir resolviéndose mientras no está. Piensa dónde viviría una segunda copia del servicio y de sus datos, cómo la encontrarían los clientes y qué pasa con las peticiones atrapadas en el cambio."
+brief_pt = "Vinte segundos após o início de cada teste, a região que hospeda seu banco de dados principal sai da rede por meio minuto. Os links curtos estão impressos em cartazes e embalagens, então precisam continuar resolvendo enquanto ela está fora. Pense em onde ficaria uma segunda cópia do serviço e dos dados, como os clientes a encontrariam e o que acontece com as requisições pegas no meio da troca."
 budget_x = 2
 chaos = [{ partition = { zone = "@primary", at = 20, for = 30 } }]
 pass = { error_rate = 0.03, availability = 0.97 }

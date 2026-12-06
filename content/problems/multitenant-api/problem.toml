@@ -4,8 +4,10 @@ set = 4
 difficulty = "medium"
 title = "Multi-Tenant SaaS API"
 title_es = "API SaaS multiinquilino"
+title_pt = "API SaaS multi-tenant"
 teaches = "Keep paying tenants fair on a shared API: a rate limit per tenant's API key, and a bulkhead so one slow feature can't take every server slot"
 teaches_es = "Mantener el trato justo entre inquilinos que pagan en una API compartida: un límite por clave de API de cada inquilino, y un bulkhead para que una función lenta no se quede con todos los huecos del servidor"
+teaches_pt = "Manter o tratamento justo entre tenants pagantes em uma API compartilhada: um limite por chave de API de cada tenant, e um bulkhead para que uma funcionalidade lenta não fique com todos os slots do servidor"
 tags = ["rate-limits", "multi-tenancy", "workload-isolation", "api", "bulkheads"]
 
 challenge_ratio = 0.7
@@ -19,6 +21,7 @@ budget_usd = 900
 id = "call"
 name = "A tenant's API call"
 name_es = "Una llamada a la API de un inquilino"
+name_pt = "Uma chamada à API de um tenant"
 share = 0.96
 route = ["edge", "compute", "datastore"]
 api_keys = 300
@@ -27,6 +30,7 @@ api_keys = 300
 id = "export"
 name = "A tenant's report export"
 name_es = "Una exportación de informe de un inquilino"
+name_pt = "Uma exportação de relatório de um tenant"
 share = 0.03
 route = ["edge", "compute", "service", "datastore"]
 api_keys = 300
@@ -35,6 +39,7 @@ api_keys = 300
 id = "sync"
 name = "Calls from one tenant's sync script"
 name_es = "Llamadas del script de sincronización de un inquilino"
+name_pt = "Chamadas do script de sincronização de um tenant"
 share = 0.01
 route = ["edge", "compute", "datastore"]
 api_keys = 1
@@ -44,11 +49,13 @@ abusive = true
 id = "normal"
 name = "Normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "runaway-script"
 name = "One tenant's sync script runs wild"
 name_es = "El script de sincronización de un inquilino se desboca"
+name_pt = "O script de sincronização de um tenant sai do controle"
 hidden = true
 type_multipliers = { sync = 400 }
 
@@ -56,6 +63,7 @@ type_multipliers = { sync = 400 }
 id = "slow-reports"
 name = "The report engine slows down"
 name_es = "El motor de informes se vuelve lento"
+name_pt = "O motor de relatórios fica lento"
 hidden = true
 duration_s = 90
 chaos = [{ latency = { kind = "micro", add_ms = 3000, at = 20, for = 30 } }]

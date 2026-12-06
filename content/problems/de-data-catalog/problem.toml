@@ -5,8 +5,10 @@ track = "de"
 difficulty = "easy"
 title = "Data Catalog"
 title_es = "Catálogo de datos"
+title_pt = "Catálogo de dados"
 teaches = "Fill a search index with the metadata that connectors crawl from every source, and search the catalog there instead of scanning a SQL table with LIKE"
 teaches_es = "Llenar un índice de búsqueda con los metadatos que los conectores rastrean en cada fuente, y buscar en el catálogo ahí en vez de recorrer una tabla SQL con LIKE"
+teaches_pt = "Preencher um índice de busca com os metadados que os conectores rastreiam em cada fonte, e pesquisar no catálogo ali em vez de varrer uma tabela SQL com LIKE"
 tags = ["search", "scheduler", "external-providers", "freshness"]
 requires = ["connector"]
 
@@ -29,6 +31,7 @@ p99_ms = 1200
 id = "search"
 name = "Search the catalog"
 name_es = "Buscar en el catálogo"
+name_pt = "Pesquisar no catálogo"
 share = 0.9
 route = ["edge?", "compute", "datastore:search|datastore:sql"]
 key_space = 2_000_000
@@ -42,6 +45,7 @@ payload_kb = 2496
 id = "crawl"
 name = "Crawl a table's metadata"
 name_es = "Rastrear los metadatos de una tabla"
+name_pt = "Rastrear os metadados de uma tabela"
 share = 0.1
 route = ["broker", "worker:connector", "external:sources", "datastore:write:search|datastore:write:sql"]
 source = "scheduler"
@@ -52,11 +56,13 @@ measure = "completion"
 id = "normal"
 name = "A normal working day"
 name_es = "Un día laborable normal"
+name_pt = "Um dia útil normal"
 
 [[tests]]
 id = "monday"
 name = "Monday morning: two and a half times the searches"
 name_es = "Lunes por la mañana: dos veces y media las búsquedas"
+name_pt = "Segunda de manhã: duas vezes e meia as buscas"
 hidden = true
 duration_s = 90
 type_multipliers = { search = 2.5 }
@@ -65,6 +71,7 @@ type_multipliers = { search = 2.5 }
 id = "new-source"
 name = "A new warehouse is connected: five times the crawls"
 name_es = "Se conecta un almacén de datos nuevo: cinco veces los rastreos"
+name_pt = "Um novo data warehouse é conectado: cinco vezes os rastreamentos"
 hidden = true
 duration_s = 90
 type_multipliers = { crawl = 5 }

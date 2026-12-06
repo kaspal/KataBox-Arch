@@ -2,8 +2,10 @@
 id = "lose-region"
 title = "Lose a Region"
 title_es = "Perder una región"
+title_pt = "Perder uma região"
 brief = "Twenty seconds into every test, the cloud Region that holds your metadata database's primary goes dark for 30 seconds, on release day too. Installs must keep resolving versions, and a freshly published version must still show up quickly everywhere. Think about where second copies of the metadata and the tarballs live, how clients reach the Region that is still up, and which cached version lists a publish in the other Region can't refresh."
 brief_es = "A los veinte segundos de cada prueba, la región de la nube que guarda el primario de tu base de datos de metadata se apaga durante 30 segundos, también en el día de lanzamientos. Las instalaciones tienen que seguir resolviendo versiones, y una versión recién publicada tiene que aparecer pronto en todas partes. Piensa en dónde viven las segundas copias de la metadata y de los tarballs, cómo llegan los clientes a la región que sigue en pie y qué listas de versiones en caché no puede refrescar una publicación hecha en la otra región."
+brief_pt = "Aos vinte segundos de cada teste, a região da nuvem que guarda o primário do seu banco de dados de metadados apaga por 30 segundos, também no dia de lançamentos. As instalações precisam continuar resolvendo versões, e uma versão recém-publicada ainda precisa aparecer rápido em todo lugar. Pense em onde ficam as segundas cópias dos metadados e dos tarballs, em como os clientes chegam à região que continua no ar, e em quais listas de versões em cache uma publicação feita na outra região não consegue atualizar."
 budget_x = 2
 chaos = [{ partition = { zone = "@primary", at = 20, for = 30 } }]
 pass = { error_rate = 0.03, availability = 0.97 }
@@ -12,6 +14,8 @@ pass = { error_rate = 0.03, availability = 0.97 }
 id = "eu-data"
 title = "The registry stays in the EU"
 title_es = "El registro se queda en la UE"
+title_pt = "O registro fica na UE"
 brief = "A public-sector customer adopts your registry, on one condition: every package, version list and publish record is stored and processed only in EU Regions. That covers each card that holds them, including caches and the store behind the CDN. Decide where your registry runs, with the same release days and the same freshness limit."
 brief_es = "Un cliente del sector público adopta tu registro con una condición: cada paquete, lista de versiones y registro de publicación se guarda y se procesa solo en regiones de la UE. Eso abarca cada tarjeta que los guarda, incluidas las cachés y el almacén que hay detrás de la CDN. Decide dónde funciona tu registro, con los mismos días de lanzamientos y el mismo límite de frescura."
+brief_pt = "Um cliente do setor público adota o seu registro, com uma condição: todo pacote, lista de versões e registro de publicação é guardado e processado só em regiões da UE. Isso abrange cada card que os guarda, inclusive caches e o armazenamento atrás da CDN. Decida onde o seu registro roda, com os mesmos dias de lançamentos e o mesmo limite de atualidade."
 residency = "eu"

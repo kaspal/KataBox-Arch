@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the users"
 title_es = "Diez veces los usuarios"
+title_pt = "Dez vezes os usuários"
 brief = "The app passes 100 million users, and in the evening they all keep it open: ten times the connections, ten times the friend lists and status changes. A gateway restart during a deploy now drops ten times as many people at once. Work out what limits a gateway when its users are idle, how much room losing one card needs, and how fast the rest can take everyone back."
 brief_es = "La app supera los 100 millones de usuarios, y por la tarde todos la tienen abierta: diez veces las conexiones, diez veces las listas de amigos y los cambios de estado. Un reinicio de pasarela durante un despliegue deja ahora sin conexión a diez veces más gente a la vez. Averigua qué limita a una pasarela cuando sus usuarios están inactivos, cuánto margen hace falta para perder una tarjeta y a qué ritmo pueden las demás volver a aceptar a todos."
+brief_pt = "O app passa de 100 milhões de usuários, e à noite todos o mantêm aberto: dez vezes as conexões, dez vezes as listas de amigos e as mudanças de status. Um reinício de gateway durante um deploy agora derruba dez vezes mais pessoas de uma vez. Descubra o que limita um gateway quando seus usuários estão ociosos, quanta folga perder um cartão exige e com que rapidez os demais conseguem aceitar todos de volta."
 traffic_x = 10
 budget_x = 8
 
@@ -11,6 +13,8 @@ budget_x = 8
 id = "eu-data"
 title = "Presence stays in the EU"
 title_es = "La presencia se queda en la UE"
+title_pt = "A presença fica na UE"
 brief = "Who is online, and when, turns out to be personal data under European law, and your users are European. From now on every card that holds a user's presence or status, even on its way to a friend, must run in an EU Region. Decide where each part of your design lives, with the same ten million connections and the same deploys."
 brief_es = "Quién está conectado, y cuándo, resulta ser un dato personal según la ley europea, y tus usuarios son europeos. A partir de ahora, cada tarjeta que guarda la presencia o el estado de un usuario, aunque sea de camino a un amigo, tiene que funcionar en una región de la UE. Decide dónde vive cada parte de tu diseño, con los mismos diez millones de conexiones y los mismos despliegues."
+brief_pt = "Quem está online, e quando, acaba sendo um dado pessoal pela lei europeia, e seus usuários são europeus. A partir de agora, todo cartão que guarda a presença ou o status de um usuário, mesmo a caminho de um amigo, precisa rodar em uma região da UE. Decida onde vive cada parte do seu design, com os mesmos dez milhões de conexões e os mesmos deploys."
 residency = "eu"

@@ -5,8 +5,10 @@ track = "de"
 difficulty = "medium"
 title = "ML Feature Store"
 title_es = "Almacén de características para ML"
+title_pt = "Feature store de ML"
 teaches = "Serve online feature reads from a store that holds every user, kept fresh by a stream processor with headroom, and keep the warehouse for training reads"
 teaches_es = "Servir las lecturas de características en línea desde un almacén que tiene a todos los usuarios, mantenido al día por un procesador de streams con margen, y dejar el almacén de datos para las lecturas de entrenamiento"
+teaches_pt = "Servir as leituras online de features a partir de um armazenamento que guarda todos os usuários, mantido atualizado por um processador de stream com folga, e deixar o warehouse para as leituras de treinamento"
 tags = ["feature-store", "streaming", "nosql", "data-warehouse", "freshness"]
 requires = ["streamproc"]
 
@@ -20,6 +22,7 @@ budget_usd = 8400
 id = "online"
 name = "Read a user's features for a prediction"
 name_es = "Leer las características de un usuario para una predicción"
+name_pt = "Ler as features de um usuário para uma previsão"
 share = 0.8
 route = ["edge?", "compute:app", "cache?", "datastore:nosql|datastore:warehouse"]
 key_space = 1_000_000
@@ -30,6 +33,7 @@ value_kb = 2
 id = "update"
 name = "Update a user's features from an event"
 name_es = "Actualizar las características de un usuario con un evento"
+name_pt = "Atualizar as features de um usuário a partir de um evento"
 share = 0.198
 route = ["edge?", "compute:app", "broker", "worker:streamproc", "cache:write|datastore:write:nosql"]
 key_space = 1_000_000
@@ -40,6 +44,7 @@ measure = "completion"
 id = "offline"
 name = "Read training features"
 name_es = "Leer características para entrenar"
+name_pt = "Ler features de treinamento"
 share = 0.002
 route = ["edge?", "compute:micro", "datastore:warehouse"]
 key_space = 1000
@@ -49,11 +54,13 @@ scan = { gb = 0.5, repeat_share = 0.0 }
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "spike"
 name = "A sale: three times the traffic for 30 s"
 name_es = "Unas rebajas: el triple de tráfico durante 30 s"
+name_pt = "Uma promoção: o triplo do tráfego durante 30 s"
 hidden = true
 duration_s = 90
 traffic = { spike = { at = 20, x = 3, for = 30 } }
@@ -62,6 +69,7 @@ traffic = { spike = { at = 20, x = 3, for = 30 } }
 id = "slow-processor"
 name = "The stream processor slows down for 30 s: features must still arrive within 1 s"
 name_es = "El procesador de streams se ralentiza durante 30 s: las características deben llegar igualmente en 1 s"
+name_pt = "O processador de stream fica lento durante 30 s: as features ainda precisam chegar em até 1 s"
 hidden = true
 duration_s = 90
 chaos = [{ latency = { kind = "streamproc", all = true, at = 20, for = 30, add_ms = 100 } }]

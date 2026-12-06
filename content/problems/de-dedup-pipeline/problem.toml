@@ -5,8 +5,10 @@ track = "de"
 difficulty = "hard"
 title = "Billing Events, Exactly Once"
 title_es = "Eventos de facturación, exactamente una vez"
+title_pt = "Eventos de faturamento, exatamente uma vez"
 teaches = "Make a pipeline's effect exactly once: checkpoints shrink what a crash replays, but only an idempotent sink makes the replay harmless"
 teaches_es = "Hacer que el efecto de un pipeline sea exactamente una vez: los checkpoints reducen lo que repite una caída, pero solo un destino idempotente hace inofensiva la repetición"
+teaches_pt = "Fazer o efeito de um pipeline acontecer exatamente uma vez: os checkpoints reduzem o que uma queda repete, mas só um destino idempotente torna a repetição inofensiva"
 tags = ["streams", "stream-processing", "idempotence", "exactly-once", "data-warehouse"]
 requires = ["streamproc", "warehouse"]
 
@@ -21,6 +23,7 @@ budget_usd = 4900
 id = "event"
 name = "Record a billing event"
 name_es = "Registrar un evento de facturación"
+name_pt = "Registrar um evento de faturamento"
 share = 1.0
 route = ["edge?", "compute", "broker", "worker:streamproc", "datastore:write:warehouse"]
 key_space = 10_000_000
@@ -30,11 +33,13 @@ measure = "completion"
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "crash"
 name = "The stream processor crashes"
 name_es = "El procesador de streams se cae"
+name_pt = "O processador de streams cai"
 hidden = true
 duration_s = 120
 chaos = [{ kill = { kind = "streamproc", at = 50, for = 10 } }]
@@ -43,6 +48,7 @@ chaos = [{ kill = { kind = "streamproc", at = 50, for = 10 } }]
 id = "retry-storm"
 name = "A retry storm: 3 times the events for 30 s, and the processor crashes in the middle"
 name_es = "Una tormenta de reintentos: 3 veces los eventos durante 30 s, y el procesador se cae en medio"
+name_pt = "Uma tempestade de novas tentativas: 3 vezes os eventos por 30 s, e o processador cai no meio"
 hidden = true
 duration_s = 120
 traffic = { spike = { at = 30, x = 3, for = 30 } }

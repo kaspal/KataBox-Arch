@@ -5,8 +5,10 @@ set = 2
 difficulty = "hard"
 title = "Fine-Tuning Pipeline"
 title_es = "Pipeline de ajuste fino"
+title_pt = "Pipeline de ajuste fino"
 teaches = "Train on spot GPUs with checkpoints: when the whole spot pool is taken back, spare spot capacity can't help, and only saved progress keeps the night's training inside its deadline and its budget"
 teaches_es = "Entrenar en GPU spot con checkpoints: cuando se recupera todo el grupo spot, la capacidad spot de sobra no ayuda, y solo el progreso guardado mantiene el entrenamiento de la noche dentro de su plazo y su presupuesto"
+teaches_pt = "Treinar em GPUs spot com checkpoints: quando o grupo spot inteiro é tomado de volta, capacidade spot de reserva não ajuda, e só o progresso salvo mantém o treino da noite dentro do prazo e do orçamento"
 tags = ["gpu", "spot", "checkpoints", "deadlines", "batch"]
 
 # Scaled time, as in ai-batch-inference-100m: 1 simulated second stands for 36 real seconds.
@@ -23,6 +25,7 @@ budget_usd = 20000
 id = "prep"
 name = "Prepare tonight's training data"
 name_es = "Preparar los datos de entrenamiento de esta noche"
+name_pt = "Preparar os dados de treino desta noite"
 kind = "job"
 share = 0.0
 route = ["datastore:nosql", "datastore:object:write"]
@@ -33,6 +36,7 @@ job = { work_units = 1200, tasks = 40, skew = 0, starts = [0] }
 id = "train"
 name = "Fine-tune one adapter per customer"
 name_es = "Ajustar un adaptador por cliente"
+name_pt = "Ajustar um adaptador por cliente"
 kind = "job"
 share = 0.0
 route = ["datastore:object", "datastore:write:sql"]
@@ -43,12 +47,14 @@ job = { work_units = 8000, tasks = 40, skew = 0, starts = [150], gpu = true }
 id = "normal"
 name = "A quiet night"
 name_es = "Una noche tranquila"
+name_pt = "Uma noite tranquila"
 duration_s = 600
 
 [[tests]]
 id = "spot-dry"
 name = "The region runs out of spot GPUs late in the training"
 name_es = "La región se queda sin GPU spot al final del entrenamiento"
+name_pt = "A região fica sem GPUs spot no fim do treino"
 hidden = true
 duration_s = 600
 chaos = [{ spot = { kind = "batch", all = true, at = 330, share = 1.0, for = 40 } }]

@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the partners"
 title_es = "Diez veces los socios"
+title_pt = "Dez vezes os parceiros"
 brief = "Sales signs up ten times as many partners: ten times the uploads and the status checks, and the giant-file months still happen. Every file still ends as rows in the same database. Think about which parts can simply grow, which one can't, and what happens to it when a month of giant files lands at this size."
 brief_es = "Ventas da de alta diez veces más socios: diez veces las subidas y las consultas de estado, y los meses de ficheros gigantes siguen llegando. Cada fichero sigue acabando como filas en la misma base de datos. Piensa en qué partes pueden simplemente crecer, cuál no puede y qué le pasa cuando llega un mes de ficheros gigantes a este tamaño."
+brief_pt = "O time de vendas cadastra dez vezes mais parceiros: dez vezes os uploads e as consultas de status, e os meses de arquivos gigantes continuam acontecendo. Todo arquivo ainda termina como linhas no mesmo banco de dados. Pense em quais partes podem simplesmente crescer, qual não pode, e no que acontece com ela quando um mês de arquivos gigantes chega nesse tamanho."
 traffic_x = 10
 budget_x = 5
 
@@ -11,6 +13,8 @@ budget_x = 5
 id = "eu-files"
 title = "Partner files stay in the EU"
 title_es = "Los ficheros de los socios se quedan en la UE"
+title_pt = "Os arquivos dos parceiros ficam na UE"
 brief = "The company signs its first EU partners, and their contracts say their files, and every row loaded from them, may only be held in EU Regions. That includes anything that holds a file's contents or its message on the way to the database. Think about every place an import passes through, and where each one runs."
 brief_es = "La empresa firma con sus primeros socios de la UE, y sus contratos dicen que sus ficheros, y cada fila cargada a partir de ellos, solo pueden guardarse en regiones de la UE. Eso incluye todo lo que guarda el contenido de un fichero o su mensaje de camino a la base de datos. Piensa en cada sitio por el que pasa una importación y en dónde se ejecuta cada uno."
+brief_pt = "A empresa fecha com os primeiros parceiros da UE, e os contratos deles dizem que os arquivos deles, e cada linha carregada a partir deles, só podem ser guardados em regiões da UE. Isso inclui tudo o que guarda o conteúdo de um arquivo ou a mensagem dele a caminho do banco de dados. Pense em cada lugar por onde uma importação passa, e onde cada um roda."
 residency = "eu"

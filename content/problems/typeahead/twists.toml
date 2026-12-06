@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the keystrokes"
 title_es = "Diez veces las pulsaciones"
+title_pt = "Dez vezes mais teclas"
 brief = "The search box is added to every page of a large marketplace, and keystrokes arrive ten times as fast, with trending searches spiking to match. Your cache already answers almost everything, so almost every keystroke now lands on it. Find out how that card does its work and how much of it there is, before adding more of anything else."
 brief_es = "El cuadro de búsqueda se añade a todas las páginas de un gran marketplace, y las pulsaciones llegan diez veces más rápido, con las búsquedas de moda disparándose en proporción. Tu caché ya responde casi todo, así que casi cada pulsación cae ahora sobre ella. Averigua cómo hace su trabajo esa tarjeta y cuánta capacidad tiene, antes de añadir más de cualquier otra cosa."
+brief_pt = "A caixa de busca é adicionada a todas as páginas de um grande marketplace, e as teclas chegam dez vezes mais rápido, com as buscas em alta disparando na mesma proporção. Seu cache já responde quase tudo, então quase toda tecla agora cai nele. Descubra como esse cartão faz o trabalho dele e quanta capacidade ele tem, antes de adicionar mais de qualquer outra coisa."
 traffic_x = 10
 budget_x = 5
 
@@ -11,6 +13,8 @@ budget_x = 5
 id = "eu-only"
 title = "Search data stays in the EU"
 title_es = "Los datos de búsqueda se quedan en la UE"
+title_pt = "Os dados de busca ficam na UE"
 brief = "Regulators decide that what Europeans type into the search box is personal data, and it may only be stored in the EU. The traffic and the budget are the same. The prefixes pass through more than one card on their way to an answer; decide where each one that keeps a copy has to live."
 brief_es = "Los reguladores deciden que lo que los europeos escriben en el cuadro de búsqueda es un dato personal, y solo puede guardarse en la UE. El tráfico y el presupuesto son los mismos. Los prefijos pasan por más de una tarjeta camino de una respuesta; decide dónde tiene que vivir cada una que guarda una copia."
+brief_pt = "Os reguladores decidem que o que os europeus digitam na caixa de busca é dado pessoal, e só pode ser guardado na UE. O tráfego e o orçamento são os mesmos. Os prefixos passam por mais de um cartão a caminho de uma resposta; decida onde precisa ficar cada um que guarda uma cópia."
 residency = "eu"

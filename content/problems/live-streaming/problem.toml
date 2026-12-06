@@ -4,8 +4,10 @@ set = 3
 difficulty = "hard"
 title = "Live Streaming with Chat"
 title_es = "Directos con chat"
+title_pt = "Transmissões ao vivo com chat"
 teaches = "Serve live video segments from a CDN so viewers never reach the origin, and give the chat gateways message headroom for the moment a raid multiplies the chat"
 teaches_es = "Servir los segmentos del directo desde una CDN para que los espectadores nunca lleguen al origen, y dar a las pasarelas del chat margen de mensajes para cuando una raid multiplica el chat"
+teaches_pt = "Servir os segmentos de vídeo ao vivo por uma CDN para que os espectadores nunca cheguem à origem, e dar aos gateways do chat folga de mensagens para o momento em que uma raid multiplica o chat"
 tags = ["cdn", "websockets", "fan-out", "live-video"]
 
 [nfr]
@@ -18,6 +20,7 @@ budget_usd = 19000
 id = "segment"
 name = "Fetch the next video segment"
 name_es = "Descargar el siguiente segmento de vídeo"
+name_pt = "Buscar o próximo segmento de vídeo"
 share = 0.95
 route = ["edge?", "datastore:object"]
 key_space = 3000
@@ -28,6 +31,7 @@ cacheable = true
 id = "send"
 name = "Send a chat message"
 name_es = "Enviar un mensaje al chat"
+name_pt = "Enviar uma mensagem no chat"
 share = 0.05
 route = ["edge?", "compute", "datastore:write"]
 key_space = 1000000
@@ -36,6 +40,7 @@ key_space = 1000000
 id = "chat"
 name = "Viewers in the chat"
 name_es = "Espectadores en el chat"
+name_pt = "Espectadores no chat"
 share = 0.0
 kind = "connection"
 route = ["edge"]
@@ -46,11 +51,13 @@ push_rps = 0.5
 id = "normal"
 name = "A normal evening"
 name_es = "Una tarde normal"
+name_pt = "Uma noite normal"
 
 [[tests]]
 id = "raid"
 name = "A raid floods one channel"
 name_es = "Una raid inunda un canal"
+name_pt = "Uma raid inunda um canal"
 hidden = true
 traffic = { spike = { at = 20, x = 4, for = 20 } }
 
@@ -58,6 +65,7 @@ traffic = { spike = { at = 20, x = 4, for = 20 } }
 id = "origin-slow"
 name = "The origin storage slows down"
 name_es = "El almacenamiento de origen se vuelve lento"
+name_pt = "O armazenamento de origem fica lento"
 hidden = true
 chaos = [{ latency = { kind = "object", at = 20, for = 30, add_ms = 400 } }]
 

@@ -4,8 +4,10 @@ set = 1
 difficulty = "easy"
 title = "URL Shortener"
 title_es = "Acortador de URLs"
+title_pt = "Encurtador de URLs"
 teaches = "Caching hot reads, read replicas, failover"
 teaches_es = "Caché para lecturas calientes, réplicas de lectura, failover"
+teaches_pt = "Cache para leituras quentes, réplicas de leitura, failover"
 tags = ["caching", "read-heavy", "replication", "failover"]
 
 [nfr]
@@ -19,6 +21,7 @@ budget_usd = 2100
 id = "redirect"
 name = "Follow a short link"
 name_es = "Seguir un enlace corto"
+name_pt = "Seguir um link curto"
 share = 0.95
 route = ["edge?", "compute", "cache?", "datastore"]
 key_space = 10_000_000
@@ -28,6 +31,7 @@ key_skew = { zipf = 1.1 }
 id = "create"
 name = "Create a short link"
 name_es = "Crear un enlace corto"
+name_pt = "Criar um link curto"
 share = 0.05
 route = ["edge?", "compute", "datastore:write"]
 key_space = 10_000_000
@@ -36,17 +40,20 @@ key_space = 10_000_000
 id = "normal"
 name = "Normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "hot-key"
 name = "One link everyone clicks"
 name_es = "Un enlace que todos pulsan"
+name_pt = "Um link que todos clicam"
 key_skew_override = { zipf = 1.4 }
 
 [[tests]]
 id = "viral"
 name = "A link goes viral"
 name_es = "Un enlace se hace viral"
+name_pt = "Um link viraliza"
 hidden = true
 traffic = { spike = { at = 20, x = 4, for = 15 } }
 pass = { p95_ms = 120 }
@@ -55,6 +62,7 @@ pass = { p95_ms = 120 }
 id = "primary-dies"
 name = "The primary database dies"
 name_es = "Se cae la base de datos principal"
+name_pt = "O banco de dados principal cai"
 hidden = true
 chaos = [{ kill = { kind = "sql", role = "primary", at = 30 } }]
 pass = { error_rate = 0.02, availability = 0.98 }

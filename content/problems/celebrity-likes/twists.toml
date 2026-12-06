@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the traffic"
 title_es = "Diez veces el tráfico"
+title_pt = "Dez vezes o tráfego"
 brief = "The app goes global, and an ordinary evening now brings ten times the likes and the reads. When a celebrity posts, almost half of it still lands on one post. More App Servers and more aggregators are the easy part; think about the one place every like and every read of that post ends up, and whether splitting it helps a single key."
 brief_es = "La app se vuelve global, y una tarde cualquiera trae ahora diez veces los «me gusta» y las lecturas. Cuando publica una famosa, casi la mitad sigue cayendo en una sola publicación. Más servidores de aplicación y más agregadores es la parte fácil; piensa en el único sitio al que llegan todos los «me gusta» y todas las lecturas de esa publicación, y en si repartirlo ayuda a una sola clave."
+brief_pt = "O app vira global, e uma noite comum agora traz dez vezes as curtidas e as leituras. Quando uma celebridade publica, quase metade disso ainda cai em um post. Mais App Servers e mais agregadores são a parte fácil; pense no único lugar aonde chegam todas as curtidas e todas as leituras desse post, e se dividi-lo ajuda uma única chave."
 traffic_x = 10
 budget_x = 6
 
@@ -11,6 +13,8 @@ budget_x = 6
 id = "eu-data"
 title = "Likes stay in the EU"
 title_es = "Los «me gusta» se quedan en la UE"
+title_pt = "As curtidas ficam na UE"
 brief = "A regulator rules that who liked what is personal data for your European users, and it must be stored and processed only in EU Regions. That covers every card that holds a like or a counter on its way through, not only the final store. Decide where your design runs, with the same tests and the same budget."
 brief_es = "Un regulador decide que quién dio «me gusta» a qué es un dato personal de tus usuarios europeos, y que solo se puede guardar y procesar en regiones de la UE. Eso abarca cada tarjeta que guarda un «me gusta» o un contador a su paso, no solo el almacén final. Decide dónde funciona tu diseño, con las mismas pruebas y el mismo presupuesto."
+brief_pt = "Um regulador decide que quem curtiu o quê é dado pessoal dos seus usuários europeus, e que só pode ser armazenado e processado em regiões da UE. Isso vale para todo card que guarda uma curtida ou um contador no caminho, não só o armazenamento final. Decida onde seu design roda, com os mesmos testes e o mesmo orçamento."
 residency = "eu"

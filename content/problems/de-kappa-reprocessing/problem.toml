@@ -5,8 +5,10 @@ track = "de"
 difficulty = "hard"
 title = "Kappa Reprocessing"
 title_es = "Reprocesar en Kappa"
+title_pt = "Reprocessamento em Kappa"
 teaches = "Replay a long-retention stream through fixed code in its own consumer group and processor, so the replay can neither slow down nor take down the live pipeline"
 teaches_es = "Reprocesar un stream de retención larga con el código corregido en su propio grupo de consumidores y procesador, para que el reproceso no pueda ni frenar ni tumbar el pipeline en vivo"
+teaches_pt = "Reprocessar um stream de retenção longa com o código corrigido no próprio grupo de consumidores e processador, para que o reprocessamento não possa nem atrasar nem derrubar o pipeline ao vivo"
 tags = ["streams", "stream-processing", "kappa", "reprocessing", "isolation", "freshness"]
 requires = ["stream", "streamproc", "scheduler", "sql"]
 
@@ -24,6 +26,7 @@ budget_usd = 2000
 id = "live"
 name = "Process a live event"
 name_es = "Procesar un evento en vivo"
+name_pt = "Processar um evento ao vivo"
 share = 0.5
 route = ["edge?", "compute", "broker", "worker", "datastore:write"]
 key_space = 1000000
@@ -33,6 +36,7 @@ measure = "completion"
 id = "replay"
 name = "Reprocess a retained event (replay)"
 name_es = "Reprocesar un evento retenido (reproceso)"
+name_pt = "Reprocessar um evento retido (reprocessamento)"
 share = 0.5
 route = ["broker", "worker", "datastore:write"]
 source = "scheduler"
@@ -42,11 +46,13 @@ key_space = 1000000
 id = "normal"
 name = "A normal hour, with the replay at its pace"
 name_es = "Una hora normal, con el reproceso a su ritmo"
+name_pt = "Uma hora normal, com o reprocessamento no ritmo dele"
 
 [[tests]]
 id = "rush"
 name = "The evening peak, with the replay sped up to 6 times its pace"
 name_es = "El pico de la tarde, con el reproceso acelerado a 6 veces su ritmo"
+name_pt = "O pico da noite, com o reprocessamento acelerado a 6 vezes o ritmo dele"
 hidden = true
 type_multipliers = { live = 2.5, replay = 6 }
 
@@ -54,6 +60,7 @@ type_multipliers = { live = 2.5, replay = 6 }
 id = "lost"
 name = "A Stream Processor is lost during the replay"
 name_es = "Se pierde un procesador de streams durante el reproceso"
+name_pt = "Um Stream Processor cai durante o reprocessamento"
 hidden = true
 duration_s = 120
 chaos = [{ kill = { kind = "streamproc", at = 20 } }]

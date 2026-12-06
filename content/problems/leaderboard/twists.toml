@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the players"
 title_es = "Diez veces los jugadores"
+title_pt = "Dez vezes os jogadores"
 brief = "The game launches on consoles and the player base grows tenfold overnight. Every read of the top 100 and every submitted score is ten times as frequent, and the tournament finale is ten times as wild. Before you add more of everything, work out which card serves every one of those requests, and how it does its work."
 brief_es = "El juego sale en consolas y la base de jugadores se multiplica por diez de la noche a la mañana. Cada lectura del top 100 y cada puntuación enviada llegan diez veces más a menudo, y el final del torneo es diez veces más intenso. Antes de añadir más de todo, averigua qué tarjeta atiende cada una de esas peticiones y cómo hace su trabajo."
+brief_pt = "O jogo é lançado nos consoles e a base de jogadores cresce dez vezes da noite para o dia. Cada leitura do top 100 e cada pontuação enviada ficam dez vezes mais frequentes, e a final do torneio fica dez vezes mais intensa. Antes de adicionar mais de tudo, descubra qual card atende cada uma dessas requisições, e como ele faz o seu trabalho."
 traffic_x = 10
 budget_x = 5
 
@@ -11,6 +13,8 @@ budget_x = 5
 id = "eu-only"
 title = "Player data stays in the EU"
 title_es = "Los datos de los jugadores se quedan en la UE"
+title_pt = "Os dados dos jogadores ficam na UE"
 brief = "The publisher signs with a European league, and its contract says player names and scores may only be held in the EU. The traffic and the budget are unchanged. Your leaderboard store is fast because it keeps everything in memory; ask yourself whether that makes it any less of a place where data is held."
 brief_es = "La editora firma con una liga europea, y su contrato dice que los nombres y las puntuaciones de los jugadores solo pueden guardarse en la UE. El tráfico y el presupuesto no cambian. Tu almacén de la clasificación es rápido porque lo guarda todo en memoria; pregúntate si eso lo hace menos un lugar donde se guardan datos."
+brief_pt = "A publicadora fecha com uma liga europeia, e o contrato diz que os nomes e as pontuações dos jogadores só podem ser guardados na UE. O tráfego e o orçamento não mudam. O armazenamento do seu ranking é rápido porque guarda tudo em memória; pergunte-se se isso o torna menos um lugar onde dados são guardados."
 residency = "eu"

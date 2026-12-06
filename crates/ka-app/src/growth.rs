@@ -8,6 +8,7 @@ use ka_core::problem::ProblemDef;
 use ka_core::twist::TwistReference;
 use serde::Serialize;
 
+use crate::problems::pt;
 use crate::{App, AppError, AppErrorCode, Result};
 
 /// A lesson or game day a chapter points to, as the chapter map shows it.
@@ -17,6 +18,8 @@ pub struct StoryLink {
     pub id: String,
     pub title: String,
     pub title_es: String,
+    /// ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+    pub title_pt: Option<String>,
     /// Watched (a lesson) or played (a game day).
     pub done: bool,
 }
@@ -30,10 +33,16 @@ pub struct ChapterView {
     pub problem_id: String,
     pub title: String,
     pub title_es: String,
+    /// ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+    pub title_pt: Option<String>,
     pub headline: String,
     pub headline_es: String,
+    /// ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+    pub headline_pt: Option<String>,
     pub brief: String,
     pub brief_es: String,
+    /// ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+    pub brief_pt: Option<String>,
     /// "locked", "open", "attempted" or "solved".
     pub status: String,
     pub best_score: Option<i64>,
@@ -47,8 +56,12 @@ pub struct StoryView {
     pub id: String,
     pub title: String,
     pub title_es: String,
+    /// ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+    pub title_pt: Option<String>,
     pub intro: String,
     pub intro_es: String,
+    /// ADR 0026: Brazilian Portuguese; None when the content has none (show English).
+    pub intro_pt: Option<String>,
     pub chapters: Vec<ChapterView>,
     pub solved: u32,
 }
@@ -99,10 +112,13 @@ impl App {
                 problem_id: pid,
                 title: ch.change.title.clone(),
                 title_es: ch.change.title_es.clone(),
+                title_pt: pt(&ch.change.title_pt),
                 headline: ch.headline.clone(),
                 headline_es: ch.headline_es.clone(),
+                headline_pt: pt(&ch.headline_pt),
                 brief: ch.change.brief.clone(),
                 brief_es: ch.change.brief_es.clone(),
+                brief_pt: pt(&ch.change.brief_pt),
                 status: status.to_owned(),
                 best_score: st.map(|s| s.best_score),
                 lesson: ch.lesson.as_ref().and_then(|l| {
@@ -110,6 +126,7 @@ impl App {
                         id: s.id.clone(),
                         title: s.title.clone(),
                         title_es: s.title_es.clone(),
+                        title_pt: None,
                         done: watched.contains(&s.id),
                     })
                 }),
@@ -118,6 +135,7 @@ impl App {
                         id: d.id.clone(),
                         title: d.title.clone(),
                         title_es: d.title_es.clone(),
+                        title_pt: d.title_pt.clone(),
                         done: d.plays > 0,
                     })
                 }),
@@ -129,8 +147,10 @@ impl App {
             id: story.id,
             title: story.title,
             title_es: story.title_es,
+            title_pt: pt(&story.title_pt),
             intro: story.intro,
             intro_es: story.intro_es,
+            intro_pt: pt(&story.intro_pt),
             chapters,
             solved,
         }))
@@ -192,6 +212,7 @@ impl App {
         r.id = def.id.clone();
         r.title_en = def.title.clone();
         r.title_es = def.title_es.clone();
+        r.title_pt = def.title_pt.clone();
         r.nfr = serde_json::to_string(&def.nfr).map_err(bad_content)?;
         r.def = serde_json::to_string(&def).map_err(bad_content)?;
         r.statement_en = format!(
@@ -202,6 +223,14 @@ impl App {
             "## Capítulo {}: {}\n\n*{}*\n\n{}\n\n---\n\n{}",
             ch.number, ch.change.title_es, ch.headline_es, ch.change.brief_es, row.statement_es
         );
+        r.statement_pt = if ch.change.title_pt.is_empty() || row.statement_pt.is_empty() {
+            String::new()
+        } else {
+            format!(
+                "## Capítulo {}: {}\n\n*{}*\n\n{}\n\n---\n\n{}",
+                ch.number, ch.change.title_pt, ch.headline_pt, ch.change.brief_pt, row.statement_pt
+            )
+        };
         r.challenge_ratio = None;
         r.reference = reference.design;
         r.ref_cost = reference.ref_cost;

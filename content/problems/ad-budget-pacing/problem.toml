@@ -4,8 +4,10 @@ set = 4
 difficulty = "hard"
 title = "Ad Budget Pacing"
 title_es = "Ritmo de gasto de anuncios"
+title_pt = "Ritmo de gasto de anúncios"
 teaches = "Keep a campaign's budget out of the hot path: count spend in 1 s windows on a stream and let the ad servers read the remainder from a cache"
 teaches_es = "Saca el presupuesto de la campaña del camino crítico: suma el gasto en ventanas de 1 s sobre un stream y deja que los servidores de anuncios lean lo que queda de una caché"
+teaches_pt = "Tire o orçamento da campanha do caminho crítico: some o gasto em janelas de 1 s sobre um stream e deixe os servidores de anúncios lerem o restante de um cache"
 tags = ["stream-processing", "windows", "hot-keys", "late-data"]
 
 [nfr]
@@ -18,6 +20,7 @@ budget_usd = 1100
 id = "check"
 name = "Check a campaign's budget before bidding"
 name_es = "Mirar el presupuesto de una campaña antes de pujar"
+name_pt = "Verificar o orçamento de uma campanha antes do lance"
 share = 0.96
 route = ["edge?", "compute", "cache|datastore"]
 key_space = 20000
@@ -27,6 +30,7 @@ key_skew = { zipf = 1.0 }
 id = "spend"
 name = "Record a won impression's price"
 name_es = "Apuntar el precio de una impresión ganada"
+name_pt = "Registrar o preço de uma impressão vencida"
 share = 0.036
 route = ["edge?", "compute", "broker?", "worker:streamproc", "cache:write|datastore:write"]
 key_space = 20000
@@ -38,6 +42,7 @@ event_delay = { median_ms = 200, p99_ms = 1500 }
 id = "spend-app"
 name = "Record an in-app impression reported late"
 name_es = "Apuntar una impresión en app notificada tarde"
+name_pt = "Registrar uma impressão em app informada com atraso"
 share = 0.004
 route = ["edge?", "compute", "broker?", "worker:streamproc", "cache:write|datastore:write"]
 key_space = 20000
@@ -49,11 +54,13 @@ event_delay = { median_ms = 3000, p99_ms = 20000 }
 id = "normal"
 name = "A normal hour"
 name_es = "Una hora normal"
+name_pt = "Uma hora normal"
 
 [[tests]]
 id = "big-launch"
 name = "A big brand launches at prime time"
 name_es = "Una gran marca lanza en horario de máxima audiencia"
+name_pt = "Uma grande marca lança no horário nobre"
 hidden = true
 traffic = { spike = { at = 20, x = 2, for = 20 } }
 key_skew_override = { zipf = 1.6 }
@@ -62,6 +69,7 @@ key_skew_override = { zipf = 1.6 }
 id = "apps-reconnect"
 name = "Phones come back online"
 name_es = "Los móviles recuperan la conexión"
+name_pt = "Os celulares voltam a ficar online"
 hidden = true
 type_multipliers = { spend-app = 20 }
 pass = { p95_ms = 10000 }

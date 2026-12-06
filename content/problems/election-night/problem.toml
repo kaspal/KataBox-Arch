@@ -4,8 +4,10 @@ set = 6
 difficulty = "hard"
 title = "Election Night Results"
 title_es = "Resultados de la noche electoral"
+title_pt = "Resultados da noite da eleição"
 teaches = "Absorb a refresh storm with a CDN whose TTL is a few seconds: the origin builds each page once per TTL however many people refresh it, and the numbers stay fresh"
 teaches_es = "Absorber una tormenta de recargas con una CDN cuyo TTL es de unos pocos segundos: el origen construye cada página una vez por TTL por mucha gente que la recargue, y las cifras siguen frescas"
+teaches_pt = "Absorver uma tempestade de atualizações com uma CDN cujo TTL é de poucos segundos: a origem monta cada página uma vez por TTL, por mais gente que a atualize, e os números continuam atualizados"
 tags = ["cdn", "bursts", "freshness", "read-heavy"]
 # S3 (0.5.0) bounded staleness: a read is stale only if it misses a write more than 5 s old.
 stale_after_s = 5
@@ -21,6 +23,7 @@ budget_usd = 2500
 id = "results"
 name = "Refresh a results page"
 name_es = "Recargar una página de resultados"
+name_pt = "Atualizar uma página de resultados"
 share = 0.99
 route = ["edge?", "compute", "cache?", "datastore"]
 key_space = 4000
@@ -31,6 +34,7 @@ cacheable = true
 id = "report"
 name = "A county reports new counts"
 name_es = "Un condado envía recuentos nuevos"
+name_pt = "Um condado envia contagens novas"
 share = 0.01
 route = ["edge?", "compute", "broker?", "worker", "datastore:write"]
 key_space = 4000
@@ -41,11 +45,13 @@ measure = "completion"
 id = "normal"
 name = "The evening before the polls close"
 name_es = "La tarde antes del cierre de los colegios"
+name_pt = "A tarde antes do fechamento das urnas"
 
 [[tests]]
 id = "polls-close"
 name = "The polls close"
 name_es = "Cierran los colegios electorales"
+name_pt = "As urnas fecham"
 hidden = true
 duration_s = 100
 traffic = { spike = { at = 20, x = 40, for = 60 } }

@@ -4,8 +4,10 @@ set = 2
 difficulty = "hard"
 title = "Payments Ledger"
 title_es = "Libro mayor de pagos"
+title_pt = "Livro-razão de pagamentos"
 teaches = "Commit every transfer to a replicated ledger once, and build balances from its change stream so a failover loses nothing"
 teaches_es = "Registrar cada transferencia una vez en un libro mayor replicado y construir los saldos desde su flujo de cambios, para que una conmutación no pierda nada"
+teaches_pt = "Fazer o commit de cada transferência uma vez em um livro-razão replicado, e construir os saldos a partir do stream de mudanças dele, para que um failover não perca nada"
 tags = ["sql", "replication", "failover", "cdc", "streams"]
 
 [nfr]
@@ -18,6 +20,7 @@ budget_usd = 3600
 id = "transfer"
 name = "Make a transfer"
 name_es = "Hacer una transferencia"
+name_pt = "Fazer uma transferência"
 share = 1.0
 route = ["edge?", "compute", "datastore:write:sql", "cdc", "worker", "datastore:write:nosql"]
 key_space = 5_000_000
@@ -27,11 +30,13 @@ measure = "completion"
 id = "normal"
 name = "Normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "retry-storm"
 name = "A retry storm"
 name_es = "Una tormenta de reintentos"
+name_pt = "Uma tempestade de novas tentativas"
 hidden = true
 traffic = { spike = { at = 20, x = 2, for = 15 } }
 pass = { p95_ms = 15000 }
@@ -40,6 +45,7 @@ pass = { p95_ms = 15000 }
 id = "db-failover"
 name = "The ledger's primary fails mid-transfer"
 name_es = "Falla el primario del libro mayor en plena transferencia"
+name_pt = "O primário do livro-razão falha no meio de uma transferência"
 hidden = true
 duration_s = 360
 chaos = [{ kill = { kind = "sql", role = "primary", at = 20 } }]

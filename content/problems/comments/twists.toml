@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the readers"
 title_es = "Diez veces los lectores"
+title_pt = "Dez vezes mais leitores"
 brief = "Your comment threads are embedded in a big news site, and peak traffic grows to 60,000 requests a second, with the viral test tripling that. The budget grows five times. A partition never splits one key, and the cache in front of it is a single card too. Work out how much one card can answer, and what happens when one thread takes a third of everything."
 brief_es = "Tus hilos de comentarios se integran en un gran sitio de noticias y el tráfico pico sube a 60 000 peticiones por segundo, que la prueba viral triplica. El presupuesto crece cinco veces. Una partición nunca divide una clave, y la caché que tiene delante también es una sola tarjeta. Calcula cuánto puede responder una tarjeta y qué pasa cuando un hilo se lleva un tercio de todo."
+brief_pt = "As suas threads de comentários estão embutidas em um grande site de notícias, e o tráfego de pico cresce para 60.000 requisições por segundo, com o teste viral triplicando isso. O orçamento cresce cinco vezes. Uma partição nunca divide uma chave, e o cache na frente dela também é um único card. Calcule quanto um card consegue responder e o que acontece quando uma thread leva um terço de tudo."
 traffic_x = 10
 budget_x = 5
 
@@ -11,8 +13,10 @@ budget_x = 5
 id = "lose-a-region"
 title = "Lose a Region"
 title_es = "Perder una región"
+title_pt = "Perder uma região"
 brief = "Readers now come from both sides of the Atlantic, and the site must keep showing comments when a whole Region goes dark. In every test, the Region holding the comment store's primary is lost for 30 seconds. Think about where reads are answered then, where new comments can go, and which copy each Region's cache fills from."
 brief_es = "Ahora los lectores llegan de los dos lados del Atlántico y el sitio debe seguir mostrando comentarios cuando se apaga una región entera. En cada prueba, la región que tiene el primario del almacén de comentarios se pierde durante 30 segundos. Piensa en dónde se responden entonces las lecturas, adónde pueden ir los comentarios nuevos y desde qué copia se llena la caché de cada región."
+brief_pt = "Agora os leitores vêm dos dois lados do Atlântico, e o site precisa continuar mostrando comentários quando uma região inteira apaga. Em todos os testes, a região que guarda o primário do armazenamento de comentários é perdida por 30 segundos. Pense em onde as leituras são respondidas nesse momento, para onde os comentários novos podem ir e de qual cópia o cache de cada região se abastece."
 budget_x = 2
 chaos = [{ partition = { zone = "@primary", at = 20, for = 30 } }]
 pass = { error_rate = 0.03, availability = 0.97 }

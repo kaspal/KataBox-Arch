@@ -13,6 +13,7 @@ import { flavourName, kindName } from "@/solve/registry";
 import { useEditor } from "@/solve/store";
 import { cardDiff, type JudgedRun } from "./runHistory";
 import { VerdictChip } from "./ResultsDialog";
+import { useTestName } from "@/solve/problem/context";
 
 /** The limits a test broke, in words. */
 function brokenLimits(t: (k: never, o?: object) => string, lang: string, x: TestResult): string[] {
@@ -29,7 +30,7 @@ function brokenLimits(t: (k: never, o?: object) => string, lang: string, x: Test
 
 export function WhyVerdict({ judgement, onShow }: { judgement: Judgement; onShow: (t: TestResult) => void }) {
   const { t, i18n } = useTranslation();
-  const es = i18n.language.startsWith("es");
+  const testName = useTestName();
   const nodes = useEditor((s) => s.doc.nodes);
   const failed = judgement.tests.filter((x) => x.verdict !== "accepted" && x.verdict !== "invalid_design");
   if (failed.length === 0) return null;
@@ -47,7 +48,7 @@ export function WhyVerdict({ judgement, onShow }: { judgement: Judgement; onShow
             <li key={x.id} className="flex items-start gap-2 text-sm" data-testid="why-item">
               <CircleX aria-label={t("why.failed")} className="mt-0.5 size-4 shrink-0 text-destructive" />
               <div className="min-w-0 flex-1 space-y-0.5">
-                <p className="font-medium">{es ? x.name_es : x.name}</p>
+                <p className="font-medium">{testName(x)}</p>
                 {brokenLimits(t as never, i18n.language, x).map((l) => (
                   <p key={l} className="text-muted-foreground">
                     {l}
@@ -135,7 +136,7 @@ function CostWaterfall({ problemId, before, after }: { problemId: string; before
 
 export function RunCompare({ problemId, previous, current }: { problemId: string; previous: JudgedRun; current: JudgedRun }) {
   const { t, i18n } = useTranslation();
-  const es = i18n.language.startsWith("es");
+  const testName = useTestName();
   const pct = new Intl.NumberFormat(i18n.language, { style: "percent", maximumFractionDigits: 1 });
   const diff = cardDiff(previous.design, current.design);
   return (
@@ -157,7 +158,7 @@ export function RunCompare({ problemId, previous, current }: { problemId: string
             const p = previous.judgement.tests.find((y) => y.id === x.id);
             return (
               <tr key={x.id} data-testid="compare-row">
-                <td className="py-1 pr-2">{es ? x.name_es : x.name}</td>
+                <td className="py-1 pr-2">{testName(x)}</td>
                 <td className="py-1">
                   {p ? (
                     <span className="flex items-center gap-1">

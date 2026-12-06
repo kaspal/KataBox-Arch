@@ -5,8 +5,10 @@ set = 2
 difficulty = "easy"
 title = "Image Captions in Batch"
 title_es = "Pies de foto por lotes"
+title_pt = "Legendas de imagens em lote"
 teaches = "Caption images that nobody is waiting for through the model's batch API: images are token-heavy prompts, and half the token price is most of the bill"
 teaches_es = "Poner pie de foto a imágenes que nadie está esperando a través de la API por lotes del modelo: las imágenes son prompts con muchos tokens, y la mitad del precio por token es casi toda la factura"
+teaches_pt = "Legendar imagens pelas quais ninguém está esperando pela API de lote do modelo: imagens são prompts com muitos tokens, e metade do preço do token é a maior parte da conta"
 tags = ["llm", "batch-api", "token-cost", "queues", "object-storage"]
 requires = ["infer"]
 
@@ -27,6 +29,7 @@ tpm = 4000000
 id = "caption"
 name = "Caption a new photo"
 name_es = "Poner pie de foto a una foto nueva"
+name_pt = "Legendar uma foto nova"
 share = 1.0
 route = ["broker", "worker", "datastore:object", "model:chat", "datastore:write"]
 source = "scheduler"
@@ -41,12 +44,14 @@ tokens_out = { mean = 60, p95 = 120 }
 id = "normal"
 name = "A normal day's uploads"
 name_es = "Las subidas de un día normal"
+name_pt = "Os uploads de um dia normal"
 duration_s = 120
 
 [[tests]]
 id = "holiday"
 name = "Twice the uploads after a holiday"
 name_es = "El doble de subidas después de un festivo"
+name_pt = "O dobro de uploads depois de um feriado"
 hidden = true
 duration_s = 120
 traffic = { spike = { at = 20, x = 2, for = 60 } }
@@ -55,6 +60,7 @@ traffic = { spike = { at = 20, x = 2, for = 60 } }
 id = "provider-down"
 name = "The model provider is down for 30 s"
 name_es = "El proveedor del modelo cae durante 30 s"
+name_pt = "O provedor do modelo cai por 30 s"
 hidden = true
 duration_s = 120
 chaos = [{ kill = { kind = "infer", at = 20, for = 30 } }]

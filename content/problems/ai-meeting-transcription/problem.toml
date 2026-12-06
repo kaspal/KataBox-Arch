@@ -5,8 +5,10 @@ track = "ai"
 difficulty = "medium"
 title = "Meeting Transcription in Real Time"
 title_es = "Transcripción de reuniones en tiempo real"
+title_pt = "Transcrição de reuniões em tempo real"
 teaches = "Many small model calls hit a hosted API's requests-per-minute limit long before its token limit; at a steady, high volume, size your own GPUs by the chunks in flight instead"
 teaches_es = "Muchas llamadas pequeñas a un modelo chocan con el límite de peticiones por minuto de una API alojada mucho antes que con el de tokens; con un volumen alto y constante, dimensiona tus propias GPU por los fragmentos en curso"
+teaches_pt = "Muitas chamadas pequenas a um modelo atingem o limite de requisições por minuto de uma API hospedada muito antes do limite de tokens; com um volume constante e alto, dimensione suas próprias GPUs pelos trechos em andamento"
 tags = ["ml-inference", "rate-limits", "gpu", "self-hosting", "latency"]
 requires = ["infer"]
 
@@ -32,6 +34,7 @@ tpm = 6000000
 id = "chunk"
 name = "Transcribe 5 seconds of a meeting"
 name_es = "Transcribir 5 segundos de una reunión"
+name_pt = "Transcrever 5 segundos de uma reunião"
 share = 1.0
 route = ["edge?", "compute", "model:chat"]
 key_space = 400
@@ -42,11 +45,13 @@ tokens_out = { mean = 15, p95 = 30 }
 id = "normal"
 name = "A normal hour"
 name_es = "Una hora normal"
+name_pt = "Uma hora normal"
 
 [[tests]]
 id = "nine-am"
 name = "9 a.m.: three times the meetings"
 name_es = "Las 9 de la mañana: el triple de reuniones"
+name_pt = "9h: o triplo de reuniões"
 hidden = true
 duration_s = 150
 traffic = { spike = { at = 20, x = 3, for = 120 } }

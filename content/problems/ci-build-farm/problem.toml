@@ -4,8 +4,10 @@ set = 5
 difficulty = "medium"
 title = "CI Build Farm"
 title_es = "Granja de builds de CI"
+title_pt = "Fazenda de builds de CI"
 teaches = "Long builds arrive in a morning burst: put them in a queue, let the runner pool autoscale, and let main-branch builds jump ahead of pull requests"
 teaches_es = "Los builds largos llegan en una ráfaga por la mañana: ponlos en una cola, deja que el grupo de runners escale solo, y que los builds de main pasen por delante de las pull requests"
+teaches_pt = "Builds longos chegam em uma rajada pela manhã: coloque-os em uma fila, deixe o pool de runners escalar sozinho e deixe os builds da main passarem na frente das pull requests"
 tags = ["queues", "autoscaling", "priority", "bursts"]
 
 [nfr]
@@ -18,6 +20,7 @@ budget_usd = 1800
 id = "main"
 name = "Build a merge to main"
 name_es = "Compilar un merge a main"
+name_pt = "Compilar um merge na main"
 share = 0.5
 route = ["edge?", "compute", "broker", "worker"]
 measure = "completion"
@@ -26,6 +29,7 @@ measure = "completion"
 id = "pr"
 name = "Build a pull request"
 name_es = "Compilar una pull request"
+name_pt = "Compilar uma pull request"
 share = 0.5
 route = ["edge?", "compute", "broker", "worker"]
 bulk = true
@@ -34,12 +38,14 @@ bulk = true
 id = "normal"
 name = "A normal afternoon"
 name_es = "Una tarde normal"
+name_pt = "Uma tarde normal"
 duration_s = 120
 
 [[tests]]
 id = "morning"
 name = "10 a.m.: everyone pushes"
 name_es = "Las 10 de la mañana: todo el mundo hace push"
+name_pt = "10 da manhã: todo mundo faz push"
 hidden = true
 duration_s = 600
 traffic = { spike = { at = 60, x = 5, for = 120 } }

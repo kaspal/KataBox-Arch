@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the traffic"
 title_es = "Diez veces el tráfico"
+title_pt = "Dez vezes o tráfego"
 brief = "Checkout is rebuilt on top of Pricing, and quotes arrive ten times as fast. When the main instance dies, the standby in the other Region must carry all of them, and each quote it serves pays the trip back to the database. Work out how many quotes are in flight at the standby after a failover, and what the one database behind both of them now has to take."
 brief_es = "El proceso de pago se rehace encima de Pricing, y las cotizaciones llegan diez veces más rápido. Cuando cae la instancia principal, la de reserva en la otra región tiene que atenderlas todas, y cada cotización que sirve paga el viaje de vuelta a la base de datos. Calcula cuántas cotizaciones hay en curso en la reserva tras una conmutación y qué tiene que aguantar ahora la única base de datos que hay detrás de las dos."
+brief_pt = "O checkout é refeito em cima do Pricing, e as cotações chegam dez vezes mais rápido. Quando a instância principal morre, a reserva na outra região precisa carregar todas elas, e cada cotação que ela serve paga a viagem de volta até o banco de dados. Calcule quantas cotações estão em andamento na reserva depois de um failover, e o que o único banco de dados por trás das duas precisa aguentar agora."
 traffic_x = 10
 budget_x = 6
 
@@ -11,6 +13,8 @@ budget_x = 6
 id = "eu-data"
 title = "Quotes stay in the EU"
 title_es = "Las cotizaciones se quedan en la UE"
+title_pt = "As cotações ficam na UE"
 brief = "The shop moves its pricing to Europe, and a new rule says quotes and the prices they store are handled only in EU Regions, on the main path and on the standby path alike. The registry, the TTL and the failover still have to behave as before. Decide where the main and the standby run, and where the prices they write live."
 brief_es = "La tienda lleva sus precios a Europa, y una nueva norma dice que las cotizaciones y los precios que guardan solo se tratan en regiones de la UE, tanto en el camino principal como en el de reserva. El registro, el TTL y la conmutación tienen que comportarse como antes. Decide dónde funcionan la principal y la reserva, y dónde viven los precios que escriben."
+brief_pt = "A loja leva seus preços para a Europa, e uma nova regra diz que as cotações e os preços que elas guardam só são tratados em regiões da UE, tanto no caminho principal quanto no de reserva. O registro, o TTL e o failover ainda precisam se comportar como antes. Decida onde rodam a principal e a reserva, e onde vivem os preços que elas gravam."
 residency = "eu"

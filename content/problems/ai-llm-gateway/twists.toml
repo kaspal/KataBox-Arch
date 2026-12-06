@@ -2,15 +2,19 @@
 id = "limiter-lost"
 title = "The rate limiter goes down"
 title_es = "El limitador de tasa cae"
+title_pt = "O limitador de taxa cai"
 brief = "The store behind your rate limiter goes down for 30 seconds, in every test, the flood included. While it is down, the limiter can't see any team's bucket. The account's limit with the provider doesn't change. Think about what the gateway should do with a call it can't check, and what already stands between a flood and the provider."
 brief_es = "El almacén detrás de tu limitador de tasa cae durante 30 segundos, en todas las pruebas, la inundación incluida. Mientras está caído, el limitador no puede ver el cubo de ningún equipo. El límite de la cuenta con el proveedor no cambia. Piensa qué debe hacer la pasarela con una llamada que no puede comprobar, y qué hay ya entre una inundación y el proveedor."
+brief_pt = "O armazenamento por trás do seu limitador de taxa cai por 30 segundos, em todos os testes, inclusive na inundação. Enquanto ele está fora do ar, o limitador não consegue ver o bucket de nenhuma equipe. O limite da conta com o provedor não muda. Pense no que o gateway deve fazer com uma chamada que não consegue verificar, e no que já fica entre uma inundação e o provedor."
 chaos = [{ kill = { kind = "ratelimit", at = 20, for = 30 } }]
 
 [[twist]]
 id = "provider-down"
 title = "The provider goes down"
 title_es = "El proveedor cae"
+title_pt = "O provedor cai"
 brief = "The Claude API is down for 30 seconds, in every test. The company's account and its limits there stay as they are, but the platform team may also hold an account with a second provider. For those seconds, 99% availability is enough. Think about where a call goes when its provider is gone, and what happens to the calls sent before anyone noticed."
 brief_es = "La API de Claude cae durante 30 segundos, en todas las pruebas. La cuenta de la empresa y sus límites allí siguen igual, pero el equipo de plataforma también puede tener una cuenta con un segundo proveedor. Durante esos segundos basta con un 99% de disponibilidad. Piensa a dónde va una llamada cuando su proveedor no está, y qué pasa con las llamadas enviadas antes de que nadie lo notara."
+brief_pt = "A Claude API fica fora do ar por 30 segundos, em todos os testes. A conta da empresa e os limites dela lá continuam iguais, mas a equipe de plataforma também pode ter uma conta em um segundo provedor. Durante esses segundos, 99% de disponibilidade basta. Pense para onde vai uma chamada quando o provedor dela sumiu, e no que acontece com as chamadas enviadas antes que alguém percebesse."
 chaos = [{ kill = { kind = "infer", same_flavour = true, at = 20, for = 30 } }]
 pass = { availability = 0.99 }

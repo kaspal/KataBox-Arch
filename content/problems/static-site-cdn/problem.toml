@@ -4,8 +4,10 @@ set = 1
 difficulty = "easy"
 title = "Static Site + CDN"
 title_es = "Sitio estático + CDN"
+title_pt = "Site estático + CDN"
 teaches = "Serve static assets from the edge; protect the origin"
 teaches_es = "Servir recursos estáticos desde el borde; proteger el origen"
+teaches_pt = "Servir arquivos estáticos a partir da borda; proteger a origem"
 tags = ["cdn", "caching", "static"]
 
 [nfr]
@@ -19,6 +21,7 @@ budget_usd = 5100
 id = "asset"
 name = "Page, image or script"
 name_es = "Página, imagen o script"
+name_pt = "Página, imagem ou script"
 share = 0.99
 route = ["edge?", "compute|datastore:object"]
 key_space = 20_000
@@ -29,6 +32,7 @@ cacheable = true
 id = "api"
 name = "Contact form"
 name_es = "Formulario de contacto"
+name_pt = "Formulário de contato"
 share = 0.01
 route = ["edge?", "compute", "datastore:write"]
 
@@ -36,11 +40,13 @@ route = ["edge?", "compute", "datastore:write"]
 id = "normal"
 name = "Normal day"
 name_es = "Un día normal"
+name_pt = "Dia normal"
 
 [[tests]]
 id = "purge"
 name = "A deploy purges the CDN"
 name_es = "Un despliegue purga la CDN"
+name_pt = "Um deploy esvazia a CDN"
 hidden = true
 chaos = [{ flush = { kind = "cdn", all = true, at = 20 } }]
 
@@ -48,6 +54,7 @@ chaos = [{ flush = { kind = "cdn", all = true, at = 20 } }]
 id = "slow-origin"
 name = "The origin slows down"
 name_es = "El origen se vuelve lento"
+name_pt = "A origem fica lenta"
 hidden = true
 chaos = [{ latency = { kind = "object", all = true, add_ms = 300, at = 10, for = 40 } }, { latency = { kind = "app", all = true, add_ms = 300, at = 10, for = 40 } }]
 

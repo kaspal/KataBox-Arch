@@ -2,14 +2,18 @@
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
+title_pt = "Metade do orçamento"
 brief = "The finance team halves the storage service's monthly budget, and the SLOs stay exactly as they are, the flooded bucket included. Every card has to earn its place. Think about how much headroom each part really needs on the worst day, and which spare capacity is only comfort."
 brief_es = "El equipo de finanzas reduce a la mitad el presupuesto mensual del servicio de almacenamiento, y los SLO se quedan exactamente igual, bucket inundado incluido. Cada tarjeta se tiene que ganar su sitio. Piensa cuánto margen necesita de verdad cada parte en el peor día, y qué capacidad sobrante es solo comodidad."
+brief_pt = "A equipe financeira corta pela metade o orçamento mensal do serviço de armazenamento, e os SLOs continuam exatamente iguais, inclusive o bucket inundado. Cada cartão precisa merecer o lugar. Pense em quanta folga cada parte realmente precisa no pior dia, e qual capacidade de sobra é só conforto."
 budget_x = 0.5
 
 [[twist]]
 id = "eu-objects"
 title = "Objects stay in the EU"
 title_es = "Los objetos se quedan en la UE"
+title_pt = "Os objetos ficam na UE"
 brief = "Your biggest customers are European hospitals, and their contracts now require every object and every index entry to be stored only in the EU. Every read, write and metadata check must be served by stores in Regions tagged `eu`. Think about which parts of the design hold a customer's data, even just the key."
 brief_es = "Tus mayores clientes son hospitales europeos, y sus contratos ahora exigen que cada objeto y cada entrada del índice se guarden solo en la UE. Cada lectura, escritura y consulta de metadatos la tienen que servir almacenes de Regiones con la etiqueta `eu`. Piensa qué partes del diseño guardan datos de un cliente, aunque solo sea la clave."
+brief_pt = "Os seus maiores clientes são hospitais europeus, e os contratos deles agora exigem que cada objeto e cada entrada do índice sejam guardados só na UE. Cada leitura, escrita e verificação de metadados precisa ser atendida por armazenamentos em regiões com a tag `eu`. Pense em quais partes do design guardam dados de um cliente, mesmo que seja só a chave."
 residency = "eu"

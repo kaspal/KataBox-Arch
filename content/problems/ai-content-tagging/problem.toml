@@ -5,8 +5,10 @@ set = 2
 difficulty = "easy"
 title = "Content Tagging"
 title_es = "Etiquetado de contenido"
+title_pt = "Etiquetagem de conteúdo"
 teaches = "Tag photos after the upload, from a queue, so a GPU sized for an ordinary day absorbs a burst as a short delay instead of failed uploads"
 teaches_es = "Etiquetar las fotos después de la subida, desde una cola, para que una GPU dimensionada para un día normal absorba una ráfaga como un retraso corto y no como subidas fallidas"
+teaches_pt = "Etiquetar as fotos depois do upload, a partir de uma fila, para que uma GPU dimensionada para um dia comum absorva um pico como um atraso curto e não como uploads que falham"
 tags = ["ml-inference", "queues", "workers", "capacity"]
 
 [nfr]
@@ -19,6 +21,7 @@ budget_usd = 6500
 id = "upload"
 name = "Upload a photo"
 name_es = "Subir una foto"
+name_pt = "Enviar uma foto"
 share = 1.0
 route = ["edge?", "compute", "datastore:write:object", "broker?", "worker", "model:classify", "datastore:write:nosql"]
 tokens_in = { mean = 600, p95 = 1000 }
@@ -28,11 +31,13 @@ measure = "completion"
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "burst"
 name = "Midnight on New Year's Eve"
 name_es = "La medianoche de Año Nuevo"
+name_pt = "Meia-noite do Ano-Novo"
 hidden = true
 duration_s = 120
 traffic = { spike = { at = 20, x = 3, for = 40 } }

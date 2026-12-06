@@ -4,8 +4,10 @@ set = 5
 difficulty = "easy"
 title = "Uptime Checker"
 title_es = "Monitor de disponibilidad"
+title_pt = "Monitor de disponibilidade"
 teaches = "A check that waits on a dead site holds a worker for as long as the site hangs: give up after a short call timeout and record it as down"
 teaches_es = "Una comprobación que espera a un sitio caído ocupa un worker mientras el sitio se cuelgue: abandona tras un timeout de llamada corto y regístralo como caído"
+teaches_pt = "Uma verificação que espera um site morto segura um worker enquanto o site ficar travado: desista depois de um timeout da chamada curto e registre o site como fora do ar"
 tags = ["scheduler", "external-providers", "timeouts", "workers"]
 
 challenge_ratio = 0.75
@@ -29,6 +31,7 @@ p99_ms = 1200
 id = "check"
 name = "Check a customer's site"
 name_es = "Comprobar el sitio de un cliente"
+name_pt = "Verificar o site de um cliente"
 share = 0.95
 route = ["broker", "worker", "external:sites?", "datastore:write:tsdb"]
 source = "scheduler"
@@ -38,6 +41,7 @@ measure = "completion"
 id = "check-hosted"
 name = "Check a site on the shared host"
 name_es = "Comprobar un sitio del hosting compartido"
+name_pt = "Verificar um site na hospedagem compartilhada"
 share = 0.05
 route = ["broker", "worker", "external:hosted?", "datastore:write:tsdb"]
 source = "scheduler"
@@ -47,17 +51,20 @@ measure = "completion"
 id = "normal"
 name = "A normal minute"
 name_es = "Un minuto normal"
+name_pt = "Um minuto normal"
 
 [[tests]]
 id = "host-refuses"
 name = "The shared host refuses connections"
 name_es = "El hosting compartido rechaza las conexiones"
+name_pt = "A hospedagem compartilhada recusa conexões"
 chaos = [{ external = { name = "hosted", at = 20, for = 30, down = true } }]
 
 [[tests]]
 id = "host-hangs"
 name = "The shared host stops answering"
 name_es = "El hosting compartido deja de responder"
+name_pt = "A hospedagem compartilhada para de responder"
 hidden = true
 chaos = [{ external = { name = "hosted", at = 20, for = 30, add_ms = 20000 } }]
 

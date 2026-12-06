@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { showNotice } from "@/app/dialogs";
 import { api } from "@/lib/api";
+import { contentLang, pick } from "@/lib/lang";
 import { SHARE_LINKS_ENABLED, ShareTooLarge, shareLink } from "@/lib/share";
 import { useRegistry } from "@/lib/queries";
 import { flavourName, kindName } from "@/solve/registry";
@@ -91,7 +92,7 @@ export function ExportMenu() {
     if (problemTest && test) {
       openAnimation({
         source: { type: "test", design: d, problem_id: problemTest.problem_id, test_id: test.id },
-        label: i18n.language.startsWith("es") ? test.name_es : test.name,
+        label: pick(contentLang(i18n.language), test.name, test.name_es, test.name_pt),
         minStart: 0,
         durationS: test.duration_s,
       });

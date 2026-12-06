@@ -4,8 +4,10 @@ set = 6
 difficulty = "medium"
 title = "Surge Pricing"
 title_es = "Precios dinámicos"
+title_pt = "Preço dinâmico"
 teaches = "Compute each area's surge once per slide in sliding windows on a stream, let riders read it from a cache, and size the allowed lateness for phones on weak signal"
 teaches_es = "Calcular el multiplicador de cada zona una vez por desplazamiento en ventanas deslizantes sobre un stream, dejar que los pasajeros lo lean de una caché, y dimensionar el retraso permitido para los móviles con poca cobertura"
+teaches_pt = "Calcular o multiplicador de cada área uma vez por deslocamento em janelas deslizantes sobre um stream, deixar os passageiros o lerem de um cache, e dimensionar o atraso permitido para celulares com sinal fraco"
 tags = ["stream-processing", "windows", "late-data", "read-heavy", "hot-keys"]
 
 [nfr]
@@ -18,6 +20,7 @@ budget_usd = 750
 id = "quote"
 name = "Show a rider the price for their area"
 name_es = "Mostrar a un pasajero el precio de su zona"
+name_pt = "Mostrar a um passageiro o preço da sua área"
 share = 0.96
 route = ["edge?", "compute", "cache|datastore"]
 key_space = 3000
@@ -28,6 +31,7 @@ payload_kb = 192
 id = "demand"
 name = "A rider asks for a ride, or a driver comes free"
 name_es = "Un pasajero pide un viaje, o un conductor queda libre"
+name_pt = "Um passageiro pede uma corrida, ou um motorista fica livre"
 share = 0.035
 route = ["edge?", "compute", "broker", "worker", "cache:write|datastore:write"]
 key_space = 3000
@@ -39,6 +43,7 @@ event_delay = { median_ms = 300, p99_ms = 3000 }
 id = "demand-weak"
 name = "The same, from a phone on a weak signal"
 name_es = "Lo mismo, desde un móvil con poca cobertura"
+name_pt = "O mesmo, de um celular com sinal fraco"
 share = 0.005
 route = ["edge?", "compute", "broker", "worker", "cache:write|datastore:write"]
 key_space = 3000
@@ -50,11 +55,13 @@ event_delay = { median_ms = 8000, p99_ms = 60000 }
 id = "normal"
 name = "A normal Friday evening"
 name_es = "Un viernes por la tarde normal"
+name_pt = "Uma sexta à noite normal"
 
 [[tests]]
 id = "weak-signal"
 name = "The stadium's cell network is overloaded"
 name_es = "La red móvil del estadio está saturada"
+name_pt = "A rede celular do estádio está sobrecarregada"
 type_multipliers = { demand-weak = 10 }
 pass = { p95_ms = 30000 }
 
@@ -62,6 +69,7 @@ pass = { p95_ms = 30000 }
 id = "stadium"
 name = "A concert ends: three times the price checks"
 name_es = "Termina un concierto: el triple de consultas de precio"
+name_pt = "Um show termina: três vezes as consultas de preço"
 hidden = true
 traffic = { spike = { at = 20, x = 3, for = 30 } }
 key_skew_override = { zipf = 1.4 }

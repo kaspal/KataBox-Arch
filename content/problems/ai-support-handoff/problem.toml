@@ -5,8 +5,10 @@ track = "ai"
 difficulty = "medium"
 title = "Support Bot with Human Handoff"
 title_es = "Bot de soporte con paso a una persona"
+title_pt = "Bot de suporte com passagem para uma pessoa"
 teaches = "Hand a conversation over to human agents through a queue, so the customer's answer never waits on the helpdesk's API, and a slow or broken helpdesk only delays tickets instead of failing them"
 teaches_es = "Pasar una conversación a agentes humanos a través de una cola, para que la respuesta al cliente nunca espere a la API del helpdesk, y un helpdesk lento o caído solo retrase los tickets en lugar de hacerlos fallar"
+teaches_pt = "Passar uma conversa para agentes humanos por meio de uma fila, para que a resposta ao cliente nunca espere a API do helpdesk, e um helpdesk lento ou quebrado só atrase os tickets em vez de fazê-los falhar"
 tags = ["llm", "queues", "external-providers", "async", "retries"]
 requires = ["infer"]
 
@@ -31,6 +33,7 @@ tpm = 1000000
 id = "chat"
 name = "The bot answers a customer's message"
 name_es = "El bot responde un mensaje de un cliente"
+name_pt = "O bot responde a mensagem de um cliente"
 share = 0.9
 route = ["edge?", "compute", "model:chat"]
 key_space = 1000000
@@ -41,6 +44,7 @@ tokens_out = { mean = 60, p95 = 150 }
 id = "handoff"
 name = "The customer asks for a person: summarise and open a helpdesk ticket"
 name_es = "El cliente pide una persona: resumir y abrir un ticket en el helpdesk"
+name_pt = "O cliente pede uma pessoa: resumir e abrir um ticket no helpdesk"
 share = 0.1
 route = ["edge?", "compute", "model:chat", "broker?", "worker", "external:helpdesk"]
 key_space = 1000000
@@ -51,11 +55,13 @@ tokens_out = { mean = 60, p95 = 150 }
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "helpdesk-slow"
 name = "The helpdesk's API slows to 20 s a call for a minute"
 name_es = "La API del helpdesk tarda 20 s por llamada durante un minuto"
+name_pt = "A API do helpdesk leva 20 s por chamada durante um minuto"
 hidden = true
 duration_s = 150
 chaos = [{ external = { name = "helpdesk", at = 20, for = 60, add_ms = 20000 } }]
@@ -64,6 +70,7 @@ chaos = [{ external = { name = "helpdesk", at = 20, for = 60, add_ms = 20000 } }
 id = "helpdesk-down"
 name = "The helpdesk is down for 45 s"
 name_es = "El helpdesk cae durante 45 s"
+name_pt = "O helpdesk cai por 45 s"
 hidden = true
 duration_s = 120
 chaos = [{ external = { name = "helpdesk", at = 20, for = 45, down = true } }]

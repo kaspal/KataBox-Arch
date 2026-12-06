@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
 import { describeError } from "@/lib/errors";
+import { contentLang, pick } from "@/lib/lang";
 import { queryKeys, useAssignments, useClassResults, useProblems, useSamples } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 
@@ -233,7 +234,7 @@ function NewAssignment() {
   const options = useMemo(() => {
     const out: { id: string; label: string }[] = [];
     for (const p of problems.data ?? []) {
-      const name = es ? p.title_es : p.title_en;
+      const name = pick(contentLang(i18n.language), p.title_en, p.title_es, p.title_pt);
       out.push({ id: p.id, label: name });
       for (const tw of p.twists) out.push({ id: `${p.id}~${tw}`, label: `${name} · ${t("classroom.twist")} ${tw}` });
     }

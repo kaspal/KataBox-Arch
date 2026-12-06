@@ -5,8 +5,10 @@ track = "de"
 difficulty = "medium"
 title = "Late Events in Hourly Billing"
 title_es = "Eventos tardíos en la facturación por horas"
+title_pt = "Eventos atrasados no faturamento por hora"
 teaches = "Late events also come from your own pipeline: size the allowed lateness of hourly billing windows for the longest processor outage, and keep the watermark short so invoices stay fresh"
 teaches_es = "Los eventos tardíos también salen de tu propia tubería: dimensiona el retraso permitido de las ventanas horarias de facturación para la caída más larga del procesador, y mantén corta la marca de agua para que las facturas sigan al día"
+teaches_pt = "Eventos atrasados também vêm do seu próprio pipeline: dimensione o atraso permitido das janelas de faturamento por hora para a queda mais longa do processador, e mantenha o watermark curto para que as faturas fiquem em dia"
 tags = ["stream-processing", "windows", "late-data", "streams"]
 requires = ["streamproc"]
 
@@ -25,6 +27,7 @@ budget_usd = 1100
 id = "usage"
 name = "Meter an API call"
 name_es = "Medir una llamada a la API"
+name_pt = "Medir uma chamada de API"
 share = 1.0
 route = ["edge?", "compute", "broker:stream", "worker:streamproc"]
 key_space = 200000
@@ -35,12 +38,14 @@ event_delay = { median_ms = 100, p99_ms = 1000 }
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 duration_s = 90
 
 [[tests]]
 id = "restart"
 name = "A processor node fails and the billing job is back an hour later"
 name_es = "Falla un nodo del procesador y el trabajo de facturación vuelve una hora después"
+name_pt = "Um nó do processador falha e o job de faturamento volta uma hora depois"
 hidden = true
 duration_s = 120
 chaos = [{ kill = { kind = "streamproc", at = 25, for = 30 } }]

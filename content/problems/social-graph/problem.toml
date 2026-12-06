@@ -4,8 +4,10 @@ set = 6
 difficulty = "medium"
 title = "Social Graph (Follows)"
 title_es = "Grafo social (seguidores)"
+title_pt = "Grafo social (seguidores)"
 teaches = "Walk friends of friends in a graph database instead of joining a follows table, and keep profiles with their follower counts in a cache"
 teaches_es = "Recorrer los amigos de amigos en una base de datos de grafos en vez de hacer joins sobre una tabla de seguimientos, y guardar los perfiles con su número de seguidores en una caché"
+teaches_pt = "Percorrer os amigos de amigos em um banco de dados de grafos em vez de fazer join em uma tabela de follows, e guardar os perfis com as contagens de seguidores em um cache"
 tags = ["graphs", "caching", "hot-keys", "databases"]
 
 challenge_ratio = 0.8
@@ -20,6 +22,7 @@ budget_usd = 1400
 id = "profile"
 name = "View a profile"
 name_es = "Ver un perfil"
+name_pt = "Ver um perfil"
 share = 0.85
 route = ["edge?", "compute", "cache?", "datastore"]
 key_space = 50_000_000
@@ -30,6 +33,7 @@ value_kb = 2
 id = "suggest"
 name = "People you may know"
 name_es = "Personas que quizá conozcas"
+name_pt = "Pessoas que você talvez conheça"
 share = 0.08
 route = ["edge?", "compute", "datastore"]
 key_space = 50_000_000
@@ -41,6 +45,7 @@ payload_kb = 384
 id = "follow"
 name = "Follow someone"
 name_es = "Seguir a alguien"
+name_pt = "Seguir alguém"
 share = 0.07
 route = ["edge?", "compute", "datastore:write", "cache:write?"]
 key_space = 50_000_000
@@ -51,11 +56,13 @@ value_kb = 2
 id = "normal"
 name = "A normal evening"
 name_es = "Una tarde normal"
+name_pt = "Uma noite normal"
 
 [[tests]]
 id = "home-screen"
 name = "Suggestions move to the home screen"
 name_es = "Las sugerencias pasan a la pantalla de inicio"
+name_pt = "As sugestões vão para a tela inicial"
 hidden = true
 type_multipliers = { suggest = 4 }
 
@@ -63,6 +70,7 @@ type_multipliers = { suggest = 4 }
 id = "celebrity"
 name = "A celebrity joins"
 name_es = "Llega una celebridad"
+name_pt = "Uma celebridade entra"
 hidden = true
 traffic = { spike = { at = 15, x = 3, for = 30 } }
 key_skew_override = { zipf = 1.4 }

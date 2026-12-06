@@ -5,8 +5,10 @@ set = 1
 difficulty = "easy"
 title = "Post Moderation"
 title_es = "Moderación de publicaciones"
+title_pt = "Moderação de publicações"
 teaches = "Size a self-hosted classifier for the peak, not the average, and keep a second model server so losing one doesn't stop every post"
 teaches_es = "Dimensionar un clasificador propio para el pico, no para la media, y tener un segundo servidor de modelo para que perder uno no pare todas las publicaciones"
+teaches_pt = "Dimensionar um classificador próprio para o pico, não para a média, e manter um segundo servidor de modelo para que perder um não pare todas as publicações"
 tags = ["ml-inference", "capacity", "headroom", "redundancy"]
 
 challenge_ratio = 0.55
@@ -20,6 +22,7 @@ budget_usd = 5000
 id = "post"
 name = "Publish a post"
 name_es = "Publicar un mensaje"
+name_pt = "Fazer uma publicação"
 share = 1.0
 route = ["edge?", "compute", "model:classify"]
 tokens_in = { mean = 40, p95 = 90 }
@@ -28,11 +31,13 @@ tokens_in = { mean = 40, p95 = 90 }
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "spike"
 name = "A post goes viral"
 name_es = "Una publicación se hace viral"
+name_pt = "Uma publicação viraliza"
 hidden = true
 traffic = { spike = { at = 15, x = 5, for = 30 } }
 
@@ -40,6 +45,7 @@ traffic = { spike = { at = 15, x = 5, for = 30 } }
 id = "node-lost"
 name = "A model server is lost"
 name_es = "Se pierde un servidor del modelo"
+name_pt = "Um servidor do modelo é perdido"
 hidden = true
 chaos = [{ kill = { kind = "infer", at = 20 } }]
 pass = { error_rate = 0.03, availability = 0.97 }

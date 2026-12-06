@@ -2,8 +2,10 @@
 id = "ten-x"
 title = "Ten times the traffic"
 title_es = "Diez veces el tráfico"
+title_pt = "Dez vezes o tráfego"
 brief = "The API's fifty customers have each grown tenfold, and so has the misbehaving key. Real customers now send far more per second than they used to, on a normal day and on launch day. Revisit the numbers you chose for the old traffic, and find what else behind the edge has only one copy doing all the work."
 brief_es = "Los cincuenta clientes de la API han crecido diez veces cada uno, y la clave abusiva también. Los clientes reales envían ahora mucho más por segundo que antes, en un día normal y en el día de lanzamiento. Revisa los números que elegiste para el tráfico de antes y busca qué más, detrás del borde, tiene una sola copia haciendo todo el trabajo."
+brief_pt = "Os cinquenta clientes da API cresceram dez vezes cada um, e a chave abusiva também. Os clientes reais agora enviam muito mais por segundo do que antes, em um dia normal e no dia de lançamento. Revise os números que você escolheu para o tráfego antigo, e descubra o que mais atrás da borda tem uma única cópia fazendo todo o trabalho."
 traffic_x = 10
 budget_x = 5
 
@@ -11,8 +13,10 @@ budget_x = 5
 id = "region-lost"
 title = "A Region goes dark"
 title_es = "Se apaga una región"
+title_pt = "Uma região apaga"
 brief = "Twenty seconds into every test, the Region that holds your primary database drops off the network for half a minute. Customers' integrations keep calling, and the flood from the bad key doesn't stop either. Think about where a second copy of the API would run, how calls would reach it, and whether the limits still hold when there is more than one place to enforce them."
 brief_es = "A los veinte segundos de cada prueba, la región que aloja tu base de datos principal se cae de la red durante medio minuto. Las integraciones de los clientes siguen llamando, y la inundación de la clave abusiva tampoco se detiene. Piensa dónde se ejecutaría una segunda copia de la API, cómo le llegarían las llamadas y si los límites siguen valiendo cuando hay más de un sitio donde aplicarlos."
+brief_pt = "Vinte segundos depois do início de cada teste, a região que guarda seu banco de dados primário sai da rede por meio minuto. As integrações dos clientes continuam chamando, e a inundação da chave ruim também não para. Pense em onde uma segunda cópia da API rodaria, em como as chamadas chegariam a ela, e se os limites ainda valem quando há mais de um lugar para aplicá-los."
 budget_x = 2
 chaos = [{ partition = { zone = "@primary", at = 20, for = 30 } }]
 pass = { error_rate = 0.005, availability = 0.995 }

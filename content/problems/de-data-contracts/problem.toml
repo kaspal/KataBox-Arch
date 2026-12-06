@@ -5,8 +5,10 @@ track = "de"
 difficulty = "medium"
 title = "Data Contracts Between Teams"
 title_es = "Contratos de datos entre equipos"
+title_pt = "Contratos de dados entre times"
 teaches = "Check every message against the agreed schema at publish, so a producer's breaking change fails at its own deploy and is retried there, instead of filling the consumer team's dead-letter queue"
 teaches_es = "Comprobar cada mensaje contra el esquema acordado al publicarlo, para que un cambio incompatible del productor falle en su propio despliegue y se reintente ahí, en vez de llenar la cola de mensajes fallidos del equipo consumidor"
+teaches_pt = "Verificar cada mensagem contra o esquema combinado ao publicá-la, para que uma mudança incompatível do produtor falhe no próprio deploy dele e seja tentada de novo ali, em vez de encher a fila de mensagens mortas do time consumidor"
 tags = ["queues", "dlq", "retries", "data-contracts"]
 requires = ["queue"]
 
@@ -21,6 +23,7 @@ budget_usd = 1600
 id = "order"
 name = "Place an order (the Orders team publishes it, Billing invoices it)"
 name_es = "Hacer un pedido (el equipo de Pedidos lo publica, Facturación lo factura)"
+name_pt = "Fazer um pedido (o time de Pedidos o publica, o Faturamento o fatura)"
 share = 0.5
 route = ["edge?", "compute:app", "broker", "worker", "datastore:write"]
 key_space = 5_000_000
@@ -30,6 +33,7 @@ measure = "completion"
 id = "invoice"
 name = "Open an invoice"
 name_es = "Abrir una factura"
+name_pt = "Abrir uma fatura"
 share = 0.5
 route = ["edge?", "compute:micro", "datastore"]
 key_space = 5_000_000
@@ -39,6 +43,7 @@ key_skew = { zipf = 0.8 }
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 # The canary: a quarter of the Orders service's messages (the instances on the new build) carry
 # the renamed field from 20 s until the rollback at 50 s. The draw is per message, so a retried
@@ -47,6 +52,7 @@ name_es = "Un día normal"
 id = "canary"
 name = "The Orders team's canary renames a field in a quarter of its messages for 30 s"
 name_es = "El canario del equipo de Pedidos renombra un campo en una cuarta parte de sus mensajes durante 30 s"
+name_pt = "O canário do time de Pedidos renomeia um campo em um quarto das mensagens por 30 s"
 hidden = true
 duration_s = 90
 chaos = [{ schema_change = { kind = "app", at = 20, share = 0.25, for = 30 } }]

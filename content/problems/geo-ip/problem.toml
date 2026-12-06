@@ -4,8 +4,10 @@ set = 3
 difficulty = "easy"
 title = "Geo-IP Lookup"
 title_es = "Geolocalización por IP"
+title_pt = "Geolocalização por IP"
 teaches = "Serve a small read-only dataset from memory in two Regions, so losing one Region costs a DNS TTL, not the service"
 teaches_es = "Servir un conjunto de datos pequeño y de solo lectura desde memoria en dos regiones, para que perder una cueste un TTL de DNS y no el servicio"
+teaches_pt = "Servir um conjunto de dados pequeno e somente leitura a partir da memória em duas regiões, para que perder uma região custe um TTL de DNS, e não o serviço"
 tags = ["multi-region", "dns", "in-memory", "read-only-data"]
 
 challenge_ratio = 0.75
@@ -19,6 +21,7 @@ budget_usd = 1800
 id = "lookup"
 name = "Look up an IP address"
 name_es = "Consultar una dirección IP"
+name_pt = "Consultar um endereço IP"
 share = 1.0
 route = ["edge?", "compute", "cache"]
 key_space = 1000000
@@ -28,11 +31,13 @@ key_skew = { zipf = 0.8 }
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "busy-hour"
 name = "The busiest hour of the week"
 name_es = "La hora más ocupada de la semana"
+name_pt = "A hora mais movimentada da semana"
 hidden = true
 traffic = { spike = { at = 15, x = 2, for = 30 } }
 
@@ -40,6 +45,7 @@ traffic = { spike = { at = 15, x = 2, for = 30 } }
 id = "region-lost"
 name = "A Region goes dark"
 name_es = "Se apaga una región"
+name_pt = "Uma região apaga"
 hidden = true
 duration_s = 120
 chaos = [{ partition = { zone = "us", at = 30 } }]

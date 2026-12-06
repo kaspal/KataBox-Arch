@@ -2,19 +2,23 @@
 id = "returns-week-slow-carrier"
 title = "Returns week meets a slow carrier"
 title_es = "La semana de devoluciones coincide con un transportista lento"
+title_pt = "A semana de devoluções encontra uma transportadora lenta"
 brief = "This year the carrier's tracking API slows to 40 s a call in the middle of returns week, while refunds run at five times their usual rate. Each problem alone was survivable; now they arrive together. Think about how many tasks are waiting at once when long refund chains and a slow tool overlap."
 brief_es = "Este año, la API de seguimiento del transportista tarda 40 s por llamada en plena semana de devoluciones, con los reembolsos a cinco veces su ritmo habitual. Cada problema por separado se podía aguantar; ahora llegan juntos. Piensa en cuántas tareas esperan a la vez cuando las cadenas largas de los reembolsos y una herramienta lenta coinciden."
+brief_pt = "Este ano a API de rastreamento da transportadora passa a demorar 40 s por chamada no meio da semana de devoluções, enquanto os reembolsos correm a cinco vezes o ritmo habitual. Cada problema sozinho era suportável; agora eles chegam juntos. Pense em quantas tarefas estão esperando ao mesmo tempo quando as longas cadeias de reembolso e uma ferramenta lenta se sobrepõem."
 
 [[twist.tests]]
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 duration_s = 120
 
 [[twist.tests]]
 id = "returns-slow-carrier"
 name = "Returns week, and tracking slows to 40 s a call"
 name_es = "Semana de devoluciones, y el seguimiento tarda 40 s por llamada"
+name_pt = "Semana de devoluções, e o rastreamento demora 40 s por chamada"
 duration_s = 120
 type_multipliers = { refund = 5 }
 chaos = [{ external = { name = "tracking", at = 20, for = 60, add_ms = 40000 } }]
@@ -23,6 +27,8 @@ chaos = [{ external = { name = "tracking", at = 20, for = 60, add_ms = 40000 } }
 id = "model-limit-cut"
 title = "The model provider cuts your limit"
 title_es = "El proveedor del modelo te recorta el límite"
+title_pt = "O provedor do modelo corta seu limite"
 brief = "Twenty seconds in, the model provider cuts your account to 300,000 tokens a minute for 30 seconds. The card stays up and keeps answering, but refuses most calls. Every step of an agent task needs the model, so think about where else those calls could go, and what gives a refused task another try."
 brief_es = "A los veinte segundos, el proveedor del modelo recorta tu cuenta a 300.000 tokens por minuto durante 30 segundos. La tarjeta sigue activa y responde, pero rechaza la mayoría de las llamadas. Cada paso de una tarea del agente necesita el modelo, así que piensa a dónde más podrían ir esas llamadas y qué le da otra oportunidad a una tarea rechazada."
+brief_pt = "Aos vinte segundos, o provedor do modelo corta sua conta para 300.000 tokens por minuto por 30 segundos. O card continua no ar e respondendo, mas recusa a maioria das chamadas. Cada passo de uma tarefa do agente precisa do modelo, então pense para onde mais essas chamadas poderiam ir, e o que dá outra chance a uma tarefa recusada."
 chaos = [{ model_rate = { kind = "infer", same_flavour = true, at = 20, for = 30, tpm = 300000 } }]

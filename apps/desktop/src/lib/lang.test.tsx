@@ -1,7 +1,7 @@
 // I4: the content language follows the UI language; Portuguese falls back to English where the
 // content has no Portuguese text.
 import { describe, expect, it, vi } from "vitest";
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { setFakeApi, useFakeApi } from "@/test/mockApi";
 import { renderApp } from "@/test/renderApp";
 import { detectUiLang, UI_LANGS } from "@/i18n";
@@ -41,6 +41,21 @@ describe("content language (I4)", () => {
     // The fake lesson has no Portuguese: its caption shows in English.
     expect(await screen.findByText("Requests leave the client and reach the server.")).toBeInTheDocument();
     expect(document.documentElement.lang).toBe("pt-BR");
+  });
+
+  it("ADR 0026: a problem brief reads in Portuguese, and a text without Portuguese in English", async () => {
+    setFakeApi({ settings: { ui_lang: "pt-BR", "tour.offered": true } });
+    renderApp("/problems/url-shortener");
+    const brief = await screen.findByTestId("brief");
+    expect(within(brief).getByRole("heading", { name: "Encurtador de URLs" })).toBeInTheDocument();
+    const tests = within(brief).getByTestId("tests");
+    expect(tests).toHaveTextContent("Um dia normal");
+    // The hidden test has no Portuguese name: English.
+    expect(tests).toHaveTextContent("Link goes viral");
+  });
+
+  it("treats an empty Portuguese text as missing", () => {
+    expect(pick("pt", "Hello", "Hola", "")).toBe("Hello");
   });
 
   it("names a lesson by its Portuguese title where it has one", async () => {

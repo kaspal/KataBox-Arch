@@ -42,6 +42,7 @@ pub fn rtype(id: &str, share: f64, route: &[&str]) -> RequestType {
         id: id.into(),
         name: None,
         name_es: None,
+        name_pt: Default::default(),
         share,
         route: route.iter().map(|s| (*s).to_owned()).collect(),
         key_space: 1_000_000,

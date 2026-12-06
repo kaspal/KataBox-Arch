@@ -4,8 +4,10 @@ set = 3
 difficulty = "hard"
 title = "Payment Fraud Scoring"
 title_es = "Detección de fraude en pagos"
+title_pt = "Pontuação de fraude em pagamentos"
 teaches = "Score each payment against fresh features within a tight budget, and fall back to rules when the model is slow, so fraud checks never hold up checkout"
 teaches_es = "Puntuar cada pago con características frescas dentro de un presupuesto ajustado, y recurrir a reglas cuando el modelo va lento, para que la comprobación de fraude nunca retrase el pago"
+teaches_pt = "Pontuar cada pagamento com características frescas dentro de um orçamento apertado, e recorrer às regras quando o modelo está lento, para que a verificação de fraude nunca atrase o checkout"
 tags = ["ml-inference", "stream-processing", "timeouts", "graceful-degradation"]
 
 [nfr]
@@ -18,6 +20,7 @@ budget_usd = 3900
 id = "score"
 name = "Score a payment"
 name_es = "Puntuar un pago"
+name_pt = "Pontuar um pagamento"
 share = 0.6
 route = ["edge?", "compute", "cache", "model:classify?"]
 key_space = 5000000
@@ -27,6 +30,7 @@ tokens_in = { mean = 20, p95 = 40 }
 id = "event"
 name = "Record a card event"
 name_es = "Registrar un evento de tarjeta"
+name_pt = "Registrar um evento de cartão"
 share = 0.4
 route = ["edge?", "compute", "broker", "worker", "cache:write"]
 key_space = 5000000
@@ -35,11 +39,13 @@ key_space = 5000000
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "model-slow"
 name = "The model server slows down"
 name_es = "El servidor del modelo se vuelve lento"
+name_pt = "O servidor do modelo fica lento"
 hidden = true
 chaos = [{ latency = { kind = "infer", at = 20, for = 30, add_ms = 80 } }]
 
@@ -47,6 +53,7 @@ chaos = [{ latency = { kind = "infer", at = 20, for = 30, add_ms = 80 } }]
 id = "black-friday"
 name = "Black Friday"
 name_es = "Black Friday"
+name_pt = "Black Friday"
 hidden = true
 traffic = { spike = { at = 15, x = 3, for = 30 } }
 

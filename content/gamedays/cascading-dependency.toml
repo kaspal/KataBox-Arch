@@ -3,8 +3,10 @@ number = 4
 outage = "cascading-dependency"
 title = "Checkout stops taking orders"
 title_es = "El checkout deja de aceptar pedidos"
+title_pt = "O checkout para de receber pedidos"
 brief = "You're on call for checkout: four App Servers with 64 request slots each, in front of one PostgreSQL database. While it builds the order page, checkout also asks a recommendations service for a \"you may also like\" strip. Watch the dashboard, and when something goes wrong, find out what and fix it."
 brief_es = "Estás de guardia para el checkout: cuatro App Servers con 64 slots de petición cada uno, delante de una base de datos PostgreSQL. Mientras monta la página del pedido, el checkout también le pide a un servicio de recomendaciones una franja de \"también te puede gustar\". Vigila el panel y, cuando algo vaya mal, averigua qué es y arréglalo."
+brief_pt = "Você está de plantão no checkout: quatro App Servers com 64 slots de requisição cada, na frente de um banco de dados PostgreSQL. Enquanto monta a página do pedido, o checkout também pede a um serviço de recomendações uma faixa de \"você também pode gostar\". Observe o painel e, quando algo der errado, descubra o que é e corrija."
 runbook = """
 ## Checkouts failing
 
@@ -23,6 +25,15 @@ runbook_es = """
 4. Reiniciar un servicio lleva varios segundos hasta que vuelven sus instancias; los checkouts que ya están esperando siguen reteniendo sus slots hasta su timeout, así que cuenta con unos segundos antes de que bajen los errores.
 5. Descartar tráfico solo rechaza clientes.
 """
+runbook_pt = """
+## Checkouts falhando
+
+1. Olhe o cartão dos App Servers. Se todos os slots estão ocupados enquanto o banco de dados está tranquilo, o checkout não está fazendo trabalho demais: está esperando alguma coisa.
+2. Siga as chamadas que saem do checkout. Uma dependência que falha rápido não custa nada aqui, porque a página é exibida sem ela. Uma que aceita chamadas e nunca responde segura um slot até o cliente desistir, cinco segundos depois.
+3. Mais App Servers somam slots, mas uma chamada que nunca termina enche os slots novos tão rápido quanto os antigos. Mais instâncias de um serviço travado são novos lugares para as chamadas travarem.
+4. Reiniciar um serviço leva vários segundos até as instâncias voltarem; os checkouts que já estão esperando continuam segurando seus slots até o timeout, então conte com alguns segundos antes de os erros caírem.
+5. Descartar tráfego só recusa clientes.
+"""
 duration_s = 120
 onset_from_s = 20
 onset_to_s = 45
@@ -36,6 +47,7 @@ latency = { kind = "micro", at = 0, add_ms = 10000 }
 id = "errors"
 name = "Error rate above 5%"
 name_es = "Tasa de errores por encima del 5 %"
+name_pt = "Taxa de erros acima de 5%"
 metric = "error_rate"
 above = 0.05
 for_s = 3
@@ -44,6 +56,7 @@ for_s = 3
 id = "app-busy"
 name = "App Servers above 90% busy"
 name_es = "App Servers por encima del 90 % de ocupación"
+name_pt = "App Servers acima de 90% de ocupação"
 metric = "busy"
 kind = "app"
 above = 0.9
@@ -53,6 +66,7 @@ for_s = 5
 id = "db-busy"
 name = "Database above 85% busy"
 name_es = "Base de datos por encima del 85 % de ocupación"
+name_pt = "Banco de dados acima de 85% de ocupação"
 metric = "busy"
 kind = "sql"
 above = 0.85
@@ -62,6 +76,7 @@ for_s = 5
 id = "restart-recs"
 name = "Restart the recommendations service"
 name_es = "Reiniciar el servicio de recomendaciones"
+name_pt = "Reiniciar o serviço de recomendações"
 do = "end"
 incident = 0
 delay_s = 10
@@ -70,6 +85,7 @@ delay_s = 10
 id = "scale-app"
 name = "Double the App Servers"
 name_es = "Duplicar los App Servers"
+name_pt = "Dobrar os App Servers"
 do = "scale"
 kind = "app"
 x = 2
@@ -79,6 +95,7 @@ delay_s = 30
 id = "scale-recs"
 name = "Double the recommendations instances"
 name_es = "Duplicar las instancias de recomendaciones"
+name_pt = "Dobrar as instâncias de recomendações"
 do = "scale"
 kind = "micro"
 x = 2
@@ -88,5 +105,6 @@ delay_s = 30
 id = "shed"
 name = "Shed 50% of the traffic"
 name_es = "Descartar el 50 % del tráfico"
+name_pt = "Descartar 50% do tráfego"
 do = "shed"
 share = 0.5

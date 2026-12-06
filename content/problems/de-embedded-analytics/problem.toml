@@ -5,8 +5,10 @@ track = "de"
 difficulty = "medium"
 title = "Embedded Analytics per Customer"
 title_es = "Analítica integrada por cliente"
+title_pt = "Analytics embarcado por cliente"
 teaches = "Serve thousands of small tenant dashboards from a warehouse sized in slots, with its result cache answering repeated tiles, and give the largest tenant a warehouse of its own"
 teaches_es = "Servir miles de paneles pequeños de clientes desde un almacén de datos dimensionado en huecos, con su caché de resultados respondiendo los mosaicos repetidos, y darle al cliente más grande un almacén propio"
+teaches_pt = "Servir milhares de dashboards pequenos de inquilinos a partir de um warehouse dimensionado em slots, com o cache de resultados respondendo os blocos repetidos, e dar ao maior inquilino um warehouse próprio"
 tags = ["data-warehouse", "multi-tenancy", "noisy-neighbour", "concurrency", "caching"]
 requires = ["warehouse"]
 
@@ -20,6 +22,7 @@ budget_usd = 4200
 id = "tile"
 name = "Load a dashboard tile for a small merchant"
 name_es = "Cargar un mosaico del panel de un comercio pequeño"
+name_pt = "Carregar um bloco do dashboard de um lojista pequeno"
 share = 0.9804
 route = ["edge?", "compute", "datastore:warehouse"]
 key_space = 100000
@@ -29,6 +32,7 @@ scan = { gb = 0.03, repeat_share = 0.7 }
 id = "enterprise"
 name = "Load a dashboard tile for the largest merchant"
 name_es = "Cargar un mosaico del panel del comercio más grande"
+name_pt = "Carregar um bloco do dashboard do maior lojista"
 share = 0.0196
 route = ["edge?", "compute", "datastore:warehouse"]
 key_space = 100000
@@ -38,11 +42,13 @@ scan = { gb = 0.3, repeat_share = 0.5 }
 id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
+name_pt = "Um dia normal"
 
 [[tests]]
 id = "growth"
 name = "Next year: three times as many merchants"
 name_es = "El año que viene: el triple de comercios"
+name_pt = "No ano que vem: três vezes mais lojistas"
 hidden = true
 type_multipliers = { tile = 3 }
 
@@ -50,6 +56,7 @@ type_multipliers = { tile = 3 }
 id = "rollout"
 name = "The largest merchant gives the dashboard to all its store managers"
 name_es = "El comercio más grande da el panel a todos sus encargados de tienda"
+name_pt = "O maior lojista dá o dashboard a todos os gerentes de loja"
 hidden = true
 type_multipliers = { enterprise = 6 }
 

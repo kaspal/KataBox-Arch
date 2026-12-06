@@ -87,10 +87,13 @@ export const FAKE_DRILL: DrillBriefing = {
   number: 1,
   title: "Something just shipped",
   title_es: "Algo se acaba de desplegar",
+  title_pt: null,
   brief: "You're on call for checkout.",
   brief_es: "Estás de guardia para el pago.",
+  brief_pt: null,
   runbook: "1. Look at the errors.",
   runbook_es: "1. Mira los errores.",
+  runbook_pt: null,
   duration_s: 60,
   alerts: [{ id: "errors", name: "Error rate above 5%", name_es: "Tasa de errores por encima del 5 %", metric: "error_rate", above: 0.05, for_s: 2 }],
   mitigations: [
@@ -288,7 +291,7 @@ export function createFakeApi(opts: FakeOptions = {}) {
     // N8: story mode (opts.story, else none).
     story: vi.fn(async (): Promise<StoryView | null> => opts.story ?? null),
     // N7: one drill. Its run: errors of 30% from 20 s, stopping 5 s after a rollback.
-    gameDays: vi.fn(async () => [{ id: "bad-deploy", number: 1, title: "Something just shipped", title_es: "Algo se acaba de desplegar", outage: "bad-deploy", plays: drillPlays.length, best: drillPlays.length ? Math.max(...drillPlays.map((r) => r.points)) : null }]),
+    gameDays: vi.fn(async () => [{ id: "bad-deploy", number: 1, title: "Something just shipped", title_es: "Algo se acaba de desplegar", title_pt: null, outage: "bad-deploy", plays: drillPlays.length, best: drillPlays.length ? Math.max(...drillPlays.map((r) => r.points)) : null }]),
     gameDay: vi.fn(async (id: string): Promise<DrillBriefing> => {
       if (id !== "bad-deploy") throw err("not_found", id);
       return { ...FAKE_DRILL, next_seed: drillPlays.length + 1 };
@@ -390,6 +393,7 @@ export function createFakeApi(opts: FakeOptions = {}) {
       problem_id: id,
       title: FAKE_BRIEF.summary.title_en,
       title_es: FAKE_BRIEF.summary.title_es,
+      title_pt: null,
       budget_usd: FAKE_BRIEF.nfr.budget_usd,
       p95_ms: FAKE_BRIEF.nfr.p95_ms,
       p99_ms: null,

@@ -2,14 +2,18 @@
 id = "two-minutes"
 title = "KPIs within two minutes"
 title_es = "KPI en dos minutos"
+title_pt = "KPIs em dois minutos"
 brief = "The group's operations room now watches the city KPIs live, so each hourly rollup must finish within 2 minutes of its start instead of 5. The privacy rules don't change: raw rides stay in the EU, and only the aggregates cross to the US. Think about what sets the rollup's length when the biggest cities carry most of the work."
 brief_es = "La sala de operaciones del grupo sigue ahora los KPI por ciudad en directo, así que cada resumen horario debe terminar en los 2 minutos siguientes a su inicio en vez de 5. Las reglas de privacidad no cambian: los viajes en bruto se quedan en la UE, y solo los agregados cruzan a EE. UU. Piensa qué marca la duración del resumen cuando las ciudades más grandes se llevan la mayor parte del trabajo."
+brief_pt = "A sala de operações do grupo agora acompanha os KPIs por cidade ao vivo, então cada consolidação por hora precisa terminar em até 2 minutos do seu início, em vez de 5. As regras de privacidade não mudam: as corridas brutas ficam na UE, e só os agregados cruzam para os EUA. Pense no que define a duração da consolidação quando as maiores cidades carregam a maior parte do trabalho."
 pass = { job_deadline_s = 120 }
 
 [[twist]]
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
+title_pt = "Metade do orçamento"
 brief = "The group halves the data platform's budget. The evening peak, the hourly rollup and both residency rules all stay. Think about how many slots the evening peak really needs, and what the KPI store costs for the little it does."
 brief_es = "El grupo recorta a la mitad el presupuesto de la plataforma de datos. El pico de la tarde, el resumen horario y las dos reglas de residencia siguen ahí. Piensa cuántas plazas necesita de verdad el pico de la tarde, y cuánto cuesta el almacén de KPI para lo poco que hace."
+brief_pt = "O grupo corta pela metade o orçamento da plataforma de dados. O pico da noite, a consolidação por hora e as duas regras de residência continuam. Pense em quantos slots o pico da noite realmente precisa, e em quanto custa o armazenamento de KPIs para o pouco que ele faz."
 budget_x = 0.5

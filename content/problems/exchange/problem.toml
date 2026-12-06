@@ -4,8 +4,10 @@ set = 2
 difficulty = "hard"
 title = "Order-Matching Exchange"
 title_es = "Bolsa con casamiento de órdenes"
+title_pt = "Bolsa com casamento de ordens"
 teaches = "Keep the matching path short and the tail tight: enough partitions for the open, and a second matcher so one crash cannot stop matching"
 teaches_es = "Mantener corto el camino de casamiento y ajustada la cola de latencias: particiones suficientes para la apertura y un segundo matcher para que una caída no detenga el casamiento"
+teaches_pt = "Manter curto o caminho de casamento e a cauda de latência apertada: partições suficientes para a abertura e um segundo matcher para que uma queda não pare o casamento"
 tags = ["streams", "partitioning", "p99", "failover", "caching"]
 
 challenge_ratio = 0.65
@@ -19,6 +21,7 @@ budget_usd = 2800
 id = "order"
 name = "Place an order"
 name_es = "Enviar una orden"
+name_pt = "Enviar uma ordem"
 share = 1.0
 route = ["edge?", "compute", "broker", "worker", "cache:write"]
 key_space = 5_000
@@ -29,11 +32,13 @@ measure = "completion"
 id = "normal"
 name = "Normal session"
 name_es = "Una sesión normal"
+name_pt = "Uma sessão normal"
 
 [[tests]]
 id = "market-open"
 name = "The market opens"
 name_es = "Abre el mercado"
+name_pt = "O mercado abre"
 hidden = true
 traffic = { spike = { at = 20, x = 4, for = 10 } }
 pass = { p95_ms = 1000, p99_ms = 3000 }
@@ -42,6 +47,7 @@ pass = { p95_ms = 1000, p99_ms = 3000 }
 id = "matcher-dies"
 name = "A matcher dies"
 name_es = "Se cae un matcher"
+name_pt = "Um matcher morre"
 hidden = true
 duration_s = 90
 chaos = [{ kill = { kind = "worker", at = 20 } }]

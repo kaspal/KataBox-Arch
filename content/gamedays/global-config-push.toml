@@ -3,8 +3,10 @@ number = 2
 outage = "global-config-push"
 title = "Every Region at once"
 title_es = "Todas las Regiones a la vez"
+title_pt = "Todas as Regiões ao mesmo tempo"
 brief = "You're on call for the storefront: three Regions (US, Europe and Asia-Pacific), each with three App Servers and its own PostgreSQL database, behind one global load balancer. Every App Server reads its settings from a hosted feature-flag service. Product teams change settings during the day. Watch the dashboard, and when something goes wrong, find out what and fix it."
 brief_es = "Estás de guardia para la tienda en línea: tres Regiones (EE. UU., Europa y Asia-Pacífico), cada una con tres App Servers y su propia base de datos PostgreSQL, detrás de un único balanceador de carga global. Cada App Server lee su configuración de un servicio de feature flags alojado. Los equipos de producto cambian ajustes durante el día. Vigila el panel y, cuando algo vaya mal, averigua qué es y arréglalo."
+brief_pt = "Você está de plantão na vitrine da loja: três Regiões (EUA, Europa e Ásia-Pacífico), cada uma com três App Servers e seu próprio banco de dados PostgreSQL, atrás de um load balancer global. Todo App Server lê suas configurações de um serviço hospedado de feature flags. Os times de produto mudam configurações durante o dia. Observe o painel e, quando algo der errado, descubra o que é e corrija."
 runbook = """
 ## Errors in every Region
 
@@ -23,6 +25,15 @@ runbook_es = """
 4. Revierte el cambio que encuentres en el historial del servicio de flags. Revertir un ajuste a mano lleva unos segundos entre encontrarlo y guardarlo, y todos los App Servers lo toman a la vez.
 5. Descartar tráfico solo rechaza a clientes que habrían tenido éxito.
 """
+runbook_pt = """
+## Erros em todas as Regiões
+
+1. Compare as Regiões. Uma falha em uma Região (um banco de dados, um host) aparece primeiro ali, e só ali. Erros que começam no mesmo segundo em todas as Regiões apontam para algo que todas as Regiões compartilham.
+2. Olhe os cartões. Os App Servers ou os bancos de dados estão ocupados, ou algo está fora do ar? Se todos os cartões estão calmos enquanto as requisições falham, mais instâncias ou descartar tráfego não vão ajudar: os servidores estão fazendo a coisa errada, não coisa demais.
+3. Verifique o que mudou. Uma versão passa pelo pipeline de deploy; uma mudança de configuração no serviço de flags chega a todos os App Servers em segundos e não deixa rastro nele.
+4. Reverta a mudança que você encontrar no histórico do serviço de flags. Reverter uma configuração à mão leva alguns segundos para encontrar e salvar, e todos os App Servers a recebem de uma vez.
+5. Descartar tráfego só recusa clientes que teriam sido atendidos.
+"""
 duration_s = 120
 onset_from_s = 20
 onset_to_s = 45
@@ -36,6 +47,7 @@ config_push = { at = 0, error_rate = 0.5 }
 id = "errors"
 name = "Error rate above 5%"
 name_es = "Tasa de errores por encima del 5 %"
+name_pt = "Taxa de erros acima de 5%"
 metric = "error_rate"
 above = 0.05
 for_s = 3
@@ -44,6 +56,7 @@ for_s = 3
 id = "app-busy"
 name = "App Servers above 85% busy"
 name_es = "App Servers por encima del 85 % de ocupación"
+name_pt = "App Servers acima de 85% de ocupação"
 metric = "busy"
 kind = "app"
 above = 0.85
@@ -53,6 +66,7 @@ for_s = 5
 id = "slow"
 name = "p95 above 100 ms"
 name_es = "p95 por encima de 100 ms"
+name_pt = "p95 acima de 100 ms"
 metric = "p95_ms"
 above = 100
 for_s = 5
@@ -61,6 +75,7 @@ for_s = 5
 id = "revert-flag"
 name = "Revert the last settings change"
 name_es = "Revertir el último cambio de ajustes"
+name_pt = "Reverter a última mudança de configuração"
 do = "end"
 incident = 0
 delay_s = 10
@@ -69,6 +84,7 @@ delay_s = 10
 id = "scale-app"
 name = "Double the App Servers in every Region"
 name_es = "Duplicar los App Servers en todas las Regiones"
+name_pt = "Dobrar os App Servers em todas as Regiões"
 do = "scale"
 kind = "app"
 x = 2
@@ -78,6 +94,7 @@ delay_s = 30
 id = "scale-db"
 name = "Double the database instances"
 name_es = "Duplicar las instancias de las bases de datos"
+name_pt = "Dobrar as instâncias do banco de dados"
 do = "scale"
 kind = "sql"
 x = 2
@@ -87,5 +104,6 @@ delay_s = 60
 id = "shed"
 name = "Shed 50% of the traffic"
 name_es = "Descartar el 50 % del tráfico"
+name_pt = "Descartar 50% do tráfego"
 do = "shed"
 share = 0.5
