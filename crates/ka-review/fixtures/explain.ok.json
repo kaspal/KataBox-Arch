@@ -1,0 +1,19 @@
+{
+  "overview": "Requests enter at the first card, are spread across the workers, and read or write the data store. (Fake provider: a recorded explanation.)",
+  "walkthroughs": [
+    { "request_type": "read", "steps": [
+      { "text": "The request arrives and is routed to a healthy instance.", "nodes": ["$0"] },
+      { "text": "The instance checks the fast path first.", "nodes": ["$1"] },
+      { "text": "On a miss it reads from the data store and returns.", "nodes": ["$2"] }
+    ]},
+    { "request_type": "write", "steps": [
+      { "text": "The write is accepted at the front door.", "nodes": ["$0"] },
+      { "text": "It is stored durably before the client gets an answer.", "nodes": ["$2"] }
+    ]}
+  ],
+  "peak": { "text": "At peak the data store is the first card to fill up; latency rises there before anywhere else.", "estimated": true },
+  "look_at": [
+    { "text": "The busiest card has no spare instance.", "nodes": ["$0"] },
+    { "text": "Writes and reads share one store.", "nodes": ["$2"] }
+  ]
+}

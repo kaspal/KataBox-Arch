@@ -1,0 +1,13 @@
+{
+  "turns": [
+    { "say": "Thanks for joining. Before we draw anything: who uses this system, and what are the two or three things it must do? (Fake interviewer.)", "phase": "requirements", "highlight": [], "done": false },
+    { "say": "Good. What about the non-functional side: how fast should a request be, and how much downtime is acceptable?", "phase": "requirements", "highlight": [], "done": false },
+    { "say": "Let's put numbers on it. Roughly how many requests per second at peak, and how much data per day?", "phase": "estimates", "highlight": [], "done": false },
+    { "say": "Okay. Sketch the main path on the canvas and talk me through it as you go.", "phase": "design", "highlight": [], "done": false },
+    { "say": "I see this card handles every request. What happens when it's at its limit?", "phase": "design", "highlight": ["$0"], "done": false },
+    { "say": "Let's go deeper on the data layer. How do you keep reads fast as the data grows?", "phase": "deep_dive", "highlight": ["$2"], "done": false },
+    { "say": "If this store went down for a minute, what would users see?", "phase": "deep_dive", "highlight": ["$2"], "done": false },
+    { "say": "We're nearly out of time. What would you change first with another week?", "phase": "wrap_up", "highlight": [], "done": false },
+    { "say": "Thanks, that was a good session. Submit your design when you're ready, and I'll write up the debrief.", "phase": "wrap_up", "highlight": [], "done": true }
+  ]
+}
