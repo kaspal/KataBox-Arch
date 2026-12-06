@@ -9,7 +9,7 @@
 //! - **The AI never changes a score.** Nothing here touches the judge, the simulator or
 //!   content.db problem data; the run sent is the stored submission's (D10), not the UI's word.
 
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
@@ -17,8 +17,7 @@ use ka_core::{ComponentKind, Design};
 use ka_review::contract::{self, AiOutput, Ctx, FollowupOut, GuideRef, caps};
 use ka_review::http::{check_base_url, display_endpoint, host_of};
 use ka_review::payload::{
-    self, BriefText, DesignView, EdgeView, GuideCatalogue, NodeView, PayloadInput, RunView, Source,
-    TestView, Turn, ZoneView,
+    self, BriefText, DesignView, GuideCatalogue, PayloadInput, RunView, Source, TestView, Turn,
 };
 use ka_review::provider::Provider;
 use ka_review::{
@@ -313,79 +312,8 @@ fn text_ok(s: &str, max: usize) -> bool {
     !s.is_empty() && s.chars().count() <= max && !s.chars().any(char::is_control)
 }
 
-/// The view of a design the model sees: no positions, viewport, name, file or design id.
-pub fn design_view(design: &Design, registry: &ka_core::Registry) -> DesignView {
-    let groups: HashMap<&str, &ka_core::design::Group> =
-        design.groups.iter().map(|g| (g.id.as_str(), g)).collect();
-    let nodes = design
-        .nodes
-        .iter()
-        .map(|n| {
-            let spec = registry.kind(n.kind);
-            let flavour = spec.flavour(n.flavour);
-            let hidden: &[String] = flavour.map(|f| f.hidden_props.as_slice()).unwrap_or(&[]);
-            let mut props: BTreeMap<String, Value> = BTreeMap::new();
-            for p in &spec.props {
-                if hidden.contains(&p.key) {
-                    continue;
-                }
-                let v = n
-                    .props
-                    .get(&p.key)
-                    .or_else(|| {
-                        flavour.and_then(|f| {
-                            f.overrides
-                                .iter()
-                                .find(|o| o.key == p.key)
-                                .map(|o| &o.value)
-                        })
-                    })
-                    .unwrap_or(&p.default);
-                props.insert(
-                    p.key.clone(),
-                    serde_json::to_value(v).unwrap_or(Value::Null),
-                );
-            }
-            NodeView {
-                id: n.id.clone(),
-                kind: n.kind.id().to_string(),
-                flavour: sid(&n.flavour),
-                label: n.label.clone(),
-                zone: n
-                    .group_id
-                    .as_deref()
-                    .and_then(|g| groups.get(g))
-                    .map(|g| g.label.clone()),
-                props,
-            }
-        })
-        .collect();
-    DesignView {
-        nodes,
-        edges: design
-            .edges
-            .iter()
-            .map(|e| EdgeView {
-                from: e.from.clone(),
-                to: e.to.clone(),
-                protocol: sid(&e.protocol),
-            })
-            .collect(),
-        zones: design
-            .groups
-            .iter()
-            .map(|g| ZoneView {
-                id: g.id.clone(),
-                kind: sid(&g.kind),
-                label: g.label.clone(),
-                region_tag: g.region_tag.clone(),
-                parent: g.parent_id.clone(),
-            })
-            .collect(),
-        notes: design.notes.iter().map(|n| n.text.clone()).collect(),
-    }
-    .normalised()
-}
+/// The view of a design the model sees (it lives in ka-review, so the eval CLI shares it).
+pub use ka_review::payload::design_view;
 
 fn pick<'a>(lang: &str, en: &'a str, es: &'a str, pt: Option<&'a str>) -> &'a str {
     match lang {

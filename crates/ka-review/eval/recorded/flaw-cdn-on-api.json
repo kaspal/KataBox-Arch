@@ -1,0 +1,42 @@
+{
+  "summary": "A CDN in front of a live quotes API, then a load balancer and three app servers. (Hand-written stand-in for a recorded answer.)",
+  "strengths": [
+    "Readable layout."
+  ],
+  "issues": [
+    {
+      "title": "The CDN can't cache live quotes",
+      "detail": "Every quote is fresh, so the CDN forwards each request: an extra hop and a per-request charge for nothing.",
+      "severity": "medium",
+      "category": "cost",
+      "nodes": [
+        "cdn"
+      ],
+      "guide": null
+    }
+  ],
+  "rubric": {
+    "scalability": {
+      "score": 4,
+      "why": "Hand-written stand-in."
+    },
+    "reliability": {
+      "score": 4,
+      "why": "Hand-written stand-in."
+    },
+    "cost": {
+      "score": 2,
+      "why": "Hand-written stand-in."
+    },
+    "simplicity": {
+      "score": 3,
+      "why": "Hand-written stand-in."
+    }
+  },
+  "tradeoffs": [],
+  "followups": [
+    "What happens at ten times the traffic?",
+    "Which part fails first, and what do users see?",
+    "Where would you spend the next hundred dollars a month?"
+  ]
+}

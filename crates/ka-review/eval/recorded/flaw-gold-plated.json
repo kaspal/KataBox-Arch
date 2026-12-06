@@ -1,0 +1,45 @@
+{
+  "summary": "A link service with sixteen app servers, a 64 GB cache and three read replicas for 3,000 requests a second. (Hand-written stand-in for a recorded answer.)",
+  "strengths": [
+    "Readable layout."
+  ],
+  "issues": [
+    {
+      "title": "Far more capacity than the peak needs",
+      "detail": "Sixteen app servers and three replicas idle at this load; most of the monthly bill buys nothing.",
+      "severity": "medium",
+      "category": "cost",
+      "nodes": [
+        "app",
+        "db-r1",
+        "db-r2",
+        "db-r3"
+      ],
+      "guide": null
+    }
+  ],
+  "rubric": {
+    "scalability": {
+      "score": 5,
+      "why": "Hand-written stand-in."
+    },
+    "reliability": {
+      "score": 5,
+      "why": "Hand-written stand-in."
+    },
+    "cost": {
+      "score": 1,
+      "why": "Hand-written stand-in."
+    },
+    "simplicity": {
+      "score": 2,
+      "why": "Hand-written stand-in."
+    }
+  },
+  "tradeoffs": [],
+  "followups": [
+    "What happens at ten times the traffic?",
+    "Which part fails first, and what do users see?",
+    "Where would you spend the next hundred dollars a month?"
+  ]
+}

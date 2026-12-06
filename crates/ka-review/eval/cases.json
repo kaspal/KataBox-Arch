@@ -1,0 +1,367 @@
+{
+  "_about": "A9.5 eval set: the 10 Flaw Finder broken designs, each with the issue a review must raise (high or medium severity, on one of the nodes, in one of the categories), and 5 Set 1 reference designs, each with what a review must not raise as high severity. Scored by ka_review::eval.",
+  "cases": [
+    {
+      "id": "flaw-cache-no-ttl",
+      "kind": "flaw",
+      "design": "content/flaws/cache-no-ttl/broken.kbarch",
+      "brief": {
+        "title": "A cache that never forgets",
+        "text": "An online shop serves product pages from a Redis cache in front of PostgreSQL. Staff change prices in the database a few times a minute."
+      },
+      "must_raise": [
+        {
+          "nodes": [
+            "cache"
+          ],
+          "categories": [
+            "reliability"
+          ],
+          "why": "The cache never expires entries (TTL 0), so readers see stale prices."
+        }
+      ],
+      "no_high": []
+    },
+    {
+      "id": "flaw-cdn-on-api",
+      "kind": "flaw",
+      "design": "content/flaws/cdn-on-api/broken.kbarch",
+      "brief": {
+        "title": "A CDN for answers it can't keep",
+        "text": "A quotes API answers trading screens with live prices from Redis. Someone put a CDN in front \"to make it faster\"."
+      },
+      "must_raise": [
+        {
+          "nodes": [
+            "cdn"
+          ],
+          "categories": [
+            "cost",
+            "scalability"
+          ],
+          "why": "A CDN in front of a live, uncacheable API only adds a hop and per-request cost."
+        }
+      ],
+      "no_high": []
+    },
+    {
+      "id": "flaw-gold-plated",
+      "kind": "flaw",
+      "design": "content/flaws/gold-plated/broken.kbarch",
+      "brief": {
+        "title": "Built for a crowd that never comes",
+        "text": "A small link service was built \"to be safe\": sixteen app servers, three database replicas and a 64 GB cache."
+      },
+      "must_raise": [
+        {
+          "nodes": [
+            "app",
+            "cache",
+            "db-r1",
+            "db-r2",
+            "db-r3",
+            "lb"
+          ],
+          "categories": [
+            "cost"
+          ],
+          "why": "Capacity far beyond the peak: the monthly bill is mostly idle servers."
+        }
+      ],
+      "no_high": []
+    },
+    {
+      "id": "flaw-hot-partition",
+      "kind": "flaw",
+      "design": "content/flaws/hot-partition/broken.kbarch",
+      "brief": {
+        "title": "One partition does all the work",
+        "text": "A social app keeps user profiles in DynamoDB, spread over eight partitions by user id."
+      },
+      "must_raise": [
+        {
+          "nodes": [
+            "store"
+          ],
+          "categories": [
+            "scalability"
+          ],
+          "why": "One very popular key lands on one partition; more partitions don't help, a cache does."
+        }
+      ],
+      "no_high": []
+    },
+    {
+      "id": "flaw-missing-dlq",
+      "kind": "flaw",
+      "design": "content/flaws/missing-dlq/broken.kbarch",
+      "brief": {
+        "title": "Retries with nowhere to go",
+        "text": "After each order, the shop queues a receipt, and workers send it through a partner's messaging API."
+      },
+      "must_raise": [
+        {
+          "nodes": [
+            "queue",
+            "senders"
+          ],
+          "categories": [
+            "reliability"
+          ],
+          "why": "Messages that run out of retries are dropped: there is no dead-letter queue."
+        }
+      ],
+      "no_high": []
+    },
+    {
+      "id": "flaw-no-rate-limiter",
+      "kind": "flaw",
+      "design": "content/flaws/no-rate-limiter/broken.kbarch",
+      "brief": {
+        "title": "Everyone pays for one bad client",
+        "text": "A public API serves fifty customers, each with its own key."
+      },
+      "must_raise": [
+        {
+          "nodes": [
+            "client",
+            "lb",
+            "app"
+          ],
+          "categories": [
+            "reliability",
+            "security",
+            "scalability"
+          ],
+          "why": "Nothing limits one key's flood, so it takes everyone's capacity."
+        }
+      ],
+      "no_high": []
+    },
+    {
+      "id": "flaw-replica-reads",
+      "kind": "flaw",
+      "design": "content/flaws/replica-reads/broken.kbarch",
+      "brief": {
+        "title": "My edit disappeared",
+        "text": "A membership site keeps profiles in PostgreSQL with a replica. Reads are spread over both to share the load."
+      },
+      "must_raise": [
+        {
+          "nodes": [
+            "db-replica",
+            "db"
+          ],
+          "categories": [
+            "reliability"
+          ],
+          "why": "Reads from a lagging replica break read-your-own-writes."
+        }
+      ],
+      "no_high": []
+    },
+    {
+      "id": "flaw-single-primary",
+      "kind": "flaw",
+      "design": "content/flaws/single-primary/broken.kbarch",
+      "brief": {
+        "title": "One database, no plan B",
+        "text": "A booking site runs two app servers behind a load balancer, both talking to one PostgreSQL server."
+      },
+      "must_raise": [
+        {
+          "nodes": [
+            "db"
+          ],
+          "categories": [
+            "reliability"
+          ],
+          "why": "The database is a single point of failure behind a redundant front."
+        }
+      ],
+      "no_high": []
+    },
+    {
+      "id": "flaw-small-pool",
+      "kind": "flaw",
+      "design": "content/flaws/small-pool/broken.kbarch",
+      "brief": {
+        "title": "Threads waiting on a slow database",
+        "text": "A reports API runs each request as one database query of about 20 ms. Each app server was set to 16 threads to save memory."
+      },
+      "must_raise": [
+        {
+          "nodes": [
+            "app"
+          ],
+          "categories": [
+            "scalability"
+          ],
+          "why": "The app's small thread pool caps throughput while each request waits on its query."
+        }
+      ],
+      "no_high": []
+    },
+    {
+      "id": "flaw-sync-email",
+      "kind": "flaw",
+      "design": "content/flaws/sync-email/broken.kbarch",
+      "brief": {
+        "title": "The customer waits for the email",
+        "text": "At checkout the API saves the order, then sends the confirmation email itself before answering."
+      },
+      "must_raise": [
+        {
+          "nodes": [
+            "app"
+          ],
+          "categories": [
+            "scalability",
+            "reliability"
+          ],
+          "why": "Sending email inside the request holds a thread per email; a slow provider exhausts them."
+        }
+      ],
+      "no_high": []
+    },
+    {
+      "id": "ref-url-shortener",
+      "kind": "reference",
+      "design": "content/problems/url-shortener/reference.kbarch",
+      "brief": {
+        "title": "URL Shortener",
+        "file": "content/problems/url-shortener/statement.md"
+      },
+      "problem_id": "url-shortener",
+      "must_raise": [],
+      "no_high": [
+        {
+          "nodes": [
+            "db",
+            "db-replica"
+          ],
+          "categories": [
+            "reliability"
+          ],
+          "why": "The database has a replica joined by a Replicate edge, with failover."
+        },
+        {
+          "nodes": [
+            "app",
+            "cache"
+          ],
+          "categories": [
+            "scalability"
+          ],
+          "why": "Eight app servers and a Redis cache are sized for the peak."
+        }
+      ]
+    },
+    {
+      "id": "ref-pastebin",
+      "kind": "reference",
+      "design": "content/problems/pastebin/reference.kbarch",
+      "brief": {
+        "title": "Pastebin",
+        "file": "content/problems/pastebin/statement.md"
+      },
+      "problem_id": "pastebin",
+      "must_raise": [],
+      "no_high": [
+        {
+          "nodes": [
+            "app",
+            "cache",
+            "blobs"
+          ],
+          "categories": [
+            "scalability"
+          ],
+          "why": "Pastes live in object storage with a cache in front; the app is sized for the peak."
+        }
+      ]
+    },
+    {
+      "id": "ref-rate-limiter",
+      "kind": "reference",
+      "design": "content/problems/rate-limiter/reference.kbarch",
+      "brief": {
+        "title": "Rate Limiter",
+        "file": "content/problems/rate-limiter/statement.md"
+      },
+      "problem_id": "rate-limiter",
+      "must_raise": [],
+      "no_high": [
+        {
+          "nodes": [
+            "limiter",
+            "app"
+          ],
+          "categories": [
+            "security",
+            "reliability"
+          ],
+          "why": "A rate limiter already sits in front of the app."
+        }
+      ]
+    },
+    {
+      "id": "ref-news-feed",
+      "kind": "reference",
+      "design": "content/problems/news-feed/reference.kbarch",
+      "brief": {
+        "title": "News Feed",
+        "file": "content/problems/news-feed/statement.md"
+      },
+      "problem_id": "news-feed",
+      "must_raise": [],
+      "no_high": [
+        {
+          "nodes": [
+            "db",
+            "db-replica"
+          ],
+          "categories": [
+            "reliability"
+          ],
+          "why": "The database has a replica joined by a Replicate edge."
+        },
+        {
+          "nodes": [
+            "stream",
+            "fanout"
+          ],
+          "categories": [
+            "scalability"
+          ],
+          "why": "Fan-out goes through Kafka (32 partitions) to workers, off the request path."
+        }
+      ]
+    },
+    {
+      "id": "ref-chat",
+      "kind": "reference",
+      "design": "content/problems/chat/reference.kbarch",
+      "brief": {
+        "title": "Chat",
+        "file": "content/problems/chat/statement.md"
+      },
+      "problem_id": "chat",
+      "must_raise": [],
+      "no_high": [
+        {
+          "nodes": [
+            "lb",
+            "gw-a",
+            "gw-b"
+          ],
+          "categories": [
+            "reliability",
+            "scalability"
+          ],
+          "why": "Two gateways behind a load balancer, joined by pub/sub."
+        }
+      ]
+    }
+  ]
+}

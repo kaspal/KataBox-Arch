@@ -31,6 +31,88 @@ impl Source {
     }
 }
 
+/// The view of a design the model sees: no positions, viewport, name, file or design id.
+pub fn design_view(design: &ka_core::design::Design, registry: &ka_core::Registry) -> DesignView {
+    let groups: std::collections::HashMap<&str, &ka_core::design::Group> =
+        design.groups.iter().map(|g| (g.id.as_str(), g)).collect();
+    let nodes = design
+        .nodes
+        .iter()
+        .map(|n| {
+            let spec = registry.kind(n.kind);
+            let flavour = spec.flavour(n.flavour);
+            let hidden: &[String] = flavour.map(|f| f.hidden_props.as_slice()).unwrap_or(&[]);
+            let mut props: BTreeMap<String, serde_json::Value> = BTreeMap::new();
+            for p in &spec.props {
+                if hidden.contains(&p.key) {
+                    continue;
+                }
+                let v = n
+                    .props
+                    .get(&p.key)
+                    .or_else(|| {
+                        flavour.and_then(|f| {
+                            f.overrides
+                                .iter()
+                                .find(|o| o.key == p.key)
+                                .map(|o| &o.value)
+                        })
+                    })
+                    .unwrap_or(&p.default);
+                props.insert(
+                    p.key.clone(),
+                    serde_json::to_value(v).unwrap_or(serde_json::Value::Null),
+                );
+            }
+            NodeView {
+                id: n.id.clone(),
+                kind: n.kind.id().to_string(),
+                flavour: sid(&n.flavour),
+                label: n.label.clone(),
+                zone: n
+                    .group_id
+                    .as_deref()
+                    .and_then(|g| groups.get(g))
+                    .map(|g| g.label.clone()),
+                props,
+            }
+        })
+        .collect();
+    DesignView {
+        nodes,
+        edges: design
+            .edges
+            .iter()
+            .map(|e| EdgeView {
+                from: e.from.clone(),
+                to: e.to.clone(),
+                protocol: sid(&e.protocol),
+            })
+            .collect(),
+        zones: design
+            .groups
+            .iter()
+            .map(|g| ZoneView {
+                id: g.id.clone(),
+                kind: sid(&g.kind),
+                label: g.label.clone(),
+                region_tag: g.region_tag.clone(),
+                parent: g.parent_id.clone(),
+            })
+            .collect(),
+        notes: design.notes.iter().map(|n| n.text.clone()).collect(),
+    }
+    .normalised()
+}
+
+/// The serde id of a registry enum (`ComponentKind`, `Flavour`, `GroupKind`, `Protocol`).
+fn sid<T: Serialize>(t: &T) -> String {
+    serde_json::to_value(t)
+        .ok()
+        .and_then(|v| v.as_str().map(str::to_owned))
+        .unwrap_or_default()
+}
+
 /// The problem statement, in the app language.
 #[derive(Clone, PartialEq, Debug)]
 pub struct BriefText {

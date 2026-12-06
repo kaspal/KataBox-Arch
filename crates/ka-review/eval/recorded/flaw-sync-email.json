@@ -1,0 +1,42 @@
+{
+  "summary": "A checkout API that sends the confirmation email before answering. (Hand-written stand-in for a recorded answer.)",
+  "strengths": [
+    "Readable layout."
+  ],
+  "issues": [
+    {
+      "title": "Email is sent inside the request",
+      "detail": "Each checkout holds a thread until the email provider answers; a slow provider uses up every thread.",
+      "severity": "high",
+      "category": "scalability",
+      "nodes": [
+        "app"
+      ],
+      "guide": null
+    }
+  ],
+  "rubric": {
+    "scalability": {
+      "score": 2,
+      "why": "Hand-written stand-in."
+    },
+    "reliability": {
+      "score": 3,
+      "why": "Hand-written stand-in."
+    },
+    "cost": {
+      "score": 4,
+      "why": "Hand-written stand-in."
+    },
+    "simplicity": {
+      "score": 4,
+      "why": "Hand-written stand-in."
+    }
+  },
+  "tradeoffs": [],
+  "followups": [
+    "What happens at ten times the traffic?",
+    "Which part fails first, and what do users see?",
+    "Where would you spend the next hundred dollars a month?"
+  ]
+}

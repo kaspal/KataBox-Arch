@@ -1,0 +1,42 @@
+{
+  "summary": "A profile API on a NoSQL store with eight partitions. (Hand-written stand-in for a recorded answer.)",
+  "strengths": [
+    "Readable layout."
+  ],
+  "issues": [
+    {
+      "title": "One hot key overloads one partition",
+      "detail": "A celebrity profile's reads all land on one partition; more partitions don't spread a single key. A cache would absorb them.",
+      "severity": "high",
+      "category": "scalability",
+      "nodes": [
+        "store"
+      ],
+      "guide": null
+    }
+  ],
+  "rubric": {
+    "scalability": {
+      "score": 2,
+      "why": "Hand-written stand-in."
+    },
+    "reliability": {
+      "score": 3,
+      "why": "Hand-written stand-in."
+    },
+    "cost": {
+      "score": 4,
+      "why": "Hand-written stand-in."
+    },
+    "simplicity": {
+      "score": 5,
+      "why": "Hand-written stand-in."
+    }
+  },
+  "tradeoffs": [],
+  "followups": [
+    "What happens at ten times the traffic?",
+    "Which part fails first, and what do users see?",
+    "Where would you spend the next hundred dollars a month?"
+  ]
+}
