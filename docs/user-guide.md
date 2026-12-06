@@ -2,7 +2,7 @@
 
 KataBox Arch is a desktop app for practising system design. You place real-product components (PostgreSQL, Redis, Kafka, NGINX and many more) on a free-form canvas, wire them together, and run a traffic simulation that animates every request. When you work on a problem, the app grades your design against the problem's targets.
 
-Everything runs on your computer, offline. This guide describes release 0.2.0 and uses the English names of buttons and tabs. It is also available in [Spanish](user-guide.es.md) and [Brazilian Portuguese](user-guide.pt-BR.md).
+Everything runs on your computer, offline. This guide describes release 0.6.0 and uses the English names of buttons and tabs. It is also available in [Spanish](user-guide.es.md) and [Brazilian Portuguese](user-guide.pt-BR.md).
 
 ## Getting started
 
@@ -35,7 +35,9 @@ Home is your desk. From top to bottom:
   - **Due for review**: how many missed quiz questions are due today (see Review).
   - **Continue**: the last problem you worked on.
   - **Recommended next**: if you follow a learning path, its next unfinished step, with how far along you are ("2 of 9 done"). Otherwise, the next problem you haven't solved.
-  - **Streak**: how many days in a row you have practised, with a strip for the last seven days.
+  - **Daily kata**: how much of today's kata is done (see Daily kata).
+  - **Due for a re-solve**: solved problems that are due to be solved again (see After you solve it).
+  - **Streak**: how many days in a row you have finished the daily kata, with a strip for the last seven days.
   - **Back of the envelope**: opens the **Estimation drills**, with how many you have done ("12 of 416 drills done").
 - **Watch how it works**: up to five lessons: the first-run tour until you have watched it, then lessons you haven't watched yet, then the rest, in an order that changes once a day. **All samples →** opens the full list.
 - **Recent designs**: files you opened or saved. **Open** reopens one; **Forget** removes it from the list (the file itself is not touched). A file that was moved or deleted shows "File not found".
@@ -130,6 +132,10 @@ The rubric:
 | Key pieces present | 20 | In proportion to the reference design's key components that your design uses. |
 
 The clock keeps running past 45 minutes and turns red; the debrief reports the time used, but time doesn't change the score. An interview isn't recorded as a submission, so it never changes your best score or whether the problem is solved. Each problem you finish an interview on counts toward the Interviews badge.
+
+### Solving it again
+
+A problem you solve comes back for a re-solve 3 days later, then after a week, three weeks, two months and half a year. Home's **Due for a re-solve** card and Progress › Overview's **Re-solves** list what is due, how late it is and what comes back next. Each due problem offers **From scratch** (a fresh canvas) and **Twist: …** (one of its twists, starting from your own design). An Accepted submission on or after the due day, on the problem or any of its twists, counts; an earlier one is practice and doesn't move the schedule. After the fifth re-solve the problem retires.
 
 ## How grading works
 
@@ -244,6 +250,8 @@ A live run animates every request through your design, in simulated time.
 
 **Find breaking point** pushes the traffic up in 20-second runs until the design breaks, meaning p95 above 200 ms or more than 1% errors. It reports how much it holds ("Holds about 9,600 req/s (2.4× the clients' traffic)") and which card gives way first. If you change the design afterwards, run it again.
 
+**Sequence view.** **Sequence** (in the run controls, and in a lesson step that plays a run) draws the route one request takes through the design, as a sequence diagram: the cards as lifelines, calls as solid arrows with their network time, answers as dashed arrows back, and a bar for the time spent at each card (queue and service). It replays the run you have chosen (the Sandbox's traffic, or a problem's test) and shows the first request of each type that succeeded, with mean times over the whole run. Pick a **Request type** when there are several. The same hops are listed in words under the drawing.
+
 ## Files and export
 
 Designs are saved as `.kbarch` files. The file actions are in the toolbar (or its **⋯** menu), in the command palette and on the keyboard:
@@ -272,6 +280,12 @@ The **Export** menu in the toolbar turns the design into:
   tests included (nothing before Replay's start is ever shown).
 
 **Share links and the web viewer.** **Copy share link** puts a link on the clipboard. The design travels compressed inside the link itself, after the `#`, so it is never uploaded anywhere. A design too large for a link is refused with "This design is too big for a link. Share the .kbarch file instead." The link opens in the KataBox Arch web viewer, a read-only page that shows the design in 2D or Iso and plays it with the Sandbox's traffic presets, using the same simulator in the browser. It also has **Download .kbarch** and a gallery of the lessons' designs. The viewer opens designs of up to 150 cards. Links work once the viewer site is published; until then they lead nowhere, and sharing the `.kbarch` file is the way to pass a design on.
+
+**Editing in the web viewer.** The viewer's **Edit** view has the library, the canvas and the inspector, as in the Sandbox, with Undo and Redo. Nothing is saved: the edited design lives in the page until you **Copy share link** (a new link, also shown in the address bar) or **Download .kbarch**. Run plays the edited design.
+
+**Drop to open.** Drop a `.kbarch` file anywhere on the window to open it. It opens as an unsaved design (Save asks where), and asks first if the current design has unsaved changes. Other files are refused.
+
+**Links that open the app.** `katabox-arch://problem/url-shortener` opens that problem, and `katabox-arch://lesson/hello-traffic` that lesson, from a browser, a document or a chat. The installers register these links for your Windows user and remove them on uninstall. If the app is already open, the link opens there. Any other link is ignored.
 
 ## Learning: the Guide, patterns and glossary
 
@@ -330,6 +344,12 @@ Rough speeds and sizes for estimates: memory, storage and databases, network, se
 
 Home shows a daily mini-deck of flashcards from the cheat sheet: "roughly how much is…?" with four answers. A card you miss comes back sooner, through the same review queue as the quizzes. Each card links to the estimation drills that use its figure.
 
+### Daily kata
+
+Each day brings one problem, one twist of another problem and one estimation drill, the same for everyone on the same day. Open **Daily kata** from Home or the command palette. A part is done by an Accepted submission that day (problem or twist) or an estimate within its band; when all three are done, the day counts for your **streak**.
+
+**Start the clock** to time the whole kata (the target is 60 minutes). The clock keeps running while you solve and shows as a chip in the corner of every page; when the kata is done its time is kept, and the page shows your best. The clock lasts until you close the app.
+
 ### Estimation drills
 
 Back-of-the-envelope practice for each problem. Open **Estimation drills** from the command palette or from Home's **Back of the envelope** card. Pick a **Problem** (or press **Random drill**) and work out the number.
@@ -339,6 +359,7 @@ Back-of-the-envelope practice for each problem. Open **Estimation drills** from 
 - The result shows **The answer:**, how your estimate compares ("Your estimate was ×2.3 the answer." or "1/4"), and a bar from 1/100 to ×100 with **exact** in the middle that marks where your estimate landed.
 - A worked solution shows one way to get there, one step at a time: **Next step (2 of 5)** shows the next one, **Show every step** shows them all.
 - **Try again** clears the drill.
+- **Timed: 90 s each** gives every drill a countdown. At zero the drill closes without an answer (none is recorded or shown); **Try again** starts a fresh clock.
 
 The page counts the drills you have done, and so do Home and Progress. The same drills appear in each problem's **Estimate first** section. They never affect your score.
 
@@ -488,6 +509,7 @@ KataBox Arch works offline. It sends no telemetry, ever; Settings › About says
 
 - **Copy share link** makes no network request: the design is inside the link, after the `#`, a part of a web address that browsers don't send to the server. Anyone you give the link to can see the design.
 - **Related in KataBox** opens the KataBox app on your computer; it doesn't go online.
+- A `katabox-arch://` link only opens a page of the app; it never edits, runs or sends anything.
 
 The toolbar shows an **AI review** button that says it arrives in M4. When it comes, it will explain your results and challenge your design, using an AI provider you choose and configure, and only when you start a review yourself. It will never change a score: grading stays with the deterministic judge, and so does the interview score.
 
