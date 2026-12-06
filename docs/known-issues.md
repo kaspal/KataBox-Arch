@@ -5,8 +5,13 @@ What KataBox Arch doesn't do yet, or does in a simplified way. The simulator's o
 it matters.
 
 ## Not built yet
-- **AI review and Explain my design** arrive in M4. The buttons say so; the AI will never change a score. (Interview
-  mode is built: it is timed and scored on a fixed rubric, with no AI.)
+- **AI review keys on Linux:** API keys are stored only in the Windows Credential Manager. Linux has no keychain
+  support yet; a keyless local server (Ollama, LM Studio) still works there.
+- **AI requests ignore the Windows proxy setting.** Set `HTTPS_PROXY` if you need a proxy.
+- **Small local models** sometimes can't keep to the AI answer format; the panel says so and suggests a stronger
+  model. AI answers are opinions and can be wrong; they never change a score.
+- **The eval set's recorded answers are stand-ins** until the maintainer's first live run
+  (`crates/ka-review/eval/README.md`).
 - **GIF export** is planned; WebM video, images (SVG, PNG) and Mermaid work.
 - **PDF printing** works on Windows only for now. On Linux, use **Save print-ready HTML** and print it from a browser.
 - **The print layout** leaves out the concept cards, the simulator tables and the quizzes (they need the app).

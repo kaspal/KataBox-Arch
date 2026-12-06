@@ -2,7 +2,7 @@
 
 KataBox Arch es una aplicación de escritorio para practicar diseño de sistemas. Colocas componentes de productos reales (PostgreSQL, Redis, Kafka, NGINX y muchos más) en un lienzo libre, los conectas y ejecutas una simulación de tráfico que anima cada petición. Cuando trabajas en un problema, la app califica tu diseño frente a los objetivos del problema.
 
-Todo funciona en tu ordenador, sin conexión. Esta guía describe la versión 0.6.0 y usa los nombres de botones y pestañas de la app en español. También está en [inglés](user-guide.md) y en [portugués de Brasil](user-guide.pt-BR.md).
+Todo funciona en tu ordenador, sin conexión. Esta guía describe la versión 0.7.0 y usa los nombres de botones y pestañas de la app en español. También está en [inglés](user-guide.md) y en [portugués de Brasil](user-guide.pt-BR.md).
 
 ## Primeros pasos
 
@@ -116,7 +116,7 @@ El Enunciado gana una sección **Comparar**:
 
 ### Modo entrevista
 
-El modo entrevista convierte un problema en una entrevista de prueba con tiempo. No usa IA: la puntuación sale del mismo juez que Enviar y de una rúbrica fija, así que el mismo diseño y las mismas preguntas obtienen siempre la misma puntuación.
+El modo entrevista convierte un problema en una entrevista de prueba con tiempo. No usa IA: la puntuación sale del mismo juez que Enviar y de una rúbrica fija, así que el mismo diseño y las mismas preguntas obtienen siempre la misma puntuación. Con la revisión con IA configurada, también puedes elegir un [entrevistador IA](#entrevistador-ia).
 
 1. **Empieza.** En el Enunciado del problema, pulsa **Practícalo como una entrevista**. Se abre la página «Entrevista: <título>», con un reloj de 45 minutos en la esquina.
 2. **Pregunta por los requisitos.** En **1. Pregunta por los requisitos** ves once preguntas que podrías hacerle al entrevistador, como «¿Cuánto tráfico hay en el pico?» o «¿Qué colores debe usar la aplicación?». **Preguntar** muestra la respuesta, sacada del enunciado. Las preguntas que dan forma al diseño suman puntos; las demás restan un poco, como el tiempo que les dedicarías en una entrevista real.
@@ -431,9 +431,66 @@ Las insignias se calculan en este ordenador a partir de tu progreso cada vez que
 
 Los problemas de los paquetes no cuentan para las insignias.
 
+## Revisión con IA (opcional)
+
+La revisión con IA está desactivada hasta que la actives. Cuando está activa, un modelo de IA opina sobre tu diseño: qué es débil y por qué, qué preguntar después y cómo recorre una petición el sistema. También puede entrevistarte. Usa el proveedor que elijas, con tu propia clave o con un modelo en tu equipo, y solo envía algo cuando pulsas un botón. **Nunca cambia una puntuación**: la nota sigue siendo cosa del juez determinista, y cada panel de IA lo dice.
+
+### Configurarla
+
+Abre **Ajustes › IA** y elige un **Proveedor**.
+
+**Anthropic** (modelos Claude, de pago por uso):
+
+1. Crea una clave de API en console.anthropic.com. El uso de la API de Anthropic es de prepago y lo factura Anthropic, aparte de cualquier suscripción a Claude.
+2. En Ajustes › IA elige **Anthropic** y un **Modelo**: Sonnet 5.5 (equilibrado, el predeterminado), Haiku 5.5 (el más barato), Opus 5.5 (el más profundo) o un **Id de modelo propio**.
+3. Pulsa **Guardar clave**, pega la clave y pulsa **Guardar**. La clave va directa al llavero del sistema (el Administrador de credenciales de Windows): la app no vuelve a mostrarla, no la escribe en su base de datos y solo la envía a Anthropic.
+4. Pulsa **Probar la conexión**. Lista los modelos que tu clave puede usar, sin gastar tokens.
+
+**Un modelo en tu equipo** (gratis; nada sale de tu equipo):
+
+1. Instala [Ollama](https://ollama.com) (o LM Studio) y descarga un modelo, por ejemplo `ollama pull llama3.1`. Déjalo en marcha.
+2. En Ajustes › IA elige **Compatible con OpenAI** y el servidor **Ollama (este equipo)**. La URL del servidor queda como `http://localhost:11434/v1`. No hace falta clave.
+3. Pulsa **Probar la conexión** y elige un modelo en **Modelos del servidor**.
+
+**Compatible con OpenAI** también sirve para LM Studio, OpenAI o cualquier servidor que hable la misma API (**URL propia**). La URL debe usar `https`, salvo en este equipo (`localhost`). Los modelos locales pequeños a veces no respetan el formato de respuesta; el panel lo indica y sugiere un modelo más capaz.
+
+Elige **Desactivada** para volver a apagarla. Tu clave y tu historial se quedan hasta que los borres.
+
+### Revisar mi diseño
+
+**Revisar mi diseño** está en la barra de herramientas de un problema y del Sandbox, y en el diálogo de resultados tras un envío. En un problema revisa tu último envío (hasta que haya uno dice **Envía primero el diseño**); en el Sandbox, ejecuta antes el diseño (**Ejecuta primero el diseño**).
+
+1. La primera vez, una **vista previa** muestra exactamente lo que se enviará (el cuerpo de la petición), a dónde va, el modelo, una estimación de los tokens y, con Anthropic, lo máximo que puede costar. **Enviar** lo envía; **Cancelar** no envía nada. **No volver a mostrar esta vista previa** la omite desde entonces en todas las funciones de IA (Ajustes › IA › **Volver a mostrar la vista previa** la recupera).
+2. Mientras espera, puedes **Cancelar**.
+3. La revisión trae un resumen, puntos fuertes, problemas por gravedad, cada uno con las tarjetas a las que se refiere (pulsa una etiqueta para encontrar la tarjeta en el lienzo) y a veces un enlace al error típico de la Guía, una **opinión de la IA** en cuatro áreas (escalabilidad, fiabilidad, coste, sencillez, de 1 a 5), compromisos y tres preguntas que haría un entrevistador. Cada pregunta abre un hilo corto (hasta seis turnos) donde puedes responder o preguntar.
+
+Como la revisión de un problema lee el envío, puede nombrar las pruebas que fallaste; de las pruebas ocultas solo se envían el nombre y el veredicto. En el Sandbox se abre junto al lienzo y lee las cifras del panel de ejecución. La revisión se guarda: al reabrirla para el mismo diseño se muestra sin una petición nueva (**Revisar de nuevo** la pide otra vez). Si cambias el diseño, el panel avisa de que la revisión es de una versión anterior.
+
+### Explicar mi diseño
+
+**Explicar** (junto a Revisar) funciona sin ejecutar. Da una visión general, un recorrido por cada tipo de petición que avanzas con **Paso anterior** y **Paso siguiente** (cada paso marca sus tarjetas en el lienzo), qué pasa en el pico (marcado **Estimación (aún sin ejecución)** o **De la última ejecución**) y hasta tres cosas a revisar. **Ver en la vista de secuencia** abre la vista de secuencia en ese tipo de petición con los saltos del paso marcados.
+
+### Entrevistador IA
+
+Con la IA configurada, **Practícalo como una entrevista** pregunta cómo quieres practicar: la **Entrevista clásica** (descrita arriba, sin IA) o el **Entrevistador IA**. **Entrevista con IA al azar** elige un problema del Set 1 o 2.
+
+1. La tarjeta de inicio explica cómo funciona y qué envía cada respuesta. **Empezar la entrevista con IA** y luego **Empezar**.
+2. La entrevista ocurre en la página del problema. Una barra muestra las fases (Requisitos 5 min, Estimaciones 5, Diseño 20, A fondo 10, Cierre 5), el tiempo que queda, las preguntas (hasta 40), **Pausar**, **Enviar el diseño** y **Salir**. El chat está junto al lienzo; cuando el entrevistador señala una tarjeta, la tarjeta se marca.
+3. Responde en el chat y construye el diseño mientras hablas. **Pausar** detiene el reloj (en pausa no se pueden enviar mensajes); las pausas constan en el informe.
+4. Cuando el entrevistador termina, o se acaban el tiempo o las preguntas, pulsa **Enviar el diseño**. El juez lo puntúa igual que Enviar, y la IA escribe un informe. El resultado muestra **Juez (tu puntuación)** y **Entrevistador IA (opinión)** lado a lado: notas por fase, la opinión en cuatro áreas, puntos fuertes y qué practicar después, con enlaces a la Guía, lecciones o problemas.
+
+Progreso › Historial lista tus entrevistas con IA; una sin terminar aparece **En curso** y se puede retomar.
+
+### Qué cuesta y qué se envía
+
+- **Se envía, solo cuando pulsas un botón:** el enunciado del problema, el diseño (tarjetas, ajustes, conexiones, zonas y notas; sin posiciones, nombres de archivo ni rutas) y, si los hay, los últimos resultados. En una entrevista, también la conversación hasta ese momento. Nunca tu clave en el cuerpo, tus otros problemas, tu historial ni nada de tu equipo.
+- **A quién:** solo al proveedor que elegiste en Ajustes › IA. Con un modelo en tu equipo, nada sale de él.
+- **Coste:** con Anthropic, la vista previa muestra lo máximo que puede costar una petición, y el panel muestra después los tokens y el coste. Ajustes › IA › **Tokens usados hasta ahora** los suma por modelo. Una revisión son unos miles de tokens; una entrevista con IA envía el diseño con cada respuesta, así que cuesta más.
+- **Tus datos:** las revisiones, los hilos y las entrevistas con IA se guardan en tu equipo, viajan en las exportaciones de progreso y las copias de seguridad, y **Borrar el historial de IA** los elimina (la clave y el contador de tokens se quedan). Los archivos `.kbarch` y los enlaces para compartir nunca llevan datos de IA.
+
 ## Ajustes
 
-La lista de la izquierda abre una sección cada vez: **Apariencia**, **Lienzo**, **Simulación**, **Idioma**, **Paquetes de problemas**, **Datos** y **Acerca de**. **Buscar en ajustes…** encuentra un ajuste en cualquier sección: mientras escribes, solo se muestran las secciones y los ajustes que coinciden.
+La lista de la izquierda abre una sección cada vez: **Apariencia**, **Lienzo**, **Simulación**, **IA**, **Idioma**, **Paquetes de problemas**, **Datos** y **Acerca de**. **Buscar en ajustes…** encuentra un ajuste en cualquier sección: mientras escribes, solo se muestran las secciones y los ajustes que coinciden.
 
 **Apariencia**
 
@@ -458,6 +515,8 @@ La lista de la izquierda abre una sección cada vez: **Apariencia**, **Lienzo**,
 **Idioma**: **Idioma de la app**: English, Español o Português (Brasil). En inglés y en español está todo el contenido. En portugués de Brasil están traducidos la app, las lecciones, las tarjetas de concepto, las comprobaciones de las lecciones, las guías de decisión y el glosario; el resto del contenido (enunciados, pistas y soluciones comentadas, entradas de la Guía, patrones, cuestionarios de la Guía y de los patrones, ejercicios e itinerarios) se muestra en inglés por ahora.
 
 **Paquetes de problemas**: los paquetes instalados con **Desinstalar**, **Importar paquete…** y la casilla **Recomendar en Inicio problemas de los paquetes**.
+
+**IA**: desactivada por defecto. El proveedor (Anthropic o compatible con OpenAI), el modelo, la clave de API en el llavero del sistema, **Probar la conexión**, los tiempos de espera, los tokens usados hasta ahora, **Volver a mostrar la vista previa** y **Borrar el historial de IA**; consulta [Revisión con IA](#revisión-con-ia-opcional).
 
 **Datos**
 
@@ -513,7 +572,7 @@ KataBox Arch funciona sin conexión. Nunca envía telemetría; Ajustes › Acerc
 - **Relacionado en KataBox** abre la app KataBox de tu ordenador; no se conecta a internet.
 - Un enlace `katabox-arch://` solo abre una página de la app; nunca edita, ejecuta ni envía nada.
 
-La barra de herramientas muestra un botón **Revisión con IA** que indica que llega en M4. Cuando llegue, explicará tus resultados y cuestionará tu diseño usando un proveedor de IA que tú elijas y configures, y solo cuando tú inicies una revisión. Nunca cambiará una puntuación: la calificación sigue en manos del juez determinista, y la puntuación de las entrevistas también.
+La revisión con IA está desactivada hasta que elijas un proveedor en Ajustes › IA. Entonces la app se conecta a ese proveedor solo cuando pulsas **Revisar mi diseño**, **Explicar**, **Enviar** en el entrevistador IA o **Probar la conexión**; con un modelo en tu equipo, nada sale de él. Nunca cambia una puntuación. [Revisión con IA](#revisión-con-ia-opcional) detalla exactamente qué se envía.
 
 ## Atajos de teclado
 

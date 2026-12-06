@@ -24,6 +24,7 @@
 - **Learn:** the Component Guide (42 entries, each with an animated concept card), 10 patterns, 8 decision guides, a glossary of 62 terms and a numbers cheat sheet of 43 figures.
 - **Practice:** 8 learning paths, 156 quiz questions with spaced review of the ones you miss, 416 back-of-the-envelope estimation drills with a trainer that shows how far off you were and the worked answer, numbers flashcards in a daily mini-deck, an interview mode with a timer and a debrief, and badges. **Daily kata:** one problem, one twist and one estimation a day, with an optional clock and a streak; timed estimation drills; and **re-solve reminders** that bring solved problems back on a spaced schedule.
 - **Watch it run:** Edit · 2D or Watch · Iso, an isometric scene of the run with pan and zoom; Paper and Ink themes; after a submit, **Why this verdict** and a comparison with your previous run; a **sequence view** of the route one request takes, with each hop's time.
+- **AI review (optional, off by default):** **Review my design**, **Explain my design** and an **AI interviewer**, with your own Anthropic key or a free model on your computer (Ollama, LM Studio). A preview shows exactly what is sent, only when you press a button, and the AI never changes a score.
 - **Write your own problems** in the app and check them like built-in ones, then share them as packs. **Problem packs:** share problem sets as `.kbpack` files. A pack holds only text and designs, and every import is checked first (checksums, sizes, markup) and judged before anything is installed.
 - **Classroom mode:** assignments and hand-ins as files; the teacher's app judges every handed-in design again. No server, no accounts.
 - **Export:** a design document (diagrams, requirements, measured numbers, costs, risks) as Markdown or PDF, PNG and SVG images, a WebM video of a run, Mermaid diagrams, the Guide printed to PDF or print-ready HTML, and a share link that the web viewer plays and edits in the browser (an edited design goes into a new link).
@@ -108,9 +109,9 @@ Your `.kbarch` designs live wherever you save them. Development builds keep thei
 
 ## Offline and private
 
-- KataBox Arch works fully offline. It makes no network requests at runtime.
+- KataBox Arch works fully offline. The only network requests are the AI review requests you start yourself, sent to the provider you configured (none at all with a local model or with AI off).
 - No telemetry, no account, no update checks.
-- Planned: an AI review of your design. It will be opt-in, use your own key with the provider you choose, and never change a score.
+- AI review is opt-in: your own key or a local model, a preview of every request, and it never changes a score. Your key stays in the system keychain.
 
 ## Documentation
 
