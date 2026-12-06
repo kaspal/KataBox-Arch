@@ -13,6 +13,8 @@ import { GlyphTile, familyOf } from "@/solve/icons";
 import { CARD_W } from "@/solve/store";
 import { flavourName, kindName } from "@/solve/registry";
 import { useTelemetry } from "@/solve/run/telemetry";
+import { useAiFocus } from "@/ai/focus";
+import { Sparkles } from "lucide-react";
 
 export type CardData = {
   node: Node;
@@ -55,6 +57,8 @@ export const ComponentCard = memo(function ComponentCard({ data, selected }: Nod
   const subtitle = node.label.trim() ? `${product} · ${kind}` : kind;
   // A8.3: "Why this verdict" points at the card that gave way.
   const pulsing = usePulse((s) => s.id === node.id);
+  // A9: an AI answer points at this card (an outline and a sparkle badge: never colour alone).
+  const aiMarked = useAiFocus((s) => !data.still && s.highlight.includes(node.id));
   const fam = familyOf(node.kind, spec.category);
   const load = health && !health.down && cardLoad ? health.util : null;
   // Several instances read as a stacked card (screen 21).
@@ -69,6 +73,7 @@ export const ComponentCard = memo(function ComponentCard({ data, selected }: Nod
         wiring === "target-blocked" && "outline-2 outline-offset-4 outline-dashed outline-destructive",
         health?.overloaded && !health.down && "kb-overloaded",
         pulsing && "kb-pulse",
+        aiMarked && "kb-ai-mark",
         health?.down && "opacity-55 grayscale",
       )}
       style={{
@@ -77,6 +82,7 @@ export const ComponentCard = memo(function ComponentCard({ data, selected }: Nod
         boxShadow: instances > 1 ? `0 4px 0 var(--fam-${fam}-side), 4px 8px 0 -1px var(--card), 4px 8px 0 0 var(--ol)` : `0 4px 0 var(--fam-${fam}-side)`,
       }}
       data-testid="component-card"
+      data-ai-mark={aiMarked || undefined}
       data-kind={node.kind}
       data-family={fam}
     >
@@ -117,6 +123,12 @@ export const ComponentCard = memo(function ComponentCard({ data, selected }: Nod
             {t(load >= 85 ? "canvas.badgeHot" : "canvas.badge", { util: load })}
           </span>
         </>
+      )}
+      {aiMarked && (
+        <span className="pointer-events-none absolute -left-2.5 -top-2.5 grid size-5 place-items-center rounded-full border-[1.5px] border-ol bg-card" style={{ color: "var(--stage-accent)" }} data-testid="ai-mark">
+          <Sparkles aria-hidden className="size-3" />
+          <span className="sr-only">{t("ai.marked")}</span>
+        </span>
       )}
       {SIDES.map((side) => (
         <Handle key={side} id={side} type="source" position={side} aria-label={t("canvas.connectFrom", { name: title })} />

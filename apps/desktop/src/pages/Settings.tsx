@@ -36,8 +36,9 @@ import { PRESETS } from "@/solve/run/RunControls";
 import { isActive, useRun } from "@/solve/run/runStore";
 import { AboutBody } from "@/pages/settings/AboutSection";
 import { DataBody } from "@/pages/settings/DataSection";
+import { AiBody, AiFakeRow } from "@/pages/settings/AiSection";
 
-export const SETTINGS_SECTIONS = ["appearance", "canvas", "simulation", "language", "packs", "data", "about", "developer"] as const;
+export const SETTINGS_SECTIONS = ["appearance", "canvas", "simulation", "ai", "language", "packs", "data", "about", "developer"] as const;
 export type SectionId = (typeof SETTINGS_SECTIONS)[number];
 // Developer tools (L0's lesson recorder) exist only in development builds.
 const SECTIONS: SectionId[] = SETTINGS_SECTIONS.filter((s) => s !== "developer" || import.meta.env.DEV);
@@ -162,18 +163,19 @@ export function Settings() {
   const [runLength, setRunLength] = useRunLength();
   const [query, setQuery] = useState("");
   const themeOrder: ThemePref[] = useMemo(() => [...THEMES.filter((x) => x !== "system"), "system"], []);
-  const title = (s: SectionId) => (s === "packs" ? t("packs.title") : s === "data" ? t("data.title") : t(`settings.${s}`));
+  const title = (s: SectionId) => (s === "packs" ? t("packs.title") : s === "data" ? t("data.title") : s === "ai" ? t("settings.ai.title") : t(`settings.${s}`));
   const q = query.trim();
   // Every setting's label, per section, for the search (the visible text of each row).
   const rowLabels: Record<SectionId, string[]> = {
     appearance: [t("settings.theme"), t("settings.contrast"), t("settings.motion"), t("settings.view")],
     canvas: [t("canvas.snap"), t("settings.labels"), t("settings.cardLoad"), t("settings.packets")],
     simulation: [t("settings.defaultTraffic"), t("settings.runLength"), t("settings.prices"), t("settings.seed")],
+    ai: [t("settings.ai.provider"), t("settings.ai.model"), t("settings.ai.key"), t("settings.ai.test"), t("settings.ai.timeouts"), t("settings.ai.usage"), t("settings.ai.clear"), t("settings.ai.privacyTitle")],
     language: [t("settings.uiLanguage")],
     packs: [t("packs.title"), t("packs.recommend")],
     data: [t("data.export"), t("data.import"), t("data.backups"), t("data.folder"), t("data.backupNow")],
     about: [t("settings.version"), t("about.dataFolder"), t("about.notices"), t("about.shortcuts"), t("about.diagnostics"), t("about.docs"), t("about.changelog")],
-    developer: [t("settings.lessonRecorder")],
+    developer: [t("settings.lessonRecorder"), t("settings.ai.fake")],
   };
   const found = SECTIONS.filter((s) => matches(q, title(s), ...rowLabels[s]));
   // No search: only the chosen section. A search: every section with a match.
@@ -306,6 +308,12 @@ export function Settings() {
               </Row>
             </Section>}
 
+            {shown("ai") && (
+              <Section id="ai" title={t("settings.ai.title")} labels={rowLabels.ai}>
+                <AiBody />
+              </Section>
+            )}
+
             {shown("language") && <Section id="language" title={t("settings.language")} labels={[t("settings.uiLanguage")]}>
               <Row label={t("settings.uiLanguage")}>
                 <Segmented label={t("settings.uiLanguage")} value={prefs.lang} values={UI_LANGS} onChange={(v: UiLangCode) => prefs.setLang(v)} text={(l) => t(`language.${l}`)} />
@@ -331,10 +339,11 @@ export function Settings() {
             )}
 
             {import.meta.env.DEV && shown("developer") && (
-              <Section id="developer" title={t("settings.developer")} labels={[t("settings.lessonRecorder")]}>
+              <Section id="developer" title={t("settings.developer")} labels={rowLabels.developer}>
                 <Row label={t("settings.lessonRecorder")} hint={t("settings.lessonRecorderHint")}>
                   <Switch label={t("settings.lessonRecorder")} checked={recorder} onChange={setRecorder} />
                 </Row>
+                <AiFakeRow />
               </Section>
             )}
 

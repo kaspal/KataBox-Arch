@@ -128,7 +128,7 @@
   "sandbox": {
     "toolbar": "Design actions",
     "run": "Run",
-    "aiReview": "AI review",
+    "aiReview": "Review my design",
     "submit": "Submit",
     "later": "Arrives in {{milestone}}",
     "submitProblem": "Open a problem to submit a design",
@@ -374,7 +374,68 @@
     "runLength": "Run length",
     "runLengthHint": "Sandbox runs only; problem tests keep their own length.",
     "runLengthValue": "{{s}} s",
-    "noMatch": "No setting matches."
+    "noMatch": "No setting matches.",
+    "ai": {
+      "title": "AI",
+      "intro": "Optional AI review: an opinion on your design that never changes a score. Off until you choose a provider.",
+      "provider": "Provider",
+      "providers": {
+        "off": "Off",
+        "anthropic": "Anthropic",
+        "openai-compat": "OpenAI-compatible"
+      },
+      "model": "Model",
+      "hint": {
+        "balanced": "balanced",
+        "cheapest": "cheapest",
+        "deepest": "deepest"
+      },
+      "customModel": "Custom model id",
+      "server": "Server",
+      "servers": {
+        "ollama": "Ollama (this computer)",
+        "lm-studio": "LM Studio (this computer)",
+        "openai": "OpenAI"
+      },
+      "customUrl": "Custom URL",
+      "baseUrl": "Server URL",
+      "urlRule": "https, or http only for this computer (localhost)",
+      "serverModels": "Models on the server",
+      "key": "API key",
+      "keyTitle": "Save your API key",
+      "keyIntro": "The key goes straight to your system keychain (Windows Credential Manager). The app never shows it again, never writes it to its database and never sends it anywhere but the provider.",
+      "keyStored": "Stored in your system keychain",
+      "keyNone": "No key stored",
+      "keyOptional": "No key stored (local servers usually need none)",
+      "noKeychain": "This system has no keychain the app can use yet",
+      "setKey": "Set key",
+      "replaceKey": "Replace key",
+      "removeKey": "Remove key",
+      "removeConfirm": "Remove the API key from your system keychain?",
+      "save": "Save",
+      "test": "Connection",
+      "testButton": "Test connection",
+      "testOk_one": "Connected to {{endpoint}}: {{count}} model available.",
+      "testOk_other": "Connected to {{endpoint}}: {{count}} models available.",
+      "timeouts": "Timeouts",
+      "connect": "Connect (s)",
+      "total": "Answer (s)",
+      "usage": "Tokens used so far",
+      "usageNone": "No AI requests yet.",
+      "requests": "Requests",
+      "tokensIn": "Input tokens",
+      "tokensOut": "Output tokens",
+      "cost": "Cost",
+      "resetPreviews": "Show the request preview again",
+      "clear": "Clear AI history",
+      "clearConfirm": "Delete saved reviews, explanations, follow-up threads and AI interviews? Your key and the token counter stay.",
+      "cleared": "AI history cleared.",
+      "privacyTitle": "What is sent, and to whom",
+      "privacy": "Only when you press Send: the problem brief, the design (cards, settings and connections; no positions, file names or file paths) and the last results (a hidden test only by name and verdict), to the provider you chose here. Nothing is sent in the background. The AI explains and challenges; it never changes your score.",
+      "billing": "Anthropic API use is billed by Anthropic, separately from any Claude subscription.",
+      "fake": "Fake AI provider",
+      "fakeHint": "Development only: recorded answers, no network"
+    }
   },
   "registry": {
     "category": {
@@ -956,7 +1017,6 @@
     "summary": "{{passed}} of {{total}} tests passed; the design costs {{cost}} a month.",
     "firstSolve": "Solved! The editorial is now in the Brief tab.",
     "replay": "Replay at failure",
-    "aiLater": "An AI review that explains these results and challenges the design arrives in M4. It never changes a score.",
     "verdict": {
       "accepted": "Accepted",
       "dropped_requests": "Dropped requests",
@@ -2163,5 +2223,89 @@
     "gameDayLater": "A game day opens after you solve this chapter.",
     "noneTitle": "No story here",
     "noneBody": "This content has no story mode."
+  },
+  "ai": {
+    "marked": "Pointed out by the AI review",
+    "retry": "Retry",
+    "retryIn_one": "Try again in {{count}} second.",
+    "retryIn_other": "Try again in {{count}} seconds.",
+    "strongerModel": "If it keeps happening, try a stronger model in Settings → AI.",
+    "openSettings": "Open Settings → AI",
+    "showCard": "Show {{name}} on the canvas",
+    "showAll": "Show all",
+    "guideEntry": "Component Guide entry",
+    "guidePitfall": "Component Guide, pitfall {{n}}",
+    "setup": {
+      "text": "AI review isn't set up. It's optional: use your own Anthropic API key or a model running on this computer (Ollama, LM Studio).",
+      "open": "Set up AI review"
+    },
+    "preview": {
+      "title": "What will be sent",
+      "intro": "Nothing has been sent yet. This is the exact request; press Send to go ahead.",
+      "endpoint": "Endpoint",
+      "model": "Model",
+      "size": "Size",
+      "tokens": "About {{input}} input tokens, up to {{output}} output tokens",
+      "cost": "Cost",
+      "costValue": "At most {{cost}} (Anthropic list price)",
+      "keyNote": "Sent with your API key in a header (not shown here).",
+      "cached": "An answer for these exact inputs is already saved: sending reuses it without a new request.",
+      "body": "Request body",
+      "skip": "Don't show this preview again",
+      "send": "Send"
+    },
+    "area": {
+      "scalability": "Scalability",
+      "reliability": "Reliability",
+      "cost": "Cost",
+      "simplicity": "Simplicity"
+    },
+    "severity": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "category": {
+      "scalability": "Scalability",
+      "reliability": "Reliability",
+      "cost": "Cost",
+      "simplicity": "Simplicity",
+      "security": "Security"
+    },
+    "review": {
+      "title": "Review my design",
+      "opinion": "AI opinion",
+      "intro": "An AI reads the design, the brief and the last results, then explains what holds up, what doesn't, and asks you three follow-up questions. You see exactly what is sent before anything goes.",
+      "start": "Review my design",
+      "preparing": "Preparing the request…",
+      "loading": "The AI is reading your design…",
+      "stale": "The design changed since this review. Review again to discuss the current design.",
+      "strengths": "What works",
+      "issues": "What to look at",
+      "rubric": "AI opinion (not your score)",
+      "outOf": "{{n}} / 5",
+      "tradeoffs": "Trade-offs",
+      "followups": "Follow-up questions",
+      "notScore": "AI opinion. It never changes your score.",
+      "usage": "{{model}} · {{input}} in / {{output}} out tokens",
+      "cached": "Saved answer",
+      "again": "Review again",
+      "aboutSubmission": "About your latest submission and its results.",
+      "aboutRun": "About this design and its last run.",
+      "runFirst": "Run the design first",
+      "submitFirst": "Submit the design first"
+    },
+    "followup": {
+      "open": "Ask about this",
+      "hide": "Hide",
+      "ai": "AI:",
+      "you": "You:",
+      "label": "Your question or answer",
+      "placeholder": "Answer the question, or ask about it…",
+      "ask": "Send",
+      "thinking": "Thinking…",
+      "full": "This thread is full (three questions). Review again to start fresh.",
+      "stale": "The design changed since the review: review again to ask about the current design."
+    }
   }
 }

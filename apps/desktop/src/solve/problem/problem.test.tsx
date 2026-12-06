@@ -147,7 +147,8 @@ describe("solving a problem", () => {
     expect(within(rows[0]).queryByTestId("retried")).toBeNull();
     expect(within(rows[1]).getByTestId("retried")).toHaveTextContent("1,234 attempts failed and were retried: not errors");
     expect(within(rows[1]).getByTestId("bottleneck")).toHaveTextContent("SQL Database saturated from 22 s.");
-    expect(within(results).getByTestId("ai-review")).toHaveTextContent("arrives in M4");
+    // A9.2: AI is off by default: the review offers its setup.
+    expect(await within(results).findByTestId("ai-setup")).toBeInTheDocument();
     await user.click(within(rows[1]).getByRole("button", { name: "Replay at failure" }));
     await waitFor(() => expect(fake().runs).toBe(1));
     const [, options] = vi.mocked(fake().api.startRun).mock.calls[0];

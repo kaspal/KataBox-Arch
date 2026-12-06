@@ -37,6 +37,10 @@ export const queryKeys = {
   quiz: (page: string) => ["quiz", page] as const,
   history: ["history"] as const,
   watched: ["samples-watched"] as const,
+  aiConfig: ["ai-config"] as const,
+  aiUsage: ["ai-usage"] as const,
+  aiLatest: (feature: string, problemId: string | null, designKey: string) => ["ai-latest", feature, problemId, designKey] as const,
+  aiThread: (id: number, q: number) => ["ai-thread", id, q] as const,
 };
 
 export function useAppInfo() {
@@ -212,4 +216,14 @@ export function useGameDayResults(id: string) {
 /** N8: the story's chapters and their state (null when the content has none). */
 export function useStory() {
   return useQuery({ queryKey: queryKeys.story, queryFn: api.story });
+}
+
+/** A9: Settings › AI (never the key: only whether one is stored). */
+export function useAiConfig() {
+  return useQuery({ queryKey: queryKeys.aiConfig, queryFn: api.aiConfig });
+}
+
+/** A9: tokens spent per provider and model. */
+export function useAiUsage() {
+  return useQuery({ queryKey: queryKeys.aiUsage, queryFn: api.aiUsage, staleTime: 0 });
 }

@@ -152,6 +152,11 @@
 .reduce-motion .kb-pulse {
   animation: none;
 }
+/* A9: a card an AI answer points at: a solid accent outline (plus a sparkle badge on the card). */
+.kb-ai-mark {
+  outline: 2.5px solid var(--stage-accent);
+  outline-offset: 5px;
+}
 @media (prefers-reduced-motion: reduce) {
   .kb-overloaded,
   .kb-pulse {

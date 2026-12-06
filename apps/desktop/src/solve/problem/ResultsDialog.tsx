@@ -1,16 +1,17 @@
 // Results of a submission: the verdict, the score parts, each test (hidden ones too, by name
-// and numbers), the bottleneck of a failing test with "Replay at failure", and a placeholder
-// for the AI review (M4). Every verdict colour comes with an icon and words.
+// and numbers), the bottleneck of a failing test with "Replay at failure", and the AI review
+// (A9.2: an opinion beside the score, never part of it). Every verdict colour comes with an icon and words.
 import { RunCompare, WhyVerdict } from "@/solve/problem/WhyVerdict";
 import { useRunHistory, type JudgedRun } from "@/solve/problem/runHistory";
 import { openAnimation } from "@/solve/export/animationStore";
 import { webmType } from "@/solve/export/animation";
 import { useTranslation } from "react-i18next";
-import { AlertTriangle, CheckCircle2, Lightbulb, Lock, Film, RotateCcw, Sparkles, Timer, Wallet, XCircle } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Lightbulb, Lock, Film, RotateCcw, Timer, Wallet, XCircle } from "lucide-react";
 import type { SubmitResult, TestResult, Verdict } from "@/bindings";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Markdown } from "@/components/Markdown";
+import { ReviewPanel } from "@/ai/ReviewPanel";
 import { formatMs, percentileLabel } from "@/lib/format";
 import { contentLang, pickList } from "@/lib/lang";
 import { cn } from "@/lib/utils";
@@ -225,10 +226,7 @@ export function ResultsDialog({
               ))}
             </ul>
             <ResultsExtras accepted={j.verdict === "accepted"} />
-            <section className="flex items-start gap-3 rounded-md border border-dashed p-3 text-sm text-muted-foreground" data-testid="ai-review">
-              <Sparkles aria-hidden className="mt-0.5 size-4 shrink-0" />
-              <p>{t("results.aiLater")}</p>
-            </section>
+            <ReviewPanel problemId={mode?.id ?? null} submissionId={result.submission_id} sandbox={false} />
             <DialogFooter>
               <Button onClick={onClose}>{t("common.close")}</Button>
             </DialogFooter>

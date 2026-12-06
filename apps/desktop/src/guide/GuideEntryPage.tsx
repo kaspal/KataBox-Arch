@@ -309,8 +309,9 @@ function Entry({ page, registry }: { page: GuidePage; registry: Registry }) {
           )}
           <Card title={t("guide.pitfalls")}>
             <dl className="divide-y">
-              {e.pitfalls.map((p) => (
-                <div key={p.title} className="grid gap-1 py-3 sm:grid-cols-[12rem_1fr] sm:gap-4">
+              {e.pitfalls.map((p, i) => (
+                // A9: AI answers link a pitfall by index (`#pitfall-<n>`).
+                <div key={p.title} id={`pitfall-${i}`} className="grid scroll-mt-4 gap-1 py-3 sm:grid-cols-[12rem_1fr] sm:gap-4">
                   <dt className="font-semibold">{L(p.title, p.title_es)}</dt>
                   <dd className="space-y-1 text-sm">
                     <p>{L(p.body, p.body_es)}</p>
