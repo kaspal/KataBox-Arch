@@ -2,16 +2,16 @@
 id = "half-budget"
 title = "Half the budget"
 title_es = "La mitad del presupuesto"
-brief = "Finance halves the billing pipeline's budget, to $2,000 a month. The ledger must still count every event exactly once, through the same crash and the same retry storm. Think about which guarantees cost money and which cost nothing, and how much spare capacity the storm really needs."
-brief_es = "Finanzas reduce a la mitad el presupuesto del pipeline de facturación, hasta 2.000 $ al mes. El libro mayor debe seguir contando cada evento exactamente una vez, con la misma caída y la misma tormenta de reintentos. Piensa qué garantías cuestan dinero y cuáles no cuestan nada, y cuánta capacidad de sobra necesita de verdad la tormenta."
+brief = "Finance halves the billing pipeline's budget, to $2,450 a month. The ledger must still count every event exactly once, through the same crash and the same retry storm. Think about which guarantees cost money and which cost nothing, and how much spare capacity the storm really needs."
+brief_es = "Finanzas reduce a la mitad el presupuesto del pipeline de facturación, hasta 2450 $ al mes. El libro mayor debe seguir contando cada evento exactamente una vez, con la misma caída y la misma tormenta de reintentos. Piensa qué garantías cuestan dinero y cuáles no cuestan nada, y cuánta capacidad de sobra necesita de verdad la tormenta."
 budget_x = 0.5
 
 [[twist]]
 id = "long-storm"
 title = "A longer, bigger storm"
 title_es = "Una tormenta más larga y mayor"
-brief = "A payment provider's outage ends, and every merchant retries at once: four times the events for a whole minute, and the stream processor crashes in the middle of it. Nothing may be lost or counted twice, and the ledger must still catch up in time. Finance allows the budget to grow to $7,000 a month for it. Think about how big the backlog gets, and how fast the pipeline can drain it."
-brief_es = "Termina la caída de un proveedor de pagos y todos los comercios reintentan a la vez: cuatro veces los eventos durante un minuto entero, y el procesador de streams se cae en medio. No se puede perder ni contar dos veces nada, y el libro mayor debe ponerse al día a tiempo. Finanzas permite que el presupuesto suba hasta 7.000 $ al mes para ello. Piensa cuánto crece la cola y lo rápido que el pipeline puede vaciarla."
+brief = "A payment provider's outage ends, and every merchant retries at once: four times the events for a whole minute, and the stream processor crashes in the middle of it. Nothing may be lost or counted twice, and the ledger must still catch up in time. Finance allows the budget to grow to $8,575 a month for it. Think about how big the backlog gets, and how fast the pipeline can drain it."
+brief_es = "Termina la caída de un proveedor de pagos y todos los comercios reintentan a la vez: cuatro veces los eventos durante un minuto entero, y el procesador de streams se cae en medio. No se puede perder ni contar dos veces nada, y el libro mayor debe ponerse al día a tiempo. Finanzas permite que el presupuesto suba hasta 8575 $ al mes para ello. Piensa cuánto crece la cola y lo rápido que el pipeline puede vaciarla."
 budget_x = 1.75
 
 [[twist.tests]]

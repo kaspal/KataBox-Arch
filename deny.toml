@@ -1,4 +1,4 @@
-# cargo-deny configuration: `cargo deny check licenses` (run in CI).
+# cargo-deny configuration: `cargo deny check` (advisories, bans, licenses, sources; run in CI).
 # KataBox Arch is MIT OR Apache-2.0; dependencies must be compatible with that.
 
 [graph]
@@ -31,4 +31,27 @@ allow = [
     "ISC",
     # Weak copyleft, file-level (Tauri's dependency tree).
     "MPL-2.0",
+]
+
+# Advisories (0.4.1, Q2): `cargo deny check` runs every section. Each ignore below has a reason
+# and a review date; on that date, try the fix again (`cargo update -p <crate>`) and drop the
+# entry when it lands. Semver-safe fixes were taken instead (time 0.3.55, url 2.5.9, plist
+# 1.10.4 with quick-xml 0.42).
+[advisories]
+ignore = [
+    # cookie 0.18.2 (via tauri): private-cookie nonces can repeat after fork(). KataBox Arch
+    # never forks and never uses private cookies. The fix, 0.18.3, was published 2026-11-23,
+    # under the two-week age rule for dependency versions. Review: 2026-12-08 (take 0.18.3).
+    { id = "RUSTSEC-2026-0594", reason = "no fork, no private cookies; fix 0.18.3 under 2 weeks old; review 2026-12-08" },
+    # libsqlite3-sys 0.30 (via sqlx 0.8): SQLite < 3.54 may return stale page-cache bytes for a
+    # crafted database + -wal pair. The fix needs libsqlite3-sys 0.39, i.e. a sqlx major
+    # upgrade (not semver-safe; ka-store's runtime queries). The app opens user.db (its own)
+    # and content packs read-only with immutable=1. Review: 2027-01-15 (sqlx 0.9 upgrade).
+    { id = "RUSTSEC-2026-0459", reason = "needs a sqlx major upgrade; only the app's own and immutable packs are opened; review 2027-01-15" },
+    # paste (proc macro via specta, which generates bindings.ts): unmaintained, no successor
+    # needed at build time; no known vulnerability. Review: 2027-03-01 (specta 2.0 final).
+    { id = "RUSTSEC-2024-0436", reason = "unmaintained build-time proc macro via specta; no vulnerability; review 2027-03-01" },
+    # proc-macro-error (via gtk3-macros, Tauri's Linux GTK stack): unmaintained, build-time
+    # only, Linux only; no known vulnerability. Review: 2027-03-01 (Tauri's GTK4 move).
+    { id = "RUSTSEC-2024-0370", reason = "unmaintained build-time proc macro via Tauri's GTK3 (Linux); no vulnerability; review 2027-03-01" },
 ]

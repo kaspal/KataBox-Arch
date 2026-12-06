@@ -1,5 +1,5 @@
 //! Automatic backups (U3, ADR 0015): the ordinary progress export, written to a folder the
-//! user picked when the app starts and a backup is due, or on "Back up now". Pruning deletes
+//! user picked when the app starts or exits (Q3) and a backup is due, or on "Back up now". Pruning deletes
 //! only files whose names match exactly `katabox-arch-backup-YYYYMMDD-HHMMSS.kbarch.json`
 //! (UTC), oldest first, beyond the number to keep; nothing else in the folder is ever touched.
 //! The first backup to a folder writes a README that says so. Every `backup.*` setting is
@@ -195,6 +195,12 @@ impl App {
             && self.backup_now().await.is_ok()
     }
 
+    /// Q3: as the app exits, the same rule as at start: only when a folder is set and the
+    /// schedule says a backup is due (so a day's many restarts write one backup).
+    pub async fn backup_on_exit(&self) -> bool {
+        self.backup_if_due().await
+    }
+
     async fn write_backup(&self, folder: &Path, keep: u32) -> Result<()> {
         if !folder.is_dir() {
             return Err(AppError::new(
@@ -324,8 +330,16 @@ mod tests {
         assert!(!names.contains(&format!("{PREFIX}20200101-000000{SUFFIX}")));
         let s = app.backup_status().await.unwrap();
         assert!(s.last.is_some() && s.error.is_none());
-        // Not due again right away.
+        // Not due again right away, at start or on exit (Q3).
         assert!(!app.backup_if_due().await);
+        assert!(!app.backup_on_exit().await);
+        let last = s.last.unwrap();
+        app.user
+            .set_setting(LAST, &json!(last - 7 * DAY_MS))
+            .await
+            .unwrap();
+        assert!(app.backup_on_exit().await, "due again after every_days");
+        app.user.set_setting(LAST, &json!(last)).await.unwrap();
         // The backup is an ordinary export: it previews.
         let newest = names.iter().rfind(|n| is_backup_name(n)).unwrap();
         app.import_preview_from(&folder.join(newest)).await.unwrap();

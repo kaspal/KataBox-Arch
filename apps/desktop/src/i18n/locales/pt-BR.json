@@ -1635,7 +1635,7 @@
       "settings": "Configurações"
     },
     "backups": "Backups automáticos",
-    "backupsIntro": "Quando o app abre e um backup está na hora, ele grava o mesmo arquivo de Exportar na pasta que você escolher. Lá só são apagados arquivos chamados katabox-arch-backup-…kbarch.json, os mais antigos primeiro, além do número a manter.",
+    "backupsIntro": "Quando o app abre ou fecha e um backup está na hora, ele grava o mesmo arquivo de Exportar na pasta que você escolher. Lá só são apagados arquivos chamados katabox-arch-backup-…kbarch.json, os mais antigos primeiro, além do número a manter.",
     "folder": "Pasta de backups",
     "folderNone": "Nenhuma (backups desligados)",
     "chooseFolder": "Escolher pasta…",
@@ -2044,6 +2044,7 @@
   },
   "story": {
     "eyebrow": "Modo história",
+    "mapTitle": "Mapa de capítulos",
     "title": "História",
     "chapters": "Capítulos",
     "chapter": "Capítulo {{n}}",

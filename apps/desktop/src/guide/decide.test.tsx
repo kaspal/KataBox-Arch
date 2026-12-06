@@ -3,12 +3,18 @@ import { screen, waitFor, within } from "@testing-library/react";
 import { useFakeApi } from "@/test/mockApi";
 import { renderApp } from "@/test/renderApp";
 import { unnamed } from "@/test/a11y";
+import { chipKind } from "./Decide";
 
 vi.mock("@/lib/api", async () => (await import("@/test/mockApi")).apiModule);
 
 useFakeApi();
 
 describe("decision guides", () => {
+  it("draws one key kind per problem chip: the problem's own piece, not the shared answer (Q3)", () => {
+    expect(chipKind(["client", "app", "nosql", "cache"], "nosql")).toBe("app");
+    expect(chipKind(["client", "nosql"], "nosql")).toBe("nosql");
+  });
+
   it("the Guide lists them; answering leads to a Guide entry, and you can start again", async () => {
     const { user, history } = renderApp("/guide");
     const list = await screen.findByTestId("decide-list");

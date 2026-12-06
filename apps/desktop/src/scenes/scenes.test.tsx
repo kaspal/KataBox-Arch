@@ -4,7 +4,8 @@ import { act, renderHook, screen } from "@testing-library/react";
 import { useFakeApi } from "@/test/mockApi";
 import { renderApp } from "@/test/renderApp";
 import { useLoop } from "@/scenes/SceneView";
-import { chainScene, heroScene, kindGlyph, kindsGlyph, platformScene } from "@/scenes/scenes";
+import { readFileSync } from "node:fs";
+import { CHAPTER_ART, chainScene, chapterScene, heroScene, kindGlyph, kindsGlyph, platformScene } from "@/scenes/scenes";
 import { PAPER, INK, toSvgString } from "@katabox/stage";
 
 vi.mock("@/lib/api", async () => (await import("@/test/mockApi")).apiModule);
@@ -18,6 +19,17 @@ describe("scenes (A6)", () => {
     expect(svg(1)).toContain("✕");
     expect((svg(2).match(/stg-down/g) ?? []).length).toBe(0);
     expect(heroScene(1, alts)({ theme: INK }).alt).toBe("b");
+  });
+
+  it("has art for every story chapter (Q3), with a dark Region marked down", () => {
+    const story = readFileSync("../../content/story/story.toml", "utf8");
+    const ids = [...story.matchAll(/\[chapter\.change\]\s*\nid = "([^"]+)"/g)].map((m) => m[1]!);
+    expect(ids.length).toBeGreaterThanOrEqual(8);
+    for (const id of ids) expect(CHAPTER_ART[id], id).toBeDefined();
+    const svg = (id: string) => chapterScene(id)({ theme: PAPER }).layers.map(toSvgString).join("");
+    expect(svg("two-regions")).toContain("✕");
+    expect(svg("launch")).not.toContain("✕");
+    expect(svg("viral-week")).not.toBe(svg("launch"));
   });
 
   it("fills a track's platform with a block per solved problem", () => {

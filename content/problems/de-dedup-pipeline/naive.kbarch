@@ -40,7 +40,7 @@
         "y": 0
       },
       "props": {
-        "partitions": 64
+        "partitions": 80
       },
       "group_id": null
     },
@@ -55,7 +55,7 @@
       },
       "props": {
         "instances": 2,
-        "concurrency": 32,
+        "concurrency": 40,
         "checkpoint_s": 5
       },
       "group_id": null
@@ -70,7 +70,7 @@
         "y": 0
       },
       "props": {
-        "instances": 8
+        "instances": 10
       },
       "group_id": null
     }

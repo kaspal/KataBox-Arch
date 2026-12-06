@@ -32,27 +32,28 @@ id = "normal"
 name = "A normal day"
 name_es = "Un día normal"
 
-# The outage tests run 600 s: the 60 s outage and its catch-up are a fixed share of the batches, so a
-# whole-test p95 of 60 s holds for any design that drains; the catch-up itself is judged by
-# recovered_by_s (50 s after the warehouse is back), the drain time the problem teaches.
+# The outage tests run 2400 s (as the twists): the 60 s outage and its catch-up stay under 5% of the
+# batches, so the whole-test p95 measures the ordinary path, not the retry waits of the outage cohort
+# (in 600 s that cohort was ~10% and the p95 flipped to the ~66 s histogram cap on some seeds). The
+# catch-up itself is judged by recovered_by_s (50 s after the warehouse is back), the drain time the
+# problem teaches.
 [[tests]]
 id = "outage"
 name = "The warehouse is down for 60 s"
 name_es = "El almacén de datos cae durante 60 s"
 hidden = true
-duration_s = 600
+duration_s = 2400
 chaos = [{ kill = { kind = "warehouse", at = 20, for = 60 } }]
-pass = { p95_ms = 60000 }
 
 [[tests]]
 id = "peak-outage"
 name = "The warehouse is down for 60 s at the evening peak: 1.5 times the events"
 name_es = "El almacén de datos cae durante 60 s en el pico de la tarde: 1,5 veces los eventos"
 hidden = true
-duration_s = 600
+duration_s = 2400
 traffic = { flat = 1.5 }
 chaos = [{ kill = { kind = "warehouse", at = 20, for = 60 } }]
-pass = { p95_ms = 60000, recovered_by_s = 130 }
+pass = { recovered_by_s = 130 }
 
 [pass]
 error_rate = 0.001

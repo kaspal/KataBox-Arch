@@ -22,9 +22,9 @@ This costs about $6,368 per month: $5,840 for Snowflake ($1,460 per instance), $
 
 On a normal day the p95 freshness is about 0.74 s, Snowflake is about 30% busy and Kafka Connect about 23%.
 
-"The warehouse is down for 60 s" kills Snowflake from 20 s to 80 s at 30 batches a second, in a run of 600 s. No batch is refused or lost. About 1,800 batches wait in the Stream, the last ones go in at about 112 s (the 32 s retry wait), and the p95 over the whole test is about 34.5 s.
+"The warehouse is down for 60 s" kills Snowflake from 20 s to 80 s at 30 batches a second, in a run of 2,400 s. No batch is refused or lost. About 1,800 batches wait in the Stream, the last ones go in at about 112 s (the 32 s retry wait), and the p95 over the whole test is about 0.89 s: the outage's batches are a small share of 40 minutes.
 
-"The warehouse is down for 60 s at the evening peak: 1.5 times the events" does the same at 45 a second. About 2,700 batches wait; the last second in which batches landing had waited over a minute is 123 s, and from 126 s they land in under 10 s again. The catch-up limit starts at 130 s, so it passes, and the p95 over the whole test is about 42.9 s.
+"The warehouse is down for 60 s at the evening peak: 1.5 times the events" does the same at 45 a second. About 2,700 batches wait; the last second in which batches landing had waited over a minute is 123 s, and from 126 s they land in under 10 s again. The catch-up limit starts at 130 s, so it passes, and the p95 over the whole test is about 1.17 s.
 
 For the cost challenge, the search found no design under 80% of the reference's cost that passes every test (its best was 99%), so this problem has no challenge. The catch-up needs about 99 loads a second at the peak, and only 4 Snowflake instances give that.
 
@@ -32,9 +32,9 @@ For the cost challenge, the search found no design under 80% of the reference's 
 
 A common first try has each App Server load its batch straight into Snowflake, with 2 instances. It costs about $3,085 and passes "A normal day" with a p95 of about 0.67 s, Snowflake about 59% busy.
 
-When Snowflake goes down, every load fails at once, and nothing holds the batch: the collector gets an error. For 60 s of the 600, every batch fails, about 10.0% of them, against a limit of 0.1%. The peak test fails the same way, with 10.1%. The warehouse came back fine; the batches sent while it was away were refused.
+When Snowflake goes down, every load fails at once, and nothing holds the batch: the collector gets an error. For 60 s of the 2,400, every batch fails, about 2.5% of them, against a limit of 0.1%. The peak test fails the same way, with 2.5%. The warehouse came back fine; the batches sent while it was away were refused.
 
-The next try adds a Stream (24 partitions) and Kafka Connect (2 instances of 12 slots) but keeps 2 Snowflake instances, sized for the busy hour. It costs about $3,378. On a busy hour it passes the outage: 1,800 batches drain at 53 − 30 = 23 a second, in about 78 s, and the p95 is about 52 s. At the peak it fails: the spare capacity is 53 − 45 = 8 a second, the 2,700 batches need about 340 s, and batches landing still waited over a minute until 167 s and over 50 s until about 226 s. Nothing is lost, but the dashboards stay minutes behind. With 3 instances ($4,908) the drain takes about 77 s, and batches that waited over a minute keep landing until 138 s, past the 130 s limit.
+The next try adds a Stream (24 partitions) and Kafka Connect (2 instances of 12 slots) but keeps 2 Snowflake instances, sized for the busy hour. It costs about $3,378. On a busy hour it only just fails the outage: 1,800 batches drain at 53 − 30 = 23 a second, in about 78 s, and that slow drain lifts the p95 over the whole 40 minutes to about 10.7 s, just over the 10 s limit. At the peak it fails: the spare capacity is 53 − 45 = 8 a second, the 2,700 batches need about 340 s, and batches landing still waited over a minute until 167 s and over 50 s until about 226 s. Nothing is lost, but the dashboards stay minutes behind. With 3 instances ($4,908) the drain takes about 77 s, and batches that waited over a minute keep landing until 138 s, past the 130 s limit.
 
 The point is this: a buffer turns an outage into a delay, and the spare capacity decides how long the delay lasts. Size the catch-up for the peak, with enough above the live rate that the backlog of a whole outage drains in the time you can afford.
 

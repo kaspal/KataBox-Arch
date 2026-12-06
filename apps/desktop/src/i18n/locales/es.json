@@ -1635,7 +1635,7 @@
       "settings": "Ajustes"
     },
     "backups": "Copias automáticas",
-    "backupsIntro": "Al abrir la app, si toca una copia, escribe el mismo archivo que Exportar en la carpeta que elijas. Allí solo se borran archivos llamados katabox-arch-backup-…kbarch.json, los más antiguos primero, por encima del número que se conservan.",
+    "backupsIntro": "Al abrir o cerrar la app, si toca una copia, escribe el mismo archivo que Exportar en la carpeta que elijas. Allí solo se borran archivos llamados katabox-arch-backup-…kbarch.json, los más antiguos primero, por encima del número que se conservan.",
     "folder": "Carpeta de copias",
     "folderNone": "Ninguna (copias desactivadas)",
     "chooseFolder": "Elegir carpeta…",
@@ -2044,6 +2044,7 @@
   },
   "story": {
     "eyebrow": "Modo historia",
+    "mapTitle": "Mapa de capítulos",
     "title": "Historia",
     "chapters": "Capítulos",
     "chapter": "Capítulo {{n}}",

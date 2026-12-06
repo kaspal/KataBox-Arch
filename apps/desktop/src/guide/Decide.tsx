@@ -1,6 +1,5 @@
 // /decide/$id: a "Which one do I need?" guide, one question at a time, ending at a Guide
 // entry. /glossary: the terms the app uses, searchable.
-import { ProblemScene } from "@/pages/Home";
 import { useLocalized } from "@/pages/Problems";
 import { useProblems } from "@/lib/queries";
 import { contentLang, pick } from "@/lib/lang";
@@ -17,7 +16,7 @@ import { describeError } from "@/lib/errors";
 import { useDecideFlows, useGlossary, useRegistry } from "@/lib/queries";
 import { GlyphTile } from "@/solve/icons";
 import { SceneView } from "@/scenes/SceneView";
-import { chainScene } from "@/scenes/scenes";
+import { chainScene, kindGlyph } from "@/scenes/scenes";
 import { kindName, kindSpec } from "@/solve/registry";
 
 function Flow({ flow, registry }: { flow: DecideFlow; registry: Registry }) {
@@ -103,6 +102,19 @@ function Flow({ flow, registry }: { flow: DecideFlow; registry: Registry }) {
   );
 }
 
+/**
+ * Q3: one kind per chip, drawn large enough to read: the problem's own key piece other than
+ * the answer (every chip in the list already uses the answer), else the answer itself.
+ */
+export function chipKind(pieces: readonly string[], answer: string): string {
+  return pieces.find((k) => k !== answer && k !== "client") ?? answer;
+}
+
+function ChipGlyph({ kind }: { kind: string }) {
+  const scene = useMemo(() => kindGlyph(kind), [kind]);
+  return <SceneView scene={scene} className="h-11 w-11 shrink-0" pad={4} testId="decide-chip-glyph" />;
+}
+
 /** Screen 18: problems whose reference design relies on the answer (its key pieces). */
 function ProblemsUsing({ kind }: { kind: string }) {
   const { t } = useTranslation();
@@ -117,7 +129,7 @@ function ProblemsUsing({ kind }: { kind: string }) {
         {list.map((p) => (
           <li key={p.id}>
             <Link to="/problems/$id" params={{ id: p.id }} className="inline-flex items-center gap-2 rounded-xl border bg-background py-1 pr-3 pl-1 text-sm hover:border-primary">
-              <ProblemScene pieces={p.pieces} className="h-11 w-28 shrink-0" />
+              <ChipGlyph kind={chipKind(p.pieces, kind)} />
               {loc.title(p)}
             </Link>
           </li>

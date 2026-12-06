@@ -65,6 +65,12 @@ describe("story mode (N8)", () => {
     renderApp("/story");
     const chapters = await screen.findAllByTestId("story-chapter");
     expect(chapters).toHaveLength(3);
+    // Q3: the larger map with progress, and each chapter's art.
+    const map = screen.getByTestId("story-map-page");
+    expect(within(map).getByRole("progressbar", { name: "1 of 3 chapters solved" })).toHaveAttribute("aria-valuenow", "1");
+    expect(within(map).getByRole("link", { name: "Chapter 2: Chapter title 2 (Open)" })).toHaveAttribute("href", "/story#chapter-ch2");
+    expect(within(map).getByText("Chapter title 3")).toBeInTheDocument();
+    expect(screen.getAllByTestId("story-chapter-art")).toHaveLength(3);
     expect(chapters[0]).toHaveTextContent("Solved · best 80");
     expect(within(chapters[0]!).getByRole("link", { name: "Game day played: Something just shipped" })).toBeInTheDocument();
     expect(within(chapters[1]!).getByRole("link", { name: "Before you start: Hello, traffic" })).toBeInTheDocument();

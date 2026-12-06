@@ -13,8 +13,7 @@ Real outages like this last tens of minutes, and the catch-up an hour or so. The
 | Goal | Target |
 | --- | --- |
 | Traffic | 30 batches/s on a busy hour, 45 at the evening peak |
-| Freshness on a normal day (p95, from the collector until the batch is in the warehouse) | 10 s or less |
-| Freshness in a test with an outage (p95 over the whole test) | 60 s or less |
+| Freshness (p95 over the whole test, from the collector until the batch is in the warehouse) | 10 s or less |
 | Catch-up after an outage at the peak | from 50 s after the warehouse is back, in every second, 95% of the batches loaded waited under 60 s |
 | Availability | 99.9% or more |
 | Errors (batches refused) | 0.1% or less |
@@ -37,4 +36,4 @@ One test is visible. You can run it as often as you like:
 
 - **A normal day**: 30 batches a second for 60 s.
 
-Two more tests are hidden, and you see only their names: **The warehouse is down for 60 s** and **The warehouse is down for 60 s at the evening peak: 1.5 times the events**. Both run for 600 s, and the outage starts 20 s in, so the catch-up limit above applies from 130 s. Your design has to pass all three.
+Two more tests are hidden, and you see only their names: **The warehouse is down for 60 s** and **The warehouse is down for 60 s at the evening peak: 1.5 times the events**. Both run for 2,400 s (40 minutes), and the outage starts 20 s in, so the catch-up limit above applies from 130 s. Your design has to pass all three.

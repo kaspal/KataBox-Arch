@@ -1846,5 +1846,13 @@ pub fn run_app() {
     })
     .build(tauri::generate_context!())
     .expect("error while building KataBox Arch")
-    .run(|_, _| {});
+    .run(|handle, event| {
+        // Q3: an automatic backup on exit too, when one is due (the same schedule as at start).
+        if let tauri::RunEvent::Exit = event
+            && let Some(state) = handle.try_state::<AppState>()
+            && let Ok(svc) = state.app()
+        {
+            tauri::async_runtime::block_on(svc.backup_on_exit());
+        }
+    });
 }

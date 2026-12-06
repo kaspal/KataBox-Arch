@@ -1635,7 +1635,7 @@
       "settings": "Settings"
     },
     "backups": "Automatic backups",
-    "backupsIntro": "When the app starts and a backup is due, it writes the same file as Export to the folder you choose. Only files named katabox-arch-backup-…kbarch.json are ever deleted there, the oldest first beyond the number to keep.",
+    "backupsIntro": "When the app starts or closes and a backup is due, it writes the same file as Export to the folder you choose. Only files named katabox-arch-backup-…kbarch.json are ever deleted there, the oldest first beyond the number to keep.",
     "folder": "Backup folder",
     "folderNone": "None (backups are off)",
     "chooseFolder": "Choose folder…",
@@ -2044,6 +2044,7 @@
   },
   "story": {
     "eyebrow": "Story mode",
+    "mapTitle": "Chapter map",
     "title": "Story",
     "chapters": "Chapters",
     "chapter": "Chapter {{n}}",

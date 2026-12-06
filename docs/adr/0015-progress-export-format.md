@@ -25,8 +25,8 @@ settings). A file that crosses machines is untrusted input.
   cards by their last day). Progress never goes back: a solved problem stays solved, the best score and the cheapest
   challenge cost only improve, the first-solved time only moves earlier. History (submissions, runs, estimates, quiz
   attempts) is added once, matched by its time. Importing the same file twice changes nothing.
-- **Automatic backups:** the same export, written to a folder the user picks (a Rust dialog), when the app starts and
-  a backup is due (every 1–90 days, default 7), or on "Back up now". Names are
+- **Automatic backups:** the same export, written to a folder the user picks (a Rust dialog), when the app starts or
+  exits (0.4.1) and a backup is due (every 1–90 days, default 7), or on "Back up now". Names are
   `katabox-arch-backup-YYYYMMDD-HHMMSS.kbarch.json` in UTC. Pruning keeps the newest N (1–100, default 5) and deletes
   **only** names that match that pattern exactly; the first backup writes a README that says so. A failure never
   blocks the start; its reason shows in Settings → Data. No migration: the backup settings are Rust-only keys in the
