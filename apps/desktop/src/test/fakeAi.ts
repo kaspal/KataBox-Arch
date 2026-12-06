@@ -1,7 +1,7 @@
 // A9: the AI commands for UI tests, in memory. Off by default, like the app; `configured` turns a
 // provider on. Answers name the request design's own cards, so node chips find them.
 import { vi } from "vitest";
-import type { AiConfig, AiConfigInput, AiFollowupRequest, AiOutcome, AiPreview, AiRequest, AiTurn, AiUsage, AppError, ReviewOut } from "@/bindings";
+import type { AiConfig, AiConfigInput, AiFollowupRequest, AiOutcome, AiOutput, AiPreview, AiRequest, AiTurn, AiUsage, AppError, ExplainOut, ReviewOut } from "@/bindings";
 
 export type FakeAiOptions = {
   configured?: "anthropic" | "openai-compat" | null;
@@ -36,6 +36,37 @@ export function fakeReview(ids: string[]): ReviewOut {
   };
 }
 
+/** A9.3: an explanation naming the design's own cards; "at peak" is an estimate without a run. */
+export function fakeExplain(ids: string[], estimated: boolean): ExplainOut {
+  const a = ids[0] ?? "x";
+  const b = ids[1] ?? a;
+  return {
+    overview: "Requests enter at the first card and read the store.",
+    walkthroughs: [
+      {
+        request_type: "read",
+        steps: [
+          { text: "The request arrives.", nodes: [a] },
+          { text: "It reads the data.", nodes: [a, b] },
+        ],
+      },
+      { request_type: "Uploads", steps: [{ text: "An upload is stored.", nodes: [b] }] },
+    ],
+    peak: { text: "The store fills first.", estimated },
+    look_at: [
+      { text: "One store.", nodes: [b] },
+      { text: "Two.", nodes: [] },
+      { text: "Three.", nodes: [] },
+      { text: "A fourth, never shown.", nodes: [] },
+    ],
+  };
+}
+
+const answer = (request: AiRequest): AiOutput => {
+  const ids = request.design.nodes.map((n) => n.id);
+  return request.feature === "explain" ? { feature: "explain", output: fakeExplain(ids, request.sandbox_run === null) } : { feature: "review", output: fakeReview(ids) };
+};
+
 export function createFakeAi(opts: FakeAiOptions = {}, devData = true) {
   let config: AiConfig = {
     provider: opts.configured ?? null,
@@ -69,7 +100,7 @@ export function createFakeAi(opts: FakeAiOptions = {}, devData = true) {
   const outcome = (request: AiRequest, cached: boolean): AiOutcome => ({
     response_id: saved.length + 1,
     cached,
-    output: { feature: "review", output: fakeReview(request.design.nodes.map((n) => n.id)) },
+    output: answer(request),
     provider: config.provider ?? "fake",
     model: config.model,
     input_tokens: 1200,
@@ -135,10 +166,12 @@ export function createFakeAi(opts: FakeAiOptions = {}, devData = true) {
       cancels.delete(requestId);
       return null;
     }),
-    aiLatest: vi.fn(async (_feature: string, _problem: string | null, design: { nodes: { id: string }[] }): Promise<AiOutcome | null> => {
-      const last = saved.at(-1);
+    aiLatest: vi.fn(async (feature: string, _problem: string | null, design: { nodes: { id: string }[] }): Promise<AiOutcome | null> => {
+      const last = saved.filter((o) => o.output.feature === feature).at(-1);
       if (!last) return null;
-      return { ...last, cached: true, output: { feature: "review", output: fakeReview(design.nodes.map((n) => n.id)) } };
+      const ids = design.nodes.map((n) => n.id);
+      const output: AiOutput = feature === "explain" ? { feature: "explain", output: fakeExplain(ids, last.output.feature === "explain" && last.output.output.peak.estimated) } : { feature: "review", output: fakeReview(ids) };
+      return { ...last, cached: true, output };
     }),
     aiThread: vi.fn(async (responseId: number, question: number): Promise<AiTurn[]> => structuredClone(threads.get(`${responseId}/${question}`) ?? [])),
     aiFollowup: vi.fn(async (request: AiFollowupRequest): Promise<AiTurn> => {

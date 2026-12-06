@@ -2,6 +2,7 @@
 // with the file and edit actions on top, the live Run controls, Review my design (A9.2) and
 // Submit.
 import { InterviewBar } from "@/interview/InterviewBar";
+import { AiExplainButton } from "@/ai/AiExplainButton";
 import { AiReviewButton } from "@/ai/AiReviewButton";
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -238,6 +239,7 @@ function Toolbar() {
       <div className="flex shrink-0 items-center gap-2">
         <ViewToggle />
         <RunControls />
+        <AiExplainButton />
         <AiReviewButton />
         <SubmitButton />
       </div>

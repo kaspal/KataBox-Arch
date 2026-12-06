@@ -4,9 +4,9 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useAiConfig, useSubmissions } from "@/lib/queries";
+import { AiDock } from "@/ai/AiDock";
 import { ReviewPanel } from "@/ai/ReviewPanel";
 import { useHasRunData } from "@/ai/sandboxRun";
 import { aiReady } from "@/ai/useAiRequest";
@@ -47,22 +47,15 @@ export function AiReviewButton() {
   const problem = useProblemMode();
   const hasRun = useHasRunData();
   const sheet = (submissionId: number | null) => (
-    // Docked on the right and non-modal, so the cards an answer points at stay in view: clicks on
-    // the canvas keep it open; Escape or the close button shut it.
-    <Dialog open={open} onOpenChange={setOpen} modal={false}>
-      <DialogContent
-        overlay={false}
-        onInteractOutside={(e) => e.preventDefault()}
-        className="top-20 right-4 left-auto max-h-[calc(100vh-6rem)] w-[min(36rem,calc(100vw-2rem))] translate-x-0 translate-y-0 overflow-y-auto data-[state=closed]:zoom-out-100 data-[state=open]:zoom-in-100 sm:max-w-none"
-        data-testid="ai-review-sheet"
-      >
-        <DialogHeader>
-          <DialogTitle>{t("ai.review.title")}</DialogTitle>
-          <DialogDescription>{problem ? t("ai.review.aboutSubmission") : t("ai.review.aboutRun")}</DialogDescription>
-        </DialogHeader>
-        {open && <ReviewPanel problemId={problem?.id ?? null} submissionId={submissionId} sandbox={!problem} />}
-      </DialogContent>
-    </Dialog>
+    <AiDock
+      open={open}
+      onOpenChange={setOpen}
+      title={t("ai.review.title")}
+      description={problem ? t("ai.review.aboutSubmission") : t("ai.review.aboutRun")}
+      testId="ai-review-sheet"
+    >
+      <ReviewPanel problemId={problem?.id ?? null} submissionId={submissionId} sandbox={!problem} />
+    </AiDock>
   );
   if (problem) {
     return (

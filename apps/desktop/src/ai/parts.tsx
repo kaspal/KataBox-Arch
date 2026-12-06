@@ -3,7 +3,7 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import { AlertTriangle, Crosshair, Gauge, Layers, RefreshCw, Settings2, ShieldCheck, Sparkles, Wallet } from "lucide-react";
-import type { Rubric } from "@/bindings";
+import type { AiOutcome, Rubric } from "@/bindings";
 import { Button } from "@/components/ui/button";
 import { Markdown } from "@/components/Markdown";
 import { useAiFocus } from "@/ai/focus";
@@ -145,5 +145,26 @@ export function NodeChips({ ids }: { ids: string[] }) {
         </button>
       )}
     </div>
+  );
+}
+
+/** The foot of an AI answer: never the score, the model and tokens it took, and "again". */
+export function AiFooter({ outcome, againLabel, onAgain }: { outcome: AiOutcome; againLabel: string; onAgain: () => void }) {
+  const { t, i18n } = useTranslation();
+  const n = new Intl.NumberFormat(i18n.language);
+  const usd = new Intl.NumberFormat(i18n.language, { style: "currency", currency: "USD", maximumFractionDigits: 4 });
+  return (
+    <footer className="flex flex-wrap items-center justify-between gap-2 border-t pt-2 text-xs text-muted-foreground" data-testid="ai-footer">
+      <span>
+        <strong className="font-semibold text-foreground">{t("ai.review.notScore")}</strong>{" "}
+        {t("ai.review.usage", { model: outcome.model, input: n.format(outcome.input_tokens), output: n.format(outcome.output_tokens) })}
+        {outcome.cost_usd !== null && ` · ${usd.format(outcome.cost_usd)}`}
+        {outcome.cached && ` · ${t("ai.review.cached")}`}
+      </span>
+      <Button variant="outline" size="sm" className="gap-1.5" onClick={onAgain}>
+        <RefreshCw aria-hidden className="size-3.5" />
+        {againLabel}
+      </Button>
+    </footer>
   );
 }

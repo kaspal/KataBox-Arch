@@ -1903,7 +1903,8 @@
     "none": "Nenhuma requisição de {{type}} teve sucesso nesta execução, então não há caminho para mostrar.",
     "legend": "Setas contínuas são chamadas, com seu tempo de rede; setas tracejadas que voltam são respostas; setas tracejadas que avançam não esperam resposta. A barra numa linha de vida é o tempo que um cartão gastou com a requisição, entre fila e serviço.",
     "sandboxRead": "Leitura",
-    "sandboxWrite": "Escrita"
+    "sandboxWrite": "Escrita",
+    "explainStep": "Passo explicado"
   },
   "daily": {
     "title": "Kata diária",
@@ -2307,6 +2308,28 @@
       "thinking": "Pensando…",
       "full": "Este tópico está completo (três perguntas). Revise de novo para começar outro.",
       "stale": "O design mudou desde a revisão: revise de novo para perguntar sobre o design atual."
+    },
+    "explain": {
+      "button": "Explicar",
+      "title": "Explicar meu design",
+      "label": "Explicação de IA",
+      "intro": "Uma IA percorre como as requisições passam por este design, passo a passo, e o que acontece no pico. Funciona sem execução; se houver uma, usa os números dela. Você vê exatamente o que é enviado antes de qualquer envio.",
+      "start": "Explicar meu design",
+      "loading": "A IA está percorrendo seu design…",
+      "stale": "O design mudou desde esta explicação. Explique de novo para ver o design atual.",
+      "walkthroughs": "Requisição por requisição",
+      "stepOf": "Passo {{n}} de {{total}}",
+      "prev": "Passo anterior",
+      "next": "Próximo passo",
+      "dot": "Passo {{n}}",
+      "peak": "O que acontece no pico",
+      "estimated": "Estimativa (ainda sem execução)",
+      "fromRun": "Da última execução",
+      "lookAt": "Pontos de atenção",
+      "again": "Explicar de novo",
+      "inSequence": "Ver na visualização de sequência",
+      "aboutRun": "Como as requisições passam por este design, com a última execução.",
+      "aboutDesign": "Como as requisições passam por este design (ainda sem execução)."
     }
   }
 }

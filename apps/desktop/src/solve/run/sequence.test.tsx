@@ -45,7 +45,7 @@ describe("the sequence layout", () => {
 });
 
 describe("the sequence dialog", () => {
-  beforeEach(() => useSequence.setState({ request: null }));
+  beforeEach(() => useSequence.setState({ request: null, typeId: null, mark: null }));
 
   it("opens from the problem page's run controls on the chosen visible test", async () => {
     setFakeApi({});

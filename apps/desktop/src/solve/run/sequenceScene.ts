@@ -46,7 +46,8 @@ export function layoutSequence(hops: readonly SequenceHop[]): SeqLayout {
 
 export type SeqCard = { id: string; kind: string; name: string };
 
-export function sequenceScene(layout: SeqLayout, cards: ReadonlyMap<string, SeqCard>, fmt: (ms: number) => string) {
+/** `marked`: A9.3, the hops an Explain step points at get a band behind their row. */
+export function sequenceScene(layout: SeqLayout, cards: ReadonlyMap<string, SeqCard>, fmt: (ms: number) => string, marked?: (hop: SequenceHop) => boolean) {
   return ({ theme }: { theme: Theme }) => {
     const sc = new Scene(theme);
     const x = (i: number) => i * COL;
@@ -67,6 +68,10 @@ export function sequenceScene(layout: SeqLayout, cards: ReadonlyMap<string, SeqC
       const dir = x2 >= x1 ? 1 : -1;
       const dashed = m.kind === "answer" || m.hop.is_async;
       const col = m.kind === "call" && m.hop.is_async ? theme.pkt.info : ink;
+      if (m.kind === "call" && marked?.(m.hop)) {
+        const [lo, hi] = [Math.min(x1, x2), Math.max(x1, x2)];
+        out.push(h("rect", { x: lo - 14, y: yy - 24, width: hi - lo + 28, height: 32, rx: 8, fill: theme.pkt.trace, opacity: 0.22, "data-marked": "" }));
+      }
       out.push(
         h("line", { x1: x1 + dir * 6, y1: yy, x2: x2 - dir * 10, y2: yy, stroke: col, "stroke-width": 2, "stroke-dasharray": dashed ? "6 4" : "none" }),
         h("path", { d: `M${x2 - dir * 4},${yy} l${-dir * 10},-5 l0,10 z`, fill: col }),

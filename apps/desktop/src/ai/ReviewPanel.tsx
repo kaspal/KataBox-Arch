@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
-import { BookOpen, CircleAlert, CircleDot, Loader2, OctagonAlert, RefreshCw, Sparkles, X } from "lucide-react";
+import { BookOpen, CircleAlert, CircleDot, Loader2, OctagonAlert, Sparkles, X } from "lucide-react";
 import type { AiOutcome, AiRequest, Issue, ReviewOut, Severity } from "@/bindings";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
@@ -12,7 +12,7 @@ import { useAiConfig } from "@/lib/queries";
 import { uiLang } from "@/ai/lang";
 import { useAiFocus } from "@/ai/focus";
 import { FollowupThread } from "@/ai/FollowupThread";
-import { AiError, AiMarkdown, AiSetupNotice, NodeChips, RubricBars } from "@/ai/parts";
+import { AiError, AiFooter, AiMarkdown, AiSetupNotice, NodeChips, RubricBars } from "@/ai/parts";
 import { PreviewDialog } from "@/ai/PreviewDialog";
 import { sandboxRunSummary } from "@/ai/sandboxRun";
 import { aiReady, useAiRequest } from "@/ai/useAiRequest";
@@ -109,26 +109,6 @@ function ReviewView({ review, outcome, stale, build }: { review: ReviewOut; outc
   );
 }
 
-function Footer({ outcome, onAgain }: { outcome: AiOutcome; onAgain: () => void }) {
-  const { t, i18n } = useTranslation();
-  const n = new Intl.NumberFormat(i18n.language);
-  const usd = new Intl.NumberFormat(i18n.language, { style: "currency", currency: "USD", maximumFractionDigits: 4 });
-  return (
-    <footer className="flex flex-wrap items-center justify-between gap-2 border-t pt-2 text-xs text-muted-foreground" data-testid="ai-footer">
-      <span>
-        <strong className="font-semibold text-foreground">{t("ai.review.notScore")}</strong>{" "}
-        {t("ai.review.usage", { model: outcome.model, input: n.format(outcome.input_tokens), output: n.format(outcome.output_tokens) })}
-        {outcome.cost_usd !== null && ` · ${usd.format(outcome.cost_usd)}`}
-        {outcome.cached && ` · ${t("ai.review.cached")}`}
-      </span>
-      <Button variant="outline" size="sm" className="gap-1.5" onClick={onAgain}>
-        <RefreshCw aria-hidden className="size-3.5" />
-        {t("ai.review.again")}
-      </Button>
-    </footer>
-  );
-}
-
 export function ReviewPanel({ problemId, submissionId, sandbox }: { problemId: string | null; submissionId: number | null; sandbox: boolean }) {
   const { t, i18n } = useTranslation();
   const config = useAiConfig();
@@ -217,7 +197,7 @@ export function ReviewPanel({ problemId, submissionId, sandbox }: { problemId: s
           {state.kind === "done" && state.outcome.output.feature === "review" && (
             <>
               <ReviewView review={state.outcome.output.output} outcome={state.outcome} stale={sentFor.current !== null && sentFor.current !== docKey} build={build} />
-              <Footer outcome={state.outcome} onAgain={() => void req.start(true, docKey)} />
+              <AiFooter outcome={state.outcome} againLabel={t("ai.review.again")} onAgain={() => void req.start(true, docKey)} />
             </>
           )}
           <PreviewDialog preview={state.kind === "preview" ? state.preview : null} onSend={(skip) => void req.confirm(skip)} onCancel={req.reset} />
