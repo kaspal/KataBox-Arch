@@ -1903,7 +1903,8 @@
     "none": "No {{type}} request succeeded in this run, so there is no path to show.",
     "legend": "Solid arrows are calls, labelled with their network time; dashed arrows going back are answers; dashed arrows going forward wait for no answer. The bar on a lifeline is the time a card spent on the request, queue and service.",
     "sandboxRead": "Read",
-    "sandboxWrite": "Write"
+    "sandboxWrite": "Write",
+    "explainStep": "Explain step"
   },
   "daily": {
     "title": "Daily kata",
@@ -2307,6 +2308,28 @@
       "thinking": "Thinking…",
       "full": "This thread is full (three questions). Review again to start fresh.",
       "stale": "The design changed since the review: review again to ask about the current design."
+    },
+    "explain": {
+      "button": "Explain",
+      "title": "Explain my design",
+      "label": "AI explanation",
+      "intro": "An AI walks through how requests move through this design, step by step, and what happens at peak. It works without a run; with one, it uses the run's numbers. You see exactly what is sent before anything goes.",
+      "start": "Explain my design",
+      "loading": "The AI is walking through your design…",
+      "stale": "The design changed since this explanation. Explain again to see the current design.",
+      "walkthroughs": "Request by request",
+      "stepOf": "Step {{n}} of {{total}}",
+      "prev": "Previous step",
+      "next": "Next step",
+      "dot": "Step {{n}}",
+      "peak": "What happens at peak",
+      "estimated": "Estimate (no run yet)",
+      "fromRun": "From the last run",
+      "lookAt": "Things to look at",
+      "again": "Explain again",
+      "inSequence": "Show in the sequence view",
+      "aboutRun": "How requests move through this design, using its last run.",
+      "aboutDesign": "How requests move through this design (no run yet)."
     }
   }
 }

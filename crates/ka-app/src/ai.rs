@@ -989,7 +989,11 @@ impl App {
         let result =
             run::complete_validated(p.as_ref(), &built.request, &prepared.ctx, cancel).await;
         self.end(request_id);
-        let done = result.map_err(ai_error)?;
+        let mut done = result.map_err(ai_error)?;
+        // Whether "at peak" is an estimate is a fact the app knows, not the model's call.
+        if let AiOutput::Explain(e) = &mut done.output {
+            e.peak.estimated = prepared.run_ref.is_none();
+        }
         let output = serde_json::to_string(&done.output)
             .map_err(|e| AppError::new(AppErrorCode::Internal, e.to_string()))?;
         let (input_tokens, output_tokens) = (

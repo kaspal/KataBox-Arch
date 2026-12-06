@@ -567,6 +567,64 @@ async fn sandbox_numbers_are_checked_and_trimmed() {
     assert_eq!(code(app.ai_preview(lang).await), AppErrorCode::InvalidInput);
 }
 
+fn explain_json(estimated: bool) -> String {
+    json!({
+        "overview": "Requests reach the app, which reads the database.",
+        "walkthroughs": [{"request_type": "read", "steps": [
+            {"text": "The app takes the request.", "nodes": ["app"]},
+            {"text": "It reads the row.", "nodes": ["db"]}
+        ]}],
+        "peak": {"text": "The database fills first.", "estimated": estimated},
+        "look_at": [{"text": "One database.", "nodes": ["db"]}]
+    })
+    .to_string()
+}
+
+/// A9.3: "at peak" is marked an estimate exactly when no run went with the request, whatever the
+/// model says.
+#[tokio::test]
+async fn explain_marks_peak_estimated_by_the_run_not_the_model() {
+    let s = stub(vec![
+        (200, chat(&explain_json(false)), 0),
+        (200, chat(&explain_json(true)), 0),
+    ]);
+    let app = app_with_keys().await;
+    use_stub(&app, &s).await;
+    let mut no_run = req("explain", None);
+    no_run.problem_id = None;
+    let a = app.ai_run(no_run.clone(), 1, false).await.unwrap();
+    let AiOutput::Explain(e) = &a.output else {
+        panic!()
+    };
+    assert!(e.peak.estimated);
+    assert_eq!(e.walkthroughs[0].steps[1].nodes, ["db"]);
+    // Stored as the app set it.
+    let latest = app
+        .ai_latest("explain".into(), None, design())
+        .await
+        .unwrap()
+        .unwrap();
+    let AiOutput::Explain(e) = &latest.output else {
+        panic!()
+    };
+    assert!(e.peak.estimated);
+    let mut with_run = no_run;
+    with_run.sandbox_run = Some(SandboxRunSummary {
+        p95_ms: 40.0,
+        p99_ms: 90.0,
+        error_rate: 0.0,
+        throughput_rps: 500.0,
+        cost_month: 300.0,
+        busiest: vec![],
+        bottlenecks: vec![],
+    });
+    let b = app.ai_run(with_run, 2, false).await.unwrap();
+    let AiOutput::Explain(e) = &b.output else {
+        panic!()
+    };
+    assert!(!e.peak.estimated);
+}
+
 /// Plan §9.4: the key appears nowhere but the request header: not in user.db (WAL included), an
 /// export, an error, any answer to the UI, or a panic message.
 #[tokio::test]

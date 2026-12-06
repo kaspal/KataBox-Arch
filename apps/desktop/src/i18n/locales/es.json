@@ -1903,7 +1903,8 @@
     "none": "Ninguna petición de {{type}} tuvo éxito en esta ejecución, así que no hay camino que mostrar.",
     "legend": "Las flechas continuas son llamadas, con su tiempo de red; las discontinuas que vuelven son respuestas; las discontinuas que avanzan no esperan respuesta. La barra en una línea de vida es el tiempo que una tarjeta dedicó a la petición, entre cola y servicio.",
     "sandboxRead": "Lectura",
-    "sandboxWrite": "Escritura"
+    "sandboxWrite": "Escritura",
+    "explainStep": "Paso explicado"
   },
   "daily": {
     "title": "Kata diaria",
@@ -2307,6 +2308,28 @@
       "thinking": "Pensando…",
       "full": "Este hilo está completo (tres preguntas). Revisa de nuevo para empezar otro.",
       "stale": "El diseño ha cambiado desde la revisión: revisa de nuevo para preguntar sobre el diseño actual."
+    },
+    "explain": {
+      "button": "Explicar",
+      "title": "Explicar mi diseño",
+      "label": "Explicación de IA",
+      "intro": "Una IA recorre cómo se mueven las peticiones por este diseño, paso a paso, y qué pasa en el pico. Funciona sin ejecución; si hay una, usa sus números. Ves exactamente lo que se envía antes de que salga nada.",
+      "start": "Explicar mi diseño",
+      "loading": "La IA está recorriendo tu diseño…",
+      "stale": "El diseño ha cambiado desde esta explicación. Explícalo de nuevo para ver el diseño actual.",
+      "walkthroughs": "Petición por petición",
+      "stepOf": "Paso {{n}} de {{total}}",
+      "prev": "Paso anterior",
+      "next": "Paso siguiente",
+      "dot": "Paso {{n}}",
+      "peak": "Qué pasa en el pico",
+      "estimated": "Estimación (aún sin ejecución)",
+      "fromRun": "De la última ejecución",
+      "lookAt": "Cosas que revisar",
+      "again": "Explicar de nuevo",
+      "inSequence": "Ver en la vista de secuencia",
+      "aboutRun": "Cómo se mueven las peticiones por este diseño, con su última ejecución.",
+      "aboutDesign": "Cómo se mueven las peticiones por este diseño (aún sin ejecución)."
     }
   }
 }
