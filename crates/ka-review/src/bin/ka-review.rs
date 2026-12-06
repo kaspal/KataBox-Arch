@@ -7,7 +7,8 @@
 //! ```
 //!
 //! The key comes from `ANTHROPIC_API_KEY` / `OPENAI_API_KEY`, or else from the keychain entry the
-//! app's Settings › AI stored. It is never printed or written anywhere. Results go to
+//! app's Settings › AI stored: a release build (`cargo run --release`) reads the installed app's
+//! entry, a debug build the development app's (plan D4). It is never printed or written anywhere. Results go to
 //! `crates/ka-review/eval/results/<date>-<model>.md`; `--record` also replaces the answers in
 //! `eval/recorded/` with the ones just received.
 
@@ -29,7 +30,8 @@ const USAGE: &str = "usage:
   ka-review eval --provider anthropic|openai-compat --model ID [--base-url URL]
                  [--only id,id] [--record] [--timeout SECONDS]
 
-The key comes from ANTHROPIC_API_KEY / OPENAI_API_KEY, or the keychain entry Settings › AI stored.
+The key comes from ANTHROPIC_API_KEY / OPENAI_API_KEY, or the keychain entry Settings › AI stored
+(a release build reads the installed app's entry; a debug build, the development app's).
 This sends real requests to the provider, one or two per case (15 cases).";
 
 struct Args {

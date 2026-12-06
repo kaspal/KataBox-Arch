@@ -21,11 +21,12 @@ graded. A review that fails (provider error, or invalid output after the repair 
 This sends real requests (one or two per case, 15 cases) to the provider you name, and costs tokens:
 
 ```sh
-ANTHROPIC_API_KEY=… cargo run -p ka-review --bin ka-review -- eval --provider anthropic --model claude-sonnet-5-5
-cargo run -p ka-review --bin ka-review -- eval --provider openai-compat --base-url http://localhost:11434/v1 --model llama3.1
+ANTHROPIC_API_KEY=… cargo run --release -p ka-review --bin ka-review -- eval --provider anthropic --model claude-sonnet-5-5
+cargo run --release -p ka-review --bin ka-review -- eval --provider openai-compat --base-url http://localhost:11434/v1 --model llama3.1
 ```
 
-Without the environment variable, the key comes from the keychain entry Settings › AI stored. The key is never
+Without the environment variable, the key comes from the keychain entry Settings › AI stored: a release build
+(`--release`) reads the installed app's entry, and a debug build reads the development app's. The key is never
 printed or written. Options:
 - `--only flaw-cache-no-ttl,ref-chat` runs some cases.
 - `--timeout 120` sets the per-request limit in seconds.
