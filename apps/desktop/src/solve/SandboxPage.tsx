@@ -2,6 +2,7 @@
 // with the file and edit actions on top, the live Run controls, Review my design (A9.2) and
 // Submit.
 import { InterviewBar } from "@/interview/InterviewBar";
+import { AiInterviewPanel } from "@/interview/AiInterviewPanel";
 import { AiExplainButton } from "@/ai/AiExplainButton";
 import { AiReviewButton } from "@/ai/AiReviewButton";
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
@@ -381,6 +382,7 @@ export function SandboxPage() {
       <Recorder />
       <Toolbar />
       {problemId && <InterviewBar problemId={problemId} />}
+      {problemId && <AiInterviewPanel problemId={problemId} />}
       {registry.data ? (
         <Workspace registry={registry.data} />
       ) : (
