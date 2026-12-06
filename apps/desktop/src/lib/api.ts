@@ -10,6 +10,7 @@ import {
   type Badge,
   type ResolveQueue,
   type DailyKata,
+  type AppLink,
   type RequestSequence,
   type SequenceSource,
   type History,
@@ -130,6 +131,9 @@ export type RunOptions = {
 
 /** The event Rust emits when a close was held back by unsaved changes. */
 const CLOSE_REQUESTED = "close-requested";
+
+/** F6: the event Rust emits with a `katabox-arch://` link opened while the app runs. */
+const OPEN_LINK = "open-link";
 
 export const api = {
   appInfo: (): Promise<AppInfo> => call(commands.appInfo()),
@@ -333,6 +337,10 @@ export const api = {
   confirmClose: (): Promise<null> => call(commands.confirmClose()),
   /** Calls `cb` when the user tries to close the window with unsaved changes. */
   onCloseRequested: async (cb: () => void): Promise<() => void> => listen(CLOSE_REQUESTED, () => cb()),
+  // F6 (ADR 0032): `katabox-arch://` links, read and checked in Rust: the one the app started with, and those
+  // opened while it runs.
+  takeLaunchLink: (): Promise<AppLink | null> => call(commands.takeLaunchLink()),
+  onLink: async (cb: (link: AppLink) => void): Promise<() => void> => listen<AppLink>(OPEN_LINK, (e) => cb(e.payload)),
 };
 
 export type Api = typeof api;

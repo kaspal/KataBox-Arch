@@ -1,7 +1,7 @@
 // An in-memory backend with the same shape as `api`, for UI tests. The registry is the
 // fixture Rust exports (`src/test/fixtures/registry.json`), so tests see the real data.
 import { vi } from "vitest";
-import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, History, HistoryItem, AboutInfo, BackupStatus, ImportPreview, ImportResult, TransferCounts, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult, TradeOff, NumberCard , DesignDoc, ProblemDraft, VerifyReport, Assignment, AssignmentDraft, AssignmentView, ClassResults, HandInImport, DrillAction, DrillBriefing, DrillResultRow, DrillRun, StoryView, ResolveQueue, RequestSequence, SequenceSource, DailyKata } from "@/bindings";
+import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, History, HistoryItem, AboutInfo, BackupStatus, ImportPreview, ImportResult, TransferCounts, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult, TradeOff, NumberCard , DesignDoc, ProblemDraft, VerifyReport, Assignment, AssignmentDraft, AssignmentView, ClassResults, HandInImport, DrillAction, DrillBriefing, DrillResultRow, DrillRun, StoryView, ResolveQueue, RequestSequence, SequenceSource, DailyKata, AppLink } from "@/bindings";
 import { emptyDraft } from "@/test/fakeAuthor";
 import { FAKE_BRIEF, FAKE_REFERENCE, fakeJudgement } from "@/test/fakeProblems";
 import { fakeFrames } from "@/test/fakeFrames";
@@ -30,6 +30,8 @@ export const FAKE_DAILY: DailyKata = {
 };
 
 export type FakeOptions = {
+  /** F6: the link the app started with. */
+  launchLink?: AppLink | null;
   settings?: Record<string, JsonValue>;
   /** Quiz questions already due for review (ids). */
   due?: string[];
@@ -157,6 +159,7 @@ export function createFakeApi(opts: FakeOptions = {}) {
   let dirty = false;
   let title = "";
   let closeListener: (() => void) | null = null;
+  let linkListener: ((link: AppLink) => void) | null = null;
   let runs = 0;
   let frameSink: ((f: ArrayBuffer) => void) | null = null;
   let runControls: RunControl[] = [];
@@ -702,6 +705,13 @@ export function createFakeApi(opts: FakeOptions = {}) {
       packs = packs.map((p) => (p.id === id ? { ...p, removed: true, problems: 0 } : p));
       return null;
     }),
+    takeLaunchLink: vi.fn(async (): Promise<AppLink | null> => opts.launchLink ?? null),
+    onLink: vi.fn(async (cb: (link: AppLink) => void) => {
+      linkListener = cb;
+      return () => {
+        linkListener = null;
+      };
+    }),
     onCloseRequested: vi.fn(async (cb: () => void) => {
       closeListener = cb;
       return () => {
@@ -730,5 +740,7 @@ export function createFakeApi(opts: FakeOptions = {}) {
     },
     /** Simulate the user closing the window (Rust held it back). */
     requestClose: () => closeListener?.(),
+    /** F6: a link opened while the app runs, as Rust emits it. */
+    openLink: (link: AppLink) => linkListener?.(link),
   };
 }

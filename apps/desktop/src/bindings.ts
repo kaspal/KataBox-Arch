@@ -943,18 +943,6 @@ async resolveDesign(problemId: string) : Promise<Result<Design | null, AppError>
 }
 },
 /**
- * F4: a `.kbarch` file dropped on the window, by its name and text (never a path); it
- * opens unsaved (ADR 0030).
- */
-async openDropped(name: string, text: string) : Promise<Result<Design, AppError>> {
-    try {
-    return { status: "ok", data: await TAURI_INVOKE("open_dropped", { name, text }) };
-} catch (e) {
-    if(e instanceof Error) throw e;
-    else return { status: "error", error: e  as any };
-}
-},
-/**
  * F2: each request type's sample path in the run the editor would play, with each hop's
  * latency (ADR 0028).
  */
@@ -984,6 +972,29 @@ async dailyKata(today: string, tzOffsetMin: number) : Promise<Result<DailyKata, 
 async dailyTime(today: string, seconds: number) : Promise<Result<null, AppError>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("daily_time", { today, seconds }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * F4: a `.kbarch` file dropped on the window, by its name and text (never a path); it
+ * opens unsaved (ADR 0030).
+ */
+async openDropped(name: string, text: string) : Promise<Result<Design, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("open_dropped", { name, text }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * F6: the `katabox-arch://` link the app was started with, once (ADR 0032).
+ */
+async takeLaunchLink() : Promise<Result<AppLink | null, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("take_launch_link") };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
@@ -1451,6 +1462,18 @@ export type AppErrorCode =
  */
 "backup_folder"
 export type AppInfo = { version: string; dev_data: boolean }
+/**
+ * A page a link opens.
+ */
+export type AppLink = 
+/**
+ * A built-in or pack problem, by id.
+ */
+{ kind: "problem"; id: string } | 
+/**
+ * A lesson (a sample), by id.
+ */
+{ kind: "lesson"; id: string }
 export type Assignment = { format: string; version: number; 
 /**
  * Chosen by the app when the teacher saves it (`<slug>-<millis>`); a hand-in names it.

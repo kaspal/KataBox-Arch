@@ -62,11 +62,14 @@
         "languages": ["English", "Spanish"],
         "displayLanguageSelector": false,
         "installerIcon": "icons/icon.ico",
-        "uninstallerIcon": "icons/icon.ico"
+        "uninstallerIcon": "icons/icon.ico",
+        "installerHooks": "windows/hooks.nsh"
       },
       "wix": {
         "version": "0.5.0",
-        "language": ["en-US", "es-ES"]
+        "language": ["en-US", "es-ES"],
+        "fragmentPaths": ["windows/protocol.wxs"],
+        "componentRefs": ["KataBoxArchProtocol"]
       }
     }
   }

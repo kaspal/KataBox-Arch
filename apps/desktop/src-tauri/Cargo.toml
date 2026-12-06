@@ -36,6 +36,9 @@ specta.workspace = true
 specta-typescript = "=0.0.9"
 tauri-specta = { version = "=2.0.0-rc.21", features = ["typescript"] }
 tauri-plugin-dialog = "2"
+# F6 (ADR 0032): a `katabox-arch://` link opened while the app runs reaches the running app. Rust
+# only: no commands, no permissions. Pinned on the tauri minor.
+tauri-plugin-single-instance = "=2.5.5"
 # Auto-update, prepared but off: only `--features updater` registers it. No keys exist.
 tauri-plugin-updater = { version = "2", optional = true }
 # Printing to PDF (M7b.3): the oneshot answer and its timeout.

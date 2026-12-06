@@ -15,6 +15,7 @@ import { AnimationDialog } from "@/solve/export/AnimationDialog";
 import { SequenceDialog } from "@/solve/run/SequenceDialog";
 import { DailyClockChip } from "@/practice/DailyClockChip";
 import { FileDrop } from "@/app/FileDrop";
+import { useAppLinks } from "@/app/links";
 import { PrintFallbackDialog } from "@/print/PrintMenu";
 import { NAV, SETTINGS_NAV, type NavItem } from "@/app/nav";
 import { api } from "@/lib/api";
@@ -100,6 +101,7 @@ export function Shell() {
   const files = useFileActions();
   useWindowSync();
   useCanvasPrefsOnRoot();
+  useAppLinks();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
