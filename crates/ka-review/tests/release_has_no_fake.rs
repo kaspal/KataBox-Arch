@@ -17,6 +17,9 @@ fn release_builds_have_no_fake_provider() {
         assert!(all.contains(&"fake"));
     } else {
         assert_eq!(all, ["anthropic", "openai-compat"]);
-        assert!(!has_marker, "the fake provider's marker is in a release binary");
+        assert!(
+            !has_marker,
+            "the fake provider's marker is in a release binary"
+        );
     }
 }
