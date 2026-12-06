@@ -54,6 +54,9 @@ pub use sandbox::SandboxPreset;
 
 pub type Result<T, E = AppError> = std::result::Result<T, E>;
 
+/// The UI languages (kept equal to `UI_LANGS` in `apps/desktop/src/i18n/index.ts`).
+pub const UI_LANGS: [&str; 3] = ["en", "es", "pt-BR"];
+
 /// The largest image export the app writes (review A7).
 pub const MAX_EXPORT_BYTES: usize = 256 * 1024 * 1024;
 

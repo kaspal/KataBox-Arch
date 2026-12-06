@@ -85,6 +85,19 @@ fn seeds(version: i64) -> Vec<String> {
                  ('2026-12-05', 'pastebin', NULL, NULL, 1700000028000, NULL)"
                 .into(),
         ],
+        12 => vec![
+            "INSERT INTO ai_responses (id, cache_key, feature, provider, model, prompt_version, problem_id, design_hash, run_ref, lang, output, input_tokens, output_tokens, created_at)
+                 VALUES (1, 'k1', 'review', 'anthropic', 'claude-sonnet-5-5', 1, 'url-shortener', 'h1', 'sub:1', 'pt-BR', '{\"summary\":\"Ótimo — café ☕\"}', 1200, 340, 1700000029000),
+                        (2, 'k2', 'explain', 'openai-compat', 'llama3', 1, NULL, 'h2', NULL, 'es', '{\"overview\":\"Diseño\"}', 0, 0, 1700000030000)"
+                .into(),
+            "INSERT INTO ai_threads VALUES (1, 1, 0, 1700000031000)".into(),
+            "INSERT INTO ai_thread_turns VALUES (1, 1, 'user', '¿Por qué una sola base?', 1700000031000), (1, 2, 'ai', '{\"answer\":\"Custo\"}', 1700000032000)".into(),
+            "INSERT INTO ai_interviews (id, problem_id, provider, model, lang, started_at, ended_at, paused_ms, pauses, phase, submission_id, debrief, input_tokens, output_tokens)
+                 VALUES (1, 'pastebin', 'anthropic', 'claude-haiku-5-5', 'en', 1700000033000, 1700002733000, 60000, '[[1700000100000,1700000160000]]', 'wrap_up', 1, '{\"phases\":[]}', 9000, 2100)"
+                .into(),
+            "INSERT INTO ai_interview_turns VALUES (1, 1, 'ai', 'requirements', '{\"say\":\"Hi\"}', '[]', NULL, NULL, 1700000033000), (1, 2, 'user', 'requirements', 'Readers 10:1 — ✓', '[]', 'h3', NULL, 1700000034000)".into(),
+            "INSERT INTO ai_usage VALUES ('anthropic', 'claude-sonnet-5-5', 3, 4100, 900)".into(),
+        ],
         _ => vec![],
     }
 }
@@ -213,4 +226,45 @@ async fn migration_8_fills_run_summaries_from_the_stored_judgement() {
     assert_eq!(ok.error_rate, Some(0.0004));
     let bad = subs.iter().find(|s| s.verdict == "slo_breach").unwrap();
     assert_eq!((bad.p99_ms, bad.error_rate), (None, None));
+}
+
+/// A9 (0.7.0): a user.db as 0.6.0 leaves it (v11, every table seeded) upgrades to v12 with
+/// every row kept, a backup taken first, and empty AI tables. The repo keeps no binary 0.6.0
+/// file, so this is the real-shaped v11 database (plan D8).
+#[tokio::test]
+async fn upgrade_from_0_6_0_keeps_everything_and_adds_empty_ai_tables() {
+    const V_0_6_0: usize = 11;
+    assert_upgrade_keeps("upgrade-0.6.0", V_0_6_0).await;
+    let dir = temp_dir("upgrade-0.6.0-ai");
+    let path = dir.join("user.db");
+    real_shaped_db(&path, V_0_6_0).await;
+    let db = UserDb::open(&path).await.unwrap();
+    assert_eq!(db.schema_version().await.unwrap(), 12);
+    let name = path.file_name().unwrap().to_string_lossy().to_string();
+    let backups = std::fs::read_dir(&dir)
+        .unwrap()
+        .filter_map(|e| e.ok())
+        .filter(|e| {
+            e.file_name()
+                .to_string_lossy()
+                .starts_with(&format!("{name}.bak-v11-"))
+        })
+        .count();
+    assert_eq!(backups, 1, "one backup of the v11 file");
+    for t in [
+        "ai_responses",
+        "ai_threads",
+        "ai_thread_turns",
+        "ai_interviews",
+        "ai_interview_turns",
+        "ai_usage",
+    ] {
+        let n: i64 = sqlx::query_scalar(&format!("SELECT COUNT(*) FROM {t}"))
+            .fetch_one(&db.pool)
+            .await
+            .unwrap();
+        assert_eq!(n, 0, "{t}");
+    }
+    assert!(db.ai_interviews().await.unwrap().is_empty());
+    db.close().await;
 }

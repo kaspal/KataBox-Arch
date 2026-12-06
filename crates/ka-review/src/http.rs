@@ -85,9 +85,12 @@ pub fn client(cfg: &ProviderConfig) -> Result<reqwest::Client, ReviewError> {
 }
 
 /// A transport failure as a typed error. The reqwest error itself is dropped: its text can hold
-/// the URL.
+/// the URL. A failure while connecting (refused, or the connect timeout) means the server can't
+/// be reached; a timeout after connecting means it didn't answer in time.
 pub fn transport_error(e: &reqwest::Error, local: bool) -> ReviewError {
-    if e.is_timeout() {
+    if e.is_connect() {
+        ReviewError::Unreachable { local }
+    } else if e.is_timeout() {
         ReviewError::Timeout
     } else {
         ReviewError::Unreachable { local }

@@ -1648,6 +1648,8 @@
       "quiz": "Quiz answers",
       "reviews": "Review cards",
       "challenges": "Cost challenges",
+      "ai_reviews": "AI reviews and explanations",
+      "ai_interviews": "AI interviews",
       "settings": "Settings"
     },
     "backups": "Automatic backups",

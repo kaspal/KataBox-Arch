@@ -1,5 +1,5 @@
 //! Settings → Data (U3, ADR 0015): export progress to one `.kbarch.json` file and import one
-//! back. Format `katabox-arch-export/v1`. Import is strict — a size cap, the exact format, no
+//! back. Format `katabox-arch-export/v2` (v2 adds AI history, A9; v1 files still import). Import is strict — a size cap, the exact format, no
 //! unknown fields, every value checked, every design parsed like an opened file — and merges by
 //! key, the newer record winning, without ever losing progress. Only allow-listed settings
 //! travel; nothing in a file is ever run.
@@ -12,8 +12,10 @@ use serde::{Deserialize, Serialize};
 
 use crate::{App, AppError, AppErrorCode, Result};
 
-/// The format every export writes.
-pub const EXPORT_FORMAT: &str = "katabox-arch-export/v1";
+/// The format every export writes. v2 (0.7.0) adds the AI history sections.
+pub const EXPORT_FORMAT: &str = "katabox-arch-export/v2";
+/// Formats Import reads: v1 files simply have no AI history.
+pub const IMPORT_FORMATS: [&str; 2] = ["katabox-arch-export/v1", EXPORT_FORMAT];
 /// The prefix any version of the format starts with (a newer one is refused by name).
 const FORMAT_PREFIX: &str = "katabox-arch-export/";
 /// The largest file Import reads.
@@ -56,6 +58,8 @@ pub struct TransferCounts {
     pub quiz: u32,
     pub reviews: u32,
     pub challenges: u32,
+    pub ai_reviews: u32,
+    pub ai_interviews: u32,
     pub settings: u32,
 }
 
@@ -73,6 +77,8 @@ fn counts(d: &ExportData) -> TransferCounts {
         quiz: n(d.quiz_attempts.len()),
         reviews: n(d.review_cards.len()),
         challenges: n(d.challenges.len()),
+        ai_reviews: n(d.ai_responses.len()),
+        ai_interviews: n(d.ai_interviews.len()),
         settings: n(d.settings.len()),
     }
 }
@@ -142,7 +148,7 @@ fn check_text(what: &str, s: &str) -> Result<()> {
 
 /// Every value in range, every design and result readable. No database access.
 fn validate(f: &ExportFile, registry: &ka_core::Registry) -> Result<()> {
-    if f.format != EXPORT_FORMAT {
+    if !IMPORT_FORMATS.contains(&f.format.as_str()) {
         return Err(if f.format.starts_with(FORMAT_PREFIX) {
             AppError::new(
                 AppErrorCode::ImportNewerFormat,
@@ -168,7 +174,9 @@ fn validate(f: &ExportFile, registry: &ka_core::Registry) -> Result<()> {
         + d.estimates.len()
         + d.quiz_attempts.len()
         + d.review_cards.len()
-        + d.challenges.len();
+        + d.challenges.len()
+        + d.ai_responses.len()
+        + d.ai_interviews.len();
     if rows > MAX_ROWS {
         return Err(invalid(format!("more than {MAX_ROWS} records")));
     }
@@ -283,6 +291,118 @@ fn validate(f: &ExportFile, registry: &ka_core::Registry) -> Result<()> {
         if let Some(t) = s.solved_at {
             check_time("challenge", t)?;
         }
+    }
+    for s in &d.ai_responses {
+        check_ai_response(s)?;
+    }
+    for s in &d.ai_interviews {
+        check_ai_interview(s)?;
+    }
+    Ok(())
+}
+
+const AI_PROVIDERS: [&str; 2] = ["anthropic", "openai-compat"];
+
+fn check_ai_text(what: &str, s: &str, max: usize) -> Result<()> {
+    if s.len() > max
+        || s.chars()
+            .any(|c| c.is_control() && !matches!(c, '\n' | '\t'))
+    {
+        return Err(invalid(format!("{what}: too long or not text")));
+    }
+    Ok(())
+}
+
+/// An AI turn: a role, the user's words or the model's JSON, a time.
+fn check_ai_turn(what: &str, t: &ka_store::AiTurnRec) -> Result<()> {
+    if t.role != "user" && t.role != "ai" {
+        return Err(invalid(format!("{what}: role")));
+    }
+    check_ai_text(what, &t.text, 64 * 1024)?;
+    check_time(what, t.created_at)?;
+    if let Some(p) = &t.phase {
+        check_id(what, p)?;
+    }
+    if let Some(h) = &t.highlight {
+        serde_json::from_str::<Vec<String>>(h)
+            .map_err(|_| invalid(format!("{what}: highlight")))?;
+    }
+    Ok(())
+}
+
+fn check_ai_model(what: &str, provider: &str, model: &str, lang: &str) -> Result<()> {
+    if !AI_PROVIDERS.contains(&provider)
+        || model.is_empty()
+        || model.len() > 200
+        || !crate::UI_LANGS.contains(&lang)
+    {
+        return Err(invalid(format!("{what}: provider, model or language")));
+    }
+    check_ai_text(what, model, 200)
+}
+
+/// A cached review or explanation from a file: its output must be JSON (it is shown only after
+/// being parsed again, and nothing in it ever runs).
+fn check_ai_response(s: &ka_store::AiResponseRec) -> Result<()> {
+    let what = "ai review";
+    if !matches!(s.feature.as_str(), "review" | "explain")
+        || s.cache_key.len() != 64
+        || !s.cache_key.bytes().all(|b| b.is_ascii_hexdigit())
+    {
+        return Err(invalid(format!("{what}: feature or key")));
+    }
+    check_ai_model(what, &s.provider, &s.model, &s.lang)?;
+    if let Some(p) = &s.problem_id {
+        check_id(what, p)?;
+    }
+    check_ai_text(what, &s.design_hash, 64)?;
+    if let Some(r) = &s.run_ref {
+        check_ai_text(what, r, 64)?;
+    }
+    check_ai_text(what, &s.output, 256 * 1024)?;
+    serde_json::from_str::<serde_json::Value>(&s.output)
+        .map_err(|_| invalid(format!("{what}: output")))?;
+    check_time(what, s.created_at)?;
+    if !(1..=1000).contains(&s.prompt_version)
+        || s.input_tokens < 0
+        || s.output_tokens < 0
+        || s.threads.len() > 3
+    {
+        return Err(invalid(format!("{what}: numbers")));
+    }
+    for th in &s.threads {
+        if !(0..=2).contains(&th.question) || th.turns.len() > 6 {
+            return Err(invalid(format!("{what}: thread")));
+        }
+        for t in &th.turns {
+            check_ai_turn(what, t)?;
+        }
+    }
+    Ok(())
+}
+
+fn check_ai_interview(s: &ka_store::AiInterviewRec) -> Result<()> {
+    let what = "ai interview";
+    check_id(what, &s.problem_id)?;
+    check_ai_model(what, &s.provider, &s.model, &s.lang)?;
+    check_time(what, s.started_at)?;
+    if let Some(t) = s.ended_at {
+        check_time(what, t)?;
+    }
+    check_id(what, &s.phase)?;
+    if s.paused_ms < 0 || s.input_tokens < 0 || s.output_tokens < 0 || s.turns.len() > 81 {
+        return Err(invalid(format!("{what}: numbers")));
+    }
+    check_ai_text(what, &s.pauses, 64 * 1024)?;
+    serde_json::from_str::<Vec<[i64; 2]>>(&s.pauses)
+        .map_err(|_| invalid(format!("{what}: pauses")))?;
+    if let Some(d) = &s.debrief {
+        check_ai_text(what, d, 256 * 1024)?;
+        serde_json::from_str::<serde_json::Value>(d)
+            .map_err(|_| invalid(format!("{what}: debrief")))?;
+    }
+    for t in &s.turns {
+        check_ai_turn(what, t)?;
     }
     Ok(())
 }
@@ -518,6 +638,15 @@ mod tests {
         assert_eq!((r2.added, r2.updated), (0, 0));
     }
 
+    fn ai_response_json(provider: &str, lang: &str, output: &str) -> Value {
+        json!({
+            "cache_key": "a".repeat(64), "feature": "review", "problem_id": "url-shortener",
+            "design_hash": "h", "run_ref": null, "provider": provider, "model": "m",
+            "prompt_version": 1, "lang": lang, "output": output, "input_tokens": 1,
+            "output_tokens": 1, "created_at": 1, "threads": []
+        })
+    }
+
     #[tokio::test]
     async fn bad_files_are_refused_and_import_nothing() {
         let dir = temp_dir("xfer-bad");
@@ -530,8 +659,25 @@ mod tests {
             ),
             (
                 "newer",
-                json!({"format": "katabox-arch-export/v2", "exported_at": 1, "app_version": "9", "data": {}}),
+                json!({"format": "katabox-arch-export/v3", "exported_at": 1, "app_version": "9", "data": {}}),
                 AppErrorCode::ImportNewerFormat,
+            ),
+            (
+                "ai provider",
+                file_with(json!({"ai_responses": [ai_response_json("evil", "en", "{}")]})),
+                AppErrorCode::ImportInvalid,
+            ),
+            (
+                "ai lang",
+                file_with(json!({"ai_responses": [ai_response_json("anthropic", "xx", "{}")]})),
+                AppErrorCode::ImportInvalid,
+            ),
+            (
+                "ai output",
+                file_with(
+                    json!({"ai_responses": [ai_response_json("anthropic", "en", "not json")]}),
+                ),
+                AppErrorCode::ImportInvalid,
             ),
             (
                 "unknown field",

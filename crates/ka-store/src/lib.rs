@@ -6,6 +6,7 @@
 //! Times are UTC: `INTEGER` milliseconds since the Unix epoch.
 //! sqlx is used with runtime queries only, so building needs no `DATABASE_URL`.
 
+pub mod ai;
 pub mod challenges;
 pub mod classroom;
 pub mod content;
@@ -19,6 +20,9 @@ pub mod progress;
 pub mod transfer;
 pub mod user;
 
+pub use ai::{
+    AiInterviewRow, AiInterviewUpdate, AiResponseRow, AiTurnRow, AiUsageRow, NewAiResponse,
+};
 pub use challenges::ChallengeResult;
 pub use content::{
     CONTENT_SCHEMA, ConceptRow, ContentData, ContentDb, DocRow, GuideRow, JsonRow, PatternRow,
@@ -27,7 +31,7 @@ pub use content::{
 pub use packs::PackRow;
 pub use practice::{EstimateStatus, ReviewCardRow};
 pub use progress::{NewSubmission, ProblemStatus, Submission, SubmissionSummary, day_number};
-pub use transfer::{ExportData, MergeStats};
+pub use transfer::{AiInterviewRec, AiResponseRec, AiThreadRec, AiTurnRec, ExportData, MergeStats};
 pub use user::{BACKUPS_KEPT, RECENT_KEPT, RecentFile, UserDb};
 
 #[derive(Debug, thiserror::Error)]

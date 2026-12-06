@@ -1648,6 +1648,8 @@
       "quiz": "Respuestas de preguntas",
       "reviews": "Tarjetas de repaso",
       "challenges": "Retos de coste",
+      "ai_reviews": "Revisiones y explicaciones de IA",
+      "ai_interviews": "Entrevistas con IA",
       "settings": "Ajustes"
     },
     "backups": "Copias automáticas",
