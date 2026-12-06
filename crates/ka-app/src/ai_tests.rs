@@ -6,7 +6,6 @@ use super::*;
 use crate::AppPaths;
 use crate::problems::judge_design;
 use crate::problems::tests::{app as demo_app, design};
-use crate::testutil::temp_dir;
 use ka_review::MemoryKeyStore;
 use std::io::{BufRead, BufReader, Read, Write};
 use std::net::TcpListener;
@@ -745,6 +744,7 @@ async fn anthropic_requests_carry_the_key_header_and_version() {
     assert!(sent.contains("anthropic-version: 2023-06-01"));
 }
 
+#[cfg(debug_assertions)]
 #[tokio::test]
 async fn the_fake_provider_is_a_dev_data_tool() {
     let app = app_with_keys().await;
@@ -775,7 +775,7 @@ async fn the_fake_provider_is_a_dev_data_tool() {
     );
     assert!(app.set_ai_fake(None).await.unwrap().fake.is_none());
     // Without dev data there's no fake.
-    let dir = temp_dir("ai-release-like");
+    let dir = crate::testutil::temp_dir("ai-release-like");
     let plain = App::open(AppPaths {
         user_db: dir.join("user.db"),
         dev_data: false,
@@ -789,6 +789,18 @@ async fn the_fake_provider_is_a_dev_data_tool() {
         AppErrorCode::DevOnly
     );
     assert!(plain.ai_config().await.unwrap().fake_scenarios.is_empty());
+}
+
+/// A release build has no fake provider, even with dev data.
+#[cfg(not(debug_assertions))]
+#[tokio::test]
+async fn release_builds_refuse_the_fake_provider() {
+    let app = app_with_keys().await;
+    assert_eq!(
+        code(app.set_ai_fake(Some("ok".into())).await),
+        AppErrorCode::DevOnly
+    );
+    assert!(app.ai_config().await.unwrap().fake_scenarios.is_empty());
 }
 
 #[path = "ai_interview_tests.rs"]

@@ -2,7 +2,7 @@
 
 KataBox Arch is a desktop app for practising system design. You place real-product components (PostgreSQL, Redis, Kafka, NGINX and many more) on a free-form canvas, wire them together, and run a traffic simulation that animates every request. When you work on a problem, the app grades your design against the problem's targets.
 
-Everything runs on your computer, offline. This guide describes release 0.6.0 and uses the English names of buttons and tabs. It is also available in [Spanish](user-guide.es.md) and [Brazilian Portuguese](user-guide.pt-BR.md).
+Everything runs on your computer, offline. This guide describes release 0.7.0 and uses the English names of buttons and tabs. It is also available in [Spanish](user-guide.es.md) and [Brazilian Portuguese](user-guide.pt-BR.md).
 
 ## Getting started
 
@@ -115,7 +115,7 @@ The Brief gains a **Compare** section:
 
 ### Interview mode
 
-Interview mode turns a problem into a timed mock interview. It has no AI: the score comes from the same judge as Submit and a fixed rubric, so the same design and the same questions always get the same score.
+Interview mode turns a problem into a timed mock interview. It has no AI: the score comes from the same judge as Submit and a fixed rubric, so the same design and the same questions always get the same score. With AI review set up, you can also choose an [AI interviewer](#ai-interviewer).
 
 1. **Start it.** In the problem's Brief, press **Practise it as an interview**. The page "Interview: <title>" opens with a 45-minute clock in the corner.
 2. **Ask about the requirements.** Under **1. Ask about the requirements** you see eleven questions you could ask an interviewer, such as "How much traffic at peak?" or "What colours should the app use?". **Ask** reveals the answer, taken from the brief. Questions that shape the design earn points; the others cost a little, as time spent on them would in a real interview.
@@ -429,9 +429,66 @@ Badges are worked out on this computer from your progress each time you open the
 
 Problems from packs don't count toward badges.
 
+## AI review (optional)
+
+AI review is off until you turn it on. When it's on, an AI model gives an opinion on your design: what's weak and why, what to ask next, and how a request travels through it. It can also interview you. It uses a provider you choose, with your own key or a model on your computer, and it sends something only when you press a button. **It never changes a score**: grading stays with the deterministic judge, and every AI panel says so.
+
+### Setting it up
+
+Open **Settings › AI** and pick a **Provider**.
+
+**Anthropic** (Claude models, billed per use):
+
+1. Create an API key at console.anthropic.com. Anthropic API use is prepaid and billed by Anthropic, separately from any Claude subscription.
+2. In Settings › AI choose **Anthropic**, then a **Model**: Sonnet 5.5 (balanced, the default), Haiku 5.5 (cheapest), Opus 5.5 (deepest), or a **Custom model id**.
+3. Press **Set key**, paste the key and press **Save**. The key goes straight to your system keychain (Windows Credential Manager); the app never shows it again, never writes it to its database and never sends it anywhere but Anthropic.
+4. Press **Test connection**. It lists the models your key can use, without spending tokens.
+
+**A model on your computer** (free, nothing leaves your computer):
+
+1. Install [Ollama](https://ollama.com) (or LM Studio) and download a model, for example `ollama pull llama3.1`. Keep it running.
+2. In Settings › AI choose **OpenAI-compatible**, then the server **Ollama (this computer)**. The server URL fills in as `http://localhost:11434/v1`. No key is needed.
+3. Press **Test connection** and pick a model from **Models on the server**.
+
+**OpenAI-compatible** also works with LM Studio, OpenAI, or any server that speaks the same API (**Custom URL**). A server URL must use `https`, except on this computer (`localhost`). Smaller local models sometimes can't keep to the answer format; the panel then says so and suggests a stronger model.
+
+Choose **Off** to turn AI review off again. Your key and your history stay until you remove them.
+
+### Review my design
+
+**Review my design** is in the toolbar of a problem and of the Sandbox, and in the Results dialog after a submit. On a problem it reviews your latest submission (until there is one it says **Submit the design first**); in the Sandbox, run the design first (**Run the design first**).
+
+1. The first time, a **preview** shows exactly what will be sent (the request body), where it goes, the model, an estimate of the tokens and, for Anthropic, the most it can cost. **Send** sends it; **Cancel** sends nothing. **Don't show this preview again** skips it from then on, for every AI feature (Settings › AI › **Show the request preview again** brings it back).
+2. While it waits you can **Cancel**.
+3. The review has a summary, strengths, issues by severity, each with the cards it's about (click a chip to find the card on the canvas) and sometimes a link to the matching Guide pitfall, a four-area **AI opinion** (scalability, reliability, cost, simplicity, 1 to 5), trade-offs, and three questions an interviewer would ask next. Each question opens a short thread (up to six turns) where you can answer or ask back.
+
+Because a problem's review reads the submission, it can name the tests you failed; hidden tests are sent by name and verdict only. In the Sandbox it opens beside the canvas and reads the Run panel's numbers. A review is saved: reopening it for the same design shows it again without a new request (**Review again** asks anew). After you change the design, the panel says the review is about an earlier version.
+
+### Explain my design
+
+**Explain** (next to Review) works without a run. It gives an overview, a walkthrough per request type that you step through with **Previous** and **Next** (each step marks its cards on the canvas), what happens at peak (marked **Estimate (no run yet)** or **From the last run**) and up to three things to look at. **Show in the sequence view** opens the sequence view on that request type with the step's hops marked.
+
+### AI interviewer
+
+With AI set up, **Practise it as an interview** asks how you want to practise: the **Classic interview** (described above, no AI) or the **AI interviewer**. **Random AI interview** picks a Set 1 or Set 2 problem for you.
+
+1. The start card says how it works and what every answer sends. **Start the AI interview**, then **Begin**.
+2. The interview happens on the problem's page. A bar shows the phases (Requirements 5 min, Estimates 5, Design 20, Deep dive 10, Wrap-up 5), the time left, the question count (up to 40), **Pause**, **Submit design** and **Leave**. The chat sits beside the canvas; when the interviewer points at a card, the card is marked.
+3. Answer in the chat and build the design as you talk. **Pause** stops the clock (no message can be sent while paused); pauses are noted in the debrief.
+4. When the interviewer is done, or time or questions run out, press **Submit design**. The judge scores it exactly like Submit, and the AI writes a debrief. The result shows **Judge (your score)** and **AI interviewer (opinion)** side by side: notes per phase, the four-area opinion, strengths and what to practise next, with links to Guide entries, lessons or problems.
+
+Progress › History lists your AI interviews; an unfinished one is marked **In progress** and can be resumed.
+
+### What it costs and what is sent
+
+- **Sent, only when you press a button:** the problem brief, the design (cards, settings, connections, zones and notes; no positions, file names or file paths) and, when there is one, the last results. In an interview, also the conversation so far. Never your key in the body, your other problems, your history or anything about your computer.
+- **To whom:** only the provider you chose in Settings › AI. With a model on your computer, nothing leaves it.
+- **Cost:** with Anthropic, the preview shows the most a request can cost, and the panel shows the tokens and cost after. Settings › AI › **Tokens used so far** adds them up per model. A review is a few thousand tokens; an AI interview sends the design with every answer, so it costs more.
+- **Your data:** reviews, threads and AI interviews are saved on your computer, travel in progress exports and backups, and **Clear AI history** deletes them (your key and the token counter stay). `.kbarch` files and share links never carry AI data.
+
 ## Settings
 
-The list on the left opens one section at a time: **Appearance**, **Canvas**, **Simulation**, **Language**, **Problem packs**, **Data** and **About**. **Search settings…** finds a setting in any section: while you type, only the sections and settings that match are shown.
+The list on the left opens one section at a time: **Appearance**, **Canvas**, **Simulation**, **AI**, **Language**, **Problem packs**, **Data** and **About**. **Search settings…** finds a setting in any section: while you type, only the sections and settings that match are shown.
 
 **Appearance**
 
@@ -456,6 +513,8 @@ The list on the left opens one section at a time: **Appearance**, **Canvas**, **
 **Language**: **App language**: English, Español or Português (Brasil). In English and Spanish, all content is available. In Brazilian Portuguese, the app, the lessons, the concept cards, the lesson checks, the decision guides and the glossary are translated; the rest of the content (problem statements, hints and editorials, Guide entries, patterns, Guide and pattern quizzes, drills and learning paths) is shown in English for now.
 
 **Problem packs**: the installed packs with **Uninstall**, **Import pack…**, and the checkbox **Recommend problems from packs on Home**.
+
+**AI**: off by default. The provider (Anthropic or OpenAI-compatible), the model, the API key in your system keychain, **Test connection**, timeouts, the tokens used so far, **Show the request preview again** and **Clear AI history**; see [AI review](#ai-review-optional).
 
 **Data**
 
@@ -511,7 +570,7 @@ KataBox Arch works offline. It sends no telemetry, ever; Settings › About says
 - **Related in KataBox** opens the KataBox app on your computer; it doesn't go online.
 - A `katabox-arch://` link only opens a page of the app; it never edits, runs or sends anything.
 
-The toolbar shows an **AI review** button that says it arrives in M4. When it comes, it will explain your results and challenge your design, using an AI provider you choose and configure, and only when you start a review yourself. It will never change a score: grading stays with the deterministic judge, and so does the interview score.
+AI review is off until you choose a provider in Settings › AI. Then the app connects to that provider only when you press **Review my design**, **Explain**, **Send** in the AI interviewer or **Test connection**; with a model on your computer, nothing leaves it. It never changes a score. [AI review](#ai-review-optional) lists exactly what is sent.
 
 ## Keyboard shortcuts
 

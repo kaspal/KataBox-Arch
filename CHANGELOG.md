@@ -6,6 +6,45 @@ All notable changes to KataBox Arch are recorded in this file. The format follow
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-06
+
+An AI review release. An optional AI reviews your design, explains it and interviews you, with your own Anthropic
+key or a model on your computer, and only when you press a button. It never changes a score: the simulator and the
+judge grade exactly as in 0.6.0.
+
+### Added
+- **AI review, off by default** (ADR 0033): Settings › AI picks Anthropic (Sonnet 5.5, Haiku 5.5, Opus 5.5 or any
+  model id) or an OpenAI-compatible server (Ollama, LM Studio, OpenAI or a custom URL), with Test connection,
+  timeouts, the tokens used per model, and Clear AI history. The key lives only in the system keychain (Windows
+  Credential Manager) and never comes back to the app's screens (ADR 0034).
+- **Review my design:** on a problem (the latest submission), in the Results dialog and in the Sandbox (after a
+  run). It shows a summary, strengths, issues by severity with the cards they're about and Guide links, a
+  four-area "AI opinion", trade-offs, and three follow-up questions with short threads.
+- **Explain my design:** an overview, a step-by-step walkthrough per request type that marks cards on the canvas
+  and hops in the sequence view, what happens at peak, and things to look at. It works without a run.
+- **AI interviewer:** a 45-minute interview in five phases, with pause and up to 40 questions, held on the
+  problem's page with a chat beside the canvas. It ends with the judge's score next to the AI's debrief (ADR
+  0036). The classic interview mode is unchanged and stays the default.
+- **A preview before sending:** the exact request body, the endpoint, the model, estimated tokens and, for
+  Anthropic, the most it can cost. One switch hides it for every feature.
+- **The output contract:** every answer is checked in Rust (cards, links, sizes) before it's shown, with one repair
+  turn. Problem and design text is fenced as data, never instructions (ADR 0035).
+- **An eval set** for maintainers (`ka-review eval`): 10 flawed and 5 reference designs, measuring how often reviews
+  find the flaw and raise false alarms. An offline test runs in CI.
+
+### Changed
+- Progress exports and automatic backups use format `katabox-arch-export/v2`, which adds AI history. Version 1
+  files still import.
+- With AI set up, "Practise it as an interview" first asks whether you want the classic interview or the AI
+  interviewer.
+
+### Database
+- `user.db` migration 0012 adds the AI tables: saved answers, follow-up threads, AI interviews and token counts.
+
+### Privacy
+- No telemetry, still. The app connects to the AI provider you configured only when you press Review, Explain, Send
+  or Test connection. With a model on your computer, nothing leaves it.
+
 ## [0.6.0] - 2026-12-05
 
 A features release. Problem briefs in Brazilian Portuguese, plus six features for practising more often: re-solve
