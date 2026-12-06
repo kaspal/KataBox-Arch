@@ -2,7 +2,7 @@
 // at the current moment) and Stop while a run is on. Play/pause, the clock, the scrubber and
 // the speed live in the timeline under the canvas.
 import { useTranslation } from "react-i18next";
-import { Play, RotateCcw, Square, Zap } from "lucide-react";
+import { ListOrdered, Play, RotateCcw, Square, Zap } from "lucide-react";
 import type { ChaosEvent, SandboxPreset } from "@/bindings";
 import { useReportError } from "@/app/dialogs";
 import { Button } from "@/components/ui/button";
@@ -19,6 +19,7 @@ import { flavourName } from "@/solve/registry";
 import { chaos } from "@/solve/run/chaos";
 import { useProblemMode } from "@/solve/problem/context";
 import { isActive, useRun } from "@/solve/run/runStore";
+import { openSequence } from "@/solve/run/SequenceDialog";
 import { toDesign, useEditor } from "@/solve/store";
 import { contentLang, pick } from "@/lib/lang";
 
@@ -150,6 +151,20 @@ function RunControlsInner() {
       <Button variant="outline" size="sm" className="gap-2" onClick={start}>
         {status === "finished" ? <RotateCcw aria-hidden className="size-4" /> : <Play aria-hidden className="size-4" />}
         {status === "finished" ? t("run.runAgain") : t("sandbox.run")}
+      </Button>
+      <Button
+        variant="ghost"
+        size="sm"
+        className="gap-2"
+        title={t("run.sequenceLabel")}
+        disabled={problem ? !testId : false}
+        onClick={() => {
+          const design = toDesign(useEditor.getState());
+          openSequence(problem && testId ? { type: "test", design, problem_id: problem.id, test_id: testId } : { type: "sandbox", design, preset });
+        }}
+      >
+        <ListOrdered aria-hidden className="size-4" />
+        {t("run.sequence")}
       </Button>
     </div>
   );

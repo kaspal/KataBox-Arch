@@ -29,6 +29,7 @@ pub mod resolve;
 mod runs;
 pub mod samples;
 pub mod sandbox;
+pub mod sequence;
 pub mod settings;
 pub mod transfer;
 pub mod window;

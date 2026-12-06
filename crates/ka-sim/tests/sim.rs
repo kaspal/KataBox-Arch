@@ -691,3 +691,49 @@ fn s2_one_key_lands_on_one_partition_whatever_its_request_type() {
         wide.error_rate
     );
 }
+
+#[test]
+fn hop_recording_never_changes_a_run_and_gives_each_type_a_path() {
+    // F2 (ADR 0028): the sequence view replays a run with hop recording on; the result must be
+    // the run the editor plays, bit for bit.
+    for (name, (d, s)) in [
+        ("a", golden_a()),
+        ("b", golden_b(6_000.0)),
+        ("c", golden_c()),
+        ("d", golden_d()),
+    ] {
+        let c = std::sync::Arc::new(compile(&d, &registry(), &s, &SimOptions::default()).unwrap());
+        let mut plain = ka_sim::Engine::new(c.clone(), 7);
+        plain.run();
+        let mut rec = ka_sim::Engine::new(c.clone(), 7);
+        rec.set_hops(true);
+        rec.run();
+        let result = plain.result();
+        assert_eq!(
+            serde_json::to_string(&result).unwrap(),
+            serde_json::to_string(&rec.result()).unwrap(),
+            "golden {name}"
+        );
+        let hops = rec.hops().unwrap();
+        for (ty, t) in result.per_type.iter().enumerate() {
+            let path = hops.paths[ty].as_ref();
+            if t.requests > t.errors {
+                let path = path.unwrap_or_else(|| panic!("golden {name}: {} has no path", t.id));
+                assert!(!path.is_empty());
+                // Each hop starts where an earlier one ended (or at the path's start), and
+                // every hop on it was counted.
+                for (i, h) in path.iter().enumerate() {
+                    assert!(
+                        i == 0
+                            || path[..i].iter().any(|p| p.to == h.from)
+                            || path[0].from == h.from,
+                        "golden {name}: {} hop {i} starts nowhere",
+                        t.id
+                    );
+                    let st = hops.stats[&(ty as u16, h.from, h.to)];
+                    assert!(st.sent > 0.0 && st.net_us >= 0.0);
+                }
+            }
+        }
+    }
+}

@@ -12,7 +12,7 @@ import { GlossaryText } from "@/components/GlossaryText";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { Viewport } from "@xyflow/react";
-import { ChevronLeft, ChevronRight, LayoutGrid, RotateCcw } from "lucide-react";
+import { ChevronLeft, ChevronRight, LayoutGrid, ListOrdered, RotateCcw } from "lucide-react";
 import type { CalloutMetric, Design, Registry, SandboxPreset, StoryStep } from "@/bindings";
 import { useReportError } from "@/app/dialogs";
 import { Button } from "@/components/ui/button";
@@ -21,6 +21,7 @@ import { cn } from "@/lib/utils";
 import { DesignView, designBounds, fitBox, type Box } from "@/solve/compare/DesignView";
 import { PacketLayer } from "@/solve/run/PacketLayer";
 import { isActive, useRun } from "@/solve/run/runStore";
+import { openSequence } from "@/solve/run/SequenceDialog";
 import { startTelemetry, useTelemetry } from "@/solve/run/telemetry";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { SceneView } from "@/scenes/SceneView";
@@ -454,6 +455,24 @@ export function Player({
             <RotateCcw aria-hidden className="size-4" />
             {t("player.replay")}
           </Button>
+          {design && step.run && (
+            <Button
+              variant="outline"
+              className="gap-2"
+              title={t("player.sequenceLabel")}
+              onClick={() => {
+                const r = step.run!;
+                openSequence(
+                  r.test && story.problemId
+                    ? { type: "test", design, problem_id: story.problemId, test_id: r.test }
+                    : { type: "sandbox", design, preset: (r.preset ?? "normal") as SandboxPreset },
+                );
+              }}
+            >
+              <ListOrdered aria-hidden className="size-4" />
+              {t("player.sequence")}
+            </Button>
+          )}
           {onTry && design && (
             <Button variant="outline" className="gap-2" onClick={() => onTry(design)}>
               <LayoutGrid aria-hidden className="size-4" />

@@ -653,6 +653,17 @@ async fn resolve_design(
     state.app()?.resolve_design(&problem_id).await
 }
 
+/// F2: each request type's sample path in the run the editor would play, with each hop's
+/// latency (ADR 0028).
+#[tauri::command]
+#[specta::specta]
+async fn request_sequence(
+    state: State<'_, AppState>,
+    source: ka_app::sequence::SequenceSource,
+) -> Res<ka_app::sequence::RequestSequence> {
+    state.app()?.request_sequence(source).await
+}
+
 /// The pattern library, in order (each with its template for the preview).
 #[tauri::command]
 #[specta::specta]
@@ -1701,6 +1712,7 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         reviews_due,
         resolve_queue,
         resolve_design,
+        request_sequence,
         list_patterns,
         pattern,
         set_pattern_read,

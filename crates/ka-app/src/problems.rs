@@ -1640,4 +1640,64 @@ error_rate = 0.001
             judged.cost_month
         );
     }
+
+    // --- Request sequence view (F2) ---------------------------------------------------
+
+    use crate::sequence::SequenceSource;
+
+    #[tokio::test]
+    async fn the_sequence_view_follows_each_request_type_with_its_hop_latency() {
+        let app = app().await;
+        let source = || SequenceSource::Test {
+            design: design(),
+            problem_id: "demo".into(),
+            test_id: "normal".into(),
+        };
+        let seq = app.request_sequence(source()).await.unwrap();
+        assert_eq!(seq.types.len(), 1);
+        let read = &seq.types[0];
+        assert_eq!(read.id, "read");
+        // The sample path starts at the client and reaches every card on the route.
+        assert_eq!(read.hops[0].from, "client");
+        let to: Vec<&str> = read.hops.iter().map(|h| h.to.as_str()).collect();
+        assert!(to.contains(&"app"), "{to:?}");
+        for h in &read.hops {
+            assert!(h.net_ms > 0.0, "{h:?}");
+            assert!(h.at_ms.is_some_and(|ms| ms > 0.0), "{h:?}");
+        }
+        // The same run gives the same view, and the Sandbox has one too.
+        assert_eq!(app.request_sequence(source()).await.unwrap(), seq);
+        let sandbox = app
+            .request_sequence(SequenceSource::Sandbox {
+                design: design(),
+                preset: SandboxPreset::Normal,
+            })
+            .await
+            .unwrap();
+        assert!(!sandbox.types[0].hops.is_empty());
+    }
+
+    #[tokio::test]
+    async fn the_sequence_view_plays_hidden_tests_as_live_runs_do() {
+        // Lessons play hidden tests live; the view shows the same run's paths, no chaos.
+        let app = app().await;
+        let seq = app
+            .request_sequence(SequenceSource::Test {
+                design: design(),
+                problem_id: "demo".into(),
+                test_id: "dbdies".into(),
+            })
+            .await
+            .unwrap();
+        assert!(!seq.types[0].hops.is_empty());
+        let missing = app
+            .request_sequence(SequenceSource::Test {
+                design: design(),
+                problem_id: "demo".into(),
+                test_id: "nope".into(),
+            })
+            .await
+            .unwrap_err();
+        assert_eq!(missing.code, AppErrorCode::NotFound);
+    }
 }

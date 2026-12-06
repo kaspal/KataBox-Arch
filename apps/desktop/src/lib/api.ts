@@ -9,6 +9,8 @@ import {
   type AppInfo,
   type Badge,
   type ResolveQueue,
+  type RequestSequence,
+  type SequenceSource,
   type History,
   type CardCost,
   type InterviewAnswer,
@@ -245,6 +247,8 @@ export const api = {
   // F1: re-solve reminders (ADR 0027).
   resolveQueue: (today: string): Promise<ResolveQueue> => call(commands.resolveQueue(today, new Date().getTimezoneOffset())),
   resolveDesign: (problemId: string): Promise<Design | null> => call(commands.resolveDesign(problemId)),
+  // F2 (ADR 0028): each request type's path in the run the editor would play, with hop latency.
+  requestSequence: (source: SequenceSource): Promise<RequestSequence> => call(commands.requestSequence(source)),
   // KataBox practice related to an Arch page (M6.7): `guide:<kind>`, `pattern:<id>`, `problem:<id>`.
   kataboxLinks: (target: string): Promise<KataboxLink[]> => call(commands.kataboxLinks(target)),
   // Mermaid export (M6.6): names are kind, protocol and group names in the user's language.

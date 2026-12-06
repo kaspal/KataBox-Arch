@@ -1,7 +1,7 @@
 // An in-memory backend with the same shape as `api`, for UI tests. The registry is the
 // fixture Rust exports (`src/test/fixtures/registry.json`), so tests see the real data.
 import { vi } from "vitest";
-import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, History, HistoryItem, AboutInfo, BackupStatus, ImportPreview, ImportResult, TransferCounts, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult, TradeOff, NumberCard , DesignDoc, ProblemDraft, VerifyReport, Assignment, AssignmentDraft, AssignmentView, ClassResults, HandInImport, DrillAction, DrillBriefing, DrillResultRow, DrillRun, StoryView, ResolveQueue } from "@/bindings";
+import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, History, HistoryItem, AboutInfo, BackupStatus, ImportPreview, ImportResult, TransferCounts, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult, TradeOff, NumberCard , DesignDoc, ProblemDraft, VerifyReport, Assignment, AssignmentDraft, AssignmentView, ClassResults, HandInImport, DrillAction, DrillBriefing, DrillResultRow, DrillRun, StoryView, ResolveQueue, RequestSequence, SequenceSource } from "@/bindings";
 import { emptyDraft } from "@/test/fakeAuthor";
 import { FAKE_BRIEF, FAKE_REFERENCE, fakeJudgement } from "@/test/fakeProblems";
 import { fakeFrames } from "@/test/fakeFrames";
@@ -530,6 +530,17 @@ export function createFakeApi(opts: FakeOptions = {}) {
     }),
     resolveQueue: vi.fn(async (): Promise<ResolveQueue> => opts.resolve ?? { due: [], upcoming: [], retired: 0 }),
     resolveDesign: vi.fn(async (): Promise<Design | null> => FAKE_REFERENCE),
+    // F2: one "read" type whose path follows the design's edges in order.
+    requestSequence: vi.fn(
+      async (source: SequenceSource): Promise<RequestSequence> => ({
+        types: [
+          {
+            id: "read",
+            hops: source.design.edges.map((e, i) => ({ from: e.from, to: e.to, is_async: false, net_ms: 0.5 + i, at_ms: i === 0 ? 2.25 : null })),
+          },
+        ],
+      }),
+    ),
     reviewsDue: vi.fn(async () =>
       [...due].map((id) => {
         const q = FAKE_QUIZ[Number(id.split(":").pop()) - 1]!;
