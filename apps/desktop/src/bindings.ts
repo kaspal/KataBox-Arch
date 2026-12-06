@@ -921,6 +921,28 @@ async reviewsDue(today: string) : Promise<Result<QuizItem[], AppError>> {
 }
 },
 /**
+ * F1: the re-solve queue on the user's local day (`tz_offset_min` as JavaScript gives it).
+ */
+async resolveQueue(today: string, tzOffsetMin: number) : Promise<Result<ResolveQueue, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("resolve_queue", { today, tzOffsetMin }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * F1: a solved problem's best design, to start a twist re-solve from (None if none reads).
+ */
+async resolveDesign(problemId: string) : Promise<Result<Design | null, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("resolve_design", { problemId }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * The pattern library, in order (each with its template for the preview).
  */
 async listPatterns() : Promise<Result<PatternSummary[], AppError>> {
@@ -2851,6 +2873,44 @@ export type RequestTypeBrief = { id: string; name: string | null; name_es: strin
  * ADR 0026: Brazilian Portuguese; None when the content has none (show English).
  */
 name_pt: string | null; share: number }
+export type ResolveItem = { problem_id: string; number: number; title_en: string; title_es: string; title_pt: string | null; 
+/**
+ * Re-solves done so far, out of `total`.
+ */
+done: number; total: number; 
+/**
+ * The local day it is due, `YYYY-MM-DD`.
+ */
+due_on: string; 
+/**
+ * Days past the due day (0 = due today); negative: days until it is due.
+ */
+days_late: number; 
+/**
+ * A twist to re-solve from your design, the same all day; None when the problem has none.
+ */
+twist: ResolveTwist | null }
+export type ResolveQueue = { 
+/**
+ * Due today or earlier: the most overdue first.
+ */
+due: ResolveItem[]; 
+/**
+ * The next ones, soonest first (at most 20).
+ */
+upcoming: ResolveItem[]; 
+/**
+ * Problems past their last re-solve.
+ */
+retired: number }
+/**
+ * A twist offered with a due problem: re-solve it starting from your own design.
+ */
+export type ResolveTwist = { 
+/**
+ * `<problem>~<twist>`: open it like a problem.
+ */
+id: string; title: string; title_es: string; title_pt: string | null }
 export type Role = "primary" | "replica" | "any"
 /**
  * How a request type moves through the design, as the editor offers it.

@@ -632,6 +632,27 @@ async fn reviews_due(
     state.app()?.reviews_due(&today, 10).await
 }
 
+/// F1: the re-solve queue on the user's local day (`tz_offset_min` as JavaScript gives it).
+#[tauri::command]
+#[specta::specta]
+async fn resolve_queue(
+    state: State<'_, AppState>,
+    today: String,
+    tz_offset_min: i32,
+) -> Res<ka_app::resolve::ResolveQueue> {
+    state.app()?.resolve_queue(&today, tz_offset_min).await
+}
+
+/// F1: a solved problem's best design, to start a twist re-solve from (None if none reads).
+#[tauri::command]
+#[specta::specta]
+async fn resolve_design(
+    state: State<'_, AppState>,
+    problem_id: String,
+) -> Res<Option<ka_core::Design>> {
+    state.app()?.resolve_design(&problem_id).await
+}
+
 /// The pattern library, in order (each with its template for the preview).
 #[tauri::command]
 #[specta::specta]
@@ -1678,6 +1699,8 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         quiz,
         answer_quiz,
         reviews_due,
+        resolve_queue,
+        resolve_design,
         list_patterns,
         pattern,
         set_pattern_read,

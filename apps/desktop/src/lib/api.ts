@@ -8,6 +8,7 @@ import {
   type AppError,
   type AppInfo,
   type Badge,
+  type ResolveQueue,
   type History,
   type CardCost,
   type InterviewAnswer,
@@ -241,6 +242,9 @@ export const api = {
   answerQuiz: (questionId: string, choice: number, today: string): Promise<QuizResult> => call(commands.answerQuiz(questionId, choice, today)),
   /** Today's review questions (at most 10), in review order. */
   reviewsDue: (today: string): Promise<QuizItem[]> => call(commands.reviewsDue(today)),
+  // F1: re-solve reminders (ADR 0027).
+  resolveQueue: (today: string): Promise<ResolveQueue> => call(commands.resolveQueue(today, new Date().getTimezoneOffset())),
+  resolveDesign: (problemId: string): Promise<Design | null> => call(commands.resolveDesign(problemId)),
   // KataBox practice related to an Arch page (M6.7): `guide:<kind>`, `pattern:<id>`, `problem:<id>`.
   kataboxLinks: (target: string): Promise<KataboxLink[]> => call(commands.kataboxLinks(target)),
   // Mermaid export (M6.6): names are kind, protocol and group names in the user's language.

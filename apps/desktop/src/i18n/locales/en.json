@@ -1780,6 +1780,28 @@
     "continue": "Continue →",
     "solved": "Solved"
   },
+  "resolve": {
+    "dueTitle": "Due for a re-solve",
+    "dueCount_one": "{{count}} problem",
+    "dueCount_other": "{{count}} problems",
+    "body": "Solve it again without peeking: on a fresh canvas, or a twist that starts from your own design.",
+    "fromScratch": "From scratch",
+    "fromScratchLabel": "Re-solve {{title}} from scratch",
+    "twist": "Twist: {{title}}",
+    "step": "Re-solve {{n}} of {{total}}",
+    "late_one": "{{count}} day late",
+    "late_other": "{{count}} days late",
+    "today": "Due today",
+    "in_one": "Back in {{count}} day",
+    "in_other": "Back in {{count}} days",
+    "all_one": "See it in Progress",
+    "all_other": "See all {{count}} in Progress",
+    "upcoming": "Coming back",
+    "none": "Solve a problem and it comes back here after 3 days, then after a week, three weeks, two months and half a year.",
+    "progressTitle": "Re-solves",
+    "retired_one": "{{count}} problem has done every re-solve.",
+    "retired_other": "{{count}} problems have done every re-solve."
+  },
   "author": {
     "eyebrow": "Write a problem",
     "title": "Your problems",
