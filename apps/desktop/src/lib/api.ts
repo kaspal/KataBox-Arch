@@ -58,6 +58,15 @@ import {
   type DrillAction,
   type DrillBriefing,
   type DrillResultRow,
+  type AiConfig,
+  type AiConfigInput,
+  type AiConnection,
+  type AiFollowupRequest,
+  type AiOutcome,
+  type AiPreview,
+  type AiRequest,
+  type AiTurn,
+  type AiUsage,
   type DrillRun,
   type DrillSummary,
   type Assignment,
@@ -331,6 +340,26 @@ export const api = {
   lessonExport: (draft: LessonDraft): Promise<LessonExport> => call(commands.lessonExport(draft)),
   lessonVerify: (id: string): Promise<LessonCheck> => call(commands.lessonVerify(id)),
   lessonLoad: (id: string): Promise<LessonDraft> => call(commands.lessonLoad(id)),
+
+  // A9 AI review (ADRs 0033-0035). Nothing connects except aiRun, aiFollowup and testAiConnection, each
+  // started by the user. The key goes in through setAiKey and never comes back (only `has_key`).
+  aiConfig: (): Promise<AiConfig> => call(commands.aiConfig()),
+  setAiConfig: (input: AiConfigInput): Promise<AiConfig> => call(commands.setAiConfig(input)),
+  setAiFake: (scenario: string | null): Promise<AiConfig> => call(commands.setAiFake(scenario)),
+  setAiKey: (key: string): Promise<AiConfig> => call(commands.setAiKey(key)),
+  removeAiKey: (): Promise<AiConfig> => call(commands.removeAiKey()),
+  resetAiPreviews: (): Promise<AiConfig> => call(commands.resetAiPreviews()),
+  testAiConnection: (): Promise<AiConnection> => call(commands.testAiConnection()),
+  aiPreview: (request: AiRequest): Promise<AiPreview> => call(commands.aiPreview(request)),
+  aiRun: (request: AiRequest, requestId: number, force: boolean): Promise<AiOutcome> =>
+    call(commands.aiRun(request, requestId, force)),
+  aiCancel: (requestId: number): Promise<null> => call(commands.aiCancel(requestId)),
+  aiLatest: (feature: string, problemId: string | null, design: Design): Promise<AiOutcome | null> =>
+    call(commands.aiLatest(feature, problemId, design)),
+  aiThread: (responseId: number, question: number): Promise<AiTurn[]> => call(commands.aiThread(responseId, question)),
+  aiFollowup: (request: AiFollowupRequest, requestId: number): Promise<AiTurn> => call(commands.aiFollowup(request, requestId)),
+  aiUsage: (): Promise<AiUsage[]> => call(commands.aiUsage()),
+  clearAiHistory: (): Promise<null> => call(commands.clearAiHistory()),
 
   setWindowTitle: (title: string): Promise<null> => call(commands.setWindowTitle(title)),
   setDirty: (dirty: boolean): Promise<null> => call(commands.setDirty(dirty)),

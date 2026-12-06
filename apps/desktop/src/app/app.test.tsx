@@ -69,11 +69,14 @@ describe("pages", () => {
     expect(await screen.findByTestId("dev-data-badge")).toHaveTextContent("DEV DATA");
   });
 
-  it("later features are disabled with a milestone hint", async () => {
-    renderApp("/sandbox");
+  it("Submit needs a problem; Review my design opens the AI setup notice while AI is off", async () => {
+    const { user } = renderApp("/sandbox");
     await screen.findByTestId("library");
     expect(screen.getByRole("button", { name: /^Submit/ })).toBeDisabled();
-    expect(screen.getByLabelText("AI review: Arrives in M4")).toBeInTheDocument();
+    // A9.2: AI is off by default, so the button explains how to set it up.
+    await user.click(await screen.findByTestId("ai-review-button"));
+    expect(await screen.findByTestId("ai-setup")).toHaveTextContent("AI review isn't set up");
+    await user.keyboard("{Escape}");
     // Run arrived in M1.
     expect(screen.getByRole("button", { name: "Run" })).toBeEnabled();
   });

@@ -38,6 +38,7 @@ import { EmptyCanvas } from "@/solve/EmptyCanvas";
 import { NoteNode, type NoteFlowNode } from "@/solve/nodes/NoteNode";
 import { ZoneNode, type ZoneFlowNode } from "@/solve/nodes/ZoneNode";
 import { reducedMotion } from "@/lib/motion";
+import { useAiFocus } from "@/ai/focus";
 import { defaultProps, flavourName, kindName, kindSpec } from "@/solve/registry";
 import { CARD_H, CARD_W, NOTE_SIZE, ZONE_SIZE, useEditor } from "@/solve/store";
 import { checkWire, makeWiring } from "@/solve/wiring";
@@ -371,6 +372,14 @@ function CanvasInner() {
     fitted.current = fitRequest;
     void rf.fitView({ padding: 0.2, duration: 0, minZoom: FIT_MIN_ZOOM, maxZoom: 1 });
   }, [cardsMeasured, fitRequest, rf, rfReady]);
+  // A9: an AI answer's node chips bring their cards into view.
+  const aiFocus = useAiFocus((s) => s.focus);
+  const aiFocused = useRef(0);
+  useEffect(() => {
+    if (!rfReady || aiFocus.n === aiFocused.current || aiFocus.ids.length === 0) return;
+    aiFocused.current = aiFocus.n;
+    void rf.fitView({ nodes: aiFocus.ids.map((id) => ({ id })), padding: 0.4, maxZoom: 1, minZoom: FIT_MIN_ZOOM, duration: reducedMotion() ? 0 : 300 });
+  }, [aiFocus, rf, rfReady]);
   useEffect(() => (rfReady ? registerCanvasAdd((req) => add(req)) : undefined), [add, rfReady]);
 
   // --- Drag and drop from the library ----------------------------------------------

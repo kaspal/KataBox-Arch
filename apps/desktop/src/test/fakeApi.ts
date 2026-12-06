@@ -9,6 +9,7 @@ import { FAKE_SAMPLE, FAKE_SAMPLE_SUMMARY, ONE } from "@/test/fakeSamples";
 import { FAKE_DRILLS, FAKE_QUIZ, FAKE_FLOW, FAKE_GUIDE, FAKE_NUMBERS, FAKE_PATTERN, FAKE_TEMPLATE, FAKE_TERMS } from "@/test/fakeGuide";
 import type { Api, FramesRequest, RunOptions } from "@/lib/api";
 import fixture from "@/test/fixtures/registry.json";
+import { createFakeAi, type FakeAiOptions } from "@/test/fakeAi";
 
 export const REGISTRY = fixture.registry as unknown as Registry;
 
@@ -76,6 +77,8 @@ export type FakeOptions = {
   resolve?: ResolveQueue;
   /** F3: today's kata (default FAKE_DAILY). */
   daily?: DailyKata;
+  /** A9: the AI review (off by default). */
+  ai?: FakeAiOptions;
 };
 
 export const FAKE_PACK_PREVIEW: PackPreview = {
@@ -186,6 +189,7 @@ export function createFakeApi(opts: FakeOptions = {}) {
   };
 
   const api: Api = {
+    ...createFakeAi(opts.ai, opts.devData ?? true),
     appInfo: vi.fn(async () => ({ version: "0.1.0", dev_data: opts.devData ?? true })),
     registry: vi.fn(async () => REGISTRY),
     getSetting: vi.fn(async (key: string) => {

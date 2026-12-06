@@ -1,7 +1,8 @@
 // The Sandbox (matches the Solve mockup, without a brief): library | canvas | inspector,
-// with the file and edit actions on top, and the live Run controls. Submit / AI review arrive
-// in M2 / M4.
+// with the file and edit actions on top, the live Run controls, Review my design (A9.2) and
+// Submit.
 import { InterviewBar } from "@/interview/InterviewBar";
+import { AiReviewButton } from "@/ai/AiReviewButton";
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -15,7 +16,6 @@ import {
   Save,
   SaveAll,
   Send,
-  Sparkles,
   Undo2,
 } from "lucide-react";
 import { useStore } from "zustand";
@@ -238,7 +238,7 @@ function Toolbar() {
       <div className="flex shrink-0 items-center gap-2">
         <ViewToggle />
         <RunControls />
-        <Later label={t("sandbox.aiReview")} tip={t("sandbox.later", { milestone: "M4" })} icon={Sparkles} />
+        <AiReviewButton />
         <SubmitButton />
       </div>
     </header>

@@ -128,7 +128,7 @@
   "sandbox": {
     "toolbar": "Ações do design",
     "run": "Executar",
-    "aiReview": "Revisão por IA",
+    "aiReview": "Revisar meu design",
     "submit": "Enviar",
     "later": "Chega em {{milestone}}",
     "submitProblem": "Abra um problema para enviar um design",
@@ -374,7 +374,68 @@
     "runLength": "Duração da execução",
     "runLengthHint": "Só no Sandbox; os testes dos problemas mantêm a própria duração.",
     "runLengthValue": "{{s}} s",
-    "noMatch": "Nenhuma configuração corresponde."
+    "noMatch": "Nenhuma configuração corresponde.",
+    "ai": {
+      "title": "IA",
+      "intro": "Revisão opcional com IA: uma opinião sobre seu design que nunca muda a pontuação. Desligada até você escolher um provedor.",
+      "provider": "Provedor",
+      "providers": {
+        "off": "Desligada",
+        "anthropic": "Anthropic",
+        "openai-compat": "Compatível com OpenAI"
+      },
+      "model": "Modelo",
+      "hint": {
+        "balanced": "equilibrado",
+        "cheapest": "o mais barato",
+        "deepest": "o mais profundo"
+      },
+      "customModel": "Id de modelo próprio",
+      "server": "Servidor",
+      "servers": {
+        "ollama": "Ollama (este computador)",
+        "lm-studio": "LM Studio (este computador)",
+        "openai": "OpenAI"
+      },
+      "customUrl": "URL própria",
+      "baseUrl": "URL do servidor",
+      "urlRule": "https, ou http só para este computador (localhost)",
+      "serverModels": "Modelos no servidor",
+      "key": "Chave de API",
+      "keyTitle": "Salve sua chave de API",
+      "keyIntro": "A chave vai direto para o chaveiro do sistema (Gerenciador de Credenciais do Windows). O app nunca a mostra de novo, nunca a grava no banco de dados e só a envia ao provedor.",
+      "keyStored": "Guardada no chaveiro do sistema",
+      "keyNone": "Nenhuma chave guardada",
+      "keyOptional": "Nenhuma chave guardada (servidores locais geralmente não precisam)",
+      "noKeychain": "Este sistema ainda não tem um chaveiro que o app possa usar",
+      "setKey": "Definir chave",
+      "replaceKey": "Trocar chave",
+      "removeKey": "Remover chave",
+      "removeConfirm": "Remover a chave de API do chaveiro do sistema?",
+      "save": "Salvar",
+      "test": "Conexão",
+      "testButton": "Testar conexão",
+      "testOk_one": "Conectado a {{endpoint}}: {{count}} modelo disponível.",
+      "testOk_other": "Conectado a {{endpoint}}: {{count}} modelos disponíveis.",
+      "timeouts": "Tempos limite",
+      "connect": "Conexão (s)",
+      "total": "Resposta (s)",
+      "usage": "Tokens usados até agora",
+      "usageNone": "Nenhuma solicitação à IA ainda.",
+      "requests": "Solicitações",
+      "tokensIn": "Tokens de entrada",
+      "tokensOut": "Tokens de saída",
+      "cost": "Custo",
+      "resetPreviews": "Mostrar a prévia da solicitação de novo",
+      "clear": "Limpar histórico de IA",
+      "clearConfirm": "Apagar revisões, explicações, tópicos e entrevistas com IA salvos? Sua chave e o contador de tokens continuam.",
+      "cleared": "Histórico de IA apagado.",
+      "privacyTitle": "O que é enviado, e para quem",
+      "privacy": "Só quando você clica em Enviar: o enunciado, o design (cartões, ajustes e conexões; sem posições, nomes ou caminhos de arquivo) e os últimos resultados (um teste oculto só pelo nome e veredito), para o provedor escolhido aqui. Nada é enviado em segundo plano. A IA explica e questiona; nunca muda sua pontuação.",
+      "billing": "O uso da API da Anthropic é cobrado pela Anthropic, separado de qualquer assinatura do Claude.",
+      "fake": "Provedor de IA falso",
+      "fakeHint": "Só desenvolvimento: respostas gravadas, sem rede"
+    }
   },
   "registry": {
     "category": {
@@ -956,7 +1017,6 @@
     "summary": "{{passed}} de {{total}} testes aprovados; o design custa {{cost}} por mês.",
     "firstSolve": "Resolvido! A solução comentada agora está na aba Enunciado.",
     "replay": "Repetir no momento da falha",
-    "aiLater": "Uma revisão por IA que explica estes resultados e questiona o design chega no M4. Ela nunca muda uma pontuação.",
     "verdict": {
       "accepted": "Aceito",
       "dropped_requests": "Requisições descartadas",
@@ -2163,5 +2223,90 @@
     "gameDayLater": "Um dia de jogo abre quando você resolver este capítulo.",
     "noneTitle": "Não há história aqui",
     "noneBody": "Este conteúdo não tem modo história."
+  },
+  "ai": {
+    "marked": "Apontado pela revisão com IA",
+    "retry": "Tentar de novo",
+    "retryIn_one": "Tente de novo em {{count}} segundo.",
+    "retryIn_other": "Tente de novo em {{count}} segundos.",
+    "strongerModel": "Se continuar acontecendo, tente um modelo mais forte em Configurações → IA.",
+    "openSettings": "Abrir Configurações → IA",
+    "showCard": "Mostrar {{name}} na tela",
+    "removedCard": "Cartão removido",
+    "showAll": "Mostrar todos",
+    "guideEntry": "Verbete do Guia de componentes",
+    "guidePitfall": "Guia de componentes, armadilha {{n}}",
+    "setup": {
+      "text": "A revisão com IA não está configurada. É opcional: use sua própria chave de API da Anthropic ou um modelo rodando neste computador (Ollama, LM Studio).",
+      "open": "Configurar a revisão com IA"
+    },
+    "preview": {
+      "title": "O que será enviado",
+      "intro": "Nada foi enviado ainda. Esta é a solicitação exata; clique em Enviar para continuar.",
+      "endpoint": "Destino",
+      "model": "Modelo",
+      "size": "Tamanho",
+      "tokens": "Cerca de {{input}} tokens de entrada, até {{output}} de saída",
+      "cost": "Custo",
+      "costValue": "No máximo {{cost}} (preço de tabela da Anthropic)",
+      "keyNote": "Enviada com sua chave de API em um cabeçalho (não mostrada aqui).",
+      "cached": "Já existe uma resposta salva para estes mesmos dados: enviar a reutiliza sem nova solicitação.",
+      "body": "Corpo da solicitação",
+      "skip": "Não mostrar esta prévia de novo",
+      "send": "Enviar"
+    },
+    "area": {
+      "scalability": "Escalabilidade",
+      "reliability": "Confiabilidade",
+      "cost": "Custo",
+      "simplicity": "Simplicidade"
+    },
+    "severity": {
+      "high": "Alta",
+      "medium": "Média",
+      "low": "Baixa"
+    },
+    "category": {
+      "scalability": "Escalabilidade",
+      "reliability": "Confiabilidade",
+      "cost": "Custo",
+      "simplicity": "Simplicidade",
+      "security": "Segurança"
+    },
+    "review": {
+      "title": "Revisar meu design",
+      "opinion": "Opinião da IA",
+      "intro": "Uma IA lê o design, o enunciado e os últimos resultados; explica o que se sustenta e o que não, e faz três perguntas de acompanhamento. Você vê exatamente o que é enviado antes de qualquer envio.",
+      "start": "Revisar meu design",
+      "preparing": "Preparando a solicitação…",
+      "loading": "A IA está lendo seu design…",
+      "stale": "O design mudou desde esta revisão. Revise de novo para discutir o design atual.",
+      "strengths": "O que funciona",
+      "issues": "O que olhar",
+      "rubric": "Opinião da IA (não é sua pontuação)",
+      "outOf": "{{n}} / 5",
+      "tradeoffs": "Compromissos",
+      "followups": "Perguntas de acompanhamento",
+      "notScore": "Opinião da IA. Nunca muda sua pontuação.",
+      "usage": "{{model}} · {{input}} tokens de entrada / {{output}} de saída",
+      "cached": "Resposta salva",
+      "again": "Revisar de novo",
+      "aboutSubmission": "Sobre seu último envio e os resultados dele.",
+      "aboutRun": "Sobre este design e a última execução.",
+      "runFirst": "Execute o design primeiro",
+      "submitFirst": "Envie o design primeiro"
+    },
+    "followup": {
+      "open": "Perguntar sobre isto",
+      "hide": "Ocultar",
+      "ai": "IA:",
+      "you": "Você:",
+      "label": "Sua pergunta ou resposta",
+      "placeholder": "Responda à pergunta ou pergunte sobre ela…",
+      "ask": "Enviar",
+      "thinking": "Pensando…",
+      "full": "Este tópico está completo (três perguntas). Revise de novo para começar outro.",
+      "stale": "O design mudou desde a revisão: revise de novo para perguntar sobre o design atual."
+    }
   }
 }
