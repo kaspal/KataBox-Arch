@@ -52,6 +52,8 @@ pub enum Severity {
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
+// The TypeScript name: ka-core and ka-judge already export a `Category`.
+#[cfg_attr(feature = "specta", specta(rename = "AiCategory"))]
 #[serde(rename_all = "snake_case")]
 pub enum Category {
     Scalability,
@@ -63,6 +65,8 @@ pub enum Category {
 
 #[derive(Clone, PartialEq, Debug, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
+// The TypeScript name: ka-core and ka-judge already export a `Score`.
+#[cfg_attr(feature = "specta", specta(rename = "AiScore"))]
 #[serde(deny_unknown_fields)]
 pub struct Score {
     pub score: u8,
