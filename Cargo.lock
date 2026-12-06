@@ -2205,6 +2205,7 @@ version = "0.6.0"
 dependencies = [
  "ka-core",
  "ka-judge",
+ "ka-review",
  "ka-sim",
  "ka-store",
  "serde",
@@ -2246,6 +2247,7 @@ dependencies = [
  "ka-app",
  "ka-core",
  "ka-judge",
+ "ka-review",
  "ka-sim",
  "ka-store",
  "serde",
@@ -2311,6 +2313,7 @@ dependencies = [
  "ka-app",
  "ka-core",
  "ka-pack",
+ "ka-review",
  "ka-sim",
  "ka-store",
  "serde",

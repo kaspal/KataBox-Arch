@@ -1662,6 +1662,128 @@ fn guard_close(window: &WebviewWindow) {
     });
 }
 
+// --- AI review (A9) ---------------------------------------------------------------------
+// Requests go out from Rust only when the user starts one (ai_run, ai_followup,
+// test_ai_connection). The key enters through set_ai_key and never comes back.
+
+#[tauri::command]
+#[specta::specta]
+async fn ai_config(state: State<'_, AppState>) -> Res<ka_app::ai::AiConfig> {
+    state.app()?.ai_config().await
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn set_ai_config(
+    state: State<'_, AppState>,
+    input: ka_app::ai::AiConfigInput,
+) -> Res<ka_app::ai::AiConfig> {
+    state.app()?.set_ai_config(input).await
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn set_ai_fake(
+    state: State<'_, AppState>,
+    scenario: Option<String>,
+) -> Res<ka_app::ai::AiConfig> {
+    state.app()?.set_ai_fake(scenario).await
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn set_ai_key(state: State<'_, AppState>, key: String) -> Res<ka_app::ai::AiConfig> {
+    state.app()?.set_ai_key(key).await
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn remove_ai_key(state: State<'_, AppState>) -> Res<ka_app::ai::AiConfig> {
+    state.app()?.remove_ai_key().await
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn reset_ai_previews(state: State<'_, AppState>) -> Res<ka_app::ai::AiConfig> {
+    state.app()?.reset_ai_previews().await
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn test_ai_connection(state: State<'_, AppState>) -> Res<ka_app::ai::AiConnection> {
+    state.app()?.test_ai_connection().await
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn ai_preview(
+    state: State<'_, AppState>,
+    request: ka_app::ai::AiRequest,
+) -> Res<ka_app::ai::AiPreview> {
+    state.app()?.ai_preview(request).await
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn ai_run(
+    state: State<'_, AppState>,
+    request: ka_app::ai::AiRequest,
+    request_id: u32,
+    force: bool,
+) -> Res<ka_app::ai::AiOutcome> {
+    state.app()?.ai_run(request, request_id, force).await
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn ai_cancel(state: State<'_, AppState>, request_id: u32) -> Res<()> {
+    state.app()?.ai_cancel(request_id);
+    Ok(())
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn ai_latest(
+    state: State<'_, AppState>,
+    feature: String,
+    problem_id: Option<String>,
+    design: ka_core::Design,
+) -> Res<Option<ka_app::ai::AiOutcome>> {
+    state.app()?.ai_latest(feature, problem_id, design).await
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn ai_thread(
+    state: State<'_, AppState>,
+    response_id: i64,
+    question: u32,
+) -> Res<Vec<ka_app::ai::AiTurn>> {
+    state.app()?.ai_thread(response_id, question).await
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn ai_followup(
+    state: State<'_, AppState>,
+    request: ka_app::ai::AiFollowupRequest,
+    request_id: u32,
+) -> Res<ka_app::ai::AiTurn> {
+    state.app()?.ai_followup(request, request_id).await
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn ai_usage(state: State<'_, AppState>) -> Res<Vec<ka_app::ai::AiUsage>> {
+    state.app()?.ai_usage().await
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn clear_ai_history(state: State<'_, AppState>) -> Res<()> {
+    state.app()?.clear_ai_history().await
+}
+
 // --- Setup ----------------------------------------------------------------------------
 
 fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
@@ -1695,6 +1817,21 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         import_preview,
         import_apply,
         import_cancel,
+        ai_config,
+        set_ai_config,
+        set_ai_fake,
+        set_ai_key,
+        remove_ai_key,
+        reset_ai_previews,
+        test_ai_connection,
+        ai_preview,
+        ai_run,
+        ai_cancel,
+        ai_latest,
+        ai_thread,
+        ai_followup,
+        ai_usage,
+        clear_ai_history,
         backup_status,
         set_backup_options,
         backup_now,
@@ -1872,6 +2009,8 @@ fn open_app(handle: &tauri::AppHandle) -> Res<App> {
     };
     let mut app = tauri::async_runtime::block_on(App::open(paths))?;
     app.set_pack_opener(std::sync::Arc::new(ka_pack::kbpack::Opener));
+    // A9: keys live in the system keychain. Building the store makes no request.
+    app.set_key_store(std::sync::Arc::new(ka_review::SystemKeyStore::new()));
     Ok(app)
 }
 

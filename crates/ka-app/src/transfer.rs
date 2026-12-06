@@ -303,6 +303,11 @@ fn validate(f: &ExportFile, registry: &ka_core::Registry) -> Result<()> {
 
 const AI_PROVIDERS: [&str; 2] = ["anthropic", "openai-compat"];
 
+/// A provider a file may name. Development builds also read their own fake provider's rows.
+fn known_ai_provider(p: &str) -> bool {
+    AI_PROVIDERS.contains(&p) || (cfg!(debug_assertions) && p == "fake")
+}
+
 fn check_ai_text(what: &str, s: &str, max: usize) -> Result<()> {
     if s.len() > max
         || s.chars()
@@ -331,7 +336,7 @@ fn check_ai_turn(what: &str, t: &ka_store::AiTurnRec) -> Result<()> {
 }
 
 fn check_ai_model(what: &str, provider: &str, model: &str, lang: &str) -> Result<()> {
-    if !AI_PROVIDERS.contains(&provider)
+    if !known_ai_provider(provider)
         || model.is_empty()
         || model.len() > 200
         || !crate::UI_LANGS.contains(&lang)

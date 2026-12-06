@@ -85,6 +85,19 @@ describe("i18n resources", () => {
       import_too_large: true,
       import_newer_format: true,
       backup_folder: true,
+      ai_not_configured: true,
+      ai_no_key: true,
+      ai_bad_key: true,
+      ai_rate_limited: true,
+      ai_server: true,
+      ai_bad_request: true,
+      ai_timeout: true,
+      ai_cancelled: true,
+      ai_unreachable: true,
+      ai_unreachable_local: true,
+      ai_invalid_output: true,
+      ai_url_not_allowed: true,
+      ai_keychain: true,
     } satisfies Record<AppErrorCode, true>;
     expect(Object.keys(codes).filter((c) => !has(en, `errors.${c}`))).toEqual([]);
   });

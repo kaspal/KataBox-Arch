@@ -220,6 +220,11 @@ fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect()
 }
 
+/// sha256 of a text, hex (a Sandbox run's reference in the cache key).
+pub fn digest(text: &str) -> String {
+    hex(&Sha256::digest(text.as_bytes()))
+}
+
 /// What changed between two designs, for interview turns.
 #[derive(Serialize)]
 struct DesignDiff<'a> {

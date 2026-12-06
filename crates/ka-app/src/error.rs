@@ -88,6 +88,32 @@ pub enum AppErrorCode {
     ImportNewerFormat,
     /// U3: automatic backups need a folder, and the chosen one is missing.
     BackupFolder,
+    /// A9: AI review is off, or its provider is not set up.
+    AiNotConfigured,
+    /// A9: no API key is stored for the provider.
+    AiNoKey,
+    /// A9: the provider refused the API key.
+    AiBadKey,
+    /// A9: the provider is rate limiting; the message is the seconds to wait, when known.
+    AiRateLimited,
+    /// A9: the provider failed (5xx).
+    AiServer,
+    /// A9: the provider refused the request (another 4xx: a wrong model name, for example).
+    AiBadRequest,
+    /// A9: the provider took longer than the timeout.
+    AiTimeout,
+    /// A9: the user cancelled the request.
+    AiCancelled,
+    /// A9: the provider can't be reached.
+    AiUnreachable,
+    /// A9: the local server (Ollama, LM Studio) isn't running.
+    AiUnreachableLocal,
+    /// A9: the answer didn't pass validation, even after one repair.
+    AiInvalidOutput,
+    /// A9: a server URL breaks the rule (https, or http to this computer only).
+    AiUrlNotAllowed,
+    /// A9: the system keychain is missing or refused.
+    AiKeychain,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, thiserror::Error)]
