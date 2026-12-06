@@ -2,14 +2,17 @@
 // loading with Cancel, each typed error with its next step, the result (issues by severity, the
 // rubric as "AI opinion" apart from the score, node chips), the saved answer and Review again,
 // stale reviews, follow-up threads to full, the Sandbox gate, and Settings › AI.
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, screen, waitFor, within } from "@testing-library/react";
-import type { AppError } from "@/bindings";
+import type { AppError, Design } from "@/bindings";
 import { setFakeApi, useFakeApi } from "@/test/mockApi";
 import { renderApp } from "@/test/renderApp";
 import { unnamed } from "@/test/a11y";
 import { useAiFocus } from "@/ai/focus";
 import { useEditor } from "@/solve/store";
+import { useRun } from "@/solve/run/runStore";
 import { FAKE_REFERENCE } from "@/test/fakeProblems";
 
 vi.mock("@/lib/api", async () => (await import("@/test/mockApi")).apiModule);
@@ -161,9 +164,26 @@ describe("Review my design (A9.2)", () => {
     act(() => useEditor.getState().rename("Edited"));
     expect(await within(results).findByTestId("ai-stale")).toHaveTextContent("The design changed since this review");
     expect(useAiFocus.getState().highlight).toEqual([]);
+    // A card removed since the answer keeps a disabled chip, named without its raw id.
+    const gone = useEditor.getState().doc.nodes[0]!.id;
+    act(() => useEditor.getState().removeItems([gone]));
+    const chip = await within(within(result).getAllByTestId("ai-issue")[0]!).findByRole("button", { name: "Show Removed card on the canvas" });
+    expect(chip).toBeDisabled();
+    expect(result).not.toHaveTextContent(gone);
     const thread = within(result).getAllByTestId("ai-followup")[0]!;
     await user.click(within(thread).getByRole("button", { name: "Ask about this" }));
     expect(within(thread).queryByRole("textbox")).toBeNull();
+  });
+});
+
+describe("Review my design with the development fake", () => {
+  it("the preview doesn't mention an API key the fake doesn't have", async () => {
+    setFakeApi({ ai: { fake: "ok" } });
+    const { user, results } = await openResults();
+    await user.click(await within(results).findByTestId("ai-review-start"));
+    const preview = await screen.findByTestId("ai-preview");
+    expect(within(preview).getByTestId("ai-preview-body")).toBeInTheDocument();
+    expect(preview).not.toHaveTextContent("API key");
   });
 });
 
@@ -175,6 +195,41 @@ describe("Review my design in the Sandbox", () => {
     const button = await screen.findByTestId("ai-review-button");
     await waitFor(() => expect(button).toBeDisabled());
     expect(screen.getByLabelText("Review my design: Run the design first")).toBeInTheDocument();
+  });
+
+  it("opens docked beside the canvas, and clicking the canvas leaves it open", async () => {
+    setFakeApi({ ai: { configured: "anthropic" } });
+    // The design the frame fixture was encoded for (see solve/run/frames.test.ts).
+    const design: Design = {
+      schema_version: 1,
+      id: "design-1",
+      name: "Docked",
+      problem_id: null,
+      nodes: [
+        { id: "c1", kind: "client", flavour: "web", label: "", position: { x: 0, y: 0 }, props: {}, group_id: null },
+        { id: "a1", kind: "app", flavour: "go", label: "API", position: { x: 300, y: 0 }, props: {}, group_id: null },
+      ],
+      edges: [{ id: "e1", from: "c1", to: "a1", protocol: "http" }],
+      groups: [],
+      notes: [],
+      viewport: { x: 0, y: 0, zoom: 1 },
+    };
+    act(() => useEditor.getState().load(design, null));
+    const { user } = renderApp("/sandbox");
+    await user.click(await screen.findByRole("button", { name: "Run" }));
+    await waitFor(() => expect(fake().api.startRun).toHaveBeenCalled());
+    const b = readFileSync(resolve(__dirname, "../test/fixtures/frame.kaf"));
+    act(() => fake().pushFrame(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)));
+    const button = screen.getByTestId("ai-review-button");
+    await waitFor(() => expect(button).toBeEnabled());
+    await user.click(button);
+    const sheet = await screen.findByTestId("ai-review-sheet");
+    // Non-modal: no overlay over the canvas, and the canvas stays reachable.
+    expect(document.querySelector('[data-slot="dialog-overlay"]')).toBeNull();
+    await user.click(screen.getByTestId("design-name"));
+    expect(sheet).toBeInTheDocument();
+    expect(within(sheet).getByTestId("ai-review")).toBeInTheDocument();
+    act(() => useRun.getState().stop());
   });
 });
 

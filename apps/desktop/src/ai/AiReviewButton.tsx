@@ -47,8 +47,15 @@ export function AiReviewButton() {
   const problem = useProblemMode();
   const hasRun = useHasRunData();
   const sheet = (submissionId: number | null) => (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-2xl" data-testid="ai-review-sheet">
+    // Docked on the right and non-modal, so the cards an answer points at stay in view: clicks on
+    // the canvas keep it open; Escape or the close button shut it.
+    <Dialog open={open} onOpenChange={setOpen} modal={false}>
+      <DialogContent
+        overlay={false}
+        onInteractOutside={(e) => e.preventDefault()}
+        className="top-20 right-4 left-auto max-h-[calc(100vh-6rem)] w-[min(36rem,calc(100vw-2rem))] translate-x-0 translate-y-0 overflow-y-auto data-[state=closed]:zoom-out-100 data-[state=open]:zoom-in-100 sm:max-w-none"
+        data-testid="ai-review-sheet"
+      >
         <DialogHeader>
           <DialogTitle>{t("ai.review.title")}</DialogTitle>
           <DialogDescription>{problem ? t("ai.review.aboutSubmission") : t("ai.review.aboutRun")}</DialogDescription>

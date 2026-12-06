@@ -48,10 +48,13 @@ export function PreviewDialog({ preview, onSend, onCancel }: { preview: AiPrevie
                 </>
               )}
             </dl>
-            <p className="flex items-center gap-2 text-sm text-muted-foreground">
-              <KeyRound aria-hidden className="size-4 shrink-0" />
-              {t("ai.preview.keyNote")}
-            </p>
+            {/* The development fake has no key to send. */}
+            {preview.provider !== "fake" && (
+              <p className="flex items-center gap-2 text-sm text-muted-foreground">
+                <KeyRound aria-hidden className="size-4 shrink-0" />
+                {t("ai.preview.keyNote")}
+              </p>
+            )}
             {preview.cached && <p className="text-sm">{t("ai.preview.cached")}</p>}
             <pre className="max-h-[40vh] overflow-auto whitespace-pre-wrap break-words rounded-md border bg-muted/50 p-3 font-mono text-[11px] leading-snug" data-testid="ai-preview-body" tabIndex={0} aria-label={t("ai.preview.body")}>
               {pretty(preview.body)}

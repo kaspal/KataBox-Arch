@@ -123,7 +123,8 @@ export function NodeChips({ ids }: { ids: string[] }) {
     <div className="flex flex-wrap items-center gap-1.5" data-testid="ai-node-chips">
       {ids.map((id) => {
         const n = nodes.find((x) => x.id === id);
-        const name = n ? n.label.trim() || flavourName(t, n.flavour) : id;
+        // A card removed since the answer: its chip stays, disabled, without the raw id.
+        const name = n ? n.label.trim() || flavourName(t, n.flavour) : t("ai.removedCard");
         return (
           <button
             key={id}

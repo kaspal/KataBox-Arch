@@ -2232,6 +2232,7 @@
     "strongerModel": "If it keeps happening, try a stronger model in Settings → AI.",
     "openSettings": "Open Settings → AI",
     "showCard": "Show {{name}} on the canvas",
+    "removedCard": "Removed card",
     "showAll": "Show all",
     "guideEntry": "Component Guide entry",
     "guidePitfall": "Component Guide, pitfall {{n}}",

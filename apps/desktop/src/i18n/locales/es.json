@@ -2232,6 +2232,7 @@
     "strongerModel": "Si se repite, prueba un modelo más potente en Ajustes → IA.",
     "openSettings": "Abrir Ajustes → IA",
     "showCard": "Mostrar {{name}} en el lienzo",
+    "removedCard": "Tarjeta eliminada",
     "showAll": "Mostrar todos",
     "guideEntry": "Ficha de la Guía de componentes",
     "guidePitfall": "Guía de componentes, error común {{n}}",

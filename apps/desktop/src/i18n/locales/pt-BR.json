@@ -2232,6 +2232,7 @@
     "strongerModel": "Se continuar acontecendo, tente um modelo mais forte em Configurações → IA.",
     "openSettings": "Abrir Configurações → IA",
     "showCard": "Mostrar {{name}} na tela",
+    "removedCard": "Cartão removido",
     "showAll": "Mostrar todos",
     "guideEntry": "Verbete do Guia de componentes",
     "guidePitfall": "Guia de componentes, armadilha {{n}}",
