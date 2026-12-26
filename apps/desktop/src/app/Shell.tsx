@@ -21,12 +21,11 @@ import { useAppLinks } from "@/app/links";
 import { PrintFallbackDialog } from "@/print/PrintMenu";
 import { NAV, SETTINGS_NAV, type NavItem } from "@/app/nav";
 import { api } from "@/lib/api";
+import { APP_TITLE, PREVIEW } from "@/lib/build";
 import { cn } from "@/lib/utils";
 import { useAppInfo } from "@/lib/queries";
 import { displayName, useFileActions } from "@/solve/files";
 import { useDirty, useEditor } from "@/solve/store";
-
-const APP_TITLE = "KataBox Arch";
 
 /** Keep the window title and Rust's close guard in step with the open design. */
 function useWindowSync() {
@@ -175,6 +174,16 @@ export function Shell() {
           <NavLink key={item.to} item={item} />
         ))}
         <div className="min-h-0 flex-1" />
+        {PREVIEW && (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Badge tabIndex={0} className="shrink-0 bg-dev-badge px-1.5 font-mono text-[10px] text-dev-badge-foreground" data-testid="preview-badge">
+                {t("app.preview")}
+              </Badge>
+            </TooltipTrigger>
+            <TooltipContent side="right">{t("app.previewHint")}</TooltipContent>
+          </Tooltip>
+        )}
         {info.data?.dev_data && (
           <Tooltip>
             <TooltipTrigger asChild>

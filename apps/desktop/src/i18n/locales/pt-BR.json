@@ -2,7 +2,9 @@
   "app": {
     "skipToContent": "Pular para o conteúdo",
     "devData": "DADOS DE DEV",
-    "devDataHint": "Build de desenvolvimento: os dados ficam em pastas -dev separadas, nunca no seu perfil real."
+    "devDataHint": "Build de desenvolvimento: os dados ficam em pastas -dev separadas, nunca no seu perfil real.",
+    "preview": "PREVIEW",
+    "previewHint": "Versão de teste: guarda o próprio progresso, ajustes e chaves, separados do seu KataBox Arch real."
   },
   "nav": {
     "label": "Principal",

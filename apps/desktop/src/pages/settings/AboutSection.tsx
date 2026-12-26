@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
+import { PREVIEW } from "@/lib/build";
 import { describeError } from "@/lib/errors";
 import { useLessonIndex } from "@/lib/queries";
 
@@ -182,7 +183,7 @@ export function AboutBody() {
       <dl className="space-y-3">
         <Line label={t("settings.version")}>
           <span className="flex items-center gap-2 pt-1 font-mono" data-testid="about-version">
-            {a?.version ?? "…"}
+            {PREVIEW ?? a?.version ?? "…"}
             {a?.dev_data && <Badge className="bg-dev-badge text-dev-badge-foreground">{t("app.devData")}</Badge>}
           </span>
         </Line>

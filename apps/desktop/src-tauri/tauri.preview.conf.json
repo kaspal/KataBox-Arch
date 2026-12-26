@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "KataBox Arch Preview",
+  "version": "1.0.0-preview.1",
+  "identifier": "dev.katabox.arch.preview",
+  "mainBinaryName": "katabox-arch-preview",
+  "app": {
+    "windows": [
+      {
+        "title": "KataBox Arch Preview",
+        "visible": false,
+        "width": 1280,
+        "height": 800,
+        "minWidth": 960,
+        "minHeight": 600,
+        "dragDropEnabled": false
+      }
+    ]
+  },
+  "bundle": {
+    "targets": ["nsis"],
+    "icon": [
+      "icons/preview/32x32.png",
+      "icons/preview/128x128.png",
+      "icons/preview/128x128@2x.png",
+      "icons/preview/icon.icns",
+      "icons/preview/icon.ico"
+    ],
+    "shortDescription": "Private test build of KataBox Arch",
+    "windows": {
+      "nsis": {
+        "installerIcon": "icons/preview/icon.ico",
+        "uninstallerIcon": "icons/preview/icon.ico",
+        "installerHooks": null
+      }
+    }
+  }
+}

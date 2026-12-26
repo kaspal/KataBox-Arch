@@ -2,7 +2,9 @@
   "app": {
     "skipToContent": "Saltar al contenido",
     "devData": "DATOS DEV",
-    "devDataHint": "Compilación de desarrollo: los datos van en carpetas -dev aparte, nunca en tu perfil real."
+    "devDataHint": "Compilación de desarrollo: los datos van en carpetas -dev aparte, nunca en tu perfil real.",
+    "preview": "PREVIEW",
+    "previewHint": "Versión de prueba: guarda su propio progreso, sus ajustes y sus claves, aparte de tu KataBox Arch real."
   },
   "nav": {
     "label": "Principal",

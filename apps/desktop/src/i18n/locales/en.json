@@ -2,7 +2,9 @@
   "app": {
     "skipToContent": "Skip to content",
     "devData": "DEV DATA",
-    "devDataHint": "Development build: data lives in separate -dev folders, never in your real profile."
+    "devDataHint": "Development build: data lives in separate -dev folders, never in your real profile.",
+    "preview": "PREVIEW",
+    "previewHint": "Test build: it keeps its own progress, settings and keys, apart from your real KataBox Arch."
   },
   "nav": {
     "label": "Main",

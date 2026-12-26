@@ -8,12 +8,17 @@ use std::fmt;
 use std::sync::Mutex;
 
 /// The keychain service name. Debug builds use their own, so a dev run never reads or replaces
-/// the installed app's key (plan D4).
-pub const KEYRING_SERVICE: &str = if cfg!(debug_assertions) {
+/// the installed app's key (plan D4); so does KataBox Arch Preview (feature `preview`).
+pub const KEYRING_SERVICE: &str = if cfg!(feature = "preview") {
+    PREVIEW_SERVICE
+} else if cfg!(debug_assertions) {
     "dev.katabox.arch-dev"
 } else {
-    "dev.katabox.arch"
+    REAL_SERVICE
 };
+// scripts/preview-build.mjs reads these two and refuses a build where they are equal.
+const REAL_SERVICE: &str = "dev.katabox.arch";
+const PREVIEW_SERVICE: &str = "dev.katabox.arch.preview";
 
 /// The longest key accepted.
 pub const MAX_KEY_LEN: usize = 512;
@@ -223,7 +228,9 @@ mod tests {
     fn dev_builds_use_their_own_service() {
         assert_eq!(
             KEYRING_SERVICE,
-            if cfg!(debug_assertions) {
+            if cfg!(feature = "preview") {
+                "dev.katabox.arch.preview"
+            } else if cfg!(debug_assertions) {
                 "dev.katabox.arch-dev"
             } else {
                 "dev.katabox.arch"
