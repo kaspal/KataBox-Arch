@@ -5,7 +5,7 @@
 import { describe, expect, it } from "vitest";
 import type { Design, StoryStep } from "@/bindings";
 import { CARD_H, CARD_W } from "@/solve/store";
-import { designBounds, fitBox } from "@/solve/compare/DesignView";
+import { designBounds, fitBox } from "@/solve/geometry/bounds";
 import { FRAME_MARGIN, MIN_READABLE_ZOOM, stepViewport, visibleArea } from "@/tour/Player";
 import stories from "@/test/fixtures/stories.json";
 

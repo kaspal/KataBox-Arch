@@ -103,7 +103,12 @@ fn a_busy_database_without_a_cache_gets_one_and_works_less() {
     }
     let fix = fixed(&c);
     assert_eq!(fix.kind, QuietFixKind::AddCache);
-    let cache = fix.design.nodes.iter().find(|n| n.kind == K::Cache).unwrap();
+    let cache = fix
+        .design
+        .nodes
+        .iter()
+        .find(|n| n.kind == K::Cache)
+        .unwrap();
     assert!(
         fix.design
             .edges
@@ -111,7 +116,12 @@ fn a_busy_database_without_a_cache_gets_one_and_works_less() {
             .any(|e| e.from == "app" && e.to == cache.id && e.protocol == P::Query)
     );
     let after = quiet(&fix.design);
-    assert!(util(&after, "db") < before / 2, "{} → {}", before, util(&after, "db"));
+    assert!(
+        util(&after, "db") < before / 2,
+        "{} → {}",
+        before,
+        util(&after, "db")
+    );
 }
 
 #[test]
@@ -127,7 +137,12 @@ fn a_lone_database_is_said_with_what_its_loss_costs_and_a_replica_answers_it() {
     }
     let fix = fixed(&c);
     assert_eq!(fix.kind, QuietFixKind::AddReplica);
-    assert!(fix.design.edges.iter().any(|e| e.protocol == P::Replicate && e.from == "db"));
+    assert!(
+        fix.design
+            .edges
+            .iter()
+            .any(|e| e.protocol == P::Replicate && e.from == "db")
+    );
     // With the copy in place the same loss no longer stops the design, so there is no tip.
     assert_eq!(quiet(&fix.design).tip, None);
 }
@@ -163,8 +178,18 @@ fn a_slow_job_the_user_waits_for_moves_behind_a_queue() {
     }
     let fix = fixed(&c);
     assert_eq!(fix.kind, QuietFixKind::AddQueue);
-    let q = fix.design.nodes.iter().find(|n| n.kind == K::Queue).unwrap();
-    let has = |a: &str, b: &str, p: P| fix.design.edges.iter().any(|e| e.from == a && e.to == b && e.protocol == p);
+    let q = fix
+        .design
+        .nodes
+        .iter()
+        .find(|n| n.kind == K::Queue)
+        .unwrap();
+    let has = |a: &str, b: &str, p: P| {
+        fix.design
+            .edges
+            .iter()
+            .any(|e| e.from == a && e.to == b && e.protocol == p)
+    };
     assert!(has("app", &q.id, P::Publish) && has(&q.id, "job", P::Consume));
     assert!(!has("app", "job", P::Http));
 }
@@ -176,14 +201,23 @@ fn a_sound_design_gets_no_tip_and_a_broken_one_no_answer() {
     let c = quiet(&d);
     assert_eq!(c.tip, None);
     assert!(c.cost_month > 0.0);
-    assert_eq!(c.busiest.as_ref().map(|b| b.util), c.loads.iter().map(|l| l.util).max());
+    assert_eq!(
+        c.busiest.as_ref().map(|b| b.util),
+        c.loads.iter().map(|l| l.util).max()
+    );
     // Nothing leads from a client to a service: there is nothing to measure.
-    assert_eq!(check(&Design::empty("e", "e"), &registry(), None, &|| false), None);
+    assert_eq!(
+        check(&Design::empty("e", "e"), &registry(), None, &|| false),
+        None
+    );
 }
 
 #[test]
 fn a_problem_gets_the_fact_and_never_a_tip() {
-    let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../../content/problems/url-shortener");
+    let dir = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../content/problems/url-shortener"
+    );
     let def: ProblemDef =
         toml::from_str(&std::fs::read_to_string(format!("{dir}/problem.toml")).unwrap()).unwrap();
     let raw = std::fs::read_to_string(format!("{dir}/naive.kbarch")).unwrap();
@@ -240,6 +274,10 @@ fn time_on_the_largest_design() {
     for (name, p) in [("problem", Some(&def)), ("sandbox", None)] {
         let t = std::time::Instant::now();
         let c = check(&d, &registry(), p, &|| false);
-        println!("{name}: {} ms, some {}", t.elapsed().as_millis(), c.is_some());
+        println!(
+            "{name}: {} ms, some {}",
+            t.elapsed().as_millis(),
+            c.is_some()
+        );
     }
 }

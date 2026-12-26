@@ -1,27 +1,55 @@
 // What the two pairs of hands on one design share: where a point on screen is in the design, how
 // to move the camera, and the ways the wires take (drawn by the diagram, touched in the 2D view).
-import { createContext, useContext, useSyncExternalStore } from "react";
-import type { Design, Point } from "@/bindings";
+import { createContext, useContext, useRef, useSyncExternalStore } from "react";
+import type { Design, Node, Point } from "@/bindings";
 import type { Flow } from "@/flow/flow";
-import { along, toSvg } from "@/flow/route";
+import { along, toSvg, track } from "@/flow/route";
 import { CARD_H, CARD_W } from "@/solve/store";
 
 export const GRID = 8;
-/** "Fit the design" never zooms out past this in 2D: names stay readable (F5). */
-export const FIT_MIN_ZOOM = 0.8;
-/** Room kept free for what floats over the canvas: the hint and the views above, the zoom and the legend below. */
-const ROOM = { top: 84, bottom: 72, side: 48 };
+/** "Fit the design" never zooms out past this in 2D: names stay readable (F5; the diagram keeps
+ * its text at reading size while the parts get smaller). */
+export const FIT_MIN_ZOOM = 0.55;
+/** On a big screen a small design may grow this far past its real size. */
+export const FIT_MAX_ZOOM = 1.6;
+/** A view this big (px) shows a design at its real size at most; a larger one lets it grow. */
+const REAL = { w: 1400, h: 800 };
+/** Room kept free for what floats over the canvas: the hint and the views above, the zoom and what the
+ * quiet check says below (less in a low view, where that leaves nothing for the design). */
+const ROOM = { top: 84, bottom: 132, low: 60, side: 48 };
 type Box = { x: number; y: number; w: number; h: number };
-/** The 2D viewport that shows a whole design at its real size or smaller, never below the readable zoom. */
+/** The 2D viewport that shows a whole design never below the readable zoom; it grows past
+ * its real size only when the view is large.  */
 export function frameFlat(doc: Pick<Design, "nodes" | "groups" | "notes">, w: number, h: number) {
   const boxes: Box[] = [...doc.nodes.map((n) => ({ ...n.position, w: CARD_W, h: CARD_H })), ...[...doc.groups, ...doc.notes].map((g) => ({ ...g.position, ...g.size }))];
   if (!boxes.length || !w || !h) return null;
   const x0 = Math.min(...boxes.map((b) => b.x)), y0 = Math.min(...boxes.map((b) => b.y)), x1 = Math.max(...boxes.map((b) => b.x + b.w)), y1 = Math.max(...boxes.map((b) => b.y + b.h));
-  const wide = Math.max(1, w - 2 * ROOM.side), high = Math.max(1, h - ROOM.top - ROOM.bottom);
-  const zoom = Math.min(1, Math.max(FIT_MIN_ZOOM, Math.min(wide / (x1 - x0), high / (y1 - y0))));
+  const bottom = h < 480 ? ROOM.low : ROOM.bottom, wide = Math.max(1, w - 2 * ROOM.side), high = Math.max(1, h - ROOM.top - bottom);
+  const most = Math.min(FIT_MAX_ZOOM, Math.max(1, Math.min(w / REAL.w, h / REAL.h)));
+  const zoom = Math.min(most, Math.max(FIT_MIN_ZOOM, Math.min(wide / (x1 - x0), high / (y1 - y0))));
   // What does not fit at that zoom starts where it can be read from: its top.
   const y = (y1 - y0) * zoom > high ? ROOM.top - y0 * zoom : ROOM.top + high / 2 - ((y0 + y1) / 2) * zoom;
   return { zoom, x: w / 2 - ((x0 + x1) / 2) * zoom, y };
+}
+/** The parts as they were, while only their places change: names and words need no new look then. */
+export function useUnmoved(nodes: readonly Node[]): readonly Node[] {
+  const kept = useRef(nodes), was = kept.current;
+  if (was !== nodes && !(was.length === nodes.length && nodes.every((n, i) => n === was[i] || (n.id === was[i]!.id && n.kind === was[i]!.kind && n.flavour === was[i]!.flavour && n.label === was[i]!.label && n.props === was[i]!.props)))) kept.current = nodes;
+  return kept.current;
+}
+
+/** Turn a list into elements, and give the same element back for an item that has not changed. */
+export function keeper<T extends { id: string }, E>(make: (item: T, selected: boolean) => E): (items: readonly T[], selected: ReadonlySet<string>) => E[] {
+  let kept = new Map<T, { on: boolean; made: E }>();
+  return (items, selected) => {
+    const next: typeof kept = new Map(), out = items.map((item) => {
+      const on = selected.has(item.id), had = kept.get(item), entry = had && had.on === on ? had : { on, made: make(item, on) };
+      next.set(item, entry);
+      return entry.made;
+    });
+    kept = next;
+    return out;
+  };
 }
 export const snapTo = (v: number) => Math.round(v / GRID) * GRID;
 
@@ -38,6 +66,8 @@ export type Way = { d: string; mid: Point };
 export class Ways {
   private flow: Flow | null = null;
   private made = new Map<string, Way | null>();
+  /** A wire that stayed where it was keeps its text. */
+  private byPath = new WeakMap<object, Way>();
   private listeners = new Set<() => void>();
   attach(flow: Flow | null) {
     this.flow = flow;
@@ -55,9 +85,14 @@ export class Ways {
   get(id: string): Way | null {
     let way = this.made.get(id);
     if (way === undefined) {
-      const track = this.flow?.wayOf(id) ?? null, spot: [number, number, number, number] = [0, 0, 0, 0];
-      if (track) along(track, 0.5, spot);
-      way = track && { d: toSvg(track), mid: { x: spot[0], y: spot[1] } };
+      const path = this.flow?.pathOf(id) ?? null;
+      way = path && (this.byPath.get(path) ?? null);
+      if (path && !way) {
+        const spot: [number, number, number, number] = [0, 0, 0, 0], line = track(path);
+        along(line, 0.5, spot);
+        way = { d: toSvg(line), mid: { x: spot[0], y: spot[1] } };
+        this.byPath.set(path, way);
+      }
       this.made.set(id, way);
     }
     return way;

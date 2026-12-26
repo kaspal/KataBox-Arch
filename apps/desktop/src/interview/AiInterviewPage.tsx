@@ -17,7 +17,7 @@ import { queryKeys, useAiConfig, useProblemBrief, useProblems, useSubmissions } 
 import { uiLang } from "@/ai/lang";
 import { AiError, AiSetupNotice, RubricBars } from "@/ai/parts";
 import { aiReady, newRequestId } from "@/ai/useAiRequest";
-import { VerdictChip } from "@/solve/problem/ResultsDialog";
+import { VerdictChip } from "@/solve/problem/VerdictChip";
 import { clock } from "./interviewStore";
 import { PHASES, useAiInterview } from "./aiInterview";
 

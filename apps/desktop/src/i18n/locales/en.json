@@ -889,16 +889,10 @@
     "clock": "{{t}} s of {{total}} s",
     "timeline": "Run timeline",
     "scrub": "Simulated time",
-    "inject": "Inject",
-    "injectOn": "On {{name}}",
-    "injectSelect": "Select a card to break it",
-    "injectKill": "Kill it",
-    "injectSlow": "Slow it down (+200 ms for 10 s)",
-    "injectFlush": "Flush it (empty the cache)",
     "injectTraffic": "Triple the traffic for 10 s",
     "chaos": {
-      "kill": "A card dies at {{at}} s",
-      "latency": "A card slows down at {{at}} s",
+      "kill": "A part dies at {{at}} s",
+      "latency": "A part slows down at {{at}} s",
       "partition": "A zone is cut off at {{at}} s",
       "traffic": "Traffic changes at {{at}} s",
       "flush": "A cache is emptied at {{at}} s",
@@ -912,25 +906,65 @@
       "finished": "The run has finished. The Metrics tab has the results."
     },
     "sequence": "Sequence",
-    "sequenceLabel": "Show the request sequence of this run"
+    "sequenceLabel": "Show the request sequence of this run",
+    "goal": "goal {{ms}}",
+    "fromStart": "Run it again",
+    "whatIf": {
+      "title": "What if",
+      "traffic": "Three times the traffic",
+      "kill": "{{name}} dies",
+      "killHint": "Stop this part now. Select another part to try it there.",
+      "slow": "{{name}} slows down",
+      "slowHint": "200 ms more for each request, for 10 s. Select another part to try it there.",
+      "flush": "{{name}} is emptied",
+      "flushHint": "Everything it holds is thrown away at once."
+    },
+    "line": {
+      "downFail": "{{name}} is down: {{fails}} of requests fail",
+      "downFine": "{{name}} is down, and requests still get answers",
+      "fails": "{{fails}} of requests fail",
+      "slow": "Slower than the goal",
+      "full": "{{name}} is full",
+      "hot": "{{name}} is close to its limit",
+      "calm": "Everything runs well",
+      "within": "Everything within its goals"
+    },
+    "story": {
+      "down": "{{name}} is down. Requests that need it fail, unless another copy takes over.",
+      "full": "{{name}} cannot keep up. Waiting in line: {{queue}}. When the line is full, new requests are refused.",
+      "hot": "{{name}} is {{util}}% busy. From 85% on, requests start to wait.",
+      "cache": "{{name}} answers part of the requests by itself. Those never reach the parts behind it.",
+      "calm": "{{name}} is the busiest part, at {{util}}%. There is room left.",
+      "idle": "No requests have arrived yet."
+    }
   },
   "metrics": {
     "empty": "Run the design to see live metrics.",
-    "p95": "p95 latency",
     "p99": "p99 latency",
-    "throughput": "Throughput",
     "errorRate": "Error rate",
-    "cost": "Monthly cost",
-    "perMonth": "/month",
     "lastSecond": "Latency, throughput and errors cover the last simulated second. Cost is per month at this run's average load, at list prices: no free tiers, discounts or data transfer.",
-    "busiest": "Busiest components",
+    "busiest": "Busiest parts",
     "down": "down",
     "sampled": "Simulating {{pct}}% of requests; counts are scaled back up.",
-    "p95Trend": "p95 latency per second",
     "stale": "Stale reads",
     "availability": "Availability",
     "retried": "Retries",
-    "costTest": "The cost is for the test “{{name}}”."
+    "costTest": "The cost is for the test “{{name}}”.",
+    "goals": "Goals",
+    "now": "Right now",
+    "slowest": "Slowest 1 in 20",
+    "orLess": "{{what}}, {{limit}} or less",
+    "failed": "Failed requests",
+    "atMost": "{{limit}} at most",
+    "lastSecondShort": "in the last second",
+    "rps": "Requests a second",
+    "peak": "{{rps}} at the problem's peak",
+    "costMonth": "Cost a month",
+    "budget": "{{usd}} or less",
+    "listPrices": "at list prices",
+    "happening": "What is happening",
+    "readPart": "Read about this part",
+    "perMonth": "/month"
   },
   "breaking": {
     "title": "Breaking point",
@@ -1035,7 +1069,6 @@
     "best": "Your best on this problem: {{score}}",
     "summary": "{{passed}} of {{total}} tests passed; the design costs {{cost}} a month.",
     "firstSolve": "Solved! The editorial is now in the Brief tab.",
-    "replay": "Replay at failure",
     "verdict": {
       "accepted": "Accepted",
       "dropped_requests": "Dropped requests",
@@ -1048,12 +1081,28 @@
       "queue_overflow": "{{name}} overflowed its queue from {{at}} s.",
       "down": "{{name}} was down from {{at}} s."
     },
-    "stuck": "Stuck?",
+    "stuck": "What to try",
     "retried_one": "{{n}} attempt failed and was retried: not an error, since the message was still delivered or kept.",
     "retried_other": "{{n}} attempts failed and were retried: not errors, since the messages were still delivered or kept.",
     "costNote": "Monthly cost at the load of “{{test}}”, at list prices: no free tiers, discounts or data transfer.",
     "lost": "{{n}} messages lost (limit {{limit}})",
-    "exportReplay": "Export replay"
+    "exportReplay": "Export replay",
+    "passed": "{{passed}} of {{total}} tests passed",
+    "head": {
+      "all": "Every test passed",
+      "some": "{{passed}} of {{total}} tests passed",
+      "invalid": "This design cannot run yet"
+    },
+    "back": "Back to the design",
+    "next": "Next problem",
+    "tests": "Tests",
+    "watch": "Watch the test “{{name}}”",
+    "wasHidden": "Was hidden",
+    "wasSeen": "You could see this one",
+    "failShare": "{{pct}} fail",
+    "replayOf": "Replay of a test",
+    "kept": "Passed: it stayed within every limit.",
+    "numbers": "All its numbers"
   },
   "compare": {
     "open": "Compare with reference",
@@ -1499,17 +1548,6 @@
     }
   },
   "live": {
-    "title": "Live results",
-    "checks": "Live checks",
-    "p95": "p95 latency",
-    "availability": "availability",
-    "hotSpot": "Hot spot",
-    "hotBusy": "{{name}} at {{util}}%: the busiest card, past 85%.",
-    "hotCalm": "{{name}} is the busiest card, at {{util}}%.",
-    "cost": "Cost",
-    "thisDesign": "this design",
-    "budget": "budget",
-    "perMonth": "${{cost}} / mo",
     "ok": "meets the target",
     "miss": "misses the target"
   },
@@ -1756,20 +1794,15 @@
     "link": "Share link"
   },
   "why": {
-    "title": "Why this verdict",
-    "failed": "Failed",
     "p95": "p95 {{got}}, over the {{limit}} limit",
     "p99": "p99 {{got}}, over the {{limit}} limit",
     "errors": "{{got}} of requests failed, over the {{limit}} limit",
     "availability": "available {{got}} of the time, under {{limit}}",
     "lost": "{{got}} messages lost",
-    "card": "{{name}} gave way from {{at}} s.",
     "show": "Show the moment ({{at}} s)",
     "compareTitle": "Compared with your previous run",
-    "test": "Test",
     "before": "Previous run",
     "after": "This run",
-    "to": "then",
     "cardDiff": "What changed",
     "noChange": "The same design.",
     "change": {
@@ -1777,7 +1810,8 @@
       "removed": "Removed",
       "changed": "Changed"
     },
-    "costWaterfall": "Where the cost moved (per month)"
+    "costWaterfall": "Where the cost moved (per month)",
+    "notRun": "not run"
   },
   "data": {
     "title": "Data",
@@ -1979,15 +2013,15 @@
   },
   "sequence": {
     "title": "Request sequence",
-    "description": "Each request type's path through this design in the run of {{run}}: the hops of its first request that succeeded, with mean times over the whole run.",
+    "description": "The way one request takes through this design in the run \"{{run}}\". The times are the averages of the whole run.",
     "loading": "Replaying the run…",
     "type": "Request type",
-    "steps": "Hops of {{type}}",
+    "steps": "Steps of {{type}}",
     "hop": "{{from}} → {{to}}: {{net}} on the network",
     "hopAsync": "{{from}} → {{to}} (no one waits): {{net}} on the network",
     "at": "{{ms}} at {{card}}",
     "none": "No {{type}} request succeeded in this run, so there is no path to show.",
-    "legend": "Solid arrows are calls, labelled with their network time; dashed arrows going back are answers; dashed arrows going forward wait for no answer. The bar on a lifeline is the time a card spent on the request, queue and service.",
+    "legend": "Orange goes out, with the time it spent on the network. Blue dots are the answer coming back. Green is a message: nobody waits for it. The thick bar is the time the part itself needed, waiting included.",
     "sandboxRead": "Read",
     "sandboxWrite": "Write",
     "explainStep": "Explain step"

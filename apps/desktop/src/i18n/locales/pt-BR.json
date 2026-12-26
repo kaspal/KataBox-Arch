@@ -889,16 +889,10 @@
     "clock": "{{t}} s de {{total}} s",
     "timeline": "Linha do tempo da execução",
     "scrub": "Tempo simulado",
-    "inject": "Injetar",
-    "injectOn": "Em {{name}}",
-    "injectSelect": "Selecione um cartão para quebrá-lo",
-    "injectKill": "Derrubar",
-    "injectSlow": "Deixar lento (+200 ms por 10 s)",
-    "injectFlush": "Esvaziar (limpar o cache)",
     "injectTraffic": "Triplicar o tráfego por 10 s",
     "chaos": {
-      "kill": "Um cartão cai aos {{at}} s",
-      "latency": "Um cartão fica lento aos {{at}} s",
+      "kill": "Uma peça cai aos {{at}} s",
+      "latency": "Uma peça fica lenta aos {{at}} s",
       "partition": "Uma zona fica isolada aos {{at}} s",
       "traffic": "O tráfego muda aos {{at}} s",
       "flush": "Um cache é esvaziado aos {{at}} s",
@@ -912,25 +906,65 @@
       "finished": "A execução terminou. A aba Métricas tem os resultados."
     },
     "sequence": "Sequência",
-    "sequenceLabel": "Mostrar a sequência de requisições desta execução"
+    "sequenceLabel": "Mostrar a sequência de requisições desta execução",
+    "goal": "meta {{ms}}",
+    "fromStart": "Executar de novo",
+    "whatIf": {
+      "title": "E se",
+      "traffic": "Três vezes o tráfego",
+      "kill": "{{name}} cai",
+      "killHint": "Pare esta peça agora. Selecione outra para testar nela.",
+      "slow": "{{name}} fica lento",
+      "slowHint": "200 ms a mais por requisição, por 10 s. Selecione outra peça para testar nela.",
+      "flush": "{{name}} é esvaziado",
+      "flushHint": "Tudo o que ele guarda é apagado de uma vez."
+    },
+    "line": {
+      "downFail": "{{name}} caiu: {{fails}} das requisições falham",
+      "downFine": "{{name}} caiu, e as requisições ainda têm resposta",
+      "fails": "{{fails}} das requisições falham",
+      "slow": "Mais lento que a meta",
+      "full": "{{name}} está cheio",
+      "hot": "{{name}} está perto do limite",
+      "calm": "Tudo vai bem",
+      "within": "Tudo dentro das metas"
+    },
+    "story": {
+      "down": "{{name}} caiu. As requisições que precisam dele falham, a menos que outra cópia assuma.",
+      "full": "{{name}} não dá conta. Na fila: {{queue}}. Quando a fila enche, as novas requisições são recusadas.",
+      "hot": "{{name}} está {{util}}% ocupado. A partir de 85%, as requisições começam a esperar.",
+      "cache": "{{name}} responde parte das requisições sozinho. Elas não chegam às peças atrás dele.",
+      "calm": "{{name}} é a peça mais ocupada, com {{util}}%. Ainda há folga.",
+      "idle": "Nenhuma requisição chegou ainda."
+    }
   },
   "metrics": {
     "empty": "Execute o design para ver as métricas ao vivo.",
-    "p95": "Latência p95",
     "p99": "Latência p99",
-    "throughput": "Vazão",
     "errorRate": "Taxa de erro",
-    "cost": "Custo mensal",
-    "perMonth": "/mês",
     "lastSecond": "Latência, vazão e erros cobrem o último segundo simulado. O custo é por mês na carga média desta execução, a preços de tabela: sem níveis gratuitos, descontos ou transferência de dados.",
-    "busiest": "Componentes mais ocupados",
+    "busiest": "Peças mais ocupadas",
     "down": "fora do ar",
     "sampled": "Simulando {{pct}}% das requisições; as contagens são escaladas de volta.",
-    "p95Trend": "Latência p95 por segundo",
     "stale": "Leituras desatualizadas",
     "availability": "Disponibilidade",
     "retried": "Novas tentativas",
-    "costTest": "O custo é do teste “{{name}}”."
+    "costTest": "O custo é do teste “{{name}}”.",
+    "goals": "Metas",
+    "now": "Agora",
+    "slowest": "A mais lenta de cada 20",
+    "orLess": "{{what}}, {{limit}} ou menos",
+    "failed": "Requisições com falha",
+    "atMost": "{{limit}} no máximo",
+    "lastSecondShort": "no último segundo",
+    "rps": "Requisições por segundo",
+    "peak": "{{rps}} no pico do problema",
+    "costMonth": "Custo por mês",
+    "budget": "{{usd}} ou menos",
+    "listPrices": "a preço de tabela",
+    "happening": "O que está acontecendo",
+    "readPart": "Ler sobre esta peça",
+    "perMonth": "/mês"
   },
   "breaking": {
     "title": "Ponto de ruptura",
@@ -1035,7 +1069,6 @@
     "best": "Seu melhor neste problema: {{score}}",
     "summary": "{{passed}} de {{total}} testes aprovados; o design custa {{cost}} por mês.",
     "firstSolve": "Resolvido! A solução comentada agora está na aba Enunciado.",
-    "replay": "Repetir no momento da falha",
     "verdict": {
       "accepted": "Aceito",
       "dropped_requests": "Requisições descartadas",
@@ -1048,12 +1081,28 @@
       "queue_overflow": "{{name}} transbordou a fila a partir de {{at}} s.",
       "down": "{{name}} ficou fora do ar a partir de {{at}} s."
     },
-    "stuck": "Travou?",
+    "stuck": "O que tentar",
     "retried_one": "{{n}} tentativa falhou e ganhou uma nova tentativa: não é um erro, pois a mensagem ainda foi entregue ou mantida.",
     "retried_other": "{{n}} tentativas falharam e ganharam novas tentativas: não são erros, pois as mensagens ainda foram entregues ou mantidas.",
     "costNote": "Custo mensal na carga de “{{test}}”, a preços de tabela: sem níveis gratuitos, descontos ou transferência de dados.",
     "lost": "{{n}} mensagens perdidas (limite {{limit}})",
-    "exportReplay": "Exportar replay"
+    "exportReplay": "Exportar replay",
+    "passed": "{{passed}} de {{total}} testes aprovados",
+    "head": {
+      "all": "Todos os testes passaram",
+      "some": "{{passed}} de {{total}} testes passaram",
+      "invalid": "Este design ainda não pode rodar"
+    },
+    "back": "Voltar ao design",
+    "next": "Próximo problema",
+    "tests": "Testes",
+    "watch": "Ver o teste “{{name}}”",
+    "wasHidden": "Estava oculto",
+    "wasSeen": "Este você podia ver",
+    "failShare": "{{pct}} falha",
+    "replayOf": "Replay de um teste",
+    "kept": "Passou: ficou dentro de todos os limites.",
+    "numbers": "Todos os números"
   },
   "compare": {
     "open": "Comparar com a referência",
@@ -1499,17 +1548,6 @@
     }
   },
   "live": {
-    "title": "Resultados ao vivo",
-    "checks": "Verificações ao vivo",
-    "p95": "Latência p95",
-    "availability": "disponibilidade",
-    "hotSpot": "Ponto quente",
-    "hotBusy": "{{name}} em {{util}}%: o cartão mais ocupado, acima de 85%.",
-    "hotCalm": "{{name}} é o cartão mais ocupado, em {{util}}%.",
-    "cost": "Custo",
-    "thisDesign": "este design",
-    "budget": "orçamento",
-    "perMonth": "${{cost}} / mês",
     "ok": "atinge a meta",
     "miss": "não atinge a meta"
   },
@@ -1756,20 +1794,15 @@
     "link": "Link para compartilhar"
   },
   "why": {
-    "title": "Por que este veredito",
-    "failed": "Falhou",
     "p95": "p95 de {{got}}, acima do limite de {{limit}}",
     "p99": "p99 de {{got}}, acima do limite de {{limit}}",
     "errors": "{{got}} das requisições falharam, acima do limite de {{limit}}",
     "availability": "disponível {{got}} do tempo, abaixo de {{limit}}",
     "lost": "{{got}} mensagens perdidas",
-    "card": "{{name}} cedeu a partir de {{at}} s.",
     "show": "Ver o momento ({{at}} s)",
     "compareTitle": "Comparado com a sua execução anterior",
-    "test": "Teste",
     "before": "Execução anterior",
     "after": "Esta execução",
-    "to": "depois",
     "cardDiff": "O que mudou",
     "noChange": "O mesmo design.",
     "change": {
@@ -1777,7 +1810,8 @@
       "removed": "Removido",
       "changed": "Alterado"
     },
-    "costWaterfall": "Onde o custo mudou (por mês)"
+    "costWaterfall": "Onde o custo mudou (por mês)",
+    "notRun": "não executado"
   },
   "data": {
     "title": "Dados",
@@ -1979,15 +2013,15 @@
   },
   "sequence": {
     "title": "Sequência de uma requisição",
-    "description": "O caminho de cada tipo de requisição por este design na execução de {{run}}: os saltos da primeira requisição que teve sucesso, com tempos médios de toda a execução.",
+    "description": "O caminho de uma requisição por este design na execução \"{{run}}\". Os tempos são as médias de toda a execução.",
     "loading": "Repetindo a execução…",
     "type": "Tipo de requisição",
-    "steps": "Saltos de {{type}}",
+    "steps": "Passos de {{type}}",
     "hop": "{{from}} → {{to}}: {{net}} na rede",
     "hopAsync": "{{from}} → {{to}} (ninguém espera): {{net}} na rede",
     "at": "{{ms}} em {{card}}",
     "none": "Nenhuma requisição de {{type}} teve sucesso nesta execução, então não há caminho para mostrar.",
-    "legend": "Setas contínuas são chamadas, com seu tempo de rede; setas tracejadas que voltam são respostas; setas tracejadas que avançam não esperam resposta. A barra numa linha de vida é o tempo que um cartão gastou com a requisição, entre fila e serviço.",
+    "legend": "O laranja vai, com o tempo que passou na rede. Os pontos azuis são a resposta que volta. O verde é uma mensagem: ninguém espera por ela. A barra grossa é o tempo que a própria parte precisou, com a espera incluída.",
     "sandboxRead": "Leitura",
     "sandboxWrite": "Escrita",
     "explainStep": "Passo explicado"

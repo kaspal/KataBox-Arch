@@ -4,12 +4,9 @@
 // rule table either way, and everything works from the keyboard.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Maximize, Minus, Plus } from "lucide-react";
-import type { ComponentKind, Flavour, Point, Protocol, Registry } from "@/bindings";
+import type { ComponentKind, Flavour, Node, Point, Protocol, Registry } from "@/bindings";
 import { useAiFocus } from "@/ai/focus";
-import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import type { Flow } from "@/flow/flow";
 import { FlowView } from "@/flow/FlowView";
 import { Legend, travelsIn } from "@/flow/Legend";
@@ -21,16 +18,20 @@ import { registerCanvasAdd, type AddRequest } from "@/solve/bridge";
 import { FlatHands } from "@/solve/canvas/FlatHands";
 import { IsoHands, type Connect } from "@/solve/canvas/IsoHands";
 import { useLoads } from "@/solve/canvas/loads";
-import { FIT_MIN_ZOOM, GRID, frameFlat, isTyping, snapTo, Ways, WaysContext, type Hands } from "@/solve/canvas/shared";
+import { FIT_MIN_ZOOM, GRID, frameFlat, isTyping, snapTo, useUnmoved, Ways, WaysContext, type Hands } from "@/solve/canvas/shared";
 import { CanvasContext, useCanvas } from "@/solve/context";
 import { copiesOf, diagramOf, flowWords } from "@/solve/diagram";
 import { EmptyCanvas } from "@/solve/EmptyCanvas";
 import { FloatingPicker } from "@/solve/FloatingPicker";
 import { cycle, nearestInDirection, type Direction, type Placed } from "@/solve/keyboardWiring";
 import { usePulse } from "@/solve/problem/runHistory";
+import { ZoomControls } from "@/solve/canvas/ZoomControls";
 import { TipBar } from "@/solve/quiet/TipBar";
 import { defaultProps, flavourName, kindName, kindSpec } from "@/solve/registry";
-import { onFrame, useRun } from "@/solve/run/runStore";
+import { isActive, onFrame, useRun } from "@/solve/run/runStore";
+import { useProblemMode } from "@/solve/problem/context";
+import { ReplayCard } from "@/solve/problem/ReplayCard";
+import { WhatIf } from "@/solve/run/WhatIf";
 import { useTelemetry } from "@/solve/run/telemetry";
 import { CARD_H, CARD_W, NOTE_SIZE, ZONE_SIZE, useEditor } from "@/solve/store";
 import { useCanvasView, type CanvasView } from "@/solve/view";
@@ -116,8 +117,9 @@ function CanvasInner({ ways }: { ways: Ways }) {
 
   // --- Names ------------------------------------------------------------------------
   // Screen-reader names (M7.1): "Primary, PostgreSQL SQL Database, 3 instances".
+  const named = useUnmoved(doc.nodes);
   const names = useMemo(() => {
-    const byId = new Map(doc.nodes.map((n) => [n.id, n])), wires = new Map(doc.edges.map((e) => [e.id, e]));
+    const byId = new Map(named.map((n) => [n.id, n])), wires = new Map(doc.edges.map((e) => [e.id, e]));
     const short = (id: string) => {
       const n = byId.get(id);
       return n ? n.label.trim() || flavourName(t, n.flavour) : id;
@@ -135,7 +137,7 @@ function CanvasInner({ ways }: { ways: Ways }) {
         return e ? t("canvas.edgeAria", { protocol: t(`protocol.${e.protocol}`), from: short(e.from), to: short(e.to) }) : id;
       },
     };
-  }, [doc.nodes, doc.edges, registry, t]);
+  }, [named, doc.edges, registry, t]);
 
   // --- The picture --------------------------------------------------------------------
   const check = useMemo(() => (connect?.target ? checkWire(wiring, doc.nodes, doc.edges, connect.from, connect.target) : null), [connect, wiring, doc.nodes, doc.edges]);
@@ -144,7 +146,10 @@ function CanvasInner({ ways }: { ways: Ways }) {
   const density = useRootSetting("packets", "normal", PACKET_DENSITIES), reduced = useReducedMotion();
   const status = useRun((s) => s.status), info = useRun((s) => s.info), live = status !== "idle" && info !== null;
   const rates = useTelemetry((s) => (reduced ? s.edgeRates : null));
-  const loads = useLoads();
+  const running = isActive(status), problem = useProblemMode();
+  const all = useLoads();
+  // The people using the system are not a part that can be busy.
+  const loads = useMemo(() => all && Object.fromEntries(Object.entries(all).filter(([id]) => doc.nodes.some((n) => n.id === id && n.kind !== "client"))), [all, doc.nodes]);
   const rings = useMemo(() => {
     const r: Record<string, RingState> = {};
     for (const id of marked) r[id] = "mark";
@@ -156,20 +161,30 @@ function CanvasInner({ ways }: { ways: Ways }) {
     }
     return r;
   }, [marked, pulsing, selection, connect, check]);
-  const base = useMemo(() => {
-    const copies = (n: (typeof doc.nodes)[number]) => copiesOf({ props: { ...defaultProps(kindSpec(registry, n.kind), n.flavour), ...n.props } });
+  const still = useMemo(() => {
+    const copies = (n: Node) => copiesOf({ props: { ...defaultProps(kindSpec(registry, n.kind), n.flavour), ...n.props } });
     const range = (g: (typeof doc.groups)[number]) => {
       if (!g.scaling) return "";
       const p = { ...defaultProps(kindSpec(registry, "autoscale"), g.scaling.flavour), ...g.scaling.props };
       return `${String(p.min_instances)}–${String(p.max_instances)} · ${flavourName(t, g.scaling.flavour)}`;
     };
-    const d = diagramOf(t, { nodes: doc.nodes, edges: doc.edges, groups: doc.groups, notes: doc.notes });
+    const d = diagramOf(t, { nodes: [...named], edges: doc.edges, groups: doc.groups, notes: doc.notes });
     return {
       ...d,
-      parts: d.parts.map((p, i) => ({ ...p, copies: copies(doc.nodes[i]!) })),
+      parts: d.parts.map((p, i) => ({ ...p, copies: copies(named[i]!) })),
       zones: d.zones!.map((z, i) => ({ ...z, label: [z.label.trim(), t(`canvas.zone.${doc.groups[i]!.kind}`), range(doc.groups[i]!)].filter(Boolean).join(" · ") })),
     };
-  }, [doc.nodes, doc.edges, doc.groups, doc.notes, registry, t]);
+  }, [named, doc.edges, doc.groups, doc.notes, registry, t]);
+  const base = useMemo(
+    () => ({
+      ...still,
+      parts: still.parts.map((p, i) => {
+        const at = doc.nodes[i]!.position, x = at.x + CARD_W / 2, y = at.y + CARD_H / 2;
+        return p.x === x && p.y === y ? p : { ...p, x, y };
+      }),
+    }),
+    [still, doc.nodes],
+  );
   const diagram = useMemo(() => {
     const compact = new Intl.NumberFormat(i18n.language, { notation: "compact", maximumFractionDigits: 1 });
     const wire = (w: FlowWire): FlowWire => {
@@ -438,13 +453,14 @@ function CanvasInner({ ways }: { ways: Ways }) {
       }} />}
 
       <div className="pointer-events-none absolute inset-x-4 top-4 z-10 flex items-start justify-between gap-3">
-        {(!empty || connect) && <p className="hidden rounded-xl bg-card px-4 py-2.5 text-sm font-semibold shadow-card @lg:block" data-testid="canvas-hint">{hint}</p>}
+        {problem?.results ? <ReplayCard results={problem.results} /> : <WhatIf registry={registry} />}
+        {!running && !problem?.results && (!empty || connect) && <p className="hidden rounded-xl bg-card px-4 py-2.5 text-sm font-semibold shadow-card @lg:block" data-testid="canvas-hint">{hint}</p>}
         <ViewToggle view={view} />
       </div>
       <div className="pointer-events-none absolute inset-x-4 bottom-4 z-10 flex flex-col gap-3">
         <div className="flex items-end justify-between gap-3">
           <ZoomControls zoom={zoom} hands={hands} />
-          {!empty && <Legend show={travelsIn(diagram, live)} className={cn("hidden rounded-xl bg-card px-3 py-2 shadow-card", flat ? "@3xl:mr-44 @3xl:flex" : "@xl:flex")} />}
+          {!empty && !running && status !== "finished" && <Legend show={travelsIn(diagram, live)} className={cn("hidden rounded-xl bg-card px-3 py-2 shadow-card", flat ? "@3xl:mr-44 @3xl:flex" : "@xl:flex")} />}
         </div>
         <TipBar />
       </div>
@@ -494,30 +510,5 @@ function ViewToggle({ view }: { view: CanvasView }) {
         {t("settings.viewValue.edit")}
       </ToggleGroupItem>
     </ToggleGroup>
-  );
-}
-
-const STEP = 1.25;
-function ZoomControls({ zoom, hands }: { zoom: number; hands: Hands | null }) {
-  const { t } = useTranslation();
-  const one = (label: string, icon: React.ReactNode, act: () => void) => (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <Button variant="ghost" size="icon-sm" aria-label={label} onClick={act}>
-          {icon}
-        </Button>
-      </TooltipTrigger>
-      <TooltipContent>{label}</TooltipContent>
-    </Tooltip>
-  );
-  return (
-    <div className="pointer-events-auto flex items-center gap-0.5 rounded-xl bg-card p-1 shadow-card" data-testid="zoom-controls">
-      {one(t("canvas.zoomOut"), <Minus aria-hidden className="size-4" />, () => hands?.zoomBy(1 / STEP))}
-      <span className="min-w-12 text-center font-mono text-xs" aria-live="off">
-        {Math.round(zoom * 100)}%
-      </span>
-      {one(t("canvas.zoomIn"), <Plus aria-hidden className="size-4" />, () => hands?.zoomBy(STEP))}
-      {one(t("canvas.fit"), <Maximize aria-hidden className="size-4" />, () => hands?.fit())}
-    </div>
   );
 }

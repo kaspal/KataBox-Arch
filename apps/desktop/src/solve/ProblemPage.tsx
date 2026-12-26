@@ -1,6 +1,6 @@
 // /problems/$id: the Sandbox layout with a problem. The draft autosaves; Submit judges the
-// design on every test (Rust) and opens the results; "Replay at failure" plays that test from
-// just before its bottleneck appeared, with the card selected.
+// design on every test (Rust) and shows the results beside the canvas, which replays a test: the
+// first one that failed, from just before its bottleneck appeared, with that part marked.
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
@@ -16,9 +16,8 @@ import { describeError } from "@/lib/errors";
 import { contentLang, pick } from "@/lib/lang";
 import { queryKeys, refreshDaily, useProblemBrief } from "@/lib/queries";
 import { ProblemContext } from "@/solve/problem/context";
-import { ResultsDialog } from "@/solve/problem/ResultsDialog";
 import { usePulse, useRunHistory } from "@/solve/problem/runHistory";
-import { useRun } from "@/solve/run/runStore";
+import { simKey, useRun } from "@/solve/run/runStore";
 import { SandboxPage } from "@/solve/SandboxPage";
 import { docJson, newId, SCHEMA_VERSION, toDesign, useEditor } from "@/solve/store";
 
@@ -47,7 +46,8 @@ export function ProblemPage() {
   const qc = useQueryClient();
   const report = useReportError();
   const [submitting, setSubmitting] = useState(false);
-  const [result, setResult] = useState<SubmitResult | null>(null);
+  const [last, setLast] = useState<{ result: SubmitResult; key: string } | null>(null);
+  const [open, setOpen] = useState(false), [playing, setPlaying] = useState<string | null>(null);
   const loaded = useRef<string | null>(null);
   const es = i18n.language.startsWith("es");
   const lang = contentLang(i18n.language);
@@ -124,7 +124,11 @@ export function ProblemPage() {
       const r = await api.submitDesign(id, judged, localDay());
       // A8.3: the run compare looks back one judged run.
       useRunHistory.getState().record(id, { design: judged, judgement: r.judgement });
-      setResult(r);
+      setLast({ result: r, key: simKey(judged) });
+      setOpen(true);
+      // Show the first thing that went wrong; a design that passed everything replays its first test.
+      const tests = r.judgement.tests.filter((x) => x.verdict !== "invalid_design"), first = tests.find((x) => x.verdict !== "accepted" && x.replay_at_s !== null) ?? tests.find((x) => x.verdict !== "accepted") ?? tests[0];
+      if (first) replay(first);
       refreshDaily(qc);
       await Promise.all([
         qc.invalidateQueries({ queryKey: queryKeys.brief(id) }),
@@ -142,15 +146,31 @@ export function ProblemPage() {
   };
 
   const replay = (test: TestResult) => {
-    setResult(null);
+    setPlaying(test.id);
     const run = useRun.getState();
     run.setProblemTest({ problem_id: id, test_id: test.id });
-    if (test.bottleneck) {
-      useEditor.getState().setSelection([test.bottleneck.node]);
-      usePulse.getState().pulse(test.bottleneck.node);
-    }
+    useEditor.getState().setSelection(test.bottleneck ? [test.bottleneck.node] : []);
+    if (test.bottleneck) usePulse.getState().pulse(test.bottleneck.node);
     run.start(toDesign(useEditor.getState()), { startS: test.replay_at_s ?? 0 }).catch(report);
   };
+  const close = () => {
+    setOpen(false);
+    setPlaying(null);
+    useRun.getState().stop();
+  };
+  // Results are of one design: when it changes, they make room for the editor again.
+  const edited = useEditor((s) => last !== null && simKey(toDesign(s)) !== last.key);
+  useEffect(() => {
+    if (!edited) return;
+    setOpen(false);
+    setPlaying(null);
+  }, [edited]);
+  // Another problem on the same page starts without the last one's results.
+  useEffect(() => {
+    setLast(null);
+    setOpen(false);
+    setPlaying(null);
+  }, [id]);
 
   if (brief.error) {
     return (
@@ -168,9 +188,17 @@ export function ProblemPage() {
     );
   }
   return (
-    <ProblemContext.Provider value={{ id, brief: brief.data, submitting, submit: () => void submit() }}>
+    <ProblemContext.Provider
+      value={{
+        id,
+        brief: brief.data,
+        submitting,
+        submit: () => void submit(),
+        results: open && last ? { result: last.result, playing, replay, close } : null,
+        reopen: last && !open && !edited ? () => setOpen(true) : null,
+      }}
+    >
       <SandboxPage />
-      <ResultsDialog result={result} onClose={() => setResult(null)} onReplay={replay} />
     </ProblemContext.Provider>
   );
 }

@@ -3,7 +3,7 @@
 // with each hop's mean network latency and the time at the card it reaches. Rust replays the
 // same run headless with hop recording on. Opened from the run controls and the lesson player;
 // rendered once by the Shell.
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { create } from "zustand";
@@ -16,9 +16,10 @@ import { contentLang, pick } from "@/lib/lang";
 import { queryKeys } from "@/lib/queries";
 import { describeError } from "@/lib/errors";
 import { formatMs } from "@/lib/format";
-import { SceneView } from "@/scenes/SceneView";
+import { cn } from "@/lib/utils";
 import { sceneName } from "@/solve/registry";
-import { layoutSequence, sequenceScene, type SeqCard } from "@/solve/run/sequenceScene";
+import { layoutSequence } from "@/solve/run/sequenceLayout";
+import { SequencePicture, type SeqCard } from "@/solve/run/SequencePicture";
 
 /** A9.3: the cards an Explain step points at, for one request type: its hops are marked. */
 export type SequenceMark = { typeId: string; nodes: string[] };
@@ -44,6 +45,7 @@ const sourceKey = (s: SequenceSource) => JSON.stringify(s);
 export function SequenceDialog() {
   const { t, i18n } = useTranslation();
   const request = useSequence((s) => s.request);
+  const [at, setAt] = useState<SequenceHop | null>(null);
   const typeId = useSequence((s) => s.typeId);
   const mark = useSequence((s) => s.mark);
   const setTypeId = (id: string) => useSequence.setState({ typeId: id });
@@ -69,11 +71,6 @@ export function SequenceDialog() {
   const layout = useMemo(() => (current ? layoutSequence(current.hops) : null), [current]);
   const marked = useMemo(() => (current && mark && mark.typeId === current.id ? mark.nodes : null), [current, mark]);
   const fmt = (ms: number) => formatMs(i18n.language, ms);
-  const uiLang = i18n.language;
-  const scene = useMemo(
-    () => (layout ? sequenceScene(layout, cards, (ms) => formatMs(uiLang, ms), marked ? (hop) => hopMarked(hop, marked) : undefined) : null),
-    [layout, cards, uiLang, marked],
-  );
   const name = (id: string) => cards.get(id)?.name ?? id;
   const lang = contentLang(i18n.language);
   const typeName = (id: string) => {
@@ -92,7 +89,7 @@ export function SequenceDialog() {
 
   return (
     <Dialog open={!!request} onOpenChange={(open) => !open && closeSequence()}>
-      <DialogContent className="max-w-4xl" data-testid="sequence-dialog">
+      <DialogContent className="flex max-h-[88vh] flex-col sm:max-w-5xl" data-testid="sequence-dialog">
         <DialogHeader>
           <DialogTitle>{t("sequence.title")}</DialogTitle>
           <DialogDescription>{t("sequence.description", { run: runName })}</DialogDescription>
@@ -122,22 +119,25 @@ export function SequenceDialog() {
             {t("sequence.none", { type: typeName(current.id) })}
           </p>
         )}
-        {current && current.hops.length > 0 && scene && (
+        {current && current.hops.length > 0 && layout && (
           <>
-            <SceneView scene={scene} view="2d" className="h-80 w-full rounded-lg border bg-card" testId="sequence-stage" />
-            <ol className="max-h-40 space-y-0.5 overflow-auto text-sm" aria-label={t("sequence.steps", { type: typeName(current.id) })} data-testid="sequence-steps">
+            <SequencePicture layout={layout} cards={cards} fmt={fmt} marked={marked ? (hop) => hopMarked(hop, marked) : undefined} at={at} onAt={setAt} />
+            <ol className="max-h-44 min-h-16 shrink-0 space-y-0.5 overflow-auto text-sm" aria-label={t("sequence.steps", { type: typeName(current.id) })} data-testid="sequence-steps">
               {current.hops.map((hop, i) => {
                 const on = marked !== null && hopMarked(hop, marked);
                 return (
-                  <li key={i} className={on ? "rounded bg-accent font-mono text-xs font-semibold" : "font-mono text-xs"} data-ai-mark={on || undefined}>
-                    {on && (
-                      <span className="mr-1 inline-flex items-center gap-0.5 font-sans">
-                        <Sparkles aria-hidden className="size-3" style={{ color: "var(--stage-accent)" }} />
-                        {t("sequence.explainStep")}
-                      </span>
-                    )}
-                    {t(hop.is_async ? "sequence.hopAsync" : "sequence.hop", { from: name(hop.from), to: name(hop.to), net: fmt(hop.net_ms) })}
-                    {hop.at_ms != null && ` · ${t("sequence.at", { card: name(hop.to), ms: fmt(hop.at_ms) })}`}
+                  <li key={i} className={cn("flex gap-2.5 rounded-lg px-2 py-1", on && "bg-accent font-semibold", hop === at && "bg-accent")} onPointerEnter={() => setAt(hop)} onPointerLeave={() => setAt(null)} data-ai-mark={on || undefined}>
+                    <span aria-hidden className="w-5 shrink-0 text-right font-mono text-muted-foreground">{i + 1}</span>
+                    <span>
+                      {on && (
+                        <span className="mr-1 inline-flex items-center gap-0.5">
+                          <Sparkles aria-hidden className="size-3" style={{ color: "var(--stage-accent)" }} />
+                          {t("sequence.explainStep")}
+                        </span>
+                      )}
+                      {t(hop.is_async ? "sequence.hopAsync" : "sequence.hop", { from: name(hop.from), to: name(hop.to), net: fmt(hop.net_ms) })}
+                      {hop.at_ms != null && ` · ${t("sequence.at", { card: name(hop.to), ms: fmt(hop.at_ms) })}`}
+                    </span>
                   </li>
                 );
               })}

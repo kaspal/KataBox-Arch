@@ -18,7 +18,7 @@ import { api } from "@/lib/api";
 import { queryKeys, useDrills, useEstimateStatuses, useHistory, useProblems, useProgress, useSamples, useTradeOff } from "@/lib/queries";
 import { TradeOffChart } from "@/solve/problem/TradeOffChart";
 import { contentLang, pick } from "@/lib/lang";
-import { VerdictChip } from "@/solve/problem/ResultsDialog";
+import { VerdictChip } from "@/solve/problem/VerdictChip";
 import type { HistoryItem, Verdict } from "@/bindings";
 import { cn } from "@/lib/utils";
 import { BadgesSection } from "@/pages/Badges";

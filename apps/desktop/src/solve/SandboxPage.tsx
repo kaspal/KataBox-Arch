@@ -26,7 +26,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useRegistry } from "@/lib/queries";
 import { parseLayout, useCanvasViewPref, useLessonRecorder, useRunLength, useSetting, useSnap, type SandboxLayout } from "@/lib/settings";
-import { LiveStrip } from "@/solve/run/LiveStrip";
 import { useCanvasView } from "@/solve/view";
 import { Canvas } from "@/solve/Canvas";
 import { isTyping } from "@/solve/canvas/shared";
@@ -35,9 +34,11 @@ import { displayName, useFileActions } from "@/solve/files";
 import { InspectorPanel } from "@/solve/InspectorPanel";
 import { LibraryPanel, LibraryStrip } from "@/solve/LibraryPanel";
 import { useProblemMode } from "@/solve/problem/context";
+import { ResultsHeader } from "@/solve/problem/ResultsHeader";
+import { ResultsPanel } from "@/solve/problem/ResultsPanel";
 import { useQuiet, useQuietCheck } from "@/solve/quiet/quietStore";
 import { RunControls } from "@/solve/run/RunControls";
-import { Timeline } from "@/solve/run/Timeline";
+import { RunDeck } from "@/solve/run/RunDeck";
 import { isActive, simKey, useRun } from "@/solve/run/runStore";
 import { startTelemetry } from "@/solve/run/telemetry";
 import { redo, toDesign, undo, useDirty, useEditor } from "@/solve/store";
@@ -64,10 +65,17 @@ function SubmitButton() {
   const problem = useProblemMode();
   if (!problem) return null;
   return (
+    <>
+      {problem.reopen && (
+        <Button variant="secondary" onClick={problem.reopen}>
+          {t("results.title")}
+        </Button>
+      )}
     <Button size="lg" onClick={problem.submit} disabled={problem.submitting}>
       {problem.submitting ? <Loader2 aria-hidden className="size-4 animate-spin motion-reduce:animate-none" /> : <Send aria-hidden className="size-4" />}
       {problem.submitting ? t("sandbox.judging") : t("sandbox.submit")}
     </Button>
+    </>
   );
 }
 
@@ -272,11 +280,18 @@ function Workspace({ registry }: { registry: Registry }) {
   const hasCards = useEditor((s) => s.doc.nodes.length > 0);
   const [wanted, setWanted] = useState<boolean | null>(null);
   const roomy = useRoomy();
-  const folded = hasCards && !(wanted ?? roomy);
+  // Beside results there is nothing to add: the canvas and the results have the window.
+  const results = problemMode?.results ?? null;
+  const folded = !!results || (hasCards && !(wanted ?? roomy));
+  // The canvas has another size with and without them: show the whole design again.
+  const showing = !!results;
+  useEffect(() => {
+    if (showing) useEditor.getState().requestFit();
+  }, [showing]);
   return (
     <div ref={row} className="flex min-h-0 flex-1 px-6 pb-6">
-      {folded && <LibraryStrip registry={registry} onOpen={() => setWanted(true)} />}
-      <ResizablePanelGroup orientation="horizontal" className="min-h-0 flex-1" style={OPEN} onLayoutChanged={folded ? undefined : saveLayout} key={folded ? "folded" : "open"}>
+      {folded && !results && <LibraryStrip registry={registry} onOpen={() => setWanted(true)} />}
+      <ResizablePanelGroup orientation="horizontal" className="min-h-0 flex-1" style={OPEN} onLayoutChanged={folded ? undefined : saveLayout} key={results ? "results" : folded ? "folded" : "open"}>
         {!folded && (
           <>
             <ResizablePanel id="library" style={OPEN} defaultSize={wide("library", 268)} minSize={190} maxSize="35" groupResizeBehavior="preserve-pixel-size">
@@ -286,18 +301,23 @@ function Workspace({ registry }: { registry: Registry }) {
           </>
         )}
         <ResizablePanel id="canvas" minSize="30">
-          <section aria-label={t("canvas.label")} className="flex h-full flex-col overflow-hidden rounded-3xl bg-canvas [.hc_&]:border [.hc_&]:border-card-line">
+          <section aria-label={t("canvas.label")} className="flex h-full flex-col overflow-hidden rounded-3xl bg-background [.hc_&]:border [.hc_&]:border-card-line">
             <div className="min-h-0 flex-1">
               <Canvas registry={registry} />
             </div>
-            <LiveStrip />
-            <Timeline />
+            <RunDeck />
           </section>
         </ResizablePanel>
         <ResizableHandle className={GAP} onPointerDown={pull} onKeyDown={pull} />
-        <ResizablePanel id="inspector" style={OPEN} defaultSize={wide("inspector", window.innerWidth < 1100 ? 256 : 312)} minSize={230} maxSize="40" groupResizeBehavior="preserve-pixel-size">
-          <InspectorPanel registry={registry} />
-        </ResizablePanel>
+        {results ? (
+          <ResizablePanel id="results" style={OPEN} defaultSize={window.innerWidth < 1100 ? 320 : 392} minSize={300} maxSize="50" groupResizeBehavior="preserve-pixel-size">
+            <ResultsPanel results={results} />
+          </ResizablePanel>
+        ) : (
+          <ResizablePanel id="inspector" style={OPEN} defaultSize={wide("inspector", window.innerWidth < 1100 ? 256 : 312)} minSize={230} maxSize="40" groupResizeBehavior="preserve-pixel-size">
+            <InspectorPanel registry={registry} />
+          </ResizablePanel>
+        )}
       </ResizablePanelGroup>
     </div>
   );
@@ -336,11 +356,11 @@ function Recorder() {
 
 export function SandboxPage() {
   const registry = useRegistry();
-  const problemId = useProblemMode()?.id ?? null;
+  const mode = useProblemMode(), problemId = mode?.id ?? null, results = mode?.results;
   return (
     <div className="relative flex h-full min-h-0 flex-col" data-testid="sandbox">
       <Recorder />
-      <Toolbar />
+      {results ? <ResultsHeader results={results} /> : <Toolbar />}
       {problemId && <InterviewBar problemId={problemId} />}
       {problemId && <AiInterviewPanel problemId={problemId} />}
       {registry.data ? (

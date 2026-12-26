@@ -4,12 +4,12 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ConnectionMode, MiniMap, ReactFlow, ReactFlowProvider, useReactFlow, type Connection, type Edge as RFEdge, type EdgeChange, type EdgeTypes, type NodeChange, type NodeTypes } from "@xyflow/react";
 import { useTranslation } from "react-i18next";
-import type { Point } from "@/bindings";
+import type { Edge, Group, Node, Note, Point } from "@/bindings";
 import type { Flow } from "@/flow/flow";
 import { reducedMotion } from "@/lib/motion";
 import { useCanvas } from "@/solve/context";
 import { PartNode, type PartFlowNode } from "@/solve/canvas/PartNode";
-import { FIT_MIN_ZOOM, GRID, frameFlat, type Hands } from "@/solve/canvas/shared";
+import { FIT_MIN_ZOOM, GRID, frameFlat, keeper, type Hands } from "@/solve/canvas/shared";
 import { WireEdge, type WireFlowEdge } from "@/solve/canvas/WireEdge";
 import { ConnectionLine } from "@/solve/edges/ConnectionLine";
 import { NoteNode, type NoteFlowNode } from "@/solve/nodes/NoteNode";
@@ -109,9 +109,11 @@ function Inner({ flow, snapping, shown, names, onReady, onZoom, onWire }: Props)
   }, [ready, rf, onReady, frame]);
 
   const selected = useMemo(() => new Set(selection), [selection]);
-  const nodes = useMemo<FlowNode[]>(
-    () => [
-      ...doc.groups.map((g): ZoneFlowNode => ({
+  // A part that is dragged changes; its neighbours keep their elements and are not drawn again.
+  const parts = useMemo(() => keeper((n: Node, on: boolean): PartFlowNode => ({ id: n.id, type: "component", position: n.position, data: { node: n }, selected: on, ...BOX, measured: BOX, ariaLabel: names.part(n.id) })), [names]);
+  const zones = useMemo(
+    () =>
+      keeper((g: Group, on: boolean): ZoneFlowNode => ({
         id: g.id,
         type: "zone",
         position: g.position,
@@ -122,11 +124,15 @@ function Inner({ flow, snapping, shown, names, onReady, onZoom, onWire }: Props)
         style: { width: g.size.w, height: g.size.h },
         className: "kb-zone",
         dragHandle: ".kb-zone-handle",
-        selected: selected.has(g.id),
+        selected: on,
         zIndex: g.kind === "region" ? -2 : -1,
         ariaLabel: `${t(`canvas.zone.${g.kind}`)} ${g.label}`.trim(),
       })),
-      ...doc.notes.map((n): NoteFlowNode => ({
+    [t],
+  );
+  const notes = useMemo(
+    () =>
+      keeper((n: Note, on: boolean): NoteFlowNode => ({
         id: n.id,
         type: "note",
         position: n.position,
@@ -135,14 +141,14 @@ function Inner({ flow, snapping, shown, names, onReady, onZoom, onWire }: Props)
         height: n.size.h,
         measured: { width: n.size.w, height: n.size.h },
         style: { width: n.size.w, height: n.size.h },
-        selected: selected.has(n.id),
+        selected: on,
         ariaLabel: t("canvas.noteAria", { text: n.text.slice(0, 60) }),
       })),
-      ...doc.nodes.map((n): PartFlowNode => ({ id: n.id, type: "component", position: n.position, data: { node: n }, selected: selected.has(n.id), ...BOX, measured: BOX, ariaLabel: names.part(n.id) })),
-    ],
-    [doc.groups, doc.notes, doc.nodes, selected, registry, t, names],
+    [registry, t],
   );
-  const edges = useMemo<WireFlowEdge[]>(() => doc.edges.map((e) => ({ id: e.id, source: e.from, target: e.to, type: "wire", data: { protocol: e.protocol }, selected: selected.has(e.id), ariaLabel: names.wire(e.id) })), [doc.edges, selected, names]);
+  const nodes = useMemo<FlowNode[]>(() => [...zones(doc.groups, selected), ...notes(doc.notes, selected), ...parts(doc.nodes, selected)], [doc.groups, doc.notes, doc.nodes, selected, zones, notes, parts]);
+  const wires = useMemo(() => keeper((e: Edge, on: boolean): WireFlowEdge => ({ id: e.id, source: e.from, target: e.to, type: "wire", data: { protocol: e.protocol }, selected: on, ariaLabel: names.wire(e.id) })), [names]);
+  const edges = useMemo(() => wires(doc.edges, selected), [doc.edges, selected, wires]);
 
   const onNodesChange = useCallback(
     (changes: NodeChange<FlowNode>[]) => {

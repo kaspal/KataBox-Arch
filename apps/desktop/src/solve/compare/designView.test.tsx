@@ -3,7 +3,8 @@ import { act, render, screen } from "@testing-library/react";
 import { REGISTRY } from "@/test/fakeApi";
 import { ONE } from "@/test/fakeSamples";
 import { useTelemetry } from "@/solve/run/telemetry";
-import { DesignView, fitBox } from "@/solve/compare/DesignView";
+import { DesignView } from "@/solve/compare/DesignView";
+import { fitBox } from "@/solve/geometry/bounds";
 import "@/i18n";
 
 afterEach(() => useTelemetry.setState({ byId: {}, edgeRates: {} }));
