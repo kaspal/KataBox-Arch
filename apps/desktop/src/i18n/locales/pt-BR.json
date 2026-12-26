@@ -2717,5 +2717,64 @@
       "line_one": "Uma requisição espera em {{at}}.",
       "line_other": "{{count}} requisições esperam em {{at}}."
     }
+  },
+  "practice": {
+    "title": "Prática",
+    "intro": "Tarefas curtas com sistemas vivos. Cada resposta mostra o que faz.",
+    "unavailable": "Esta tarefa não está disponível",
+    "kinds": "Tipo de prática",
+    "place": "{{n}} de {{total}}",
+    "progress": "{{done}} de {{total}} feitas",
+    "done": "Feita",
+    "new": "Nova",
+    "best": "Melhor: {{right}} de {{total}}",
+    "questions": "{{count}} perguntas",
+    "about": {
+      "fix": "Um sistema está com problemas. Tente uma mudança e veja o que ela faz.",
+      "weak": "Tudo parece saudável, e uma peça não está. Aponte para ela e conserte.",
+      "finish": "Falta uma peça. Escolha a que vai no espaço vazio.",
+      "check": "Oito perguntas sobre um módulo, cada vez em outra ordem."
+    },
+    "next": {
+      "fix": "Próximo incidente",
+      "weak": "Próximo ponto fraco",
+      "finish": "Próximo design",
+      "check": "Próxima revisão"
+    },
+    "state": {
+      "fix": {
+        "open": "Com problemas",
+        "done": "Resolvido"
+      },
+      "weak": {
+        "open": "Ponto fraco",
+        "done": "Consertado"
+      },
+      "finish": {
+        "open": "Falta uma peça",
+        "done": "Completo"
+      }
+    },
+    "verdict": {
+      "fixed": "Resolvido.",
+      "fits": "É isso.",
+      "helps": "Melhor, mas ainda com problemas.",
+      "same": "Não ajuda.",
+      "worse": "Pior.",
+      "costs": "Funciona, mas tem um preço."
+    },
+    "allDone": "Tudo feito aqui",
+    "later": "Deixar para depois",
+    "point": "Clique na peça com defeito, no desenho ou aqui.",
+    "notHere": "Não é esta.",
+    "found": "Você achou.",
+    "mend": "O que você muda?",
+    "tryPart": "Tente outra peça",
+    "triedIt": "Tentada",
+    "replay": "A queda inteira, passo a passo",
+    "replayOpen": "Ver a repetição completa",
+    "canvas": "No canvas",
+    "fixYourself": "Conserte você mesmo",
+    "try": "Tente outra coisa"
   }
 }

@@ -2717,5 +2717,64 @@
       "line_one": "One request waits at {{at}}.",
       "line_other": "{{count}} requests wait at {{at}}."
     }
+  },
+  "practice": {
+    "title": "Practice",
+    "intro": "Short tasks on living systems. Every answer plays what it does.",
+    "unavailable": "This task is unavailable",
+    "kinds": "Kind of practice",
+    "place": "{{n}} of {{total}}",
+    "progress": "{{done}} of {{total}} done",
+    "done": "Done",
+    "new": "New",
+    "best": "Best {{right}} of {{total}}",
+    "questions": "{{count}} questions",
+    "about": {
+      "fix": "A system is in trouble. Try a change and watch what it does.",
+      "weak": "All looks healthy, and one part is not. Point at it, then mend it.",
+      "finish": "One place is empty. Choose the part that belongs there.",
+      "check": "Eight questions about one module, in a new order each time."
+    },
+    "next": {
+      "fix": "Next incident",
+      "weak": "Next weak point",
+      "finish": "Next design",
+      "check": "Next check"
+    },
+    "state": {
+      "fix": {
+        "open": "In trouble",
+        "done": "Fixed"
+      },
+      "weak": {
+        "open": "Weak point",
+        "done": "Mended"
+      },
+      "finish": {
+        "open": "One part missing",
+        "done": "Complete"
+      }
+    },
+    "verdict": {
+      "fixed": "Fixed.",
+      "fits": "That is it.",
+      "helps": "Better, but not fixed.",
+      "same": "No help.",
+      "worse": "Worse.",
+      "costs": "It works, at a price."
+    },
+    "allDone": "All done here",
+    "later": "Leave it for later",
+    "point": "Click the part at fault in the picture, or here.",
+    "notHere": "Not this one.",
+    "found": "Found it.",
+    "mend": "What do you change?",
+    "tryPart": "Try another part",
+    "triedIt": "Tried",
+    "replay": "The whole outage, step by step",
+    "replayOpen": "Watch the full replay",
+    "canvas": "On the canvas",
+    "fixYourself": "Fix it yourself",
+    "try": "Try something else"
   }
 }

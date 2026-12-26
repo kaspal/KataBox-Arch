@@ -15,6 +15,8 @@ export function QuizRun({
   onEnd,
   again,
   after,
+  onAt,
+  foot,
   children,
 }: {
   /** `lesson:<id>` or `check:<id>`. */
@@ -26,6 +28,10 @@ export function QuizRun({
   again: () => void;
   /** Under an answered question. */
   after?: (q: LessonQuestion, r: QuizResult) => React.ReactNode;
+  /** The question now on screen, counted from 0. */
+  onAt?: (at: number) => void;
+  /** The buttons under the result. */
+  foot?: React.ReactNode;
   /** Under the result. */
   children?: React.ReactNode;
 }) {
@@ -38,10 +44,13 @@ export function QuizRun({
     // Once, when the last answer is in.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [results.length === total]);
-  const next = () => setAt(at + 1);
+  const next = () => {
+    setAt(at + 1);
+    onAt?.(at + 1);
+  };
   if (finished || !q || n === undefined)
     return (
-      <PanelBody scrollKey="end">
+      <PanelBody scrollKey="end" foot={foot}>
         <div className="space-y-6 pt-5" data-testid="quiz-end">
           <div role="status">
             <p className="font-mono text-[40px] leading-none font-semibold">

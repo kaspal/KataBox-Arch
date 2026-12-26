@@ -14,6 +14,7 @@ import { Shell } from "@/app/Shell";
 import { Home } from "@/pages/Home";
 import { Broken, NotFound } from "@/pages/Lost";
 import { Progress, validProgressSearch } from "@/pages/ProgressPage";
+import type { TaskKind } from "@/bindings";
 import { ProblemsPage, validProblemsSearch } from "@/pages/Problems";
 import { Settings, validSettingsSearch } from "@/pages/Settings";
 import { validSamplesSearch } from "@/tour/samplesSearch";
@@ -31,6 +32,18 @@ const routeTree = rootRoute.addChildren([
     getParentRoute: () => rootRoute,
     path: "/learn/$id",
     component: lazyRouteComponent(() => import("@/lessons/LessonPage"), "LessonPage"),
+  }),
+  // Practice of the lessons: `?kind=fix|weak|finish|check`, and one task.
+  createRoute({
+    getParentRoute: () => rootRoute,
+    path: "/practice",
+    validateSearch: (s: Record<string, unknown>): { kind?: TaskKind } => (["fix", "weak", "finish", "check"].includes(s.kind as string) ? { kind: s.kind as TaskKind } : {}),
+    component: lazyRouteComponent(() => import("@/practice/PracticePage"), "PracticePage"),
+  }),
+  createRoute({
+    getParentRoute: () => rootRoute,
+    path: "/practice/$id",
+    component: lazyRouteComponent(() => import("@/practice/TaskPage"), "TaskPage"),
   }),
   // U6: `?tags=a,b` filters by topic.
   createRoute({ getParentRoute: () => rootRoute, path: "/problems", validateSearch: validProblemsSearch, component: ProblemsPage }),

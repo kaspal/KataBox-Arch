@@ -636,6 +636,14 @@ pub fn lesson_docs(
     Ok(out)
 }
 
+/// The tasks in the order their modules are read.
+fn tasks_in_order(all: &Lessons) -> impl Iterator<Item = &Task> {
+    let place = |t: &Task| all.modules.iter().position(|m| m.id == t.module);
+    let mut tasks: Vec<&Task> = all.tasks.values().collect();
+    tasks.sort_by_key(|t| place(t));
+    tasks.into_iter()
+}
+
 pub fn index_of(all: &Lessons) -> LessonIndex {
     LessonIndex {
         modules: all.modules.clone(),
@@ -656,9 +664,7 @@ pub fn index_of(all: &Lessons) -> LessonIndex {
                 parts: l.links.parts.clone(),
             })
             .collect(),
-        tasks: all
-            .tasks
-            .values()
+        tasks: tasks_in_order(all)
             .map(|t| TaskEntry {
                 id: t.id.clone(),
                 kind: t.kind,
