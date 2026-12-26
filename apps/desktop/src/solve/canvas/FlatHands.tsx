@@ -90,7 +90,9 @@ function Inner({ flow, snapping, shown, names, room, onReady, onZoom, onWire }: 
     if (!ready || !el) return;
     let was = [el.clientWidth, el.clientHeight];
     const again = cameraAgain(left, store().viewport, store().doc, was[0]!, was[1]!, room());
-    if (left?.whole && left.viewport === store().viewport) framed.current = store().doc;
+    const at = store().viewport, whole = frameFlat(store().doc, was[0]!, was[1]!, room());
+    // Shown whole when it closed, or framed by the canvas for this very opening.
+    if ((left?.whole && left.viewport === at) || (whole && Math.hypot(whole.x - at.x, whole.y - at.y) < 2 && Math.abs(whole.zoom - at.zoom) < 0.001)) framed.current = store().doc;
     if (again) void rf.setViewport(again);
     const ro = new ResizeObserver(() => {
       const now = [el.clientWidth, el.clientHeight], vp = rf.getViewport();
