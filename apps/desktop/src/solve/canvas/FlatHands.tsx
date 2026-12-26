@@ -72,6 +72,8 @@ function Inner({ flow, snapping, shown, names, onReady, onZoom, onWire }: Props)
   // A design that was just framed is framed again at a new size (the panels settle while a page
   // opens). After that, what was in the middle stays in the middle, as in the Iso view.
   const framed = useRef<typeof doc | null>(null);
+  // Only what is drawn counts: the design also keeps where the camera is.
+  const same = (a: typeof doc | null, b: typeof doc) => !!a && a.nodes === b.nodes && a.groups === b.groups && a.notes === b.notes;
   const frame = useCallback((duration = 0) => {
     const { doc: d } = store(), el = host.current, vp = el && frameFlat(d, el.clientWidth, el.clientHeight);
     framed.current = d;
@@ -84,7 +86,7 @@ function Inner({ flow, snapping, shown, names, onReady, onZoom, onWire }: Props)
     const ro = new ResizeObserver(() => {
       const now = [el.clientWidth, el.clientHeight], vp = rf.getViewport();
       if (was[0] && now[0] && (was[0] !== now[0] || was[1] !== now[1])) {
-        if (framed.current === store().doc) frame();
+        if (same(framed.current, store().doc)) frame();
         else void rf.setViewport({ ...vp, x: vp.x + (now[0]! - was[0]!) / 2, y: vp.y + (now[1]! - was[1]!) / 2 });
       }
       was = now;

@@ -67,13 +67,15 @@ export function MetricsPanel() {
     .slice(0, 4)
     .map(([id, x]) => ({ id, util: x.util, down: x.down }));
   const p95 = percentileLabel(t, "p95", judged);
+  // Where every request fails there is no answer to time.
+  const answered = frame.p95Ms > 0 || frame.errorRate < 1;
 
   return (
     <div className="divide-y divide-border [&>section]:py-5 [&>section:first-child]:pt-0" data-testid="metrics">
       <section aria-label={t(nfr ? "metrics.goals" : "metrics.now")}>
         <Title>{t(nfr ? "metrics.goals" : "metrics.now")}</Title>
         <ul className="mt-1">
-          <Goal name={judged === "response" ? t("metrics.slowest") : p95} limit={nfr ? t("metrics.orLess", { what: p95, limit: formatMs(i18n.language, nfr.p95_ms) }) : p95} value={formatMs(i18n.language, frame.p95Ms)} ok={nfr ? frame.p95Ms <= nfr.p95_ms : null} testId="metric-p95" />
+          <Goal name={judged === "response" ? t("metrics.slowest") : p95} limit={nfr ? t("metrics.orLess", { what: p95, limit: formatMs(i18n.language, nfr.p95_ms) }) : p95} value={answered ? formatMs(i18n.language, frame.p95Ms) : "–"} ok={nfr && answered ? frame.p95Ms <= nfr.p95_ms : null} testId="metric-p95" />
           <Goal name={t("metrics.failed")} limit={nfr ? t("metrics.atMost", { limit: pct.format(1 - nfr.availability) }) : t("metrics.lastSecondShort")} value={pct.format(frame.errorRate)} ok={nfr ? 1 - frame.errorRate >= nfr.availability : null} testId="metric-errors" />
           <Goal name={t("metrics.rps")} limit={nfr ? t("metrics.peak", { rps: n0.format(nfr.peak_rps) }) : t("metrics.lastSecondShort")} value={n0.format(frame.rps)} ok={null} testId="metric-rps" />
           <Goal name={t("metrics.costMonth")} limit={nfr ? t("metrics.budget", { usd: usd.format(nfr.budget_usd) }) : t("metrics.listPrices")} value={usd.format(frame.costMonth)} ok={nfr ? frame.costMonth <= nfr.budget_usd : null} testId="metric-cost" />
