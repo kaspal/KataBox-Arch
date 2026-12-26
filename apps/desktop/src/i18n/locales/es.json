@@ -2717,5 +2717,64 @@
       "line_one": "Una petición espera en {{at}}.",
       "line_other": "{{count}} peticiones esperan en {{at}}."
     }
+  },
+  "practice": {
+    "title": "Práctica",
+    "intro": "Tareas cortas con sistemas vivos. Cada respuesta muestra lo que hace.",
+    "unavailable": "Esta tarea no está disponible",
+    "kinds": "Tipo de práctica",
+    "place": "{{n}} de {{total}}",
+    "progress": "{{done}} de {{total}} hechas",
+    "done": "Hecha",
+    "new": "Nueva",
+    "best": "Mejor: {{right}} de {{total}}",
+    "questions": "{{count}} preguntas",
+    "about": {
+      "fix": "Un sistema tiene problemas. Prueba un cambio y mira qué hace.",
+      "weak": "Todo parece sano, y una pieza no lo está. Señálala y arréglala.",
+      "finish": "Falta una pieza. Elige la que va en el hueco.",
+      "check": "Ocho preguntas sobre un módulo, cada vez en otro orden."
+    },
+    "next": {
+      "fix": "Siguiente incidente",
+      "weak": "Siguiente punto débil",
+      "finish": "Siguiente diseño",
+      "check": "Siguiente repaso"
+    },
+    "state": {
+      "fix": {
+        "open": "Con problemas",
+        "done": "Arreglado"
+      },
+      "weak": {
+        "open": "Punto débil",
+        "done": "Arreglado"
+      },
+      "finish": {
+        "open": "Falta una pieza",
+        "done": "Completo"
+      }
+    },
+    "verdict": {
+      "fixed": "Arreglado.",
+      "fits": "Eso es.",
+      "helps": "Mejor, pero sigue mal.",
+      "same": "No ayuda.",
+      "worse": "Peor.",
+      "costs": "Funciona, pero tiene un precio."
+    },
+    "allDone": "Todo hecho aquí",
+    "later": "Dejarlo para luego",
+    "point": "Haz clic en la pieza que falla, en el dibujo o aquí.",
+    "notHere": "No es esta.",
+    "found": "La encontraste.",
+    "mend": "¿Qué cambias?",
+    "tryPart": "Prueba otra pieza",
+    "triedIt": "Probada",
+    "replay": "La caída entera, paso a paso",
+    "replayOpen": "Ver la repetición completa",
+    "canvas": "En el lienzo",
+    "fixYourself": "Arréglalo tú",
+    "try": "Prueba otra cosa"
   }
 }

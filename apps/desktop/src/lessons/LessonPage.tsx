@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useParams } from "@tanstack/react-router";
-import { ArrowLeft, ChevronRight, GraduationCap, LayoutGrid, Play } from "lucide-react";
+import { ArrowLeft, ChevronRight, GraduationCap, Play } from "lucide-react";
 import type { LearnMark, Lesson, LessonIndex } from "@/bindings";
 import { EmptyState, Page } from "@/components/Page";
 import { Button } from "@/components/ui/button";
@@ -17,8 +17,8 @@ import { Choices } from "@/lessons/Choices";
 import { markKey, placeOf, useLessonText, useMarker, useMarks } from "@/lessons/learning";
 import { Bars, PanelBody, SplitPage, STAGE } from "@/lessons/Panel";
 import { QuizRun } from "@/lessons/QuizRun";
+import { OpenInSandbox } from "@/lessons/OpenInSandbox";
 import { Related, Rows, useRows, type Row } from "@/lessons/Related";
-import { useOpenInSandbox } from "@/lessons/sandbox";
 import { sceneDiagrams } from "@/lessons/scene";
 import { busyWith, SceneStage } from "@/lessons/SceneStage";
 import { useLocalized } from "@/pages/Problems";
@@ -174,22 +174,6 @@ function Step({ lesson, step, asking, picked, diagram, onPick, onBack, onNext }:
         {s.run && !asking && <OpenInSandbox designs={lesson.designs} run={s.run} page={lesson.id} picture={diagram} name={say(lesson.title)} />}
       </div>
     </PanelBody>
-  );
-}
-
-/** For a step that rests on a measured design: open that design. */
-export function OpenInSandbox({ designs = [], run, page, picture, name }: { designs?: Lesson["designs"]; run: string; page: string; picture: Diagram; name: string }) {
-  const { t } = useTranslation();
-  const open = useOpenInSandbox(), m = designs.find((d) => d.id === run);
-  if (!m) return null;
-  return (
-    <div className="mt-4 space-y-1.5">
-      <Button variant="secondary" size="sm" onClick={() => open(m, picture, t("samples.copyName", { title: name }), `${page}/${run}`)} data-testid="open-in-sandbox">
-        <LayoutGrid aria-hidden />
-        {t("lesson.sandbox")}
-      </Button>
-      <p className="text-[12.5px] leading-snug text-muted-foreground">{t("lesson.sandboxNote")}</p>
-    </div>
   );
 }
 
