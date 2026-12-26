@@ -2627,8 +2627,8 @@
     "dailyNote": "A problem, a twist and an estimate",
     "againNote": "Solved problems, once more",
     "work": "Put it to work",
-    "story": "Grow a system",
-    "storyNote": "From 100 users to 100 million",
+    "story": "From 100 users to 100 million",
+    "storyNote": "You run a link shortener, chapter by chapter",
     "flawsNote": "Designs with one thing wrong",
     "replaysNote": "Known kinds of incident to fix",
     "gamedayNote": "Be on call when it breaks",
@@ -2776,5 +2776,13 @@
     "canvas": "On the canvas",
     "fixYourself": "Fix it yourself",
     "try": "Try something else"
+  },
+  "grow": {
+    "unavailable": "This system is unavailable",
+    "intro": "Whole systems at five sizes. Drag the slider and see what is added, what leaves, and why.",
+    "to": "Grow to {{size}}",
+    "others": "Other systems",
+    "size": "Size {{n}} of {{total}}: {{size}}",
+    "seen": "{{n}} of {{total}} sizes seen"
   }
 }
