@@ -14,7 +14,7 @@ export function DailyClockChip() {
   return (
     <Link
       to="/daily"
-      className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1.5 font-mono text-sm tabular-nums shadow-sm hover:bg-accent"
+      className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-1.5 rounded-xl border border-card-line bg-card px-4 py-2.5 font-mono text-sm font-semibold tabular-nums shadow-card hover:bg-control"
       data-testid="daily-clock-chip"
     >
       <Timer aria-hidden className="size-4" />

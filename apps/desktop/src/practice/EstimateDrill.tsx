@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { api } from "@/lib/api";
 import { queryKeys, refreshDaily } from "@/lib/queries";
+import { cn } from "@/lib/utils";
 import { clockNow, clockText } from "@/practice/dailyClock";
 
 /** `{name}` → the input's value and `{answer}` → the answer, in the reader's number format. */
@@ -81,7 +82,7 @@ function Solution({ steps, shown, onMore }: { steps: string[]; shown: number; on
   const { t } = useTranslation();
   const n = Math.min(shown, steps.length);
   return (
-    <div className="space-y-2 rounded-md bg-muted/60 p-3 text-sm" data-testid="estimate-solution">
+    <div className="space-y-2 well px-4 py-3 text-sm" data-testid="estimate-solution">
       <ol className="list-decimal space-y-1 pl-5 leading-relaxed" aria-live="polite">
         {steps.slice(0, n).map((s, i) => (
           <li key={i}>{s}</li>
@@ -89,7 +90,7 @@ function Solution({ steps, shown, onMore }: { steps: string[]; shown: number; on
       </ol>
       {n < steps.length && (
         <div className="flex gap-2">
-          <Button type="button" size="sm" variant="outline" onClick={() => onMore(n + 1)} data-testid="estimate-next-step">
+          <Button type="button" size="sm" variant="secondary" onClick={() => onMore(n + 1)} data-testid="estimate-next-step">
             {t("estimate.nextStep", { n: n + 1, total: steps.length })}
           </Button>
           <Button type="button" size="sm" variant="ghost" onClick={() => onMore(steps.length)}>
@@ -101,7 +102,7 @@ function Solution({ steps, shown, onMore }: { steps: string[]; shown: number; on
   );
 }
 
-export function EstimateDrill({ drill, done, timeLimitS }: { drill: Drill; done?: boolean; /** F3: a countdown, in seconds. */ timeLimitS?: number }) {
+export function EstimateDrill({ drill, done, timeLimitS, className = "panel p-5" }: { drill: Drill; done?: boolean; /** Its own surface, or none on a card. */ className?: string; /** F3: a countdown, in seconds. */ timeLimitS?: number }) {
   const { t, i18n } = useTranslation();
   const es = i18n.language.startsWith("es");
   const report = useReportError();
@@ -155,9 +156,9 @@ export function EstimateDrill({ drill, done, timeLimitS }: { drill: Drill; done?
   );
 
   return (
-    <div className="space-y-3 well p-4" data-testid="estimate-drill">
+    <div className={cn("flex min-w-0 flex-col gap-4", className)} data-testid="estimate-drill">
       <div className="flex items-start justify-between gap-3">
-        <p className="text-sm leading-relaxed">{fillText(es ? drill.prompt_es : drill.prompt, drill.inputs, i18n.language)}</p>
+        <p className="text-[15px] leading-relaxed">{fillText(es ? drill.prompt_es : drill.prompt, drill.inputs, i18n.language)}</p>
         {left != null && !result && (
           <span role="timer" className={left <= 10 ? "inline-flex shrink-0 items-center gap-1 font-mono text-xs font-semibold text-amber-ink" : "inline-flex shrink-0 items-center gap-1 font-mono text-xs"} data-testid="estimate-clock">
             <Timer aria-hidden className="size-3.5" />
@@ -173,7 +174,7 @@ export function EstimateDrill({ drill, done, timeLimitS }: { drill: Drill; done?
       </div>
       <form
         noValidate
-        className="flex flex-wrap items-center gap-2"
+        className="mt-auto flex flex-wrap items-center gap-2.5"
         onSubmit={(e) => {
           e.preventDefault();
           void check();
@@ -192,12 +193,12 @@ export function EstimateDrill({ drill, done, timeLimitS }: { drill: Drill; done?
           onChange={(e) => setValue(String(roundNice(10 ** Number(e.target.value))))}
           aria-label={t("estimate.slider")}
           aria-valuetext={valid ? `${fillText("{answer}", {}, i18n.language, parsed)}${unit ? ` ${unit}` : ""}` : t("estimate.sliderEmpty")}
-          className="w-56 accent-primary"
+          className="w-full accent-primary"
           data-testid="estimate-slider"
         />
-        <Input id={id} inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} className="w-40 bg-background font-mono" placeholder={t("estimate.placeholder")} />
+        <Input id={id} inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} className="w-40 min-w-0 flex-1 font-mono" placeholder={t("estimate.placeholder")} />
         {unit && <span className="text-sm text-muted-foreground">{unit}</span>}
-        <Button type="submit" size="sm" disabled={!valid || busy}>
+        <Button type="submit" disabled={!valid || busy}>
           {t("estimate.check")}
         </Button>
         {(result || timeUp) && (

@@ -1,27 +1,35 @@
-// Home (matches the Home mockup's frame): the hero, New / Open, the first-run tour offer,
-// practice (continue, recommended, streak), the samples gallery and the recent designs.
+// Home: a system that works, breaks and grows; what to go on with; today's practice; the story,
+// the samples and the recent designs.
 import { contentLang, pick } from "@/lib/lang";
-import { lazy, Suspense, useMemo } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
+import { Calculator, CalendarCheck, FilePlus2, FileText, Flame, FolderOpen, ListChecks, Play, PlayCircle, RotateCcw, Search, Trash2, X } from "lucide-react";
 import type { ProblemSummary } from "@/bindings";
-import { DifficultyBadge, useLocalized } from "@/pages/Problems";
-import { CalendarCheck, FilePlus2, FileText, FolderOpen, PlayCircle, Ruler, Trash2, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { usePalette } from "@/app/paletteStore";
+import { chip } from "@/components/chip";
 import { Page } from "@/components/Page";
-import { SceneView, useLoop } from "@/scenes/SceneView";
-import { chainScene, heroScene, kindGlyph } from "@/scenes/scenes";
+import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { UNIT } from "@/flow/camera";
+import type { Pad } from "@/flow/flow";
+import { FlowView } from "@/flow/FlowView";
+import type { Diagram } from "@/flow/types";
+import { Entry, Mark } from "@/learn/Entry";
+import { ItemPicture, ProblemPicture } from "@/learn/pictures";
 import { api } from "@/lib/api";
+import { useReducedMotion } from "@/lib/motion";
 import { useDailyKata, useDrills, useEstimateStatuses, usePaths, useProblems, useProgress, useRecentFiles, useReviewsDue, useSamples } from "@/lib/queries";
-import { ItemLink, useActivePath, useItemLabel } from "@/practice/pathItems";
+import { useLocalized } from "@/pages/Problems";
 import { NumbersDeck } from "@/practice/NumbersDeck";
+import { ItemLink, useActivePath, useItemLabel } from "@/practice/pathItems";
 import { DueForResolve } from "@/practice/Resolve";
-import { StoryMap } from "@/story/Story";
 import { useFileActions } from "@/solve/files";
+import { kindName } from "@/solve/registry";
+import { StoryMap } from "@/story/Story";
 
-// The gallery draws designs with React Flow: load it apart from Home's own code.
+// The samples come with the walkthrough's code: load them apart from Home's own.
 const HomeSamples = lazy(() => import("@/tour/HomeSamples").then((m) => ({ default: m.HomeSamples })));
 
 const TOUR_OFFERED = "tour.offered";
@@ -40,9 +48,9 @@ function TourOffer() {
   };
   const title = pick(contentLang(i18n.language), tour.title, tour.title_es, tour.title_pt);
   return (
-    <section className="panel flex flex-wrap items-center justify-between gap-4 p-4" aria-labelledby="tour-offer-title" data-testid="tour-offer">
+    <section className="panel flex flex-wrap items-center justify-between gap-4 px-6 py-5" aria-labelledby="tour-offer-title" data-testid="tour-offer">
       <div className="space-y-1">
-        <h2 id="tour-offer-title" className="font-semibold">
+        <h2 id="tour-offer-title" className="text-[17px] font-bold">
           {t("home.tourTitle")}
         </h2>
         <p className="text-sm text-muted-foreground">{t("home.tourBody", { title })}</p>
@@ -71,270 +79,252 @@ function when(ms: number, lang: string): string {
   return new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeStyle: "short" }).format(new Date(ms));
 }
 
-/** Missed quiz questions due today (M5.5): a short review session. */
-function DueForReview() {
-  const { t } = useTranslation();
-  const due = useReviewsDue();
-  const n = due.data?.length ?? 0;
-  if (n === 0) return null;
-  return (
-    <Link
-      to="/review"
-      className="panel flex flex-col gap-1 p-4 shadow-[0_1px_0_var(--desk)] hover:bg-accent/50"
-      data-testid="home-review"
-    >
-      <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("home.dueForReview")}</span>
-      <span className="font-semibold">{t("home.dueCount", { count: n })}</span>
-      <span className="text-xs text-muted-foreground">{t("home.dueBody")}</span>
-    </Link>
-  );
+export const HERO_STATES = ["normal", "failure", "scaled"] as const;
+type HeroState = (typeof HERO_STATES)[number];
+const NEXT_MS = 7000;
+
+/** The hero's system. It shows how a system behaves and measures nothing: no number is on it. */
+export function heroDiagram(state: HeroState, name: (kind: "client" | "lb" | "app" | "sql") => string, tag: { down: string; busy: string; copies: string }): Diagram {
+  const at = (x: number, y: number) => ({ x: x * UNIT, y: y * UNIT }), dead = state === "failure";
+  const servers = state === "scaled" ? [["web-1", -2.6], ["web-2", 0], ["web-3", 2.6]] as const : [["web-1", -2.6], ["web-2", 2.6]] as const;
+  const works = (id: string) => !dead || id !== "web-2";
+  return {
+    parts: [
+      { id: "client", kind: "client", ...at(0, 0), name: name("client") },
+      { id: "lb", kind: "lb", ...at(4.4, 0), name: name("lb") },
+      ...servers.map(([id, y], i) => ({ id, kind: "app", ...at(8.8, y), name: `${name("app")} ${i + 1}`, state: works(id) ? (dead ? ("hot" as const) : ("ok" as const)) : ("dead" as const) })),
+      { id: "sql", kind: "sql", ...at(13.2, 0), name: name("sql") },
+    ],
+    wires: [
+      { id: "client-lb", from: "client", to: "lb", kind: "request", labelShown: false, rate: 2 },
+      ...servers.flatMap(([id]) => [
+        { id: `lb-${id}`, from: "lb", to: id, kind: "request" as const, labelShown: false, rate: works(id) ? (dead ? 2 : 1) : 0, dim: !works(id), refused: dead && works(id) ? 0.35 : undefined },
+        { id: `${id}-sql`, from: id, to: "sql", kind: "request" as const, labelShown: false, rate: works(id) ? 1 : 0, dim: !works(id) },
+      ]),
+    ],
+    tags: dead ? [{ at: "web-2", text: tag.down, tone: "bad" }, { at: "web-1", text: tag.busy, tone: "bad" }] : state === "scaled" ? [{ at: "web-3", text: tag.copies, tone: "good" }] : [],
+  };
 }
 
-/** The next unfinished item of the path the user follows (M5.4), if any. */
-function PathNext() {
-  const { t, i18n } = useTranslation();
-  const active = useActivePath();
-  const paths = usePaths();
-  const label = useItemLabel();
-  const problems = useProblems();
-  const path = paths.data?.find((p) => p.id === active.id);
-  const item = path?.items.find((i) => !i.done);
-  if (!path || !item) return null;
-  const es = i18n.language.startsWith("es");
-  // Screen 9: a problem shows its system; a Guide or concept item, its kind's shape.
-  const pieces = item.kind === "problem" ? problems.data?.find((p) => p.id === item.target)?.pieces : undefined;
-  const kind = item.kind === "guide" || item.kind === "concept" ? item.target : null;
-  return (
-    <ItemLink
-      item={item}
-      className="panel flex items-center gap-4 p-4 shadow-[0_1px_0_var(--desk)] hover:bg-accent/50"
-      testId="home-path-next"
-    >
-      {pieces && pieces.length > 0 && <ProblemScene pieces={pieces} />}
-      {kind && <KindScene kind={kind} />}
-      <span className="flex min-w-0 flex-col gap-1">
-        <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("home.recommended")}</span>
-        <span className="font-semibold">{label(item)}</span>
-        <span className="text-xs text-muted-foreground">
-          {t("home.onPath", { name: es ? path.title_es : path.title, done: path.items.filter((i) => i.done).length, total: path.items.length })}
-        </span>
-      </span>
-    </ItemLink>
-  );
-}
+/** The words stand beside the picture or under it, whichever leaves it larger. */
+const heroPad = (w: number, h: number): Pad => {
+  const beside: Pad = [88, 48, 40, 250], under: Pad = [84, 36, 246, 36];
+  const room = (p: Pad) => Math.min((w - p[1] - p[3]) / 1.7, h - p[0] - p[2]);
+  return room(under) > room(beside) ? under : beside;
+};
 
-/** Continue the last attempted problem, and the next thing to try: the followed path's next
- * item, else the next unsolved problem. Hidden without content. */
-function PracticeCards() {
+function Hero({ onNew }: { onNew: () => void }) {
   const { t } = useTranslation();
-  const problems = useProblems();
-  const progress = useProgress();
-  const active = useActivePath();
-  const paths = usePaths();
-  const loc = useLocalized();
-  const find = (id: string | null | undefined) => problems.data?.find((p) => p.id === id);
-  const cont = find(progress.data?.continue_with);
-  const following = paths.data?.find((p) => p.id === active.id)?.items.some((i) => !i.done) ?? false;
-  const next = following ? undefined : find(progress.data?.recommended);
-  const due = (useReviewsDue().data?.length ?? 0) > 0;
-  const drills = useDrills();
-  if (!cont && !next && !following && !due && !drills.data?.length) return null;
-  const card = (p: ProblemSummary, label: string, testId: string, scene = false) => (
-    <Link
-      to="/problems/$id"
-      params={{ id: p.id }}
-      className="panel flex items-center gap-4 p-4 shadow-[0_1px_0_var(--desk)] hover:bg-accent/50"
-      data-testid={testId}
-    >
-      {scene && p.pieces.length > 0 && <ProblemScene pieces={p.pieces} />}
-      <span className="flex min-w-0 flex-col gap-1">
-        <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{label}</span>
-        <span className="font-semibold">
-          #{p.number} {loc.title(p)}
-        </span>
-        <span className="text-xs text-muted-foreground">{loc.teaches(p)}</span>
-        <DifficultyBadge d={p.difficulty} />
-      </span>
-    </Link>
-  );
+  const reduced = useReducedMotion(), tour = useSamples().data?.find((s) => s.tour);
+  const [state, setState] = useState<HeroState>("normal"), [own, setOwn] = useState(false);
+  // It goes through its states by itself until someone picks one.
+  useEffect(() => {
+    if (own || reduced) return;
+    const id = setInterval(() => setState((s) => HERO_STATES[(HERO_STATES.indexOf(s) + 1) % HERO_STATES.length]!), NEXT_MS);
+    return () => clearInterval(id);
+  }, [own, reduced]);
+  const diagram = useMemo(() => heroDiagram(state, (k) => kindName(t, k), { down: t("atWork.tag.down"), busy: t("atWork.tag.tooBusy"), copies: t("home.hero.added") }), [state, t]);
   return (
-    <section aria-labelledby="practice-title" className="space-y-4">
-      <h2 id="practice-title" className="font-display text-3xl font-semibold">
-        {t("home.practice")}
-      </h2>
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-4">
-        <DailyCard />
-        <DueForReview />
-        {cont && card(cont, t("home.continue"), "home-continue")}
-        {following && <PathNext />}
-        {next && next.id !== cont?.id && card(next, t("home.recommended"), "home-recommended", true)}
-        {progress.data && <StreakCard streak={progress.data.streak} />}
-        <EstimateCard />
+    <section className="panel relative min-h-[28rem] overflow-hidden bg-canvas min-[2200px]:min-h-[40rem] [@media(max-height:760px)]:min-h-[24rem]" aria-label={t("home.title")} data-testid="home-hero">
+      <FlowView diagram={diagram} label={t("home.hero.alt", { state: t(`home.hero.${state}`) })} pad={heroPad} kmax={46} ms={650} className="absolute inset-0" testId="home-hero-scene" />
+      <div role="group" aria-label={t("home.hero.states")} className="absolute top-5 right-5 z-10 flex flex-wrap justify-end gap-2">
+        {HERO_STATES.map((s) => (
+          <button
+            key={s}
+            type="button"
+            aria-pressed={state === s}
+            className={chip(state === s)}
+            onClick={() => {
+              setOwn(true);
+              setState(s);
+            }}
+          >
+            {t(`home.hero.${s}`)}
+          </button>
+        ))}
+      </div>
+      <div className="pointer-events-none absolute bottom-7 left-8 z-10 max-w-[24rem]">
+        <p className="text-[42px] leading-[1.04] font-extrabold tracking-tight">
+          {t("home.title")
+            .split(/(?<=\.)\s+/)
+            .map((line) => (
+              <span key={line} className="block">
+                {line}{" "}
+              </span>
+            ))}
+        </p>
+        <div className="pointer-events-auto mt-5 flex flex-wrap gap-2.5">
+          <Button size="lg" onClick={onNew}>
+            <FilePlus2 aria-hidden />
+            {t("home.newDesign")}
+          </Button>
+          <Button size="lg" variant="secondary" asChild>
+            {tour ? (
+              <Link to="/samples/$id" params={{ id: tour.id }}>
+                <PlayCircle aria-hidden />
+                {t("home.watchRun")}
+              </Link>
+            ) : (
+              <Link to="/samples">
+                <PlayCircle aria-hidden />
+                {t("home.watchRun")}
+              </Link>
+            )}
+          </Button>
+        </div>
       </div>
     </section>
   );
 }
 
-/** F3: today's kata as a practice entry: how much of it is done, and the streak. */
-function DailyCard() {
+const BIG = "panel flex flex-1 flex-col overflow-hidden hover:bg-control";
+/** The first thing to do next, with its picture. */
+function NextWords({ over, title, note }: { over: string; title: string; note: string }) {
   const { t } = useTranslation();
-  const kata = useDailyKata();
-  const k = kata.data;
-  if (!k) return null;
-  const total = 1 + (k.twist ? 1 : 0) + (k.drill ? 1 : 0);
-  const done = (k.problem.done ? 1 : 0) + (k.twist?.done ? 1 : 0) + (k.drill?.done ? 1 : 0);
   return (
-    <Link to="/daily" className="panel flex items-center gap-4 p-4 shadow-[0_1px_0_var(--desk)] hover:bg-accent/50" data-testid="home-daily">
-      <CalendarCheck aria-hidden className="size-8 shrink-0 text-primary" />
-      <span className="flex min-w-0 flex-col gap-1">
-        <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("home.dailyTitle")}</span>
-        <span className="font-semibold">{k.done ? t("home.dailyDone") : t("home.dailyBody", { done, total })}</span>
-        <span className="text-xs text-muted-foreground">{t("daily.streak", { count: k.streak })}</span>
+    <span className="flex items-center justify-between gap-4 px-5 py-4">
+      <span className="min-w-0">
+        <span className="block text-[13px] text-muted-foreground">{over}</span>
+        <span className="block text-[17px] leading-snug font-bold">{title}</span>
+        <span className="line-clamp-2 text-[13px] leading-snug text-muted-foreground">{note}</span>
       </span>
-    </Link>
+      <span aria-hidden className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground">
+        <Play className="size-4" />
+        {t("home.open")}
+      </span>
+    </span>
   );
 }
 
-/** I2: the estimation trainer as a practice entry, with how many drills are done. */
-function EstimateCard() {
-  const { t } = useTranslation();
-  const drills = useDrills();
-  const statuses = useEstimateStatuses();
-  if (!drills.data?.length) return null;
-  const done = new Set((statuses.data ?? []).filter((s) => s.done).map((s) => `${s.problem_id}/${s.drill_id}`));
-  const count = drills.data.filter((d) => done.has(`${d.problem_id}/${d.id}`)).length;
-  return (
-    <Link
-      to="/estimate"
-      search={{}}
-      className="panel flex items-center gap-4 p-4 shadow-[0_1px_0_var(--desk)] hover:bg-accent/50"
-      data-testid="home-estimate"
-    >
-      <Ruler aria-hidden className="size-8 shrink-0 text-primary" />
-      <span className="flex min-w-0 flex-col gap-1">
-        <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("home.estimateTitle")}</span>
-        <span className="font-semibold">{t("estimate.title")}</span>
-        <span className="text-xs text-muted-foreground">{t("estimate.progress", { done: count, total: drills.data.length })}</span>
-      </span>
+/** What to go on with, and today's practice: the last problem you tried, the next one (the
+ * followed path's next step, else the next unsolved problem), the daily kata, reviews,
+ * estimations and the streak. */
+function Practice() {
+  const { t, i18n } = useTranslation();
+  const es = i18n.language.startsWith("es"), loc = useLocalized(), label = useItemLabel();
+  const problems = useProblems(), progress = useProgress(), active = useActivePath(), paths = usePaths();
+  const kata = useDailyKata().data, due = useReviewsDue().data?.length ?? 0, drills = useDrills().data, statuses = useEstimateStatuses().data;
+  const find = (id: string | null | undefined) => problems.data?.find((p) => p.id === id);
+  const path = paths.data?.find((p) => p.id === active.id), item = path?.items.find((i) => !i.done);
+  const cont = find(progress.data?.continue_with), next = item ? undefined : find(progress.data?.recommended);
+  const pic = "h-40 w-full min-[2200px]:h-60";
+  const problem = (p: ProblemSummary, over: string, testId: string) => (
+    <Link to="/problems/$id" params={{ id: p.id }} className={BIG} data-testid={testId}>
+      <ProblemPicture id={p.id} className={pic} testId={`${testId}-scene`} />
+      <NextWords over={over} title={loc.title(p)} note={loc.teaches(p)} />
     </Link>
+  );
+  const onPath = path ? t("home.onPath", { name: es ? path.title_es : path.title, done: path.items.filter((i) => i.done).length, total: path.items.length }) : "";
+  const parts = kata ? [kata.problem.done, ...(kata.twist ? [kata.twist.done] : []), ...(kata.drill ? [kata.drill.done] : [])] : [];
+  const done = new Set((statuses ?? []).filter((s) => s.done).map((s) => `${s.problem_id}/${s.drill_id}`));
+  const streak = progress.data?.streak;
+  return (
+    <section aria-label={t("home.practice")} className="flex flex-col gap-4">
+      {cont ? (
+        problem(cont, t("home.continue"), "home-continue")
+      ) : item ? (
+        <ItemLink item={item} className={BIG} testId="home-path-next">
+          <ItemPicture item={item} className={pic} />
+          <NextWords over={t("home.recommended")} title={label(item)} note={onPath} />
+        </ItemLink>
+      ) : (
+        next && problem(next, t("home.recommended"), "home-recommended")
+      )}
+      <div className="panel flex flex-col px-2 py-2">
+        {cont && item && (
+          <ItemLink item={item} className="flex items-center gap-3.5 rounded-2xl px-4 py-3 hover:bg-control" testId="home-path-next">
+            <Mark icon={ListChecks} tone="violet" />
+            <span className="min-w-0 flex-1">
+              <span className="block text-[15px] leading-snug font-bold">{label(item)}</span>
+              <span className="block text-[13px] text-muted-foreground">{onPath}</span>
+            </span>
+          </ItemLink>
+        )}
+        {cont && next && next.id !== cont.id && <Entry to="/problems/$id" params={{ id: next.id }} icon={ListChecks} tone="violet" title={loc.title(next)} note={t("home.recommended")} testId="home-recommended" />}
+        {kata && <Entry to="/daily" icon={CalendarCheck} tone="blue" title={t("home.dailyTitle")} note={kata.done ? t("home.dailyDone") : t("home.dailyBody", { done: parts.filter(Boolean).length, total: parts.length })} testId="home-daily" />}
+        {due > 0 && <Entry to="/review" icon={RotateCcw} tone="orange" title={t("home.dueForReview")} note={t("home.dueBody")} value={t("home.dueCount", { count: due })} testId="home-review" />}
+        {!!drills?.length && <Entry to="/estimate" search={{}} icon={Calculator} tone="green" title={t("home.estimateTitle")} note={t("estimate.progress", { done: drills.filter((d) => done.has(`${d.problem_id}/${d.id}`)).length, total: drills.length })} testId="home-estimate" />}
+        {streak !== undefined && <Streak streak={streak} />}
+      </div>
+    </section>
   );
 }
 
-/** Screen 9: "Recommended next" shows the problem's system (its reference's key pieces) as a
- * tiny scene. Decorative: the card's words name the problem. */
-export function ProblemScene({ pieces, className }: { pieces: string[]; className?: string }) {
-  const key = pieces.join(",");
-  const scene = useMemo(() => chainScene(key.split(","), ""), [key]);
-  return <SceneView scene={scene} className={className ?? "h-[84px] w-[110px] shrink-0"} pad={6} testId="home-recommended-scene" />;
-}
-
-function KindScene({ kind }: { kind: string }) {
-  const scene = useMemo(() => kindGlyph(kind), [kind]);
-  return <SceneView scene={scene} className="h-[84px] w-[110px] shrink-0" pad={10} testId="home-recommended-scene" />;
-}
-
-/** Screen 9: the streak as a number and a week strip (one square per day, the last seven days;
- * filled while the streak covers them). The number says it in words for screen readers. */
-function StreakCard({ streak }: { streak: number }) {
+/** The streak, and the last seven days: a day is lit while the streak covers it. */
+function Streak({ streak }: { streak: number }) {
   const { t } = useTranslation();
   const lit = Math.min(7, Math.max(0, streak));
   return (
-    <div className="panel flex flex-col items-center justify-center gap-2 p-4 text-center shadow-[0_1px_0_var(--desk)]" data-testid="home-streak">
-      <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("home.streakTitle")}</span>
-      <span className="sr-only">{t("home.streak", { count: streak })}</span>
-      <span aria-hidden className="font-mono text-[34px] font-extrabold leading-none tabular-nums">
-        {streak}
+    <div className="flex items-center gap-3.5 px-4 py-3" data-testid="home-streak">
+      <Mark icon={Flame} tone="sand" />
+      <span className="min-w-0 flex-1">
+        <span className="block text-[15px] leading-snug font-bold">{t("home.streakTitle")}</span>
+        <span className="block text-[13px] text-muted-foreground">{t("home.streak", { count: streak })}</span>
       </span>
-      <span aria-hidden className="flex gap-1.5" data-testid="streak-week">
+      <span aria-hidden className="flex gap-1" data-testid="streak-week">
         {Array.from({ length: 7 }, (_, i) => (
-          <span
-            key={i}
-            data-on={i >= 7 - lit}
-            className="size-4 rounded-[5px] border-[1.5px] border-ol bg-muted data-[on=true]:bg-terracotta"
-          />
+          <span key={i} data-on={i >= 7 - lit} className="size-3.5 rounded-[5px] bg-control data-[on=true]:bg-terracotta [.hc_&]:border" />
         ))}
       </span>
     </div>
   );
 }
 
-/** Screen 9: traffic, a failure, autoscaling: a 9 s loop on the stage (still in reduced motion). */
-function HeroScene() {
-  const { t } = useTranslation();
-  const step = useLoop(3, 3000);
-  const alts = useMemo(() => [t("home.hero.normal"), t("home.hero.failure"), t("home.hero.scaled")] as const, [t]);
-  const scene = useMemo(() => heroScene(step, alts), [step, alts]);
-  return (
-    <div className="panel relative hidden aspect-[16/10] overflow-hidden lg:block" data-testid="home-hero-scene">
-      <span className="absolute left-4 top-3 z-10 rounded-full border-[1.5px] border-ol bg-chip px-2.5 py-0.5 font-mono text-xs" aria-live="polite">
-        {alts[step]}
-      </span>
-      <SceneView scene={scene} className="h-full w-full" pad={24} />
-    </div>
-  );
-}
+/** Good morning, afternoon or evening, by the clock on the wall. */
+const greeting = (hour: number) => (hour >= 5 && hour < 12 ? "morning" : hour >= 12 && hour < 19 ? "afternoon" : "evening");
 
 export function Home() {
   const { t, i18n } = useTranslation();
   const files = useFileActions();
   const recents = useRecentFiles();
   return (
-    <Page className="pt-8">
-      {/* Screen 9: the hero. The scene on the right arrives in A6 (a live loop on the stage). */}
-      <header className="grid items-center gap-8 lg:grid-cols-[1fr_1.05fr]" data-testid="home-hero">
-        <div className="flex flex-col gap-5">
-          <p className="font-display text-base text-terracotta-ink">{t("home.eyebrow")}</p>
-          <h1 className="font-display text-[52px] font-extrabold leading-[1.05] tracking-tight text-foreground">
-            {t("home.title")
-              .split(/(?<=\.)\s+/)
-              .map((line) => (
-                <span key={line} className="block">
-                  {line}{" "}
-                </span>
-              ))}
-          </h1>
-          <p className="max-w-md text-[15px] text-muted-foreground">{t("home.lede")}</p>
-          <div className="flex flex-wrap gap-3">
-            <Button className="gap-2" onClick={() => void files.newDesign()}>
-              <FilePlus2 aria-hidden className="size-4" />
-              {t("home.newDesign")}
-            </Button>
-            <Button variant="outline" className="gap-2" onClick={() => void files.open()}>
-              <FolderOpen aria-hidden className="size-4" />
-              {t("files.openEllipsis")}
-            </Button>
-          </div>
-        </div>
-        <HeroScene />
-      </header>
+    <Page
+      title={t(`home.greeting.${greeting(new Date().getHours())}`)}
+      actions={
+        <>
+          <button type="button" onClick={() => usePalette.getState().set(true)} className="flex h-11 w-72 items-center gap-3 rounded-xl bg-control px-4 text-left text-sm text-muted-foreground hover:text-foreground" data-testid="home-search">
+            <Search aria-hidden className="size-4" />
+            <span className="flex-1 truncate">{t("home.search")}</span>
+            <kbd aria-hidden className="font-mono text-xs">Ctrl K</kbd>
+          </button>
+          <Button size="lg" variant="secondary" onClick={() => void files.open()}>
+            <FolderOpen aria-hidden />
+            {t("files.openEllipsis")}
+          </Button>
+        </>
+      }
+    >
+      <div className="grid gap-5 min-[1150px]:grid-cols-[minmax(0,1fr)_23rem] min-[2200px]:grid-cols-[minmax(0,1fr)_32rem]">
+        <Hero onNew={() => void files.newDesign()} />
+        <Practice />
+      </div>
       <TourOffer />
-      <PracticeCards />
       <DueForResolve />
       <StoryMap />
-      <NumbersDeck />
       <Suspense fallback={<Skeleton className="h-56 w-full" />}>
         <HomeSamples />
       </Suspense>
-      <section aria-labelledby="recent-title" className="space-y-4">
-        <h2 id="recent-title" className="font-display text-3xl font-semibold">
+      <NumbersDeck />
+      <section aria-labelledby="recent-title" className="space-y-3.5">
+        <h2 id="recent-title" className="text-lg font-bold">
           {t("home.recent")}
         </h2>
         {recents.isLoading && <Skeleton className="h-28 w-full" />}
         {recents.data?.length === 0 && (
-          <div className="panel border-dashed px-6 py-10 text-center text-muted-foreground">
+          <div className="panel px-6 py-8 text-center text-muted-foreground">
             {t("home.noRecent")}
           </div>
         )}
-        <ul className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-4">
+        <ul className="grid grid-cols-[repeat(auto-fill,minmax(17rem,1fr))] gap-4">
           {(recents.data ?? []).map((r) => (
             <li
               key={r.path}
-              className="panel flex flex-col gap-3 p-4 shadow-[0_1px_0_var(--desk)] data-[missing=true]:opacity-70"
+              className="panel flex flex-col gap-3 rounded-[18px] px-[18px] py-4 data-[missing=true]:opacity-70"
               data-missing={!r.exists}
               data-testid="recent-file"
             >
-              <div className="flex items-start gap-3">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground" aria-hidden>
+              <div className="flex items-start gap-3.5">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-[13px] bg-control text-muted-foreground" aria-hidden>
                   <FileText className="size-4.5" />
                 </span>
                 <div className="min-w-0">
@@ -349,7 +339,7 @@ export function Home() {
               </div>
               <div className="mt-auto flex gap-2">
                 {r.exists && (
-                  <Button size="sm" onClick={() => void files.openRecent(r.path)} aria-label={t("home.openNamed", { name: r.name })}>
+                  <Button size="sm" variant="secondary" onClick={() => void files.openRecent(r.path)} aria-label={t("home.openNamed", { name: r.name })}>
                     {t("files.openShort")}
                   </Button>
                 )}

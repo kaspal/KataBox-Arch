@@ -12,7 +12,8 @@
     "guide": "Guia",
     "samples": "Exemplos",
     "progress": "Progresso",
-    "settings": "Configurações"
+    "settings": "Configurações",
+    "learn": "Aprender"
   },
   "palette": {
     "open": "Buscar",
@@ -296,7 +297,6 @@
     "remove": "Remover"
   },
   "home": {
-    "eyebrow": "Sua mesa de system design",
     "title": "Projete. Quebre. Conserte.",
     "newDesign": "Novo design",
     "recent": "Designs recentes",
@@ -322,16 +322,26 @@
     "tourBody": "\"{{title}}\" mostra o canvas, uma execução ao vivo e as métricas em cerca de um minuto e meio. Ele fica em Exemplos.",
     "tourStart": "Começar o tour",
     "tourLater": "Agora não",
-    "lede": "Monte um sistema no canvas, passe tráfego real por ele, veja-o falhar e conserte.",
     "hero": {
-      "normal": "Tráfego normal · p95 48 ms",
-      "failure": "Web 2 fora do ar · p95 1,9 s",
-      "scaled": "Autoscaling para 3 · p95 52 ms"
+      "normal": "Tráfego normal",
+      "failure": "Um servidor cai",
+      "scaled": "Escalado automático",
+      "added": "mais um servidor",
+      "states": "O que acontece com ele",
+      "alt": "Pessoas, um balanceador, servidores e um banco de dados trabalhando. {{state}}."
     },
     "estimateTitle": "Cálculo de guardanapo",
     "dailyTitle": "Kata diária",
     "dailyBody": "{{done}} de {{total}} feitos hoje",
-    "dailyDone": "Feita hoje"
+    "dailyDone": "Feita hoje",
+    "greeting": {
+      "morning": "Bom dia. Vamos quebrar alguma coisa?",
+      "afternoon": "Boa tarde. Vamos quebrar alguma coisa?",
+      "evening": "Boa noite. Vamos quebrar alguma coisa?"
+    },
+    "search": "Buscar qualquer coisa",
+    "watchRun": "Ver uma execução",
+    "open": "Abrir"
   },
   "settings": {
     "appearance": "Aparência",
@@ -1259,9 +1269,7 @@
     "canSet": "O que você pode ajustar",
     "startHereAlt": "As pessoas chegam à CDN, ao balanceador e ao servidor de aplicação, que usa um cache, um banco de dados SQL e uma fila.",
     "readFirst": "Leia a primeira",
-    "readNext": "Leia a próxima",
-    "playConcept_one": "Reproduzir o cartão de conceito ({{count}} passo)",
-    "playConcept_other": "Reproduzir o cartão de conceito ({{count}} passos)"
+    "readNext": "Leia a próxima"
   },
   "patterns": {
     "title": "Padrões",
@@ -1570,6 +1578,19 @@
       "lessonsEmpty": "Assista a uma lição até o último passo e ela aparece aqui.",
       "interviews": "Entrevistas",
       "interviewsEmpty": "Termine uma entrevista e ela aparece aqui."
+    },
+    "title": "Seu progresso",
+    "sets": "Grupos de problemas",
+    "city": {
+      "title": "Sua cidade",
+      "alt": "Uma cidade com {{solved}} prédios em {{total}} terrenos, um por problema",
+      "of": "de {{total}}",
+      "body": "Cada problema resolvido ergue um prédio. Os mais difíceis são mais altos. Os laranja estão na hora de refazer.",
+      "more": "Resolver mais um",
+      "list": "O mesmo em uma lista",
+      "built": "resolvido",
+      "due": "resolvido, hora de refazer",
+      "empty": "ainda não resolvido"
     }
   },
   "live": {
@@ -2343,9 +2364,7 @@
       "recovered": "Recuperou e continuou recuperado"
     },
     "again": "Jogar de novo",
-    "system": "O sistema que você cuida",
-    "eyebrow": "Simulados de incidentes",
-    "back": "Todos os simulados"
+    "system": "O sistema que você cuida"
   },
   "story": {
     "title": "História",
@@ -2379,9 +2398,7 @@
     "yours": "Seu design em um dia normal",
     "drawing": "Um desenho do tamanho dele, não uma solução",
     "peak": "No momento de mais tráfego",
-    "toOpen": "Ir para o capítulo {{n}}",
-    "eyebrow": "Modo história",
-    "mapTitle": "Mapa de capítulos"
+    "toOpen": "Ir para o capítulo {{n}}"
   },
   "ai": {
     "marked": "Apontado pela revisão com IA",
@@ -2613,5 +2630,30 @@
       "failing": "continua falhando",
       "setAside": "separado"
     }
+  },
+  "learn": {
+    "title": "Aprenda design de sistemas",
+    "intro": "Veja os sistemas funcionando, quebre e conserte. Seu progresso vem do que você já fez.",
+    "steps": "{{done}} de {{total}} passos feitos",
+    "continue": "Continuar",
+    "onPath": "{{name}}, passo {{n}} de {{total}}",
+    "onStory": "{{name}}, capítulo {{n}} de {{total}}",
+    "today": "Hoje",
+    "dailyNote": "Um problema, uma variação e uma estimativa",
+    "againNote": "Problemas resolvidos, de novo",
+    "work": "Coloque em prática",
+    "story": "Faça um sistema crescer",
+    "storyNote": "De 100 usuários a 100 milhões",
+    "flawsNote": "Projetos com um problema",
+    "replaysNote": "Tipos conhecidos de incidente para consertar",
+    "gamedayNote": "Você de plantão quando quebra",
+    "estimateNote": "Calcule o número",
+    "allPaths": "Todas as trilhas",
+    "lookUp": "Consulte",
+    "guideNote": "Cada peça, o que faz e quanto custa",
+    "atWorkNote": "Pequenos desenhos de como as peças se comportam",
+    "patternsNote": "Formas que resolvem problemas comuns",
+    "numbersNote": "Velocidades e tamanhos para lembrar",
+    "glossaryNote": "Cada termo em palavras simples"
   }
 }

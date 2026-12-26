@@ -16,6 +16,7 @@ import { describeError } from "@/lib/errors";
 import { contentLang, pick } from "@/lib/lang";
 import { useDailyKata } from "@/lib/queries";
 import { EstimateDrill } from "@/practice/EstimateDrill";
+import { ProblemPicture } from "@/learn/pictures";
 import { DifficultyBadge } from "@/pages/Problems";
 import { clockText, stopClock, startClock, useClockSeconds, useDailyClock } from "@/practice/dailyClock";
 
@@ -25,12 +26,12 @@ export const TARGET_MIN = 60;
 function Done({ done }: { done: boolean }) {
   const { t } = useTranslation();
   return done ? (
-    <span className="inline-flex items-center gap-1 text-xs font-semibold text-green" data-testid="daily-part-done">
+    <span className="inline-flex items-center gap-1 text-sm font-semibold text-green" data-testid="daily-part-done">
       <CheckCircle2 aria-hidden className="size-3.5" />
       {t("daily.partDone")}
     </span>
   ) : (
-    <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+    <span className="inline-flex items-center gap-1 text-sm text-muted-foreground">
       <Circle aria-hidden className="size-3.5" />
       {t("daily.partOpen")}
     </span>
@@ -46,17 +47,21 @@ function ProblemPart({ part, label, testId }: { part: DailyProblem; label: strin
     <Link
       to="/problems/$id"
       params={{ id: part.id }}
-      className="panel flex flex-col gap-1 p-4 shadow-[0_1px_0_var(--desk)] hover:bg-accent/50"
+      className="panel flex h-full flex-col overflow-hidden hover:bg-control"
+      data-live
       data-testid={testId}
     >
-      <span className="flex items-center justify-between gap-2">
-        <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{label}</span>
-        <Done done={part.done} />
+      <ProblemPicture id={part.id} className="h-52 shrink-0" />
+      <span className="flex flex-1 flex-col gap-1.5 px-6 pt-4 pb-5">
+        <span className="flex items-center justify-between gap-2">
+          <span className="text-sm text-muted-foreground">{label}</span>
+          <Done done={part.done} />
+        </span>
+        <span className="text-[17px] leading-snug font-bold">
+          #{part.number} {base ? t("daily.twistOf", { twist: title, problem: base }) : title}
+        </span>
+        <DifficultyBadge d={part.difficulty} />
       </span>
-      <span className="font-semibold">
-        #{part.number} {base ? t("daily.twistOf", { twist: title, problem: base }) : title}
-      </span>
-      <DifficultyBadge d={part.difficulty} />
     </Link>
   );
 }
@@ -100,8 +105,7 @@ export function DailyPage() {
   const doneParts = (k.problem.done ? 1 : 0) + (k.twist?.done ? 1 : 0) + (k.drill?.done ? 1 : 0);
   const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: "full" }).format(new Date(`${k.day}T12:00:00`));
   return (
-    <Page eyebrow={date} title={t("daily.title")}>
-      <p className="max-w-prose text-sm text-muted-foreground">{t("daily.description")}</p>
+    <Page eyebrow={date} title={t("daily.title")} intro={t("daily.description")}>
       <div className="flex flex-wrap items-center gap-4" data-testid="daily-summary">
         <span className="inline-flex items-center gap-1.5 text-sm font-semibold">
           <CalendarCheck aria-hidden className="size-4" />
@@ -121,25 +125,25 @@ export function DailyPage() {
       </div>
 
       {!k.done && (
-        <div className="panel flex flex-wrap items-center gap-3 p-3" data-testid="daily-clock">
+        <div className="panel flex flex-wrap items-center gap-x-4 gap-y-2 px-6 py-3.5" data-testid="daily-clock">
           <Timer aria-hidden className="size-5" />
           {timing ? (
             <>
-              <span className="font-mono text-lg tabular-nums" role="timer" aria-label={t("daily.clockLabel")}>
+              <span className="font-mono text-2xl font-semibold tabular-nums" role="timer" aria-label={t("daily.clockLabel")}>
                 {clockText(seconds)}
               </span>
               <span className={seconds > TARGET_MIN * 60 ? "text-sm font-semibold text-amber-ink" : "text-sm text-muted-foreground"}>
                 {seconds > TARGET_MIN * 60 ? t("daily.over", { min: TARGET_MIN }) : t("daily.target", { min: TARGET_MIN })}
               </span>
-              <Button size="sm" variant="outline" className="gap-1.5" onClick={stopClock}>
+              <Button size="sm" variant="secondary" className="ml-auto" onClick={stopClock}>
                 <Square aria-hidden className="size-3.5" />
                 {t("daily.stopClock")}
               </Button>
             </>
           ) : (
             <>
-              <span className="text-sm">{t("daily.clockHint", { min: TARGET_MIN })}</span>
-              <Button size="sm" className="gap-1.5" onClick={() => startClock(k.day)}>
+              <span className="min-w-0 flex-1 text-sm">{t("daily.clockHint", { min: TARGET_MIN })}</span>
+              <Button size="sm" className="ml-auto" onClick={() => startClock(k.day)}>
                 <Play aria-hidden className="size-3.5" />
                 {t("daily.startClock")}
               </Button>
@@ -148,19 +152,19 @@ export function DailyPage() {
         </div>
       )}
 
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-4">
+      <div className="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr))]">
         <ProblemPart part={k.problem} label={t("daily.problem")} testId="daily-problem" />
         {k.twist && <ProblemPart part={k.twist} label={t("daily.twist")} testId="daily-twist" />}
-      </div>
       {k.drill && (
-        <section aria-labelledby="daily-drill-title" className="space-y-2" data-testid="daily-drill">
-          <h2 id="daily-drill-title" className="flex items-center justify-between gap-2 font-semibold">
+        <section aria-labelledby="daily-drill-title" className="panel flex flex-col gap-4 px-6 py-5" data-testid="daily-drill">
+          <h2 id="daily-drill-title" className="flex items-start justify-between gap-3 text-[17px] leading-snug font-bold">
             {t("daily.estimate", { problem: pick(lang, k.drill.problem_title, k.drill.problem_title_es, k.drill.problem_title_pt) })}
             <Done done={k.drill.done} />
           </h2>
-          <EstimateDrill drill={k.drill.drill} done={k.drill.done} />
+          <EstimateDrill drill={k.drill.drill} done={k.drill.done} className="flex-1" />
         </section>
       )}
+      </div>
     </Page>
   );
 }

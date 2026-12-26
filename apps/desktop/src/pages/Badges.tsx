@@ -34,24 +34,22 @@ function BadgeTile({ b }: { b: Badge }) {
     ? t("badges.earned", { group, tier })
     : t("badges.locked", { group, tier, done: b.done, needed: b.needed });
   return (
-    <li className={cn("flex items-center gap-3 well p-3", b.earned ? "border-ol bg-card" : "border-line bg-background")} aria-label={label} data-testid="badge" data-earned={b.earned || undefined}>
+    <li className={cn("flex items-center gap-3 rounded-2xl p-3", b.earned ? "bg-control" : "border border-dashed border-line")} aria-label={label} data-testid="badge" data-earned={b.earned || undefined}>
       <span
         aria-hidden
         className={cn(
-          "relative flex size-11 shrink-0 items-center justify-center rounded-[14px] border-[1.5px]",
-          b.earned ? cn("border-ol text-foreground shadow-[0_2px_0_var(--ol)]", TIER_FILL[b.tier]) : "border-dashed border-line text-muted-foreground",
+          "relative flex size-11 shrink-0 items-center justify-center rounded-[13px]",
+          b.earned ? TIER_FILL[b.tier] : "bg-control text-muted-foreground",
         )}
       >
         <Icon className="size-5" />
-        <span className="absolute -bottom-1.5 -right-1.5 flex size-5 items-center justify-center rounded-full border-[1.5px] border-ol bg-card font-mono text-[10px] font-bold">
+        <span className="absolute -bottom-1.5 -right-1.5 flex size-5 items-center justify-center rounded-full border border-line bg-card font-mono text-foreground text-[10px] font-bold">
           {b.tier}
         </span>
       </span>
       <span className="flex min-w-0 flex-col">
-        <span className="truncate text-sm font-semibold">{group}</span>
+        <span className="truncate text-sm font-semibold">{tier}</span>
         <span className="text-xs text-muted-foreground">
-          {tier}
-          {" · "}
           {b.earned ? t("badges.done") : `${b.done} / ${b.needed}`}
         </span>
       </span>
@@ -87,21 +85,24 @@ export function BadgesSection() {
   if (!badges.data || badges.data.length === 0) return null;
   const earned = badges.data.filter((b) => b.earned).length;
   return (
-    <section className="panel space-y-3 p-5" aria-labelledby="progress-badges" data-testid="progress-badges">
+    <section className="space-y-4" aria-labelledby="progress-badges" data-testid="progress-badges">
       <div className="flex items-baseline justify-between">
-        <h2 id="progress-badges" className="flex items-center gap-2 font-semibold">
+        <h2 id="progress-badges" className="flex items-center gap-2 text-lg font-bold">
           <Award aria-hidden className="size-4" />
           {t("badges.title")}
         </h2>
-        <span className="font-mono text-sm" data-testid="badges-count">
+        <span className="text-sm text-muted-foreground" data-testid="badges-count">
           {t("badges.count", { earned, total: badges.data.length })}
         </span>
       </div>
       {/* F7: one row per family (a track, cost challenges, replays…), families with earned badges first. */}
-      <div className="space-y-3">
+      <div className="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr))]">
         {families(badges.data).map((f) => (
-          <section key={f.key} aria-label={groupName(f.badges[0]!)} data-testid="badge-family">
-            <ul className="grid grid-cols-[repeat(auto-fill,minmax(210px,1fr))] gap-2">
+          <section key={f.key} aria-label={groupName(f.badges[0]!)} className="panel p-4" data-testid="badge-family">
+            <h3 aria-hidden className="mb-3 px-1 text-[15px] font-bold">
+              {groupName(f.badges[0]!)}
+            </h3>
+            <ul className="flex flex-col gap-2">
               {f.badges.map((b) => (
                 <BadgeTile key={b.id} b={b} />
               ))}

@@ -12,7 +12,8 @@
     "guide": "Guide",
     "samples": "Samples",
     "progress": "Progress",
-    "settings": "Settings"
+    "settings": "Settings",
+    "learn": "Learn"
   },
   "palette": {
     "open": "Search",
@@ -296,7 +297,6 @@
     "remove": "Remove"
   },
   "home": {
-    "eyebrow": "Your system design desk",
     "title": "Design it. Break it. Fix it.",
     "newDesign": "New design",
     "recent": "Recent designs",
@@ -322,16 +322,26 @@
     "tourBody": "\"{{title}}\" shows the canvas, a live run and the metrics in about a minute and a half. It stays in Samples.",
     "tourStart": "Start the tour",
     "tourLater": "Not now",
-    "lede": "Build a system on the canvas, run real traffic through it, watch it fail, and fix it.",
     "hero": {
-      "normal": "Normal traffic · p95 48 ms",
-      "failure": "Web 2 down · p95 1.9 s",
-      "scaled": "Autoscaled to 3 · p95 52 ms"
+      "normal": "Normal traffic",
+      "failure": "A server dies",
+      "scaled": "Autoscaled",
+      "added": "one more server",
+      "states": "What happens to it",
+      "alt": "People, a load balancer, app servers and a database at work. {{state}}."
     },
     "estimateTitle": "Back of the envelope",
     "dailyTitle": "Daily kata",
     "dailyBody": "{{done}} of {{total}} done today",
-    "dailyDone": "Done today"
+    "dailyDone": "Done today",
+    "greeting": {
+      "morning": "Good morning. Ready to break something?",
+      "afternoon": "Good afternoon. Ready to break something?",
+      "evening": "Good evening. Ready to break something?"
+    },
+    "search": "Search anything",
+    "watchRun": "Watch a run",
+    "open": "Open"
   },
   "settings": {
     "appearance": "Appearance",
@@ -1259,9 +1269,7 @@
     "canSet": "What you can set",
     "startHereAlt": "People reach the CDN, the load balancer and the app server, which uses a cache, a SQL database and a queue.",
     "readFirst": "Read the first one",
-    "readNext": "Read the next one",
-    "playConcept_one": "Play the concept card ({{count}} step)",
-    "playConcept_other": "Play the concept card ({{count}} steps)"
+    "readNext": "Read the next one"
   },
   "patterns": {
     "title": "Patterns",
@@ -1570,6 +1578,19 @@
       "lessonsEmpty": "Play a lesson to its last step and it shows up here.",
       "interviews": "Interviews",
       "interviewsEmpty": "Finish an interview and it shows up here."
+    },
+    "title": "Your progress",
+    "sets": "Problem sets",
+    "city": {
+      "title": "Your city",
+      "alt": "A city with {{solved}} buildings on {{total}} plots, one for each problem",
+      "of": "of {{total}}",
+      "body": "Every problem you solve puts up a building. Harder ones are taller. Orange ones are due again.",
+      "more": "Solve one more",
+      "list": "The same as a list",
+      "built": "solved",
+      "due": "solved, due again",
+      "empty": "not solved yet"
     }
   },
   "live": {
@@ -2343,9 +2364,7 @@
       "recovered": "Recovered and stayed recovered"
     },
     "again": "Play it again",
-    "system": "The system you look after",
-    "eyebrow": "Incident drills",
-    "back": "All drills"
+    "system": "The system you look after"
   },
   "story": {
     "title": "Story",
@@ -2379,9 +2398,7 @@
     "yours": "Your design on a normal day",
     "drawing": "A drawing of its size, not a solution",
     "peak": "At the busiest moment",
-    "toOpen": "Go to chapter {{n}}",
-    "eyebrow": "Story mode",
-    "mapTitle": "Chapter map"
+    "toOpen": "Go to chapter {{n}}"
   },
   "ai": {
     "marked": "Pointed out by the AI review",
@@ -2613,5 +2630,30 @@
       "failing": "keeps failing",
       "setAside": "set aside"
     }
+  },
+  "learn": {
+    "title": "Learn system design",
+    "intro": "Watch systems work, break them and fix them. Your progress comes from what you have already done.",
+    "steps": "{{done}} of {{total}} steps done",
+    "continue": "Continue",
+    "onPath": "{{name}}, step {{n}} of {{total}}",
+    "onStory": "{{name}}, chapter {{n}} of {{total}}",
+    "today": "Today",
+    "dailyNote": "A problem, a twist and an estimate",
+    "againNote": "Solved problems, once more",
+    "work": "Put it to work",
+    "story": "Grow a system",
+    "storyNote": "From 100 users to 100 million",
+    "flawsNote": "Designs with one thing wrong",
+    "replaysNote": "Known kinds of incident to fix",
+    "gamedayNote": "Be on call when it breaks",
+    "estimateNote": "Work out the number",
+    "allPaths": "All paths",
+    "lookUp": "Look it up",
+    "guideNote": "Every part, what it does and what it costs",
+    "atWorkNote": "Small pictures of how parts behave",
+    "patternsNote": "Shapes that solve common problems",
+    "numbersNote": "Speeds and sizes to remember",
+    "glossaryNote": "Every term in plain words"
   }
 }

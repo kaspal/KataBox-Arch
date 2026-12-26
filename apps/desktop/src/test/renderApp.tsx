@@ -4,9 +4,11 @@ import type { ReactElement } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createMemoryHistory, createRootRoute, createRoute, createRouter, RouterProvider } from "@tanstack/react-router";
 import App from "@/App";
+import { usePalette } from "@/app/paletteStore";
 
 /** Render the whole app at `path` (memory history). `@/lib/api` must be mocked. */
 export function renderApp(path = "/") {
+  usePalette.setState({ open: false });
   const history = createMemoryHistory({ initialEntries: [path] });
   const user = userEvent.setup();
   const view = render(<App history={history} />);

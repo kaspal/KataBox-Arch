@@ -1,13 +1,10 @@
-// Progress (M8.6; A4 restyle, screen 11), in tabs like KataBox's (U1) so none needs a long
-// scroll. Overview: one card per track with its count and difficulty split and the track's
-// platform, cost challenges as coins, the streak, estimations and the strongest and weakest
-// tags. Badges. History: the newest runs, lessons and interviews. The tab is in the URL
+// Progress, in tabs so none needs a long scroll. Overview: the city (a building per solved
+// problem), the sets with their difficulty split, the strongest and weakest tags, cost
+// challenges as coins, the streak, estimations and what comes back. Badges. History: the newest runs, lessons and interviews. The tab is in the URL
 // (`?tab=`), so a link can open it.
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
-import { SceneView } from "@/scenes/SceneView";
-import { platformScene } from "@/scenes/scenes";
 import { BarChart3, CircleDollarSign, Flame, Ruler } from "lucide-react";
 import type { ProblemSummary } from "@/bindings";
 import { EmptyState, Page } from "@/components/Page";
@@ -15,14 +12,15 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
-import { queryKeys, useDrills, useEstimateStatuses, useHistory, useProblems, useProgress, useSamples, useTradeOff } from "@/lib/queries";
+import { queryKeys, useDrills, useEstimateStatuses, useHistory, useProblems, useProgress, useResolveQueue, useSamples, useTradeOff } from "@/lib/queries";
 import { TradeOffChart } from "@/solve/problem/TradeOffChart";
 import { contentLang, pick } from "@/lib/lang";
 import { VerdictChip } from "@/solve/problem/VerdictChip";
 import type { HistoryItem, Verdict } from "@/bindings";
 import { cn } from "@/lib/utils";
 import { BadgesSection } from "@/pages/Badges";
-import { DifficultyBadge, TRACKS } from "@/pages/Problems";
+import { CityMap, citySets } from "@/pages/CityMap";
+import { DifficultyBadge } from "@/pages/Problems";
 import { ResolvePanel } from "@/practice/Resolve";
 
 export const PROGRESS_TABS = ["overview", "badges", "history"] as const;
@@ -68,120 +66,112 @@ export function tagStrengths(problems: ProblemSummary[], min = 3): { tag: string
   return [...ranked.slice(0, 3), ...ranked.slice(-2)];
 }
 
-function TrackPlatform({ problems }: { problems: ProblemSummary[] }) {
-  const key = problems.map((p) => `${p.difficulty[0]}${p.status === "solved" ? 1 : 0}`).join("");
-  const scene = useMemo(
-    () => platformScene(problems.map((p) => ({ solved: p.status === "solved", difficulty: p.difficulty })), ""),
-    // The platform only changes when a problem's solved state does (key).
-    [key],
-  );
-  return <SceneView scene={scene} className="aspect-[16/9] rounded-lg bg-muted" pad={10} testId="track-platform" />;
-}
-
 function Overview() {
   const { t } = useTranslation();
   const problems = useProblems();
   const progress = useProgress();
-  if (problems.isLoading || progress.isLoading) return <Skeleton className="h-40 w-full" />;
-  const all = problems.data ?? [];
+  const resolve = useResolveQueue();
+  const all = useMemo(() => problems.data ?? [], [problems.data]);
+  const sets = useMemo(() => citySets(all, (tr) => t(`problems.track.${tr}`)), [all, t]);
+  const due = useMemo(() => new Set((resolve.data?.due ?? []).map((x) => x.problem_id)), [resolve.data]);
+  if (problems.isLoading || progress.isLoading) return <Skeleton className="h-[33rem] w-full" />;
   const p = progress.data;
   if (all.length === 0 || !p) {
     return <EmptyState icon={BarChart3} title={t("progress.empty")} body={t("progress.emptyBody")} />;
   }
-  const builtIn = all.filter((x) => x.pack === null);
-  const tags = tagStrengths(builtIn);
+  const tags = tagStrengths(all.filter((x) => x.pack === null));
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-3" data-testid="progress-tracks">
-        {TRACKS.map((tr) => {
-          const inTrack = builtIn.filter((x) => (x.track || "core") === tr);
-          if (inTrack.length === 0) return null;
-          const solved = inTrack.filter((x) => x.status === "solved").length;
-          return (
-            <section key={tr} className="panel flex flex-col gap-3 p-5" aria-labelledby={`progress-${tr}`}>
-              <div className="flex items-baseline justify-between">
-                <h2 id={`progress-${tr}`} className="font-semibold">
-                  {t(`problems.track.${tr}`)}
-                </h2>
-                <span className="font-mono text-sm" aria-label={t("progress.trackCount", { solved, total: inTrack.length })}>
-                  {solved} / {inTrack.length}
-                </span>
+      <CityMap sets={sets} due={due} next={p.recommended} />
+      <div className="grid items-start gap-5 [grid-template-columns:repeat(auto-fit,minmax(19rem,1fr))]">
+        <section className="panel flex flex-col gap-4 px-6 py-5" aria-labelledby="progress-sets" data-testid="progress-tracks">
+          <h2 id="progress-sets" className={HEAD}>
+            {t("progress.sets")}
+          </h2>
+          {sets.map((s) => {
+            const solved = s.problems.filter((x) => x.status === "solved").length;
+            return (
+              <div key={s.id}>
+                <div className="flex items-baseline justify-between gap-3 text-sm">
+                  <h3 className="font-semibold">{s.name}</h3>
+                  <span className="font-mono font-semibold" aria-label={t("progress.trackCount", { solved, total: s.problems.length })}>
+                    {solved}/{s.problems.length}
+                  </span>
+                </div>
+                <Bar share={solved / s.problems.length} className="bg-green" />
+                <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+                  {(["easy", "medium", "hard"] as const).map((d) => {
+                    const ds = s.problems.filter((x) => x.difficulty === d);
+                    return (
+                      <li key={d} className="inline-flex items-center gap-1.5">
+                        <DifficultyBadge d={d} />
+                        <span className="font-mono">
+                          {ds.filter((x) => x.status === "solved").length}/{ds.length}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
-              {/* Screen 11: the track's platform, a block per solved problem. */}
-              <TrackPlatform problems={inTrack} />
-              <ul className="flex justify-between text-xs">
-                {(["easy", "medium", "hard"] as const).map((d) => {
-                  const ds = inTrack.filter((x) => x.difficulty === d);
-                  return (
-                    <li key={d} className="inline-flex items-center gap-1.5">
-                      <DifficultyBadge d={d} />
-                      <span className="font-mono">
-                        {ds.filter((x) => x.status === "solved").length}/{ds.length}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          );
-        })}
-      </div>
-      <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
-        <section className="panel space-y-3 p-5" aria-labelledby="progress-coins">
-          <div className="flex items-baseline justify-between">
-            <h2 id="progress-coins" className="font-semibold">
-              {t("progress.challengesTitle")}
-            </h2>
-            <span className="font-mono text-sm" data-testid="progress-challenges" aria-label={t("progress.challenges", { solved: p.challenges_solved, total: p.challenges_total })}>
-              {t("progress.coinCount", { solved: p.challenges_solved, total: p.challenges_total })}
-            </span>
-          </div>
-          <ul className="flex flex-wrap gap-1.5" aria-hidden>
-            {Array.from({ length: p.challenges_total }, (_, i) => (
-              <li
-                key={i}
-                className={cn(
-                  "flex size-6 items-center justify-center rounded-full border-[1.5px]",
-                  i < p.challenges_solved ? "border-ol bg-fam-yellow text-foreground" : "border-line",
-                )}
-              >
-                {i < p.challenges_solved && <CircleDollarSign className="size-3.5" />}
-              </li>
-            ))}
-          </ul>
-          {/* F7: the streak and the estimates as two items, one per line. */}
-          <div className="space-y-1.5 pt-1">
-            <p className="flex items-center gap-2 text-sm text-muted-foreground" data-testid="progress-streak">
-              <Flame aria-hidden className="size-4" />
-              {t("progress.streak", { count: p.streak })}
-            </p>
-            <EstimationsDone />
-          </div>
+            );
+          })}
         </section>
-        <section className="panel space-y-3 p-5" aria-labelledby="progress-tags" data-testid="progress-tags">
-          <h2 id="progress-tags" className="font-semibold">
+        <section className="panel flex flex-col gap-3.5 px-6 py-5" aria-labelledby="progress-tags" data-testid="progress-tags">
+          <h2 id="progress-tags" className={HEAD}>
             {t("progress.tags")}
           </h2>
           {tags.length === 0 ? (
             <p className="text-sm text-muted-foreground">{t("progress.tagsEmpty")}</p>
           ) : (
-            <ul className="space-y-2">
-              {tags.map(({ tag, share }) => (
-                <li key={tag} className="space-y-1">
-                  <div className="flex justify-between font-mono text-xs">
-                    <span>#{tag}</span>
-                    <span>{Math.round(share * 100)}%</span>
-                  </div>
-                  <div className="h-1.5 overflow-hidden rounded-full bg-line" aria-hidden>
-                    <div className={cn("h-full rounded-full", share >= 0.6 ? "bg-green" : share >= 0.3 ? "bg-amber" : "bg-terracotta")} style={{ width: `${Math.max(2, share * 100)}%` }} />
-                  </div>
+            tags.map(({ tag, share }) => (
+              <div key={tag}>
+                <div className="flex justify-between text-sm font-semibold">
+                  <span>#{tag}</span>
+                  <span className="font-mono">{Math.round(share * 100)}%</span>
+                </div>
+                <Bar share={share} className={share >= 0.6 ? "bg-green" : share >= 0.3 ? "bg-amber" : "bg-terracotta"} />
+              </div>
+            ))
+          )}
+        </section>
+        <div className="flex flex-col gap-5">
+          <section className="panel flex flex-col gap-3.5 px-6 py-5" aria-labelledby="progress-coins">
+            <div className="flex items-baseline justify-between">
+              <h2 id="progress-coins" className={HEAD}>
+                {t("progress.challengesTitle")}
+              </h2>
+              <span className="font-mono text-sm font-semibold" data-testid="progress-challenges" aria-label={t("progress.challenges", { solved: p.challenges_solved, total: p.challenges_total })}>
+                {t("progress.coinCount", { solved: p.challenges_solved, total: p.challenges_total })}
+              </span>
+            </div>
+            <ul className="flex flex-wrap gap-1.5" aria-hidden>
+              {Array.from({ length: p.challenges_total }, (_, i) => (
+                <li key={i} className={cn("flex size-6 items-center justify-center rounded-full", i < p.challenges_solved ? "bg-fam-yellow text-[#26231f]" : "border border-line bg-control")}>
+                  {i < p.challenges_solved && <CircleDollarSign className="size-3.5" />}
                 </li>
               ))}
             </ul>
-          )}
-        </section>
+            <div className="space-y-2 border-t border-line pt-3.5">
+              <p className="flex items-center gap-2 text-sm font-medium" data-testid="progress-streak">
+                <Flame aria-hidden className="size-4 text-terracotta" />
+                {t("progress.streak", { count: p.streak })}
+              </p>
+              <EstimationsDone />
+            </div>
+          </section>
+        </div>
+        <ResolvePanel />
       </div>
     </>
+  );
+}
+
+const HEAD = "text-[17px] font-bold";
+function Bar({ share, className }: { share: number; className: string }) {
+  return (
+    <div className="mt-1.5 h-[7px] overflow-hidden rounded-full bg-control [.hc_&]:border" aria-hidden>
+      <div className={cn("h-full rounded-full", className)} style={{ width: `${share > 0 ? Math.max(2, share * 100) : 0}%` }} />
+    </div>
   );
 }
 
@@ -191,8 +181,8 @@ function when(ms: number, lang: string): string {
 
 function HistoryList({ id, title, empty, count, children }: { id: string; title: string; empty: string; count: number; children: React.ReactNode }) {
   return (
-    <section className="panel space-y-3 p-5" aria-labelledby={`history-${id}`} data-testid={`history-${id}`}>
-      <h2 id={`history-${id}`} className="font-semibold">
+    <section className="panel flex flex-col gap-3 px-6 py-5" aria-labelledby={`history-${id}`} data-testid={`history-${id}`}>
+      <h2 id={`history-${id}`} className={HEAD}>
         {title}
       </h2>
       {count === 0 ? <p className="text-sm text-muted-foreground">{empty}</p> : <ul className="divide-y divide-line">{children}</ul>}
@@ -221,14 +211,14 @@ function HistoryChart({ problemIds, title }: { problemIds: string[]; title: (id:
   const chart = useTradeOff(id);
   if (!id) return null;
   return (
-    <section className="panel space-y-3 p-5" aria-labelledby="history-chart" data-testid="history-chart">
+    <section className="panel flex flex-col gap-3 px-6 py-5" aria-labelledby="history-chart" data-testid="history-chart">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="history-chart" className="font-semibold">
+        <h2 id="history-chart" className={HEAD}>
           {t("tradeoff.historyTitle")}
         </h2>
         <label className="flex items-center gap-2 text-sm">
           <span className="text-muted-foreground">{t("tradeoff.pick")}</span>
-          <select className="h-8 rounded-[13px] border border-card-line bg-muted px-2 text-sm" value={id} onChange={(e) => setPicked(e.target.value)} data-testid="history-chart-pick">
+          <select className="h-9 rounded-xl bg-control px-3 text-sm" value={id} onChange={(e) => setPicked(e.target.value)} data-testid="history-chart-pick">
             {problemIds.map((p) => (
               <option key={p} value={p}>
                 {title(p)}
@@ -338,22 +328,21 @@ export function Progress() {
   const navigate = useNavigate({ from: "/progress" });
   const tab: ProgressTab = validProgressSearch(search).tab ?? "overview";
   return (
-    <Page title={t("nav.progress")}>
-      <Tabs
-        value={tab}
-        onValueChange={(v) => void navigate({ search: v === "overview" ? {} : { tab: v as ProgressTab }, replace: true })}
-        className="gap-6"
+    <Tabs value={tab} onValueChange={(v) => void navigate({ search: v === "overview" ? {} : { tab: v as ProgressTab }, replace: true })}>
+      <Page
+        title={t("progress.title")}
+        actions={
+          <TabsList aria-label={t("progress.tabs.label")} data-testid="progress-tabs">
+            {PROGRESS_TABS.map((id) => (
+              <TabsTrigger key={id} value={id} className="px-4" data-testid={`progress-tab-${id}`}>
+                {t(`progress.tabs.${id}`)}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        }
       >
-        <TabsList aria-label={t("progress.tabs.label")} data-testid="progress-tabs">
-          {PROGRESS_TABS.map((id) => (
-            <TabsTrigger key={id} value={id} className="px-3" data-testid={`progress-tab-${id}`}>
-              {t(`progress.tabs.${id}`)}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-        <TabsContent value="overview" className="flex flex-col gap-4">
+        <TabsContent value="overview" className="flex flex-col gap-5">
           <Overview />
-          <ResolvePanel />
         </TabsContent>
         <TabsContent value="badges">
           <BadgesSection />
@@ -361,7 +350,7 @@ export function Progress() {
         <TabsContent value="history">
           <HistoryTab />
         </TabsContent>
-      </Tabs>
-    </Page>
+      </Page>
+    </Tabs>
   );
 }

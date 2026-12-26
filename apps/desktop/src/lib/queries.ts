@@ -68,8 +68,8 @@ export function useSubmissions(id: string) {
 }
 
 /** The design beside the problem list, measured. It is asked for again every time: your draft may have changed. */
-export function useProblemPreview(id: string) {
-  return useQuery({ queryKey: queryKeys.problemPreview(id), queryFn: () => api.problemPreview(id), staleTime: 0 });
+export function useProblemPreview(id: string | null) {
+  return useQuery({ queryKey: queryKeys.problemPreview(id ?? ""), queryFn: () => api.problemPreview(id!), staleTime: 0, enabled: id !== null });
 }
 
 /** N1: a problem's cost vs latency chart (null id: nothing to load). */
