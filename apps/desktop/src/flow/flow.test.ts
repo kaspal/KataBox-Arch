@@ -11,7 +11,7 @@ import { apart, Camera, fitFrame, spreadOf, UNIT } from "./camera";
 import { wireFaults } from "./check";
 import { waitingShown } from "./deco";
 import { travelsIn } from "./Legend";
-import { blocksOf, KINDS, lookOf, sizeOf } from "./kinds";
+import { blocksOf, KINDS, sizeOf } from "./kinds";
 import { placeLabels, wrap, type LabelItem } from "./labels";
 import { meet } from "./math";
 import { along, routeWires, track } from "./route";
@@ -43,7 +43,7 @@ describe("kinds", () => {
     for (const k of kinds) {
       expect(KINDS[k.kind], k.kind).toBeDefined();
       expect(GLYPHS[k.kind], k.kind).toBeTruthy();
-      expect(blocksOf(lookOf(k.kind)[1], false).length).toBeGreaterThan(0);
+      expect(blocksOf(k.kind, false).length).toBeGreaterThan(0);
     }
     expect(Object.keys(KINDS)).toHaveLength(42);
   });

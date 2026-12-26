@@ -74,8 +74,12 @@ A change to routing, names or kinds in `src/flow/` also needs the layout check, 
 hidden Edge itself; `--port` names another dev server):
 
 ```sh
-pnpm flow:check                  # lays out every shipped design in Iso and 2D; must end with 0 faults
+pnpm flow:check                  # every shipped design in Iso and 2D, then every state of every lesson, task and growing system
+                                 # in both views, both languages and four window sizes; both must end with 0 faults
 ```
+
+`#/dev/flow?scene=<lesson>` (add `&lang=es`, `&2d` or `&at=<n>`) shows every state of one scene, `#/dev/flow?glyphs` the drawings
+that only stories use.
 
 How fast the diagram draws is measured in the desktop app with `node scripts/perf.mjs --out <file.json>`; the head of the
 script says how to start the app for it. Compare the numbers of a perf build (`VITE_PERF=1 pnpm build`) before and after a

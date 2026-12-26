@@ -2,7 +2,7 @@
 // lights blink with the load. A dead part does nothing. Everything is a function of the time, so
 // a still picture (reduced motion) is simply one moment of it.
 import { css, type Family, type RGB } from "@katabox/stage/canvas";
-import { blocksOf, lookOf } from "./kinds";
+import { baseOf, blocksOf, isCrowd, LETTERS, lookOf, variantOf, type Size } from "./kinds";
 import { clamp, frac, type Pt } from "./math";
 import type { Painter } from "./paint";
 import type { PartState } from "./types";
@@ -20,6 +20,10 @@ export type DecoPart = {
   /** Requests or messages waiting, when measured. */
   queue: number | null;
   empty: boolean;
+  /** How many people stand there (1 to 9); null: a crowd of five. */
+  people?: number | null;
+  /** `queue` is the number of letters to draw, not one that was measured. */
+  exact?: boolean;
   /** Something for each part to differ by, so they do not move in step. */
   seed: number;
 };
@@ -27,6 +31,11 @@ export type DecoPart = {
 const TAU = Math.PI * 2;
 const PERSON = { w: 0.32, d: 0.32, h: 0.34, r: 0.16 }, HEAD = { w: 0.25, d: 0.25, h: 0.2, r: 0.125 };
 const CROWD: readonly (readonly [number, number, Family])[] = [[-0.5, -0.5, "orange"], [0.45, -0.45, "blue"], [0, 0.02, "green"], [-0.45, 0.5, "violet"], [0.52, 0.45, "yellow"]];
+/** Where a counted crowd stands: up to three near each other, or up to nine in rows. */
+const FEW = [[-0.35, -0.35], [0.4, -0.05], [-0.15, 0.42]] as const;
+const MANY = [[-0.45, -0.45], [0.05, -0.5], [0.5, -0.4], [-0.5, 0.05], [0, 0], [0.5, 0.1], [-0.4, 0.5], [0.1, 0.5], [0.52, 0.52]] as const;
+const DRESS: readonly Family[] = ["orange", "green", "blue"];
+const crowdOf = (n: number | null | undefined) => (n === null || n === undefined ? CROWD : (n > 3 ? MANY.slice(0, n) : FEW.slice(0, n)).map(([x, y], i) => [x, y, DRESS[i % 3]!] as const));
 const LETTER = { w: 0.27, d: 0.72, h: 0.17, r: 0.07 };
 const RECORD = { w: 0.27, d: 0.5, h: 0.15, r: 0.07 };
 const BOXES = new Set(["app", "micro", "serverless", "batch", "media", "infer", "worker", "streamproc", "connector", "dbproxy"]);
@@ -35,10 +44,11 @@ const BOXES = new Set(["app", "micro", "serverless", "batch", "media", "infer", 
 export const waitingShown = (n: number) => (n <= 0 ? 0 : Math.min(5, 1 + Math.floor(Math.log2(n + 1) / 1.4)));
 
 /** Does this kind's glyph move? Then it is not part of the still picture. */
-export const glyphMoves = (kind: string, state: PartState) => state !== "dead" && (kind === "worker" || kind === "scheduler");
+export const glyphMoves = (kind: string, state: PartState) => state !== "dead" && !variantOf(kind)?.glyph && (baseOf(kind) === "worker" || baseOf(kind) === "scheduler");
 
 export function decorate(p: Painter, d: DecoPart, now: number, still: boolean) {
-  const { cam, theme: t } = p, dead = d.state === "dead", body = lookOf(d.kind)[1], blocks = blocksOf(body, dead), last = blocks[blocks.length - 1]!, z = last.z + last.h;
+  const { cam, theme: t } = p, dead = d.state === "dead", body = lookOf(d.kind)[1], blocks = blocksOf(d.kind, dead), last = blocks[blocks.length - 1]!, z = last.z + last.h;
+  const v = variantOf(d.kind), S = v?.size ?? 1, tray = body === "tray" || body === "track", kind = v?.glyph && !tray ? "" : baseOf(d.kind);
   const time = still ? 1.2 : now + d.seed * 1.7, a = d.alpha, g = p.g;
   const at = (dx: number, dy: number, h: number): Pt => {
     const { c, s, sp, cp, k } = cam;
@@ -47,38 +57,45 @@ export function decorate(p: Painter, d: DecoPart, now: number, still: boolean) {
   if (a < 0.03) return;
   const fam: Family = dead || d.empty ? "slab" : d.state === "hot" ? "red" : lookOf(d.kind)[0];
   const face = t.fam[fam][0], line = t.fam[fam][3];
+  /** A small solid on top, scaled with its part. */
+  const mini = (dx: number, dy: number, up: number, b: Size, f: Family, alpha: number) => p.mini(d.x, d.y, dx * S, dy * S, z + up * S, S === 1 ? b : { w: b.w * S, d: b.d * S, h: b.h * S, r: b.r * S }, f, alpha, d.dim);
   // Too small to see: the body and its glyph are enough.
   const fine = cam.k > 13;
 
-  if (d.kind === "client") {
-    const people = CROWD.map(([x, y, f], i) => ({ x, y, f, i })).sort((m, n) => cam.s * (m.x - n.x) + cam.c * (m.y - n.y));
+  if (isCrowd(d.kind)) {
+    const people = crowdOf(d.people).map(([x, y, f], i) => ({ x, y, f, i })).sort((m, n) => cam.s * (m.x - n.x) + cam.c * (m.y - n.y));
     for (const { x, y, f, i } of people) {
       const hop = still || dead ? 0 : Math.max(0, Math.sin(time * 2.2 + i * 1.7)) * 0.07;
-      p.mini(d.x, d.y, x, y, z + hop, PERSON, dead ? "slab" : f, a, d.dim);
-      if (fine) p.mini(d.x, d.y, x, y, z + 0.38 + hop, HEAD, dead ? "slab" : "sand", a, d.dim);
+      mini(x, y, hop, PERSON, dead ? "slab" : f, a);
+      if (fine) mini(x, y, 0.38 + hop, HEAD, dead ? "slab" : "sand", a);
     }
     return;
   }
-  if (d.kind === "queue" || d.kind === "dlq") {
-    const q = d.queue === null ? 3 : waitingShown(d.queue), move = still || dead || q === 0 || q >= 5 ? 0 : frac(time * 0.7), full = (d.queue ?? 0) > 0 && q >= 5;
+  if (kind === "queue" || kind === "dlq") {
+    const q = d.queue === null ? 3 : d.exact ? d.queue : waitingShown(d.queue), move = still || dead || q === 0 || q >= 5 ? 0 : frac(time * 0.7), full = !d.exact && (d.queue ?? 0) > 0 && q >= 5, front = last.w / S / 2 - 0.25;
     for (let i = 0; i < q; i++)
-      p.mini(d.x, d.y, 1.0 - (i - move * 0.98) * 0.34, 0, z, LETTER, dead ? "slab" : full ? "orange" : "sand", a * (i === 0 && move ? clamp((1 - move) * 3) : 1), d.dim);
+      mini(front - (i - move * 0.98) * LETTERS, 0, 0, LETTER, dead ? "slab" : full ? "orange" : "sand", a * (i === 0 && move ? clamp((1 - move) * 3) : 1));
     return;
   }
-  if (d.kind === "stream") {
+  if (kind === "stream") {
+    if (d.exact && d.queue !== null) {
+      // A counted number of records, in two lanes, the oldest at the far end.
+      for (let i = 0; i < d.queue; i++) mini(last.w / S / 2 - 0.25 - Math.floor(i / 2) * LETTERS, i % 2 ? 0.4 : -0.4, 0, RECORD, dead ? "slab" : i % 2 ? "yellow" : "sand", a);
+      return;
+    }
     for (let r = 0; r < 2; r++)
       for (let i = 0; i < 4; i++) {
         const u = dead || still ? (i + 0.5) / 4 : frac(i / 4 + time * (r ? 0.13 : 0.18));
-        p.mini(d.x, d.y, -0.36 + u * 1.42, -0.4 + r * 0.8, z, RECORD, dead ? "slab" : r ? "yellow" : "sand", a * Math.min(1, u * 9, (1 - u) * 9), d.dim);
+        mini(-0.36 + u * 1.42, -0.4 + r * 0.8, 0, RECORD, dead ? "slab" : r ? "yellow" : "sand", a * Math.min(1, u * 9, (1 - u) * 9));
       }
     return;
   }
   if (dead) return;
-  if (d.kind === "worker") p.turning(d.x, d.y, "worker", z, 1.02, face, still ? 0 : time * (0.5 + (d.load ?? 0.25) * 2.4), a);
-  if (d.kind === "scheduler") dial(p, at, z, time, p.inkOn(face), a);
+  if (kind === "worker") p.turning(d.x, d.y, d.kind, z, 1.02 * S, face, still ? 0 : time * (0.5 + (d.load ?? 0.25) * 2.4), a);
+  if (kind === "scheduler") dial(p, S === 1 ? at : (dx, dy, h) => at(dx * S, dy * S, h), z, time, p.inkOn(face), a);
   if (!fine || d.dim) return;
 
-  if (BOXES.has(d.kind) && cam.cp > 0.25 && !t.hc) lights(p, at, d, last.d, z, now, still, line);
+  if (BOXES.has(kind) && S > 0.7 && cam.cp > 0.25 && !t.hc) lights(p, S === 1 ? at : (dx, dy, h) => at(dx * S, dy, h), d, last.d, z, now, still, line);
   const topRing = (r: number, col: RGB, alpha: number) => {
     const pts: Pt[] = [];
     for (let k = 0; k < 26; k++) pts.push(at(Math.cos((k / 26) * TAU) * r, Math.sin((k / 26) * TAU) * r, z));
@@ -87,23 +104,23 @@ export function decorate(p: Painter, d: DecoPart, now: number, still: boolean) {
     g.lineWidth = 1.6;
     g.stroke();
   };
-  switch (d.kind) {
+  switch (kind) {
     case "metrics":
-      for (let i = 0; i < 4; i++) p.mini(d.x, d.y, -0.42 + i * 0.28, 0.5, z, { w: 0.2, d: 0.26, h: Math.round((0.1 + 0.34 * (0.5 + 0.5 * Math.sin(time * 1.7 + i * 1.3))) * 25) / 25, r: 0.05 }, (["blue", "green", "yellow", "orange"] as const)[i]!, a);
+      for (let i = 0; i < 4; i++) mini(-0.42 + i * 0.28, 0.5, 0, { w: 0.2, d: 0.26, h: Math.round((0.1 + 0.34 * (0.5 + 0.5 * Math.sin(time * 1.7 + i * 1.3))) * 25) / 25, r: 0.05 }, (["blue", "green", "yellow", "orange"] as const)[i]!, a);
       break;
     case "autoscale": {
       const on = still ? 2 : 1 + Math.floor(frac(time / 4.2) * 3);
-      for (let i = 0; i < 3; i++) p.mini(d.x, d.y, -0.44 + i * 0.44, 0.42, z, { w: 0.3, d: 0.3, h: i < on ? 0.3 : 0.05, r: 0.07 }, i < on ? "blue" : "slab", a);
+      for (let i = 0; i < 3; i++) mini(-0.44 + i * 0.44, 0.42, 0, { w: 0.3, d: 0.3, h: i < on ? 0.3 : 0.05, r: 0.07 }, i < on ? "blue" : "slab", a);
       break;
     }
     case "ratelimit": {
       const n = still ? 3 : 1 + Math.floor(frac(time / 2.6) * 4);
-      for (let i = 0; i < n; i++) p.mini(d.x, d.y, cam.s < -0.01 ? -0.75 : 0.95, -0.75, i * 0.13, { w: 0.36, d: 0.36, h: 0.11, r: 0.18 }, "yellow", a);
+      for (let i = 0; i < n; i++) p.mini(d.x, d.y, (cam.s < -0.01 ? -0.75 : 0.95) * S, -0.75 * S, i * 0.13, { w: 0.36, d: 0.36, h: 0.11, r: 0.18 }, "yellow", a);
       break;
     }
     case "cdn":
       for (let i = 0; i < 3; i++) {
-        const w = (still ? 0 : time * 0.9) + (i * TAU) / 3, [x, y] = at(Math.cos(w) * 1.02, Math.sin(w) * 1.02, z + 0.12);
+        const w = (still ? 0 : time * 0.9) + (i * TAU) / 3, [x, y] = at(Math.cos(w) * 1.02 * S, Math.sin(w) * 1.02 * S, z + 0.12);
         p.ball(x, y, Math.max(2, cam.k * 0.075), "ball", "blue", a);
       }
       break;
@@ -111,13 +128,13 @@ export function decorate(p: Painter, d: DecoPart, now: number, still: boolean) {
       if (!still && cam.cp > 0.3)
         for (let i = 0; i < 4; i++) {
           const u = frac(time * 0.6 + i / 4);
-          p.mini(d.x, d.y, -0.36 + i * 0.24, 0.3, z + 0.1 + u * 0.8, { w: 0.13, d: 0.13, h: 0.1, r: 0.03 }, "yellow", a * Math.min(1, u * 5, (1 - u) * 2));
+          mini(-0.36 + i * 0.24, 0.3, 0.1 + u * 0.8, { w: 0.13, d: 0.13, h: 0.1, r: 0.03 }, "yellow", a * Math.min(1, u * 5, (1 - u) * 2));
         }
       break;
   }
   if (body === "disc" && !still) {
     const u = frac(time * (0.5 + (d.load ?? 0.1)));
-    topRing(0.2 + u * 0.52, line, 0.5 * (1 - u));
+    topRing((0.2 + u * 0.52) * S, line, 0.5 * (1 - u));
   }
 }
 

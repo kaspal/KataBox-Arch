@@ -3,7 +3,7 @@
 // are drawn in every frame. Pictures are canvases, never blobs or URLs (the CSP allows neither).
 import { contrast, css, MARKS, type Family, type RGB, type Shades, type StageTheme } from "@katabox/stage/canvas";
 import { copyStep, type Camera } from "./camera";
-import { blocksOf, lookOf, sizeOf, type Block } from "./kinds";
+import { baseOf, blocksOf, isCrowd, lookOf, sizeOf, variantOf, type Block } from "./kinds";
 import { clamp, lerp, mix, type Pt } from "./math";
 import type { PartState } from "./types";
 
@@ -238,8 +238,12 @@ export class Painter {
     this.stamp(s, x, y - lift * this.cam.cp * this.cam.k, alpha, this.scaleOf);
   }
   private drawPart(g: G, l: PartLook, k: number) {
-    const t = this.theme, dead = l.state === "dead", body = lookOf(l.kind)[1], blocks = blocksOf(body, dead), at0 = this.local(k);
+    const t = this.theme, dead = l.state === "dead", body = lookOf(l.kind)[1], blocks = blocksOf(l.kind, dead), at0 = this.local(k);
     const fam = familyOfPart(l), f = this.shade(t.fam[fam], dead && !t.hc ? 0.22 : l.dim ? 0.55 : 0), step = copyStep(this.cam), side = this.cam.s < -0.01 ? 1 : -1;
+    if (body === "slot") {
+      this.slot(g, at0, blocks[0]!, l.kind, k);
+      return;
+    }
     for (let c = l.copies - 1; c >= 0; c--) {
       const at: Project = (dx, dy, z) => at0(dx + side * c * step, dy - c * step, z);
       this.shadow(g, at, blocks[0]!, 0, l.dim ? 0.5 : 1);
@@ -261,12 +265,25 @@ export class Painter {
       if (mark.twice) line(0.24);
       g.restore();
     }
-    if (l.glyph && l.kind !== "client") {
+    if (l.glyph && !isCrowd(l.kind)) {
       const ink = this.inkOn(f[0]), soft = dead || l.dim ? mix(ink, f[0], 0.35) : ink;
       // On a tray the glyph stands at the end where work comes in; the rest is for what waits.
-      const tray = body === "tray" || body === "track", up = l.kind === "metrics" || l.kind === "autoscale" ? -0.16 : 0;
-      this.drawGlyph(g, (x, y, h) => at0(x + (tray ? -0.8 : 0), y + up, h), l.kind, z, tray ? 0.66 : Math.min(last.w, last.d) * (l.kind === "cache" ? 0.72 : up ? 0.56 : 0.66), css(t.hc ? ink : soft), 0);
+      const tray = body === "tray" || body === "track", own = variantOf(l.kind)?.glyph ? "" : baseOf(l.kind), up = own === "metrics" || own === "autoscale" ? -0.16 : 0, s = variantOf(l.kind)?.size ?? 1, end = tray ? last.w / 2 - 0.45 * s : 0;
+      this.drawGlyph(g, (x, y, h) => at0(x - end, y + up, h), l.kind, z, tray ? 0.66 * s : Math.min(last.w, last.d) * (own === "cache" ? 0.72 : up ? 0.56 : 0.66), css(t.hc ? ink : soft), 0);
     }
+  }
+  /** A place on the floor that waits for a part. */
+  private slot(g: G, at: Project, b: Block, kind: string, k: number) {
+    const t = this.theme, edge = ring(b.w, b.d, b.r).map((u) => at(u[0], u[1], 0.02));
+    this.poly(g, edge);
+    g.fillStyle = css(t.hc ? t.bg : t.tone.n, t.hc ? 1 : 0.13);
+    g.fill();
+    g.setLineDash([k * 0.2, k * 0.14]);
+    g.strokeStyle = css(t.tone.n);
+    g.lineWidth = Math.max(1.6, k * 0.055);
+    g.stroke();
+    g.setLineDash([]);
+    this.drawGlyph(g, at, kind, 0.02, b.w * 0.62, css(t.tone.n), 0);
   }
   /** A glyph that turns (a busy worker), drawn as it moves. */
   turning(x: number, y: number, kind: string, z: number, size: number, face: RGB, rot: number, alpha: number) {

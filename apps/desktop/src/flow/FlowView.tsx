@@ -7,12 +7,17 @@ import { cn } from "@/lib/utils";
 import { GLYPHS } from "@/solve/glyphs";
 import { Flow, type FlowOptions, type Source, type ViewName } from "./flow";
 import { glyphPath } from "./glyph";
+import { STORY_GLYPHS } from "./glyphs";
+import { baseOf, SLOT, variantOf } from "./kinds";
 import { addMover } from "./moving";
 import type { Diagram, PartLoad, Words } from "./types";
 
 const paths = new Map<string, Path2D | null>();
 export const glyphOf = (kind: string): Path2D | null => {
-  if (!paths.has(kind)) paths.set(kind, GLYPHS[kind] ? glyphPath(GLYPHS[kind]) : null);
+  if (!paths.has(kind)) {
+    const own = STORY_GLYPHS[kind === SLOT ? "ask" : (variantOf(kind)?.glyph ?? "")], base = GLYPHS[baseOf(kind)];
+    paths.set(kind, own ? (typeof Path2D === "undefined" ? null : new Path2D(own)) : base ? glyphPath(base) : null);
+  }
   return paths.get(kind)!;
 };
 

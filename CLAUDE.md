@@ -31,7 +31,7 @@ cargo deny check                 # advisories, bans, licences, sources (ignores 
 KA_UPDATE_SNAPSHOTS=1 cargo test -p ka-core   # accept a reviewed change to the wiring matrix snapshot
 pnpm install && pnpm build       # UI build (tsc + vite)
 pnpm test                        # UI tests (Vitest + Testing Library; i18n parity, token contrast, routeEdge, wiring parity)
-pnpm flow:check                  # lays out every shipped design in Iso and 2D: names over parts, wires through parts (needs `pnpm dev:web` running)
+pnpm flow:check                  # lays out every shipped design, then every state of every lesson scene, in Iso and 2D: names over parts, wires through parts (needs `pnpm dev:web` running)
 pnpm licenses:check              # npm license allow-list (mirrors deny.toml)
 pnpm versions:check              # version equal in Cargo.toml / package.json / tauri.conf.json; MSI version rule
 pnpm dev                         # run the desktop app; debug builds use <identifier>-dev data folders ("DEV DATA" badge)

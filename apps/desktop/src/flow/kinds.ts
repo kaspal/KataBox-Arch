@@ -2,7 +2,7 @@
 // `solve/glyphs.ts` (handed in by FlowView); sizes are in floor units (one unit is 40 px in 2D).
 import type { Family } from "@katabox/stage/canvas";
 
-export type Body = "box" | "plate" | "disc" | "tray" | "track" | "low" | "round" | "steps";
+export type Body = "box" | "plate" | "disc" | "tray" | "track" | "low" | "round" | "steps" | "slot";
 
 export const KINDS: Record<string, readonly [Family, Body]> = {
   client: ["slab", "plate"],
@@ -48,16 +48,60 @@ export const KINDS: Record<string, readonly [Family, Body]> = {
   tracing: ["sand", "box"],
   config: ["sand", "box"],
 };
-export const lookOf = (kind: string): readonly [Family, Body] => KINDS[kind] ?? ["sand", "box"];
+
+/** A kind drawn in another way, as lessons need it: smaller, with another drawing on top (a phone,
+ * a lock), in a colour of the story, or a tray long enough for its letters. */
+export type Variant = { base: string; size: number; glyph: string; tone: Family | null; /** Letters a tray must hold. */ room: number };
+const variants = new Map<string, Variant>();
+/** The name to draw such a part by: use it as the part's `kind`. */
+export function variant(base: string, o: { size?: number; glyph?: string; tone?: Family; room?: number }): string {
+  const v: Variant = { base, size: o.size ?? 1, glyph: o.glyph ?? "", tone: o.tone ?? null, room: o.room ?? 0 };
+  if (v.size === 1 && !v.glyph && !v.tone && !v.room) return base;
+  const key = [base, v.size, v.glyph, v.tone ?? "", v.room].join("~");
+  variants.set(key, v);
+  return key;
+}
+export const variantOf = (kind: string): Variant | undefined => variants.get(kind);
+/** The registry's kind behind a drawing. */
+export const baseOf = (kind: string) => variants.get(kind)?.base ?? kind;
+/** People stand on it (a client drawn as a phone is a thing, not a crowd). */
+export const isCrowd = (kind: string) => baseOf(kind) === "client" && !variants.get(kind)?.glyph;
+/** The empty place of a design to finish. */
+export const SLOT = "slot";
+
+export const lookOf = (kind: string): readonly [Family, Body] => {
+  const v = variants.get(kind), own = KINDS[v?.base ?? kind] ?? (baseOf(kind) === SLOT ? (["slab", "slot"] as const) : (["sand", "box"] as const));
+  if (!v) return own;
+  return [v.tone ?? own[0], v.base === "client" && v.glyph ? "low" : own[1]];
+};
 
 /** One solid of a body, relative to the part's centre. */
 export type Block = { dx: number; dy: number; z: number; w: number; d: number; h: number; r: number; shadow: boolean };
 
 const block = (w: number, d: number, h: number, r: number, z = 0, shadow = true): Block => ({ dx: 0, dy: 0, z, w, d, h, r, shadow });
 
-/** The solids of one body, bottom to top. A dead part sinks: flat, no light. */
-export function blocksOf(body: Body, dead: boolean): Block[] {
+const shapes = new Map<string, Block[]>();
+/** The solids a part is made of, bottom to top. */
+export function blocksOf(kind: string, dead: boolean): readonly Block[] {
+  const key = kind + (dead ? "-" : "");
+  let out = shapes.get(key);
+  if (!out) {
+    const v = variants.get(kind), body = lookOf(kind)[1], s = v?.size ?? 1, more = body === "tray" ? Math.max(0, (v?.room ?? 0) - 5) * LETTERS : body === "track" ? Math.max(0, Math.ceil((v?.room ?? 0) / 2) - 4) * LETTERS : 0;
+    out = bodyOf(body, dead).map((b) => (s === 1 && !more ? b : { ...b, dx: b.dx * s, dy: b.dy * s, w: (b.w + more) * s, d: b.d * s, r: b.r * s, z: b.z * tall(s), h: b.h * tall(s) }));
+    shapes.set(key, out);
+  }
+  return out;
+}
+/** Units between two letters on a tray. */
+export const LETTERS = 0.34;
+/** A small part keeps some of its height, or it would look like a tile. */
+const tall = (s: number) => (1 + s) / 2;
+
+/** One body. A dead part sinks: flat, no light. */
+function bodyOf(body: Body, dead: boolean): Block[] {
   switch (body) {
+    case "slot":
+      return [block(1.7, 1.7, 0.02, 0.34)];
     case "plate":
       return [block(2, 2, 0.16, 0.36)];
     case "disc": {
@@ -83,11 +127,10 @@ export type Size = { w: number; d: number; h: number; r: number };
 const sizes = new Map<string, Size>();
 /** The outer size of a body: its footprint and its top. */
 export function sizeOf(kind: string, dead = false): Size {
-  const body = lookOf(kind)[1];
-  const key = body + (dead ? "-" : "");
+  const key = kind + (dead ? "-" : "");
   let s = sizes.get(key);
   if (!s) {
-    const b = blocksOf(body, dead);
+    const b = blocksOf(kind, dead);
     s = { w: Math.max(...b.map((x) => x.w)), d: Math.max(...b.map((x) => x.d)), h: Math.max(...b.map((x) => x.z + x.h)), r: b[0]!.r };
     sizes.set(key, s);
   }

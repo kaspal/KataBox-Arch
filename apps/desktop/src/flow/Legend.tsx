@@ -13,6 +13,13 @@ const FAMILY = { request: "orange", answer: "blue", failed: "red", message: "gre
 /** Which of them a design can show. */
 export function travelsIn(d: Diagram, failed = false): Travels[] {
   const has = new Set<Travels>(failed ? ["failed"] : []);
+  if (d.streams || d.trips) {
+    // A lesson says itself what travels.
+    const words = { both: ["request", "answer"], ask: ["request"], answer: ["answer"], fail: ["failed"], copy: ["copy"], message: ["message"] } as const;
+    for (const s of d.streams ?? []) if (!s.tone) for (const k of words[s.what]) has.add(k);
+    for (const t of d.trips ?? []) if (!t.tone) (t.turn < t.hops.length ? words.both : words.ask).forEach((k) => has.add(k));
+    return ORDER.filter((k) => has.has(k));
+  }
   for (const w of d.wires) if (w.kind === "request") has.add("request").add("answer");
     else has.add(w.kind);
   return ORDER.filter((k) => has.has(k));

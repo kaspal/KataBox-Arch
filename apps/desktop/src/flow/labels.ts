@@ -22,7 +22,10 @@ const diagonal = (s: Side) => s.length > 5;
 /** Which edge of the text is nearest to its part. */
 export const alignOf = (s: Side): "left" | "right" | "center" => (s === "right" || s.endsWith("Right") ? "left" : s === "left" || s.endsWith("Left") ? "right" : "center");
 
-const SIDE_COST: Record<Side, number> = { below: 0, right: 16, left: 26, above: 34, belowRight: 20, belowLeft: 24, aboveRight: 36, aboveLeft: 38 };
+export const SIDE_COST: Record<Side, number> = { below: 0, right: 16, left: 26, above: 34, belowRight: 20, belowLeft: 24, aboveRight: 36, aboveLeft: 38 };
+
+/** A callout stands over its part, where a name stands under it. */
+export const CALL_COST: Record<Side, number> = { above: 0, aboveRight: 14, aboveLeft: 16, right: 24, left: 26, belowRight: 32, belowLeft: 34, below: 30 };
 
 export function rectAt(body: Rect, b: TextBlock, side: Side, gap: number): Rect {
   const cx = body.x + body.w / 2, cy = body.y + body.h / 2;
@@ -51,7 +54,7 @@ export function rectAt(body: Rect, b: TextBlock, side: Side, gap: number): Rect 
 const apart = (a: Rect, b: Rect) => Math.hypot(Math.max(0, a.x - b.x - b.w, b.x - a.x - a.w), Math.max(0, a.y - b.y - b.h, b.y - a.y - a.h));
 
 /** `scale` is the text's size on screen: costs are in px of full-size text. */
-export function placeLabels(items: readonly LabelItem[], wires: readonly (readonly Pt[])[], taken: readonly Rect[], scale: number, sides: readonly Side[] = SIDES): Map<string, Placed> {
+export function placeLabels(items: readonly LabelItem[], wires: readonly (readonly Pt[])[], taken: readonly Rect[], scale: number, sides: readonly Side[] = SIDES, prefer: Readonly<Record<Side, number>> = SIDE_COST, reach: readonly number[] = [1]): Map<string, Placed> {
   const out = new Map<string, Placed>();
   const gap = 8 * scale, unit = 1 / Math.max(scale, 0.05), area = unit * unit;
   // Segments once, with their boxes, so most are skipped at a glance.
@@ -62,7 +65,7 @@ export function placeLabels(items: readonly LabelItem[], wires: readonly (readon
       segs.push({ a, b, x0: Math.min(a[0], b[0]), x1: Math.max(a[0], b[0]), y0: Math.min(a[1], b[1]), y1: Math.max(a[1], b[1]) });
     }
   const costOf = (it: LabelItem, r: Rect, side: Side, block: number): { c: number; hard: number } => {
-    let hard = 0, c = SIDE_COST[side];
+    let hard = 0, c = prefer[side];
     const b = it.blocks[block]!;
     if (block > 0) c += (b.wrapped ? 5 : 0) + (b.sub ? 0 : 46) + (b.bar ? 0 : 30);
     if (it.prev && it.prev.side === side) c -= 9;
@@ -81,8 +84,8 @@ export function placeLabels(items: readonly LabelItem[], wires: readonly (readon
   const place = (it: LabelItem) => {
     let best: Placed | null = null, bc = Infinity, bh = 0;
     for (let k = 0; k < it.blocks.length; k++)
-      for (const side of sides) {
-        const rect = rectAt(it.body, it.blocks[k]!, side, gap), { c, hard } = costOf(it, rect, side, k);
+      for (const side of sides) for (const far of reach) {
+        const rect = rectAt(it.body, it.blocks[k]!, side, gap * far), own = costOf(it, rect, side, k), hard = own.hard, c = own.c + (far - 1) * 9;
         if (c < bc) {
           bc = c;
           bh = hard;
