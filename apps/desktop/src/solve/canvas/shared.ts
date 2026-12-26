@@ -1,9 +1,9 @@
 // What the two pairs of hands on one design share: where a point on screen is in the design, how
 // to move the camera, and the ways the wires take (drawn by the diagram, touched in the 2D view).
-import { createContext, useContext, useSyncExternalStore } from "react";
-import type { Design, Point } from "@/bindings";
+import { createContext, useContext, useRef, useSyncExternalStore } from "react";
+import type { Design, Node, Point } from "@/bindings";
 import type { Flow } from "@/flow/flow";
-import { along, toSvg } from "@/flow/route";
+import { along, toSvg, track } from "@/flow/route";
 import { CARD_H, CARD_W } from "@/solve/store";
 
 export const GRID = 8;
@@ -23,6 +23,26 @@ export function frameFlat(doc: Pick<Design, "nodes" | "groups" | "notes">, w: nu
   const y = (y1 - y0) * zoom > high ? ROOM.top - y0 * zoom : ROOM.top + high / 2 - ((y0 + y1) / 2) * zoom;
   return { zoom, x: w / 2 - ((x0 + x1) / 2) * zoom, y };
 }
+/** The parts as they were, while only their places change: names and words need no new look then. */
+export function useUnmoved(nodes: readonly Node[]): readonly Node[] {
+  const kept = useRef(nodes), was = kept.current;
+  if (was !== nodes && !(was.length === nodes.length && nodes.every((n, i) => n === was[i] || (n.id === was[i]!.id && n.kind === was[i]!.kind && n.flavour === was[i]!.flavour && n.label === was[i]!.label && n.props === was[i]!.props)))) kept.current = nodes;
+  return kept.current;
+}
+
+/** Turn a list into elements, and give the same element back for an item that has not changed. */
+export function keeper<T extends { id: string }, E>(make: (item: T, selected: boolean) => E): (items: readonly T[], selected: ReadonlySet<string>) => E[] {
+  let kept = new Map<T, { on: boolean; made: E }>();
+  return (items, selected) => {
+    const next: typeof kept = new Map(), out = items.map((item) => {
+      const on = selected.has(item.id), had = kept.get(item), entry = had && had.on === on ? had : { on, made: make(item, on) };
+      next.set(item, entry);
+      return entry.made;
+    });
+    kept = next;
+    return out;
+  };
+}
 export const snapTo = (v: number) => Math.round(v / GRID) * GRID;
 
 /** The view's own hands on the camera: React Flow's in 2D, the diagram's in Iso. */
@@ -38,6 +58,8 @@ export type Way = { d: string; mid: Point };
 export class Ways {
   private flow: Flow | null = null;
   private made = new Map<string, Way | null>();
+  /** A wire that stayed where it was keeps its text. */
+  private byPath = new WeakMap<object, Way>();
   private listeners = new Set<() => void>();
   attach(flow: Flow | null) {
     this.flow = flow;
@@ -55,9 +77,14 @@ export class Ways {
   get(id: string): Way | null {
     let way = this.made.get(id);
     if (way === undefined) {
-      const track = this.flow?.wayOf(id) ?? null, spot: [number, number, number, number] = [0, 0, 0, 0];
-      if (track) along(track, 0.5, spot);
-      way = track && { d: toSvg(track), mid: { x: spot[0], y: spot[1] } };
+      const path = this.flow?.pathOf(id) ?? null;
+      way = path && (this.byPath.get(path) ?? null);
+      if (path && !way) {
+        const spot: [number, number, number, number] = [0, 0, 0, 0], line = track(path);
+        along(line, 0.5, spot);
+        way = { d: toSvg(line), mid: { x: spot[0], y: spot[1] } };
+        this.byPath.set(path, way);
+      }
       this.made.set(id, way);
     }
     return way;

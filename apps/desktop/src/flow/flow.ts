@@ -62,6 +62,8 @@ const seedOf = (id: string) => {
   return h / 9973;
 };
 
+/** How often names look for a better place during a drag. */
+const LOOK_MS = 120;
 /** The app's light high contrast stands on pure white, so its diagrams do too. */
 const WHITE: StageTheme = { ...THEMES["paper-hc"], bg: [255, 255, 255], bg2: [255, 255, 255] };
 export class Flow {
@@ -217,6 +219,7 @@ export class Flow {
     this.d = d;
     this.version++;
     const same = prev.parts.length === d.parts.length && prev.wires.length === d.wires.length && prev.parts.every((p, i) => p.id === d.parts[i]!.id && p.x === d.parts[i]!.x && p.y === d.parts[i]!.y && p.kind === d.parts[i]!.kind) && prev.wires.every((w, i) => w.id === d.wires[i]!.id && w.from === d.wires[i]!.from && w.to === d.wires[i]!.to);
+    if (same && this.framed === prev.parts) this.framed = d.parts;
     // Only a colour or a word changed: whatever is on its way keeps going.
     const going = same && !first ? this.move : null;
     if (going) ms = 0;
@@ -417,6 +420,7 @@ export class Flow {
   freeze(on: boolean) {
     if (this.frozen === on) return;
     this.frozen = on;
+    if (!on) this.dirty();
     if (on || !this.stale) return;
     this.reroute(this.reduced ? 0 : 260);
     this.settle(260);
@@ -600,9 +604,10 @@ export class Flow {
     return null;
   }
   /** Where a wire ends up lying, whatever is still moving. */
-  wayOf(id: string): Track | null {
+  /** The points a wire goes through: the same list for as long as it lies the same way. */
+  pathOf(id: string): readonly Pt[] | null {
     const l = this.wires.get(id);
-    return l && !l.gone ? track(l.path) : null;
+    return l && !l.gone ? l.path : null;
   }
   trackOf(id: string): Track | null {
     return this.wires.get(id)?.now ?? null;
@@ -1044,6 +1049,11 @@ export class Flow {
     if (key === this.labelKey) return;
     // While the camera moves the places stay; only their anchor moves (see `names`).
     if (!steady && this.placed.size && (this.turn || this.v > 0.999)) return;
+    // While someone drags a part, every name goes along with its part and looks for a better
+    // place a few times a second; the last look comes when the drag ends.
+    const now = performance.now();
+    if (this.frozen && this.placed.size === this.parts.size && now - this.lookedAt < LOOK_MS) return;
+    this.lookedAt = now;
     this.labelKey = key;
     this.pinned = pinned;
     this.placed = this.place(cam, S, pinned);
@@ -1062,6 +1072,7 @@ export class Flow {
       this.offsets.set(id, [(p.rect.x - b.x - b.w / 2) / S, (p.rect.y - b.y - b.h / 2) / S, S]);
     }
   }
+  private lookedAt = 0;
   private place(cam: Camera, S: number, pinned: ReadonlySet<string>) {
     const items: LabelItem[] = [];
     // In the 2D editor a name keeps clear of the line and the ports round a selected part.

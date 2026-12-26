@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Maximize, Minus, Plus } from "lucide-react";
-import type { ComponentKind, Flavour, Point, Protocol, Registry } from "@/bindings";
+import type { ComponentKind, Flavour, Node, Point, Protocol, Registry } from "@/bindings";
 import { useAiFocus } from "@/ai/focus";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -21,7 +21,7 @@ import { registerCanvasAdd, type AddRequest } from "@/solve/bridge";
 import { FlatHands } from "@/solve/canvas/FlatHands";
 import { IsoHands, type Connect } from "@/solve/canvas/IsoHands";
 import { useLoads } from "@/solve/canvas/loads";
-import { FIT_MIN_ZOOM, GRID, frameFlat, isTyping, snapTo, Ways, WaysContext, type Hands } from "@/solve/canvas/shared";
+import { FIT_MIN_ZOOM, GRID, frameFlat, isTyping, snapTo, useUnmoved, Ways, WaysContext, type Hands } from "@/solve/canvas/shared";
 import { CanvasContext, useCanvas } from "@/solve/context";
 import { copiesOf, diagramOf, flowWords } from "@/solve/diagram";
 import { EmptyCanvas } from "@/solve/EmptyCanvas";
@@ -119,8 +119,9 @@ function CanvasInner({ ways }: { ways: Ways }) {
 
   // --- Names ------------------------------------------------------------------------
   // Screen-reader names (M7.1): "Primary, PostgreSQL SQL Database, 3 instances".
+  const named = useUnmoved(doc.nodes);
   const names = useMemo(() => {
-    const byId = new Map(doc.nodes.map((n) => [n.id, n])), wires = new Map(doc.edges.map((e) => [e.id, e]));
+    const byId = new Map(named.map((n) => [n.id, n])), wires = new Map(doc.edges.map((e) => [e.id, e]));
     const short = (id: string) => {
       const n = byId.get(id);
       return n ? n.label.trim() || flavourName(t, n.flavour) : id;
@@ -138,7 +139,7 @@ function CanvasInner({ ways }: { ways: Ways }) {
         return e ? t("canvas.edgeAria", { protocol: t(`protocol.${e.protocol}`), from: short(e.from), to: short(e.to) }) : id;
       },
     };
-  }, [doc.nodes, doc.edges, registry, t]);
+  }, [named, doc.edges, registry, t]);
 
   // --- The picture --------------------------------------------------------------------
   const check = useMemo(() => (connect?.target ? checkWire(wiring, doc.nodes, doc.edges, connect.from, connect.target) : null), [connect, wiring, doc.nodes, doc.edges]);
@@ -162,20 +163,30 @@ function CanvasInner({ ways }: { ways: Ways }) {
     }
     return r;
   }, [marked, pulsing, selection, connect, check]);
-  const base = useMemo(() => {
-    const copies = (n: (typeof doc.nodes)[number]) => copiesOf({ props: { ...defaultProps(kindSpec(registry, n.kind), n.flavour), ...n.props } });
+  const still = useMemo(() => {
+    const copies = (n: Node) => copiesOf({ props: { ...defaultProps(kindSpec(registry, n.kind), n.flavour), ...n.props } });
     const range = (g: (typeof doc.groups)[number]) => {
       if (!g.scaling) return "";
       const p = { ...defaultProps(kindSpec(registry, "autoscale"), g.scaling.flavour), ...g.scaling.props };
       return `${String(p.min_instances)}–${String(p.max_instances)} · ${flavourName(t, g.scaling.flavour)}`;
     };
-    const d = diagramOf(t, { nodes: doc.nodes, edges: doc.edges, groups: doc.groups, notes: doc.notes });
+    const d = diagramOf(t, { nodes: [...named], edges: doc.edges, groups: doc.groups, notes: doc.notes });
     return {
       ...d,
-      parts: d.parts.map((p, i) => ({ ...p, copies: copies(doc.nodes[i]!) })),
+      parts: d.parts.map((p, i) => ({ ...p, copies: copies(named[i]!) })),
       zones: d.zones!.map((z, i) => ({ ...z, label: [z.label.trim(), t(`canvas.zone.${doc.groups[i]!.kind}`), range(doc.groups[i]!)].filter(Boolean).join(" · ") })),
     };
-  }, [doc.nodes, doc.edges, doc.groups, doc.notes, registry, t]);
+  }, [named, doc.edges, doc.groups, doc.notes, registry, t]);
+  const base = useMemo(
+    () => ({
+      ...still,
+      parts: still.parts.map((p, i) => {
+        const at = doc.nodes[i]!.position, x = at.x + CARD_W / 2, y = at.y + CARD_H / 2;
+        return p.x === x && p.y === y ? p : { ...p, x, y };
+      }),
+    }),
+    [still, doc.nodes],
+  );
   const diagram = useMemo(() => {
     const compact = new Intl.NumberFormat(i18n.language, { notation: "compact", maximumFractionDigits: 1 });
     const wire = (w: FlowWire): FlowWire => {

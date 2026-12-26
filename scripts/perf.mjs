@@ -37,21 +37,22 @@ for (const [w, h] of [[1600, 970], [3440, 1440]]) {
   await send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 1, mobile: false });
   await ev(`location.hash = "#/dev/perf?design=largest"; setTimeout(() => location.reload(), 50)`);
   await sleep(6000);
-  const size = (out[`${w}x${h}`] = {}), cx = w * 0.55, cy = h * 0.2;
+  const size = (out[`${w}x${h}`] = {}), cx = w * 0.55;
   const run = async (name, act) => {
     await ev("window.perf.reset()");
     await act();
     size[name] = await read();
   };
   await run("rest", () => sleep(3000));
-  // Empty canvas: near the top, where this design has no cards.
+  // Empty canvas: a spot in the upper half with nothing under the pointer.
+  const [px, py] = await ev(`for (let y = 160; y < innerHeight / 2; y += 20) for (let x = innerWidth / 2; x < innerWidth - 300; x += 40) if ([[0, 0], [30, 0], [0, 30], [-30, 0], [0, -30]].every(([a, b]) => document.elementFromPoint(x + a, y + b)?.classList.contains("react-flow__pane"))) return [x, y]; return [innerWidth * 0.55, innerHeight * 0.2]`);
   await run("pan", async () => {
-    await mouse("mousePressed", cx, cy, { buttons: 1 });
+    await mouse("mousePressed", px, py, { buttons: 1 });
     for (let i = 0; i < 160; i++) {
-      await mouse("mouseMoved", cx + Math.sin(i / 12) * 160, cy + Math.cos(i / 12) * 60, { buttons: 1 });
+      await mouse("mouseMoved", px + Math.sin(i / 12) * 160, py + Math.cos(i / 12) * 60, { buttons: 1 });
       await sleep(8);
     }
-    await mouse("mouseReleased", cx, cy);
+    await mouse("mouseReleased", px, py);
   });
   const card = await ev(`const e=[...document.querySelectorAll('.react-flow__node-component')].map((n)=>n.getBoundingClientRect()).filter((r)=>r.x>300&&r.y>200&&r.x<innerWidth-400&&r.y<innerHeight-200)[3]; return [e.x+e.width/2,e.y+e.height/2]`);
   await run("drag", async () => {
@@ -70,6 +71,11 @@ for (const [w, h] of [[1600, 970], [3440, 1440]]) {
   });
 }
 await send("Emulation.setDeviceMetricsOverride", { width: 1600, height: 970, deviceScaleFactor: 1, mobile: false });
+// Both versions in the same view: 2D.
+await ev(`location.hash = "#/problems/${arg("--problem", "url-shortener")}"`);
+await sleep(2500);
+await ev(`document.querySelector("[data-testid=view-toggle] button:last-child")?.click()`);
+await sleep(1200);
 // Opening the editor: from the click to the first frame with every card in place.
 const opens = [];
 for (let i = 0; i < 6; i++) {
@@ -84,6 +90,7 @@ out.openMs = round(at(opens.slice(1), 0.5));
 await ev(`const log = (window.perf = { gap: [], work: [], reset() { log.gap.length = log.work.length = 0; } }), after = new MessageChannel(); let last = 0, start = 0;
 after.port1.onmessage = () => log.work.push(performance.now() - start);
 const tick = (t) => { requestAnimationFrame(tick); start = performance.now(); if (last) log.gap.push(t - last); last = t; after.port2.postMessage(0); }; requestAnimationFrame(tick);
+document.querySelector("[data-testid=library-open]")?.click(); await new Promise((r) => setTimeout(r, 600));
 document.querySelector("[data-testid=library-search]").focus();`);
 await sleep(500);
 await ev("window.perf.reset()");

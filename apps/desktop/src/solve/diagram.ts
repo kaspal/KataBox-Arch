@@ -65,11 +65,19 @@ export function diagramOf(t: TFunction, d: DesignLike, x: DiagramExtras = {}): D
 /** The few words the picture writes itself. */
 export const flowWords = (t: TFunction, lang: string): Words => {
   const n = new Intl.NumberFormat(lang);
+  // The picture asks for a load's words on every frame, for every part.
+  const loads = new Map<number, string>();
   return {
     down: t("flow.down"),
     overloaded: t("flow.overloaded"),
     waiting: (q) => t("flow.waiting", { count: q, n: n.format(q) }),
     zone: (k) => t(`canvas.zone.${k}` as "canvas.zone.region"),
-    load: (p, hot) => t(hot ? "canvas.badgeHot" : "canvas.badge", { util: p }),
+    load: (p, hot) => {
+      const key = hot ? -1 - p : p, had = loads.get(key);
+      if (had !== undefined) return had;
+      const text = t(hot ? "canvas.badgeHot" : "canvas.badge", { util: p });
+      loads.set(key, text);
+      return text;
+    },
   };
 };
