@@ -1,27 +1,67 @@
 // A page: full width, a title, its actions, and the content.
+import { useTranslation } from "react-i18next";
+import { Link, type LinkProps } from "@tanstack/react-router";
 import { PartPicture } from "@/flow/PartPicture";
 import { cn } from "@/lib/utils";
 
+/** Where a page belongs: links back, then plain words. */
+export type Crumb = { label: string } & Pick<LinkProps, "to" | "params" | "search">;
+
+export function Crumbs({ crumbs }: { crumbs: readonly Crumb[] }) {
+  const { t } = useTranslation();
+  return (
+    <nav aria-label={t("guide.breadcrumb")} className="text-sm font-medium text-muted-foreground">
+      {crumbs.map(({ label, ...to }, i) => (
+        <span key={i}>
+          {i > 0 && <span aria-hidden>, </span>}
+          {to.to ? (
+            <Link {...to} className="font-semibold text-primary hover:underline">
+              {label}
+            </Link>
+          ) : (
+            label
+          )}
+        </span>
+      ))}
+    </nav>
+  );
+}
+
 export function Page({
   eyebrow,
+  crumbs,
+  lead,
+  intro,
   title,
   actions,
   children,
   className,
+  testId,
 }: {
   eyebrow?: string;
+  crumbs?: readonly Crumb[];
+  /** Beside the title: the part the page is about. */
+  lead?: React.ReactNode;
+  /** One line under the title. */
+  intro?: React.ReactNode;
   /** Omitted when the page draws its own header (Home's hero). */
   title?: string;
   actions?: React.ReactNode;
   children?: React.ReactNode;
   className?: string;
+  testId?: string;
 }) {
   return (
-    <div className={cn("flex w-full flex-col gap-5 px-7 pt-[22px] pb-8", className)}>
+    <div data-testid={testId} className={cn("flex w-full flex-col gap-5 px-7 pt-[22px] pb-8", className)}>
       {title && <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <div>
+        <div className="flex min-w-0 items-center gap-5">
+        {lead}
+        <div className="min-w-0">
+          {crumbs && <Crumbs crumbs={crumbs} />}
           {eyebrow && <p className="text-sm font-medium text-muted-foreground">{eyebrow}</p>}
           <h1 className="text-[28px] font-[750] leading-tight text-foreground">{title}</h1>
+          {intro && <p className="mt-1 max-w-[56rem] text-[15px] text-muted-foreground">{intro}</p>}
+        </div>
         </div>
         {actions && <div className="flex flex-wrap items-center gap-2.5">{actions}</div>}
       </header>}

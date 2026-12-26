@@ -41,7 +41,15 @@ describe("the Component Guide", () => {
     expect(rows[1]).toHaveTextContent("Parallel work per node");
     expect(within(rows[1]!).getAllByTestId("sim-value").map((c) => c.textContent)).toEqual(["Redis1", "Memcached4", "Valkey1", "Dragonfly8", "Hazelcast8"]);
     expect(rows[2]).toHaveTextContent("$12.2 per GB a month");
-    expect(within(entry).getByTestId("flavours-compared")).toHaveTextContent("Multi-threaded");
+    // One product at a time, or all side by side.
+    const products = within(entry).getByRole("region", { name: "Which product?" });
+    expect(within(products).getByRole("button", { name: "Redis" })).toHaveAttribute("aria-pressed", "true");
+    expect(products).not.toHaveTextContent("Multi-threaded");
+    await user.click(within(products).getByRole("button", { name: "Memcached" }));
+    expect(within(products).getByTestId("product-facts")).toHaveTextContent("Multi-threaded");
+    expect(within(entry).getAllByTestId("key-number")[1]).toHaveTextContent(/^Parallel work per node.*4$/);
+    await user.click(within(products).getByRole("button", { name: "Side by side" }));
+    expect(within(products).getByTestId("flavours-compared")).toHaveTextContent("Multi-threaded");
     // Seen in (the pitfall) and Practice it both link to the problem.
     await waitFor(() => expect(within(entry).getAllByRole("link", { name: /^URL Shortener/ })).toHaveLength(2));
     expect(within(entry).getByTestId("interview-tip")).toHaveTextContent("Say what you cache and for how long.");
@@ -57,22 +65,21 @@ describe("the Component Guide", () => {
     expect(await screen.findByTestId("guide-progress")).toHaveTextContent("1 of 2 read");
   });
 
-  it("an entry with a concept card plays it inline", async () => {
-    const { user } = renderApp("/guide/cache");
-    const card = await screen.findByTestId("concept-card");
-    await user.click(within(card).getByRole("button", { name: "Play the concept card (1 step)" }));
-    const player = await screen.findByTestId("concept-player");
-    expect(within(player).getByTestId("step-counter")).toHaveTextContent("step 1 of 1");
+  it("an entry with a concept card shows its states at work, with the simulator's traffic", async () => {
+    renderApp("/guide/cache");
+    const stage = await screen.findByTestId("concept-player");
+    expect(within(stage).getAllByTestId("concept-state")[0]).toHaveAttribute("aria-pressed", "true");
     await waitFor(() => expect(fake().runs).toBe(1));
-    await user.click(within(player).getByRole("button", { name: "Close" }));
-    expect(screen.queryByTestId("concept-player")).toBeNull();
-    expect(screen.getByTestId("concept-card")).toBeInTheDocument();
+    expect(within(stage).getAllByTestId("diagram-part").length).toBeGreaterThan(1);
+    // Every state was looked at: the concept counts as played (learning paths).
+    await waitFor(() => expect(fake().api.setConceptPlayed).toHaveBeenCalledWith("cache"));
+    expect(unnamed(stage)).toEqual([]);
   });
 
   it("an entry without a concept card shows none", async () => {
     renderApp("/guide/lb");
     await screen.findByTestId("guide-entry");
-    expect(screen.queryByTestId("concept-card")).toBeNull();
+    expect(screen.queryByTestId("concept-player")).toBeNull();
   });
 
   it("an unknown kind says the Guide is unavailable", async () => {

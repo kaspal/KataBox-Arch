@@ -3,6 +3,8 @@
 type Mover = { el: HTMLElement; small: boolean; seen: boolean; hold: (on: boolean) => void };
 
 const TURN_MS = 3600;
+/** How many small pictures move at once; beside a large scene, one. */
+const AT_ONCE = 3;
 const all = new Set<Mover>();
 let pointed: Mover | null = null;
 let turn = 0;
@@ -17,10 +19,12 @@ export function settle() {
   const large = can.filter((m) => !m.small), small = can.filter((m) => m.small);
   // The last large scene to arrive is the one in front.
   const big = large[large.length - 1];
-  const one = pointed && small.includes(pointed) ? pointed : small[turn % Math.max(1, small.length)];
-  for (const m of all) m.hold(m !== big && m !== one);
-  if (small.length > 1 && !timer) timer = setInterval(next, TURN_MS);
-  else if (small.length <= 1 && timer) {
+  const n = Math.min(big ? 1 : AT_ONCE, small.length), on = new Set(big ? [big] : []);
+  if (pointed && small.includes(pointed)) on.add(pointed);
+  else for (let i = 0; i < n; i++) on.add(small[(turn * n + i) % small.length]!);
+  for (const m of all) m.hold(!on.has(m));
+  if (small.length > n && !timer) timer = setInterval(next, TURN_MS);
+  else if (small.length <= n && timer) {
     clearInterval(timer);
     timer = undefined;
   }

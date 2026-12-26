@@ -4,12 +4,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
+import { fakeFlow } from "@/test/fakeCanvas";
 import fixture from "@/test/fixtures/registry.json";
 import { GLYPHS } from "@/solve/glyphs";
 import { apart, Camera, fitFrame, spreadOf, UNIT } from "./camera";
 import { wireFaults } from "./check";
 import { waitingShown } from "./deco";
-import { Flow } from "./flow";
 import { travelsIn } from "./Legend";
 import { blocksOf, KINDS, lookOf, sizeOf } from "./kinds";
 import { placeLabels, wrap, type LabelItem } from "./labels";
@@ -212,6 +212,18 @@ describe("traffic", () => {
     expect(kinds.has(ANSWER)).toBe(false);
     expect(kinds.has(FAILED)).toBe(true);
   });
+  it("turns a share of a calm wire's requests away, and answers the rest", () => {
+    const c = new CalmTraffic(), seen: number[] = [];
+    c.wires = [{ len: 260, kind: "request", rate: 2, fan: 1, refused: 0.5 }];
+    c.fails = [false];
+    for (let i = 0; i < 2000; i++) {
+      c.clock += 0.05;
+      c.each((_, u, kind) => (kind === FAILED || (kind === REQUEST && u > 0.8)) && seen.push(kind));
+    }
+    const share = seen.filter((k) => k === FAILED).length / seen.length;
+    expect(share).toBeGreaterThan(0.35);
+    expect(share).toBeLessThan(0.65);
+  });
   it("shows a longer line for more waiting, and none for nobody", () => {
     expect(waitingShown(0)).toBe(0);
     expect(waitingShown(1)).toBeGreaterThan(0);
@@ -220,17 +232,8 @@ describe("traffic", () => {
 });
 
 describe("the engine", () => {
-  // Enough of a 2D context to lay out and "draw": text is about as wide as Inter's.
-  const context = (canvas: unknown) =>
-    new Proxy({ canvas } as Record<string, unknown>, {
-      get: (o, k: string) => (k in o ? o[k] : k === "measureText" ? (s: string) => ({ width: s.length * 7 }) : k.startsWith("create") ? () => ({ addColorStop: () => {} }) : () => {}),
-      set: (o, k: string, v) => ((o[k] = v), true),
-    }) as unknown as CanvasRenderingContext2D;
   const make = (d: Diagram) => {
-    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(function (this: HTMLCanvasElement) {
-      return context(this) as never;
-    });
-    const f = new Flow(document.createElement("canvas"), { glyph: () => null });
+    const f = fakeFlow();
     f.setView("iso", false);
     f.show(d);
     f.size(1200, 800, 1);

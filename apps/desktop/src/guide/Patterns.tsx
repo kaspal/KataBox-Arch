@@ -1,33 +1,38 @@
 // /patterns and /patterns/$id: the pattern library. Each pattern has a Guide-style page and a
 // template; "Insert into the Sandbox" adds the template to the design being edited, centred
 // in the view with fresh ids, as one undo step.
-import { PrintMenu } from "@/print/PrintMenu";
-import { QuizBlock } from "@/practice/QuizBlock";
-import { RelatedInKatabox } from "@/guide/RelatedInKatabox";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate, useParams } from "@tanstack/react-router";
-import { Check, Circle, Layers, Plus, X } from "lucide-react";
-import type { PatternPage as PatternPageData, Registry } from "@/bindings";
+import { Check, Circle, Layers, Plus } from "lucide-react";
+import type { PatternPage as PatternPageData } from "@/bindings";
 import { useReportError } from "@/app/dialogs";
 import { Markdown } from "@/components/Markdown";
 import { EmptyState, Page } from "@/components/Page";
+import { PartLink } from "@/components/PartLink";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ViewSwitch } from "@/components/ViewSwitch";
+import type { ViewName } from "@/flow/flow";
+import { Legend, travelsIn } from "@/flow/Legend";
+import { Card, Reasons } from "@/guide/GuideEntryPage";
+import { RelatedInKatabox } from "@/guide/RelatedInKatabox";
 import { api } from "@/lib/api";
 import { describeError } from "@/lib/errors";
-import { usePattern, usePatterns, useProblems, useRegistry } from "@/lib/queries";
+import { usePattern, usePatterns, useProblems } from "@/lib/queries";
 import { DifficultyBadge, useLocalized } from "@/pages/Problems";
+import { QuizBlock } from "@/practice/QuizBlock";
+import { PrintMenu } from "@/print/PrintMenu";
 import { requestAdd } from "@/solve/bridge";
-import { GlyphTile } from "@/solve/icons";
-import { kindName, kindSpec } from "@/solve/registry";
+import { DesignFlow } from "@/solve/DesignFlow";
+import { DesignPicture } from "@/solve/DesignPicture";
+import { diagramOf } from "@/solve/diagram";
 import { forkDesign } from "@/tour/fork";
-import { DesignThumb } from "@/tour/SamplesPage";
+import { useState } from "react";
 
 export function PatternsIndex() {
   const { t, i18n } = useTranslation();
   const patterns = usePatterns();
-  const registry = useRegistry();
   const es = i18n.language.startsWith("es");
   if (patterns.error) {
     return (
@@ -36,7 +41,7 @@ export function PatternsIndex() {
       </Page>
     );
   }
-  if (!patterns.data || !registry.data) {
+  if (!patterns.data) {
     return (
       <Page title={t("patterns.title")}>
         <Skeleton className="h-80 w-full" />
@@ -45,23 +50,15 @@ export function PatternsIndex() {
   }
   const read = patterns.data.filter((p) => p.read).length;
   return (
-    <Page title={t("patterns.title")} actions={<Link to="/guide" className="text-sm font-semibold text-primary underline underline-offset-4">{t("guide.title")}</Link>}>
-      <p className="-mt-4 text-muted-foreground" data-testid="patterns-progress">
-        {t("patterns.subtitle", { read, total: patterns.data.length })}
-      </p>
-      <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    <Page crumbs={[{ to: "/guide", label: t("guide.title") }]} title={t("patterns.title")} intro={<span data-testid="patterns-progress">{t("patterns.subtitle", { read, total: patterns.data.length })}</span>}>
+      <ul className="grid grid-cols-[repeat(auto-fill,minmax(20rem,1fr))] gap-4">
         {patterns.data.map((p) => (
-          <li key={p.id}>
-            <Link
-              to="/patterns/$id"
-              params={{ id: p.id }}
-              className="panel flex h-full flex-col gap-3 p-3 transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-ring"
-              data-testid="pattern-card"
-            >
-              <DesignThumb design={p.template} registry={registry.data} label={es ? p.title_es : p.title} />
-              <div className="space-y-1 px-1">
+          <li key={p.id} data-live>
+            <Link to="/patterns/$id" params={{ id: p.id }} className="panel flex h-full flex-col overflow-hidden hover:bg-control" data-testid="pattern-card">
+              <DesignPicture design={p.template} className="h-44 bg-canvas" />
+              <div className="space-y-1 px-5 pt-3.5 pb-4">
                 <div className="flex items-baseline justify-between gap-2">
-                  <h2 className="font-semibold">{es ? p.title_es : p.title}</h2>
+                  <h2 className="font-bold">{es ? p.title_es : p.title}</h2>
                   {p.read && (
                     <span className="flex items-center gap-1 text-xs text-green">
                       <Check aria-hidden className="size-3.5" />
@@ -79,16 +76,8 @@ export function PatternsIndex() {
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="panel space-y-3 p-5">
-      <h2 className="font-display text-2xl font-semibold">{title}</h2>
-      {children}
-    </section>
-  );
-}
-
-function Pattern({ page, registry }: { page: PatternPageData; registry: Registry }) {
+function Pattern({ page }: { page: PatternPageData }) {
+  const [view, setView] = useState<ViewName>("iso");
   const { t, i18n } = useTranslation();
   const loc = useLocalized();
   const report = useReportError();
@@ -114,105 +103,69 @@ function Pattern({ page, registry }: { page: PatternPageData; registry: Registry
   };
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 px-8 py-8" data-testid="pattern">
-      <nav aria-label={t("guide.breadcrumb")} className="text-sm">
-        <Link to="/patterns" className="underline underline-offset-4">
-          {t("patterns.title")}
-        </Link>
-        <span aria-hidden className="mx-2 text-muted-foreground">
-          /
-        </span>
-        <span>{title}</span>
-      </nav>
-      <header className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="font-display text-5xl font-semibold">{title}</h1>
-          <p className="text-lg text-muted-foreground">{L(e.one_liner, e.one_liner_es)}</p>
-        </div>
-        <div className="flex gap-2">
-          <Button variant={page.read ? "outline" : "secondary"} className="gap-2" onClick={() => void toggleRead()} aria-pressed={page.read}>
+    <Page
+      testId="pattern"
+      crumbs={[{ to: "/guide", label: t("guide.title") }, { to: "/patterns", label: t("patterns.title") }]}
+      title={title}
+      intro={L(e.one_liner, e.one_liner_es)}
+      actions={
+        <>
+          <PrintMenu what={`pattern:${e.id}`} name={title} />
+          <Button variant="secondary" className="gap-2" onClick={() => void toggleRead()} aria-pressed={page.read}>
             {page.read ? <Check aria-hidden className="size-4" /> : <Circle aria-hidden className="size-4" />}
             {page.read ? t("guide.markedRead") : t("guide.markRead")}
           </Button>
-          <Button className="gap-2" onClick={insert}>
+          <Button size="lg" className="gap-2" onClick={insert}>
             <Plus aria-hidden className="size-4" />
             {t("patterns.insert")}
           </Button>
-          <PrintMenu what={`pattern:${e.id}`} name={title} />
-        </div>
-      </header>
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <div className="space-y-6">
-          <Section title={t("patterns.problem")}>
-            <p>{L(e.problem, e.problem_es)}</p>
-          </Section>
-          <Section title={t("patterns.howItWorks")}>
+        </>
+      }
+    >
+      <section className="panel relative h-[26rem] min-[2200px]:h-[36rem] overflow-hidden bg-canvas" aria-label={t("patterns.template")}>
+        <DesignFlow design={page.template} label={t("patterns.template")} view={view} zoom pad={[40, 40, 60, 40]} className="absolute inset-0" testId="pattern-picture" />
+        <ViewSwitch view={view} onChange={setView} className="absolute top-5 right-5 z-10" />
+        <Legend show={travelsIn(diagramOf(t, page.template))} className="pointer-events-none absolute right-5 bottom-5 z-10" />
+      </section>
+      <div className="grid gap-5 md:grid-cols-3">
+        <Card title={t("guide.useWhen")} tone="good">
+          <Reasons items={L(e.use_when, e.use_when_es)} good />
+        </Card>
+        <Card title={t("guide.gains")} tone="good">
+          <Reasons items={L(e.gains, e.gains_es)} good />
+        </Card>
+        <Card title={t("guide.costs")} tone="bad">
+          <Reasons items={L(e.costs, e.costs_es)} good={false} />
+        </Card>
+      </div>
+      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_23rem] min-[2200px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_30rem]">
+        <div className="space-y-5">
+          <Card title={t("patterns.problem")}>
+            <p className="text-[15px] leading-relaxed">{L(e.problem, e.problem_es)}</p>
+          </Card>
+          <Card title={t("patterns.howItWorks")}>
             <Markdown>{L(page.md_en, page.md_es)}</Markdown>
-          </Section>
-          <Section title={t("patterns.template")}>
-            <DesignThumb design={page.template} registry={registry} label={t("patterns.template")} />
-            <p className="text-sm text-muted-foreground">{t("patterns.templateHint")}</p>
-          </Section>
-          <div className="grid gap-6 sm:grid-cols-2">
-            <section className="panel space-y-2 p-5">
-              <h2 className="font-semibold text-green">{t("guide.gains")}</h2>
-              <ul className="space-y-2 text-sm">
-                {L(e.gains, e.gains_es).map((s) => (
-                  <li key={s} className="flex gap-2">
-                    <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-green" />
-                    {s}
-                  </li>
-                ))}
-              </ul>
-            </section>
-            <section className="panel space-y-2 p-5">
-              <h2 className="font-semibold text-destructive">{t("guide.costs")}</h2>
-              <ul className="space-y-2 text-sm">
-                {L(e.costs, e.costs_es).map((s) => (
-                  <li key={s} className="flex gap-2">
-                    <X aria-hidden className="mt-0.5 size-4 shrink-0 text-destructive" />
-                    {s}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          </div>
+          </Card>
         </div>
-        <aside className="space-y-6">
-          <section className="panel space-y-2 p-5">
-            <h2 className="font-semibold text-green">{t("guide.useWhen")}</h2>
-            <ul className="space-y-2 text-sm">
-              {L(e.use_when, e.use_when_es).map((s) => (
-                <li key={s} className="flex gap-2">
-                  <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-green" />
-                  {s}
+        <div className="xl:max-[2199px]:col-start-1">
+          <QuizBlock page={`pattern:${e.id}`} />
+        </div>
+        <aside className="space-y-5 xl:col-start-2 xl:row-span-2 xl:row-start-1 min-[2200px]:col-start-3 min-[2200px]:row-span-1">
+          <section className="panel space-y-3 px-[26px] py-[22px]" data-testid="pattern-sim">
+            <h2 className="text-[17px] font-bold">{t("guide.inSimulator")}</h2>
+            <p className="text-sm">{L(e.in_simulator, e.in_simulator_es)}</p>
+          </section>
+          <Card title={t("patterns.builtFrom")}>
+            <ul className="flex flex-wrap gap-2">
+              {e.kinds.map((k) => (
+                <li key={k}>
+                  <PartLink kind={k} />
                 </li>
               ))}
             </ul>
-          </section>
-          <section className="panel space-y-2 p-5" data-testid="pattern-sim">
-            <h2 className="text-xs font-semibold tracking-wide uppercase">{t("guide.inSimulator")}</h2>
-            <p className="text-sm">{L(e.in_simulator, e.in_simulator_es)}</p>
-          </section>
-          <section className="panel space-y-2 p-5">
-            <h2 className="text-xs font-semibold tracking-wide uppercase">{t("patterns.builtFrom")}</h2>
-            <ul className="flex flex-wrap gap-2">
-              {e.kinds.map((k) => {
-                const s = kindSpec(registry, k);
-                return (
-                  <li key={k}>
-                    <Link to="/guide/$kind" params={{ kind: k }} className="flex items-center gap-2 rounded-full border bg-background py-1 pr-3 pl-1 text-sm font-medium hover:border-primary">
-                      <GlyphTile icon={s.icon} category={s.category} className="size-6 rounded-full [&_svg]:size-3.5" />
-                      {kindName(t, k)}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
+          </Card>
           {(e.practice ?? []).length > 0 && (
-            <section className="panel space-y-2 p-5">
-              <h2 className="text-xs font-semibold tracking-wide uppercase">{t("guide.practice")}</h2>
+            <Card title={t("guide.practice")}>
               <ul className="divide-y">
                 {(e.practice ?? []).map((pid) => {
                   const s = problems.data?.find((x) => x.id === pid);
@@ -226,13 +179,12 @@ function Pattern({ page, registry }: { page: PatternPageData; registry: Registry
                   );
                 })}
               </ul>
-            </section>
+            </Card>
           )}
+          <RelatedInKatabox target={`pattern:${e.id}`} />
         </aside>
       </div>
-      <QuizBlock page={`pattern:${e.id}`} />
-          <RelatedInKatabox target={`pattern:${e.id}`} />
-    </div>
+    </Page>
   );
 }
 
@@ -240,7 +192,6 @@ export function PatternPage() {
   const { t, i18n } = useTranslation();
   const { id } = useParams({ from: "/patterns/$id" });
   const page = usePattern(id);
-  const registry = useRegistry();
   if (page.error) {
     return (
       <Page title={t("patterns.title")}>
@@ -248,6 +199,6 @@ export function PatternPage() {
       </Page>
     );
   }
-  if (!page.data || !registry.data) return <Skeleton className="m-8 h-96" />;
-  return <Pattern page={page.data} registry={registry.data} />;
+  if (!page.data) return <Skeleton className="m-8 h-96" />;
+  return <Pattern key={id} page={page.data} />;
 }

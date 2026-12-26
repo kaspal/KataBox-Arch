@@ -43,6 +43,11 @@ const routeTree = rootRoute.addChildren([
   }),
   createRoute({
     getParentRoute: () => rootRoute,
+    path: "/guide/parts-at-work",
+    component: lazyRouteComponent(() => import("@/guide/PartsAtWork"), "PartsAtWork"),
+  }),
+  createRoute({
+    getParentRoute: () => rootRoute,
     path: "/guide/$kind",
     // `?section=sim` opens the entry at "In the simulator" (the Inspector's Learn more).
     validateSearch: (s: Record<string, unknown>): { section?: "sim" } => (s.section === "sim" ? { section: "sim" } : {}),

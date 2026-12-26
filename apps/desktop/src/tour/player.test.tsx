@@ -3,10 +3,9 @@ import { act, screen, waitFor, within } from "@testing-library/react";
 import { useFakeApi } from "@/test/mockApi";
 import { renderApp } from "@/test/renderApp";
 import { unnamed } from "@/test/a11y";
-import { FAKE_SAMPLE, ONE } from "@/test/fakeSamples";
-import { CARD_H, CARD_W, useEditor } from "@/solve/store";
+import { ONE } from "@/test/fakeSamples";
+import { useEditor } from "@/solve/store";
 import { isActive, useRun } from "@/solve/run/runStore";
-import { stepViewport, visibleArea } from "@/tour/Player";
 
 vi.mock("@/lib/api", async () => (await import("@/test/mockApi")).apiModule);
 
@@ -25,7 +24,7 @@ describe("the sample gallery and the player", () => {
     const player = await screen.findByTestId("player");
     expect(within(player).getByRole("heading", { name: "Hello, Traffic" })).toBeInTheDocument();
     expect(screen.getByTestId("step-counter")).toHaveTextContent("step 1 of 2");
-    expect(screen.getByTestId("caption")).toHaveTextContent("Step 1 · One server");
+    expect(screen.getByTestId("caption")).toHaveTextContent("One server");
     expect(screen.getByTestId("caption")).toHaveTextContent("Requests leave the client and reach the server.");
     expect(screen.getByTestId("callout")).toHaveTextContent("p95 latency");
     expect(screen.getByTestId("callout")).toHaveTextContent("420 ms");
@@ -34,14 +33,13 @@ describe("the sample gallery and the player", () => {
     const [design1, opts1] = vi.mocked(fake().api.startRun).mock.calls[0];
     expect(design1.id).toBe("hello-one");
     expect(opts1).toMatchObject({ preset: "spike", problem: null, startS: 18, speed: 1 });
-    // A6: players open in Iso; the spotlight dims there too (the 2D view keeps its classes).
-    expect(screen.getByTestId("player-iso")).toBeInTheDocument();
+    // Players open in Iso; the step's focus is in the light in both views.
+    const picture = screen.getByTestId("story-picture"), lit = () => within(picture).getAllByTestId("diagram-part").map((p) => p.dataset.lit);
+    expect(within(picture).getByRole("img", { name: "One server" }).parentElement).toHaveAttribute("data-view", "iso");
+    expect(lit()).toEqual(["false", "true"]);
     await user.click(screen.getByRole("radio", { name: "2D" }));
-    // The spotlight: the client dims, the focused server doesn't.
-    const cards = within(await screen.findByTestId("player-canvas")).getAllByTestId("component-card");
-    expect(cards).toHaveLength(2);
-    expect(cards[0].closest(".react-flow__node")).toHaveClass("kb-dim");
-    expect(cards[1].closest(".react-flow__node")).not.toHaveClass("kb-dim");
+    expect(within(picture).getByRole("img", { name: "One server" }).parentElement).toHaveAttribute("data-view", "2d");
+    expect(lit()).toEqual(["false", "true"]);
 
     await user.click(screen.getByRole("button", { name: "Next: Share the load" }));
     expect(screen.getByTestId("step-counter")).toHaveTextContent("step 2 of 2");
@@ -87,35 +85,5 @@ describe("the sample gallery and the player", () => {
   it("an unknown sample says so", async () => {
     renderApp("/samples/nope");
     expect(await screen.findByText("Samples are unavailable")).toBeInTheDocument();
-  });
-});
-
-describe("the camera", () => {
-  const size = { w: 1000, h: 800 };
-  it("centres a step's own camera point above the caption band", () => {
-    const step = FAKE_SAMPLE.def.steps[1];
-    // 800 tall less the 160 px caption band: the point sits at y = 120. The step has a metric
-    // tile, so it is centred in the 744 px left of the tile's column (F6): x = 272.
-    expect(step.callout).toBeTruthy();
-    expect(stepViewport(step, FAKE_SAMPLE.snapshots["two.kbarch"]!, size)).toEqual({ x: 272, y: 120, zoom: 1 });
-  });
-  it("a step's own camera never cuts off a focused card: it zooms out and slides", () => {
-    // The camera looks far to the right of the focused card, zoomed in.
-    const step = { ...FAKE_SAMPLE.def.steps[0], camera: { x: 2000, y: 0, zoom: 2 } };
-    const v = stepViewport(step, ONE, size);
-    expect(v.zoom).toBeLessThanOrEqual(1.2);
-    const card = ONE.nodes.find((n) => (step.focus ?? []).includes(n.id))!;
-    const x0 = card.position.x * v.zoom + v.x;
-    expect(x0).toBeGreaterThanOrEqual(48 - 0.5);
-  });
-  it("otherwise fits the focused cards (at most 100%), leaving room for the caption", () => {
-    const step = FAKE_SAMPLE.def.steps[0];
-    const v = stepViewport(step, ONE, size);
-    expect(v.zoom).toBe(1);
-    // The focused card (at 0,200) is centred in the visible canvas: above the caption band,
-    // and left of the metric tile when the step has one (F6).
-    const area = visibleArea(size, !!step.callout);
-    expect((0 + CARD_W / 2) * v.zoom + v.x).toBe(area.w / 2);
-    expect((200 + CARD_H / 2) * v.zoom + v.y).toBe(area.h / 2);
   });
 });

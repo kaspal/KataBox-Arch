@@ -3,7 +3,9 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import { useFakeApi } from "@/test/mockApi";
-import { renderApp } from "@/test/renderApp";
+import { FAKE_SAMPLE, ONE } from "@/test/fakeSamples";
+import { renderApp, renderWithProviders } from "@/test/renderApp";
+import { StepNumbers } from "@/tour/story";
 import { YesNo, yesNoRow } from "@/guide/GuideEntryPage";
 import { useTelemetry } from "@/solve/run/telemetry";
 import { act } from "@testing-library/react";
@@ -12,16 +14,16 @@ vi.mock("@/lib/api", async () => (await import("@/test/mockApi")).apiModule);
 useFakeApi();
 
 describe("screens 16–18 (A8.4)", () => {
-  it("16: the entry shows its key numbers as chips and each practice problem's glyph", async () => {
+  it("16: the entry shows what you can set and each practice problem's glyph", async () => {
     renderApp("/guide/cache");
     const chips = await screen.findByTestId("key-numbers");
-    expect(within(chips).getAllByRole("listitem").length).toBeGreaterThan(0);
+    expect(within(chips).getAllByTestId("key-number").length).toBeGreaterThan(0);
     const row = (await screen.findAllByTestId("practice-row"))[0]!;
     expect(row).toHaveTextContent("URL Shortener");
-    // U7: the problem's pieces as glyph tiles, 28 px.
+    // The problem's key pieces, drawn.
     const glyphs = within(row).getByTestId("practice-glyphs");
     expect(glyphs.children.length).toBeGreaterThan(0);
-    expect(glyphs.firstElementChild).toHaveClass("size-7");
+    expect(glyphs.firstElementChild).toHaveAttribute("data-part-picture");
   });
 
   it("16 (U7): a row of plain yes/no cells reads as ✓/✕ with their words; prose rows don't", () => {
@@ -42,7 +44,6 @@ describe("screens 16–18 (A8.4)", () => {
 
   it("17: a concept card offers Try it in the Sandbox", async () => {
     const { user, history } = renderApp("/guide/cache");
-    await user.click(await screen.findByRole("button", { name: /Play the concept card/ }));
     const player = await screen.findByTestId("concept-player");
     await user.click(within(player).getByRole("button", { name: /Try it yourself/ }));
     await waitFor(() => expect(history.location.pathname).toBe("/sandbox"));
@@ -55,10 +56,9 @@ describe("screens 16–18 (A8.4)", () => {
     const result = await screen.findByTestId("decide-result");
     const using = await within(result).findByTestId("decide-problems");
     expect(within(using).getByRole("link", { name: /URL Shortener/ })).toBeInTheDocument();
-    // F6: each chip's glyph is at least 44 px tall (h-11). Q3: one kind per chip.
+    // Q3: one kind per chip.
     const first = within(using).getAllByRole("link")[0]!;
-    expect(first.querySelector(".h-11")).not.toBeNull();
-    expect(within(first).getAllByTestId("decide-chip-glyph")).toHaveLength(1);
+    expect(first.querySelectorAll("[data-part-picture]")).toHaveLength(1);
   });
 
   it("17: while traffic plays, a second card shows the busiest card in the spotlight", async () => {
@@ -67,9 +67,16 @@ describe("screens 16–18 (A8.4)", () => {
     expect(screen.queryByTestId("load-card")).toBeNull();
     act(() => useTelemetry.setState({ byId: { app: { util: 72, queue: 0, down: false, overloaded: false }, client: { util: 5, queue: 0, down: false, overloaded: false } } }));
     expect(await screen.findByTestId("load-card")).toHaveTextContent("72%");
-    // F6: a dimmed card (outside the step's focus) counts too.
-    act(() => useTelemetry.setState({ byId: { app: { util: 72, queue: 0, down: false, overloaded: false }, client: { util: 95, queue: 0, down: false, overloaded: false } } }));
-    expect(await screen.findByTestId("load-card")).toHaveTextContent("95%");
+    // The people using the system are not a part that can be busy.
+    act(() => useTelemetry.setState({ byId: { app: { util: 73, queue: 0, down: false, overloaded: false }, client: { util: 95, queue: 0, down: false, overloaded: false } } }));
+    await waitFor(() => expect(screen.getByTestId("load-card")).toHaveTextContent("73%"));
+    act(() => useTelemetry.setState({ byId: {} }));
+  });
+
+  it("17 (F6): a faded part, outside the step's focus, counts as the busiest too", async () => {
+    useTelemetry.setState({ byId: { app: { util: 91, queue: 0, down: false, overloaded: true } } });
+    renderWithProviders(<StepNumbers step={{ ...FAKE_SAMPLE.def.steps[0]!, focus: ["client"], callout: null }} design={ONE} />);
+    expect(await screen.findByTestId("load-card")).toHaveTextContent("91%");
     act(() => useTelemetry.setState({ byId: {} }));
   });
 });

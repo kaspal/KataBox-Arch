@@ -28,6 +28,8 @@ export type FlowPart = {
   state?: PartState;
   /** Draw at the cache: nothing in it yet. */
   empty?: boolean;
+  /** Letters in the line of a queue in a calm picture (a run measures its own). */
+  waiting?: number;
 };
 
 export type FlowWire = {
@@ -45,6 +47,8 @@ export type FlowWire = {
   ring?: "select" | "hover" | "mark";
   /** How busy a calm loop looks here (1 = a few balls). Never a measurement. */
   rate?: number;
+  /** The share (0 to 1) a calm picture turns away at the far end, as a rate limiter does. */
+  refused?: number;
   /** A measured rate, written on the wire when the picture stands still. */
   rateText?: string;
 };

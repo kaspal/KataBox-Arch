@@ -160,7 +160,7 @@ const PACE = 92;
 
 /** `fan`: how many wires leave the same part. On a wide fan-out the wires take turns, or their
  * shared trunk would be one solid line of balls. */
-export type CalmWire = { len: number; kind: WireKind; rate: number; fan: number };
+export type CalmWire = { len: number; kind: WireKind; rate: number; fan: number; refused?: number };
 export class CalmTraffic {
   clock = 3;
   wires: CalmWire[] = [];
@@ -177,7 +177,10 @@ export class CalmTraffic {
         for (let k = 0; k < n; k++) {
           const trip = t * pace + (k + shift) / n + i * GOLD, u = frac(trip);
           if (every > 1 && (Math.floor(trip) + i + k) % every) continue;
-          if (this.fails[i] && !back) {
+          // A share is turned away at the far end, and as many answers fewer come back.
+          const refused = !!w.refused && frac((Math.floor(trip) * n + k) * GOLD) < w.refused;
+          if (refused && back) continue;
+          if ((refused || this.fails[i]) && !back) {
             const fall = Math.max(0, (u - 0.8) / 0.2);
             visit(i, Math.min(u, 0.8), fall > 0 ? FAILED : kind, Math.min(1, u * 9) * (1 - fall), fall);
           } else visit(i, back ? 1 - u : u, kind, edge(u), 0);

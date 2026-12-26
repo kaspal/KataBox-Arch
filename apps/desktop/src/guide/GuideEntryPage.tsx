@@ -1,61 +1,81 @@
-// /guide/$kind: one Component Guide entry (guide-entry mockup). What it does, when to use it
-// or skip it, how the simulator models it (numbers read from the registry, one column per
-// flavour), the flavours compared, pitfalls, trade-offs, practice, related kinds, an
-// interview tip and the vendor sources. `?section=sim` scrolls to "In the simulator".
-import { forkDesign } from "@/tour/fork";
-import { useEditor } from "@/solve/store";
-import { useNavigate } from "@tanstack/react-router";
-import { contentLang, pick } from "@/lib/lang";
-import { PrintMenu } from "@/print/PrintMenu";
-import { useEffect, useRef, useState } from "react";
+// /guide/$kind: one part of the Guide. The part itself, a living picture of it at work with a
+// switch for its states, when to use it or skip it, what you can set and which product to pick;
+// then how the simulator models it (numbers read from the registry), pitfalls, trade-offs,
+// practice, related parts, an interview tip and the vendor sources. `?section=sim` scrolls to
+// "In the simulator".
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
-import { Link, useParams, useSearch } from "@tanstack/react-router";
-import { BookOpen, Check, Circle, Lightbulb, PlayCircle, X } from "lucide-react";
-import type { ComponentKind, GuidePage, KindSpec, Registry } from "@/bindings";
+import { Link, useNavigate, useParams, useSearch } from "@tanstack/react-router";
+import { BookOpen, Check, Circle, Lightbulb, X } from "lucide-react";
+import type { ComponentKind, Flavour, GuidePage, KindSpec, Registry } from "@/bindings";
 import { useReportError } from "@/app/dialogs";
+import { chip } from "@/components/chip";
 import { Markdown } from "@/components/Markdown";
 import { EmptyState, Page } from "@/components/Page";
+import { PartLink } from "@/components/PartLink";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { PartPicture } from "@/flow/PartPicture";
+import { ConceptStage } from "@/guide/ConceptStage";
+import { RelatedInKatabox } from "@/guide/RelatedInKatabox";
+import { simLabel, simValue } from "@/guide/values";
 import { api } from "@/lib/api";
 import { describeError } from "@/lib/errors";
+import { contentLang, pick } from "@/lib/lang";
 import { queryKeys, useConcept, useGuidePage, useProblems, useRegistry } from "@/lib/queries";
+import { cn } from "@/lib/utils";
 import { DifficultyBadge, useLocalized } from "@/pages/Problems";
-import { GlyphTile } from "@/solve/icons";
-import { KindShape } from "@/guide/GuideIndex";
-import { categoryName, flavourName, kindName, kindSpec } from "@/solve/registry";
-import { simLabel, simValue } from "@/guide/values";
 import { QuizBlock } from "@/practice/QuizBlock";
-import { RelatedInKatabox } from "@/guide/RelatedInKatabox";
-import { Player } from "@/tour/Player";
-import { DesignThumb } from "@/tour/SamplesPage";
+import { PrintMenu } from "@/print/PrintMenu";
+import { categoryName, flavourName, kindName, kindSpec } from "@/solve/registry";
+import { useEditor } from "@/solve/store";
+import { forkDesign } from "@/tour/fork";
 
-function Card({ title, id, children, className }: { title: string; id?: string; children: React.ReactNode; className?: string }) {
+export function Card({ title, id, tone, actions, children, className }: { title: string; id?: string; tone?: "good" | "bad"; actions?: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
-    <section id={id} aria-labelledby={id ? `${id}-h` : undefined} className={`scroll-mt-4 space-y-3 rounded-xl border bg-card p-5 ${className ?? ""}`}>
-      <h2 id={id ? `${id}-h` : undefined} className="font-display text-2xl font-semibold">
-        {title}
-      </h2>
+    <section id={id} aria-labelledby={id ? `${id}-h` : undefined} className={cn("panel scroll-mt-4 space-y-3 px-[26px] py-[22px]", className)}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 id={id ? `${id}-h` : undefined} className={cn("text-[17px] font-bold", tone === "good" && "text-green", tone === "bad" && "text-destructive")}>
+          {title}
+        </h2>
+        {actions}
+      </div>
       {children}
     </section>
   );
 }
 
-/** Screen 16: the entry's first simulator values as chips (its default flavour), next to the prose. */
-function KeyNumbers({ page, spec }: { page: GuidePage; spec: KindSpec }) {
-  const { t, i18n } = useTranslation();
-  const first = spec.flavours[0]?.flavour;
-  if (!first || page.entry.sim.length === 0) return null;
+/** Reasons for or against, each with its mark. */
+export function Reasons({ items, good }: { items: readonly string[]; good: boolean }) {
   return (
-    <ul className="mb-3 flex flex-wrap gap-2" data-testid="key-numbers">
-      {page.entry.sim.slice(0, 3).map((row, i) => (
-        <li key={i} className="inline-flex items-baseline gap-1.5 rounded-full border border-ol bg-chip px-3 py-1 text-xs">
-          <span className="text-muted-foreground">{simLabel(t, row)}</span>
-          <span className="font-mono font-semibold tabular-nums">{simValue(t, i18n.language, spec, first, row)}</span>
+    <ul className="space-y-2 text-sm">
+      {items.map((s) => (
+        <li key={s} className="flex gap-2.5">
+          {good ? <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-green" /> : <X aria-hidden className="mt-0.5 size-4 shrink-0 text-destructive" />}
+          {s}
         </li>
       ))}
     </ul>
+  );
+}
+
+/** The first things to set, with the product's own values. */
+function KeyNumbers({ page, spec, flavour }: { page: GuidePage; spec: KindSpec; flavour: Flavour }) {
+  const { t, i18n } = useTranslation();
+  const es = i18n.language.startsWith("es");
+  return (
+    <dl className="space-y-3 text-sm" data-testid="key-numbers">
+      {page.entry.sim.slice(0, 4).map((row, i) => (
+        <div key={i} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4" data-testid="key-number">
+          <dt>
+            {simLabel(t, row)}
+            <span className="block text-xs leading-snug text-muted-foreground">{es ? row.note_es : row.note}</span>
+          </dt>
+          <dd className="max-w-40 text-right font-mono font-semibold break-words tabular-nums">{simValue(t, i18n.language, spec, flavour, row)}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -157,6 +177,88 @@ function SimTable({ page, spec }: { page: GuidePage; spec: KindSpec }) {
   );
 }
 
+/** Which product: one at a time in boxes, or every one side by side. */
+function Products({ page, spec, flavour, setFlavour }: { page: GuidePage; spec: KindSpec; flavour: Flavour; setFlavour: (f: Flavour) => void }) {
+  const { t, i18n } = useTranslation();
+  const es = i18n.language.startsWith("es"), cmp = page.entry.flavours_compared, [all, setAll] = useState(false);
+  const at = cmp ? cmp.flavours.indexOf(flavour) : -1;
+  // The marks come from the English cells, so both languages mark the same row.
+  const rows = cmp?.rows.map((r) => ({ label: es ? r.label_es : r.label, cells: es ? r.cells_es : r.cells, marks: yesNoRow(r.cells) })) ?? [];
+  if (spec.flavours.length < 2 && !cmp) return null;
+  return (
+    <Card
+      title={t("guide.whichProduct")}
+      id="products"
+      actions={
+        <div role="group" aria-label={t("library.flavours")} className="flex flex-wrap gap-2">
+          {spec.flavours.map((f) => (
+            <button key={f.flavour} type="button" aria-pressed={!all && f.flavour === flavour} className={chip(!all && f.flavour === flavour)} onClick={() => {
+              setAll(false);
+              setFlavour(f.flavour);
+            }}>
+              {flavourName(t, f.flavour)}
+            </button>
+          ))}
+          {cmp && (
+            <button type="button" aria-pressed={all} className={chip(all)} onClick={() => setAll(true)} data-testid="products-all">
+              {t("guide.sideBySide")}
+            </button>
+          )}
+        </div>
+      }
+    >
+      {all && cmp ? (
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm" data-testid="flavours-compared">
+            <thead>
+              <tr className="border-b text-left">
+                <td />
+                {cmp.flavours.map((f) => (
+                  <th key={f} className="py-2 pr-4 font-semibold">
+                    {flavourName(t, f)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r.label} className="border-b align-top last:border-0">
+                  <th scope="row" className="py-2 pr-4 text-left font-normal text-muted-foreground">
+                    {r.label}
+                  </th>
+                  {r.cells.map((c, i) => (
+                    <td key={i} className="py-2 pr-4">
+                      <YesNo text={c} mark={r.marks?.[i]} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <dl className="grid grid-cols-[repeat(auto-fit,minmax(11rem,1fr))] gap-3" data-testid="product-facts">
+          {at >= 0
+            ? rows.map((r) => (
+                <div key={r.label} className="well rounded-[14px] px-4 py-3">
+                  <dt className="text-[13px] text-muted-foreground">{r.label}</dt>
+                  <dd className="mt-0.5 text-sm font-semibold">
+                    <YesNo text={r.cells[at]!} mark={r.marks?.[at]} />
+                  </dd>
+                </div>
+              ))
+            : page.entry.sim.map((row, i) => (
+                <div key={i} className="well rounded-[14px] px-4 py-3">
+                  <dt className="text-[13px] text-muted-foreground">{simLabel(t, row)}</dt>
+                  <dd className="mt-0.5 font-mono text-sm font-semibold">{simValue(t, i18n.language, spec, flavour, row)}</dd>
+                </div>
+              ))}
+        </dl>
+      )}
+    </Card>
+  );
+}
+
 function Entry({ page, registry }: { page: GuidePage; registry: Registry }) {
   const { t, i18n } = useTranslation();
   const loc = useLocalized();
@@ -166,160 +268,104 @@ function Entry({ page, registry }: { page: GuidePage; registry: Registry }) {
   const problems = useProblems();
   const { section } = useSearch({ from: "/guide/$kind" });
   const simRef = useRef<HTMLDivElement>(null);
-  const concept = useConcept(page.entry.kind);
-  const [playing, setPlaying] = useState(false);
-  const e = page.entry;
-  const es = i18n.language.startsWith("es");
-  const spec = kindSpec(registry, e.kind);
-  const name = kindName(t, e.kind);
+  const concept = useConcept(page.entry.kind).data;
+  const e = page.entry, kind = e.kind;
+  const es = i18n.language.startsWith("es"), lang = contentLang(i18n.language);
+  const spec = kindSpec(registry, kind);
+  const [flavour, setFlavour] = useState<Flavour>(spec.default_flavour);
+  const name = kindName(t, kind);
   const L = <T,>(en: T, esv: T) => (es ? esv : en);
 
   useEffect(() => {
     if (section === "sim") simRef.current?.scrollIntoView({ block: "start" });
-  }, [section, e.kind]);
+  }, [section, kind, concept]);
 
   const toggleRead = async () => {
     try {
-      await api.setGuideRead(e.kind, !page.read);
-      await Promise.all([qc.invalidateQueries({ queryKey: queryKeys.guidePage(e.kind) }), qc.invalidateQueries({ queryKey: queryKeys.guide })]);
+      await api.setGuideRead(kind, !page.read);
+      await Promise.all([qc.invalidateQueries({ queryKey: queryKeys.guidePage(kind) }), qc.invalidateQueries({ queryKey: queryKeys.guide })]);
     } catch (err) {
       report(err);
     }
   };
+  const story = useMemo(
+    () => concept && { title: pick(lang, concept.def.title, concept.def.title_es, concept.def.title_pt), problemId: concept.def.problem ?? null, steps: concept.def.steps, snapshots: concept.snapshots },
+    [concept, lang],
+  );
+  const onSeen = useCallback(() => void api.setConceptPlayed(kind).then(() => qc.invalidateQueries({ queryKey: queryKeys.paths })), [kind, qc]);
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 px-8 py-8" data-testid="guide-entry">
-      <nav aria-label={t("guide.breadcrumb")} className="text-sm">
-        <Link to="/guide" className="underline underline-offset-4">
-          {t("guide.title")}
-        </Link>
-        <span aria-hidden className="mx-2 text-muted-foreground">
-          /
-        </span>
-        <span className="text-muted-foreground">{categoryName(t, spec.category)}</span>
-        <span aria-hidden className="mx-2 text-muted-foreground">
-          /
-        </span>
-        <span>{name}</span>
-      </nav>
-      <header className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <KindShape kind={spec.kind} className="size-20" />
-          <div>
-            <h1 className="font-display text-5xl font-semibold">{name}</h1>
-            <p className="text-lg text-muted-foreground">{L(e.one_liner, e.one_liner_es)}</p>
-          </div>
-        </div>
-        <div className="flex flex-col items-end gap-3">
-          <ul className="flex flex-wrap justify-end gap-1.5" aria-label={t("library.flavours")}>
-            {spec.flavours.map((f) => (
-              <li key={f.flavour} className="rounded-full border bg-card px-2.5 py-0.5 text-xs font-medium">
-                {flavourName(t, f.flavour)}
-              </li>
-            ))}
-          </ul>
-          <Button variant={page.read ? "outline" : "default"} className="gap-2" onClick={() => void toggleRead()} aria-pressed={page.read}>
+    <Page
+      testId="guide-entry"
+      crumbs={[{ to: "/guide", label: t("guide.title") }, { label: categoryName(t, spec.category) }]}
+      lead={<PartPicture kind={kind} w={104} h={84} className="-my-1 -ml-1" />}
+      title={name}
+      intro={L(e.one_liner, e.one_liner_es)}
+      actions={
+        <>
+          <PrintMenu what={`entry:${kind}`} name={name} />
+          <Button variant={page.read ? "secondary" : "default"} size="lg" className="gap-2" onClick={() => void toggleRead()} aria-pressed={page.read}>
             {page.read ? <Check aria-hidden className="size-4" /> : <Circle aria-hidden className="size-4" />}
             {page.read ? t("guide.markedRead") : t("guide.markRead")}
           </Button>
-          <PrintMenu what={`entry:${e.kind}`} name={name} />
-        </div>
-      </header>
-
-      {playing && concept.data && (
-        <section className="panel h-[38rem] overflow-hidden" aria-label={t("guide.conceptCard")} data-testid="concept-player">
-          <Player
-            story={{
-              title: pick(contentLang(i18n.language), concept.data.def.title, concept.data.def.title_es, concept.data.def.title_pt),
-              problemId: concept.data.def.problem ?? null,
-              steps: concept.data.def.steps,
-              snapshots: concept.data.snapshots,
-            }}
-            registry={registry}
-            onTry={(d) => {
-              useEditor.getState().load(forkDesign(d, t("samples.copyName", { title: name })), null);
-              void navigate({ to: "/sandbox" });
-            }}
-            onLastStep={() => {
-              void api.setConceptPlayed(e.kind).then(() => qc.invalidateQueries({ queryKey: queryKeys.paths }));
-            }}
-            header={
-              <>
-                <h2 className="font-display text-xl font-semibold">{t("guide.conceptCard")}</h2>
-                <Button variant="ghost" size="sm" className="gap-1" onClick={() => setPlaying(false)}>
-                  <X aria-hidden className="size-4" />
-                  {t("common.close")}
-                </Button>
-              </>
-            }
-          />
-        </section>
+        </>
+      }
+    >
+      {story && (
+        <ConceptStage
+          story={story}
+          label={t("guide.conceptCard")}
+          onSeen={onSeen}
+          onTry={(d) => {
+            useEditor.getState().load(forkDesign(d, t("samples.copyName", { title: name })), null);
+            void navigate({ to: "/sandbox" });
+          }}
+        />
       )}
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <div className="space-y-6">
-          <Card title={t("guide.whatItDoes")}>
-            <KeyNumbers page={page} spec={spec} />
+      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <Card title={t("guide.useWhen")} id="use-when" tone="good">
+          <Reasons items={L(e.use_when, e.use_when_es)} good />
+        </Card>
+        <Card title={t("guide.skipWhen")} id="skip-when" tone="bad">
+          <Reasons items={L(e.skip_when, e.skip_when_es)} good={false} />
+        </Card>
+        {e.sim.length > 0 && (
+          <Card title={t("guide.canSet")} id="can-set" className="md:col-span-2 xl:col-span-1" actions={<span className="text-[13px] text-muted-foreground">{flavourName(t, flavour)}</span>}>
+            <KeyNumbers page={page} spec={spec} flavour={flavour} />
+          </Card>
+        )}
+      </div>
+      <Products page={page} spec={spec} flavour={flavour} setFlavour={setFlavour} />
+      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_23rem] min-[2200px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_30rem]">
+        <div className="space-y-5">
+          <Card title={t("guide.whatItDoes")} id="what">
             <Markdown>{L(page.md_en, page.md_es)}</Markdown>
           </Card>
-          <div className="grid gap-6 sm:grid-cols-2">
-            <section className="panel space-y-2 p-5" aria-labelledby="use-when">
-              <h2 id="use-when" className="font-semibold text-green">
-                {t("guide.useWhen")}
-              </h2>
-              <ul className="space-y-2 text-sm">
-                {L(e.use_when, e.use_when_es).map((s) => (
-                  <li key={s} className="flex gap-2">
-                    <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-green" />
-                    {s}
-                  </li>
-                ))}
-              </ul>
-            </section>
-            <section className="panel space-y-2 p-5" aria-labelledby="skip-when">
-              <h2 id="skip-when" className="font-semibold text-destructive">
-                {t("guide.skipWhen")}
-              </h2>
-              <ul className="space-y-2 text-sm">
-                {L(e.skip_when, e.skip_when_es).map((s) => (
-                  <li key={s} className="flex gap-2">
-                    <X aria-hidden className="mt-0.5 size-4 shrink-0 text-destructive" />
-                    {s}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          </div>
-          <div ref={simRef}>
-            <Card title={t("guide.inSimulator")} id="sim">
-              <SimTable page={page} spec={spec} />
-              <pre className="rounded-md bg-muted p-3 font-mono text-xs whitespace-pre-wrap" data-testid="formula">
-                {L(e.formula, e.formula_es)}
-              </pre>
-              <p className="text-xs text-muted-foreground">{t("guide.simNote")}</p>
-            </Card>
-          </div>
-          {(e.not_simulated ?? []).length > 0 && (
-            <Card title={t("guide.notSimulated")} id="not-simulated">
-              <ul className="list-disc space-y-1 pl-5 text-sm" data-testid="not-simulated">
-                {L(e.not_simulated ?? [], e.not_simulated_es ?? []).map((s) => (
-                  <li key={s}>{s}</li>
-                ))}
-              </ul>
-            </Card>
-          )}
-          <Card title={t("guide.pitfalls")}>
+          <Card title={t("guide.tradeoffs")} id="tradeoffs">
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div className="space-y-2">
+                <h3 className="text-sm font-semibold text-green">{t("guide.gains")}</h3>
+                <Reasons items={L(e.gains, e.gains_es)} good />
+              </div>
+              <div className="space-y-2">
+                <h3 className="text-sm font-semibold text-destructive">{t("guide.costs")}</h3>
+                <Reasons items={L(e.costs, e.costs_es)} good={false} />
+              </div>
+            </div>
+          </Card>
+          <Card title={t("guide.pitfalls")} id="pitfalls">
             <dl className="divide-y">
               {e.pitfalls.map((p, i) => (
                 // A9: AI answers link a pitfall by index (`#pitfall-<n>`).
                 <div key={p.title} id={`pitfall-${i}`} className="grid scroll-mt-4 gap-1 py-3 sm:grid-cols-[12rem_1fr] sm:gap-4">
-                  <dt className="font-semibold">{L(p.title, p.title_es)}</dt>
+                  <dt className="text-sm font-semibold">{L(p.title, p.title_es)}</dt>
                   <dd className="space-y-1 text-sm">
                     <p>{L(p.body, p.body_es)}</p>
                     <p>
                       <span className="font-semibold text-green">{t("guide.fix")}</span> {L(p.fix, p.fix_es)}
                     </p>
                     {p.seen_in && (
-                      <p className="font-mono text-xs text-muted-foreground">
+                      <p className="text-xs text-muted-foreground">
                         {t("guide.seenIn")}{" "}
                         <Link to="/problems/$id" params={{ id: p.seen_in }} className="underline underline-offset-2">
                           {(() => {
@@ -334,81 +380,31 @@ function Entry({ page, registry }: { page: GuidePage; registry: Registry }) {
               ))}
             </dl>
           </Card>
-          <Card title={t("guide.tradeoffs")}>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <h3 className="mb-1 text-sm font-semibold text-green">{t("guide.gains")}</h3>
-                <ul className="list-disc space-y-1 pl-5 text-sm">
-                  {L(e.gains, e.gains_es).map((s) => (
-                    <li key={s}>{s}</li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h3 className="mb-1 text-sm font-semibold text-destructive">{t("guide.costs")}</h3>
-                <ul className="list-disc space-y-1 pl-5 text-sm">
-                  {L(e.costs, e.costs_es).map((s) => (
-                    <li key={s}>{s}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </Card>
         </div>
-
-        <aside className="space-y-6">
-          {concept.data && !playing && (
-            <section className="panel space-y-3 p-5" aria-labelledby="concept-card" data-testid="concept-card">
-              <h2 id="concept-card" className="text-xs font-semibold tracking-wide uppercase">
-                {t("guide.conceptCard")}
-              </h2>
-              {concept.data.snapshots[concept.data.def.steps[0].snapshot] && (
-                <DesignThumb design={concept.data.snapshots[concept.data.def.steps[0].snapshot]!} registry={registry} label={t("guide.conceptCard")} />
-              )}
-              <Button className="w-full gap-2" onClick={() => setPlaying(true)}>
-                <PlayCircle aria-hidden className="size-4" />
-                {t("guide.playConcept", { count: concept.data.def.steps.length })}
-              </Button>
-            </section>
-          )}
-          {e.flavours_compared && (
-            <Card title={t("guide.flavoursCompared")}>
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm" data-testid="flavours-compared">
-                  <thead>
-                    <tr className="border-b text-left">
-                      <td />
-                      {e.flavours_compared.flavours.map((f) => (
-                        <th key={f} className="py-1.5 pr-2 font-semibold">
-                          {flavourName(t, f)}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {e.flavours_compared.rows.map((r) => {
-                      // The marks come from the English cells, so both languages mark the same row.
-                      const marks = yesNoRow(r.cells);
-                      return (
-                        <tr key={r.label} className="border-b align-top last:border-0">
-                          <th scope="row" className="py-1.5 pr-2 text-left font-normal text-muted-foreground">
-                            {L(r.label, r.label_es)}
-                          </th>
-                          {L(r.cells, r.cells_es).map((c, i) => (
-                            <td key={i} className="py-1.5 pr-2">
-                              <YesNo text={c} mark={marks?.[i]} />
-                            </td>
-                          ))}
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
+        <div className="space-y-5 xl:max-[2199px]:col-start-1">
+          <div ref={simRef}>
+            <Card title={t("guide.inSimulator")} id="sim">
+              <SimTable page={page} spec={spec} />
+              <pre className="well rounded-xl p-3 font-mono text-xs whitespace-pre-wrap" data-testid="formula">
+                {L(e.formula, e.formula_es)}
+              </pre>
+              <p className="text-xs text-muted-foreground">{t("guide.simNote")}</p>
+            </Card>
+          </div>
+          {(e.not_simulated ?? []).length > 0 && (
+            <Card title={t("guide.notSimulated")} id="not-simulated">
+              <ul className="list-disc space-y-1 pl-5 text-sm" data-testid="not-simulated">
+                {L(e.not_simulated ?? [], e.not_simulated_es ?? []).map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
             </Card>
           )}
+          <QuizBlock page={`guide:${kind}`} />
+        </div>
+        <aside className="space-y-5 xl:col-start-2 xl:row-span-2 xl:row-start-1 min-[2200px]:col-start-3 min-[2200px]:row-span-1">
           {(e.practice ?? []).length > 0 && (
-            <Card title={t("guide.practice")}>
+            <Card title={t("guide.practice")} id="practice">
               <ul className="divide-y">
                 {(e.practice ?? []).map((pid) => {
                   const s = problems.data?.find((x) => x.id === pid);
@@ -416,11 +412,10 @@ function Entry({ page, registry }: { page: GuidePage; registry: Registry }) {
                     <li key={pid}>
                       <Link to="/problems/$id" params={{ id: pid }} className="flex items-center gap-3 py-2 text-sm font-semibold hover:underline" data-testid="practice-row">
                         {s && s.pieces.length > 0 && (
-                          <span className="flex shrink-0 gap-1" aria-hidden data-testid="practice-glyphs">
-                            {s.pieces.slice(0, 3).map((k) => {
-                              const ps = kindSpec(registry, k);
-                              return <GlyphTile key={k} icon={ps.icon} category={ps.category} className="size-7 rounded-md [&_svg]:size-4" />;
-                            })}
+                          <span className="flex shrink-0" aria-hidden data-testid="practice-glyphs">
+                            {s.pieces.slice(0, 3).map((k) => (
+                              <PartPicture key={k} kind={k} w={36} h={30} />
+                            ))}
                           </span>
                         )}
                         <span className="min-w-0 flex-1">{s ? loc.title(s) : pid}</span>
@@ -432,38 +427,26 @@ function Entry({ page, registry }: { page: GuidePage; registry: Registry }) {
               </ul>
             </Card>
           )}
-          <section className="panel space-y-2 p-5" aria-labelledby="works-with">
-            <h2 id="works-with" className="text-xs font-semibold tracking-wide uppercase">
-              {t("guide.worksWith")}
-            </h2>
+          <Card title={t("guide.worksWith")} id="works-with">
             <ul className="flex flex-wrap gap-2">
-              {e.works_with.map((k: ComponentKind) => {
-                const s = kindSpec(registry, k);
-                return (
-                  <li key={k}>
-                    <Link to="/guide/$kind" params={{ kind: k }} className="flex items-center gap-2 rounded-full border bg-background py-1 pr-3 pl-1 text-sm font-medium hover:border-primary">
-                      <GlyphTile icon={s.icon} category={s.category} className="size-6 rounded-full [&_svg]:size-3.5" />
-                      {kindName(t, k)}
-                    </Link>
-                  </li>
-                );
-              })}
+              {e.works_with.map((k: ComponentKind) => (
+                <li key={k}>
+                  <PartLink kind={k} />
+                </li>
+              ))}
             </ul>
-          </section>
-          <section className="panel flex gap-3 p-5" aria-labelledby="tip" data-testid="interview-tip">
-            <Lightbulb aria-hidden className="mt-1 size-5 shrink-0 text-[var(--amber-ink)]" />
-            <div>
-              <h2 id="tip" className="text-xs font-semibold tracking-wide uppercase">
+          </Card>
+          <section className="panel flex gap-3 px-[26px] py-[22px]" aria-labelledby="tip" data-testid="interview-tip">
+            <Lightbulb aria-hidden className="mt-0.5 size-5 shrink-0 text-[var(--amber-ink)]" />
+            <div className="space-y-1">
+              <h2 id="tip" className="text-[17px] font-bold">
                 {t("guide.interviewTip")}
               </h2>
-              <p className="font-display text-lg leading-snug">{L(e.interview_tip, e.interview_tip_es)}</p>
+              <p className="text-[15px] leading-relaxed">{L(e.interview_tip, e.interview_tip_es)}</p>
             </div>
           </section>
-          <section className="panel space-y-2 p-5 text-sm" aria-labelledby="sources">
-            <h2 id="sources" className="text-xs font-semibold tracking-wide uppercase">
-              {t("guide.sources")}
-            </h2>
-            <ul className="space-y-1">
+          <Card title={t("guide.sources")} id="sources">
+            <ul className="space-y-1.5 text-sm">
               {e.sources.map((s) => (
                 <li key={s.url}>
                   <span className="font-medium">{flavourName(t, s.flavour)}:</span> {s.title}
@@ -472,12 +455,11 @@ function Entry({ page, registry }: { page: GuidePage; registry: Registry }) {
               ))}
             </ul>
             {e.sources.some((s) => !s.checked) && <p className="text-xs text-muted-foreground">{t("guide.sourcesUnchecked")}</p>}
-          </section>
+          </Card>
+          <RelatedInKatabox target={`guide:${kind}`} />
         </aside>
       </div>
-      <QuizBlock page={`guide:${e.kind}`} />
-      <RelatedInKatabox target={`guide:${e.kind}`} />
-    </div>
+    </Page>
   );
 }
 
@@ -494,5 +476,5 @@ export function GuideEntryPage() {
     );
   }
   if (!page.data || !registry.data) return <Skeleton className="m-8 h-96" />;
-  return <Entry page={page.data} registry={registry.data} />;
+  return <Entry key={kind} page={page.data} registry={registry.data} />;
 }

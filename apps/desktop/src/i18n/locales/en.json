@@ -1191,11 +1191,11 @@
   },
   "guide": {
     "title": "Component Guide",
-    "subtitle": "What each component is, what it does, and when to reach for it. {{read}} of {{total}} read.",
+    "subtitle": "What each part does, and when to reach for it. {{read}} of {{total}} read.",
     "search": "Search: cache, fan-out, replication",
     "searchLabel": "Search the Guide",
-    "startHere": "Start here",
-    "startHereBody": "The six pieces almost every design uses",
+    "startHere": "Start with these six",
+    "startHereBody": "Almost every design uses them. Follow one request through all of them.",
     "read": "Read",
     "noMatch": "No entry matches.",
     "unavailable": "The Guide is unavailable",
@@ -1250,10 +1250,17 @@
       "messages_m": "{{v}} per million messages"
     },
     "conceptCard": "Concept card",
-    "playConcept_one": "Play the concept card ({{count}} step)",
-    "playConcept_other": "Play the concept card ({{count}} steps)",
     "notSimulated": "What isn't simulated",
-    "allFlavours": "Every product"
+    "allFlavours": "Every product",
+    "states": "States",
+    "whichProduct": "Which product?",
+    "sideBySide": "Side by side",
+    "canSet": "What you can set",
+    "startHereAlt": "People reach the CDN, the load balancer and the app server, which uses a cache, a SQL database and a queue.",
+    "readFirst": "Read the first one",
+    "readNext": "Read the next one",
+    "playConcept_one": "Play the concept card ({{count}} step)",
+    "playConcept_other": "Play the concept card ({{count}} steps)"
   },
   "patterns": {
     "title": "Patterns",
@@ -1273,7 +1280,9 @@
     "restart": "Start again",
     "notFound": "No such guide",
     "notFoundBody": "This decision guide doesn't exist.",
-    "problemsUsing": "Problems that use it"
+    "problemsUsing": "Problems that use it",
+    "change": "Change",
+    "between": "The answer is one of these"
   },
   "glossary": {
     "title": "Glossary",
@@ -2520,6 +2529,82 @@
       "add_cache": "Add a cache",
       "add_queue": "Add a queue",
       "add_replica": "Add a replica"
+    }
+  },
+  "atWork": {
+    "title": "Parts at work",
+    "intro": "How twelve parts behave. The pictures take turns; point at one to keep it moving.",
+    "alt": "{{title}} at work. {{body}}",
+    "lb": {
+      "title": "Load balancer",
+      "body": "Deals requests out in turn, and walks around a dead server."
+    },
+    "cache": {
+      "title": "Cache",
+      "body": "Answers from memory. Only what it lacks goes on to the database."
+    },
+    "queue": {
+      "title": "Queue and workers",
+      "body": "Work waits in line. In a rush the line grows, and nothing is lost."
+    },
+    "db": {
+      "title": "Database and replica",
+      "body": "Every write is copied. When the first one dies, the copy takes over."
+    },
+    "autoscale": {
+      "title": "Autoscaling",
+      "body": "Adds servers when they fill up, and takes them away again."
+    },
+    "ratelimit": {
+      "title": "Rate limiter",
+      "body": "Each caller has a stack of tokens. No token, no entry."
+    },
+    "pubsub": {
+      "title": "Pub/Sub",
+      "body": "One message in, one copy out for every listener."
+    },
+    "stream": {
+      "title": "Stream",
+      "body": "Events stay in order, and each reader keeps its own place."
+    },
+    "dlq": {
+      "title": "Dead-letter queue",
+      "body": "Work that keeps failing is set aside, to be looked at later."
+    },
+    "cdn": {
+      "title": "CDN",
+      "body": "Copies close to the people. The origin hardly notices."
+    },
+    "infer": {
+      "title": "Model inference",
+      "body": "Words come out one by one, so the answer starts early."
+    },
+    "scheduler": {
+      "title": "Scheduler",
+      "body": "Starts jobs at their time, once."
+    },
+    "state": {
+      "calm": "Normal",
+      "dies": "A server dies",
+      "hits": "Filled",
+      "emptied": "Just emptied",
+      "rush": "A rush",
+      "primaryDies": "The first one dies",
+      "quiet": "Quiet",
+      "crowd": "A crowd",
+      "added": "More servers"
+    },
+    "tag": {
+      "down": "down",
+      "empty": "empty",
+      "hit": "answers from memory",
+      "rush": "the line grows",
+      "primary": "takes the writes",
+      "newPrimary": "takes over",
+      "tooBusy": "too busy",
+      "copies": "4 copies",
+      "failing": "keeps failing",
+      "setAside": "set aside"
     }
   }
 }

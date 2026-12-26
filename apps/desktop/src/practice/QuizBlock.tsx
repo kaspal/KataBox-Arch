@@ -20,7 +20,7 @@ function dueLabel(due: string, lang: string): string {
 }
 
 /** One question: pick an option, see whether it was right and why. */
-export function QuizQuestionCard({ item, number, onAnswered }: { item: QuizItem; number?: number; onAnswered?: (r: QuizResult) => void }) {
+export function QuizQuestionCard({ item, number, onAnswered, className = "panel p-5" }: { item: QuizItem; number?: number; onAnswered?: (r: QuizResult) => void; /** Its own surface, or none on a card. */ className?: string }) {
   const { t, i18n } = useTranslation();
   const report = useReportError();
   const qc = useQueryClient();
@@ -43,15 +43,15 @@ export function QuizQuestionCard({ item, number, onAnswered }: { item: QuizItem;
   };
   const head = `${item.id}-q`;
   return (
-    <fieldset className="space-y-2 well p-4" aria-labelledby={head} data-testid="quiz-question">
+    <fieldset className={cn("min-w-0 space-y-3", className)} aria-labelledby={head} data-testid="quiz-question">
       <legend id={head} className="sr-only">
         {pickText(lang, item.q, item.q_es, item.q_pt)}
       </legend>
-      <p className="text-sm font-semibold" aria-hidden>
-        {number !== undefined && <span className="mr-1 font-mono text-muted-foreground">{number}.</span>}
+      <p className="text-[15px] leading-snug font-bold" aria-hidden>
+        {number !== undefined && <span className="mr-1.5 font-mono text-muted-foreground">{number}.</span>}
         {pickText(lang, item.q, item.q_es, item.q_pt)}
       </p>
-      <div className="grid gap-1.5">
+      <div className="grid gap-2">
         {options.map((o, i) => {
           const right = result !== null && i === result.answer;
           const wrong = result !== null && i === picked && !result.correct;
@@ -63,7 +63,7 @@ export function QuizQuestionCard({ item, number, onAnswered }: { item: QuizItem;
               aria-pressed={picked === i}
               onClick={() => void pick(i)}
               className={cn(
-                "flex items-center gap-2 well px-3 py-2 text-left text-sm hover:bg-accent/60 disabled:cursor-default",
+                "flex min-h-11 items-center gap-2.5 rounded-xl border border-card-line bg-control px-4 py-2 text-left text-sm font-medium enabled:hover:bg-control-hover disabled:cursor-default",
                 right && "border-green bg-green/10",
                 wrong && "border-terracotta bg-terracotta/10",
               )}
@@ -92,16 +92,18 @@ export function QuizBlock({ page }: { page: string }) {
   const quiz = useQuiz(page);
   if (!quiz.data || quiz.data.length === 0) return null;
   return (
-    <section className="space-y-3" aria-labelledby={`${page}-quiz`} data-testid="quiz">
+    <section className="space-y-3.5" aria-labelledby={`${page}-quiz`} data-testid="quiz">
       <div>
-        <h2 id={`${page}-quiz`} className="font-display text-xl font-semibold">
+        <h2 id={`${page}-quiz`} className="text-lg font-bold">
           {t("quiz.title")}
         </h2>
         <p className="text-sm text-muted-foreground">{t("quiz.intro")}</p>
       </div>
-      {quiz.data.map((item, i) => (
-        <QuizQuestionCard key={item.id} item={item} number={i + 1} />
-      ))}
+      <div className="grid items-start gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))]">
+        {quiz.data.map((item, i) => (
+          <QuizQuestionCard key={item.id} item={item} number={i + 1} />
+        ))}
+      </div>
     </section>
   );
 }

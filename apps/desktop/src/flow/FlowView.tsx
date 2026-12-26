@@ -54,11 +54,13 @@ export type FlowViewProps = Omit<FlowOptions, "glyph"> & {
   className?: string;
   testId?: string;
   onFlow?: (flow: Flow | null) => void;
+  /** It is (or is no longer) this picture's turn to move. */
+  onTurn?: (moving: boolean) => void;
   children?: ReactNode;
 };
 
 export function FlowView(props: FlowViewProps) {
-  const { diagram, view = "iso", measured = null, source = "calm", edges, playing = true, ms = 0, words, label, small = false, theme, className, testId, onFlow, children } = props;
+  const { diagram, view = "iso", measured = null, source = "calm", edges, playing = true, ms = 0, words, label, small = false, theme, className, testId, onFlow, onTurn, children } = props;
   const host = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null);
   const [flow, setFlow] = useState<Flow | null>(null);
   const reduced = useReducedMotion(), page = usePageTheme(), first = useRef(true);
@@ -86,7 +88,10 @@ export function FlowView(props: FlowViewProps) {
     size();
     const ro = new ResizeObserver(size);
     ro.observe(el);
-    const done = addMover(el, small, (on) => f.hold(on));
+    const done = addMover(el, small, (on) => {
+      f.hold(on);
+      onTurn?.(!on);
+    });
     let gone = false;
     document.fonts?.ready.then(() => !gone && f.fontsReady()).catch(() => {});
     first.current = true;

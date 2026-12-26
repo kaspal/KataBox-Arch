@@ -61,38 +61,39 @@ export function NumbersPage() {
   const shown = numbers.data.filter((f) => !needle || `${f.label} ${f.label_es} ${f.note} ${f.note_es}`.toLowerCase().includes(needle));
   return (
     <Page
+      crumbs={[{ to: "/guide", label: t("guide.title") }]}
       title={t("numbers.title")}
+      intro={t("numbers.intro")}
       actions={
         <label className="relative block w-72">
-          <Search aria-hidden className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("numbers.search")} aria-label={t("numbers.search")} className="bg-card pl-9" />
+          <Search aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("numbers.search")} aria-label={t("numbers.search")} className="pl-10" />
         </label>
       }
     >
-      <p className="mb-6 max-w-2xl text-sm text-muted-foreground">{t("numbers.intro")}</p>
       {shown.length === 0 ? (
         <p className="text-muted-foreground">{t("guide.noMatch")}</p>
       ) : (
-        <div className="space-y-8" data-testid="numbers">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(34rem,1fr))] items-start gap-5 max-lg:grid-cols-1" data-testid="numbers">
           {GROUPS.map((g) => {
             const rows = shown.filter((f) => f.group === g);
             if (rows.length === 0) return null;
             const head = `numbers-${g}`;
             return (
-              <section key={g} aria-labelledby={head} className="space-y-2">
-                <h2 id={head} className="font-display text-xl font-semibold">
+              <section key={g} aria-labelledby={head} className="panel px-[26px] py-[22px]">
+                <h2 id={head} className="text-[17px] font-bold">
                   {t(`numbers.group.${g}`)}
                 </h2>
-                <dl className="panel divide-y">
+                <dl className="mt-2 divide-y">
                   {rows.map((f) => (
-                    <div key={f.id} id={f.id} className="grid gap-1 px-5 py-3 sm:grid-cols-[16rem_9rem_1fr] sm:gap-6">
+                    <div key={f.id} id={f.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-0.5 py-3">
                       <dt className="font-semibold">{es ? f.label_es : f.label}</dt>
-                      <dd className="font-mono text-sm tabular-nums" data-testid="figure-value">
+                      <dd className="font-mono text-[17px] font-semibold tabular-nums" data-testid="figure-value">
                         {formatFigure(i18n.language, f, t("units.rps"))}
                       </dd>
-                      <dd className="text-sm">
+                      <dd className="col-span-2 text-sm text-muted-foreground">
                         {es ? f.note_es : f.note}
-                        <span className="mt-1 block text-xs text-muted-foreground">{sourceLabel(t, f.source)}</span>
+                        <span className="mt-0.5 block text-xs">{sourceLabel(t, f.source)}</span>
                       </dd>
                     </div>
                   ))}
