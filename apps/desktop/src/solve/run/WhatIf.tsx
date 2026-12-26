@@ -29,7 +29,7 @@ export function WhatIf({ registry, className }: { registry: Registry; className?
   }
   if (cache) all.push({ id: "flush", label: t("run.whatIf.flush", { name: sceneName(t, cache) }), hint: t("run.whatIf.flushHint"), event: chaos.flush(cache.id) });
   return (
-    <div role="group" aria-label={t("run.whatIf.title")} className={cn("flex min-w-0 flex-wrap items-center gap-2", className)} data-testid="what-if">
+    <div role="group" aria-label={t("run.whatIf.title")} className={cn("flex min-w-0 flex-wrap items-center gap-1.5 @xl:gap-2", className)} data-testid="what-if">
       <span aria-hidden className="mr-1 hidden text-sm font-semibold text-muted-foreground @2xl:inline">
         {t("run.whatIf.title")}
       </span>
@@ -40,7 +40,7 @@ export function WhatIf({ registry, className }: { registry: Registry; className?
           title={x.hint}
           onClick={() => inject(x.event)}
           disabled={status === "starting"}
-          className="pointer-events-auto max-w-56 truncate rounded-xl border border-card-line bg-card px-3.5 py-2.5 text-sm font-semibold shadow-card hover:bg-control disabled:opacity-60"
+          className="pointer-events-auto max-w-56 truncate rounded-xl border border-card-line bg-card px-2.5 py-1.5 text-xs font-semibold shadow-card hover:bg-control disabled:opacity-60 @xl:px-3.5 @xl:py-2.5 @xl:text-sm"
           data-testid={`what-if-${x.id}`}
         >
           {x.label}

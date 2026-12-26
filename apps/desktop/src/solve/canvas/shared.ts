@@ -7,18 +7,26 @@ import { along, toSvg, track } from "@/flow/route";
 import { CARD_H, CARD_W } from "@/solve/store";
 
 export const GRID = 8;
-/** "Fit the design" never zooms out past this in 2D: names stay readable (F5). */
-export const FIT_MIN_ZOOM = 0.8;
-/** Room kept free for what floats over the canvas: the hint and the views above, the zoom and the legend below. */
-const ROOM = { top: 84, bottom: 72, side: 48 };
+/** "Fit the design" never zooms out past this in 2D: names stay readable (F5; the diagram keeps
+ * its text at reading size while the parts get smaller). */
+export const FIT_MIN_ZOOM = 0.55;
+/** On a big screen a small design may grow this far past its real size. */
+export const FIT_MAX_ZOOM = 1.6;
+/** A view this big (px) shows a design at its real size at most; a larger one lets it grow. */
+const REAL = { w: 1400, h: 800 };
+/** Room kept free for what floats over the canvas: the hint and the views above, the zoom and what the
+ * quiet check says below (less in a low view, where that leaves nothing for the design). */
+const ROOM = { top: 84, bottom: 132, low: 60, side: 48 };
 type Box = { x: number; y: number; w: number; h: number };
-/** The 2D viewport that shows a whole design at its real size or smaller, never below the readable zoom. */
+/** The 2D viewport that shows a whole design never below the readable zoom; it grows past
+ * its real size only when the view is large.  */
 export function frameFlat(doc: Pick<Design, "nodes" | "groups" | "notes">, w: number, h: number) {
   const boxes: Box[] = [...doc.nodes.map((n) => ({ ...n.position, w: CARD_W, h: CARD_H })), ...[...doc.groups, ...doc.notes].map((g) => ({ ...g.position, ...g.size }))];
   if (!boxes.length || !w || !h) return null;
   const x0 = Math.min(...boxes.map((b) => b.x)), y0 = Math.min(...boxes.map((b) => b.y)), x1 = Math.max(...boxes.map((b) => b.x + b.w)), y1 = Math.max(...boxes.map((b) => b.y + b.h));
-  const wide = Math.max(1, w - 2 * ROOM.side), high = Math.max(1, h - ROOM.top - ROOM.bottom);
-  const zoom = Math.min(1, Math.max(FIT_MIN_ZOOM, Math.min(wide / (x1 - x0), high / (y1 - y0))));
+  const bottom = h < 480 ? ROOM.low : ROOM.bottom, wide = Math.max(1, w - 2 * ROOM.side), high = Math.max(1, h - ROOM.top - bottom);
+  const most = Math.min(FIT_MAX_ZOOM, Math.max(1, Math.min(w / REAL.w, h / REAL.h)));
+  const zoom = Math.min(most, Math.max(FIT_MIN_ZOOM, Math.min(wide / (x1 - x0), high / (y1 - y0))));
   // What does not fit at that zoom starts where it can be read from: its top.
   const y = (y1 - y0) * zoom > high ? ROOM.top - y0 * zoom : ROOM.top + high / 2 - ((y0 + y1) / 2) * zoom;
   return { zoom, x: w / 2 - ((x0 + x1) / 2) * zoom, y };

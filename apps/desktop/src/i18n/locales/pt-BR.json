@@ -2013,15 +2013,15 @@
   },
   "sequence": {
     "title": "Sequência de uma requisição",
-    "description": "O caminho de cada tipo de requisição por este design na execução de {{run}}: os saltos da primeira requisição que teve sucesso, com tempos médios de toda a execução.",
+    "description": "O caminho de uma requisição por este design na execução \"{{run}}\". Os tempos são as médias de toda a execução.",
     "loading": "Repetindo a execução…",
     "type": "Tipo de requisição",
-    "steps": "Saltos de {{type}}",
+    "steps": "Passos de {{type}}",
     "hop": "{{from}} → {{to}}: {{net}} na rede",
     "hopAsync": "{{from}} → {{to}} (ninguém espera): {{net}} na rede",
     "at": "{{ms}} em {{card}}",
     "none": "Nenhuma requisição de {{type}} teve sucesso nesta execução, então não há caminho para mostrar.",
-    "legend": "Setas contínuas são chamadas, com seu tempo de rede; setas tracejadas que voltam são respostas; setas tracejadas que avançam não esperam resposta. A barra numa linha de vida é o tempo que um cartão gastou com a requisição, entre fila e serviço.",
+    "legend": "O laranja vai, com o tempo que passou na rede. Os pontos azuis são a resposta que volta. O verde é uma mensagem: ninguém espera por ela. A barra grossa é o tempo que a própria parte precisou, com a espera incluída.",
     "sandboxRead": "Leitura",
     "sandboxWrite": "Escrita",
     "explainStep": "Passo explicado"

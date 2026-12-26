@@ -2013,15 +2013,15 @@
   },
   "sequence": {
     "title": "Secuencia de una petición",
-    "description": "El camino de cada tipo de petición por este diseño en la ejecución de {{run}}: los saltos de su primera petición que tuvo éxito, con tiempos medios de toda la ejecución.",
+    "description": "El camino de una petición por este diseño en la ejecución «{{run}}». Los tiempos son los promedios de toda la ejecución.",
     "loading": "Repitiendo la ejecución…",
     "type": "Tipo de petición",
-    "steps": "Saltos de {{type}}",
+    "steps": "Pasos de {{type}}",
     "hop": "{{from}} → {{to}}: {{net}} en la red",
     "hopAsync": "{{from}} → {{to}} (nadie espera): {{net}} en la red",
     "at": "{{ms}} en {{card}}",
     "none": "Ninguna petición de {{type}} tuvo éxito en esta ejecución, así que no hay camino que mostrar.",
-    "legend": "Las flechas continuas son llamadas, con su tiempo de red; las discontinuas que vuelven son respuestas; las discontinuas que avanzan no esperan respuesta. La barra en una línea de vida es el tiempo que una tarjeta dedicó a la petición, entre cola y servicio.",
+    "legend": "El naranja va, con el tiempo que pasó en la red. Los puntos azules son la respuesta que vuelve. El verde es un mensaje: nadie lo espera. La barra gruesa es el tiempo que necesitó la propia parte, con la espera incluida.",
     "sandboxRead": "Lectura",
     "sandboxWrite": "Escritura",
     "explainStep": "Paso explicado"

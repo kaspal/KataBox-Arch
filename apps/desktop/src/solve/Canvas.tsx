@@ -4,12 +4,9 @@
 // rule table either way, and everything works from the keyboard.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Maximize, Minus, Plus } from "lucide-react";
 import type { ComponentKind, Flavour, Node, Point, Protocol, Registry } from "@/bindings";
 import { useAiFocus } from "@/ai/focus";
-import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import type { Flow } from "@/flow/flow";
 import { FlowView } from "@/flow/FlowView";
 import { Legend, travelsIn } from "@/flow/Legend";
@@ -28,6 +25,7 @@ import { EmptyCanvas } from "@/solve/EmptyCanvas";
 import { FloatingPicker } from "@/solve/FloatingPicker";
 import { cycle, nearestInDirection, type Direction, type Placed } from "@/solve/keyboardWiring";
 import { usePulse } from "@/solve/problem/runHistory";
+import { ZoomControls } from "@/solve/canvas/ZoomControls";
 import { TipBar } from "@/solve/quiet/TipBar";
 import { defaultProps, flavourName, kindName, kindSpec } from "@/solve/registry";
 import { isActive, onFrame, useRun } from "@/solve/run/runStore";
@@ -512,30 +510,5 @@ function ViewToggle({ view }: { view: CanvasView }) {
         {t("settings.viewValue.edit")}
       </ToggleGroupItem>
     </ToggleGroup>
-  );
-}
-
-const STEP = 1.25;
-function ZoomControls({ zoom, hands }: { zoom: number; hands: Hands | null }) {
-  const { t } = useTranslation();
-  const one = (label: string, icon: React.ReactNode, act: () => void) => (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <Button variant="ghost" size="icon-sm" aria-label={label} onClick={act}>
-          {icon}
-        </Button>
-      </TooltipTrigger>
-      <TooltipContent>{label}</TooltipContent>
-    </Tooltip>
-  );
-  return (
-    <div className="pointer-events-auto flex items-center gap-0.5 rounded-xl bg-card p-1 shadow-card" data-testid="zoom-controls">
-      {one(t("canvas.zoomOut"), <Minus aria-hidden className="size-4" />, () => hands?.zoomBy(1 / STEP))}
-      <span className="min-w-12 text-center font-mono text-xs" aria-live="off">
-        {Math.round(zoom * 100)}%
-      </span>
-      {one(t("canvas.zoomIn"), <Plus aria-hidden className="size-4" />, () => hands?.zoomBy(STEP))}
-      {one(t("canvas.fit"), <Maximize aria-hidden className="size-4" />, () => hands?.fit())}
-    </div>
   );
 }

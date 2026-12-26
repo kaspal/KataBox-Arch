@@ -7,7 +7,7 @@ import { setFakeApi, useFakeApi } from "@/test/mockApi";
 import { renderApp } from "@/test/renderApp";
 import { unnamed } from "@/test/a11y";
 import { ONE, TWO } from "@/test/fakeSamples";
-import { layoutSequence } from "@/solve/run/sequenceScene";
+import { layoutSequence } from "@/solve/run/sequenceLayout";
 import { useSequence } from "@/solve/run/SequenceDialog";
 
 vi.mock("@/lib/api", async () => (await import("@/test/mockApi")).apiModule);
@@ -58,7 +58,7 @@ describe("the sequence dialog", () => {
     const source = vi.mocked(fake().api.requestSequence).mock.calls[0]![0];
     expect(source).toMatchObject({ type: "test", problem_id: "url-shortener" });
     expect(source.type === "test" && source.test_id).toBeTruthy();
-    expect(dialog).toHaveTextContent("in the run of Normal day");
+    expect(dialog).toHaveTextContent('in the run "Normal day"');
     expect(unnamed(document.body)).toEqual([]);
   });
 

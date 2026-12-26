@@ -458,12 +458,20 @@ impl Measured<'_> {
             ok += x.ok;
             bad += x.errors;
         }
-        Ok(if ok + bad > 0.0 { bad / (ok + bad) } else { 0.0 })
+        Ok(if ok + bad > 0.0 {
+            bad / (ok + bad)
+        } else {
+            0.0
+        })
     }
 
     // The changes ---------------------------------------------------------------------------
 
-    fn changed(&self, kind: QuietFixKind, f: impl FnOnce(&mut Design) -> Option<()>) -> Option<QuietFix> {
+    fn changed(
+        &self,
+        kind: QuietFixKind,
+        f: impl FnOnce(&mut Design) -> Option<()>,
+    ) -> Option<QuietFix> {
         let mut design = self.design.clone();
         f(&mut design)?;
         ka_core::validate(&design, self.registry)
@@ -498,8 +506,9 @@ impl Measured<'_> {
             .iter()
             .filter(|e| e.to == store.id && e.protocol == P::Query)
             .filter(|e| {
-                self.node(&e.from)
-                    .is_some_and(|n| matches!(n.kind, K::App | K::Micro | K::Serverless | K::Worker))
+                self.node(&e.from).is_some_and(|n| {
+                    matches!(n.kind, K::App | K::Micro | K::Serverless | K::Worker)
+                })
             })
             .map(|e| e.from.clone())
             .collect();
@@ -517,7 +526,10 @@ impl Measured<'_> {
 
     /// A queue between the caller and the slow part.
     fn add_queue(&self, call: &Edge) -> Option<QuietFix> {
-        let (a, b) = (self.node(&call.from)?.position, self.node(&call.to)?.position);
+        let (a, b) = (
+            self.node(&call.from)?.position,
+            self.node(&call.to)?.position,
+        );
         self.changed(QuietFixKind::AddQueue, |d| {
             let mid = Point {
                 x: (a.x + b.x) / 2.0,
@@ -585,7 +597,8 @@ fn add_node(d: &mut Design, registry: &Registry, kind: K, near: Point) -> Option
     let spec = registry.kind(kind);
     let free = |p: Point| {
         d.nodes.iter().all(|n| {
-            (n.position.x - p.x).abs() >= CARD.0 + 24.0 || (n.position.y - p.y).abs() >= CARD.1 + 48.0
+            (n.position.x - p.x).abs() >= CARD.0 + 24.0
+                || (n.position.y - p.y).abs() >= CARD.1 + 48.0
         })
     };
     let mut best: Option<(f64, Point)> = None;
@@ -596,7 +609,8 @@ fn add_node(d: &mut Design, registry: &Registry, kind: K, near: Point) -> Option
                 y: ((near.y + f64::from(row) * 128.0) / GRID).round() * GRID,
             };
             // Beside is better than above or below: it keeps the rows of the drawing.
-            let far = (p.x - near.x).abs() + (p.y - near.y).abs() * 1.9 + if col < 0 { 8.0 } else { 0.0 };
+            let far =
+                (p.x - near.x).abs() + (p.y - near.y).abs() * 1.9 + if col < 0 { 8.0 } else { 0.0 };
             if best.is_none_or(|(b, _)| far < b) && free(p) {
                 best = Some((far, p));
             }

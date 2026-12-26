@@ -237,9 +237,9 @@ describe("solving a problem", () => {
     expect(within(compare).getByRole("heading", { name: "Your design and the reference" })).toBeInTheDocument();
     const mine = within(compare).getByTestId("compare-mine");
     const reference = within(compare).getByTestId("compare-reference");
-    expect(within(reference).getAllByTestId("component-card")).toHaveLength(2);
-    expect(reference).toHaveTextContent("Redis");
-    expect(within(mine).queryAllByTestId("component-card")).toHaveLength(useEditor.getState().doc.nodes.length);
+    expect(within(reference).getAllByTestId("diagram-part")).toHaveLength(2);
+    expect(reference).toHaveTextContent("Cache");
+    expect(within(mine).queryAllByTestId("diagram-part")).toHaveLength(useEditor.getState().doc.nodes.length);
     await user.click(within(compare).getByRole("radio", { name: "Overlay" }));
     expect(within(compare).getByTestId("compare-ghost")).toBeInTheDocument();
     expect(within(compare).getByText("Reference: faint")).toBeInTheDocument();

@@ -14,7 +14,11 @@ describe("frameFlat", () => {
     expect(vp.zoom).toBe(1);
     expect(vp.x + 100 + CARD_W / 2).toBe(400);
     expect(vp.y + 100).toBeGreaterThanOrEqual(84);
-    expect(vp.y + 300 + CARD_H).toBeLessThanOrEqual(700 - 72);
+    expect(vp.y + 300 + CARD_H).toBeLessThanOrEqual(700 - 132);
+  });
+  it("lets a small design grow on a large screen", () => {
+    expect(frameFlat(parts([0, 0], [0, 300]), 2600, 1240)!.zoom).toBeCloseTo(1.55);
+    expect(frameFlat(parts([0, 0], [0, 300]), 2600, 700)!.zoom).toBe(1);
   });
   it("stops at the readable zoom and then starts at the top", () => {
     const vp = frameFlat(parts([0, 0], [0, 3000]), 800, 600)!;

@@ -2013,15 +2013,15 @@
   },
   "sequence": {
     "title": "Request sequence",
-    "description": "Each request type's path through this design in the run of {{run}}: the hops of its first request that succeeded, with mean times over the whole run.",
+    "description": "The way one request takes through this design in the run \"{{run}}\". The times are the averages of the whole run.",
     "loading": "Replaying the run…",
     "type": "Request type",
-    "steps": "Hops of {{type}}",
+    "steps": "Steps of {{type}}",
     "hop": "{{from}} → {{to}}: {{net}} on the network",
     "hopAsync": "{{from}} → {{to}} (no one waits): {{net}} on the network",
     "at": "{{ms}} at {{card}}",
     "none": "No {{type}} request succeeded in this run, so there is no path to show.",
-    "legend": "Solid arrows are calls, labelled with their network time; dashed arrows going back are answers; dashed arrows going forward wait for no answer. The bar on a lifeline is the time a card spent on the request, queue and service.",
+    "legend": "Orange goes out, with the time it spent on the network. Blue dots are the answer coming back. Green is a message: nobody waits for it. The thick bar is the time the part itself needed, waiting included.",
     "sandboxRead": "Read",
     "sandboxWrite": "Write",
     "explainStep": "Explain step"
