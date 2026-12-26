@@ -6,6 +6,48 @@ All notable changes to KataBox Arch are recorded in this file. The format follow
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-26
+
+A new look and 80 lessons. Every design in the app is now one living picture, in Iso and in 2D, and the app teaches
+system design from the first request to three regions. The simulator, the judge, the scores and the `.kbarch` format
+are the same as in 0.7.0.
+
+### Added
+- **80 lessons in 13 modules** (Learn › Lessons): a living picture that changes with every step, a question before the
+  answer, a cheat sheet and a quiz. Every quoted number was measured by the simulator (906 stored runs, all repeated by
+  `ka-pack lessons --check-runs`). A lesson's design opens in the Sandbox with its traffic (ADR 0040).
+- **Practice:** 20 "Fix the incident", 20 "Find the weak point", 15 "Finish the design" and 13 quick checks. Every
+  answer plays what it does, wrong ones too.
+- **Grow a system:** 16 whole systems at five sizes on a slider.
+- **Four decision guides:** replicas or shards, polling or an open connection, servers or functions, your own model or
+  a hosted one.
+- **The living diagram** (ADR 0037): one drawing of a system everywhere, in Iso and 2D. A ball is a request, a ring its
+  answer, a cross a failure, a capsule a message.
+- **Editing in Iso** as well as in 2D (ADR 0038), and a **check while you edit**: after each change the app tries a
+  normal day and says what breaks first (ADR 0039).
+- **"What if" during a run:** a part dies, slows down or is emptied, or the traffic triples.
+- **Learn**, one page with your next lesson and everything that teaches; **Parts at work**, twelve parts in small
+  moving pictures; and Progress as a **city**, with a building for each solved problem.
+- **Ink, Paper and Blueprint** themes, and high contrast in each.
+- **Search** (Ctrl+K) finds lessons, practice and growing systems. A part's Guide page lists the lessons about it.
+
+### Changed
+- What the app called a "lesson" and is a played walk-through is now a **sample**. Samples, their checks and links
+  (`katabox-arch://lesson/<id>`) work as before.
+- A click on a problem shows it; a double click, Enter or **Start** opens it.
+- Save, open, import and export are in the "…" and Share menus.
+- The story shows one chapter at a time. The Guide compares products one at a time or **Side by side**.
+- **AI interviewer:** the clock leads. The interviewer is told the phase with every turn, and **Move on** goes to the
+  next one early (prompt version 2).
+- Progress exports and automatic backups use format `katabox-arch-export/v3`, which adds lessons and practice.
+  Versions 1 and 2 still import.
+- `user.db` gains the `learning` table (migration 0013).
+- Panel widths set in 0.7.0 are reset once.
+
+### Fixed
+- A problem's picture appears at once; how busy its parts are follows when it has been measured.
+- A tall design no longer touches the run panel in a small window.
+
 ## [0.7.0] - 2026-12-06
 
 An AI review release. An optional AI reviews your design, explains it and interviews you, with your own Anthropic
