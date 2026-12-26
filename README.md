@@ -98,7 +98,7 @@ pnpm test              # UI tests
 pnpm release:build     # build the installers
 ```
 
-Builds are not code-signed, so Windows SmartScreen may show "Windows protected your PC" when you run an installer you built. Click **More info**, then **Run anyway**.
+Builds are not code-signed, so Windows SmartScreen may show "Windows protected your PC" when you run an installer. Click **More info**, then **Run anyway**.
 
 [docs/development.md](docs/development.md) has the workspace layout and every check.
 
