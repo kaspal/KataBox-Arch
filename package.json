@@ -16,6 +16,6 @@
     "release:build": "pnpm notices && pnpm --filter @katabox-arch/desktop tauri build",
     "stage:check": "node scripts/sync-stage.mjs --check",
     "lessons:check": "node scripts/sync-lessons.mjs --check",
-    "flow:check": "node scripts/flow-check.mjs"
+    "flow:check": "node scripts/flow-check.mjs && node scripts/flow-check.mjs --scenes"
   }
 }

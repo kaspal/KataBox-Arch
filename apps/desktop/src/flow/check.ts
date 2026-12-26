@@ -64,3 +64,55 @@ export function checkDesigns(list: readonly { name: string; diagram: Diagram }[]
   flow.destroy();
   return out;
 }
+
+/** The stage of a lesson beside its panel in windows 960, 1280, 1600 and 3440 px wide, and the
+ * room its cards and buttons keep free there. */
+export const STAGES: readonly { window: number; w: number; h: number }[] = [{ window: 960, w: 536, h: 552 }, { window: 1280, w: 804, h: 752 }, { window: 1600, w: 1088, h: 922 }, { window: 3440, w: 2868, h: 1392 }];
+/** A lesson has few parts and a wide stage: they may stand larger than in a design. */
+export const STAGE_KMAX = 68;
+export const stagePad = (w: number): readonly [number, number, number, number] => (w < 700 ? [76, 14, 50, 14] : [104, 28, 72, 28]);
+
+/** Every state of a scene, in both views, at each size. */
+export function checkScenes(list: readonly { name: string; states: ReadonlyMap<string, Diagram> }[], glyph: (kind: string) => Path2D | null = () => null): Fault[] {
+  const out: Fault[] = [], flow = new Flow(document.createElement("canvas"), { glyph, pad: stagePad, kmax: STAGE_KMAX });
+  flow.setReduced(true);
+  flow.setSource("story");
+  for (const { name, states } of list)
+    for (const s of STAGES) {
+      flow.size(s.w, s.h, 1);
+      for (const view of ["iso", "2d"] as const) {
+        flow.setView(view, false);
+        for (const [state, diagram] of states) {
+          const say = (what: string) => out.push({ design: `${name}/${state}`, view, width: s.window, what });
+          flow.show(diagram);
+          flow.fit(false);
+          flow.draw();
+          const { bodies, names, tags, scale } = flow.report(), room = stagePad(s.w), inside = (r: Rect) => r.x >= room[3] - 8 && r.y >= room[0] - 8 && r.x + r.w <= s.w - room[1] + 8 && r.y + r.h <= s.h - room[2] + 8;
+          for (let i = 0; i < bodies.length; i++)
+            for (let j = i + 1; j < bodies.length; j++) {
+              const a = bodies[i]!, b = bodies[j]!;
+              if (overlap(shrink(a.rect, 0.8), shrink(b.rect, 0.8)) > 0.1 * Math.min(a.rect.w * a.rect.h, b.rect.w * b.rect.h)) say(`${a.id} hides ${b.id}`);
+            }
+          for (const n of names) {
+            if (!n.shown) {
+              say(`the name of ${n.id} does not fit`);
+              continue;
+            }
+            const r = shrink(n.rect, 0.94), own = bodies.find((b) => b.id === n.id)!.rect, away = Math.hypot(Math.max(0, r.x - own.x - own.w, own.x - r.x - r.w), Math.max(0, r.y - own.y - own.h, own.y - r.y - r.h));
+            if (away > 26 * scale) say(`the name of ${n.id} is far from its part`);
+            for (const b of bodies) if (b.id !== n.id && overlap(r, shrink(b.rect, 0.94)) > 30 * scale * scale) say(`the name of ${n.id} is on ${b.id}`);
+            for (const m of names) if (m.id > n.id && m.shown && overlap(r, shrink(m.rect, 0.94)) > 16 * scale * scale) say(`the names of ${n.id} and ${m.id} touch`);
+            if (!inside(n.rect)) say(`the name of ${n.id} is cut by the edge`);
+          }
+          tags.forEach((t, i) => {
+            for (const b of bodies) if (overlap(shrink(t, 0.94), shrink(b.rect, 0.86)) > 30) say(`callout ${i + 1} is on ${b.id}`);
+            for (const n of names) if (n.shown && overlap(t, shrink(n.rect, 0.94)) > 16) say(`callout ${i + 1} is on the name of ${n.id}`);
+            for (const u of tags.slice(i + 1)) if (overlap(t, u) > 4) say("two callouts touch");
+            if (!inside(t)) say(`callout ${i + 1} is cut by the edge`);
+          });
+        }
+      }
+    }
+  flow.destroy();
+  return out;
+}

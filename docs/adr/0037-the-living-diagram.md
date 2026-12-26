@@ -35,6 +35,22 @@ picture of a system everywhere, in Iso and in 2D, showing what the simulator did
 - **Who may move** (`flow/moving.ts`): one large scene; small pictures take turns or move while pointed at. Nothing moves off
   screen, in a hidden window or behind a dialog. The loop stops when nothing changes. Reduced motion shows stills.
 
+## Stories (added with the lessons)
+
+Lessons, practice and growing systems (ADR 0040) are drawn by the same engine. `lessons/scene.ts` turns each state of a scene
+into a `Diagram`; `flow/story.ts` holds the traffic.
+
+- **One scene, one camera.** All states of a scene share one frame, so a part that stays does not move when the state changes.
+  Parts drop in, leave, or change into another look; it always starts from what is on screen.
+- **Traffic by words.** A stream says where it goes, how fast, and whether it is answered, fails or waits in line. A trip is one
+  traveller that stops at each part. They use the same marks as a run, so there is still one legend. No load is shown: a
+  story has no measured numbers in its picture.
+- **Moods** are the states a run has (overloaded, down) and three more: faint, new, and an empty place with a question mark.
+- **Callouts**: at most three, never over a part or a name, with a short line to their part when they cannot stand next to it.
+- **Another drawing on a part** (a phone, a letter, a lock) is a *variant* of its kind. These glyphs are a second list,
+  `flow/glyphs.ts`; `solve/glyphs.ts` stays the source for the component kinds.
+- **Wires follow the corners the scene gives.** Only designs use the router.
+
 ## Consequences
 
 - The Content Security Policy is unchanged: pictures are canvases or `data:` images, never `blob:`.
