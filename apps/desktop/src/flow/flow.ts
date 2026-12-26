@@ -514,7 +514,7 @@ export class Flow {
     this.v = v;
     for (let round = 0; round < 3; round++) {
       cam.set(v, this.spread, frame, frame, [0, 0]);
-      const placed = this.place(cam, this.textScaleAt(frame.k), new Set()), more = items.map((e, i) => {
+      const placed = this.place(cam, this.textScaleAt(frame.k), this.pinnedNow()), more = items.map((e, i) => {
         const p = i < parts.length ? placed.get(parts[i]!.id) : undefined;
         if (!p?.shown) return e;
         const x = frame.ox + e.X * frame.k, y = frame.oy + e.Y * frame.k, r = p.rect, over = (d: number, u: number) => Math.max(0, d - u * frame.k) + 3;
@@ -1096,6 +1096,20 @@ export class Flow {
       const b = this.bodyForText(this.parts.get(id)!);
       this.offsets.set(id, [(p.rect.x - b.x - b.w / 2) / S, (p.rect.y - b.y - b.h / 2) / S, S]);
     }
+    if (steady) this.makeRoom();
+  }
+  private roomFor: { parts: Diagram["parts"]; states: string } | null = null;
+  /** A part in trouble gets more words, and its name may move to another side. When a name then
+   * leaves the picture's room, frame the picture again: once for each such change. */
+  private makeRoom() {
+    if (this.handled || this.external || this.frozen || this.framed !== this.d.parts) return;
+    const parts = this.d.parts, states = [...this.parts.values()].map((l) => l.state).join();
+    if (this.roomFor?.parts === parts && this.roomFor.states === states) return;
+    const pad = typeof this.o.pad === "function" ? this.o.pad(this.W, this.H) : this.o.pad, out = 6;
+    const spills = [...this.placed.values()].some(({ shown, rect: r }) => shown && (r.y < pad[0] - out || r.x + r.w > this.W - pad[1] + out || r.y + r.h > this.H - pad[2] + out || r.x < pad[3] - out));
+    if (!spills) return;
+    this.roomFor = { parts, states };
+    this.fit(true);
   }
   private lookedAt = 0;
   private place(cam: Camera, S: number, pinned: ReadonlySet<string>) {

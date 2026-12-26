@@ -368,6 +368,27 @@ describe("the engine", () => {
     expect(again((f) => f.panBy(30, 0))).toBe(0);
     expect(again((f) => f.show({ ...d, parts: d.parts.map((p) => ({ ...p, x: p.x + 40 })) }))).toBe(0);
   });
+  it("frames the picture again, once, when a part in trouble pushes its name out of the room", () => {
+    const load = (util: number) => Object.fromEntries(d.parts.map((p) => [p.id, { util, queue: 0, down: false, overloaded: util > 99 }]));
+    // The room below shrinks after the first look: what a name does that finds another side.
+    let below = 28;
+    const f = fakeFlow({ pad: () => [28, 28, below, 28] });
+    f.show(d);
+    f.setReduced(true);
+    f.size(1000, 700, 1);
+    f.setLoads(load(20));
+    f.draw();
+    const fit = vi.spyOn(f, "fit");
+    below = 300;
+    f.setLoads(load(100));
+    f.draw();
+    expect(fit).toHaveBeenCalledTimes(1);
+    f.draw();
+    f.draw();
+    expect(fit).toHaveBeenCalledTimes(1);
+    for (const n of f.report().names.filter((x) => x.shown)) expect(n.rect.y + n.rect.h).toBeLessThanOrEqual(700 - below + 12);
+    f.destroy();
+  });
   it("runs one loop, also when a frame asks for the next one itself", () => {
     const asked: FrameRequestCallback[] = [];
     vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => asked.push(cb));
