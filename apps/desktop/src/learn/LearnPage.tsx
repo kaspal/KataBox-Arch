@@ -1,16 +1,21 @@
 // /learn (D8): everything that teaches, in one place: what to do next, today's practice, the
 // story, incidents, the learning paths and what to look things up in. Each keeps its own page.
-import { useMemo } from "react";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "@tanstack/react-router";
-import { BookOpen, Bug, CalendarCheck, Calculator, ChartNoAxesColumnIncreasing, Clapperboard, Hash, History, Play, RotateCcw, ScanSearch, Shapes, Siren, Split, SpellCheck } from "lucide-react";
+import { Link, useLocation } from "@tanstack/react-router";
+import { BookOpen, Bug, CalendarCheck, Calculator, ChartNoAxesColumnIncreasing, CircleQuestionMark, Clapperboard, Hash, History, LayoutGrid, ListChecks, Play, RotateCcw, ScanSearch, SearchCheck, Shapes, Siren, Split, SpellCheck, TrendingUp, TriangleAlert } from "lucide-react";
+import type { TaskKind } from "@/bindings";
 import { Page } from "@/components/Page";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Entry } from "@/learn/Entry";
+import { Bar } from "@/learn/Bar";
+import { LessonPicture, useNextLesson } from "@/learn/ContinueLesson";
+import { Entry, Mark } from "@/learn/Entry";
+import { markKey, useLessonText, useMarks } from "@/lessons/learning";
+import { lessonDone, ModuleCards } from "@/lessons/ModuleCards";
 import { ItemPicture, ProblemPicture, usePathDesigns } from "@/learn/pictures";
 import { contentLang, pick } from "@/lib/lang";
-import { useDailyKata, useDecideFlows, useDrills, useEstimateStatuses, useFlaws, useGameDays, useGlossary, useNumbers, useOutages, usePaths, usePatterns, useProblems, useProgress, useResolveQueue, useReviewsDue, useStory } from "@/lib/queries";
+import { useDailyKata, useDecideFlows, useDrills, useEstimateStatuses, useFlaws, useGameDays, useGlossary, useLessonIndex, useNumbers, useOutages, usePaths, usePatterns, useProblems, useProgress, useResolveQueue, useReviewsDue, useStory } from "@/lib/queries";
 import { useLocalized } from "@/pages/Problems";
 import { ItemLink, useActivePath, useItemLabel } from "@/practice/pathItems";
 import { DesignPicture } from "@/solve/DesignPicture";
@@ -20,21 +25,14 @@ import { WORKS } from "@/guide/atWork";
 const CARD = "panel rounded-[18px] px-[18px] py-4";
 const GRID = "grid grid-cols-[repeat(auto-fit,minmax(15.5rem,1fr))] gap-4";
 
-function Bar({ done, total, label }: { done: number; total: number; label: string }) {
-  return (
-    <span role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} className="block h-1.5 flex-1 overflow-hidden rounded-full bg-control [.hc_&]:border">
-      <span className="block h-full rounded-full bg-green" style={{ width: `${total ? (100 * done) / total : 0}%` }} />
-    </span>
-  );
-}
-
-/** One thing to continue with: the followed path's next step, else the story, else a problem. */
+/** One thing to continue with: the lesson to go on with; once all are read, the followed path's
+ * next step, else the story, else a problem. */
 function Continue() {
   const { t, i18n } = useTranslation();
   const lang = contentLang(i18n.language), es = i18n.language.startsWith("es");
   const paths = usePaths(), active = useActivePath(), story = useStory(), problems = useProblems(), progress = useProgress();
-  const label = useItemLabel(), loc = useLocalized();
-  if (paths.isPending || story.isPending || active.loading) return <Skeleton className="h-72 w-full" />;
+  const label = useItemLabel(), loc = useLocalized(), lesson = useNextLesson(), { say } = useLessonText();
+  if (lesson === undefined || paths.isPending || story.isPending || active.loading) return <Skeleton className="h-72 w-full" />;
   const path = paths.data?.find((p) => p.id === active.id), item = path?.items.find((i) => !i.done);
   const chapter = story.data ? nextChapter(story.data.chapters) : undefined;
   const problem = problems.data?.find((p) => p.id === (progress.data?.continue_with ?? progress.data?.recommended));
@@ -58,6 +56,17 @@ function Continue() {
       {t("learn.continue")}
     </>
   );
+  if (lesson)
+    return frame(
+      <LessonPicture next={lesson} className={big} />,
+      lesson.over,
+      say(lesson.lesson.title),
+      say(lesson.lesson.line),
+      <Link to="/learn/$id" params={{ id: lesson.lesson.id }} className={button} data-testid="learn-go">
+        <Play aria-hidden className="size-4" />
+        {lesson.go}
+      </Link>,
+    );
   if (path && item)
     return frame(
       <ItemPicture item={item} className={big} />,
@@ -147,30 +156,44 @@ function Paths() {
   );
 }
 
+const TASKS = [
+  { kind: "fix", icon: TriangleAlert, tone: "red" },
+  { kind: "weak", icon: SearchCheck, tone: "orange" },
+  { kind: "finish", icon: LayoutGrid, tone: "green" },
+  { kind: "check", icon: CircleQuestionMark, tone: "violet" },
+] as const;
+
 export function LearnPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const es = i18n.language.startsWith("es");
   const kata = useDailyKata().data, due = useReviewsDue().data, again = useResolveQueue().data, story = useStory().data;
   const flaws = useFlaws().data, outages = useOutages().data, days = useGameDays().data, drills = useDrills().data, statuses = useEstimateStatuses().data;
   const flows = useDecideFlows().data, patterns = usePatterns().data, numbers = useNumbers().data, glossary = useGlossary().data, paths = usePaths().data;
-  const steps = useMemo(() => {
-    const all = new Map<string, boolean>();
-    for (const p of paths ?? []) for (const i of p.items) all.set(`${i.kind}:${i.target}`, i.done);
-    return { done: [...all.values()].filter(Boolean).length, total: all.size };
-  }, [paths]);
+  const index = useLessonIndex().data, marks = useMarks(), active = useActivePath(), label = useItemLabel();
+  const read = index && marks ? index.lessons.filter((l) => lessonDone(marks, l.id)).length : 0;
+  const tasks = (kind: TaskKind) => index?.tasks.filter((x) => x.kind === kind) ?? [], solved = (kind: TaskKind) => (marks ? tasks(kind).filter((x) => marks.get(markKey("task", x.id))?.done_at).length : 0);
+  // The followed path's next step stays in sight.
+  const path = paths?.find((p) => p.id === active.id), item = path?.items.find((i) => !i.done);
   const kataParts = kata ? [kata.problem.done, ...(kata.twist ? [kata.twist.done] : []), ...(kata.drill ? [kata.drill.done] : [])] : [];
   const sums = new Set((statuses ?? []).filter((s) => s.done).map((s) => `${s.problem_id}/${s.drill_id}`));
   const of = (n: number, total: number) => `${n}/${total}`;
+  // "All lessons" leads here by name, once the cards are on the page.
+  const hash = useLocation({ select: (l) => l.hash }), ready = !!index && !!marks;
+  useEffect(() => {
+    if (ready && hash === "learn-lessons") document.getElementById(hash)?.scrollIntoView?.({ block: "start" });
+  }, [ready, hash]);
   return (
     <Page
       title={t("learn.title")}
       intro={t("learn.intro")}
       testId="learn"
       actions={
-        steps.total > 0 && (
+        !!index?.lessons.length &&
+        marks && (
           <div className="flex items-center gap-3.5 text-sm text-muted-foreground" data-testid="learn-progress">
-            {t("learn.steps", { done: steps.done, total: steps.total })}
+            {t("learn.lessonsDone", { done: read, total: index.lessons.length })}
             <span className="flex w-44">
-              <Bar done={steps.done} total={steps.total} label={t("learn.steps", { done: steps.done, total: steps.total })} />
+              <Bar done={read} total={index.lessons.length} label={t("learn.lessonsDone", { done: read, total: index.lessons.length })} />
             </span>
           </div>
         )
@@ -182,10 +205,21 @@ export function LearnPage() {
           {kata && <Entry to="/daily" icon={CalendarCheck} tone="blue" title={t("daily.title")} note={kata.done ? t("home.dailyDone") : t("learn.dailyNote")} value={of(kataParts.filter(Boolean).length, kataParts.length)} className={CARD} />}
           <Entry to="/review" icon={RotateCcw} tone="orange" title={t("quiz.reviewTitle")} note={due?.length ? t("home.dueBody") : t("quiz.nothingDue")} value={due ? String(due.length) : undefined} className={CARD} />
           <Entry to="/progress" icon={History} tone="violet" title={t("resolve.dueTitle")} note={t("learn.againNote")} value={again ? String(again.due.length) : undefined} className={CARD} />
+          {path && item && (
+            <ItemLink item={item} className={`${CARD} flex items-center gap-3.5 hover:bg-control`} testId="learn-path-next">
+              <Mark icon={ListChecks} tone="green" />
+              <span className="min-w-0 flex-1">
+                <span className="block text-[15px] leading-snug font-bold">{label(item)}</span>
+                <span className="block text-[13px] leading-snug text-muted-foreground">{t("learn.onPath", { name: es ? path.title_es : path.title, n: path.items.indexOf(item) + 1, total: path.items.length })}</span>
+              </span>
+            </ItemLink>
+          )}
         </div>
       </Section>
       <Section id="learn-work" title={t("learn.work")}>
         <div className={GRID}>
+          {TASKS.map(({ kind, icon, tone }) => tasks(kind).length > 0 && <Entry key={kind} to="/practice" search={{ kind }} icon={icon} tone={tone} title={t(`lesson.kind.${kind}`)} note={t(`learn.taskNote.${kind}`)} value={of(solved(kind), tasks(kind).length)} className={CARD} />)}
+          {!!index?.blueprints.length && <Entry to="/grow" icon={TrendingUp} tone="blue" title={t("lesson.kind.grow")} note={t("learn.growNote")} value={of(index.blueprints.filter((b) => marks?.get(markKey("blueprint", b.id))?.done_at).length, index.blueprints.length)} className={CARD} />}
           {story && <Entry to="/story" icon={ChartNoAxesColumnIncreasing} tone="blue" title={t("learn.story")} note={t("learn.storyNote")} value={of(story.solved, story.chapters.length)} className={CARD} />}
           {flaws && <Entry to="/flaws" icon={Bug} tone="orange" title={t("flaws.title")} note={t("learn.flawsNote")} value={of(flaws.filter((f) => f.solved).length, flaws.length)} className={CARD} />}
           {outages && <Entry to="/replays" icon={Clapperboard} tone="red" title={t("replays.title")} note={t("learn.replaysNote")} value={of(outages.filter((o) => o.solved).length, outages.length)} className={CARD} />}
@@ -193,6 +227,11 @@ export function LearnPage() {
           {drills && <Entry to="/estimate" search={{}} icon={Calculator} tone="green" title={t("estimate.title")} note={t("learn.estimateNote")} value={of(drills.filter((d) => sums.has(`${d.problem_id}/${d.id}`)).length, drills.length)} className={CARD} />}
         </div>
       </Section>
+      {!!index?.modules.length && marks && (
+        <Section id="learn-lessons" title={t("learn.lessons")}>
+          <ModuleCards index={index} marks={marks} />
+        </Section>
+      )}
       <Paths />
       {flows && flows.length > 0 && <Decide />}
       <Section id="learn-look" title={t("learn.lookUp")}>

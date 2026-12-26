@@ -6,13 +6,14 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { BarChart3, CircleDollarSign, Flame, Ruler } from "lucide-react";
-import type { ProblemSummary } from "@/bindings";
+import type { LearnKind, ProblemSummary } from "@/bindings";
 import { EmptyState, Page } from "@/components/Page";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useQuery } from "@tanstack/react-query";
+import { markKey, useLessonText, useMarks } from "@/lessons/learning";
 import { api } from "@/lib/api";
-import { queryKeys, useDrills, useEstimateStatuses, useHistory, useProblems, useProgress, useResolveQueue, useSamples, useTradeOff } from "@/lib/queries";
+import { queryKeys, useDrills, useEstimateStatuses, useHistory, useLessonIndex, useProblems, useProgress, useResolveQueue, useSamples, useTradeOff } from "@/lib/queries";
 import { TradeOffChart } from "@/solve/problem/TradeOffChart";
 import { contentLang, pick } from "@/lib/lang";
 import { VerdictChip } from "@/solve/problem/VerdictChip";
@@ -21,6 +22,7 @@ import { cn } from "@/lib/utils";
 import { BadgesSection } from "@/pages/Badges";
 import { CityMap, citySets } from "@/pages/CityMap";
 import { DifficultyBadge } from "@/pages/Problems";
+import { TASK_KINDS } from "@/practice/kinds";
 import { ResolvePanel } from "@/practice/Resolve";
 
 export const PROGRESS_TABS = ["overview", "badges", "history"] as const;
@@ -44,6 +46,41 @@ function EstimationsDone() {
       <Ruler aria-hidden className="size-4" />
       {t("progress.estimates", { done: count, total: drills.data.length })}
     </p>
+  );
+}
+
+/** Lessons and practice in plain figures. They never count for the score, the streak or the city. */
+function LessonsDone() {
+  const { t } = useTranslation();
+  const index = useLessonIndex().data, marks = useMarks();
+  if (!index?.lessons.length || !marks) return null;
+  const of = (kind: LearnKind, ids: readonly { id: string }[]) => ({ done: ids.filter((x) => marks.get(markKey(kind, x.id))?.done_at).length, total: ids.length });
+  const rows = [
+    { key: "lessons", name: t("learn.lessons"), ...of("lesson", index.lessons), to: "/learn", hash: "learn-lessons" } as const,
+    ...TASK_KINDS.map((kind) => ({ key: kind, name: t(`lesson.kind.${kind}`), ...of("task", index.tasks.filter((x) => x.kind === kind)), to: "/practice", search: { kind } }) as const),
+    { key: "grow", name: t("lesson.kind.grow"), ...of("blueprint", index.blueprints), to: "/grow" } as const,
+  ];
+  return (
+    <section className="panel flex flex-col gap-3.5 px-6 py-5" aria-labelledby="progress-lessons" data-testid="progress-lessons">
+      <h2 id="progress-lessons" className={HEAD}>
+        {t("data.kinds.learning")}
+      </h2>
+      {rows
+        .filter((r) => r.total > 0)
+        .map(({ key, name, done, total, ...to }) => (
+          <div key={key}>
+            <div className="flex items-baseline justify-between gap-3 text-sm font-semibold">
+              <Link {...to} className="hover:underline">
+                {name}
+              </Link>
+              <span className="font-mono">
+                {done}/{total}
+              </span>
+            </div>
+            <Bar share={done / total} className="bg-green" />
+          </div>
+        ))}
+    </section>
   );
 }
 
@@ -116,24 +153,27 @@ function Overview() {
             );
           })}
         </section>
-        <section className="panel flex flex-col gap-3.5 px-6 py-5" aria-labelledby="progress-tags" data-testid="progress-tags">
-          <h2 id="progress-tags" className={HEAD}>
-            {t("progress.tags")}
-          </h2>
-          {tags.length === 0 ? (
-            <p className="text-sm text-muted-foreground">{t("progress.tagsEmpty")}</p>
-          ) : (
-            tags.map(({ tag, share }) => (
-              <div key={tag}>
-                <div className="flex justify-between text-sm font-semibold">
-                  <span>#{tag}</span>
-                  <span className="font-mono">{Math.round(share * 100)}%</span>
+        <div className="flex flex-col gap-5">
+          <section className="panel flex flex-col gap-3.5 px-6 py-5" aria-labelledby="progress-tags" data-testid="progress-tags">
+            <h2 id="progress-tags" className={HEAD}>
+              {t("progress.tags")}
+            </h2>
+            {tags.length === 0 ? (
+              <p className="text-sm text-muted-foreground">{t("progress.tagsEmpty")}</p>
+            ) : (
+              tags.map(({ tag, share }) => (
+                <div key={tag}>
+                  <div className="flex justify-between text-sm font-semibold">
+                    <span>#{tag}</span>
+                    <span className="font-mono">{Math.round(share * 100)}%</span>
+                  </div>
+                  <Bar share={share} className={share >= 0.6 ? "bg-green" : share >= 0.3 ? "bg-amber" : "bg-terracotta"} />
                 </div>
-                <Bar share={share} className={share >= 0.6 ? "bg-green" : share >= 0.3 ? "bg-amber" : "bg-terracotta"} />
-              </div>
-            ))
-          )}
-        </section>
+              ))
+            )}
+          </section>
+          <LessonsDone />
+        </div>
         <div className="flex flex-col gap-5">
           <section className="panel flex flex-col gap-3.5 px-6 py-5" aria-labelledby="progress-coins">
             <div className="flex items-baseline justify-between">
@@ -261,7 +301,12 @@ function HistoryTab() {
   const history = useHistory();
   const problems = useProblems();
   const samples = useSamples();
-  const lang = contentLang(i18n.language);
+  const lang = contentLang(i18n.language), index = useLessonIndex().data, marks = useMarks(), { say } = useLessonText();
+  const read = (index?.lessons ?? []).flatMap((lesson) => {
+    const at = marks?.get(markKey("lesson", lesson.id))?.done_at;
+    return at ? [{ lesson, at }] : [];
+  });
+  read.sort((a, b) => b.at - a.at);
   if (history.isLoading) return <Skeleton className="h-40 w-full" />;
   const h = history.data ?? { runs: [], lessons: [], interviews: [] };
   const problemTitle = (id: string) => {
@@ -298,6 +343,16 @@ function HistoryTab() {
       </HistoryList>
       <HistoryChart problemIds={[...new Set(h.runs.map((r) => r.problem_id))]} title={problemTitle} />
       <div className="grid gap-4 lg:grid-cols-2">
+        <HistoryList id="read" title={t("learn.lessons")} empty={t("progress.history.readEmpty")} count={read.length}>
+          {read.map(({ lesson, at }) => (
+            <li key={lesson.id} className={ROW}>
+              <Link to="/learn/$id" params={{ id: lesson.id }} className={LINK}>
+                {say(lesson.title)}
+              </Link>
+              <When ms={at} />
+            </li>
+          ))}
+        </HistoryList>
         <HistoryList id="lessons" title={t("progress.history.lessons")} empty={t("progress.history.lessonsEmpty")} count={h.lessons.length}>
           {h.lessons.map((l) =>
             item(

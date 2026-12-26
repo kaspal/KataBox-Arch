@@ -11,8 +11,7 @@ import { markKey, useLessonText, useMarks } from "@/lessons/learning";
 import { describeError } from "@/lib/errors";
 import { useLessonIndex } from "@/lib/queries";
 import { cn } from "@/lib/utils";
-
-export const TASK_KINDS: readonly TaskKind[] = ["fix", "weak", "finish", "check"];
+import { TASK_KINDS } from "@/practice/kinds";
 
 export function PracticePage() {
   const { t, i18n } = useTranslation();

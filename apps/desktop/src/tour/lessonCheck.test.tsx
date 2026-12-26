@@ -23,7 +23,7 @@ describe("lesson check (I1)", () => {
 
     await user.click(screen.getByTestId("lesson-check-open"));
     const dialog = await screen.findByTestId("lesson-check");
-    expect(within(dialog).getByRole("heading", { name: "Lesson check" })).toBeInTheDocument();
+    expect(within(dialog).getByRole("heading", { name: "Sample check" })).toBeInTheDocument();
     const questions = within(dialog).getAllByTestId("quiz-question");
     expect(questions.length).toBeGreaterThan(0);
     // Answering goes through the same command as every quiz (a miss joins the review queue).
