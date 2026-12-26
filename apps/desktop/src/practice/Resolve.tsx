@@ -22,23 +22,23 @@ export function ResolveRow({ item, actions = true }: { item: ResolveItem; action
   const lang = contentLang(i18n.language);
   const title = pick(lang, item.title_en, item.title_es, item.title_pt);
   return (
-    <li className="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-background/60 p-3" data-testid="resolve-item">
+    <li className="flex flex-wrap items-center justify-between gap-3 py-2.5" data-testid="resolve-item">
       <div className="min-w-0">
         <p className="truncate font-semibold">{title}</p>
-        <p className="text-xs text-muted-foreground">
+        <p className="text-[13px] text-muted-foreground">
           {t("resolve.step", { n: item.done + 1, total: item.total })} · <When item={item} />
         </p>
       </div>
       {actions && (
         <div className="flex flex-wrap gap-2">
-          <Button asChild size="sm" variant="outline" className="gap-1.5">
+          <Button asChild size="sm" variant="secondary" className="gap-1.5">
             <Link to="/problems/$id" params={{ id: item.problem_id }} search={{ start: "fresh" }} aria-label={t("resolve.fromScratchLabel", { title })}>
               <RotateCcw aria-hidden className="size-3.5" />
               {t("resolve.fromScratch")}
             </Link>
           </Button>
           {item.twist && (
-            <Button asChild size="sm" variant="outline" className="gap-1.5">
+            <Button asChild size="sm" variant="secondary" className="gap-1.5">
               <Link to="/problems/$id" params={{ id: item.twist.id }} search={{ start: "mine" }}>
                 <Shuffle aria-hidden className="size-3.5" />
                 {t("resolve.twist", { title: pick(lang, item.twist.title, item.twist.title_es, item.twist.title_pt) })}
@@ -58,21 +58,21 @@ export function DueForResolve() {
   const due = q.data?.due ?? [];
   if (due.length === 0) return null;
   return (
-    <section aria-labelledby="resolve-title" className="panel flex flex-col gap-3 p-4 shadow-[0_1px_0_var(--desk)]" data-testid="home-resolve">
+    <section aria-labelledby="resolve-title" className="panel flex flex-col gap-1.5 px-6 py-5" data-testid="home-resolve">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="resolve-title" className="font-display text-xl font-semibold">
+        <h2 id="resolve-title" className="text-[17px] font-bold">
           {t("resolve.dueTitle")}
         </h2>
         <span className="text-sm text-muted-foreground">{t("resolve.dueCount", { count: due.length })}</span>
       </div>
       <p className="text-sm text-muted-foreground">{t("resolve.body")}</p>
-      <ul className="flex flex-col gap-2">
+      <ul className="divide-y divide-line">
         {due.slice(0, 3).map((item) => (
           <ResolveRow key={item.problem_id} item={item} />
         ))}
       </ul>
       {due.length > 3 && (
-        <Link to="/progress" className="text-sm font-medium underline underline-offset-4">
+        <Link to="/progress" className="self-start text-sm font-semibold text-primary hover:underline">
           {t("resolve.all", { count: due.length })}
         </Link>
       )}
@@ -87,8 +87,8 @@ export function ResolvePanel() {
   if (!q.data) return null;
   const { due, upcoming, retired } = q.data;
   return (
-    <section aria-labelledby="resolve-panel-title" className="panel flex flex-col gap-3 p-4" data-testid="progress-resolve">
-      <h2 id="resolve-panel-title" className="font-display text-xl font-semibold">
+    <section aria-labelledby="resolve-panel-title" className="panel flex flex-col gap-2 px-6 py-5" data-testid="progress-resolve">
+      <h2 id="resolve-panel-title" className="text-[17px] font-bold">
         {t("resolve.progressTitle")}
       </h2>
       {due.length === 0 && upcoming.length === 0 ? (
@@ -96,7 +96,7 @@ export function ResolvePanel() {
       ) : (
         <>
           {due.length > 0 && (
-            <ul className="flex flex-col gap-2" aria-label={t("resolve.dueTitle")}>
+            <ul className="divide-y divide-line" aria-label={t("resolve.dueTitle")}>
               {due.map((item) => (
                 <ResolveRow key={item.problem_id} item={item} />
               ))}
@@ -105,7 +105,7 @@ export function ResolvePanel() {
           {upcoming.length > 0 && (
             <>
               <h3 className="text-sm font-semibold text-muted-foreground">{t("resolve.upcoming")}</h3>
-              <ul className="flex flex-col gap-2" aria-label={t("resolve.upcoming")}>
+              <ul className="divide-y divide-line" aria-label={t("resolve.upcoming")}>
                 {upcoming.map((item) => (
                   <ResolveRow key={item.problem_id} item={item} actions={false} />
                 ))}

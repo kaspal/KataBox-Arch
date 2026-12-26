@@ -29,13 +29,13 @@ function DrillLinks({ card }: { card: NumberCard }) {
   if (ids.length === 0) return null;
   return (
     <div className="space-y-1.5" data-testid="numbers-drills">
-      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("numbers.deck.usedIn")}</p>
+      <p className="text-sm font-semibold text-muted-foreground">{t("numbers.deck.usedIn")}</p>
       <ul className="flex flex-wrap gap-2">
         {ids.slice(0, 4).map((id) => {
           const p = problems.data?.find((x) => x.id === id);
           return (
             <li key={id}>
-              <Link to="/estimate" search={{ problem: id }} className="inline-flex rounded-full border bg-background px-3 py-1 text-sm hover:border-primary">
+              <Link to="/estimate" search={{ problem: id }} className="inline-flex rounded-lg bg-control px-3 py-1.5 text-sm font-medium hover:bg-control-hover">
                 {p ? loc.title(p) : id}
               </Link>
             </li>
@@ -70,10 +70,10 @@ export function NumbersDeck() {
     setAt((i) => i + 1);
   };
   return (
-    <section aria-labelledby="numbers-deck-title" className="panel space-y-3 p-5" data-testid="numbers-deck">
+    <section aria-labelledby="numbers-deck-title" className="panel space-y-4 px-6 py-5" data-testid="numbers-deck">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="numbers-deck-title" className="flex items-center gap-2 font-display text-2xl font-semibold">
-          <Hash aria-hidden className="size-5 text-primary" />
+        <h2 id="numbers-deck-title" className="flex items-center gap-2 text-[17px] font-bold">
+          <Hash aria-hidden className="size-4.5 text-muted-foreground" />
           {t("numbers.deck.title")}
         </h2>
         <span className="font-mono text-xs text-muted-foreground" data-testid="numbers-deck-count">
@@ -91,7 +91,7 @@ export function NumbersDeck() {
       ) : (
         <div className="space-y-3">
           {card.due && <p className="text-xs font-semibold text-terracotta-ink">{t("numbers.deck.again")}</p>}
-          <QuizQuestionCard key={card.item.id} item={card.item} onAnswered={onAnswered} />
+          <QuizQuestionCard key={card.item.id} item={card.item} onAnswered={onAnswered} className="" />
           {answered && (
             <div className="flex flex-wrap items-end justify-between gap-3">
               <DrillLinks card={card} />

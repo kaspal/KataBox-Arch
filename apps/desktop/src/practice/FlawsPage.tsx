@@ -8,6 +8,7 @@ import { EmptyState, Page } from "@/components/Page";
 import { Skeleton } from "@/components/ui/skeleton";
 import { describeError } from "@/lib/errors";
 import { useFlaws } from "@/lib/queries";
+import { ProblemPicture } from "@/learn/pictures";
 import { kindName } from "@/solve/registry";
 
 export function FlawsPage() {
@@ -30,36 +31,43 @@ export function FlawsPage() {
   }
   const solved = flaws.data.filter((f) => f.solved).length;
   return (
-    <Page title={t("flaws.title")}>
-      <p className="mb-2 max-w-2xl text-sm text-muted-foreground">{t("flaws.intro")}</p>
-      <p className="mb-6 text-sm" data-testid="flaws-progress">
-        {t("flaws.progress", { solved, total: flaws.data.length })}
-      </p>
-      <ul className="panel divide-y" data-testid="flaw-list">
+    <Page
+      title={t("flaws.title")}
+      intro={t("flaws.intro")}
+      actions={
+        <span className="text-sm text-muted-foreground" data-testid="flaws-progress">
+          {t("flaws.progress", { solved, total: flaws.data.length })}
+        </span>
+      }
+    >
+      <ul className="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr))]" data-testid="flaw-list">
         {flaws.data.map((f) => (
-          <li key={f.id}>
+          <li key={f.id} data-live>
             <Link
               to="/problems/$id"
               params={{ id: `flaw--${f.id}` }}
-              className="grid grid-cols-[3rem_1fr_auto] items-center gap-4 px-4 py-3 hover:bg-accent/50"
+              className="panel flex h-full flex-col overflow-hidden hover:bg-control"
               data-testid="flaw-row"
             >
-              <span className="font-mono text-sm text-muted-foreground">#{f.number}</span>
-              <span className="min-w-0">
-                <span className="block truncate font-semibold">{es ? f.title_es : f.title}</span>
-                <span className="block truncate text-xs text-muted-foreground">{f.kinds.map((k) => kindName(t, k)).join(" · ")}</span>
-              </span>
+              <ProblemPicture id={`flaw--${f.id}`} className="h-40 shrink-0" />
+              <span className="flex flex-1 flex-col gap-1 px-5 pt-3.5 pb-4">
+                <span className="flex items-baseline justify-between gap-3">
+                  <span className="font-bold">{es ? f.title_es : f.title}</span>
+                  <span className="font-mono text-sm text-muted-foreground">#{f.number}</span>
+                </span>
+                <span className="text-[13px] text-muted-foreground">{f.kinds.map((k) => kindName(t, k)).join(", ")}</span>
               {f.solved ? (
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-green">
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm font-semibold text-green">
                   <CheckCircle2 aria-hidden className="size-4" />
                   {t("flaws.fixed")}
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm font-semibold text-muted-foreground">
                   <Circle aria-hidden className="size-4" />
                   {t("flaws.open")}
                 </span>
               )}
+              </span>
             </Link>
           </li>
         ))}

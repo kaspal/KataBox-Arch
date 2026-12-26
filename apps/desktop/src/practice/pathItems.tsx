@@ -18,7 +18,7 @@ export function useActivePath() {
     qc.setQueryData(["setting", ACTIVE_PATH], next);
     await api.setSetting(ACTIVE_PATH, next).catch(() => {});
   };
-  return { id, set };
+  return { id, set, loading: q.isPending };
 }
 
 /** An item's name in the reader's language. */

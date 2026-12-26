@@ -1,7 +1,7 @@
 // The app frame: a slim rail with an icon and a word for each place, and the page in full
 // width beside it, plus the global pieces: the
 // Ctrl+K palette, file shortcuts, the window title, and the unsaved-changes close guard.
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { useCardLoad, useEdgeLabels, usePacketDensity } from "@/lib/settings";
@@ -9,6 +9,7 @@ import { Search } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { CommandPalette } from "@/app/CommandPalette";
+import { usePalette } from "@/app/paletteStore";
 import { Notice, UnsavedDialog, askUnsaved } from "@/app/dialogs";
 import { ComposeSummary } from "@/solve/ComposeSummary";
 import { AnimationDialog } from "@/solve/export/AnimationDialog";
@@ -72,8 +73,9 @@ const RAIL_ITEM = "flex max-h-[58px] min-h-11 w-[84px] flex-1 flex-col items-cen
 
 function NavLink({ item }: { item: NavItem }) {
   const { t } = useTranslation();
+  const path = useRouterState({ select: (st) => st.location.pathname }), inside = item.also?.some((p) => path === p || path.startsWith(`${p}/`));
   return (
-    <Link to={item.to} activeOptions={{ exact: item.to === "/" }} className={cn(RAIL_ITEM, "aria-[current=page]:bg-nav-on aria-[current=page]:font-bold aria-[current=page]:text-nav-on-ink")}>
+    <Link to={item.to} activeOptions={{ exact: item.to === "/" }} aria-current={inside ? "true" : undefined} className={cn(RAIL_ITEM, "aria-[current]:bg-nav-on aria-[current]:font-bold aria-[current]:text-nav-on-ink")}>
       <item.icon aria-hidden className="size-[21px]" strokeWidth={1.9} />
       {t(item.labelKey)}
     </Link>
@@ -107,7 +109,7 @@ function useCanvasPrefsOnRoot() {
 
 export function Shell() {
   const { t } = useTranslation();
-  const [paletteOpen, setPaletteOpen] = useState(false);
+  const paletteOpen = usePalette((s) => s.open), setPaletteOpen = usePalette((s) => s.set);
   const printing = useRouterState({ select: (st) => st.location.pathname.startsWith("/print") });
   const info = useAppInfo();
   const files = useFileActions();
@@ -121,7 +123,7 @@ export function Shell() {
       const k = e.key.toLowerCase();
       if (k === "k") {
         e.preventDefault();
-        setPaletteOpen((open) => !open);
+        usePalette.setState((s) => ({ open: !s.open }));
       } else if (k === "n" && !e.shiftKey) {
         e.preventDefault();
         void files.newDesign();

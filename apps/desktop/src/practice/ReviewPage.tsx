@@ -52,14 +52,14 @@ export function ReviewPage() {
       {items.length === 0 ? (
         <EmptyState icon={CalendarCheck} title={t("quiz.nothingDue")} body={t("quiz.nothingDueBody")} />
       ) : current ? (
-        <div className="max-w-2xl space-y-4">
+        <div className="mx-auto w-full max-w-3xl space-y-4 pt-4">
           <p className="text-sm text-muted-foreground" data-testid="review-position">
             {t("quiz.position", { n: at + 1, total: items.length })} · {source(current.id)}
           </p>
-          <QuizQuestionCard key={current.id} item={current} onAnswered={() => setAnswered(true)} />
+          <QuizQuestionCard key={current.id} item={current} onAnswered={() => setAnswered(true)} className="panel space-y-4 p-7" />
           {answered && (
             <Button
-              className="gap-2"
+              size="lg"
               onClick={() => {
                 setAnswered(false);
                 setAt((i) => i + 1);

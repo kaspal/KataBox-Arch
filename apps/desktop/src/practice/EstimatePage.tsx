@@ -66,8 +66,20 @@ export function EstimatePage() {
   return (
     <Page
       title={t("estimate.title")}
+      intro={
+        <>
+          {t("estimate.intro")}{" "}
+          <Link to="/numbers" className="font-semibold text-primary underline-offset-4 hover:underline">
+            {t("numbers.title")}
+          </Link>
+          .
+        </>
+      }
       actions={
-        <div className="flex items-center gap-2">
+        <>
+          <span className="mr-2 text-sm text-muted-foreground" data-testid="estimate-progress">
+            {t("estimate.progress", { done: doneCount, total })}
+          </span>
           <Select
             value={pick ? "" : current}
             onValueChange={(id) => {
@@ -75,7 +87,7 @@ export function EstimatePage() {
               void navigate({ to: "/estimate", search: { problem: id } });
             }}
           >
-            <SelectTrigger className="w-64 bg-card" aria-label={t("estimate.problem")}>
+            <SelectTrigger className="w-64" aria-label={t("estimate.problem")}>
               <SelectValue placeholder={t("estimate.problem")} />
             </SelectTrigger>
             <SelectContent>
@@ -94,20 +106,10 @@ export function EstimatePage() {
             <Shuffle aria-hidden className="size-4" />
             {t("estimate.random")}
           </Button>
-        </div>
+        </>
       }
     >
-      <p className="mb-6 max-w-2xl text-sm text-muted-foreground">
-        {t("estimate.intro")}{" "}
-        <Link to="/numbers" className="font-semibold text-primary underline-offset-4 hover:underline">
-          {t("numbers.title")}
-        </Link>
-        .
-      </p>
-      <p className="mb-4 text-sm" data-testid="estimate-progress">
-        {t("estimate.progress", { done: doneCount, total })}
-      </p>
-      <div className="max-w-3xl space-y-4">
+      <div className="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(min(100%,27rem),1fr))]">
         {shown.map((d) => (
           <EstimateDrill key={`${d.problem_id}/${d.id}/${timed}`} drill={d} done={done.has(`${d.problem_id}/${d.id}`)} timeLimitS={timed ? DRILL_SECONDS : undefined} />
         ))}

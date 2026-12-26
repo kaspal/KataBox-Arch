@@ -1,10 +1,11 @@
 // The left navigation (icons with words, D7). Settings sits at the bottom of the rail.
-import { BookOpen, ChartColumn, CirclePlay, House, LayoutGrid, List, SlidersHorizontal, type LucideIcon } from "lucide-react";
+import { BookOpen, ChartColumn, CirclePlay, GraduationCap, House, LayoutGrid, List, SlidersHorizontal, type LucideIcon } from "lucide-react";
 
 export type NavItem = {
-  to: "/" | "/problems" | "/sandbox" | "/guide" | "/samples" | "/progress" | "/settings";
+  to: "/" | "/learn" | "/problems" | "/sandbox" | "/guide" | "/samples" | "/progress" | "/settings";
   labelKey:
     | "nav.home"
+    | "nav.learn"
     | "nav.problems"
     | "nav.sandbox"
     | "nav.guide"
@@ -12,13 +13,16 @@ export type NavItem = {
     | "nav.progress"
     | "nav.settings";
   icon: LucideIcon;
+  /** Pages that belong to it but have their own address. */
+  also?: readonly string[];
 };
 
 export const NAV: NavItem[] = [
   { to: "/", labelKey: "nav.home", icon: House },
-  { to: "/problems", labelKey: "nav.problems", icon: List },
+  { to: "/learn", labelKey: "nav.learn", icon: GraduationCap, also: ["/story", "/paths", "/flaws", "/replays", "/gameday", "/estimate", "/daily", "/review"] },
+  { to: "/problems", labelKey: "nav.problems", icon: List, also: ["/interview", "/author", "/classroom"] },
   { to: "/sandbox", labelKey: "nav.sandbox", icon: LayoutGrid },
-  { to: "/guide", labelKey: "nav.guide", icon: BookOpen },
+  { to: "/guide", labelKey: "nav.guide", icon: BookOpen, also: ["/patterns", "/decide", "/numbers", "/glossary"] },
   { to: "/samples", labelKey: "nav.samples", icon: CirclePlay },
   { to: "/progress", labelKey: "nav.progress", icon: ChartColumn },
 ];
