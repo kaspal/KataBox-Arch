@@ -1,0 +1,33 @@
+{
+  "about": "Which washing machines are free: 2,000 requests a second, 2 app servers, the state of 400 laundrettes in memory. A CDN stands in front and may keep nothing, because every answer is only true for a moment. Then: 1 server, a CDN told to keep things for a day (86,400 s), no CDN.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "city": {"peak_rps":2000,"duration_s":60,"request_types":[{"id":"free","share":1,"route":["edge?","compute","cache"],"key_space":400}]}
+  },
+  "runs": {
+    "cdn": {
+      "design": {"parts":{"client":"client:mobile","cdn":"cdn:cloudfront","app":"app:go instances=2","counts":"cache:redis"},"wires":["client>cdn:http","cdn>app:http","app>counts:query"]},
+      "traffic": "city",
+      "result": {"p50":11.35,"p95":20.16,"p99":26.59,"errors":0,"rps":2002,"cost":5856,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"cdn":{"busy":0.00004784,"queue":0,"drops":0,"rps":2002,"cost":5691},"app":{"busy":0.1122,"queue":0,"drops":0,"rps":2002,"cost":140},"counts":{"busy":0.02136,"queue":2,"drops":0,"rps":2002,"cost":24.4}}}
+    },
+    "one": {
+      "design": {"parts":{"client":"client:mobile","cdn":"cdn:cloudfront","app":"app:go instances=2","counts":"cache:redis"},"wires":["client>cdn:http","cdn>app:http","app>counts:query"]},
+      "change": {"app":{"instances":1}},
+      "traffic": "city",
+      "result": {"p50":11.35,"p95":20.16,"p99":26.59,"errors":0,"rps":2002,"cost":5786,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"cdn":{"busy":0.00004784,"queue":0,"drops":0,"rps":2002,"cost":5691},"app":{"busy":0.2245,"queue":0,"drops":0,"rps":2002,"cost":70},"counts":{"busy":0.02136,"queue":2,"drops":0,"rps":2002,"cost":24.4}}}
+    },
+    "day": {
+      "design": {"parts":{"client":"client:mobile","cdn":"cdn:cloudfront","app":"app:go instances=2","counts":"cache:redis"},"wires":["client>cdn:http","cdn>app:http","app>counts:query"]},
+      "change": {"cdn":{"ttl_s":86400}},
+      "traffic": "city",
+      "result": {"p50":11.35,"p95":20.16,"p99":26.59,"errors":0,"rps":2002,"cost":5856,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"cdn":{"busy":0.00004784,"queue":0,"drops":0,"rps":2002,"cost":5691},"app":{"busy":0.1122,"queue":0,"drops":0,"rps":2002,"cost":140},"counts":{"busy":0.02136,"queue":2,"drops":0,"rps":2002,"cost":24.4}}}
+    },
+    "direct": {
+      "design": {"parts":{"client":"client:mobile","cdn":"cdn:cloudfront","app":"app:go instances=2","counts":"cache:redis"},"wires":["client>cdn:http","cdn>app:http","app>counts:query"]},
+      "change": {"cdn":null},
+      "wire": ["client>app:http"],
+      "traffic": "city",
+      "result": {"p50":7.638,"p95":15.89,"p99":22.25,"errors":0,"rps":2002,"cost":164.4,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.1122,"queue":0,"drops":0,"rps":2002,"cost":140},"counts":{"busy":0.02136,"queue":3,"drops":0,"rps":2002,"cost":24.4}}}
+    }
+  }
+}

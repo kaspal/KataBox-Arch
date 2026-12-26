@@ -1,0 +1,69 @@
+{
+ "parts": {
+  "guests": {
+   "kind": "client",
+   "at": [
+    0,
+    0
+   ],
+   "name": {
+    "en": "Guests",
+    "es": "Huéspedes"
+   },
+   "gl": "phone"
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.8,
+    0
+   ],
+   "name": {
+    "en": "Door app",
+    "es": "App de puertas"
+   }
+  },
+  "door": {
+   "kind": "external",
+   "at": [
+    3.8,
+    3.8
+   ],
+   "name": {
+    "en": "Front door",
+    "es": "Puerta"
+   },
+   "gl": "lock"
+  }
+ },
+ "wires": {
+  "guests-app": [],
+  "app-door": []
+ },
+ "states": {
+  "open": {
+   "flows": [
+    "guests-app 60",
+    "app-door 60"
+   ]
+  },
+  "shut": {
+   "parts": {
+    "app": "down"
+   },
+   "flows": [
+    "guests-app 60 fail"
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "{$answer} at most",
+      "es": "{$answer} máximo"
+     },
+     "c": "bad"
+    }
+   ]
+  }
+ }
+}

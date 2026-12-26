@@ -1,0 +1,208 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    3.6
+   ],
+   "people": 6,
+   "name": {
+    "en": "On the pier",
+    "es": "En el muelle"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.6,
+    3.6
+   ],
+   "name": {
+    "en": "Is it sailing?",
+    "es": "¿Sale hoy?"
+   }
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    7.2,
+    3.6
+   ],
+   "name": {
+    "en": "Database",
+    "es": "Base de datos"
+   }
+  },
+  "shop": {
+   "kind": "app",
+   "at": [
+    7.2,
+    7.2
+   ],
+   "name": {
+    "en": "Ticket shop",
+    "es": "Venta de billetes"
+   }
+  },
+  "copy": {
+   "kind": "sql",
+   "at": [
+    7.2,
+    0
+   ],
+   "name": {
+    "en": "Copy",
+    "es": "Copia"
+   }
+  },
+  "store": {
+   "kind": "object",
+   "at": [
+    3.6,
+    0
+   ],
+   "name": {
+    "en": "Plain files",
+    "es": "Archivos"
+   }
+  }
+ },
+ "wires": {
+  "users-app": [],
+  "app-db": [],
+  "shop-db": [],
+  "db-copy": [],
+  "app-store": []
+ },
+ "states": {
+  "look": {
+   "show": [
+    "users",
+    "app",
+    "db",
+    "shop"
+   ],
+   "flows": [
+    "users-app 200",
+    "app-db 200",
+    "shop-db 90"
+   ]
+  },
+  "found": {
+   "show": [
+    "users",
+    "app",
+    "db",
+    "shop"
+   ],
+   "parts": {
+    "db": "down"
+   },
+   "flows": [
+    "users-app 200 fail",
+    "app-db 200 fail",
+    "shop-db 90 fail"
+   ],
+   "calls": [
+    {
+     "at": "db",
+     "t": {
+      "en": "takes both along",
+      "es": "se lleva a las dos"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "servers": {
+   "show": [
+    "users",
+    "app",
+    "db",
+    "shop"
+   ],
+   "parts": {
+    "db": "down",
+    "app": {
+     "mood": "new",
+     "name": {
+      "en": "6 servers",
+      "es": "6 servidores"
+     }
+    }
+   },
+   "flows": [
+    "users-app 200 fail",
+    "app-db 200 fail",
+    "shop-db 90 fail"
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "no idea",
+      "es": "ni idea"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "own": {
+   "show": [
+    "users",
+    "app",
+    "db",
+    "shop",
+    "store"
+   ],
+   "parts": {
+    "db": "down",
+    "store": "new"
+   },
+   "flows": [
+    "users-app 200",
+    "app-store 200",
+    "shop-db 90 fail"
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "no ferry today",
+      "es": "hoy no sale"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "copy": {
+   "show": [
+    "users",
+    "app",
+    "db",
+    "shop",
+    "copy"
+   ],
+   "parts": {
+    "db": "down",
+    "copy": "down"
+   },
+   "flows": [
+    "users-app 200 fail",
+    "app-db 200 fail",
+    "shop-db 90 fail"
+   ],
+   "calls": [
+    {
+     "at": "copy",
+     "t": {
+      "en": "down as well",
+      "es": "caída también"
+     },
+     "c": "bad"
+    }
+   ]
+  }
+ }
+}

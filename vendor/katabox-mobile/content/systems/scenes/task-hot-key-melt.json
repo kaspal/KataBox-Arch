@@ -1,0 +1,35 @@
+{
+  "parts": {
+    "readers": { "kind": "client", "at": [0, 0], "name": { "en": "Fans", "es": "Fans" } },
+    "app": { "kind": "app", "at": [3.7, 0], "name": { "en": "8 servers", "es": "8 servidores" } },
+    "cache": { "kind": "cache", "at": [3.7, 3.7] },
+    "hot": { "kind": "nosql", "at": [7.4, 0], "name": { "en": "Piece with “Luna”", "es": "Trozo con «Luna»" } },
+    "rest": { "kind": "nosql", "at": [7.4, 3.7], "name": { "en": "3 other pieces", "es": "Otros 3 trozos" } }
+  },
+  "wires": { "readers-app": [], "app-cache": [], "app-hot": [], "app-rest": [[5.5, 0], [5.5, 3.7]] },
+  "states": {
+    "rush": {
+      "show": ["readers", "app", "hot", "rest"],
+      "parts": { "readers": { "people": 9 }, "hot": "hot" },
+      "flows": ["readers-app 30000", "app-hot 7100", "app-hot 6900 fail", "app-rest 16000"], "queues": { "hot": 9 },
+      "calls": [{ "at": "hot", "t": { "en": "full", "es": "lleno" }, "c": "bad" }, { "at": "rest", "t": { "en": "plenty of room", "es": "sitio de sobra" }, "c": "ok" }]
+    },
+    "cache": {
+      "parts": { "readers": { "people": 9 }, "cache": "new" },
+      "flows": ["readers-app 30000", "app-cache 30000", "app-hot 40", "app-rest 60"],
+      "calls": [{ "at": "cache", "t": { "en": "“Luna” is here", "es": "«Luna» está aquí" }, "c": "ok" }]
+    },
+    "pieces": {
+      "show": ["readers", "app", "hot", "rest"],
+      "parts": { "readers": { "people": 9 }, "hot": "hot", "rest": { "mood": "new", "name": { "en": "7 other pieces", "es": "Otros 7 trozos" } } },
+      "flows": ["readers-app 30000", "app-hot 8600", "app-hot 5400 fail", "app-rest 16000"], "queues": { "hot": 9 },
+      "calls": [{ "at": "hot", "t": { "en": "“Luna” is whole", "es": "«Luna» va entera" }, "c": "bad" }]
+    },
+    "servers": {
+      "show": ["readers", "app", "hot", "rest"],
+      "parts": { "readers": { "people": 9 }, "hot": "hot", "app": { "mood": "new", "name": { "en": "16 servers", "es": "16 servidores" } } },
+      "flows": ["readers-app 30000", "app-hot 7100", "app-hot 6900 fail", "app-rest 16000"], "queues": { "hot": 9 },
+      "calls": [{ "at": "hot", "t": { "en": "full as before", "es": "lleno como antes" }, "c": "bad" }]
+    }
+  }
+}

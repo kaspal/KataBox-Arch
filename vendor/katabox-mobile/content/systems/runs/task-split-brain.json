@@ -1,0 +1,28 @@
+{
+  "about": "Arch's incident as a hotel with two booking offices, 400 requests a second, 1 in 5 a booking. North has the main database, South the copy and the lock (one Redis). At 20 s of 60 the link between them breaks for 20 s. After 5 s without the main database, the copy makes itself the main one. The later run waits 10 s. The hand run leaves that decision to a person. In the vote run the lock is etcd with one member in each of three places, and the databases refuse old leaders. A conflict is a booking written on one side that the other side knows nothing about.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "before": {
+      "design": "outages/split-brain/as_it_was",
+      "traffic": "outages/split-brain#incident",
+      "result": {"p50":14.98,"p95":28.22,"p99":38.74,"errors":0.06275,"rps":376.1,"cost":824.4,"stale_rate":0.000422,"conflicts":465,"types":{"check":{"p50":14.68,"p95":27.67,"p99":37.98,"errors":0.01665,"requests":19280},"reserve":{"p50":17.2,"p95":29.95,"p99":40.31,"errors":0.2479,"requests":4800}},"parts":{"client-a":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"client-b":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app-a":{"busy":0.02262,"queue":0,"drops":0,"rps":201.1,"cost":140},"app-b":{"busy":0.02299,"queue":0,"drops":0,"rps":200.2,"cost":140},"db-a":{"busy":0.01359,"queue":0,"drops":0,"rps":210.8,"cost":260},"db-b":{"busy":0.0107,"queue":0,"drops":0,"rps":165.3,"cost":260},"lock":{"busy":0.0007008,"queue":1,"drops":0,"rps":65.93,"cost":24.4}}}
+    },
+    "vote": {
+      "design": "outages/split-brain/fixed",
+      "traffic": "outages/split-brain#incident",
+      "result": {"p50":13.56,"p95":26.59,"p99":35.79,"errors":0.04676,"rps":382.5,"cost":1010,"stale_rate":0.0006855,"types":{"check":{"p50":13.04,"p95":25.06,"p99":34.4,"errors":0.01629,"requests":19280},"reserve":{"p50":17.55,"p95":30.55,"p99":40.31,"errors":0.1692,"requests":4800}},"parts":{"client-a":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"client-b":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app-a":{"busy":0.02089,"queue":0,"drops":0,"rps":201.1,"cost":140},"app-b":{"busy":0.02078,"queue":0,"drops":0,"rps":200.2,"cost":140},"db-a":{"busy":0.007249,"queue":0,"drops":0,"rps":112.4,"cost":260},"db-b":{"busy":0.005165,"queue":0,"drops":0,"rps":78.97,"cost":260},"etcd-a":{"busy":0.005547,"queue":0,"drops":0,"rps":148.6,"cost":70},"etcd-b":{"busy":0.002294,"queue":0,"drops":0,"rps":60.65,"cost":70},"etcd-c":{"busy":0.001832,"queue":0,"drops":0,"rps":48.7,"cost":70}}}
+    },
+    "later": {
+      "design": "outages/split-brain/as_it_was",
+      "change": {"db-a":{"failover_s":10},"db-b":{"failover_s":10}},
+      "traffic": "outages/split-brain#incident",
+      "result": {"p50":14.98,"p95":28.22,"p99":38.74,"errors":0.07139,"rps":372.6,"cost":824.4,"stale_rate":0.0001055,"conflicts":257,"types":{"check":{"p50":14.68,"p95":27.67,"p99":37.98,"errors":0.01665,"requests":19280},"reserve":{"p50":17.2,"p95":29.95,"p99":40.31,"errors":0.2913,"requests":4800}},"parts":{"client-a":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"client-b":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app-a":{"busy":0.02259,"queue":0,"drops":0,"rps":201.1,"cost":140},"app-b":{"busy":0.02287,"queue":0,"drops":0,"rps":200.2,"cost":140},"db-a":{"busy":0.01359,"queue":0,"drops":0,"rps":210.8,"cost":260},"db-b":{"busy":0.01048,"queue":0,"drops":0,"rps":161.8,"cost":260},"lock":{"busy":0.0007008,"queue":1,"drops":0,"rps":65.93,"cost":24.4}}}
+    },
+    "hand": {
+      "design": "outages/split-brain/as_it_was",
+      "change": {"db-a":{"split_failover":"manual"},"db-b":{"split_failover":"manual"}},
+      "traffic": "outages/split-brain#incident",
+      "result": {"p50":14.98,"p95":28.22,"p99":38.74,"errors":0.08207,"rps":368.4,"cost":824.4,"stale_rate":0.00005275,"types":{"check":{"p50":14.68,"p95":27.67,"p99":37.98,"errors":0.01665,"requests":19280},"reserve":{"p50":17.55,"p95":29.95,"p99":40.31,"errors":0.3448,"requests":4800}},"parts":{"client-a":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"client-b":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app-a":{"busy":0.02259,"queue":0,"drops":0,"rps":201.1,"cost":140},"app-b":{"busy":0.02267,"queue":0,"drops":0,"rps":200.2,"cost":140},"db-a":{"busy":0.01359,"queue":0,"drops":0,"rps":210.8,"cost":260},"db-b":{"busy":0.0102,"queue":0,"drops":0,"rps":157.6,"cost":260},"lock":{"busy":0.0007008,"queue":1,"drops":0,"rps":65.93,"cost":24.4}}}
+    }
+  }
+}

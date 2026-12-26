@@ -1,0 +1,232 @@
+{
+ "version": 1,
+ "kind": "check",
+ "module": "safe-and-shipped",
+ "title": {
+  "en": "Safe and shipped",
+  "es": "Seguro y publicado"
+ },
+ "line": {
+  "en": "Who may do what, and how to go back",
+  "es": "Quién puede hacer qué, y cómo volver atrás"
+ },
+ "questions": [
+  {
+   "lesson": "who-are-you",
+   "q": {
+    "en": "You are signed in to your bank. Before you change your address, it asks for the password once more. Against whom does that help?",
+    "es": "Has entrado en tu banco. Antes de cambiar tu dirección te pide otra vez la contraseña. ¿Contra quién ayuda eso?"
+   },
+   "o": [
+    {
+     "en": "Somebody who listens on the network",
+     "es": "Quien escucha en la red"
+    },
+    {
+     "en": "Somebody who has your open phone in hand",
+     "es": "Quien toma tu móvil abierto"
+    },
+    {
+     "en": "Somebody who knows your password",
+     "es": "Quien conoce tu contraseña"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "The pass on the phone works for any hand. The password is only in your head, so the bank asks for it again.",
+    "es": "El pase del móvil sirve a cualquier mano. La contraseña solo está en tu cabeza, y por eso la vuelve a pedir."
+   }
+  },
+  {
+   "lesson": "what-may-you-do",
+   "q": {
+    "en": "A team's plan can be read by “anyone with the link”. Kim leaves the team. What can Kim still do?",
+    "es": "El plan de un equipo lo puede leer «cualquiera con el enlace». Kim deja el equipo. ¿Qué puede hacer todavía?"
+   },
+   "o": [
+    {
+     "en": "Nothing, since Kim is no longer a member",
+     "es": "Nada, porque ya no es del equipo"
+    },
+    {
+     "en": "Read it, but only for the rest of the day",
+     "es": "Leerlo, pero solo hasta que acabe el día"
+    },
+    {
+     "en": "Read it, because the link asks for no name",
+     "es": "Leerlo, porque el enlace no pregunta nombres"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "Such a link is a key without an owner. To shut Kim out you must change the link, or share by name.",
+    "es": "Ese enlace es una llave sin dueño. Para cerrar el paso hay que cambiarlo o compartir por nombre."
+   }
+  },
+  {
+   "lesson": "what-may-you-do",
+   "q": {
+    "en": "A trainee needs to see the customer list for one afternoon. What do you hand out?",
+    "es": "Alguien en prácticas necesita ver la lista de clientes una tarde. ¿Qué le das?"
+   },
+   "o": [
+    {
+     "en": "The right to read it, until this evening",
+     "es": "Permiso para leerla, hasta esta noche"
+    },
+    {
+     "en": "Your own password, only for today",
+     "es": "Tu propia contraseña, solo por hoy"
+    },
+    {
+     "en": "The manager's role, to be on the safe side",
+     "es": "El rol de gerencia, por si hace falta más"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "As little as the work needs, and it ends by itself. With your password, the log would say it was you.",
+    "es": "Lo justo para el trabajo, y se acaba solo. Con tu contraseña, el registro diría que fuiste tú."
+   }
+  },
+  {
+   "lesson": "locked-data",
+   "q": {
+    "en": "A laptop with an encrypted disk is stolen from a café table. It was switched on and signed in. What does the encryption do now?",
+    "es": "Roban un portátil de la mesa de un café. Su disco está cifrado, pero estaba encendido y con la sesión abierta. ¿Qué hace el cifrado?"
+   },
+   "o": [
+    {
+     "en": "It turns all files into noise",
+     "es": "Convierte todos los archivos en ruido"
+    },
+    {
+     "en": "Hardly anything, the disk is open",
+     "es": "Casi nada, el disco está abierto"
+    },
+    {
+     "en": "It asks for the key at each file",
+     "es": "Pide la clave con cada archivo"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "The lock helps once the laptop is off or locked. That is why the screen should lock itself after a moment.",
+    "es": "El cifrado ayuda con el portátil apagado o bloqueado. Por eso la pantalla debe bloquearse sola enseguida."
+   }
+  },
+  {
+   "lesson": "safe-releases",
+   "q": {
+    "en": "On Sunday at four in the morning, a new version goes to one visitor in a hundred. After an hour: no errors. What do you know?",
+    "es": "El domingo a las cuatro de la mañana, una versión nueva llega a una visita de cada cien. En una hora, ningún error. ¿Qué sabes?"
+   },
+   "o": [
+    {
+     "en": "It is safe for everybody",
+     "es": "Que es segura para todo el mundo"
+    },
+    {
+     "en": "It is safe on Sundays",
+     "es": "Que es segura los domingos"
+    },
+    {
+     "en": "Not much, hardly anybody used it",
+     "es": "Poco, casi nadie la ha usado"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "A handful of visits meets only the most common paths. A canary needs enough people to stumble over a mistake.",
+    "es": "Unas pocas visitas solo pasan por lo más común. Para tropezar con un error hace falta bastante gente."
+   }
+  },
+  {
+   "lesson": "safe-releases",
+   "q": {
+    "en": "A new version has been saving data for two days. Now you want to go back to the old one. What must be true?",
+    "es": "Una versión nueva lleva dos días guardando datos. Ahora quieres volver a la vieja. ¿Qué se tiene que cumplir?"
+   },
+   "o": [
+    {
+     "en": "The old one can read the new data",
+     "es": "Que la vieja sepa leer los datos nuevos"
+    },
+    {
+     "en": "Fewer than half the people have the new one",
+     "es": "Que la nueva la tenga menos de la mitad"
+    },
+    {
+     "en": "The old one is still installed somewhere",
+     "es": "Que la vieja siga instalada en algún sitio"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "Programs are quickly exchanged, saved data stays. If its form has changed, there may be no way back.",
+    "es": "Un programa se cambia rápido; lo guardado se queda. Si cambió su forma, quizá no haya vuelta atrás."
+   }
+  },
+  {
+   "lesson": "defending-the-door",
+   "q": {
+    "en": "To sign up, people get a code by text message. At night a script asks for codes for thousands of numbers. What suffers first?",
+    "es": "Para registrarse llega un código por SMS. Una noche, un script pide códigos para miles de números. ¿Qué lo sufre primero?"
+   },
+   "o": [
+    {
+     "en": "The passwords of your customers",
+     "es": "Las contraseñas de tus clientes"
+    },
+    {
+     "en": "Your bill for text messages",
+     "es": "Tu factura de SMS"
+    },
+    {
+     "en": "The disk of your database",
+     "es": "El disco de tu base de datos"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "The servers hardly notice, but each message costs money. Limit the codes for each number and each sender.",
+    "es": "Los servidores casi no lo notan, pero cada mensaje cuesta. Limita los códigos por número y por quien los pide."
+   }
+  },
+  {
+   "lesson": "changing-a-live-database",
+   "q": {
+    "en": "The database now refuses rows without a country. Old servers that know no countries are still running. What happens when they save?",
+    "es": "La base de datos rechaza ya las filas sin país. Aún hay servidores viejos que no saben de países. ¿Qué pasa cuando guardan?"
+   },
+   "o": [
+    {
+     "en": "The database fills in the country",
+     "es": "La base de datos rellena el país"
+    },
+    {
+     "en": "The old servers learn the new column",
+     "es": "Los servidores viejos aprenden la columna"
+    },
+    {
+     "en": "Their rows are refused",
+     "es": "Se rechazan sus filas"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "First let the column be empty, and make it strict when all servers fill it. That is one step later, not sooner.",
+    "es": "Primero deja que la columna esté vacía. Hazla obligatoria cuando todos los servidores la rellenen, no antes."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "who-are-you",
+   "safe-releases"
+  ],
+  "practice": [
+   "bad-deploy"
+  ]
+ }
+}

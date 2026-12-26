@@ -1,0 +1,20 @@
+{
+  "parts": {
+    "skiers": { "kind": "client", "at": [0, 0], "name": { "en": "Skiers", "es": "Esquiadores" } },
+    "app": { "kind": "app", "at": [3.7, 0], "name": { "en": "Pass shop", "es": "Taquilla web" } },
+    "db": { "kind": "sql", "at": [3.7, 3.7], "name": { "en": "Lift passes", "es": "Pases" } },
+    "snow": { "kind": "micro", "gl": "waves", "at": [7.4, 0], "name": { "en": "Snow", "es": "Nieve" } },
+    "old": { "kind": "cache", "gl": "notes", "at": [3.7, -3.7], "name": { "en": "Kept report", "es": "Parte guardado" } }
+  },
+  "wires": { "skiers-app": [], "app-db": [], "app-snow": [], "app-old": [] },
+  "states": {
+    "calm": { "show": ["skiers", "app", "db", "snow"], "flows": ["skiers-app 1500", "app-db 1500", "app-snow 1500"] },
+    "stuck": { "show": ["skiers", "app", "db", "snow"], "parts": { "skiers": { "people": 9 }, "app": "hot", "snow": "down" }, "flows": ["skiers-app 1500 fail", "app-snow 200 ask slow"], "queues": { "app": 9 }, "calls": [{ "at": "snow", "t": { "en": "says nothing", "es": "no dice nada" }, "c": "bad" }, { "at": "app", "t": { "en": "all hands wait", "es": "todos esperan" }, "c": "bad" }] },
+    "limit": { "show": ["skiers", "app", "db", "snow"], "parts": { "skiers": { "people": 9 }, "app": "hot", "snow": "down" }, "flows": ["skiers-app 1500", "app-db 1260", "app-snow 1260 fail"], "queues": { "app": 6 }, "calls": [{ "at": "snow", "t": { "en": "200 ms, each time", "es": "200 ms cada vez" }, "c": "warn" }] },
+    "open": { "show": ["skiers", "app", "db", "snow"], "wires": ["skiers-app", "app-db", "app-snow dim"], "parts": { "snow": "down" }, "flows": ["skiers-app 1500", "app-db 1500"], "calls": [{ "at": "app", "t": { "en": "breaker open", "es": "cortado" }, "c": "ok" }] },
+    "kept": { "wires": ["skiers-app", "app-db", "app-snow dim", "app-old"], "parts": { "snow": "down", "old": "new" }, "flows": ["skiers-app 1500", "app-db 1500", "app-old 1500"], "calls": [{ "at": "old", "t": { "en": "snow at 8:00", "es": "nieve a las 8:00" }, "c": "note" }] },
+    "trial": { "wires": ["skiers-app", "app-db", "app-snow dash", "app-old"], "parts": { "snow": "down" }, "flows": [{ "trip": ["app", "snow", "app"], "stay": { "snow": 1.2 }, "rest": 1 }], "calls": [{ "at": "snow", "t": { "en": "one call: well?", "es": "una prueba: ¿ya?" }, "c": "note" }] },
+    "closed": { "wires": ["skiers-app", "app-db", "app-snow", "app-old dim"], "parts": { "old": "faint" }, "flows": ["skiers-app 1500", "app-db 1500", "app-snow 1500"], "calls": [{ "at": "snow", "t": { "en": "it answers", "es": "ya responde" }, "c": "ok" }] },
+    "needed": { "show": ["skiers", "app", "db", "snow"], "wires": ["skiers-app", "app-db dim", "app-snow dim"], "parts": { "skiers": { "people": 9 }, "snow": "down", "db": "faint" }, "flows": ["skiers-app 1500 ask", "skiers-app 1500 answer back red"], "calls": [{ "at": "app", "t": { "en": "a quick no", "es": "un no rápido" }, "c": "warn" }] }
+  }
+}

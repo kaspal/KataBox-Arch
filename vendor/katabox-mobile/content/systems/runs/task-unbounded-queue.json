@@ -1,0 +1,56 @@
+{
+  "about": "Arch's incident as a shop for concert tickets: 100 orders a second, 2 web servers, a RabbitMQ queue that holds 10 million, 2 workers with 8 orders at a time and 100 ms each: 160 orders a second. A famous band: 500 orders a second for 30 s, from 20 s to 50 s of 240. The waits are from the order to the finished ticket, over the whole run. The calm runs are a normal evening and give the cost.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "before": {
+      "design": "outages/unbounded-queue/as_it_was",
+      "traffic": "outages/unbounded-queue#incident",
+      "result": {"p50":50290,"p95":79300,"p99":82500,"errors":0,"rps":149.4,"cost":350,"done":{"p50":50290,"p95":79300,"p99":82500},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.007008,"queue":0,"drops":0,"rps":149.4,"cost":140},"queue":{"busy":0,"queue":11040,"drops":0,"rps":149.4,"cost":70},"workers":{"busy":0.9786,"queue":0,"drops":0,"rps":147.2,"cost":140}}}
+    },
+    "web": {
+      "design": "outages/unbounded-queue/as_it_was",
+      "change": {"app":{"instances":6}},
+      "traffic": "outages/unbounded-queue#incident",
+      "result": {"p50":50290,"p95":79300,"p99":82500,"errors":0,"rps":149.4,"cost":630,"done":{"p50":50290,"p95":79300,"p99":82500},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.002336,"queue":0,"drops":0,"rps":149.4,"cost":420},"queue":{"busy":0,"queue":11040,"drops":0,"rps":149.4,"cost":70},"workers":{"busy":0.9786,"queue":0,"drops":0,"rps":147.2,"cost":140}}}
+    },
+    "cap": {
+      "design": "outages/unbounded-queue/as_it_was",
+      "change": {"queue":{"max_depth":3000}},
+      "traffic": "outages/unbounded-queue#incident",
+      "result": {"p50":3403,"p95":22770,"p99":23230,"errors":0.2242,"rps":115.9,"cost":350,"done":{"p50":3403,"p95":22770,"p99":23230},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.007008,"queue":0,"drops":0,"rps":149.4,"cost":140},"queue":{"busy":0,"queue":3000,"drops":8043,"rps":115.9,"cost":70},"workers":{"busy":0.8671,"queue":0,"drops":0,"rps":115.9,"cost":140}}}
+    },
+    "six": {
+      "design": "outages/unbounded-queue/as_it_was",
+      "change": {"workers":{"instances":6}},
+      "traffic": "outages/unbounded-queue#incident",
+      "result": {"p50":212.7,"p95":6805,"p99":7513,"errors":0,"rps":149.4,"cost":630,"done":{"p50":212.7,"p95":6805,"p99":7513},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.007008,"queue":0,"drops":0,"rps":149.4,"cost":140},"queue":{"busy":0,"queue":3093,"drops":0,"rps":149.4,"cost":70},"workers":{"busy":0.3735,"queue":0,"drops":0,"rps":149.4,"cost":420}}}
+    },
+    "both": {
+      "design": "outages/unbounded-queue/fixed",
+      "traffic": "outages/unbounded-queue#incident",
+      "result": {"p50":196.5,"p95":7817,"p99":7817,"errors":0.03909,"rps":143.6,"cost":554.8,"done":{"p50":196.5,"p95":7817,"p99":7817},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.007008,"queue":0,"drops":0,"rps":149.4,"cost":140},"queue":{"busy":0,"queue":3000,"drops":1402,"rps":143.6,"cost":70},"workers":{"busy":0.4382,"queue":0,"drops":0,"rps":143.6,"cost":344.8}}}
+    },
+    "calmbefore": {
+      "design": "outages/unbounded-queue/as_it_was",
+      "traffic": "outages/unbounded-queue#normal",
+      "result": {"p50":112.9,"p95":292,"p99":425.4,"errors":0,"rps":98.47,"cost":350,"done":{"p50":112.9,"p95":292,"p99":425.4},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.004572,"queue":0,"drops":0,"rps":98.47,"cost":140},"queue":{"busy":0,"queue":16,"drops":0,"rps":98.47,"cost":70},"workers":{"busy":0.7445,"queue":0,"drops":0,"rps":98.47,"cost":140}}}
+    },
+    "calmweb": {
+      "design": "outages/unbounded-queue/as_it_was",
+      "change": {"app":{"instances":6}},
+      "traffic": "outages/unbounded-queue#normal",
+      "result": {"p50":112.9,"p95":292,"p99":425.4,"errors":0,"rps":98.47,"cost":630,"done":{"p50":112.9,"p95":292,"p99":425.4},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.001524,"queue":0,"drops":0,"rps":98.47,"cost":420},"queue":{"busy":0,"queue":16,"drops":0,"rps":98.47,"cost":70},"workers":{"busy":0.7445,"queue":0,"drops":0,"rps":98.47,"cost":140}}}
+    },
+    "calmsix": {
+      "design": "outages/unbounded-queue/as_it_was",
+      "change": {"workers":{"instances":6}},
+      "traffic": "outages/unbounded-queue#normal",
+      "result": {"p50":108.5,"p95":286.3,"p99":417.1,"errors":0,"rps":98.47,"cost":630,"done":{"p50":108.5,"p95":286.3,"p99":417.1},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.004572,"queue":0,"drops":0,"rps":98.47,"cost":140},"queue":{"busy":0,"queue":1,"drops":0,"rps":98.47,"cost":70},"workers":{"busy":0.2482,"queue":0,"drops":0,"rps":98.47,"cost":420}}}
+    },
+    "calmboth": {
+      "design": "outages/unbounded-queue/fixed",
+      "traffic": "outages/unbounded-queue#normal",
+      "result": {"p50":108.5,"p95":286.3,"p99":425.4,"errors":0,"rps":98.47,"cost":474.4,"done":{"p50":108.5,"p95":286.3,"p99":425.4},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.004572,"queue":0,"drops":0,"rps":98.47,"cost":140},"queue":{"busy":0,"queue":6,"drops":0,"rps":98.47,"cost":70},"workers":{"busy":0.4333,"queue":0,"drops":0,"rps":98.47,"cost":264.4}}}
+    }
+  }
+}

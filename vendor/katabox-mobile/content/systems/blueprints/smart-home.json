@@ -1,0 +1,297 @@
+{
+ "version": 1,
+ "title": {
+  "en": "Is the iron off?",
+  "es": "¿Está apagada la plancha?"
+ },
+ "line": {
+  "en": "Plugs and lamps that listen from far away",
+  "es": "Enchufes y lámparas que obedecen de lejos"
+ },
+ "given": {
+  "2": "seconds the home networks take longer in slow3",
+  "3": "server, broker, database",
+  "4": "databases for commands in the run s5",
+  "5": "brokers in the run s4",
+  "6": "server, broker, database, queue, 2 workers",
+  "8": "servers for readings in the run s5",
+  "18": "balancer, server for taps, server for readings, 5 brokers, 2 databases, queue, 4 workers, 3 databases for readings",
+  "30": "databases for readings in the run s5; also million devices",
+  "40": "brokers in the run s5",
+  "132": "balancer, 4 servers for taps, 8 for readings, 40 brokers, 4 databases and their 4 copies, queue, 40 workers, 30 databases for readings",
+  "5000": "readings a second: 3 million devices, one every 10 minutes",
+  "19:00": "an hour many people choose for their lamps"
+ },
+ "notes": "The simulator sends a command to the device as a call to the outside; the picture lets it run through the broker, as it does in truth. The number of databases for readings follows from the number of devices, not from their load.",
+ "sizes": [
+  {
+   "at": "100",
+   "scene": "one",
+   "title": {
+    "en": "A question from the bus",
+    "es": "Una pregunta desde el autobús"
+   },
+   "body": {
+    "en": "Bruno sits on the bus and wonders about the iron. Its plug keeps a line open to our server. His phone asks there, and one tap switches the plug off.",
+    "es": "Bruno va en el autobús y duda de la plancha. Su enchufe tiene una línea abierta con nuestro servidor. El móvil pregunta allí, y con un toque se apaga el enchufe."
+   },
+   "tip": {
+    "en": "The button on the plug must work without us. Nobody should need the internet to get light.",
+    "es": "El botón del enchufe debe funcionar sin nosotros. Para tener luz no debería hacer falta internet."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "33 / min",
+      "es": "33 / min"
+     },
+     "source": "sum: 300 devices, one reading in 10 minutes, and 100 homes x 16 taps x 3 / 1440 minutes"
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "1",
+      "es": "1"
+     },
+     "source": "counted in the design: one server"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s1.cost",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "at": "10K",
+   "scene": "confirmed",
+   "title": {
+    "en": "“Sent” does not mean “off”",
+    "es": "«Enviado» no es «apagado»"
+   },
+   "body": {
+    "en": "The app said “off”, but the plug had lost its wifi. Now a database notes each command, and “off” appears only when the plug confirms it. A broker holds the lines of all devices.",
+    "es": "La app decía «apagado», pero el enchufe no tenía wifi. Ahora una base apunta cada orden, y «apagado» sale solo cuando el enchufe lo confirma. Un bróker sostiene las líneas."
+   },
+   "tip": {
+    "en": "What can wait: more of anything. The server is {s2.api.busy} busy.",
+    "es": "Lo que puede esperar: todo lo demás. El servidor está ocupado al {s2.api.busy}."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s2.rps} / s",
+      "es": "{s2.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "3",
+      "es": "3"
+     },
+     "source": "counted in the design: server, broker, database"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s2.cost",
+     "tone": "note"
+    }
+   ],
+   "why": "The old server would carry the requests. The reason is that nobody knew whether a command had arrived."
+  },
+  {
+   "at": "100K",
+   "scene": "queue",
+   "title": {
+    "en": "Slow wifi stops everybody",
+    "es": "Un wifi lento los para a todos"
+   },
+   "body": {
+    "en": "One evening the home networks take 2 s longer. The server waits for each plug, and {slow3.errors} of requests fail. Now it puts commands in a queue, and workers do the waiting.",
+    "es": "Una noche, las redes de las casas tardan 2 s más. El servidor espera a cada enchufe y falla el {slow3.errors} de las peticiones. Ahora deja las órdenes en una cola, y esperan los trabajadores."
+   },
+   "tip": {
+    "en": "Let old commands expire. Nobody wants the lamp to go on two hours after the tap.",
+    "es": "Deja caducar las órdenes viejas. Nadie quiere que la lámpara se encienda dos horas después."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s3.rps} / s",
+      "es": "{s3.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "6",
+      "es": "6"
+     },
+     "source": "counted in the design: server, broker, database, queue, 2 workers"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s3.cost",
+     "tone": "note"
+    }
+   ],
+   "why": "On a normal evening the old design holds. When the home networks are slow it fails (run slow3), the new one does not (kept3)."
+  },
+  {
+   "at": "1M",
+   "scene": "brokers",
+   "title": {
+    "en": "Three million plugs and lamps",
+    "es": "Tres millones de aparatos"
+   },
+   "body": {
+    "en": "One broker holds a million lines, and three million devices call. So there are five. The readings, 5,000 a second, get their own server and 3 databases made for numbers over time.",
+    "es": "Un bróker sostiene un millón de líneas, y llaman tres millones de aparatos. Ahora hay cinco. Las lecturas, 5000 por segundo, tienen servidor propio y 3 bases para números en el tiempo."
+   },
+   "tip": {
+    "en": "The balancer is there for updates: the new server starts, then the old one stops.",
+    "es": "El balanceador sirve para actualizar: arranca el servidor nuevo y luego para el viejo."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s4.rps} / s",
+      "es": "{s4.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "18",
+      "es": "18"
+     },
+     "source": "counted in the design: balancer, server for taps, server for readings, 5 brokers, 2 databases, queue, 4 workers, 3 databases for readings"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s4.cost",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "at": "10M",
+   "scene": "many",
+   "title": {
+    "en": "Ten times the homes, the same plan",
+    "es": "Más casas, el mismo plano"
+   },
+   "body": {
+    "en": "Nothing new is needed, only more: 40 brokers for 30 million lines, 30 databases for the readings. The commands are split by home, so that each home lives in one of 4 databases.",
+    "es": "No hace falta nada nuevo, solo más: 40 brókeres para 30 millones de líneas y 30 bases para las lecturas. Las órdenes se reparten por casa: cada una vive en una de 4 bases."
+   },
+   "tip": {
+    "en": "Many timers say 19:00. Let each device keep the clock, or all commands leave in one second.",
+    "es": "Muchos temporizadores dicen 19:00. Que cada aparato lleve la hora, o saldrá todo a la vez."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s5.rps} / s",
+      "es": "{s5.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "132",
+      "es": "132"
+     },
+     "source": "counted in the design: balancer, 4 servers for taps, 8 for readings, 40 brokers, 4 databases and their 4 copies, queue, 40 workers, 30 databases for readings"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s5.cost",
+     "tone": "note"
+    }
+   ]
+  }
+ ],
+ "links": {
+  "lessons": [
+   "live-updates",
+   "queues",
+   "timeouts-and-retries"
+  ],
+  "practice": [
+   "reconnect-storm",
+   "who-feeds-the-cat",
+   "pan-on-the-stove"
+  ],
+  "parts": [
+   "mqtt",
+   "tsdb",
+   "queue"
+  ],
+  "guides": [
+   "polling-or-open-line",
+   "sync-or-async"
+  ]
+ }
+}

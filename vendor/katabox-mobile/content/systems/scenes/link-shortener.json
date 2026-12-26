@@ -1,0 +1,40 @@
+{
+  "parts": {
+    "maker": { "kind": "client", "at": [0, 0], "name": { "en": "Pablo", "es": "Pablo" } },
+    "walkers": { "kind": "client", "at": [0, 3.7], "name": { "en": "Passers-by", "es": "Paseantes" } },
+    "page": { "kind": "external", "gl": "browser", "at": [0, 7.4], "name": { "en": "Parrot page", "es": "El loro" }, "tap": false },
+    "app": { "kind": "app", "at": [3.7, 3.7], "name": { "en": "Servers", "es": "Servidores" } },
+    "db": { "kind": "sql", "at": [7.6, 3.7], "name": { "en": "Links", "es": "Enlaces" } },
+    "cache": { "kind": "cache", "at": [3.7, 0], "name": { "en": "Cache", "es": "Caché" } },
+    "clicks": { "kind": "stream", "at": [3.7, 7.4], "name": { "en": "Clicks", "es": "Clics" } },
+    "count": { "kind": "streamproc", "at": [7.6, 7.4], "name": { "en": "Counter", "es": "Suma" } }
+  },
+  "wires": { "maker-app": [[1.85, 0], [1.85, 3.7]], "walkers-app": [], "walkers-page": [], "app-db": [], "app-cache": [], "app-clicks": [], "clicks-count": [], "count-db": [] },
+  "states": {
+    "long": { "show": ["maker", "walkers", "page"], "wires": ["walkers-page dash"], "parts": { "maker": { "people": 1 }, "walkers": { "people": 5 } },
+      "calls": [{ "at": "walkers", "t": { "en": "too long to type", "es": "muy larga" }, "c": "bad" }, { "at": "page", "t": { "en": "100 characters", "es": "100 caracteres" }, "c": "warn" }] },
+    "pair": { "show": ["maker", "walkers", "page", "app", "db"], "wires": ["maker-app", "walkers-page dim", "app-db"], "parts": { "maker": { "people": 1 }, "walkers": "faint", "page": "faint", "app": { "name": { "en": "One server", "es": "Un servidor" } } },
+      "flows": [{ "trip": ["maker", "app", "db", "app", "maker"], "stay": { "app": 0.3, "db": 0.9 } }],
+      "calls": [{ "at": "db", "t": { "en": "k7Qx2a", "es": "k7Qx2a" }, "c": "ok" }] },
+    "follow": { "show": ["maker", "walkers", "page", "app", "db"], "wires": ["maker-app dim", "walkers-app", "walkers-page", "app-db"], "parts": { "maker": { "mood": "faint", "people": 1 }, "walkers": { "people": 1, "gl": "phone", "name": { "en": "Eva's phone", "es": "Móvil de Eva" } }, "app": { "name": { "en": "One server", "es": "Un servidor" } } },
+      "flows": [{ "trip": ["walkers", "app", "db", "app", "walkers", "page", "walkers"], "stay": { "db": 0.5, "app": 0.15, "walkers": 0.5, "page": 0.8 } }],
+      "calls": [{ "at": "app", "t": { "en": "“go there”", "es": "«ve allí»" }, "c": "ok" }] },
+    "signs": { "show": ["maker", "walkers", "page", "app", "db"], "wires": ["maker-app", "walkers-page dim", "app-db dim"], "parts": { "maker": { "people": 1 }, "walkers": "faint", "page": "faint", "db": "faint", "app": { "name": { "en": "One server", "es": "Un servidor" } } },
+      "calls": [{ "at": "app", "t": { "en": "_ _ _ _ _ _ ?", "es": "¿_ _ _ _ _ _?" }, "c": "note" }] },
+    "blocks": { "show": ["maker", "walkers", "page", "app", "db"], "wires": ["maker-app", "walkers-page dim", "app-db"], "parts": { "maker": { "people": 5, "name": { "en": "Pablo and others", "es": "Pablo y otros" } }, "walkers": "faint", "page": "faint" },
+      "flows": ["maker-app 200", "app-db 200"],
+      "calls": [{ "at": "app", "t": { "en": "my own block", "es": "mi propio bloque" }, "c": "ok" }] },
+    "tv": { "show": ["maker", "walkers", "page", "app", "db"], "wires": ["maker-app", "walkers-app", "walkers-page", "app-db"], "parts": { "maker": { "people": 1 }, "walkers": { "people": 9 }, "app": { "mood": "hot", "name": { "en": "4 servers", "es": "4 servidores" } }, "db": "hot" },
+      "flows": ["walkers-app 45600", "walkers-app 20000 fail", "app-db 15470 slow"], "queues": { "db": 6, "app": 6 },
+      "calls": [{ "at": "db", "t": { "en": "{tv.db.busy} busy", "es": "{tv.db.busy} ocupada" }, "c": "bad" }] },
+    "cache": { "show": ["maker", "walkers", "page", "app", "db", "cache"], "parts": { "maker": { "people": 1 }, "walkers": { "people": 9 }, "app": { "mood": "hot", "name": { "en": "4 servers", "es": "4 servidores" } }, "cache": "new" },
+      "flows": ["walkers-app 45600", "walkers-app 9000 fail", "walkers-page 30000", "app-cache 31940", "app-db 1794"], "queues": { "app": 6 },
+      "calls": [{ "at": "app", "t": { "en": "{cache.app.busy} busy", "es": "{cache.app.busy} ocupados" }, "c": "bad" }, { "at": "db", "t": { "en": "{cache.db.busy} busy", "es": "{cache.db.busy} ocupada" }, "c": "ok" }] },
+    "eight": { "show": ["maker", "walkers", "page", "app", "db", "cache"], "parts": { "maker": { "people": 1 }, "walkers": { "people": 9 }, "app": { "name": { "en": "8 servers", "es": "8 servidores" } } },
+      "flows": ["walkers-app 45600", "walkers-page 45600", "app-cache 45820", "app-db 2566"],
+      "calls": [{ "at": "app", "t": { "en": "{servers.app.busy} busy", "es": "{servers.app.busy} ocupados" }, "c": "ok" }] },
+    "count": { "wires": ["maker-app", "walkers-app", "walkers-page", "app-cache", "app-db", "app-clicks", "clicks-count", "count-db"], "parts": { "maker": { "people": 1 }, "walkers": { "people": 9 }, "app": { "name": { "en": "8 servers", "es": "8 servidores" } }, "clicks": "new", "count": "new" },
+      "flows": ["walkers-app 45600", "app-cache 45820", "app-clicks 45600 copy", "clicks-count 45600 copy", "count-db 2 copy"],
+      "calls": [{ "at": "count", "t": { "en": "+ 912", "es": "+ 912" }, "c": "ok" }] }
+  }
+}

@@ -1,0 +1,238 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    0
+   ],
+   "people": 6,
+   "name": {
+    "en": "Parents",
+    "es": "Familias"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.7,
+    0
+   ],
+   "name": {
+    "en": "Kindergarten app",
+    "es": "Guardería"
+   }
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    7.4,
+    0
+   ]
+  },
+  "gap": {
+   "kind": "slot",
+   "at": [
+    3.7,
+    3.7
+   ],
+   "tap": false,
+   "name": {
+    "en": "Empty place",
+    "es": "Hueco"
+   }
+  },
+  "object": {
+   "kind": "object",
+   "name": { "en": "Objects", "es": "Objetos" },
+   "at": [
+    3.7,
+    3.7
+   ]
+  },
+  "cache": {
+   "kind": "cache",
+   "at": [
+    3.7,
+    3.7
+   ]
+  },
+  "copy": {
+   "kind": "sql",
+   "at": [
+    3.7,
+    3.7
+   ],
+   "name": {
+    "en": "Copy",
+    "es": "Copia"
+   }
+  }
+ },
+ "wires": {
+  "users-app": [],
+  "app-db": [],
+  "app-gap": [],
+  "app-object": [],
+  "app-cache": [],
+  "app-copy": [],
+  "db-copy": [
+   [
+    7.4,
+    3.7
+   ]
+  ]
+ },
+ "states": {
+  "ask": {
+   "show": [
+    "users",
+    "app",
+    "db",
+    "gap"
+   ],
+   "wires": [
+    "users-app",
+    "app-db",
+    "app-gap dash"
+   ],
+   "parts": {
+    "db": "hot"
+   },
+   "flows": [
+    "users-app 90 slow",
+    "users-app 170 fail",
+    "app-db 90 big slow"
+   ],
+   "queues": {
+    "db": 6
+   },
+   "calls": [
+    {
+     "at": "db",
+     "t": {
+      "en": "5 MB, and 5 more",
+      "es": "5 MB, y otros 5"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "object": {
+   "show": [
+    "users",
+    "app",
+    "db",
+    "object"
+   ],
+   "wires": [
+    "users-app",
+    "app-db",
+    "app-object"
+   ],
+   "parts": {
+    "object": "new"
+   },
+   "flows": [
+    "users-app 260",
+    "app-db 260 fast",
+    "app-object 260 big"
+   ],
+   "calls": [
+    {
+     "at": "object",
+     "t": {
+      "en": "all scans",
+      "es": "todos"
+     },
+     "c": "ok"
+    },
+    {
+     "at": "db",
+     "t": {
+      "en": "one short line",
+      "es": "una línea corta"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "cache": {
+   "show": [
+    "users",
+    "app",
+    "db",
+    "cache"
+   ],
+   "wires": [
+    "users-app",
+    "app-db",
+    "app-cache"
+   ],
+   "parts": {
+    "cache": "new",
+    "db": "hot"
+   },
+   "flows": [
+    "users-app 100 slow",
+    "users-app 160 fail",
+    "app-cache 200 ask",
+    "app-db 90 big slow"
+   ],
+   "queues": {
+    "db": 6
+   },
+   "calls": [
+    {
+     "at": "cache",
+     "t": {
+      "en": "rarely have it",
+      "es": "casi nunca está"
+     },
+     "c": "warn"
+    },
+    {
+     "at": "db",
+     "t": {
+      "en": "still full",
+      "es": "sigue llena"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "copy": {
+   "show": [
+    "users",
+    "app",
+    "db",
+    "copy"
+   ],
+   "wires": [
+    "users-app",
+    "app-db",
+    "app-copy",
+    "db-copy"
+   ],
+   "parts": {
+    "copy": "new"
+   },
+   "flows": [
+    "users-app 260 slow",
+    "app-db 150 big slow",
+    "app-copy 100 big slow",
+    "db-copy 50 copy big"
+   ],
+   "calls": [
+    {
+     "at": "copy",
+     "t": {
+      "en": "I carry it all too",
+      "es": "yo también cargo"
+     },
+     "c": "warn"
+    }
+   ]
+  }
+ }
+}

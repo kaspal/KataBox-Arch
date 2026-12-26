@@ -1,0 +1,65 @@
+{
+ "version": 1,
+ "kind": "finish",
+ "module": "around-the-world",
+ "title": {
+  "en": "Two shops, one address",
+  "es": "Dos tiendas, una dirección"
+ },
+ "line": {
+  "en": "Readers in Lima who shop in Madrid by mistake",
+  "es": "Lectores de Lima que compran en Madrid sin querer"
+ },
+ "notes": "From Arch's guide page on DNS (answers by place). Nothing measured.",
+ "ask": {
+  "scene": "ask",
+  "body": {
+   "en": "A bookshop has servers in Lima and in Madrid, and one web address. All readers end up in Madrid, also those from Lima. What sends each to the nearest?",
+   "es": "Una librería tiene servidores en Lima y en Madrid, y una sola dirección web. Todos acaban en Madrid, también los de Lima. ¿Qué lleva a cada uno al más cercano?"
+  }
+ },
+ "options": [
+  {
+   "part": "lb",
+   "scene": "lb",
+   "verdict": "same",
+   "after": {
+    "en": "It chooses among servers once you have reached it. It stands in Madrid, so the readers from Lima have crossed the ocean already.",
+    "es": "Elige servidor cuando ya has llegado hasta él. Está en Madrid, así que los de Lima ya han cruzado el océano."
+   }
+  },
+  {
+   "part": "cdn",
+   "scene": "cdn",
+   "verdict": "helps",
+   "after": {
+    "en": "The covers now come from near by, in Lima too. But every search and every order still travels to Madrid.",
+    "es": "Ahora las portadas salen de cerca, también en Lima. Pero cada búsqueda y cada pedido sigue viajando a Madrid."
+   }
+  },
+  {
+   "part": "dns",
+   "scene": "dns",
+   "verdict": "fits",
+   "after": {
+    "en": "Before the first click a phone asks where the shop is. DNS gives Lima the address in Lima, and then it is out of the way.",
+    "es": "Antes del primer clic, el móvil pregunta dónde está la tienda. El DNS le da a Lima la dirección de Lima, y ya no estorba."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "many-regions",
+   "closer-to-people"
+  ],
+  "practice": [
+   "across-the-ocean",
+   "dns-ttl-failover"
+  ],
+  "parts": [
+   "dns",
+   "lb",
+   "cdn"
+  ]
+ }
+}

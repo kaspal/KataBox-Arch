@@ -1,0 +1,24 @@
+{
+  "about": "A hotel site gets 2,000 requests a second on 16 servers: 4 of 5 look at rooms, 1 of 5 books one. The database takes about 5 ms. A booking also asks the card service: 300 ms for a typical answer, and 1,500 ms more on the bad day.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "day": {"peak_rps":2000,"duration_s":60,"externals":[{"name":"payment","median_ms":300,"p99_ms":1500}],"request_types":[{"id":"look","share":0.8,"route":["edge?","compute","datastore"],"key_space":50000},{"id":"book","share":0.2,"route":["edge?","compute","datastore:write","external:payment"],"key_space":50000}]}
+  },
+  "runs": {
+    "plain": {
+      "design": {"parts":{"client":"client:web","lb":"lb:aws_alb","app":"app:go instances=16","db":"sql:postgresql"},"wires":["client>lb:http","lb>app:http","app>db:query"]},
+      "traffic": "day",
+      "result": {"p50":17.55,"p95":498.4,"p99":958.1,"errors":0.000008303,"rps":2007,"cost":1405,"types":{"look":{"p50":15.58,"p95":28.79,"p99":38.74,"errors":0,"requests":96270},"book":{"p50":316.1,"p95":958.1,"p99":1511,"errors":0.00004136,"requests":24180}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.000112,"queue":0,"drops":0,"rps":2007,"cost":25},"app":{"busy":0.1768,"queue":0,"drops":0,"rps":2007,"cost":1120},"db":{"busy":0.1296,"queue":0,"drops":0,"rps":2007,"cost":260}}}
+    },
+    "calm": {
+      "design": {"parts":{"client":"client:web","lb":"lb:aws_alb","app":"app:go instances=16","db":"sql:postgresql","metrics":"metrics:prometheus_grafana","logs":"logs:elk","traces":"tracing:jaeger"},"wires":["client>lb:http","lb>app:http","app>db:query","app>metrics:http","app>logs:http","app>traces:http"]},
+      "traffic": "day",
+      "result": {"p50":17.55,"p95":498.4,"p99":958.1,"errors":0.000008303,"rps":2007,"cost":1735,"types":{"look":{"p50":15.58,"p95":28.79,"p99":38.74,"errors":0,"requests":96270},"book":{"p50":316.1,"p95":958.1,"p99":1511,"errors":0.00004136,"requests":24180}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.000112,"queue":0,"drops":0,"rps":2007,"cost":25},"app":{"busy":0.1768,"queue":0,"drops":0,"rps":2007,"cost":1120},"db":{"busy":0.1296,"queue":0,"drops":0,"rps":2007,"cost":260},"metrics":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":100},"logs":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":150},"traces":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":80}}}
+    },
+    "slow": {
+      "design": {"parts":{"client":"client:web","lb":"lb:aws_alb","app":"app:go instances=16","db":"sql:postgresql","metrics":"metrics:prometheus_grafana","logs":"logs:elk","traces":"tracing:jaeger"},"wires":["client>lb:http","lb>app:http","app>db:query","app>metrics:http","app>logs:http","app>traces:http"]},
+      "traffic": {"use":"day","chaos":[{"external":{"name":"payment","at":0,"for":60,"add_ms":1500}}]},
+      "result": {"p50":17.55,"p95":1994,"p99":2430,"errors":0.00002491,"rps":2007,"cost":1735,"types":{"look":{"p50":15.58,"p95":28.79,"p99":38.74,"errors":0,"requests":96270},"book":{"p50":1806,"p95":2430,"p99":3022,"errors":0.0001241,"requests":24180}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.000112,"queue":0,"drops":0,"rps":2007,"cost":25},"app":{"busy":0.7561,"queue":0,"drops":0,"rps":2007,"cost":1120},"db":{"busy":0.1296,"queue":0,"drops":0,"rps":2007,"cost":260},"metrics":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":100},"logs":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":150},"traces":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":80}}}
+    }
+  }
+}

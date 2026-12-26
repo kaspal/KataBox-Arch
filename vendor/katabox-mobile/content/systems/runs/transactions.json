@@ -1,0 +1,30 @@
+{
+  "about": "A theatre sells seats: 300 bookings a second for a minute. Each one first reads whether the seat is free and then writes. One booking in five goes for the same 10 best seats. For the lock: one row that every booking must hold, so the database works on 1 at a time; 3 bookings a second. Holding it while the bank answers takes 300 ms (our assumption), without the bank 5 ms.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "opening": {"peak_rps":300,"duration_s":60,"request_types":[{"id":"book","share":1,"route":["compute","datastore","datastore:write"],"key_space":100000,"contended":{"keys":10,"share":0.2}}]},
+    "row": {"peak_rps":3,"duration_s":120,"request_types":[{"id":"book","share":1,"route":["compute","datastore:write"],"key_space":1}]}
+  },
+  "runs": {
+    "race": {
+      "design": {"parts":{"client":"client:web","app":"app:go instances=2","db":"sql:postgresql"},"wires":["client>app:http","app>db:query"]},
+      "traffic": "opening",
+      "result": {"p50":20.97,"p95":37.98,"p99":50.12,"errors":0,"rps":299.7,"cost":400,"conflicts":275,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.04994,"queue":0,"drops":0,"rps":299.7,"cost":140},"db":{"busy":0.03873,"queue":0,"drops":0,"rps":599.4,"cost":260}}}
+    },
+    "safe": {
+      "design": {"parts":{"client":"client:web","app":"app:go instances=2","db":"sql:postgresql conditional_writes=true"},"wires":["client>app:http","app>db:query"]},
+      "traffic": "opening",
+      "result": {"p50":20.97,"p95":37.98,"p99":50.12,"errors":0,"rps":299.7,"cost":400,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.04994,"queue":0,"drops":0,"rps":299.7,"cost":140},"db":{"busy":0.03873,"queue":0,"drops":0,"rps":599.4,"cost":260}}}
+    },
+    "long": {
+      "design": {"parts":{"client":"client:web","app":"app:go instances=2","db":"sql:postgresql concurrency=1 service_ms=300"},"wires":["client>app:http","app>db:query"]},
+      "traffic": "row",
+      "result": {"p50":3336,"p95":4860,"p99":4957,"errors":0.1229,"rps":2.558,"cost":400,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.07329,"queue":0,"drops":0,"rps":2.917,"cost":140},"db":{"busy":0.9638,"queue":16,"drops":3,"rps":2.8,"cost":260}}}
+    },
+    "brief": {
+      "design": {"parts":{"client":"client:web","app":"app:go instances=2","db":"sql:postgresql concurrency=1 service_ms=5"},"wires":["client>app:http","app>db:query"]},
+      "traffic": "row",
+      "result": {"p50":13.3,"p95":26.07,"p99":29.36,"errors":0,"rps":2.917,"cost":400,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.0003,"queue":0,"drops":0,"rps":2.917,"cost":140},"db":{"busy":0.01736,"queue":1,"drops":0,"rps":2.917,"cost":260}}}
+    }
+  }
+}

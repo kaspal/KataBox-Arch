@@ -1,0 +1,22 @@
+{
+  "parts": {
+    "buyers": { "kind": "client", "at": [0, 0], "name": { "en": "Buyers", "es": "Clientes" } },
+    "bots": { "kind": "client", "gl": "device", "at": [0, 3.7], "name": { "en": "10 machines", "es": "10 máquinas" } },
+    "door": { "kind": "ratelimit", "at": [3.7, 0], "name": { "en": "Guard", "es": "Portero" } },
+    "waf": { "kind": "waf", "at": [3.7, 3.7], "name": { "en": "Firewall", "es": "Firewall" } },
+    "shop": { "kind": "app", "at": [3.7, 7.4], "name": { "en": "Flower shop", "es": "Floristería" } },
+    "db": { "kind": "sql", "at": [7.4, 7.4], "name": { "en": "Orders", "es": "Pedidos" } }
+  },
+  "wires": { "buyers-shop": [], "bots-shop": [[0, 7.4]], "buyers-door": [], "bots-door": [[1.8, 3.7], [1.8, 0]], "door-shop": [], "door-waf": [], "waf-shop": [], "shop-db": [] },
+  "states": {
+    "calm": { "show": ["buyers", "shop", "db"], "parts": { "buyers": { "at": [3.7, 3.7], "people": 9 } }, "flows": ["buyers-shop 1500", "shop-db 1500"] },
+    "flood": { "show": ["buyers", "bots", "shop", "db"], "parts": { "buyers": { "at": [3.7, 3.7], "people": 9 }, "shop": "hot" }, "wires": ["buyers-shop", "bots-shop", "shop-db"], "flows": ["buyers-shop 750", "buyers-shop 750 fail", "bots-shop 18000 orange ask", "shop-db 9400"], "calls": [{ "at": "shop", "t": { "en": "full", "es": "lleno" }, "c": "bad" }, { "at": "buyers", "t": { "en": "half turned away", "es": "la mitad, fuera" }, "c": "bad" }] },
+    "big": { "show": ["buyers", "bots", "shop", "db"], "parts": { "buyers": { "at": [3.7, 3.7], "people": 9 }, "db": "hot" }, "wires": ["buyers-shop", "bots-shop", "shop-db"], "flows": ["buyers-shop 1200", "buyers-shop 300 fail", "bots-shop 18000 orange ask", "shop-db 15600"], "queues": { "db": 9 }, "calls": [{ "at": "shop", "t": { "en": "8 servers", "es": "8 servidores" }, "c": "note" }, { "at": "db", "t": { "en": "{big.db.busy} busy", "es": "{big.db.busy} ocupada" }, "c": "bad" }] },
+    "door": { "show": ["buyers", "bots", "door", "shop", "db"], "parts": { "buyers": { "people": 9 } }, "wires": ["buyers-door", "bots-door", "door-shop", "shop-db"], "flows": ["buyers-door 1500", "bots-door 18000 fail", "door-shop 1700", "shop-db 1700"], "calls": [{ "at": "door", "t": { "en": "20 a second each", "es": "20/s cada uno" }, "c": "ok" }] },
+    "trick": { "show": ["buyers", "bots", "door", "shop", "db"], "parts": { "buyers": { "mood": "faint" }, "bots": { "name": { "en": "1 machine", "es": "1 máquina" } }, "shop": "hot" }, "wires": ["buyers-door dim", "bots-door", "door-shop", "shop-db"], "flows": [{ "trip": ["bots", "door", "shop", "db", "shop"], "f": "orange", "stay": { "door": 0.3, "db": 0.8 }, "oneway": true }], "calls": [{ "at": "door", "t": { "en": "only 1: come in", "es": "solo 1: adelante" }, "c": "note" }, { "at": "shop", "t": { "en": "a command inside", "es": "trae una orden" }, "c": "bad" }] },
+    "where": { "show": ["buyers", "bots", "door", "shop", "db"], "parts": { "buyers": { "people": 9 } }, "wires": ["buyers-door", "bots-door", "door-shop", "shop-db"], "flows": ["buyers-door 1500", "bots-door 18000 fail", "door-shop 1700"], "calls": [{ "at": "shop", "t": { "en": "firewall where?", "es": "¿firewall dónde?" }, "c": "note" }] },
+    "behind": { "parts": { "buyers": { "people": 9 } }, "wires": ["buyers-door", "bots-door", "door-waf", "waf-shop", "shop-db"], "flows": ["buyers-door 1500", "bots-door 18000 fail", "door-waf 1700", "waf-shop 1500", "waf-shop 40 fail", "shop-db 1500"], "calls": [{ "at": "waf", "t": { "en": "reads 1 in {few}", "es": "lee 1 de cada {few}" }, "c": "ok" }] },
+    "wrong": { "show": ["buyers", "door", "waf", "shop", "db"], "parts": { "buyers": { "people": 1, "name": { "en": "Sean O'Neill", "es": "Sean O'Neill" } } }, "wires": ["buyers-door", "door-waf", "waf-shop", "shop-db"], "flows": ["buyers-door 40 ask", "door-waf 40 ask", "waf-shop 40 fail"], "calls": [{ "at": "waf", "t": { "en": "O' looks odd: no", "es": "O' es raro: no" }, "c": "bad" }] },
+    "back": { "parts": { "buyers": { "people": 9 }, "shop": "hot" }, "wires": ["buyers-door", "bots-shop", "door-waf", "waf-shop", "shop-db"], "flows": ["buyers-door 1500", "door-waf 1500", "waf-shop 1500", "bots-shop 18000 orange ask"], "calls": [{ "at": "shop", "t": { "en": "a side entrance", "es": "puerta trasera" }, "c": "bad" }] }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "parts": {
+    "ana": { "kind": "client", "at": [3.8, 0], "size": 0.9, "name": { "en": "Ana", "es": "Ana" } },
+    "leo": { "kind": "client", "at": [0, 3.6], "size": 0.9, "name": { "en": "Leo", "es": "Leo" } },
+    "crowd": { "kind": "client", "at": [3.8, 0], "name": { "en": "Audience", "es": "El público" } },
+    "office": { "kind": "app", "at": [3.8, 3.6], "name": { "en": "Box office", "es": "Taquilla" } },
+    "seat": { "kind": "sql", "at": [3.8, 7.2], "size": 0.9, "name": { "en": "Seat 12", "es": "Butaca 12" } },
+    "pay": { "kind": "sql", "gl": "card", "at": [7.2, 3.6], "size": 0.9, "name": { "en": "Payments", "es": "Pagos" } },
+    "left": { "kind": "sql", "gl": "lock", "at": [3.8, 7.2], "name": { "en": "Seats left", "es": "Butacas libres" } },
+    "bank": { "kind": "external", "at": [7.2, 3.6], "name": { "en": "Bank", "es": "Banco" } },
+    "s12": { "kind": "sql", "gl": "lock", "at": [7.2, 0], "size": 0.9, "name": { "en": "Seat 12", "es": "Butaca 12" } },
+    "s13": { "kind": "sql", "gl": "lock", "at": [3.4, 3.8], "size": 0.9, "name": { "en": "Seat 13", "es": "Butaca 13" } }
+  },
+  "wires": { "ana-office": [], "leo-office": [], "crowd-office": [], "office-seat": [], "office-pay": [], "office-left": [], "office-bank": [], "ana-s12": [], "ana-s13": [], "leo-s12": [], "leo-s13": [] },
+  "states": {
+    "look": { "show": ["ana", "leo", "office", "seat"], "parts": { "ana": { "people": 1 }, "leo": { "people": 1 } },
+      "flows": [{ "trip": ["ana", "office", "seat", "office", "ana"], "stay": { "seat": 0.7, "office": 0.2 }, "rest": 0.8 }, { "trip": ["leo", "office", "seat", "office", "leo"], "stay": { "seat": 0.7, "office": 0.2 }, "rest": 0.8, "from": 0.5 }],
+      "calls": [{ "at": "seat", "t": { "en": "free", "es": "libre" }, "c": "ok" }] },
+    "twice": { "show": ["ana", "leo", "office", "seat"], "parts": { "ana": { "people": 1 }, "leo": { "people": 1 }, "seat": "hot" },
+      "flows": ["ana-office 20 answer back", "leo-office 20 answer back", "office-seat 60 copy"],
+      "calls": [{ "at": "ana", "t": { "en": "it's mine", "es": "es mía" }, "c": "note" }, { "at": "leo", "t": { "en": "it's mine", "es": "es mía" }, "c": "note" }, { "at": "seat", "t": { "en": "sold twice", "es": "vendida dos veces" }, "c": "bad" }] },
+    "waits": { "show": ["ana", "leo", "office", "seat"], "parts": { "ana": { "people": 1 }, "leo": { "people": 1 }, "seat": { "gl": "lock" } },
+      "flows": [{ "trip": ["ana", "office", "seat", "office", "ana"], "stay": { "seat": 1.2, "office": 0.2 } }, { "trip": ["leo", "office"], "stay": { "office": 3 }, "oneway": true }],
+      "calls": [{ "at": "seat", "t": { "en": "locked by Ana", "es": "la tiene Ana" }, "c": "note" }, { "at": "ana", "t": { "en": "buying", "es": "comprando" }, "c": "ok" }, { "at": "leo", "t": { "en": "has to wait", "es": "espera" }, "c": "note" }] },
+    "half": { "show": ["ana", "office", "seat", "pay"], "parts": { "ana": { "people": 1 }, "office": "down", "pay": "ok" }, "wires": ["ana-office", "office-seat", "office-pay"],
+      "flows": ["office-seat 20 fail"],
+      "calls": [{ "at": "office", "t": { "en": "crash", "es": "se cae" }, "c": "bad" }, { "at": "pay", "t": { "en": "Ana paid 40", "es": "Ana pagó 40" }, "c": "warn" }, { "at": "seat", "t": { "en": "still free", "es": "sigue libre" }, "c": "bad" }] },
+    "back": { "show": ["ana", "office", "seat", "pay"], "parts": { "ana": { "people": 1 } },
+      "calls": [{ "at": "pay", "t": { "en": "Ana paid 40", "es": "Ana pagó 40" }, "c": "warn" }, { "at": "seat", "t": { "en": "still free", "es": "sigue libre" }, "c": "bad" }] },
+    "undo": { "show": ["ana", "office", "seat", "pay"], "parts": { "ana": { "people": 1 } },
+      "flows": ["office-pay 20 copy back"],
+      "calls": [{ "at": "pay", "t": { "en": "40 undone", "es": "40 anulados" }, "c": "ok" }, { "at": "seat", "t": { "en": "free", "es": "libre" }, "c": "ok" }] },
+    "long": { "show": ["crowd", "office", "left", "bank"], "parts": { "crowd": { "people": 9 }, "left": "hot" },
+      "flows": ["crowd-office 3 ask", { "trip": ["office", "bank", "office"], "stay": { "bank": 1.6 }, "rest": 0.1 }], "queues": { "left": 10 },
+      "calls": [{ "at": "left", "t": { "en": "locked 300 ms", "es": "cerrada 300 ms" }, "c": "bad" }, { "at": "bank", "t": { "en": "thinking…", "es": "pensando…" }, "c": "warn" }] },
+    "brief": { "show": ["crowd", "office", "left", "bank"], "parts": { "crowd": { "people": 9 } },
+      "flows": ["crowd-office 3", "office-bank 3 slow", "office-left 3 fast"],
+      "calls": [{ "at": "left", "t": { "en": "locked 5 ms", "es": "cerrada 5 ms" }, "c": "ok" }, { "at": "bank", "t": { "en": "asked before", "es": "antes, sin cerrar" }, "c": "ok" }] },
+    "ring": { "show": ["ana", "leo", "s12", "s13"], "parts": { "ana": { "people": 1, "at": [3.4, 0] }, "leo": { "people": 1, "at": [7.2, 3.8] }, "s12": "hot", "s13": "hot" },
+      "wires": ["ana-s13", "leo-s12", "ana-s12 dash", "leo-s13 dash"], "flows": [{ "trip": ["ana", "s12"], "stay": { "s12": 4 }, "oneway": true }, { "trip": ["leo", "s13"], "stay": { "s13": 4 }, "oneway": true }],
+      "calls": [{ "at": "s12", "t": { "en": "locked by Leo", "es": "la tiene Leo" }, "c": "bad" }, { "at": "s13", "t": { "en": "locked by Ana", "es": "la tiene Ana" }, "c": "bad" }] }
+  }
+}

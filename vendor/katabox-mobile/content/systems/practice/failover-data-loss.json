@@ -1,0 +1,183 @@
+{
+ "version": 1,
+ "kind": "fix",
+ "module": "copies-and-pieces",
+ "title": {
+  "en": "Donations that never were",
+  "es": "Donativos que nunca existieron"
+ },
+ "line": {
+  "en": "A copy takes over in seconds, and still something is gone",
+  "es": "Una copia toma el relevo enseguida, y aun así falta algo"
+ },
+ "notes": "Arch's outage failover-data-loss. The new copy hangs on copy 2 in the drawing so that no wires cross; in the run it copies from the main database.",
+ "ask": {
+  "scene": "trouble",
+  "body": {
+   "en": "The main book of a charity run dies. A copy takes over in 10 s and all looks well. But {before.lost} donors have a thank-you for money nobody can find. What do you do?",
+   "es": "Muere el libro principal de una carrera solidaria. Una copia lo releva en 10 s. Pero {before.lost} donantes recibieron las gracias por un dinero que no aparece. ¿Qué haces?"
+  },
+  "metrics": [
+   {
+    "label": {
+     "en": "Donations lost",
+     "es": "Perdidos"
+    },
+    "from": "before.lost",
+    "tone": "bad"
+   },
+   {
+    "label": {
+     "en": "Errors shown",
+     "es": "Errores vistos"
+    },
+    "from": "before.pay.errors",
+    "tone": "bad"
+   },
+   {
+    "label": {
+     "en": "Typical wait",
+     "es": "Espera típica"
+    },
+    "from": "before.pay.p50",
+    "tone": "note"
+   }
+  ]
+ },
+ "options": [
+  {
+   "t": {
+    "en": "Let the copy take over in 3 s",
+    "es": "Que la copia releve en 3 s"
+   },
+   "scene": "quick",
+   "verdict": "helps",
+   "metrics": [
+    {
+     "label": {
+      "en": "Donations lost",
+      "es": "Perdidos"
+     },
+     "from": "quick.lost",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Errors shown",
+      "es": "Errores vistos"
+     },
+     "from": "quick.pay.errors",
+     "tone": "warn"
+    },
+    {
+     "label": {
+      "en": "Typical wait",
+      "es": "Espera típica"
+     },
+     "from": "quick.pay.p50",
+     "tone": "note"
+    }
+   ],
+   "after": {
+    "en": "Fewer donors see an error. But the same donations are missing: they were confirmed just before the crash and had not been copied yet.",
+    "es": "Menos donantes ven un error. Pero faltan los mismos donativos: se confirmaron justo antes de la avería y aún no estaban copiados."
+   }
+  },
+  {
+   "t": {
+    "en": "Say thanks once a copy has it too",
+    "es": "Dar las gracias cuando esté copiado"
+   },
+   "scene": "quorum",
+   "verdict": "fixed",
+   "metrics": [
+    {
+     "label": {
+      "en": "Donations lost",
+      "es": "Perdidos"
+     },
+     "text": {
+      "en": "0",
+      "es": "0"
+     },
+     "source": "the run counts no lost writes",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Errors shown",
+      "es": "Errores vistos"
+     },
+     "from": "quorum.pay.errors",
+     "tone": "warn"
+    },
+    {
+     "label": {
+      "en": "Typical wait",
+      "es": "Espera típica"
+     },
+     "from": "quorum.pay.p50",
+     "tone": "note"
+    }
+   ],
+   "after": {
+    "en": "A donation now counts only when one of the copies has it, so nothing confirmed is lost. Some still fail, but donors see that and try again.",
+    "es": "Un donativo cuenta cuando también lo tiene una copia: no se pierde nada confirmado. Algunos fallan, pero se ve y se repite."
+   }
+  },
+  {
+   "t": {
+    "en": "Add a third copy",
+    "es": "Añadir una tercera copia"
+   },
+   "scene": "fourth",
+   "verdict": "same",
+   "metrics": [
+    {
+     "label": {
+      "en": "Donations lost",
+      "es": "Perdidos"
+     },
+     "from": "fourth.lost",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Errors shown",
+      "es": "Errores vistos"
+     },
+     "from": "fourth.pay.errors",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Typical wait",
+      "es": "Espera típica"
+     },
+     "from": "fourth.pay.p50",
+     "tone": "note"
+    }
+   ],
+   "after": {
+    "en": "Every copy hears of a donation a moment too late. A third one that is behind does not know more than two.",
+    "es": "Todas las copias se enteran un momento tarde. Una tercera con retraso no sabe más que dos."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "replicas",
+   "fresh-or-available"
+  ],
+  "practice": [
+   "single-primary",
+   "sync-replication-stall"
+  ],
+  "parts": [
+   "sql"
+  ],
+  "guides": [
+   "strong-or-eventual"
+  ]
+ }
+}

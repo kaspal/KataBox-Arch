@@ -1,0 +1,91 @@
+{
+ "version": 1,
+ "kind": "finish",
+ "module": "keeping-data",
+ "title": {
+  "en": "Ten thousand suns in crayon",
+  "es": "Diez mil soles de cera"
+ },
+ "line": {
+  "en": "Big scans in a database made for small lines",
+  "es": "Escaneos grandes en una base para líneas cortas"
+ },
+ "given": {
+  "10": "the title"
+ },
+ "notes": "Idea of Arch's flaw blobs-in-db. At this constant peak the store costs more than a second database (requests are paid for); the text says so.",
+ "ask": {
+  "scene": "ask",
+  "body": {
+   "en": "Kindergartens scan every drawing: 5 MB each, straight into the database. Opening one now takes ages. What would you add?",
+   "es": "Las guarderías escanean cada dibujo: 5 MB que van directos a la base de datos. Abrir uno tarda una eternidad. ¿Qué añades?"
+  },
+  "metrics": [
+   "ask.errors bad",
+   "ask.p50 bad",
+   "ask.db.busy bad"
+  ]
+ },
+ "options": [
+  {
+   "part": "object",
+   "scene": "object",
+   "verdict": "fits",
+   "metrics": [
+    "object.errors ok",
+    "object.p50 ok",
+    "object.db.busy ok"
+   ],
+   "after": {
+    "en": "The scans lie in a store made for big files. The database only keeps where each one is. You pay for every request, but it does not fill up.",
+    "es": "Los escaneos van a un almacén hecho para archivos grandes, y la base solo guarda dónde está cada uno. Pagas por petición, pero no se llena."
+   }
+  },
+  {
+   "part": "cache",
+   "scene": "cache",
+   "verdict": "same",
+   "metrics": [
+    "cache.errors bad",
+    "cache.p50 bad",
+    "cache.db.busy bad"
+   ],
+   "after": {
+    "en": "There are {=100000|exact} drawings and each parent opens another one. Few fit in the cache, and new ones still go to the database.",
+    "es": "Son {=100000|exact} dibujos y cada familia abre uno distinto. En la caché caben pocos, y los nuevos siguen yendo a la base."
+   }
+  },
+  {
+   "part": "sql",
+   "t": {
+    "en": "Second database",
+    "es": "Segunda base de datos"
+   },
+   "scene": "copy",
+   "verdict": "costs",
+   "metrics": [
+    "copy.errors ok",
+    "copy.p50 warn",
+    "copy.db.busy warn"
+   ],
+   "after": {
+    "en": "Now it holds. But both databases carry every scan, opening one is still slow, and each new drawing is written twice.",
+    "es": "Ahora aguanta. Pero las dos bases cargan con cada escaneo, abrir uno sigue siendo lento y cada dibujo nuevo se escribe dos veces."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "files-and-objects",
+   "replicas"
+  ],
+  "practice": [
+   "storage-a-year"
+  ],
+  "parts": [
+   "object",
+   "sql",
+   "cache"
+  ]
+ }
+}

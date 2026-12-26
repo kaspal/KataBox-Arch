@@ -1,0 +1,90 @@
+{
+ "version": 1,
+ "kind": "finish",
+ "module": "services-that-talk",
+ "title": {
+  "en": "Photos of a wedding",
+  "es": "Las fotos de una boda"
+ },
+ "line": {
+  "en": "Every guest uploads at the same moment",
+  "es": "Todos los invitados suben a la vez"
+ },
+ "notes": "Idea of Arch's problem image-thumbnails. Three minutes is a sum: 3,600 photos in a minute, 32 places of 2 s make 16 a second, so the last one waits 165 s. The run's own done figures leave out photos that were not finished when it ended.",
+ "ask": {
+  "scene": "ask",
+  "body": {
+   "en": "After the cake, all the guests upload their photos. A small picture is made of each, and that takes 2 s. The uploads get stuck. What do you put in between?",
+   "es": "Tras la tarta, todos suben sus fotos. De cada una se hace una miniatura, y eso tarda 2 s. Las subidas se atascan. ¿Qué pones en medio?"
+  },
+  "metrics": [
+   "ask.errors bad",
+   "ask.p50 bad",
+   "ask.cost note"
+  ]
+ },
+ "options": [
+  {
+   "part": "cache",
+   "scene": "cache",
+   "verdict": "same",
+   "metrics": [
+    "cache.errors bad",
+    "cache.p50 bad",
+    "cache.cost note"
+   ],
+   "after": {
+    "en": "A cache helps when the same thing is asked for twice. Every one of these photos is new.",
+    "es": "Una caché ayuda cuando se pide dos veces lo mismo. Aquí todas las fotos son nuevas."
+   }
+  },
+  {
+   "part": "queue",
+   "scene": "queue",
+   "verdict": "fits",
+   "metrics": [
+    "queue.errors ok",
+    "queue.p50 ok",
+    "queue.cost note"
+   ],
+   "after": {
+    "en": "The photo goes in the line and the guest is done at once. The small pictures come later, one after the other, the last ones after about three minutes.",
+    "es": "La foto entra en la cola y el invitado ya ha terminado. Las miniaturas llegan después, una tras otra; las últimas, a los tres minutos más o menos."
+   }
+  },
+  {
+   "part": "serverless",
+   "scene": "fn",
+   "verdict": "helps",
+   "metrics": [
+    "fn.errors warn",
+    "fn.p50 bad",
+    "fn.cost note"
+   ],
+   "after": {
+    "en": "Now there are always enough hands. But each guest still waits for the small picture, and the waiting fills the photo app.",
+    "es": "Ahora nunca faltan manos. Pero cada invitado sigue esperando su miniatura, y tanta espera llena la app de fotos."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "queues",
+   "functions-on-demand"
+  ],
+  "practice": [
+   "sync-email",
+   "unbounded-queue"
+  ],
+  "parts": [
+   "queue",
+   "worker",
+   "serverless",
+   "cache"
+  ],
+  "guides": [
+   "sync-or-async",
+   "servers-or-functions"
+  ]
+ }
+}

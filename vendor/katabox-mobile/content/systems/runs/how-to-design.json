@@ -1,0 +1,48 @@
+{
+  "about": "A lost property office for a railway. On a day, staff write down 2,000 finds and people search 60,000 times, so the busiest hour has about 2.15 requests a second. A search reads through the descriptions and takes the database 40 ms. Later the same system for a thousand times as many people: 2,150 a second.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "office": {"peak_rps":2.15,"duration_s":600,"request_types":[{"id":"look","share":0.97,"route":["compute","datastore"],"key_space":700000},{"id":"note","share":0.03,"route":["compute","datastore:write"],"key_space":700000}]}
+  },
+  "runs": {
+    "small": {
+      "design": {"parts":{"client":"client:web","app":"app:nodejs instances=1","db":"sql:postgresql service_ms=40"},"wires":["client>app:http","app>db:query"]},
+      "traffic": "office",
+      "result": {"p50":55.33,"p95":140.3,"p99":230.3,"errors":0,"rps":2.235,"cost":330,"types":{"look":{"p50":55.33,"p95":140.3,"p99":230.3,"errors":0,"requests":1295},"note":{"p50":55.33,"p95":155,"p99":303.8,"errors":0,"requests":46}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.002273,"queue":0,"drops":0,"rps":2.235,"cost":70},"db":{"busy":0.001162,"queue":0,"drops":0,"rps":2.235,"cost":260}}}
+    },
+    "alone": {
+      "design": {"parts":{"client":"client:web","app":"app:nodejs instances=1","db":"sql:postgresql service_ms=40"},"wires":["client>app:http","app>db:query"]},
+      "traffic": {"use":"office","chaos":[{"kill":{"kind":"sql","at":100}}]},
+      "window": [100,600],
+      "result": {"p50":55.33,"p95":132.3,"p99":185.2,"errors":0.8389,"rps":0.36,"cost":330,"types":{"look":{"p50":55.33,"p95":132.3,"p99":185.2,"errors":0.8378,"requests":1295},"note":{"p50":62.32,"p95":132.3,"p99":132.3,"errors":0.8696,"requests":46}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.0007086,"queue":0,"drops":0,"rps":2.235,"cost":70},"db":{"busy":0.0001719,"queue":0,"drops":0,"rps":0.36,"cost":260}},"window":{"errors":1,"p95":0,"rps":2.25,"parts":{"client":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.0004414,"queue":0,"drops":0},"db":{"busy":0,"queue":0,"drops":0}}}}
+    },
+    "pair": {
+      "design": {"parts":{"client":"client:web","app":"app:nodejs instances=1","db":"sql:postgresql service_ms=40 failover_s=30","copy":"sql:postgresql service_ms=40 failover_s=30"},"wires":["client>app:http","app>db:query","db>copy:replicate"]},
+      "traffic": {"use":"office","chaos":[{"kill":{"kind":"sql","role":"primary","at":100}}]},
+      "window": [100,600],
+      "result": {"p50":53.19,"p95":148.9,"p99":221.3,"errors":0.002237,"rps":2.23,"cost":590,"types":{"look":{"p50":54.25,"p95":148.9,"p99":230.3,"errors":0.002317,"requests":1295},"note":{"p50":45.39,"p95":124.6,"p99":134.9,"errors":0,"requests":46}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.002259,"queue":0,"drops":0,"rps":2.235,"cost":70},"db":{"busy":0.00008693,"queue":0,"drops":0,"rps":0.185,"cost":260},"copy":{"busy":0.001066,"queue":0,"drops":0,"rps":2.045,"cost":260}},"window":{"errors":0.002667,"p95":488.7,"rps":2.25,"parts":{"client":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.002296,"queue":0,"drops":0},"db":{"busy":0,"queue":0,"drops":0},"copy":{"busy":0.001173,"queue":0,"drops":0}}}}
+    },
+    "world": {
+      "design": {"parts":{"client":"client:web","app":"app:nodejs instances=4","db":"sql:postgresql service_ms=40","copy":"sql:postgresql service_ms=40"},"wires":["client>app:http","app>db:query","db>copy:replicate"]},
+      "traffic": {"use":"office","peak_rps":2150,"duration_s":60},
+      "result": {"p50":55.33,"p95":143.2,"p99":217,"errors":0,"rps":2161,"cost":800,"types":{"look":{"p50":55.33,"p95":143.2,"p99":221.3,"errors":0,"requests":125800},"note":{"p50":55.33,"p95":143.2,"p99":208.5,"errors":0,"requests":3919}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.5465,"queue":0,"drops":0,"rps":2161,"cost":280},"db":{"busy":0.574,"queue":0,"drops":0,"rps":1113,"cost":260},"copy":{"busy":0.5411,"queue":0,"drops":0,"rps":1048,"cost":260}}}
+    },
+    "worldlost": {
+      "design": {"parts":{"client":"client:web","app":"app:nodejs instances=4","db":"sql:postgresql service_ms=40","copy":"sql:postgresql service_ms=40"},"wires":["client>app:http","app>db:query","db>copy:replicate"]},
+      "traffic": {"use":"office","peak_rps":2150,"duration_s":60,"chaos":[{"kill":{"kind":"sql","role":"replica","at":20}}]},
+      "window": [25,60],
+      "result": {"p50":834.1,"p95":1239,"p99":1315,"errors":0.06893,"rps":2012,"cost":800,"types":{"look":{"p50":834.1,"p95":1239,"p99":1315,"errors":0.06947,"requests":125800},"note":{"p50":786,"p95":1239,"p99":1315,"errors":0.05154,"requests":3919}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.8202,"queue":2048,"drops":6828,"rps":2048,"cost":280},"db":{"busy":0.8413,"queue":147,"drops":0,"rps":1666,"cost":260},"copy":{"busy":0.1785,"queue":0,"drops":0,"rps":346.8,"cost":260}},"window":{"errors":0.09172,"p95":1315,"rps":2172,"parts":{"client":{"busy":0,"queue":0,"drops":0},"app":{"busy":1,"queue":2048,"drops":6828},"db":{"busy":1,"queue":147,"drops":0},"copy":{"busy":0,"queue":0,"drops":0}}}}
+    },
+    "three": {
+      "design": {"parts":{"client":"client:web","app":"app:nodejs instances=4","db":"sql:postgresql service_ms=40","copy":"sql:postgresql service_ms=40","copy1":"sql:postgresql service_ms=40"},"wires":["client>app:http","app>db:query","db>copy:replicate","db>copy1:replicate"]},
+      "traffic": {"use":"office","peak_rps":2150,"duration_s":60},
+      "result": {"p50":55.33,"p95":143.2,"p99":217,"errors":0,"rps":2161,"cost":1060,"types":{"look":{"p50":55.33,"p95":143.2,"p99":217,"errors":0,"requests":125800},"note":{"p50":56.44,"p95":143.2,"p99":230.3,"errors":0,"requests":3919}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.5466,"queue":0,"drops":0,"rps":2161,"cost":280},"db":{"busy":0.3937,"queue":0,"drops":0,"rps":764,"cost":260},"copy":{"busy":0.361,"queue":0,"drops":0,"rps":698.7,"cost":260},"copy1":{"busy":0.3606,"queue":0,"drops":0,"rps":698.7,"cost":260}}}
+    },
+    "threelost": {
+      "design": {"parts":{"client":"client:web","app":"app:nodejs instances=4","db":"sql:postgresql service_ms=40","copy":"sql:postgresql service_ms=40","copy1":"sql:postgresql service_ms=40"},"wires":["client>app:http","app>db:query","db>copy:replicate","db>copy1:replicate"]},
+      "traffic": {"use":"office","peak_rps":2150,"duration_s":60,"chaos":[{"kill":{"kind":"sql","role":"replica","at":20}}]},
+      "window": [25,60],
+      "result": {"p50":55.33,"p95":143.2,"p99":217,"errors":0.01086,"rps":2138,"cost":1060,"types":{"look":{"p50":55.33,"p95":143.2,"p99":217,"errors":0.0112,"requests":125800},"note":{"p50":56.44,"p95":146,"p99":221.3,"errors":0,"requests":3919}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.5414,"queue":0,"drops":0,"rps":2161,"cost":280},"db":{"busy":0.5078,"queue":0,"drops":0,"rps":986.3,"cost":260},"copy":{"busy":0.1185,"queue":0,"drops":0,"rps":231.2,"cost":260},"copy1":{"busy":0.4756,"queue":0,"drops":0,"rps":921,"cost":260}},"window":{"errors":0,"p95":155,"rps":2172,"parts":{"client":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.5504,"queue":0,"drops":0},"db":{"busy":0.5772,"queue":0,"drops":0},"copy":{"busy":0,"queue":0,"drops":0},"copy1":{"busy":0.5466,"queue":0,"drops":0}}}}
+    }
+  }
+}

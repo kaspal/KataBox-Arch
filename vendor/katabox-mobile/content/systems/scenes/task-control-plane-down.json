@@ -1,0 +1,276 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    3.7
+   ],
+   "people": 9,
+   "name": {
+    "en": "Viewers",
+    "es": "Público"
+   }
+  },
+  "a": {
+   "kind": "app",
+   "at": [
+    3.7,
+    0
+   ],
+   "name": {
+    "en": "Zone A",
+    "es": "Zona A"
+   }
+  },
+  "b": {
+   "kind": "app",
+   "at": [
+    3.7,
+    7.4
+   ],
+   "name": {
+    "en": "Zone B",
+    "es": "Zona B"
+   }
+  },
+  "c": {
+   "kind": "app",
+   "at": [
+    3.7,
+    3.7
+   ],
+   "name": {
+    "en": "Zone C",
+    "es": "Zona C"
+   }
+  },
+  "cache": {
+   "kind": "cache",
+   "at": [
+    3.7,
+    3.7
+   ]
+  },
+  "db": {
+   "kind": "nosql",
+   "at": [
+    7.4,
+    3.7
+   ],
+   "name": {
+    "en": "Recipes",
+    "es": "Recetas"
+   }
+  }
+ },
+ "wires": {
+  "users-a": [
+   [
+    0,
+    0
+   ]
+  ],
+  "users-c": [],
+  "users-b": [
+   [
+    0,
+    7.4
+   ]
+  ],
+  "a-db": [
+   [
+    7.4,
+    0
+   ]
+  ],
+  "c-db": [],
+  "b-db": [
+   [
+    7.4,
+    7.4
+   ]
+  ],
+  "b-cache": []
+ },
+ "states": {
+  "trouble": {
+   "show": [
+    "users",
+    "a",
+    "b",
+    "db"
+   ],
+   "parts": {
+    "a": "down",
+    "b": "hot"
+   },
+   "wires": [
+    "users-a dim",
+    "users-b",
+    "a-db dim",
+    "b-db"
+   ],
+   "flows": [
+    "users-b 760 slow",
+    "users-b 1240 fail",
+    "b-db 760"
+   ],
+   "queues": {
+    "b": 8
+   },
+   "calls": [
+    {
+     "at": "a",
+     "t": {
+      "en": "no power",
+      "es": "sin luz"
+     },
+     "c": "bad"
+    },
+    {
+     "at": "b",
+     "t": {
+      "en": "nobody comes",
+      "es": "no llega ayuda"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "cache": {
+   "show": [
+    "users",
+    "a",
+    "b",
+    "db",
+    "cache"
+   ],
+   "parts": {
+    "a": "down",
+    "b": "hot",
+    "cache": "new"
+   },
+   "wires": [
+    "users-a dim",
+    "users-b",
+    "a-db dim",
+    "b-db",
+    "b-cache"
+   ],
+   "flows": [
+    "users-b 760 slow",
+    "users-b 1240 fail",
+    "b-cache 760"
+   ],
+   "queues": {
+    "b": 8
+   },
+   "calls": [
+    {
+     "at": "b",
+     "t": {
+      "en": "still alone",
+      "es": "sigue sola"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "double": {
+   "show": [
+    "users",
+    "a",
+    "b",
+    "db"
+   ],
+   "parts": {
+    "a": "down",
+    "b": {
+     "mood": "hot",
+     "name": {
+      "en": "Zone B, 8 servers",
+      "es": "Zona B: 8"
+     }
+    }
+   },
+   "wires": [
+    "users-a dim",
+    "users-b",
+    "a-db dim",
+    "b-db"
+   ],
+   "flows": [
+    "users-b 1520 slow",
+    "users-b 480 fail",
+    "b-db 1520"
+   ],
+   "queues": {
+    "b": 5
+   },
+   "calls": [
+    {
+     "at": "a",
+     "t": {
+      "en": "8 more, all dark",
+      "es": "otros 8, apagados"
+     },
+     "c": "bad"
+    },
+    {
+     "at": "b",
+     "t": {
+      "en": "almost",
+      "es": "por poco"
+     },
+     "c": "warn"
+    }
+   ]
+  },
+  "three": {
+   "show": [
+    "users",
+    "a",
+    "b",
+    "c",
+    "db"
+   ],
+   "parts": {
+    "a": "down",
+    "c": "new"
+   },
+   "wires": [
+    "users-a dim",
+    "users-b",
+    "a-db dim",
+    "b-db",
+    "users-c",
+    "c-db"
+   ],
+   "flows": [
+    "users-b 1000",
+    "users-c 1000",
+    "b-db 1000",
+    "c-db 1000"
+   ],
+   "calls": [
+    {
+     "at": "a",
+     "t": {
+      "en": "no power",
+      "es": "sin luz"
+     },
+     "c": "bad"
+    },
+    {
+     "at": "c",
+     "t": {
+      "en": "enough for all",
+      "es": "hay para todos"
+     },
+     "c": "ok"
+    }
+   ]
+  }
+ }
+}

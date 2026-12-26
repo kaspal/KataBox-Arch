@@ -1,0 +1,38 @@
+{
+  "parts": {
+    "nurses": { "kind": "client", "at": [0, 3.9], "name": { "en": "Nurses", "es": "Enfermería" } },
+    "db": { "kind": "sql", "at": [3.9, 3.9], "name": { "en": "Hospital data", "es": "Datos" } },
+    "backup": { "kind": "worker", "gl": "box", "at": [3.9, 0], "name": { "en": "Backup", "es": "Copia" } },
+    "bills": { "kind": "worker", "gl": "card", "at": [7.8, 3.9], "name": { "en": "Bills", "es": "Facturas" } },
+    "reports": { "kind": "worker", "gl": "columns", "at": [3.9, 7.8], "name": { "en": "Reports", "es": "Informes" } },
+    "clock": { "kind": "scheduler", "at": [7.8, 0], "name": { "en": "Clock", "es": "Reloj" } },
+    "clock2": { "kind": "scheduler", "at": [7.8, 7.8], "name": { "en": "Second clock", "es": "Otro reloj" } },
+    "lock": { "kind": "coord", "gl": "key", "at": [11.7, 3.9], "name": { "en": "Key", "es": "Llave" } }
+  },
+  "wires": { "nurses-db": [], "backup-db": [], "bills-db": [], "reports-db": [], "clock-backup": [], "clock-bills": [], "clock-reports": [[9.4, 0], [9.4, 7.8]], "clock2-bills": [], "clock-lock": [[11.7, 0]], "clock2-lock": [[11.7, 7.8]] },
+  "states": {
+    "evening": { "show": ["nurses", "db", "backup", "bills", "reports", "clock"], "parts": { "backup": "faint", "bills": "faint", "reports": "faint" }, "wires": ["nurses-db", "backup-db dim", "bills-db dim", "reports-db dim", "clock-backup dim", "clock-bills dim", "clock-reports dim"],
+      "flows": ["nurses-db 200"],
+      "calls": [{ "at": "clock", "t": { "en": "23:59", "es": "23:59" }, "c": "note" }] },
+    "midnight": { "show": ["nurses", "db", "backup", "bills", "reports", "clock"], "parts": { "nurses": { "people": 6 }, "db": "hot" }, "wires": ["nurses-db", "backup-db", "bills-db", "reports-db", "clock-backup", "clock-bills", "clock-reports"],
+      "flows": ["nurses-db 200 fail", "backup-db 800", "bills-db 800", "reports-db 800"], "queues": { "db<nurses": 7 },
+      "calls": [{ "at": "clock", "t": { "en": "00:00, all", "es": "00:00, todos" }, "c": "warn" }, { "at": "db", "t": { "en": "{midnight.db.busy} busy", "es": "{midnight.db.busy} ocupada" }, "c": "bad" }] },
+    "spread": { "show": ["nurses", "db", "backup", "bills", "reports", "clock"], "parts": { "backup": "faint", "reports": "faint" }, "wires": ["nurses-db", "backup-db dim", "bills-db", "reports-db dim", "clock-backup dim", "clock-bills", "clock-reports dim"],
+      "flows": ["nurses-db 200", "bills-db 800"],
+      "calls": [{ "at": "backup", "t": { "en": "00:10", "es": "00:10" }, "c": "ok" }, { "at": "bills", "t": { "en": "now 01:25", "es": "ahora 01:25" }, "c": "ok" }, { "at": "reports", "t": { "en": "03:40", "es": "03:40" }, "c": "ok" }] },
+    "dead": { "show": ["nurses", "db", "backup", "bills", "reports", "clock"], "parts": { "clock": "down", "backup": "faint", "bills": "faint", "reports": "faint" }, "wires": ["nurses-db", "backup-db dim", "bills-db dim", "reports-db dim", "clock-backup dim", "clock-bills dim", "clock-reports dim"],
+      "flows": ["nurses-db 200"],
+      "calls": [{ "at": "clock", "t": { "en": "stopped", "es": "parado" }, "c": "bad" }, { "at": "bills", "t": { "en": "no error, no bill", "es": "ni error ni nada" }, "c": "warn" }] },
+    "two": { "show": ["db", "bills", "clock", "clock2"], "parts": { "clock2": "new" }, "wires": ["bills-db", "clock-bills", "clock2-bills"],
+      "calls": [{ "at": "clock", "t": { "en": "01:24", "es": "01:24" }, "c": "note" }, { "at": "clock2", "t": { "en": "01:24", "es": "01:24" }, "c": "note" }] },
+    "twice": { "show": ["db", "bills", "clock", "clock2"], "parts": { "bills": "hot" }, "wires": ["bills-db", "clock-bills", "clock2-bills"],
+      "flows": ["clock-bills 60 copy", "clock2-bills 60 copy", "bills-db 800"],
+      "calls": [{ "at": "bills", "t": { "en": "started twice", "es": "arranca dos veces" }, "c": "bad" }, { "at": "db", "t": { "en": "2 bills for March", "es": "marzo, 2 facturas" }, "c": "bad" }] },
+    "key": { "show": ["db", "bills", "clock", "clock2", "lock"], "parts": { "clock2": "faint" }, "wires": ["bills-db", "clock-bills", "clock2-bills dim", "clock-lock", "clock2-lock"],
+      "flows": ["clock-lock 60", "clock2-lock 60 fail", "clock-bills 60 copy", "bills-db 800"],
+      "calls": [{ "at": "lock", "t": { "en": "taken", "es": "ocupada" }, "c": "ok" }, { "at": "db", "t": { "en": "March: done", "es": "marzo: hecha" }, "c": "ok" }] },
+    "overlap": { "show": ["nurses", "db", "reports", "clock"], "parts": { "reports": "hot" }, "wires": ["nurses-db", "reports-db", "clock-reports"],
+      "flows": ["nurses-db 200 slow", "reports-db 1600", "clock-reports 60 copy"], "queues": { "reports": 3 },
+      "calls": [{ "at": "clock", "t": { "en": "11:00, go", "es": "11:00, ya" }, "c": "note" }, { "at": "reports", "t": { "en": "not done yet", "es": "aún sin acabar" }, "c": "bad" }] }
+  }
+}

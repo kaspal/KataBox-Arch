@@ -1,0 +1,67 @@
+{
+ "parts": {
+  "stage": {
+   "kind": "media",
+   "at": [
+    0,
+    0
+   ],
+   "name": {
+    "en": "Puppet theatre",
+    "es": "Títeres"
+   }
+  },
+  "people": {
+   "kind": "client",
+   "at": [
+    4.2,
+    0
+   ],
+   "name": {
+    "en": "At home",
+    "es": "En casa"
+   },
+   "gl": "browser"
+  }
+ },
+ "wires": {
+  "stage-people": []
+ },
+ "states": {
+  "show": {
+   "flows": [
+    "stage-people 60 ask copy"
+   ]
+  },
+  "single": {
+   "flows": [
+    "stage-people 30 ask copy"
+   ],
+   "calls": [
+    {
+     "at": "people",
+     "t": {
+      "en": "{$= film/60 |bytes} a second",
+      "es": "{$= film/60 |bytes} por s"
+     },
+     "c": "note"
+    }
+   ]
+  },
+  "all": {
+   "flows": [
+    "stage-people 3000 ask copy big"
+   ],
+   "calls": [
+    {
+     "at": "stage",
+     "t": {
+      "en": "{$answer} a second",
+      "es": "{$answer} por s"
+     },
+     "c": "warn"
+    }
+   ]
+  }
+ }
+}

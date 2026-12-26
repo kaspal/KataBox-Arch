@@ -1,0 +1,143 @@
+{
+ "version": 1,
+ "kind": "weak",
+ "module": "more-people",
+ "title": {
+  "en": "Cheaper on the screen",
+  "es": "Más barata en la pantalla"
+ },
+ "line": {
+  "en": "The app shows a petrol price that is long gone",
+  "es": "La app muestra un precio de gasolina que ya no existe"
+ },
+ "ask": {
+  "scene": "look",
+  "body": {
+   "en": "A driver follows an app to the cheapest petrol. At the pump it costs more: the station changed the price hours ago. Which part still tells the old one?",
+   "es": "Alguien sigue una app hasta la gasolina más barata. Allí cuesta más: la gasolinera cambió el precio hace horas. ¿Qué parte sigue dando el antiguo?"
+  }
+ },
+ "part": "cache",
+ "wrong": {
+  "users": {
+   "en": "They only read what the app shows them.",
+   "es": "Solo leen lo que la app les muestra."
+  },
+  "stations": {
+   "en": "They sent the new price the moment they changed it, and it arrived.",
+   "es": "Enviaron el precio nuevo en cuanto lo cambiaron, y llegó."
+  },
+  "app": {
+   "en": "It hands on what it is told. Look at who tells it.",
+   "es": "Pasa lo que le dicen. Mira quién se lo dice."
+  },
+  "db": {
+   "en": "The new price is written here. But hardly anybody asks: it is {forever.db.busy} busy.",
+   "es": "El precio nuevo está escrito aquí. Pero casi nadie pregunta: está ocupada al {forever.db.busy}."
+  }
+ },
+ "found": {
+  "scene": "found",
+  "body": {
+   "en": "The cache keeps the first price it sees, for ever. When a station sends a new one, nobody tells the cache.",
+   "es": "La caché guarda para siempre el primer precio que ve. Cuando una gasolinera manda otro, nadie avisa a la caché."
+  },
+  "metrics": [
+   {
+    "label": {
+     "en": "Old answers",
+     "es": "Precios viejos"
+    },
+    "from": "forever.stale_rate",
+    "tone": "bad"
+   },
+   "forever.errors ok",
+   "forever.cost note"
+  ]
+ },
+ "options": [
+  {
+   "t": {
+    "en": "Give the cache 16 GB instead of 2",
+    "es": "Darle a la caché 16 GB en vez de 2"
+   },
+   "scene": "big",
+   "verdict": "same",
+   "metrics": [
+    {
+     "label": {
+      "en": "Old answers",
+      "es": "Precios viejos"
+     },
+     "from": "big.stale_rate",
+     "tone": "bad"
+    },
+    "big.errors ok",
+    "big.cost bad"
+   ],
+   "after": {
+    "en": "Now it can remember even more old prices. Space was never short. What is missing is a moment when a copy is thrown away.",
+    "es": "Ahora puede recordar aún más precios viejos. Nunca faltó espacio. Falta un momento en que una copia se tire."
+   }
+  },
+  {
+   "t": {
+    "en": "Let each copy live for 5 s",
+    "es": "Que cada copia viva 5 s"
+   },
+   "scene": "short",
+   "verdict": "fixed",
+   "metrics": [
+    {
+     "label": {
+      "en": "Old answers",
+      "es": "Precios viejos"
+     },
+     "from": "short.stale_rate",
+     "tone": "ok"
+    },
+    "short.errors ok",
+    "short.cost note"
+   ],
+   "after": {
+    "en": "After 5 s a copy is thrown away and the price is read again. The database is now {short.db.busy} busy, and it can take that. A few answers are still a moment old.",
+    "es": "A los 5 s la copia se tira y el precio se lee de nuevo. La base está ahora ocupada al {short.db.busy}, y lo aguanta. Unas pocas respuestas aún van un instante por detrás."
+   }
+  },
+  {
+   "t": {
+    "en": "Take the cache away",
+    "es": "Quitar la caché"
+   },
+   "scene": "none",
+   "verdict": "worse",
+   "metrics": [
+    {
+     "label": {
+      "en": "Old answers",
+      "es": "Precios viejos"
+     },
+     "from": "=0|pct",
+     "tone": "ok"
+    },
+    "none.errors bad",
+    "none.cost note"
+   ],
+   "after": {
+    "en": "No old prices any more. But every question now goes to the database, which cannot do that many. {none.errors} of the people see no price at all.",
+    "es": "Ya no hay precios viejos. Pero cada pregunta va ahora a la base de datos, que no puede con tantas. El {none.errors} no ve ningún precio."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "caching"
+  ],
+  "practice": [
+   "cache-stampede"
+  ],
+  "parts": [
+   "cache"
+  ]
+ }
+}

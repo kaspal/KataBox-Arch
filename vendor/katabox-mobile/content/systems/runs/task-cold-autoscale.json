@@ -1,0 +1,61 @@
+{
+  "about": "Arch's incident as a quiz show on television: 2,000 requests a second on a normal evening, 10 app servers, one PostgreSQL database. The presenter reads out the address: from 30 s on, within 10 s, five and a half times as many people come, until 100 s of 150. The autoscaler aims at 70% busy, may go up to 48 servers, and a new one needs 60 s to start. The window is the rush, 30 s to 100 s. The max run may go up to 96. The quick run has servers that start in 5 s. The ready run keeps 18 running, aims at 40% and starts new ones in 5 s. The all run keeps all 48 running. The calm runs are a normal evening and give the cost.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "before": {
+      "design": "outages/cold-autoscale/as_it_was",
+      "traffic": "outages/cold-autoscale#incident",
+      "window": [30,100],
+      "result": {"p50":363.1,"p95":657.7,"p99":711.9,"errors":0.5453,"rps":2849,"cost":1205,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0003499,"queue":0,"drops":0,"rps":6267,"cost":25},"app":{"busy":0.8302,"queue":1600,"drops":512600,"rps":2849,"cost":919.7},"db":{"busy":0.1838,"queue":0,"drops":0,"rps":2849,"cost":260}},"window":{"errors":0.7047,"p95":697.9,"rps":10420,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0005813,"queue":0,"drops":0},"app":{"busy":0.9999,"queue":1600,"drops":512600},"db":{"busy":0.1978,"queue":0,"drops":0}}}}
+    },
+    "max": {
+      "design": {"parts":{"client":"client:web","lb":"lb:aws_alb","app":"app:spring_boot instances=10 concurrency=20 service_ms=50","db":"sql:postgresql"},"wires":["client>lb:http","lb>app:http","app>db:query"],"groups":[{"id":"asg","kind":"autoscale","label":"asg","position":{"x":584,"y":-40},"size":{"w":256,"h":128},"parent_id":null,"parts":["app"],"scaling":{"flavour":"aws_asg","props":{"min_instances":4,"max_instances":96,"target_util":70,"scale_delay_s":60}}}]},
+      "traffic": "outages/cold-autoscale#incident",
+      "window": [30,100],
+      "result": {"p50":363.1,"p95":657.7,"p99":711.9,"errors":0.5453,"rps":2849,"cost":1205,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0003499,"queue":0,"drops":0,"rps":6267,"cost":25},"app":{"busy":0.8302,"queue":1600,"drops":512600,"rps":2849,"cost":919.7},"db":{"busy":0.1838,"queue":0,"drops":0,"rps":2849,"cost":260}},"window":{"errors":0.7047,"p95":697.9,"rps":10420,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0005813,"queue":0,"drops":0},"app":{"busy":0.9999,"queue":1600,"drops":512600},"db":{"busy":0.1978,"queue":0,"drops":0}}}}
+    },
+    "quick": {
+      "design": {"parts":{"client":"client:web","lb":"lb:aws_alb","app":"app:spring_boot instances=10 concurrency=20 service_ms=50","db":"sql:postgresql"},"wires":["client>lb:http","lb>app:http","app>db:query"],"groups":[{"id":"asg","kind":"autoscale","label":"asg","position":{"x":584,"y":-40},"size":{"w":256,"h":128},"parent_id":null,"parts":["app"],"scaling":{"flavour":"aws_asg","props":{"min_instances":4,"max_instances":48,"target_util":70,"scale_delay_s":5}}}]},
+      "traffic": "outages/cold-autoscale#incident",
+      "window": [30,100],
+      "result": {"p50":82.22,"p95":442.6,"p99":619.7,"errors":0.172,"rps":5189,"cost":2657,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0003499,"queue":0,"drops":0,"rps":6267,"cost":25},"app":{"busy":0.6339,"queue":1600,"drops":161700,"rps":5189,"cost":2372},"db":{"busy":0.3347,"queue":28,"drops":0,"rps":5189,"cost":260}},"window":{"errors":0.222,"p95":684.3,"rps":10420,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0005813,"queue":0,"drops":0},"app":{"busy":0.9098,"queue":1600,"drops":161700},"db":{"busy":0.5231,"queue":28,"drops":0}}}}
+    },
+    "ready": {
+      "design": {"parts":{"client":"client:web","lb":"lb:aws_alb","app":"app:spring_boot instances=18 concurrency=20 service_ms=50","db":"sql:postgresql"},"wires":["client>lb:http","lb>app:http","app>db:query"],"groups":[{"id":"asg","kind":"autoscale","label":"asg","position":{"x":584,"y":-40},"size":{"w":256,"h":128},"parent_id":null,"parts":["app"],"scaling":{"flavour":"aws_asg","props":{"min_instances":18,"max_instances":48,"target_util":40,"scale_delay_s":5}}}]},
+      "traffic": "outages/cold-autoscale#incident",
+      "window": [30,100],
+      "result": {"p50":68.8,"p95":286.3,"p99":607.6,"errors":0.01503,"rps":6172,"cost":3139,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0003499,"queue":0,"drops":0,"rps":6267,"cost":25},"app":{"busy":0.5328,"queue":2880,"drops":14130,"rps":6172,"cost":2854},"db":{"busy":0.3981,"queue":17,"drops":0,"rps":6172,"cost":260}},"window":{"errors":0.01939,"p95":697.9,"rps":10420,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0005813,"queue":0,"drops":0},"app":{"busy":0.8285,"queue":2880,"drops":14130},"db":{"busy":0.6586,"queue":17,"drops":0}}}}
+    },
+    "all": {
+      "design": {"parts":{"client":"client:web","lb":"lb:aws_alb","app":"app:spring_boot instances=48 concurrency=20 service_ms=50","db":"sql:postgresql"},"wires":["client>lb:http","lb>app:http","app>db:query"],"groups":[{"id":"asg","kind":"autoscale","label":"asg","position":{"x":584,"y":-40},"size":{"w":256,"h":128},"parent_id":null,"parts":["app"],"scaling":{"flavour":"aws_asg","props":{"min_instances":48,"max_instances":48,"target_util":70,"scale_delay_s":60}}}]},
+      "traffic": "outages/cold-autoscale#incident",
+      "window": [30,100],
+      "result": {"p50":61.09,"p95":146,"p99":212.7,"errors":0,"rps":6267,"cost":3645,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0003499,"queue":0,"drops":0,"rps":6267,"cost":25},"app":{"busy":0.4402,"queue":0,"drops":0,"rps":6267,"cost":3360},"db":{"busy":0.4042,"queue":14,"drops":0,"rps":6267,"cost":260}},"window":{"errors":0,"p95":148.9,"rps":10420,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0005813,"queue":0,"drops":0},"app":{"busy":0.731,"queue":0,"drops":0},"db":{"busy":0.6716,"queue":14,"drops":0}}}}
+    },
+    "calmbefore": {
+      "design": "outages/cold-autoscale/as_it_was",
+      "traffic": "outages/cold-autoscale#normal",
+      "result": {"p50":61.09,"p95":143.2,"p99":212.7,"errors":0,"rps":1997,"cost":985,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001116,"queue":0,"drops":0,"rps":1997,"cost":25},"app":{"busy":0.6724,"queue":0,"drops":0,"rps":1997,"cost":700},"db":{"busy":0.1284,"queue":0,"drops":0,"rps":1997,"cost":260}}}
+    },
+    "calmmax": {
+      "design": {"parts":{"client":"client:web","lb":"lb:aws_alb","app":"app:spring_boot instances=10 concurrency=20 service_ms=50","db":"sql:postgresql"},"wires":["client>lb:http","lb>app:http","app>db:query"],"groups":[{"id":"asg","kind":"autoscale","label":"asg","position":{"x":584,"y":-40},"size":{"w":256,"h":128},"parent_id":null,"parts":["app"],"scaling":{"flavour":"aws_asg","props":{"min_instances":4,"max_instances":96,"target_util":70,"scale_delay_s":60}}}]},
+      "traffic": "outages/cold-autoscale#normal",
+      "result": {"p50":61.09,"p95":143.2,"p99":212.7,"errors":0,"rps":1997,"cost":985,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001116,"queue":0,"drops":0,"rps":1997,"cost":25},"app":{"busy":0.6724,"queue":0,"drops":0,"rps":1997,"cost":700},"db":{"busy":0.1284,"queue":0,"drops":0,"rps":1997,"cost":260}}}
+    },
+    "calmquick": {
+      "design": {"parts":{"client":"client:web","lb":"lb:aws_alb","app":"app:spring_boot instances=10 concurrency=20 service_ms=50","db":"sql:postgresql"},"wires":["client>lb:http","lb>app:http","app>db:query"],"groups":[{"id":"asg","kind":"autoscale","label":"asg","position":{"x":584,"y":-40},"size":{"w":256,"h":128},"parent_id":null,"parts":["app"],"scaling":{"flavour":"aws_asg","props":{"min_instances":4,"max_instances":48,"target_util":70,"scale_delay_s":5}}}]},
+      "traffic": "outages/cold-autoscale#normal",
+      "result": {"p50":61.09,"p95":143.2,"p99":212.7,"errors":0,"rps":1997,"cost":985,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001116,"queue":0,"drops":0,"rps":1997,"cost":25},"app":{"busy":0.6724,"queue":0,"drops":0,"rps":1997,"cost":700},"db":{"busy":0.1284,"queue":0,"drops":0,"rps":1997,"cost":260}}}
+    },
+    "calmready": {
+      "design": {"parts":{"client":"client:web","lb":"lb:aws_alb","app":"app:spring_boot instances=18 concurrency=20 service_ms=50","db":"sql:postgresql"},"wires":["client>lb:http","lb>app:http","app>db:query"],"groups":[{"id":"asg","kind":"autoscale","label":"asg","position":{"x":584,"y":-40},"size":{"w":256,"h":128},"parent_id":null,"parts":["app"],"scaling":{"flavour":"aws_asg","props":{"min_instances":18,"max_instances":48,"target_util":40,"scale_delay_s":5}}}]},
+      "traffic": "outages/cold-autoscale#normal",
+      "result": {"p50":61.09,"p95":143.2,"p99":212.7,"errors":0,"rps":1997,"cost":1545,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001116,"queue":0,"drops":0,"rps":1997,"cost":25},"app":{"busy":0.3736,"queue":0,"drops":0,"rps":1997,"cost":1260},"db":{"busy":0.1284,"queue":0,"drops":0,"rps":1997,"cost":260}}}
+    },
+    "calmall": {
+      "design": {"parts":{"client":"client:web","lb":"lb:aws_alb","app":"app:spring_boot instances=48 concurrency=20 service_ms=50","db":"sql:postgresql"},"wires":["client>lb:http","lb>app:http","app>db:query"],"groups":[{"id":"asg","kind":"autoscale","label":"asg","position":{"x":584,"y":-40},"size":{"w":256,"h":128},"parent_id":null,"parts":["app"],"scaling":{"flavour":"aws_asg","props":{"min_instances":48,"max_instances":48,"target_util":70,"scale_delay_s":60}}}]},
+      "traffic": "outages/cold-autoscale#normal",
+      "result": {"p50":61.09,"p95":143.2,"p99":212.7,"errors":0,"rps":1997,"cost":3645,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001116,"queue":0,"drops":0,"rps":1997,"cost":25},"app":{"busy":0.1401,"queue":0,"drops":0,"rps":1997,"cost":3360},"db":{"busy":0.1284,"queue":0,"drops":0,"rps":1997,"cost":260}}}
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+ "parts": {
+  "crowd": {
+   "kind": "client",
+   "at": [
+    0,
+    3.6
+   ],
+   "name": {
+    "en": "Carnival",
+    "es": "Carnaval"
+   }
+  },
+  "lb": {
+   "kind": "lb",
+   "at": [
+    3.6,
+    3.6
+   ]
+  },
+  "a": {
+   "kind": "app",
+   "at": [
+    7.2,
+    3.6
+   ],
+   "name": {
+    "en": "A server",
+    "es": "Un servidor"
+   }
+  },
+  "b": {
+   "kind": "app",
+   "at": [
+    3.6,
+    0
+   ],
+   "name": {
+    "en": "All the others",
+    "es": "Todos los demás"
+   }
+  }
+ },
+ "wires": {
+  "crowd-lb": [],
+  "lb-a": [],
+  "lb-b": []
+ },
+ "states": {
+  "one": {
+   "show": [
+    "crowd",
+    "lb",
+    "a"
+   ],
+   "parts": {
+    "crowd": {
+     "people": 9
+    }
+   },
+   "flows": [
+    "crowd-lb 900",
+    "lb-a 900"
+   ]
+  },
+  "inside": {
+   "show": [
+    "crowd",
+    "lb",
+    "a"
+   ],
+   "parts": {
+    "crowd": {
+     "people": 9
+    }
+   },
+   "flows": [
+    "crowd-lb 3000",
+    "lb-a 3000"
+   ],
+   "calls": [
+    {
+     "at": "lb",
+     "t": {
+      "en": "{$= votes*ms/1000 |n} at once",
+      "es": "{$= votes*ms/1000 |n} a la vez"
+     },
+     "c": "note"
+    }
+   ]
+  },
+  "many": {
+   "parts": {
+    "crowd": {
+     "people": 9
+    },
+    "b": "new"
+   },
+   "flows": [
+    "crowd-lb 3000",
+    "lb-a 300",
+    "lb-b 2700"
+   ],
+   "calls": [
+    {
+     "at": "lb",
+     "t": {
+      "en": "{$answer} servers",
+      "es": "{$answer} servidores"
+     },
+     "c": "ok"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,33 @@
+{
+  "parts": {
+    "a": { "kind": "app", "at": [0, 3.4], "name": { "en": "7 servers", "es": "7 servidores" } },
+    "b": { "kind": "app", "at": [3.5, 0], "name": { "en": "7 servers", "es": "7 servidores" } },
+    "c": { "kind": "app", "at": [3.5, 6.8], "name": { "en": "6 servers", "es": "6 servidores" } },
+    "pool": { "kind": "dbproxy", "at": [3.5, 3.4], "name": { "en": "Pooler", "es": "Pooler" } },
+    "db": { "kind": "sql", "at": [7, 3.4], "name": { "en": "Gifts", "es": "Donativos" } }
+  },
+  "wires": { "a-db": [], "b-db": [[7, 0]], "c-db": [[7, 6.8]], "a-pool": [], "b-pool": [], "c-pool": [], "pool-db": [] },
+  "states": {
+    "refused": { "show": ["a", "b", "c", "db"], "parts": { "db": "hot" },
+      "flows": ["a-db 350", "a-db 350 fail", "b-db 350", "b-db 350 fail", "c-db 300", "c-db 300 fail"],
+      "calls": [{ "at": "db", "t": { "en": "all 100 taken", "es": "las 100, tomadas" }, "c": "bad" }] },
+    "idle": { "show": ["a", "b", "c", "db"], "wires": ["a-db", "b-db", "c-db dim"], "parts": { "a": { "name": { "en": "1 server", "es": "1 servidor" } }, "b": { "name": { "en": "1 server", "es": "1 servidor" } }, "c": { "mood": "faint", "name": { "en": "1 server", "es": "1 servidor" } } },
+      "flows": [{ "trip": ["a", "db", "a"], "stay": { "db": 0.5 }, "rest": 1.5 }],
+      "calls": [{ "at": "a", "t": { "en": "holds 10 lines", "es": "guarda 10 líneas" }, "c": "note" }, { "at": "b", "t": { "en": "10 more, quiet", "es": "otras 10, quietas" }, "c": "warn" }] },
+    "more": { "show": ["a", "b", "c", "db"], "parts": { "db": "hot", "a": { "name": { "en": "14 servers", "es": "14 servidores" } }, "b": { "name": { "en": "14 servers", "es": "14 servidores" } }, "c": { "name": { "en": "12 servers", "es": "12 servidores" } } },
+      "flows": ["a-db 175", "a-db 1400 fail", "b-db 175", "b-db 1400 fail", "c-db 150", "c-db 1200 fail"],
+      "calls": [{ "at": "db", "t": { "en": "400 want in", "es": "llaman 400" }, "c": "bad" }] },
+    "lend": { "parts": { "pool": "new" }, "wires": ["a-pool", "b-pool", "c-pool", "pool-db"],
+      "flows": [{ "trip": ["a", "pool", "db", "pool", "a"], "stay": { "pool": 0.3, "db": 0.6 }, "rest": 0.3 }, { "trip": ["b", "pool", "db", "pool", "b"], "stay": { "pool": 0.3, "db": 0.6 }, "rest": 0.3, "from": 2.2 }],
+      "calls": [{ "at": "pool", "t": { "en": "lends 20 lines", "es": "presta 20 líneas" }, "c": "ok" }] },
+    "enough": { "wires": ["a-pool", "b-pool", "c-pool", "pool-db"],
+      "flows": ["a-pool 700", "b-pool 700", "c-pool 600", "pool-db 2000"],
+      "calls": [{ "at": "db", "t": { "en": "{pooled.db.busy} in use", "es": "{pooled.db.busy} en uso" }, "c": "ok" }] },
+    "slow": { "wires": ["a-pool", "b-pool", "c-pool", "pool-db"], "parts": { "pool": "hot" },
+      "flows": ["a-pool 700 slow", "b-pool 700 slow", "c-pool 600 slow", "pool-db 1300 slow"], "queues": { "pool<a": 6, "pool<b": 6, "pool<c": 6 },
+      "calls": [{ "at": "db", "t": { "en": "12 ms, not 5", "es": "12 ms, no 5" }, "c": "warn" }, { "at": "pool", "t": { "en": "no line free", "es": "ninguna libre" }, "c": "bad" }] },
+    "forget": { "show": ["a", "pool", "db"], "wires": ["a-pool", "pool-db"], "parts": { "a": { "name": { "en": "1 server", "es": "1 servidor" } } },
+      "flows": [{ "trip": ["a", "pool", "db", "pool", "a"], "stay": { "pool": 0.4, "db": 0.6 }, "f": "yellow" }],
+      "calls": [{ "at": "a", "t": { "en": "Lima time, please", "es": "hora de Lima" }, "c": "note" }, { "at": "db", "t": { "en": "which time zone?", "es": "¿qué hora local?" }, "c": "warn" }] }
+  }
+}

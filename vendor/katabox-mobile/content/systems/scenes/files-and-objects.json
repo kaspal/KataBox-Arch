@@ -1,0 +1,36 @@
+{
+  "parts": {
+    "phone": { "kind": "client", "at": [0, 3.6], "name": { "en": "Runners", "es": "Corredores" } },
+    "app": { "kind": "app", "at": [3.6, 3.6], "name": { "en": "Servers", "es": "Servidores" } },
+    "fans": { "kind": "client", "at": [3.6, 7.2], "name": { "en": "Families", "es": "Familias" } },
+    "db": { "kind": "sql", "at": [7.2, 3.6], "name": { "en": "Database", "es": "Base" } },
+    "copy": { "kind": "sql", "gl": "stack", "at": [10.8, 3.6], "size": 0.9, "name": { "en": "Backup", "es": "Copia" } },
+    "store": { "kind": "object", "at": [3.6, 0], "name": { "en": "Object storage", "es": "Almacén de objetos" } }
+  },
+  "wires": { "phone-app": [], "fans-app": [], "app-db": [], "db-copy": [], "phone-store": [[0, 0]], "fans-store": [] },
+  "states": {
+    "through": { "show": ["phone", "app", "db"], "parts": { "phone": { "people": 5 } },
+      "flows": ["phone-app 40 copy big slow", "app-db 40 copy big slow"],
+      "calls": [{ "at": "app", "t": { "en": "2.4 s a photo", "es": "2.4 s por foto" }, "c": "warn" }] },
+    "line": { "show": ["phone", "app", "db", "fans"], "parts": { "phone": { "people": 9 }, "app": "hot" },
+      "flows": ["phone-app 52 copy big slow", "app-db 52 copy big slow", "fans-app 78 slow"], "queues": { "app<fans": 8 },
+      "calls": [{ "at": "app", "t": { "en": "{rush.app.busy} busy", "es": "{rush.app.busy} ocupado" }, "c": "bad" }] },
+    "heavy": { "show": ["app", "db", "copy"], "parts": { "db": { "size": 1.2 }, "copy": { "size": 1.1 } },
+      "flows": ["app-db 52 copy big slow", "db-copy 90 copy big slow"],
+      "calls": [{ "at": "db", "t": { "en": "{photos} of photos", "es": "{photos} de fotos" }, "c": "warn" }, { "at": "copy", "t": { "en": "all of it again", "es": "todo otra vez" }, "c": "warn" }] },
+    "closed": { "show": ["phone", "app", "db", "store"], "wires": ["phone-app", "app-db dim", "phone-store dash"], "parts": { "phone": { "gl": "phone", "name": { "en": "Ana's phone", "es": "Móvil de Ana" } }, "store": "new", "db": "faint" },
+      "calls": [{ "at": "store", "t": { "en": "no strangers", "es": "privado" }, "c": "note" }] },
+    "pass": { "show": ["phone", "app", "db", "store"], "wires": ["phone-app", "app-db dim", "phone-store"], "parts": { "phone": { "gl": "phone", "name": { "en": "Ana's phone", "es": "Móvil de Ana" } }, "db": "faint" },
+      "flows": [{ "trip": ["phone", "app", "phone", "store"], "stay": { "app": 0.8, "phone": 0.4, "store": 1 }, "f": "yellow", "oneway": true }],
+      "calls": [{ "at": "app", "t": { "en": "1 photo, 5 min", "es": "1 foto, 5 min" }, "c": "ok" }] },
+    "direct": { "show": ["phone", "app", "db", "store", "fans"], "wires": ["phone-app", "fans-app", "app-db", "phone-store"], "parts": { "phone": { "people": 9 } },
+      "flows": ["phone-app 104", "app-db 182", "fans-app 78", "phone-store 52 copy big slow green"],
+      "calls": [{ "at": "app", "t": { "en": "{direct.app.busy} busy", "es": "{direct.app.busy} ocupado" }, "c": "ok" }] },
+    "tunnel": { "show": ["phone", "app", "db", "store"], "wires": ["phone-app", "app-db", "phone-store"], "parts": { "phone": { "gl": "phone", "name": { "en": "Leo's phone", "es": "Móvil de Leo" } }, "store": "empty", "db": { "at": [3.6, 7.2] } },
+      "flows": ["phone-store 30 fail"],
+      "calls": [{ "at": "db", "t": { "en": "Leo: 1 photo", "es": "Leo: 1 foto" }, "c": "warn" }, { "at": "store", "t": { "en": "nothing here", "es": "aquí no hay nada" }, "c": "bad" }] },
+    "leak": { "show": ["phone", "fans", "store"], "parts": { "phone": { "gl": "phone", "name": { "en": "Ana's phone", "es": "Móvil de Ana" } }, "fans": { "people": 9, "at": [7.2, 0], "name": { "en": "Strangers", "es": "Desconocidos" } } }, "wires": ["phone-store dim", "fans-store"],
+      "flows": ["fans-store 104 ask yellow", "fans-store 104 answer back"],
+      "calls": [{ "at": "fans", "t": { "en": "Ana's link", "es": "el enlace de Ana" }, "c": "warn" }, { "at": "store", "t": { "en": "pass is valid", "es": "pase válido" }, "c": "bad" }] }
+  }
+}

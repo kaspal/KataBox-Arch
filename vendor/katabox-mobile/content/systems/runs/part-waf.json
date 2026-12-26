@@ -1,0 +1,24 @@
+{
+  "about": "A vet's page for appointments, 1,000 requests a second on 2 servers. In the last run 12,000 a second, all of them harmless. The simulator knows no attacks: it only shows what the check costs in time and money. Costs are for a month like this one.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "vet": {"peak_rps":1000,"duration_s":40,"request_types":[{"id":"page","share":1,"route":["edge?","compute","datastore"]}]}
+  },
+  "runs": {
+    "without": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=2","db":"sql:postgresql"},"wires":["users>app:http","app>db:query"]},
+      "traffic": "vet",
+      "result": {"p50":13.56,"p95":26.59,"p99":36.51,"errors":0,"rps":1006,"cost":400,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.1068,"queue":0,"drops":0,"rps":1006,"cost":140},"db":{"busy":0.06469,"queue":0,"drops":0,"rps":1006,"cost":260}}}
+    },
+    "with": {
+      "design": {"parts":{"users":"client:web","waf":"waf:aws_waf","app":"app:go instances=2","db":"sql:postgresql"},"wires":["users>waf:http","waf>app:http","app>db:query"]},
+      "traffic": "vet",
+      "result": {"p50":16.21,"p95":29.36,"p99":38.74,"errors":0,"rps":1006,"cost":2007,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"waf":{"busy":0.0005624,"queue":0,"drops":0,"rps":1006,"cost":1607},"app":{"busy":0.1068,"queue":0,"drops":0,"rps":1006,"cost":140},"db":{"busy":0.06469,"queue":0,"drops":0,"rps":1006,"cost":260}}}
+    },
+    "crowd": {
+      "design": {"parts":{"users":"client:web","waf":"waf:aws_waf","app":"app:go instances=2","db":"sql:postgresql"},"wires":["users>waf:http","waf>app:http","app>db:query"]},
+      "traffic": {"use":"vet","peak_rps":12000},
+      "result": {"p50":124.6,"p95":137.6,"p99":148.9,"errors":0.2189,"rps":9361,"cost":19330,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"waf":{"busy":0.006699,"queue":0,"drops":0,"rps":11980,"cost":18930},"app":{"busy":0.9998,"queue":1025,"drops":105000,"rps":9361,"cost":140},"db":{"busy":0.6021,"queue":0,"drops":0,"rps":9361,"cost":260}}}
+    }
+  }
+}

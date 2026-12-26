@@ -1,0 +1,19 @@
+{
+  "about": "A chain of gyms collects the monthly fee: 100 payments a second. The bank is silent for 40 s, from second 20 on. Each payment is tried again up to 3 times. After that it is dropped, or put aside.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "fees": {"peak_rps":100,"duration_s":120,"externals":[{"name":"bank","median_ms":200,"p99_ms":800}],"request_types":[{"id":"fee","share":1,"route":["compute","broker","worker","external:bank"],"measure":"completion"}],"chaos":[{"external":{"name":"bank","at":20,"for":40,"down":true}}]}
+  },
+  "runs": {
+    "drop": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=1","line":"queue:sqs max_retries=3","work":"worker:celery instances=16 concurrency=32 service_ms=5","bank":"external:generic binding=bank"},"wires":["users>app:http","app>line:publish","line>work:consume","work>bank:http"]},
+      "traffic": "fees",
+      "result": {"p50":239.6,"p95":10110,"p99":10310,"errors":0,"rps":99.67,"cost":1606,"lost":3083,"retried":11520,"done":{"p50":239.6,"p95":10110,"p99":10310},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.009311,"queue":0,"drops":0,"rps":99.67,"cost":70},"line":{"busy":0,"queue":1,"drops":0,"rps":99.67,"cost":415.5},"work":{"busy":0.2752,"queue":0,"drops":0,"rps":195.7,"cost":1120},"bank":{"busy":0,"queue":0,"drops":0,"rps":195.7,"cost":0}}}
+    },
+    "aside": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=1","line":"queue:sqs max_retries=3","work":"worker:celery instances=16 concurrency=32 service_ms=5","aside":"dlq:generic","bank":"external:generic binding=bank"},"wires":["users>app:http","app>line:publish","line>work:consume","work>bank:http","line>aside:publish"]},
+      "traffic": "fees",
+      "result": {"p50":239.6,"p95":10110,"p99":10310,"errors":0,"rps":99.67,"cost":1687,"dead_lettered":3083,"retried":11520,"done":{"p50":239.6,"p95":10110,"p99":10310},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.009311,"queue":0,"drops":0,"rps":99.67,"cost":70},"line":{"busy":0,"queue":1,"drops":0,"rps":99.67,"cost":415.5},"work":{"busy":0.2752,"queue":0,"drops":0,"rps":195.7,"cost":1120},"aside":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":81.08},"bank":{"busy":0,"queue":0,"drops":0,"rps":195.7,"cost":0}}}
+    }
+  }
+}

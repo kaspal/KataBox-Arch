@@ -1,0 +1,40 @@
+{
+  "about": "Ten city teams of a guidebook publisher share one account at a provider: 8 questions a second, about 400 tokens in and 60 out. The provider allows 400,000 tokens a minute. A script of the Rome team asks 40 times as often as usual. Or it asks as often as before, but sends whole chapters: 16,000 tokens in, 300 out. The door lets each team ask 2 questions a second, or spend 650 tokens a second with 10,000 saved up. In August the nine other teams ask 0.2 times as much.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "day": {"peak_rps":8,"duration_s":120,"model_limits":[{"flavour":"claude_api","rpm":4000,"tpm":400000}],"request_types":[{"id":"others","share":0.9,"route":["edge","compute","model:chat"],"tokens_in":{"mean":400,"p95":1000},"tokens_out":{"mean":60,"p95":120},"api_keys":9},{"id":"rome","share":0.1,"route":["edge","compute","model:chat"],"tokens_in":{"mean":400,"p95":1000},"tokens_out":{"mean":60,"p95":120},"api_keys":1,"abusive":true}]},
+    "chapters": {"peak_rps":8,"duration_s":120,"model_limits":[{"flavour":"claude_api","rpm":4000,"tpm":400000}],"request_types":[{"id":"others","share":0.9,"route":["edge","compute","model:chat"],"tokens_in":{"mean":400,"p95":1000},"tokens_out":{"mean":60,"p95":120},"api_keys":9},{"id":"rome","share":0.1,"route":["edge","compute","model:chat"],"tokens_in":{"mean":16000,"p95":30000},"tokens_out":{"mean":300,"p95":600},"api_keys":1,"abusive":true}]}
+  },
+  "runs": {
+    "calm": {
+      "design": "samples/token-budget-per-team/naive",
+      "change": {"client":{"timeout_ms":60000}},
+      "traffic": "day",
+      "result": {"p50":1806,"p95":2382,"p99":2791,"errors":0,"rps":8.108,"cost":33840,"first_token":{"p50":1191,"p95":1315,"p99":1368},"types":{"others":{"p50":1806,"p95":2382,"p99":2791,"errors":0,"requests":903},"rome":{"p50":1806,"p95":2479,"p99":2630,"errors":0,"requests":70}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":4.57e-7,"queue":0,"drops":0,"rps":8.108,"cost":25},"gw-a":{"busy":0.00001778,"queue":0,"drops":0,"rps":4.05,"cost":140},"gw-b":{"busy":0.00001947,"queue":0,"drops":0,"rps":4.058,"cost":140},"app":{"busy":0.1159,"queue":0,"drops":0,"rps":8.108,"cost":140},"model":{"busy":0.001478,"queue":0,"drops":0,"rps":8.108,"cost":33400}}}
+    },
+    "flood": {
+      "design": "samples/token-budget-per-team/naive",
+      "change": {"client":{"timeout_ms":60000}},
+      "traffic": {"use":"day","type_multipliers":{"rome":40}},
+      "result": {"p50":1770,"p95":2382,"p99":2737,"errors":0.4362,"rps":22.57,"cost":83390,"rate_limited":2095,"first_token":{"p50":1168,"p95":1264,"p99":1342},"types":{"others":{"p50":1770,"p95":2382,"p99":2791,"errors":0.4075,"requests":903},"rome":{"p50":1770,"p95":2336,"p99":2737,"errors":0.4428,"requests":3900}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.000002238,"queue":0,"drops":0,"rps":40.02,"cost":25},"gw-a":{"busy":0.00009298,"queue":0,"drops":0,"rps":20.01,"cost":140},"gw-b":{"busy":0.0000955,"queue":0,"drops":0,"rps":20.02,"cost":140},"app":{"busy":0.3267,"queue":0,"drops":0,"rps":40.02,"cost":140},"model":{"busy":0.004068,"queue":0,"drops":0,"rps":22.57,"cost":82950}}}
+    },
+    "count": {
+      "design": "samples/token-budget-per-team/reference",
+      "change": {"client":{"timeout_ms":60000},"limiter":{"unit":"requests","limit_rps":2,"burst":10}},
+      "traffic": "chapters",
+      "result": {"p50":1806,"p95":3909,"p99":8133,"errors":0.02364,"rps":7.917,"cost":65140,"rate_limited":23,"first_token":{"p50":1191,"p95":1541,"p99":5366},"types":{"others":{"p50":1806,"p95":2382,"p99":2791,"errors":0,"requests":903},"rome":{"p50":7366,"p95":12330,"p99":12570,"errors":0.3286,"requests":70}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":4.57e-7,"queue":0,"drops":0,"rps":8.108,"cost":25},"gw-a":{"busy":0.00001778,"queue":0,"drops":0,"rps":4.05,"cost":140},"gw-b":{"busy":0.00001947,"queue":0,"drops":0,"rps":4.058,"cost":140},"limiter":{"busy":2.716e-7,"queue":0,"drops":0,"rps":8.108,"cost":30},"app":{"busy":0.1295,"queue":0,"drops":0,"rps":8.108,"cost":140},"model":{"busy":0.001651,"queue":0,"drops":0,"rps":7.917,"cost":64660}}}
+    },
+    "share": {
+      "design": "samples/token-budget-per-team/reference",
+      "change": {"client":{"timeout_ms":60000},"limiter":{"limit_rps":650,"burst":10000}},
+      "traffic": {"use":"day","type_multipliers":{"rome":40}},
+      "result": {"p50":1770,"p95":2382,"p99":2791,"errors":0,"rps":10.25,"cost":39320,"shed":3573,"first_token":{"p50":1168,"p95":1290,"p99":1396},"types":{"others":{"p50":1806,"p95":2479,"p99":2847,"errors":0,"requests":903},"rome":{"p50":1701,"p95":2201,"p99":2479,"errors":0,"requests":3900}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.000002238,"queue":0,"drops":0,"rps":40.02,"cost":25},"gw-a":{"busy":0.00009298,"queue":0,"drops":0,"rps":20.01,"cost":140},"gw-b":{"busy":0.0000955,"queue":0,"drops":0,"rps":20.02,"cost":140},"limiter":{"busy":0.000001336,"queue":0,"drops":0,"rps":40.02,"cost":30},"app":{"busy":0.1453,"queue":0,"drops":0,"rps":10.25,"cost":140},"model":{"busy":0.001852,"queue":0,"drops":0,"rps":10.25,"cost":38840}}}
+    },
+    "august": {
+      "design": "samples/token-budget-per-team/reference",
+      "change": {"client":{"timeout_ms":60000},"limiter":{"limit_rps":650,"burst":10000}},
+      "traffic": {"use":"day","type_multipliers":{"rome":40,"others":0.2}},
+      "result": {"p50":1735,"p95":2382,"p99":2737,"errors":0,"rps":4.375,"cost":14790,"shed":3574,"first_token":{"p50":1168,"p95":1264,"p99":1396},"types":{"others":{"p50":1770,"p95":2528,"p99":3611,"errors":0,"requests":199},"rome":{"p50":1701,"p95":2245,"p99":2528,"errors":0,"requests":3900}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.000001902,"queue":0,"drops":0,"rps":34.16,"cost":25},"gw-a":{"busy":0.00007993,"queue":0,"drops":0,"rps":17.07,"cost":140},"gw-b":{"busy":0.00008127,"queue":0,"drops":0,"rps":17.08,"cost":140},"limiter":{"busy":0.000001142,"queue":0,"drops":0,"rps":34.16,"cost":30},"app":{"busy":0.0607,"queue":0,"drops":0,"rps":4.375,"cost":140},"model":{"busy":0.0007739,"queue":0,"drops":0,"rps":4.375,"cost":14310}}}
+    }
+  }
+}

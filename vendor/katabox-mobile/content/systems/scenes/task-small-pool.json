@@ -1,0 +1,218 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    3.6
+   ],
+   "name": {
+    "en": "Fruit growers",
+    "es": "Fruticultores"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.6,
+    3.6
+   ],
+   "name": {
+    "en": "2 servers",
+    "es": "2 servidores"
+   }
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    3.6,
+    0
+   ],
+   "name": {
+    "en": "Temperatures",
+    "es": "Temperaturas"
+   }
+  },
+  "stations": {
+   "kind": "client",
+   "at": [
+    7.2,
+    0
+   ],
+   "name": {
+    "en": "Stations",
+    "es": "Estaciones"
+   },
+   "gl": "mast"
+  },
+  "copy": {
+   "kind": "sql",
+   "at": [
+    7.2,
+    3.6
+   ],
+   "name": {
+    "en": "Second database",
+    "es": "Segunda base"
+   }
+  }
+ },
+ "wires": {
+  "users-app": [],
+  "app-db": [],
+  "stations-db": [],
+  "app-copy": []
+ },
+ "states": {
+  "look": {
+   "show": [
+    "users",
+    "app",
+    "db",
+    "stations"
+   ],
+   "parts": {
+    "users": {
+     "people": 9
+    }
+   },
+   "flows": [
+    "users-app 1800",
+    "app-db 970",
+    "stations-db 10 ask"
+   ]
+  },
+  "found": {
+   "show": [
+    "users",
+    "app",
+    "db",
+    "stations"
+   ],
+   "parts": {
+    "users": {
+     "people": 9
+    },
+    "app": "hot"
+   },
+   "flows": [
+    "users-app 1800 fail",
+    "app-db 970",
+    "stations-db 10 ask"
+   ],
+   "queues": {
+    "app": 8
+   },
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "no place left",
+      "es": "ni un puesto libre"
+     },
+     "c": "bad"
+    },
+    {
+     "at": "db",
+     "t": {
+      "en": "has time",
+      "es": "tiene tiempo"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "threads": {
+   "show": [
+    "users",
+    "app",
+    "db",
+    "stations"
+   ],
+   "parts": {
+    "users": {
+     "people": 9
+    },
+    "app": "new"
+   },
+   "flows": [
+    "users-app 1800",
+    "app-db 1800",
+    "stations-db 10 ask"
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "64 places each",
+      "es": "64 puestos en cada"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "copy": {
+   "parts": {
+    "users": {
+     "people": 9
+    },
+    "app": "hot",
+    "copy": "new"
+   },
+   "flows": [
+    "users-app 1800 fail",
+    "app-db 480",
+    "app-copy 480",
+    "stations-db 10 ask"
+   ],
+   "queues": {
+    "app": 8
+   },
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "no place left",
+      "es": "ni un puesto libre"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "servers": {
+   "show": [
+    "users",
+    "app",
+    "db",
+    "stations"
+   ],
+   "parts": {
+    "users": {
+     "people": 9
+    },
+    "app": {
+     "mood": "new",
+     "name": {
+      "en": "8 servers",
+      "es": "8 servidores"
+     }
+    }
+   },
+   "flows": [
+    "users-app 1800",
+    "app-db 1800",
+    "stations-db 10 ask"
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "six more to rent",
+      "es": "seis más que pagar"
+     },
+     "c": "warn"
+    }
+   ]
+  }
+ }
+}

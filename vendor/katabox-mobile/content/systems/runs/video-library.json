@@ -1,0 +1,30 @@
+{
+  "about": "A library of repair videos. People watch in pieces of 6 s: 2,000 pieces a second on a normal day, 20,000 on a rainy Sunday. At first 4 servers fetch each piece from storage and hand it on, then copies near the viewers do. New videos become jobs, one for 2 minutes in one size: 9 jobs a second on a normal day, 54 when everyone uploads. A job takes 10 s, and 20 machines do 8 at a time.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "watch": {"peak_rps":2000,"duration_s":60,"request_types":[{"id":"piece","share":1,"route":["compute","datastore:object"],"key_space":500000,"key_skew":{"zipf":1.1}}]},
+    "all": {"peak_rps":20009,"duration_s":300,"request_types":[{"id":"piece","share":0.99955,"route":["edge","datastore:object"],"key_space":500000,"key_skew":{"zipf":1.1},"cacheable":true},{"id":"job","share":0.00045,"route":["compute","broker","worker","datastore:write:object"],"measure":"completion"}]}
+  },
+  "runs": {
+    "normal": {
+      "design": {"parts":{"client":"client:mobile","files":"object:s3","watch":"app:go instances=4"},"wires":["client>watch:http","watch>files:query"]},
+      "traffic": "watch",
+      "result": {"p50":58.72,"p95":140.3,"p99":208.5,"errors":0,"rps":1996,"cost":2380,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"files":{"busy":0.1191,"queue":0,"drops":0,"rps":1996,"cost":2100},"watch":{"busy":0.5212,"queue":0,"drops":0,"rps":1996,"cost":280}}}
+    },
+    "sunday": {
+      "design": {"parts":{"client":"client:mobile","files":"object:s3","watch":"app:go instances=4"},"wires":["client>watch:http","watch>files:query"]},
+      "traffic": {"use":"watch","peak_rps":20000},
+      "result": {"p50":595.7,"p95":684.3,"p99":740.7,"errors":0.8066,"rps":3862,"cost":4342,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"files":{"busy":0.2285,"queue":0,"drops":0,"rps":3862,"cost":4062},"watch":{"busy":0.9999,"queue":2048,"drops":966300,"rps":3862,"cost":280}}}
+    },
+    "near": {
+      "design": {"parts":{"client":"client:mobile","files":"object:s3","cdn":"cdn:cloudfront ttl_s=86400","up":"app:go instances=1","line":"queue:sqs max_depth=1000000","make":"worker:ffmpeg instances=20 concurrency=8 service_ms=10000"},"wires":["client>cdn:http","cdn>files:http","client>up:http","up>line:publish","line>make:consume","make>files:query","up>files:query"]},
+      "traffic": "all",
+      "result": {"p50":3.391,"p95":6.782,"p99":9.497,"errors":0,"rps":20060,"cost":58630,"stale_rate":0.0003705,"done":{"p50":10520,"p95":26680,"p99":36630},"types":{"piece":{"p50":3.391,"p95":6.782,"p99":9.497,"errors":0,"requests":6016000},"job":{"p50":10520,"p95":26680,"p99":36630,"errors":0,"requests":2777}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"files":{"busy":0.0005832,"queue":0,"drops":0,"rps":10.08,"cost":122.6},"cdn":{"busy":0.0004788,"queue":0,"drops":0,"rps":20050,"cost":57010},"up":{"busy":0.0008288,"queue":0,"drops":0,"rps":9.257,"cost":70},"line":{"busy":0,"queue":12.01,"drops":0,"rps":9.257,"cost":29.21},"make":{"busy":0.6868,"queue":0,"drops":0,"rps":9.257,"cost":1400}}}
+    },
+    "flood": {
+      "design": {"parts":{"client":"client:mobile","files":"object:s3","cdn":"cdn:cloudfront ttl_s=86400","up":"app:go instances=1","line":"queue:sqs max_depth=1000000","make":"worker:ffmpeg instances=20 concurrency=8 service_ms=10000"},"wires":["client>cdn:http","cdn>files:http","client>up:http","up>line:publish","line>make:consume","make>files:query","up>files:query"]},
+      "traffic": {"use":"all","peak_rps":20054,"request_types":[{"id":"piece","share":0.997307,"route":["edge","datastore:object"],"key_space":500000,"key_skew":{"zipf":1.1},"cacheable":true},{"id":"job","share":0.002693,"route":["compute","broker","worker","datastore:write:object"],"measure":"completion"}]},
+      "result": {"p50":3.391,"p95":6.782,"p99":10.08,"errors":0,"rps":20110,"cost":58840,"stale_rate":0.001466,"done":{"p50":138100,"p95":240400,"p99":250100},"types":{"piece":{"p50":3.391,"p95":6.782,"p99":9.497,"errors":0,"requests":6016000},"job":{"p50":138100,"p95":240400,"p99":250100,"errors":0,"requests":16630}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"files":{"busy":0.0008192,"queue":0,"drops":0,"rps":15.05,"cost":187.8},"cdn":{"busy":0.0004788,"queue":0,"drops":0,"rps":20050,"cost":57010},"up":{"busy":0.005091,"queue":0,"drops":0,"rps":55.44,"cost":70},"line":{"busy":0,"queue":12620,"drops":0,"rps":55.44,"cost":175},"make":{"busy":0.9955,"queue":0,"drops":0,"rps":14.21,"cost":1400}}}
+    }
+  }
+}

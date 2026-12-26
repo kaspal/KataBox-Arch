@@ -1,0 +1,185 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    3.6
+   ],
+   "people": 4,
+   "name": {
+    "en": "Residents",
+    "es": "Vecinos"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.6,
+    3.6
+   ],
+   "name": {
+    "en": "Town helper",
+    "es": "Ayudante"
+   }
+  },
+  "book": {
+   "kind": "object",
+   "at": [
+    3.6,
+    0
+   ],
+   "name": {
+    "en": "Town handbook",
+    "es": "Manual del pueblo"
+   }
+  },
+  "llm": {
+   "kind": "infer",
+   "at": [
+    7.2,
+    3.6
+   ],
+   "name": {
+    "en": "Model",
+    "es": "Modelo"
+   }
+  },
+  "find": {
+   "kind": "search",
+   "at": [
+    3.6,
+    7.2
+   ],
+   "name": {
+    "en": "Search",
+    "es": "Buscador"
+   }
+  }
+ },
+ "wires": {
+  "users-app": [],
+  "app-book": [],
+  "app-llm": [],
+  "app-find": []
+ },
+ "states": {
+  "look": {
+   "show": [
+    "users",
+    "app",
+    "book",
+    "llm"
+   ],
+   "flows": [
+    "users-app 20 slow",
+    "app-book 60",
+    "app-llm 200 slow"
+   ]
+  },
+  "found": {
+   "show": [
+    "users",
+    "app",
+    "book",
+    "llm"
+   ],
+   "parts": {
+    "app": "hot"
+   },
+   "flows": [
+    "users-app 20 slow",
+    "app-book 60",
+    "app-llm 200 slow"
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "all of it, always",
+      "es": "siempre, entero"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "pages": {
+   "parts": {
+    "find": "new"
+   },
+   "flows": [
+    "users-app 20",
+    "app-find 20",
+    "app-llm 20"
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "only two pages",
+      "es": "solo dos páginas"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "brief": {
+   "show": [
+    "users",
+    "app",
+    "book",
+    "llm"
+   ],
+   "parts": {
+    "app": "hot"
+   },
+   "flows": [
+    "users-app 20 slow",
+    "app-book 60",
+    "app-llm 200 slow"
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "still all of it",
+      "es": "sigue entero"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "servers": {
+   "show": [
+    "users",
+    "app",
+    "book",
+    "llm"
+   ],
+   "parts": {
+    "app": {
+     "mood": "new",
+     "name": {
+      "en": "6 servers",
+      "es": "6 servidores"
+     }
+    }
+   },
+   "flows": [
+    "users-app 20 slow",
+    "app-book 60",
+    "app-llm 200 slow"
+   ],
+   "calls": [
+    {
+     "at": "llm",
+     "t": {
+      "en": "reading it again",
+      "es": "lo lee otra vez"
+     },
+     "c": "bad"
+    }
+   ]
+  }
+ }
+}

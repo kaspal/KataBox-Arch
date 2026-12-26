@@ -1,0 +1,145 @@
+{
+ "version": 1,
+ "kind": "weak",
+ "module": "copies-and-pieces",
+ "title": {
+  "en": "A comet called Nerea",
+  "es": "Un cometa llamado Nerea"
+ },
+ "line": {
+  "en": "One name is in the news, and the app starts to fail",
+  "es": "Un nombre sale en las noticias y la app empieza a fallar"
+ },
+ "ask": {
+  "scene": "look",
+  "body": {
+   "en": "A sky app keeps its pages in three databases, by first letter. Tonight everybody looks up the comet Nerea, and {three.errors} get an error. Which part is full?",
+   "es": "Una app del cielo guarda sus páginas en tres bases, por la primera letra. Hoy todos buscan el cometa Nerea y el {three.errors} ve un error. ¿Qué parte está llena?"
+  }
+ },
+ "part": "iq",
+ "wrong": {
+  "users": {
+   "en": "They look up at the sky and want to know what they see. That is what the app is for.",
+   "es": "Miran al cielo y quieren saber qué ven. Para eso está la app."
+  },
+  "api": {
+   "en": "The two servers are {three.api.busy} busy. They have room, and they wait for an answer too.",
+   "es": "Los dos servidores están ocupados al {three.api.busy}. Tienen sitio, y también esperan una respuesta."
+  },
+  "ah": {
+   "en": "Andromeda and Halley live here. The comet does not, so this one has time.",
+   "es": "Aquí viven Andrómeda y Halley. El cometa no, así que a esta le sobra tiempo."
+  },
+  "rz": {
+   "en": "Saturn and Venus live here. The comet does not, so this one has time.",
+   "es": "Aquí viven Saturno y Venus. El cometa no, así que a esta le sobra tiempo."
+  }
+ },
+ "found": {
+  "scene": "found",
+  "body": {
+   "en": "N lies between I and Q. More than half of all questions go to this one database, while the other two have little to do.",
+   "es": "La N está entre la I y la Q. Más de la mitad de las preguntas va a esta base, mientras las otras dos tienen poco que hacer."
+  },
+  "metrics": [
+   "three.errors bad",
+   {
+    "label": {
+     "en": "Pieces, average",
+     "es": "Trozos, de media"
+    },
+    "from": "three.store.busy",
+    "tone": "note"
+   },
+   "three.cost note"
+  ]
+ },
+ "options": [
+  {
+   "t": {
+    "en": "Cut the pages into 6 pieces, not 3",
+    "es": "Repartir las páginas en 6 trozos, no en 3"
+   },
+   "scene": "six",
+   "verdict": "helps",
+   "metrics": [
+    "six.errors bad",
+    {
+     "label": {
+      "en": "Pieces, average",
+      "es": "Trozos, de media"
+     },
+     "from": "six.store.busy",
+     "tone": "note"
+    },
+    "six.cost bad"
+   ],
+   "after": {
+    "en": "Its neighbours move out, so more people get through. But one page cannot be cut in two. Everybody who wants Nerea still stands at the same door.",
+    "es": "Sus vecinas se mudan, y pasa más gente. Pero una página no se puede partir en dos. Quien busca Nerea sigue llamando a la misma puerta."
+   }
+  },
+  {
+   "t": {
+    "en": "Run 6 app servers instead of 2",
+    "es": "Poner 6 servidores en vez de 2"
+   },
+   "scene": "servers",
+   "verdict": "same",
+   "metrics": [
+    "servers.errors bad",
+    {
+     "label": {
+      "en": "Pieces, average",
+      "es": "Trozos, de media"
+     },
+     "from": "servers.store.busy",
+     "tone": "note"
+    },
+    "servers.cost bad"
+   ],
+   "after": {
+    "en": "More servers now ask the same full database. It cannot answer faster, so just as many people see an error.",
+    "es": "Ahora son más los servidores que preguntan a la misma base llena. No puede responder más rápido, y el error lo ve la misma gente."
+   }
+  },
+  {
+   "t": {
+    "en": "Keep pages in memory for 60 s",
+    "es": "Guardar las páginas 60 s en memoria"
+   },
+   "scene": "cache",
+   "verdict": "fixed",
+   "metrics": [
+    "cache.errors ok",
+    {
+     "label": {
+      "en": "Pieces, average",
+      "es": "Trozos, de media"
+     },
+     "from": "cache.store.busy",
+     "tone": "ok"
+    },
+    "cache.cost ok"
+   ],
+   "after": {
+    "en": "The comet's page is read once a minute and handed out from the cache. The more people want the same page, the better this works.",
+    "es": "La página del cometa se lee una vez por minuto y se reparte desde la caché. Cuanta más gente quiere la misma página, mejor funciona."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "sharding",
+   "caching"
+  ],
+  "practice": [
+   "hot-key-melt"
+  ],
+  "parts": [
+   "nosql",
+   "cache"
+  ]
+ }
+}

@@ -1,0 +1,32 @@
+{
+  "about": "Arch's incident: 1,500 requests a second in three regions with 3 servers each. A wrong setting makes half of the requests fail from second 15 to 45 of a minute. The window is those 30 s. With a kill switch the errors are noticed after 2 s and the change is undone a second later, 3 s in all. In options: 6 servers in each region.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "before": {
+      "design": "outages/global-config-push/as_it_was",
+      "traffic": "outages/global-config-push#incident",
+      "window": [15,45],
+      "result": {"p50":31.16,"p95":74.47,"p99":112.9,"errors":0.25,"rps":1125,"cost":1455,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00008397,"queue":0,"drops":0,"rps":1501,"cost":25},"app-us":{"busy":0.06833,"queue":0,"drops":0,"rps":500.2,"cost":210},"app-eu":{"busy":0.06826,"queue":0,"drops":0,"rps":500.2,"cost":210},"app-ap":{"busy":0.06859,"queue":0,"drops":0,"rps":500.2,"cost":210},"db-us":{"busy":0.09672,"queue":0,"drops":0,"rps":376.3,"cost":260},"db-eu":{"busy":0.09677,"queue":0,"drops":0,"rps":374.9,"cost":260},"db-ap":{"busy":0.09725,"queue":0,"drops":0,"rps":374.3,"cost":260},"flags":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":20}},"window":{"errors":0.5006,"p95":79.03,"rps":1498,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.00008392,"queue":0,"drops":0},"app-us":{"busy":0.05088,"queue":0,"drops":0},"app-eu":{"busy":0.0506,"queue":0,"drops":0},"app-ap":{"busy":0.05071,"queue":0,"drops":0},"db-us":{"busy":0.06468,"queue":0,"drops":0},"db-eu":{"busy":0.06445,"queue":0,"drops":0},"db-ap":{"busy":0.06438,"queue":0,"drops":0},"flags":{"busy":0,"queue":0,"drops":0}}}}
+    },
+    "staged": {
+      "design": "outages/global-config-push/fixed",
+      "traffic": "outages/global-config-push#incident",
+      "window": [15,45],
+      "result": {"p50":31.16,"p95":74.47,"p99":112.9,"errors":0.008252,"rps":1488,"cost":1455,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00008397,"queue":0,"drops":0,"rps":1501,"cost":25},"app-us":{"busy":0.08413,"queue":0,"drops":0,"rps":500.2,"cost":210},"app-eu":{"busy":0.08605,"queue":0,"drops":0,"rps":500.2,"cost":210},"app-ap":{"busy":0.08599,"queue":0,"drops":0,"rps":500.2,"cost":210},"db-us":{"busy":0.1257,"queue":0,"drops":0,"rps":487.8,"cost":260},"db-eu":{"busy":0.1294,"queue":0,"drops":0,"rps":500.2,"cost":260},"db-ap":{"busy":0.1291,"queue":0,"drops":0,"rps":500.2,"cost":260},"flags":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":20}},"window":{"errors":0.01653,"p95":79.03,"rps":1498,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.00008392,"queue":0,"drops":0},"app-us":{"busy":0.08225,"queue":0,"drops":0},"app-eu":{"busy":0.08595,"queue":0,"drops":0},"app-ap":{"busy":0.08578,"queue":0,"drops":0},"db-us":{"busy":0.1222,"queue":0,"drops":0},"db-eu":{"busy":0.1293,"queue":0,"drops":0},"db-ap":{"busy":0.1287,"queue":0,"drops":0},"flags":{"busy":0,"queue":0,"drops":0}}}}
+    },
+    "switch": {
+      "design": "outages/global-config-push/as_it_was",
+      "traffic": "outages/global-config-push#incident",
+      "window": [15,45],
+      "change": {"flags":{"kill_switch":true}},
+      "result": {"p50":31.16,"p95":74.47,"p99":112.9,"errors":0.02516,"rps":1463,"cost":1455,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00008397,"queue":0,"drops":0,"rps":1501,"cost":25},"app-us":{"busy":0.0841,"queue":0,"drops":0,"rps":500.2,"cost":210},"app-eu":{"busy":0.08423,"queue":0,"drops":0,"rps":500.2,"cost":210},"app-ap":{"busy":0.08423,"queue":0,"drops":0,"rps":500.2,"cost":210},"db-us":{"busy":0.1257,"queue":0,"drops":0,"rps":487.7,"cost":260},"db-eu":{"busy":0.1261,"queue":0,"drops":0,"rps":487.3,"cost":260},"db-ap":{"busy":0.1259,"queue":0,"drops":0,"rps":487.9,"cost":260},"flags":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":20}},"window":{"errors":0.05041,"p95":79.03,"rps":1498,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.00008392,"queue":0,"drops":0},"app-us":{"busy":0.08219,"queue":0,"drops":0},"app-eu":{"busy":0.08241,"queue":0,"drops":0},"app-ap":{"busy":0.08239,"queue":0,"drops":0},"db-us":{"busy":0.1221,"queue":0,"drops":0},"db-eu":{"busy":0.1228,"queue":0,"drops":0},"db-ap":{"busy":0.1225,"queue":0,"drops":0},"flags":{"busy":0,"queue":0,"drops":0}}}}
+    },
+    "servers": {
+      "design": "outages/global-config-push/as_it_was",
+      "traffic": "outages/global-config-push#incident",
+      "window": [15,45],
+      "change": {"app-us":{"instances":6},"app-eu":{"instances":6},"app-ap":{"instances":6}},
+      "result": {"p50":31.16,"p95":74.47,"p99":112.9,"errors":0.25,"rps":1125,"cost":2085,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00008397,"queue":0,"drops":0,"rps":1501,"cost":25},"app-us":{"busy":0.03416,"queue":0,"drops":0,"rps":500.2,"cost":420},"app-eu":{"busy":0.03413,"queue":0,"drops":0,"rps":500.2,"cost":420},"app-ap":{"busy":0.03429,"queue":0,"drops":0,"rps":500.2,"cost":420},"db-us":{"busy":0.09672,"queue":0,"drops":0,"rps":376.3,"cost":260},"db-eu":{"busy":0.09677,"queue":0,"drops":0,"rps":374.9,"cost":260},"db-ap":{"busy":0.09725,"queue":0,"drops":0,"rps":374.3,"cost":260},"flags":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":20}},"window":{"errors":0.5006,"p95":79.03,"rps":1498,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.00008392,"queue":0,"drops":0},"app-us":{"busy":0.02544,"queue":0,"drops":0},"app-eu":{"busy":0.0253,"queue":0,"drops":0},"app-ap":{"busy":0.02536,"queue":0,"drops":0},"db-us":{"busy":0.06468,"queue":0,"drops":0},"db-eu":{"busy":0.06445,"queue":0,"drops":0},"db-ap":{"busy":0.06438,"queue":0,"drops":0},"flags":{"busy":0,"queue":0,"drops":0}}}}
+    }
+  }
+}

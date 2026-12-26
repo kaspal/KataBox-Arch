@@ -1,0 +1,295 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    3.6
+   ],
+   "name": {
+    "en": "People",
+    "es": "Gente"
+   }
+  },
+  "lb": {
+   "kind": "lb",
+   "at": [
+    3.6,
+    3.6
+   ]
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    7.2,
+    3.6
+   ],
+   "name": {
+    "en": "Server",
+    "es": "Servidor"
+   }
+  },
+  "cache": {
+   "kind": "cache",
+   "at": [
+    7.2,
+    0
+   ]
+  },
+  "index": {
+   "kind": "search",
+   "at": [
+    14.4,
+    3.6
+   ],
+   "name": {
+    "en": "Index",
+    "es": "Índice"
+   }
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    7.2,
+    7.2
+   ],
+   "name": {
+    "en": "Offers",
+    "es": "Anuncios"
+   }
+  },
+  "copy": {
+   "kind": "sql",
+   "at": [
+    3.6,
+    7.2
+   ],
+   "name": {
+    "en": "Copy",
+    "es": "Copia"
+   }
+  },
+  "changes": {
+   "kind": "stream",
+   "at": [
+    10.8,
+    7.2
+   ],
+   "name": {
+    "en": "Changes",
+    "es": "Cambios"
+   }
+  },
+  "worker": {
+   "kind": "worker",
+   "at": [
+    14.4,
+    7.2
+   ],
+   "name": {
+    "en": "Worker",
+    "es": "Worker"
+   }
+  }
+ },
+ "wires": {
+  "users-app": [],
+  "users-lb": [],
+  "lb-app": [],
+  "app-cache": [],
+  "app-index": [],
+  "app-db": [],
+  "db-copy": [],
+  "db-changes": [],
+  "changes-worker": [],
+  "worker-index": []
+ },
+ "states": {
+  "one": {
+   "show": [
+    "users",
+    "app"
+   ],
+   "parts": {
+    "users": {
+     "people": 1,
+     "at": [
+      3.6,
+      3.6
+     ],
+     "name": {
+      "en": "Petra",
+      "es": "Petra"
+     }
+    }
+   },
+   "wires": [
+    "users-app"
+   ],
+   "flows": [
+    "users-app 1"
+   ]
+  },
+  "saved": {
+   "show": [
+    "users",
+    "app",
+    "db"
+   ],
+   "parts": {
+    "users": {
+     "people": 3,
+     "at": [
+      3.6,
+      3.6
+     ]
+    }
+   },
+   "wires": [
+    "users-app",
+    "app-db"
+   ],
+   "flows": [
+    "users-app 4",
+    "app-db 4"
+   ]
+  },
+  "index": {
+   "show": [
+    "users",
+    "lb",
+    "app",
+    "index",
+    "db",
+    "copy",
+    "changes",
+    "worker"
+   ],
+   "parts": {
+    "users": {
+     "people": 5
+    },
+    "app": {
+     "name": {
+      "en": "2 servers",
+      "es": "2 servidores"
+     }
+    }
+   },
+   "wires": [
+    "users-lb",
+    "lb-app",
+    "app-index",
+    "app-db",
+    "db-copy",
+    "db-changes",
+    "changes-worker",
+    "worker-index"
+   ],
+   "flows": [
+    "users-lb 365",
+    "lb-app 365",
+    "app-index 347",
+    "app-db 18",
+    "db-copy 18 copy",
+    "db-changes 18 copy",
+    "changes-worker 18 copy",
+    "worker-index 18 copy"
+   ]
+  },
+  "cached": {
+   "parts": {
+    "users": {
+     "people": 7
+    },
+    "app": {
+     "name": {
+      "en": "4 servers",
+      "es": "4 servidores"
+     }
+    },
+    "index": {
+     "name": {
+      "en": "Index ×2",
+      "es": "Índice ×2"
+     }
+    },
+    "worker": {
+     "name": {
+      "en": "2 workers",
+      "es": "2 workers"
+     }
+    }
+   },
+   "wires": [
+    "users-lb",
+    "lb-app",
+    "app-cache",
+    "app-index",
+    "app-db",
+    "db-copy",
+    "db-changes",
+    "changes-worker",
+    "worker-index"
+   ],
+   "flows": [
+    "users-lb 3650",
+    "lb-app 3650",
+    "app-cache 3470",
+    "app-index 800",
+    "app-db 175",
+    "db-copy 175 copy",
+    "db-changes 175 copy",
+    "changes-worker 175 copy",
+    "worker-index 175 copy"
+   ]
+  },
+  "many": {
+   "parts": {
+    "users": {
+     "people": 9
+    },
+    "app": {
+     "name": {
+      "en": "30 servers",
+      "es": "30 servidores"
+     }
+    },
+    "index": {
+     "name": {
+      "en": "Index ×16",
+      "es": "Índice ×16"
+     }
+    },
+    "worker": {
+     "name": {
+      "en": "20 workers",
+      "es": "20 workers"
+     }
+    }
+   },
+   "wires": [
+    "users-lb",
+    "lb-app",
+    "app-cache",
+    "app-index",
+    "app-db",
+    "db-copy",
+    "db-changes",
+    "changes-worker",
+    "worker-index"
+   ],
+   "flows": [
+    "users-lb 36500",
+    "lb-app 36500",
+    "app-cache 34700",
+    "app-index 7000",
+    "app-db 1750",
+    "db-copy 1750 copy",
+    "db-changes 1750 copy",
+    "changes-worker 1750 copy",
+    "worker-index 1750 copy"
+   ]
+  }
+ }
+}

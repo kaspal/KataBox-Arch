@@ -1,0 +1,32 @@
+{
+  "parts": {
+    "fans": { "kind": "client", "at": [3.5, 3.5], "name": { "en": "Viewers", "es": "Público" } },
+    "g1": { "kind": "ws", "at": [3.5, 0], "name": { "en": "Gateway 1", "es": "Gateway 1" } },
+    "g2": { "kind": "ws", "at": [7, 3.5], "name": { "en": "Gateway 2", "es": "Gateway 2" } },
+    "g3": { "kind": "ws", "at": [3.5, 7], "name": { "en": "Gateway 3", "es": "Gateway 3" } },
+    "g4": { "kind": "ws", "at": [0, 3.5], "name": { "en": "Gateway 4", "es": "Gateway 4" } }
+  },
+  "wires": { "fans-g1": [], "fans-g2": [], "fans-g3": [], "fans-g4": [] },
+  "states": {
+    "storm": {
+      "parts": { "fans": { "people": 9 }, "g1": "down" },
+      "flows": ["fans-g2 6000 fail fast", "fans-g3 6000 fail fast", "fans-g4 6000 fail fast"],
+      "calls": [{ "at": "g2", "t": { "en": "110,000 and full", "es": "110 000 y lleno" }, "c": "bad" }]
+    },
+    "spread": {
+      "parts": { "fans": { "people": 9 }, "g1": "down" },
+      "flows": ["fans-g2 700 fail", "fans-g3 700 fail", "fans-g4 700 fail"],
+      "calls": [{ "at": "g2", "t": { "en": "still full", "es": "sigue lleno" }, "c": "bad" }]
+    },
+    "room": {
+      "parts": { "fans": { "people": 9 }, "g1": "down" },
+      "flows": ["fans-g2 3000 fail fast", "fans-g3 3000 fail fast", "fans-g4 3000 fail fast", "fans-g2 600", "fans-g3 600", "fans-g4 600"],
+      "calls": [{ "at": "g2", "t": { "en": "room, but a crush", "es": "caben a empujones" }, "c": "warn" }]
+    },
+    "both": {
+      "parts": { "fans": { "people": 9 }, "g1": "down" },
+      "flows": ["fans-g2 1500", "fans-g3 1500", "fans-g4 1500"],
+      "calls": [{ "at": "g2", "t": { "en": "room for 135,000", "es": "caben 135 000" }, "c": "ok" }]
+    }
+  }
+}

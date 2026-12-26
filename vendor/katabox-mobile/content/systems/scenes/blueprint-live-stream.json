@@ -1,0 +1,22 @@
+{
+ "parts": {
+  "cam": {"kind":"client","gl":"device","at":[0,0],"name":{"en":"Camera","es":"Cámara"}},
+  "coder": {"kind":"media","at":[3.6,0],"name":{"en":"Encoder","es":"Codificador"}},
+  "films": {"kind":"object","at":[7.2,0],"name":{"en":"Pieces","es":"Trozos"}},
+  "cdn": {"kind":"cdn","at":[10.8,0]},
+  "users": {"kind":"client","at":[10.8,3.6],"name":{"en":"Viewers","es":"Público"}},
+  "b": {"kind":"app","at":[7.2,3.6],"name":{"en":"Chat","es":"Chat"}},
+  "db": {"kind":"sql","at":[3.6,3.6],"name":{"en":"Messages","es":"Mensajes"}},
+  "copy": {"kind":"sql","at":[0,3.6],"name":{"en":"Copy","es":"Copia"}},
+  "lb": {"kind":"lb","at":[10.8,7.2]},
+  "g": {"kind":"ws","at":[7.2,7.2],"name":{"en":"Open lines","es":"Líneas"}}
+ },
+ "wires": {"cam-b":[[7.2,0]],"users-b":[],"cam-coder":[],"coder-films":[],"cdn-films":[],"users-cdn":[],"b-db":[],"db-copy":[],"users-lb":[],"lb-g":[],"b-g":[]},
+ "states": {
+  "one": {"show":["cam","b","users"],"parts":{"users":{"people":2},"b":{"name":{"en":"One machine","es":"Una máquina"}}},"wires":["cam-b","users-b"],"flows":["cam-b 1 copy","users-b 25"]},
+  "cdn": {"show":["cam","coder","films","cdn","users","b","db"],"parts":{"users":{"people":3}},"wires":["cam-coder","coder-films","cdn-films","users-cdn","users-b","b-db"],"flows":["cam-coder 1 copy","coder-films 1 copy","cdn-films 15","users-cdn 2500","users-b 2500","b-db 2500"]},
+  "lines": {"show":["cam","coder","films","cdn","users","b","db","lb","g"],"parts":{"users":{"people":5}},"wires":["cam-coder","coder-films","cdn-films","users-cdn","users-b","b-db","users-lb","lb-g","b-g"],"flows":["cam-coder 1 copy","coder-films 1 copy","cdn-films 125","users-cdn 25000","users-b 100","b-db 100","b-g 100 copy","lb-g 50000 copy back","users-lb 50000 copy back"]},
+  "bundles": {"show":["cam","coder","films","cdn","users","b","db","lb","g","copy"],"parts":{"users":{"people":7},"b":{"name":{"en":"Chat ×2","es":"Chat ×2"}},"g":{"name":{"en":"24 gateways","es":"24 pasarelas"}}},"wires":["cam-coder","coder-films","cdn-films","users-cdn","users-b","b-db","users-lb","lb-g","b-g","db-copy"],"flows":["cam-coder 1 copy","coder-films 1 copy","cdn-films 1200","users-cdn 250000","users-b 1000","b-db 1000","db-copy 1000 copy","b-g 1000 copy","lb-g 1000000 copy back","users-lb 1000000 copy back"]},
+  "many": {"show":["cam","coder","films","cdn","users","b","db","lb","g","copy"],"parts":{"users":{"people":9},"coder":{"name":{"en":"2 encoders","es":"2 codificadores"}},"b":{"name":{"en":"Chat ×6","es":"Chat ×6"}},"g":{"name":{"en":"120 gateways","es":"120 pasarelas"}}},"wires":["cam-coder","coder-films","cdn-films","users-cdn","users-b","b-db","users-lb","lb-g","b-g","db-copy"],"flows":["cam-coder 1 copy","coder-films 1 copy","cdn-films 19","users-cdn 2500000","users-b 10000","b-db 10000","db-copy 10000 copy","b-g 10000 copy","lb-g 5000000 copy back","users-lb 5000000 copy back"]}
+ }
+}

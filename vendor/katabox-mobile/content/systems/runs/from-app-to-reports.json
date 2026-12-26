@@ -1,0 +1,36 @@
+{
+  "about": "A chain of hair salons with one app for all of them. On Saturday 1,000 requests a second come in: people look for a free chair and book it, 20 ms each in the database, which does 100 things at once. A report over the whole year reads the same database in portions, 4,200 a second, 20 ms each, with 500 hands; the database lets 400 wait and refuses the rest. Copying the changes: 20 a second, and 80 a second for 30 s when a television show opens a hair week. The carrier has 8 hands, or 48, and one write into the warehouse takes about 300 ms.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "calm": {"peak_rps":1000,"duration_s":60,"request_types":[{"id":"book","share":1,"route":["compute","datastore:sql"]}]},
+    "report": {"peak_rps":5200,"duration_s":60,"request_types":[{"id":"book","share":0.1923,"route":["compute","datastore:sql"]},{"id":"year","share":0.8077,"route":["broker","worker","datastore:sql"],"source":"scheduler","measure":"completion"}]},
+    "changes": {"peak_rps":20,"duration_s":90,"request_types":[{"id":"change","share":1,"route":["compute","datastore:write:sql","cdc","worker","datastore:write:warehouse"],"key_space":100000,"measure":"completion"}]}
+  },
+  "runs": {
+    "calm": {
+      "design": {"parts":{"people":"client:mobile","app":"app:go instances=2","db":"sql:postgresql service_ms=20"},"wires":["people>app:http","app>db:query"]},
+      "traffic": "calm",
+      "result": {"p50":29.36,"p95":71.58,"p99":110.7,"errors":0,"rps":992,"cost":400,"parts":{"people":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.2549,"queue":0,"drops":0,"rps":992,"cost":140},"db":{"busy":0.2552,"queue":0,"drops":0,"rps":992,"cost":260}}}
+    },
+    "report": {
+      "design": {"parts":{"people":"client:mobile","app":"app:go instances=2","db":"sql:postgresql service_ms=20","clock":"scheduler:cron","line":"queue:rabbitmq max_depth=1000000","year":"worker:celery instances=5 concurrency=100 service_ms=1"},"wires":["people>app:http","app>db:query","clock>line:publish","line>year:consume","year>db:query"]},
+      "traffic": "report",
+      "result": {"p50":178,"p95":7080,"p99":7222,"errors":0.1266,"rps":4057,"cost":1037,"lost":32170,"retried":295300,"done":{"p50":1123,"p95":7080,"p99":7222},"types":{"book":{"p50":132.3,"p95":178,"p99":217,"errors":0.5932,"requests":59490},"year":{"p50":1123,"p95":7080,"p99":7222,"errors":0,"requests":251400}},"parts":{"people":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.456,"queue":0,"drops":0,"rps":991.5,"cost":140},"db":{"busy":0.9997,"queue":400.4,"drops":362700,"rps":4057,"cost":260},"clock":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":20},"line":{"busy":0,"queue":1379,"drops":0,"rps":4190,"cost":70},"year":{"busy":0.9501,"queue":0,"drops":0,"rps":9111,"cost":546.9}}}
+    },
+    "lag": {
+      "design": {"parts":{"people":"client:mobile","app":"app:go instances=2","db":"sql:postgresql service_ms=20","log":"stream:kafka partitions=48","link":"connector:kafka_connect instances=1 concurrency=8","wh":"warehouse:snowflake instances=6"},"wires":["people>app:http","app>db:query","db>log:publish","log>link:consume","link>wh:query"]},
+      "traffic": "changes",
+      "result": {"p50":711.9,"p95":1481,"p99":1701,"errors":0,"rps":19.43,"cost":9383,"done":{"p50":711.9,"p95":1481,"p99":1701},"parts":{"people":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.004938,"queue":0,"drops":0,"rps":19.43,"cost":140},"db":{"busy":0.004906,"queue":0,"drops":0,"rps":19.43,"cost":260},"log":{"busy":0,"queue":27,"drops":0,"rps":19.43,"cost":153},"link":{"busy":0.9417,"queue":0,"drops":0,"rps":19.43,"cost":70},"wh":{"busy":0.1326,"queue":0,"drops":0,"rps":19.43,"cost":8760}}}
+    },
+    "burst": {
+      "design": {"parts":{"people":"client:mobile","app":"app:go instances=2","db":"sql:postgresql service_ms=20","log":"stream:kafka partitions=48","link":"connector:kafka_connect instances=1 concurrency=8","wh":"warehouse:snowflake instances=6"},"wires":["people>app:http","app>db:query","db>log:publish","log>link:consume","link>wh:query"]},
+      "traffic": {"use":"changes","traffic":{"spike":{"at":20,"x":4,"for":30}}},
+      "result": {"p50":42920,"p95":73260,"p99":74720,"errors":0,"rps":39.61,"cost":9383,"done":{"p50":42920,"p95":73260,"p99":74720},"parts":{"people":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.0101,"queue":0,"drops":0,"rps":39.61,"cost":140},"db":{"busy":0.01004,"queue":0,"drops":0,"rps":39.61,"cost":260},"log":{"busy":0,"queue":1789,"drops":0,"rps":39.61,"cost":153},"link":{"busy":0.9766,"queue":0,"drops":0,"rps":26.61,"cost":70},"wh":{"busy":0.1375,"queue":0,"drops":0,"rps":26.54,"cost":8760}}}
+    },
+    "hands": {
+      "design": {"parts":{"people":"client:mobile","app":"app:go instances=2","db":"sql:postgresql service_ms=20","log":"stream:kafka partitions=48","link":"connector:kafka_connect instances=4 concurrency=12","wh":"warehouse:snowflake instances=6"},"wires":["people>app:http","app>db:query","db>log:publish","log>link:consume","link>wh:query"]},
+      "traffic": {"use":"changes","traffic":{"spike":{"at":20,"x":4,"for":30}}},
+      "result": {"p50":393,"p95":770.6,"p99":1017,"errors":0,"rps":39.61,"cost":9593,"done":{"p50":393,"p95":770.6,"p99":1017},"parts":{"people":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.0101,"queue":0,"drops":0,"rps":39.61,"cost":140},"db":{"busy":0.01004,"queue":0,"drops":0,"rps":39.61,"cost":260},"log":{"busy":0,"queue":1,"drops":0,"rps":39.61,"cost":153},"link":{"busy":0.3262,"queue":0,"drops":0,"rps":39.61,"cost":280},"wh":{"busy":0.276,"queue":0,"drops":0,"rps":39.61,"cost":8760}}}
+    }
+  }
+}

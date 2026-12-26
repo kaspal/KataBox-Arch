@@ -1,0 +1,195 @@
+{
+ "version": 1,
+ "kind": "weak",
+ "module": "keeping-data",
+ "title": {
+  "en": "One ticket, two guests",
+  "es": "Una entrada, dos personas"
+ },
+ "line": {
+  "en": "A copied ticket opens the gate twice",
+  "es": "Una entrada copiada abre la puerta dos veces"
+ },
+ "ask": {
+  "scene": "look",
+  "body": {
+   "en": "At a jazz festival two friends show copies of one ticket at two gates, at the same moment. Both get in, and no error shows. Which part lets a ticket count twice?",
+   "es": "En un festival de jazz, dos amigos enseñan copias de una entrada en dos puertas a la vez. Pasan los dos, sin un solo error. ¿Qué parte la cuenta dos veces?"
+  }
+ },
+ "part": "db",
+ "wrong": {
+  "users": {
+   "en": "They cheat, sure. But a gate is there to notice.",
+   "es": "Hacen trampa, claro. Pero la puerta está para notarlo."
+  },
+  "app": {
+   "en": "It asks “still unused?” and gets a true answer. But one gate cannot see the other. Which part sees both?",
+   "es": "Pregunta «¿sin usar?» y la respuesta es cierta. Pero una puerta no ve a la otra. ¿Qué parte ve las dos?"
+  }
+ },
+ "found": {
+  "scene": "found",
+  "body": {
+   "en": "Both gates read “unused”, then both write “used”. The database takes both, and nobody checks whether the first answer still holds.",
+   "es": "Las dos puertas leen «sin usar» y las dos escriben «usada». La base acepta ambas, y nadie mira si aquello seguía siendo verdad."
+  },
+  "metrics": [
+   {
+    "label": {
+     "en": "Let in twice",
+     "es": "Entran dos veces"
+    },
+    "from": "loose.conflicts",
+    "tone": "bad"
+   },
+   {
+    "label": {
+     "en": "Typical wait",
+     "es": "Espera típica"
+    },
+    "from": "loose.p50",
+    "tone": "ok"
+   },
+   {
+    "label": {
+     "en": "Cost a month",
+     "es": "Coste al mes"
+    },
+    "from": "loose.cost",
+    "tone": "note"
+   }
+  ]
+ },
+ "options": [
+  {
+   "t": {
+    "en": "Six servers at the gates, not two",
+    "es": "Seis servidores en las puertas, no dos"
+   },
+   "scene": "servers",
+   "verdict": "same",
+   "metrics": [
+    {
+     "label": {
+      "en": "Let in twice",
+      "es": "Entran dos veces"
+     },
+     "from": "servers.conflicts",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Typical wait",
+      "es": "Espera típica"
+     },
+     "from": "servers.p50",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "servers.cost",
+     "tone": "bad"
+    }
+   ],
+   "after": {
+    "en": "The gates were never short of servers. Six can ask at the same moment just as well as two.",
+    "es": "Servidores no faltaban. Seis pueden preguntar a la vez igual de bien que dos."
+   }
+  },
+  {
+   "t": {
+    "en": "A database that answers faster",
+    "es": "Una base que conteste más rápido"
+   },
+   "scene": "fast",
+   "verdict": "helps",
+   "metrics": [
+    {
+     "label": {
+      "en": "Let in twice",
+      "es": "Entran dos veces"
+     },
+     "from": "fast.conflicts",
+     "tone": "warn"
+    },
+    {
+     "label": {
+      "en": "Typical wait",
+      "es": "Espera típica"
+     },
+     "from": "fast.p50",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "fast.cost",
+     "tone": "note"
+    }
+   ],
+   "after": {
+    "en": "The moment between reading and writing gets shorter, so it happens less often. But it still happens.",
+    "es": "El momento entre leer y escribir se acorta, y pasa menos veces. Pero sigue pasando."
+   }
+  },
+  {
+   "t": {
+    "en": "Write “used” only if it is still unused",
+    "es": "Escribir «usada» solo si sigue sin usar"
+   },
+   "scene": "once",
+   "verdict": "fixed",
+   "metrics": [
+    {
+     "label": {
+      "en": "Let in twice",
+      "es": "Entran dos veces"
+     },
+     "text": {
+      "en": "0",
+      "es": "0"
+     },
+     "source": "run once of task-one-ticket-two-guests: no conflicts reported",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Typical wait",
+      "es": "Espera típica"
+     },
+     "from": "once.p50",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "once.cost",
+     "tone": "note"
+    }
+   ],
+   "after": {
+    "en": "Now looking and writing are one step in the database. The first gate wins, the second hears no. That costs nothing extra.",
+    "es": "Mirar y escribir son ahora un solo paso en la base. Gana la primera puerta, y la segunda oye que no. Y no cuesta nada más."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "transactions"
+  ],
+  "practice": [
+   "replica-reads"
+  ],
+  "parts": [
+   "sql"
+  ]
+ }
+}

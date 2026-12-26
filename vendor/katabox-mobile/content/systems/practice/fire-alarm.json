@@ -1,0 +1,64 @@
+{
+ "version": 1,
+ "kind": "finish",
+ "module": "splitting-the-work",
+ "title": {
+  "en": "Smoke in the school kitchen",
+  "es": "Humo en la cocina del colegio"
+ },
+ "line": {
+  "en": "One message that three must hear",
+  "es": "Un aviso que tienen que oír tres"
+ },
+ "notes": "From Arch's guide pages on queue and pub/sub. Nothing measured.",
+ "ask": {
+  "scene": "ask",
+  "body": {
+   "en": "The kitchen smells of smoke. The siren, the doors and the fire brigade all have to know at once. What carries the message?",
+   "es": "En la cocina huele a humo. La sirena, las puertas y los bomberos tienen que saberlo a la vez. ¿Quién lleva el aviso?"
+  }
+ },
+ "options": [
+  {
+   "part": "pubsub",
+   "scene": "pubsub",
+   "verdict": "fits",
+   "after": {
+    "en": "Whoever has signed up gets a copy of their own. Tomorrow the lift can sign up too, and the smoke detector need not know.",
+    "es": "Cada uno que se apuntó recibe su propia copia. Mañana puede apuntarse el ascensor, y el detector ni se entera."
+   }
+  },
+  {
+   "part": "queue",
+   "scene": "queue",
+   "verdict": "helps",
+   "after": {
+    "en": "A queue gives each message to one taker. The siren was quickest, so the doors stay shut and nobody calls the fire brigade.",
+    "es": "Una cola entrega cada mensaje a uno solo. La sirena fue la más rápida: las puertas siguen cerradas y nadie llama a los bomberos."
+   }
+  },
+  {
+   "part": "cache",
+   "scene": "cache",
+   "verdict": "helps",
+   "after": {
+    "en": "The note “smoke” is there for all three. But a cache tells nobody. They hear of it when they next come and look.",
+    "es": "La nota «humo» está a la vista de los tres. Pero una caché no avisa a nadie. Se enteran cuando vuelven a mirar."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "queues",
+   "streams-and-topics"
+  ],
+  "parts": [
+   "pubsub",
+   "queue",
+   "cache"
+  ],
+  "guides": [
+   "queue-stream-pubsub"
+  ]
+ }
+}

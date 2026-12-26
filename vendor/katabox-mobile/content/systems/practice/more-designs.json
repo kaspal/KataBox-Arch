@@ -1,0 +1,243 @@
+{
+ "version": 1,
+ "kind": "check",
+ "module": "more-designs",
+ "title": {
+  "en": "Eight designs",
+  "es": "Ocho diseños"
+ },
+ "line": {
+  "en": "Same ideas, new places",
+  "es": "Las mismas ideas, en otros sitios"
+ },
+ "given": {
+  "200": "in the question",
+  "50": "in the question",
+  "50000": "people in the question",
+  "300": "in the question",
+  "25": "in the question",
+  "12": "in the question"
+ },
+ "questions": [
+  {
+   "lesson": "ticket-sale",
+   "q": {
+    "en": "200 tomato plants, and {=50000|exact} people come at nine. Which door helps most?",
+    "es": "200 plantas de tomate, y a las nueve llegan {=50000|exact} personas. ¿Qué puerta ayuda más?"
+   },
+   "o": [
+    {
+     "en": "One that lets in a few, by number",
+     "es": "Una que deje pasar a pocos, por número"
+    },
+    {
+     "en": "One wide enough for all {=50000|exact} at once",
+     "es": "Una por la que quepan los {=50000|exact} a la vez"
+    },
+    {
+     "en": "One that opens for the fastest fingers",
+     "es": "Una que se abra a los dedos más rápidos"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "There is work for as many people as there are plants. The rest can wait outside, where waiting costs nothing.",
+    "es": "Hay trabajo para tanta gente como plantas. El resto puede esperar fuera, donde esperar no cuesta nada."
+   }
+  },
+  {
+   "lesson": "search-suggestions",
+   "q": {
+    "en": "You type “lemon”, but the box shows suggestions for “le”. What was forgotten?",
+    "es": "Escribes «limón», pero salen propuestas para «li». ¿Qué se olvidó?"
+   },
+   "o": [
+    {
+     "en": "To load the lists for all short words ahead of time",
+     "es": "Cargar antes las listas de todas las palabras cortas"
+    },
+    {
+     "en": "To drop answers to older letters",
+     "es": "Tirar las respuestas a letras viejas"
+    },
+    {
+     "en": "To ask the index in a second place",
+     "es": "Preguntar al índice en otro sitio"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Answers may overtake each other. Each one has to say which letters it belongs to.",
+    "es": "Las respuestas pueden adelantarse. Cada una debe decir a qué letras pertenece."
+   }
+  },
+  {
+   "lesson": "web-crawler",
+   "q": {
+    "en": "Your program collects old maps from 300 small sites. How does it get faster without hurting any of them?",
+    "es": "Tu programa recoge mapas viejos de 300 webs pequeñas. ¿Cómo va más rápido sin dañar a ninguna?"
+   },
+   "o": [
+    {
+     "en": "It drops the pause between two pages",
+     "es": "Quita la pausa entre dos páginas"
+    },
+    {
+     "en": "It finishes one site before the next",
+     "es": "Acaba una web antes de ir a otra"
+    },
+    {
+     "en": "It visits many sites side by side",
+     "es": "Visita muchas webs a la vez"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "Each site still sees one slow guest. The speed comes from how many sites there are.",
+    "es": "Cada web sigue viendo a un huésped tranquilo. La rapidez viene de que hay muchas."
+   }
+  },
+  {
+   "lesson": "moving-money",
+   "q": {
+    "en": "In a savings club, 25 was entered for Ada but belongs to Ben. How do you put the book right?",
+    "es": "En una caja de ahorros común, 25 se apuntaron a Ada y son de Ben. ¿Cómo se corrige el libro?"
+   },
+   "o": [
+    {
+     "en": "Cross out Ada's line and write Ben",
+     "es": "Tachar la línea de Ada y poner a Ben"
+    },
+    {
+     "en": "Add an entry: 25 from Ada to Ben",
+     "es": "Añadir una entrada: 25 de Ada a Ben"
+    },
+    {
+     "en": "Change both totals and leave the lines alone",
+     "es": "Cambiar los dos totales y no tocar las líneas"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "The old line shows what happened, the new one repairs it. The sum of all lines stays right the whole time.",
+    "es": "La línea vieja cuenta lo que pasó y la nueva lo arregla. La suma de todas cuadra en todo momento."
+   }
+  },
+  {
+   "lesson": "fraud-checks",
+   "q": {
+    "en": "A test finds nearly every forged stamp, and forged ones are very rare. It says “forged”. What is likely?",
+    "es": "Una prueba halla casi todos los sellos falsos, que son rarísimos. Dice «falso». ¿Qué es lo probable?"
+   },
+   "o": [
+    {
+     "en": "The stamp is forged, almost for certain",
+     "es": "El sello es falso, casi seguro"
+    },
+    {
+     "en": "The test is broken and must be replaced",
+     "es": "La prueba está rota y hay que cambiarla"
+    },
+    {
+     "en": "The stamp may well be real, so look again",
+     "es": "Puede ser bueno, así que mira otra vez"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "With so many real stamps, a few mistakes among them outnumber the forged ones. Doubt deserves a second look.",
+    "es": "Hay tantos sellos buenos que unos pocos errores entre ellos superan a los falsos. La duda pide otra mirada."
+   }
+  },
+  {
+   "lesson": "live-scores",
+   "q": {
+    "en": "A phone follows a tennis match and passes through a tunnel. How does it notice that a point is missing?",
+    "es": "Un móvil sigue un partido de tenis y pasa por un túnel. ¿Cómo nota que le falta un punto?"
+   },
+   "o": [
+    {
+     "en": "The messages carry numbers, and one is left out",
+     "es": "Los mensajes llevan número, y hay un salto"
+    },
+    {
+     "en": "The server repeats all points every second for all phones",
+     "es": "El servidor repite cada segundo todos los puntos a todos"
+    },
+    {
+     "en": "The line reports what it has lost on the way",
+     "es": "La línea avisa de lo que ha perdido"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "A line that was cut knows nothing of what it missed. A gap in the numbers shows it, and one look at the page fills it.",
+    "es": "Una línea cortada no sabe lo que perdió. El salto en los números lo delata, y basta mirar la página del marcador."
+   }
+  },
+  {
+   "lesson": "ad-auction",
+   "q": {
+    "en": "A travel page asks 12 railways for prices. One is often slow. What do you show?",
+    "es": "Una página de viajes pide precios a 12 trenes. Uno suele ir lento. ¿Qué enseñas?"
+   },
+   "o": [
+    {
+     "en": "Nothing until all 12 have answered",
+     "es": "Nada hasta que contesten los 12"
+    },
+    {
+     "en": "What has arrived when the time is up",
+     "es": "Lo que haya llegado al acabar el tiempo"
+    },
+    {
+     "en": "An error, since the list is not complete",
+     "es": "Un error, porque la lista no está completa"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Eleven prices now are worth more than twelve after everybody has left. The late one can be added below.",
+    "es": "Once precios ahora valen más que doce cuando ya no queda nadie. El que llega tarde se puede añadir debajo."
+   }
+  },
+  {
+   "lesson": "matching-orders",
+   "q": {
+    "en": "Six people sort a book fair's orders. Two want the last atlas. How do you keep the turn right?",
+    "es": "Seis personas atienden los pedidos de una feria del libro. Dos piden el último atlas. ¿Cómo se respeta el turno?"
+   },
+   "o": [
+    {
+     "en": "Whoever is free takes the next order",
+     "es": "Quien esté libre toma el siguiente pedido"
+    },
+    {
+     "en": "All six share one list and hurry",
+     "es": "Los seis comparten una lista y se dan prisa"
+    },
+    {
+     "en": "All atlas orders go to one person",
+     "es": "Los pedidos del atlas van a una sola persona"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "Different books can be sorted side by side. For one book, only one pair of hands keeps the order.",
+    "es": "Los libros distintos se atienden a la vez. Para un mismo libro, solo unas manos respetan el orden."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "ticket-sale",
+   "search-suggestions",
+   "web-crawler",
+   "moving-money",
+   "fraud-checks",
+   "live-scores",
+   "ad-auction",
+   "matching-orders"
+  ]
+ }
+}

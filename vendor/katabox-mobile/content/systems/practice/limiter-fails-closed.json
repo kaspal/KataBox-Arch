@@ -1,0 +1,176 @@
+{
+ "version": 1,
+ "kind": "fix",
+ "module": "safe-and-shipped",
+ "title": {
+  "en": "The doorman without a notebook",
+  "es": "El portero sin libreta"
+ },
+ "line": {
+  "en": "The library is awake, and nobody gets in",
+  "es": "La biblioteca funciona, y no entra nadie"
+ },
+ "notes": "Arch's outage limiter-fails-closed. ",
+ "ask": {
+  "scene": "trouble",
+  "body": {
+   "en": "A doorman counts in a notebook how often each app asks the library. For 30 s the notebook is gone, so he lets nobody in. The library itself is idle. What do you change?",
+   "es": "Un portero apunta en una libreta cuánto pregunta cada app a la biblioteca. Durante 30 s la libreta no está, y no deja pasar a nadie. Dentro sobra sitio. ¿Qué cambias?"
+  },
+  "metrics": [
+   {
+    "label": {
+     "en": "Those 30 s",
+     "es": "Esos 30 s"
+    },
+    "from": "before.window.errors",
+    "tone": "bad"
+   },
+   {
+    "label": {
+     "en": "All 90 s",
+     "es": "Los 90 s"
+    },
+    "from": "before.errors",
+    "tone": "bad"
+   },
+   {
+    "label": {
+     "en": "Cost a month",
+     "es": "Coste al mes"
+    },
+    "from": "before.cost",
+    "tone": "note"
+   }
+  ]
+ },
+ "options": [
+  {
+   "t": {
+    "en": "Allow each app ten times as much",
+    "es": "Permitir diez veces más a cada app"
+   },
+   "scene": "limit",
+   "verdict": "same",
+   "metrics": [
+    {
+     "label": {
+      "en": "Those 30 s",
+      "es": "Esos 30 s"
+     },
+     "from": "limit.window.errors",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "All 90 s",
+      "es": "Los 90 s"
+     },
+     "from": "limit.errors",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "limit.cost",
+     "tone": "note"
+    }
+   ],
+   "after": {
+    "en": "He still cannot count, and what he cannot count he refuses. It does not matter how high the limit is.",
+    "es": "Sigue sin poder contar, y lo que no puede contar lo rechaza. Da igual lo alto que esté el límite."
+   }
+  },
+  {
+   "t": {
+    "en": "Do without a doorman",
+    "es": "Quitar al portero"
+   },
+   "scene": "none",
+   "verdict": "costs",
+   "metrics": [
+    {
+     "label": {
+      "en": "Those 30 s",
+      "es": "Esos 30 s"
+     },
+     "from": "none.window.errors",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "All 90 s",
+      "es": "Los 90 s"
+     },
+     "from": "none.errors",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "none.cost",
+     "tone": "note"
+    }
+   ],
+   "after": {
+    "en": "Everybody gets in, today and every day, and so does the robot. The next time it asks for everything at once, nobody holds it back.",
+    "es": "Entra todo el mundo, hoy y siempre, y el robot también. El día que lo pida todo a la vez, no habrá quien lo frene."
+   }
+  },
+  {
+   "t": {
+    "en": "No notebook: let everybody in",
+    "es": "Sin libreta, que pase todo el mundo"
+   },
+   "scene": "open",
+   "verdict": "fixed",
+   "metrics": [
+    {
+     "label": {
+      "en": "Those 30 s",
+      "es": "Esos 30 s"
+     },
+     "from": "open.window.errors",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "All 90 s",
+      "es": "Los 90 s"
+     },
+     "from": "open.errors",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "open.cost",
+     "tone": "note"
+    }
+   ],
+   "after": {
+    "en": "For 30 s nobody is counted, and the library has room for that. Then he counts again. At a door for passwords you would rather keep it shut.",
+    "es": "Durante 30 s no se cuenta a nadie, y dentro hay sitio para eso. Luego vuelve a contar. En una puerta de contraseñas, mejor cerrada."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "rate-limiting",
+   "defending-the-door"
+  ],
+  "practice": [
+   "no-rate-limiter",
+   "front-row-seats"
+  ],
+  "parts": [
+   "ratelimit"
+  ]
+ }
+}

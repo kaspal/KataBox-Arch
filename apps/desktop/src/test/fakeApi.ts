@@ -7,6 +7,7 @@ import { FAKE_BRIEF, FAKE_REFERENCE, fakeJudgement } from "@/test/fakeProblems";
 import { fakeFrames } from "@/test/fakeFrames";
 import { FAKE_SAMPLE, FAKE_SAMPLE_SUMMARY, ONE } from "@/test/fakeSamples";
 import { FAKE_DRILLS, FAKE_QUIZ, FAKE_FLOW, FAKE_GUIDE, FAKE_NUMBERS, FAKE_PATTERN, FAKE_TEMPLATE, FAKE_TERMS } from "@/test/fakeGuide";
+import { FAKE_INDEX, fakeBlueprint, fakeCovers, fakeLesson, fakeTask } from "@/test/fakeLessons";
 import type { Api, FramesRequest, RunOptions } from "@/lib/api";
 import fixture from "@/test/fixtures/registry.json";
 import { createFakeAi, type FakeAiOptions } from "@/test/fakeAi";
@@ -438,6 +439,11 @@ export function createFakeApi(opts: FakeOptions = {}) {
       if (!entry) throw err("not_found");
       return { entry: structuredClone(entry), md_en: "A cache keeps **hot** data in memory.", md_es: "Una caché guarda datos **calientes** en memoria.", read: read.has(kind) };
     }),
+    lessonIndex: vi.fn(async () => structuredClone(FAKE_INDEX)),
+    lessonCovers: vi.fn(fakeCovers),
+    lesson: vi.fn(fakeLesson),
+    lessonTask: vi.fn(fakeTask),
+    blueprint: vi.fn(fakeBlueprint),
     decideFlows: vi.fn(async () => [structuredClone(FAKE_FLOW)]),
     glossary: vi.fn(async () => structuredClone(FAKE_TERMS)),
     numbers: vi.fn(async () => structuredClone(FAKE_NUMBERS)),

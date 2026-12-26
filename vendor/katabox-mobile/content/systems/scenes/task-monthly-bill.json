@@ -1,0 +1,154 @@
+{
+ "parts": {
+  "parents": {
+   "kind": "client",
+   "at": [
+    0,
+    3.6
+   ],
+   "name": {
+    "en": "Parents",
+    "es": "Familias"
+   }
+  },
+  "cdn": {
+   "kind": "cdn",
+   "at": [
+    0,
+    0
+   ],
+   "name": {
+    "en": "CDN: pictures",
+    "es": "CDN: fotos"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.6,
+    3.6
+   ],
+   "name": {
+    "en": "Servers",
+    "es": "Servidores"
+   }
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    3.6,
+    0
+   ],
+   "name": {
+    "en": "Databases",
+    "es": "Bases de datos"
+   }
+  }
+ },
+ "wires": {
+  "parents-cdn": [],
+  "parents-app": [],
+  "app-db": []
+ },
+ "states": {
+  "site": {
+   "flows": [
+    "parents-cdn 900",
+    "parents-app 300",
+    "app-db 300"
+   ]
+  },
+  "servers": {
+   "flows": [
+    "parents-cdn 900",
+    "parents-app 300",
+    "app-db 300"
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "{$= servers*server |usd}",
+      "es": "{$= servers*server |usd}"
+     },
+     "c": "note"
+    }
+   ]
+  },
+  "bases": {
+   "flows": [
+    "parents-cdn 900",
+    "parents-app 300",
+    "app-db 300"
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "{$= servers*server |usd}",
+      "es": "{$= servers*server |usd}"
+     },
+     "c": "note"
+    },
+    {
+     "at": "db",
+     "t": {
+      "en": "{$= bases*base |usd}",
+      "es": "{$= bases*base |usd}"
+     },
+     "c": "note"
+    }
+   ]
+  },
+  "files": {
+   "flows": [
+    "parents-cdn 900",
+    "parents-app 300",
+    "app-db 300"
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "{$= servers*server |usd}",
+      "es": "{$= servers*server |usd}"
+     },
+     "c": "note"
+    },
+    {
+     "at": "db",
+     "t": {
+      "en": "{$= bases*base |usd}",
+      "es": "{$= bases*base |usd}"
+     },
+     "c": "note"
+    },
+    {
+     "at": "cdn",
+     "t": {
+      "en": "{$= files/1000000*million |usd}",
+      "es": "{$= files/1000000*million |usd}"
+     },
+     "c": "note"
+    }
+   ]
+  },
+  "total": {
+   "flows": [
+    "parents-cdn 900",
+    "parents-app 300",
+    "app-db 300"
+   ],
+   "calls": [
+    {
+     "at": "parents",
+     "t": {
+      "en": "{$answer} a month",
+      "es": "{$answer} al mes"
+     },
+     "c": "warn"
+    }
+   ]
+  }
+ }
+}

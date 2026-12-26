@@ -1,0 +1,297 @@
+{
+ "version": 1,
+ "title": {
+  "en": "A chat for neighbours",
+  "es": "Un chat para el vecindario"
+ },
+ "line": {
+  "en": "From one street to ten million people",
+  "es": "De una calle a diez millones de personas"
+ },
+ "facts": {
+  "held": {
+   "sum": "2 * 100000",
+   "as": "n"
+  },
+  "outside": {
+   "sum": "250000 - held",
+   "as": "n"
+  }
+ },
+ "given": {
+  "6": "chat programs in the run s5",
+  "15": "balancer, 4 servers for lines, 2 chat programs, list, 2 databases, queue, 4 workers",
+  "32": "workers in the run s5",
+  "79": "balancer, 30 servers for lines, 6 chat programs, list, 4 databases, 4 copies, queue, 32 workers"
+ },
+ "notes": "kept3 and rush3: the errors of phones are failed calls to connect. The trip down the other person's line is not simulated, so no text names how long a message takes.",
+ "sizes": [
+  {
+   "at": "100",
+   "scene": "one",
+   "title": {
+    "en": "One street, one server",
+    "es": "Una calle, un servidor"
+   },
+   "body": {
+    "en": "“Who can lend me a ladder?” Each open app holds a line to the server, and the server sends the question down all the others. It keeps nothing.",
+    "es": "«¿Quién me presta una escalera?» Cada app abierta tiene una línea con el servidor, y este manda la pregunta por todas las demás. No guarda nada."
+   },
+   "tip": {
+    "en": "If your app is closed, you miss the question. In one street, people simply ask again.",
+    "es": "Con la app cerrada te pierdes la pregunta. En una calle basta con repetirla."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Messages, peak",
+      "es": "Mensajes, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "8 / min",
+      "es": "8 / min"
+     },
+     "source": "sum: 100 people x 40 messages x 3 / 1440 minutes"
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "1",
+      "es": "1"
+     },
+     "source": "counted in the design: one server"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s1.cost",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "at": "10K",
+   "scene": "saved",
+   "title": {
+    "en": "Read tonight what was said at noon",
+    "es": "Leer de noche lo dicho a mediodía"
+   },
+   "body": {
+    "en": "The server has room for far more. But at any moment 3 in 4 people have the app closed, and they want to read it later. So a second program saves each message before it is sent on.",
+    "es": "Al servidor le sobra sitio. Pero en cada momento 3 de cada 4 tienen la app cerrada y quieren leerlo después. Otro programa guarda cada mensaje antes de repartirlo."
+   },
+   "tip": {
+    "en": "What can wait: a second server. An update cuts all lines for a moment, so do it at night.",
+    "es": "Lo que puede esperar: otro servidor. Actualizar corta las líneas un momento: hazlo de noche."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Messages, peak",
+      "es": "Mensajes, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s2.rps} / s",
+      "es": "{s2.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "3",
+      "es": "3"
+     },
+     "source": "counted in the design: server for lines, chat program, database"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s2.cost",
+     "tone": "note"
+    }
+   ],
+   "why": "One server is almost idle. The reason is that messages for people with a closed app were lost."
+  },
+  {
+   "at": "100K",
+   "scene": "pair",
+   "title": {
+    "en": "One server stops, 25,000 fall silent",
+    "es": "Se para uno y callan 25 000"
+   },
+   "body": {
+    "en": "One server could still hold all 25,000 lines. But if it stops, every chat goes silent. Now two share them, and a list says whose line ends where. The messages have a copy.",
+    "es": "Un servidor aún puede con las 25 000 líneas. Pero si se para, callan todos los chats. Ahora se las reparten dos, y una lista dice dónde acaba cada una. Los mensajes tienen copia."
+   },
+   "tip": {
+    "en": "Let phones wait a random moment before calling again. All at once, {rush3.phones.errors} of the calls fail.",
+    "es": "Que cada móvil espere un rato al azar para volver. Si llaman todos a la vez, falla el {rush3.phones.errors}."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Messages, peak",
+      "es": "Mensajes, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s3.rps} / s",
+      "es": "{s3.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "8",
+      "es": "8"
+     },
+     "source": "counted in the design: balancer, 2 servers for lines, 2 chat programs, list, 2 databases"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s3.cost",
+     "tone": "note"
+    }
+   ],
+   "why": "The old design holds the traffic. When its only server for lines dies, nobody can chat (run lost3); with two and phones that wait a random time everybody is back (kept3)."
+  },
+  {
+   "at": "1M",
+   "scene": "notices",
+   "title": {
+    "en": "{outside} phones find no free line",
+    "es": "{outside} móviles sin línea libre"
+   },
+   "body": {
+    "en": "Two servers hold {held} lines, and 250,000 phones call. Four take them all, even if one stops. For closed apps a worker asks the phone's system to show an alert.",
+    "es": "Dos servidores tienen {held} líneas y llaman 250 000 móviles. Cuatro pueden con todos, aunque se pare uno. Si la app está cerrada, un worker pide un aviso al sistema del móvil."
+   },
+   "tip": {
+    "en": "Think before you put the message in the alert. It lights up on a locked screen, for all to see.",
+    "es": "Piénsalo antes de poner el mensaje en el aviso. Se ve en la pantalla bloqueada."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Messages, peak",
+      "es": "Mensajes, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s4.rps} / s",
+      "es": "{s4.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "15",
+      "es": "15"
+     },
+     "source": "counted in the design: balancer, 4 servers for lines, 2 chat programs, list, 2 databases, queue, 4 workers"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s4.cost",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "at": "10M",
+   "scene": "many",
+   "title": {
+    "en": "Thirty for the lines, four to remember",
+    "es": "Treinta atienden, cuatro recuerdan"
+   },
+   "body": {
+    "en": "With four servers most phones stay outside, so there are thirty. One database would be {gates5.db.busy} busy just with saving. Now there are 4, and each chat lives in one of them.",
+    "es": "Con cuatro servidores casi todos quedan fuera; ahora son treinta. Una sola base estaría ocupada al {gates5.db.busy} solo con guardar. Hay 4, y cada chat vive en una de ellas."
+   },
+   "tip": {
+    "en": "Split by chat, not by person. Then a chat is read from one place, and its order stays clear.",
+    "es": "Reparte por chat, no por persona. Así cada chat se lee de un solo sitio y en orden."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Messages, peak",
+      "es": "Mensajes, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s5.rps} / s",
+      "es": "{s5.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "79",
+      "es": "79"
+     },
+     "source": "counted in the design: balancer, 30 servers for lines, 6 chat programs, list, 4 databases and their 4 copies, queue, 32 workers"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s5.cost",
+     "tone": "note"
+    }
+   ]
+  }
+ ],
+ "links": {
+  "lessons": [
+   "group-chat",
+   "live-updates",
+   "sharding"
+  ],
+  "practice": [
+   "reconnect-storm",
+   "single-primary"
+  ],
+  "parts": [
+   "ws",
+   "sql",
+   "queue"
+  ],
+  "topics": [
+   "queue-ring-buffer"
+  ]
+ }
+}

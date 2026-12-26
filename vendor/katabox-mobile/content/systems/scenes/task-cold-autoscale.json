@@ -1,0 +1,40 @@
+{
+  "parts": {
+    "viewers": { "kind": "client", "at": [0, 0], "name": { "en": "Viewers", "es": "Público" } },
+    "app": { "kind": "app", "at": [3.7, 0], "name": { "en": "10 servers", "es": "10 servidores" } },
+    "db": { "kind": "sql", "at": [7.4, 0], "name": { "en": "Questions", "es": "Preguntas" } },
+    "boss": { "kind": "autoscale", "at": [3.7, 3.7], "name": { "en": "Autoscaler", "es": "Autoescalador" } },
+    "more": { "kind": "app", "at": [7.4, 3.7], "name": { "en": "New servers", "es": "Nuevos" } }
+  },
+  "wires": { "viewers-app": [], "app-db": [], "boss-app": [], "boss-more": [] },
+  "states": {
+    "rush": {
+      "show": ["viewers", "app", "db", "boss"],
+      "parts": { "viewers": { "people": 9 }, "app": "hot" },
+      "flows": ["viewers-app 7750 fail", "viewers-app 3250", "app-db 3250"], "queues": { "app": 8 },
+      "calls": [{ "at": "boss", "t": { "en": "help in 60 s", "es": "en 60 s" }, "c": "warn" }]
+    },
+    "max": {
+      "show": ["viewers", "app", "db", "boss"],
+      "parts": { "viewers": { "people": 9 }, "app": "hot" },
+      "flows": ["viewers-app 7750 fail", "viewers-app 3250", "app-db 3250"], "queues": { "app": 8 },
+      "calls": [{ "at": "boss", "t": { "en": "96, in 60 s", "es": "96, en 60 s" }, "c": "bad" }]
+    },
+    "all": {
+      "show": ["viewers", "app", "db"],
+      "parts": { "viewers": { "people": 9 }, "app": { "mood": "new", "name": { "en": "48 servers", "es": "48 servidores" } } },
+      "flows": ["viewers-app 11000", "app-db 11000"],
+      "calls": [{ "at": "app", "t": { "en": "idle all day long", "es": "de día, parados" }, "c": "warn" }]
+    },
+    "ready": {
+      "parts": { "viewers": { "people": 9 }, "app": { "mood": "new", "name": { "en": "18 servers", "es": "18 servidores" } }, "more": "new" },
+      "flows": ["viewers-app 11000", "app-db 11000", "boss-more 20 copy"],
+      "calls": [{ "at": "app", "t": { "en": "up before the show", "es": "antes del programa" }, "c": "ok" }, { "at": "more", "t": { "en": "in 5 s", "es": "en 5 s" }, "c": "ok" }]
+    },
+    "quick": {
+      "parts": { "viewers": { "people": 9 }, "app": "hot", "more": "new" },
+      "flows": ["viewers-app 8600", "viewers-app 2400 fail", "app-db 8600", "boss-more 20 copy"], "queues": { "app": 4 },
+      "calls": [{ "at": "app", "t": { "en": "full at first", "es": "lleno al inicio" }, "c": "bad" }, { "at": "more", "t": { "en": "in 5 s", "es": "en 5 s" }, "c": "ok" }]
+    }
+  }
+}

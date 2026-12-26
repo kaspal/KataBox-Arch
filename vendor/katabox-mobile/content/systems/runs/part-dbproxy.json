@@ -1,0 +1,24 @@
+{
+  "about": "An online chess club. Each server has 200 threads, and each thread keeps its own line to the database, which allows 1,700. 4 servers for 2,000 requests a second; 12 servers for 6,000 on the evening of a tournament. A pooler keeps 200 lines and lends them.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "games": {"peak_rps":2000,"duration_s":40,"connections":true,"request_types":[{"id":"page","share":1,"route":["compute","datastore"]}]}
+  },
+  "runs": {
+    "four": {
+      "design": {"parts":{"users":"client:web","app":"app:spring_boot concurrency=200 instances=4","db":"sql:postgresql"},"wires":["users>app:http","app>db:query"]},
+      "traffic": "games",
+      "result": {"p50":18.99,"p95":38.74,"p99":52.14,"errors":0,"rps":2014,"cost":540,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.04941,"queue":0,"drops":0,"rps":2014,"cost":280},"db":{"busy":0.1298,"queue":0,"drops":0,"rps":2014,"cost":260}}}
+    },
+    "twelve": {
+      "design": {"parts":{"users":"client:web","app":"app:spring_boot concurrency=200 instances=12","db":"sql:postgresql"},"wires":["users>app:http","app>db:query"]},
+      "traffic": {"use":"games","peak_rps":6000},
+      "result": {"p50":18.99,"p95":38.74,"p99":53.19,"errors":0.2914,"rps":4275,"cost":1100,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.04731,"queue":0,"drops":0,"rps":6033,"cost":840},"db":{"busy":0.2752,"queue":0,"drops":0,"rps":4275,"cost":260}}}
+    },
+    "pooled": {
+      "design": {"parts":{"users":"client:web","app":"app:spring_boot concurrency=200 instances=12","pool":"dbproxy:pgbouncer pool_size=200","db":"sql:postgresql"},"wires":["users>app:http","app>pool:query","pool>db:query"]},
+      "traffic": {"use":"games","peak_rps":6000},
+      "result": {"p50":19.76,"p95":39.52,"p99":53.19,"errors":0,"rps":6033,"cost":1130,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.05099,"queue":0,"drops":0,"rps":6033,"cost":840},"pool":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":30},"db":{"busy":0.3885,"queue":0,"drops":0,"rps":6033,"cost":260}}}
+    }
+  }
+}

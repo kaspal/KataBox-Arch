@@ -1,0 +1,30 @@
+{
+  "about": "A pipe bursts, and a town asks its information desk 36 questions a second. 90% are about the water, written in 50,000 ways. A question brings about 500 tokens to the model, an answer has 120. The provider allows 400,000 tokens a minute. Without a memory, with one that knows only the same letters, or with one that compares meaning. We assume that 95% of the water questions mean what somebody asked before. In the last run the memory also checks the district, and we assume that only 75% may be reused.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "burst": {"peak_rps":36,"duration_s":120,"model_limits":[{"flavour":"claude_api","rpm":4000,"tpm":400000}],"request_types":[{"id":"water","share":0.9,"route":["edge?","compute","cache?","model"],"tokens_in":{"mean":500,"p95":900},"tokens_out":{"mean":120,"p95":250},"key_space":50000,"value_kb":8,"semantic_repeat_share":0.95},{"id":"other","share":0.1,"route":["edge?","compute","cache?","model"],"tokens_in":{"mean":500,"p95":900},"tokens_out":{"mean":120,"p95":250},"key_space":100000,"value_kb":8,"semantic_repeat_share":0.6}]},
+    "strict": {"peak_rps":36,"duration_s":120,"model_limits":[{"flavour":"claude_api","rpm":4000,"tpm":400000}],"request_types":[{"id":"water","share":0.9,"route":["edge?","compute","cache?","model"],"tokens_in":{"mean":500,"p95":900},"tokens_out":{"mean":120,"p95":250},"key_space":50000,"value_kb":8,"semantic_repeat_share":0.75},{"id":"other","share":0.1,"route":["edge?","compute","cache?","model"],"tokens_in":{"mean":500,"p95":900},"tokens_out":{"mean":120,"p95":250},"key_space":100000,"value_kb":8,"semantic_repeat_share":0.6}]}
+  },
+  "runs": {
+    "none": {
+      "design": {"parts":{"client":"client:web timeout_ms=15000","app":"app:go instances=2","model":"infer:claude_api"},"wires":["client>app:http","app>model:http"]},
+      "traffic": "burst",
+      "result": {"p50":2336,"p95":3540,"p99":4231,"errors":0.5395,"rps":16.65,"cost":96600,"rate_limited":2341,"first_token":{"p50":1191,"p95":1264,"p99":1315},"types":{"water":{"p50":2336,"p95":3540,"p99":4231,"errors":0.5378,"requests":3914},"other":{"p50":2336,"p95":3611,"p99":4671,"errors":0.5553,"requests":425}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.3254,"queue":0,"drops":0,"rps":36.16,"cost":140},"model":{"busy":0.004044,"queue":0,"drops":0,"rps":16.65,"cost":96460}}}
+    },
+    "exact": {
+      "design": {"parts":{"client":"client:web timeout_ms=15000","app":"app:go instances=2","memory":"cache:redis","model":"infer:claude_api"},"wires":["client>app:http","app>memory:query","app>model:http"]},
+      "traffic": "burst",
+      "result": {"p50":2290,"p95":3540,"p99":4231,"errors":0.5232,"rps":17.24,"cost":96390,"rate_limited":2270,"first_token":{"p50":1191,"p95":1264,"p99":1315},"types":{"water":{"p50":2290,"p95":3540,"p99":4231,"errors":0.5189,"requests":3914},"other":{"p50":2336,"p95":3683,"p99":4490,"errors":0.5624,"requests":425}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.3254,"queue":0,"drops":0,"rps":36.16,"cost":140},"memory":{"busy":0.0003869,"queue":1,"drops":0,"rps":36.16,"cost":24.4},"model":{"busy":0.004042,"queue":0,"drops":0,"rps":16.69,"cost":96220}}}
+    },
+    "meaning": {
+      "design": {"parts":{"client":"client:web timeout_ms=15000","app":"app:go instances=2","memory":"cache:redis mode=semantic","model":"infer:claude_api"},"wires":["client>app:http","app>memory:query","app>model:http"]},
+      "traffic": "burst",
+      "result": {"p50":37.98,"p95":2382,"p99":3336,"errors":0,"rps":36.16,"cost":21160,"first_token":{"p50":1239,"p95":1342,"p99":1396},"types":{"water":{"p50":36.51,"p95":1879,"p99":3022,"errors":0,"requests":3914},"other":{"p50":92.6,"p95":3471,"p99":4148,"errors":0,"requests":425}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.07797,"queue":0,"drops":0,"rps":36.16,"cost":140},"memory":{"busy":0.6081,"queue":8,"drops":0,"rps":36.16,"cost":24.4},"model":{"busy":0.000848,"queue":0,"drops":0,"rps":3.392,"cost":20990}}}
+    },
+    "strict": {
+      "design": {"parts":{"client":"client:web timeout_ms=15000","app":"app:go instances=2","memory":"cache:redis mode=semantic","model":"infer:claude_api"},"wires":["client>app:http","app>memory:query","app>model:http"]},
+      "traffic": "strict",
+      "result": {"p50":48.17,"p95":3022,"p99":3757,"errors":0,"rps":36.16,"cost":62090,"first_token":{"p50":1239,"p95":1342,"p99":1396},"types":{"water":{"p50":46.3,"p95":3022,"p99":3757,"errors":0,"requests":3914},"other":{"p50":92.6,"p95":3082,"p99":3683,"errors":0,"requests":425}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.2046,"queue":0,"drops":0,"rps":36.16,"cost":140},"memory":{"busy":0.6081,"queue":8,"drops":0,"rps":36.16,"cost":24.4},"model":{"busy":0.002468,"queue":0,"drops":0,"rps":10.04,"cost":61930}}}
+    }
+  }
+}

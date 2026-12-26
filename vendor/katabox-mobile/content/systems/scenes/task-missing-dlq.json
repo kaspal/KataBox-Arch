@@ -1,0 +1,227 @@
+{
+ "parts": {
+  "schools": {
+   "kind": "client",
+   "at": [
+    0,
+    0
+   ],
+   "name": {
+    "en": "Swimming schools",
+    "es": "Escuelas"
+   }
+  },
+  "api": {
+   "kind": "app",
+   "at": [
+    3.6,
+    0
+   ],
+   "name": {
+    "en": "Notices",
+    "es": "Avisos"
+   }
+  },
+  "queue": {
+   "kind": "queue",
+   "at": [
+    3.6,
+    3.6
+   ],
+   "name": {
+    "en": "Texts to send",
+    "es": "SMS por enviar"
+   }
+  },
+  "senders": {
+   "kind": "worker",
+   "at": [
+    7.2,
+    3.6
+   ],
+   "name": {
+    "en": "4 senders",
+    "es": "4 mensajeros"
+   }
+  },
+  "sms": {
+   "kind": "external",
+   "at": [
+    7.2,
+    0
+   ],
+   "name": {
+    "en": "Phone company",
+    "es": "Operadora"
+   },
+   "gl": "phone"
+  },
+  "dlq": {
+   "kind": "dlq",
+   "at": [
+    3.6,
+    7.2
+   ],
+   "name": {
+    "en": "Set aside",
+    "es": "Apartados"
+   }
+  }
+ },
+ "wires": {
+  "schools-api": [],
+  "api-queue": [],
+  "queue-senders": [],
+  "senders-sms": [],
+  "queue-dlq": []
+ },
+ "states": {
+  "look": {
+   "show": [
+    "schools",
+    "api",
+    "queue",
+    "senders",
+    "sms"
+   ],
+   "parts": {
+    "queue": {
+     "items": 3
+    }
+   },
+   "flows": [
+    "schools-api 20",
+    "api-queue 20 copy",
+    "queue-senders 20 copy",
+    "senders-sms 20"
+   ]
+  },
+  "found": {
+   "show": [
+    "schools",
+    "api",
+    "queue",
+    "senders",
+    "sms"
+   ],
+   "parts": {
+    "queue": {
+     "mood": "hot",
+     "items": 7
+    }
+   },
+   "flows": [
+    "schools-api 20",
+    "api-queue 20 copy",
+    "queue-senders 40 copy",
+    "senders-sms 40 fail"
+   ],
+   "calls": [
+    {
+     "at": "queue",
+     "t": {
+      "en": "throws them away",
+      "es": "los tira"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "senders": {
+   "show": [
+    "schools",
+    "api",
+    "queue",
+    "senders",
+    "sms"
+   ],
+   "parts": {
+    "queue": {
+     "mood": "hot",
+     "items": 4
+    },
+    "senders": {
+     "mood": "new",
+     "name": {
+      "en": "12 senders",
+      "es": "12 mensajeros"
+     }
+    }
+   },
+   "flows": [
+    "schools-api 20",
+    "api-queue 20 copy",
+    "queue-senders 120 copy",
+    "senders-sms 120 fail"
+   ],
+   "calls": [
+    {
+     "at": "queue",
+     "t": {
+      "en": "throws more away",
+      "es": "tira aún más"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "aside": {
+   "parts": {
+    "queue": {
+     "items": 5
+    },
+    "dlq": {
+     "mood": "new",
+     "items": 4
+    }
+   },
+   "flows": [
+    "schools-api 20",
+    "api-queue 20 copy",
+    "queue-senders 40 copy",
+    "senders-sms 40 fail",
+    "queue-dlq 5 copy"
+   ],
+   "calls": [
+    {
+     "at": "dlq",
+     "t": {
+      "en": "safe, and in sight",
+      "es": "a salvo"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "six": {
+   "show": [
+    "schools",
+    "api",
+    "queue",
+    "senders",
+    "sms"
+   ],
+   "parts": {
+    "queue": {
+     "items": 8
+    }
+   },
+   "flows": [
+    "schools-api 20",
+    "api-queue 20 copy",
+    "queue-senders 40 copy",
+    "senders-sms 40 fail"
+   ],
+   "calls": [
+    {
+     "at": "queue",
+     "t": {
+      "en": "holds on longer",
+      "es": "aguanta más"
+     },
+     "c": "warn"
+    }
+   ]
+  }
+ }
+}

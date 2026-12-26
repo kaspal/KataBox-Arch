@@ -1,0 +1,251 @@
+{
+ "parts": {
+  "screen": {
+   "kind": "client",
+   "at": [
+    0,
+    3.6
+   ],
+   "name": {
+    "en": "Tenants",
+    "es": "Vecinos"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.8,
+    3.6
+   ],
+   "name": {
+    "en": "Laundry room",
+    "es": "Lavandería"
+   }
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    7.6,
+    3.6
+   ],
+   "name": {
+    "en": "Machines",
+    "es": "Lavadoras"
+   }
+  },
+  "ring": {
+   "kind": "external",
+   "at": [
+    3.8,
+    0
+   ],
+   "name": {
+    "en": "Phone system",
+    "es": "Sistema del móvil"
+   }
+  },
+  "shop": {
+   "kind": "external",
+   "at": [
+    0,
+    3.6
+   ],
+   "name": {
+    "en": "Payment company",
+    "es": "Empresa de pagos"
+   }
+  },
+  "line": {
+   "kind": "queue",
+   "at": [
+    7.6,
+    3.6
+   ],
+   "name": {
+    "en": "Noted",
+    "es": "Anotado"
+   }
+  }
+ },
+ "wires": {
+  "screen-app": [],
+  "app-db": [],
+  "app-ring": [],
+  "ring-screen": [
+   [
+    0,
+    0
+   ]
+  ],
+  "shop-app": [],
+  "app-line": []
+ },
+ "states": {
+  "open": {
+   "show": [
+    "screen",
+    "app",
+    "db"
+   ],
+   "flows": [
+    "app-db 20"
+   ],
+   "calls": [
+    {
+     "at": "screen",
+     "t": {
+      "en": "is one free?",
+      "es": "¿hay alguna libre?"
+     },
+     "c": "note"
+    }
+   ]
+  },
+  "push": {
+   "show": [
+    "screen",
+    "app",
+    "db",
+    "ring"
+   ],
+   "flows": [
+    "app-db 20",
+    "app-ring 30 copy",
+    "ring-screen 30 copy"
+   ],
+   "wires": [
+    "app-db",
+    "app-ring",
+    "ring-screen"
+   ],
+   "parts": {
+    "ring": "new"
+   },
+   "calls": [
+    {
+     "at": "ring",
+     "t": {
+      "en": "I ring the phone",
+      "es": "hago sonar móvil"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "poll": {
+   "show": [
+    "screen",
+    "app",
+    "db"
+   ],
+   "flows": [
+    "screen-app 300",
+    "app-db 60"
+   ],
+   "calls": [
+    {
+     "at": "screen",
+     "t": {
+      "en": "anything new?",
+      "es": "¿algo nuevo?"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "load": {
+   "show": [
+    "screen",
+    "app",
+    "db"
+   ],
+   "flows": [
+    "screen-app 20",
+    "app-db 20"
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "once is enough",
+      "es": "con una vez basta"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "sse": {
+   "show": [
+    "screen",
+    "app",
+    "db"
+   ],
+   "flows": [
+    "screen-app 150 answer back",
+    "app-db 40"
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "rinsing, spinning",
+      "es": "aclara, centrifuga"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "ws": {
+   "show": [
+    "screen",
+    "app",
+    "db"
+   ],
+   "flows": [
+    "screen-app 150 copy",
+    "screen-app 150 copy back",
+    "app-db 40"
+   ],
+   "parts": {
+    "app": {
+     "kind": "ws",
+     "name": {
+      "en": "Open lines",
+      "es": "Líneas abiertas"
+     }
+    }
+   },
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "both can talk",
+      "es": "hablan los dos"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "hook": {
+   "show": [
+    "shop",
+    "app",
+    "line"
+   ],
+   "flows": [
+    "shop-app 30",
+    "app-line 30 copy"
+   ],
+   "calls": [
+    {
+     "at": "shop",
+     "t": {
+      "en": "paid",
+      "es": "pagado"
+     },
+     "c": "ok"
+    }
+   ]
+  }
+ }
+}

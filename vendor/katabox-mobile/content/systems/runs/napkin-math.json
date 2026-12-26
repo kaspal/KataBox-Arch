@@ -1,0 +1,36 @@
+{
+  "about": "A bus app for a city of 2,000,000 people who look at it 6 times a day. One server works on 5 requests at a time and needs 20 ms for one: about 250 a second. The runs repeat the sums of the lesson: 139 requests a second on average, 417 in the busiest hour.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "looks": {"peak_rps":417,"duration_s":300,"request_types":[{"id":"look","share":1,"route":["edge?","compute"]}]}
+  },
+  "runs": {
+    "quiet": {
+      "design": {"parts":{"client":"client:mobile","s2":"app:django instances=1"},"wires":["client>s2:http"]},
+      "traffic": {"use":"looks","peak_rps":139},
+      "result": {"p50":24.57,"p95":61.09,"p99":87.26,"errors":0,"rps":139.4,"cost":70,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"s2":{"busy":0.6678,"queue":15,"drops":0,"rps":139.4,"cost":70}}}
+    },
+    "one": {
+      "design": {"parts":{"client":"client:mobile","s2":"app:django instances=1"},"wires":["client>s2:http"]},
+      "traffic": "looks",
+      "result": {"p50":212.7,"p95":259.3,"p99":286.3,"errors":0.5005,"rps":208.9,"cost":70,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"s2":{"busy":1,"queue":40,"drops":62790,"rps":208.9,"cost":70}}}
+    },
+    "three": {
+      "design": {"parts":{"client":"client:mobile","lb":"lb:nginx","s1":"app:django instances=1","s2":"app:django instances=1","s3":"app:django instances=1"},"wires":["client>lb:http","lb>s1:http","lb>s2:http","lb>s3:http"]},
+      "traffic": "looks",
+      "result": {"p50":24.57,"p95":58.72,"p99":83.87,"errors":0,"rps":418.2,"cost":235,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00002335,"queue":0,"drops":0,"rps":418.2,"cost":25},"s1":{"busy":0.6668,"queue":8,"drops":0,"rps":139.4,"cost":70},"s2":{"busy":0.6677,"queue":8,"drops":0,"rps":139.4,"cost":70},"s3":{"busy":0.667,"queue":7,"drops":0,"rps":139.4,"cost":70}}}
+    },
+    "short": {
+      "design": {"parts":{"client":"client:mobile","lb":"lb:nginx","s1":"app:django instances=1","s2":"app:django instances=1","s3":"app:django instances=1"},"wires":["client>lb:http","lb>s1:http","lb>s2:http","lb>s3:http"]},
+      "traffic": {"use":"looks","chaos":[{"kill":{"kind":"app","at":60}}]},
+      "window": [70,300],
+      "result": {"p50":96.34,"p95":212.7,"p99":244.3,"errors":0.01083,"rps":413.7,"cost":235,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00002335,"queue":0,"drops":0,"rps":418.2,"cost":25},"s1":{"busy":0.1362,"queue":6,"drops":0,"rps":27.99,"cost":70},"s2":{"busy":0.924,"queue":40,"drops":550,"rps":192.8,"cost":70},"s3":{"busy":0.9224,"queue":40,"drops":535,"rps":192.9,"cost":70}},"window":{"errors":0.01105,"p95":264.5,"rps":417.6,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.00002333,"queue":0,"drops":0},"s1":{"busy":0,"queue":0,"drops":0},"s2":{"busy":0.9904,"queue":40,"drops":534},"s3":{"busy":0.9906,"queue":40,"drops":527}}}}
+    },
+    "spare": {
+      "design": {"parts":{"client":"client:mobile","lb":"lb:nginx","s1":"app:django instances=1","s2":"app:django instances=1","s3":"app:django instances=1","s4":"app:django instances=1"},"wires":["client>lb:http","lb>s1:http","lb>s2:http","lb>s3:http","lb>s4:http"]},
+      "traffic": {"use":"looks","chaos":[{"kill":{"kind":"app","at":60}}]},
+      "window": [70,300],
+      "result": {"p50":24.09,"p95":58.72,"p99":85.55,"errors":0.001642,"rps":417.5,"cost":305,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00002335,"queue":0,"drops":0,"rps":418.2,"cost":25},"s1":{"busy":0.1026,"queue":3,"drops":0,"rps":20.99,"cost":70},"s2":{"busy":0.632,"queue":8,"drops":0,"rps":132.2,"cost":70},"s3":{"busy":0.6328,"queue":8,"drops":0,"rps":132.2,"cost":70},"s4":{"busy":0.6333,"queue":7,"drops":0,"rps":132.2,"cost":70}},"window":{"errors":0,"p95":71.58,"rps":417.6,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.00002333,"queue":0,"drops":0},"s1":{"busy":0,"queue":0,"drops":0},"s2":{"busy":0.6655,"queue":8,"drops":0},"s3":{"busy":0.6686,"queue":8,"drops":0},"s4":{"busy":0.6674,"queue":7,"drops":0}}}}
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "parts": {
+    "people": {"kind":"client","at":[0,0],"name":{"en":"Customers","es":"Clientela"}},
+    "app": {"kind":"app","at":[3.7,0],"name":{"en":"Salon app","es":"App"}},
+    "db": {"kind":"sql","at":[3.7,3.7],"name":{"en":"Bookings","es":"Citas"}},
+    "link": {"kind":"connector","at":[7.4,3.7],"name":{"en":"Reader","es":"Lector"}},
+    "wh": {"kind":"warehouse","at":[7.4,7.4],"name":{"en":"Warehouse","es":"Almacén"}},
+    "greta": {"kind":"client","gl":"office","at":[3.7,7.4],"name":{"en":"Greta","es":"Greta"}}
+  },
+  "wires": {"people-app":[],"app-db":[],"greta-db":[],"db-wh":[[7.4,3.7]],"db-link":[],"link-wh":[],"greta-wh":[]},
+  "states": {
+    "saturday": {
+      "show": ["people","app","db"],
+      "parts": {"people":{"people":9},"db":"hot"},
+      "flows": ["people-app 400","people-app 600 fail","app-db 400 slow"],
+      "queues": {"db":4},
+      "calls": [{"at":"db","t":{"en":"no room for you","es":"no hay sitio"},"c":"bad"}]
+    },
+    "report": {
+      "show": ["people","app","db","greta"],
+      "parts": {"people":{"people":9},"db":"hot"},
+      "wires": ["people-app","app-db","greta-db"],
+      "flows": ["people-app 400","app-db 400 slow","app-db 600 fail","greta-db 4200 big slow"],
+      "queues": {"db<greta":6},
+      "calls": [{"at":"greta","t":{"en":"the whole year","es":"el año entero"},"c":"note"},{"at":"db","t":{"en":"full","es":"llena"},"c":"bad"}]
+    },
+    "night": {
+      "show": ["people","app","db","greta","wh"],
+      "parts": {"people":{"people":9},"wh":"new"},
+      "wires": ["people-app","app-db","db-wh dash","greta-wh"],
+      "flows": ["people-app 1000","app-db 1000","db-wh 60 copy slow","greta-wh 400 big"],
+      "calls": [{"at":"db","t":{"en":"only bookings","es":"solo citas"},"c":"ok"},{"at":"wh","t":{"en":"last night","es":"de anoche"},"c":"warn"}]
+    },
+    "cancel": {
+      "show": ["people","app","db","greta","wh"],
+      "parts": {"people":{"people":1,"name":{"en":"Elsa","es":"Elsa"}},"greta":"faint"},
+      "wires": ["people-app","app-db","db-wh dash","greta-wh dim"],
+      "flows": [{"trip":["people","app","db","app","people"],"stay":{"db":0.6}}],
+      "calls": [{"at":"people","t":{"en":"I can't come","es":"no puedo ir"},"c":"note"}]
+    },
+    "gone": {
+      "show": ["people","app","db","greta","wh"],
+      "parts": {"people":{"people":1,"name":{"en":"Elsa","es":"Elsa"}}},
+      "wires": ["people-app dim","app-db dim","db-wh dash","greta-wh"],
+      "flows": ["db-wh 60 copy slow","greta-wh 100"],
+      "calls": [{"at":"db","t":{"en":"Elsa: no visit","es":"Elsa: sin cita"},"c":"ok"},{"at":"wh","t":{"en":"Elsa: Friday","es":"Elsa: viernes"},"c":"bad"}]
+    },
+    "follow": {
+      "parts": {"people":{"people":9},"link":"new"},
+      "wires": ["people-app","app-db","db-link","link-wh","greta-wh"],
+      "flows": ["people-app 1000","app-db 1000","db-link 60 copy","link-wh 60 copy","greta-wh 200 big"],
+      "calls": [{"at":"link","t":{"en":"Elsa: deleted","es":"Elsa: borrada"},"c":"note"},{"at":"wh","t":{"en":"no Elsa","es":"sin Elsa"},"c":"ok"}]
+    },
+    "burst": {
+      "parts": {"people":{"people":9},"link":"hot"},
+      "wires": ["people-app","app-db","db-link","link-wh","greta-wh"],
+      "flows": ["people-app 1000","app-db 1000","db-link 240 copy","link-wh 60 copy slow","greta-wh 200 big"],
+      "queues": {"link":7},
+      "calls": [{"at":"link","t":{"en":"8 hands, all busy","es":"8 manos ocupadas"},"c":"bad"}]
+    },
+    "rename": {
+      "parts": {"people":{"people":9},"link":"hot"},
+      "wires": ["people-app","app-db","db-link","link-wh dim","greta-wh"],
+      "flows": ["people-app 1000","app-db 1000","db-link 60 fail","greta-wh 200 big"],
+      "calls": [{"at":"link","t":{"en":"where is “price”?","es":"¿y «price»?"},"c":"bad"},{"at":"greta","t":{"en":"income: 0","es":"ingresos: 0"},"c":"bad"}]
+    }
+  }
+}

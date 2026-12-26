@@ -1,0 +1,34 @@
+{
+  "about": "Campsites before Easter: 2,000 requests a second for 2 minutes, one in ten is a booking, the others look for a free pitch at one of 500 campsites. A load balancer, 2 app servers, one database. The database dies at second 20. Then: 6 app servers, a second database that takes over after 30 s, a cache that keeps pages for 300 s.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "easter": {"peak_rps":2000,"duration_s":120,"request_types":[{"id":"browse","share":0.9,"route":["edge","compute","cache?","datastore"],"key_space":500,"key_skew":{"zipf":1}},{"id":"book","share":0.1,"route":["edge","compute","datastore:write"]}],"chaos":[{"kill":{"kind":"sql","role":"primary","at":20}}]}
+  },
+  "runs": {
+    "alone": {
+      "design": {"parts":{"client":"client:web","lb":"lb:nginx","app":"app:go instances=2","db":"sql:postgresql"},"wires":["client>lb:http","lb>app:http","app>db:query"]},
+      "traffic": "easter",
+      "result": {"p50":15.58,"p95":28.79,"p99":38.74,"errors":0.8344,"rps":331.1,"cost":425,"types":{"browse":{"p50":15.58,"p95":28.79,"p99":38.74,"errors":0.8347,"requests":215900},"book":{"p50":15.58,"p95":28.79,"p99":38.74,"errors":0.8316,"requests":24010}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001114,"queue":0,"drops":0,"rps":1999,"cost":25},"app":{"busy":0.1208,"queue":0,"drops":0,"rps":1999,"cost":140},"db":{"busy":0.02134,"queue":0,"drops":0,"rps":331.2,"cost":260}}}
+    },
+    "servers": {
+      "design": {"parts":{"client":"client:web","lb":"lb:nginx","app":"app:go instances=2","db":"sql:postgresql"},"wires":["client>lb:http","lb>app:http","app>db:query"]},
+      "change": {"app":{"instances":6}},
+      "traffic": "easter",
+      "result": {"p50":15.58,"p95":28.79,"p99":38.74,"errors":0.8344,"rps":331.1,"cost":705,"types":{"browse":{"p50":15.58,"p95":28.79,"p99":38.74,"errors":0.8347,"requests":215900},"book":{"p50":15.58,"p95":28.79,"p99":38.74,"errors":0.8316,"requests":24010}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001114,"queue":0,"drops":0,"rps":1999,"cost":25},"app":{"busy":0.04027,"queue":0,"drops":0,"rps":1999,"cost":420},"db":{"busy":0.02134,"queue":0,"drops":0,"rps":331.2,"cost":260}}}
+    },
+    "pair": {
+      "design": {"parts":{"client":"client:web","lb":"lb:nginx","app":"app:go instances=2","db":"sql:postgresql"},"wires":["client>lb:http","lb>app:http","app>db:query"]},
+      "change": {"spare":"sql:postgresql"},
+      "wire": ["db>spare:replicate"],
+      "traffic": "easter",
+      "result": {"p50":15.58,"p95":28.79,"p99":38.74,"errors":0.03251,"rps":1934,"cost":685,"types":{"browse":{"p50":15.58,"p95":28.79,"p99":38.74,"errors":0.008277,"requests":215900},"book":{"p50":15.58,"p95":28.79,"p99":37.98,"errors":0.2505,"requests":24010}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001114,"queue":0,"drops":0,"rps":1999,"cost":25},"app":{"busy":0.2091,"queue":0,"drops":0,"rps":1999,"cost":140},"db":{"busy":0.01173,"queue":0,"drops":0,"rps":182.4,"cost":260},"spare":{"busy":0.113,"queue":0,"drops":0,"rps":1752,"cost":260}}}
+    },
+    "cache": {
+      "design": {"parts":{"client":"client:web","lb":"lb:nginx","app":"app:go instances=2","db":"sql:postgresql"},"wires":["client>lb:http","lb>app:http","app>db:query"]},
+      "change": {"cache":"cache:redis"},
+      "wire": ["app>cache:query"],
+      "traffic": "easter",
+      "result": {"p50":9.687,"p95":18.26,"p99":25.56,"errors":0.2092,"rps":1581,"cost":449.4,"stale_rate":0.004336,"types":{"browse":{"p50":9.497,"p95":17.9,"p99":24.57,"errors":0.14,"requests":215900},"book":{"p50":15.58,"p95":28.22,"p99":37.98,"errors":0.8316,"requests":24010}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001114,"queue":0,"drops":0,"rps":1999,"cost":25},"app":{"busy":0.1142,"queue":0,"drops":0,"rps":1999,"cost":140},"db":{"busy":0.002194,"queue":0,"drops":0,"rps":33.93,"cost":260},"cache":{"busy":0.01924,"queue":3,"drops":0,"rps":1799,"cost":24.4}}}
+    }
+  }
+}

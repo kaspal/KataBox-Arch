@@ -1,0 +1,48 @@
+{
+  "parts": {
+    "you": { "kind": "client", "gl": "phone", "at": [0, 3.6], "size": 0.9, "name": { "en": "Your game", "es": "Tu partida" } },
+    "mem": { "kind": "cache", "gl": "chip", "at": [3.6, 3.6], "name": { "en": "Memory", "es": "Memoria" } },
+    "log": { "kind": "stream", "at": [3.6, 0], "size": 0.9, "name": { "en": "Log", "es": "Registro" } },
+    "pa": { "kind": "sql", "at": [7, 1], "size": 0.75, "name": { "en": "Coins", "es": "Monedas" } },
+    "pb": { "kind": "sql", "at": [7, 3.6], "size": 0.75, "name": { "en": "Levels", "es": "Niveles" } },
+    "pc": { "kind": "sql", "at": [7, 6.2], "size": 0.75, "name": { "en": "Ranking", "es": "Clasificación" } },
+    "f1": { "kind": "sql", "gl": "notes", "at": [7, 1], "size": 0.75, "name": { "en": "Newest file", "es": "El nuevo" } },
+    "f2": { "kind": "sql", "gl": "notes", "at": [7, 3.6], "size": 0.75, "name": { "en": "Older file", "es": "Uno anterior" } },
+    "f3": { "kind": "sql", "gl": "notes", "at": [7, 6.2], "size": 0.75, "name": { "en": "Oldest file", "es": "El más viejo" } },
+    "big": { "kind": "sql", "gl": "notes", "at": [7, 3.6], "size": 1.05, "name": { "en": "One sorted file", "es": "Un solo archivo" } }
+  },
+  "wires": {
+    "you-mem": [], "mem-log": [],
+    "mem-pa": [[5.5, 3.6], [5.5, 1]], "mem-pb": [], "mem-pc": [[5.5, 3.6], [5.5, 6.2]],
+    "mem-f1": [[5.5, 3.6], [5.5, 1]], "mem-f2": [], "mem-f3": [[5.5, 3.6], [5.5, 6.2]],
+    "f1-big": [[5.5, 1], [5.5, 3.6]], "f2-big": [], "f3-big": [[5.5, 6.2], [5.5, 3.6]]
+  },
+  "states": {
+    "loss": { "show": ["you", "mem", "pa", "pb", "pc"], "parts": { "mem": "down" }, "wires": ["you-mem", "mem-pa dim", "mem-pb dim", "mem-pc dim"],
+      "flows": ["you-mem 20 fail"],
+      "calls": [{ "at": "you", "t": { "en": "saved: level 12", "es": "guardado: nivel 12" }, "c": "note" }, { "at": "mem", "t": { "en": "power cut", "es": "sin luz" }, "c": "bad" }, { "at": "pb", "t": { "en": "level 11", "es": "nivel 11" }, "c": "warn" }] },
+    "slow": { "show": ["you", "mem", "pa", "pb", "pc"],
+      "flows": [{ "trip": ["you", "mem", "pa", "mem", "pb", "mem", "pc", "mem", "you"], "stay": { "mem": 0.1, "pa": 0.8, "pb": 0.8, "pc": 0.8 } }],
+      "calls": [{ "at": "you", "t": { "en": "waiting…", "es": "esperando…" }, "c": "warn" }] },
+    "log": { "show": ["you", "mem", "log", "pa", "pb", "pc"], "parts": { "log": { "items": 3 }, "pa": "faint", "pb": "faint", "pc": "faint" }, "wires": ["you-mem", "mem-log", "mem-pa dim", "mem-pb dim", "mem-pc dim"],
+      "flows": [{ "trip": ["you", "mem", "log", "mem", "you"], "stay": { "mem": 0.2, "log": 0.6 } }],
+      "calls": [{ "at": "log", "t": { "en": "+ level 12", "es": "+ nivel 12" }, "c": "ok" }] },
+    "cut": { "show": ["you", "mem", "log", "pa", "pb", "pc"], "parts": { "mem": "down", "log": { "items": 3 } }, "wires": ["you-mem dim", "mem-log dim", "mem-pa dim", "mem-pb dim", "mem-pc dim"],
+      "calls": [{ "at": "mem", "t": { "en": "power cut", "es": "sin luz" }, "c": "bad" }, { "at": "pb", "t": { "en": "level 11", "es": "nivel 11" }, "c": "warn" }] },
+    "replay": { "show": ["you", "mem", "log", "pa", "pb", "pc"], "parts": { "log": { "items": 3 } }, "wires": ["you-mem dim", "mem-log", "mem-pa", "mem-pb", "mem-pc"],
+      "flows": ["mem-log 60 copy back", "mem-pa 20 copy", "mem-pb 20 copy", "mem-pc 20 copy"],
+      "calls": [{ "at": "log", "t": { "en": "read it again", "es": "se relee" }, "c": "note" }, { "at": "pb", "t": { "en": "level 12", "es": "nivel 12" }, "c": "ok" }] },
+    "tidy": { "show": ["you", "mem", "log", "pa", "pb", "pc"], "parts": { "log": { "items": 8 } },
+      "flows": ["you-mem 300", "mem-log 300 copy", "mem-pa 10 copy slow", "mem-pb 10 copy slow", "mem-pc 10 copy slow"],
+      "calls": [{ "at": "log", "t": { "en": "every change", "es": "cada cambio" }, "c": "note" }, { "at": "pa", "t": { "en": "now and then", "es": "a ratos" }, "c": "ok" }] },
+    "files": { "show": ["you", "mem", "log", "f1", "f2", "f3"], "parts": { "log": { "items": 4 }, "f1": "new" }, "wires": ["you-mem", "mem-log", "mem-f1", "mem-f2 dim", "mem-f3 dim"],
+      "flows": ["you-mem 300", "mem-log 300 copy", "mem-f1 60 copy big"],
+      "calls": [{ "at": "f1", "t": { "en": "coins: 90", "es": "monedas: 90" }, "c": "ok" }, { "at": "f3", "t": { "en": "coins: 40", "es": "monedas: 40" }, "c": "note" }] },
+    "read": { "show": ["you", "mem", "f1", "f2", "f3"],
+      "flows": [{ "trip": ["you", "mem", "f1", "mem", "f2", "mem", "f3", "mem", "you"], "stay": { "mem": 0.1, "f1": 0.6, "f2": 0.6, "f3": 0.8 } }],
+      "calls": [{ "at": "you", "t": { "en": "my first hat?", "es": "¿mi primer gorro?" }, "c": "note" }, { "at": "f3", "t": { "en": "here", "es": "aquí" }, "c": "ok" }] },
+    "merge": { "show": ["f1", "f2", "f3", "big"], "parts": { "f1": { "at": [3.6, 1] }, "f2": { "at": [3.6, 3.6] }, "f3": { "at": [3.6, 6.2] }, "big": "new" },
+      "flows": ["f1-big 60 copy", "f2-big 60 copy", "f3-big 60 copy"],
+      "calls": [{ "at": "f3", "t": { "en": "coins: 40", "es": "monedas: 40" }, "c": "note" }, { "at": "f1", "t": { "en": "coins: 90", "es": "monedas: 90" }, "c": "note" }, { "at": "big", "t": { "en": "coins: 90", "es": "monedas: 90" }, "c": "ok" }] }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "parts": {
+    "scan": { "kind": "client", "gl": "device", "at": [0, 0], "name": { "en": "Scanners", "es": "Escáneres" } },
+    "app": { "kind": "app", "at": [3.7, 0], "name": { "en": "Intake", "es": "Recepción" } },
+    "queue": { "kind": "queue", "at": [3.7, 3.7], "name": { "en": "Parcels", "es": "Paquetes" } },
+    "work": { "kind": "worker", "at": [0, 3.7], "name": { "en": "2 printers", "es": "2 impresoras" } },
+    "more": { "kind": "worker", "at": [0, 7.4], "name": { "en": "2 more", "es": "2 más" } },
+    "shelf": { "kind": "dlq", "at": [3.7, 7.4], "name": { "en": "Side shelf", "es": "Estante aparte" } }
+  },
+  "wires": { "scan-app": [], "app-queue": [], "queue-work": [], "queue-more": [[3.7, 7.4]], "queue-shelf": [] },
+  "states": {
+    "loop": {
+      "show": ["scan", "app", "queue", "work"],
+      "parts": { "queue": { "items": 8, "mood": "hot" } },
+      "flows": ["scan-app 80", "app-queue 80 copy", "queue-work 160 copy", "queue-work 80 copy back red"],
+      "calls": [{ "at": "queue", "t": { "en": "bad ones, again", "es": "otra vez los malos" }, "c": "bad" }]
+    },
+    "workers": {
+      "show": ["scan", "app", "queue", "work", "more"],
+      "parts": { "more": "new", "queue": { "items": 2 } },
+      "flows": ["scan-app 80", "app-queue 80 copy", "queue-work 100 copy", "queue-more 100 copy", "queue-work 50 copy back red", "queue-more 50 copy back red"],
+      "calls": [{ "at": "queue", "t": { "en": "they keep coming", "es": "los malos vuelven" }, "c": "warn" }]
+    },
+    "shelf": {
+      "show": ["scan", "app", "queue", "work", "shelf"],
+      "parts": { "shelf": "new", "queue": { "items": 1 } },
+      "flows": ["scan-app 80", "app-queue 80 copy", "queue-work 100 copy", "queue-shelf 8 copy red"],
+      "calls": [{ "at": "shelf", "t": { "en": "a person can look", "es": "alguien los mira" }, "c": "ok" }]
+    },
+    "three": {
+      "show": ["scan", "app", "queue", "work"],
+      "parts": { "queue": { "items": 1 } },
+      "flows": ["scan-app 80", "app-queue 80 copy", "queue-work 100 copy", "queue-work 8 fail"],
+      "calls": [{ "at": "queue", "t": { "en": "thrown away", "es": "a la basura" }, "c": "bad" }]
+    },
+    "late": {
+      "show": ["scan", "app", "queue", "work", "shelf"],
+      "parts": { "shelf": "new", "queue": { "items": 8, "mood": "hot" } },
+      "flows": ["scan-app 80", "app-queue 80 copy", "queue-work 160 copy", "queue-work 80 copy back red"],
+      "calls": [{ "at": "queue", "t": { "en": "20 tries first", "es": "20 intentos" }, "c": "bad" }, { "at": "shelf", "t": { "en": "almost empty", "es": "casi vacío" }, "c": "warn" }]
+    }
+  }
+}

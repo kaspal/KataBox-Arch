@@ -1,0 +1,40 @@
+{
+  "parts": {
+    "north": { "kind": "app", "gl": "office", "at": [0, 0], "name": { "en": "North office", "es": "Oficina Norte" } },
+    "south": { "kind": "app", "gl": "office", "at": [7.4, 0], "name": { "en": "South office", "es": "Oficina Sur" } },
+    "lock": { "kind": "cache", "gl": "lock", "at": [3.7, 0], "name": { "en": "Room key", "es": "Llave" } },
+    "vote": { "kind": "coord", "at": [3.7, 0], "name": { "en": "Vote, 3 places", "es": "Voto, 3 sitios" } },
+    "ndb": { "kind": "sql", "at": [0, 3.7], "name": { "en": "Book North", "es": "Libro Norte" } },
+    "sdb": { "kind": "sql", "at": [7.4, 3.7], "name": { "en": "Book South", "es": "Libro Sur" } }
+  },
+  "wires": { "north-lock": [], "south-lock": [], "north-vote": [], "south-vote": [], "north-ndb": [], "south-sdb": [], "ndb-sdb": [] },
+  "states": {
+    "split": {
+      "show": ["north", "south", "lock", "ndb", "sdb"],
+      "wires": ["north-lock dim", "south-lock", "north-ndb", "south-sdb", "ndb-sdb dim"],
+      "parts": { "sdb": "hot" },
+      "flows": ["north-lock 40 fail", "south-lock 40", "south-sdb 200"],
+      "calls": [{ "at": "ndb", "t": { "en": "main book", "es": "libro principal" }, "c": "note" }, { "at": "sdb", "t": { "en": "main book as well", "es": "también principal" }, "c": "bad" }]
+    },
+    "vote": {
+      "show": ["north", "south", "vote", "ndb", "sdb"],
+      "wires": ["north-vote", "south-vote dim", "north-ndb", "south-sdb", "ndb-sdb dim"],
+      "parts": { "vote": "new" },
+      "flows": ["north-vote 40", "north-ndb 200", "south-vote 40 fail"],
+      "calls": [{ "at": "vote", "t": { "en": "2 of 3: North", "es": "2 de 3: Norte" }, "c": "ok" }, { "at": "sdb", "t": { "en": "writes nothing", "es": "no escribe nada" }, "c": "ok" }]
+    },
+    "later": {
+      "show": ["north", "south", "lock", "ndb", "sdb"],
+      "wires": ["north-lock dim", "south-lock", "north-ndb", "south-sdb", "ndb-sdb dim"],
+      "parts": { "sdb": "hot" },
+      "flows": ["north-lock 40 fail", "south-lock 40", "south-sdb 200"],
+      "calls": [{ "at": "sdb", "t": { "en": "main after 10 s", "es": "principal en 10 s" }, "c": "bad" }]
+    },
+    "hand": {
+      "show": ["north", "south", "lock", "ndb", "sdb"],
+      "wires": ["north-lock dim", "south-lock", "north-ndb", "south-sdb", "ndb-sdb dim"],
+      "flows": ["north-lock 40 fail", "south-lock 40", "south-sdb 40 fail"],
+      "calls": [{ "at": "sdb", "t": { "en": "waits for a person", "es": "espera a alguien" }, "c": "warn" }]
+    }
+  }
+}

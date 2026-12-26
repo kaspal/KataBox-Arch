@@ -1,0 +1,21 @@
+{
+  "parts": {
+    "rosa": { "kind": "client", "at": [0, 3.6], "name": { "en": "Rosa", "es": "Rosa" } },
+    "idp": { "kind": "idp", "at": [3.6, 0], "name": { "en": "Sign-in", "es": "Acceso" } },
+    "app": { "kind": "app", "at": [3.6, 3.6], "name": { "en": "Running app", "es": "App de correr" } },
+    "db": { "kind": "sql", "at": [7.2, 3.6], "name": { "en": "Routes", "es": "Rutas" } },
+    "thief": { "kind": "client", "at": [3.6, 7.2], "name": { "en": "A stranger", "es": "Un extraño" } }
+  },
+  "wires": { "rosa-app": [], "thief-app": [], "app-idp": [], "app-db": [] },
+  "states": {
+    "claim": { "show": ["rosa", "app", "thief"], "parts": { "rosa": { "people": 1 }, "thief": { "people": 1 } }, "flows": ["rosa-app 40 ask", "thief-app 40 ask"], "calls": [{ "at": "rosa", "t": { "en": "“I am Rosa”", "es": "«Soy Rosa»" }, "c": "note" }, { "at": "thief", "t": { "en": "“I am Rosa”", "es": "«Soy Rosa»" }, "c": "warn" }] },
+    "password": { "show": ["rosa", "idp", "app", "db"], "parts": { "rosa": { "people": 1 }, "db": "faint" }, "wires": ["rosa-app", "app-idp", "app-db dim"], "flows": [{ "trip": ["rosa", "app", "idp", "app", "rosa"], "stay": { "idp": 1.2, "app": 0.2 } }], "calls": [{ "at": "idp", "t": { "en": "password fits", "es": "clave correcta" }, "c": "ok" }] },
+    "askall": { "show": ["rosa", "idp", "app", "db"], "parts": { "rosa": { "people": 9, "name": { "en": "Runners", "es": "Corredores" } } }, "flows": ["rosa-app 2000 ask"] },
+    "every": { "show": ["rosa", "idp", "app", "db"], "parts": { "rosa": { "people": 9, "name": { "en": "Runners", "es": "Corredores" } }, "idp": "hot" }, "flows": ["rosa-app 2000 ask", "app-idp 1900 fail", "app-db 100"], "calls": [{ "at": "idp", "t": { "en": "full at 100 a s", "es": "lleno con 100/s" }, "c": "bad" }] },
+    "pass": { "show": ["rosa", "idp", "app", "db"], "parts": { "rosa": { "people": 1 }, "db": "faint" }, "wires": ["rosa-app", "app-idp", "app-db dim"], "flows": [{ "trip": ["idp", "app", "rosa"], "stay": { "idp": 0.6, "app": 0.1, "rosa": 0.8 }, "f": "yellow", "oneway": true }], "calls": [{ "at": "idp", "t": { "en": "signs a pass", "es": "firma un pase" }, "c": "note" }, { "at": "rosa", "t": { "en": "Rosa, until 9:00", "es": "Rosa, hasta 9:00" }, "c": "ok" }] },
+    "remoteoff": { "show": ["rosa", "idp", "app", "db"], "parts": { "rosa": { "people": 9, "name": { "en": "Runners", "es": "Corredores" } }, "idp": "down", "app": "hot" }, "wires": ["rosa-app", "app-idp dash", "app-db"], "flows": ["rosa-app 1000 ask", "app-idp 2000 fail"], "calls": [{ "at": "idp", "t": { "en": "off", "es": "apagado" }, "c": "warn" }, { "at": "app", "t": { "en": "nobody gets in", "es": "nadie entra" }, "c": "bad" }] },
+    "localoff": { "show": ["rosa", "idp", "app", "db"], "parts": { "rosa": { "people": 9, "name": { "en": "Runners", "es": "Corredores" } }, "idp": "down" }, "wires": ["rosa-app", "app-idp dash", "app-db"], "flows": ["rosa-app 1980", "app-db 1980"], "calls": [{ "at": "idp", "t": { "en": "still off", "es": "sigue apagado" }, "c": "warn" }, { "at": "app", "t": { "en": "reads the pass", "es": "lee el pase" }, "c": "ok" }] },
+    "stolen": { "show": ["rosa", "app", "db", "thief"], "parts": { "rosa": { "people": 1, "mood": "faint" }, "thief": { "people": 1 } }, "wires": ["rosa-app dim", "thief-app", "app-db"], "flows": ["thief-app 60 yellow", "app-db 60"], "calls": [{ "at": "rosa", "t": { "en": "signed out", "es": "sesión cerrada" }, "c": "note" }, { "at": "thief", "t": { "en": "has Rosa's pass", "es": "tiene su pase" }, "c": "bad" }] },
+    "second": { "show": ["rosa", "idp", "app", "thief"], "parts": { "rosa": { "people": 1 }, "thief": { "people": 1 } }, "flows": ["rosa-app 40", "app-idp 40", "thief-app 40 fail"], "calls": [{ "at": "rosa", "t": { "en": "password + phone", "es": "clave + teléfono" }, "c": "ok" }, { "at": "thief", "t": { "en": "password only", "es": "solo la clave" }, "c": "bad" }] }
+  }
+}

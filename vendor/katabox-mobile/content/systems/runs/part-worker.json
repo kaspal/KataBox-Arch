@@ -1,0 +1,31 @@
+{
+  "about": "A shop turns twelve photos into a wall calendar. 20 orders a second, 4 s of work each. Either 2 servers do it while the customer waits, or they note the order and workers do it: 15 machines with 8 hands each, or only 8 machines. People give up after 5 s.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "wait": {"peak_rps":20,"duration_s":120,"externals":[{"name":"draw","median_ms":4000,"p99_ms":9000}],"request_types":[{"id":"order","share":1,"route":["compute","external:draw"]}]},
+    "answer": {"peak_rps":20,"duration_s":120,"request_types":[{"id":"order","share":1,"route":["compute","broker","worker"]}]},
+    "done": {"peak_rps":20,"duration_s":120,"request_types":[{"id":"order","share":1,"route":["compute","broker","worker"],"measure":"completion"}]}
+  },
+  "runs": {
+    "direct": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=2"},"wires":["users>app:http"]},
+      "traffic": "wait",
+      "result": {"p50":3540,"p95":4860,"p99":4957,"errors":0.251,"rps":14.72,"cost":140,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.5912,"queue":0,"drops":0,"rps":19.66,"cost":140}}}
+    },
+    "answer": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=2","line":"queue:rabbitmq max_depth=1000000","work":"worker:celery instances=15 service_ms=4000"},"wires":["users>app:http","app>line:publish","line>work:consume"]},
+      "traffic": "answer",
+      "result": {"p50":10.69,"p95":18.99,"p99":26.59,"errors":0,"rps":19.66,"cost":1260,"done":{"p50":3987,"p95":10520,"p99":16260},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.000913,"queue":0,"drops":0,"rps":19.66,"cost":140},"line":{"busy":0,"queue":1,"drops":0,"rps":19.66,"cost":70},"work":{"busy":0.7483,"queue":0,"drops":0,"rps":19.66,"cost":1050}}}
+    },
+    "done": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=2","line":"queue:rabbitmq max_depth=1000000","work":"worker:celery instances=15 service_ms=4000"},"wires":["users>app:http","app>line:publish","line>work:consume"]},
+      "traffic": "done",
+      "result": {"p50":3987,"p95":10520,"p99":16260,"errors":0,"rps":19.66,"cost":1260,"done":{"p50":3987,"p95":10520,"p99":16260},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.000913,"queue":0,"drops":0,"rps":19.66,"cost":140},"line":{"busy":0,"queue":1,"drops":0,"rps":19.66,"cost":70},"work":{"busy":0.7483,"queue":0,"drops":0,"rps":19.66,"cost":1050}}}
+    },
+    "few": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=2","line":"queue:rabbitmq max_depth=1000000","work":"worker:celery instances=8 service_ms=4000"},"wires":["users>app:http","app>line:publish","line>work:consume"]},
+      "traffic": "done",
+      "result": {"p50":31260,"p95":46460,"p99":50290,"errors":0,"rps":19.66,"cost":770,"done":{"p50":31260,"p95":46460,"p99":50290},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.000913,"queue":0,"drops":0,"rps":19.66,"cost":140},"line":{"busy":0,"queue":714,"drops":0,"rps":19.66,"cost":70},"work":{"busy":0.9842,"queue":0,"drops":0,"rps":16.68,"cost":560}}}
+    }
+  }
+}

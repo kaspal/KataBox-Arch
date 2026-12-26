@@ -1,0 +1,27 @@
+{
+  "parts": {
+    "users": {"kind":"client","at":[3.7,7.4],"name":{"en":"Patients","es":"Pacientes"}},
+    "lb": {"kind":"lb","at":[3.7,3.7]},
+    "s1": {"kind":"app","at":[0,3.7],"name":{"en":"Server 1","es":"Servidor 1"}},
+    "s2": {"kind":"app","at":[3.7,0],"name":{"en":"Server 2","es":"Servidor 2"}},
+    "s3": {"kind":"app","at":[7.2,3.7],"name":{"en":"Server 3","es":"Servidor 3"}},
+    "lb2": {"kind":"lb","at":[7.2,7.4],"name":{"en":"Second door","es":"Otra puerta"}}
+  },
+  "wires": {
+    "users-lb": [],
+    "lb-s1": [],
+    "lb-s2": [],
+    "lb-s3": [],
+    "users-lb2": []
+  },
+  "states": {
+    "equal": {"show":["users","lb","s1","s2","s3"],"parts":{"users":{"people":9}},"flows":["users-lb 240","lb-s1 80","lb-s2 80","lb-s3 80"],"calls":[{"at":"lb","t":{"en":"1, 2, 3, 1, 2, 3","es":"1, 2, 3, 1, 2, 3"},"c":"note"}]},
+    "slow": {"show":["users","lb","s1","s2","s3"],"parts":{"users":{"people":9},"s3":"hot"},"flows":["users-lb 240","lb-s1 80","lb-s2 80","lb-s3 56 slow","lb-s3 24 fail"],"queues":{"s3":10},"calls":[{"at":"s3","t":{"en":"{turns.s3.busy} busy","es":"{turns.s3.busy} ocupado"},"c":"bad"},{"at":"s1","t":{"en":"{turns.s1.busy} busy","es":"{turns.s1.busy} ocupado"},"c":"ok"}]},
+    "rule": {"show":["users","lb","s1","s2","s3"],"parts":{"users":{"people":9}},"flows":["users-lb 240 ask"],"calls":[{"at":"s3","t":{"en":"still slow","es":"sigue lento"},"c":"warn"}]},
+    "least": {"show":["users","lb","s1","s2","s3"],"parts":{"users":{"people":9}},"flows":["users-lb 240","lb-s1 105","lb-s2 100","lb-s3 36 slow"],"calls":[{"at":"s1","t":{"en":"{least.s1.busy} busy","es":"{least.s1.busy} ocupado"},"c":"ok"},{"at":"s3","t":{"en":"{least.s3.busy} busy","es":"{least.s3.busy} ocupado"},"c":"ok"}]},
+    "share": {"show":["users","lb","s1","s2","s3"],"parts":{"users":{"people":9}},"wires":["users-lb","lb-s1","lb-s2","lb-s3"],"flows":["lb-s1 105 ask","lb-s2 100 ask","lb-s3 36 ask"],"calls":[{"at":"s1","t":{"en":"gets {share1}","es":"recibe {share1}"},"c":"note"},{"at":"s2","t":{"en":"gets {share2}","es":"recibe {share2}"},"c":"note"},{"at":"s3","t":{"en":"gets {share3}","es":"recibe {share3}"},"c":"note"}]},
+    "dead": {"show":["users","lb","s1","s2","s3"],"parts":{"users":{"people":9},"s1":"down"},"flows":["users-lb 240","lb-s1 80 fail","lb-s2 80","lb-s3 80"],"calls":[{"at":"s1","t":{"en":"no answer","es":"no responde"},"c":"bad"}]},
+    "trap": {"show":["users","lb","s1","s2","s3"],"parts":{"users":{"people":9},"s1":"down","s2":"faint","s3":"faint"},"flows":["users-lb 240 ask","lb-s1 235 fail","lb-s2 5","lb-s3 5"],"calls":[{"at":"s1","t":{"en":"looks free","es":"parece libre"},"c":"bad"}]},
+    "door": {"parts":{"users":{"people":9},"lb":"down"},"wires":["users-lb","lb-s1 dim","lb-s2 dim","lb-s3 dim","users-lb2 dash"],"flows":["users-lb 240 fail"],"calls":[{"at":"lb","t":{"en":"the only door","es":"la única puerta"},"c":"bad"},{"at":"lb2","t":{"en":"ready","es":"lista"},"c":"ok"}]}
+  }
+}

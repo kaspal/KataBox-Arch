@@ -1,0 +1,226 @@
+{
+ "parts": {
+  "you": {
+   "kind": "client",
+   "at": [
+    0,
+    0
+   ],
+   "people": 1,
+   "name": {
+    "en": "You",
+    "es": "Tú"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.8,
+    0
+   ],
+   "name": {
+    "en": "Family app",
+    "es": "App familiar"
+   }
+  },
+  "model": {
+   "kind": "infer",
+   "at": [
+    7.6,
+    0
+   ],
+   "name": {
+    "en": "Model",
+    "es": "Modelo"
+   }
+  },
+  "gap": {
+   "kind": "slot",
+   "at": [
+    3.8,
+    3.8
+   ],
+   "tap": false,
+   "name": {
+    "en": "Empty place",
+    "es": "Hueco"
+   }
+  },
+  "vector": {
+   "kind": "vector",
+   "at": [
+    3.8,
+    3.8
+   ]
+  },
+  "search": {
+   "kind": "search",
+   "name": { "en": "Index", "es": "Índice" },
+   "at": [
+    3.8,
+    3.8
+   ]
+  },
+  "cache": {
+   "kind": "cache",
+   "at": [
+    3.8,
+    3.8
+   ]
+  }
+ },
+ "wires": {
+  "you-app": [],
+  "app-model": [],
+  "app-gap": [],
+  "app-vector": [],
+  "app-search": [],
+  "app-cache": []
+ },
+ "states": {
+  "ask": {
+   "show": [
+    "you",
+    "app",
+    "model",
+    "gap"
+   ],
+   "wires": [
+    "you-app",
+    "app-model",
+    "app-gap dash"
+   ],
+   "flows": [
+    "you-app 20",
+    "app-model 20"
+   ],
+   "calls": [
+    {
+     "at": "model",
+     "t": {
+      "en": "in May, perhaps",
+      "es": "quizá en mayo"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "vector": {
+   "show": [
+    "you",
+    "app",
+    "model",
+    "vector"
+   ],
+   "wires": [
+    "you-app",
+    "app-model",
+    "app-vector"
+   ],
+   "parts": {
+    "vector": "new"
+   },
+   "flows": [
+    "you-app 20",
+    "app-vector 20",
+    "app-model 20 big"
+   ],
+   "calls": [
+    {
+     "at": "vector",
+     "t": {
+      "en": "the baker's dance",
+      "es": "baile del panadero"
+     },
+     "c": "ok"
+    },
+    {
+     "at": "model",
+     "t": {
+      "en": "at the dance",
+      "es": "en aquel baile"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "search": {
+   "show": [
+    "you",
+    "app",
+    "model",
+    "search"
+   ],
+   "wires": [
+    "you-app",
+    "app-model",
+    "app-search"
+   ],
+   "parts": {
+    "search": "new"
+   },
+   "flows": [
+    "you-app 20",
+    "app-search 20",
+    "app-model 20"
+   ],
+   "calls": [
+    {
+     "at": "search",
+     "t": {
+      "en": "she loves plums",
+      "es": "adora las ciruelas"
+     },
+     "c": "warn"
+    },
+    {
+     "at": "model",
+     "t": {
+      "en": "plums?",
+      "es": "¿ciruelas?"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "cache": {
+   "show": [
+    "you",
+    "app",
+    "model",
+    "cache"
+   ],
+   "wires": [
+    "you-app",
+    "app-model",
+    "app-cache"
+   ],
+   "parts": {
+    "cache": "new"
+   },
+   "flows": [
+    "you-app 20",
+    "app-cache 20",
+    "app-model 20"
+   ],
+   "calls": [
+    {
+     "at": "cache",
+     "t": {
+      "en": "never asked before",
+      "es": "nunca preguntada"
+     },
+     "c": "warn"
+    },
+    {
+     "at": "model",
+     "t": {
+      "en": "in May, perhaps",
+      "es": "quizá en mayo"
+     },
+     "c": "bad"
+    }
+   ]
+  }
+ }
+}

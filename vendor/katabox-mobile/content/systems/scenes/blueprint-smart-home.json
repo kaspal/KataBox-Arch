@@ -1,0 +1,395 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "gl": "phone",
+   "at": [
+    0,
+    0
+   ],
+   "name": {
+    "en": "Phones",
+    "es": "Móviles"
+   }
+  },
+  "lb": {
+   "kind": "lb",
+   "at": [
+    0,
+    3.6
+   ]
+  },
+  "api": {
+   "kind": "app",
+   "at": [
+    3.6,
+    3.6
+   ],
+   "name": {
+    "en": "Server",
+    "es": "Servidor"
+   }
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    3.6,
+    0
+   ],
+   "name": {
+    "en": "Commands",
+    "es": "Órdenes"
+   }
+  },
+  "copy": {
+   "kind": "sql",
+   "at": [
+    7.2,
+    0
+   ],
+   "name": {
+    "en": "Copy",
+    "es": "Copia"
+   }
+  },
+  "queue": {
+   "kind": "queue",
+   "at": [
+    3.6,
+    7.2
+   ],
+   "name": {
+    "en": "Queue",
+    "es": "Cola"
+   }
+  },
+  "worker": {
+   "kind": "worker",
+   "at": [
+    7.2,
+    7.2
+   ],
+   "name": {
+    "en": "Workers",
+    "es": "Workers"
+   }
+  },
+  "broker": {
+   "kind": "mqtt",
+   "at": [
+    7.2,
+    10.8
+   ],
+   "name": {
+    "en": "Broker",
+    "es": "Bróker"
+   }
+  },
+  "devices": {
+   "kind": "client",
+   "gl": "device",
+   "at": [
+    7.2,
+    14.4
+   ],
+   "name": {
+    "en": "Devices",
+    "es": "Aparatos"
+   }
+  },
+  "intake": {
+   "kind": "app",
+   "at": [
+    10.8,
+    10.8
+   ],
+   "name": {
+    "en": "Readings",
+    "es": "Lecturas"
+   }
+  },
+  "tsdb": {
+   "kind": "tsdb",
+   "at": [
+    14.4,
+    10.8
+   ],
+   "name": {
+    "en": "Over time",
+    "es": "En el tiempo"
+   }
+  }
+ },
+ "wires": {
+  "users-api": [
+   [
+    0,
+    3.6
+   ]
+  ],
+  "users-lb": [],
+  "lb-api": [],
+  "api-devices": [],
+  "api-db": [],
+  "db-copy": [],
+  "api-broker": [
+   [
+    3.6,
+    10.8
+   ]
+  ],
+  "broker-api": [
+   [
+    10.8,
+    10.8
+   ],
+   [
+    10.8,
+    3.6
+   ]
+  ],
+  "api-queue": [],
+  "queue-worker": [],
+  "worker-broker": [],
+  "broker-devices": [],
+  "devices-broker": [],
+  "broker-intake": [],
+  "intake-tsdb": []
+ },
+ "states": {
+  "one": {
+   "show": [
+    "users",
+    "api",
+    "devices"
+   ],
+   "parts": {
+    "users": {
+     "people": 2,
+     "at": [
+      0,
+      3.6
+     ],
+     "name": {
+      "en": "Bruno’s phone",
+      "es": "Móvil de Bruno"
+     }
+    },
+    "devices": {
+     "at": [
+      3.6,
+      7.2
+     ],
+     "name": {
+      "en": "Plug",
+      "es": "Enchufe"
+     }
+    }
+   },
+   "wires": [
+    "users-api",
+    "api-devices"
+   ],
+   "flows": [
+    "users-api 1",
+    "api-devices 1"
+   ]
+  },
+  "confirmed": {
+   "show": [
+    "users",
+    "api",
+    "db",
+    "broker",
+    "devices"
+   ],
+   "parts": {
+    "users": {
+     "people": 3
+    },
+    "devices": {
+     "people": 3
+    }
+   },
+   "wires": [
+    "users-api",
+    "api-db",
+    "api-broker",
+    "broker-api",
+    "broker-devices"
+   ],
+   "flows": [
+    "users-api 6",
+    "api-db 60",
+    "api-broker 6",
+    "broker-api 50 copy",
+    "broker-devices 6"
+   ]
+  },
+  "queue": {
+   "show": [
+    "users",
+    "api",
+    "db",
+    "queue",
+    "worker",
+    "broker",
+    "devices"
+   ],
+   "parts": {
+    "users": {
+     "people": 5
+    },
+    "devices": {
+     "people": 5
+    }
+   },
+   "wires": [
+    "users-api",
+    "api-db",
+    "api-queue",
+    "queue-worker",
+    "worker-broker",
+    "broker-api",
+    "broker-devices"
+   ],
+   "flows": [
+    "users-api 56",
+    "api-db 560",
+    "api-queue 56 copy",
+    "queue-worker 56 copy",
+    "worker-broker 56 copy",
+    "broker-devices 56 copy",
+    "broker-api 500 copy"
+   ]
+  },
+  "brokers": {
+   "parts": {
+    "users": {
+     "people": 7
+    },
+    "devices": {
+     "people": 7
+    },
+    "worker": {
+     "name": {
+      "en": "4 workers",
+      "es": "4 workers"
+     }
+    },
+    "broker": {
+     "name": {
+      "en": "5 brokers",
+      "es": "5 brókeres"
+     }
+    },
+    "tsdb": {
+     "name": {
+      "en": "Over time ×3",
+      "es": "En el tiempo ×3"
+     }
+    }
+   },
+   "wires": [
+    "users-lb",
+    "lb-api",
+    "api-db",
+    "db-copy",
+    "api-queue",
+    "queue-worker",
+    "worker-broker",
+    "devices-broker",
+    "broker-intake",
+    "intake-tsdb"
+   ],
+   "flows": [
+    "users-lb 560",
+    "lb-api 560",
+    "api-db 560",
+    "db-copy 560 copy",
+    "api-queue 560 copy",
+    "queue-worker 560 copy",
+    "worker-broker 560 copy",
+    "devices-broker 5000 copy",
+    "broker-intake 5000 copy",
+    "intake-tsdb 5000 copy"
+   ]
+  },
+  "many": {
+   "parts": {
+    "users": {
+     "people": 9
+    },
+    "devices": {
+     "people": 9
+    },
+    "api": {
+     "name": {
+      "en": "4 servers",
+      "es": "4 servidores"
+     }
+    },
+    "db": {
+     "name": {
+      "en": "Orders ×4",
+      "es": "Órdenes ×4"
+     }
+    },
+    "copy": {
+     "name": {
+      "en": "Copy ×4",
+      "es": "Copia ×4"
+     }
+    },
+    "intake": {
+     "name": {
+      "en": "Readings ×8",
+      "es": "Lecturas ×8"
+     }
+    },
+    "worker": {
+     "name": {
+      "en": "40 workers",
+      "es": "40 workers"
+     }
+    },
+    "broker": {
+     "name": {
+      "en": "40 brokers",
+      "es": "40 brókeres"
+     }
+    },
+    "tsdb": {
+     "name": {
+      "en": "Over time ×30",
+      "es": "En el tiempo ×30"
+     }
+    }
+   },
+   "wires": [
+    "users-lb",
+    "lb-api",
+    "api-db",
+    "db-copy",
+    "api-queue",
+    "queue-worker",
+    "worker-broker",
+    "devices-broker",
+    "broker-intake",
+    "intake-tsdb"
+   ],
+   "flows": [
+    "users-lb 5600",
+    "lb-api 5600",
+    "api-db 5600",
+    "db-copy 5600 copy",
+    "api-queue 5600 copy",
+    "queue-worker 5600 copy",
+    "worker-broker 5600 copy",
+    "devices-broker 50000 copy",
+    "broker-intake 50000 copy",
+    "intake-tsdb 50000 copy"
+   ]
+  }
+ }
+}

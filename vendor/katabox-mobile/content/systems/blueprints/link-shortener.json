@@ -1,0 +1,280 @@
+{
+ "version": 1,
+ "title": {
+  "en": "A link shortener",
+  "es": "Un acortador de enlaces"
+ },
+ "line": {
+  "en": "Short links that open long ones",
+  "es": "Enlaces cortos que abren los largos"
+ },
+ "given": {
+  "7": "balancer, 3 servers, cache, 2 databases",
+  "16": "balancer, 12 servers, cache, 2 databases",
+  "4": "times the normal traffic for the popular link, as in the run viral4"
+ },
+ "sizes": [
+  {
+   "at": "100",
+   "scene": "one",
+   "title": {
+    "en": "One machine does everything",
+    "es": "Una máquina lo hace todo"
+   },
+   "body": {
+    "en": "A hundred friends open a few links a minute. The program and its list of links live on the same machine. It is almost asleep.",
+    "es": "Cien amigos abren unos pocos enlaces por minuto. El programa y su lista de enlaces viven en la misma máquina. Está casi dormida."
+   },
+   "tip": {
+    "en": "If its disk breaks, every link is gone. Copy the list somewhere else each night.",
+    "es": "Si se rompe el disco, se pierden todos los enlaces. Copia la lista en otro sitio cada noche."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Clicks, peak",
+      "es": "Clics, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "2 / min",
+      "es": "2 / min"
+     },
+     "source": "sum: 100 people x 10 links x 3 / 1440 minutes"
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "text": {
+      "en": "1",
+      "es": "1"
+     },
+     "source": "counted in the design",
+     "tone": "note"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s1.cost",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "at": "10K",
+   "scene": "apart",
+   "title": {
+    "en": "The links get their own home",
+    "es": "Los enlaces tienen casa propia"
+   },
+   "body": {
+    "en": "One machine would still be fast enough. But now you can replace the program without touching the links, and a database takes care of them.",
+    "es": "Una máquina aún bastaría. Pero ahora puedes cambiar el programa sin tocar los enlaces, y una base de datos cuida de ellos."
+   },
+   "tip": {
+    "en": "What can wait: more servers and a cache. They would have nothing to do.",
+    "es": "Lo que puede esperar: más servidores y una caché. No tendrían nada que hacer."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Clicks, peak",
+      "es": "Clics, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s2.rps} / s",
+      "es": "{s2.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "text": {
+      "en": "2",
+      "es": "2"
+     },
+     "source": "counted in the design",
+     "tone": "note"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s2.cost",
+     "tone": "note"
+    }
+   ],
+   "why": "not load: replacing the program without touching the data"
+  },
+  {
+   "at": "1M",
+   "scene": "two",
+   "title": {
+    "en": "Two of each, in case one stops",
+    "es": "Dos de cada, por si una falla"
+   },
+   "body": {
+    "en": "One server could carry this. But when it stops, every link on the web that uses you is dead. Now another server goes on, and a copy of the links stands ready.",
+    "es": "Un servidor podría con esto. Pero si se para, dejan de abrirse todos los enlaces publicados. Ahora otro sigue, y hay una copia lista de los enlaces."
+   },
+   "tip": {
+    "en": "Test it: switch one off on a quiet morning and see whether anybody notices.",
+    "es": "Pruébalo: apaga uno en una mañana tranquila y mira si alguien lo nota."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Clicks, peak",
+      "es": "Clics, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s3.rps} / s",
+      "es": "{s3.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "text": {
+      "en": "5",
+      "es": "5"
+     },
+     "source": "counted in the design",
+     "tone": "note"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s3.cost",
+     "tone": "note"
+    }
+   ],
+   "why": "not load: one part may stop"
+  },
+  {
+   "at": "10M",
+   "scene": "cached",
+   "title": {
+    "en": "Room for the link everybody opens",
+    "es": "Sitio para el enlace que todos abren"
+   },
+   "body": {
+    "en": "On a normal day two servers are enough. When one link brings 4 times the traffic, {viral4.errors} of the clicks fail. A cache and a third server take that rush without an error.",
+    "es": "Un día normal bastan dos servidores. Cuando un enlace trae 4 veces más tráfico, falla el {viral4.errors} de los clics. Una caché y un tercer servidor aguantan sin un error."
+   },
+   "tip": {
+    "en": "A short link hardly ever changes, so its copy can stay in the cache for a long time.",
+    "es": "Un enlace corto casi nunca cambia, así que su copia puede quedarse mucho tiempo en la caché."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Clicks, peak",
+      "es": "Clics, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s4.rps} / s",
+      "es": "{s4.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "text": {
+      "en": "7",
+      "es": "7"
+     },
+     "source": "counted in the design",
+     "tone": "note"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s4.cost",
+     "tone": "note"
+    }
+   ],
+   "why": "not the normal day: one popular link (runs viral4 and kept4)"
+  },
+  {
+   "at": "100M",
+   "scene": "many",
+   "title": {
+    "en": "More servers, and little else",
+    "es": "Más servidores, y poco más"
+   },
+   "body": {
+    "en": "With three servers {old5.errors} of the clicks fail. Twelve answer them all. The cache takes so many reads that one database is still enough.",
+    "es": "Con tres servidores falla el {old5.errors} de los clics. Doce los responden todos. La caché quita tantas lecturas que aún basta una base de datos."
+   },
+   "tip": {
+    "en": "A CDN charges for every request. With this traffic all month it would cost {cdn.cost}.",
+    "es": "Una CDN cobra por cada petición. Con este tráfico todo el mes costaría {cdn.cost}."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Clicks, peak",
+      "es": "Clics, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s5.rps} / s",
+      "es": "{s5.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "text": {
+      "en": "16",
+      "es": "16"
+     },
+     "source": "counted in the design",
+     "tone": "note"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s5.cost",
+     "tone": "note"
+    }
+   ]
+  }
+ ],
+ "links": {
+  "lessons": [
+   "link-shortener",
+   "caching"
+  ],
+  "parts": [
+   "cache",
+   "lb"
+  ],
+  "topics": [
+   "separate-chaining"
+  ]
+ }
+}

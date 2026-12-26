@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "minutes": 5,
+  "chip": "data skew, salting",
+  "title": {"en":"Nine wait for the tenth","es":"Nueve esperan a la última"},
+  "line": {"en":"One famous author, and why more machines do not help","es":"Una autora famosa, y por qué más máquinas no ayudan"},
+  "facts": {
+    "even": {"sum":"9000 / 10","as":"s"},
+    "tten": {"v":2109,"as":"s","why":"runs/the-heavy-key.json, run ten: \"jobs\", the seconds the whole job took"},
+    "ttwenty": {"v":2109,"as":"s","why":"runs/the-heavy-key.json, run twenty: \"jobs\""},
+    "tcut": {"v":975.8,"as":"s","why":"runs/the-heavy-key.json, run cut: \"jobs\""},
+    "tlost": {"v":4657,"as":"s","why":"runs/the-heavy-key.json, run tenlost: \"jobs\""},
+    "tcutlost": {"v":1614,"as":"s","why":"runs/the-heavy-key.json, run cutlost: \"jobs\""}
+  },
+  "given": {
+    "4": "hours in the quiz",
+    "5": "hours in the quiz",
+    "9": "books in the example of the average, and 9 + 1 = 10",
+    "12": "(30 + 9 * 10) / 10",
+    "19": "20 machines without the one that has Alma",
+    "30": "price of one book in the example",
+    "50": "machines in the quiz",
+    "99": "percent in the quiz",
+    "120": "30 + 9 * 10"
+  },
+  "notes": "The simulator gives each task a random speed, so Alma's 31% of the work does not take 31% of the time: her share is not shown. The result of a job (jobs) has no place of its own in the texts, so the seconds stand in facts. In the lost runs all machines are rented ones that the cloud may take back (spot).",
+  "steps": [
+    {
+      "id": "night",
+      "scene": "night",
+      "title": {"en":"The night before payday","es":"La noche antes de pagar"},
+      "body": {
+        "en": "A publisher adds up what each of its 200 authors has sold. 10 machines share the work: each takes an author, adds up that pile, and comes back for the next one.",
+        "es": "Una editorial suma lo que ha vendido cada uno de sus 200 autores. 10 máquinas se reparten el trabajo: cada una toma un autor, suma su montón y vuelve por el siguiente."
+      },
+      "short": {"en":"200 authors","es":"200 autores"}
+    },
+    {
+      "id": "nine",
+      "scene": "nine",
+      "title": {"en":"The tenth has Alma","es":"A la última le tocó Alma"},
+      "body": {
+        "en": "Alma wrote the book that everybody reads, and no pile is as big as hers. Nine machines have finished. The payday list has to wait for the tenth, {tten} in all.",
+        "es": "Alma escribió el libro que lee todo el mundo, y ningún montón es como el suyo. Nueve máquinas ya acabaron. La lista de pagos espera a la décima, {tten} en total."
+      },
+      "tip": {"en":"Shared evenly, the same work would take {even}.","es":"Bien repartido, el mismo trabajo tardaría {even}."},
+      "short": {"en":"nine are done","es":"nueve acabaron"},
+      "metrics": [{"label":{"en":"Whole job","es":"Todo el trabajo"},"from":"tten","tone":"bad"},{"label":{"en":"Shared evenly","es":"Bien repartido"},"from":"even","tone":"note"}]
+    },
+    {
+      "id": "twenty",
+      "scene": "twenty",
+      "ask": "ask",
+      "title": {"en":"Would 10 more machines help?","es":"¿Ayudarían 10 máquinas más?"},
+      "body": {"en":"The publisher rents 10 more machines, 20 in all. One author always goes to one machine. How long does the job take now?","es":"La editorial alquila 10 máquinas más: ahora son 20. Un autor va siempre a una sola máquina. ¿Cuánto tarda ahora el trabajo?"},
+      "short": {"en":"more machines","es":"más máquinas"},
+      "predict": {
+        "options": [{"en":"Half as long","es":"La mitad"},{"en":"A little less","es":"Un poco menos"},{"en":"Just as long","es":"Lo mismo"}],
+        "answer": 2,
+        "after": {
+          "en": "Still {ttwenty}. The small authors are done sooner, and then 19 machines have nothing to do. Alma's pile is one piece of work, and only one machine can hold it.",
+          "es": "Siguen siendo {ttwenty}. Los autores pequeños acaban antes, y luego 19 máquinas no tienen nada que hacer. El montón de Alma es una sola pieza, y solo cabe en una máquina."
+        }
+      },
+      "metrics": [{"label":{"en":"10 machines","es":"10 máquinas"},"from":"tten","tone":"bad"},{"label":{"en":"20 machines","es":"20 máquinas"},"from":"ttwenty","tone":"bad"}]
+    },
+    {
+      "id": "cut",
+      "scene": "cut",
+      "title": {"en":"Cut Alma in 16 parts","es":"Partir a Alma en 16"},
+      "body": {
+        "en": "Each of Alma's sales gets a number from 1 to 16 by chance. Now they are 16 smaller piles, and any free machine can take one. All ten work until almost the end: {tcut}.",
+        "es": "Cada venta de Alma recibe al azar un número del 1 al 16. Ahora son 16 montones pequeños, y cualquier máquina libre toma uno. Las diez trabajan casi hasta el final: {tcut}."
+      },
+      "tip": {"en":"Adding a random number to a heavy name is called salting.","es":"Añadir un número al azar a un nombre pesado se llama salting, o poner sal."},
+      "short": {"en":"cut the pile","es":"partir el montón"},
+      "metrics": [{"label":{"en":"In one piece","es":"De una pieza"},"from":"tten","tone":"bad"},{"label":{"en":"In 16 parts","es":"En 16 partes"},"from":"tcut","tone":"ok"}]
+    },
+    {
+      "id": "again",
+      "scene": "again",
+      "title": {"en":"The parts must come together","es":"Las partes deben juntarse"},
+      "body": {
+        "en": "Now there are 16 sums about Alma, and none of them is her total. A short second round adds them up. That is the price: one more step to write and to test.",
+        "es": "Ahora hay 16 sumas que dicen algo de Alma, y ninguna conoce su total. Una segunda vuelta corta las suma. Ese es el precio: un paso más que escribir y probar."
+      },
+      "short": {"en":"add the sums","es":"sumar las sumas"}
+    },
+    {
+      "id": "mean",
+      "scene": "mean",
+      "title": {"en":"Averages do not add up","es":"Las medias no se suman"},
+      "body": {
+        "en": "What did a book cost on average? One part has 1 book at 30, another has 9 books at 10. The middle of 30 and 10 is 20. But 10 books cost 120 together, so it is 12.",
+        "es": "¿Cuánto costó un libro de media? Una parte tiene 1 libro a 30; otra, 9 libros a 10. El punto medio entre 30 y 10 es 20. Pero 10 libros costaron 120 en total: son 12."
+      },
+      "tip": {"en":"Let each part report its sum and its count, never its average.","es":"Que cada parte dé su suma y su cantidad, nunca su media."},
+      "short": {"en":"a wrong average","es":"una media mala"}
+    },
+    {
+      "id": "lost",
+      "scene": "lost",
+      "title": {"en":"Cheap machines are taken back","es":"Se llevan las máquinas baratas"},
+      "body": {
+        "en": "Cloud machines that may be taken back at any time are cheap. If they go shortly before the end, Alma's pile starts from zero: {tlost}. Cut in parts, only small ones start again: {tcutlost}.",
+        "es": "Las máquinas que la nube puede quitarte son baratas. Si se van poco antes del final, el montón de Alma empieza de cero: {tlost}. Partido, solo se repiten trozos pequeños: {tcutlost}."
+      },
+      "tip": {"en":"No two machines are equally quick. The second try goes a bit slower here.","es":"No hay dos máquinas igual de rápidas. Aquí el segundo intento va algo más lento."},
+      "short": {"en":"machines leave","es":"se van las máquinas"},
+      "metrics": [{"label":{"en":"In one piece","es":"De una pieza"},"from":"tlost","tone":"bad"},{"label":{"en":"In 16 parts","es":"En 16 partes"},"from":"tcutlost","tone":"ok"}]
+    }
+  ],
+  "sheet": {
+    "scene": "cut",
+    "idea": {
+      "en": "A job ends with its last piece. Cut the heaviest piece, and more machines can help again.",
+      "es": "Un trabajo acaba con su última pieza. Parte la más pesada y más máquinas volverán a ayudar."
+    },
+    "ideaStep": "cut",
+    "numbers": [
+      {"n":"tten","t":{"en":"The job here with Alma in one piece","es":"El trabajo aquí con Alma de una pieza"},"step":"nine"},
+      {"n":"tcut","t":{"en":"The same machines, Alma in 16 parts","es":"Las mismas máquinas, Alma en 16 partes"},"step":"cut"}
+    ],
+    "goodTitle": {"en":"Cut the pile","es":"Partir el montón"},
+    "badTitle": {"en":"Leave it whole","es":"Dejarlo entero"},
+    "good": [
+      {"en":"One name holds far more than the others","es":"Un nombre pesa mucho más que los demás"},
+      {"en":"Sums, counts, largest and smallest","es":"Sumas, recuentos, máximos y mínimos"}
+    ],
+    "bad": [
+      {"en":"All piles are about the same size","es":"Todos los montones son parecidos"},
+      {"en":"The order inside a pile matters","es":"Importa el orden dentro del montón"}
+    ],
+    "watch": [
+      {"t":{"en":"Look at the slowest piece of a job, not at the average one.","es":"Mira la pieza más lenta del trabajo, no la media."},"step":"nine"},
+      {"t":{"en":"Cut only the few heavy names. Cutting all of them only adds work.","es":"Parte solo los pocos nombres pesados. Partirlos todos solo añade trabajo."},"step":"again"},
+      {"t":{"en":"Never take the average of averages.","es":"No hagas nunca la media de unas medias."},"step":"mean"}
+    ],
+    "parts": ["batch","warehouse","object"],
+    "lessons": ["sharding","batch-or-stream","scheduled-jobs"],
+    "practice": ["hot-partition","hot-key-melt"],
+    "topics": ["group-by","join-algorithms"]
+  },
+  "quiz": [
+    {
+      "q": {"en":"A job on 50 machines is at 99% for hours. What do you look for first?","es":"Un trabajo en 50 máquinas lleva horas al 99%. ¿Qué buscas primero?"},
+      "o": [{"en":"A network that is too slow for 50","es":"Una red lenta para 50 máquinas"},{"en":"One piece that is far larger","es":"Una pieza mucho más grande"},{"en":"A machine that finished too early","es":"Una máquina que acabó muy pronto"}],
+      "a": 1,
+      "why": {"en":"Nearly all pieces are done. What remains is most likely one that is much heavier.","es":"Casi todas las piezas están hechas. Lo que falta suele ser una mucho más pesada."}
+    },
+    {
+      "q": {"en":"The largest pile needs 4 hours on one machine. All others together need 5. What is the shortest time with 50 machines?","es":"El montón mayor tarda 4 horas en una máquina. Los demás juntos, 5. ¿Cuál es el mínimo con 50 máquinas?"},
+      "o": [{"en":"4 hours","es":"4 horas"},{"en":"9 hours","es":"9 horas"},{"en":"A few minutes","es":"Unos minutos"}],
+      "a": 0,
+      "why": {"en":"The others are soon shared out. The largest pile stays whole and needs its 4 hours.","es":"Los demás se reparten pronto. El mayor sigue entero y necesita sus 4 horas."}
+    },
+    {
+      "q": {"en":"You cut the pile of a heavy customer in parts. Which result needs special care?","es":"Partes el montón de un cliente pesado. ¿Qué resultado pide más cuidado?"},
+      "o": [{"en":"How many orders there were","es":"Cuántos pedidos hubo"},{"en":"How much they cost in all","es":"Cuánto costaron en total"},{"en":"The largest order","es":"El pedido más grande"},{"en":"The average order","es":"El pedido medio"}],
+      "a": 3,
+      "why": {"en":"Counts, sums and maxima of parts can be joined. An average needs both sum and count.","es":"Recuentos, sumas y máximos de las partes se juntan. La media pide la suma y la cantidad."}
+    },
+    {
+      "q": {"en":"Somebody starts a second copy of the slow piece on a free machine. Does it help here?","es":"Alguien lanza una copia de la pieza lenta en una máquina libre. ¿Ayuda aquí?"},
+      "o": [
+        {"en":"Yes, two machines are twice as quick","es":"Sí, dos máquinas van el doble de rápido"},
+        {"en":"Yes, the copy skips what is done","es":"Sí, la copia se salta lo ya hecho"},
+        {"en":"No, the copy has just as much to do","es":"No, la copia tiene el mismo trabajo"}
+      ],
+      "a": 2,
+      "why": {"en":"A copy helps when a machine is slow. Here the machine is fine, and the pile is too big.","es":"Una copia ayuda si la máquina va lenta. Aquí la máquina va bien: el montón es enorme."}
+    }
+  ]
+}

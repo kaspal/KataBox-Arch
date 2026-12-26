@@ -1,0 +1,26 @@
+{
+  "about": "A bank with 1,000 transfers a second. Each one is written into a book, and a worker follows the changes and keeps the balances. In three of the runs the first book dies after 20 s, and the traffic goes on for 6 minutes in all. A second book needs 30 s to take over.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "day": {
+      "design": "samples/never-lose-a-transfer/naive",
+      "traffic": "problems/payments-ledger#normal",
+      "result": {"p50":30.55,"p95":50.12,"p99":63.56,"errors":0,"rps":993.5,"cost":2631,"done":{"p50":30.55,"p95":50.12,"p99":63.56},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00005545,"queue":0,"drops":0,"rps":993.5,"cost":25},"api":{"busy":0.1056,"queue":0,"drops":0,"rps":993.5,"cost":140},"ledger":{"busy":0.06404,"queue":0,"drops":0,"rps":993.5,"cost":260},"changes":{"busy":0,"queue":3,"drops":0,"rps":993.5,"cost":153},"projector":{"busy":0.3248,"queue":0,"drops":0,"rps":993.5,"cost":420},"balances":{"busy":0.3381,"queue":5,"drops":0,"rps":993.5,"cost":1633}}}
+    },
+    "alone": {
+      "design": "samples/never-lose-a-transfer/naive",
+      "traffic": "problems/payments-ledger#db-failover",
+      "result": {"p50":30.55,"p95":50.12,"p99":64.83,"errors":0.9445,"rps":55.39,"cost":1089,"done":{"p50":30.55,"p95":50.12,"p99":64.83},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00005565,"queue":0,"drops":0,"rps":998.1,"cost":25},"api":{"busy":0.05426,"queue":0,"drops":0,"rps":998.1,"cost":140},"ledger":{"busy":0.003583,"queue":0,"drops":0,"rps":55.42,"cost":260},"changes":{"busy":0,"queue":1,"drops":0,"rps":55.39,"cost":153},"projector":{"busy":0.01806,"queue":0,"drops":0,"rps":55.39,"cost":420},"balances":{"busy":0.0188,"queue":3,"drops":0,"rps":55.39,"cost":91.05}}}
+    },
+    "silent": {
+      "design": "samples/never-lose-a-transfer/replica",
+      "traffic": "problems/payments-ledger#db-failover",
+      "result": {"p50":30.55,"p95":50.12,"p99":64.83,"errors":0.08383,"rps":914.4,"cost":1349,"lost":309200,"done":{"p50":30.55,"p95":50.12,"p99":64.83},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00005565,"queue":0,"drops":0,"rps":998.1,"cost":25},"api":{"busy":0.1015,"queue":0,"drops":0,"rps":998.1,"cost":140},"ledger":{"busy":0.003583,"queue":0,"drops":0,"rps":55.42,"cost":260},"ledger_r":{"busy":0.05525,"queue":0,"drops":0,"rps":859,"cost":260},"changes":{"busy":0,"queue":1,"drops":0,"rps":55.39,"cost":153},"projector":{"busy":0.01806,"queue":0,"drops":0,"rps":55.39,"cost":420},"balances":{"busy":0.0188,"queue":3,"drops":0,"rps":55.39,"cost":91.05}}}
+    },
+    "both": {
+      "design": "samples/never-lose-a-transfer/reference",
+      "traffic": "problems/payments-ledger#db-failover",
+      "result": {"p50":30.55,"p95":50.12,"p99":63.56,"errors":0.08383,"rps":914.4,"cost":2761,"done":{"p50":30.55,"p95":50.12,"p99":63.56},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00005565,"queue":0,"drops":0,"rps":998.1,"cost":25},"api":{"busy":0.1015,"queue":0,"drops":0,"rps":998.1,"cost":140},"ledger":{"busy":0.003583,"queue":0,"drops":0,"rps":55.42,"cost":260},"ledger_r":{"busy":0.05525,"queue":0,"drops":0,"rps":859,"cost":260},"changes":{"busy":0,"queue":6,"drops":0,"rps":914.4,"cost":153},"projector":{"busy":0.2992,"queue":0,"drops":0,"rps":914.4,"cost":420},"balances":{"busy":0.3117,"queue":6,"drops":0,"rps":914.4,"cost":1503}}}
+    }
+  }
+}

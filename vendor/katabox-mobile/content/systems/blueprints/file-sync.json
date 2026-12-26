@@ -1,0 +1,349 @@
+{
+ "version": 1,
+ "title": {
+  "en": "Sheet music for a choir",
+  "es": "Partituras para un coro"
+ },
+ "line": {
+  "en": "One change reaches every singer’s device",
+  "es": "Un cambio llega a todos los atriles"
+ },
+ "facts": {
+  "shelf": {
+   "v": 0.023,
+   "url": "https://aws.amazon.com/s3/pricing/",
+   "why": "S3 Standard, first 50 TB, us-east-1, for a GB and month",
+   "as": "usd"
+  },
+  "cheap": {
+   "v": 0.0125,
+   "url": "https://aws.amazon.com/s3/pricing/",
+   "why": "S3 Standard-Infrequent Access, us-east-1, for a GB and month",
+   "as": "usd"
+  },
+  "move": {
+   "v": 0.01,
+   "url": "https://aws.amazon.com/s3/pricing/",
+   "why": "S3 lifecycle transition into Infrequent Access, for 1,000 objects",
+   "as": "usd"
+  },
+  "disk": {
+   "sum": "10000 * 1000000000",
+   "as": "bytes"
+  },
+  "all2": {
+   "sum": "day2.cost + 10000 * shelf",
+   "as": "usd"
+  },
+  "all3": {
+   "sum": "day3.cost + 100000 * shelf",
+   "as": "usd"
+  },
+  "all4": {
+   "sum": "day4.cost + 1000000 * shelf",
+   "as": "usd"
+  },
+  "shelf5": {
+   "sum": "10000000 * shelf",
+   "as": "usd"
+  },
+  "saved5": {
+   "sum": "7500000 * (shelf - cheap)",
+   "as": "usd"
+  },
+  "all5": {
+   "sum": "day5.cost + shelf5 - saved5",
+   "as": "usd"
+  },
+  "moves5": {
+   "sum": "7500000 * 1000000000 / 128000 / 1000 * move",
+   "as": "usd"
+  },
+  "have4": {
+   "sum": "1 - s4.store.rps / s4.known.rps",
+   "as": "pct"
+  }
+ },
+ "given": {
+  "3": "server, database, copy; and 3 GB in 4 that nobody opened for a month (our assumption)",
+  "4": "3 GB in 4 lie untouched (our assumption)",
+  "9": "balancer, 2 servers, 2 databases, queue, worker, 2 servers for lines",
+  "12": "servers for lines in the run s4",
+  "20": "balancer, 2 servers, 2 databases, queue, worker, list, 12 servers for lines",
+  "120": "servers for lines in the run s5",
+  "131": "balancer, 4 servers, 2 databases, queue, 2 workers, list, 120 servers for lines"
+ },
+ "notes": "Cost a month = the run with the average traffic (day2 to day5) + 1 GB for each person at the list price of the first 50 TB; large customers pay less. At the last size 3 GB in 4 lie on the cheaper shelf (our assumption). In the simulator a known piece stops at the list; that its bytes stay on the device follows from sending the fingerprint first. Fees for reading from the cheaper shelf are left out.",
+ "sizes": [
+  {
+   "at": "100",
+   "scene": "one",
+   "title": {
+    "en": "Only the changed pieces travel",
+    "es": "Solo viaja lo que cambia"
+   },
+   "body": {
+    "en": "Rosa corrects one bar of a long score. Her laptop cuts the file into pieces of 128 KB and sends only the changed ones. Every 5 s the other devices ask: anything new?",
+    "es": "Rosa corrige un compás de una partitura larga. Su portátil corta el archivo en trozos de 128 KB y envía solo los que cambian. Cada 5 s, los demás preguntan: ¿algo nuevo?"
+   },
+   "tip": {
+    "en": "Asking every few seconds is fine here. The server is not even 1% busy.",
+    "es": "Preguntar cada pocos segundos aquí está bien. El servidor no llega al 1% de ocupación."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s1.rps} / s",
+      "es": "{s1.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "1",
+      "es": "1"
+     },
+     "source": "counted in the design: one server"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s1.cost",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "at": "10K",
+   "scene": "stored",
+   "title": {
+    "en": "One disk is no longer enough",
+    "es": "Un disco ya no basta"
+   },
+   "body": {
+    "en": "The server keeps up. But the scores now take {disk}, and one broken disk would lose them all. The pieces go to a storage, and a database with a copy lists which piece belongs where.",
+    "es": "El servidor aguanta. Pero las partituras ya ocupan {disk}, y un disco roto las perdería todas. Los trozos van a un almacén, y una base con copia apunta de qué archivo es cada uno."
+   },
+   "tip": {
+    "en": "First store the pieces, then write the list. Otherwise a file is listed that nobody can open.",
+    "es": "Primero guarda los trozos y después la lista. Si no, habrá archivos que nadie puede abrir."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s2.rps} / s",
+      "es": "{s2.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "3",
+      "es": "3"
+     },
+     "source": "counted in the design: server, database, copy; storage is rented"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "all2",
+     "tone": "note"
+    }
+   ],
+   "why": "The old server is about a fifth busy. The reason is its disk: too small, and only one."
+  },
+  {
+   "at": "100K",
+   "scene": "told",
+   "title": {
+    "en": "Busy with saying “nothing new”",
+    "es": "Ocupado en decir «nada nuevo»"
+   },
+   "body": {
+    "en": "So many devices ask that {old3.errors} of requests fail. Now each keeps a line open instead. When Rosa saves, a worker tells the others. Only {s3.rps} requests a second are left.",
+    "es": "Preguntan tantos que falla el {old3.errors} de las peticiones. Ahora cada uno deja una línea abierta. Si Rosa guarda, un worker avisa a los demás. Solo quedan {s3.rps} peticiones por segundo."
+   },
+   "tip": {
+    "en": "A notice can get lost. So a device still asks once by itself when it wakes up.",
+    "es": "Un aviso puede perderse. Por eso cada aparato pregunta una vez al encenderse."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s3.rps} / s",
+      "es": "{s3.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "9",
+      "es": "9"
+     },
+     "source": "counted in the design: balancer, 2 servers, 2 databases, queue, worker, 2 servers for lines"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "all3",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "at": "1M",
+   "scene": "known",
+   "title": {
+    "en": "Everybody saves the same score",
+    "es": "Todos guardan la misma partitura"
+   },
+   "body": {
+    "en": "Twelve servers now hold the lines. And devices first send a fingerprint of each piece. If it is on the list of known pieces, it stays at home: here that is {have4} of them.",
+    "es": "Ahora doce servidores sostienen las líneas. Y cada aparato envía antes la huella de cada trozo. Si está en la lista de conocidos, el trozo no viaja: aquí, el {have4}."
+   },
+   "tip": {
+    "en": "A fingerprint proves nothing. Never hand out a piece just because somebody knows its fingerprint.",
+    "es": "Una huella no demuestra nada. No entregues un trozo solo porque alguien conoce su huella."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s4.rps} / s",
+      "es": "{s4.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "20",
+      "es": "20"
+     },
+     "source": "counted in the design: balancer, 2 servers, 2 databases, queue, worker, list of pieces, 12 servers for lines; storage is rented"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "all4",
+     "tone": "note"
+    }
+   ],
+   "why": "The old design has lines for 200,000 of the million devices. The list of known pieces is there to save storing and sending."
+  },
+  {
+   "at": "10M",
+   "scene": "shelves",
+   "title": {
+    "en": "The bill is for old songs",
+    "es": "La factura es por canciones viejas"
+   },
+   "body": {
+    "en": "It takes 120 servers to hold the lines. But storing costs far more: {shelf5} a month. Pieces nobody opened for a month move to a cheaper shelf. If that is 3 in 4, it saves {saved5}.",
+    "es": "Las líneas ocupan 120 servidores. Pero guardar cuesta mucho más: {shelf5} al mes. Lo que nadie abre en un mes pasa a un estante más barato. Si son 3 de cada 4, ahorra {saved5}."
+   },
+   "tip": {
+    "en": "Pack many small pieces into one before moving them. One by one, the move alone costs {moves5}.",
+    "es": "Junta muchos trozos en un paquete antes de moverlos. De uno en uno, mover cuesta {moves5}."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s5.rps} / s",
+      "es": "{s5.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "131",
+      "es": "131"
+     },
+     "source": "counted in the design: balancer, 4 servers, 2 databases, queue, 2 workers, list of pieces, 120 servers for lines; storage is rented"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "all5",
+     "tone": "note"
+    }
+   ]
+  }
+ ],
+ "links": {
+  "lessons": [
+   "files-on-every-device",
+   "files-and-objects",
+   "live-updates"
+  ],
+  "practice": [
+   "storage-a-year",
+   "reconnect-storm"
+  ],
+  "parts": [
+   "object",
+   "ws",
+   "queue"
+  ],
+  "guides": [
+   "polling-or-open-line"
+  ],
+  "topics": [
+   "rolling-hash",
+   "bloom-filter"
+  ]
+ }
+}

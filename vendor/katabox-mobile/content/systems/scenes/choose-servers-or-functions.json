@@ -1,0 +1,288 @@
+{
+ "parts": {
+  "people": {
+   "kind": "client",
+   "at": [
+    0,
+    3.6
+   ],
+   "name": {
+    "en": "Customers",
+    "es": "Clientes"
+   }
+  },
+  "run": {
+   "kind": "app",
+   "at": [
+    3.8,
+    3.6
+   ],
+   "name": {
+    "en": "Photo prints",
+    "es": "Copias de fotos"
+   }
+  },
+  "two": {
+   "kind": "app",
+   "at": [
+    3.8,
+    0
+   ],
+   "name": {
+    "en": "Second one",
+    "es": "Otro igual"
+   }
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    7.6,
+    3.6
+   ],
+   "name": {
+    "en": "Orders",
+    "es": "Pedidos"
+   }
+  },
+  "clock": {
+   "kind": "scheduler",
+   "at": [
+    3.8,
+    0
+   ],
+   "name": {
+    "en": "Tonight",
+    "es": "Esta noche"
+   }
+  },
+  "line": {
+   "kind": "queue",
+   "at": [
+    3.8,
+    7.2
+   ]
+  },
+  "work": {
+   "kind": "worker",
+   "at": [
+    7.6,
+    7.2
+   ]
+  }
+ },
+ "wires": {
+  "people-run": [],
+  "run-db": [],
+  "people-two": [
+   [
+    0,
+    0
+   ]
+  ],
+  "two-db": [
+   [
+    7.6,
+    0
+   ]
+  ],
+  "clock-run": [],
+  "people-line": [
+   [
+    0,
+    7.2
+   ]
+  ],
+  "line-work": [],
+  "work-db": []
+ },
+ "states": {
+  "open": {
+   "show": [
+    "people",
+    "run",
+    "db"
+   ],
+   "flows": [
+    "people-run 60",
+    "run-db 60"
+   ],
+   "parts": {
+    "run": {
+     "kind": "slot",
+     "name": {
+      "en": "Photo prints",
+      "es": "Copias de fotos"
+     }
+    }
+   },
+   "calls": [
+    {
+     "at": "run",
+     "t": {
+      "en": "what am I?",
+      "es": "¿qué soy?"
+     },
+     "c": "note"
+    }
+   ]
+  },
+  "function": {
+   "show": [
+    "people",
+    "run",
+    "db"
+   ],
+   "flows": [
+    "people-run 200",
+    "run-db 200"
+   ],
+   "parts": {
+    "run": {
+     "kind": "serverless"
+    }
+   },
+   "calls": [
+    {
+     "at": "run",
+     "t": {
+      "en": "only when needed",
+      "es": "solo si hace falta"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "warm": {
+   "show": [
+    "people",
+    "run",
+    "db"
+   ],
+   "flows": [
+    "people-run 60",
+    "run-db 60"
+   ],
+   "calls": [
+    {
+     "at": "run",
+     "t": {
+      "en": "I am awake",
+      "es": "estoy despierto"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "batch": {
+   "show": [
+    "clock",
+    "run",
+    "db"
+   ],
+   "flows": [
+    "clock-run 10 ask",
+    "run-db 100 copy"
+   ],
+   "parts": {
+    "run": {
+     "kind": "batch",
+     "name": {
+      "en": "Photo books",
+      "es": "Álbumes"
+     }
+    }
+   },
+   "calls": [
+    {
+     "at": "run",
+     "t": {
+      "en": "done by morning",
+      "es": "listo al amanecer"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "servers": {
+   "show": [
+    "people",
+    "run",
+    "two",
+    "db"
+   ],
+   "flows": [
+    "people-run 400",
+    "run-db 400",
+    "people-two 400",
+    "two-db 400"
+   ],
+   "calls": [
+    {
+     "at": "two",
+     "t": {
+      "en": "always awake",
+      "es": "siempre despiertos"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "managed": {
+   "show": [
+    "people",
+    "run",
+    "two",
+    "db"
+   ],
+   "flows": [
+    "people-run 300",
+    "run-db 300",
+    "people-two 300",
+    "two-db 300"
+   ],
+   "parts": {
+    "two": {
+     "mood": "new"
+    }
+   },
+   "calls": [
+    {
+     "at": "two",
+     "t": {
+      "en": "somebody added me",
+      "es": "me han añadido"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "queue": {
+   "show": [
+    "people",
+    "line",
+    "work",
+    "db"
+   ],
+   "flows": [
+    "people-line 600 copy",
+    "line-work 150 copy",
+    "work-db 150 copy"
+   ],
+   "parts": {
+    "line": {
+     "items": 8
+    }
+   },
+   "calls": [
+    {
+     "at": "line",
+     "t": {
+      "en": "wait here",
+      "es": "espera aquí"
+     },
+     "c": "ok"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,34 @@
+{
+  "parts": {
+    "parents": { "kind": "client", "at": [0, 3.7], "name": { "en": "Parents", "es": "Familias" } },
+    "fn": { "kind": "serverless", "at": [3.7, 3.7], "name": { "en": "Function", "es": "Función" } },
+    "fn2": { "kind": "serverless", "at": [3.7, 0], "name": { "en": "Copy 2", "es": "Copia 2" } },
+    "fn3": { "kind": "serverless", "at": [3.7, 7.4], "name": { "en": "Copy 3", "es": "Copia 3" } },
+    "db": { "kind": "nosql", "at": [7.4, 3.7], "name": { "en": "Schools", "es": "Escuelas" } }
+  },
+  "wires": { "parents-fn": [], "fn-db": [], "parents-fn2": [[0, 0]], "parents-fn3": [[0, 7.4]], "fn2-db": [[7.4, 0]], "fn3-db": [[7.4, 7.4]] },
+  "states": {
+    "idle": { "show": ["parents", "fn", "db"], "parts": { "parents": { "people": 1 }, "fn": { "kind": "app", "name": { "en": "2 servers", "es": "2 servidores" } } },
+      "flows": ["parents-fn 1", "fn-db 1"],
+      "calls": [{ "at": "fn", "t": { "en": "waiting all year", "es": "todo el año aquí" }, "c": "warn" }] },
+    "gone": { "show": ["parents", "fn", "db"], "parts": { "parents": { "people": 1 }, "fn": "empty" }, "wires": ["parents-fn dim", "fn-db dim"],
+      "calls": [{ "at": "fn", "t": { "en": "only the code", "es": "solo el código" }, "c": "note" }] },
+    "knock": { "show": ["parents", "fn", "db"], "parts": { "parents": { "people": 1 }, "fn": "empty" }, "wires": ["parents-fn", "fn-db dim"],
+      "flows": ["parents-fn 1 ask"] },
+    "cold": { "show": ["parents", "fn", "db"], "parts": { "parents": { "people": 1 }, "fn": "new" },
+      "flows": [{ "trip": ["parents", "fn", "db", "fn", "parents"], "stay": { "fn": 2, "db": 0.1 }, "rest": 0.8 }],
+      "calls": [{ "at": "fn", "t": { "en": "starting: 800 ms", "es": "arranca: 800 ms" }, "c": "warn" }] },
+    "warm": { "show": ["parents", "fn", "db"], "parts": { "parents": { "people": 2 } },
+      "flows": [{ "trip": ["parents", "fn", "db", "fn", "parents"], "stay": { "fn": 0.1, "db": 0.1 }, "rest": 0.1 }],
+      "calls": [{ "at": "fn", "t": { "en": "still awake", "es": "sigue despierta" }, "c": "ok" }] },
+    "snow": { "parts": { "parents": { "people": 9 }, "fn": { "name": { "en": "Copy 1", "es": "Copia 1" } }, "fn2": "new", "fn3": "new" },
+      "flows": ["parents-fn 300", "parents-fn2 300", "parents-fn3 300", "fn-db 300", "fn2-db 300", "fn3-db 300"],
+      "calls": [{ "at": "parents", "t": { "en": "is school open?", "es": "¿hay clase?" }, "c": "note" }] },
+    "storm": { "parts": { "parents": { "people": 9 }, "fn": { "name": { "en": "Copy 1", "es": "Copia 1" } }, "fn3": { "mood": "hot", "name": { "en": "Copy 1,000", "es": "Copia 1000" } } },
+      "flows": ["parents-fn 1000", "parents-fn2 1000", "parents-fn3 1000 fail", "fn-db 900", "fn2-db 900", "fn3-db 900"],
+      "calls": [{ "at": "fn3", "t": { "en": "no more copies", "es": "no hay más copias" }, "c": "bad" }] },
+    "price": { "show": ["parents", "fn2", "fn3", "db"], "parts": { "parents": { "people": 9, "name": { "en": "Drivers", "es": "Conductores" } }, "db": { "name": { "en": "Roads", "es": "Carreteras" } }, "fn2": { "name": { "en": "Function", "es": "Función" } }, "fn3": { "kind": "app", "name": { "en": "2 servers", "es": "2 servidores" } } },
+      "flows": ["parents-fn2 1000", "parents-fn3 1000", "fn2-db 1000", "fn3-db 1000"],
+      "calls": [{ "at": "fn2", "t": { "en": "paid per answer", "es": "pago por respuesta" }, "c": "bad" }, { "at": "fn3", "t": { "en": "paid per month", "es": "pago por mes" }, "c": "ok" }] }
+  }
+}

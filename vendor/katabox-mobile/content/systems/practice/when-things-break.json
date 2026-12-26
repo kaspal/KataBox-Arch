@@ -1,0 +1,242 @@
+{
+ "version": 1,
+ "kind": "check",
+ "module": "when-things-break",
+ "title": {
+  "en": "When things break",
+  "es": "Cuando algo falla"
+ },
+ "line": {
+  "en": "Keep a small failure small",
+  "es": "Que un fallo pequeño siga pequeño"
+ },
+ "questions": [
+  {
+   "lesson": "spare-parts",
+   "q": {
+    "en": "A standby database has been ready for two years. Nobody has ever let it take over. What is the risk?",
+    "es": "Una base de datos de reserva lleva dos años lista. Nunca se ha probado el relevo. ¿Cuál es el riesgo?"
+   },
+   "o": [
+    {
+     "en": "It gets slower with every year",
+     "es": "Cada año va más lenta"
+    },
+    {
+     "en": "Nobody knows if the change works",
+     "es": "Nadie sabe si el relevo funciona"
+    },
+    {
+     "en": "It takes work from the main one",
+     "es": "Le quita trabajo a la principal"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Settings change, passwords run out. Whoever tries it on a quiet morning finds that out in time.",
+    "es": "Cambian los ajustes, caducan las contraseñas. Quien lo prueba una mañana tranquila lo descubre a tiempo."
+   }
+  },
+  {
+   "lesson": "spare-parts",
+   "q": {
+    "en": "An app needs three services at once. Each works on 99 of 100 days. On how many days does the app work?",
+    "es": "Una app necesita tres servicios a la vez. Cada uno funciona 99 de cada 100 días. ¿Cuántos días funciona la app?"
+   },
+   "o": [
+    {
+     "en": "Fewer than 99, about 97",
+     "es": "Menos de 99, unos 97"
+    },
+    {
+     "en": "Also 99, like each of them",
+     "es": "También 99, como cada uno"
+    },
+    {
+     "en": "More than 99, since there are three",
+     "es": "Más de 99, porque son tres"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "One missing service is enough to stop it, and each has its own bad days. Three spares would add up; three needs do not.",
+    "es": "Basta con que falte uno, y cada uno tiene sus días malos. Tres repuestos ayudan; depender de tres, no."
+   }
+  },
+  {
+   "lesson": "timeouts-and-retries",
+   "q": {
+    "en": "An app gives up after 10 s. The server behind it waits 30 s for the database. What does the server do on a slow day?",
+    "es": "Una app se rinde a los 10 s. El servidor que hay detrás espera 30 s a la base de datos. ¿Qué hace el servidor en un día lento?"
+   },
+   "o": [
+    {
+     "en": "It gives up at the same moment",
+     "es": "Se rinde en el mismo momento"
+    },
+    {
+     "en": "It sends the answer after 30 s, and all is well",
+     "es": "Responde a los 30 s, y todo va bien"
+    },
+    {
+     "en": "It works for people who have already left",
+     "es": "Trabaja para gente que ya se ha ido"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "Nobody hears the late answers, but they fill the server. Whoever stands further back should give up earlier.",
+    "es": "Nadie oye las respuestas tardías, pero llenan el servidor. Quien está más atrás debe rendirse antes."
+   }
+  },
+  {
+   "lesson": "circuit-breakers",
+   "q": {
+    "en": "Somebody sets a breaker so that one failed call opens it for a minute. The service behind fails once in a thousand calls. What do you see?",
+    "es": "Un cortacircuitos se abre un minuto con una sola llamada fallida. El servicio de detrás falla una vez de cada mil. ¿Qué verás?"
+   },
+   "o": [
+    {
+     "en": "A healthy service that is cut off all the time",
+     "es": "Un servicio sano, cortado una y otra vez"
+    },
+    {
+     "en": "A service that fails less often than before",
+     "es": "Un servicio que falla menos que antes"
+    },
+    {
+     "en": "No change, because one failure is so rare",
+     "es": "Ningún cambio, porque un fallo es muy raro"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "One failure says little. A breaker should wait until a good part of the calls fail.",
+    "es": "Un solo fallo dice poco. Un cortacircuitos debe esperar a que falle una buena parte de las llamadas."
+   }
+  },
+  {
+   "lesson": "rate-limiting",
+   "q": {
+    "en": "A limiter gives each internet address one bucket. A school with 900 pupils shares one address. What happens at nine on Monday?",
+    "es": "Un limitador da un cubo a cada dirección de internet. Un colegio con 900 alumnos comparte una. ¿Qué pasa el lunes a las nueve?"
+   },
+   "o": [
+    {
+     "en": "Each pupil gets a bucket of their own",
+     "es": "Cada alumno recibe su propio cubo"
+    },
+    {
+     "en": "Pupils are refused, though none asks much",
+     "es": "Se rechaza a alumnos que piden poco"
+    },
+    {
+     "en": "The school empties the buckets of others",
+     "es": "El colegio vacía los cubos de los demás"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "The limiter sees one very busy caller. Count by account where people are signed in.",
+    "es": "El limitador ve a un solo cliente muy activo. Si hay cuentas, es mejor contar por cuenta."
+   }
+  },
+  {
+   "lesson": "backpressure",
+   "q": {
+    "en": "A café takes orders by app. The kitchen cannot keep up, and a coffee now takes an hour. What should the app do?",
+    "es": "Una cafetería recibe pedidos por una app. La cocina no da abasto y un café tarda ya una hora. ¿Qué debe hacer la app?"
+   },
+   "o": [
+    {
+     "en": "Go on taking orders, so that nobody is refused",
+     "es": "Seguir aceptando, para no rechazar a nadie"
+    },
+    {
+     "en": "Take no new orders for a while, and say so",
+     "es": "No aceptar pedidos durante un rato, y decirlo"
+    },
+    {
+     "en": "Hide how long it takes, so that nobody worries",
+     "es": "Ocultar cuánto tarda, para no preocupar a nadie"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "A coffee that comes in an hour is a refusal too, only later and paid for. An early no lets people go elsewhere.",
+    "es": "Un café dentro de una hora también es un no, pero tarde y ya pagado. Un no a tiempo deja ir a otro sitio."
+   }
+  },
+  {
+   "lesson": "seeing-inside",
+   "q": {
+    "en": "No errors, quick pages, idle servers. And yet no customer has been able to order since noon. Which number would have told you?",
+    "es": "Sin errores, páginas rápidas, servidores tranquilos. Y nadie consigue comprar desde mediodía. ¿Qué número lo habría avisado?"
+   },
+   "o": [
+    {
+     "en": "Free memory on each server",
+     "es": "Memoria libre en cada servidor"
+    },
+    {
+     "en": "The typical wait for a page",
+     "es": "La espera típica de una página"
+    },
+    {
+     "en": "Orders in each minute",
+     "es": "Pedidos en cada minuto"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "Perhaps the button is simply gone, and no server calls that an error. So count what the shop is there for.",
+    "es": "Quizá solo falta el botón, y ningún servidor lo llama error. Cuenta aquello para lo que existe la tienda."
+   }
+  },
+  {
+   "lesson": "seeing-inside",
+   "q": {
+    "en": "An alarm rings forty times a week, and nearly always nothing is wrong. What is the danger?",
+    "es": "Una alarma suena cuarenta veces por semana y casi nunca pasa nada. ¿Cuál es el peligro?"
+   },
+   "o": [
+    {
+     "en": "The real one will be ignored too",
+     "es": "Que también se ignore la de verdad"
+    },
+    {
+     "en": "None, better too many than too few",
+     "es": "Ninguno, mejor de más que de menos"
+    },
+    {
+     "en": "The alarms slow the servers down",
+     "es": "Que las alarmas frenen los servidores"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "People stop looking. An alarm should mean that somebody has to do something now.",
+    "es": "La gente deja de mirar. Una alarma debe significar que alguien tiene que hacer algo ya."
+   }
+  }
+ ],
+ "given": {
+  "10": "an example of a time limit",
+  "30": "an example of a time limit",
+  "97": "0.99 three times over is 0.970",
+  "99": "days out of 100, an example",
+  "100": "days",
+  "900": "an example of a school"
+ },
+ "links": {
+  "lessons": [
+   "timeouts-and-retries",
+   "spare-parts"
+  ],
+  "practice": [
+   "retry-storm",
+   "downtime-allowed",
+   "unbounded-queue"
+  ]
+ }
+}

@@ -1,0 +1,45 @@
+{
+  "parts": {
+    "runners": { "kind": "client", "at": [0, 3.4], "name": { "en": "Runners", "es": "Corredores" } },
+    "app": { "kind": "app", "at": [3.4, 3.4], "name": { "en": "App", "es": "App" } },
+    "db": { "kind": "sql", "at": [3.4, 7.6], "size": 1.3, "name": { "en": "All runners", "es": "Todos" } },
+    "a": { "kind": "sql", "at": [3.4, 0], "size": 0.85, "name": { "en": "A to F", "es": "A a F" } },
+    "b": { "kind": "sql", "at": [6.8, 1.7], "size": 0.85, "name": { "en": "G to M", "es": "G a M" } },
+    "c": { "kind": "sql", "at": [6.8, 5.1], "size": 0.85, "name": { "en": "N to S", "es": "N a S" } },
+    "d": { "kind": "sql", "at": [3.4, 6.8], "size": 0.85, "name": { "en": "T to Z", "es": "T a Z" } },
+    "a2": { "kind": "sql", "at": [0, 0], "size": 0.85, "name": { "en": "A to C", "es": "A a C" } },
+    "b2": { "kind": "sql", "at": [6.8, -1.2], "size": 0.85, "name": { "en": "G to I", "es": "G a I" } },
+    "c2": { "kind": "sql", "at": [6.8, 8], "size": 0.85, "name": { "en": "Q to S", "es": "Q a S" } },
+    "d2": { "kind": "sql", "at": [0, 6.8], "size": 0.85, "name": { "en": "W to Z", "es": "W a Z" } },
+    "cache": { "kind": "cache", "at": [0, 0], "name": { "en": "Cache", "es": "Caché" } }
+  },
+  "wires": {
+    "runners-app": [], "app-db": [], "app-a": [], "app-d": [],
+    "app-b": [[5.1, 3.4], [5.1, 1.7]], "app-c": [[5.1, 3.4], [5.1, 5.1]],
+    "app-b2": [[5.1, 3.4], [5.1, -1.2]], "app-c2": [[5.1, 3.4], [5.1, 8]],
+    "app-a2": [[1.7, 3.4], [1.7, 0]], "app-d2": [[1.7, 3.4], [1.7, 6.8]], "app-cache": [[1.7, 3.4], [1.7, 0]]
+  },
+  "states": {
+    "one": { "show": ["runners", "app", "db"], "parts": { "runners": { "people": 9 }, "db": "hot" }, "flows": ["runners-app 3500", "app-db 1943 slow", "app-db 1550 fail"], "queues": { "db": 10 },
+      "calls": [{ "at": "db", "t": { "en": "{one.db.busy} busy", "es": "{one.db.busy} ocupada" }, "c": "bad" }] },
+    "four": { "show": ["runners", "app", "a", "b", "c", "d"], "parts": { "runners": { "people": 9 } }, "flows": ["runners-app 3500", "app-a 874", "app-b 874", "app-c 874", "app-d 874"] },
+    "nora": { "show": ["runners", "app", "a", "b", "c", "d"], "parts": { "runners": { "people": 1, "name": { "en": "Nora", "es": "Nora" } }, "a": "faint", "b": "faint", "d": "faint" }, "wires": ["runners-app", "app-c", "app-a dim", "app-b dim", "app-d dim"],
+      "flows": [{ "trip": ["runners", "app", "c", "app", "runners"], "stay": { "app": 0.7, "c": 0.6 } }],
+      "calls": [{ "at": "app", "t": { "en": "N? This way", "es": "¿N? Por aquí" }, "c": "note" }, { "at": "c", "t": { "en": "Nora's runs", "es": "lo de Nora" }, "c": "ok" }] },
+    "wins": { "show": ["runners", "app", "a", "b", "c", "d"], "parts": { "runners": { "people": 9, "name": { "en": "Nora's fans", "es": "Fans de Nora" } } }, "flows": ["runners-app 6500 ask"],
+      "calls": [{ "at": "app", "t": { "en": "Nora's page?", "es": "¿página de Nora?" }, "c": "note" }] },
+    "star": { "show": ["runners", "app", "a", "b", "c", "d"], "parts": { "runners": { "people": 9, "name": { "en": "Nora's fans", "es": "Fans de Nora" } }, "c": "hot" }, "flows": ["runners-app 6500", "app-a 900", "app-b 900", "app-c 1950 slow", "app-c 1300 fail", "app-d 900"], "queues": { "c": 4 },
+      "calls": [{ "at": "c", "t": { "en": "Nora: full", "es": "Nora: llena" }, "c": "bad" }] },
+    "eight": { "show": ["runners", "app", "a", "b", "c", "d", "a2", "b2", "c2", "d2"],
+      "parts": { "runners": { "people": 9, "name": { "en": "Nora's fans", "es": "Fans de Nora" } }, "a": { "name": { "en": "D to F", "es": "D a F" } }, "b": { "name": { "en": "J to M", "es": "J a M" } }, "c": { "mood": "hot", "name": { "en": "N to P", "es": "N a P" } }, "d": { "name": { "en": "T to V", "es": "T a V" } } },
+      "wires": ["runners-app", "app-a", "app-b", "app-c", "app-d", "app-a2", "app-b2", "app-c2", "app-d2"],
+      "flows": ["runners-app 6500", "app-a 450", "app-b 450", "app-c 1950 slow", "app-d 450", "app-a2 450", "app-b2 450", "app-c2 450", "app-d2 450"], "queues": { "c": 4 },
+      "calls": [{ "at": "c", "t": { "en": "Nora: full", "es": "Nora: llena" }, "c": "bad" }] },
+    "cached": { "show": ["runners", "app", "a", "b", "c", "d", "cache"], "parts": { "runners": { "people": 9, "name": { "en": "Nora's fans", "es": "Fans de Nora" } }, "cache": "new" }, "wires": ["runners-app", "app-cache", "app-a", "app-b", "app-c", "app-d"],
+      "flows": ["runners-app 6500", "app-cache 4227", "app-a 572", "app-b 572", "app-c 572", "app-d 572"],
+      "calls": [{ "at": "cache", "t": { "en": "Nora's page", "es": "página de Nora" }, "c": "ok" }] },
+    "all": { "show": ["runners", "app", "a", "b", "c", "d"], "parts": { "runners": { "people": 1, "name": { "en": "Race club", "es": "El club" } } },
+      "flows": ["app-a 200", "app-b 200", "app-c 200", "app-d 200 ask slow"],
+      "calls": [{ "at": "app", "t": { "en": "three of four", "es": "tres de cuatro" }, "c": "warn" }, { "at": "d", "t": { "en": "still counting", "es": "aún cuenta" }, "c": "warn" }] }
+  }
+}

@@ -22,6 +22,7 @@ pub mod guide;
 pub mod interview;
 pub mod kbarch;
 pub mod lesson;
+pub mod lessons;
 pub mod mermaid;
 pub mod numbers;
 pub mod outage;

@@ -1,0 +1,22 @@
+{
+  "parts": {
+    "shops": { "kind": "client", "at": [0, 0], "name": { "en": "Pharmacies", "es": "Farmacias" } },
+    "app": { "kind": "app", "at": [3.7, 0], "name": { "en": "2 servers", "es": "2 servidores" } },
+    "db": { "kind": "sql", "at": [7.4, 0], "name": { "en": "Prescriptions", "es": "Recetas" } },
+    "spare": { "kind": "sql", "at": [3.7, 3.7], "name": { "en": "Standby", "es": "Reserva" } },
+    "third": { "kind": "sql", "at": [3.7, -3.7], "name": { "en": "Third copy", "es": "Tercera copia" } },
+    "power": { "kind": "external", "at": [7.4, 3.7], "name": { "en": "One plug", "es": "Un enchufe" } }
+  },
+  "wires": { "shops-app": [], "app-db": [], "app-spare": [], "app-third": [], "db-spare": [[7.4, 3.7]], "db-third": [[7.4, -3.7]], "power-db": [], "power-spare": [] },
+  "states": {
+    "one": { "show": ["shops", "app", "db"], "flows": ["shops-app 800", "app-db 800"] },
+    "dead": { "show": ["shops", "app", "db"], "parts": { "db": "down", "shops": { "people": 9 } }, "flows": ["shops-app 800 ask", "shops-app 800 answer back red", "app-db 800 fail"], "calls": [{ "at": "db", "t": { "en": "no answer", "es": "no responde" }, "c": "bad" }] },
+    "listens": { "show": ["shops", "app", "db", "spare"], "wires": ["shops-app", "app-db", "app-spare dim", "db-spare"], "parts": { "spare": "new" }, "flows": ["shops-app 800", "app-db 800", "db-spare 200 copy"], "calls": [{ "at": "spare", "t": { "en": "hears every note", "es": "oye cada nota" }, "c": "note" }] },
+    "again": { "show": ["shops", "app", "db", "spare"], "wires": ["shops-app", "app-db", "app-spare dim", "db-spare dim"], "parts": { "db": "down" }, "calls": [{ "at": "db", "t": { "en": "no answer", "es": "no responde" }, "c": "bad" }] },
+    "gap": { "show": ["shops", "app", "db", "spare"], "wires": ["shops-app", "app-db", "app-spare dim", "db-spare dim"], "parts": { "db": "down", "shops": { "people": 9 } }, "flows": ["shops-app 800 ask", "shops-app 800 answer back red", "app-db 800 fail"], "calls": [{ "at": "spare", "t": { "en": "is it really dead?", "es": "¿de verdad murió?" }, "c": "warn" }] },
+    "over": { "show": ["shops", "app", "db", "spare"], "wires": ["shops-app", "app-db dim", "app-spare", "db-spare dim"], "parts": { "db": "down", "spare": { "name": { "en": "New main", "es": "Nueva principal" } } }, "flows": ["shops-app 800", "app-spare 800"], "calls": [{ "at": "spare", "t": { "en": "in charge now", "es": "ahora manda" }, "c": "ok" }] },
+    "lost": { "show": ["shops", "app", "db", "spare"], "wires": ["shops-app", "app-db dim", "app-spare", "db-spare"], "parts": { "db": "down", "spare": { "name": { "en": "New main", "es": "Nueva principal" } } }, "flows": ["shops-app 800", "app-spare 800", "db-spare 40 fail"], "calls": [{ "at": "db", "t": { "en": "{gap.lost} notes gone", "es": "{gap.lost} notas perdidas" }, "c": "bad" }] },
+    "three": { "show": ["shops", "app", "db", "spare", "third"], "wires": ["shops-app", "app-db", "app-spare dim", "app-third dim", "db-spare", "db-third"], "parts": { "third": "new" }, "flows": ["shops-app 800", "app-db 800", "db-spare 200 copy", "db-third 200 copy"], "calls": [{ "at": "db", "t": { "en": "2 of 3 have it", "es": "la tienen 2 de 3" }, "c": "ok" }] },
+    "room": { "show": ["shops", "app", "db", "spare", "power"], "wires": ["shops-app", "app-db", "app-spare", "power-db", "power-spare"], "parts": { "db": "down", "spare": "down", "power": "hot" }, "flows": ["shops-app 800 ask", "shops-app 800 answer back red", "app-db 400 fail", "app-spare 400 fail"], "calls": [{ "at": "power", "t": { "en": "power cut", "es": "sin corriente" }, "c": "bad" }] }
+  }
+}

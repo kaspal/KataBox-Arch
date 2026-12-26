@@ -1,0 +1,32 @@
+{
+  "about": "A neighbourhood lends its ladders and drills. 900 requests a second, one in five changes something, 2 servers, one database. In two runs the database dies at second 20. Alone it stays dead. A spare that copies every change can be read at once, and takes the changes too after 30 s.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "loans": {"peak_rps":900,"duration_s":100,"request_types":[{"id":"look","share":0.8,"route":["compute","datastore"],"key_space":50000},{"id":"lend","share":0.2,"route":["compute","datastore:write"],"key_space":50000}]}
+  },
+  "runs": {
+    "calm": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=2","db":"sql:postgresql"},"wires":["users>app:http","app>db:query"]},
+      "traffic": "loans",
+      "result": {"p50":13.56,"p95":27.13,"p99":37.24,"errors":0,"rps":899.9,"cost":400,"types":{"look":{"p50":13.56,"p95":27.13,"p99":37.24,"errors":0,"requests":72050},"lend":{"p50":13.84,"p95":27.13,"p99":37.24,"errors":0,"requests":17940}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.09599,"queue":0,"drops":0,"rps":899.9,"cost":140},"db":{"busy":0.0581,"queue":0,"drops":0,"rps":899.9,"cost":260}}}
+    },
+    "alone": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=2","db":"sql:postgresql"},"wires":["users>app:http","app>db:query"]},
+      "window": [21,100],
+      "traffic": {"use":"loans","chaos":[{"kill":{"id":"db","at":20}}]},
+      "result": {"p50":13.56,"p95":27.13,"p99":36.51,"errors":0.8004,"rps":179.6,"cost":400,"types":{"look":{"p50":13.56,"p95":27.13,"p99":36.51,"errors":0.8005,"requests":72050},"lend":{"p50":13.56,"p95":27.13,"p99":36.51,"errors":0.7999,"requests":17940}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.05629,"queue":0,"drops":0,"rps":899.9,"cost":140},"db":{"busy":0.0116,"queue":0,"drops":0,"rps":179.7,"cost":260}},"window":{"errors":1,"p95":0,"rps":900.3,"parts":{"users":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.0464,"queue":0,"drops":0},"db":{"busy":0,"queue":0,"drops":0}}}}
+    },
+    "gap": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=2","db":"sql:postgresql","spare":"sql:postgresql"},"wires":["users>app:http","app>db:query","db>spare:replicate"]},
+      "window": [20,50],
+      "traffic": {"use":"loans","chaos":[{"kill":{"id":"db","at":20}}]},
+      "result": {"p50":13.56,"p95":27.13,"p99":36.51,"errors":0.06804,"rps":838.7,"cost":660,"types":{"look":{"p50":13.56,"p95":27.13,"p99":36.51,"errors":0.01028,"requests":72050},"lend":{"p50":13.56,"p95":27.13,"p99":35.79,"errors":0.3,"requests":17940}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.09259,"queue":0,"drops":0,"rps":899.9,"cost":140},"db":{"busy":0.006952,"queue":0,"drops":0,"rps":107.8,"cost":260},"spare":{"busy":0.04717,"queue":0,"drops":0,"rps":730.9,"cost":260}},"window":{"errors":0.2259,"p95":29.36,"rps":903.3,"parts":{"users":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.08512,"queue":0,"drops":0},"db":{"busy":0.000006601,"queue":0,"drops":0},"spare":{"busy":0.04528,"queue":0,"drops":0}}}}
+    },
+    "after": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=2","db":"sql:postgresql","spare":"sql:postgresql"},"wires":["users>app:http","app>db:query","db>spare:replicate"]},
+      "window": [52,100],
+      "traffic": {"use":"loans","chaos":[{"kill":{"id":"db","at":20}}]},
+      "result": {"p50":13.56,"p95":27.13,"p99":36.51,"errors":0.06804,"rps":838.7,"cost":660,"types":{"look":{"p50":13.56,"p95":27.13,"p99":36.51,"errors":0.01028,"requests":72050},"lend":{"p50":13.56,"p95":27.13,"p99":35.79,"errors":0.3,"requests":17940}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.09259,"queue":0,"drops":0,"rps":899.9,"cost":140},"db":{"busy":0.006952,"queue":0,"drops":0,"rps":107.8,"cost":260},"spare":{"busy":0.04717,"queue":0,"drops":0,"rps":730.9,"cost":260}},"window":{"errors":0,"p95":28.22,"rps":898.2,"parts":{"users":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.09574,"queue":0,"drops":0},"db":{"busy":0,"queue":0,"drops":0},"spare":{"busy":0.05796,"queue":0,"drops":0}}}}
+    }
+  }
+}

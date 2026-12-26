@@ -1,0 +1,31 @@
+{
+  "about": "Guests upload photos of a wedding, 60 a second for a minute. Making a small picture of each takes a machine 2 s. There are 4 such machines with 8 places each.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "new": {"peak_rps":60,"duration_s":60,"request_types":[{"id":"photo","share":1,"route":["compute","cache?","service"],"key_space":1000000}]},
+    "wait": {"peak_rps":60,"duration_s":60,"request_types":[{"id":"photo","share":1,"route":["compute","service"]}]},
+    "line": {"peak_rps":60,"duration_s":60,"request_types":[{"id":"photo","share":1,"route":["compute","broker","worker"]}]}
+  },
+  "runs": {
+    "ask": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=2 concurrency=64","small":"micro:generic instances=4 concurrency=8 service_ms=2000"},"wires":["users>app:http","app>small:http"]},
+      "traffic": "wait",
+      "result": {"p50":3022,"p95":4860,"p99":4957,"errors":0.9798,"rps":1.217,"cost":420,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.98,"queue":207,"drops":0,"rps":60.12,"cost":140},"small":{"busy":0.9935,"queue":162,"drops":0,"rps":15,"cost":280}}}
+    },
+    "fn": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=2 concurrency=64","small":"serverless:aws_lambda service_ms=2000 concurrency_limit=1000"},"wires":["users>app:http","app>small:http"]},
+      "traffic": "wait",
+      "result": {"p50":3022,"p95":4671,"p99":4957,"errors":0.1444,"rps":51.43,"cost":198.5,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.9801,"queue":129,"drops":0,"rps":60.12,"cost":140},"small":{"busy":0.1364,"queue":0,"drops":0,"rps":60.12,"cost":58.49}}}
+    },
+    "cache": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=2 concurrency=64","cache":"cache:redis","small":"micro:generic instances=4 concurrency=8 service_ms=2000"},"wires":["users>app:http","app>cache:query","app>small:http"]},
+      "traffic": "new",
+      "result": {"p50":2847,"p95":4671,"p99":4860,"errors":0.9637,"rps":2.183,"cost":444.4,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.9798,"queue":205,"drops":0,"rps":60.12,"cost":140},"cache":{"busy":0.0006118,"queue":1,"drops":0,"rps":60.12,"cost":24.4},"small":{"busy":0.9935,"queue":161,"drops":0,"rps":15,"cost":280}}}
+    },
+    "queue": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=2 concurrency=64","line":"queue:rabbitmq","small":"worker:celery instances=4 concurrency=8 service_ms=2000"},"wires":["users>app:http","app>line:publish","line>small:consume"]},
+      "traffic": "line",
+      "result": {"p50":10.69,"p95":18.62,"p99":24.57,"errors":0,"rps":60.12,"cost":490,"done":{"p50":46460,"p95":67680,"p99":69030},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.002712,"queue":0,"drops":0,"rps":60.12,"cost":140},"line":{"busy":0,"queue":2774,"drops":0,"rps":60.12,"cost":70},"small":{"busy":0.9935,"queue":0,"drops":0,"rps":19.87,"cost":280}}}
+    }
+  }
+}

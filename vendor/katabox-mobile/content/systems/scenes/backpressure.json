@@ -1,0 +1,20 @@
+{
+  "parts": {
+    "people": { "kind": "client", "at": [0, 3.8], "name": { "en": "Families", "es": "Familias" } },
+    "site": { "kind": "app", "at": [0, 0], "name": { "en": "Lab website", "es": "Web del taller" } },
+    "line": { "kind": "queue", "at": [4.2, 0], "name": { "en": "Photo line", "es": "Fila de fotos" } },
+    "print": { "kind": "worker", "at": [4.2, 3.8], "name": { "en": "2 printers", "es": "2 impresoras" } },
+    "more": { "kind": "worker", "at": [8, 0], "name": { "en": "6 more", "es": "6 más" } }
+  },
+  "wires": { "people-site": [], "site-line": [], "line-print": [], "line-more": [] },
+  "states": {
+    "calm": { "show": ["people", "site", "line", "print"], "parts": { "line": { "items": 1 } }, "flows": ["people-site 100", "site-line 100 copy", "line-print 100 copy"] },
+    "rush": { "show": ["people", "site", "line", "print"], "parts": { "people": { "people": 9 }, "line": { "items": 6 } }, "flows": ["people-site 500", "site-line 500 copy", "line-print 130 copy"], "calls": [{ "at": "line", "t": { "en": "room for everyone", "es": "caben todas" }, "c": "warn" }] },
+    "later": { "show": ["people", "site", "line", "print"], "parts": { "line": { "mood": "hot", "items": 8 } }, "flows": ["people-site 100", "site-line 100 copy", "line-print 130 copy"], "calls": [{ "at": "line", "t": { "en": "{later.window.queue.queue|n} wait", "es": "{later.window.queue.queue|n} esperan" }, "c": "bad" }] },
+    "quiet": { "show": ["people", "site", "line", "print"], "parts": { "line": { "items": 8 } }, "flows": ["people-site 100", "site-line 100 copy", "line-print 130 copy"] },
+    "refuse": { "show": ["people", "site", "line", "print"], "parts": { "people": { "people": 9 }, "line": { "items": 5 } }, "flows": ["people-site 500", "site-line 370 fail", "site-line 130 copy", "line-print 130 copy"], "calls": [{ "at": "line", "t": { "en": "full: no more", "es": "llena: no cabe" }, "c": "warn" }] },
+    "door": { "show": ["people", "site", "line", "print"], "parts": { "people": { "people": 9 }, "line": { "items": 5 } }, "flows": ["people-site 130", "people-site 370 fail", "site-line 130 copy", "line-print 130 copy"], "calls": [{ "at": "site", "t": { "en": "try again later", "es": "vuelve más tarde" }, "c": "note" }] },
+    "more": { "parts": { "people": { "people": 9 }, "line": { "items": 2 }, "more": "new" }, "flows": ["people-site 500", "site-line 500 copy", "line-print 130 copy", "line-more 370 copy"], "calls": [{ "at": "line", "t": { "en": "nobody refused", "es": "ningún rechazo" }, "c": "ok" }] },
+    "tiny": { "show": ["people", "site", "line", "print"], "parts": { "line": { "items": 1 } }, "flows": ["people-site 100", "site-line 100 copy", "site-line 5 fail", "line-print 100 copy"], "calls": [{ "at": "line", "t": { "en": "room for 5", "es": "sitio para 5" }, "c": "warn" }] }
+  }
+}

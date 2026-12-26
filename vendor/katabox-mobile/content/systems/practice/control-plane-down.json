@@ -1,0 +1,181 @@
+{
+ "version": 1,
+ "kind": "fix",
+ "module": "around-the-world",
+ "title": {
+  "en": "The night no machine would start",
+  "es": "La noche en que nada arrancaba"
+ },
+ "line": {
+  "en": "A cooking show, a lost zone, and help that never comes",
+  "es": "Un programa de cocina, una zona caída y ninguna ayuda"
+ },
+ "notes": "Arch's outage control-plane-down. ",
+ "given": {
+  "5": "the slowest 5%, p95"
+ },
+ "ask": {
+  "scene": "trouble",
+  "body": {
+   "en": "Half the servers are in zone A, half in zone B. A goes dark, the show starts, and the cloud cannot start new machines tonight. How do you prepare for the next time?",
+   "es": "La mitad de los servidores está en la zona A y la otra en la B. Se apaga la A, empieza el programa, y la nube hoy no arranca máquinas. ¿Cómo te preparas para la próxima?"
+  },
+  "metrics": [
+   {
+    "label": {
+     "en": "Turned away",
+     "es": "Rechazadas"
+    },
+    "from": "before.window.errors",
+    "tone": "bad"
+   },
+   {
+    "label": {
+     "en": "Slowest 5%",
+     "es": "5% más lento"
+    },
+    "from": "before.window.p95",
+    "tone": "bad"
+   },
+   {
+    "label": {
+     "en": "Cost a month",
+     "es": "Coste al mes"
+    },
+    "from": "before.cost",
+    "tone": "note"
+   }
+  ]
+ },
+ "options": [
+  {
+   "t": {
+    "en": "Put a cache in front of the recipes",
+    "es": "Poner una caché ante las recetas"
+   },
+   "scene": "cache",
+   "verdict": "same",
+   "metrics": [
+    {
+     "label": {
+      "en": "Turned away",
+      "es": "Rechazadas"
+     },
+     "from": "cache.window.errors",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Slowest 5%",
+      "es": "5% más lento"
+     },
+     "from": "cache.window.p95",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "cache.cost",
+     "tone": "note"
+    }
+   ],
+   "after": {
+    "en": "The recipes were never slow. What is missing is servers in zone B, and a cache does not start any.",
+    "es": "Las recetas nunca fueron lentas. Faltan servidores en la zona B, y una caché no arranca ninguno."
+   }
+  },
+  {
+   "t": {
+    "en": "Run 8 servers in each of the two zones",
+    "es": "Tener 8 servidores en cada zona"
+   },
+   "scene": "double",
+   "verdict": "helps",
+   "metrics": [
+    {
+     "label": {
+      "en": "Turned away",
+      "es": "Rechazadas"
+     },
+     "from": "double.window.errors",
+     "tone": "warn"
+    },
+    {
+     "label": {
+      "en": "Slowest 5%",
+      "es": "5% más lento"
+     },
+     "from": "double.window.p95",
+     "tone": "warn"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "double.cost",
+     "tone": "bad"
+    }
+   ],
+   "after": {
+    "en": "Zone B now has twice the servers. That is just too few for everybody on a show night, and the other eight went dark with zone A.",
+    "es": "La zona B tiene el doble de servidores. Para todo el público de esa noche no llega por poco, y los otros ocho se apagaron con la A."
+   }
+  },
+  {
+   "t": {
+    "en": "Run 6 servers in each of three zones",
+    "es": "Tener 6 servidores en tres zonas"
+   },
+   "scene": "three",
+   "verdict": "fixed",
+   "metrics": [
+    {
+     "label": {
+      "en": "Turned away",
+      "es": "Rechazadas"
+     },
+     "from": "three.window.errors",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Slowest 5%",
+      "es": "5% más lento"
+     },
+     "from": "three.window.p95",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "three.cost",
+     "tone": "warn"
+    }
+   ],
+   "after": {
+    "en": "Any two zones can carry the whole show, and nothing has to start on a bad night. You pay for that room every month.",
+    "es": "Dos zonas cualesquiera pueden con todo, y en una mala noche no hay que arrancar nada. Esa holgura la pagas cada mes."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "spare-parts",
+   "autoscaling",
+   "losing-a-region"
+  ],
+  "practice": [
+   "cold-autoscale",
+   "single-primary"
+  ],
+  "parts": [
+   "autoscale",
+   "app"
+  ]
+ }
+}

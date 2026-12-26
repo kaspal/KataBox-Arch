@@ -1,0 +1,24 @@
+{
+  "about": "A school canteen's app shows today's menu. 2 servers and a database. 1,500 requests a second in the morning, 12,000 at noon. If each phone keeps the menu, three of four requests are not sent and 3,000 are left.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "menu": {"peak_rps":1500,"duration_s":40,"request_types":[{"id":"page","share":1,"route":["compute","datastore"]}]}
+  },
+  "runs": {
+    "calm": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=2","db":"sql:postgresql"},"wires":["users>app:http","app>db:query"]},
+      "traffic": "menu",
+      "result": {"p50":13.56,"p95":27.13,"p99":36.51,"errors":0,"rps":1500,"cost":400,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.1595,"queue":0,"drops":0,"rps":1500,"cost":140},"db":{"busy":0.09689,"queue":0,"drops":0,"rps":1500,"cost":260}}}
+    },
+    "noon": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=2","db":"sql:postgresql"},"wires":["users>app:http","app>db:query"]},
+      "traffic": {"use":"menu","peak_rps":12000},
+      "result": {"p50":122.2,"p95":137.6,"p99":146,"errors":0.2219,"rps":9362,"cost":400,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.9998,"queue":1025,"drops":106800,"rps":9362,"cost":140},"db":{"busy":0.602,"queue":0,"drops":0,"rps":9362,"cost":260}}}
+    },
+    "kept": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=2","db":"sql:postgresql"},"wires":["users>app:http","app>db:query"]},
+      "traffic": {"use":"menu","peak_rps":3000},
+      "result": {"p50":13.56,"p95":26.59,"p99":36.51,"errors":0,"rps":2999,"cost":400,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.3185,"queue":0,"drops":0,"rps":2999,"cost":140},"db":{"busy":0.1934,"queue":0,"drops":0,"rps":2999,"cost":260}}}
+    }
+  }
+}

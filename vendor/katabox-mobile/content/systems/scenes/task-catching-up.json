@@ -1,0 +1,129 @@
+{
+ "parts": {
+  "shops": {
+   "kind": "client",
+   "at": [
+    0,
+    3.7
+   ],
+   "gl": "office",
+   "name": {
+    "en": "Bakeries",
+    "es": "Panaderías"
+   }
+  },
+  "line": {
+   "kind": "queue",
+   "at": [
+    3.7,
+    3.7
+   ],
+   "name": {
+    "en": "Orders",
+    "es": "Pedidos"
+   }
+  },
+  "work": {
+   "kind": "worker",
+   "at": [
+    3.7,
+    0
+   ],
+   "name": {
+    "en": "Order program",
+    "es": "Programa"
+   }
+  }
+ },
+ "wires": {
+  "shops-line": [],
+  "line-work": []
+ },
+ "states": {
+  "break": {
+   "flows": [
+    "shops-line 100 copy"
+   ],
+   "parts": {
+    "work": "down",
+    "line": {
+     "items": 6
+    }
+   },
+   "calls": [
+    {
+     "at": "work",
+     "t": {
+      "en": "off",
+      "es": "parado"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "line": {
+   "flows": [
+    "shops-line 100 copy"
+   ],
+   "parts": {
+    "work": "down",
+    "line": {
+     "items": 8,
+     "mood": "hot"
+    }
+   },
+   "calls": [
+    {
+     "at": "line",
+     "t": {
+      "en": "{$= down*60*rate |n}",
+      "es": "{$= down*60*rate |n}"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "work": {
+   "flows": [
+    "shops-line 100 copy",
+    "line-work 150 copy"
+   ],
+   "parts": {
+    "line": {
+     "items": 8
+    }
+   },
+   "calls": [
+    {
+     "at": "work",
+     "t": {
+      "en": "{$= can - rate |n} to spare",
+      "es": "sobran {$= can - rate |n}"
+     },
+     "c": "warn"
+    }
+   ]
+  },
+  "empty": {
+   "flows": [
+    "shops-line 100 copy",
+    "line-work 100 copy"
+   ],
+   "parts": {
+    "line": {
+     "items": 1
+    }
+   },
+   "calls": [
+    {
+     "at": "line",
+     "t": {
+      "en": "after {$answer}",
+      "es": "tras {$answer}"
+     },
+     "c": "ok"
+    }
+   ]
+  }
+ }
+}

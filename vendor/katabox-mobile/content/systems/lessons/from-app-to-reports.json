@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "minutes": 5,
+  "chip": "change data capture",
+  "title": {"en":"The report that emptied the salons","es":"El informe que vació el salón"},
+  "line": {"en":"One database for bookings, another for big questions","es":"Una base de datos para las citas y otra para las grandes preguntas"},
+  "given": {"5":"the slowest 5 in 100"},
+  "notes": "The report run lets the database do 100 things at once with 400 waiting; what comes beyond that is refused, so bookings fail. The renamed column is told as a story, not simulated.",
+  "steps": [
+    {
+      "id": "saturday",
+      "scene": "saturday",
+      "title": {"en":"Saturday, and the app says no","es":"Sábado, y la app dice que no"},
+      "body": {
+        "en": "Greta owns a chain of hair salons with one app. On Saturday morning everybody looks for a free chair. Today {report.book.errors} of the requests fail, and nobody has changed the app.",
+        "es": "Greta tiene una cadena de peluquerías con una sola app. El sábado por la mañana todo el mundo busca hora. Hoy falla el {report.book.errors} de las peticiones, y nadie ha tocado la app."
+      },
+      "short": {"en":"a bad Saturday","es":"un sábado malo"},
+      "metrics": ["report.book.errors bad","report.db.busy bad"]
+    },
+    {
+      "id": "report",
+      "scene": "report",
+      "title": {"en":"It was Greta's own question","es":"Fue la pregunta de Greta"},
+      "body": {
+        "en": "She wants to know which salon coloured the most hair this year. Her report reads every visit since January from the same database. It fills the places, and most bookings find none.",
+        "es": "Quiere saber qué salón tiñó más este año. Su informe lee todas las visitas desde enero en la misma base de datos. Ocupa los sitios, y la mayoría de las citas no encuentra ninguno."
+      },
+      "tip": {"en":"Without the report a request takes {calm.p50}, and none fails.","es":"Sin el informe, una petición tarda {calm.p50} y ninguna falla."},
+      "short": {"en":"who is it?","es":"¿quién es?"},
+      "metrics": ["report.book.errors bad","report.db.busy bad"]
+    },
+    {
+      "id": "night",
+      "scene": "night",
+      "title": {"en":"A database just for questions","es":"Una base solo para preguntas"},
+      "body": {
+        "en": "A second database, called a warehouse, gets a copy of the new visits each night. Greta's report reads there as long as it likes. The people booking no longer notice it.",
+        "es": "Una segunda base de datos, el almacén de datos, recibe cada noche una copia de las visitas nuevas. El informe de Greta lee allí cuanto quiera. Quien reserva ya no lo nota."
+      },
+      "short": {"en":"a second database","es":"otra base de datos"},
+      "metrics": ["calm.p50 ok","calm.errors ok","calm.db.busy ok"]
+    },
+    {
+      "id": "gone",
+      "scene": "gone",
+      "ask": "cancel",
+      "title": {"en":"Elsa cancels her visit","es":"Elsa anula su cita"},
+      "body": {
+        "en": "The app deletes her row from the bookings. At night the copy asks for all rows that are new since yesterday. What happens to Elsa's row in the warehouse?",
+        "es": "La app borra su fila de las citas. De noche, la copia pide todas las filas nuevas desde ayer. ¿Qué pasa con la fila de Elsa en el almacén?"
+      },
+      "short": {"en":"a cancelled visit","es":"una cita anulada"},
+      "predict": {
+        "options": [{"en":"It is deleted there too","es":"También se borra allí"},{"en":"It stays there","es":"Se queda allí"},{"en":"The copy stops with an error","es":"La copia se para con un error"}],
+        "answer": 1,
+        "after": {
+          "en": "A deleted row is not a new row. It is simply missing, and the copy never hears of it. In Greta's report, Elsa still comes on Friday.",
+          "es": "Una fila borrada no es una fila nueva. Falta, y la copia ni se entera. En el informe de Greta, Elsa sigue viniendo el viernes."
+        }
+      }
+    },
+    {
+      "id": "follow",
+      "scene": "follow",
+      "title": {"en":"Read the diary, not the table","es":"Lee el diario, no la tabla"},
+      "body": {
+        "en": "A database notes every change in a log: added, changed, deleted. A small program reads that log and repeats each change in the warehouse. Elsa's row disappears there too, {lag.p50} later.",
+        "es": "La base de datos apunta cada cambio en un registro: alta, cambio, baja. Un programa lo lee y repite cada cambio en el almacén. La fila de Elsa también se va, {lag.p50} después."
+      },
+      "tip": {"en":"This is change data capture, CDC. The app still writes only once.","es":"Se llama captura de cambios, o CDC. La app sigue escribiendo una sola vez."},
+      "short": {"en":"follow each change","es":"seguir cada cambio"},
+      "metrics": [{"label":{"en":"Copy is behind","es":"La copia va detrás"},"from":"lag.p50","tone":"ok"},{"label":{"en":"Slowest 5%","es":"5% más lento"},"from":"lag.p95","tone":"ok"}]
+    },
+    {
+      "id": "burst",
+      "scene": "burst",
+      "title": {"en":"Hair week on television","es":"Semana del pelo en la tele"},
+      "body": {
+        "en": "Four times as many changes come in for 30 s. Bookings go on as usual, and no change is lost. But they wait in line at the reader, and Greta's numbers fall {burst.p95} behind.",
+        "es": "Durante 30 s llegan cuatro veces más cambios. Las citas siguen igual y no se pierde nada. Pero los cambios hacen fila ante el lector, y los números de Greta se retrasan {burst.p95}."
+      },
+      "tip": {"en":"With 48 hands instead of 8, the slowest changes arrive after {hands.p95}.","es":"Con 48 manos en vez de 8, los cambios más lentos llegan a los {hands.p95}."},
+      "short": {"en":"a busy week","es":"una semana llena"},
+      "metrics": [{"label":{"en":"Behind, 8 hands","es":"Retraso, 8 manos"},"from":"burst.p95","tone":"bad"},{"label":{"en":"Behind, 48 hands","es":"Retraso, 48 manos"},"from":"hands.p95","tone":"ok"}]
+    },
+    {
+      "id": "rename",
+      "scene": "rename",
+      "title": {"en":"A small change breaks the report","es":"Un cambio pequeño lo rompe"},
+      "body": {
+        "en": "The app team renames the column “price” to “amount”. The app runs well. But the reader still looks for “price”, and on Monday Greta's salons seem to have earned nothing.",
+        "es": "El equipo de la app cambia la columna «price» por «amount». La app va bien. Pero el lector sigue buscando «price», y el lunes los salones de Greta parecen no haber ganado nada."
+      },
+      "tip": {"en":"Agree which columns the report needs, and test that before each release.","es":"Acuerda con la app qué columnas usa el informe, y pruébalo antes de cada versión."},
+      "short": {"en":"a new column name","es":"otro nombre"}
+    }
+  ],
+  "sheet": {
+    "scene": "follow",
+    "idea": {
+      "en": "Let the app write once. A reader of its change log keeps the warehouse up to date.",
+      "es": "La app escribe una vez. Un lector de su registro de cambios mantiene al día el almacén."
+    },
+    "ideaStep": "follow",
+    "numbers": [
+      {"n":"report.book.errors","t":{"en":"Bookings refused while the report runs here","es":"Citas rechazadas aquí durante el informe"},"step":"report"},
+      {"n":"lag.p50","t":{"en":"How far the copy is behind here","es":"Cuánto se retrasa aquí la copia"},"step":"follow"},
+      {"n":"burst.p95","t":{"en":"The same in a rush, with 8 hands","es":"Lo mismo en hora punta, con 8 manos"},"step":"burst"}
+    ],
+    "good": [
+      {"en":"Reports over months or years","es":"Informes de meses o años"},
+      {"en":"Copies that must also hear of deletions","es":"Copias que deben enterarse de los borrados"}
+    ],
+    "bad": [
+      {"en":"A free chair, asked for by a customer","es":"Una hora libre que pide un cliente"},
+      {"en":"A tiny shop whose report takes a second","es":"Una tienda pequeña con informes de un segundo"}
+    ],
+    "watch": [
+      {"t":{"en":"A nightly copy of new rows misses the deleted ones.","es":"Una copia nocturna de filas nuevas no ve las borradas."},"step":"gone"},
+      {"t":{"en":"Measure how far the copy is behind, and show it next to the report.","es":"Mide cuánto se retrasa la copia y muéstralo junto al informe."},"step":"burst"},
+      {"t":{"en":"Changed columns in the app can break reports without any alarm.","es":"Cambiar columnas en la app puede romper informes sin que salte ningún aviso."},"step":"rename"}
+    ],
+    "parts": ["connector","warehouse","sql"],
+    "lessons": ["rows-or-columns","replicas","how-databases-write"],
+    "practice": ["replica-reads"]
+  },
+  "quiz": [
+    {
+      "q": {"en":"A yearly report makes the shop slow every Monday. What solves the cause?","es":"Un informe anual frena la tienda cada lunes. ¿Qué arregla la causa?"},
+      "o": [
+        {"en":"Let the report read a copy","es":"Que el informe lea una copia"},
+        {"en":"Add more app servers","es":"Añadir más servidores para la app"},
+        {"en":"Ask customers to come back on Tuesday","es":"Pedir a la gente que vuelva el martes"},
+        {"en":"Show the report with fewer colours","es":"Mostrar el informe con menos colores"}
+      ],
+      "a": 0,
+      "why": {"en":"Both wait for the same database. More app servers would only send it more questions.","es":"Ambos esperan a la misma base de datos. Más servidores solo le mandarían más preguntas."}
+    },
+    {
+      "q": {"en":"Each night a job copies rows added since yesterday. What will the copy get wrong?","es":"Cada noche una tarea copia las filas añadidas desde ayer. ¿Qué estará mal en la copia?"},
+      "o": [{"en":"New rows arrive twice","es":"Las filas nuevas llegan dos veces"},{"en":"Old rows lose their columns","es":"Las filas viejas pierden columnas"},{"en":"Deleted rows are still there","es":"Las filas borradas siguen allí"}],
+      "a": 2,
+      "why": {"en":"A row that is gone cannot be found by looking for new ones. The change log does name it.","es":"Lo que ya no está no aparece al buscar lo nuevo. El registro de cambios sí lo nombra."}
+    },
+    {
+      "q": {"en":"The app could write each booking into both databases itself. Why is that risky?","es":"La app podría escribir cada cita en las dos bases. ¿Por qué es arriesgado?"},
+      "o": [
+        {"en":"Two databases may not have the same name","es":"Dos bases no pueden llamarse igual"},
+        {"en":"One write may fail, and then they disagree","es":"Si una escritura falla, ya no coinciden"},
+        {"en":"The warehouse would delete the bookings from the app","es":"El almacén borraría las citas de la app"}
+      ],
+      "a": 1,
+      "why": {"en":"The app may stop between the two writes. A log is written once and can be read again.","es":"La app puede pararse entre las dos escrituras. El registro se escribe una vez y puede releerse."}
+    },
+    {
+      "q": {"en":"In a rush the warehouse is a minute behind. What has happened to the changes?","es":"En hora punta el almacén va un minuto por detrás. ¿Qué ha pasado con los cambios?"},
+      "o": [{"en":"They wait in the log","es":"Esperan en el registro"},{"en":"They were thrown away","es":"Se han tirado"},{"en":"They went back to the customers","es":"Volvieron a los clientes"},{"en":"They slow down each booking","es":"Frenan cada reserva"}],
+      "a": 0,
+      "why": {"en":"The log keeps them in order. The reader catches up when the rush is over, or with more hands.","es":"El registro los guarda en orden. El lector se pone al día al bajar el ritmo, o con más manos."}
+    }
+  ]
+}

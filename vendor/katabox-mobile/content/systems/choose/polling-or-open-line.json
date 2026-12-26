@@ -1,0 +1,282 @@
+{
+ "version": 1,
+ "title": {
+  "en": "Ask again, or keep the line open?",
+  "es": "¿Preguntar o línea abierta?"
+ },
+ "line": {
+  "en": "How does a screen hear of something new?",
+  "es": "¿Cómo se entera una pantalla de lo nuevo?"
+ },
+ "notes": "New guide, not in Arch's decide/. Setting: the laundry room of a block of flats. Facts from the concept ws, the sample chat-websockets and the problem webhooks.",
+ "open": "open",
+ "start": "late",
+ "questions": {
+  "late": {
+   "q": {
+    "en": "How late may the news be?",
+    "es": "¿Cuánto puede tardar la noticia?"
+   },
+   "options": [
+    {
+     "t": {
+      "en": "A minute or more is fine",
+      "es": "Un minuto o más está bien"
+     },
+     "to": "away"
+    },
+    {
+     "t": {
+      "en": "It has to be there within a second or so",
+      "es": "Debe estar en un segundo, más o menos"
+     },
+     "to": "ways"
+    }
+   ]
+  },
+  "away": {
+   "q": {
+    "en": "Should people hear of it with the app closed?",
+    "es": "¿Deben enterarse con la app cerrada?"
+   },
+   "options": [
+    {
+     "t": {
+      "en": "Yes, the phone should ring",
+      "es": "Sí, que suene el móvil"
+     },
+     "to": "push"
+    },
+    {
+     "t": {
+      "en": "No, only while they look",
+      "es": "No, solo mientras miran"
+     },
+     "to": "often"
+    }
+   ]
+  },
+  "often": {
+   "q": {
+    "en": "How often does something change?",
+    "es": "¿Cada cuánto cambia algo?"
+   },
+   "options": [
+    {
+     "t": {
+      "en": "Every few minutes",
+      "es": "Cada pocos minutos"
+     },
+     "to": "poll"
+    },
+    {
+     "t": {
+      "en": "Once a day or less",
+      "es": "Una vez al día o menos"
+     },
+     "to": "load"
+    }
+   ]
+  },
+  "ways": {
+   "q": {
+    "en": "Who has something to say?",
+    "es": "¿Quién tiene algo que decir?"
+   },
+   "hint": {
+    "en": "A chat goes both ways. The progress of a wash goes one way.",
+    "es": "Un chat va en los dos sentidos. El estado de un lavado, en uno."
+   },
+   "options": [
+    {
+     "t": {
+      "en": "Only the server",
+      "es": "Solo el servidor"
+     },
+     "to": "sse"
+    },
+    {
+     "t": {
+      "en": "Both sides, all the time",
+      "es": "Los dos, todo el rato"
+     },
+     "to": "ws"
+    },
+    {
+     "t": {
+      "en": "Another company's server, not a screen",
+      "es": "El servidor de otra empresa, no una pantalla"
+     },
+     "to": "hook"
+    }
+   ]
+  }
+ },
+ "ends": {
+  "push": {
+   "title": {
+    "en": "Neither: a notification",
+    "es": "Ni una cosa ni otra: un aviso"
+   },
+   "scene": "push",
+   "parts": [
+    "external",
+    "worker"
+   ],
+   "because": [
+    {
+     "en": "“Your washing is done” goes through the makers of the phone's system, who keep a line open anyway.",
+     "es": "«Tu lavado ha acabado» pasa por quien hace el sistema del móvil, que ya tiene una línea abierta."
+    },
+    {
+     "en": "The app may be closed, and your server holds no lines.",
+     "es": "La app puede estar cerrada, y tu servidor no sostiene líneas."
+    }
+   ],
+   "price": {
+    "en": "Nobody promises when it arrives, or if it does. Too many of them, and people switch them off.",
+    "es": "Nadie promete cuándo llega, ni si llega. Con demasiados avisos, la gente los apaga."
+   }
+  },
+  "poll": {
+   "title": {
+    "en": "Ask again now and then",
+    "es": "Preguntar de vez en cuando"
+   },
+   "scene": "poll",
+   "parts": [
+    "app",
+    "cache"
+   ],
+   "because": [
+    {
+     "en": "Every half minute the page asks: which machines are free? Any server can answer that.",
+     "es": "Cada medio minuto la página pregunta qué lavadoras hay libres. Cualquier servidor contesta."
+    },
+    {
+     "en": "If a server restarts, nobody notices. The next question goes to another one.",
+     "es": "Si un servidor se reinicia, nadie lo nota: la siguiente pregunta va a otro."
+    }
+   ],
+   "price": {
+    "en": "Most answers say “nothing new”. With very many screens those questions become your main work.",
+    "es": "Casi todas las respuestas dicen «nada nuevo». Con muchísimas pantallas, eso será casi todo tu trabajo."
+   }
+  },
+  "load": {
+   "title": {
+    "en": "Neither: when the page opens",
+    "es": "Ni una cosa ni otra: al abrir"
+   },
+   "scene": "load",
+   "parts": [
+    "app"
+   ],
+   "because": [
+    {
+     "en": "The price list changes once a month. It is enough to fetch it when somebody opens the page.",
+     "es": "La lista de precios cambia una vez al mes. Basta con pedirla al abrir la página."
+    },
+    {
+     "en": "The simplest way is also the one that never breaks at night.",
+     "es": "Lo más sencillo es también lo que nunca falla de noche."
+    }
+   ],
+   "price": {
+    "en": "Whoever leaves the page open for days sees the old list.",
+    "es": "Quien deje la página abierta varios días verá la lista vieja."
+   }
+  },
+  "sse": {
+   "title": {
+    "en": "An open line, one way",
+    "es": "Línea abierta, en un sentido"
+   },
+   "scene": "sse",
+   "parts": [
+    "app"
+   ],
+   "because": [
+    {
+     "en": "The page asks once, and the answer never ends: rinsing, spinning, done.",
+     "es": "La página pregunta una vez y la respuesta no termina: aclarado, centrifugado, listo."
+    },
+    {
+     "en": "It is ordinary web traffic, and browsers call again by themselves when it breaks.",
+     "es": "Es tráfico web normal, y el navegador vuelve a llamar solo si se corta."
+    }
+   ],
+   "price": {
+    "en": "Every screen holds a place on a server, also when nothing happens. For words in both directions it is not made.",
+    "es": "Cada pantalla ocupa un sitio en un servidor, aunque no pase nada. No sirve para hablar en los dos sentidos."
+   }
+  },
+  "ws": {
+   "title": {
+    "en": "An open line, both ways",
+    "es": "Línea abierta, en ambos sentidos"
+   },
+   "scene": "ws",
+   "parts": [
+    "ws",
+    "pubsub"
+   ],
+   "because": [
+    {
+     "en": "Neighbours chat about a free machine, and each word goes out at once in both directions.",
+     "es": "Los vecinos charlan sobre una lavadora libre, y cada palabra sale al momento en ambos sentidos."
+    },
+    {
+     "en": "Once the line is open, a message costs hardly anything.",
+     "es": "Con la línea ya abierta, un mensaje casi no cuesta."
+    }
+   ],
+   "price": {
+    "en": "The server must know who is on which line. When it restarts, everybody calls back at once.",
+    "es": "El servidor debe saber quién está en cada línea. Si se reinicia, todos vuelven a llamar a la vez."
+   }
+  },
+  "hook": {
+   "title": {
+    "en": "Neither: let them call you",
+    "es": "Ni una cosa ni otra: que te llamen"
+   },
+   "scene": "hook",
+   "parts": [
+    "gateway",
+    "queue"
+   ],
+   "because": [
+    {
+     "en": "The payment company calls your address when somebody has paid. That is a webhook.",
+     "es": "La empresa de pagos llama a tu dirección cuando alguien ha pagado. Eso es un webhook."
+    },
+    {
+     "en": "Between two servers there is no screen that has to stay open.",
+     "es": "Entre dos servidores no hay ninguna pantalla que deba seguir abierta."
+    }
+   ],
+   "price": {
+    "en": "The same call may come twice, or come while you are away. Note it down first, then do the work.",
+    "es": "La misma llamada puede llegar dos veces, o cuando no estás. Primero apúntala y luego haz el trabajo."
+   }
+  }
+ },
+ "links": {
+  "lessons": [
+   "live-updates",
+   "webhooks"
+  ],
+  "practice": [
+   "reconnect-storm",
+   "open-lines"
+  ],
+  "parts": [
+   "ws",
+   "pubsub"
+  ],
+  "guides": [
+   "sync-or-async"
+  ]
+ }
+}

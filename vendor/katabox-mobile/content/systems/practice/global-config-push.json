@@ -1,0 +1,174 @@
+{
+ "version": 1,
+ "kind": "fix",
+ "module": "safe-and-shipped",
+ "title": {
+  "en": "One wrong number, three cities",
+  "es": "Un número erróneo, tres ciudades"
+ },
+ "line": {
+  "en": "A setting is saved, and rental bikes stop everywhere",
+  "es": "Se guarda un ajuste y se paran las bicis en todas partes"
+ },
+ "notes": "Arch's outage global-config-push. ",
+ "ask": {
+  "scene": "trouble",
+  "body": {
+   "en": "Somebody saves a wrong number in the settings of the rental bikes. All three cities get it in the same second, and half the unlocks fail. How do you prevent that?",
+   "es": "Alguien guarda un número erróneo en los ajustes de unas bicis de alquiler. Llega a tres ciudades en el mismo segundo y falla uno de cada dos desbloqueos. ¿Cómo lo evitas?"
+  },
+  "metrics": [
+   {
+    "label": {
+     "en": "Those 30 s",
+     "es": "Esos 30 s"
+    },
+    "from": "before.window.errors",
+    "tone": "bad"
+   },
+   {
+    "label": {
+     "en": "Whole minute",
+     "es": "Todo el minuto"
+    },
+    "from": "before.errors",
+    "tone": "bad"
+   },
+   {
+    "label": {
+     "en": "Cost a month",
+     "es": "Coste al mes"
+    },
+    "from": "before.cost",
+    "tone": "note"
+   }
+  ]
+ },
+ "options": [
+  {
+   "t": {
+    "en": "Send it to one city first",
+    "es": "Mandarlo antes a una sola ciudad"
+   },
+   "scene": "staged",
+   "verdict": "fixed",
+   "metrics": [
+    {
+     "label": {
+      "en": "Those 30 s",
+      "es": "Esos 30 s"
+     },
+     "from": "staged.window.errors",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Whole minute",
+      "es": "Todo el minuto"
+     },
+     "from": "staged.errors",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "staged.cost",
+     "tone": "note"
+    }
+   ],
+   "after": {
+    "en": "Only Montreal gets the wrong number. Errors rise there, the sending stops, and the old value is back after 3 s. Porto and Seoul never saw it.",
+    "es": "Solo Montreal recibe el número malo. Suben los errores, el envío se para y a los 3 s vuelve el valor anterior. Oporto y Seúl ni lo vieron."
+   }
+  },
+  {
+   "t": {
+    "en": "Twice as many servers in each city",
+    "es": "El doble de servidores en cada ciudad"
+   },
+   "scene": "servers",
+   "verdict": "same",
+   "metrics": [
+    {
+     "label": {
+      "en": "Those 30 s",
+      "es": "Esos 30 s"
+     },
+     "from": "servers.window.errors",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Whole minute",
+      "es": "Todo el minuto"
+     },
+     "from": "servers.errors",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "servers.cost",
+     "tone": "bad"
+    }
+   ],
+   "after": {
+    "en": "Now twice as many servers read the same wrong number. None of them was busy; all of them were misled.",
+    "es": "Ahora leen el mismo número malo el doble de servidores. Ninguno estaba lleno; a todos los engañaron."
+   }
+  },
+  {
+   "t": {
+    "en": "A button that takes changes back",
+    "es": "Un botón que deshace los cambios"
+   },
+   "scene": "switch",
+   "verdict": "helps",
+   "metrics": [
+    {
+     "label": {
+      "en": "Those 30 s",
+      "es": "Esos 30 s"
+     },
+     "from": "switch.window.errors",
+     "tone": "warn"
+    },
+    {
+     "label": {
+      "en": "Whole minute",
+      "es": "Todo el minuto"
+     },
+     "from": "switch.errors",
+     "tone": "warn"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "switch.cost",
+     "tone": "note"
+    }
+   ],
+   "after": {
+    "en": "The button undoes the change after 3 s instead of 30. But for those seconds it is wrong in all three cities, and no city is left to compare with.",
+    "es": "El botón deshace el cambio en 3 s y no en 30. Pero durante esos segundos falla en las tres ciudades, y no queda ninguna para comparar."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "safe-releases"
+  ],
+  "practice": [
+   "bad-deploy"
+  ],
+  "parts": [
+   "config"
+  ]
+ }
+}

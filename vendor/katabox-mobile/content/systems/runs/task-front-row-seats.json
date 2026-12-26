@@ -1,0 +1,29 @@
+{
+  "about": "A theatre sells seats. 300 requests a second come from families, one device each and seldom twice. One robot sends 6,000 a second. Reading the free seats takes the database 40 ms. The limiter lets each device ask 5 times a second.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "rush": {"peak_rps":6300,"duration_s":40,"request_types":[{"id":"family","share":0.04762,"route":["edge?","compute","datastore"],"api_keys":5000},{"id":"robot","share":0.95238,"route":["edge?","compute","datastore"],"api_keys":1,"abusive":true}]}
+  },
+  "runs": {
+    "ask": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=4","db":"sql:postgresql service_ms=40"},"wires":["users>app:http","app>db:query"]},
+      "traffic": "rush",
+      "result": {"p50":1168,"p95":1264,"p99":1342,"errors":0.6828,"rps":2004,"cost":540,"types":{"family":{"p50":1168,"p95":1264,"p99":1342,"errors":0.6802,"requests":12040},"robot":{"p50":1168,"p95":1264,"p99":1342,"errors":0.6829,"requests":240600}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.9995,"queue":2048,"drops":172500,"rps":2004,"cost":280},"db":{"busy":0.9997,"queue":156.2,"drops":0,"rps":2004,"cost":260}}}
+    },
+    "lb": {
+      "design": {"parts":{"users":"client:mobile","lb":"lb:nginx","app":"app:go instances=4","db":"sql:postgresql service_ms=40"},"wires":["users>lb:http","lb>app:http","app>db:query"]},
+      "traffic": "rush",
+      "result": {"p50":1168,"p95":1264,"p99":1342,"errors":0.6828,"rps":2004,"cost":565,"types":{"family":{"p50":1168,"p95":1264,"p99":1342,"errors":0.6871,"requests":12040},"robot":{"p50":1168,"p95":1264,"p99":1342,"errors":0.6825,"requests":240600}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0003524,"queue":0,"drops":0,"rps":6317,"cost":25},"app":{"busy":0.9995,"queue":2048,"drops":172500,"rps":2004,"cost":280},"db":{"busy":0.9996,"queue":156.2,"drops":0,"rps":2004,"cost":260}}}
+    },
+    "cdn": {
+      "design": {"parts":{"users":"client:mobile","cdn":"cdn:cloudfront","app":"app:go instances=4","db":"sql:postgresql service_ms=40"},"wires":["users>cdn:http","cdn>app:http","app>db:query"]},
+      "traffic": "rush",
+      "result": {"p50":1168,"p95":1264,"p99":1342,"errors":0.6827,"rps":2004,"cost":17580,"types":{"family":{"p50":1168,"p95":1264,"p99":1368,"errors":0.686,"requests":12040},"robot":{"p50":1168,"p95":1264,"p99":1342,"errors":0.6826,"requests":240600}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"cdn":{"busy":0.0001509,"queue":0,"drops":0,"rps":6317,"cost":17040},"app":{"busy":0.9994,"queue":2048,"drops":172500,"rps":2004,"cost":280},"db":{"busy":0.9996,"queue":156.2,"drops":0,"rps":2004,"cost":260}}}
+    },
+    "limit": {
+      "design": {"parts":{"users":"client:mobile","limit":"ratelimit:envoy limit_rps=5 burst=10","app":"app:go instances=4","db":"sql:postgresql service_ms=40"},"wires":["users>limit:http","limit>app:http","app>db:query"]},
+      "traffic": "rush",
+      "result": {"p50":50.12,"p95":132.3,"p99":221.3,"errors":0,"rps":306.2,"cost":570,"shed":240400,"types":{"family":{"p50":50.12,"p95":132.3,"p99":221.3,"errors":0,"requests":12040},"robot":{"p50":47.23,"p95":158.1,"p99":408.9,"errors":0,"requests":240600}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"limit":{"busy":0.0002118,"queue":0,"drops":0,"rps":6317,"cost":30},"app":{"busy":0.06933,"queue":0,"drops":0,"rps":306.2,"cost":280},"db":{"busy":0.1562,"queue":0,"drops":0,"rps":306.2,"cost":260}}}
+    }
+  }
+}

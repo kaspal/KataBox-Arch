@@ -1,0 +1,74 @@
+{
+  "parts": {
+    "d": { "kind": "sql", "at": [3.8, 3.8], "name": { "en": "Dublin", "es": "Dublin" } },
+    "r": { "kind": "sql", "at": [0, 3.8], "name": { "en": "Recife", "es": "Recife" } },
+    "o": { "kind": "sql", "at": [7.6, 3.8], "name": { "en": "Osaka", "es": "Osaka" } },
+    "dp": { "kind": "client", "at": [3.8, 0], "name": { "en": "Finn", "es": "Finn" } },
+    "rp": { "kind": "client", "at": [0, 7.6], "name": { "en": "Rui", "es": "Rui" } },
+    "op": { "kind": "client", "at": [7.6, 7.6], "name": { "en": "Emi", "es": "Emi" } }
+  },
+  "wires": { "dp-d": [], "op-d": [[7.6, 3.8]], "rp-d": [[0, 3.8]], "op-o": [], "rp-r": [], "d-r": [], "d-o": [] },
+  "states": {
+    "far": {
+      "show": ["d", "dp", "op"],
+      "parts": { "op": { "name": { "en": "Emi, in Osaka", "es": "Emi, en Osaka" } }, "dp": { "name": { "en": "Finn, in Dublin", "es": "Finn, en Dublín" } } },
+      "wires": ["dp-d", "op-d"],
+      "flows": [{ "trip": ["op", "d", "op"], "stay": { "d": 0.4 }, "rest": 0.4 }, { "trip": ["dp", "d", "dp"], "stay": { "d": 0.4 }, "rest": 0.4 }],
+      "calls": [{ "at": "op", "t": { "en": "{far.p50}", "es": "{far.p50}" }, "c": "bad" }, { "at": "dp", "t": { "en": "{near.p50}", "es": "{near.p50}" }, "c": "ok" }]
+    },
+    "buy": {
+      "show": ["d", "dp", "op"],
+      "parts": { "op": { "name": { "en": "Emi, in Osaka", "es": "Emi, en Osaka" } }, "dp": { "name": { "en": "Finn, in Dublin", "es": "Finn, en Dublín" } }, "d": "new" },
+      "wires": ["dp-d dim", "op-d"],
+      "calls": [{ "at": "d", "t": { "en": "twice as fast", "es": "el doble de rápida" }, "c": "note" }]
+    },
+    "fast": {
+      "show": ["d", "dp", "op"],
+      "parts": { "op": { "name": { "en": "Emi, in Osaka", "es": "Emi, en Osaka" } }, "dp": { "name": { "en": "Finn, in Dublin", "es": "Finn, en Dublín" } } },
+      "wires": ["dp-d dim", "op-d"],
+      "flows": [{ "trip": ["op", "d", "op"], "stay": { "d": 0.15 }, "rest": 0.3 }],
+      "calls": [{ "at": "d", "t": { "en": "done in {work}", "es": "lista en {work}" }, "c": "ok" }, { "at": "op", "t": { "en": "still {fast.p50}", "es": "aún {fast.p50}" }, "c": "bad" }]
+    },
+    "three": {
+      "wires": ["op-o", "rp-r", "dp-d", "d-r", "d-o"],
+      "parts": { "r": "new", "o": "new" },
+      "flows": ["op-o 90", "rp-r 90", "dp-d 90", "d-r 10 copy", "d-o 10 copy"],
+      "calls": [{ "at": "op", "t": { "en": "{copies.look.p50}", "es": "{copies.look.p50}" }, "c": "ok" }, { "at": "d", "t": { "en": "the original", "es": "el original" }, "c": "note" }]
+    },
+    "write": {
+      "wires": ["op-o", "rp-r", "dp-d", "d-r", "d-o"],
+      "flows": [{ "trip": ["op", "o", "d", "o", "op"], "stay": { "o": 0.2, "d": 0.7 }, "rest": 0.3 }],
+      "calls": [{ "at": "d", "t": { "en": "writes it down", "es": "lo apunta aquí" }, "c": "note" }, { "at": "op", "t": { "en": "{copies.book.p50}", "es": "{copies.book.p50}" }, "c": "warn" }]
+    },
+    "clash": {
+      "parts": { "d": "faint", "dp": "faint" },
+      "wires": ["op-o", "rp-r", "dp-d dim", "d-r dim", "d-o dim"],
+      "flows": [{ "trip": ["op", "o", "op"], "stay": { "o": 0.4 }, "rest": 0.4 }, { "trip": ["rp", "r", "rp"], "stay": { "r": 0.4 }, "rest": 0.4 }],
+      "calls": [{ "at": "o", "t": { "en": "Mara, Friday: Emi", "es": "Mara, viernes: Emi" }, "c": "bad" }, { "at": "r", "t": { "en": "Mara, Friday: Rui", "es": "Mara, viernes: Rui" }, "c": "bad" }]
+    },
+    "homes": {
+      "wires": ["op-o", "rp-r", "dp-d", "d-r dash", "d-o dash"],
+      "flows": ["op-o 60", "rp-r 60", "dp-d 60"],
+      "calls": [
+        { "at": "o", "t": { "en": "Ken's calendar", "es": "agenda de Ken" }, "c": "ok" },
+        { "at": "r", "t": { "en": "Mara's calendar", "es": "agenda de Mara" }, "c": "ok" },
+        { "at": "d", "t": { "en": "Sean's calendar", "es": "agenda de Sean" }, "c": "ok" }
+      ]
+    },
+    "safe": {
+      "wires": ["op-o", "rp-r", "dp-d", "d-r", "d-o"],
+      "flows": [{ "trip": ["dp", "d", "r", "d", "dp"], "stay": { "d": 0.2, "r": 0.3 }, "rest": 0.3 }, "d-o 10 copy"],
+      "calls": [
+        { "at": "d", "t": { "en": "waits for Recife", "es": "espera a Recife" }, "c": "warn" },
+        { "at": "r", "t": { "en": "I have it too", "es": "yo también lo sé" }, "c": "ok" },
+        { "at": "dp", "t": { "en": "{safehome.book.p50}", "es": "{safehome.book.p50}" }, "c": "bad" }
+      ]
+    },
+    "files": {
+      "parts": { "o": { "kind": "cdn", "name": { "en": "Files in Osaka", "es": "Archivos en Osaka" } }, "r": { "kind": "cdn", "name": { "en": "Files in Recife", "es": "Archivos en Recife" } } },
+      "wires": ["op-o", "rp-r", "dp-d", "d-r dim", "d-o dim"],
+      "flows": ["op-o 60", "rp-r 60", "dp-d 60"],
+      "calls": [{ "at": "o", "t": { "en": "audio, pictures", "es": "audios, imágenes" }, "c": "ok" }, { "at": "d", "t": { "en": "lessons, bookings", "es": "clases, reservas" }, "c": "note" }]
+    }
+  }
+}

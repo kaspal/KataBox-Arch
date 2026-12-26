@@ -1,0 +1,33 @@
+{
+  "parts": {
+    "phone": { "kind": "client", "gl": "phone", "at": [0, 3.4], "name": { "en": "School app", "es": "App del colegio" } },
+    "gate": { "kind": "gateway", "at": [3.6, 3.4], "name": { "en": "Front door", "es": "Entrada" } },
+    "hours": { "kind": "micro", "gl": "clock", "at": [7.2, 0], "name": { "en": "Timetable", "es": "Horario" } },
+    "lunch": { "kind": "micro", "at": [7.2, 3.4], "name": { "en": "Lunch", "es": "Comedor" } },
+    "trips": { "kind": "micro", "gl": "card", "at": [7.2, 6.8], "name": { "en": "Trips", "es": "Excursiones" } }
+  },
+  "wires": { "phone-hours": [[0, 0]], "phone-lunch": [], "phone-trips": [[0, 6.8]], "phone-gate": [], "gate-hours": [[3.6, 0]], "gate-lunch": [], "gate-trips": [[3.6, 6.8]] },
+  "states": {
+    "three": { "show": ["phone", "hours", "lunch", "trips"],
+      "flows": [{ "trip": ["phone", "hours", "phone", "lunch", "phone", "trips", "phone"], "stay": { "phone": 0.15, "hours": 0.3, "lunch": 0.3, "trips": 0.3 }, "rest": 0.4, "oneway": true }],
+      "calls": [{ "at": "phone", "t": { "en": "3 trips", "es": "3 viajes" }, "c": "warn" }] },
+    "one": { "wires": ["phone-gate", "gate-hours", "gate-lunch", "gate-trips"],
+      "flows": ["phone-gate 60", "gate-hours 60", "gate-lunch 60", "gate-trips 60"],
+      "calls": [{ "at": "phone", "t": { "en": "1 trip", "es": "1 viaje" }, "c": "ok" }] },
+    "hole": { "wires": ["phone-gate", "gate-hours", "gate-lunch", "gate-trips"], "parts": { "lunch": "down" },
+      "flows": ["phone-gate 60", "gate-hours 60", "gate-lunch 60 fail", "gate-trips 60"],
+      "calls": [{ "at": "lunch", "t": { "en": "no answer", "es": "no responde" }, "c": "bad" }, { "at": "phone", "t": { "en": "2 of 3 parts", "es": "2 de 3 partes" }, "c": "warn" }] },
+    "lost": { "wires": ["phone-gate", "gate-hours dim", "gate-lunch dim", "gate-trips"], "parts": { "hours": "faint", "lunch": "faint" },
+      "flows": ["gate-trips 30 answer back", "phone-gate 30 fail back"],
+      "calls": [{ "at": "trips", "t": { "en": "paid: 12", "es": "pagado: 12" }, "c": "ok" }, { "at": "phone", "t": { "en": "still waiting", "es": "esperando" }, "c": "warn" }] },
+    "again": { "wires": ["phone-gate", "gate-hours dim", "gate-lunch dim", "gate-trips"], "parts": { "hours": "faint", "lunch": "faint", "trips": "hot" },
+      "flows": [{ "trip": ["phone", "gate", "trips", "gate", "phone"], "stay": { "trips": 0.7, "gate": 0.15 } }],
+      "calls": [{ "at": "trips", "t": { "en": "paid: 12 + 12", "es": "pagado: 12 + 12" }, "c": "bad" }] },
+    "key": { "wires": ["phone-gate", "gate-hours dim", "gate-lunch dim", "gate-trips"], "parts": { "phone": { "gl": "key" }, "hours": "faint", "lunch": "faint" },
+      "flows": [{ "trip": ["phone", "gate", "trips", "gate", "phone"], "stay": { "trips": 0.5, "gate": 0.1 }, "rest": 0.1, "f": "yellow" }, { "trip": ["phone", "gate", "trips", "gate", "phone"], "stay": { "trips": 0.5, "gate": 0.1 }, "rest": 0.1, "from": 2.2, "f": "yellow" }],
+      "calls": [{ "at": "phone", "t": { "en": "key 7F3 again", "es": "otra vez 7F3" }, "c": "note" }, { "at": "trips", "t": { "en": "7F3: done before", "es": "7F3: ya está" }, "c": "ok" }] },
+    "names": { "wires": ["phone-gate", "gate-hours", "gate-lunch dim", "gate-trips dim"], "parts": { "lunch": "faint", "trips": "faint" },
+      "flows": [{ "trip": ["phone", "gate", "hours", "gate", "phone"], "stay": { "hours": 0.5, "gate": 0.1 } }],
+      "calls": [{ "at": "hours", "t": { "en": "place: B12", "es": "lugar: B12" }, "c": "note" }, { "at": "phone", "t": { "en": "room: (empty)", "es": "aula: (vacío)" }, "c": "bad" }] }
+  }
+}

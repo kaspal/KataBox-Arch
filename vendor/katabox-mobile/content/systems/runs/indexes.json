@@ -1,0 +1,19 @@
+{
+  "about": "A group of clinics with 1,000,000 patients; the front desks look somebody up by phone number 12 times a second. A row has 200 bytes, so the table is 200 MB: read whole from an SSD, at 0.3 ms a megabyte (Arch's numbers), that is 60 ms. The disk reads one table at a time, so the database works on 1 query at once. With an index a query takes 5 ms, Arch's figure for a small indexed query.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "desk": {"peak_rps":12,"duration_s":120,"request_types":[{"id":"find","share":1,"route":["compute","datastore"],"key_space":1000000}]}
+  },
+  "runs": {
+    "scan": {
+      "design": {"parts":{"client":"client:web","app":"app:go","db":"sql:postgresql service_ms=60 concurrency=1"},"wires":["client>app:http","app>db:query"]},
+      "traffic": "desk",
+      "result": {"p50":595.7,"p95":1264,"p99":1481,"errors":0.02699,"rps":12.02,"cost":400,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.05761,"queue":0,"drops":0,"rps":12.35,"cost":140},"db":{"busy":0.9219,"queue":16,"drops":40,"rps":12.02,"cost":260}}}
+    },
+    "index": {
+      "design": {"parts":{"client":"client:web","app":"app:go","db":"sql:postgresql service_ms=5 concurrency=1"},"wires":["client>app:http","app>db:query"]},
+      "traffic": "desk",
+      "result": {"p50":13.84,"p95":28.79,"p99":37.98,"errors":0,"rps":12.35,"cost":400,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.001357,"queue":0,"drops":0,"rps":12.35,"cost":140},"db":{"busy":0.07958,"queue":2,"drops":0,"rps":12.35,"cost":260}}}
+    }
+  }
+}

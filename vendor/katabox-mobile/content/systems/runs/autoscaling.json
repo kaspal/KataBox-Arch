@@ -1,0 +1,69 @@
+{
+  "about": "Exam results on the web. An ordinary morning has 700 visits a second. At second 30 the results come out, and within 10 s there are 2,400. A server works on 20 requests at a time, 50 ms each. An autoscaler with 4 servers starts more when they are over 70% busy, and a new one needs 60 s. Prepared means 18 servers from the start. In the runs with two lists the rush ends at second 220 and a second list comes out at second 700.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "morning": {"peak_rps":700,"duration_s":60,"request_types":[{"id":"result","share":1,"route":["edge","compute","datastore"],"key_space":100000}]},
+    "results": {"peak_rps":700,"duration_s":240,"traffic":{"steps":[[0,1],[30,2],[34,3],[40,3.43]]},"request_types":[{"id":"result","share":1,"route":["edge","compute","datastore"],"key_space":100000}]},
+    "lists": {"peak_rps":700,"duration_s":800,"traffic":{"steps":[[0,1],[30,2],[34,3],[40,3.43],[220,0.5],[700,2],[704,3],[710,3.43]]},"request_types":[{"id":"result","share":1,"route":["edge","compute","datastore"],"key_space":100000}]}
+  },
+  "runs": {
+    "calm": {
+      "design": "outages/cold-autoscale/as_it_was",
+      "change": {"app":{"instances":4}},
+      "traffic": "morning",
+      "result": {"p50":61.09,"p95":146,"p99":212.7,"errors":0,"rps":702.5,"cost":565,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00003928,"queue":0,"drops":0,"rps":702.5,"cost":25},"app":{"busy":0.594,"queue":0,"drops":0,"rps":702.5,"cost":280},"db":{"busy":0.04537,"queue":0,"drops":0,"rps":702.5,"cost":260}}}
+    },
+    "rush": {
+      "design": "outages/cold-autoscale/as_it_was",
+      "change": {"app":{"instances":4}},
+      "window": [40,60],
+      "traffic": "results",
+      "result": {"p50":155,"p95":619.7,"p99":684.3,"errors":0.2179,"rps":1691,"cost":776.3,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001208,"queue":0,"drops":0,"rps":2162,"cost":25},"app":{"busy":0.9011,"queue":640,"drops":113100,"rps":1691,"cost":491.3},"db":{"busy":0.1091,"queue":0,"drops":0,"rps":1691,"cost":260}},"window":{"errors":0.5081,"p95":711.9,"rps":2412,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0001346,"queue":0,"drops":0},"app":{"busy":1,"queue":640,"drops":24510},"db":{"busy":0.07693,"queue":0,"drops":0}}}}
+    },
+    "kept": {
+      "design": "outages/cold-autoscale/fixed",
+      "traffic": "morning",
+      "result": {"p50":61.09,"p95":146,"p99":212.7,"errors":0,"rps":702.5,"cost":1545,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00003928,"queue":0,"drops":0,"rps":702.5,"cost":25},"app":{"busy":0.132,"queue":0,"drops":0,"rps":702.5,"cost":1260},"db":{"busy":0.04537,"queue":0,"drops":0,"rps":702.5,"cost":260}}}
+    },
+    "ready": {
+      "design": "outages/cold-autoscale/fixed",
+      "window": [40,60],
+      "traffic": "results",
+      "result": {"p50":61.09,"p95":146,"p99":212.7,"errors":0,"rps":2162,"cost":1715,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001208,"queue":0,"drops":0,"rps":2162,"cost":25},"app":{"busy":0.3544,"queue":0,"drops":0,"rps":2162,"cost":1430},"db":{"busy":0.1395,"queue":0,"drops":0,"rps":2162,"cost":260}},"window":{"errors":0,"p95":151.9,"rps":2412,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0001346,"queue":0,"drops":0},"app":{"busy":0.4231,"queue":0,"drops":0},"db":{"busy":0.1559,"queue":0,"drops":0}}}}
+    },
+    "wait": {
+      "design": "outages/cold-autoscale/as_it_was",
+      "change": {"app":{"instances":4}},
+      "window": [96,155],
+      "traffic": "results",
+      "result": {"p50":155,"p95":619.7,"p99":684.3,"errors":0.2179,"rps":1691,"cost":776.3,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001208,"queue":0,"drops":0,"rps":2162,"cost":25},"app":{"busy":0.9011,"queue":640,"drops":113100,"rps":1691,"cost":491.3},"db":{"busy":0.1091,"queue":0,"drops":0,"rps":1691,"cost":260}},"window":{"errors":0.2612,"p95":518.6,"rps":2403,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0001341,"queue":0,"drops":0},"app":{"busy":1,"queue":640,"drops":37040},"db":{"busy":0.1143,"queue":0,"drops":0}}}}
+    },
+    "enough": {
+      "design": "outages/cold-autoscale/as_it_was",
+      "change": {"app":{"instances":4}},
+      "window": [165,220],
+      "traffic": "results",
+      "result": {"p50":155,"p95":619.7,"p99":684.3,"errors":0.2179,"rps":1691,"cost":776.3,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001208,"queue":0,"drops":0,"rps":2162,"cost":25},"app":{"busy":0.9011,"queue":640,"drops":113100,"rps":1691,"cost":491.3},"db":{"busy":0.1091,"queue":0,"drops":0,"rps":1691,"cost":260}},"window":{"errors":0,"p95":155,"rps":2395,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0001338,"queue":0,"drops":0},"app":{"busy":0.8952,"queue":41,"drops":0},"db":{"busy":0.1546,"queue":0,"drops":0}}}}
+    },
+    "again": {
+      "design": "outages/cold-autoscale/as_it_was",
+      "change": {"app":{"instances":4}},
+      "window": [710,730],
+      "traffic": "lists",
+      "result": {"p50":174.5,"p95":632.1,"p99":684.3,"errors":0.2469,"rps":822.3,"cost":804.1,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00006095,"queue":0,"drops":0,"rps":1092,"cost":25},"app":{"busy":0.4619,"queue":640,"drops":215600,"rps":822.3,"cost":519.1},"db":{"busy":0.05302,"queue":0,"drops":0,"rps":822.3,"cost":260}},"window":{"errors":0.3852,"p95":595.7,"rps":2413,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0001345,"queue":0,"drops":0},"app":{"busy":1,"queue":640,"drops":18590},"db":{"busy":0.096,"queue":0,"drops":0}}}}
+    },
+    "patient": {
+      "design": "outages/cold-autoscale/fixed",
+      "window": [710,730],
+      "traffic": "lists",
+      "result": {"p50":61.09,"p95":146,"p99":212.7,"errors":0,"rps":1092,"cost":1620,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00006095,"queue":0,"drops":0,"rps":1092,"cost":25},"app":{"busy":0.1841,"queue":0,"drops":0,"rps":1092,"cost":1335},"db":{"busy":0.07045,"queue":0,"drops":0,"rps":1092,"cost":260}},"window":{"errors":0,"p95":148.9,"rps":2413,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0001345,"queue":0,"drops":0},"app":{"busy":0.4189,"queue":0,"drops":0},"db":{"busy":0.1553,"queue":0,"drops":0}}}}
+    },
+    "database": {
+      "design": "outages/cold-autoscale/fixed",
+      "change": {"db":{"service_ms":60}},
+      "window": [140,200],
+      "traffic": "results",
+      "result": {"p50":433.9,"p95":632.1,"p99":2074,"errors":0.4361,"rps":1219,"cost":3311,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001208,"queue":0,"drops":0,"rps":2162,"cost":25},"app":{"busy":0.639,"queue":2880,"drops":2413,"rps":2152,"cost":3026},"db":{"busy":0.9425,"queue":400,"drops":223900,"rps":1219,"cost":260}},"window":{"errors":0.4621,"p95":632.1,"rps":2396,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0001338,"queue":0,"drops":0},"app":{"busy":0.6708,"queue":0,"drops":0},"db":{"busy":1,"queue":400,"drops":66450}}}}
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+ "parts": {
+  "users": {"kind":"client","at":[0,3.6],"name":{"en":"Travellers","es":"Viajeros"}},
+  "lb": {"kind":"lb","at":[3.6,3.6]},
+  "b": {"kind":"app","at":[7.2,3.6],"name":{"en":"Server","es":"Servidor"}},
+  "cache": {"kind":"cache","at":[7.2,0]},
+  "index": {"kind":"search","at":[10.8,3.6],"name":{"en":"Index","es":"Índice"}},
+  "desk": {"kind":"micro","at":[7.2,7.2],"name":{"en":"Booking ×2","es":"Reservar ×2"}},
+  "db": {"kind":"sql","at":[10.8,7.2],"name":{"en":"Bookings","es":"Reservas"}},
+  "copy": {"kind":"sql","at":[10.8,10.8],"name":{"en":"Copy","es":"Copia"}}
+ },
+ "wires": {"users-b":[],"users-lb":[],"lb-b":[],"b-cache":[],"b-index":[],"b-db":[[7.2,7.2]],"lb-desk":[[3.6,7.2]],"desk-db":[],"db-index":[],"db-copy":[]},
+ "states": {
+  "one": {"show":["users","b"],"parts":{"users":{"people":2},"b":{"name":{"en":"One machine","es":"Una máquina"}}},"wires":["users-b"],"flows":["users-b 1"]},
+  "two": {"show":["users","b","db"],"parts":{"users":{"people":3}},"wires":["users-b","b-db"],"flows":["users-b 5","b-db 5"]},
+  "index": {"show":["users","b","db","index"],"parts":{"users":{"people":5}},"wires":["users-b","b-db","b-index","db-index"],"flows":["users-b 52","b-index 51","b-db 2","db-index 1 copy"]},
+  "cached": {"show":["users","lb","b","db","index","cache","copy"],"parts":{"users":{"people":7},"b":{"name":{"en":"2 servers","es":"2 servidores"}},"index":{"name":{"en":"Index ×2","es":"Índice ×2"}}},"wires":["users-lb","lb-b","b-db","b-index","db-index","b-cache","db-copy"],"flows":["users-lb 520","lb-b 520","b-cache 510","b-index 185","b-db 20","db-index 10 copy","db-copy 10 copy"]},
+  "lanes": {"show":["users","lb","b","db","index","cache","copy","desk"],"parts":{"users":{"people":9},"b":{"name":{"en":"Search ×4","es":"Buscar ×4"}},"index":{"name":{"en":"Index ×8","es":"Índice ×8"}}},"wires":["users-lb","lb-b","lb-desk","desk-db","b-index","db-index","b-cache","db-copy"],"flows":["users-lb 5200","lb-b 5100","lb-desk 100","desk-db 200","b-cache 5100","b-index 950","db-index 100 copy","db-copy 100 copy"]}
+ }
+}

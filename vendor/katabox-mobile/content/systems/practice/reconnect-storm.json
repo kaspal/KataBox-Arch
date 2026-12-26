@@ -1,0 +1,27 @@
+{
+  "version": 1, "kind": "fix", "module": "services-that-talk",
+  "title": { "en": "Everyone calls back at once", "es": "Todos vuelven a llamar a la vez" },
+  "line": { "en": "One gateway of four dies in the middle of a chess final", "es": "Cae uno de cuatro gateways en plena final de ajedrez" },
+  "facts": {
+    "none": { "v": 0, "why": "counted by the run: no call was refused" },
+    "out": { "sum": "400000 - 3 * 110000" },
+    "in": { "sum": "400000 - min(400000, 3 * 135000)" }
+  },
+  "ask": {
+    "scene": "storm",
+    "body": { "en": "400,000 people follow a chess final live. One of four gateways dies, and its 100,000 viewers call the others every second. Most never get in. What do you prepare?", "es": "400 000 personas siguen en directo una final de ajedrez. Cae uno de cuatro gateways y sus 100 000 llaman cada segundo a los otros. La mayoría no entra. ¿Qué preparas?" },
+    "metrics": [{ "label": { "en": "Calls refused", "es": "Rechazos" }, "from": "before.conn_drops", "tone": "bad" }, { "label": { "en": "Left outside", "es": "Se quedan fuera" }, "from": "out", "tone": "bad" }]
+  },
+  "options": [
+    { "t": { "en": "Each phone waits a random time, up to 10 s", "es": "Cada móvil espera al azar, hasta 10 s" }, "scene": "spread", "verdict": "helps",
+      "metrics": [{ "label": { "en": "Calls refused", "es": "Rechazos" }, "from": "spread.conn_drops", "tone": "warn" }, { "label": { "en": "Left outside", "es": "Se quedan fuera" }, "from": "out", "tone": "bad" }],
+      "after": { "en": "Far fewer calls hit the gateways in vain. But three times 110,000 is less than 400,000. However politely they call, {out} people have nowhere to go.", "es": "Muchas menos llamadas chocan con los gateways. Pero tres por 110 000 no llega a 400 000. Por muy ordenados que llamen, {out} personas no tienen adónde ir." } },
+    { "t": { "en": "Room for 135,000 on each gateway", "es": "Sitio para 135 000 en cada gateway" }, "scene": "room", "verdict": "helps",
+      "metrics": [{ "label": { "en": "Calls refused", "es": "Rechazos" }, "from": "room.conn_drops", "tone": "warn" }, { "label": { "en": "Left outside", "es": "Se quedan fuera" }, "from": "in", "tone": "ok" }],
+      "after": { "en": "In the end all of them get in. First, though, the same crowd bangs on the doors second after second, and only a few pass each time. That can knock over a second gateway.", "es": "Al final entran todos. Pero antes la misma multitud golpea las puertas segundo tras segundo, y cada vez pasan pocos. Eso puede tumbar un segundo gateway." } },
+    { "t": { "en": "Room for 135,000, and call back over 10 s", "es": "Sitio para 135 000 y volver en 10 s" }, "scene": "both", "verdict": "fixed",
+      "metrics": [{ "label": { "en": "Calls refused", "es": "Rechazos" }, "from": "none", "tone": "ok" }, { "label": { "en": "Left outside", "es": "Se quedan fuera" }, "from": "in", "tone": "ok" }],
+      "after": { "en": "Three gateways can hold everybody, and the viewers of the lost one come in little by little. Some see the next move ten seconds late. Nobody is refused.", "es": "En tres gateways caben todos, y el público del que cayó va entrando poco a poco. Algunos ven la siguiente jugada diez segundos tarde. No se rechaza a nadie." } }
+  ],
+  "links": { "lessons": ["live-updates", "spare-parts"], "parts": ["ws"] }
+}

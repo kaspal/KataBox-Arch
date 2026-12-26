@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "minutes": 5,
+  "chip": "event time, watermark",
+  "title": {"en":"The find that came from a cellar","es":"El hallazgo que llegó de un sótano"},
+  "line": {"en":"What to do with news that arrives after the count","es":"Qué hacer con lo que llega después de contar"},
+  "facts": {"none":{"v":0,"as":"pct","why":"runs/late-events.json, run mend: the result has no late_rate, so no event was left out"}},
+  "given": {
+    "42": "finds in one box, an example",
+    "43": "one more",
+    "10:04": "the minute of the find in the example",
+    "10:05": "the next minute",
+    "10:06": "the minute the phone sends",
+    "10:40": "what the wrong clock says",
+    "9:30": "a time in the quiz",
+    "9:31": "a time in the quiz"
+  },
+  "notes": "Boxes are the windows of a stream processor. The wait after a minute is the watermark delay, corrections are the allowed lateness (600 s). That a phone with a clock ahead closes windows early holds where the watermark follows the highest event time seen. Shares count all finds, 1 in 10 from phones without a good signal.",
+  "steps": [
+    {
+      "id": "minute",
+      "scene": "minute",
+      "title": {"en":"One box for each minute","es":"Una caja para cada minuto"},
+      "body": {
+        "en": "A whole country hunts for treasure, and every find scores. The counter puts each find into the box of its minute. When the minute is over, it closes the box and shows the score.",
+        "es": "Todo un país busca tesoros, y cada hallazgo puntúa. El contador mete cada uno en la caja de su minuto. Cuando el minuto acaba, cierra la caja y muestra los puntos."
+      },
+      "tip": {"en":"Such a box is called a window.","es":"Una caja así se llama ventana."},
+      "short": {"en":"a treasure hunt","es":"buscar tesoros"},
+      "metrics": [{"label":{"en":"Finds a second","es":"Hallazgos por s"},"from":"short.rps","tone":"note"}]
+    },
+    {
+      "id": "cellar",
+      "scene": "cellar",
+      "title": {"en":"Tomás is in a cellar","es":"Tomás está en un sótano"},
+      "body": {
+        "en": "At 10:04 he finds a chest and taps “found”. But down there his phone has no signal, so it keeps the find for later. Up here the box of 10:04 closes with 42 finds.",
+        "es": "A las 10:04 encuentra un cofre y toca «hallado». Pero allí abajo no hay cobertura, y el teléfono lo guarda para luego. Arriba, la caja de las 10:04 se cierra con 42 hallazgos."
+      },
+      "short": {"en":"no signal","es":"sin cobertura"}
+    },
+    {
+      "id": "late",
+      "scene": "late",
+      "ask": "signal",
+      "title": {"en":"Two minutes later he comes up","es":"Dos minutos después sube"},
+      "body": {
+        "en": "At 10:06 his phone has a signal and sends the find. The hunt rewards the best minute. To which minute does this find belong?",
+        "es": "A las 10:06 el teléfono tiene cobertura y manda el hallazgo. El juego premia el mejor minuto. ¿A qué minuto pertenece este hallazgo?"
+      },
+      "short": {"en":"back upstairs","es":"de vuelta arriba"},
+      "predict": {
+        "options": [{"en":"10:06, when it arrived","es":"A las 10:06, cuando llegó"},{"en":"10:05, the middle of the two","es":"A las 10:05, el punto medio"},{"en":"10:04, when he found it","es":"A las 10:04, cuando lo halló"}],
+        "answer": 2,
+        "after": {
+          "en": "What counts is when it happened, not when we heard of it. But the box of 10:04 is closed, and the find is left out. Here that happens to {short.late_rate|pct} of all finds.",
+          "es": "Cuenta cuándo ocurrió, no cuándo nos enteramos. Pero la caja de las 10:04 está cerrada y el hallazgo se queda fuera. Aquí le pasa al {short.late_rate|pct} de todos."
+        }
+      },
+      "metrics": [{"label":{"en":"Left out","es":"Se quedan fuera"},"from":"short.late_rate|pct","tone":"bad"},{"label":{"en":"Score after","es":"Puntos tras"},"from":"short.p50","tone":"ok"}]
+    },
+    {
+      "id": "wait",
+      "scene": "wait",
+      "title": {"en":"Keep the boxes open longer","es":"Deja las cajas abiertas más rato"},
+      "body": {
+        "en": "Now each box stays open for 60 s after its minute, not 5 s. Most late finds get in, but Tomás is two minutes late. And all players wait: a find shows after {long.p50}, typically.",
+        "es": "Ahora cada caja sigue abierta 60 s tras su minuto, y no 5 s. Casi todo lo tardío entra, pero Tomás llega dos minutos tarde. Y todos esperan: lo típico es ver un hallazgo a los {long.p50}."
+      },
+      "tip": {"en":"How long to wait for late events is set by the watermark.","es":"Cuánto se espera a los que llegan tarde lo marca el watermark."},
+      "short": {"en":"wait longer","es":"esperar más"},
+      "metrics": [{"label":{"en":"Left out","es":"Se quedan fuera"},"from":"long.late_rate|pct","tone":"ok"},{"label":{"en":"Score after","es":"Puntos tras"},"from":"long.p50","tone":"bad"}]
+    },
+    {
+      "id": "mend",
+      "scene": "mend",
+      "title": {"en":"Say it soon, correct it later","es":"Dilo pronto y corrígelo luego"},
+      "body": {
+        "en": "The box closes quickly again and shows 42. The counter remembers it for 600 s more. When Tomás's find comes in, it sends a correction: 43. Nobody waits, and he counts.",
+        "es": "La caja vuelve a cerrarse pronto y muestra 42. El contador la recuerda 600 s más. Cuando llega el hallazgo de Tomás, manda una corrección: 43. Nadie espera, y él cuenta."
+      },
+      "tip": {"en":"The board must be able to replace a score it has already shown.","es":"El marcador debe poder cambiar unos puntos que ya mostró."},
+      "short": {"en":"correct it","es":"corregir"},
+      "metrics": [{"label":{"en":"Left out","es":"Se quedan fuera"},"from":"none","tone":"ok"},{"label":{"en":"Score after","es":"Puntos tras"},"from":"mend.p50","tone":"ok"}]
+    },
+    {
+      "id": "clock",
+      "scene": "clock",
+      "title": {"en":"One clock is wrong","es":"Un reloj va mal"},
+      "body": {
+        "en": "The counter does not know the time out there. It trusts the newest time it has read. One phone says 10:40, so the counter believes 10:06 is long over and closes the box on everybody.",
+        "es": "El contador no sabe qué hora es fuera. Se fía de la hora más nueva que ha leído. Un teléfono dice 10:40: cree que las 10:06 pasaron hace rato y cierra la caja a todo el mundo."
+      },
+      "tip": {"en":"Do not believe times that lie in the future.","es":"No te creas las horas que están en el futuro."},
+      "short": {"en":"a wrong clock","es":"un reloj malo"}
+    },
+    {
+      "id": "aside",
+      "scene": "aside",
+      "title": {"en":"Some come a day later","es":"Hay quien llega un día después"},
+      "body": {
+        "en": "One phone lay in a drawer until today. No box can stay open that long, as each one takes memory. Very late finds go on a list, and a count at night adds them before the prizes.",
+        "es": "Un teléfono estuvo en un cajón hasta hoy. Ninguna caja puede seguir abierta tanto: cada una ocupa memoria. Lo muy tardío va a una lista, y de noche se suma antes de dar los premios."
+      },
+      "short": {"en":"very, very late","es":"muy, muy tarde"}
+    }
+  ],
+  "sheet": {
+    "scene": "mend",
+    "idea": {
+      "en": "Count by the time it happened. Show a first number soon, and correct it when late events come.",
+      "es": "Cuenta por la hora en que ocurrió. Da pronto un primer número y corrígelo si llega algo tarde."
+    },
+    "ideaStep": "mend",
+    "numbers": [
+      {"n":"short.late_rate|pct","t":{"en":"Finds left out here with a wait of 5 s","es":"Hallazgos fuera aquí si se esperan 5 s"},"step":"late"},
+      {"n":"long.late_rate|pct","t":{"en":"Left out with a wait of 60 s","es":"Fuera si se esperan 60 s"},"step":"wait"},
+      {"n":"long.p50","t":{"en":"How late the scores then are","es":"Lo que tardan entonces los puntos"},"step":"wait"},
+      {"n":"mend.p50","t":{"en":"With a short wait and corrections","es":"Con espera corta y correcciones"},"step":"mend"}
+    ],
+    "goodTitle": {"en":"Correct later","es":"Corregir luego"},
+    "badTitle": {"en":"Wait first","es":"Esperar antes"},
+    "good": [
+      {"en":"Live scores and charts that may change","es":"Marcadores y gráficas que pueden cambiar"},
+      {"en":"Events from phones, cars and ships","es":"Sucesos de teléfonos, coches y barcos"}
+    ],
+    "bad": [
+      {"en":"A message that cannot be taken back","es":"Un mensaje que no se puede retirar"},
+      {"en":"A bill that is sent only once","es":"Una factura que se envía una sola vez"}
+    ],
+    "watch": [
+      {"t":{"en":"Send the time of the event along with it. The time of arrival says something else.","es":"Manda con cada suceso la hora en que ocurrió. La de llegada dice otra cosa."},"step":"late"},
+      {"t":{"en":"Measure how many events come too late. A number that is off gives no alarm.","es":"Mide cuántos llegan demasiado tarde. Un número que falla no da ningún aviso."},"step":"wait"},
+      {"t":{"en":"Check clocks. One time from the future can close all boxes.","es":"Revisa los relojes. Una sola hora del futuro puede cerrar todas las cajas."},"step":"clock"}
+    ],
+    "parts": ["streamproc","stream"],
+    "lessons": ["batch-or-stream","counted-once","streams-and-topics"],
+    "topics": ["sliding-window"]
+  },
+  "quiz": [
+    {
+      "q": {"en":"A scooter was in a tunnel at 9:30 and reports it at 9:31. In which minute did it drive there?","es":"Un patinete estaba en un túnel a las 9:30 y avisa a las 9:31. ¿En qué minuto pasó por allí?"},
+      "o": [{"en":"In both, half each","es":"En los dos, a medias"},{"en":"9:30, the time in the message","es":"A las 9:30, la hora del mensaje"},{"en":"9:31, the time on the server","es":"A las 9:31, la hora del servidor"}],
+      "a": 1,
+      "why": {"en":"The server only knows when it heard of it. The message says when it happened.","es":"El servidor solo sabe cuándo se enteró. El mensaje dice cuándo ocurrió."}
+    },
+    {
+      "q": {"en":"You let every window wait longer for late events. What else changes?","es":"Haces que cada ventana espere más a los tardíos. ¿Qué más cambia?"},
+      "o": [{"en":"The phones find a signal sooner","es":"Los teléfonos hallan antes cobertura"},{"en":"More events are left out","es":"Quedan más sucesos fuera"},{"en":"All results come later","es":"Todos los resultados llegan más tarde"}],
+      "a": 2,
+      "why": {"en":"The result leaves when the window closes, also for those who were on time.","es":"El resultado sale al cerrarse la ventana, también para quien llegó a tiempo."}
+    },
+    {
+      "q": {"en":"A program sends a text message with each minute's winner. What is the trouble with corrections?","es":"Un programa manda un SMS con quien gana cada minuto. ¿Qué problema hay con las correcciones?"},
+      "o": [
+        {"en":"A read message stays as it is","es":"Un mensaje ya leído no se puede cambiar"},
+        {"en":"Corrections are always wrong","es":"Las correcciones siempre fallan"},
+        {"en":"Text messages have no clock","es":"Los SMS no tienen reloj"},
+        {"en":"The window would never open","es":"La ventana no se abriría nunca"}
+      ],
+      "a": 0,
+      "why": {"en":"Correcting needs a place where a number can be replaced. Here it is better to wait first.","es":"Corregir pide un sitio donde cambiar el número. Aquí conviene esperar antes de enviar."}
+    },
+    {
+      "q": {"en":"Why not keep every window open for a year?","es":"¿Por qué no dejar cada ventana abierta un año?"},
+      "o": [{"en":"Late events would arrive even later","es":"Lo tardío llegaría aún más tarde"},{"en":"Clocks run differently after a month","es":"Los relojes cambian al cabo de un mes"},{"en":"Each open window takes memory","es":"Cada ventana abierta ocupa memoria"}],
+      "a": 2,
+      "why": {"en":"The counter must remember all of them. A list for the few very late ones costs far less.","es":"El contador tendría que recordarlas todas. Una lista para lo muy tardío cuesta mucho menos."}
+    }
+  ]
+}

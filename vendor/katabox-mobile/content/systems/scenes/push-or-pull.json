@@ -1,0 +1,37 @@
+{
+  "parts": {
+    "author": { "kind": "client", "at": [3.6, 0], "name": { "en": "Tom", "es": "Tom" } },
+    "readers": { "kind": "client", "at": [0, 3.6], "name": { "en": "Readers", "es": "Lectores" } },
+    "app": { "kind": "app", "at": [3.6, 3.6], "name": { "en": "Bird app", "es": "App de aves" } },
+    "posts": { "kind": "sql", "at": [7.4, 3.6], "name": { "en": "Photos", "es": "Fotos" } },
+    "copier": { "kind": "worker", "at": [7.4, 7.2], "name": { "en": "Copier", "es": "Copiador" } },
+    "shelf": { "kind": "cache", "gl": "cells", "at": [3.6, 7.2], "name": { "en": "Shelves", "es": "Estantes" } }
+  },
+  "wires": { "author-app": [], "readers-app": [], "app-posts": [], "posts-copier": [], "copier-shelf": [], "app-shelf": [] },
+  "states": {
+    "collect": { "show": ["author", "readers", "app", "posts"], "parts": { "author": { "mood": "faint", "people": 1 }, "readers": { "people": 1, "name": { "en": "Ida", "es": "Ida" } } }, "wires": ["author-app dim", "readers-app", "app-posts"],
+      "flows": [{ "trip": ["readers", "app", "posts", "app", "readers"], "stay": { "posts": 1.4 } }],
+      "calls": [{ "at": "posts", "t": { "en": "search 200", "es": "busca en 200" }, "c": "note" }] },
+    "saturday": { "show": ["author", "readers", "app", "posts"], "parts": { "author": { "people": 1 }, "readers": { "people": 9 }, "posts": "hot" },
+      "flows": ["readers-app 950", "app-posts 980 slow", "author-app 30"], "queues": { "posts": 10 },
+      "calls": [{ "at": "posts", "t": { "en": "{saturday.db.busy} busy", "es": "{saturday.db.busy} ocupada" }, "c": "bad" }] },
+    "push": { "parts": { "author": { "people": 1 }, "readers": { "people": 9 } }, "wires": ["author-app", "readers-app", "app-posts", "posts-copier", "copier-shelf", "app-shelf"],
+      "flows": ["author-app 30 ask", "app-posts 30 copy", "posts-copier 30 copy", "copier-shelf 950 copy", "readers-app 950", "app-shelf 950"],
+      "calls": [{ "at": "shelf", "t": { "en": "ready to read", "es": "listo para leer" }, "c": "ok" }] },
+    "club": { "parts": { "author": { "people": 1, "name": { "en": "Eagle club", "es": "Club del águila" } }, "readers": "faint", "copier": "ok" }, "wires": ["author-app", "readers-app dim", "app-posts", "posts-copier", "copier-shelf dim", "app-shelf dim"],
+      "flows": [{ "trip": ["author", "app", "posts", "copier"], "stay": { "copier": 1.5 }, "oneway": true }],
+      "calls": [{ "at": "author", "t": { "en": "2,000,000 fans", "es": "2 000 000 de fans" }, "c": "note" }] },
+    "star": { "parts": { "author": { "people": 1, "name": { "en": "Eagle club", "es": "Club del águila" } }, "readers": "faint", "copier": "hot" }, "wires": ["author-app", "readers-app dim", "app-posts", "posts-copier", "copier-shelf", "app-shelf dim"],
+      "flows": ["copier-shelf 950 copy fast"], "queues": { "copier": 7 },
+      "calls": [{ "at": "copier", "t": { "en": "{work} for one", "es": "{work} para una" }, "c": "bad" }, { "at": "shelf", "t": { "en": "× 2,000,000", "es": "× 2 000 000" }, "c": "warn" }] },
+    "both": { "parts": { "author": { "mood": "faint", "people": 1 }, "readers": { "people": 1, "name": { "en": "Ida", "es": "Ida" } }, "copier": "faint" }, "wires": ["author-app dim", "readers-app", "app-posts", "posts-copier dim", "copier-shelf dim", "app-shelf"],
+      "flows": [{ "trip": ["readers", "app", "shelf", "app", "posts", "app", "readers"], "stay": { "shelf": 0.5, "posts": 0.5, "app": 0.15 } }],
+      "calls": [{ "at": "shelf", "t": { "en": "Tom and friends", "es": "Tom y los demás" }, "c": "ok" }, { "at": "posts", "t": { "en": "the club", "es": "el club" }, "c": "ok" }] },
+    "asleep": { "parts": { "author": { "people": 1 }, "readers": { "mood": "faint", "people": 1, "name": { "en": "Max", "es": "Max" } }, "shelf": "empty" }, "wires": ["author-app", "readers-app dim", "app-posts", "posts-copier", "copier-shelf dash", "app-shelf dim"],
+      "flows": ["author-app 30 ask", "app-posts 30 copy", "posts-copier 30 copy"],
+      "calls": [{ "at": "readers", "t": { "en": "gone since May", "es": "falta desde mayo" }, "c": "note" }, { "at": "shelf", "t": { "en": "no copies", "es": "sin copias" }, "c": "ok" }] },
+    "gone": { "parts": { "author": { "people": 1 }, "readers": { "people": 9 }, "copier": "faint" }, "wires": ["author-app", "readers-app", "app-posts", "posts-copier dim", "copier-shelf dim", "app-shelf"],
+      "flows": ["author-app 30 ask red", "app-posts 30 ask red", "readers-app 200", "app-shelf 200"],
+      "calls": [{ "at": "shelf", "t": { "en": "only: photo 88", "es": "solo: foto 88" }, "c": "note" }, { "at": "posts", "t": { "en": "88: deleted", "es": "88: borrada" }, "c": "warn" }] }
+  }
+}

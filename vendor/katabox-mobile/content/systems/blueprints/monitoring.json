@@ -1,0 +1,304 @@
+{
+ "version": 1,
+ "title": {
+  "en": "Who watches at night?",
+  "es": "¿Quién vigila de noche?"
+ },
+ "line": {
+  "en": "Thousands of machines, and one alarm that must ring",
+  "es": "Miles de máquinas y una alarma que debe sonar"
+ },
+ "facts": {
+  "share5": {
+   "sum": "(s5.tsdb.cost + s5.copy.cost) / s5.cost",
+   "as": "pct"
+  },
+  "saved5": {
+   "sum": "(s5.tsdb.cost + s5.copy.cost) / 2",
+   "as": "usd"
+  }
+ },
+ "given": {
+  "3": "collector, database, alarm",
+  "5": "seconds between two reports, as in the runs",
+  "6": "balancer, 2 collectors, 2 databases, alarm",
+  "10": "times as many series in boom4 and kept4; also collectors in s5",
+  "13": "balancer, 2 collectors, log, 4 writers, 2 databases and their 2 copies, alarm",
+  "16": "million series: 100,000 servers with 160 each",
+  "20": "databases in the run s5",
+  "40": "writers in the run s5",
+  "80": "an example of a full disk",
+  "93": "balancer, 10 collectors, log, 40 writers, 20 databases and their 20 copies, alarm",
+  "100000": "servers watched at the last size"
+ },
+ "notes": "The curves and the alarm read the database directly in the picture; in the simulator through the collector. The simulator does not ring: that a silent watcher rings no alarm follows from the lost reports. Half as many rows need half as many databases, by Arch's limit of 1 million series for each.",
+ "sizes": [
+  {
+   "at": "10",
+   "scene": "one",
+   "title": {
+    "en": "Ten servers and a watcher",
+    "es": "Diez servidores y un vigía"
+   },
+   "body": {
+    "en": "Nuria looks after ten servers of a crossword app. Every 5 s each one tells a small machine how it is doing: how busy, how full. If something is wrong, Nuria’s phone rings.",
+    "es": "Nuria cuida diez servidores de una app de crucigramas. Cada 5 s, cada uno le dice a una máquina pequeña cómo está: si va cargado, si está lleno. Si algo va mal, suena el móvil de Nuria."
+   },
+   "tip": {
+    "en": "A dead watcher is silent too. Let something outside ring when it stops reporting.",
+    "es": "Un vigía caído también calla. Que algo de fuera avise cuando deje de dar señales."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s1.rps} / s",
+      "es": "{s1.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "1",
+      "es": "1"
+     },
+     "source": "counted in the design: one watcher"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s1.cost",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "at": "100",
+   "scene": "history",
+   "title": {
+    "en": "Was it like this yesterday?",
+    "es": "¿Ayer también estaba así?"
+   },
+   "body": {
+    "en": "“The disk is 80% full.” Since this morning, or for years? The watcher knows only the present. Now a database for numbers over time keeps them, and Nuria sees a curve.",
+    "es": "«El disco está al 80%.» ¿Desde hoy o desde hace años? El vigía solo conoce el presente. Ahora una base para números en el tiempo los guarda, y Nuria ve una curva."
+   },
+   "tip": {
+    "en": "Ring only if somebody has to get up. After a week of false alarms nobody listens.",
+    "es": "Que suene solo si hay que levantarse. Tras una semana de falsas alarmas, nadie hace caso."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s2.rps} / s",
+      "es": "{s2.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "3",
+      "es": "3"
+     },
+     "source": "counted in the design: collector, database, alarm"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s2.cost",
+     "tone": "note"
+    }
+   ],
+   "why": "The old watcher is almost idle. The reason is that it cannot show how a number got where it is."
+  },
+  {
+   "at": "1K",
+   "scene": "pair",
+   "title": {
+    "en": "The watcher may not fall asleep",
+    "es": "El vigía no puede dormirse"
+   },
+   "body": {
+    "en": "If the only collector stops, all reports are lost from then on, and the night stays quiet for the wrong reason. Now two collectors share the work, and the numbers have a copy.",
+    "es": "Si se para el único recolector, desde ese momento se pierden todos los datos, y la noche está tranquila por un mal motivo. Ahora se reparten el trabajo dos, y los números tienen copia."
+   },
+   "tip": {
+    "en": "Do not run the watcher on the servers it watches. They would go dark together.",
+    "es": "No pongas al vigía en los servidores que vigila. Se apagarían juntos."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s3.rps} / s",
+      "es": "{s3.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "6",
+      "es": "6"
+     },
+     "source": "counted in the design: balancer, 2 collectors, 2 databases, alarm"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s3.cost",
+     "tone": "note"
+    }
+   ],
+   "why": "The old design holds the traffic. When its only collector dies every report is lost (run lost3); with two, none after a few seconds (kept3)."
+  },
+  {
+   "at": "10K",
+   "scene": "log",
+   "title": {
+    "en": "A row for every player",
+    "es": "Una fila por cada jugador"
+   },
+   "body": {
+    "en": "An update adds the player’s name to each number. Suddenly there are 10 times as many rows, and {boom4.window.errors} of requests fail. Now reports wait in a log until the update is undone.",
+    "es": "Una actualización añade a cada número el nombre del jugador. De golpe hay 10 veces más filas y falla el {boom4.window.errors} de las peticiones. Ahora los datos esperan en un registro hasta deshacerla."
+   },
+   "tip": {
+    "en": "Late is not lost: some arrive after {kept4.push.p95}. For that long the alarm is blind.",
+    "es": "Tarde no es perdido: algunos llegan a los {kept4.push.p95}. Ese rato la alarma está ciega."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s4.rps} / s",
+      "es": "{s4.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "13",
+      "es": "13"
+     },
+     "source": "counted in the design: balancer, 2 collectors, log, 4 writers, 2 databases and their 2 copies, alarm"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s4.cost",
+     "tone": "note"
+    }
+   ],
+   "why": "On a normal day the old design holds. When a new label makes 10 times as many series, its database refuses to write (run boom4); with the log nothing is lost (kept4)."
+  },
+  {
+   "at": "100K",
+   "scene": "many",
+   "title": {
+    "en": "Numbers nobody looks at",
+    "es": "Números que nadie mira"
+   },
+   "body": {
+    "en": "100,000 servers send 16 million rows of numbers. They need 20 databases and 20 copies, and those are {share5} of the bill. Half as many rows would save {saved5} a month.",
+    "es": "100 000 servidores envían 16 millones de filas de números. Piden 20 bases y 20 copias, que son el {share5} de la factura. Con la mitad de filas se ahorrarían {saved5} al mes."
+   },
+   "tip": {
+    "en": "Ask which curves nobody opened this year. Stop collecting those first.",
+    "es": "Pregunta qué curvas no abrió nadie este año. Deja de recoger esas primero."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s5.rps} / s",
+      "es": "{s5.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "93",
+      "es": "93"
+     },
+     "source": "counted in the design: balancer, 10 collectors, log, 40 writers, 20 databases and their 20 copies, alarm"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s5.cost",
+     "tone": "note"
+    }
+   ]
+  }
+ ],
+ "links": {
+  "lessons": [
+   "seeing-inside",
+   "backpressure",
+   "what-it-costs"
+  ],
+  "practice": [
+   "pan-on-the-stove",
+   "unbounded-queue"
+  ],
+  "parts": [
+   "tsdb",
+   "metrics",
+   "stream"
+  ],
+  "topics": [
+   "sliding-window"
+  ]
+ }
+}

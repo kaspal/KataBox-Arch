@@ -1,0 +1,178 @@
+{
+ "version": 1,
+ "kind": "weak",
+ "module": "when-things-break",
+ "title": {
+  "en": "One shop asks and asks",
+  "es": "Una tienda no para de preguntar"
+ },
+ "line": {
+  "en": "One mistake in one shop, and fifty feel it",
+  "es": "Un error en una tienda, y lo notan cincuenta"
+ },
+ "given": {
+  "429": "the HTTP status Too Many Requests, RFC 6585"
+ },
+ "facts": {
+  "others": {
+   "sum": "50 - 1",
+   "as": "n"
+  }
+ },
+ "ask": {
+  "scene": "look",
+  "body": {
+   "en": "50 web shops ask a service which street a postcode belongs to. One shop's script runs in a loop. Now the others get errors too. Which part should have stopped it?",
+   "es": "50 tiendas preguntan a un servicio qué calle tiene un código postal. El programa de una entra en bucle, y ahora fallan también las demás. ¿Qué parte debió frenarlo?"
+  }
+ },
+ "part": "door",
+ "wrong": {
+  "shops": {
+   "en": "They ask as much as on any other day. They did nothing wrong.",
+   "es": "Preguntan lo mismo que cualquier otro día. No hicieron nada mal."
+  },
+  "loop": {
+   "en": "The mistake is here, but you cannot repair other people's programs. One will always have a bad day.",
+   "es": "El error está aquí, pero no puedes arreglar programas ajenos. Siempre habrá alguno con un mal día."
+  },
+  "app": {
+   "en": "They are {loop.app.busy} busy. But they only work on what is let through to them.",
+   "es": "Están ocupados al {loop.app.busy}. Pero solo atienden lo que les dejan pasar."
+  },
+  "db": {
+   "en": "It is {loop.db.busy} busy and still answers. The trouble starts further ahead.",
+   "es": "Está ocupada al {loop.db.busy} y aún responde. El problema empieza antes."
+  }
+ },
+ "found": {
+  "scene": "found",
+  "body": {
+   "en": "The load balancer deals out every request, whoever sent it. So one shop takes most of the room, and the others stand in line behind its loop.",
+   "es": "El balanceador reparte cada petición, venga de quien venga. Así una tienda ocupa casi todo el sitio, y las demás hacen fila detrás de su bucle."
+  },
+  "metrics": [
+   {
+    "label": {
+     "en": "Other shops fail",
+     "es": "Fallan las demás"
+    },
+    "from": "loop.api.errors",
+    "tone": "bad"
+   },
+   {
+    "label": {
+     "en": "Servers busy",
+     "es": "Uso servidores"
+    },
+    "from": "loop.app.busy",
+    "tone": "bad"
+   },
+   "loop.cost note"
+  ]
+ },
+ "options": [
+  {
+   "t": {
+    "en": "At the door, 200 a second for each shop",
+    "es": "En la puerta, 200 por segundo por tienda"
+   },
+   "scene": "limit",
+   "verdict": "fixed",
+   "metrics": [
+    {
+     "label": {
+      "en": "Other shops fail",
+      "es": "Fallan las demás"
+     },
+     "from": "limit.api.errors",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Servers busy",
+      "es": "Uso servidores"
+     },
+     "from": "limit.app.busy",
+     "tone": "ok"
+    },
+    "limit.cost note"
+   ],
+   "after": {
+    "en": "What one shop asks beyond that gets a quick no: 429, too many requests. The other shops stay far below 200 and do not even notice.",
+    "es": "Lo que una tienda pide de más recibe un no rápido: 429, demasiadas peticiones. Las demás quedan muy por debajo de 200 y ni se enteran."
+   }
+  },
+  {
+   "t": {
+    "en": "8 servers instead of 2",
+    "es": "8 servidores en vez de 2"
+   },
+   "scene": "servers",
+   "verdict": "costs",
+   "metrics": [
+    {
+     "label": {
+      "en": "Other shops fail",
+      "es": "Fallan las demás"
+     },
+     "from": "servers.api.errors",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Servers busy",
+      "es": "Uso servidores"
+     },
+     "from": "servers.app.busy",
+     "tone": "ok"
+    },
+    "servers.cost bad"
+   ],
+   "after": {
+    "en": "Today that is enough. But you now pay every month so that a mistake gets all its answers. The next loop only has to be a little faster.",
+    "es": "Hoy basta. Pero ahora pagas cada mes para que un error reciba todas sus respuestas. Al próximo bucle le basta con ser un poco más rápido."
+   }
+  },
+  {
+   "t": {
+    "en": "A second database for reading",
+    "es": "Una segunda base para leer"
+   },
+   "scene": "copy",
+   "verdict": "same",
+   "metrics": [
+    {
+     "label": {
+      "en": "Other shops fail",
+      "es": "Fallan las demás"
+     },
+     "from": "copy.api.errors",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Servers busy",
+      "es": "Uso servidores"
+     },
+     "from": "copy.app.busy",
+     "tone": "bad"
+    },
+    "copy.cost bad"
+   ],
+   "after": {
+    "en": "The database had room left. The line is in front of the servers, and there nothing has changed.",
+    "es": "A la base le quedaba sitio. La fila está delante de los servidores, y ahí no ha cambiado nada."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "rate-limiting"
+  ],
+  "parts": [
+   "ratelimit",
+   "lb"
+  ]
+ }
+}

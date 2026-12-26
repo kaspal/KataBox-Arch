@@ -1,0 +1,24 @@
+{
+  "about": "A second-hand bookshop with 2 million titles. 300 people a second look for a book of which they know two words. The database reads every title: 400 ms of work. The index needs 20 ms. In the last run the page asks at every letter: 2,400 questions a second.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "find": {"peak_rps":300,"duration_s":40,"request_types":[{"id":"find","share":1,"route":["compute","datastore"],"key_space":100000}]}
+  },
+  "runs": {
+    "scan": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=4","db":"sql:postgresql service_ms=400"},"wires":["users>app:http","app>db:query"]},
+      "traffic": "find",
+      "result": {"p50":2630,"p95":4765,"p99":4957,"errors":0.7759,"rps":66.7,"cost":540,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.9838,"queue":1304,"drops":0,"rps":297.6,"cost":280},"db":{"busy":0.9962,"queue":267,"drops":0,"rps":218.6,"cost":260}}}
+    },
+    "index": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=4","index":"search:elasticsearch shards=2"},"wires":["users>app:http","app>index:query"]},
+      "traffic": "find",
+      "result": {"p50":28.79,"p95":62.32,"p99":90.78,"errors":0,"rps":297.6,"cost":530,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.03618,"queue":0,"drops":0,"rps":297.6,"cost":280},"index":{"busy":0.2739,"queue":1,"drops":0,"rps":297.6,"cost":250}}}
+    },
+    "letters": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=4","index":"search:elasticsearch shards=2"},"wires":["users>app:http","app>index:query"]},
+      "traffic": {"use":"find","peak_rps":2400},
+      "result": {"p50":2116,"p95":2245,"p99":2245,"errors":0.5235,"rps":1145,"cost":530,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.9981,"queue":2048,"drops":50310,"rps":1145,"cost":280},"index":{"busy":0.9997,"queue":230,"drops":0,"rps":1145,"cost":250}}}
+    }
+  }
+}

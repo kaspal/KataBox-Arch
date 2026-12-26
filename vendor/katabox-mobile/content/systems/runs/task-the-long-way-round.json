@@ -1,0 +1,36 @@
+{
+  "about": "Vets in Australia open 100 cards a second; the main database is in Ireland. A card takes four reads, one after another. A call between the two regions takes 70 ms each way, the simulator's figure for any two regions; the real way from Perth to Cork takes longer. In options: a database that needs 1 ms for a read, a copy in Perth that the app reads from, or the app in Ireland next to the data.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "day": {"peak_rps":100,"duration_s":60,"request_types":[{"id":"card","share":1,"route":["compute","datastore","datastore","datastore","datastore"],"key_space":100000}]}
+  },
+  "runs": {
+    "far": {
+      "design": {"parts":{"client":"client:web","app":"app:go instances=2","db":"sql:postgresql"},"wires":["client>app:http","app>db:query"],"groups":[{"id":"aus","kind":"region","label":"aus","parent_id":null,"parts":["client","app"],"position":{"x":0,"y":0},"size":{"w":100,"h":100}},{"id":"ire","kind":"region","label":"ire","parent_id":null,"parts":["db"],"position":{"x":0,"y":0},"size":{"w":100,"h":100}}]},
+      "traffic": "day",
+      "result": {"p50":595.7,"p95":619.7,"p99":632.1,"errors":0,"rps":100.1,"cost":400,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.4626,"queue":0,"drops":0,"rps":100.1,"cost":140},"db":{"busy":0.02574,"queue":0,"drops":0,"rps":400.4,"cost":260}}}
+    },
+    "servers": {
+      "design": {"parts":{"client":"client:web","app":"app:go instances=2","db":"sql:postgresql"},"wires":["client>app:http","app>db:query"],"groups":[{"id":"aus","kind":"region","label":"aus","parent_id":null,"parts":["client","app"],"position":{"x":0,"y":0},"size":{"w":100,"h":100}},{"id":"ire","kind":"region","label":"ire","parent_id":null,"parts":["db"],"position":{"x":0,"y":0},"size":{"w":100,"h":100}}]},
+      "traffic": "day",
+      "change": {"app":{"instances":6}},
+      "result": {"p50":595.7,"p95":619.7,"p99":632.1,"errors":0,"rps":100.1,"cost":680,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.1542,"queue":0,"drops":0,"rps":100.1,"cost":420},"db":{"busy":0.02574,"queue":0,"drops":0,"rps":400.4,"cost":260}}}
+    },
+    "fast": {
+      "design": {"parts":{"client":"client:web","app":"app:go instances=2","db":"sql:postgresql"},"wires":["client>app:http","app>db:query"],"groups":[{"id":"aus","kind":"region","label":"aus","parent_id":null,"parts":["client","app"],"position":{"x":0,"y":0},"size":{"w":100,"h":100}},{"id":"ire","kind":"region","label":"ire","parent_id":null,"parts":["db"],"position":{"x":0,"y":0},"size":{"w":100,"h":100}}]},
+      "traffic": "day",
+      "change": {"db":{"service_ms":1}},
+      "result": {"p50":572.6,"p95":584,"p99":584,"errors":0,"rps":100.1,"cost":400,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.4466,"queue":0,"drops":0,"rps":100.1,"cost":140},"db":{"busy":0.005148,"queue":0,"drops":0,"rps":400.4,"cost":260}}}
+    },
+    "copy": {
+      "design": {"parts":{"client":"client:web","app":"app:go instances=2","db":"sql:postgresql","copy":"sql:postgresql"},"wires":["client>app:http","app>copy:query","db>copy:replicate"],"groups":[{"id":"aus","kind":"region","label":"aus","parent_id":null,"parts":["client","app","copy"],"position":{"x":0,"y":0},"size":{"w":100,"h":100}},{"id":"ire","kind":"region","label":"ire","parent_id":null,"parts":["db"],"position":{"x":0,"y":0},"size":{"w":100,"h":100}}]},
+      "traffic": "day",
+      "result": {"p50":36.51,"p95":57.57,"p99":73.01,"errors":0,"rps":100.1,"cost":660,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.02879,"queue":0,"drops":0,"rps":100.1,"cost":140},"db":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":260},"copy":{"busy":0.02607,"queue":0,"drops":0,"rps":400.4,"cost":260}}}
+    },
+    "moved": {
+      "design": {"parts":{"client":"client:web","app":"app:go instances=2","db":"sql:postgresql"},"wires":["client>app:http","app>db:query"],"groups":[{"id":"aus","kind":"region","label":"aus","parent_id":null,"parts":["client"],"position":{"x":0,"y":0},"size":{"w":100,"h":100}},{"id":"ire","kind":"region","label":"ire","parent_id":null,"parts":["db","app"],"position":{"x":0,"y":0},"size":{"w":100,"h":100}}]},
+      "traffic": "day",
+      "result": {"p50":174.5,"p95":196.5,"p99":212.7,"errors":0,"rps":100.1,"cost":400,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.02863,"queue":0,"drops":0,"rps":100.1,"cost":140},"db":{"busy":0.02587,"queue":0,"drops":0,"rps":400.4,"cost":260}}}
+    }
+  }
+}

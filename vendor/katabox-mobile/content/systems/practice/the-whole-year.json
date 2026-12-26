@@ -1,0 +1,170 @@
+{
+ "version": 1,
+ "kind": "weak",
+ "module": "data-at-work",
+ "title": {
+  "en": "How heavy is the hive today?",
+  "es": "¿Cuánto pesa hoy la colmena?"
+ },
+ "line": {
+  "en": "A question about one day costs as much as a year",
+  "es": "Preguntar por un día cuesta lo que un año"
+ },
+ "given": {
+  "365": "days of a year",
+  "364": "365 less 1"
+ },
+ "ask": {
+  "scene": "look",
+  "body": {
+   "en": "Scales under beehives note a weight every few minutes. A question about today takes {none.p50}, and the month costs {none.cost}. Which part makes one day so dear?",
+   "es": "Bajo las colmenas hay básculas que anotan el peso cada pocos minutos. Preguntar por hoy tarda {none.p50}, y el mes sale por {none.cost}. ¿Qué parte lo hace tan caro?"
+  }
+ },
+ "part": "log",
+ "wrong": {
+  "users": {
+   "en": "They ask for one day only. A fair question.",
+   "es": "Preguntan por un solo día. Es una pregunta razonable."
+  },
+  "app": {
+   "en": "It passes the question on and shows the answer. That takes no time.",
+   "es": "Pasa la pregunta y enseña la respuesta. Eso no lleva tiempo."
+  },
+  "wh": {
+   "en": "It reads fast. But it has to read whatever might hold today.",
+   "es": "Lee rápido. Pero tiene que leer todo lo que pueda contener el día de hoy."
+  }
+ },
+ "found": {
+  "scene": "found",
+  "body": {
+   "en": "All weights lie in one heap, today's between last winter's. To find one day, the engine reads the whole year, and it is paid by what it reads.",
+   "es": "Todos los pesos están en un montón, los de hoy entre los del invierno. Para dar con un día, el motor lee el año entero, y cobra por lo que lee."
+  },
+  "metrics": [
+   {
+    "label": {
+     "en": "One question",
+     "es": "Una pregunta"
+    },
+    "from": "none.p50",
+    "tone": "bad"
+   },
+   {
+    "label": {
+     "en": "Cost a month",
+     "es": "Coste al mes"
+    },
+    "from": "none.cost",
+    "tone": "bad"
+   }
+  ]
+ },
+ "options": [
+  {
+   "t": {
+    "en": "A second machine for the engine",
+    "es": "Una segunda máquina para el motor"
+   },
+   "scene": "machines",
+   "verdict": "same",
+   "metrics": [
+    {
+     "label": {
+      "en": "One question",
+      "es": "Una pregunta"
+     },
+     "from": "machines.p50",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "machines.cost",
+     "tone": "bad"
+    }
+   ],
+   "after": {
+    "en": "Two engines can answer more keepers at once. But each question still reads the whole year, and the bill counts what is read.",
+    "es": "Dos motores atienden a más gente a la vez. Pero cada pregunta sigue leyendo el año entero, y se paga por lo leído."
+   }
+  },
+  {
+   "t": {
+    "en": "Six servers for the report",
+    "es": "Seis servidores para el informe"
+   },
+   "scene": "servers",
+   "verdict": "same",
+   "metrics": [
+    {
+     "label": {
+      "en": "One question",
+      "es": "Una pregunta"
+     },
+     "from": "servers.p50",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "servers.cost",
+     "tone": "bad"
+    }
+   ],
+   "after": {
+    "en": "The report was never the slow part. It waits, now on six machines.",
+    "es": "El informe nunca fue lo lento. Sigue esperando, ahora en seis máquinas."
+   }
+  },
+  {
+   "t": {
+    "en": "Put each day into its own drawer",
+    "es": "Meter cada día en su propio cajón"
+   },
+   "scene": "days",
+   "verdict": "fixed",
+   "metrics": [
+    {
+     "label": {
+      "en": "One question",
+      "es": "Una pregunta"
+     },
+     "from": "days.p50",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "days.cost",
+     "tone": "ok"
+    }
+   ],
+   "after": {
+    "en": "The engine opens today's drawer and leaves the other 364 shut. The same answer, for a tiny part of the reading. This is called partitioning.",
+    "es": "El motor abre el cajón de hoy y deja cerrados los otros 364. La misma respuesta, leyendo una parte mínima. Se llama particionar."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "rows-or-columns",
+   "from-app-to-reports",
+   "indexes"
+  ],
+  "practice": [
+   "only-three-columns"
+  ],
+  "parts": [
+   "warehouse",
+   "lakehouse"
+  ]
+ }
+}

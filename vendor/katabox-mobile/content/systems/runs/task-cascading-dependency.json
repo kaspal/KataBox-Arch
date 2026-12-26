@@ -1,0 +1,32 @@
+{
+  "about": "Arch's incident: 1,500 checkouts a second, 4 checkout servers (64 requests each at a time), 6 servers of the small service. It hangs for good at second 20 of 150. The window starts at second 25. The repair waits 200 ms at most and stops asking for 30 s once 20% of the calls fail. In options: 8 checkout servers, or 18 of the small service.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "before": {
+      "design": "outages/cascading-dependency/as_it_was",
+      "traffic": "outages/cascading-dependency#incident",
+      "window": [25,150],
+      "result": {"p50":28.22,"p95":49.14,"p99":62.32,"errors":0.8663,"rps":200.6,"cost":985,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00008376,"queue":0,"drops":0,"rps":1501,"cost":25},"checkout":{"busy":0.887,"queue":2048,"drops":135100,"rps":600.1,"cost":280},"recs":{"busy":0.8613,"queue":2438,"drops":0,"rps":235.6,"cost":420},"db":{"busy":0.01285,"queue":0,"drops":0,"rps":200.6,"cost":260}},"window":{"errors":1,"p95":0,"rps":1500,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.00008374,"queue":0,"drops":0},"checkout":{"busy":1,"queue":2048,"drops":129900},"recs":{"busy":0.9999,"queue":2438,"drops":0},"db":{"busy":0,"queue":0,"drops":0}}}}
+    },
+    "timeout": {
+      "design": "outages/cascading-dependency/fixed",
+      "traffic": "outages/cascading-dependency#incident",
+      "window": [25,150],
+      "result": {"p50":16.86,"p95":39.52,"p99":377.8,"errors":0,"rps":1501,"cost":985,"done":{"p50":39650,"p95":69030,"p99":77740},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00008376,"queue":0,"drops":0,"rps":1501,"cost":25},"checkout":{"busy":0.1103,"queue":781,"drops":0,"rps":1501,"cost":280},"recs":{"busy":0.6659,"queue":2469,"drops":0,"rps":226.6,"cost":420},"db":{"busy":0.09662,"queue":2,"drops":0,"rps":1501,"cost":260}},"window":{"errors":0,"p95":221.3,"rps":1500,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.00008374,"queue":0,"drops":0},"checkout":{"busy":0.08629,"queue":76,"drops":0},"recs":{"busy":0.7527,"queue":2469,"drops":0},"db":{"busy":0.0966,"queue":0,"drops":0}}}}
+    },
+    "servers": {
+      "design": "outages/cascading-dependency/as_it_was",
+      "traffic": "outages/cascading-dependency#incident",
+      "window": [25,150],
+      "change": {"checkout":{"instances":8}},
+      "result": {"p50":32.42,"p95":4402,"p99":4671,"errors":0.3692,"rps":946.7,"cost":1265,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00008376,"queue":0,"drops":0,"rps":1501,"cost":25},"checkout":{"busy":0.6403,"queue":4096,"drops":38180,"rps":1246,"cost":560},"recs":{"busy":0.872,"queue":3072,"drops":111900,"rps":233.9,"cost":420},"db":{"busy":0.06087,"queue":304,"drops":0,"rps":946.7,"cost":260}},"window":{"errors":0.4176,"p95":4671,"rps":1500,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.00008374,"queue":0,"drops":0},"checkout":{"busy":0.7171,"queue":4096,"drops":35290},"recs":{"busy":1,"queue":3072,"drops":111900},"db":{"busy":0.05763,"queue":304,"drops":0}}}}
+    },
+    "recs": {
+      "design": "outages/cascading-dependency/as_it_was",
+      "traffic": "outages/cascading-dependency#incident",
+      "window": [25,150],
+      "change": {"recs":{"instances":18}},
+      "result": {"p50":28.22,"p95":49.14,"p99":62.32,"errors":0.8663,"rps":200.6,"cost":1825,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00008376,"queue":0,"drops":0,"rps":1501,"cost":25},"checkout":{"busy":0.887,"queue":2048,"drops":135100,"rps":600.1,"cost":280},"recs":{"busy":0.8412,"queue":2277,"drops":0,"rps":302.2,"cost":1260},"db":{"busy":0.01285,"queue":0,"drops":0,"rps":200.6,"cost":260}},"window":{"errors":1,"p95":0,"rps":1500,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.00008374,"queue":0,"drops":0},"checkout":{"busy":1,"queue":2048,"drops":129900},"recs":{"busy":0.9982,"queue":2277,"drops":0},"db":{"busy":0,"queue":0,"drops":0}}}}
+    }
+  }
+}

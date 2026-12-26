@@ -1,0 +1,221 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    3.6
+   ],
+   "name": {
+    "en": "Campers",
+    "es": "Campistas"
+   }
+  },
+  "lb": {
+   "kind": "lb",
+   "at": [
+    3.6,
+    3.6
+   ]
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    7.2,
+    3.6
+   ],
+   "name": {
+    "en": "2 servers",
+    "es": "2 servidores"
+   }
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    7.2,
+    0
+   ],
+   "name": {
+    "en": "Bookings",
+    "es": "Reservas"
+   }
+  },
+  "spare": {
+   "kind": "sql",
+   "at": [
+    10.8,
+    3.6
+   ],
+   "name": {
+    "en": "Second database",
+    "es": "Segunda base"
+   }
+  },
+  "cache": {
+   "kind": "cache",
+   "at": [
+    7.2,
+    7.2
+   ]
+  }
+ },
+ "wires": {
+  "users-lb": [],
+  "lb-app": [],
+  "app-db": [],
+  "db-spare": [
+   [
+    10.8,
+    0
+   ]
+  ],
+  "app-spare": [],
+  "app-cache": []
+ },
+ "states": {
+  "look": {
+   "show": [
+    "users",
+    "lb",
+    "app",
+    "db"
+   ],
+   "flows": [
+    "users-lb 2000",
+    "lb-app 2000",
+    "app-db 2000"
+   ]
+  },
+  "found": {
+   "show": [
+    "users",
+    "lb",
+    "app",
+    "db"
+   ],
+   "parts": {
+    "db": "down"
+   },
+   "flows": [
+    "users-lb 2000 fail",
+    "lb-app 2000 fail",
+    "app-db 2000 fail"
+   ],
+   "calls": [
+    {
+     "at": "db",
+     "t": {
+      "en": "dead, and alone",
+      "es": "muerta y sola"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "servers": {
+   "show": [
+    "users",
+    "lb",
+    "app",
+    "db"
+   ],
+   "parts": {
+    "db": "down",
+    "app": {
+     "mood": "new",
+     "name": {
+      "en": "6 servers",
+      "es": "6 servidores"
+     }
+    }
+   },
+   "flows": [
+    "users-lb 2000 fail",
+    "lb-app 2000 fail",
+    "app-db 2000 fail"
+   ],
+   "calls": [
+    {
+     "at": "db",
+     "t": {
+      "en": "still no answer",
+      "es": "aún no contesta"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "pair": {
+   "show": [
+    "users",
+    "lb",
+    "app",
+    "db",
+    "spare"
+   ],
+   "wires": [
+    "users-lb",
+    "lb-app",
+    "app-db dim",
+    "db-spare dim",
+    "app-spare"
+   ],
+   "parts": {
+    "db": "down",
+    "spare": "new"
+   },
+   "flows": [
+    "users-lb 2000",
+    "lb-app 2000",
+    "app-spare 2000"
+   ],
+   "calls": [
+    {
+     "at": "spare",
+     "t": {
+      "en": "takes over",
+      "es": "toma el mando"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "cache": {
+   "show": [
+    "users",
+    "lb",
+    "app",
+    "db",
+    "cache"
+   ],
+   "parts": {
+    "db": "down",
+    "cache": "new"
+   },
+   "flows": [
+    "users-lb 2000 fail",
+    "lb-app 2000",
+    "app-db 200 fail",
+    "app-cache 1550"
+   ],
+   "calls": [
+    {
+     "at": "cache",
+     "t": {
+      "en": "only for looking",
+      "es": "solo para mirar"
+     },
+     "c": "warn"
+    },
+    {
+     "at": "db",
+     "t": {
+      "en": "no bookings",
+      "es": "sin reservas"
+     },
+     "c": "bad"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,180 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    3.6
+   ],
+   "name": {
+    "en": "Singers",
+    "es": "Cantantes"
+   }
+  },
+  "lb": {
+   "kind": "lb",
+   "at": [
+    3.6,
+    3.6
+   ]
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.6,
+    0
+   ],
+   "name": {
+    "en": "16 servers",
+    "es": "16 servidores"
+   }
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    7.2,
+    0
+   ],
+   "name": {
+    "en": "Choirs",
+    "es": "Coros"
+   }
+  },
+  "copy": {
+   "kind": "sql",
+   "at": [
+    7.2,
+    3.6
+   ],
+   "name": {
+    "en": "Copy",
+    "es": "Copia"
+   }
+  }
+ },
+ "wires": {
+  "users-lb": [],
+  "lb-app": [],
+  "app-db": [],
+  "db-copy": []
+ },
+ "states": {
+  "look": {
+   "flows": [
+    "users-lb 150",
+    "lb-app 150",
+    "app-db 150",
+    "db-copy 30 copy"
+   ]
+  },
+  "found": {
+   "parts": {
+    "app": "hot"
+   },
+   "flows": [
+    "users-lb 150",
+    "lb-app 150",
+    "app-db 150",
+    "db-copy 30 copy"
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "paid to wait",
+      "es": "cobran por esperar"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "one": {
+   "parts": {
+    "app": {
+     "mood": "new",
+     "name": {
+      "en": "1 server",
+      "es": "1 servidor"
+     }
+    }
+   },
+   "flows": [
+    "users-lb 150",
+    "lb-app 150",
+    "app-db 150",
+    "db-copy 30 copy"
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "nobody steps in",
+      "es": "no hay relevo"
+     },
+     "c": "warn"
+    }
+   ]
+  },
+  "nocopy": {
+   "show": [
+    "users",
+    "lb",
+    "app",
+    "db"
+   ],
+   "parts": {
+    "app": "hot"
+   },
+   "flows": [
+    "users-lb 150",
+    "lb-app 150",
+    "app-db 150"
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "still 16",
+      "es": "siguen los 16"
+     },
+     "c": "bad"
+    },
+    {
+     "at": "db",
+     "t": {
+      "en": "now alone",
+      "es": "ahora sola"
+     },
+     "c": "warn"
+    }
+   ]
+  },
+  "two": {
+   "parts": {
+    "app": {
+     "mood": "new",
+     "name": {
+      "en": "2 servers",
+      "es": "2 servidores"
+     }
+    }
+   },
+   "flows": [
+    "users-lb 150",
+    "lb-app 150",
+    "app-db 150",
+    "db-copy 30 copy"
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "one to spare",
+      "es": "uno de reserva"
+     },
+     "c": "ok"
+    }
+   ]
+  }
+ }
+}

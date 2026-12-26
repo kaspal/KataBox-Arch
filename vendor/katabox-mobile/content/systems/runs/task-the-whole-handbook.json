@@ -1,0 +1,34 @@
+{
+  "about": "A town's helper: one question every 2 seconds for 10 minutes, as if the peak lasted all month. With each question go 40,000 tokens on average, the whole handbook, or 1,500 tokens that a search has found; an answer has about 120 tokens, or 60 in one run. The model is rented, at the simulator's price per token. In one run 6 servers instead of 2.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "whole": {"peak_rps":0.5,"duration_s":600,"request_types":[{"id":"ask","share":1,"route":["compute","datastore?","model:chat"],"key_space":100000,"tokens_in":{"mean":40000,"p95":60000},"tokens_out":{"mean":120,"p95":240}}]},
+    "pages": {"peak_rps":0.5,"duration_s":600,"request_types":[{"id":"ask","share":1,"route":["compute","datastore?","model:chat"],"key_space":100000,"tokens_in":{"mean":1500,"p95":2250},"tokens_out":{"mean":120,"p95":240}}]},
+    "brief": {"peak_rps":0.5,"duration_s":600,"request_types":[{"id":"ask","share":1,"route":["compute","datastore?","model:chat"],"key_space":100000,"tokens_in":{"mean":40000,"p95":60000},"tokens_out":{"mean":60,"p95":120}}]}
+  },
+  "runs": {
+    "whole": {
+      "design": {"parts":{"client":"client:web timeout_ms=60000","app":"app:go instances=2","llm":"infer:claude_api tpm=20000000"},"wires":["client>app:http","app>llm:http"]},
+      "traffic": "whole",
+      "result": {"p50":10730,"p95":14160,"p99":15630,"errors":0,"rps":0.49,"cost":108600,"first_token":{"p50":9342,"p95":12820,"p99":14160},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.04083,"queue":0,"drops":0,"rps":0.49,"cost":140},"llm":{"busy":0.0005222,"queue":0,"drops":0,"rps":0.49,"cost":108400}}}
+    },
+    "brief": {
+      "design": {"parts":{"client":"client:web timeout_ms=60000","app":"app:go instances=2","llm":"infer:claude_api tpm=20000000"},"wires":["client>app:http","app>llm:http"]},
+      "traffic": "brief",
+      "result": {"p50":10110,"p95":13340,"p99":14730,"errors":0,"rps":0.49,"cost":107700,"first_token":{"p50":9342,"p95":12820,"p99":14160},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.03832,"queue":0,"drops":0,"rps":0.49,"cost":140},"llm":{"busy":0.0004902,"queue":0,"drops":0,"rps":0.49,"cost":107600}}}
+    },
+    "servers": {
+      "design": {"parts":{"client":"client:web timeout_ms=60000","app":"app:go instances=2","llm":"infer:claude_api tpm=20000000"},"wires":["client>app:http","app>llm:http"]},
+      "traffic": "whole",
+      "change": {"app":{"instances":6}},
+      "result": {"p50":10730,"p95":14160,"p99":15630,"errors":0,"rps":0.49,"cost":108900,"first_token":{"p50":9342,"p95":12820,"p99":14160},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.01361,"queue":0,"drops":0,"rps":0.49,"cost":420},"llm":{"busy":0.0005222,"queue":0,"drops":0,"rps":0.49,"cost":108400}}}
+    },
+    "pages": {
+      "design": {"parts":{"client":"client:web timeout_ms=60000","app":"app:go instances=2","llm":"infer:claude_api tpm=20000000"},"wires":["client>app:http","app>llm:http"]},
+      "traffic": "pages",
+      "change": {"find":"search:elasticsearch"},
+      "wire": ["app>find:query"],
+      "result": {"p50":2630,"p95":3832,"p99":4860,"errors":0,"rps":0.49,"cost":6118,"first_token":{"p50":1452,"p95":1572,"p99":1635},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.01062,"queue":0,"drops":0,"rps":0.49,"cost":140},"llm":{"busy":0.0001343,"queue":0,"drops":0,"rps":0.49,"cost":5728},"find":{"busy":0.0004721,"queue":0,"drops":0,"rps":0.49,"cost":250}}}
+    }
+  }
+}

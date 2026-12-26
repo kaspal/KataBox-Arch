@@ -1,0 +1,238 @@
+{
+ "version": 1,
+ "kind": "check",
+ "module": "services-that-talk",
+ "title": {
+  "en": "Services that talk",
+  "es": "Servicios que hablan"
+ },
+ "line": {
+  "en": "Ask, leave a note, or keep the line open",
+  "es": "Preguntar, dejar una nota o seguir en línea"
+ },
+ "questions": [
+  {
+   "lesson": "apis",
+   "q": {
+    "en": "An app sends “press the light switch” to a lamp and gets no answer, so it sends it again. The light goes on and off. Which request is better?",
+    "es": "Una app envía «pulsa el interruptor» a una lámpara. No hay respuesta y lo repite: la luz se enciende y se apaga. ¿Qué petición es mejor?"
+   },
+   "o": [
+    {
+     "en": "“Turn the light on”",
+     "es": "«Enciende la luz»"
+    },
+    {
+     "en": "“Press the switch”, with a longer wait",
+     "es": "«Pulsa el interruptor», con más espera"
+    },
+    {
+     "en": "“Press the switch twice”",
+     "es": "«Pulsa el interruptor dos veces»"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "On stays on, however often you say it. A longer wait only makes the repeat rarer.",
+    "es": "Encendida sigue encendida, lo digas las veces que lo digas. Esperar más solo hace más rara la repetición."
+   }
+  },
+  {
+   "lesson": "apis",
+   "q": {
+    "en": "A weather service changes its temperatures from Celsius to Fahrenheit. The name of the field stays the same. What do old apps do?",
+    "es": "Un servicio del tiempo pasa sus temperaturas de Celsius a Fahrenheit. El campo se llama igual. ¿Qué hacen las apps viejas?"
+   },
+   "o": [
+    {
+     "en": "They stop and show an error",
+     "es": "Se paran y muestran un error"
+    },
+    {
+     "en": "They convert the numbers themselves",
+     "es": "Convierten los números ellas mismas"
+    },
+    {
+     "en": "They show wrong numbers and notice nothing",
+     "es": "Muestran números falsos sin notarlo"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "The name was a promise about its meaning too. A new field beside the old one would have hurt nobody.",
+    "es": "El nombre también prometía un significado. Un campo nuevo junto al viejo no habría hecho daño a nadie."
+   }
+  },
+  {
+   "lesson": "queues",
+   "q": {
+    "en": "A helper takes the note “print Eva's diploma” from a queue and crashes halfway. What should the queue do?",
+    "es": "Un ayudante toma de una cola la nota «imprimir el diploma de Eva» y se cae a la mitad. ¿Qué debe hacer la cola?"
+   },
+   "o": [
+    {
+     "en": "Cross it out, because somebody took it",
+     "es": "Tacharla, porque alguien la tomó"
+    },
+    {
+     "en": "Offer it again after a while",
+     "es": "Ofrecerla otra vez pasado un rato"
+    },
+    {
+     "en": "Wait until that helper is back",
+     "es": "Esperar a que vuelva ese ayudante"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Only a finished job is crossed out. So Eva may get two diplomas now and then, but never none.",
+    "es": "Solo se tacha lo terminado. Así, Eva puede recibir alguna vez dos diplomas, pero nunca ninguno."
+   }
+  },
+  {
+   "lesson": "queues",
+   "q": {
+    "en": "Every evening hundreds of holiday videos wait in a queue. By morning it is always empty. Do you need more helpers?",
+    "es": "Cada tarde cientos de vídeos de vacaciones esperan en una cola. Por la mañana siempre está vacía. ¿Hacen falta más ayudantes?"
+   },
+   "o": [
+    {
+     "en": "Not if people can wait until morning",
+     "es": "No, si la gente puede esperar a mañana"
+    },
+    {
+     "en": "Yes, a queue should always be empty",
+     "es": "Sí, una cola debe estar siempre vacía"
+    },
+    {
+     "en": "Yes, or some videos will get lost",
+     "es": "Sí, o se perderá algún vídeo"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "Waiting is what a queue is for. It is too few helpers only when it no longer empties.",
+    "es": "Una cola está para esperar. Solo faltan ayudantes cuando ya no llega a vaciarse."
+   }
+  },
+  {
+   "lesson": "streams-and-topics",
+   "q": {
+    "en": "A bank writes “account opened” and “account closed” to a stream with many lanes. A reader sees them in the wrong order. What was forgotten?",
+    "es": "Un banco escribe «cuenta abierta» y «cuenta cerrada» en un stream con muchos carriles. Se leen al revés. ¿Qué se olvidó?"
+   },
+   "o": [
+    {
+     "en": "To write both of them twice",
+     "es": "Escribir las dos dos veces"
+    },
+    {
+     "en": "To use a faster reader",
+     "es": "Poner un lector mucho más rápido"
+    },
+    {
+     "en": "To keep each account in one lane",
+     "es": "Dejar cada cuenta en un solo carril"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "Order holds inside a lane, not between lanes. The account number should choose the lane.",
+    "es": "El orden vale dentro de un carril, no entre carriles. El número de cuenta debe elegir el carril."
+   }
+  },
+  {
+   "lesson": "live-updates",
+   "q": {
+    "en": "Which app has the best reason to keep a line open to every phone?",
+    "es": "¿Qué app tiene más motivo para dejar una línea abierta con cada teléfono?"
+   },
+   "o": [
+    {
+     "en": "The lunch menu of a canteen",
+     "es": "El menú de un comedor"
+    },
+    {
+     "en": "An auction in its last minute",
+     "es": "Una subasta en su último minuto"
+    },
+    {
+     "en": "The pollen forecast for the week",
+     "es": "El aviso de polen para toda la semana"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "A bid that arrives late is worth nothing. A menu changes once a day, so asking now and then is enough.",
+    "es": "Una puja que llega tarde no vale nada. Un menú cambia una vez al día: basta con preguntar de vez en cuando."
+   }
+  },
+  {
+   "lesson": "push-or-pull",
+   "q": {
+    "en": "A school app copies each notice into the inbox of every pupil when it is written. Ben joins in March. What does his inbox show?",
+    "es": "Una app escolar copia cada aviso en el buzón de cada alumno cuando se escribe. Ben llega en marzo. ¿Qué hay en su buzón?"
+   },
+   "o": [
+    {
+     "en": "Only notices written after he joined",
+     "es": "Solo los avisos desde marzo"
+    },
+    {
+     "en": "All notices of the year",
+     "es": "Todos los avisos de este curso"
+    },
+    {
+     "en": "The same as his neighbour's",
+     "es": "Lo mismo que el de al lado"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "The old copies were made when Ben had no inbox. They have to be collected for him once.",
+    "es": "Las copias viejas se hicieron cuando Ben no tenía buzón. Hay que reunirlas para él una vez."
+   }
+  },
+  {
+   "lesson": "webhooks",
+   "q": {
+    "en": "After a failure, a payment service delivers “refunded” first and “paid” second. How does your shop find out what is true?",
+    "es": "Tras un fallo, un servicio de pagos entrega primero «devuelto» y luego «pagado». ¿Cómo sabe tu tienda cuál vale?"
+   },
+   "o": [
+    {
+     "en": "It believes the message that came last",
+     "es": "Cree el mensaje que llegó el último"
+    },
+    {
+     "en": "It refuses messages that are late",
+     "es": "Rechaza los mensajes que llegan tarde"
+    },
+    {
+     "en": "It looks at when each thing happened",
+     "es": "Mira cuándo ocurrió cada cosa"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "New tries mix up the order of arrival. A time or a number inside the message tells the real one.",
+    "es": "Los reintentos cambian el orden de llegada. Una hora o un número dentro del mensaje dice el verdadero."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "queues",
+   "apis"
+  ],
+  "practice": [
+   "sync-email",
+   "poison-message",
+   "waits-in-a-chain"
+  ],
+  "guides": [
+   "queue-stream-pubsub",
+   "sync-or-async"
+  ]
+ }
+}

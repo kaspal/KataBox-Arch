@@ -1,0 +1,50 @@
+{
+  "parts": {
+    "phone": { "kind": "client", "gl": "phone", "at": [0, 3.4], "name": { "en": "Your phone", "es": "Tu teléfono" } },
+    "dns": { "kind": "dns", "at": [0, 0] },
+    "lb": { "kind": "lb", "at": [4.4, 3.4], "name": { "en": "Front door", "es": "Entrada" } },
+    "app": { "kind": "app", "at": [4.4, 0] },
+    "db": { "kind": "sql", "at": [8, 0] }
+  },
+  "wires": { "phone-dns": [], "phone-lb": [], "lb-app": [], "app-db": [] },
+  "states": {
+    "whole": {
+      "show": ["phone", "lb", "app", "db"],
+      "flows": [{ "trip": ["phone", "lb", "app", "db", "app", "lb", "phone"], "stay": { "db": 0.7 } }]
+    },
+    "address": {
+      "parts": { "app": "faint", "db": "faint" }, "wires": ["phone-dns", "phone-lb", "lb-app dim", "app-db dim"],
+      "flows": [{ "trip": ["phone", "dns", "phone"], "stay": { "dns": 0.9 } }],
+      "calls": [{ "at": "dns", "t": { "en": "203.0.113.7", "es": "203.0.113.7" }, "c": "note" }]
+    },
+    "hello": {
+      "show": ["phone", "lb", "app", "db"], "parts": { "app": "faint", "db": "faint" }, "wires": ["phone-lb", "lb-app dim", "app-db dim"],
+      "flows": [{ "trip": ["phone", "lb", "phone", "lb", "phone"], "stay": { "lb": 0.4, "phone": 0.3 }, "f": "yellow", "oneway": true }],
+      "calls": [{ "at": "lb", "t": { "en": "2 round trips", "es": "2 viajes" }, "c": "warn" }]
+    },
+    "guess": {
+      "show": ["phone", "lb", "app", "db"], "flows": [{ "trip": ["phone", "lb", "app", "db", "app", "lb", "phone"], "stay": { "db": 0.7 } }]
+    },
+    "road": {
+      "show": ["phone", "lb", "app", "db"],
+      "flows": [{ "trip": ["phone", "lb", "app", "db", "app", "lb", "phone"], "stay": { "db": 0.7 } }],
+      "calls": [{ "at": "phone", "t": { "en": "road {num.rtt-intercontinental}", "es": "camino {num.rtt-intercontinental}" }, "c": "bad" }, { "at": "app", "t": { "en": "inside {inside.p50}", "es": "dentro {inside.p50}" }, "c": "ok" }]
+    },
+    "inside": {
+      "show": ["lb", "app", "db"],
+      "flows": [{ "trip": ["lb", "app", "db", "app", "lb"], "stay": { "app": 0.5, "db": 0.9, "lb": 0.2 } }],
+      "calls": [{ "at": "db", "t": { "en": "a query: {num.sql-query}", "es": "consulta: {num.sql-query}" }, "c": "note" }]
+    },
+    "again": {
+      "show": ["phone", "lb", "app", "db"],
+      "flows": [{ "trip": ["phone", "lb", "app", "db", "app", "lb", "phone"], "rest": 0.1 }, { "trip": ["phone", "lb", "app", "db", "app", "lb", "phone"], "rest": 0.1, "from": 4 }],
+      "calls": [{ "at": "lb", "t": { "en": "still connected", "es": "sigue abierta" }, "c": "ok" }]
+    },
+    "near": {
+      "show": ["phone", "lb", "app", "db"],
+      "parts": { "phone": { "at": [1.4, 3.4] } },
+      "flows": [{ "trip": ["phone", "lb", "app", "db", "app", "lb", "phone"] }],
+      "calls": [{ "at": "phone", "t": { "en": "road {num.rtt-cross-region}", "es": "camino {num.rtt-cross-region}" }, "c": "ok" }]
+    }
+  }
+}

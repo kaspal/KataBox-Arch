@@ -1,0 +1,173 @@
+{
+ "version": 1,
+ "kind": "weak",
+ "module": "more-people",
+ "title": {
+  "en": "Ready for a million singers",
+  "es": "Listos para un millón de voces"
+ },
+ "line": {
+  "en": "Everything works, and the bill is far too high",
+  "es": "Todo funciona y la factura es altísima"
+ },
+ "ask": {
+  "scene": "look",
+  "body": {
+   "en": "Choirs sign up for a festival, 150 requests a second at most. The page is fast and never fails. It costs {sixteen.cost} a month. Which part is far too large for that?",
+   "es": "Los coros se apuntan a un festival, 150 peticiones por segundo como mucho. La página es rápida y no falla. Cuesta {sixteen.cost} al mes. ¿Qué parte es demasiado grande?"
+  }
+ },
+ "part": "app",
+ "wrong": {
+  "users": {
+   "en": "150 a second is all there is, and that is the busiest minute.",
+   "es": "150 por segundo es todo lo que hay, y es el minuto con más gente."
+  },
+  "lb": {
+   "en": "It costs {sixteen.lb.cost} a month, and it notices when a server stops answering.",
+   "es": "Cuesta {sixteen.lb.cost} al mes, y se da cuenta de si un servidor no contesta."
+  },
+  "db": {
+   "en": "It has little to do as well. But somebody has to remember who is coming.",
+   "es": "También tiene poco que hacer. Pero alguien tiene que recordar quién viene."
+  },
+  "copy": {
+   "en": "It costs {sixteen.copy.cost} a month and waits for one bad day: when the first database breaks.",
+   "es": "Cuesta {sixteen.copy.cost} al mes y espera un mal día: el día en que falle la primera base."
+  }
+ },
+ "found": {
+  "scene": "found",
+  "body": {
+   "en": "The 16 servers take {sixteen.app.cost} of the {sixteen.cost}. In the busiest minute they use {sixteen.app.busy|pct} of what they can do.",
+   "es": "Los 16 servidores se llevan {sixteen.app.cost} de los {sixteen.cost}. En el minuto con más gente usan el {sixteen.app.busy|pct} de lo que pueden."
+  },
+  "metrics": [
+   {
+    "label": {
+     "en": "Servers busy",
+     "es": "Uso servidores"
+    },
+    "from": "sixteen.app.busy|pct",
+    "tone": "bad"
+   },
+   {
+    "label": {
+     "en": "Errors if 1 dies",
+     "es": "Errores si cae 1"
+    },
+    "from": "sixteenb.window.errors",
+    "tone": "ok"
+   },
+   "sixteen.cost bad"
+  ]
+ },
+ "options": [
+  {
+   "t": {
+    "en": "Keep 1 of the 16 servers",
+    "es": "Dejar 1 de los 16 servidores"
+   },
+   "scene": "one",
+   "verdict": "costs",
+   "metrics": [
+    {
+     "label": {
+      "en": "Servers busy",
+      "es": "Uso servidores"
+     },
+     "from": "one.app.busy|pct",
+     "tone": "note"
+    },
+    {
+     "label": {
+      "en": "Errors if 1 dies",
+      "es": "Errores si cae 1"
+     },
+     "from": "oneb.window.errors",
+     "tone": "bad"
+    },
+    "one.cost ok"
+   ],
+   "after": {
+    "en": "One server does all the work without getting tired, for {one.cost} a month. But when it breaks, no choir gets in until somebody comes and repairs it.",
+    "es": "Un servidor hace todo el trabajo sin cansarse, por {one.cost} al mes. Pero si se rompe, no entra ningún coro hasta que alguien lo arregle."
+   }
+  },
+  {
+   "t": {
+    "en": "Give up the copy of the database",
+    "es": "Renunciar a la copia de la base"
+   },
+   "scene": "nocopy",
+   "verdict": "helps",
+   "metrics": [
+    {
+     "label": {
+      "en": "Servers busy",
+      "es": "Uso servidores"
+     },
+     "from": "nocopy.app.busy|pct",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Errors if 1 dies",
+      "es": "Errores si cae 1"
+     },
+     "from": "nocopyb.window.errors",
+     "tone": "ok"
+    },
+    "nocopy.cost bad"
+   ],
+   "after": {
+    "en": "The bill falls a little, and 16 servers go on doing nothing. What you gave up is the part that saves the list of singers when a disk dies.",
+    "es": "La factura baja un poco, y 16 servidores siguen sin hacer nada. Has renunciado justo a lo que salva la lista de cantantes si muere un disco."
+   }
+  },
+  {
+   "t": {
+    "en": "Keep 2 of the 16 servers",
+    "es": "Dejar 2 de los 16 servidores"
+   },
+   "scene": "two",
+   "verdict": "fixed",
+   "metrics": [
+    {
+     "label": {
+      "en": "Servers busy",
+      "es": "Uso servidores"
+     },
+     "from": "two.app.busy|pct",
+     "tone": "note"
+    },
+    {
+     "label": {
+      "en": "Errors if 1 dies",
+      "es": "Errores si cae 1"
+     },
+     "from": "twob.window.errors",
+     "tone": "ok"
+    },
+    "two.cost ok"
+   ],
+   "after": {
+    "en": "Two are still far more than the choirs need. The second one is there for the day the first one breaks. Then it takes everybody, and a moment later nobody notices.",
+    "es": "Dos siguen siendo mucho más de lo que piden los coros. El segundo está para el día en que falle el primero. Entonces atiende a todos, y al momento nadie lo nota."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "what-it-costs",
+   "bigger-or-more"
+  ],
+  "practice": [
+   "monthly-bill",
+   "servers-needed"
+  ],
+  "parts": [
+   "app"
+  ]
+ }
+}

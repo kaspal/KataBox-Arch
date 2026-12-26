@@ -1,0 +1,151 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    3.6
+   ],
+   "people": 3,
+   "name": {
+    "en": "Beekeepers",
+    "es": "Apicultores"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.6,
+    3.6
+   ],
+   "name": {
+    "en": "Hive report",
+    "es": "Informe"
+   }
+  },
+  "wh": {
+   "kind": "warehouse",
+   "at": [
+    7.2,
+    3.6
+   ],
+   "name": {
+    "en": "Query engine",
+    "es": "Motor de consultas"
+   }
+  },
+  "log": {
+   "kind": "lakehouse",
+   "at": [
+    7.2,
+    0
+   ],
+   "name": {
+    "en": "Hive weights",
+    "es": "Pesos"
+   }
+  }
+ },
+ "wires": {
+  "users-app": [],
+  "app-wh": [],
+  "wh-log": []
+ },
+ "states": {
+  "look": {
+   "flows": [
+    "users-app 20 slow",
+    "app-wh 20 slow",
+    "wh-log 200 slow"
+   ]
+  },
+  "found": {
+   "parts": {
+    "log": "hot"
+   },
+   "flows": [
+    "users-app 20 slow",
+    "app-wh 20 slow",
+    "wh-log 200 slow"
+   ],
+   "calls": [
+    {
+     "at": "log",
+     "t": {
+      "en": "a year in one heap",
+      "es": "un año revuelto"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "machines": {
+   "parts": {
+    "log": "hot",
+    "wh": "new"
+   },
+   "flows": [
+    "users-app 20 slow",
+    "app-wh 20 slow",
+    "wh-log 200 slow"
+   ],
+   "calls": [
+    {
+     "at": "log",
+     "t": {
+      "en": "still all of it",
+      "es": "sigue entero"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "servers": {
+   "parts": {
+    "log": "hot",
+    "app": {
+     "mood": "new",
+     "name": {
+      "en": "6 servers",
+      "es": "6 servidores"
+     }
+    }
+   },
+   "flows": [
+    "users-app 20 slow",
+    "app-wh 20 slow",
+    "wh-log 200 slow"
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "still waiting",
+      "es": "sigue esperando"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "days": {
+   "parts": {
+    "log": "new"
+   },
+   "flows": [
+    "users-app 20",
+    "app-wh 20",
+    "wh-log 20"
+   ],
+   "calls": [
+    {
+     "at": "log",
+     "t": {
+      "en": "only today's",
+      "es": "solo el de hoy"
+     },
+     "c": "ok"
+    }
+   ]
+  }
+ }
+}

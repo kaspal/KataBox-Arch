@@ -1,0 +1,165 @@
+{
+ "version": 1,
+ "kind": "weak",
+ "module": "when-things-break",
+ "title": {
+  "en": "No tent for Easter",
+  "es": "Sin tienda en Semana Santa"
+ },
+ "line": {
+  "en": "One machine breaks, and every campsite is offline",
+  "es": "Se rompe una máquina y no hay reservas en ningún camping"
+ },
+ "ask": {
+  "scene": "look",
+  "body": {
+   "en": "The week before Easter, one machine broke. From that second nobody could book a pitch, or even look for one. Which part is alone and cannot simply be replaced?",
+   "es": "Justo antes de Semana Santa se rompió una máquina. Desde ese segundo nadie pudo reservar en un camping, ni siquiera mirar. ¿Qué parte está sola y no se cambia sin más?"
+  }
+ },
+ "part": "db",
+ "wrong": {
+  "users": {
+   "en": "If one of them gives up, the others can still book.",
+   "es": "Si uno se rinde, los demás pueden seguir reservando."
+  },
+  "lb": {
+   "en": "It is alone too. But it only hands requests on and knows nothing by heart, so a new one is quickly put there.",
+   "es": "También está solo. Pero solo pasa peticiones y no guarda nada: poner otro en su sitio es rápido."
+  },
+  "app": {
+   "en": "There are two. When one breaks, the other takes its work.",
+   "es": "Hay dos. Si uno se rompe, el otro hace su trabajo."
+  }
+ },
+ "found": {
+  "scene": "found",
+  "body": {
+   "en": "Every free pitch and every booking stand in this one database. When it dies, two healthy servers have nobody to ask.",
+   "es": "Cada plaza libre y cada reserva están en esta única base. Cuando muere, dos servidores sanos no tienen a quién preguntar."
+  },
+  "metrics": [
+   {
+    "label": {
+     "en": "Searches fail",
+     "es": "Fallan búsquedas"
+    },
+    "from": "alone.browse.errors",
+    "tone": "bad"
+   },
+   {
+    "label": {
+     "en": "Bookings fail",
+     "es": "Fallan reservas"
+    },
+    "from": "alone.book.errors",
+    "tone": "bad"
+   },
+   "alone.cost note"
+  ]
+ },
+ "options": [
+  {
+   "t": {
+    "en": "6 servers instead of 2",
+    "es": "6 servidores en vez de 2"
+   },
+   "scene": "servers",
+   "verdict": "same",
+   "metrics": [
+    {
+     "label": {
+      "en": "Searches fail",
+      "es": "Fallan búsquedas"
+     },
+     "from": "servers.browse.errors",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Bookings fail",
+      "es": "Fallan reservas"
+     },
+     "from": "servers.book.errors",
+     "tone": "bad"
+    },
+    "servers.cost bad"
+   ],
+   "after": {
+    "en": "Six servers now ask a database that does not answer. The part that had a stand-in got more of them, and the lonely one is still alone.",
+    "es": "Ahora seis servidores preguntan a una base que no contesta. Lo que ya tenía repuesto recibe más, y lo que estaba solo sigue solo."
+   }
+  },
+  {
+   "t": {
+    "en": "A second database that listens along",
+    "es": "Una segunda base que vaya copiando"
+   },
+   "scene": "pair",
+   "verdict": "fixed",
+   "metrics": [
+    {
+     "label": {
+      "en": "Searches fail",
+      "es": "Fallan búsquedas"
+     },
+     "from": "pair.browse.errors",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Bookings fail",
+      "es": "Fallan reservas"
+     },
+     "from": "pair.book.errors",
+     "tone": "warn"
+    },
+    "pair.cost warn"
+   ],
+   "after": {
+    "en": "It has every booking and can answer searches at once. After 30 s it takes over completely. Until then bookings fail, and after that Easter goes on.",
+    "es": "Tiene cada reserva y responde búsquedas enseguida. A los 30 s toma el mando del todo. Hasta entonces fallan las reservas; después, todo sigue."
+   }
+  },
+  {
+   "t": {
+    "en": "A cache for the pages with free pitches",
+    "es": "Una caché para las páginas con plazas"
+   },
+   "scene": "cache",
+   "verdict": "helps",
+   "metrics": [
+    {
+     "label": {
+      "en": "Searches fail",
+      "es": "Fallan búsquedas"
+     },
+     "from": "cache.browse.errors",
+     "tone": "warn"
+    },
+    {
+     "label": {
+      "en": "Bookings fail",
+      "es": "Fallan reservas"
+     },
+     "from": "cache.book.errors",
+     "tone": "bad"
+    },
+    "cache.cost note"
+   ],
+   "after": {
+    "en": "Many people can go on looking, because their page is still in memory. But nobody can book, and the copies run out one after another.",
+    "es": "Mucha gente puede seguir mirando, porque su página está en memoria. Pero nadie puede reservar, y las copias van caducando una tras otra."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "spare-parts",
+   "replicas"
+  ],
+  "parts": [
+   "sql"
+  ]
+ }
+}

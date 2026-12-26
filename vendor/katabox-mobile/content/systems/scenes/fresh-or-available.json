@@ -1,0 +1,521 @@
+{
+ "parts": {
+  "lucia": {
+   "kind": "client",
+   "at": [
+    0,
+    0
+   ],
+   "name": {
+    "en": "Lucía",
+    "es": "Lucía"
+   }
+  },
+  "qm": {
+   "kind": "app",
+   "at": [
+    3.6,
+    0
+   ],
+   "name": {
+    "en": "Cash machine",
+    "es": "Cajero"
+   },
+   "gl": "card"
+  },
+  "da": {
+   "kind": "sql",
+   "at": [
+    7.2,
+    0
+   ],
+   "name": {
+    "en": "Quito",
+    "es": "Quito"
+   }
+  },
+  "cab": {
+   "kind": "external",
+   "at": [
+    7.2,
+    3.4
+   ],
+   "name": {
+    "en": "Cable",
+    "es": "Cable"
+   },
+   "size": 0.7
+  },
+  "teo": {
+   "kind": "client",
+   "at": [
+    0,
+    6.8
+   ],
+   "name": {
+    "en": "Teo",
+    "es": "Teo"
+   }
+  },
+  "cm": {
+   "kind": "app",
+   "at": [
+    3.6,
+    6.8
+   ],
+   "name": {
+    "en": "Cash machine",
+    "es": "Cajero"
+   },
+   "gl": "card"
+  },
+  "dc": {
+   "kind": "sql",
+   "at": [
+    7.2,
+    6.8
+   ],
+   "name": {
+    "en": "Cuenca",
+    "es": "Cuenca"
+   }
+  }
+ },
+ "wires": {
+  "lucia-qm": [],
+  "qm-da": [],
+  "da-cab": [],
+  "cab-dc": [],
+  "teo-cm": [],
+  "cm-dc": []
+ },
+ "states": {
+  "same": {
+   "parts": {
+    "lucia": {
+     "people": 1
+    },
+    "teo": {
+     "people": 1
+    }
+   },
+   "wires": [
+    "lucia-qm",
+    "qm-da",
+    "teo-cm",
+    "cm-dc",
+    "da-cab",
+    "cab-dc"
+   ],
+   "flows": [
+    "da-cab 12 copy",
+    "cab-dc 12 copy",
+    "lucia-qm 6",
+    "qm-da 6"
+   ],
+   "calls": [
+    {
+     "at": "da",
+     "t": {
+      "en": "60",
+      "es": "60"
+     },
+     "c": "note"
+    },
+    {
+     "at": "dc",
+     "t": {
+      "en": "60",
+      "es": "60"
+     },
+     "c": "note"
+    }
+   ]
+  },
+  "ask": {
+   "parts": {
+    "lucia": {
+     "people": 1
+    },
+    "teo": {
+     "people": 1
+    }
+   },
+   "wires": [
+    "lucia-qm",
+    "qm-da",
+    "teo-cm",
+    "cm-dc",
+    "da-cab",
+    "cab-dc"
+   ],
+   "flows": [
+    {
+     "trip": [
+      "teo",
+      "cm",
+      "dc",
+      "cab",
+      "da",
+      "cab",
+      "dc",
+      "cm",
+      "teo"
+     ],
+     "stay": {
+      "cm": 0.2,
+      "dc": 0.2,
+      "cab": 0.1,
+      "da": 0.8
+     }
+    }
+   ],
+   "calls": [
+    {
+     "at": "da",
+     "t": {
+      "en": "100",
+      "es": "100"
+     },
+     "c": "ok"
+    },
+    {
+     "at": "dc",
+     "t": {
+      "en": "100",
+      "es": "100"
+     },
+     "c": "ok"
+    },
+    {
+     "at": "teo",
+     "t": {
+      "en": "pays in 40",
+      "es": "ingresa 40"
+     },
+     "c": "note"
+    }
+   ]
+  },
+  "cut": {
+   "parts": {
+    "lucia": {
+     "people": 1
+    },
+    "teo": {
+     "people": 1
+    },
+    "cab": "down"
+   },
+   "wires": [
+    "lucia-qm",
+    "qm-da",
+    "teo-cm",
+    "cm-dc",
+    "da-cab dim",
+    "cab-dc dim"
+   ],
+   "flows": [
+    {
+     "trip": [
+      "lucia",
+      "qm",
+      "da",
+      "qm",
+      "lucia"
+     ],
+     "stay": {
+      "qm": 0.2,
+      "da": 0.6
+     }
+    }
+   ],
+   "calls": [
+    {
+     "at": "da",
+     "t": {
+      "en": "40",
+      "es": "40"
+     },
+     "c": "ok"
+    },
+    {
+     "at": "cab",
+     "t": {
+      "en": "cut",
+      "es": "cortado"
+     },
+     "c": "bad"
+    },
+    {
+     "at": "lucia",
+     "t": {
+      "en": "takes out 60",
+      "es": "saca 60"
+     },
+     "c": "note"
+    }
+   ]
+  },
+  "blind": {
+   "parts": {
+    "lucia": {
+     "people": 1
+    },
+    "teo": {
+     "people": 1
+    },
+    "cab": "down"
+   },
+   "wires": [
+    "lucia-qm",
+    "qm-da",
+    "teo-cm",
+    "cm-dc",
+    "da-cab dim",
+    "cab-dc dim"
+   ],
+   "flows": [
+    "da-cab 12 fail",
+    "teo-cm 6",
+    "cm-dc 6"
+   ],
+   "calls": [
+    {
+     "at": "da",
+     "t": {
+      "en": "40",
+      "es": "40"
+     },
+     "c": "ok"
+    },
+    {
+     "at": "cab",
+     "t": {
+      "en": "no news",
+      "es": "sin noticias"
+     },
+     "c": "bad"
+    },
+    {
+     "at": "dc",
+     "t": {
+      "en": "still 100",
+      "es": "aún 100"
+     },
+     "c": "warn"
+    }
+   ]
+  },
+  "refuse": {
+   "parts": {
+    "lucia": {
+     "people": 1
+    },
+    "teo": {
+     "people": 1
+    },
+    "cab": "down"
+   },
+   "wires": [
+    "lucia-qm",
+    "qm-da",
+    "teo-cm",
+    "cm-dc",
+    "da-cab dim",
+    "cab-dc dim"
+   ],
+   "flows": [
+    "teo-cm 40 fail",
+    "lucia-qm 6",
+    "qm-da 6"
+   ],
+   "calls": [
+    {
+     "at": "teo",
+     "t": {
+      "en": "no money",
+      "es": "sin dinero"
+     },
+     "c": "bad"
+    },
+    {
+     "at": "cm",
+     "t": {
+      "en": "cannot check",
+      "es": "no lo sabe"
+     },
+     "c": "warn"
+    },
+    {
+     "at": "dc",
+     "t": {
+      "en": "100",
+      "es": "100"
+     },
+     "c": "note"
+    }
+   ]
+  },
+  "pay": {
+   "parts": {
+    "lucia": {
+     "people": 1
+    },
+    "teo": {
+     "people": 1
+    },
+    "cab": "down"
+   },
+   "wires": [
+    "lucia-qm",
+    "qm-da",
+    "teo-cm",
+    "cm-dc",
+    "da-cab dim",
+    "cab-dc dim"
+   ],
+   "flows": [
+    {
+     "trip": [
+      "teo",
+      "cm",
+      "dc",
+      "cm",
+      "teo"
+     ],
+     "stay": {
+      "cm": 0.2,
+      "dc": 0.6
+     }
+    }
+   ],
+   "calls": [
+    {
+     "at": "da",
+     "t": {
+      "en": "40",
+      "es": "40"
+     },
+     "c": "note"
+    },
+    {
+     "at": "dc",
+     "t": {
+      "en": "20",
+      "es": "20"
+     },
+     "c": "note"
+    },
+    {
+     "at": "teo",
+     "t": {
+      "en": "takes out 80",
+      "es": "saca 80"
+     },
+     "c": "warn"
+    }
+   ]
+  },
+  "heal": {
+   "parts": {
+    "lucia": {
+     "people": 1
+    },
+    "teo": {
+     "people": 1
+    }
+   },
+   "wires": [
+    "lucia-qm",
+    "qm-da",
+    "teo-cm",
+    "cm-dc",
+    "da-cab",
+    "cab-dc"
+   ],
+   "flows": [
+    "da-cab 12 copy",
+    "cab-dc 12 copy",
+    "cab-dc 12 copy back orange",
+    "da-cab 12 copy back orange"
+   ],
+   "calls": [
+    {
+     "at": "da",
+     "t": {
+      "en": "60 out",
+      "es": "salen 60"
+     },
+     "c": "note"
+    },
+    {
+     "at": "dc",
+     "t": {
+      "en": "80 out",
+      "es": "salen 80"
+     },
+     "c": "note"
+    },
+    {
+     "at": "cab",
+     "t": {
+      "en": "40 missing",
+      "es": "faltan 40"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "limit": {
+   "parts": {
+    "lucia": {
+     "people": 1
+    },
+    "teo": {
+     "people": 1
+    },
+    "cab": "down"
+   },
+   "wires": [
+    "lucia-qm",
+    "qm-da",
+    "teo-cm",
+    "cm-dc",
+    "da-cab dim",
+    "cab-dc dim"
+   ],
+   "flows": [
+    "teo-cm 12",
+    "cm-dc 12"
+   ],
+   "calls": [
+    {
+     "at": "cm",
+     "t": {
+      "en": "up to 20",
+      "es": "hasta 20"
+     },
+     "c": "ok"
+    },
+    {
+     "at": "dc",
+     "t": {
+      "en": "100, 10:02",
+      "es": "100, 10:02"
+     },
+     "c": "note"
+    },
+    {
+     "at": "cab",
+     "t": {
+      "en": "cut",
+      "es": "cortado"
+     },
+     "c": "bad"
+    }
+   ]
+  }
+ },
+ "full": 60
+}

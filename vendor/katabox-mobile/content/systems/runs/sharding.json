@@ -1,0 +1,35 @@
+{
+  "about": "A running app on Sunday morning: 3,500 requests a second, 80% save a run and 20% open a runner's page. Both take 40 ms in the database. Then the same data cut into 4 pieces by the runner's name. On the day of the marathon there are 6,500 requests a second, 65% open a page, and most of those pages belong to one runner. Again with 4 pieces, with 8 pieces, and with 4 pieces and a cache that keeps a page for 30 s.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "sunday": {"peak_rps":3500,"duration_s":60,"request_types":[{"id":"save","share":0.8,"route":["edge?","compute","datastore:write"],"key_space":200000},{"id":"page","share":0.2,"route":["edge?","compute","cache?","datastore"],"key_space":200000}]},
+    "marathon": {"peak_rps":6500,"duration_s":60,"request_types":[{"id":"save","share":0.35,"route":["edge?","compute","datastore:write"],"key_space":200000},{"id":"page","share":0.65,"route":["edge?","compute","cache?","datastore"],"key_space":200000,"key_skew":{"zipf":2}}]}
+  },
+  "runs": {
+    "one": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=12","db":"sql:postgresql service_ms=40"},"wires":["client>app:http","app>db:query"]},
+      "traffic": "sunday",
+      "result": {"p50":254.2,"p95":342.1,"p99":417.1,"errors":0.4441,"rps":1943,"cost":1100,"types":{"save":{"p50":254.2,"p95":342.1,"p99":417.1,"errors":0.4439,"requests":167600},"page":{"p50":254.2,"p95":342.1,"p99":417.1,"errors":0.445,"requests":42090}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.6793,"queue":0,"drops":0,"rps":3495,"cost":840},"db":{"busy":0.9996,"queue":400,"drops":93140,"rps":1943,"cost":260}}}
+    },
+    "four": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=12","db":"sql:postgresql service_ms=40 shards=4"},"wires":["client>app:http","app>db:query"]},
+      "traffic": "sunday",
+      "result": {"p50":49.14,"p95":134.9,"p99":208.5,"errors":0,"rps":3495,"cost":1880,"types":{"save":{"p50":49.14,"p95":134.9,"p99":208.5,"errors":0,"requests":167600},"page":{"p50":49.14,"p95":134.9,"p99":212.7,"errors":0,"requests":42090}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.2673,"queue":0,"drops":0,"rps":3495,"cost":840},"db":{"busy":0.4506,"queue":0,"drops":0,"rps":3495,"cost":1040}}}
+    },
+    "star": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=12","db":"sql:postgresql service_ms=40 shards=4"},"wires":["client>app:http","app>db:query"]},
+      "traffic": "marathon",
+      "result": {"p50":74.47,"p95":161.2,"p99":234.9,"errors":0.2059,"rps":5158,"cost":1880,"types":{"save":{"p50":57.57,"p95":151.9,"p99":221.3,"errors":0.1019,"requests":136100},"page":{"p50":82.22,"p95":167.7,"p99":244.3,"errors":0.2617,"requests":253600}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.534,"queue":0,"drops":0,"rps":6496,"cost":840},"db":{"busy":0.6651,"queue":105.3,"drops":80260,"rps":5158,"cost":1040}}}
+    },
+    "eight": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=12","db":"sql:postgresql service_ms=40 shards=8"},"wires":["client>app:http","app>db:query"]},
+      "traffic": "marathon",
+      "result": {"p50":59.9,"p95":146,"p99":221.3,"errors":0.1491,"rps":5527,"cost":2920,"types":{"save":{"p50":52.14,"p95":140.3,"p99":212.7,"errors":0.04176,"requests":136100},"page":{"p50":63.56,"p95":148.9,"p99":225.7,"errors":0.2068,"requests":253600}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.4926,"queue":0,"drops":0,"rps":6496,"cost":840},"db":{"busy":0.3566,"queue":49.4,"drops":58130,"rps":5527,"cost":2080}}}
+    },
+    "cached": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=12","cache":"cache:redis ttl_s=30","db":"sql:postgresql service_ms=40 shards=4"},"wires":["client>app:http","app>cache:query","app>db:query"]},
+      "traffic": "marathon",
+      "result": {"p50":10.49,"p95":94.45,"p99":161.2,"errors":0,"rps":6496,"cost":1904,"stale_rate":0.07038,"types":{"save":{"p50":49.14,"p95":134.9,"p99":208.5,"errors":0,"requests":136100},"page":{"p50":7.638,"p95":16.21,"p99":25.06,"errors":0,"requests":253600}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.2147,"queue":0,"drops":0,"rps":6496,"cost":840},"cache":{"busy":0.04561,"queue":3.9,"drops":0,"rps":4227,"cost":24.4},"db":{"busy":0.2953,"queue":0,"drops":0,"rps":2288,"cost":1040}}}
+    }
+  }
+}

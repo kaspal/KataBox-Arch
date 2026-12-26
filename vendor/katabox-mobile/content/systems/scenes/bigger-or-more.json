@@ -1,0 +1,26 @@
+{
+  "parts": {
+    "users": {"kind":"client","at":[2.3,0],"name":{"en":"Players","es":"Jugadores"}},
+    "lb": {"kind":"lb","at":[2.3,3.4]},
+    "s1": {"kind":"app","at":[0,7],"name":"","size":0.9},
+    "s2": {"kind":"app","at":[2.3,7],"name":"","size":0.9},
+    "s3": {"kind":"app","at":[4.6,7],"name":"","size":0.9}
+  },
+  "wires": {
+    "users-lb": [],
+    "users-s2": [],
+    "lb-s1": [[2.3,5.3],[0,5.3]],
+    "lb-s2": [],
+    "lb-s3": [[2.3,5.3],[4.6,5.3]]
+  },
+  "states": {
+    "small": {"show":["users","s2"],"parts":{"users":{"people":9},"s2":{"at":[2.3,4],"size":0.85,"name":{"en":"Game server","es":"Servidor"},"mood":"hot"}},"wires":["users-s2"],"flows":["users-s2 200","users-s2 100 fail"],"queues":{"s2":9},"calls":[{"at":"s2","t":{"en":"{small.s2.busy} busy","es":"{small.s2.busy} ocupado"},"c":"bad"}]},
+    "big": {"show":["users","s2"],"parts":{"users":{"people":9},"s2":{"at":[2.3,4],"size":1.35,"name":{"en":"Game server","es":"Servidor"}}},"wires":["users-s2"],"flows":["users-s2 300"],"calls":[{"at":"s2","t":{"en":"{big.s2.busy} busy","es":"{big.s2.busy} ocupado"},"c":"ok"}]},
+    "ladder": {"show":["s1","s2","s3"],"parts":{"s1":{"at":[0,4],"size":0.7,"name":{"en":"2 cores","es":"2 núcleos"}},"s2":{"at":[2.2,4],"size":1.15,"name":{"en":"8 cores","es":"8 núcleos"}},"s3":{"at":[5.4,4],"size":2,"name":{"en":"96 cores","es":"96 núcleos"}}},"wires":[],"calls":[{"at":"s1","t":{"en":"{price2}","es":"{price2}"},"c":"note"},{"at":"s2","t":{"en":"{price8}","es":"{price8}"},"c":"note"},{"at":"s3","t":{"en":"{price96}","es":"{price96}"},"c":"warn"}]},
+    "update": {"show":["users","s2"],"parts":{"users":{"people":9},"s2":{"at":[2.3,4],"size":1.35,"name":{"en":"Game server","es":"Servidor"}}},"wires":["users-s2"],"flows":["users-s2 300"],"calls":[{"at":"s2","t":{"en":"needs an update","es":"hay que actualizar"},"c":"note"}]},
+    "gone": {"show":["users","s2"],"parts":{"users":{"people":9},"s2":{"at":[2.3,4],"size":1.35,"name":{"en":"Game server","es":"Servidor"},"mood":"down"}},"wires":["users-s2"],"flows":["users-s2 300 fail"],"calls":[{"at":"s2","t":{"en":"restarting","es":"reiniciando"},"c":"bad"}]},
+    "three": {"show":["users","lb","s1","s2","s3"],"parts":{"users":{"people":9},"s1":{"name":{"en":"Server A","es":"Servidor A"}},"s2":{"name":{"en":"Server B","es":"Servidor B"}},"s3":{"name":{"en":"Server C","es":"Servidor C"}}},"wires":["users-lb","lb-s1","lb-s2","lb-s3"],"flows":["users-lb 300","lb-s1 100","lb-s2 100","lb-s3 100"],"calls":[{"at":"s3","t":{"en":"{three.s3.busy} busy","es":"{three.s3.busy} ocupado"},"c":"ok"}]},
+    "lost": {"show":["users","lb","s1","s2","s3"],"parts":{"users":{"people":9},"s1":{"name":{"en":"Server A","es":"Servidor A"},"mood":"down"},"s2":{"name":{"en":"Server B","es":"Servidor B"}},"s3":{"name":{"en":"Server C","es":"Servidor C"}}},"wires":["users-lb","lb-s1 dim","lb-s2","lb-s3"],"flows":["users-lb 300","lb-s2 150","lb-s3 150"],"calls":[{"at":"s1","t":{"en":"stopped","es":"parado"},"c":"note"},{"at":"s3","t":{"en":"{lost.window.s3.busy} busy","es":"{lost.window.s3.busy} ocupado"},"c":"ok"}]},
+    "memory": {"show":["users","lb","s1","s2","s3"],"parts":{"users":{"people":1,"name":{"en":"One player","es":"Una persona"}},"s1":{"name":{"en":"Server A","es":"Servidor A"}},"s2":{"name":{"en":"Server B","es":"Servidor B"},"mood":"faint"},"s3":{"name":{"en":"Server C","es":"Servidor C"}}},"wires":["users-lb","lb-s1","lb-s2 dim","lb-s3"],"flows":[{"trip":["users","lb","s3","lb","users"],"stay":{"s3":0.9}}],"calls":[{"at":"s1","t":{"en":"80 points","es":"80 puntos"},"c":"ok"},{"at":"s3","t":{"en":"who are you?","es":"¿quién eres?"},"c":"warn"}]}
+  }
+}

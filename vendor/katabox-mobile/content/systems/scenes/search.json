@@ -1,0 +1,50 @@
+{
+  "parts": {
+    "cook": { "kind": "client", "at": [0, 0], "name": { "en": "Cooks", "es": "Cocineros" } },
+    "app": { "kind": "app", "at": [3.6, 0], "name": { "en": "Recipe site", "es": "Web de recetas" } },
+    "db": { "kind": "sql", "at": [7.2, 0], "name": { "en": "Recipes", "es": "Recetas" } },
+    "index": { "kind": "search", "at": [3.6, 3.6], "name": { "en": "Index", "es": "Índice" } },
+    "feed": { "kind": "stream", "at": [7.2, 3.6], "size": 0.85, "name": { "en": "Changes", "es": "Cambios" } },
+    "wa": { "kind": "search", "at": [3.4, 0], "size": 0.8, "name": { "en": "pumpkin", "es": "calabaza" } },
+    "wb": { "kind": "search", "at": [3.4, 6.4], "size": 0.8, "name": { "en": "soup", "es": "sopa" } },
+    "da": { "kind": "object", "gl": "notes", "f": "sand", "at": [7, 0], "size": 0.8, "name": { "en": "Pie", "es": "Tarta" } },
+    "dm": { "kind": "object", "gl": "notes", "f": "sand", "at": [7, 3.2], "size": 0.8, "name": { "en": "Pumpkin soup", "es": "Sopa de calabaza" } },
+    "pa": { "kind": "object", "gl": "notes", "f": "sand", "at": [0, 4], "size": 0.8, "name": { "en": "Lentil stew", "es": "Lentejas" } },
+    "pb": { "kind": "object", "gl": "notes", "f": "sand", "at": [3.6, 4], "size": 0.8, "name": { "en": "Apple cake", "es": "Bizcocho" } },
+    "pc": { "kind": "object", "gl": "notes", "f": "sand", "at": [7.2, 4], "size": 0.8, "name": { "en": "Pumpkin soup", "es": "Sopa de calabaza" } },
+    "dz": { "kind": "object", "gl": "notes", "f": "sand", "at": [7, 6.4], "size": 0.8, "name": { "en": "Onion", "es": "Cebolla" } }
+  },
+  "wires": {
+    "db-pa": [[7.2, 2.1], [0, 2.1]], "db-pb": [[7.2, 2.1], [3.6, 2.1]], "db-pc": [],
+    "cook-app": [], "app-db": [], "app-index": [], "db-feed": [], "feed-index": [],
+    "cook-wa": [[0, 0]], "cook-wb": [[0, 6.4]],
+    "wa-da": [], "wa-dm": [[5.1, 0], [5.1, 3.2]], "wb-dm": [[5.1, 6.4], [5.1, 3.2]], "wb-dz": []
+  },
+  "states": {
+    "scan": { "show": ["cook", "app", "db", "pa", "pb", "pc"], "parts": { "db": "hot", "cook": { "people": 7 } },
+      "flows": ["cook-app 7 slow", "app-db 7 slow", "db-pa 40 ask yellow", "db-pb 40 ask yellow", "db-pc 40 ask yellow"],
+      "calls": [{ "at": "db", "t": { "en": "reads them all", "es": "las lee todas" }, "c": "bad" }] },
+    "words": { "show": ["cook", "wa", "wb", "da", "dm", "dz"], "parts": { "cook": { "at": [0, 3.2] } },
+      "wires": ["cook-wa", "cook-wb", "wa-da", "wa-dm", "wb-dm", "wb-dz"],
+      "flows": ["cook-wa 4 ask", "cook-wb 4 ask", "wa-da 4 ask yellow", "wa-dm 4 ask yellow", "wb-dm 4 ask yellow", "wb-dz 4 ask yellow"],
+      "calls": [{ "at": "dm", "t": { "en": "in both lists", "es": "en ambas" }, "c": "ok" }] },
+    "rare": { "show": ["wa", "wb", "da", "dm", "dz"], "wires": ["wa-da", "wa-dm", "wb-dm dim", "wb-dz dim"], "parts": { "wb": "faint" },
+      "flows": ["wa-da 7 ask yellow big", "wa-dm 7 ask yellow big"],
+      "calls": [{ "at": "dm", "t": { "en": "first", "es": "primera" }, "c": "ok" }, { "at": "da", "t": { "en": "second", "es": "segunda" }, "c": "note" }, { "at": "dz", "t": { "en": "third", "es": "tercera" }, "c": "note" }] },
+    "fast": { "show": ["cook", "app", "db", "index"], "parts": { "cook": { "people": 7 }, "index": "new" },
+      "flows": ["cook-app 7", "app-index 7"],
+      "calls": [{ "at": "index", "t": { "en": "{found.index.busy} busy", "es": "{found.index.busy} ocupado" }, "c": "ok" }] },
+    "saved": { "show": ["cook", "app", "db", "index"], "parts": { "cook": { "people": 1, "name": { "en": "Marta", "es": "Marta" } } },
+      "flows": [{ "trip": ["cook", "app", "db", "app", "cook"], "stay": { "db": 0.9 }, "f": "orange" }],
+      "calls": [{ "at": "db", "t": { "en": "+ Marta's soup", "es": "+ sopa de Marta" }, "c": "ok" }] },
+    "late": { "show": ["cook", "app", "db", "index"], "parts": { "cook": { "people": 1, "name": { "en": "Marta", "es": "Marta" } } },
+      "flows": [{ "trip": ["cook", "app", "index", "app", "cook"], "stay": { "index": 0.9 } }],
+      "calls": [{ "at": "db", "t": { "en": "has her soup", "es": "tiene su sopa" }, "c": "ok" }, { "at": "index", "t": { "en": "not yet", "es": "todavía no" }, "c": "warn" }] },
+    "twice": { "show": ["app", "db", "index"], "parts": { "index": "empty" },
+      "flows": ["app-db 6 copy", "app-index 6 fail"],
+      "calls": [{ "at": "db", "t": { "en": "saved", "es": "guardada" }, "c": "ok" }, { "at": "index", "t": { "en": "never hears of it", "es": "nunca se entera" }, "c": "bad" }] },
+    "follow": { "show": ["cook", "app", "db", "feed", "index"], "parts": { "feed": { "items": 5 } },
+      "flows": ["cook-app 7", "app-index 7", "app-db 3 copy", "db-feed 3 copy", "feed-index 3 copy"],
+      "calls": [{ "at": "feed", "t": { "en": "nothing skipped", "es": "sin saltarse nada" }, "c": "ok" }] }
+  }
+}

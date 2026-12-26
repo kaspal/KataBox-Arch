@@ -1,0 +1,141 @@
+{
+ "version": 1,
+ "kind": "finish",
+ "module": "when-things-break",
+ "title": {
+  "en": "Seats in the front row",
+  "es": "Asientos en primera fila"
+ },
+ "line": {
+  "en": "One robot pushes in front of the families",
+  "es": "Un robot se cuela delante de las familias"
+ },
+ "notes": "Idea of Arch's problem seat-holds and of the lesson rate-limiting. The robot uses one key; with many it would need more than this.",
+ "ask": {
+  "scene": "ask",
+  "body": {
+   "en": "Tickets for the Christmas play. A robot asks for the free seats thousands of times a second, and most families get nothing. Who should stand at the door?",
+   "es": "Entradas para la función de Navidad. Un robot pide los asientos libres miles de veces por segundo y casi ninguna familia entra. ¿A quién pones en la puerta?"
+  },
+  "metrics": [
+   {
+    "label": {
+     "en": "Families lost",
+     "es": "Familias fuera"
+    },
+    "from": "ask.family.errors",
+    "tone": "bad"
+   },
+   "ask.family.p50 bad",
+   {
+    "label": {
+     "en": "Database asks",
+     "es": "Consultas"
+    },
+    "from": "ask.db.rps",
+    "tone": "bad"
+   }
+  ]
+ },
+ "options": [
+  {
+   "part": "cdn",
+   "scene": "cdn",
+   "verdict": "same",
+   "metrics": [
+    {
+     "label": {
+      "en": "Families lost",
+      "es": "Familias fuera"
+     },
+     "from": "cdn.family.errors",
+     "tone": "bad"
+    },
+    "cdn.family.p50 bad",
+    {
+     "label": {
+      "en": "Database asks",
+      "es": "Consultas"
+     },
+     "from": "cdn.db.rps",
+     "tone": "bad"
+    }
+   ],
+   "after": {
+    "en": "It hands out copies of what stays the same. Which seats are free changes all the time, so every ask still goes through.",
+    "es": "Reparte copias de lo que no cambia. Los asientos libres cambian sin parar, así que todas las consultas siguen pasando."
+   }
+  },
+  {
+   "part": "ratelimit",
+   "scene": "limit",
+   "verdict": "fits",
+   "metrics": [
+    {
+     "label": {
+      "en": "Families lost",
+      "es": "Familias fuera"
+     },
+     "from": "limit.family.errors",
+     "tone": "ok"
+    },
+    "limit.family.p50 ok",
+    {
+     "label": {
+      "en": "Database asks",
+      "es": "Consultas"
+     },
+     "from": "limit.db.rps",
+     "tone": "ok"
+    }
+   ],
+   "after": {
+    "en": "Five asks a second are plenty for a family. The robot gets no more than that either, and the database has time again.",
+    "es": "A una familia le sobran cinco consultas por segundo. El robot tampoco recibe más, y la base vuelve a tener tiempo."
+   }
+  },
+  {
+   "part": "lb",
+   "scene": "lb",
+   "verdict": "same",
+   "metrics": [
+    {
+     "label": {
+      "en": "Families lost",
+      "es": "Familias fuera"
+     },
+     "from": "lb.family.errors",
+     "tone": "bad"
+    },
+    "lb.family.p50 bad",
+    {
+     "label": {
+      "en": "Database asks",
+      "es": "Consultas"
+     },
+     "from": "lb.db.rps",
+     "tone": "bad"
+    }
+   ],
+   "after": {
+    "en": "It does not look at who is asking. For each ask of a family it lets some twenty of the robot through.",
+    "es": "No mira quién pregunta. Por cada consulta de una familia deja pasar unas veinte del robot."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "rate-limiting",
+   "defending-the-door"
+  ],
+  "practice": [
+   "no-rate-limiter",
+   "parade-map"
+  ],
+  "parts": [
+   "ratelimit",
+   "cdn",
+   "lb"
+  ]
+ }
+}

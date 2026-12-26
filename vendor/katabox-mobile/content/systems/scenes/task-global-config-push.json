@@ -1,0 +1,234 @@
+{
+ "parts": {
+  "flags": {
+   "kind": "config",
+   "at": [
+    0,
+    3.7
+   ],
+   "name": {
+    "en": "Settings",
+    "es": "Ajustes"
+   }
+  },
+  "us": {
+   "kind": "app",
+   "at": [
+    3.7,
+    0
+   ],
+   "name": {
+    "en": "Montreal",
+    "es": "Montreal"
+   }
+  },
+  "eu": {
+   "kind": "app",
+   "at": [
+    3.7,
+    3.7
+   ],
+   "name": {
+    "en": "Porto",
+    "es": "Oporto"
+   }
+  },
+  "ap": {
+   "kind": "app",
+   "at": [
+    3.7,
+    7.4
+   ],
+   "name": {
+    "en": "Seoul",
+    "es": "Seúl"
+   }
+  },
+  "uus": {
+   "kind": "client",
+   "at": [
+    7.4,
+    0
+   ],
+   "people": 4,
+   "name": {
+    "en": "Riders",
+    "es": "Ciclistas"
+   }
+  },
+  "ueu": {
+   "kind": "client",
+   "at": [
+    7.4,
+    3.7
+   ],
+   "people": 4,
+   "name": {
+    "en": "Riders",
+    "es": "Ciclistas"
+   }
+  },
+  "uap": {
+   "kind": "client",
+   "at": [
+    7.4,
+    7.4
+   ],
+   "people": 4,
+   "name": {
+    "en": "Riders",
+    "es": "Ciclistas"
+   }
+  }
+ },
+ "wires": {
+  "flags-us": [
+   [
+    0,
+    0
+   ]
+  ],
+  "flags-eu": [],
+  "flags-ap": [
+   [
+    0,
+    7.4
+   ]
+  ],
+  "uus-us": [],
+  "ueu-eu": [],
+  "uap-ap": []
+ },
+ "states": {
+  "trouble": {
+   "parts": {
+    "flags": "hot"
+   },
+   "flows": [
+    "flags-us 40 copy red",
+    "flags-eu 40 copy red",
+    "flags-ap 40 copy red",
+    "uus-us 250",
+    "uus-us 250 fail",
+    "ueu-eu 250",
+    "ueu-eu 250 fail",
+    "uap-ap 250",
+    "uap-ap 250 fail"
+   ],
+   "calls": [
+    {
+     "at": "flags",
+     "t": {
+      "en": "wrong number",
+      "es": "número malo"
+     },
+     "c": "bad"
+    },
+    {
+     "at": "uus",
+     "t": {
+      "en": "it stays locked",
+      "es": "no se abre"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "staged": {
+   "parts": {
+    "flags": "new"
+   },
+   "wires": [
+    "flags-us",
+    "flags-eu dim",
+    "flags-ap dim",
+    "uus-us",
+    "ueu-eu",
+    "uap-ap"
+   ],
+   "flows": [
+    "flags-us 40 copy red",
+    "uus-us 250",
+    "uus-us 250 fail",
+    "ueu-eu 500",
+    "uap-ap 500"
+   ],
+   "calls": [
+    {
+     "at": "us",
+     "t": {
+      "en": "errors: stop",
+      "es": "errores: alto"
+     },
+     "c": "warn"
+    },
+    {
+     "at": "ueu",
+     "t": {
+      "en": "all is well",
+      "es": "todo va bien"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "servers": {
+   "parts": {
+    "flags": "hot",
+    "us": {
+     "mood": "new"
+    },
+    "eu": {
+     "mood": "new"
+    },
+    "ap": {
+     "mood": "new"
+    }
+   },
+   "flows": [
+    "flags-us 40 copy red",
+    "flags-eu 40 copy red",
+    "flags-ap 40 copy red",
+    "uus-us 250",
+    "uus-us 250 fail",
+    "ueu-eu 250",
+    "ueu-eu 250 fail",
+    "uap-ap 250",
+    "uap-ap 250 fail"
+   ],
+   "calls": [
+    {
+     "at": "eu",
+     "t": {
+      "en": "I read it too",
+      "es": "yo también lo leo"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "switch": {
+   "parts": {
+    "flags": "new"
+   },
+   "flows": [
+    "flags-us 40 copy",
+    "flags-eu 40 copy",
+    "flags-ap 40 copy",
+    "uus-us 500",
+    "ueu-eu 500",
+    "uap-ap 500"
+   ],
+   "calls": [
+    {
+     "at": "flags",
+     "t": {
+      "en": "undone after 3 s",
+      "es": "deshecho en 3 s"
+     },
+     "c": "warn"
+    }
+   ]
+  }
+ }
+}

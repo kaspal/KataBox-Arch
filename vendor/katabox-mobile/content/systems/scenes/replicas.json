@@ -1,0 +1,38 @@
+{
+  "parts": {
+    "cooks": { "kind": "client", "at": [0, 3.2], "name": { "en": "Cooks", "es": "En la cocina" } },
+    "fam": { "kind": "client", "at": [0, -0.4], "name": { "en": "Families", "es": "Familias" } },
+    "stu": { "kind": "client", "at": [0, 6.8], "name": { "en": "Students", "es": "Estudiantes" } },
+    "leo": { "kind": "client", "at": [0, 3.2], "name": { "en": "Leo", "es": "Leo" } },
+    "rest": { "kind": "client", "at": [0, 0.4], "name": { "en": "Other cooks", "es": "Los demás" } },
+    "app": { "kind": "app", "at": [3.6, 3.2], "name": { "en": "Recipe site", "es": "Web de recetas" } },
+    "db": { "kind": "sql", "at": [7.2, 3.2], "name": { "en": "Main database", "es": "Principal" } },
+    "c1": { "kind": "sql", "at": [7.2, 0], "size": 0.9, "name": { "en": "Copy 1", "es": "Copia 1" } },
+    "c2": { "kind": "sql", "at": [7.2, 7.2], "size": 0.9, "name": { "en": "Copy 2", "es": "Copia 2" } }
+  },
+  "wires": { "cooks-app": [], "leo-app": [], "fam-app": [[1.8, -0.4], [1.8, 3.2]], "stu-app": [[1.8, 6.8], [1.8, 3.2]], "rest-app": [[1.8, 0.4], [1.8, 3.2]], "app-db": [], "app-c1": [[3.6, 0]], "app-c2": [[3.6, 7.2]], "db-c1": [], "db-c2": [] },
+  "states": {
+    "noon": { "show": ["cooks", "fam", "stu", "app", "db"], "parts": { "cooks": { "people": 9 }, "fam": { "people": 6 }, "stu": { "people": 6 }, "db": "hot" }, "flows": ["cooks-app 1000", "fam-app 700", "stu-app 700", "app-db 1971 slow"], "queues": { "db": 11 },
+      "calls": [{ "at": "db", "t": { "en": "{noon.db.busy} busy", "es": "{noon.db.busy} ocupada" }, "c": "bad" }] },
+    "copies": { "show": ["cooks", "app", "db", "c1", "c2"], "parts": { "cooks": { "people": 9 }, "c1": "new", "c2": "new" }, "wires": ["cooks-app", "app-db", "app-c1", "app-c2"], "flows": ["cooks-app 2400", "app-db 874", "app-c1 756", "app-c2 756"],
+      "calls": [{ "at": "db", "t": { "en": "{copies.db.busy} busy", "es": "{copies.db.busy} ocupada" }, "c": "ok" }, { "at": "c1", "t": { "en": "all recipes", "es": "todas las recetas" }, "c": "note" }, { "at": "c2", "t": { "en": "all recipes", "es": "todas las recetas" }, "c": "note" }] },
+    "write": { "show": ["cooks", "app", "db", "c1", "c2"], "parts": { "cooks": { "people": 1 } }, "wires": ["cooks-app", "app-db", "app-c1 dim", "app-c2 dim", "db-c1", "db-c2"],
+      "flows": [{ "trip": ["cooks", "app", "db", "app", "cooks"], "stay": { "db": 0.6, "app": 0.2 } }, "db-c1 120 copy", "db-c2 120 copy"],
+      "calls": [{ "at": "db", "t": { "en": "changes go here", "es": "aquí se escribe" }, "c": "note" }] },
+    "saved": { "show": ["leo", "app", "db", "c1", "c2"], "parts": { "leo": { "people": 1 } }, "wires": ["leo-app", "app-db", "app-c1 dim", "app-c2 dim", "db-c1 dim", "db-c2 dim"],
+      "flows": [{ "trip": ["leo", "app", "db", "app", "leo"], "stay": { "db": 0.6, "app": 0.2 } }],
+      "calls": [{ "at": "leo", "t": { "en": "saved: 2 eggs", "es": "guardado: 2 huevos" }, "c": "note" }] },
+    "behind": { "show": ["leo", "app", "db", "c1", "c2"], "parts": { "leo": { "people": 1 } }, "wires": ["leo-app", "app-db dim", "app-c1 dim", "app-c2", "db-c1", "db-c2"],
+      "flows": [{ "trip": ["leo", "app", "c2", "app", "leo"], "stay": { "c2": 0.6, "app": 0.2 } }, "db-c1 40 copy slow", "db-c2 40 copy slow"],
+      "calls": [{ "at": "db", "t": { "en": "2 eggs", "es": "2 huevos" }, "c": "ok" }, { "at": "c2", "t": { "en": "still 3 eggs", "es": "aún 3 huevos" }, "c": "warn" }] },
+    "own": { "show": ["leo", "rest", "app", "db", "c1", "c2"], "parts": { "leo": { "people": 1 }, "rest": { "people": 9 } }, "wires": ["rest-app", "leo-app", "app-db", "app-c1", "app-c2", "db-c1 dim", "db-c2 dim"],
+      "flows": ["rest-app 1500", "app-c1 750", "app-c2 750", { "trip": ["leo", "app", "db", "app", "leo"], "stay": { "db": 0.5, "app": 0.2 }, "f": "orange" }],
+      "calls": [{ "at": "db", "t": { "en": "for Leo: 2 eggs", "es": "a Leo: 2 huevos" }, "c": "ok" }] },
+    "contest": { "show": ["cooks", "app", "db", "c1", "c2"], "parts": { "cooks": { "people": 9 }, "db": "hot" }, "wires": ["cooks-app", "app-db", "app-c1 dim", "app-c2 dim", "db-c1", "db-c2"],
+      "flows": ["cooks-app 2400 ask", "app-db 1968 slow", "db-c1 1900 copy", "db-c2 1900 copy"], "queues": { "db": 11 },
+      "calls": [{ "at": "db", "t": { "en": "{contest.db.busy} busy", "es": "{contest.db.busy} ocupada" }, "c": "bad" }] },
+    "falls": { "show": ["cooks", "app", "db", "c1", "c2"], "parts": { "cooks": { "people": 9 }, "db": "down", "c1": "new" }, "wires": ["cooks-app", "app-db", "app-c1", "app-c2", "db-c1 dim", "db-c2 dim"],
+      "flows": ["cooks-app 2400", "app-db 120 fail", "app-c1 1140", "app-c2 1140"],
+      "calls": [{ "at": "db", "t": { "en": "dead", "es": "caída" }, "c": "bad" }, { "at": "c1", "t": { "en": "main in 30 s", "es": "principal en 30 s" }, "c": "note" }] }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "about": "Roadside help for a whole country: 10,000 vans. In a night of snow, 4000 times a second somebody looks for the nearest van. We assume that the database needs 40 ms to measure the way to all vans, and 5 ms to read the few in one part of the map. Each van reports its place every 5 s.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "snow": {"peak_rps":4000,"duration_s":60,"request_types":[{"id":"near","share":1,"route":["compute","datastore"],"key_space":100000}]}
+  },
+  "runs": {
+    "all": {
+      "design": {"parts":{"stuck":"client:mobile","app":"app:go instances=4","db":"sql:postgresql service_ms=40"},"wires":["stuck>app:http","app>db:query"]},
+      "traffic": "snow",
+      "result": {"p50":1191,"p95":1264,"p99":1342,"errors":0.5105,"rps":1974,"cost":540,"parts":{"stuck":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.9993,"queue":2048,"drops":123500,"rps":1974,"cost":280},"db":{"busy":0.9997,"queue":154,"drops":0,"rps":1974,"cost":260}}}
+    },
+    "cells": {
+      "design": {"parts":{"stuck":"client:mobile","app":"app:go instances=4","db":"sql:postgresql service_ms=5"},"wires":["stuck>app:http","app>db:query"]},
+      "traffic": "snow",
+      "result": {"p50":13.56,"p95":27.13,"p99":37.24,"errors":0,"rps":4032,"cost":540,"parts":{"stuck":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.2144,"queue":0,"drops":0,"rps":4032,"cost":280},"db":{"busy":0.2603,"queue":0,"drops":0,"rps":4032,"cost":260}}}
+    }
+  }
+}

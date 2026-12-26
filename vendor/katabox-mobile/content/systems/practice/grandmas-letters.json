@@ -1,0 +1,65 @@
+{
+ "version": 1,
+ "kind": "finish",
+ "module": "ai-systems",
+ "title": {
+  "en": "Grandma's letters",
+  "es": "Las cartas de la abuela"
+ },
+ "line": {
+  "en": "A question whose words are not in the letters",
+  "es": "Una pregunta con palabras que no están en las cartas"
+ },
+ "notes": "From Arch's guide page on vector databases. Nothing measured.",
+ "ask": {
+  "scene": "ask",
+  "body": {
+   "en": "You typed up all of Grandma's letters. “When did she fall in love?” you ask, but no letter uses that word, and the model never read them. What helps it?",
+   "es": "Has pasado a limpio las cartas de la abuela. «¿Cuándo se enamoró?», preguntas. Ninguna usa esa palabra, y el modelo no las ha leído. ¿Qué le ayuda?"
+  }
+ },
+ "options": [
+  {
+   "part": "search",
+   "scene": "search",
+   "verdict": "helps",
+   "after": {
+    "en": "It finds the letters where your words stand. For a name or a village that is perfect. The dance with the shy baker it misses.",
+    "es": "Encuentra las cartas donde salen tus palabras. Para un nombre o un pueblo es perfecto. El baile con el panadero tímido se le escapa."
+   }
+  },
+  {
+   "part": "vector",
+   "scene": "vector",
+   "verdict": "fits",
+   "after": {
+    "en": "It compares what texts are about, not their words. The letter about the dance comes first, and the model can answer from it.",
+    "es": "Compara de qué hablan los textos, no sus palabras. La carta del baile sale la primera, y con ella el modelo puede responder."
+   }
+  },
+  {
+   "part": "cache",
+   "scene": "cache",
+   "verdict": "same",
+   "after": {
+    "en": "It keeps answers that were given before. For this question there was none, so the model goes on guessing.",
+    "es": "Guarda respuestas ya dadas. Para esta pregunta no había ninguna, y el modelo sigue adivinando."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "ask-your-documents",
+   "search"
+  ],
+  "practice": [
+   "tokens-a-day"
+  ],
+  "parts": [
+   "vector",
+   "search",
+   "infer",
+   "cache"
+  ]
+ }
+}

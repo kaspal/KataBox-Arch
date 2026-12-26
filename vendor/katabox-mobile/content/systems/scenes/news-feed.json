@@ -1,0 +1,43 @@
+{
+  "parts": {
+    "olga": { "kind": "client", "at": [0, 7.4], "name": { "en": "Olga", "es": "Olga" } },
+    "readers": { "kind": "client", "at": [0, 3.7], "name": { "en": "Gardeners", "es": "Hortelanos" } },
+    "star": { "kind": "client", "at": [0, 0], "name": { "en": "TV gardener", "es": "Famoso" } },
+    "photos": { "kind": "cdn", "at": [0, 0], "name": { "en": "Photos nearby", "es": "Fotos cerca" } },
+    "app": { "kind": "app", "at": [3.7, 3.7], "name": { "en": "Servers", "es": "Servidores" } },
+    "db": { "kind": "sql", "at": [3.7, 0], "name": { "en": "All posts", "es": "Todo" } },
+    "line": { "kind": "queue", "at": [3.7, 7.4], "name": { "en": "To copy", "es": "Por copiar" } },
+    "copier": { "kind": "worker", "at": [7.4, 7.4], "name": { "en": "Copiers", "es": "Copiadores" } },
+    "shelf": { "kind": "cache", "gl": "cells", "at": [7.4, 3.7], "name": { "en": "Shelves", "es": "Estantes" } }
+  },
+  "wires": { "olga-app": [[1.85, 7.4], [1.85, 3.7]], "readers-app": [], "star-app": [[1.85, 0], [1.85, 3.7]], "readers-photos": [], "app-db": [], "app-line": [], "line-copier": [], "copier-shelf": [], "app-shelf": [] },
+  "states": {
+    "winter": { "show": ["olga", "readers", "app", "db"], "wires": ["olga-app dim", "readers-app", "app-db"], "parts": { "olga": { "people": 1, "mood": "faint" }, "readers": { "people": 1, "name": { "en": "Hugo", "es": "Hugo" } }, "app": { "name": { "en": "One server", "es": "Un servidor" } } },
+      "flows": [{ "trip": ["readers", "app", "db", "app", "readers"], "stay": { "db": 1.4, "app": 0.15 } }],
+      "calls": [{ "at": "db", "t": { "en": "200 people, sorted", "es": "200 personas" }, "c": "note" }] },
+    "may": { "show": ["olga", "readers", "app", "db"], "parts": { "olga": { "people": 1 }, "readers": { "people": 9 }, "db": "hot" },
+      "flows": ["readers-app 1940", "readers-app 900 fail", "app-db 1004 slow", "olga-app 60"], "queues": { "db": 8 },
+      "calls": [{ "at": "db", "t": { "en": "{may.db.busy} busy", "es": "{may.db.busy} ocupada" }, "c": "bad" }] },
+    "shelves": { "show": ["olga", "readers", "app", "db", "line", "copier", "shelf"], "parts": { "olga": { "people": 1 }, "readers": { "people": 9 }, "line": { "mood": "new", "items": 1 }, "copier": "new", "shelf": "new" },
+      "flows": ["readers-app 1940", "app-shelf 1940", "olga-app 60 ask", "app-db 60 copy", "app-line 60 copy", "line-copier 60 copy", "copier-shelf 900 copy"],
+      "calls": [{ "at": "shelf", "t": { "en": "ready before", "es": "ya preparado" }, "c": "ok" }] },
+    "star": { "show": ["olga", "readers", "star", "app", "db", "line", "copier", "shelf"], "parts": { "olga": { "people": 1 }, "readers": { "people": 9 }, "star": { "people": 1 }, "line": { "items": 8 }, "copier": "hot" },
+      "flows": ["readers-app 1940", "app-shelf 1940", "star-app 1 ask yellow", "app-line 60 copy", "line-copier 40 copy slow", "copier-shelf 3000 copy yellow"],
+      "calls": [{ "at": "copier", "t": { "en": "× 200,000", "es": "× 200 000" }, "c": "bad" }] },
+    "apart": { "show": ["olga", "readers", "star", "app", "db", "line", "copier", "shelf"], "wires": ["olga-app", "readers-app", "star-app dim", "app-db", "app-line", "line-copier", "copier-shelf", "app-shelf"], "parts": { "olga": { "people": 1 }, "readers": { "people": 1, "name": { "en": "Hugo", "es": "Hugo" } }, "star": { "people": 1, "mood": "faint" }, "line": { "items": 1 } },
+      "flows": [{ "trip": ["readers", "app", "shelf", "app", "db", "app", "readers"], "stay": { "shelf": 0.5, "db": 0.5, "app": 0.15 } }],
+      "calls": [{ "at": "shelf", "t": { "en": "Olga's post", "es": "lo de Olga" }, "c": "ok" }, { "at": "db", "t": { "en": "the star's post", "es": "lo del famoso" }, "c": "ok" }] },
+    "missing": { "show": ["olga", "readers", "app", "db", "line", "copier", "shelf"], "wires": ["olga-app", "readers-app dim", "app-db", "app-line", "line-copier", "copier-shelf", "app-shelf"], "parts": { "olga": { "people": 1 }, "readers": "faint", "line": { "items": 3 }, "shelf": "empty" },
+      "flows": [{ "trip": ["olga", "app", "shelf", "app", "olga"], "stay": { "shelf": 0.8, "app": 0.15 } }],
+      "calls": [{ "at": "olga", "t": { "en": "where is mine?", "es": "¿y lo mío?" }, "c": "warn" }] },
+    "own": { "show": ["olga", "readers", "app", "db", "line", "copier", "shelf"], "wires": ["olga-app", "readers-app dim", "app-db", "app-line", "line-copier", "copier-shelf", "app-shelf"], "parts": { "olga": { "people": 1 }, "readers": "faint", "line": { "items": 3 } },
+      "flows": [{ "trip": ["olga", "app", "shelf", "app", "db", "app", "olga"], "stay": { "shelf": 0.4, "db": 0.6, "app": 0.15 } }],
+      "calls": [{ "at": "db", "t": { "en": "+ her own", "es": "+ lo suyo" }, "c": "ok" }, { "at": "line", "t": { "en": "copies on the way", "es": "copias en camino" }, "c": "note" }] },
+    "photos": { "show": ["olga", "readers", "photos", "app", "db", "line", "copier", "shelf"], "parts": { "olga": { "people": 1 }, "readers": { "people": 9 }, "photos": "new", "line": { "items": 1 } },
+      "flows": ["readers-app 1940", "app-shelf 1940", "readers-photos 9000 ask", "readers-photos 9000 copy back green big"],
+      "calls": [{ "at": "photos", "t": { "en": "the heavy part", "es": "lo que pesa" }, "c": "note" }, { "at": "shelf", "t": { "en": "numbers only", "es": "solo números" }, "c": "ok" }] },
+    "wiped": { "show": ["olga", "readers", "photos", "app", "db", "line", "copier", "shelf"], "parts": { "olga": { "people": 1 }, "readers": { "people": 9 }, "shelf": "empty", "line": { "items": 1 } },
+      "flows": ["readers-app 1940", "app-shelf 1940 ask", "app-db 900 slow", "app-shelf 600 copy"], "queues": { "db": 5 },
+      "calls": [{ "at": "db", "t": { "en": "{wiped.window.db.busy} busy", "es": "{wiped.window.db.busy} ocupada" }, "c": "warn" }] }
+  }
+}

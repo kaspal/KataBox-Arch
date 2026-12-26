@@ -1,0 +1,40 @@
+{
+  "about": "A football stadium checks tickets with one server. It works on 4 tickets at once and needs 200 ms for one, some a little more. The gates send more and more tickets as kickoff comes closer. In the end a balancer deals them to two such servers, and one of them stops halfway.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "gates": {"peak_rps":8.4,"duration_s":3000,"request_types":[{"id":"ticket","share":1,"route":["edge?","compute"]}]}
+  },
+  "runs": {
+    "half": {
+      "design": {"parts":{"client":"client:web","app":"app:nodejs instances=1 concurrency=4 service_ms=200"},"wires":["client>app:http"]},
+      "traffic": "gates",
+      "result": {"p50":217,"p95":550.3,"p99":817.7,"errors":0,"rps":8.436,"cost":70,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.5015,"queue":7,"drops":0,"rps":8.436,"cost":70}}}
+    },
+    "most": {
+      "design": {"parts":{"client":"client:web","app":"app:nodejs instances=1 concurrency=4 service_ms=200"},"wires":["client>app:http"]},
+      "traffic": {"use":"gates","peak_rps":13.4},
+      "result": {"p50":303.8,"p95":850.8,"p99":1168,"errors":0,"rps":13.4,"cost":70,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.8005,"queue":25,"drops":0,"rps":13.4,"cost":70}}}
+    },
+    "full": {
+      "design": {"parts":{"client":"client:web","app":"app:nodejs instances=1 concurrency=4 service_ms=200"},"wires":["client>app:http"]},
+      "traffic": {"use":"gates","peak_rps":15.8},
+      "result": {"p50":619.7,"p95":1770,"p99":2201,"errors":0.003235,"rps":15.71,"cost":70,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.9391,"queue":32,"drops":153,"rps":15.71,"cost":70}}}
+    },
+    "over": {
+      "design": {"parts":{"client":"client:web","app":"app:nodejs instances=1 concurrency=4 service_ms=200"},"wires":["client>app:http"]},
+      "traffic": {"use":"gates","peak_rps":20},
+      "result": {"p50":1916,"p95":2479,"p99":2737,"errors":0.1596,"rps":16.75,"cost":70,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.9996,"queue":32,"drops":9548,"rps":16.75,"cost":70}}}
+    },
+    "two": {
+      "design": {"parts":{"client":"client:web","lb":"lb:nginx","app":"app:nodejs instances=1 concurrency=4 service_ms=200","app2":"app:nodejs instances=1 concurrency=4 service_ms=200"},"wires":["client>lb:http","lb>app:http","lb>app2:http"]},
+      "traffic": {"use":"gates","peak_rps":15.8},
+      "result": {"p50":204.5,"p95":539.5,"p99":801.7,"errors":0,"rps":15.77,"cost":165,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":8.829e-7,"queue":0,"drops":0,"rps":15.77,"cost":25},"app":{"busy":0.4682,"queue":6,"drops":0,"rps":7.883,"cost":70},"app2":{"busy":0.4664,"queue":5,"drops":0,"rps":7.883,"cost":70}}}
+    },
+    "lost": {
+      "design": {"parts":{"client":"client:web","lb":"lb:nginx","app":"app:nodejs instances=1 concurrency=4 service_ms=200","app2":"app:nodejs instances=1 concurrency=4 service_ms=200"},"wires":["client>lb:http","lb>app:http","lb>app2:http"]},
+      "traffic": {"use":"gates","peak_rps":15.8,"duration_s":1200,"chaos":[{"kill":{"kind":"app","at":600}}]},
+      "window": [620,1200],
+      "result": {"p50":316.1,"p95":1635,"p99":2074,"errors":0.002724,"rps":15.86,"cost":165,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":8.918e-7,"queue":0,"drops":0,"rps":15.91,"cost":25},"app":{"busy":0.237,"queue":4,"drops":0,"rps":3.972,"cost":70},"app2":{"busy":0.7001,"queue":32,"drops":35,"rps":11.89,"cost":70}},"window":{"errors":0.003786,"p95":3082,"rps":15.93,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":8.89e-7,"queue":0,"drops":0},"app":{"busy":0,"queue":0,"drops":0},"app2":{"busy":0.9312,"queue":32,"drops":35}}}}
+    }
+  }
+}

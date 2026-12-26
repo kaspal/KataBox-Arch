@@ -1,0 +1,26 @@
+{
+  "version": 1, "kind": "fix", "module": "when-things-break",
+  "title": { "en": "Zero errors, endless wait", "es": "Cero errores, espera sin fin" },
+  "line": { "en": "Every order is accepted, and no ticket arrives", "es": "Se aceptan todos los pedidos y no llega ninguna entrada" },
+  "given": { "4": "two ticket makers of six, two that are always there" },
+  "ask": {
+    "scene": "burst",
+    "body": { "en": "A famous band goes on sale: for 30 s, 500 orders a second. The queue takes them all, 160 a second become tickets. Minutes later people still wait. What do you do?", "es": "Salen entradas de un grupo famoso: durante 30 s, 500 pedidos por segundo. La cola los acepta; se hacen 160 por segundo. Minutos después aún hay gente en fila. ¿Qué haces?" },
+    "metrics": ["before.p95 bad", { "label": { "en": "Refused", "es": "Rechazados" }, "from": "before.errors", "tone": "ok" }, "calmbefore.cost note"]
+  },
+  "options": [
+    { "t": { "en": "6 web servers instead of 2", "es": "6 servidores web en vez de 2" }, "scene": "web", "verdict": "same",
+      "metrics": ["web.p95 bad", { "label": { "en": "Refused", "es": "Rechazados" }, "from": "web.errors", "tone": "ok" }, "calmweb.cost bad"],
+      "after": { "en": "The web servers were never in a hurry. They only drop orders into the line. It empties at the speed of the ticket makers, and those are the same two.", "es": "Los servidores web nunca tuvieron prisa. Solo dejan pedidos en la fila. Se vacía al ritmo de quienes hacen las entradas, y siguen siendo dos." } },
+    { "t": { "en": "Close the queue at 3,000 orders", "es": "Cerrar la cola a los 3000 pedidos" }, "scene": "cap", "verdict": "helps",
+      "metrics": ["cap.p95 warn", { "label": { "en": "Refused", "es": "Rechazados" }, "from": "cap.errors", "tone": "bad" }, "calmbefore.cost note"],
+      "after": { "en": "Whoever is in line gets a ticket sooner, and the others know at once. But {cap.errors} of all orders are turned away, because only two are making tickets.", "es": "Quien está en la fila recibe antes su entrada, y los demás lo saben al momento. Pero se rechaza el {cap.errors} de los pedidos, porque solo dos hacen entradas." } },
+    { "t": { "en": "6 ticket makers, all month long", "es": "6 taquilleros, todo el mes" }, "scene": "six", "verdict": "costs",
+      "metrics": ["six.p95 ok", { "label": { "en": "Refused", "es": "Rechazados" }, "from": "six.errors", "tone": "ok" }, "calmsix.cost bad"],
+      "after": { "en": "It works for this band. On a normal evening four of the six have nothing to do, and you pay them anyway. For a bigger band the line has still no end.", "es": "Con este grupo funciona. En una noche normal, cuatro de los seis no tienen nada que hacer y los pagas igual. Con un grupo mayor, la fila sigue sin final." } },
+    { "t": { "en": "Close it at 3,000 and call helpers", "es": "Cerrarla a los 3000 y pedir refuerzos" }, "scene": "both", "verdict": "fixed",
+      "metrics": ["both.p95 ok", { "label": { "en": "Refused", "es": "Rechazados" }, "from": "both.errors", "tone": "warn" }, "calmboth.cost note"],
+      "after": { "en": "When the line grows, helpers start within seconds and leave again later. Until they are there, {both.errors} of the orders get a quick no. All others are done in time.", "es": "Cuando la fila crece, llegan refuerzos en segundos, y luego se van. Hasta entonces, el {both.errors} de los pedidos recibe un no rápido. Los demás salen a tiempo." } }
+  ],
+  "links": { "lessons": ["backpressure", "queues", "autoscaling"], "parts": ["queue", "worker", "autoscale"] }
+}

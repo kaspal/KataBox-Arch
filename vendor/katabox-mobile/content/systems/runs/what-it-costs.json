@@ -1,0 +1,36 @@
+{
+  "about": "An app that says when the next bus comes, at 3,000 questions a second. 95% ask for the times at one of 8,000 stops, 5% save a favourite stop. Finding the times is a 40 ms query; the cache keeps an answer for 30 s. The large design has 40 servers, a 64 GB cache and a database with 4 copies. The small one has 2 servers, a 2 GB cache and one database. In two runs the main database dies at second 20.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "stops": {"peak_rps":3000,"duration_s":90,"request_types":[{"id":"times","share":0.95,"route":["edge","compute","cache?","datastore"],"key_space":8000,"key_skew":{"zipf":1}},{"id":"save","share":0.05,"route":["edge","compute","datastore:write"]}]}
+  },
+  "runs": {
+    "large": {
+      "design": {"parts":{"client":"client:mobile","lb":"lb:nginx instances=4","app":"app:go instances=40","cache":"cache:redis memory_gb=64 ttl_s=30","db":"sql:postgresql service_ms=40","c1":"sql:postgresql service_ms=40","c2":"sql:postgresql service_ms=40","c3":"sql:postgresql service_ms=40","c4":"sql:postgresql service_ms=40"},"wires":["client>lb:http","lb>app:http","app>cache:query","app>db:query","db>c1:replicate","db>c2:replicate","db>c3:replicate","db>c4:replicate"]},
+      "traffic": "stops",
+      "result": {"p50":10.08,"p95":56.44,"p99":115.1,"errors":0,"rps":3004,"cost":4981,"stale_rate":0.002116,"types":{"times":{"p50":9.881,"p95":36.51,"p99":94.45,"errors":0,"requests":257000},"save":{"p50":52.14,"p95":140.3,"p99":217,"errors":0,"requests":13290}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00004198,"queue":0,"drops":0,"rps":3004,"cost":100},"app":{"busy":0.01527,"queue":0,"drops":0,"rps":3004,"cost":2800},"cache":{"busy":0.03054,"queue":3,"drops":0,"rps":2856,"cost":780.8},"db":{"busy":0.09644,"queue":0,"drops":0,"rps":184.7,"cost":260},"c1":{"busy":0.0191,"queue":0,"drops":0,"rps":37.06,"cost":260},"c2":{"busy":0.01906,"queue":0,"drops":0,"rps":37.04,"cost":260},"c3":{"busy":0.01971,"queue":0,"drops":0,"rps":37.04,"cost":260},"c4":{"busy":0.01883,"queue":0,"drops":0,"rps":37.04,"cost":260}}}
+    },
+    "small": {
+      "design": {"parts":{"client":"client:mobile","lb":"lb:nginx","app":"app:go instances=2","cache":"cache:redis memory_gb=2 ttl_s=30","db":"sql:postgresql service_ms=40"},"wires":["client>lb:http","lb>app:http","app>cache:query","app>db:query"]},
+      "traffic": "stops",
+      "result": {"p50":10.08,"p95":55.33,"p99":115.1,"errors":0,"rps":3004,"cost":449.4,"stale_rate":0.002136,"types":{"times":{"p50":9.881,"p95":36.51,"p99":94.45,"errors":0,"requests":257000},"save":{"p50":51.12,"p95":143.2,"p99":221.3,"errors":0,"requests":13290}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001679,"queue":0,"drops":0,"rps":3004,"cost":25},"app":{"busy":0.3053,"queue":0,"drops":0,"rps":3004,"cost":140},"cache":{"busy":0.03054,"queue":3,"drops":0,"rps":2856,"cost":24.4},"db":{"busy":0.1731,"queue":0,"drops":0,"rps":332.9,"cost":260}}}
+    },
+    "bare": {
+      "design": {"parts":{"client":"client:mobile","lb":"lb:nginx","app":"app:go instances=2","db":"sql:postgresql service_ms=40"},"wires":["client>lb:http","lb>app:http","app>db:query"]},
+      "traffic": "stops",
+      "result": {"p50":584,"p95":670.8,"p99":755.5,"errors":0.3529,"rps":1944,"cost":425,"types":{"times":{"p50":584,"p95":670.8,"p99":755.5,"errors":0.3531,"requests":257000},"save":{"p50":584,"p95":684.3,"p99":755.5,"errors":0.349,"requests":13290}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001679,"queue":0,"drops":0,"rps":3004,"cost":25},"app":{"busy":0.9997,"queue":1024,"drops":95400,"rps":1944,"cost":140},"db":{"busy":0.9997,"queue":28,"drops":0,"rps":1944,"cost":260}}}
+    },
+    "alone": {
+      "design": {"parts":{"client":"client:mobile","lb":"lb:nginx","app":"app:go instances=2","cache":"cache:redis memory_gb=2 ttl_s=30","db":"sql:postgresql service_ms=40"},"wires":["client>lb:http","lb>app:http","app>cache:query","app>db:query"]},
+      "window": [20,90],
+      "traffic": {"use":"stops","chaos":[{"kill":{"kind":"sql","at":20}}]},
+      "result": {"p50":9.881,"p95":30.55,"p99":89,"errors":0.6051,"rps":1186,"cost":449.4,"stale_rate":0.0003471,"types":{"times":{"p50":9.687,"p95":20.97,"p99":63.56,"errors":0.5965,"requests":257000},"save":{"p50":52.14,"p95":140.3,"p99":208.5,"errors":0.7717,"requests":13290}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001679,"queue":0,"drops":0,"rps":3004,"cost":25},"app":{"busy":0.203,"queue":0,"drops":0,"rps":3004,"cost":140},"cache":{"busy":0.03054,"queue":3,"drops":0,"rps":2856,"cost":24.4},"db":{"busy":0.03452,"queue":0,"drops":0,"rps":66.03,"cost":260}},"window":{"errors":0.7768,"p95":18.99,"rps":3008,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0001681,"queue":0,"drops":0},"app":{"busy":0.1781,"queue":0,"drops":0},"cache":{"busy":0.03058,"queue":3,"drops":0},"db":{"busy":0.0001453,"queue":0,"drops":0}}}}
+    },
+    "copy": {
+      "design": {"parts":{"client":"client:mobile","lb":"lb:nginx","app":"app:go instances=2","cache":"cache:redis memory_gb=2 ttl_s=30","db":"sql:postgresql service_ms=40","c1":"sql:postgresql service_ms=40"},"wires":["client>lb:http","lb>app:http","app>cache:query","app>db:query","db>c1:replicate"]},
+      "window": [20,90],
+      "traffic": {"use":"stops","chaos":[{"kill":{"kind":"sql","role":"primary","at":20}}]},
+      "result": {"p50":9.881,"p95":51.12,"p99":108.5,"errors":0.01764,"rps":2951,"cost":709.4,"stale_rate":0.0005724,"types":{"times":{"p50":9.881,"p95":36.51,"p99":96.34,"errors":0.0009609,"requests":257000},"save":{"p50":51.12,"p95":140.3,"p99":208.5,"errors":0.3403,"requests":13290}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001679,"queue":0,"drops":0,"rps":3004,"cost":25},"app":{"busy":0.284,"queue":0,"drops":0,"rps":3004,"cost":140},"cache":{"busy":0.03054,"queue":3,"drops":0,"rps":2856,"cost":24.4},"db":{"busy":0.02604,"queue":0,"drops":0,"rps":49.89,"cost":260},"c1":{"busy":0.1201,"queue":0,"drops":0,"rps":232.2,"cost":260}},"window":{"errors":0.02265,"p95":63.56,"rps":3008,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0001681,"queue":0,"drops":0},"app":{"busy":0.2822,"queue":0,"drops":0},"cache":{"busy":0.03058,"queue":3,"drops":0},"db":{"busy":0.00009608,"queue":0,"drops":0},"c1":{"busy":0.1436,"queue":0,"drops":0}}}}
+    }
+  }
+}

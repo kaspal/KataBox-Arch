@@ -1,0 +1,43 @@
+{
+  "parts": {
+    "kai": { "kind": "client", "at": [0, 0], "name": { "en": "Kai", "es": "Kai" } },
+    "app": { "kind": "app", "at": [3.8, 0], "name": { "en": "Bank's servers", "es": "Servidores" } },
+    "book": { "kind": "sql", "gl": "notes", "at": [7.6, 0], "name": { "en": "The book", "es": "El libro" } },
+    "copy": { "kind": "sql", "gl": "notes", "at": [3.8, 3.8], "name": { "en": "Book 2", "es": "Libro 2" } },
+    "news": { "kind": "stream", "at": [7.6, 3.8], "name": { "en": "Changes", "es": "Cambios" } },
+    "adder": { "kind": "worker", "gl": "gear", "at": [7.6, 7.6], "name": { "en": "Adder", "es": "Sumador" } },
+    "sums": { "kind": "nosql", "at": [3.8, 7.6], "name": { "en": "Balances", "es": "Saldos" } },
+    "nela": { "kind": "client", "at": [0, 7.6], "name": { "en": "Neighbour", "es": "Vecina" } },
+    "check": { "kind": "batch", "gl": "lens", "at": [0, 3.8], "name": { "en": "Night check", "es": "Control nocturno" } }
+  },
+  "wires": { "kai-app": [], "app-sums": [], "app-book": [], "app-copy": [], "book-copy": [[7.6, 1.9], [3.8, 1.9]], "book-news": [], "copy-news": [], "news-adder": [], "adder-sums": [], "nela-sums": [], "check-copy": [], "check-sums": [[0, 5.7], [3.8, 5.7]] },
+  "states": {
+    "half": { "show": ["kai", "app", "nela", "sums"], "wires": ["kai-app", "app-sums", "nela-sums"], "parts": { "kai": { "gl": "phone", "people": 1 }, "nela": { "gl": "phone", "people": 1 }, "app": "down" },
+      "flows": ["kai-app 60 fail"],
+      "calls": [{ "at": "kai", "t": { "en": "40 less", "es": "40 menos" }, "c": "bad" }, { "at": "nela", "t": { "en": "nothing came", "es": "no llegó nada" }, "c": "bad" }] },
+    "book": { "show": ["kai", "app", "book"], "wires": ["kai-app", "app-book"], "parts": { "kai": { "gl": "phone", "people": 1 }, "book": "new" },
+      "flows": [{ "trip": ["kai", "app", "book", "app", "kai"], "stay": { "app": 0.2, "book": 1 } }],
+      "calls": [{ "at": "book", "t": { "en": "Kai -40, she +40", "es": "Kai -40, ella +40" }, "c": "ok" }] },
+    "lift": { "show": ["kai", "app", "book"], "wires": ["kai-app dash", "app-book"], "parts": { "kai": { "gl": "phone", "people": 1 } },
+      "flows": ["kai-app 60 ask"],
+      "calls": [{ "at": "kai", "t": { "en": "sent? try again?", "es": "¿salió? ¿repito?" }, "c": "warn" }] },
+    "number": { "show": ["kai", "app", "book"], "wires": ["kai-app", "app-book"], "parts": { "kai": { "gl": "phone", "people": 1 } },
+      "flows": [{ "trip": ["kai", "app", "book", "app", "kai"], "stay": { "app": 0.2, "book": 0.7 } }],
+      "calls": [{ "at": "kai", "t": { "en": "again: 7F2", "es": "otra vez: 7F2" }, "c": "note" }, { "at": "book", "t": { "en": "I have 7F2", "es": "ya tengo 7F2" }, "c": "ok" }] },
+    "sums": { "show": ["kai", "app", "book", "news", "adder", "sums", "nela"], "wires": ["kai-app", "app-book", "book-news", "news-adder", "adder-sums", "nela-sums"], "parts": { "kai": { "gl": "phone", "people": 1 }, "nela": { "gl": "phone", "people": 1 }, "news": "new", "adder": "new", "sums": "new" },
+      "flows": ["kai-app 1000", "app-book 1000", "book-news 1000 copy", "news-adder 1000 copy", "adder-sums 1000 copy", "nela-sums 20"],
+      "calls": [{ "at": "nela", "t": { "en": "+ 40", "es": "+ 40" }, "c": "ok" }] },
+    "dead": { "show": ["kai", "app", "book", "news", "adder", "sums", "nela"], "wires": ["kai-app", "app-book", "book-news dim", "news-adder", "adder-sums", "nela-sums"], "parts": { "kai": { "people": 9, "name": { "en": "Customers", "es": "Clientes" } }, "nela": { "gl": "phone", "people": 1 }, "book": "down" },
+      "flows": ["kai-app 1000 ask", "app-book 1000 fail"],
+      "calls": [{ "at": "book", "t": { "en": "the only one", "es": "era el único" }, "c": "bad" }] },
+    "silent": { "show": ["kai", "app", "book", "copy", "news", "adder", "sums", "nela"], "wires": ["kai-app", "app-copy", "book-news dim", "news-adder", "adder-sums", "nela-sums"], "parts": { "kai": { "people": 9, "name": { "en": "Customers", "es": "Clientes" } }, "nela": { "gl": "phone", "people": 1 }, "book": "down", "copy": "new", "news": "empty" },
+      "flows": ["kai-app 1000", "app-copy 1000"],
+      "calls": [{ "at": "copy", "t": { "en": "saved, told nobody", "es": "guardo y me callo" }, "c": "bad" }, { "at": "nela", "t": { "en": "nothing", "es": "nada aún" }, "c": "bad" }] },
+    "both": { "show": ["kai", "app", "book", "copy", "news", "adder", "sums", "nela"], "wires": ["kai-app", "app-copy", "book-news dim", "copy-news", "news-adder", "adder-sums", "nela-sums"], "parts": { "kai": { "people": 9, "name": { "en": "Customers", "es": "Clientes" } }, "nela": { "gl": "phone", "people": 1 }, "book": "down" },
+      "flows": ["kai-app 1000", "app-copy 1000", "copy-news 1000 copy", "news-adder 1000 copy", "adder-sums 1000 copy", "nela-sums 20"],
+      "calls": [{ "at": "copy", "t": { "en": "saved, and told", "es": "guardo y aviso" }, "c": "ok" }] },
+    "check": { "wires": ["kai-app", "app-book", "book-copy", "book-news", "copy-news dim", "news-adder", "adder-sums", "nela-sums", "check-copy", "check-sums"], "parts": { "kai": { "gl": "phone", "people": 1 }, "nela": { "gl": "phone", "people": 1 }, "check": "new" },
+      "flows": ["book-copy 60 copy", "check-copy 200", "check-sums 200"],
+      "calls": [{ "at": "check", "t": { "en": "all lines: 0", "es": "suma: 0" }, "c": "ok" }] }
+  }
+}

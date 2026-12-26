@@ -1,0 +1,123 @@
+{
+ "parts": {
+  "stop": {
+   "kind": "client",
+   "at": [
+    0,
+    3.7
+   ],
+   "people": 9,
+   "name": {
+    "en": "At the stop",
+    "es": "En la parada"
+   }
+  },
+  "ws": {
+   "kind": "ws",
+   "at": [
+    3.7,
+    3.7
+   ],
+   "name": {
+    "en": "Lines",
+    "es": "Líneas"
+   }
+  },
+  "more": {
+   "kind": "ws",
+   "at": [
+    3.7,
+    0
+   ],
+   "name": {
+    "en": "One more",
+    "es": "Uno más"
+   }
+  },
+  "bus": {
+   "kind": "pubsub",
+   "at": [
+    7.4,
+    3.7
+   ],
+   "name": {
+    "en": "Bus positions",
+    "es": "Autobuses"
+   }
+  }
+ },
+ "wires": {
+  "stop-ws": [],
+  "stop-more": [
+   [
+    0,
+    0
+   ]
+  ],
+  "bus-ws": [],
+  "bus-more": [
+   [
+    7.4,
+    0
+   ]
+  ]
+ },
+ "states": {
+  "lines": {
+   "show": [
+    "stop",
+    "ws",
+    "bus"
+   ],
+   "flows": [
+    "stop-ws 10 copy back",
+    "bus-ws 10 copy"
+   ]
+  },
+  "full": {
+   "show": [
+    "stop",
+    "ws",
+    "bus"
+   ],
+   "flows": [
+    "stop-ws 10 copy back",
+    "bus-ws 10 copy"
+   ],
+   "parts": {
+    "ws": "hot"
+   },
+   "calls": [
+    {
+     "at": "ws",
+     "t": {
+      "en": "{$answer} full ones",
+      "es": "{$answer} llenos"
+     },
+     "c": "warn"
+    }
+   ]
+  },
+  "spare": {
+   "flows": [
+    "stop-ws 10 copy back",
+    "bus-ws 10 copy",
+    "stop-more 5 copy back",
+    "bus-more 5 copy"
+   ],
+   "parts": {
+    "more": "new"
+   },
+   "calls": [
+    {
+     "at": "more",
+     "t": {
+      "en": "room for {$holds}",
+      "es": "sitio: {$holds}"
+     },
+     "c": "ok"
+    }
+   ]
+  }
+ }
+}

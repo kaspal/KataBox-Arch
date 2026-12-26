@@ -1,0 +1,89 @@
+{
+ "version": 1,
+ "kind": "weak",
+ "module": "safe-and-shipped",
+ "title": {
+  "en": "The key under the mat",
+  "es": "La llave bajo el felpudo"
+ },
+ "line": {
+  "en": "Everything was encrypted, and it was read all the same",
+  "es": "Todo estaba cifrado, y aun así lo leyeron"
+ },
+ "ask": {
+  "scene": "look",
+  "body": {
+   "en": "A dentist's records are encrypted, and so is the copy made each night. A stranger got hold of last night's copy and could read it all. Which part gave the records away?",
+   "es": "Los historiales de un dentista van cifrados, y también la copia de cada noche. Alguien se hizo con la de anoche y la leyó entera. ¿Qué parte los entregó?"
+  }
+ },
+ "part": "copy",
+ "wrong": {
+  "users": {
+   "en": "They only had a toothache.",
+   "es": "Solo les dolía una muela."
+  },
+  "app": {
+   "en": "Nobody got in here. It opens records only for people who may see them.",
+   "es": "Por aquí no entró nadie. Solo abre historiales a quien puede verlos."
+  },
+  "db": {
+   "en": "Nobody touched it. What left the house was something else.",
+   "es": "Nadie la tocó. Lo que salió de casa fue otra cosa."
+  }
+ },
+ "found": {
+  "scene": "found",
+  "body": {
+   "en": "The job that makes the copy packs the app's settings too, and the key is written in them. A locked box with its key taped to the lid.",
+   "es": "La tarea que hace la copia guarda también los ajustes de la app, y ahí está escrita la llave. Una caja cerrada con la llave pegada a la tapa."
+  }
+ },
+ "options": [
+  {
+   "t": {
+    "en": "Use a much longer key",
+    "es": "Usar una llave mucho más larga"
+   },
+   "scene": "longer",
+   "verdict": "same",
+   "after": {
+    "en": "Nobody guessed the key. They read it, and a long one can be read just as well.",
+    "es": "Nadie adivinó la llave. La leyeron, y una larga se lee igual de bien."
+   }
+  },
+  {
+   "t": {
+    "en": "Lock the copy a second time",
+    "es": "Cerrar la copia dos veces"
+   },
+   "scene": "twice",
+   "verdict": "same",
+   "after": {
+    "en": "The second key is in the same settings, so it travels in the same box. Two locks, two keys on the lid.",
+    "es": "La segunda llave está en los mismos ajustes, y viaja en la misma caja. Dos cerraduras y dos llaves en la tapa."
+   }
+  },
+  {
+   "t": {
+    "en": "Move the key out, and change it",
+    "es": "Sacar la llave de ahí y cambiarla"
+   },
+   "scene": "away",
+   "verdict": "fixed",
+   "after": {
+    "en": "A key service hands the key to the app when it needs it, and the copy holds only locked records. The stolen copy stays open: the patients must be told.",
+    "es": "Un servicio de llaves se la da a la app cuando hace falta, y la copia solo lleva datos cerrados. La robada sigue abierta: hay que avisar a los pacientes."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "locked-data",
+   "what-may-you-do"
+  ],
+  "parts": [
+   "object"
+  ]
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "parts": {
+  "walkers": {
+   "kind": "client",
+   "at": [
+    0,
+    0
+   ],
+   "name": {
+    "en": "In the woods",
+    "es": "En el bosque"
+   },
+   "gl": "phone"
+  },
+  "model": {
+   "kind": "infer",
+   "at": [
+    4.2,
+    0
+   ],
+   "name": {
+    "en": "Mushroom expert",
+    "es": "Experto en setas"
+   }
+  }
+ },
+ "wires": {
+  "walkers-model": []
+ },
+ "states": {
+  "calm": {
+   "flows": [
+    "walkers-model 300"
+   ]
+  },
+  "inside": {
+   "flows": [
+    "walkers-model 300"
+   ],
+   "calls": [
+    {
+     "at": "model",
+     "t": {
+      "en": "{$answer} inside",
+      "es": "{$answer} dentro"
+     },
+     "c": "note"
+    }
+   ]
+  },
+  "slow": {
+   "flows": [
+    "walkers-model 300 slow"
+   ],
+   "calls": [
+    {
+     "at": "model",
+     "t": {
+      "en": "{$= 2*photos*wait/1000 |n} inside",
+      "es": "{$= 2*photos*wait/1000 |n} dentro"
+     },
+     "c": "warn"
+    }
+   ]
+  }
+ }
+}

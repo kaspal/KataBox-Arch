@@ -1,0 +1,171 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    3.6
+   ],
+   "people": 3,
+   "name": {
+    "en": "Vets in Perth",
+    "es": "Clínicas en Perth"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.6,
+    3.6
+   ],
+   "name": {
+    "en": "App in Perth",
+    "es": "App en Perth"
+   }
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    7.2,
+    3.6
+   ],
+   "name": {
+    "en": "Data in Cork",
+    "es": "Datos en Cork"
+   }
+  },
+  "copy": {
+   "kind": "sql",
+   "at": [
+    3.6,
+    0
+   ],
+   "name": {
+    "en": "Copy in Perth",
+    "es": "Copia en Perth"
+   }
+  }
+ },
+ "wires": {
+  "users-app": [],
+  "app-db": [],
+  "app-copy": [],
+  "db-copy": [
+   [
+    7.2,
+    0
+   ]
+  ]
+ },
+ "states": {
+  "look": {
+   "show": [
+    "users",
+    "app",
+    "db"
+   ],
+   "flows": [
+    "users-app 100 slow",
+    "app-db 100 slow"
+   ]
+  },
+  "found": {
+   "show": [
+    "users",
+    "app",
+    "db"
+   ],
+   "parts": {
+    "db": "hot"
+   },
+   "flows": [
+    "users-app 100 slow",
+    "app-db 100 slow"
+   ],
+   "calls": [
+    {
+     "at": "db",
+     "t": {
+      "en": "4 trips per card",
+      "es": "4 idas y vueltas"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "fast": {
+   "show": [
+    "users",
+    "app",
+    "db"
+   ],
+   "parts": {
+    "db": "new"
+   },
+   "flows": [
+    "users-app 100 slow",
+    "app-db 100 slow"
+   ],
+   "calls": [
+    {
+     "at": "db",
+     "t": {
+      "en": "quick, but far",
+      "es": "rápida, pero lejos"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "copy": {
+   "parts": {
+    "copy": "new"
+   },
+   "flows": [
+    "users-app 100",
+    "app-copy 100",
+    "db-copy 20 copy"
+   ],
+   "calls": [
+    {
+     "at": "copy",
+     "t": {
+      "en": "just next door",
+      "es": "aquí al lado"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "moved": {
+   "show": [
+    "users",
+    "app",
+    "db"
+   ],
+   "parts": {
+    "app": {
+     "mood": "new",
+     "name": {
+      "en": "App in Cork",
+      "es": "App en Cork"
+     }
+    }
+   },
+   "flows": [
+    "users-app 100 slow",
+    "app-db 100"
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "one long trip",
+      "es": "un viaje largo"
+     },
+     "c": "warn"
+    }
+   ]
+  }
+ }
+}

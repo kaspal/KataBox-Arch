@@ -1,0 +1,164 @@
+{
+ "version": 1,
+ "kind": "weak",
+ "module": "around-the-world",
+ "title": {
+  "en": "The parrot card from Cork",
+  "es": "La ficha del loro, desde Cork"
+ },
+ "line": {
+  "en": "The app moved closer, and it is still slow",
+  "es": "La app se acercó, y sigue lenta"
+ },
+ "given": {
+  "4": "reads of a card in the run"
+ },
+ "ask": {
+  "scene": "look",
+  "body": {
+   "en": "A company from Cork, in Ireland, now has vets in Australia. It put an app server in Perth. Still, a parrot's card takes {far.p50} to open. Which part is badly placed?",
+   "es": "Una empresa de Cork, en Irlanda, ya tiene clínicas en Australia. Les puso un servidor en Perth. Aun así, la ficha de un loro tarda {far.p50}. ¿Qué parte está en mal sitio?"
+  }
+ },
+ "part": "db",
+ "wrong": {
+  "users": {
+   "en": "They live there. The parrots do too.",
+   "es": "Viven allí. Y los loros también."
+  },
+  "app": {
+   "en": "It is right next to the vets. It was moved there to help, and it now waits a lot.",
+   "es": "Está al lado de las clínicas. Lo llevaron allí para ayudar, y ahora no hace más que esperar."
+  }
+ },
+ "found": {
+  "scene": "found",
+  "body": {
+   "en": "One card needs four reads, one after another, and each travels to Ireland and back. A short way to the app does not help if the app has to go far.",
+   "es": "Una ficha son cuatro lecturas seguidas, y cada una va a Irlanda y vuelve. De poco sirve tener cerca la app si ella tiene que ir lejos."
+  },
+  "metrics": [
+   {
+    "label": {
+     "en": "Typical wait",
+     "es": "Espera típica"
+    },
+    "from": "far.p50",
+    "tone": "bad"
+   },
+   {
+    "label": {
+     "en": "Cost a month",
+     "es": "Coste al mes"
+    },
+    "from": "far.cost",
+    "tone": "note"
+   }
+  ]
+ },
+ "options": [
+  {
+   "t": {
+    "en": "A faster database in Cork",
+    "es": "Una base más rápida en Cork"
+   },
+   "scene": "fast",
+   "verdict": "same",
+   "metrics": [
+    {
+     "label": {
+      "en": "Typical wait",
+      "es": "Espera típica"
+     },
+     "from": "fast.p50",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "fast.cost",
+     "tone": "note"
+    }
+   ],
+   "after": {
+    "en": "Each read got shorter by a few milliseconds. Nearly all of the time went into the trip, and the trip is as long as it was.",
+    "es": "Cada lectura baja unos milisegundos. Pero casi todo el tiempo se iba en el viaje, y el viaje mide lo mismo."
+   }
+  },
+  {
+   "t": {
+    "en": "A copy of the data in Perth",
+    "es": "Una copia de los datos en Perth"
+   },
+   "scene": "copy",
+   "verdict": "fixed",
+   "metrics": [
+    {
+     "label": {
+      "en": "Typical wait",
+      "es": "Espera típica"
+     },
+     "from": "copy.p50",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "copy.cost",
+     "tone": "warn"
+    }
+   ],
+   "after": {
+    "en": "All four reads stay in town. Changes from Cork arrive a moment later, which is fine for a parrot's card. New entries still travel to Cork.",
+    "es": "Las cuatro lecturas se quedan en la ciudad. Los cambios de Cork llegan un momento después, y para un loro vale. Lo nuevo aún viaja a Cork."
+   }
+  },
+  {
+   "t": {
+    "en": "Put the app back next to the data",
+    "es": "Devolver la app junto a los datos"
+   },
+   "scene": "moved",
+   "verdict": "helps",
+   "metrics": [
+    {
+     "label": {
+      "en": "Typical wait",
+      "es": "Espera típica"
+     },
+     "from": "moved.p50",
+     "tone": "warn"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "moved.cost",
+     "tone": "note"
+    }
+   ],
+   "after": {
+    "en": "Now one trip carries the whole card, not four. Much better, and free. But every tap still goes once around half the world.",
+    "es": "Ahora un solo viaje trae la ficha entera, y no cuatro. Mucho mejor, y gratis. Pero cada toque aún cruza medio mundo una vez."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "many-regions",
+   "replicas"
+  ],
+  "practice": [
+   "across-the-ocean",
+   "waits-in-a-chain"
+  ],
+  "parts": [
+   "sql"
+  ]
+ }
+}

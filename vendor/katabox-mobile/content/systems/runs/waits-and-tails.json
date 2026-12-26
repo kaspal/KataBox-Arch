@@ -1,0 +1,20 @@
+{
+  "about": "A library app shows the books a reader has borrowed. For 1 reader in 10 one of the books belongs to another library, whose computer answers in about 800 ms, and in 2,400 ms on a bad day. Later those loans are copied every night into our own database.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "loans": {"peak_rps":200,"duration_s":120,"externals":[{"name":"far","median_ms":800,"p99_ms":2400}],"request_types":[{"id":"own","share":0.9,"route":["compute","datastore"]},{"id":"away","share":0.1,"route":["compute","datastore","external:far"]}]},
+    "copied": {"peak_rps":200,"duration_s":120,"request_types":[{"id":"own","share":0.9,"route":["compute","datastore"]},{"id":"away","share":0.1,"route":["compute","datastore"]}]}
+  },
+  "runs": {
+    "before": {
+      "design": {"parts":{"client":"client:web","app":"app:nodejs instances=2","db":"sql:postgresql","far":"external:generic"},"wires":["client>app:http","app>db:query","app>far:http"]},
+      "traffic": "loans",
+      "result": {"p50":20.16,"p95":801.7,"p99":1511,"errors":0,"rps":203.3,"cost":400,"types":{"own":{"p50":18.99,"p95":38.74,"p99":53.19,"errors":0,"requests":21980},"away":{"p50":817.7,"p95":1806,"p99":2579,"errors":0,"requests":2412}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.1718,"queue":0,"drops":0,"rps":203.3,"cost":140},"db":{"busy":0.01315,"queue":0,"drops":0,"rps":203.3,"cost":260},"far":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0}}}
+    },
+    "after": {
+      "design": {"parts":{"client":"client:web","app":"app:nodejs instances=2","db":"sql:postgresql"},"wires":["client>app:http","app>db:query"]},
+      "traffic": "copied",
+      "result": {"p50":18.99,"p95":38.74,"p99":53.19,"errors":0,"rps":203.3,"cost":400,"types":{"own":{"p50":18.99,"p95":38.74,"p99":53.19,"errors":0,"requests":21980},"away":{"p50":18.62,"p95":37.98,"p99":52.14,"errors":0,"requests":2412}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.03118,"queue":0,"drops":0,"rps":203.3,"cost":140},"db":{"busy":0.01315,"queue":0,"drops":0,"rps":203.3,"cost":260}}}
+    }
+  }
+}

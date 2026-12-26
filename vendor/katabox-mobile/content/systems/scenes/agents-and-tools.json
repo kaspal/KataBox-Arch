@@ -1,0 +1,23 @@
+{
+  "parts": {
+    "vera": { "kind": "client", "at": [0, 0], "name": { "en": "Lost something?", "es": "¿Algo perdido?" } },
+    "queue": { "kind": "queue", "at": [0, 3.7], "name": { "en": "Letters", "es": "Cartas" } },
+    "agents": { "kind": "worker", "at": [3.7, 3.7], "name": { "en": "Agent", "es": "Agente" } },
+    "model": { "kind": "infer", "at": [3.7, 0], "name": { "en": "Model", "es": "Modelo" } },
+    "trains": { "kind": "micro", "gl": "table", "at": [3.7, 7.4], "name": { "en": "Train list", "es": "Trenes" } },
+    "shelves": { "kind": "external", "gl": "lens", "at": [7.4, 3.7], "name": { "en": "Scanner", "es": "Escáner" } },
+    "courier": { "kind": "external", "gl": "box", "at": [7.4, 7.4], "name": { "en": "Courier", "es": "Mensajería" } }
+  },
+  "wires": { "vera-queue": [], "queue-agents": [], "agents-model": [], "agents-trains": [], "agents-shelves": [], "agents-courier": [[5.5, 3.7], [5.5, 7.4]] },
+  "states": {
+    "tool": { "show": ["vera", "queue", "agents", "model", "trains"], "parts": { "vera": { "people": 1, "name": { "en": "Vera", "es": "Vera" } }, "queue": { "items": 1 } }, "flows": [{ "trip": ["agents", "model", "agents", "trains", "agents"], "stay": { "model": 1, "trains": 0.5 }, "rest": 0.5 }], "calls": [{ "at": "model", "t": { "en": "look up the train", "es": "mira qué tren era" }, "c": "note" }] },
+    "loop": { "show": ["vera", "queue", "agents", "model", "trains", "shelves"], "parts": { "vera": { "people": 1, "name": { "en": "Vera", "es": "Vera" } }, "queue": { "items": 1 } }, "flows": [{ "trip": ["agents", "model", "agents", "trains", "agents", "shelves", "agents", "model", "agents", "queue", "vera"], "stay": { "model": 1, "trains": 0.2, "shelves": 0.3, "agents": 0.1, "queue": 0.1 } }], "calls": [{ "at": "shelves", "t": { "en": "on shelf 7", "es": "en estante 7" }, "c": "ok" }] },
+    "seats": { "show": ["vera", "queue", "agents", "model", "trains", "shelves"], "parts": { "queue": { "items": 1 }, "agents": { "name": { "en": "Agents", "es": "Agentes" } } }, "flows": ["vera-queue 2 ask", "queue-agents 2 copy", "agents-model 4.8", "agents-trains 2", "agents-shelves 2"], "calls": [{ "at": "agents", "t": { "en": "24 places", "es": "24 plazas" }, "c": "note" }] },
+    "slow": { "show": ["vera", "queue", "agents", "model", "trains", "shelves"], "parts": { "queue": { "items": 1 }, "shelves": "hot", "agents": { "name": { "en": "Agents", "es": "Agentes" } } }, "flows": ["vera-queue 2 ask", "queue-agents 2 copy", "agents-shelves 2 ask slow"], "calls": [{ "at": "shelves", "t": { "en": "40 s slower", "es": "40 s más lento" }, "c": "bad" }] },
+    "stuck": { "show": ["vera", "queue", "agents", "model", "trains", "shelves"], "parts": { "queue": { "items": 8 }, "shelves": "hot", "agents": { "mood": "hot", "name": { "en": "Agents", "es": "Agentes" } }, "vera": { "people": 9 } }, "flows": ["vera-queue 2 ask", "agents-shelves 2 ask slow"], "calls": [{ "at": "agents", "t": { "en": "all 24 waiting", "es": "los 24 esperan" }, "c": "bad" }] },
+    "limit": { "show": ["vera", "queue", "agents", "model", "trains", "shelves"], "parts": { "queue": { "items": 4 }, "shelves": "hot", "agents": { "name": { "en": "Agents", "es": "Agentes" } } }, "flows": ["vera-queue 2 ask", "queue-agents 2 copy", "agents-model 4.8", "agents-trains 2", "agents-shelves 2 fail slow"], "calls": [{ "at": "agents", "t": { "en": "8 s, then go on", "es": "8 s y sigo" }, "c": "ok" }] },
+    "holiday": { "parts": { "queue": { "items": 8 }, "agents": { "mood": "hot", "name": { "en": "Agents", "es": "Agentes" } }, "vera": { "people": 9 } }, "flows": ["vera-queue 3.6 ask", "queue-agents 3.4 copy", "agents-model 10", "agents-trains 3.4", "agents-shelves 3.4", "agents-courier 2"], "calls": [{ "at": "agents", "t": { "en": "{holiday.agents.busy} busy", "es": "{holiday.agents.busy} ocupados" }, "c": "bad" }] },
+    "more": { "parts": { "queue": { "items": 1 }, "agents": { "name": { "en": "Agents", "es": "Agentes" } }, "vera": { "people": 9 } }, "flows": ["vera-queue 3.6 ask", "queue-agents 3.6 copy", "agents-model 11", "agents-trains 3.6", "agents-shelves 3.6", "agents-courier 2"], "calls": [{ "at": "agents", "t": { "en": "40 places", "es": "40 plazas" }, "c": "ok" }] },
+    "twice": { "show": ["vera", "queue", "agents", "model", "courier"], "wires": ["vera-queue dim", "queue-agents dim", "agents-model", "agents-courier"], "parts": { "queue": { "items": 1, "mood": "faint" }, "vera": { "people": 1, "name": { "en": "Vera", "es": "Vera" } } }, "flows": [{ "trip": ["agents", "model", "agents", "courier"], "stay": { "model": 0.6 }, "oneway": true, "rest": 0.4 }], "calls": [{ "at": "courier", "t": { "en": "2 vans on the way", "es": "van 2 furgonetas" }, "c": "bad" }] }
+  }
+}

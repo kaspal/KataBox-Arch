@@ -1,0 +1,40 @@
+{
+  "parts": {
+    "people": { "kind": "client", "at": [0, 3.6], "name": { "en": "Visitors", "es": "Visitantes" } },
+    "app": { "kind": "app", "at": [3.7, 3.6], "name": { "en": "Zoo app", "es": "App del zoo" } },
+    "db": { "kind": "sql", "at": [7.4, 3.6] },
+    "tic": { "kind": "client", "at": [0, 3.6], "name": { "en": "Buy a ticket", "es": "Una entrada" } },
+    "way": { "kind": "client", "at": [0, 0], "name": { "en": "See the map", "es": "Ver el mapa" } },
+    "eat": { "kind": "client", "at": [3.7, 0], "name": { "en": "Meals", "es": "Comidas" } },
+    "pic": { "kind": "client", "at": [3.7, 7.4], "name": { "en": "Get a photo", "es": "Una foto" } },
+    "map": { "kind": "micro", "gl": "globe", "at": [3.7, 0], "name": { "en": "Map", "es": "Mapa" } },
+    "food": { "kind": "micro", "gl": "clock", "at": [7.4, 3.6], "name": { "en": "Meals", "es": "Comidas" } },
+    "photos": { "kind": "micro", "gl": "lens", "at": [3.7, 8], "name": { "en": "Photos", "es": "Fotos" } }
+  },
+  "wires": { "tic-app": [], "way-app": [[0, 1.8], [3.7, 1.8]], "eat-app": [], "pic-app": [], "people-app": [], "app-db": [], "app-map": [], "app-food": [], "app-photos": [], "people-photos": [[0, 8]] },
+  "states": {
+    "one": { "show": ["tic", "way", "eat", "pic", "app", "db"],
+      "flows": ["tic-app 200", "way-app 100", "eat-app 100", "pic-app 40", "app-db 400"],
+      "calls": [{ "at": "app", "t": { "en": "4 jobs, 1 program", "es": "4 tareas, 1 app" }, "c": "note" }] },
+    "sunday": { "show": ["people", "app", "db"], "parts": { "people": { "people": 9 }, "app": "hot" },
+      "flows": ["people-app 700 slow", "app-db 60 slow"], "queues": { "app": 12 },
+      "calls": [{ "at": "app", "t": { "en": "busy with photos", "es": "ocupada con fotos" }, "c": "bad" }] },
+    "split": { "show": ["people", "app", "map", "food", "photos"], "wires": ["people-app", "people-photos"], "parts": { "people": { "people": 9 }, "app": { "kind": "micro", "name": { "en": "Tickets", "es": "Entradas" } }, "photos": "hot" },
+      "flows": ["people-app 400", "people-photos 300 slow"], "queues": { "photos": 9 },
+      "calls": [{ "at": "photos", "t": { "en": "still stuck", "es": "aún atascado" }, "c": "bad" }] },
+    "grown": { "show": ["people", "app", "map", "food", "photos"], "wires": ["people-app", "people-photos"], "parts": { "people": { "people": 9 }, "app": { "kind": "micro", "name": { "en": "Tickets", "es": "Entradas" } }, "photos": "new" },
+      "flows": ["people-app 400", "people-photos 300"],
+      "calls": [{ "at": "photos", "t": { "en": "7 servers", "es": "7 servidores" }, "c": "ok" }] },
+    "guess": { "show": ["people", "app", "map", "food", "photos"], "wires": ["people-app", "app-map", "app-food", "app-photos"], "parts": { "app": { "kind": "micro", "name": { "en": "Tickets", "es": "Entradas" } } },
+      "flows": ["people-app 400 ask"] },
+    "chain": { "show": ["people", "app", "map", "food", "photos"], "wires": ["people-app", "app-map", "app-food", "app-photos"], "parts": { "app": { "kind": "micro", "name": { "en": "Tickets", "es": "Entradas" } } },
+      "flows": [{ "trip": ["people", "app", "map", "app", "food", "app", "photos", "app", "people"], "stay": { "app": 0.15, "map": 0.4, "food": 0.4, "photos": 0.4 }, "oneway": true }],
+      "calls": [{ "at": "app", "t": { "en": "3 trips more", "es": "3 viajes más" }, "c": "warn" }] },
+    "down": { "show": ["people", "app", "map", "food", "photos"], "wires": ["people-app", "app-map", "app-food", "app-photos"], "parts": { "people": { "people": 9 }, "app": { "kind": "micro", "mood": "hot", "name": { "en": "Tickets", "es": "Entradas" } }, "food": "down" },
+      "flows": ["people-app 400 fail", "app-map 200", "app-food 200 fail"],
+      "calls": [{ "at": "food", "t": { "en": "gone", "es": "caído" }, "c": "bad" }, { "at": "app", "t": { "en": "no page at all", "es": "sin página" }, "c": "bad" }] },
+    "first": { "show": ["people", "app", "db", "photos"], "wires": ["people-app", "app-db", "people-photos"], "parts": { "app": { "name": { "en": "All the rest", "es": "Todo lo demás" } } },
+      "flows": ["people-app 400", "app-db 400", "people-photos 300"],
+      "calls": [{ "at": "photos", "t": { "en": "a clear reason", "es": "un motivo claro" }, "c": "ok" }] }
+  }
+}

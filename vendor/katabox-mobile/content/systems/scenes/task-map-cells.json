@@ -1,0 +1,94 @@
+{
+ "parts": {
+  "me": {
+   "kind": "client",
+   "at": [
+    0,
+    0
+   ],
+   "people": 1,
+   "name": {
+    "en": "You",
+    "es": "Tú"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.7,
+    0
+   ],
+   "name": {
+    "en": "Search",
+    "es": "Búsqueda"
+   }
+  },
+  "map": {
+   "kind": "cache",
+   "at": [
+    3.7,
+    3.7
+   ],
+   "name": {
+    "en": "Nine squares",
+    "es": "Nueve casillas"
+   }
+  },
+  "rest": {
+   "kind": "cache",
+   "at": [
+    7.4,
+    0
+   ],
+   "name": {
+    "en": "All the others",
+    "es": "Las demás"
+   }
+  }
+ },
+ "wires": {
+  "me-app": [],
+  "app-map": [],
+  "app-rest": []
+ },
+ "states": {
+  "city": {
+   "flows": [
+    "me-app 10"
+   ]
+  },
+  "nine": {
+   "wires": [
+    "me-app",
+    "app-map",
+    "app-rest dim"
+   ],
+   "parts": {
+    "map": "new",
+    "rest": "faint"
+   },
+   "flows": [
+    "me-app 10",
+    "app-map 20"
+   ],
+   "calls": [
+    {
+     "at": "map",
+     "t": {
+      "en": "about {$answer}",
+      "es": "unos {$answer}"
+     },
+     "c": "ok"
+    },
+    {
+     "at": "rest",
+     "t": {
+      "en": "not read",
+      "es": "sin mirar"
+     },
+     "c": "note"
+    }
+   ]
+  }
+ }
+}

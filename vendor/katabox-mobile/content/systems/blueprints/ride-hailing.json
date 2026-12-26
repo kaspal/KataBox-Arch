@@ -1,0 +1,296 @@
+{
+ "version": 1,
+ "title": {
+  "en": "Call a taxi",
+  "es": "Pedir un taxi"
+ },
+ "line": {
+  "en": "From one taxi on an island to a million",
+  "es": "De un taxi en una isla a un millón"
+ },
+ "given": {
+  "3": "machines of the trail in the run s4",
+  "4": "seconds between two reports of a phone, as in the runs",
+  "6": "balancer, 2 servers, map, 2 databases",
+  "8": "servers in the run s4",
+  "15": "balancer, 8 servers, map, 2 databases, 3 machines for tracks",
+  "32": "machines of the trail in the run s5",
+  "40": "servers in each of the two groups in the run s5",
+  "80": "servers in the run s5",
+  "119": "balancer, 80 servers, 4 maps, 2 databases, 32 machines for tracks"
+ },
+ "notes": "Which taxi is offered to whom is not simulated. The map is a cache part that is written, never lost by age. harbour5 changes only how the tracks are sorted.",
+ "sizes": [
+  {
+   "at": "100",
+   "scene": "one",
+   "title": {
+    "en": "One taxi, one server",
+    "es": "Un taxi, un servidor"
+   },
+   "body": {
+    "en": "Everybody on the island knows the taxi. Every 4 s the driver’s phone reports where it is. The server keeps only the latest place, in its memory.",
+    "es": "En la isla todos conocen el taxi. Cada 4 s, el móvil del taxi dice dónde está. El servidor solo recuerda el último lugar, en su memoria."
+   },
+   "tip": {
+    "en": "What can wait: a database. After a restart, the server knows the place again within 4 s.",
+    "es": "Lo que puede esperar: una base de datos. Tras un reinicio, en 4 s vuelve a saber el lugar."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "15 / min",
+      "es": "15 / min"
+     },
+     "source": "sum: 1 taxi x 60 s / 4 s"
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "1",
+      "es": "1"
+     },
+     "source": "counted in the design: one server"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s1.cost",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "at": "10K",
+   "scene": "saved",
+   "title": {
+    "en": "What must not be forgotten",
+    "es": "Lo que no se puede olvidar"
+   },
+   "body": {
+    "en": "The server hardly notices 100 taxis. But a restart also forgets who ordered, who paid and which way the taxi took. A database now keeps the trips and the tracks.",
+    "es": "El servidor apenas nota 100 taxis. Pero un reinicio también borra quién pidió, quién pagó y por dónde fue el taxi. Ahora una base de datos guarda viajes y rutas."
+   },
+   "tip": {
+    "en": "Decide today when a track is deleted. Where a driver went last spring is nobody’s business.",
+    "es": "Decide hoy cuándo se borra una ruta. Por dónde iba alguien en primavera no le importa a nadie."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s2.rps} / s",
+      "es": "{s2.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "2",
+      "es": "2"
+     },
+     "source": "counted in the design: server, database"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s2.cost",
+     "tone": "note"
+    }
+   ],
+   "why": "The old server is almost idle. The reason is that a restart would lose trips and payments."
+  },
+  {
+   "at": "1M",
+   "scene": "pair",
+   "title": {
+    "en": "Two servers need one map",
+    "es": "Dos servidores, un solo mapa"
+   },
+   "body": {
+    "en": "If the only server stops, no taxi comes. But of two servers, each would know only half the taxis. So both write into one shared map, and search only the squares around you.",
+    "es": "Si se para el único servidor, no viene ningún taxi. Con dos, cada uno conocería solo la mitad. Por eso comparten un mapa y buscan solo en las casillas cerca de ti."
+   },
+   "tip": {
+    "en": "Both servers may offer the same taxi at once. The map must give it to one person only.",
+    "es": "Los dos pueden ofrecer el mismo taxi a la vez. El mapa debe dárselo a una sola persona."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s3.rps} / s",
+      "es": "{s3.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "6",
+      "es": "6"
+     },
+     "source": "counted in the design: balancer, 2 servers, map, 2 databases"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s3.cost",
+     "tone": "note"
+    }
+   ],
+   "why": "The old design holds this traffic, its server is about half busy. When that server dies nobody gets a taxi (run lost3); with two almost nobody notices (kept3)."
+  },
+  {
+   "at": "10M",
+   "scene": "tracks",
+   "title": {
+    "en": "The tracks fill the database",
+    "es": "Las rutas llenan la base"
+   },
+   "body": {
+    "en": "100,000 taxis report. Eight servers could cope, but one database cannot: {more4.errors} of requests fail. The tracks move to 3 machines made for writing. The trips stay.",
+    "es": "Informan 100 000 taxis. Ocho servidores podrían; una sola base, no: falla el {more4.errors} de las peticiones. Las rutas pasan a 3 máquinas hechas para escribir. Los viajes se quedan."
+   },
+   "tip": {
+    "en": "What can wait: more than one map. It is only {s4.map.busy} busy.",
+    "es": "Lo que puede esperar: más de un mapa. Solo está ocupado al {s4.map.busy}."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s4.rps} / s",
+      "es": "{s4.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "15",
+      "es": "15"
+     },
+     "source": "counted in the design: balancer, 8 servers, map, 2 databases, 3 machines for tracks"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s4.cost",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "at": "100M",
+   "scene": "many",
+   "title": {
+    "en": "Now the map is full",
+    "es": "Ahora se llena el mapa"
+   },
+   "body": {
+    "en": "A million taxis write into one map, and {onemap5.errors} of requests fail. Four maps now share the squares. Behind them it is more of the same: 80 servers, 32 machines for tracks.",
+    "es": "Un millón de taxis escribe en un mapa y falla el {onemap5.errors} de las peticiones. Ahora cuatro mapas se reparten las casillas. El resto es más de lo mismo: 80 servidores y 32 máquinas de rutas."
+   },
+   "tip": {
+    "en": "Sort tracks by taxi, not by place. When a ferry lands and all cars wait there, {harbour5.errors} would fail.",
+    "es": "Ordena las rutas por taxi, no por lugar. Si todos esperan al ferri, fallaría el {harbour5.errors}."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s5.rps} / s",
+      "es": "{s5.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "119",
+      "es": "119"
+     },
+     "source": "counted in the design: balancer, 80 servers, 4 maps, 2 databases, 32 machines for tracks"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s5.cost",
+     "tone": "note"
+    }
+   ]
+  }
+ ],
+ "links": {
+  "lessons": [
+   "nearest-driver",
+   "sharding",
+   "how-databases-write"
+  ],
+  "practice": [
+   "hot-partition",
+   "single-primary"
+  ],
+  "parts": [
+   "nosql",
+   "cache",
+   "lb"
+  ],
+  "guides": [
+   "sql-or-nosql",
+   "replicas-or-shards"
+  ],
+  "topics": [
+   "grid-bfs"
+  ]
+ }
+}

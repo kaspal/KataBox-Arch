@@ -1,0 +1,189 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    3.6
+   ],
+   "people": 5,
+   "name": {
+    "en": "Bakers",
+    "es": "En la cocina"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.6,
+    3.6
+   ],
+   "name": {
+    "en": "Recipe voice",
+    "es": "Voz de recetas"
+   }
+  },
+  "stt": {
+   "kind": "infer",
+   "at": [
+    3.6,
+    0
+   ],
+   "name": {
+    "en": "Listens",
+    "es": "Escucha"
+   }
+  },
+  "llm": {
+   "kind": "infer",
+   "at": [
+    7.2,
+    3.6
+   ],
+   "name": {
+    "en": "Thinks",
+    "es": "Piensa"
+   }
+  },
+  "tts": {
+   "kind": "infer",
+   "at": [
+    3.6,
+    7.2
+   ],
+   "name": {
+    "en": "Speaks",
+    "es": "Habla"
+   }
+  }
+ },
+ "wires": {
+  "users-app": [],
+  "app-stt": [],
+  "app-llm": [],
+  "app-tts": []
+ },
+ "states": {
+  "look": {
+   "flows": [
+    "users-app 32 slow",
+    "app-stt 32",
+    "app-llm 32 slow",
+    "app-tts 32"
+   ]
+  },
+  "found": {
+   "parts": {
+    "llm": "hot"
+   },
+   "flows": [
+    "users-app 32 slow",
+    "app-stt 32",
+    "app-llm 32 slow",
+    "app-tts 32"
+   ],
+   "queues": {
+    "llm": 8
+   },
+   "calls": [
+    {
+     "at": "llm",
+     "t": {
+      "en": "one word at a time",
+      "es": "palabra a palabra"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "ears": {
+   "parts": {
+    "llm": "hot",
+    "stt": {
+     "mood": "new",
+     "name": {
+      "en": "3 listen",
+      "es": "Escuchan 3"
+     }
+    }
+   },
+   "flows": [
+    "users-app 32 slow",
+    "app-stt 32",
+    "app-llm 32 slow",
+    "app-tts 32"
+   ],
+   "queues": {
+    "llm": 8
+   },
+   "calls": [
+    {
+     "at": "llm",
+     "t": {
+      "en": "the same queue",
+      "es": "la misma cola"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "two": {
+   "parts": {
+    "llm": {
+     "mood": "new",
+     "name": {
+      "en": "2 think",
+      "es": "Piensan 2"
+     }
+    }
+   },
+   "flows": [
+    "users-app 32",
+    "app-stt 32",
+    "app-llm 32",
+    "app-tts 32"
+   ],
+   "calls": [
+    {
+     "at": "users",
+     "t": {
+      "en": "now the raisins",
+      "es": "ahora, las pasas"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "servers": {
+   "parts": {
+    "llm": "hot",
+    "app": {
+     "mood": "new",
+     "name": {
+      "en": "6 servers",
+      "es": "6 servidores"
+     }
+    }
+   },
+   "flows": [
+    "users-app 32 slow",
+    "app-stt 32",
+    "app-llm 32 slow",
+    "app-tts 32"
+   ],
+   "queues": {
+    "llm": 8
+   },
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "waiting here now",
+      "es": "ahora esperan aquí"
+     },
+     "c": "bad"
+    }
+   ]
+  }
+ }
+}

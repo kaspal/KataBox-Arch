@@ -1,0 +1,64 @@
+{
+ "version": 1,
+ "kind": "finish",
+ "module": "data-at-work",
+ "title": {
+  "en": "How are the mugs selling?",
+  "es": "¿Cómo van las tazas?"
+ },
+ "line": {
+  "en": "Today's sales in a report, without stopping the tills",
+  "es": "Las ventas de hoy en un informe, sin parar las cajas"
+ },
+ "notes": "From Arch's guide pages on connectors and batch jobs. Nothing measured.",
+ "ask": {
+  "scene": "ask",
+  "body": {
+   "en": "The museum shop has a separate database for its reports, but it is empty. The director wants today's sales, and the tills must not slow down. What goes between?",
+   "es": "La tienda del museo tiene una base aparte para informes, pero está vacía. Dirección quiere las ventas de hoy sin frenar las cajas. ¿Qué pones en medio?"
+  }
+ },
+ "options": [
+  {
+   "part": "batch",
+   "scene": "batch",
+   "verdict": "helps",
+   "after": {
+    "en": "Every night it copies all sales. The mugs of yesterday are there, those of today are not, and it reads far more than has changed.",
+    "es": "Cada noche copia todas las ventas. Están las tazas de ayer, faltan las de hoy, y lee mucho más de lo que ha cambiado."
+   }
+  },
+  {
+   "part": "connector",
+   "scene": "connector",
+   "verdict": "fits",
+   "after": {
+    "en": "It reads along in the database's own diary of changes and passes each sale on within moments. The tills do not notice.",
+    "es": "Va leyendo el diario de cambios de la propia base y pasa cada venta en unos instantes. Las cajas no notan nada."
+   }
+  },
+  {
+   "part": "cache",
+   "scene": "cache",
+   "verdict": "same",
+   "after": {
+    "en": "It remembers answers that somebody has already asked for. It does not carry sales anywhere, so the reports stay empty.",
+    "es": "Recuerda respuestas que alguien ya pidió. No lleva ventas a ningún sitio, así que la base de informes sigue vacía."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "from-app-to-reports",
+   "batch-or-stream"
+  ],
+  "practice": [
+   "before-breakfast"
+  ],
+  "parts": [
+   "connector",
+   "batch",
+   "warehouse"
+  ]
+ }
+}

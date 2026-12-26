@@ -1,0 +1,16 @@
+{
+  "about": "A chain of shops sends new prices to the little screens on its shelves. The clock starts 100 jobs a second through the evening, and 1,000 a second for 10 s at midnight. Workers take them from a queue, and more workers start when it grows.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "evening": {
+      "design": "concepts/scheduler/cron",
+      "traffic": "problems/job-scheduler#normal",
+      "result": {"p50":110.7,"p95":275.2,"p99":393,"errors":0,"rps":99.05,"cost":837.6,"done":{"p50":110.7,"p95":275.2,"p99":393},"parts":{"sched":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":20},"queue":{"busy":0,"queue":12,"drops":0,"rps":99.05,"cost":312.6},"workers":{"busy":0.5216,"queue":0,"drops":0,"rps":99.05,"cost":245},"db":{"busy":0.006465,"queue":0,"drops":0,"rps":99.05,"cost":260}}}
+    },
+    "midnight": {
+      "design": "concepts/scheduler/cron",
+      "traffic": "problems/job-scheduler#midnight",
+      "result": {"p50":14730,"p95":24170,"p99":24650,"errors":0,"rps":249.9,"cost":1594,"done":{"p50":14730,"p95":24170,"p99":24650},"parts":{"sched":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":20},"queue":{"busy":0,"queue":8175,"drops":0,"rps":249.9,"cost":788.6},"workers":{"busy":0.9147,"queue":0,"drops":0,"rps":249.9,"cost":525},"db":{"busy":0.01613,"queue":0,"drops":0,"rps":249.9,"cost":260}}}
+    }
+  }
+}

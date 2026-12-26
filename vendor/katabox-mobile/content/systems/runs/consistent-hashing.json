@@ -1,0 +1,33 @@
+{
+  "about": "An app with the words of 200,000 songs on a karaoke night: 9,000 requests a second, the popular songs far more often. Four caches hold all the words. Reading a song from the database takes 40 ms. At second 20 a fifth cache joins, or one of the four dies. The windows look at the 10 s after that.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "night": {"peak_rps":9000,"duration_s":60,"request_types":[{"id":"song","share":1,"route":["edge?","compute","cache?","datastore"],"key_space":200000,"key_skew":{"zipf":0.8},"value_kb":2}]}
+  },
+  "runs": {
+    "calm": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=12","cache":"cache:redis nodes=4 hashing=modulo memory_gb=4 ttl_s=3600","db":"sql:postgresql service_ms=40"},"wires":["client>app:http","app>cache:query","app>db:query"]},
+      "window": [10,20],
+      "traffic": "night",
+      "result": {"p50":7.638,"p95":16.21,"p99":24.09,"errors":0,"rps":9021,"cost":1149,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.08664,"queue":0,"drops":0,"rps":9021,"cost":840},"cache":{"busy":0.09821,"queue":9,"drops":0,"rps":9021,"cost":48.8},"db":{"busy":0.01586,"queue":0,"drops":0,"rps":29.67,"cost":260}},"window":{"errors":0,"p95":16.53,"rps":9037,"parts":{"client":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.08593,"queue":0,"drops":0},"cache":{"busy":0.09893,"queue":5.4,"drops":0},"db":{"busy":0.009162,"queue":0,"drops":0}}}}
+    },
+    "divided": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=12","cache":"cache:redis nodes=4 hashing=modulo memory_gb=4 ttl_s=3600","db":"sql:postgresql service_ms=40"},"wires":["client>app:http","app>cache:query","app>db:query"]},
+      "window": [20,30],
+      "traffic": {"use":"night","chaos":[{"cache_nodes":{"kind":"cache","at":20,"nodes":5}}]},
+      "result": {"p50":8.433,"p95":275.2,"p99":335.4,"errors":0.1264,"rps":7881,"cost":1149,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.5192,"queue":0,"drops":0,"rps":9021,"cost":840},"cache":{"busy":0.09821,"queue":9,"drops":0,"rps":9021,"cost":48.8},"db":{"busy":0.6686,"queue":399.6,"drops":68410,"rps":1295,"cost":260}},"window":{"errors":0.3397,"p95":309.9,"rps":8995,"parts":{"client":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.7369,"queue":0,"drops":0},"cache":{"busy":0.09836,"queue":9,"drops":0},"db":{"busy":0.9993,"queue":399.6,"drops":30390}}}}
+    },
+    "ring": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=12","cache":"cache:redis nodes=4 hashing=consistent memory_gb=4 ttl_s=3600","db":"sql:postgresql service_ms=40"},"wires":["client>app:http","app>cache:query","app>db:query"]},
+      "window": [20,30],
+      "traffic": {"use":"night","chaos":[{"cache_nodes":{"kind":"cache","at":20,"nodes":5}}]},
+      "result": {"p50":7.791,"p95":29.36,"p99":87.26,"errors":0,"rps":9021,"cost":1149,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.1195,"queue":0,"drops":0,"rps":9021,"cost":840},"cache":{"busy":0.09821,"queue":9,"drops":0,"rps":9021,"cost":48.8},"db":{"busy":0.2611,"queue":1.8,"drops":0,"rps":503,"cost":260}},"window":{"errors":0,"p95":67.45,"rps":8995,"parts":{"client":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.1589,"queue":0,"drops":0},"cache":{"busy":0.09836,"queue":9,"drops":0},"db":{"busy":0.5554,"queue":1.8,"drops":0}}}}
+    },
+    "dead": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=12","cache":"cache:redis nodes=4 hashing=consistent memory_gb=4 ttl_s=3600","db":"sql:postgresql service_ms=40"},"wires":["client>app:http","app>cache:query","app>db:query"]},
+      "window": [20,30],
+      "traffic": {"use":"night","chaos":[{"cache_nodes":{"kind":"cache","at":20,"nodes":3}}]},
+      "result": {"p50":7.947,"p95":37.24,"p99":96.34,"errors":0,"rps":9021,"cost":1149,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.1278,"queue":0,"drops":0,"rps":9021,"cost":840},"cache":{"busy":0.09821,"queue":9,"drops":0,"rps":9021,"cost":48.8},"db":{"busy":0.3209,"queue":46.8,"drops":0,"rps":617.6,"cost":260}},"window":{"errors":0,"p95":79.03,"rps":8995,"parts":{"client":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.1781,"queue":0,"drops":0},"cache":{"busy":0.09836,"queue":9,"drops":0},"db":{"busy":0.689,"queue":46.8,"drops":0}}}}
+    }
+  }
+}

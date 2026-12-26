@@ -1,0 +1,165 @@
+{
+ "version": 1,
+ "kind": "weak",
+ "module": "copies-and-pieces",
+ "title": {
+  "en": "Saved, and gone again",
+  "es": "Guardado y otra vez perdido"
+ },
+ "line": {
+  "en": "Nothing fails, but the page shows old hours",
+  "es": "Nada falla, pero la página muestra horas viejas"
+ },
+ "ask": {
+  "scene": "look",
+  "body": {
+   "en": "Piano teachers enter their free hours. They press “save”, load the page again, and sometimes the old hours are back. Which part tells them something old?",
+   "es": "Profesores de piano anotan sus horas libres. Guardan, recargan la página y a veces ven otra vez las horas de antes. ¿Qué parte les cuenta algo viejo?"
+  }
+ },
+ "part": "copy",
+ "wrong": {
+  "users": {
+   "en": "They saved, and the site said yes. Loading the page again is a good idea.",
+   "es": "Guardaron y la web dijo que sí. Recargar la página es buena idea."
+  },
+  "app": {
+   "en": "It shows what it reads. Sometimes that comes from one place, sometimes from the other.",
+   "es": "Muestra lo que lee. A veces viene de un sitio y a veces del otro."
+  },
+  "main": {
+   "en": "The new hours are here the moment somebody saves them.",
+   "es": "Las horas nuevas están aquí en cuanto alguien las guarda."
+  }
+ },
+ "found": {
+  "scene": "found",
+  "body": {
+   "en": "The copy hears of each change 500 ms later. Whoever loads the page before that, and is sent to the copy, reads the old hours.",
+   "es": "La copia se entera de cada cambio 500 ms después. Quien recarga antes, y va a parar a la copia, lee las horas viejas."
+  },
+  "metrics": [
+   {
+    "label": {
+     "en": "Old answers",
+     "es": "Horas viejas"
+    },
+    "from": "both.stale_rate",
+    "tone": "bad"
+   },
+   {
+    "label": {
+     "en": "Main busy",
+     "es": "Uso principal"
+    },
+    "from": "both.db.busy",
+    "tone": "note"
+   },
+   "both.cost note"
+  ]
+ },
+ "options": [
+  {
+   "t": {
+    "en": "A main database twice as large",
+    "es": "Una base principal el doble de grande"
+   },
+   "scene": "big",
+   "verdict": "same",
+   "metrics": [
+    {
+     "label": {
+      "en": "Old answers",
+      "es": "Horas viejas"
+     },
+     "from": "big.stale_rate",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Main busy",
+      "es": "Uso principal"
+     },
+     "from": "big.db.busy",
+     "tone": "note"
+    },
+    "big.cost bad"
+   ],
+   "after": {
+    "en": "The main database was never slow. The change still needs its time to reach the copy, and half of the pages are still read there.",
+    "es": "La base principal nunca fue lenta. El cambio sigue tardando lo suyo en llegar a la copia, y la mitad de las páginas se lee allí."
+   }
+  },
+  {
+   "t": {
+    "en": "A second copy, to share the reading",
+    "es": "Otra copia, para repartir la lectura"
+   },
+   "scene": "two",
+   "verdict": "worse",
+   "metrics": [
+    {
+     "label": {
+      "en": "Old answers",
+      "es": "Horas viejas"
+     },
+     "from": "two.stale_rate",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Main busy",
+      "es": "Uso principal"
+     },
+     "from": "two.db.busy",
+     "tone": "note"
+    },
+    "two.cost bad"
+   ],
+   "after": {
+    "en": "Now two of three places are behind, not one of two. Whoever has just saved meets an old answer more often.",
+    "es": "Ahora van por detrás dos sitios de tres, no uno de dos. Quien acaba de guardar da más a menudo con una respuesta vieja."
+   }
+  },
+  {
+   "t": {
+    "en": "Read from the main database only",
+    "es": "Leer solo de la base principal"
+   },
+   "scene": "main",
+   "verdict": "fixed",
+   "metrics": [
+    {
+     "label": {
+      "en": "Old answers",
+      "es": "Horas viejas"
+     },
+     "from": "=0|pct",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Main busy",
+      "es": "Uso principal"
+     },
+     "from": "main.db.busy",
+     "tone": "note"
+    },
+    "main.cost note"
+   ],
+   "after": {
+    "en": "Now everybody sees what was just saved. The main database can easily do it here, and the copy stays as a spare. On a large site, only people's own pages would go there.",
+    "es": "Ahora todos ven lo recién guardado. Aquí la principal puede con ello, y la copia queda de reserva. En una web grande, solo iría allí la página propia de cada cual."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "replicas",
+   "fresh-or-available"
+  ],
+  "parts": [
+   "sql"
+  ]
+ }
+}

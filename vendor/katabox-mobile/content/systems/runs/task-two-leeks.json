@@ -1,0 +1,30 @@
+{
+  "about": "People look for a recipe by what is in their kitchen, 600 a second, nearly every search a new one. The database reads all recipes for that, 400 ms each time.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "find": {"peak_rps":600,"duration_s":40,"request_types":[{"id":"find","share":1,"route":["compute","cache?","datastore"],"key_space":1000000}]},
+    "look": {"peak_rps":600,"duration_s":40,"request_types":[{"id":"find","share":1,"route":["compute","datastore:search"],"key_space":1000000}]}
+  },
+  "runs": {
+    "ask": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=4","db":"sql:postgresql service_ms=400"},"wires":["users>app:http","app>db:query"]},
+      "traffic": "find",
+      "result": {"p50":2683,"p95":4765,"p99":4957,"errors":0.9419,"rps":34.6,"cost":540,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.993,"queue":2048,"drops":4867,"rps":473.6,"cost":280},"db":{"busy":0.9976,"queue":278,"drops":0,"rps":219.7,"cost":260}}}
+    },
+    "cache": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=4","cache":"cache:redis","db":"sql:postgresql service_ms=400"},"wires":["users>app:http","app>cache:query","app>db:query"]},
+      "traffic": "find",
+      "result": {"p50":4316,"p95":4580,"p99":4957,"errors":0.8319,"rps":100.1,"cost":564.4,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.9914,"queue":2048,"drops":4574,"rps":481,"cost":280},"cache":{"busy":0.004587,"queue":2,"drops":0,"rps":481,"cost":24.4},"db":{"busy":0.9971,"queue":272,"drops":0,"rps":219.7,"cost":260}}}
+    },
+    "copy": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=4","db":"sql:postgresql service_ms=400","copy":"sql:postgresql service_ms=400"},"wires":["users>app:http","app>db:query","app>copy:query","db>copy:replicate"]},
+      "traffic": "find",
+      "result": {"p50":2791,"p95":4957,"p99":4957,"errors":0.7809,"rps":130.4,"cost":800,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.9925,"queue":2048,"drops":4084,"rps":493.2,"cost":280},"db":{"busy":0.9919,"queue":136,"drops":0,"rps":218.7,"cost":260},"copy":{"busy":0.9947,"queue":138,"drops":0,"rps":221.7,"cost":260}}}
+    },
+    "search": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=4","db":"sql:postgresql service_ms=400","index":"search:elasticsearch"},"wires":["users>app:http","app>db:query","app>index:query"]},
+      "traffic": "look",
+      "result": {"p50":28.79,"p95":62.32,"p99":89,"errors":0,"rps":595.3,"cost":790,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.0729,"queue":0,"drops":0,"rps":595.3,"cost":280},"db":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":260},"index":{"busy":0.5512,"queue":12,"drops":0,"rps":595.3,"cost":250}}}
+    }
+  }
+}

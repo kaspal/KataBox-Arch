@@ -18,6 +18,7 @@ pub mod gamedays;
 pub mod growth;
 pub mod guide;
 pub mod kbpack;
+pub mod lessons;
 pub mod migrate;
 pub mod outages;
 pub mod patterns;
@@ -142,6 +143,7 @@ pub fn build_content(
     let flows = decide::load_decide(root)?;
     let glossary = decide::load_glossary(root)?;
     let practice = practice::load_practice(root, registry)?;
+    let lessons = lessons::load_lessons(root)?;
     let mut issues = validate_problems(&problems, registry);
     issues.extend(practice::validate_practice(&practice, &problems, registry));
     issues.extend(validate_samples(&samples, &problems, registry));
@@ -150,6 +152,13 @@ pub fn build_content(
     issues.extend(patterns::validate_patterns(&patterns, &problems, registry));
     issues.extend(decide::validate_decide(&flows));
     issues.extend(decide::validate_glossary(&glossary, &decide::corpus(root)));
+    issues.extend(lessons::validate_lessons(
+        &lessons,
+        &lessons::Known {
+            guides: flows.iter().map(|f| f.flow.id.clone()).collect(),
+            katabox: practice.katabox.clone(),
+        },
+    ));
     if !issues.is_empty() {
         return Err(issues);
     }
@@ -223,6 +232,10 @@ pub fn build_content(
             .map_err(|m| vec![issue("practice", m)])?
             .into_iter()
             .chain(points)
+            .chain(
+                lessons::lesson_docs(&lessons, &practice.katabox, registry)
+                    .map_err(|m| vec![issue("lessons", m)])?,
+            )
             .collect(),
     })
 }

@@ -1,0 +1,90 @@
+{
+ "version": 1,
+ "kind": "finish",
+ "module": "more-people",
+ "title": {
+  "en": "The wind at the beach",
+  "es": "El viento en la playa"
+ },
+ "line": {
+  "en": "A weather service that answers only so often",
+  "es": "Un servicio del tiempo que responde lo justo"
+ },
+ "notes": "Idea of Arch's problem weather-proxy: an outside service with a limit. In the simulator the balancer has nothing to choose from, so its run equals the first one.",
+ "ask": {
+  "scene": "ask",
+  "body": {
+   "en": "Each second 800 surfers ask your app for the wind at one of 60 beaches. The weather service answers you only 50 times a second. Which part helps?",
+   "es": "Cada segundo, 800 surfistas preguntan por el viento en una de 60 playas. El servicio del tiempo solo te responde 50 veces por segundo. ¿Qué pieza ayuda?"
+  },
+  "metrics": [
+   "ask.errors bad",
+   "ask.p50 bad",
+   "ask.cost note"
+  ]
+ },
+ "options": [
+  {
+   "part": "queue",
+   "scene": "queue",
+   "verdict": "helps",
+   "metrics": [
+    "queue.errors ok",
+    "queue.p50 bad",
+    "queue.cost note"
+   ],
+   "after": {
+    "en": "Nobody is turned away, but the line grows and grows. No surfer stands there for a minute until the answer comes.",
+    "es": "No se rechaza a nadie, pero la cola crece y crece. Ningún surfista espera un minuto a que llegue la respuesta."
+   }
+  },
+  {
+   "part": "lb",
+   "scene": "lb",
+   "verdict": "same",
+   "metrics": [
+    "lb.errors bad",
+    "lb.p50 bad",
+    "lb.cost note"
+   ],
+   "after": {
+    "en": "It spreads questions over several machines. Here there is only one service to ask, and its limit stays the same.",
+    "es": "Reparte preguntas entre varias máquinas. Aquí solo hay un servicio al que preguntar, y su límite no cambia."
+   }
+  },
+  {
+   "part": "cache",
+   "scene": "cache",
+   "verdict": "fits",
+   "metrics": [
+    "cache.errors ok",
+    "cache.p50 ok",
+    "cache.cost note"
+   ],
+   "after": {
+    "en": "60 beaches are only 60 answers. The cache keeps each for 5 minutes, so the service hears from you less than once a second.",
+    "es": "60 playas son solo 60 respuestas. La caché guarda cada una 5 minutos, y al servicio le preguntas menos de una vez por segundo."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "caching",
+   "rate-limiting",
+   "queues"
+  ],
+  "practice": [
+   "cache-no-ttl",
+   "parade-map"
+  ],
+  "parts": [
+   "cache",
+   "external",
+   "queue",
+   "lb"
+  ],
+  "guides": [
+   "cache-or-cdn"
+  ]
+ }
+}

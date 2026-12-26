@@ -1,0 +1,35 @@
+{
+  "about": "A ship with 1,000 places. In the first minute 1 million people load the page twice and ask once for a place: 50,000 requests a second. Behind the door only 20 requests a second are left, half of them hold a place and half of them pay. The bank needs about 800 ms for a payment, and on a bad day 10 s more. A place is held for 10 minutes.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "crowd": {"peak_rps":50000,"duration_s":60,"request_types":[{"id":"page","share":0.67,"route":["edge?","compute","datastore"],"key_space":50,"cacheable":true},{"id":"seat","share":0.33,"route":["edge?","compute","datastore:write"],"key_space":1000}]},
+    "inside": {"peak_rps":20,"duration_s":120,"externals":[{"name":"payment","median_ms":800,"p99_ms":3000,"rate_limit":2000}],"request_types":[{"id":"hold","share":0.5,"route":["compute","datastore:write"],"key_space":1000},{"id":"pay","share":0.5,"route":["compute","broker","worker","external:payment","datastore:write"],"key_space":1000,"measure":"completion"}]}
+  },
+  "runs": {
+    "noon": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=4","db":"sql:postgresql"},"wires":["client>app:http","app>db:query"]},
+      "traffic": "crowd",
+      "result": {"p50":151.9,"p95":167.7,"p99":178,"errors":0.6919,"rps":15430,"cost":540,"types":{"page":{"p50":151.9,"p95":167.7,"p99":178,"errors":0.6922,"requests":2017000},"seat":{"p50":148.9,"p95":167.7,"p99":178,"errors":0.6911,"requests":988300}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.9999,"queue":2050,"drops":2079000,"rps":15430,"cost":280},"db":{"busy":0.9953,"queue":150,"drops":0,"rps":15430,"cost":260}}}
+    },
+    "more": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=12","db":"sql:postgresql"},"wires":["client>app:http","app>db:query"]},
+      "traffic": "crowd",
+      "result": {"p50":188.9,"p95":204.5,"p99":217,"errors":0.6902,"rps":15520,"cost":1100,"types":{"page":{"p50":188.9,"p95":204.5,"p99":217,"errors":0.6887,"requests":2017000},"seat":{"p50":188.9,"p95":204.5,"p99":217,"errors":0.6935,"requests":988300}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.9998,"queue":6140,"drops":572900,"rps":40540,"cost":840},"db":{"busy":0.9999,"queue":400,"drops":1501000,"rps":15520,"cost":260}}}
+    },
+    "copy": {
+      "design": {"parts":{"client":"client:mobile","cdn":"cdn:cloudfront ttl_s=5","app":"app:go instances=4","db":"sql:postgresql"},"wires":["client>cdn:http","cdn>app:http","app>db:query"]},
+      "traffic": "crowd",
+      "result": {"p50":4.301,"p95":161.2,"p99":171.1,"errors":0.0409,"rps":48040,"cost":139400,"stale_rate":0.814,"types":{"page":{"p50":3.459,"p95":7.947,"p99":155,"errors":0.004184,"requests":2017000},"seat":{"p50":151.9,"p95":167.7,"p99":178,"errors":0.1158,"requests":988300}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"cdn":{"busy":0.001196,"queue":0,"drops":0,"rps":50090,"cost":138900},"app":{"busy":0.9996,"queue":2050,"drops":122900,"rps":15430,"cost":280},"db":{"busy":0.9951,"queue":150,"drops":0,"rps":15430,"cost":260}}}
+    },
+    "inside": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=4","db":"sql:postgresql","line":"queue:sqs","cash":"worker:celery instances=2 concurrency=32 service_ms=20"},"wires":["client>app:http","app>db:query","app>line:publish","line>cash:consume","cash>db:query"]},
+      "traffic": "inside",
+      "result": {"p50":208.5,"p95":1668,"p99":2737,"errors":0,"rps":19.96,"cost":711.7,"done":{"p50":834.1,"p95":2033,"p99":3271},"types":{"hold":{"p50":13.56,"p95":26.59,"p99":36.51,"errors":0,"requests":1188},"pay":{"p50":834.1,"p95":2033,"p99":3271,"errors":0,"requests":1207}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.0007621,"queue":0,"drops":0,"rps":19.96,"cost":280},"db":{"busy":0.001275,"queue":0,"drops":0,"rps":19.96,"cost":260},"line":{"busy":0,"queue":1,"drops":0,"rps":10.06,"cost":31.74},"cash":{"busy":0.1506,"queue":0,"drops":0,"rps":10.06,"cost":140}}}
+    },
+    "slow": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=4","db":"sql:postgresql","line":"queue:sqs","cash":"worker:celery instances=2 concurrency=32 service_ms=20"},"wires":["client>app:http","app>db:query","app>line:publish","line>cash:consume","cash>db:query"]},
+      "traffic": {"use":"inside","chaos":[{"external":{"name":"payment","at":10,"for":60,"add_ms":10000}}]},
+      "result": {"p50":259.3,"p95":25650,"p99":33180,"errors":0,"rps":19.96,"cost":711.7,"done":{"p50":10310,"p95":30050,"p99":33840},"types":{"hold":{"p50":13.56,"p95":27.13,"p99":38.74,"errors":0,"requests":1188},"pay":{"p50":10310,"p95":30050,"p99":33840,"errors":0,"requests":1207}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.0007627,"queue":0,"drops":0,"rps":19.96,"cost":280},"db":{"busy":0.001275,"queue":0,"drops":0,"rps":19.96,"cost":260},"line":{"busy":0,"queue":245,"drops":0,"rps":10.06,"cost":31.74},"cash":{"busy":0.6259,"queue":0,"drops":0,"rps":10.06,"cost":140}}}
+    }
+  }
+}

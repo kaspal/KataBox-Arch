@@ -1,0 +1,11 @@
+{
+  "about": "The stops inside the building, without the road from the phone: a balancer, a server and a database in the same data centre, on a calm day.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "inside": {
+      "design": {"parts":{"client":"client:web rps=200","lb":"lb:nginx","app":"app:go instances=2","db":"sql:postgresql"},"wires":["client>lb:http","lb>app:http","app>db:query"]},
+      "traffic": {"peak_rps":200,"duration_s":60,"request_types":[{"id":"orders","share":1,"route":["edge?","compute","datastore"]}]},
+      "result": {"p50":15.58,"p95":28.79,"p99":39.52,"errors":0,"rps":197.8,"cost":425,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00001102,"queue":0,"drops":0,"rps":197.8,"cost":25},"app":{"busy":0.02088,"queue":0,"drops":0,"rps":197.8,"cost":140},"db":{"busy":0.01269,"queue":0,"drops":0,"rps":197.8,"cost":260}}}
+    }
+  }
+}

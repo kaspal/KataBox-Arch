@@ -1,0 +1,21 @@
+{
+  "about": "An airport notes every time a suitcase is scanned. A year of notes lies as files in cheap storage, 36.5 GB to read. 2 searches a second, nearly all for the last day. The files are in one heap, or sorted by day. In the last run fifteen times as many questions are about the whole year. A search is given up after 60 s.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "heap": {
+      "design": "concepts/lakehouse/unpartitioned",
+      "traffic": "problems/de-log-partitioning#normal",
+      "result": {"p50":37360,"p95":60100,"p99":60100,"errors":0.9014,"rps":0.1933,"cost":562600,"types":{"search":{"p50":37360,"p95":60100,"p99":60100,"errors":0.8328,"requests":628},"year":{"p50":0,"p95":0,"p99":0,"errors":0.875,"requests":8}},"parts":{"engineers":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"search-api":{"busy":0.8682,"queue":20,"drops":0,"rps":2.12,"cost":140},"bigquery":{"busy":0.9732,"queue":171,"drops":0,"rps":0.8533,"cost":562400},"logs":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0.94}}}
+    },
+    "day": {
+      "design": "concepts/lakehouse/by-day",
+      "traffic": "problems/de-log-partitioning#normal",
+      "result": {"p50":408.9,"p95":417.1,"p99":37360,"errors":0,"rps":2.117,"cost":19120,"types":{"search":{"p50":408.9,"p95":417.1,"p99":425.4,"errors":0,"requests":628},"year":{"p50":37360,"p95":37360,"p99":37360,"errors":0,"requests":8}},"parts":{"engineers":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"search-api":{"busy":0.0135,"queue":0,"drops":0,"rps":2.12,"cost":140},"bigquery":{"busy":0.05352,"queue":0,"drops":0,"rps":2.117,"cost":18980},"logs":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0.94}}}
+    },
+    "year": {
+      "design": "concepts/lakehouse/by-day",
+      "traffic": "problems/de-log-partitioning#audit",
+      "result": {"p50":408.9,"p95":37360,"p99":37360,"errors":0,"rps":2.322,"cost":172700,"types":{"search":{"p50":408.9,"p95":417.1,"p99":425.4,"errors":0,"requests":368},"year":{"p50":37360,"p95":37360,"p99":37360,"errors":0,"requests":52}},"parts":{"engineers":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"search-api":{"busy":0.0804,"queue":0,"drops":0,"rps":2.333,"cost":140},"bigquery":{"busy":0.3211,"queue":0,"drops":0,"rps":2.322,"cost":172500},"logs":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0.94}}}
+    }
+  }
+}

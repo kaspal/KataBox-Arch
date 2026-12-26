@@ -1,0 +1,23 @@
+{
+  "version": 1, "kind": "fix", "module": "copies-and-pieces",
+  "title": { "en": "One song too many", "es": "Una canción de más" },
+  "line": { "en": "One piece of the database is full, the others rest", "es": "Un trozo de la base está lleno y los demás descansan" },
+  "given": { "7": "8 pieces without the one that holds the song" },
+  "ask": {
+    "scene": "rush",
+    "body": { "en": "A site shows song lyrics from a database cut into 4 pieces. “Luna” wins a contest, and almost half of all readers want that page. Many get an error. What do you do?", "es": "Un sitio muestra letras de canciones desde una base partida en 4 trozos. «Luna» gana un concurso y casi la mitad quiere esa página. Muchos ven un error. ¿Qué haces?" },
+    "metrics": [{ "label": { "en": "Errors", "es": "Errores" }, "from": "before.window.errors", "tone": "bad" }, { "label": { "en": "Pieces, average", "es": "Trozos, de media" }, "from": "before.window.db.busy", "tone": "note" }, "before.cost note"]
+  },
+  "options": [
+    { "t": { "en": "Keep read pages in a cache", "es": "Guardar en caché las páginas leídas" }, "scene": "cache", "verdict": "fixed",
+      "metrics": [{ "label": { "en": "Errors", "es": "Errores" }, "from": "cache.window.errors", "tone": "ok" }, { "label": { "en": "Pieces, average", "es": "Trozos, de media" }, "from": "cache.window.db.busy", "tone": "ok" }, "cache.cost note"],
+      "after": { "en": "The page everybody wants is the easiest one to keep. It is read once and then handed out from memory. The pieces only see songs that nobody asked for lately.", "es": "La página que todos quieren es la más fácil de guardar. Se lee una vez y luego sale de la memoria. A los trozos solo llegan canciones que nadie pidió hace poco." } },
+    { "t": { "en": "Cut the database into 8 pieces, not 4", "es": "Partir la base en 8 trozos, no en 4" }, "scene": "pieces", "verdict": "helps",
+      "metrics": [{ "label": { "en": "Errors", "es": "Errores" }, "from": "pieces.window.errors", "tone": "bad" }, { "label": { "en": "Pieces, average", "es": "Trozos, de media" }, "from": "pieces.window.db.busy", "tone": "note" }, "pieces.cost bad"],
+      "after": { "en": "The full piece loses some of its other songs, so a few more readers get through. But “Luna” itself cannot be cut, and all its readers still go to one place.", "es": "El trozo lleno pierde parte de sus otras canciones, y pasan algunos lectores más. Pero «Luna» no se puede partir, y todos sus lectores van al mismo sitio." } },
+    { "t": { "en": "Twice as many app servers", "es": "El doble de servidores" }, "scene": "servers", "verdict": "same",
+      "metrics": [{ "label": { "en": "Errors", "es": "Errores" }, "from": "servers.window.errors", "tone": "bad" }, { "label": { "en": "Pieces, average", "es": "Trozos, de media" }, "from": "servers.window.db.busy", "tone": "note" }, "servers.cost bad"],
+      "after": { "en": "Now 16 servers wait at the same full piece instead of 8. The average looks harmless because three pieces have little to do. It hides the one that matters.", "es": "Ahora hay 16 servidores ante el mismo trozo lleno en vez de 8. La media parece buena porque tres trozos trabajan poco. Esconde justo el que importa." } }
+  ],
+  "links": { "lessons": ["sharding", "caching"], "practice": ["cache-stampede"], "parts": ["nosql", "cache"] }
+}

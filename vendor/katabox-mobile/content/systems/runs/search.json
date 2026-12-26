@@ -1,0 +1,20 @@
+{
+  "about": "A site with 200,000 recipes of 2 KB each, 400 MB of text. In the evening 7 people a second look for words. Without an index every recipe has to be read: 400 MB from an SSD, at 0.3 ms a megabyte (Arch's numbers), are 120 ms. The disk reads one whole table at a time, so the database works on 1 search at once. A search index answers a simple query in 20 ms (Arch's figure) and works on many at once.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "evening": {"peak_rps":7,"duration_s":120,"request_types":[{"id":"find","share":1,"route":["compute","datastore:sql"],"key_space":200000}]},
+    "words": {"peak_rps":7,"duration_s":120,"request_types":[{"id":"find","share":1,"route":["compute","datastore:search"],"key_space":200000}]}
+  },
+  "runs": {
+    "scan": {
+      "design": {"parts":{"client":"client:web","app":"app:go","db":"sql:postgresql service_ms=120 concurrency=1"},"wires":["client>app:http","app>db:query"]},
+      "traffic": "evening",
+      "result": {"p50":1511,"p95":2737,"p99":3082,"errors":0.04896,"rps":6.475,"cost":400,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.07369,"queue":0,"drops":0,"rps":6.808,"cost":140},"db":{"busy":0.9623,"queue":16,"drops":40,"rps":6.475,"cost":260}}}
+    },
+    "found": {
+      "design": {"parts":{"client":"client:web","app":"app:go","db":"sql:postgresql","index":"search:elasticsearch"},"wires":["client>app:http","app>db:query","app>index:query"]},
+      "traffic": "words",
+      "result": {"p50":28.79,"p95":63.56,"p99":85.55,"errors":0,"rps":6.808,"cost":650,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.001641,"queue":0,"drops":0,"rps":6.808,"cost":140},"db":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":260},"index":{"busy":0.006173,"queue":0,"drops":0,"rps":6.808,"cost":250}}}
+    }
+  }
+}

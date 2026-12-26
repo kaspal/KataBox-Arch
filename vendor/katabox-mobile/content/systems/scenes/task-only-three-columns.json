@@ -1,0 +1,97 @@
+{
+ "parts": {
+  "boss": {
+   "kind": "client",
+   "at": [
+    0,
+    0
+   ],
+   "gl": "office",
+   "name": {
+    "en": "Railway office",
+    "es": "Oficina"
+   }
+  },
+  "rows": {
+   "kind": "sql",
+   "at": [
+    3.7,
+    3.7
+   ],
+   "name": {
+    "en": "By row",
+    "es": "Por filas"
+   }
+  },
+  "cols": {
+   "kind": "warehouse",
+   "at": [
+    7.4,
+    0
+   ],
+   "name": {
+    "en": "By column",
+    "es": "Por columnas"
+   }
+  }
+ },
+ "wires": {
+  "boss-rows": [
+   [
+    0,
+    3.7
+   ]
+  ],
+  "boss-cols": []
+ },
+ "states": {
+  "rows": {
+   "show": [
+    "boss",
+    "rows"
+   ],
+   "flows": [
+    "boss-rows 20 answer back big",
+    "boss-rows 5 ask"
+   ],
+   "calls": [
+    {
+     "at": "rows",
+     "t": {
+      "en": "all {$tb}",
+      "es": "los {$tb}"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "columns": {
+   "flows": [
+    "boss-rows 20 answer back big",
+    "boss-rows 5 ask",
+    "boss-cols 5"
+   ],
+   "parts": {
+    "cols": "new"
+   },
+   "calls": [
+    {
+     "at": "rows",
+     "t": {
+      "en": "all {$tb}",
+      "es": "los {$tb}"
+     },
+     "c": "bad"
+    },
+    {
+     "at": "cols",
+     "t": {
+      "en": "only {$answer}",
+      "es": "solo {$answer}"
+     },
+     "c": "ok"
+    }
+   ]
+  }
+ }
+}

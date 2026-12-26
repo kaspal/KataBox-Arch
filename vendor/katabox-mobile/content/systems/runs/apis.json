@@ -1,0 +1,11 @@
+{
+  "about": "The inside of a school's system on a normal morning: the front door, one of its services and that service's database, all in one data centre. The road from the phone is not in it.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "inside": {
+      "design": {"parts":{"client":"client:mobile","gate":"gateway:kong","app":"app:go","db":"sql:postgresql"},"wires":["client>gate:http","gate>app:http","app>db:query"]},
+      "traffic": {"peak_rps":300,"duration_s":60,"request_types":[{"id":"part","share":1,"route":["edge?","compute","datastore"]}]},
+      "result": {"p50":17.55,"p95":31.16,"p99":41.94,"errors":0,"rps":298.5,"cost":1305,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"gate":{"busy":0.001387,"queue":0,"drops":0,"rps":298.5,"cost":904.9},"app":{"busy":0.03181,"queue":0,"drops":0,"rps":298.5,"cost":140},"db":{"busy":0.01932,"queue":0,"drops":0,"rps":298.5,"cost":260}}}
+    }
+  }
+}

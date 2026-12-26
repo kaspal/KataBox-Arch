@@ -1,0 +1,296 @@
+{
+ "version": 1,
+ "title": {
+  "en": "A play written together",
+  "es": "Una obra escrita entre todos"
+ },
+ "line": {
+  "en": "Many hands in one script, and nobody has to wait",
+  "es": "Muchas manos en un guion, y nadie tiene que esperar"
+ },
+ "given": {
+  "6": "balancer, 2 servers, topic, 2 databases",
+  "9": "balancer, 6 servers, 2 databases",
+  "10": "seconds between two saved texts, as in the runs",
+  "12": "servers in each of the three groups in the run s5",
+  "36": "servers in the run s5, three groups of 12",
+  "56": "balancer, 36 servers, log, 16 savers, 2 databases",
+  "100": "seconds between two saved texts in the run s5",
+  "22000": "whole texts a second: 220,000 messages, 1 in 10 is a saved text"
+ },
+ "notes": "more4 has six servers as six parts, because the simulator gives a message of a topic to every part once. How two changes at the same place are put in order is in the lesson editing-together. In the last design the simulator lets the saver take every change from the log and write a whole text for 1 message in 100.",
+ "sizes": [
+  {
+   "at": "100",
+   "scene": "one",
+   "title": {
+    "en": "Only the new letters travel",
+    "es": "Solo viajan las letras nuevas"
+   },
+   "body": {
+    "en": "Ilse and Tariq write a play for the village. Each keeps a line open to the server. What Ilse types appears in front of Tariq a moment later, letter by letter, not page by page.",
+    "es": "Ilse y Tariq escriben una obra para el pueblo. Cada portátil tiene una línea abierta con el servidor. Lo que Ilse teclea le aparece a Tariq enseguida, letra a letra y no página a página."
+   },
+   "tip": {
+    "en": "If the line breaks, let people go on typing and send the rest later.",
+    "es": "Si se corta la línea, deja que sigan escribiendo y envía el resto después."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Messages, peak",
+      "es": "Mensajes, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "2 / s",
+      "es": "2 / s"
+     },
+     "source": "sum: 100 people, 1 in 50 writes, 1 message a second"
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "1",
+      "es": "1"
+     },
+     "source": "counted in the design: one server"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s1.cost",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "at": "10K",
+   "scene": "saved",
+   "title": {
+    "en": "The last act is gone",
+    "es": "Se perdió el último acto"
+   },
+   "body": {
+    "en": "The server has time to spare. But it kept the texts only in its memory, and after a restart a whole evening of writing was gone. Now it saves each text in a database, every 10 s.",
+    "es": "Al servidor le sobra tiempo. Pero solo tenía los textos en la memoria, y tras un reinicio se perdió una tarde entera. Ahora guarda cada texto en una base de datos, cada 10 s."
+   },
+   "tip": {
+    "en": "What can wait: a second server. After a restart people go on from the last saved text.",
+    "es": "Lo que puede esperar: otro servidor. Tras un reinicio se sigue desde el último texto guardado."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Messages, peak",
+      "es": "Mensajes, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s2.rps} / s",
+      "es": "{s2.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "2",
+      "es": "2"
+     },
+     "source": "counted in the design: server, database"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s2.cost",
+     "tone": "note"
+    }
+   ],
+   "why": "The old server is almost idle. The reason is that a restart loses the texts."
+  },
+  {
+   "at": "100K",
+   "scene": "topic",
+   "title": {
+    "en": "Ilse is here, Tariq is there",
+    "es": "Ilse aquí, Tariq allí"
+   },
+   "body": {
+    "en": "If the only server stops, nobody can write. So now there are two. But Ilse may be on one and Tariq on the other. A topic carries every change to both servers.",
+    "es": "Si se para el único servidor, nadie puede escribir. Por eso ahora hay dos. Pero Ilse puede estar en uno y Tariq en el otro. Un tema lleva cada cambio a los dos servidores."
+   },
+   "tip": {
+    "en": "Ilse’s own letters come back to her through the topic. Skip them, or they stand there twice.",
+    "es": "Por el tema, a Ilse le vuelven sus propias letras. Sáltalas, o saldrán dos veces."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Messages, peak",
+      "es": "Mensajes, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s3.rps} / s",
+      "es": "{s3.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "6",
+      "es": "6"
+     },
+     "source": "counted in the design: balancer, 2 servers, topic, 2 databases"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s3.cost",
+     "tone": "note"
+    }
+   ],
+   "why": "The old design holds this traffic. When its only server dies nobody can write (run lost3); with two everybody goes on (kept3)."
+  },
+  {
+   "at": "1M",
+   "scene": "sorted",
+   "title": {
+    "en": "Everybody hears everything",
+    "es": "Todos lo oyen todo"
+   },
+   "body": {
+    "en": "Every server now hears every change, even of plays nobody there is writing. Six servers still lose {more4.edit.errors} of them. So the balancer sorts: one play, one server. The topic can go.",
+    "es": "Cada servidor oye todos los cambios, también los de obras que allí nadie escribe. Seis servidores aún pierden el {more4.edit.errors}. Por eso el balanceador ordena: una obra, un servidor. El tema sobra."
+   },
+   "tip": {
+    "en": "If a server stops, its plays move to another. The laptops send it what the saved text lacks.",
+    "es": "Si un servidor se para, sus obras pasan a otro. Los portátiles le envían lo que falta."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Messages, peak",
+      "es": "Mensajes, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s4.rps} / s",
+      "es": "{s4.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "9",
+      "es": "9"
+     },
+     "source": "counted in the design: balancer, 6 servers, 2 databases"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s4.cost",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "at": "10M",
+   "scene": "log",
+   "title": {
+    "en": "Whole texts are too heavy",
+    "es": "Los textos enteros pesan demasiado"
+   },
+   "body": {
+    "en": "Even with 36 servers, the database cannot save 22,000 whole texts a second: {often5.save.errors} are lost. Now each change goes into a log at once, and the whole text follows every 100 s.",
+    "es": "Aun con 36 servidores, la base no puede guardar 22 000 textos enteros por segundo: se pierde el {often5.save.errors}. Ahora cada cambio va enseguida a un registro, y el texto entero, cada 100 s."
+   },
+   "tip": {
+    "en": "The log also remembers what people deleted. Tell them, and empty it after a while.",
+    "es": "El registro también recuerda lo borrado. Dilo, y vacíalo cada cierto tiempo."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Messages, peak",
+      "es": "Mensajes, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s5.rps} / s",
+      "es": "{s5.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "56",
+      "es": "56"
+     },
+     "source": "counted in the design: balancer, 36 servers, log, 16 savers, 2 databases"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s5.cost",
+     "tone": "note"
+    }
+   ]
+  }
+ ],
+ "links": {
+  "lessons": [
+   "editing-together",
+   "streams-and-topics",
+   "consistent-hashing"
+  ],
+  "practice": [
+   "open-lines",
+   "fire-alarm"
+  ],
+  "parts": [
+   "pubsub",
+   "stream",
+   "lb"
+  ],
+  "guides": [
+   "queue-stream-pubsub",
+   "strong-or-eventual"
+  ],
+  "topics": [
+   "edit-distance",
+   "lcs"
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+{
+  "about": "What a lesson must say differently on the desktop. Anything else is fixed in KataBox Mobile.",
+  "items": [
+    { "file": "lessons/one-request", "at": "steps.0.body.en", "from": "the blue ball", "to": "the orange ball", "why": "Arch draws a request orange" },
+    { "file": "lessons/one-request", "at": "steps.0.body.en", "from": "a green ring", "to": "a blue ring", "why": "Arch draws an answer as a blue ring" },
+    { "file": "lessons/one-request", "at": "steps.0.body.es", "from": "la bola azul", "to": "la bola naranja", "why": "Arch draws a request orange" },
+    { "file": "lessons/one-request", "at": "steps.0.body.es", "from": "un anillo verde", "to": "un anillo azul", "why": "Arch draws an answer as a blue ring" }
+  ]
+}

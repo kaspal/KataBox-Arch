@@ -1,0 +1,264 @@
+{
+ "parts": {
+  "a": {
+   "kind": "app",
+   "at": [
+    3.7,
+    0
+   ],
+   "name": {
+    "en": "Server A",
+    "es": "Servidor A"
+   }
+  },
+  "b": {
+   "kind": "app",
+   "at": [
+    3.7,
+    7.6
+   ],
+   "name": {
+    "en": "Server B",
+    "es": "Servidor B"
+   }
+  },
+  "feeder": {
+   "kind": "client",
+   "at": [
+    7.5,
+    3.8
+   ],
+   "gl": "device",
+   "name": {
+    "en": "Cat feeder",
+    "es": "Comedero"
+   }
+  },
+  "gap": {
+   "kind": "slot",
+   "at": [
+    3.7,
+    3.8
+   ],
+   "tap": false,
+   "name": {
+    "en": "Empty place",
+    "es": "Hueco"
+   }
+  },
+  "queue": {
+   "kind": "queue",
+   "at": [
+    3.7,
+    3.8
+   ]
+  },
+  "cache": {
+   "kind": "cache",
+   "at": [
+    3.7,
+    3.8
+   ]
+  },
+  "coord": {
+   "kind": "coord",
+   "at": [
+    3.7,
+    3.8
+   ]
+  }
+ },
+ "wires": {
+  "a-feeder": [
+   [
+    7.5,
+    0
+   ]
+  ],
+  "b-feeder": [
+   [
+    7.5,
+    7.6
+   ]
+  ],
+  "a-gap": [],
+  "b-gap": [],
+  "a-queue": [],
+  "b-queue": [],
+  "queue-feeder": [],
+  "a-cache": [],
+  "b-cache": [],
+  "a-coord": [],
+  "b-coord": []
+ },
+ "states": {
+  "ask": {
+   "show": [
+    "a",
+    "b",
+    "feeder",
+    "gap"
+   ],
+   "wires": [
+    "a-feeder",
+    "b-feeder",
+    "a-gap dash",
+    "b-gap dash"
+   ],
+   "flows": [
+    "a-feeder 40 copy",
+    "b-feeder 40 copy"
+   ],
+   "calls": [
+    {
+     "at": "a",
+     "t": {
+      "en": "dinner",
+      "es": "a comer"
+     },
+     "c": "note"
+    },
+    {
+     "at": "b",
+     "t": {
+      "en": "dinner",
+      "es": "a comer"
+     },
+     "c": "note"
+    },
+    {
+     "at": "feeder",
+     "t": {
+      "en": "two bowls",
+      "es": "dos raciones"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "queue": {
+   "show": [
+    "a",
+    "b",
+    "feeder",
+    "queue"
+   ],
+   "wires": [
+    "a-queue",
+    "b-queue",
+    "queue-feeder"
+   ],
+   "parts": {
+    "queue": {
+     "mood": "new",
+     "items": 2
+    }
+   },
+   "flows": [
+    "a-queue 40 copy",
+    "b-queue 40 copy",
+    "queue-feeder 80 copy"
+   ],
+   "calls": [
+    {
+     "at": "feeder",
+     "t": {
+      "en": "two again",
+      "es": "otra vez dos"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "cache": {
+   "show": [
+    "a",
+    "b",
+    "feeder",
+    "cache"
+   ],
+   "wires": [
+    "a-feeder",
+    "b-feeder",
+    "a-cache",
+    "b-cache"
+   ],
+   "parts": {
+    "cache": "new"
+   },
+   "flows": [
+    "a-cache 40",
+    "b-cache 40",
+    "a-feeder 40 copy",
+    "b-feeder 40 copy"
+   ],
+   "calls": [
+    {
+     "at": "cache",
+     "t": {
+      "en": "no note for either",
+      "es": "aún sin nota"
+     },
+     "c": "warn"
+    },
+    {
+     "at": "feeder",
+     "t": {
+      "en": "two, some days",
+      "es": "dos, algún día"
+     },
+     "c": "warn"
+    }
+   ]
+  },
+  "coord": {
+   "show": [
+    "a",
+    "b",
+    "feeder",
+    "coord"
+   ],
+   "wires": [
+    "a-feeder",
+    "b-feeder dim",
+    "a-coord",
+    "b-coord"
+   ],
+   "parts": {
+    "coord": "new",
+    "b": "faint"
+   },
+   "flows": [
+    "a-coord 40",
+    "b-coord 40 fail",
+    "a-feeder 40 copy"
+   ],
+   "calls": [
+    {
+     "at": "a",
+     "t": {
+      "en": "I have the key",
+      "es": "tengo la llave"
+     },
+     "c": "ok"
+    },
+    {
+     "at": "b",
+     "t": {
+      "en": "then I wait",
+      "es": "entonces espero"
+     },
+     "c": "note"
+    },
+    {
+     "at": "feeder",
+     "t": {
+      "en": "one bowl",
+      "es": "una ración"
+     },
+     "c": "ok"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,219 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    0
+   ],
+   "people": 6,
+   "name": {
+    "en": "Village",
+    "es": "El pueblo"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.7,
+    0
+   ],
+   "name": {
+    "en": "Bakery",
+    "es": "Panadería"
+   }
+  },
+  "a": {
+   "kind": "sql",
+   "at": [
+    3.7,
+    3.7
+   ],
+   "name": {
+    "en": "Orders",
+    "es": "Pedidos"
+   }
+  },
+  "b": {
+   "kind": "sql",
+   "at": [
+    0,
+    3.7
+   ],
+   "name": {
+    "en": "Town B",
+    "es": "Ciudad B"
+   }
+  },
+  "c": {
+   "kind": "sql",
+   "at": [
+    7.4,
+    3.7
+   ],
+   "name": {
+    "en": "Town C",
+    "es": "Ciudad C"
+   }
+  }
+ },
+ "wires": {
+  "users-app": [],
+  "app-a": [],
+  "a-b": [],
+  "a-c": []
+ },
+ "states": {
+  "trouble": {
+   "show": [
+    "users",
+    "app",
+    "a",
+    "b"
+   ],
+   "parts": {
+    "a": "hot"
+   },
+   "wires": [
+    "users-app",
+    "app-a",
+    "a-b dash"
+   ],
+   "flows": [
+    "users-app 700",
+    "users-app 300 fail",
+    "a-b 300 fail"
+   ],
+   "queues": {
+    "a": 7
+   },
+   "calls": [
+    {
+     "at": "b",
+     "t": {
+      "en": "cable cut",
+      "es": "cable cortado"
+     },
+     "c": "bad"
+    },
+    {
+     "at": "a",
+     "t": {
+      "en": "waiting for B",
+      "es": "espero a B"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "async": {
+   "show": [
+    "users",
+    "app",
+    "a",
+    "b"
+   ],
+   "wires": [
+    "users-app",
+    "app-a",
+    "a-b dash"
+   ],
+   "flows": [
+    "users-app 1000",
+    "app-a 1000"
+   ],
+   "calls": [
+    {
+     "at": "a",
+     "t": {
+      "en": "only I have these",
+      "es": "solo los tengo yo"
+     },
+     "c": "warn"
+    }
+   ]
+  },
+  "servers": {
+   "show": [
+    "users",
+    "app",
+    "a",
+    "b"
+   ],
+   "parts": {
+    "a": "hot",
+    "app": {
+     "mood": "new",
+     "name": {
+      "en": "12 servers",
+      "es": "12 servidores"
+     }
+    }
+   },
+   "wires": [
+    "users-app",
+    "app-a",
+    "a-b dash"
+   ],
+   "flows": [
+    "users-app 700",
+    "users-app 300 fail",
+    "a-b 300 fail"
+   ],
+   "queues": {
+    "a": 7
+   },
+   "calls": [
+    {
+     "at": "a",
+     "t": {
+      "en": "waiting for B",
+      "es": "espero a B"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "quorum": {
+   "show": [
+    "users",
+    "app",
+    "a",
+    "b",
+    "c"
+   ],
+   "parts": {
+    "c": "new"
+   },
+   "wires": [
+    "users-app",
+    "app-a",
+    "a-b dash",
+    "a-c"
+   ],
+   "flows": [
+    "users-app 1000",
+    "app-a 1000",
+    "a-c 300 copy"
+   ],
+   "calls": [
+    {
+     "at": "c",
+     "t": {
+      "en": "I have it",
+      "es": "lo tengo"
+     },
+     "c": "ok"
+    },
+    {
+     "at": "a",
+     "t": {
+      "en": "that will do",
+      "es": "con eso basta"
+     },
+     "c": "ok"
+    }
+   ]
+  }
+ }
+}

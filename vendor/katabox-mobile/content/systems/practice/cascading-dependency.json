@@ -1,0 +1,185 @@
+{
+ "version": 1,
+ "kind": "fix",
+ "module": "when-things-break",
+ "title": {
+  "en": "No shoes without socks",
+  "es": "Sin calcetines no hay zapatos"
+ },
+ "line": {
+  "en": "A small extra takes the whole checkout down",
+  "es": "Un detalle opcional tumba toda la caja"
+ },
+ "notes": "Arch's outage cascading-dependency. ",
+ "facts": {
+  "paidbefore": { "sum": "before.window.rps * (1 - before.window.errors)" },
+  "paidrecs": { "sum": "recs.window.rps * (1 - recs.window.errors)" },
+  "paidtimeout": { "sum": "timeout.window.rps * (1 - timeout.window.errors)" },
+  "paidservers": { "sum": "servers.window.rps * (1 - servers.window.errors)" }
+ },
+ "given": {
+  "8": "checkout servers in the option"
+ },
+ "ask": {
+  "scene": "trouble",
+  "body": {
+   "en": "The checkout of a shoe shop also asks a small service for matching socks. That service hangs: it takes the call and never answers. Now nobody can pay. What do you do?",
+   "es": "La caja de una zapatería pregunta además a un pequeño servicio por calcetines a juego. Se cuelga: acepta la llamada y no contesta. Nadie puede pagar. ¿Qué haces?"
+  },
+  "metrics": [
+   {
+    "label": {
+     "en": "Lost checkouts",
+     "es": "Compras perdidas"
+    },
+    "from": "before.window.errors",
+    "tone": "bad"
+   },
+   {
+    "label": {
+     "en": "Paid, /s",
+     "es": "Pagadas, por s"
+    },
+    "from": "paidbefore",
+    "tone": "bad"
+   },
+   {
+    "label": {
+     "en": "Cost a month",
+     "es": "Coste al mes"
+    },
+    "from": "before.cost",
+    "tone": "note"
+   }
+  ]
+ },
+ "options": [
+  {
+   "t": {
+    "en": "Three times as many sock servers",
+    "es": "Triplicar los servidores de calcetines"
+   },
+   "scene": "recs",
+   "verdict": "same",
+   "metrics": [
+    {
+     "label": {
+      "en": "Lost checkouts",
+      "es": "Compras perdidas"
+     },
+     "from": "recs.window.errors",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Paid, /s",
+      "es": "Pagadas, por s"
+     },
+     "from": "paidrecs",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "recs.cost",
+     "tone": "bad"
+    }
+   ],
+   "after": {
+    "en": "More servers of a kind that never answers. Each checkout still waits for socks until the shopper gives up.",
+    "es": "Más servidores de los que nunca contestan. Cada compra sigue esperando calcetines hasta que la gente se cansa."
+   }
+  },
+  {
+   "t": {
+    "en": "Wait 200 ms at most, then skip the socks",
+    "es": "Esperar 200 ms y seguir sin calcetines"
+   },
+   "scene": "timeout",
+   "verdict": "fixed",
+   "metrics": [
+    {
+     "label": {
+      "en": "Lost checkouts",
+      "es": "Compras perdidas"
+     },
+     "from": "timeout.window.errors",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Paid, /s",
+      "es": "Pagadas, por s"
+     },
+     "from": "paidtimeout",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "timeout.cost",
+     "tone": "note"
+    }
+   ],
+   "after": {
+    "en": "After 200 ms the checkout goes on without the strip of socks. When too many calls fail, it stops asking for 30 s. People pay as always.",
+    "es": "Tras 200 ms la caja sigue sin los calcetines. Si fallan demasiadas llamadas, deja de preguntar 30 s. La gente paga como siempre."
+   }
+  },
+  {
+   "t": {
+    "en": "Twice as many checkout servers",
+    "es": "El doble de servidores de caja"
+   },
+   "scene": "servers",
+   "verdict": "helps",
+   "metrics": [
+    {
+     "label": {
+      "en": "Lost checkouts",
+      "es": "Compras perdidas"
+     },
+     "from": "servers.window.errors",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Paid, /s",
+      "es": "Pagadas, por s"
+     },
+     "from": "paidservers",
+     "tone": "warn"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "servers.cost",
+     "tone": "bad"
+    }
+   ],
+   "after": {
+    "en": "Twice the places to wait in. A part of the shoppers gets through, because the sock service now turns some calls away at once.",
+    "es": "El doble de sitio para esperar. Una parte consigue pagar, porque el servicio de calcetines ya rechaza llamadas al momento."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "circuit-breakers",
+   "timeouts-and-retries"
+  ],
+  "practice": [
+   "retry-storm"
+  ],
+  "parts": [
+   "micro",
+   "app"
+  ]
+ }
+}

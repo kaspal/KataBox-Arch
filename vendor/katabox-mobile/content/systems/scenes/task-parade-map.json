@@ -1,0 +1,207 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    0
+   ],
+   "people": 9,
+   "name": {
+    "en": "On the street",
+    "es": "En la calle"
+   }
+  },
+  "gap": {
+   "kind": "slot",
+   "at": [
+    3.7,
+    0
+   ],
+   "tap": false,
+   "name": {
+    "en": "Empty place",
+    "es": "Hueco"
+   }
+  },
+  "cdn": {
+   "kind": "cdn",
+   "at": [
+    3.7,
+    0
+   ]
+  },
+  "lb": {
+   "kind": "lb",
+   "at": [
+    3.7,
+    0
+   ]
+  },
+  "limit": {
+   "kind": "ratelimit",
+   "at": [
+    3.7,
+    0
+   ]
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.7,
+    3.7
+   ],
+   "name": {
+    "en": "2 servers",
+    "es": "2 servidores"
+   }
+  }
+ },
+ "wires": {
+  "users-gap": [],
+  "gap-app": [],
+  "users-cdn": [],
+  "cdn-app": [],
+  "users-lb": [],
+  "lb-app": [],
+  "users-limit": [],
+  "limit-app": []
+ },
+ "states": {
+  "ask": {
+   "show": [
+    "users",
+    "gap",
+    "app"
+   ],
+   "wires": [
+    "users-gap",
+    "gap-app"
+   ],
+   "parts": {
+    "app": "hot"
+   },
+   "flows": [
+    "users-gap 3000 ask",
+    "gap-app 840",
+    "gap-app 2160 fail"
+   ],
+   "queues": {
+    "app": 8
+   },
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "full",
+      "es": "lleno"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "cdn": {
+   "show": [
+    "users",
+    "cdn",
+    "app"
+   ],
+   "wires": [
+    "users-cdn",
+    "cdn-app"
+   ],
+   "parts": {
+    "cdn": "new"
+   },
+   "flows": [
+    "users-cdn 3000",
+    "cdn-app 300"
+   ],
+   "calls": [
+    {
+     "at": "cdn",
+     "t": {
+      "en": "I have the map",
+      "es": "tengo el mapa"
+     },
+     "c": "ok"
+    },
+    {
+     "at": "app",
+     "t": {
+      "en": "only reports",
+      "es": "solo avisos"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "lb": {
+   "show": [
+    "users",
+    "lb",
+    "app"
+   ],
+   "wires": [
+    "users-lb",
+    "lb-app"
+   ],
+   "parts": {
+    "lb": "new",
+    "app": "hot"
+   },
+   "flows": [
+    "users-lb 3000 ask",
+    "lb-app 840",
+    "lb-app 2160 fail"
+   ],
+   "queues": {
+    "app": 8
+   },
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "still full",
+      "es": "sigue lleno"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "limit": {
+   "show": [
+    "users",
+    "limit",
+    "app"
+   ],
+   "wires": [
+    "users-limit",
+    "limit-app"
+   ],
+   "parts": {
+    "limit": "new",
+    "app": "hot"
+   },
+   "flows": [
+    "users-limit 1200",
+    "users-limit 1800 fail",
+    "limit-app 840",
+    "limit-app 360 fail"
+   ],
+   "queues": {
+    "app": 8
+   },
+   "calls": [
+    {
+     "at": "limit",
+     "t": {
+      "en": "not so many",
+      "es": "no tantos"
+     },
+     "c": "warn"
+    }
+   ]
+  }
+ }
+}

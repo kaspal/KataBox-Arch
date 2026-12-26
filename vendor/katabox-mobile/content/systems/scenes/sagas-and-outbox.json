@@ -1,0 +1,36 @@
+{
+  "parts": {
+    "ana": { "kind": "client", "gl": "phone", "at": [0, 3.7], "name": { "en": "Nora", "es": "Nora" } },
+    "site": { "kind": "app", "at": [3.7, 3.7], "name": { "en": "Travel site", "es": "La web" } },
+    "flight": { "kind": "micro", "gl": "globe", "at": [3.7, 0], "name": { "en": "Flight", "es": "Vuelo" } },
+    "hotel": { "kind": "micro", "gl": "door", "at": [7.4, 3.7], "name": { "en": "Hotel", "es": "Hotel" } },
+    "car": { "kind": "micro", "gl": "gauge", "at": [3.7, 7.6], "name": { "en": "Car", "es": "Coche" } },
+    "book": { "kind": "sql", "at": [0, 3.7], "name": { "en": "Our database", "es": "Nuestra base" } },
+    "relay": { "kind": "worker", "at": [0, 7.6], "name": { "en": "Messenger", "es": "Mensajero" } },
+    "line": { "kind": "queue", "at": [3.7, 7.6] },
+    "mail": { "kind": "micro", "gl": "mail", "at": [7.6, 7.6], "name": { "en": "Mail", "es": "Correo" } }
+  },
+  "wires": { "ana-site": [], "site-flight": [], "site-hotel": [], "site-car": [], "site-book": [], "site-line": [], "book-relay": [], "relay-line": [], "line-mail": [] },
+  "states": {
+    "three": { "show": ["ana", "site", "flight", "hotel", "car"],
+      "flows": [{ "trip": ["ana", "site", "flight", "site", "car", "site"], "stay": { "site": 0.15, "flight": 0.5, "car": 0.5 }, "oneway": true }],
+      "calls": [{ "at": "flight", "t": { "en": "booked", "es": "reservado" }, "c": "ok" }, { "at": "car", "t": { "en": "booked", "es": "reservado" }, "c": "ok" }] },
+    "full": { "show": ["ana", "site", "flight", "hotel", "car"], "parts": { "hotel": "hot" },
+      "flows": ["site-hotel 30 fail"],
+      "calls": [{ "at": "hotel", "t": { "en": "full", "es": "completo" }, "c": "bad" }, { "at": "flight", "t": { "en": "booked", "es": "reservado" }, "c": "warn" }, { "at": "car", "t": { "en": "booked", "es": "reservado" }, "c": "warn" }] },
+    "undo": { "show": ["ana", "site", "flight", "hotel", "car"], "parts": { "hotel": "faint" }, "wires": ["ana-site", "site-flight", "site-car", "site-hotel dim"],
+      "flows": [{ "trip": ["site", "car", "site", "flight", "site"], "stay": { "site": 0.2, "car": 0.7, "flight": 0.7 }, "f": "orange", "oneway": true }],
+      "calls": [{ "at": "car", "t": { "en": "first: cancelled", "es": "primero: anulado" }, "c": "ok" }, { "at": "flight", "t": { "en": "then: cancelled", "es": "luego: anulado" }, "c": "ok" }] },
+    "crash": { "show": ["book", "site", "flight", "hotel", "car"], "parts": { "site": "down", "hotel": "faint", "car": "faint" }, "wires": ["site-book", "site-flight", "site-car dim", "site-hotel dim"],
+      "calls": [{ "at": "site", "t": { "en": "crash", "es": "se cae" }, "c": "bad" }, { "at": "book", "t": { "en": "next: undo flight", "es": "falta: el vuelo" }, "c": "ok" }] },
+    "gap": { "show": ["book", "site", "line", "mail"], "parts": { "site": "down", "line": { "items": 0 }, "mail": "faint" }, "wires": ["site-book", "site-line", "line-mail dim"],
+      "flows": ["site-line 30 fail"],
+      "calls": [{ "at": "book", "t": { "en": "trip saved", "es": "viaje guardado" }, "c": "ok" }, { "at": "line", "t": { "en": "no message", "es": "sin mensaje" }, "c": "bad" }] },
+    "box": { "show": ["book", "site", "relay", "line", "mail"], "parts": { "line": { "items": 2 } }, "wires": ["site-book", "book-relay", "relay-line", "line-mail"],
+      "flows": ["site-book 60 copy", "book-relay 60 copy", "relay-line 60 copy", "line-mail 60 copy"],
+      "calls": [{ "at": "book", "t": { "en": "trip + message", "es": "viaje + mensaje" }, "c": "ok" }] },
+    "twice": { "show": ["book", "site", "relay", "line", "mail"], "parts": { "line": { "items": 2 }, "relay": "new", "site": "faint" }, "wires": ["site-book dim", "book-relay", "relay-line", "line-mail"],
+      "flows": ["relay-line 60 copy", "line-mail 60 copy"],
+      "calls": [{ "at": "relay", "t": { "en": "sends 81 again", "es": "repite el 81" }, "c": "warn" }, { "at": "mail", "t": { "en": "81? I have it", "es": "¿81? Ya lo tengo" }, "c": "ok" }] }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "about": "A page that says whether a ferry sails: 200 requests a second, 19 of 20 only look, 40 routes. It has 2 servers and reads from the PostgreSQL database of the ticket shop. From second 20 to the end every SQL database is down, which is the window. In options: 6 servers, a copy of the database that goes down too, or object storage of its own. The ticket shop's own load is not in the run.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "storm": {"peak_rps":200,"duration_s":60,"request_types":[{"id":"sail","share":0.95,"route":["edge?","compute","cache?","datastore"],"key_space":40},{"id":"news","share":0.05,"route":["edge?","compute","datastore:write"],"key_space":40}],"chaos":[{"kill":{"kind":"sql","all":true,"at":20}}]}
+  },
+  "runs": {
+    "shared": {
+      "design": {"parts":{"client":"client:web","app":"app:go instances=2","db":"sql:postgresql"},"wires":["client>app:http","app>db:query"]},
+      "window": [20,59],
+      "traffic": "storm",
+      "result": {"p50":13.56,"p95":26.59,"p99":37.24,"errors":0.6744,"rps":66.2,"cost":400,"types":{"sail":{"p50":13.56,"p95":26.59,"p99":36.51,"errors":0.6751,"requests":11610},"news":{"p50":13.3,"p95":25.56,"p99":38.74,"errors":0.6605,"requests":592}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.01406,"queue":0,"drops":0,"rps":203.3,"cost":140},"db":{"busy":0.004355,"queue":0,"drops":0,"rps":66.23,"cost":260}},"window":{"errors":1,"p95":0,"rps":205.9,"parts":{"client":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.01057,"queue":0,"drops":0},"db":{"busy":7.195e-7,"queue":0,"drops":0}}}}
+    },
+    "servers": {
+      "design": {"parts":{"client":"client:web","app":"app:go instances=2","db":"sql:postgresql"},"wires":["client>app:http","app>db:query"]},
+      "window": [20,59],
+      "traffic": "storm",
+      "change": {"app":{"instances":6}},
+      "result": {"p50":13.56,"p95":26.59,"p99":37.24,"errors":0.6744,"rps":66.2,"cost":680,"types":{"sail":{"p50":13.56,"p95":26.59,"p99":36.51,"errors":0.6751,"requests":11610},"news":{"p50":13.3,"p95":25.56,"p99":38.74,"errors":0.6605,"requests":592}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.004687,"queue":0,"drops":0,"rps":203.3,"cost":420},"db":{"busy":0.004355,"queue":0,"drops":0,"rps":66.23,"cost":260}},"window":{"errors":1,"p95":0,"rps":205.9,"parts":{"client":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.003523,"queue":0,"drops":0},"db":{"busy":7.195e-7,"queue":0,"drops":0}}}}
+    },
+    "copy": {
+      "design": {"parts":{"client":"client:web","app":"app:go instances=2","db":"sql:postgresql"},"wires":["client>app:http","app>db:query"]},
+      "window": [20,59],
+      "traffic": "storm",
+      "change": {"copy":"sql:postgresql"},
+      "wire": ["db>copy:replicate"],
+      "result": {"p50":13.56,"p95":27.67,"p99":36.51,"errors":0.6743,"rps":66.22,"cost":660,"stale_rate":0.008218,"types":{"sail":{"p50":13.56,"p95":27.67,"p99":36.51,"errors":0.675,"requests":11610},"news":{"p50":13.56,"p95":26.07,"p99":37.98,"errors":0.6605,"requests":592}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.01403,"queue":0,"drops":0,"rps":203.3,"cost":140},"db":{"busy":0.002266,"queue":0,"drops":0,"rps":34.78,"cost":260},"copy":{"busy":0.002054,"queue":0,"drops":0,"rps":31.45,"cost":260}},"window":{"errors":1,"p95":0,"rps":205.9,"parts":{"client":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.01057,"queue":0,"drops":0},"db":{"busy":0,"queue":0,"drops":0},"copy":{"busy":2.59e-8,"queue":0,"drops":0}}}}
+    },
+    "own": {
+      "design": {"parts":{"client":"client:web","app":"app:go instances=2","db":"sql:postgresql"},"wires":["client>app:http","app>db:query"]},
+      "window": [20,59],
+      "traffic": "storm",
+      "change": {"db":null,"store":"object:s3"},
+      "wire": ["app>store:query"],
+      "result": {"p50":57.57,"p95":143.2,"p99":208.5,"errors":0,"rps":203.3,"cost":473.2,"types":{"sail":{"p50":57.57,"p95":140.3,"p99":208.5,"errors":0,"requests":11610},"news":{"p50":55.33,"p95":143.2,"p99":234.9,"errors":0,"requests":592}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.1053,"queue":0,"drops":0,"rps":203.3,"cost":140},"store":{"busy":0.01203,"queue":0,"drops":0,"rps":203.3,"cost":333.2}},"window":{"errors":0,"p95":181.6,"rps":205.9,"parts":{"client":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.1073,"queue":0,"drops":0},"store":{"busy":0.01226,"queue":0,"drops":0}}}}
+    }
+  }
+}

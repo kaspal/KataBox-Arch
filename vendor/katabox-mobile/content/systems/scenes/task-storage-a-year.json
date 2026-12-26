@@ -1,0 +1,82 @@
+{
+ "parts": {
+  "cams": {
+   "kind": "client",
+   "at": [
+    0,
+    0
+   ],
+   "name": {
+    "en": "Cameras",
+    "es": "Cámaras"
+   },
+   "gl": "device"
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.8,
+    0
+   ],
+   "name": {
+    "en": "Collector",
+    "es": "Recogida"
+   }
+  },
+  "store": {
+   "kind": "object",
+   "at": [
+    3.8,
+    3.8
+   ],
+   "name": {
+    "en": "Photos",
+    "es": "Fotos"
+   }
+  }
+ },
+ "wires": {
+  "cams-app": [],
+  "app-store": []
+ },
+ "states": {
+  "forest": {
+   "flows": [
+    "cams-app 30",
+    "app-store 30 copy"
+   ]
+  },
+  "day": {
+   "flows": [
+    "cams-app 200",
+    "app-store 200 copy"
+   ],
+   "calls": [
+    {
+     "at": "store",
+     "t": {
+      "en": "{$= cams*shots*photo |bytes} a day",
+      "es": "{$= cams*shots*photo |bytes} al día"
+     },
+     "c": "note"
+    }
+   ]
+  },
+  "year": {
+   "flows": [
+    "cams-app 200",
+    "app-store 200 copy big"
+   ],
+   "calls": [
+    {
+     "at": "store",
+     "t": {
+      "en": "{$answer} a year",
+      "es": "{$answer} al año"
+     },
+     "c": "warn"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "parts": {
+  "users": {"kind":"client","at":[0,3.6],"name":{"en":"Neighbours","es":"Vecinos"}},
+  "lb": {"kind":"lb","at":[3.6,3.6]},
+  "a": {"kind":"ws","at":[7.2,0],"name":""},
+  "b": {"kind":"ws","at":[7.2,3.6],"name":{"en":"Lines","es":"Líneas"}},
+  "c": {"kind":"ws","at":[7.2,7.2],"name":{"en":"Lines","es":"Líneas"}},
+  "chat": {"kind":"app","at":[10.8,3.6],"name":{"en":"Chat","es":"Chat"}},
+  "list": {"kind":"cache","at":[10.8,0],"name":{"en":"List","es":"Lista"}},
+  "db": {"kind":"sql","at":[14.4,3.6],"name":{"en":"Messages","es":"Mensajes"}},
+  "copy": {"kind":"sql","at":[14.4,7.2],"name":{"en":"Copy","es":"Copia"}},
+  "queue": {"kind":"queue","at":[10.8,7.2],"name":{"en":"Alerts","es":"Avisos"}},
+  "notify": {"kind":"worker","at":[10.8,10.8],"name":{"en":"Worker","es":"Worker"}},
+  "maker": {"kind":"external","gl":"phone","at":[7.2,10.8],"name":{"en":"Phone maker","es":"Fabricante"}}
+ },
+ "wires": {"users-b":[],"users-lb":[],"lb-a":[[3.6,0]],"lb-b":[],"lb-c":[[3.6,7.2]],"a-chat":[[9,0],[9,3.6]],"b-chat":[],"c-chat":[[9,7.2],[9,3.6]],"chat-list":[],"chat-db":[],"db-copy":[],"chat-queue":[],"queue-notify":[],"notify-maker":[],"maker-users":[[0,10.8]]},
+ "states": {
+  "one": {"show":["users","b"],"parts":{"users":{"people":2},"b":{"name":{"en":"One server","es":"Un servidor"},"kind":"app"}},"wires":["users-b"],"flows":["users-b 1"]},
+  "saved": {"show":["users","b","chat","db"],"parts":{"users":{"people":3}},"wires":["users-b","b-chat","chat-db"],"flows":["users-b 14","b-chat 14","chat-db 14"]},
+  "pair": {"show":["users","lb","a","b","chat","list","db","copy"],"parts":{"users":{"people":5},"chat":{"name":{"en":"Chat ×2","es":"Chat ×2"}}},"wires":["users-lb","lb-a","lb-b","a-chat","b-chat","chat-list","chat-db","db-copy"],"flows":["users-lb 140","lb-a 70","lb-b 70","a-chat 70","b-chat 70","chat-list 140","chat-db 140","db-copy 140 copy"]},
+  "notices": {"show":["users","lb","a","b","chat","list","db","copy","queue","notify","maker"],"parts":{"users":{"people":7},"b":{"name":{"en":"4 for lines","es":"4 con líneas"}},"chat":{"name":{"en":"Chat ×2","es":"Chat ×2"}},"notify":{"name":{"en":"4 workers","es":"4 workers"}}},"wires":["users-lb","lb-a","lb-b","a-chat","b-chat","chat-list","chat-db","db-copy","chat-queue","queue-notify","notify-maker","maker-users"],"flows":["users-lb 1400","lb-a 700","lb-b 700","a-chat 700","b-chat 700","chat-list 1400","chat-db 1400","db-copy 1400 copy","chat-queue 1400 copy","queue-notify 1400 copy","notify-maker 1400 copy","maker-users 1400 copy"]},
+  "many": {"show":["users","lb","a","b","c","chat","list","db","copy","queue","notify","maker"],"parts":{"users":{"people":9},"b":{"name":""},"c":{"name":{"en":"30 for lines","es":"30 con líneas"}},"chat":{"name":{"en":"Chat ×6","es":"Chat ×6"}},"db":{"name":{"en":"Chats ×4","es":"Chats ×4"}},"copy":{"name":""},"notify":{"name":{"en":"32 workers","es":"32 workers"}}},"wires":["users-lb","lb-a","lb-b","lb-c","a-chat","b-chat","c-chat","chat-list","chat-db","db-copy","chat-queue","queue-notify","notify-maker","maker-users"],"flows":["users-lb 14000","lb-a 4700","lb-b 4700","lb-c 4700","a-chat 4700","b-chat 4700","c-chat 4700","chat-list 14000","chat-db 14000","db-copy 14000 copy","chat-queue 14000 copy","queue-notify 14000 copy","notify-maker 14000 copy","maker-users 14000 copy"]}
+ }
+}

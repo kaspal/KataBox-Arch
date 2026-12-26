@@ -1,0 +1,214 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    3.6
+   ],
+   "name": {
+    "en": "Teachers",
+    "es": "Profesores"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.6,
+    3.6
+   ],
+   "name": {
+    "en": "2 servers",
+    "es": "2 servidores"
+   }
+  },
+  "main": {
+   "kind": "sql",
+   "at": [
+    7.2,
+    3.6
+   ],
+   "name": {
+    "en": "Main database",
+    "es": "Base principal"
+   }
+  },
+  "copy": {
+   "kind": "sql",
+   "at": [
+    3.6,
+    0
+   ],
+   "name": {
+    "en": "Copy",
+    "es": "Copia"
+   }
+  },
+  "copy2": {
+   "kind": "sql",
+   "at": [
+    3.6,
+    7.2
+   ],
+   "name": {
+    "en": "Copy 2",
+    "es": "Copia 2"
+   }
+  }
+ },
+ "wires": {
+  "users-app": [],
+  "app-main": [],
+  "app-copy": [],
+  "main-copy": [
+   [
+    7.2,
+    0
+   ]
+  ],
+  "app-copy2": [],
+  "main-copy2": [
+   [
+    7.2,
+    7.2
+   ]
+  ]
+ },
+ "states": {
+  "look": {
+   "show": [
+    "users",
+    "app",
+    "main",
+    "copy"
+   ],
+   "flows": [
+    "users-app 1000",
+    "app-main 600",
+    "app-copy 400",
+    "main-copy 200 copy"
+   ]
+  },
+  "found": {
+   "show": [
+    "users",
+    "app",
+    "main",
+    "copy"
+   ],
+   "parts": {
+    "copy": "hot"
+   },
+   "flows": [
+    "users-app 1000",
+    "app-main 600",
+    "app-copy 400",
+    "main-copy 200 copy"
+   ],
+   "calls": [
+    {
+     "at": "copy",
+     "t": {
+      "en": "500 ms behind",
+      "es": "500 ms por detrás"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "big": {
+   "show": [
+    "users",
+    "app",
+    "main",
+    "copy"
+   ],
+   "parts": {
+    "main": {
+     "mood": "new",
+     "name": {
+      "en": "Main, twice as big",
+      "es": "Principal, doble"
+     }
+    },
+    "copy": "hot"
+   },
+   "flows": [
+    "users-app 1000",
+    "app-main 600",
+    "app-copy 400",
+    "main-copy 200 copy"
+   ],
+   "calls": [
+    {
+     "at": "copy",
+     "t": {
+      "en": "behind as before",
+      "es": "atrasada igual"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "two": {
+   "parts": {
+    "copy": "hot",
+    "copy2": "hot"
+   },
+   "flows": [
+    "users-app 1000",
+    "app-main 460",
+    "app-copy 270",
+    "app-copy2 270",
+    "main-copy 200 copy",
+    "main-copy2 200 copy"
+   ],
+   "calls": [
+    {
+     "at": "copy",
+     "t": {
+      "en": "behind",
+      "es": "atrasada"
+     },
+     "c": "bad"
+    },
+    {
+     "at": "copy2",
+     "t": {
+      "en": "behind too",
+      "es": "también atrasada"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "main": {
+   "show": [
+    "users",
+    "app",
+    "main",
+    "copy"
+   ],
+   "wires": [
+    "users-app",
+    "app-main",
+    "main-copy"
+   ],
+   "flows": [
+    "users-app 1000",
+    "app-main 1000",
+    "main-copy 200 copy"
+   ],
+   "calls": [
+    {
+     "at": "copy",
+     "t": {
+      "en": "only a spare now",
+      "es": "ya solo de reserva"
+     },
+     "c": "note"
+    }
+   ]
+  }
+ }
+}

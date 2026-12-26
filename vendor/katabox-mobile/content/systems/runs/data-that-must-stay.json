@@ -1,0 +1,30 @@
+{
+  "about": "Eye clinics in two invented countries, Norland and Sudland. They save 200 files a second, half in each country. At first one database in Sudland keeps everything, with a spare in another city there. Then Norland gets a server and a database of its own, first without a spare and then with one. The simulator counts each file that is stored outside the country it must stay in. A call between the countries takes 70 ms each way.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "both": {"peak_rps":200,"duration_s":60,"request_types":[{"id":"norland","share":0.5,"route":["compute","datastore:write"],"key_space":100000,"residency":"nor"},{"id":"sudland","share":0.5,"route":["compute","datastore:write"],"key_space":100000}]},
+    "nor": {"peak_rps":100,"duration_s":60,"request_types":[{"id":"norland","share":1,"route":["compute","datastore:write"],"key_space":100000,"residency":"nor"}]}
+  },
+  "runs": {
+    "shared": {
+      "design": {"parts":{"clinics":"client:web","app":"app:go instances=2","db":"sql:postgresql","copy":"sql:postgresql"},"wires":["clinics>app:http","app>db:query","db>copy:replicate"],"groups":[{"id":"sud","kind":"region","label":"sud","parent_id":null,"parts":[],"position":{"x":0,"y":0},"size":{"w":100,"h":100},"region_tag":"sud"},{"id":"a","kind":"az","label":"a","parent_id":"sud","parts":["clinics","app","db"],"position":{"x":0,"y":0},"size":{"w":100,"h":100}},{"id":"b","kind":"az","label":"b","parent_id":"sud","parts":["copy"],"position":{"x":0,"y":0},"size":{"w":100,"h":100}}]},
+      "traffic": "both",
+      "result": {"p50":13.56,"p95":26.59,"p99":36.51,"errors":0,"rps":199.1,"cost":660,"residency_violations":5797,"types":{"norland":{"p50":13.56,"p95":27.13,"p99":37.98,"errors":0,"requests":5797},"sudland":{"p50":13.56,"p95":26.59,"p99":35.79,"errors":0,"requests":6149}},"parts":{"clinics":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.02112,"queue":0,"drops":0,"rps":199.1,"cost":140},"db":{"busy":0.01278,"queue":0,"drops":0,"rps":199.1,"cost":260},"copy":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":260}}}
+    },
+    "home": {
+      "design": {"parts":{"clinics":"client:web","app":"app:go instances=2","db":"sql:postgresql"},"wires":["clinics>app:http","app>db:query"],"groups":[{"id":"nor","kind":"region","label":"nor","parent_id":null,"parts":[],"position":{"x":0,"y":0},"size":{"w":100,"h":100},"region_tag":"nor"},{"id":"a","kind":"az","label":"a","parent_id":"nor","parts":["clinics","app","db"],"position":{"x":0,"y":0},"size":{"w":100,"h":100}}]},
+      "traffic": "nor",
+      "result": {"p50":13.56,"p95":27.13,"p99":35.79,"errors":0,"rps":96.62,"cost":400,"parts":{"clinics":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.0102,"queue":0,"drops":0,"rps":96.62,"cost":140},"db":{"busy":0.006186,"queue":0,"drops":0,"rps":96.62,"cost":260}}}
+    },
+    "spare": {
+      "design": {"parts":{"clinics":"client:web","app":"app:go instances=2","db":"sql:postgresql","copy":"sql:postgresql"},"wires":["clinics>app:http","app>db:query","db>copy:replicate"],"groups":[{"id":"nor","kind":"region","label":"nor","parent_id":null,"parts":[],"position":{"x":0,"y":0},"size":{"w":100,"h":100},"region_tag":"nor"},{"id":"a","kind":"az","label":"a","parent_id":"nor","parts":["clinics","app","db"],"position":{"x":0,"y":0},"size":{"w":100,"h":100}},{"id":"b","kind":"az","label":"b","parent_id":"nor","parts":["copy"],"position":{"x":0,"y":0},"size":{"w":100,"h":100}}]},
+      "traffic": "nor",
+      "result": {"p50":13.56,"p95":27.13,"p99":35.79,"errors":0,"rps":96.62,"cost":660,"parts":{"clinics":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.0102,"queue":0,"drops":0,"rps":96.62,"cost":140},"db":{"busy":0.006186,"queue":0,"drops":0,"rps":96.62,"cost":260},"copy":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":260}}}
+    },
+    "away": {
+      "design": {"parts":{"clinics":"client:web","app":"app:go instances=2","db":"sql:postgresql"},"wires":["clinics>app:http","app>db:query"],"groups":[{"id":"sud","kind":"region","label":"sud","parent_id":null,"parts":["clinics","app"],"position":{"x":0,"y":0},"size":{"w":100,"h":100},"region_tag":"sud"},{"id":"nor","kind":"region","label":"nor","parent_id":null,"parts":["db"],"position":{"x":0,"y":0},"size":{"w":100,"h":100},"region_tag":"nor"}]},
+      "traffic": "nor",
+      "result": {"p50":151.9,"p95":167.7,"p99":174.5,"errors":0,"rps":96.62,"cost":400,"parts":{"clinics":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.1154,"queue":0,"drops":0,"rps":96.62,"cost":140},"db":{"busy":0.00618,"queue":0,"drops":0,"rps":96.62,"cost":260}}}
+    }
+  }
+}

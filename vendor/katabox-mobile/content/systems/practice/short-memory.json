@@ -1,0 +1,173 @@
+{
+ "version": 1,
+ "kind": "weak",
+ "module": "splitting-the-work",
+ "title": {
+  "en": "The desk that keeps asking",
+  "es": "El mostrador que no se acuerda"
+ },
+ "line": {
+  "en": "The loans service was well all morning, and still nobody could borrow",
+  "es": "Préstamos funcionó toda la mañana, y nadie pudo llevarse un libro"
+ },
+ "given": {
+  "20": "the gap in the run",
+  "5": "ttl in the run",
+  "2": "minutes of the run"
+ },
+ "ask": {
+  "scene": "look",
+  "body": {
+   "en": "The desks of a city's libraries ask an address book where the loans service lives. The book was away for 20 s, and loans failed everywhere. Which part made that gap hurt?",
+   "es": "Los mostradores de las bibliotecas preguntan a una agenda dónde está Préstamos. La agenda faltó 20 s y falló todo. ¿Qué parte hizo que un corte tan corto doliera?"
+  }
+ },
+ "part": "reg",
+ "wrong": {
+  "users": {
+   "en": "They did ask. All they were told is to forget each address after 5 s.",
+   "es": "Preguntaron. Pero les habían dicho que olvidaran cada dirección a los 5 s."
+  },
+  "a": {
+   "en": "It was awake and bored. Hardly anybody came, because nobody knew where it was.",
+   "es": "Estaba despierto y aburrido. No venía casi nadie: no sabían dónde estaba."
+  },
+  "b": {
+   "en": "It waits in case the first one breaks. The first one did not break.",
+   "es": "Espera por si se rompe el primero. Y el primero no se rompió."
+  },
+  "db": {
+   "en": "It had all the books and very little to do.",
+   "es": "Tenía todos los libros y muy poco que hacer."
+  }
+ },
+ "found": {
+  "scene": "found",
+  "body": {
+   "en": "It tells everybody to forget the address after 5 s. When the book itself is away for 20 s, nobody remembers a thing.",
+   "es": "Dice a todos que olviden la dirección a los 5 s. Si la agenda falta 20 s, ya nadie se acuerda de nada."
+  },
+  "metrics": [
+   {
+    "label": {
+     "en": "Failed, in the gap",
+     "es": "Fallan, en el corte"
+    },
+    "from": "five.window.errors",
+    "tone": "bad"
+   },
+   {
+    "label": {
+     "en": "Cost a month",
+     "es": "Coste al mes"
+    },
+    "from": "five.cost",
+    "tone": "note"
+   }
+  ]
+ },
+ "options": [
+  {
+   "t": {
+    "en": "Three times as many loans servers",
+    "es": "El triple de servidores de Préstamos"
+   },
+   "scene": "servers",
+   "verdict": "same",
+   "metrics": [
+    {
+     "label": {
+      "en": "Failed, in the gap",
+      "es": "Fallan, en el corte"
+     },
+     "from": "servers.window.errors",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "servers.cost",
+     "tone": "bad"
+    }
+   ],
+   "after": {
+    "en": "Six servers now wait next door for desks that cannot find them. The address book is still the only way in.",
+    "es": "Ahora seis servidores esperan al lado a unos mostradores que no los encuentran. La agenda sigue siendo el único camino."
+   }
+  },
+  {
+   "t": {
+    "en": "Let the desks remember for a minute",
+    "es": "Que los mostradores recuerden un minuto"
+   },
+   "scene": "minute",
+   "verdict": "fixed",
+   "metrics": [
+    {
+     "label": {
+      "en": "Failed, in the gap",
+      "es": "Fallan, en el corte"
+     },
+     "from": "minute.window.errors",
+     "tone": "warn"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "minute.cost",
+     "tone": "note"
+    }
+   ],
+   "after": {
+    "en": "Most desks still know the address when the book goes away. And when a loans server dies, they learn of the spare within a minute.",
+    "es": "La mayoría aún sabe la dirección cuando falta la agenda. Y si cae un servidor de Préstamos, conocen al de reserva en un minuto."
+   }
+  },
+  {
+   "t": {
+    "en": "Let them remember for an hour",
+    "es": "Que la recuerden una hora"
+   },
+   "scene": "hour",
+   "verdict": "costs",
+   "metrics": [
+    {
+     "label": {
+      "en": "Failed, in the gap",
+      "es": "Fallan, en el corte"
+     },
+     "from": "hour.window.errors",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "hour.cost",
+     "tone": "note"
+    }
+   ],
+   "after": {
+    "en": "The gap goes by unseen. But if the loans server dies, the desks call the dead one for up to an hour, and at first {hourdies.window.errors} of the loans fail.",
+    "es": "El corte ni se nota. Pero si cae Préstamos, los mostradores llaman al muerto hasta una hora, y al principio falla el {hourdies.window.errors}."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "finding-services",
+   "spare-parts"
+  ],
+  "practice": [
+   "dns-ttl-failover"
+  ],
+  "parts": [
+   "dns"
+  ]
+ }
+}

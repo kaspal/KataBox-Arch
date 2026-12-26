@@ -1,0 +1,24 @@
+{
+  "about": "A seed shop's catalogue, 3,000 requests a second. 2 servers work on 64 requests each. A question to the database takes 5 ms, on a bad day 40 ms. In the last run there are 6 servers.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "seeds": {"peak_rps":3000,"duration_s":40,"request_types":[{"id":"page","share":1,"route":["compute","datastore"]}]}
+  },
+  "runs": {
+    "fast": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=2","db":"sql:postgresql service_ms=5"},"wires":["users>app:http","app>db:query"]},
+      "traffic": "seeds",
+      "result": {"p50":13.56,"p95":27.13,"p99":37.24,"errors":0,"rps":3009,"cost":400,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.3203,"queue":0,"drops":0,"rps":3009,"cost":140},"db":{"busy":0.1942,"queue":0,"drops":0,"rps":3009,"cost":260}}}
+    },
+    "slow": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=2","db":"sql:postgresql service_ms=40"},"wires":["users>app:http","app>db:query"]},
+      "traffic": "seeds",
+      "result": {"p50":584,"p95":670.8,"p99":755.5,"errors":0.3478,"rps":1962,"cost":400,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.9993,"queue":1024,"drops":41860,"rps":1962,"cost":140},"db":{"busy":0.9993,"queue":26,"drops":0,"rps":1962,"cost":260}}}
+    },
+    "more": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=6","db":"sql:postgresql service_ms=40"},"wires":["users>app:http","app>db:query"]},
+      "traffic": "seeds",
+      "result": {"p50":1770,"p95":1879,"p99":1954,"errors":0.3286,"rps":2020,"cost":680,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.9964,"queue":3072,"drops":39550,"rps":2020,"cost":420},"db":{"busy":0.9993,"queue":282,"drops":0,"rps":2020,"cost":260}}}
+    }
+  }
+}

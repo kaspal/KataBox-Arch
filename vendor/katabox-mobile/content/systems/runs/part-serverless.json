@@ -1,0 +1,26 @@
+{
+  "about": "The page of a country's repair cafes, where people book a place for a broken toaster. 2 visits a second on an ordinary day, 600 a second in the minute after the evening news showed it. Either 2 servers, or a function that needs 600 ms to wake a new copy.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "day": {"peak_rps":2,"duration_s":60,"request_types":[{"id":"page","share":1,"route":["compute","datastore"]}]},
+    "news": {"peak_rps":2,"duration_s":60,"traffic":{"steps":[[0,1],[20,300]]},"request_types":[{"id":"page","share":1,"route":["compute","datastore"]}]}
+  },
+  "runs": {
+    "servers": {
+      "design": {"parts":{"users":"client:web","app":"app:nodejs instances=2 service_ms=40","db":"nosql:dynamodb"},"wires":["users>app:http","app>db:query"]},
+      "traffic": "day",
+      "result": {"p50":50.12,"p95":104.3,"p99":112.9,"errors":0,"rps":1.85,"cost":140.6,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.0007759,"queue":0,"drops":0,"rps":1.85,"cost":140},"db":{"busy":0.000208,"queue":0,"drops":0,"rps":1.85,"cost":0.61}}}
+    },
+    "quiet": {
+      "design": {"parts":{"users":"client:web","fn":"serverless:aws_lambda service_ms=40 cold_start_ms=600","db":"nosql:dynamodb"},"wires":["users>fn:http","fn>db:query"]},
+      "traffic": "day",
+      "result": {"p50":45.39,"p95":127.1,"p99":632.1,"errors":0,"rps":1.85,"cost":2.41,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"fn":{"busy":0.0001146,"queue":0,"drops":0,"rps":1.85,"cost":1.8},"db":{"busy":0.0002069,"queue":0,"drops":0,"rps":1.85,"cost":0.61}}}
+    },
+    "rush": {
+      "design": {"parts":{"users":"client:web","fn":"serverless:aws_lambda service_ms=40 cold_start_ms=600","db":"nosql:dynamodb"},"wires":["users>fn:http","fn>db:query"]},
+      "window": [20,21],
+      "traffic": "news",
+      "result": {"p50":47.23,"p95":122.2,"p99":632.1,"errors":0,"rps":402.9,"cost":524.5,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"fn":{"busy":0.0246,"queue":0,"drops":0,"rps":402.9,"cost":392.1},"db":{"busy":0.04548,"queue":0,"drops":0,"rps":402.9,"cost":132.4}},"window":{"errors":0,"p95":684.3,"rps":569,"parts":{"users":{"busy":0,"queue":0,"drops":0},"fn":{"busy":0.2124,"queue":0,"drops":0},"db":{"busy":0.04711,"queue":0,"drops":0}}}}
+    }
+  }
+}

@@ -1,0 +1,334 @@
+{
+ "parts": {
+  "walkers": {
+   "kind": "client",
+   "at": [
+    0,
+    3.6
+   ],
+   "people": 6,
+   "name": {
+    "en": "Walkers",
+    "es": "Senderistas"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.6,
+    3.6
+   ],
+   "name": {
+    "en": "Walk book",
+    "es": "Libro de rutas"
+   }
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    7.4,
+    3.6
+   ],
+   "name": {
+    "en": "Walks",
+    "es": "Rutas"
+   }
+  },
+  "up": {
+   "kind": "sql",
+   "at": [
+    7.4,
+    0
+   ],
+   "name": {
+    "en": "Copy 1",
+    "es": "Copia 1"
+   }
+  },
+  "down": {
+   "kind": "sql",
+   "at": [
+    7.4,
+    7.2
+   ],
+   "name": {
+    "en": "Copy 2",
+    "es": "Copia 2"
+   }
+  },
+  "cache": {
+   "kind": "cache",
+   "at": [
+    3.6,
+    0
+   ]
+  },
+  "line": {
+   "kind": "queue",
+   "at": [
+    3.6,
+    7.2
+   ]
+  },
+  "work": {
+   "kind": "worker",
+   "at": [
+    7.4,
+    7.2
+   ]
+  },
+  "shelf": {
+   "kind": "object",
+   "at": [
+    7.4,
+    0
+   ],
+   "name": {
+    "en": "Old walks",
+    "es": "Rutas antiguas"
+   }
+  }
+ },
+ "wires": {
+  "walkers-app": [],
+  "app-db": [],
+  "app-up": [
+   [
+    3.6,
+    0
+   ]
+  ],
+  "app-down": [
+   [
+    3.6,
+    7.2
+   ]
+  ],
+  "db-up": [],
+  "db-down": [],
+  "app-cache": [],
+  "app-line": [],
+  "line-work": [],
+  "work-db": [],
+  "db-shelf": []
+ },
+ "states": {
+  "open": {
+   "show": [
+    "walkers",
+    "app",
+    "db"
+   ],
+   "flows": [
+    "walkers-app 900",
+    "app-db 700",
+    "app-db 200 fail"
+   ],
+   "parts": {
+    "db": "hot"
+   },
+   "calls": [
+    {
+     "at": "db",
+     "t": {
+      "en": "I cannot keep up",
+      "es": "no doy abasto"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "cache": {
+   "show": [
+    "walkers",
+    "app",
+    "db",
+    "cache"
+   ],
+   "flows": [
+    "walkers-app 900",
+    "app-cache 900",
+    "app-db 60"
+   ],
+   "parts": {
+    "cache": "new"
+   },
+   "calls": [
+    {
+     "at": "cache",
+     "t": {
+      "en": "the favourites",
+      "es": "las favoritas"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "repair": {
+   "show": [
+    "walkers",
+    "app",
+    "db"
+   ],
+   "flows": [
+    "walkers-app 900",
+    "app-db 900"
+   ],
+   "calls": [
+    {
+     "at": "db",
+     "t": {
+      "en": "now I know where",
+      "es": "ya sé dónde está"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "copies": {
+   "show": [
+    "walkers",
+    "app",
+    "db",
+    "up",
+    "down"
+   ],
+   "flows": [
+    "walkers-app 900",
+    "app-db 100",
+    "app-up 400",
+    "app-down 400",
+    "db-up 100 copy",
+    "db-down 100 copy"
+   ],
+   "parts": {
+    "up": "new",
+    "down": "new"
+   },
+   "calls": [
+    {
+     "at": "up",
+     "t": {
+      "en": "I can answer too",
+      "es": "yo también"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "queue": {
+   "show": [
+    "walkers",
+    "app",
+    "db",
+    "line",
+    "work"
+   ],
+   "flows": [
+    "walkers-app 900",
+    "app-line 600 copy",
+    "line-work 200 copy",
+    "work-db 200 copy"
+   ],
+   "wires": [
+    "walkers-app",
+    "app-line",
+    "line-work",
+    "work-db"
+   ],
+   "parts": {
+    "line": {
+     "items": 8,
+     "mood": "new"
+    }
+   },
+   "calls": [
+    {
+     "at": "line",
+     "t": {
+      "en": "one after another",
+      "es": "de una en una"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "shards": {
+   "show": [
+    "walkers",
+    "app",
+    "db",
+    "up",
+    "down"
+   ],
+   "flows": [
+    "walkers-app 900",
+    "app-db 300",
+    "app-up 300",
+    "app-down 300"
+   ],
+   "wires": [
+    "walkers-app",
+    "app-db",
+    "app-up",
+    "app-down"
+   ],
+   "parts": {
+    "up": {
+     "name": {
+      "en": "Walkers A to H",
+      "es": "De la A a la H"
+     }
+    },
+    "db": {
+     "name": {
+      "en": "I to P",
+      "es": "De la I a la P"
+     }
+    },
+    "down": {
+     "name": {
+      "en": "Q to Z",
+      "es": "De la Q a la Z"
+     }
+    }
+   },
+   "calls": [
+    {
+     "at": "up",
+     "t": {
+      "en": "only A to H",
+      "es": "solo de la A a H"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "archive": {
+   "show": [
+    "walkers",
+    "app",
+    "db",
+    "shelf"
+   ],
+   "flows": [
+    "walkers-app 900",
+    "app-db 900",
+    "db-shelf 60 copy"
+   ],
+   "parts": {
+    "shelf": "new"
+   },
+   "calls": [
+    {
+     "at": "shelf",
+     "t": {
+      "en": "all the old years",
+      "es": "los años viejos"
+     },
+     "c": "ok"
+    }
+   ]
+  }
+ }
+}

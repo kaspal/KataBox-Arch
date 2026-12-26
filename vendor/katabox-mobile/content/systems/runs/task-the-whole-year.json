@@ -1,0 +1,38 @@
+{
+  "about": "Weights of beehives: a year is 10 GB in one table, and a question needs one day of 365. Two questions in ten seconds, for 20 minutes. The query engine is charged by the data it reads, at Arch's price of BigQuery, and reads 1 GB a second for a query; the month counts as if the peak lasted all day. In options: 2 machines instead of 1, 6 servers instead of 2, or the table cut by day.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "day": {"peak_rps":0.2,"duration_s":1200,"request_types":[{"id":"today","share":1,"route":["compute","datastore:warehouse"],"scan":{"gb":10,"range_share":0.00274,"span_days":365}}]}
+  },
+  "runs": {
+    "none": {
+      "design": {"parts":{"client":"client:web timeout_ms=60000","app":"app:go instances=2","wh":"warehouse:bigquery instances=1 concurrency=32","log":"lakehouse:iceberg partitioning=none compaction=daily stored_tb=0.2"},"wires":["client>app:http","app>wh:query","wh>log:query"]},
+      "traffic": "day",
+      "result": {"p50":10520,"p95":10520,"p99":10520,"errors":0,"rps":0.2092,"cost":33720,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.01717,"queue":0,"drops":0,"rps":0.2092,"cost":140},"wh":{"busy":0.06863,"queue":0,"drops":0,"rps":0.2092,"cost":33570},"log":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":4.71}}}
+    },
+    "slots": {
+      "design": {"parts":{"client":"client:web timeout_ms=60000","app":"app:go instances=2","wh":"warehouse:bigquery instances=1 concurrency=32","log":"lakehouse:iceberg partitioning=none compaction=daily stored_tb=0.2"},"wires":["client>app:http","app>wh:query","wh>log:query"]},
+      "traffic": "day",
+      "change": {"wh":{"concurrency":64}},
+      "result": {"p50":10520,"p95":10520,"p99":10520,"errors":0,"rps":0.2092,"cost":33720,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.01717,"queue":0,"drops":0,"rps":0.2092,"cost":140},"wh":{"busy":0.03432,"queue":0,"drops":0,"rps":0.2092,"cost":33570},"log":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":4.71}}}
+    },
+    "machines": {
+      "design": {"parts":{"client":"client:web timeout_ms=60000","app":"app:go instances=2","wh":"warehouse:bigquery instances=1 concurrency=32","log":"lakehouse:iceberg partitioning=none compaction=daily stored_tb=0.2"},"wires":["client>app:http","app>wh:query","wh>log:query"]},
+      "traffic": "day",
+      "change": {"wh":{"instances":2}},
+      "result": {"p50":10520,"p95":10520,"p99":10520,"errors":0,"rps":0.2092,"cost":33720,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.01717,"queue":0,"drops":0,"rps":0.2092,"cost":140},"wh":{"busy":0.03432,"queue":0,"drops":0,"rps":0.2092,"cost":33570},"log":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":4.71}}}
+    },
+    "days": {
+      "design": {"parts":{"client":"client:web timeout_ms=60000","app":"app:go instances=2","wh":"warehouse:bigquery instances=1 concurrency=32","log":"lakehouse:iceberg partitioning=none compaction=daily stored_tb=0.2"},"wires":["client>app:http","app>wh:query","wh>log:query"]},
+      "traffic": "day",
+      "change": {"log":{"partitioning":"day"}},
+      "result": {"p50":335.4,"p95":342.1,"p99":349,"errors":0,"rps":0.2092,"cost":236.7,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.000547,"queue":0,"drops":0,"rps":0.2092,"cost":140},"wh":{"busy":0.002144,"queue":0,"drops":0,"rps":0.2092,"cost":91.99},"log":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":4.71}}}
+    },
+    "servers": {
+      "design": {"parts":{"client":"client:web timeout_ms=60000","app":"app:go instances=2","wh":"warehouse:bigquery instances=1 concurrency=32","log":"lakehouse:iceberg partitioning=none compaction=daily stored_tb=0.2"},"wires":["client>app:http","app>wh:query","wh>log:query"]},
+      "traffic": "day",
+      "change": {"app":{"instances":6}},
+      "result": {"p50":10520,"p95":10520,"p99":10520,"errors":0,"rps":0.2092,"cost":34000,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.005723,"queue":0,"drops":0,"rps":0.2092,"cost":420},"wh":{"busy":0.06863,"queue":0,"drops":0,"rps":0.2092,"cost":33570},"log":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":4.71}}}
+    }
+  }
+}

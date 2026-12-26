@@ -986,6 +986,61 @@ async decideFlows() : Promise<Result<DecideFlow[], AppError>> {
 }
 },
 /**
+ * Every lesson, practice task and blueprint by name (ADR 0040).
+ */
+async lessonIndex() : Promise<Result<LessonIndex, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("lesson_index") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * The small pictures of a module's lessons, of all `modules`, or of `fix`, `weak`, `finish`, `grow`.
+ */
+async lessonCovers(list: string) : Promise<Result<Cover[], AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("lesson_covers", { list }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * One lesson with its scene, quiz and cheat sheet.
+ */
+async lesson(id: string) : Promise<Result<Lesson, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("lesson", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * One practice task.
+ */
+async lessonTask(id: string) : Promise<Result<Task, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("lesson_task", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * One system at five sizes.
+ */
+async blueprint(id: string) : Promise<Result<Blueprint, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("blueprint", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * The glossary.
  */
 async glossary() : Promise<Result<GlossaryTerm[], AppError>> {
@@ -2003,6 +2058,16 @@ export type BadgeGroup =
  * N4: "what if" twists solved.
  */
 "twists"
+/**
+ * One system at five sizes.
+ */
+export type Blueprint = { id: string; title: Words; line: Words; sizes: BlueprintSize[]; links: Links; scene: Scene; designs?: Measured[] }
+export type BlueprintEntry = { id: string; title: Words; line: Words; parts: ComponentKind[] }
+export type BlueprintSize = { 
+/**
+ * How many people: "100", "10K", "1M".
+ */
+at: string; scene: string; title: Words; body: Words; tip: Words; metrics: Card[]; run?: string | null }
 export type Bottleneck = { node: string; kind: ComponentKind; from_s: number; utilisation: number; reason: BottleneckReason }
 /**
  * Why the bottleneck card is the bottleneck.
@@ -2118,6 +2183,10 @@ export type CalloutMetric = "p95_ms" |
  * Where the camera looks: a point in flow coordinates, centred in the view, and a zoom.
  */
 export type Camera = { x: number; y: number; zoom: number }
+/**
+ * A number on a small card, ready to show.
+ */
+export type Card = { label: Words; value: Words; tone: Tone }
 export type CardCost = { id: string; kind: ComponentKind; cost_month: number }
 /**
  * The five library categories, each with its colour token (`--cat-<id>`).
@@ -2356,6 +2425,14 @@ meters?: Meters;
  * Bill instance time only while the card is busy (auto-suspending warehouses).
  */
 active_only?: boolean }
+/**
+ * The small picture on the card of a page.
+ */
+export type Cover = { 
+/**
+ * The page it leads to.
+ */
+id: string; full: number; state: SceneState }
 /**
  * Points out of a maximum.
  */
@@ -2922,6 +2999,15 @@ placement: Placement }
  * type's completion (async work done), or a mix.
  */
 export type LatencyMeasure = "response" | "completion" | "mixed"
+export type Lesson = { id: string; module: string; title: Words; line: Words; 
+/**
+ * A product or a term everybody knows it by.
+ */
+chip?: string | null; minutes: number; steps: LessonStep[]; quiz: LessonQuestion[]; sheet: LessonSheet; links: Links; scene: Scene; 
+/**
+ * The measured designs its steps name; empty in the file, filled in when `content.db` is made.
+ */
+designs?: Measured[] }
 /**
  * What "Verify" found for one exported sample: structural issues and every callout.
  */
@@ -2934,10 +3020,46 @@ export type LessonDraft = { id: string; number: number; title: string; title_es:
  * The lesson check (I1); the recorder carries it through Load and Export unchanged.
  */
 quiz?: QuizQuestion[] }
+export type LessonEntry = { id: string; module: string; title: Words; line: Words; chip?: string | null; minutes: number; steps: number; questions: number; 
+/**
+ * The kinds it is about.
+ */
+parts: ComponentKind[] }
 /**
  * The files an export wrote, relative to the content folder.
  */
 export type LessonExport = { dir: string; files: string[] }
+/**
+ * Everything Learn lists, without the pages themselves.
+ */
+export type LessonIndex = { modules: LessonModule[]; 
+/**
+ * In the order they are read.
+ */
+lessons: LessonEntry[]; tasks: TaskEntry[]; blueprints: BlueprintEntry[] }
+export type LessonModule = { id: string; title: Words; line: Words; lessons: string[] }
+export type LessonQuestion = { 
+/**
+ * In a quick check: the lesson it asks about.
+ */
+lesson?: string | null; q: Words; options: Words[]; answer: number; why: Words }
+/**
+ * The cheat sheet of a lesson.
+ */
+export type LessonSheet = { scene: string; idea: Words; idea_step: string; numbers: SheetNumber[]; good_title?: Words | null; good: Words[]; bad_title?: Words | null; bad: Words[]; watch: SheetWatch[] }
+export type LessonStep = { id: string; scene: string; title: Words; 
+/**
+ * What the button of the step before says.
+ */
+short: Words; body: Words; tip?: Words | null; metrics: Card[]; 
+/**
+ * The state shown while its question is open.
+ */
+ask?: string | null; predict?: Predict | null; 
+/**
+ * The measured design it rests on.
+ */
+run?: string | null }
 /**
  * Size caps for a design. Sent to the UI with the registry.
  */
@@ -2951,8 +3073,25 @@ max_label: number;
  */
 max_note: number }
 export type LinkTarget = { type: "guide"; kind: string } | { type: "lesson"; id: string } | { type: "problem"; id: string }
+/**
+ * Where a page leads: ids of the Guide, lessons, practice, blueprints, decision guides, and
+ * topics of KataBox (`learn:` ids).
+ */
+export type Links = { parts: ComponentKind[]; lessons: string[]; practice: string[]; blueprints: string[]; guides: string[]; topics: string[]; 
+/**
+ * The topics with their titles; filled in when `content.db` is made.
+ */
+katabox: KataboxLink[] }
 export type LookAt = { text: string; nodes?: string[] }
 export type MappedService = { service: string; image: string | null; kind: ComponentKind; flavour: Flavour }
+/**
+ * A design that was measured for a text, to open in the Sandbox. Built with the content.
+ */
+export type Measured = { id: string; design: Design; 
+/**
+ * Requests a second at the peak, when the text has its own traffic; None: the Sandbox's.
+ */
+peak_rps?: number | null }
 /**
  * A zone's service mesh (v4): the product and its policy props (`registry.mesh_props`).
  */
@@ -3028,6 +3167,26 @@ rpm?: number | null;
  * Tokens (in + out) per minute.
  */
 tpm?: number | null }
+/**
+ * How a part is doing. Left out: nothing special.
+ */
+export type Mood = 
+/**
+ * It has more to do than it can.
+ */
+"hot" | "down" | 
+/**
+ * It runs, and holds nothing.
+ */
+"empty" | 
+/**
+ * Not what this is about.
+ */
+"faint" | 
+/**
+ * It has just come.
+ */
+"new"
 /**
  * The non-functional requirements shown in the brief.
  */
@@ -3116,6 +3275,7 @@ export type OutageStory = { summary: OutageSummary; story: string; story_es: str
  * One row of the Replays list.
  */
 export type OutageSummary = { id: string; number: number; difficulty: Difficulty; title: string; title_es: string; summary: string; summary_es: string; kinds: ComponentKind[]; solved: boolean }
+export type Pace = "slow" | "fast"
 /**
  * What applying a previewed pack would do.
  */
@@ -3276,6 +3436,7 @@ export type Placement =
 "wrapper"
 export type Point = { x: number; y: number }
 export type PractiseLink = { text: string; target: LinkTarget }
+export type Predict = { options: Words[]; answer: number; after: Words }
 /**
  * What the Solve page shows. Hidden tests come with their names only; hints only up to the
  * unlocked tier; the editorial and the reference only once solved.
@@ -3771,6 +3932,92 @@ bottlenecks: string[] }
  * An autoscaling group's policy: the Autoscaling kind's flavour and props (v2).
  */
 export type Scaling = { flavour: Flavour; props: Partial<{ [key in string]: PropValue }> }
+export type Scene = { id: string; 
+/**
+ * The rate of its busiest wire.
+ */
+full: number; states: SceneState[] }
+export type SceneCall = { at: string; text: Words; tone: Tone }
+export type SceneFlow = { from: string; to: string; 
+/**
+ * A second; drawn against the scene's `full`.
+ */
+rate: number; what: Travels; 
+/**
+ * The other way along the wire.
+ */
+back: boolean; pace?: Pace | null; 
+/**
+ * Large pieces: files, film.
+ */
+big: boolean; tone?: StoryColour | null }
+/**
+ * Requests in line on the wire `from` to `at`.
+ */
+export type SceneLine = { at: string; from: string; n: number }
+export type ScenePart = { id: string; 
+/**
+ * None: the empty place of a design to finish.
+ */
+kind?: ComponentKind | null; 
+/**
+ * Its place on the floor; neighbours stand 3 to 4 apart.
+ */
+x: number; y: number; 
+/**
+ * None: the name of its kind.
+ */
+name?: Words | null; 
+/**
+ * The name is said aloud, not written: there is no room for it.
+ */
+quiet: boolean; mood?: Mood | null; 
+/**
+ * How many people stand there (1 to 9).
+ */
+people?: number | null; 
+/**
+ * How many letters lie in a queue.
+ */
+items?: number | null; 
+/**
+ * Another drawing than its kind's: a phone, a card, a clock. Empty: back to its own.
+ */
+glyph?: string | null; tone?: StoryColour | null; 
+/**
+ * Smaller or larger than usual (1).
+ */
+size?: number | null; 
+/**
+ * Drawn as its kind, but it stands for something else: it opens no card.
+ */
+no_card: boolean }
+export type SceneState = { id: string; parts: ScenePart[]; wires: SceneWire[]; flows: SceneFlow[]; trips: SceneTrip[]; queues: SceneLine[]; calls: SceneCall[] }
+/**
+ * One traveller that goes from part to part, and stops at each.
+ */
+export type SceneTrip = { stops: TripStop[]; 
+/**
+ * Seconds before it sets out again.
+ */
+rest?: number | null; 
+/**
+ * Seconds of the trip already behind it when it is first seen.
+ */
+start?: number | null; 
+/**
+ * It never turns into an answer.
+ */
+one_way: boolean; tone?: StoryColour | null }
+export type SceneWire = { from: string; to: string; 
+/**
+ * The corners it goes round, in order.
+ */
+via: ([number, number])[]; 
+/**
+ * In use sometimes.
+ */
+dash: boolean; dim: boolean }
 export type Score = { correctness: number; cost: number; latency: number; total: number }
 export type SecondResult = { t: number; requests: number; ok: number; errors: number; p95_ms: number }
 /**
@@ -3841,6 +4088,8 @@ id: string;
  */
 hops: SequenceHop[] }
 export type Severity = "high" | "medium" | "low"
+export type SheetNumber = { label: Words; value: Words; step: string }
+export type SheetWatch = { t: Words; step: string }
 /**
  * How a flavour behaves as a server where it has no prop for it (ADR 0005, ADR 0006).
  */
@@ -3954,6 +4203,10 @@ start_s?: number;
  */
 speed?: number }
 /**
+ * A colour that belongs to the story (a traffic light, a tulip), not to what it means elsewhere.
+ */
+export type StoryColour = "orange" | "yellow" | "red" | "green" | "blue" | "violet" | "sand" | "slab" | "slate"
+/**
  * A lesson or game day a chapter points to, as the chapter map shows it.
  */
 export type StoryLink = { id: string; title: string; title_es: string; 
@@ -4006,6 +4259,55 @@ export type SubmitResult = { submission_id: number; judgement: Judgement;
  * The problem was solved by this submission for the first time.
  */
 first_solve: boolean; best_score: number }
+export type Task = { id: string; kind: TaskKind; module: string; title: Words; line: Words; ask?: TaskView | null; 
+/**
+ * The part at fault, by its id in the scene.
+ */
+part?: string | null; 
+/**
+ * Why it is not that one, for every other part.
+ */
+wrong?: Partial<{ [key in string]: Words }> | null; found?: TaskView | null; options?: TaskOption[]; questions?: LessonQuestion[]; links: Links; scene?: Scene | null; designs?: Measured[] }
+export type TaskEntry = { id: string; kind: TaskKind; module: string; title: Words; line: Words; parts: ComponentKind[] }
+export type TaskKind = 
+/**
+ * Fix the incident.
+ */
+"fix" | 
+/**
+ * Find the weak point.
+ */
+"weak" | 
+/**
+ * Finish the design.
+ */
+"finish" | 
+/**
+ * The quick check of a module.
+ */
+"check"
+export type TaskOption = { 
+/**
+ * None: the name of `part`.
+ */
+text?: Words | null; 
+/**
+ * The part that goes into the empty place.
+ */
+part?: ComponentKind | null; scene: string; verdict: TaskVerdict; metrics: Card[]; after: Words; run?: string | null }
+export type TaskVerdict = 
+/**
+ * The one right answer.
+ */
+"fixed" | "helps" | 
+/**
+ * It works, and costs too much.
+ */
+"costs" | "same" | "worse"
+/**
+ * What a task shows before the answer, or once the weak point is found.
+ */
+export type TaskView = { scene: string; body: Words; metrics: Card[]; run?: string | null }
 export type TestBrief = { id: string; name: string; name_es: string; 
 /**
  * ADR 0026: Brazilian Portuguese; None when the content has none (show English).
@@ -4035,6 +4337,10 @@ limits: PassCriteria; bottleneck: Bottleneck | null;
  */
 replay_at_s: number | null; seed: number }
 /**
+ * Good, careful, bad, or just a fact.
+ */
+export type Tone = "ok" | "warn" | "bad" | "note"
+/**
  * N1: a problem's cost vs latency chart. Every judged run (submission) on the first test,
  * the limits it is judged against, and once solved the reference and naive designs.
  */
@@ -4059,6 +4365,19 @@ points: ProblemPoints | null }
  * How many records of each kind a file holds.
  */
 export type TransferCounts = { submissions: number; problems: number; drafts: number; hints: number; runs: number; days: number; reads: number; estimates: number; quiz: number; reviews: number; challenges: number; ai_reviews: number; ai_interviews: number; settings: number }
+/**
+ * What travels on a wire.
+ */
+export type Travels = 
+/**
+ * Requests there, answers back.
+ */
+"both" | "ask" | "answer" | "fail" | "copy"
+export type TripStop = { at: string; 
+/**
+ * Seconds it stays there. None: a moment, or nothing at both ends.
+ */
+stay?: number | null }
 /**
  * N4: one twist on a problem's brief.
  */
@@ -4197,6 +4516,10 @@ export type WiringRule = {
  */
 id: string; protocol: Protocol; from: KindSet; to: KindSet; same_kind: boolean }
 export type WiringTable = { rules: WiringRule[]; denials: WiringDenial[] }
+/**
+ * A text in the two languages lessons have.
+ */
+export type Words = { en: string; es: string }
 
 /** tauri-specta globals **/
 

@@ -1,0 +1,35 @@
+{
+  "parts": {
+    "users": { "kind": "client", "at": [0, 3.6], "name": { "en": "Shoppers", "es": "Compradores" } },
+    "app": { "kind": "app", "at": [3.6, 3.6], "name": { "en": "20 app servers", "es": "20 servidores" } },
+    "more": { "kind": "app", "at": [3.6, 7.2], "name": { "en": "20 more", "es": "20 más" } },
+    "cache": { "kind": "cache", "at": [3.6, 0] },
+    "db": { "kind": "sql", "at": [7.4, 3.6], "name": { "en": "Products", "es": "Productos" } }
+  },
+  "wires": { "users-app": [], "users-more": [[0, 7.2]], "app-cache": [], "app-db": [], "more-db": [[7.4, 7.2]] },
+  "states": {
+    "trouble": {
+      "show": ["users", "app", "cache", "db"],
+      "parts": { "users": { "people": 9 }, "cache": "empty", "db": "hot" },
+      "flows": ["users-app 10000", "app-cache 10000", "app-db 6000 fail"], "queues": { "db": 9 },
+      "calls": [{ "at": "cache", "t": { "en": "emptied", "es": "vaciada" }, "c": "warn" }, { "at": "db", "t": { "en": "full", "es": "llena" }, "c": "bad" }]
+    },
+    "servers": {
+      "parts": { "users": { "people": 9 }, "cache": "empty", "db": "hot", "more": "new" },
+      "flows": ["users-app 5000", "users-more 5000", "app-cache 10000", "app-db 3000 fail", "more-db 3000 fail"], "queues": { "db<app": 9 },
+      "calls": [{ "at": "db", "t": { "en": "just as full", "es": "igual de llena" }, "c": "bad" }]
+    },
+    "ttl": {
+      "show": ["users", "app", "cache", "db"],
+      "parts": { "users": { "people": 9 } },
+      "flows": ["users-app 10000", "app-cache 10000", "app-db 300"],
+      "calls": [{ "at": "cache", "t": { "en": "kept for 1 hour", "es": "guarda 1 hora" }, "c": "warn" }]
+    },
+    "guard": {
+      "show": ["users", "app", "cache", "db"],
+      "parts": { "users": { "people": 9 } },
+      "flows": ["users-app 10000", "app-cache 10000", "app-db 300"],
+      "calls": [{ "at": "cache", "t": { "en": "only one query", "es": "una sola consulta" }, "c": "ok" }]
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+ "version": 1,
+ "kind": "weak",
+ "module": "more-people",
+ "title": {
+  "en": "Thrown out in the endgame",
+  "es": "Fuera en pleno final"
+ },
+ "line": {
+  "en": "Four servers, and all players are signed out at once",
+  "es": "Hay cuatro servidores, y todos pierden la sesión a la vez"
+ },
+ "ask": {
+  "scene": "look",
+  "body": {
+   "en": "On a chess site any of four servers can take your next move. Last night one machine broke, and everybody was signed out. Which part had nobody behind it?",
+   "es": "En una web de ajedrez, cualquiera de cuatro servidores recibe tu jugada. Anoche se rompió una máquina y todos perdieron la sesión. ¿Qué parte no tenía relevo?"
+  }
+ },
+ "part": "store",
+ "wrong": {
+  "users": {
+   "en": "They moved a bishop. That is allowed.",
+   "es": "Movieron un alfil. Eso se puede."
+  },
+  "lb": {
+   "en": "It went on sharing the players out among four healthy servers.",
+   "es": "Siguió repartiendo jugadores entre cuatro servidores sanos."
+  },
+  "app": {
+   "en": "There are four, and none keeps a player to itself. If one breaks, three go on.",
+   "es": "Son cuatro y ninguno se guarda jugadores. Si uno se rompe, siguen tres."
+  }
+ },
+ "found": {
+  "scene": "found",
+  "body": {
+   "en": "It is good that no server remembers players. But now one machine remembers all of them, and when it broke, nobody else knew who you are.",
+   "es": "Está bien que ningún servidor recuerde a la gente. Pero ahora la recuerda entera una sola máquina. Se rompió, y nadie sabía quién eres."
+  },
+  "metrics": [
+   {
+    "label": {
+     "en": "Pages that fail",
+     "es": "Páginas que fallan"
+    },
+    "from": "one.errors",
+    "tone": "bad"
+   },
+   {
+    "label": {
+     "en": "Cost a month",
+     "es": "Coste al mes"
+    },
+    "from": "one.cost",
+    "tone": "note"
+   }
+  ]
+ },
+ "options": [
+  {
+   "t": {
+    "en": "Eight servers instead of four",
+    "es": "Ocho servidores en vez de cuatro"
+   },
+   "scene": "servers",
+   "verdict": "same",
+   "metrics": [
+    {
+     "label": {
+      "en": "Pages that fail",
+      "es": "Páginas que fallan"
+     },
+     "from": "servers.errors",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "servers.cost",
+     "tone": "bad"
+    }
+   ],
+   "after": {
+    "en": "Now eight of them ask the same broken machine who you are. None gets an answer.",
+    "es": "Ahora son ocho los que preguntan quién eres a la misma máquina rota. A ninguno le contesta."
+   }
+  },
+  {
+   "t": {
+    "en": "Four times the memory for the store",
+    "es": "Cuatro veces más memoria para las sesiones"
+   },
+   "scene": "memory",
+   "verdict": "same",
+   "metrics": [
+    {
+     "label": {
+      "en": "Pages that fail",
+      "es": "Páginas que fallan"
+     },
+     "from": "memory.errors",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "memory.cost",
+     "tone": "warn"
+    }
+   ],
+   "after": {
+    "en": "There was enough room for all players. A larger machine breaks just like a small one.",
+    "es": "Sitio había para todos. Una máquina más grande se rompe igual que una pequeña."
+   }
+  },
+  {
+   "t": {
+    "en": "Give the store a copy that takes over",
+    "es": "Darle una copia que tome el relevo"
+   },
+   "scene": "copy",
+   "verdict": "fixed",
+   "metrics": [
+    {
+     "label": {
+      "en": "Pages that fail",
+      "es": "Páginas que fallan"
+     },
+     "from": "copy.errors",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "copy.cost",
+     "tone": "note"
+    }
+   ],
+   "after": {
+    "en": "The copy knows the same players and steps in after a moment. A few pages fail in that time, and most games go on.",
+    "es": "La copia conoce a los mismos jugadores y entra enseguida. En ese rato falla alguna página, y casi todas las partidas siguen."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "stateless-servers",
+   "spare-parts"
+  ],
+  "practice": [
+   "single-primary"
+  ],
+  "parts": [
+   "cache"
+  ]
+ }
+}

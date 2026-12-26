@@ -1,0 +1,41 @@
+{
+  "about": "An app for people who grow vegetables. Of all requests, 97% open the list of new posts and 3% publish one. Collecting a list from everybody you follow takes the database 80 ms. In winter 50 requests a second come in, on a morning in May 2,000. With shelves, copiers put each post on the shelves of its followers, 200 for most people.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "collect": {"peak_rps":2000,"duration_s":60,"request_types":[{"id":"open","share":0.97,"route":["compute","datastore"],"key_space":200000,"key_skew":{"zipf":1}},{"id":"post","share":0.03,"route":["compute","datastore:write"],"key_space":200000}]},
+    "shelves": {"peak_rps":2000,"duration_s":60,"request_types":[{"id":"open","share":0.97,"route":["compute","cache?","datastore"],"key_space":200000,"key_skew":{"zipf":1}},{"id":"post","share":0.03,"route":["compute","datastore:write","broker","worker","cache:write"],"key_space":200000,"fanout":{"mean":200},"measure":"completion"}]}
+  },
+  "runs": {
+    "winter": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=1","db":"sql:postgresql service_ms=80"},"wires":["client>app:http","app>db:query"]},
+      "traffic": {"use":"collect","peak_rps":50},
+      "result": {"p50":87.26,"p95":254.2,"p99":393,"errors":0,"rps":50.45,"cost":330,"types":{"open":{"p50":87.26,"p95":254.2,"p99":393,"errors":0,"requests":2943},"post":{"p50":104.3,"p95":322.4,"p99":451.5,"errors":0,"requests":84}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.08404,"queue":0,"drops":0,"rps":50.45,"cost":70},"db":{"busy":0.05013,"queue":0,"drops":0,"rps":50.45,"cost":260}}}
+    },
+    "may": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=4","db":"sql:postgresql service_ms=80"},"wires":["client>app:http","app>db:query"]},
+      "traffic": "collect",
+      "result": {"p50":2382,"p95":2528,"p99":2683,"errors":0.4981,"rps":1004,"cost":540,"types":{"open":{"p50":2382,"p95":2528,"p99":2683,"errors":0.498,"requests":116500},"post":{"p50":2382,"p95":2528,"p99":2683,"errors":0.5003,"requests":3588}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.9988,"queue":2048,"drops":59790,"rps":1004,"cost":280},"db":{"busy":0.9995,"queue":156,"drops":0,"rps":1004,"cost":260}}}
+    },
+    "shelves": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=4","db":"sql:postgresql service_ms=80","line":"queue:rabbitmq max_depth=1000000","copier":"worker:celery instances=8 service_ms=2","shelf":"cache:redis memory_gb=16 ttl_s=86400"},"wires":["client>app:http","app>db:query","app>shelf:query","app>line:publish","line>copier:consume","copier>shelf:query"]},
+      "traffic": "shelves",
+      "result": {"p50":7.947,"p95":19.76,"p99":632.1,"errors":0,"rps":2001,"cost":1365,"stale_rate":0.00007729,"done":{"p50":518.6,"p95":1215,"p99":1806},"types":{"open":{"p50":7.791,"p95":16.21,"p99":23.15,"errors":0,"requests":116500},"post":{"p50":518.6,"p95":1215,"p99":1806,"errors":0,"requests":3588}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.08115,"queue":0,"drops":0,"rps":2001,"cost":280},"db":{"busy":0.05949,"queue":0,"drops":0,"rps":59.8,"cost":260},"line":{"busy":0,"queue":1,"drops":0,"rps":59.8,"cost":70},"copier":{"busy":0.4497,"queue":0,"drops":0,"rps":59.8,"cost":560},"shelf":{"busy":0.1541,"queue":32,"drops":0,"rps":2001,"cost":195.2}}}
+    },
+    "starcopied": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=4","db":"sql:postgresql service_ms=80","line":"queue:rabbitmq max_depth=1000000","copier":"worker:celery instances=8 service_ms=2","shelf":"cache:redis memory_gb=16 ttl_s=86400"},"wires":["client>app:http","app>db:query","app>shelf:query","app>line:publish","line>copier:consume","copier>shelf:query"]},
+      "traffic": {"use":"shelves","request_types":[{"id":"open","share":0.97,"route":["compute","cache?","datastore"],"key_space":200000,"key_skew":{"zipf":1}},{"id":"post","share":0.03,"route":["compute","datastore:write","broker","worker","cache:write"],"key_space":200000,"fanout":{"mean":200},"measure":"completion"},{"id":"star","share":0.0005,"route":["compute","datastore:write","broker","worker","cache:write"],"key_space":200000,"fanout":{"mean":200000},"measure":"completion"}]},
+      "result": {"p50":7.947,"p95":19.76,"p99":3271,"errors":0,"rps":2001,"cost":1365,"stale_rate":0.0003866,"done":{"p50":939.3,"p95":36630,"p99":58920},"types":{"open":{"p50":7.791,"p95":16.21,"p99":23.15,"errors":0,"requests":116400},"post":{"p50":920.9,"p95":35210,"p99":37360,"errors":0,"requests":3586},"star":{"p50":61300,"p95":82500,"p99":89300,"errors":0,"requests":68}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.08119,"queue":0,"drops":0,"rps":2001,"cost":280},"db":{"busy":0.06066,"queue":0,"drops":0,"rps":60.9,"cost":260},"line":{"busy":0,"queue":748,"drops":0,"rps":60.9,"cost":70},"copier":{"busy":0.8473,"queue":0,"drops":0,"rps":51.5,"cost":560},"shelf":{"busy":0.1265,"queue":25,"drops":0,"rps":1991,"cost":195.2}}}
+    },
+    "wiped": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=4","db":"sql:postgresql service_ms=80","line":"queue:rabbitmq max_depth=1000000","copier":"worker:celery instances=8 service_ms=2","shelf":"cache:redis memory_gb=16 ttl_s=86400"},"wires":["client>app:http","app>db:query","app>shelf:query","app>line:publish","line>copier:consume","copier>shelf:query"]},
+      "traffic": {"use":"shelves","chaos":[{"flush":{"kind":"cache","at":20}}]},
+      "window": [20,30],
+      "result": {"p50":9.497,"p95":322.4,"p99":670.8,"errors":0,"rps":2001,"cost":1365,"stale_rate":0.00004294,"done":{"p50":528.9,"p95":1264,"p99":1770},"types":{"open":{"p50":9.311,"p95":212.7,"p99":393,"errors":0,"requests":116500},"post":{"p50":528.9,"p95":1264,"p99":1770,"errors":0,"requests":3588}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.2871,"queue":348,"drops":0,"rps":2001,"cost":280},"db":{"busy":0.4773,"queue":152,"drops":0,"rps":459.5,"cost":260},"line":{"busy":0,"queue":1,"drops":0,"rps":59.8,"cost":70},"copier":{"busy":0.4497,"queue":0,"drops":0,"rps":59.8,"cost":560},"shelf":{"busy":0.1535,"queue":27,"drops":0,"rps":2001,"cost":195.2}},"window":{"errors":0,"p95":518.6,"rps":1997,"parts":{"client":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.6599,"queue":348,"drops":0},"db":{"busy":0.9022,"queue":152,"drops":0},"line":{"busy":0,"queue":1,"drops":0},"copier":{"busy":0.46,"queue":0,"drops":0},"shelf":{"busy":0.1587,"queue":27,"drops":0}}}}
+    },
+    "apart": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=4","db":"sql:postgresql service_ms=80","line":"queue:rabbitmq max_depth=1000000","copier":"worker:celery instances=8 service_ms=2","shelf":"cache:redis memory_gb=16 ttl_s=86400"},"wires":["client>app:http","app>db:query","app>shelf:query","app>line:publish","line>copier:consume","copier>shelf:query"]},
+      "traffic": {"use":"shelves","request_types":[{"id":"open","share":0.97,"route":["compute","cache?","datastore"],"key_space":200000,"key_skew":{"zipf":1}},{"id":"post","share":0.03,"route":["compute","datastore:write","broker","worker","cache:write"],"key_space":200000,"fanout":{"mean":200},"measure":"completion"},{"id":"star","share":0.0005,"route":["compute","datastore:write"],"key_space":200000}]},
+      "result": {"p50":7.947,"p95":19.76,"p99":632.1,"errors":0,"rps":2001,"cost":1365,"stale_rate":0.0001547,"done":{"p50":518.6,"p95":1215,"p99":1806},"types":{"open":{"p50":7.791,"p95":16.21,"p99":23.15,"errors":0,"requests":116400},"post":{"p50":518.6,"p95":1215,"p99":1806,"errors":0,"requests":3586},"star":{"p50":90.78,"p95":286.3,"p99":303.8,"errors":0,"requests":68}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.08149,"queue":0,"drops":0,"rps":2001,"cost":280},"db":{"busy":0.06066,"queue":0,"drops":0,"rps":60.9,"cost":260},"line":{"busy":0,"queue":1,"drops":0,"rps":59.77,"cost":70},"copier":{"busy":0.4493,"queue":0,"drops":0,"rps":59.77,"cost":560},"shelf":{"busy":0.152,"queue":34,"drops":0,"rps":2000,"cost":195.2}}}
+    }
+  }
+}

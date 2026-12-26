@@ -1,0 +1,329 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    3.6
+   ],
+   "name": {
+    "en": "Riders",
+    "es": "Ciclistas"
+   }
+  },
+  "lb": {
+   "kind": "lb",
+   "at": [
+    3.6,
+    3.6
+   ]
+  },
+  "a": {
+   "kind": "app",
+   "at": [
+    7.2,
+    3.6
+   ],
+   "name": {
+    "en": "Server",
+    "es": "Servidor"
+   }
+  },
+  "model": {
+   "kind": "infer",
+   "at": [
+    7.2,
+    0
+   ],
+   "name": {
+    "en": "Model",
+    "es": "Modelo"
+   }
+  },
+  "model2": {
+   "kind": "infer",
+   "at": [
+    10.8,
+    0
+   ],
+   "name": {
+    "en": "Model 2",
+    "es": "Modelo 2"
+   }
+  },
+  "pages": {
+   "kind": "vector",
+   "at": [
+    10.8,
+    7.2
+   ],
+   "name": {
+    "en": "Our rules",
+    "es": "Las reglas"
+   }
+  },
+  "queue": {
+   "kind": "queue",
+   "at": [
+    7.2,
+    7.2
+   ],
+   "name": {
+    "en": "Queue",
+    "es": "Cola"
+   }
+  },
+  "worker": {
+   "kind": "worker",
+   "at": [
+    7.2,
+    10.8
+   ],
+   "name": {
+    "en": "Worker",
+    "es": "Worker"
+   }
+  },
+  "tickets": {
+   "kind": "external",
+   "at": [
+    3.6,
+    10.8
+   ],
+   "name": {
+    "en": "Tickets",
+    "es": "Tiques"
+   }
+  },
+  "team": {
+   "kind": "client",
+   "at": [
+    0,
+    10.8
+   ],
+   "name": {
+    "en": "Carla’s team",
+    "es": "Equipo de Carla"
+   }
+  }
+ },
+ "wires": {
+  "users-a": [],
+  "users-lb": [],
+  "lb-a": [],
+  "a-model": [],
+  "a-model2": [
+   [
+    9,
+    3.6
+   ],
+   [
+    9,
+    0
+   ]
+  ],
+  "a-pages": [
+   [
+    9,
+    3.6
+   ],
+   [
+    9,
+    7.2
+   ]
+  ],
+  "a-team": [
+   [
+    7.2,
+    10.8
+   ]
+  ],
+  "a-tickets": [
+   [
+    7.2,
+    10.8
+   ]
+  ],
+  "a-queue": [],
+  "queue-worker": [],
+  "worker-tickets": [],
+  "tickets-team": [],
+  "team-users": []
+ },
+ "states": {
+  "one": {
+   "show": [
+    "users",
+    "a",
+    "team"
+   ],
+   "parts": {
+    "users": {
+     "people": 2
+    },
+    "team": {
+     "people": 1,
+     "name": {
+      "en": "Carla",
+      "es": "Carla"
+     }
+    }
+   },
+   "wires": [
+    "users-a",
+    "a-team",
+    "team-users"
+   ],
+   "flows": [
+    "users-a 1 copy",
+    "a-team 1 copy",
+    "team-users 1 copy"
+   ]
+  },
+  "model": {
+   "show": [
+    "users",
+    "a",
+    "model",
+    "tickets",
+    "team"
+   ],
+   "parts": {
+    "users": {
+     "people": 3
+    },
+    "team": {
+     "people": 2
+    }
+   },
+   "wires": [
+    "users-a",
+    "a-model",
+    "a-tickets",
+    "tickets-team",
+    "team-users"
+   ],
+   "flows": [
+    "users-a 10",
+    "a-model 9",
+    "a-tickets 1 copy",
+    "tickets-team 1 copy",
+    "team-users 1 copy"
+   ]
+  },
+  "pages": {
+   "show": [
+    "users",
+    "a",
+    "model",
+    "pages",
+    "tickets",
+    "team"
+   ],
+   "parts": {
+    "users": {
+     "people": 5
+    },
+    "team": {
+     "people": 3
+    }
+   },
+   "wires": [
+    "users-a",
+    "a-model",
+    "a-pages",
+    "a-tickets",
+    "tickets-team",
+    "team-users"
+   ],
+   "flows": [
+    "users-a 60",
+    "a-model 57",
+    "a-pages 57",
+    "a-tickets 3 copy",
+    "tickets-team 3 copy",
+    "team-users 3 copy"
+   ]
+  },
+  "queue": {
+   "show": [
+    "users",
+    "a",
+    "model",
+    "pages",
+    "queue",
+    "worker",
+    "tickets",
+    "team"
+   ],
+   "parts": {
+    "users": {
+     "people": 7
+    },
+    "team": {
+     "people": 4
+    }
+   },
+   "wires": [
+    "users-a",
+    "a-model",
+    "a-pages",
+    "a-queue",
+    "queue-worker",
+    "worker-tickets",
+    "tickets-team",
+    "team-users"
+   ],
+   "flows": [
+    "users-a 300",
+    "a-model 285",
+    "a-pages 285",
+    "a-queue 15 copy",
+    "queue-worker 15 copy",
+    "worker-tickets 15 copy",
+    "tickets-team 15 copy",
+    "team-users 15 copy"
+   ]
+  },
+  "two": {
+   "parts": {
+    "users": {
+     "people": 9
+    },
+    "team": {
+     "people": 6
+    },
+    "a": {
+     "name": {
+      "en": "2 servers",
+      "es": "2 servidores"
+     }
+    }
+   },
+   "wires": [
+    "users-lb",
+    "lb-a",
+    "a-model",
+    "a-model2",
+    "a-pages",
+    "a-queue",
+    "queue-worker",
+    "worker-tickets",
+    "tickets-team",
+    "team-users"
+   ],
+   "flows": [
+    "users-lb 1200",
+    "lb-a 1200",
+    "a-model 570",
+    "a-model2 570",
+    "a-pages 1140",
+    "a-queue 60 copy",
+    "queue-worker 60 copy",
+    "worker-tickets 60 copy",
+    "tickets-team 60 copy",
+    "team-users 60 copy"
+   ]
+  }
+ }
+}

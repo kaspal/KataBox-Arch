@@ -1,0 +1,39 @@
+{
+  "about": "Arch's incident as a taxi app: 1,500 requests a second, 6 app servers, one PostgreSQL database. At 15 s of 60 a new version arrives that fails 30% of its requests; by hand it is gone after 30 s. The window is those 30 s. Stages are 10% of the servers, then a wait of 30 s. The night run has a tenth of the people.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "before": {
+      "design": "outages/bad-deploy/as_it_was",
+      "traffic": "outages/bad-deploy#incident",
+      "window": [15,45],
+      "result": {"p50":31.16,"p95":74.47,"p99":112.9,"errors":0.1488,"rps":1275,"cost":705,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0000837,"queue":0,"drops":0,"rps":1497,"cost":25},"app":{"busy":0.1125,"queue":0,"drops":0,"rps":1497,"cost":420},"db":{"busy":0.3274,"queue":0,"drops":0,"rps":1275,"cost":260}},"window":{"errors":0.2983,"p95":77.48,"rps":1493,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.00008379,"queue":0,"drops":0},"app":{"busy":0.09657,"queue":0,"drops":0},"db":{"busy":0.269,"queue":0,"drops":0}}}}
+    },
+    "servers": {
+      "design": "outages/bad-deploy/as_it_was",
+      "change": {"app":{"instances":12}},
+      "traffic": "outages/bad-deploy#incident",
+      "window": [15,45],
+      "result": {"p50":31.16,"p95":74.47,"p99":112.9,"errors":0.1488,"rps":1275,"cost":1125,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0000837,"queue":0,"drops":0,"rps":1497,"cost":25},"app":{"busy":0.05626,"queue":0,"drops":0,"rps":1497,"cost":840},"db":{"busy":0.3274,"queue":0,"drops":0,"rps":1275,"cost":260}},"window":{"errors":0.2983,"p95":77.48,"rps":1493,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.00008379,"queue":0,"drops":0},"app":{"busy":0.04829,"queue":0,"drops":0},"db":{"busy":0.269,"queue":0,"drops":0}}}}
+    },
+    "night": {
+      "design": "outages/bad-deploy/as_it_was",
+      "traffic": "outages/bad-deploy#incident",
+      "scenario": {"peak_rps":150},
+      "window": [15,45],
+      "result": {"p50":31.16,"p95":74.47,"p99":115.1,"errors":0.1484,"rps":129.4,"cost":705,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00000848,"queue":0,"drops":0,"rps":152,"cost":25},"app":{"busy":0.01145,"queue":0,"drops":0,"rps":152,"cost":420},"db":{"busy":0.03338,"queue":0,"drops":0,"rps":129.4,"cost":260}},"window":{"errors":0.2952,"p95":92.6,"rps":152.8,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.000008536,"queue":0,"drops":0},"app":{"busy":0.009737,"queue":0,"drops":0},"db":{"busy":0.02701,"queue":0,"drops":0}}}}
+    },
+    "watched": {
+      "design": "outages/bad-deploy/fixed",
+      "traffic": "outages/bad-deploy#incident",
+      "window": [15,45],
+      "result": {"p50":31.16,"p95":74.47,"p99":112.9,"errors":0.001057,"rps":1496,"cost":705,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0000837,"queue":0,"drops":0,"rps":1497,"cost":25},"app":{"busy":0.1281,"queue":0,"drops":0,"rps":1497,"cost":420},"db":{"busy":0.3844,"queue":0,"drops":0,"rps":1496,"cost":260}},"window":{"errors":0.002121,"p95":77.48,"rps":1493,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.00008379,"queue":0,"drops":0},"app":{"busy":0.1275,"queue":0,"drops":0},"db":{"busy":0.3826,"queue":0,"drops":0}}}}
+    },
+    "stages": {
+      "design": "outages/bad-deploy/as_it_was",
+      "change": {"app":{"rollout_percent":10,"bake_s":30}},
+      "traffic": "outages/bad-deploy#incident",
+      "window": [15,45],
+      "result": {"p50":31.16,"p95":74.47,"p99":112.9,"errors":0.01522,"rps":1475,"cost":705,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0000837,"queue":0,"drops":0,"rps":1497,"cost":25},"app":{"busy":0.1265,"queue":0,"drops":0,"rps":1497,"cost":420},"db":{"busy":0.3789,"queue":0,"drops":0,"rps":1475,"cost":260}},"window":{"errors":0.03052,"p95":79.03,"rps":1493,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.00008379,"queue":0,"drops":0},"app":{"busy":0.1247,"queue":0,"drops":0},"db":{"busy":0.3722,"queue":0,"drops":0}}}}
+    }
+  }
+}

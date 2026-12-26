@@ -1,0 +1,239 @@
+{
+ "version": 1,
+ "kind": "check",
+ "module": "keeping-data",
+ "title": {
+  "en": "Keeping data",
+  "es": "Guardar datos"
+ },
+ "line": {
+  "en": "Finding, saving and not losing things",
+  "es": "Encontrar, guardar y no perder nada"
+ },
+ "questions": [
+  {
+   "lesson": "sql-or-nosql",
+   "q": {
+    "en": "A vet keeps each animal as one document with its whole history. Now somebody asks which vaccine was given most often this year. What happens?",
+    "es": "Una veterinaria guarda cada animal en un documento con su historial. Ahora preguntan qué vacuna se puso más este año. ¿Qué pasa?"
+   },
+   "o": [
+    {
+     "en": "It is answered at once, since everything is in there",
+     "es": "Se responde al momento, porque está todo ahí"
+    },
+    {
+     "en": "The program has to look into every animal",
+     "es": "El programa tiene que mirar animal por animal"
+    },
+    {
+     "en": "Nobody can find that out any more",
+     "es": "Eso ya no se puede averiguar"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "The documents are sorted by animal, not by vaccine. The answer is in there, but scattered.",
+    "es": "Los documentos van por animal, no por vacuna. La respuesta está, pero repartida."
+   }
+  },
+  {
+   "lesson": "indexes",
+   "q": {
+    "en": "A shop has an index on the date of its orders. Which search gets quick?",
+    "es": "Una tienda tiene un índice por la fecha de los pedidos. ¿Qué búsqueda se vuelve rápida?"
+   },
+   "o": [
+    {
+     "en": "Orders from last Tuesday",
+     "es": "Los pedidos del martes pasado"
+    },
+    {
+     "en": "Orders with a red scarf in them",
+     "es": "Los pedidos con una bufanda roja"
+    },
+    {
+     "en": "The ten most expensive orders",
+     "es": "Los diez pedidos más caros"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "The index is sorted by date, so Tuesday's orders lie side by side. For scarves or prices it says nothing.",
+    "es": "El índice va por fecha: los del martes están juntos. De bufandas o precios no dice nada."
+   }
+  },
+  {
+   "lesson": "how-databases-write",
+   "q": {
+    "en": "To save time, a database now says “saved” before its log line is on disk. When will somebody regret that?",
+    "es": "Para ganar tiempo, una base de datos dice «guardado» antes de tener la línea en disco. ¿Cuándo se lamentará alguien?"
+   },
+   "o": [
+    {
+     "en": "When many people read at once",
+     "es": "Cuando mucha gente lea a la vez"
+    },
+    {
+     "en": "When two people change the same row",
+     "es": "Cuando dos personas cambien la misma fila"
+    },
+    {
+     "en": "When the power goes out",
+     "es": "Cuando se vaya la luz"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "What was only in memory is gone, although people were told it was safe. On all other days nobody notices.",
+    "es": "Lo que solo estaba en memoria se pierde, aunque se dijo que estaba a salvo. Los demás días nadie lo nota."
+   }
+  },
+  {
+   "lesson": "transactions",
+   "q": {
+    "en": "Lending a book means one less on the shelf and one more on a card. The program crashes between the two. There is no transaction. What is left?",
+    "es": "Prestar un libro es quitarlo del estante y apuntarlo en una ficha. El programa se cae entre las dos cosas, sin transacción. ¿Qué queda?"
+   },
+   "o": [
+    {
+     "en": "Everything as it was before the loan",
+     "es": "Todo como antes del préstamo"
+    },
+    {
+     "en": "A book that is in neither place",
+     "es": "Un libro que no está en ningún lado"
+    },
+    {
+     "en": "A loan that finishes after the restart",
+     "es": "Un préstamo que acaba tras reiniciar"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "The first write stays, the second never came. Only a transaction would have undone the first.",
+    "es": "La primera escritura se queda y la segunda nunca llegó. Solo una transacción habría deshecho la primera."
+   }
+  },
+  {
+   "lesson": "files-and-objects",
+   "q": {
+    "en": "A choir shares its recordings through signed links. A singer forwards one to a stranger. What limits the damage?",
+    "es": "Un coro comparte sus grabaciones con enlaces firmados. Alguien reenvía uno a un desconocido. ¿Qué limita el daño?"
+   },
+   "o": [
+    {
+     "en": "A longer name for the file",
+     "es": "Un nombre más largo para el archivo"
+    },
+    {
+     "en": "A second copy of the recording",
+     "es": "Una segunda copia de la grabación"
+    },
+    {
+     "en": "A link that soon runs out",
+     "es": "Un enlace que caduca pronto"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "The storage opens for anybody who holds a good link. All you can choose is what it opens and for how long.",
+    "es": "El almacén abre a quien traiga un enlace válido. Solo puedes elegir qué abre y durante cuánto tiempo."
+   }
+  },
+  {
+   "lesson": "search",
+   "q": {
+    "en": "On a job site, a salary is wrong in the search results. Somebody corrects it right in the search index. What happens later?",
+    "es": "En una web de empleo, un sueldo sale mal en el buscador. Alguien lo corrige en el propio índice de búsqueda. ¿Qué pasa después?"
+   },
+   "o": [
+    {
+     "en": "The next update brings the old salary back",
+     "es": "La próxima actualización trae otra vez el viejo"
+    },
+    {
+     "en": "The database takes over the new salary",
+     "es": "La base de datos copia el sueldo nuevo"
+    },
+    {
+     "en": "Nothing, now it is right everywhere",
+     "es": "Nada, ya está bien en todas partes"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "The index follows the database, never the other way round. Correct it there, and the index will hear of it.",
+    "es": "El índice sigue a la base de datos, nunca al revés. Corrígelo allí y el índice se enterará."
+   }
+  },
+  {
+   "lesson": "unique-ids",
+   "q": {
+    "en": "Two sports clubs join and put their members into one database. Both have a member number 12. What would have prevented that?",
+    "es": "Dos clubes deportivos se unen y juntan sus socios en una base de datos. Los dos tienen un socio número 12. ¿Qué lo habría evitado?"
+   },
+   "o": [
+    {
+     "en": "Counting from the same start",
+     "es": "Empezar a contar por el mismo número"
+    },
+    {
+     "en": "Long random numbers",
+     "es": "Números largos al azar"
+    },
+    {
+     "en": "A faster counter in each club",
+     "es": "Un contador más rápido en cada club"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Each club counted correctly, but on its own. Long random numbers do not meet, even if nobody talks to anybody.",
+    "es": "Cada club contó bien, pero por su cuenta. Los números largos al azar no coinciden, aunque nadie hable con nadie."
+   }
+  },
+  {
+   "lesson": "connection-pools",
+   "q": {
+    "en": "A school site has two servers with a small pool each. The database could take many more lines. Should a pooler go in between?",
+    "es": "La web de un colegio tiene dos servidores, cada uno con un pool pequeño. A la base le sobran líneas. ¿Hace falta un pooler en medio?"
+   },
+   "o": [
+    {
+     "en": "No, nothing is short here",
+     "es": "No, aquí no falta nada"
+    },
+    {
+     "en": "Yes, fewer lines make each query faster",
+     "es": "Sí, con menos líneas cada consulta va más rápida"
+    },
+    {
+     "en": "Yes, every database needs one",
+     "es": "Sí, toda base de datos lo necesita"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "A pooler shares out something scarce. Here it would only be one more stop and one more thing that can break.",
+    "es": "Un pooler reparte algo escaso. Aquí solo sería otra parada y otra cosa que puede fallar."
+   }
+  }
+ ],
+ "given": {
+  "12": "a member number, as an example"
+ },
+ "links": {
+  "lessons": [
+   "indexes",
+   "transactions"
+  ],
+  "practice": [
+   "storage-a-year",
+   "small-pool"
+  ],
+  "guides": [
+   "sql-or-nosql"
+  ]
+ }
+}

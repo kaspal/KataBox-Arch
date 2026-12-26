@@ -1,0 +1,97 @@
+{
+  "parts": {
+    "pile": {"kind":"object","gl":"stack","at":[4.4,2.8],"name":{"en":"Book sales","es":"Ventas"}},
+    "pay": {"kind":"warehouse","at":[1,2.8],"size":0.85,"name":{"en":"Pay list","es":"Pagos"}},
+    "w1": {"kind":"batch","size":0.8,"at":[0,0],"name":""},
+    "w2": {"kind":"batch","size":0.8,"at":[2.2,0],"name":""},
+    "w3": {"kind":"batch","size":0.8,"at":[4.4,0],"name":""},
+    "w4": {"kind":"batch","size":0.8,"at":[6.6,0],"name":""},
+    "w5": {"kind":"batch","size":0.8,"at":[8.8,0],"name":""},
+    "w6": {"kind":"batch","size":0.8,"at":[0,5.6],"name":""},
+    "w7": {"kind":"batch","size":0.8,"at":[2.2,5.6],"name":""},
+    "w8": {"kind":"batch","size":0.8,"at":[4.4,5.6],"name":""},
+    "w9": {"kind":"batch","size":0.8,"at":[6.6,5.6],"name":""},
+    "w10": {"kind":"batch","size":0.8,"at":[8.8,5.6],"name":""},
+    "more": {"kind":"batch","at":[7.7,2.8],"size":0.9,"name":""}
+  },
+  "wires": {
+    "pile-pay": [],
+    "pile-w1": [[4.4,1.4],[0,1.4]],
+    "w1-pay": [[0,1.4],[1,1.4]],
+    "pile-w2": [[4.4,1.4],[2.2,1.4]],
+    "w2-pay": [[2.2,1.4],[1,1.4]],
+    "pile-w3": [],
+    "w3-pay": [[4.4,1.4],[1,1.4]],
+    "pile-w4": [[4.4,1.4],[6.6,1.4]],
+    "w4-pay": [[6.6,1.4],[1,1.4]],
+    "pile-w5": [[4.4,1.4],[8.8,1.4]],
+    "w5-pay": [[8.8,1.4],[1,1.4]],
+    "pile-w6": [[4.4,4.2],[0,4.2]],
+    "w6-pay": [[0,4.2],[1,4.2]],
+    "pile-w7": [[4.4,4.2],[2.2,4.2]],
+    "w7-pay": [[2.2,4.2],[1,4.2]],
+    "pile-w8": [],
+    "w8-pay": [[4.4,4.2],[1,4.2]],
+    "pile-w9": [[4.4,4.2],[6.6,4.2]],
+    "w9-pay": [[6.6,4.2],[1,4.2]],
+    "pile-w10": [[4.4,4.2],[8.8,4.2]],
+    "w10-pay": [[8.8,4.2],[1,4.2]],
+    "pile-more": []
+  },
+  "states": {
+    "night": {
+      "show": ["pile","w1","w2","w3","w4","w5","w6","w7","w8","w9","w10"],
+      "wires": ["pile-w1","pile-w2","pile-w3","pile-w4","pile-w5","pile-w6","pile-w7","pile-w8","pile-w9","pile-w10"],
+      "flows": ["pile-w1 40 copy","pile-w2 40 copy","pile-w3 40 copy","pile-w4 40 copy","pile-w5 40 copy","pile-w6 40 copy","pile-w7 40 copy","pile-w8 40 copy","pile-w9 40 copy","pile-w10 40 copy"],
+      "calls": [{"at":"pile","t":{"en":"200 authors","es":"200 autores"},"c":"note"}]
+    },
+    "nine": {
+      "show": ["pile","w1","w2","w3","w4","w5","w6","w7","w8","w9","w10"],
+      "parts": {"w1":"empty","w2":"empty","w3":"empty","w4":"empty","w5":"empty","w6":"empty","w7":"empty","w8":"empty","w9":"empty","w10":{"mood":"hot","name":{"en":"Alma","es":"Alma"}}},
+      "wires": ["pile-w1 dim","pile-w2 dim","pile-w3 dim","pile-w4 dim","pile-w5 dim","pile-w6 dim","pile-w7 dim","pile-w8 dim","pile-w9 dim","pile-w10"],
+      "flows": ["pile-w10 40 copy slow big"],
+      "calls": [{"at":"w1","t":{"en":"nine are done","es":"nueve acabaron"},"c":"ok"},{"at":"w10","t":{"en":"still adding","es":"sigo sumando"},"c":"bad"}]
+    },
+    "ask": {
+      "show": ["pile","w1","w2","w3","w4","w5","w6","w7","w8","w9","w10","more"],
+      "parts": {"w1":"empty","w2":"empty","w3":"empty","w4":"empty","w5":"empty","w6":"empty","w7":"empty","w8":"empty","w9":"empty","w10":{"mood":"hot","name":{"en":"Alma","es":"Alma"}},"more":"new"},
+      "wires": ["pile-w1 dim","pile-w2 dim","pile-w3 dim","pile-w4 dim","pile-w5 dim","pile-w6 dim","pile-w7 dim","pile-w8 dim","pile-w9 dim","pile-w10","pile-more dim"],
+      "flows": ["pile-w10 40 copy slow big"],
+      "calls": [{"at":"more","t":{"en":"10 more: help?","es":"10 más: ¿ayudo?"},"c":"note"}]
+    },
+    "twenty": {
+      "show": ["pile","w1","w2","w3","w4","w5","w6","w7","w8","w9","w10","more"],
+      "parts": {"w1":"empty","w2":"empty","w3":"empty","w4":"empty","w5":"empty","w6":"empty","w7":"empty","w8":"empty","w9":"empty","w10":{"mood":"hot","name":{"en":"Alma","es":"Alma"}},"more":"empty"},
+      "wires": ["pile-w1 dim","pile-w2 dim","pile-w3 dim","pile-w4 dim","pile-w5 dim","pile-w6 dim","pile-w7 dim","pile-w8 dim","pile-w9 dim","pile-w10","pile-more dim"],
+      "flows": ["pile-w10 40 copy slow big"],
+      "calls": [{"at":"more","t":{"en":"10 more: idle","es":"10 más: libres"},"c":"warn"},{"at":"w10","t":{"en":"only me","es":"solo yo"},"c":"bad"}]
+    },
+    "cut": {
+      "show": ["pile","w1","w2","w3","w4","w5","w6","w7","w8","w9","w10"],
+      "wires": ["pile-w1","pile-w2","pile-w3","pile-w4","pile-w5","pile-w6","pile-w7","pile-w8","pile-w9","pile-w10"],
+      "flows": ["pile-w1 40 copy yellow","pile-w2 40 copy yellow","pile-w3 40 copy yellow","pile-w4 40 copy yellow","pile-w5 40 copy yellow","pile-w6 40 copy yellow","pile-w7 40 copy yellow","pile-w8 40 copy yellow","pile-w9 40 copy yellow","pile-w10 40 copy yellow"],
+      "calls": [{"at":"pile","t":{"en":"in 16 parts","es":"en 16 partes"},"c":"ok"}]
+    },
+    "again": {
+      "show": ["pile","pay","w1","w2","w3","w4","w5","w6","w7","w8","w9","w10"],
+      "parts": {"pile":"faint","pay":"new"},
+      "wires": ["w1-pay","w2-pay","w3-pay","w4-pay","w5-pay","w6-pay","w7-pay","w8-pay","w9-pay","w10-pay"],
+      "flows": ["w1-pay 20 copy yellow","w2-pay 20 copy yellow","w3-pay 20 copy yellow","w4-pay 20 copy yellow","w5-pay 20 copy yellow","w6-pay 20 copy yellow","w7-pay 20 copy yellow","w8-pay 20 copy yellow","w9-pay 20 copy yellow","w10-pay 20 copy yellow"],
+      "calls": [{"at":"pay","t":{"en":"16 sums, one Alma","es":"16 sumas, una Alma"},"c":"ok"}]
+    },
+    "mean": {
+      "show": ["pay","w1","w2","w3","w4","w5","w6","w7","w8","w9","w10"],
+      "parts": {"w1":{"mood":"ok"},"w2":"faint","w3":"faint","w4":"faint","w5":"faint","w6":{"mood":"ok"},"w7":"faint","w8":"faint","w9":"faint","w10":"faint","pay":"hot"},
+      "wires": ["w1-pay","w6-pay"],
+      "flows": ["w1-pay 20 copy yellow","w6-pay 20 copy yellow"],
+      "calls": [{"at":"w1","t":{"en":"1 book at 30","es":"1 libro a 30"},"c":"note"},{"at":"w6","t":{"en":"9 books at 10","es":"9 libros a 10"},"c":"note"},{"at":"pay","t":{"en":"20 on average?","es":"¿20 de media?"},"c":"bad"}]
+    },
+    "lost": {
+      "show": ["pile","w1","w2","w3","w4","w5","w6","w7","w8","w9","w10"],
+      "parts": {"w1":"down","w2":"down","w3":"down","w4":"down","w5":"down","w6":"down","w7":"down","w8":"down","w9":"down","w10":{"mood":"down","name":{"en":"Alma","es":"Alma"}}},
+      "wires": ["pile-w1 dim","pile-w2 dim","pile-w3 dim","pile-w4 dim","pile-w5 dim","pile-w6 dim","pile-w7 dim","pile-w8 dim","pile-w9 dim","pile-w10 dim"],
+      "flows": [],
+      "calls": [{"at":"w10","t":{"en":"start from zero","es":"otra vez de cero"},"c":"bad"}]
+    }
+  }
+}

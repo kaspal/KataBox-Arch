@@ -1,0 +1,368 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "gl": "browser",
+   "at": [
+    7.2,
+    0
+   ],
+   "name": {
+    "en": "Writers",
+    "es": "Autores"
+   }
+  },
+  "lb": {
+   "kind": "lb",
+   "at": [
+    7.2,
+    3.4
+   ]
+  },
+  "a": {
+   "kind": "app",
+   "at": [
+    3.6,
+    6.8
+   ],
+   "name": {
+    "en": "Server",
+    "es": "Servidor"
+   }
+  },
+  "b": {
+   "kind": "app",
+   "at": [
+    7.2,
+    6.8
+   ],
+   "name": {
+    "en": "Server",
+    "es": "Servidor"
+   }
+  },
+  "c": {
+   "kind": "app",
+   "at": [
+    10.8,
+    6.8
+   ],
+   "name": {
+    "en": "Server",
+    "es": "Servidor"
+   }
+  },
+  "topic": {
+   "kind": "pubsub",
+   "at": [
+    7.2,
+    6.8
+   ],
+   "name": {
+    "en": "Topic",
+    "es": "Tema"
+   }
+  },
+  "log": {
+   "kind": "stream",
+   "at": [
+    7.2,
+    10.2
+   ],
+   "name": {
+    "en": "Log",
+    "es": "Registro"
+   }
+  },
+  "saver": {
+   "kind": "worker",
+   "at": [
+    7.2,
+    13.8
+   ],
+   "name": {
+    "en": "16 savers",
+    "es": "16 workers"
+   }
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    10.8,
+    13.8
+   ],
+   "name": {
+    "en": "Texts",
+    "es": "Textos"
+   }
+  },
+  "copy": {
+   "kind": "sql",
+   "at": [
+    14.4,
+    13.8
+   ],
+   "name": {
+    "en": "Copy",
+    "es": "Copia"
+   }
+  }
+ },
+ "wires": {
+  "users-b": [],
+  "users-lb": [],
+  "lb-a": [
+   [
+    3.6,
+    3.4
+   ]
+  ],
+  "lb-b": [],
+  "lb-c": [
+   [
+    10.8,
+    3.4
+   ]
+  ],
+  "a-topic": [],
+  "c-topic": [],
+  "a-db": [
+   [
+    3.6,
+    10.2
+   ],
+   [
+    7.2,
+    10.2
+   ],
+   [
+    7.2,
+    13.8
+   ]
+  ],
+  "b-db": [
+   [
+    7.2,
+    13.8
+   ]
+  ],
+  "c-db": [],
+  "a-log": [
+   [
+    3.6,
+    10.2
+   ]
+  ],
+  "b-log": [],
+  "c-log": [
+   [
+    10.8,
+    10.2
+   ]
+  ],
+  "log-saver": [],
+  "saver-db": [],
+  "db-copy": []
+ },
+ "states": {
+  "one": {
+   "show": [
+    "users",
+    "b"
+   ],
+   "parts": {
+    "users": {
+     "people": 2,
+     "at": [
+      7.2,
+      3.4
+     ],
+     "name": {
+      "en": "Ilse and Tariq",
+      "es": "Ilse y Tariq"
+     }
+    }
+   },
+   "wires": [
+    "users-b"
+   ],
+   "flows": [
+    "users-b 2"
+   ]
+  },
+  "saved": {
+   "show": [
+    "users",
+    "b",
+    "db"
+   ],
+   "parts": {
+    "users": {
+     "people": 3,
+     "at": [
+      7.2,
+      3.4
+     ]
+    }
+   },
+   "wires": [
+    "users-b",
+    "b-db"
+   ],
+   "flows": [
+    "users-b 220",
+    "b-db 22 copy"
+   ]
+  },
+  "topic": {
+   "show": [
+    "users",
+    "lb",
+    "a",
+    "c",
+    "topic",
+    "db",
+    "copy"
+   ],
+   "parts": {
+    "users": {
+     "people": 5
+    }
+   },
+   "wires": [
+    "users-lb",
+    "lb-a",
+    "lb-c",
+    "a-topic",
+    "c-topic",
+    "a-db",
+    "c-db",
+    "db-copy"
+   ],
+   "flows": [
+    "users-lb 2200",
+    "lb-a 1100",
+    "lb-c 1100",
+    "a-topic 990 copy",
+    "c-topic 990 copy",
+    "a-db 110 copy",
+    "c-db 110 copy",
+    "db-copy 220 copy"
+   ]
+  },
+  "sorted": {
+   "show": [
+    "users",
+    "lb",
+    "a",
+    "b",
+    "c",
+    "db",
+    "copy"
+   ],
+   "parts": {
+    "users": {
+     "people": 7
+    },
+    "a": {
+     "name": {
+      "en": "2 servers",
+      "es": "2 servidores"
+     }
+    },
+    "b": {
+     "name": {
+      "en": "2 servers",
+      "es": "2 servidores"
+     }
+    },
+    "c": {
+     "name": {
+      "en": "2 servers",
+      "es": "2 servidores"
+     }
+    }
+   },
+   "wires": [
+    "users-lb",
+    "lb-a",
+    "lb-b",
+    "lb-c",
+    "a-db",
+    "b-db",
+    "c-db",
+    "db-copy"
+   ],
+   "flows": [
+    "users-lb 22000",
+    "lb-a 7300",
+    "lb-b 7300",
+    "lb-c 7300",
+    "a-db 730 copy",
+    "b-db 730 copy",
+    "c-db 730 copy",
+    "db-copy 2200 copy"
+   ]
+  },
+  "log": {
+   "show": [
+    "users",
+    "lb",
+    "a",
+    "b",
+    "c",
+    "log",
+    "saver",
+    "db",
+    "copy"
+   ],
+   "parts": {
+    "users": {
+     "people": 9
+    },
+    "a": {
+     "name": {
+      "en": "12 servers",
+      "es": "12 servidores"
+     }
+    },
+    "b": {
+     "name": {
+      "en": "12 servers",
+      "es": "12 servidores"
+     }
+    },
+    "c": {
+     "name": {
+      "en": "12 servers",
+      "es": "12 servidores"
+     }
+    }
+   },
+   "wires": [
+    "users-lb",
+    "lb-a",
+    "lb-b",
+    "lb-c",
+    "a-log",
+    "b-log",
+    "c-log",
+    "log-saver",
+    "saver-db",
+    "db-copy"
+   ],
+   "flows": [
+    "users-lb 220000",
+    "lb-a 73000",
+    "lb-b 73000",
+    "lb-c 73000",
+    "a-log 73000 copy",
+    "b-log 73000 copy",
+    "c-log 73000 copy",
+    "log-saver 220000 copy",
+    "saver-db 2200 copy",
+    "db-copy 2200 copy"
+   ]
+  }
+ }
+}

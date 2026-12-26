@@ -1,0 +1,16 @@
+{
+  "about": "Arch's case of a service that keeps files the same on all devices: 2000 requests a second, 85 of 100 bring a changed piece of a file, the others list a folder. In one design every piece is stored again, in the other a list of fingerprints says which ones are already there.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "again": {
+      "design": "samples/files-on-every-device/naive",
+      "traffic": "problems/file-sync#normal",
+      "result": {"p50":80.61,"p95":171.1,"p99":234.9,"errors":0,"rps":1995,"cost":28660,"done":{"p50":89,"p95":174.5,"p99":244.3},"types":{"chunk":{"p50":89,"p95":174.5,"p99":244.3,"errors":0,"requests":101800},"list":{"p50":15.58,"p95":28.79,"p99":39.52,"errors":0,"requests":17860}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001117,"queue":0,"drops":0,"rps":1995,"cost":25},"api":{"busy":0.3956,"queue":0,"drops":0,"rps":1995,"cost":420},"blobs":{"busy":0.1013,"queue":0,"drops":0,"rps":1697,"cost":22320},"meta":{"busy":0.3428,"queue":0,"drops":0,"rps":1995,"cost":260},"queue":{"busy":0,"queue":1,"drops":0,"rps":1697,"cost":5356},"notifier":{"busy":0.09484,"queue":0,"drops":0,"rps":1697,"cost":280}}}
+    },
+    "known": {
+      "design": "samples/files-on-every-device/index",
+      "traffic": "problems/file-sync#normal",
+      "result": {"p50":10.28,"p95":25.56,"p99":106.4,"errors":0,"rps":1995,"cost":1986,"stale_rate":0.00007754,"done":{"p50":9.687,"p95":22.7,"p99":112.9},"types":{"chunk":{"p50":9.687,"p95":22.7,"p99":112.9,"errors":0,"requests":101800},"list":{"p50":15.58,"p95":29.36,"p99":39.52,"errors":0,"requests":17860}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001117,"queue":0,"drops":0,"rps":1995,"cost":25},"api":{"busy":0.05506,"queue":0,"drops":0,"rps":1995,"cost":420},"dedup":{"busy":0.01817,"queue":2,"drops":0,"rps":1697,"cost":12.2},"blobs":{"busy":0.003614,"queue":0,"drops":0,"rps":60.62,"cost":797},"meta":{"busy":0.03106,"queue":0,"drops":0,"rps":358.3,"cost":260},"queue":{"busy":0,"queue":1,"drops":0,"rps":60.62,"cost":191.3},"notifier":{"busy":0.00337,"queue":0,"drops":0,"rps":60.62,"cost":280}}}
+    }
+  }
+}

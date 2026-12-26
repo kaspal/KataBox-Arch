@@ -1,0 +1,32 @@
+{
+  "about": "Arch's incident as a site with song lyrics: 12,000 pages a second, 8 app servers, a Cassandra cluster of 4 partitions, each song on one of them. From 15 s to 55 s of 90 there are 2.5 times as many readers, and almost half want one song. The window is that rush. The cache keeps a page for 300 s.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "before": {
+      "design": "outages/hot-key-melt/as_it_was",
+      "traffic": "outages/hot-key-melt#incident",
+      "window": [17,55],
+      "result": {"p50":14.11,"p95":23.61,"p99":30.55,"errors":0.1524,"rps":17060,"cost":1585,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.001124,"queue":0,"drops":0,"rps":20130,"cost":25},"app":{"busy":0.4265,"queue":0,"drops":0,"rps":20130,"cost":560},"db":{"busy":0.4855,"queue":76.8,"drops":276200,"rps":17060,"cost":1000}},"window":{"errors":0.2288,"p95":24.57,"rps":30200,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.001688,"queue":0,"drops":0},"app":{"busy":0.6415,"queue":0,"drops":0},"db":{"busy":0.6623,"queue":76.8,"drops":262500}}}}
+    },
+    "cache": {
+      "design": "outages/hot-key-melt/fixed",
+      "traffic": "outages/hot-key-melt#incident",
+      "window": [17,55],
+      "result": {"p50":9.687,"p95":17.9,"p99":24.57,"errors":0,"rps":20130,"cost":1634,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.001124,"queue":0,"drops":0,"rps":20130,"cost":25},"app":{"busy":0.2836,"queue":0,"drops":0,"rps":20130,"cost":560},"cache":{"busy":0.2208,"queue":19.2,"drops":0,"rps":20130,"cost":48.8},"db":{"busy":0.00238,"queue":0,"drops":0,"rps":83.49,"cost":1000}},"window":{"errors":0,"p95":18.26,"rps":30200,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.001688,"queue":0,"drops":0},"app":{"busy":0.4256,"queue":0,"drops":0},"cache":{"busy":0.331,"queue":19.2,"drops":0},"db":{"busy":0.003427,"queue":0,"drops":0}}}}
+    },
+    "pieces": {
+      "design": "outages/hot-key-melt/as_it_was",
+      "change": {"db":{"partitions":8}},
+      "traffic": "outages/hot-key-melt#incident",
+      "window": [17,55],
+      "result": {"p50":13.56,"p95":23.15,"p99":29.95,"errors":0.1196,"rps":17720,"cost":2585,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.001124,"queue":0,"drops":0,"rps":20130,"cost":25},"app":{"busy":0.4141,"queue":0,"drops":0,"rps":20130,"cost":560},"db":{"busy":0.2522,"queue":33.6,"drops":216800,"rps":17720,"cost":2000}},"window":{"errors":0.1793,"p95":23.61,"rps":30200,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.001688,"queue":0,"drops":0},"app":{"busy":0.6149,"queue":0,"drops":0},"db":{"busy":0.3525,"queue":33.6,"drops":205800}}}}
+    },
+    "servers": {
+      "design": "outages/hot-key-melt/as_it_was",
+      "change": {"app":{"instances":16}},
+      "traffic": "outages/hot-key-melt#incident",
+      "window": [17,55],
+      "result": {"p50":14.11,"p95":23.61,"p99":30.55,"errors":0.1523,"rps":17070,"cost":2145,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.001124,"queue":0,"drops":0,"rps":20130,"cost":25},"app":{"busy":0.213,"queue":0,"drops":0,"rps":20130,"cost":1120},"db":{"busy":0.4856,"queue":81.6,"drops":275900,"rps":17070,"cost":1000}},"window":{"errors":0.2283,"p95":25.06,"rps":30200,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.001688,"queue":0,"drops":0},"app":{"busy":0.3204,"queue":0,"drops":0},"db":{"busy":0.6627,"queue":81.6,"drops":262000}}}}
+    }
+  }
+}

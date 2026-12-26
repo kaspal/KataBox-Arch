@@ -1,0 +1,60 @@
+id = "replicas-or-shards"
+number = 9
+title = "Replicas or shards?"
+title_es = "¿Réplicas o particiones?"
+title_pt = "Réplicas ou partições?"
+intro = "Both add databases. Replicas are copies of all the data: they share the reads. Shards each hold a part of the data: they share the writes and the disk. Often neither is needed yet, because a cache, an index or a queue solves it with less work."
+intro_es = "Las dos añaden bases de datos. Las réplicas son copias de todos los datos: reparten las lecturas. Cada partición guarda una parte de los datos: reparten las escrituras y el disco. Muchas veces aún no hace falta ninguna, porque una caché, un índice o una cola lo resuelven con menos trabajo."
+intro_pt = "As duas acrescentam bancos de dados. Réplicas são cópias de todos os dados: dividem as leituras. Cada partição guarda uma parte dos dados: dividem as escritas e o disco. Muitas vezes nenhuma é necessária ainda, porque um cache, um índice ou uma fila resolve com menos trabalho."
+start = "short"
+
+[[question]]
+id = "short"
+text = "What is the database short of?"
+text_es = "¿Qué le falta a la base de datos?"
+text_pt = "O que falta ao banco de dados?"
+options = [
+  { label = "It gets too many reads", label_es = "Recibe demasiadas lecturas", label_pt = "Recebe leituras demais", next = "reads", why = "Reads can be answered by copies, or before they reach the database at all.", why_es = "Las lecturas las pueden responder copias, o algo que esté antes de la base de datos.", why_pt = "Leituras podem ser respondidas por cópias, ou por algo que esteja antes do banco de dados." },
+  { label = "It gets too many writes", label_es = "Recibe demasiadas escrituras", label_pt = "Recebe escritas demais", next = "writes", why = "Every copy must repeat every write, so replicas do not help here.", why_es = "Cada copia tiene que repetir cada escritura, así que las réplicas no ayudan aquí.", why_pt = "Cada cópia precisa repetir cada escrita, então réplicas não ajudam aqui." },
+  { label = "The data no longer fits on one disk", label_es = "Los datos ya no caben en un disco", label_pt = "Os dados já não cabem em um disco", next = "old", why = "A copy needs as much disk as the first one. Look at what fills it.", why_es = "Una copia necesita tanto disco como la primera. Mira qué lo llena.", why_pt = "Uma cópia precisa de tanto disco quanto a primeira. Veja o que o enche." },
+]
+
+[[question]]
+id = "reads"
+text = "What is read?"
+text_es = "¿Qué se lee?"
+text_pt = "O que é lido?"
+options = [
+  { label = "The same few things again and again", label_es = "Lo mismo una y otra vez", label_pt = "As mesmas poucas coisas, várias vezes", result = "cache", why = "Neither: a cache answers them from memory, with far less to look after than more databases. Its data can be a little old, and after a restart it is empty.", why_es = "Ninguna de las dos: una caché responde desde memoria y da mucho menos trabajo que más bases de datos. Sus datos pueden ser algo antiguos, y tras un reinicio está vacía.", why_pt = "Nenhuma das duas: um cache responde da memória e dá muito menos trabalho do que mais bancos de dados. Os dados podem estar um pouco desatualizados, e depois de reiniciar ele está vazio." },
+  { label = "Something different each time", label_es = "Cada vez algo distinto", label_pt = "Algo diferente a cada vez", next = "index", why = "A cache rarely has the answer then. First check that each query is cheap.", why_es = "Una caché rara vez tendrá la respuesta. Primero comprueba que cada consulta sea barata.", why_pt = "Um cache raramente terá a resposta. Primeiro confira se cada consulta é barata." },
+]
+
+[[question]]
+id = "index"
+text = "Does every query know where to look?"
+text_es = "¿Sabe cada consulta dónde mirar?"
+text_pt = "Toda consulta sabe onde procurar?"
+options = [
+  { label = "No, some read the whole table", label_es = "No, algunas leen la tabla entera", label_pt = "Não, algumas leem a tabela inteira", result = "sql", why = "Neither: add an index. One query that reads everything keeps the database busier than many small ones. Each index makes writes a little slower.", why_es = "Ninguna de las dos: añade un índice. Una consulta que lo lee todo ocupa más a la base de datos que muchas pequeñas. Cada índice frena un poco las escrituras.", why_pt = "Nenhuma das duas: crie um índice. Uma consulta que lê tudo ocupa mais o banco de dados do que muitas pequenas. Cada índice deixa as escritas um pouco mais lentas." },
+  { label = "Yes, there are simply very many", label_es = "Sí, es que son muchísimas", label_pt = "Sim, elas são simplesmente muitas", result = "sql", why = "Replicas: the reads spread over the copies, and a copy can take over when the primary fails. They are a moment behind, so read your own writes from the primary.", why_es = "Réplicas: las lecturas se reparten entre las copias, y una copia puede ocupar el lugar de la primaria si falla. Van un momento por detrás, así que lee de la primaria lo que acabas de escribir.", why_pt = "Réplicas: as leituras se dividem entre as cópias, e uma cópia pode assumir quando a primária falha. Elas ficam um instante atrás, então leia da primária o que você acabou de escrever." },
+]
+
+[[question]]
+id = "writes"
+text = "When do the writes arrive?"
+text_es = "¿Cuándo llegan las escrituras?"
+text_pt = "Quando as escritas chegam?"
+options = [
+  { label = "In bursts, and they may wait a little", label_es = "A ráfagas, y pueden esperar un poco", label_pt = "Em rajadas, e podem esperar um pouco", result = "queue", why = "Neither yet: a queue takes the burst and hands it on calmly, and you keep one database. If the burst never ends, the queue never gets shorter.", why_es = "Aún ninguna: una cola recoge la ráfaga y la entrega con calma, y conservas una sola base de datos. Si la ráfaga no acaba, la cola no baja nunca.", why_pt = "Nenhuma ainda: uma fila recebe a rajada e a entrega com calma, e você continua com um só banco de dados. Se a rajada não acaba, a fila nunca diminui." },
+  { label = "All day long, and more every month", label_es = "Todo el día, y cada mes más", label_pt = "O dia todo, e mais a cada mês", result = "nosql", why = "Shards: each takes a part of the writes. Choose the key with care: queries without it ask every shard, a bad one fills a single shard, and going back is hard. If one larger machine is enough, take that first.", why_es = "Particiones: cada una recibe una parte de las escrituras. Elige bien la clave: las consultas sin ella preguntan a todas, una mala llena una sola, y volver atrás es difícil. Si basta una máquina mayor, empieza por ahí.", why_pt = "Partições: cada uma recebe uma parte das escritas. Escolha bem a chave: consultas sem ela perguntam a todas, uma chave ruim enche uma só, e voltar atrás é difícil. Se uma máquina maior basta, comece por ela." },
+]
+
+[[question]]
+id = "old"
+text = "Is the old data still read?"
+text_es = "¿Se leen aún los datos antiguos?"
+text_pt = "Os dados antigos ainda são lidos?"
+options = [
+  { label = "Hardly ever", label_es = "Casi nunca", label_pt = "Quase nunca", result = "object", why = "Neither: move old data to cheap storage. The tables stay small, so queries and backups are faster too. Reading an old record takes longer.", why_es = "Ninguna de las dos: lleva los datos antiguos a un almacén barato. Las tablas siguen pequeñas, y las consultas y las copias de seguridad también van más rápido. Leer un registro antiguo tarda más.", why_pt = "Nenhuma das duas: leve os dados antigos para um armazenamento barato. As tabelas continuam pequenas, e consultas e backups também ficam mais rápidos. Ler um registro antigo demora mais." },
+  { label = "Yes, all of it", label_es = "Sí, todos", label_pt = "Sim, todos", result = "nosql", why = "Shards: each holds a part of the data. Choose a key that keeps together what is read together.", why_es = "Particiones: cada una guarda una parte de los datos. Elige una clave que mantenga junto lo que se lee junto.", why_pt = "Partições: cada uma guarda uma parte dos dados. Escolha uma chave que mantenha junto o que é lido junto." },
+]

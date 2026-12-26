@@ -1,0 +1,29 @@
+{
+  "about": "A charity show on television: 2,000 gifts a second for a minute. A gift is one write of 5 ms. PostgreSQL accepts 100 connections unless told otherwise. Each server keeps 10 connections open: 20 servers want 200, 40 servers want 400. A connection past the limit fails. With a pooler all servers share 20 connections; the simulator does not count the pooler's own line, so the database is set to work on 20 queries at once, which is what 20 connections allow. A slow day: the same write takes 12 ms.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "show": {"peak_rps":2000,"duration_s":60,"connections":true,"request_types":[{"id":"gift","share":1,"route":["compute","datastore:write"],"key_space":1000000}]}
+  },
+  "runs": {
+    "refused": {
+      "design": {"parts":{"client":"client:web","app":"app:go instances=20 concurrency=10","db":"sql:postgresql max_connections=100"},"wires":["client>app:http","app>db:query"]},
+      "traffic": "show",
+      "result": {"p50":13.56,"p95":27.13,"p99":37.24,"errors":0.4983,"rps":999.6,"cost":1660,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.1226,"queue":0,"drops":0,"rps":1993,"cost":1400},"db":{"busy":0.06449,"queue":0,"drops":0,"rps":999.6,"cost":260}}}
+    },
+    "more": {
+      "design": {"parts":{"client":"client:web","app":"app:go instances=40 concurrency=10","db":"sql:postgresql max_connections=100"},"wires":["client>app:http","app>db:query"]},
+      "traffic": "show",
+      "result": {"p50":13.56,"p95":27.13,"p99":37.24,"errors":0.7489,"rps":500.4,"cost":3060,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.058,"queue":0,"drops":0,"rps":1993,"cost":2800},"db":{"busy":0.03237,"queue":0,"drops":0,"rps":500.4,"cost":260}}}
+    },
+    "pooled": {
+      "design": {"parts":{"client":"client:web","app":"app:go instances=20 concurrency=10","pool":"dbproxy:pgbouncer pool_size=20","db":"sql:postgresql max_connections=100 concurrency=20"},"wires":["client>app:http","app>pool:query","pool>db:query"]},
+      "traffic": "show",
+      "result": {"p50":14.39,"p95":27.67,"p99":37.98,"errors":0,"rps":1993,"cost":1690,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.143,"queue":0,"drops":0,"rps":1993,"cost":1400},"pool":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":30},"db":{"busy":0.6414,"queue":20,"drops":0,"rps":1993,"cost":260}}}
+    },
+    "slow": {
+      "design": {"parts":{"client":"client:web","app":"app:go instances=20 concurrency=10","pool":"dbproxy:pgbouncer pool_size=20","db":"sql:postgresql max_connections=100 concurrency=20 service_ms=12"},"wires":["client>app:http","app>pool:query","pool>db:query"]},
+      "traffic": "show",
+      "result": {"p50":82.22,"p95":110.7,"p99":132.3,"errors":0.3509,"rps":1293,"cost":1690,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.5673,"queue":0,"drops":0,"rps":1993,"cost":1400},"pool":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":30},"db":{"busy":0.9998,"queue":80,"drops":41950,"rps":1293,"cost":260}}}
+    }
+  }
+}

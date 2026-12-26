@@ -1,0 +1,37 @@
+{
+  "about": "A chess site: 3,000 requests a second, 9 of 10 need the session, 1 of 10 signs in. 300,000 sessions of 2 KB in one Redis with 2 GB. At second 20 of 2 minutes that Redis dies for good. In options: 8 servers instead of 4, 8 GB instead of 2, or a second Redis that copies the first and takes over.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "dies": {"peak_rps":3000,"duration_s":120,"request_types":[{"id":"page","share":0.9,"route":["edge","compute","cache"],"key_space":300000,"value_kb":2},{"id":"login","share":0.1,"route":["edge","compute","cache:write"],"key_space":300000,"value_kb":2}],"chaos":[{"kill":{"kind":"cache","role":"primary","at":20}}]}
+  },
+  "runs": {
+    "one": {
+      "design": {"parts":{"client":"client:web","lb":"lb:aws_alb","app":"app:nodejs instances=4","store":"cache:redis memory_gb=2 ttl_s=86400"},"wires":["client>lb:http","lb>app:http","app>store:query"]},
+      "window": [20,119],
+      "traffic": "dies",
+      "result": {"p50":14.68,"p95":31.16,"p99":44.5,"errors":0.8339,"rps":499.7,"cost":329.4,"types":{"page":{"p50":14.68,"p95":31.16,"p99":44.5,"errors":0.8338,"requests":324900},"login":{"p50":14.68,"p95":31.78,"p99":44.5,"errors":0.8349,"requests":36100}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.000168,"queue":0,"drops":0,"rps":3008,"cost":25},"app":{"busy":0.1486,"queue":0,"drops":0,"rps":3008,"cost":280},"store":{"busy":0.005352,"queue":2,"drops":0,"rps":499.7,"cost":24.4}},"window":{"errors":1,"p95":0,"rps":3009,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0001681,"queue":0,"drops":0},"app":{"busy":0.1475,"queue":0,"drops":0},"store":{"busy":0,"queue":0,"drops":0}}}}
+    },
+    "servers": {
+      "design": {"parts":{"client":"client:web","lb":"lb:aws_alb","app":"app:nodejs instances=4","store":"cache:redis memory_gb=2 ttl_s=86400"},"wires":["client>lb:http","lb>app:http","app>store:query"]},
+      "window": [20,119],
+      "traffic": "dies",
+      "change": {"app":{"instances":8}},
+      "result": {"p50":14.68,"p95":31.16,"p99":44.5,"errors":0.8339,"rps":499.7,"cost":609.4,"types":{"page":{"p50":14.68,"p95":31.16,"p99":44.5,"errors":0.8338,"requests":324900},"login":{"p50":14.68,"p95":31.78,"p99":44.5,"errors":0.8349,"requests":36100}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.000168,"queue":0,"drops":0,"rps":3008,"cost":25},"app":{"busy":0.07432,"queue":0,"drops":0,"rps":3008,"cost":560},"store":{"busy":0.005352,"queue":2,"drops":0,"rps":499.7,"cost":24.4}},"window":{"errors":1,"p95":0,"rps":3009,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0001681,"queue":0,"drops":0},"app":{"busy":0.07375,"queue":0,"drops":0},"store":{"busy":0,"queue":0,"drops":0}}}}
+    },
+    "memory": {
+      "design": {"parts":{"client":"client:web","lb":"lb:aws_alb","app":"app:nodejs instances=4","store":"cache:redis memory_gb=2 ttl_s=86400"},"wires":["client>lb:http","lb>app:http","app>store:query"]},
+      "window": [20,119],
+      "traffic": "dies",
+      "change": {"store":{"memory_gb":8}},
+      "result": {"p50":14.68,"p95":31.16,"p99":44.5,"errors":0.8339,"rps":499.7,"cost":402.6,"types":{"page":{"p50":14.68,"p95":31.16,"p99":44.5,"errors":0.8338,"requests":324900},"login":{"p50":14.68,"p95":31.78,"p99":44.5,"errors":0.8349,"requests":36100}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.000168,"queue":0,"drops":0,"rps":3008,"cost":25},"app":{"busy":0.1486,"queue":0,"drops":0,"rps":3008,"cost":280},"store":{"busy":0.005352,"queue":2,"drops":0,"rps":499.7,"cost":97.6}},"window":{"errors":1,"p95":0,"rps":3009,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0001681,"queue":0,"drops":0},"app":{"busy":0.1475,"queue":0,"drops":0},"store":{"busy":0,"queue":0,"drops":0}}}}
+    },
+    "copy": {
+      "design": {"parts":{"client":"client:web","lb":"lb:aws_alb","app":"app:nodejs instances=4","store":"cache:redis memory_gb=2 ttl_s=86400"},"wires":["client>lb:http","lb>app:http","app>store:query"]},
+      "window": [20,119],
+      "traffic": "dies",
+      "change": {"copy":"cache:redis memory_gb=2 ttl_s=86400"},
+      "wire": ["store>copy:replicate"],
+      "result": {"p50":14.68,"p95":31.16,"p99":44.5,"errors":0.01178,"rps":2973,"cost":353.8,"types":{"page":{"p50":14.68,"p95":31.16,"p99":44.5,"errors":0.008619,"requests":324900},"login":{"p50":14.68,"p95":31.16,"p99":43.63,"errors":0.04025,"requests":36100}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.000168,"queue":0,"drops":0,"rps":3008,"cost":25},"app":{"busy":0.1545,"queue":0,"drops":0,"rps":3008,"cost":280},"store":{"busy":0.002938,"queue":1,"drops":0,"rps":274.7,"cost":24.4},"copy":{"busy":0.0288,"queue":3,"drops":0,"rps":2698,"cost":24.4}},"window":{"errors":0.01428,"p95":32.42,"rps":3009,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0001681,"queue":0,"drops":0},"app":{"busy":0.1546,"queue":0,"drops":0},"store":{"busy":0,"queue":0,"drops":0},"copy":{"busy":0.03165,"queue":3,"drops":0}}}}
+    }
+  }
+}

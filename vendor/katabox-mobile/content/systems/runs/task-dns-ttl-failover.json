@@ -1,0 +1,32 @@
+{
+  "about": "Arch's incident as a weather service: 6,000 requests a second. The main site has 2 app servers and a database, the spare site 1 app server and a copy. DNS sends everybody to the main site and changes to the spare one when it fails; phones keep that address for one day (86,400 s). At 20 s of 240 the main site is cut off. The window starts at 70 s. The short runs keep the address for 30 s.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "before": {
+      "design": "outages/dns-ttl-failover/as_it_was",
+      "traffic": "outages/dns-ttl-failover#incident",
+      "window": [70,240],
+      "result": {"p50":17.2,"p95":30.55,"p99":40.31,"errors":0.9156,"rps":507.6,"cost":843.3,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"dns":{"busy":0.0001342,"queue":0,"drops":0,"rps":6015,"cost":63.27},"lb_east":{"busy":0.00002798,"queue":0,"drops":0,"rps":501,"cost":25},"app_east":{"busy":0.0531,"queue":0,"drops":0,"rps":500.9,"cost":140},"db_east":{"busy":0.03236,"queue":0,"drops":0,"rps":500.7,"cost":260},"lb_west":{"busy":3.921e-7,"queue":0,"drops":0,"rps":7.085,"cost":25},"app_west":{"busy":0.001515,"queue":0,"drops":0,"rps":7.085,"cost":70},"db_west":{"busy":0.0004581,"queue":0,"drops":0,"rps":7.085,"cost":260}},"window":{"errors":0.9984,"p95":77.48,"rps":6019,"parts":{"client":{"busy":0,"queue":0,"drops":0},"dns":{"busy":0.0001343,"queue":0,"drops":0},"lb_east":{"busy":0,"queue":0,"drops":0},"app_east":{"busy":0,"queue":0,"drops":0},"db_east":{"busy":0,"queue":0,"drops":0},"lb_west":{"busy":5.264e-7,"queue":0,"drops":0},"app_west":{"busy":0.002033,"queue":0,"drops":0},"db_west":{"busy":0.0006161,"queue":0,"drops":0}}}}
+    },
+    "both": {
+      "design": "outages/dns-ttl-failover/fixed",
+      "traffic": "outages/dns-ttl-failover#incident",
+      "window": [70,240],
+      "result": {"p50":17.2,"p95":30.55,"p99":40.31,"errors":0.07099,"rps":5588,"cost":983.3,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"dns":{"busy":0.0001342,"queue":0,"drops":0,"rps":6015,"cost":63.27},"lb_east":{"busy":0.00002798,"queue":0,"drops":0,"rps":501,"cost":25},"app_east":{"busy":0.0531,"queue":0,"drops":0,"rps":500.9,"cost":140},"db_east":{"busy":0.03236,"queue":0,"drops":0,"rps":500.7,"cost":260},"lb_west":{"busy":0.0002842,"queue":0,"drops":0,"rps":5087,"cost":25},"app_west":{"busy":0.3603,"queue":0,"drops":0,"rps":5087,"cost":210},"db_west":{"busy":0.3281,"queue":0,"drops":0,"rps":5087,"cost":260}},"window":{"errors":0,"p95":31.16,"rps":6019,"parts":{"client":{"busy":0,"queue":0,"drops":0},"dns":{"busy":0.0001343,"queue":0,"drops":0},"lb_east":{"busy":0,"queue":0,"drops":0},"app_east":{"busy":0,"queue":0,"drops":0},"db_east":{"busy":0,"queue":0,"drops":0},"lb_west":{"busy":0.0003362,"queue":0,"drops":0},"app_west":{"busy":0.4263,"queue":0,"drops":0},"db_west":{"busy":0.3882,"queue":0,"drops":0}}}}
+    },
+    "bigger": {
+      "design": "outages/dns-ttl-failover/as_it_was",
+      "change": {"app_west":{"instances":3}},
+      "traffic": "outages/dns-ttl-failover#incident",
+      "window": [70,240],
+      "result": {"p50":17.2,"p95":30.55,"p99":40.31,"errors":0.9156,"rps":507.6,"cost":983.3,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"dns":{"busy":0.0001342,"queue":0,"drops":0,"rps":6015,"cost":63.27},"lb_east":{"busy":0.00002798,"queue":0,"drops":0,"rps":501,"cost":25},"app_east":{"busy":0.0531,"queue":0,"drops":0,"rps":500.9,"cost":140},"db_east":{"busy":0.03236,"queue":0,"drops":0,"rps":500.7,"cost":260},"lb_west":{"busy":3.921e-7,"queue":0,"drops":0,"rps":7.085,"cost":25},"app_west":{"busy":0.0005033,"queue":0,"drops":0,"rps":7.085,"cost":210},"db_west":{"busy":0.0004581,"queue":0,"drops":0,"rps":7.085,"cost":260}},"window":{"errors":0.9984,"p95":77.48,"rps":6019,"parts":{"client":{"busy":0,"queue":0,"drops":0},"dns":{"busy":0.0001343,"queue":0,"drops":0},"lb_east":{"busy":0,"queue":0,"drops":0},"app_east":{"busy":0,"queue":0,"drops":0},"db_east":{"busy":0,"queue":0,"drops":0},"lb_west":{"busy":5.264e-7,"queue":0,"drops":0},"app_west":{"busy":0.0006753,"queue":0,"drops":0},"db_west":{"busy":0.0006161,"queue":0,"drops":0}}}}
+    },
+    "short": {
+      "design": "outages/dns-ttl-failover/as_it_was",
+      "change": {"dns":{"ttl_s":30}},
+      "traffic": "outages/dns-ttl-failover#incident",
+      "window": [70,240],
+      "result": {"p50":124.6,"p95":137.6,"p99":148.9,"errors":0.2465,"rps":4532,"cost":843.3,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"dns":{"busy":0.0001342,"queue":0,"drops":0,"rps":6015,"cost":63.27},"lb_east":{"busy":0.00002798,"queue":0,"drops":0,"rps":501,"cost":25},"app_east":{"busy":0.0531,"queue":0,"drops":0,"rps":500.9,"cost":140},"db_east":{"busy":0.03236,"queue":0,"drops":0,"rps":500.7,"cost":260},"lb_west":{"busy":0.0002842,"queue":0,"drops":0,"rps":5087,"cost":25},"app_west":{"busy":0.8591,"queue":512.4,"drops":253400,"rps":4031,"cost":70},"db_west":{"busy":0.2599,"queue":0,"drops":0,"rps":4031,"cost":260}},"window":{"errors":0.2209,"p95":143.2,"rps":6019,"parts":{"client":{"busy":0,"queue":0,"drops":0},"dns":{"busy":0.0001343,"queue":0,"drops":0},"lb_east":{"busy":0,"queue":0,"drops":0},"app_east":{"busy":0,"queue":0,"drops":0},"db_east":{"busy":0,"queue":0,"drops":0},"lb_west":{"busy":0.0003362,"queue":0,"drops":0},"app_west":{"busy":1,"queue":512.4,"drops":226000},"db_west":{"busy":0.3025,"queue":0,"drops":0}}}}
+    }
+  }
+}

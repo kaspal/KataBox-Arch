@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "minutes": 6,
+  "chip": "right to erasure",
+  "title": {"en":"Ruth is in eleven places","es":"Ruth está en once sitios"},
+  "line": {"en":"Somebody wants to be forgotten, and one deleted row is not enough","es":"Alguien pide que la olviden, y borrar una fila no basta"},
+  "given": {"5":"the slowest 5 in 100","10":"places done, counted on screen","11":"places drawn on screen","30":"days a backup is kept, our assumption"},
+  "notes": "The law: GDPR gives a month (Arch, problems/de-gdpr-deletes/statement.md: \"The law allows up to a month\"; GDPR Art. 12(3): \"within one month of receipt of the request\", with two more months in hard cases). The runs delete in three of the eleven places, one after another; only the archive is slowed down. Keys, backups and restores are general knowledge and have no cards.",
+  "steps": [
+    {
+      "id": "tap",
+      "scene": "tap",
+      "title": {"en":"“Forget me”","es":"«Quiero que me olviden»"},
+      "body": {
+        "en": "Ruth leaves a club for pen friends. She taps “delete my account”, and the app removes her row from the list of members. It says goodbye. Is she forgotten?",
+        "es": "Ruth deja un club de amigos por carta. Toca «borrar mi cuenta», y la app quita su fila de la lista de socios. Se despide de ella. ¿Está olvidada?"
+      },
+      "short": {"en":"Ruth leaves","es":"Ruth se va"}
+    },
+    {
+      "id": "eleven",
+      "scene": "eleven",
+      "title": {"en":"A letter, one week later","es":"Una carta, una semana después"},
+      "body": {
+        "en": "“Dear Ruth, new friends are waiting.” The mail firm still has her address. So do the search, the reports, the archive and more. Her data is in 11 places, and one was emptied.",
+        "es": "«Querida Ruth, te esperan nuevos amigos.» La empresa de correo aún tiene su dirección. También el buscador, los informes, el archivo… Está en 11 sitios, y solo se vació uno."
+      },
+      "short": {"en":"a week later","es":"una semana después"},
+      "metrics": [{"label":{"en":"Places emptied","es":"Sitios vaciados"},"text":{"en":"1 of 11","es":"1 de 11"},"source":"counted on screen","tone":"bad"}]
+    },
+    {
+      "id": "list",
+      "scene": "list",
+      "title": {"en":"Write down all the places","es":"Apunta todos los sitios"},
+      "body": {
+        "en": "The team makes a list of every place that keeps something about a person. One tap now starts 11 small jobs, one for each place, and a helper ticks them off.",
+        "es": "El equipo hace una lista de todos los sitios que guardan algo de una persona. Un toque lanza ahora 11 tareas pequeñas, una por sitio, y un ayudante las va tachando."
+      },
+      "tip": {"en":"A new feature that stores people must add its place to the list.","es":"Toda función nueva que guarde personas debe añadir su sitio a la lista."},
+      "short": {"en":"make a list","es":"hacer una lista"},
+      "metrics": [{"label":{"en":"Jobs for Ruth","es":"Tareas para Ruth"},"text":{"en":"11","es":"11"},"source":"counted on screen","tone":"note"}]
+    },
+    {
+      "id": "retry",
+      "scene": "retry",
+      "ask": "silent",
+      "title": {"en":"One place does not answer","es":"Un sitio no responde"},
+      "body": {"en":"Ten places are done, but the mail firm's computer is down. What should the helper do?","es":"Diez sitios están listos, pero el sistema de la empresa de correo no funciona. ¿Qué debe hacer el ayudante?"},
+      "short": {"en":"one is silent","es":"uno calla"},
+      "predict": {
+        "options": [
+          {"en":"Tell Ruth it is done: ten are enough","es":"Decirle a Ruth que ya está: diez bastan"},
+          {"en":"Keep that one job and try again later","es":"Guardar esa tarea y repetirla luego"},
+          {"en":"Undo the ten and start again","es":"Deshacer las diez y empezar de nuevo"}
+        ],
+        "answer": 1,
+        "after": {
+          "en": "The ten stay done. The open job is tried again until the mail firm answers, and only then does Ruth get her “done”. Deleting twice does no harm.",
+          "es": "Las diez siguen hechas. La tarea abierta se repite hasta que la empresa de correo responde, y solo entonces Ruth recibe su «hecho». Borrar dos veces no hace daño."
+        }
+      },
+      "tip": {"en":"There is a time limit: European law gives about a month.","es":"Hay un plazo: la ley europea da más o menos un mes."},
+      "metrics": [{"label":{"en":"Places emptied","es":"Sitios vaciados"},"text":{"en":"11 of 11","es":"11 de 11"},"source":"counted on screen","tone":"ok"}]
+    },
+    {
+      "id": "lake",
+      "scene": "lake",
+      "title": {"en":"One line in a huge file","es":"Una línea en un archivo enorme"},
+      "body": {
+        "en": "In the archive, Ruth is one line among millions. To take it out, the whole file is written anew. When that gets slow, others who leave wait behind her: the slowest 5% for {slow.p95}, not {calm.p95}.",
+        "es": "En el archivo, Ruth es una línea entre millones. Para quitarla hay que escribir el archivo entero otra vez. Si eso va lento, los demás esperan detrás: el 5% más lento, {slow.p95} en vez de {calm.p95}."
+      },
+      "tip": {"en":"With 8 helpers it is {many.p95}. Better still: collect names, and rewrite each file once.","es":"Con 8 ayudantes, {many.p95}. Mejor aún: junta nombres y reescribe cada archivo una vez."},
+      "short": {"en":"the archive","es":"el archivo"},
+      "metrics": [{"label":{"en":"2 helpers","es":"2 ayudantes"},"from":"slow.p95","tone":"bad"},{"label":{"en":"8 helpers","es":"8 ayudantes"},"from":"many.p95","tone":"ok"}]
+    },
+    {
+      "id": "key",
+      "scene": "key",
+      "title": {"en":"Throw away the key","es":"Tirar la clave"},
+      "body": {
+        "en": "Nobody edits a backup: it is sealed. But if Ruth's data was locked with a key of her own, it is enough to destroy the key. What remains in the backup cannot be read by anyone.",
+        "es": "Una copia de respaldo no se toca: está sellada. Pero si los datos de Ruth se cerraron con una clave solo suya, basta destruirla. Lo que queda en la copia ya no lo puede leer nadie."
+      },
+      "tip": {"en":"Without such keys, let backups expire, for example after 30 days.","es":"Sin esas claves, deja que las copias caduquen, por ejemplo a los 30 días."},
+      "short": {"en":"the sealed backup","es":"la copia sellada"}
+    },
+    {
+      "id": "back",
+      "scene": "back",
+      "title": {"en":"The day Ruth comes back","es":"El día que Ruth vuelve"},
+      "body": {
+        "en": "A disk breaks, and the team brings back the members from last week's backup. Ruth is among them. So a short list of who has left is kept apart, and is worked through after each restore.",
+        "es": "Se rompe un disco, y el equipo recupera a los socios de la copia de hace una semana. Ruth está entre ellos. Por eso se guarda aparte una lista breve de quién se fue, y se repasa cada vez."
+      },
+      "tip": {"en":"That list needs only member numbers, no names.","es":"A esa lista le bastan números de socio, sin nombres."},
+      "short": {"en":"a disk breaks","es":"se rompe un disco"}
+    }
+  ],
+  "sheet": {
+    "scene": "list",
+    "idea": {
+      "en": "Know every place that holds a person. One request becomes one job for each, until all are ticked.",
+      "es": "Conoce cada sitio que guarda a una persona. Una petición es una tarea por sitio, hasta tacharlas todas."
+    },
+    "ideaStep": "list",
+    "numbers": [
+      {"n":"calm.p95","t":{"en":"Slowest 5 in 100 here, on a calm day","es":"Los 5 más lentos de 100 aquí, un día normal"},"step":"lake"},
+      {"n":"slow.p95","t":{"en":"The same when the archive is slow","es":"Lo mismo si el archivo va lento"},"step":"lake"},
+      {"n":"many.p95","t":{"en":"Slow archive, but 8 helpers","es":"Archivo lento, pero 8 ayudantes"},"step":"lake"}
+    ],
+    "goodTitle": {"en":"Makes it easy","es":"Lo hace fácil"},
+    "badTitle": {"en":"Makes it hard","es":"Lo hace difícil"},
+    "good": [
+      {"en":"One member number, the same in all places","es":"Un número de socio, igual en todos los sitios"},
+      {"en":"Copies that expire by themselves","es":"Copias que caducan solas"},
+      {"en":"Storing less from the start","es":"Guardar menos desde el principio"}
+    ],
+    "bad": [
+      {"en":"Names inside log lines and file names","es":"Nombres en registros y nombres de archivo"},
+      {"en":"Lists somebody saved on a laptop","es":"Listas que alguien guardó en su portátil"}
+    ],
+    "watch": [
+      {"t":{"en":"Say “done” only when the last place has answered.","es":"Di «hecho» solo cuando haya respondido el último sitio."},"step":"retry"},
+      {"t":{"en":"After a restore, delete again those who had left.","es":"Tras recuperar una copia, vuelve a borrar a quien ya se había ido."},"step":"back"}
+    ],
+    "parts": ["worker","queue","lakehouse","external"],
+    "lessons": ["locked-data","queues","from-app-to-reports"],
+    "practice": ["missing-dlq"]
+  },
+  "quiz": [
+    {
+      "q": {"en":"A team deletes a person's row in the main database. Where may the person still appear?","es":"Un equipo borra la fila de una persona en la base principal. ¿Dónde puede seguir apareciendo?"},
+      "o": [
+        {"en":"Nowhere, the rest follows the main one","es":"En ninguno, el resto sigue a la principal"},
+        {"en":"Only on the person's own phone","es":"Solo en el teléfono de esa persona"},
+        {"en":"In the search, reports and backups","es":"En el buscador, informes y respaldos"}
+      ],
+      "a": 2,
+      "why": {"en":"Each copy has a life of its own. Some follow the main one, many do not.","es":"Cada copia tiene vida propia. Algunas siguen a la principal; muchas, no."}
+    },
+    {
+      "q": {"en":"Why is one deletion in the archive so much work?","es":"¿Por qué cuesta tanto un solo borrado en el archivo?"},
+      "o": [
+        {"en":"A whole file is written anew for it","es":"Se reescribe un archivo entero"},
+        {"en":"The archive has to ask all members first","es":"Hay que preguntar antes a todos los socios"},
+        {"en":"Its files may only be opened at night","es":"Sus archivos solo se abren de noche"}
+      ],
+      "a": 0,
+      "why": {"en":"The files are made for reading in bulk. That is why deletions are collected.","es":"Los archivos se hacen para leer mucho de golpe. Por eso se juntan los borrados."}
+    },
+    {
+      "q": {"en":"Every person's data is locked with one common key. Can you forget one person by destroying it?","es":"Los datos de todos se cierran con una clave común. ¿Sirve destruirla para olvidar a una persona?"},
+      "o": [
+        {"en":"Yes, the person can no longer be read","es":"Sí, ya no se puede leer a esa persona"},
+        {"en":"No, everybody else would be lost too","es":"No, se perdería también al resto"},
+        {"en":"Yes, if a copy of the key is kept","es":"Sí, si se guarda una copia de la clave"},
+        {"en":"No, a key cannot be destroyed","es":"No, una clave no se puede destruir"}
+      ],
+      "a": 1,
+      "why": {"en":"It works only if each person has a separate key.","es":"Solo funciona si cada persona tiene su propia clave."}
+    },
+    {
+      "q": {"en":"Deleting works everywhere, but the firm that prints cards fails. What does the person hear?","es":"El borrado va bien en todas partes, salvo en la empresa que imprime tarjetas. ¿Qué se le dice a la persona?"},
+      "o": [{"en":"That all is done, as most of it is","es":"Que está hecho, pues casi todo lo está"},{"en":"Nothing, since it is not our mistake","es":"Nada, porque no es un fallo nuestro"},{"en":"That it is still going on","es":"Que aún está en marcha"}],
+      "a": 2,
+      "why": {"en":"The data is still somewhere. The open job is tried again until that place has answered too.","es":"Los datos siguen en algún sitio. La tarea abierta se repite hasta que ese sitio responda."}
+    }
+  ]
+}

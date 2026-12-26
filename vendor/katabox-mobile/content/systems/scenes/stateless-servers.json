@@ -1,0 +1,59 @@
+{
+  "parts": {
+    "phone": { "kind": "client", "gl": "phone", "at": [0, 3.6], "name": { "en": "Ana's phone", "es": "Móvil de Ana" } },
+    "campus": { "kind": "client", "at": [0, 3.6], "name": { "en": "8 universities", "es": "8 universidades" } },
+    "lb": { "kind": "lb", "at": [4, 3.6] },
+    "a": { "kind": "app", "at": [4, 0], "name": { "en": "Server A", "es": "Servidor A" } },
+    "b": { "kind": "app", "at": [4, 7.2], "name": { "en": "Server B", "es": "Servidor B" } },
+    "store": { "kind": "cache", "at": [8.2, 3.6], "name": { "en": "Shared store", "es": "Almacén común" } },
+    "copy": { "kind": "cache", "at": [11.6, 3.6], "name": { "en": "Its copy", "es": "Su copia" } }
+  },
+  "wires": { "phone-lb": [], "campus-lb": [], "lb-a": [], "lb-b": [], "a-store": [[8.2, 0]], "b-store": [[8.2, 7.2]], "store-copy": [] },
+  "states": {
+    "home": {
+      "show": ["phone", "lb", "a", "b"], "wires": ["phone-lb", "lb-a", "lb-b dim"],
+      "flows": [{ "trip": ["phone", "lb", "a", "lb", "phone"], "stay": { "a": 0.9 } }],
+      "calls": [{ "at": "a", "t": { "en": "Ana: 3 pages", "es": "Ana: 3 páginas" }, "c": "ok" }]
+    },
+    "stranger": {
+      "show": ["phone", "lb", "a", "b"], "wires": ["phone-lb", "lb-a dim", "lb-b"],
+      "flows": [{ "trip": ["phone", "lb", "b", "lb", "phone"], "stay": { "b": 0.9 } }],
+      "calls": [{ "at": "a", "t": { "en": "Ana: 3 pages", "es": "Ana: 3 páginas" }, "c": "note" }, { "at": "b", "t": { "en": "who is Ana?", "es": "¿quién es Ana?" }, "c": "bad" }]
+    },
+    "sticky": {
+      "show": ["campus", "lb", "a", "b"], "parts": { "campus": { "people": 9 }, "a": "hot" },
+      "flows": ["campus-lb 620", "lb-a 410 slow", "lb-b 212"], "queues": { "a": 8 },
+      "calls": [{ "at": "a", "t": { "en": "{sticky.a.busy} busy", "es": "{sticky.a.busy} ocupado" }, "c": "bad" }, { "at": "b", "t": { "en": "{sticky.b.busy} busy", "es": "{sticky.b.busy} ocupado" }, "c": "ok" }]
+    },
+    "tied": {
+      "show": ["phone", "lb", "a", "b"], "wires": ["phone-lb", "lb-a", "lb-b dim"],
+      "flows": [{ "trip": ["phone", "lb", "a", "lb", "phone"], "stay": { "a": 0.6 } }],
+      "calls": [{ "at": "lb", "t": { "en": "Ana goes to A", "es": "Ana va a A" }, "c": "note" }]
+    },
+    "lost": {
+      "show": ["phone", "lb", "a", "b"], "parts": { "a": "down" }, "wires": ["phone-lb", "lb-a dim", "lb-b"],
+      "flows": [{ "trip": ["phone", "lb", "b", "lb", "phone"], "stay": { "b": 0.6 } }],
+      "calls": [{ "at": "a", "t": { "en": "3 lost", "es": "3 perdidas" }, "c": "bad" }, { "at": "b", "t": { "en": "an empty form", "es": "formulario vacío" }, "c": "warn" }]
+    },
+    "store": {
+      "show": ["phone", "lb", "a", "b", "store"], "parts": { "store": "new" }, "wires": ["phone-lb", "lb-a", "a-store", "lb-b dim", "b-store dim"],
+      "flows": [{ "trip": ["phone", "lb", "a", "store", "a", "lb", "phone"], "stay": { "a": 0.3, "store": 0.9 } }],
+      "calls": [{ "at": "store", "t": { "en": "Ana: 3 pages", "es": "Ana: 3 páginas" }, "c": "ok" }]
+    },
+    "any": {
+      "show": ["phone", "lb", "a", "b", "store"], "parts": { "a": "down" }, "wires": ["phone-lb", "lb-b", "b-store", "lb-a dim", "a-store dim"],
+      "flows": [{ "trip": ["phone", "lb", "b", "store", "b", "lb", "phone"], "stay": { "b": 0.3, "store": 0.9 } }],
+      "calls": [{ "at": "a", "t": { "en": "gone", "es": "caído" }, "c": "note" }, { "at": "store", "t": { "en": "all 3 pages", "es": "las 3 páginas" }, "c": "ok" }]
+    },
+    "price": {
+      "show": ["campus", "lb", "a", "b", "store"], "parts": { "campus": { "people": 9 } },
+      "flows": ["campus-lb 620", "lb-a 311", "lb-b 311", "a-store 311", "b-store 311"],
+      "calls": [{ "at": "store", "t": { "en": "1 more stop", "es": "1 parada más" }, "c": "warn" }]
+    },
+    "copy": {
+      "show": ["lb", "a", "b", "store", "copy"], "parts": { "copy": "new" },
+      "flows": ["lb-a 311", "lb-b 311", "a-store 311", "b-store 311", "store-copy 311 copy"],
+      "calls": [{ "at": "copy", "t": { "en": "ready", "es": "lista" }, "c": "ok" }]
+    }
+  }
+}

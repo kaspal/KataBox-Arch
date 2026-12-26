@@ -1,0 +1,21 @@
+{
+  "parts": {
+    "offices": { "kind": "client", "gl": "office", "at": [0, 3.7], "name": { "en": "Notaries", "es": "Notarías" } },
+    "app": { "kind": "app", "at": [3.7, 3.7], "name": { "en": "Plain words", "es": "Palabras claras" } },
+    "rent": { "kind": "infer", "f": "green", "at": [3.7, 0], "name": { "en": "Provider", "es": "Proveedor" } },
+    "a": { "kind": "infer", "at": [7.4, 1.8], "name": { "en": "Machine 1", "es": "Máquina 1" } },
+    "b": { "kind": "infer", "at": [7.4, 5.6], "name": { "en": "Machine 2", "es": "Máquina 2" } },
+    "c": { "kind": "infer", "at": [3.7, 7.4], "name": { "en": "Machine 3", "es": "Máquina 3" } }
+  },
+  "wires": { "offices-app": [], "app-rent": [], "app-a": [[5.5, 3.7], [5.5, 1.8]], "app-b": [[5.5, 3.7], [5.5, 5.6]], "app-c": [] },
+  "states": {
+    "rent": { "show": ["offices", "app", "rent"], "flows": ["offices-app 10", "app-rent 10"], "calls": [{ "at": "rent", "t": { "en": "paid by the word", "es": "cobra por palabra" }, "c": "warn" }] },
+    "one": { "show": ["offices", "app", "a", "b"], "parts": { "a": "hot", "b": "hot" }, "flows": ["offices-app 10 ask", "offices-app 10 fail back", "app-a 1 slow", "app-b 1 slow"], "queues": { "a": 9, "b": 9 }, "calls": [{ "at": "a", "t": { "en": "one at a time", "es": "de una en una" }, "c": "bad" }] },
+    "eight": { "show": ["offices", "app", "a", "b"], "parts": { "a": "hot", "b": "hot" }, "flows": ["offices-app 10 ask", "offices-app 8 fail back", "app-a 3", "app-b 3"], "queues": { "a": 6, "b": 6 }, "calls": [{ "at": "a", "t": { "en": "8 together", "es": "8 a la vez" }, "c": "warn" }] },
+    "ask": { "show": ["offices", "app", "a", "b"], "flows": ["offices-app 10 ask"], "calls": [{ "at": "a", "t": { "en": "room for 64", "es": "sitio para 64" }, "c": "note" }] },
+    "full": { "show": ["offices", "app", "a", "b"], "flows": ["offices-app 10", "app-a 5", "app-b 5"], "calls": [{ "at": "a", "t": { "en": "{full.a.busy} busy", "es": "{full.a.busy} ocupada" }, "c": "ok" }] },
+    "rush": { "show": ["offices", "app", "a", "b"], "parts": { "a": "hot", "b": "hot" }, "flows": ["offices-app 20", "app-a 10 slow", "app-b 10 slow"], "queues": { "a": 7, "b": 7 }, "calls": [{ "at": "b", "t": { "en": "all 64 places full", "es": "64 plazas llenas" }, "c": "bad" }] },
+    "three": { "show": ["offices", "app", "a", "b", "c"], "parts": { "c": "new" }, "flows": ["offices-app 20", "app-a 6.6", "app-b 6.6", "app-c 6.6"], "calls": [{ "at": "c", "t": { "en": "{three.c.busy} busy", "es": "{three.c.busy} ocupada" }, "c": "ok" }] },
+    "quiet": { "show": ["offices", "app", "a", "b"], "flows": [{ "trip": ["offices", "app", "a", "app", "offices"], "rest": 2 }], "calls": [{ "at": "b", "t": { "en": "idle, still paid", "es": "parada, y pagada" }, "c": "warn" }] }
+  }
+}

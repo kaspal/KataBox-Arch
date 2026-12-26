@@ -1,0 +1,283 @@
+{
+ "parts": {
+  "teacher": {
+   "kind": "client",
+   "at": [
+    3.8,
+    0
+   ],
+   "gl": "phone",
+   "name": {
+    "en": "Teacher",
+    "es": "Profesora"
+   }
+  },
+  "ana": {
+   "kind": "client",
+   "at": [
+    0,
+    3.8
+   ],
+   "gl": "phone",
+   "name": {
+    "en": "Ana",
+    "es": "Ana"
+   }
+  },
+  "ben": {
+   "kind": "client",
+   "at": [
+    7.6,
+    3.8
+   ],
+   "gl": "phone",
+   "name": {
+    "en": "Ben",
+    "es": "Ben"
+   }
+  },
+  "rest": {
+   "kind": "client",
+   "at": [
+    3.8,
+    7.6
+   ],
+   "people": 9,
+   "name": {
+    "en": "The others",
+    "es": "Los demás"
+   }
+  },
+  "gap": {
+   "kind": "slot",
+   "at": [
+    3.8,
+    3.8
+   ],
+   "tap": false,
+   "name": {
+    "en": "Empty place",
+    "es": "Hueco"
+   }
+  },
+  "media": {
+   "kind": "media",
+   "at": [
+    3.8,
+    3.8
+   ]
+  },
+  "cdn": {
+   "kind": "cdn",
+   "at": [
+    3.8,
+    3.8
+   ]
+  },
+  "ws": {
+   "kind": "ws",
+   "at": [
+    3.8,
+    3.8
+   ]
+  }
+ },
+ "wires": {
+  "teacher-ana": [
+   [
+    0,
+    0
+   ]
+  ],
+  "teacher-ben": [
+   [
+    7.6,
+    0
+   ]
+  ],
+  "ana-rest": [
+   [
+    0,
+    7.6
+   ]
+  ],
+  "ben-rest": [
+   [
+    7.6,
+    7.6
+   ]
+  ],
+  "teacher-media": [],
+  "ana-media": [],
+  "ben-media": [],
+  "rest-media": [],
+  "teacher-cdn": [],
+  "ana-cdn": [],
+  "ben-cdn": [],
+  "rest-cdn": [],
+  "teacher-ws": [],
+  "ana-ws": [],
+  "ben-ws": [],
+  "rest-ws": []
+ },
+ "states": {
+  "ask": {
+   "show": [
+    "teacher",
+    "ana",
+    "ben",
+    "rest",
+    "gap"
+   ],
+   "wires": [
+    "teacher-ana",
+    "teacher-ben",
+    "ana-rest",
+    "ben-rest"
+   ],
+   "flows": [
+    "teacher-ana 300 copy slow",
+    "teacher-ana 300 copy back slow",
+    "teacher-ben 300 copy slow",
+    "teacher-ben 300 copy back slow",
+    "ana-rest 300 copy slow",
+    "ana-rest 300 copy back slow",
+    "ben-rest 300 copy slow",
+    "ben-rest 300 copy back slow"
+   ],
+   "calls": [
+    {
+     "at": "teacher",
+     "t": {
+      "en": "I send it 29 times",
+      "es": "la mando 29 veces"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "media": {
+   "show": [
+    "teacher",
+    "ana",
+    "ben",
+    "rest",
+    "media"
+   ],
+   "wires": [
+    "teacher-media",
+    "ana-media",
+    "ben-media",
+    "rest-media"
+   ],
+   "parts": {
+    "media": "new"
+   },
+   "flows": [
+    "teacher-media 100 copy",
+    "teacher-media 300 copy back",
+    "ana-media 100 copy",
+    "ana-media 300 copy back",
+    "ben-media 100 copy",
+    "ben-media 300 copy back",
+    "rest-media 100 copy",
+    "rest-media 300 copy back"
+   ],
+   "calls": [
+    {
+     "at": "teacher",
+     "t": {
+      "en": "I send it once",
+      "es": "la mando una vez"
+     },
+     "c": "ok"
+    },
+    {
+     "at": "media",
+     "t": {
+      "en": "passes it on",
+      "es": "la reparte"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "cdn": {
+   "show": [
+    "teacher",
+    "ana",
+    "ben",
+    "rest",
+    "cdn"
+   ],
+   "wires": [
+    "teacher-cdn",
+    "ana-cdn",
+    "ben-cdn",
+    "rest-cdn"
+   ],
+   "parts": {
+    "cdn": "new"
+   },
+   "flows": [
+    "teacher-cdn 100 copy",
+    "ana-cdn 100 copy back slow",
+    "ben-cdn 100 copy back slow",
+    "rest-cdn 100 copy back slow"
+   ],
+   "calls": [
+    {
+     "at": "ben",
+     "t": {
+      "en": "she asked me what?",
+      "es": "¿qué me preguntó?"
+     },
+     "c": "warn"
+    }
+   ]
+  },
+  "ws": {
+   "show": [
+    "teacher",
+    "ana",
+    "ben",
+    "rest",
+    "ws"
+   ],
+   "wires": [
+    "teacher-ws",
+    "ana-ws",
+    "ben-ws",
+    "rest-ws"
+   ],
+   "parts": {
+    "ws": "new"
+   },
+   "flows": [
+    "teacher-ws 100 copy slow",
+    "teacher-ws 40 fail",
+    "ana-ws 100 copy back slow",
+    "ben-ws 100 copy back slow",
+    "rest-ws 100 copy back slow"
+   ],
+   "calls": [
+    {
+     "at": "ws",
+     "t": {
+      "en": "one is missing",
+      "es": "falta un trozo"
+     },
+     "c": "warn"
+    },
+    {
+     "at": "ben",
+     "t": {
+      "en": "frozen",
+      "es": "congelada"
+     },
+     "c": "bad"
+    }
+   ]
+  }
+ }
+}

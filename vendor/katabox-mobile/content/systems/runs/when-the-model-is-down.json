@@ -1,0 +1,60 @@
+{
+  "about": "An app explains menus to travellers, 20 questions a second, about 600 tokens in and 60 out. People wait up to 30 s. From second 20 to 80 the provider is gone, or it takes questions and does not answer for 60 s. A second provider gets every other question. Then the app gives up on a call after 5 s, tries the other one, and at 20% errors stops asking the silent one for 60 s. In the last two runs the second provider allows only 300,000 tokens a minute, and a small model of our own on 1 GPU helps.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "day": {"peak_rps":20,"duration_s":100,"model_limits":[{"flavour":"claude_api","rpm":4000,"tpm":2000000},{"flavour":"openai_api","rpm":1500,"tpm":1000000}],"request_types":[{"id":"dish","share":1,"route":["edge?","compute","model:chat"],"tokens_in":{"mean":600,"p95":1500},"tokens_out":{"mean":60,"p95":150}}]}
+  },
+  "runs": {
+    "calm": {
+      "design": "problems/ai-provider-failover/naive",
+      "traffic": "day",
+      "result": {"p50":1879,"p95":2791,"p99":3471,"errors":0,"rps":19.47,"cost":108700,"first_token":{"p50":1239,"p95":1424,"p99":1572},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.000001063,"queue":0,"drops":0,"rps":19.47,"cost":25},"api":{"busy":0.2947,"queue":0,"drops":0,"rps":19.47,"cost":140},"primary":{"busy":0.003758,"queue":0,"drops":0,"rps":19.47,"cost":108500}}}
+    },
+    "down": {
+      "design": "problems/ai-provider-failover/naive",
+      "window": [20,80],
+      "traffic": {"use":"day","chaos":[{"kill":{"kind":"infer","at":20,"for":60}}]},
+      "result": {"p50":1879,"p95":2737,"p99":3206,"errors":0.6086,"rps":7.62,"cost":45130,"first_token":{"p50":1239,"p95":1424,"p99":1572},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.000001063,"queue":0,"drops":0,"rps":19.47,"cost":25},"api":{"busy":0.1203,"queue":0,"drops":0,"rps":19.47,"cost":140},"primary":{"busy":0.001526,"queue":0,"drops":0,"rps":8.03,"cost":44970}},"window":{"errors":1,"p95":0,"rps":19.07,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.000001028,"queue":0,"drops":0},"api":{"busy":0.006566,"queue":0,"drops":0},"primary":{"busy":0.00007113,"queue":0,"drops":0}}}}
+    },
+    "hang": {
+      "design": "problems/ai-provider-failover/naive",
+      "window": [20,80],
+      "traffic": {"use":"day","chaos":[{"latency":{"kind":"infer","flavour":"claude_api","at":20,"for":60,"add_ms":60000}}]},
+      "result": {"p50":5694,"p95":25650,"p99":26680,"errors":0.3539,"rps":12.58,"cost":96170,"first_token":{"p50":5056,"p95":25140,"p99":25650},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.000001063,"queue":0,"drops":0,"rps":19.47,"cost":25},"api":{"busy":0.7896,"queue":470,"drops":0,"rps":19.47,"cost":140},"primary":{"busy":0.03028,"queue":0,"drops":0,"rps":17.28,"cost":96010}},"window":{"errors":0.9319,"p95":3082,"rps":19.07,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.000001028,"queue":0,"drops":0},"api":{"busy":0.955,"queue":456,"drops":0},"primary":{"busy":0.02676,"queue":0,"drops":0}}}}
+    },
+    "pair": {
+      "design": "problems/ai-provider-failover/reference",
+      "change": {"api":{"call_timeout_ms":0,"breaker_errors_pct":0}},
+      "window": [20,80],
+      "traffic": {"use":"day","chaos":[{"latency":{"kind":"infer","flavour":"claude_api","at":20,"for":60,"add_ms":60000}}]},
+      "result": {"p50":7080,"p95":21040,"p99":22330,"errors":0.2003,"rps":15.57,"cost":102500,"first_token":{"p50":6164,"p95":19830,"p99":20630},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.000001063,"queue":0,"drops":0,"rps":19.47,"cost":25},"api":{"busy":0.7862,"queue":381,"drops":0,"rps":19.47,"cost":140},"primary":{"busy":0.01811,"queue":0,"drops":0,"rps":8.65,"cost":46970},"secondary":{"busy":0.002046,"queue":0,"drops":0,"rps":9.74,"cost":55400}},"window":{"errors":0.4049,"p95":22330,"rps":19.07,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.000001028,"queue":0,"drops":0},"api":{"busy":0.9363,"queue":366,"drops":0},"primary":{"busy":0.01787,"queue":0,"drops":0},"secondary":{"busy":0.001391,"queue":0,"drops":0}}}}
+    },
+    "limit": {
+      "design": "problems/ai-provider-failover/reference",
+      "change": {"api":{"breaker_errors_pct":0}},
+      "window": [30,78],
+      "traffic": {"use":"day","chaos":[{"latency":{"kind":"infer","flavour":"claude_api","at":20,"for":60,"add_ms":60000}}]},
+      "result": {"p50":2382,"p95":12820,"p99":17610,"errors":0.02363,"rps":19.01,"cost":150800,"retried":960,"done":{"p50":62530,"p95":71820,"p99":73260},"first_token":{"p50":1239,"p95":11620,"p99":16260},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.000001063,"queue":0,"drops":0,"rps":19.47,"cost":25},"api":{"busy":0.6985,"queue":31,"drops":0,"rps":19.47,"cost":140},"primary":{"busy":0.04732,"queue":0,"drops":0,"rps":12.4,"cost":69090},"secondary":{"busy":0.003081,"queue":0,"drops":0,"rps":14.54,"cost":81590}},"window":{"errors":0.04707,"p95":18320,"rps":18.35,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":9.832e-7,"queue":0,"drops":0},"api":{"busy":0.9601,"queue":25,"drops":0},"primary":{"busy":0.05423,"queue":0,"drops":0},"secondary":{"busy":0.003689,"queue":0,"drops":0}}}}
+    },
+    "switch": {
+      "design": "problems/ai-provider-failover/reference",
+      "window": [30,78],
+      "traffic": {"use":"day","chaos":[{"latency":{"kind":"infer","flavour":"claude_api","at":20,"for":60,"add_ms":60000}}]},
+      "result": {"p50":1994,"p95":3909,"p99":7513,"errors":0.0005136,"rps":19.46,"cost":113500,"retried":1400,"done":{"p50":61300,"p95":66350,"p99":67680},"first_token":{"p50":1037,"p95":1424,"p99":6164},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.000001063,"queue":0,"drops":0,"rps":19.47,"cost":25},"api":{"busy":0.3465,"queue":0,"drops":0,"rps":19.47,"cost":140},"primary":{"busy":0.005299,"queue":0,"drops":0,"rps":3.54,"cost":19860},"secondary":{"busy":0.003532,"queue":0,"drops":0,"rps":16.74,"cost":93440}},"window":{"errors":0.001059,"p95":12570,"rps":18.35,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":9.832e-7,"queue":0,"drops":0},"api":{"busy":0.323,"queue":0,"drops":0},"primary":{"busy":0.0077,"queue":0,"drops":0},"secondary":{"busy":0.004112,"queue":0,"drops":0}}}}
+    },
+    "squeeze": {
+      "design": "problems/ai-provider-failover/reference",
+      "window": [30,78],
+      "traffic": {"use":"day","chaos":[{"latency":{"kind":"infer","flavour":"claude_api","at":20,"for":60,"add_ms":60000}},{"model_rate":{"kind":"infer","flavour":"openai_api","same_flavour":true,"at":20,"for":60,"tpm":300000}}]},
+      "result": {"p50":1994,"p95":6672,"p99":8133,"errors":0.4006,"rps":11.67,"cost":69920,"retried":3125,"rate_limited":44,"done":{"p50":61300,"p95":66350,"p99":67680},"first_token":{"p50":1079,"p95":5924,"p99":6164},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.000001063,"queue":0,"drops":0,"rps":19.47,"cost":25},"api":{"busy":0.2184,"queue":0,"drops":0,"rps":19.47,"cost":140},"primary":{"busy":0.005439,"queue":0,"drops":0,"rps":4.35,"cost":24510},"secondary":{"busy":0.001737,"queue":0,"drops":0,"rps":8.13,"cost":45250}},"window":{"errors":0.4939,"p95":12570,"rps":18.35,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":9.832e-7,"queue":0,"drops":0},"api":{"busy":0.1628,"queue":0,"drops":0},"primary":{"busy":0.0077,"queue":0,"drops":0},"secondary":{"busy":0.002048,"queue":0,"drops":0}}}}
+    },
+    "small": {
+      "design": "problems/ai-provider-failover/reference",
+      "change": {"small":"infer:vllm instances=1 batch_slots=64"},
+      "wire": ["api>small:http"],
+      "window": [30,78],
+      "traffic": {"use":"day","chaos":[{"latency":{"kind":"infer","flavour":"claude_api","at":20,"for":60,"add_ms":60000}},{"model_rate":{"kind":"infer","flavour":"openai_api","same_flavour":true,"at":20,"for":60,"tpm":300000}}]},
+      "result": {"p50":1701,"p95":3403,"p99":6941,"errors":0,"rps":19.47,"cost":62010,"retried":701,"done":{"p50":61300,"p95":66350,"p99":66350},"first_token":{"p50":958.1,"p95":1342,"p99":6043},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.000001063,"queue":0,"drops":0,"rps":19.47,"cost":25},"api":{"busy":0.2832,"queue":0,"drops":0,"rps":19.47,"cost":140},"primary":{"busy":0.003379,"queue":0,"drops":0,"rps":2.33,"cost":13240},"secondary":{"busy":0.001853,"queue":0,"drops":0,"rps":8.83,"cost":47860},"small":{"busy":0.1842,"queue":0,"drops":0,"rps":8.83,"cost":734}},"window":{"errors":0,"p95":11160,"rps":18.35,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":9.832e-7,"queue":0,"drops":0},"api":{"busy":0.2571,"queue":0,"drops":0},"primary":{"busy":0.0049,"queue":0,"drops":0},"secondary":{"busy":0.002008,"queue":0,"drops":0},"small":{"busy":0.1986,"queue":0,"drops":0}}}}
+    }
+  }
+}

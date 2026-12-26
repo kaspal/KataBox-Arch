@@ -1,0 +1,51 @@
+{
+  "about": "50 beach apps and one surf app ask a tide service 3,000 times a second together. It has 2 servers and a database. After a mistake the surf app asks 300 times as often as before. The limiter gives each app a bucket: 200 tokens a second, room for 400, or for 1. On a sunny Saturday every app asks twice as much for 15 s. In the last two runs the limiter breaks for 20 s.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "day": {"peak_rps":3000,"duration_s":60,"request_types":[{"id":"apps","share":0.99,"route":["edge","compute","datastore"],"api_keys":50},{"id":"loop","share":0.01,"route":["edge","compute","datastore"],"api_keys":1,"abusive":true}]}
+  },
+  "runs": {
+    "calm": {
+      "design": "concepts/ratelimit/unguarded",
+      "traffic": "day",
+      "result": {"p50":15.58,"p95":28.79,"p99":38.74,"errors":0,"rps":3003,"cost":425,"types":{"apps":{"p50":15.58,"p95":28.79,"p99":38.74,"errors":0,"requests":178300},"loop":{"p50":15.58,"p95":29.36,"p99":38.74,"errors":0,"requests":1860}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001678,"queue":0,"drops":0,"rps":3003,"cost":25},"app":{"busy":0.3193,"queue":0,"drops":0,"rps":3003,"cost":140},"db":{"busy":0.1935,"queue":0,"drops":0,"rps":3003,"cost":260}}}
+    },
+    "flood": {
+      "design": "concepts/ratelimit/unguarded",
+      "traffic": {"use":"day","type_multipliers":{"loop":300}},
+      "result": {"p50":124.6,"p95":137.6,"p99":148.9,"errors":0.2157,"rps":9415,"cost":425,"types":{"apps":{"p50":124.6,"p95":137.6,"p99":148.9,"errors":0.2148,"requests":178300},"loop":{"p50":124.6,"p95":137.6,"p99":148.9,"errors":0.216,"requests":542000}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.000671,"queue":0,"drops":0,"rps":12000,"cost":25},"app":{"busy":0.9999,"queue":1024,"drops":155400,"rps":9415,"cost":140},"db":{"busy":0.6066,"queue":0,"drops":0,"rps":9415,"cost":260}}}
+    },
+    "bucket": {
+      "design": "concepts/ratelimit/limited",
+      "traffic": {"use":"day","type_multipliers":{"loop":300}},
+      "result": {"p50":15.28,"p95":28.79,"p99":38.74,"errors":0,"rps":3178,"cost":430,"shed":529600,"types":{"apps":{"p50":15.28,"p95":28.79,"p99":38.74,"errors":0,"requests":178300},"loop":{"p50":15.58,"p95":29.36,"p99":39.52,"errors":0,"requests":542000}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"limiter":{"busy":0.0004019,"queue":0,"drops":0,"rps":12000,"cost":30},"app":{"busy":0.3381,"queue":109,"drops":0,"rps":3178,"cost":140},"db":{"busy":0.2049,"queue":0,"drops":0,"rps":3178,"cost":260}}}
+    },
+    "tight": {
+      "design": "concepts/ratelimit/limited",
+      "change": {"limiter":{"burst":1}},
+      "window": [20,35],
+      "traffic": {"use":"day","traffic":{"spike":{"at":20,"x":2,"for":15}}},
+      "result": {"p50":15.28,"p95":28.79,"p99":38.74,"errors":0.2828,"rps":2689,"cost":430,"shed":408,"types":{"apps":{"p50":15.28,"p95":28.79,"p99":38.74,"errors":0.2857,"requests":223200},"loop":{"p50":14.98,"p95":28.22,"p99":40.31,"errors":0,"requests":2306}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"limiter":{"busy":0.0001259,"queue":0,"drops":0,"rps":3758,"cost":30},"app":{"busy":0.2858,"queue":0,"drops":0,"rps":2689,"cost":140},"db":{"busy":0.173,"queue":0,"drops":0,"rps":2689,"cost":260}},"window":{"errors":0.3683,"p95":29.36,"rps":6000,"parts":{"client":{"busy":0,"queue":0,"drops":0},"limiter":{"busy":0.0002007,"queue":0,"drops":0},"app":{"busy":0.4025,"queue":0,"drops":0},"db":{"busy":0.2434,"queue":0,"drops":0}}}}
+    },
+    "room": {
+      "design": "concepts/ratelimit/limited",
+      "window": [20,35],
+      "traffic": {"use":"day","traffic":{"spike":{"at":20,"x":2,"for":15}}},
+      "result": {"p50":15.28,"p95":28.79,"p99":38.74,"errors":0,"rps":3758,"cost":430,"types":{"apps":{"p50":15.28,"p95":28.79,"p99":38.74,"errors":0,"requests":223200},"loop":{"p50":15.28,"p95":29.36,"p99":39.52,"errors":0,"requests":2306}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"limiter":{"busy":0.0001259,"queue":0,"drops":0,"rps":3758,"cost":30},"app":{"busy":0.3998,"queue":0,"drops":0,"rps":3758,"cost":140},"db":{"busy":0.2422,"queue":0,"drops":0,"rps":3758,"cost":260}},"window":{"errors":0,"p95":28.79,"rps":6000,"parts":{"client":{"busy":0,"queue":0,"drops":0},"limiter":{"busy":0.0002007,"queue":0,"drops":0},"app":{"busy":0.6372,"queue":0,"drops":0},"db":{"busy":0.3859,"queue":0,"drops":0}}}}
+    },
+    "closed": {
+      "design": "concepts/ratelimit/limited",
+      "change": {"limiter":{"on_failure":"closed"}},
+      "window": [22,38],
+      "traffic": {"use":"day","chaos":[{"kill":{"kind":"ratelimit","at":20,"for":20}}]},
+      "result": {"p50":15.28,"p95":28.79,"p99":38.74,"errors":0.3321,"rps":2006,"cost":430,"types":{"apps":{"p50":15.28,"p95":28.79,"p99":38.74,"errors":0.3322,"requests":178300},"loop":{"p50":15.28,"p95":29.95,"p99":43.63,"errors":0.3204,"requests":1860}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"limiter":{"busy":0.00006714,"queue":0,"drops":0,"rps":2006,"cost":30},"app":{"busy":0.2131,"queue":0,"drops":0,"rps":2006,"cost":140},"db":{"busy":0.129,"queue":0,"drops":0,"rps":2006,"cost":260}},"window":{"errors":1,"p95":0,"rps":2994,"parts":{"client":{"busy":0,"queue":0,"drops":0},"limiter":{"busy":0,"queue":0,"drops":0},"app":{"busy":0,"queue":0,"drops":0},"db":{"busy":0,"queue":0,"drops":0}}}}
+    },
+    "open": {
+      "design": "concepts/ratelimit/limited",
+      "change": {"limiter":{"on_failure":"open"}},
+      "window": [22,38],
+      "traffic": {"use":"day","chaos":[{"kill":{"kind":"ratelimit","at":20,"for":20}}]},
+      "result": {"p50":15.28,"p95":28.79,"p99":38.74,"errors":0.0000111,"rps":3003,"cost":430,"types":{"apps":{"p50":15.28,"p95":28.79,"p99":38.74,"errors":0.00001122,"requests":178300},"loop":{"p50":15.58,"p95":29.36,"p99":41.94,"errors":0,"requests":1860}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"limiter":{"busy":0.00006714,"queue":0,"drops":0,"rps":2006,"cost":30},"app":{"busy":0.3193,"queue":0,"drops":0,"rps":3003,"cost":140},"db":{"busy":0.1935,"queue":0,"drops":0,"rps":3003,"cost":260}},"window":{"errors":0,"p95":29.36,"rps":2994,"parts":{"client":{"busy":0,"queue":0,"drops":0},"limiter":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.3178,"queue":0,"drops":0},"db":{"busy":0.1921,"queue":0,"drops":0}}}}
+    }
+  }
+}
