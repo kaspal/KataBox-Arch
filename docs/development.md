@@ -75,7 +75,7 @@ pnpm flow:check                  # lays out every shipped design in Iso and 2D; 
 ```
 
 How fast the diagram draws is measured in the desktop app with `node scripts/perf.mjs --out <file.json>`; the head of the
-script says how to start the app for it. Compare the numbers of a perf build (`vite build --mode perf`) before and after a
+script says how to start the app for it. Compare the numbers of a perf build (`VITE_PERF=1 pnpm build`) before and after a
 change, with nothing else heavy running. The goal is less than 8 ms of drawing in 95% of frames.
 
 Other commands:
