@@ -1187,7 +1187,8 @@
       "incident-response": "Incident response",
       "ai-systems": "AI systems",
       "data-engineering": "Data engineering"
-    }
+    },
+    "intro": "{{count}} real designs. Watch one work, watch it fail, then open it and change it."
   },
   "guide": {
     "title": "Component Guide",
@@ -2293,14 +2294,12 @@
     }
   },
   "gameday": {
-    "eyebrow": "Incident drills",
     "title": "Game days",
     "intro": "Be on call for a running system. Something will go wrong at a moment you don't know: watch the dashboard and the alerts, follow the runbook, and pick the mitigation that fixes it. You're scored on how fast you notice and mitigate, how many requests fail, and what it costs.",
     "number": "Drill {{n}}",
     "best_one": "Best {{points}} points · {{count}} play",
     "best_other": "Best {{points}} points · {{count}} plays",
     "notPlayed": "Not played yet",
-    "back": "All drills",
     "start": "Start the shift",
     "howTo": "About {{minutes}} minutes of simulated time; speed it up or pause whenever you like.",
     "past": "Past plays",
@@ -2343,11 +2342,12 @@
       "action": "You: {{name}}",
       "recovered": "Recovered and stayed recovered"
     },
-    "again": "Play it again"
+    "again": "Play it again",
+    "system": "The system you look after",
+    "eyebrow": "Incident drills",
+    "back": "All drills"
   },
   "story": {
-    "eyebrow": "Story mode",
-    "mapTitle": "Chapter map",
     "title": "Story",
     "chapters": "Chapters",
     "chapter": "Chapter {{n}}",
@@ -2374,7 +2374,14 @@
     "gameDayDone": "Game day played: {{title}}",
     "gameDayLater": "A game day opens after you solve this chapter.",
     "noneTitle": "No story here",
-    "noneBody": "This content has no story mode."
+    "noneBody": "This content has no story mode.",
+    "grow": "Drag to grow it",
+    "yours": "Your design on a normal day",
+    "drawing": "A drawing of its size, not a solution",
+    "peak": "At the busiest moment",
+    "toOpen": "Go to chapter {{n}}",
+    "eyebrow": "Story mode",
+    "mapTitle": "Chapter map"
   },
   "ai": {
     "marked": "Pointed out by the AI review",

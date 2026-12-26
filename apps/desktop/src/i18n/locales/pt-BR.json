@@ -1187,7 +1187,8 @@
       "incident-response": "Resposta a incidentes",
       "ai-systems": "Sistemas de IA",
       "data-engineering": "Engenharia de dados"
-    }
+    },
+    "intro": "{{count}} designs reais. Veja um funcionar, veja-o falhar e depois abra-o e mude-o."
   },
   "guide": {
     "title": "Guia de componentes",
@@ -2293,14 +2294,12 @@
     }
   },
   "gameday": {
-    "eyebrow": "Simulados de incidentes",
     "title": "Dias de jogo",
     "intro": "Você está de plantão em um sistema em funcionamento. Algo vai dar errado em um momento que você não sabe: observe o painel e os alertas, siga o runbook e escolha a mitigação que resolve. Você é pontuado pela rapidez em perceber e mitigar, por quantas requisições falham e pelo custo.",
     "number": "Simulado {{n}}",
     "best_one": "Melhor: {{points}} pontos · {{count}} partida",
     "best_other": "Melhor: {{points}} pontos · {{count}} partidas",
     "notPlayed": "Ainda não jogado",
-    "back": "Todos os simulados",
     "start": "Começar o plantão",
     "howTo": "Cerca de {{minutes}} minutos de tempo simulado; acelere ou pause quando quiser.",
     "past": "Partidas anteriores",
@@ -2343,11 +2342,12 @@
       "action": "Você: {{name}}",
       "recovered": "Recuperou e continuou recuperado"
     },
-    "again": "Jogar de novo"
+    "again": "Jogar de novo",
+    "system": "O sistema que você cuida",
+    "eyebrow": "Simulados de incidentes",
+    "back": "Todos os simulados"
   },
   "story": {
-    "eyebrow": "Modo história",
-    "mapTitle": "Mapa de capítulos",
     "title": "História",
     "chapters": "Capítulos",
     "chapter": "Capítulo {{n}}",
@@ -2374,7 +2374,14 @@
     "gameDayDone": "Dia de jogo jogado: {{title}}",
     "gameDayLater": "Um dia de jogo abre quando você resolver este capítulo.",
     "noneTitle": "Não há história aqui",
-    "noneBody": "Este conteúdo não tem modo história."
+    "noneBody": "Este conteúdo não tem modo história.",
+    "grow": "Arraste para crescer",
+    "yours": "Seu design em um dia normal",
+    "drawing": "Um desenho do tamanho dele, não uma solução",
+    "peak": "No momento de mais tráfego",
+    "toOpen": "Ir para o capítulo {{n}}",
+    "eyebrow": "Modo história",
+    "mapTitle": "Mapa de capítulos"
   },
   "ai": {
     "marked": "Apontado pela revisão com IA",

@@ -28,8 +28,8 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   );
 }
 
-const area = "min-h-14 w-full rounded-[13px] border border-card-line bg-muted px-2 py-1 text-sm text-foreground";
-const select = "h-8 w-full rounded-[13px] border border-card-line bg-muted px-2 text-sm text-foreground";
+const area = "min-h-14 w-full rounded-xl border border-transparent bg-control px-2 py-1 text-sm text-foreground";
+const select = "h-8 w-full rounded-xl border border-transparent bg-control px-2 text-sm text-foreground";
 
 /** Measure a step's run on its design, and on the previous step's design (for `before`). */
 async function measureStep(step: RecorderStep, prev: RecorderStep | undefined, problem: string | null) {
@@ -67,7 +67,7 @@ function StepEditor({ i }: { i: number }) {
     }
   };
   return (
-    <div className="grid gap-2 well p-2" data-testid="recorder-editor">
+    <div className="well grid gap-2.5 rounded-xl p-3" data-testid="recorder-editor">
       <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-2">
         <Field label={t("recorder.titleEn")}>
           <Input value={step.title} onChange={(e) => set({ title: e.target.value })} data-testid="recorder-step-title" />
@@ -91,7 +91,7 @@ function StepEditor({ i }: { i: number }) {
             </span>
             <Button
               size="sm"
-              variant="outline"
+              variant="secondary"
               className="shrink-0"
               onClick={() => {
                 const ids = new Set(step.design.nodes.map((n) => n.id));
@@ -168,7 +168,7 @@ function StepEditor({ i }: { i: number }) {
         )}
       </div>
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        <Button size="sm" variant="outline" disabled={busy || !step.run} onClick={() => void remeasure()} data-testid="recorder-measure">
+        <Button size="sm" variant="secondary" disabled={busy || !step.run} onClick={() => void remeasure()} data-testid="recorder-measure">
           {busy ? t("recorder.measuring") : t("recorder.measure")}
         </Button>
         {measured !== null && (
@@ -338,19 +338,19 @@ export function RecorderPanel() {
   return (
     <aside
       aria-label={t("recorder.title")}
-      className="absolute bottom-3 right-3 z-30 flex max-h-[80%] w-[34rem] flex-col rounded-xl border-[1.5px] border-ol bg-card shadow-lg"
+      className="absolute bottom-3 right-3 z-30 flex max-h-[80%] w-[34rem] flex-col rounded-2xl border border-card-line bg-card shadow-card"
       data-testid="lesson-recorder"
     >
-      <div className="flex items-center gap-2 border-b border-line px-3 py-2">
+      <div className="flex items-center gap-2 border-b border-line px-4 py-3">
         <span className="size-2.5 rounded-full bg-terracotta" aria-hidden />
-        <h2 className="flex-1 font-display text-sm font-bold">{t("recorder.title")}</h2>
+        <h2 className="flex-1 text-[15px] font-bold">{t("recorder.title")}</h2>
         <span className="font-mono text-xs text-muted-foreground">{t("recorder.steps", { count: steps.length })}</span>
         <Button size="icon" variant="ghost" className="size-7" aria-label={open ? t("recorder.collapse") : t("recorder.expand")} aria-expanded={open} onClick={() => setOpen(!open)}>
           {open ? <ChevronDown aria-hidden className="size-4" /> : <ChevronUp aria-hidden className="size-4" />}
         </Button>
       </div>
       {open && (
-        <div className="grid min-h-0 gap-3 overflow-y-auto overflow-x-hidden p-3">
+        <div className="grid min-h-0 gap-3 overflow-y-auto overflow-x-hidden p-4">
           <div className="grid grid-cols-[minmax(0,1fr)_5rem_auto] items-end gap-2">
             <Field label={t("recorder.id")}>
               <Input value={meta.id} onChange={(e) => setMeta({ id: e.target.value.trim() })} className="font-mono" placeholder="news-feed-fan-out" data-testid="recorder-id" />
@@ -358,7 +358,7 @@ export function RecorderPanel() {
             <Field label={t("recorder.number")}>
               <Input type="number" min={1} value={meta.number || ""} onChange={(e) => setMeta({ number: Number(e.target.value) || 0 })} data-testid="recorder-number" />
             </Field>
-            <Button size="sm" variant="outline" disabled={!meta.id || busy !== null} onClick={() => void guard("load", async () => loadDraft(await api.lessonLoad(meta.id)))}>
+            <Button size="sm" variant="secondary" disabled={!meta.id || busy !== null} onClick={() => void guard("load", async () => loadDraft(await api.lessonLoad(meta.id)))}>
               {t("recorder.load")}
             </Button>
             <Field label={t("recorder.titleEn")}>
@@ -398,7 +398,7 @@ export function RecorderPanel() {
             </Button>
             <Button
               size="sm"
-              variant="outline"
+              variant="secondary"
               disabled={busy !== null || !steps.length || !meta.id}
               data-testid="recorder-export"
               onClick={() =>
@@ -410,7 +410,7 @@ export function RecorderPanel() {
             >
               {t("recorder.export")}
             </Button>
-            <Button size="sm" variant="outline" disabled={busy !== null || !meta.id} data-testid="recorder-verify" onClick={() => void guard("verify", async () => setCheck(await api.lessonVerify(meta.id)))}>
+            <Button size="sm" variant="secondary" disabled={busy !== null || !meta.id} data-testid="recorder-verify" onClick={() => void guard("verify", async () => setCheck(await api.lessonVerify(meta.id)))}>
               {busy === "verify" ? t("recorder.verifying") : t("recorder.verify")}
             </Button>
             <Button size="sm" variant="ghost" disabled={busy !== null} onClick={() => (reset(), setExported(null), setCheck(null))}>
