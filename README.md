@@ -6,7 +6,7 @@
 
 [Leer en español](README.es.md)
 
-> **Status:** pre-release (0.7.0), Windows only. There is no published installer yet, so [build it from source](#build-from-source). Linux is planned. KataBox Arch is the sister project of [KataBox](https://github.com/kaspal/katabox), offline coding practice.
+> **Status:** version 1.0.0, Windows only. There is no published installer yet, so [build it from source](#build-from-source). Linux is planned. KataBox Arch is the sister project of [KataBox](https://github.com/kaspal/katabox), offline coding practice.
 
 ## Features
 

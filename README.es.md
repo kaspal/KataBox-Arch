@@ -6,7 +6,7 @@
 
 [English](README.md)
 
-> **Estado:** versión previa (0.7.0), solo para Windows. Aún no hay un instalador publicado, así que hay que [compilarla desde el código](#compilar-desde-el-código). Linux está previsto. KataBox Arch es el proyecto hermano de [KataBox](https://github.com/kaspal/katabox), práctica de programación sin conexión.
+> **Estado:** versión 1.0.0, solo para Windows. Aún no hay un instalador publicado, así que hay que [compilarla desde el código](#compilar-desde-el-código). Linux está previsto. KataBox Arch es el proyecto hermano de [KataBox](https://github.com/kaspal/katabox), práctica de programación sin conexión.
 
 ## Funciones
 
