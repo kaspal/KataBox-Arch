@@ -186,8 +186,9 @@ const routeTree = rootRoute.addChildren([
   createRoute({ getParentRoute: () => rootRoute, path: "/progress", validateSearch: validProgressSearch, component: Progress }),
   // U3: `?section=<id>` opens that section.
   createRoute({ getParentRoute: () => rootRoute, path: "/settings", validateSearch: validSettingsSearch, component: Settings }),
-  // Development builds only: the packet layer's frame-rate check (plan M1.4).
-  ...(import.meta.env.DEV
+  // Development builds only: the living diagram on its own, and the speed check. A build made
+  // with VITE_PERF=1 has them too, to measure the optimised bundle; releases never do.
+  ...(import.meta.env.DEV || import.meta.env.VITE_PERF === "1"
     ? [
         createRoute({
           getParentRoute: () => rootRoute,

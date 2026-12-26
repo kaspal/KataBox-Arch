@@ -10,7 +10,7 @@ import { clamp, distanceToSegment, easeBack, easeInOut, inPolygon, hull, lerp, m
 import { Painter, ring, MONO_FONT, SANS_FONT } from "./paint";
 import { along, measure, resample, routeWires, track, type Track } from "./route";
 import { ANSWER, CalmTraffic, COPY, FAILED, HIT, LiveTraffic, MESSAGE, REQUEST, type MarkKind, type PacketFrame } from "./traffic";
-import { EMPTY, WORDS, type Diagram, type FlowPart, type FlowTag, type FlowWire, type FlowZone, type PartLoad, type PartState, type TagTone, type Words } from "./types";
+import { EMPTY, WORDS, type Diagram, type FlowNote, type FlowPart, type FlowTag, type FlowWire, type FlowZone, type PartLoad, type PartState, type TagTone, type Words } from "./types";
 
 export type ViewName = "iso" | "2d";
 export type FlowOptions = {
@@ -109,6 +109,9 @@ export class Flow {
   private dead = false;
   private q = 1;
   private late = 0;
+  private easy = 0;
+  private patience = 600;
+  private frames = 0;
   private degrade = 1;
   private restless = 0;
   private quietTimer: ReturnType<typeof setTimeout> | undefined;
@@ -140,6 +143,8 @@ export class Flow {
   }
   setOptions(o: Partial<Omit<FlowOptions, "glyph">>) {
     Object.assign(this.o, o);
+    this.blocks.clear();
+    if (!this.handled && !this.external && !this.frozen) this.fit(true);
     this.dirty();
   }
   setReduced(on: boolean) {
@@ -207,7 +212,7 @@ export class Flow {
       seen.add(p.id);
       const old = this.parts.get(p.id), state = this.stateOf(p);
       if (!old || old.gone) {
-        this.parts.set(p.id, { p, x: p.x, y: p.y, from: [p.x, p.y], a: ms ? 0 : 1, fromA: ms ? 0 : 1, lift: ms ? 1.6 : 0, gone: false, state, old: state, mix: 1, load: this.loadOf(p.id)?.util ?? 0, seed: seedOf(p.id) });
+        this.parts.set(p.id, { p, x: p.x, y: p.y, from: [p.x, p.y], a: ms ? 0 : 1, fromA: ms ? 0 : 1, lift: ms ? 1.6 : 0, gone: false, state, old: state, mix: 1, load: (this.loadOf(p.id)?.util ?? 0) / 100, seed: seedOf(p.id) });
       } else {
         old.from = [old.x, old.y];
         old.fromA = old.a;
@@ -521,17 +526,6 @@ export class Flow {
   trackOf(id: string): Track | null {
     return this.wires.get(id)?.now ?? null;
   }
-  /** Which visual words are on screen, for the legend. */
-  legend(): Set<"request" | "answer" | "failed" | "message" | "copy"> {
-    const out = new Set<"request" | "answer" | "failed" | "message" | "copy">();
-    for (const w of this.d.wires) {
-      if (w.kind === "request") out.add("request").add("answer");
-      else out.add(w.kind);
-    }
-    if ([...this.parts.values()].some((l) => l.state !== "ok")) out.add("failed");
-    return out;
-  }
-
   // The loop ----------------------------------------------------------------------------------
 
   private dirty() {
@@ -650,19 +644,28 @@ export class Flow {
     this.timing.push(cost);
     if (this.timing.length > 1200) this.timing.splice(0, 600);
     this.watchPace(cost);
+    // Something in this frame may have asked for the next one already: never two loops.
+    if (this.raf) return;
     if (busy || this.alive || this.unsettled) this.raf = requestAnimationFrame(this.tick);
     else this.onIdle?.();
   };
-  /** Lower the resolution before dropping frames; go back up when there is room. */
+  /** Lower the resolution before dropping frames; go back up when there is room again. */
   private watchPace(cost: number) {
+    // The first frames also make every picture: they say nothing about the pace.
+    if (++this.frames < 40) return;
     this.late = this.late * 0.97 + (cost > 11 ? 0.03 : 0);
-    if (this.late > 0.5 && this.degrade > 0.55) {
-      this.degrade *= 0.8;
-      this.late = 0;
-      const { W, H } = this;
-      this.q = 0;
-      this.size(W, H, typeof devicePixelRatio === "number" ? devicePixelRatio : 1);
+    this.easy = cost < 5 ? this.easy + 1 : 0;
+    let to = this.degrade;
+    if (this.late > 0.5 && to > 0.55) to *= 0.8;
+    else if (to < 1 && this.easy > this.patience) {
+      to = Math.min(1, to / 0.8);
+      // Went up and had to come down again: wait longer before the next try.
+      this.patience = Math.min(9000, this.patience * 2);
     }
+    if (to === this.degrade) return;
+    this.degrade = to;
+    this.late = this.easy = this.frames = 0;
+    this.size(this.W, this.H, typeof devicePixelRatio === "number" ? devicePixelRatio : 1);
   }
   /** Pictures were scaled while the camera moved: one more frame makes them sharp. */
   private get unsettled() {
@@ -689,9 +692,11 @@ export class Flow {
     g.setTransform(this.q, 0, 0, this.q, 0, 0);
     this.ground(steady && !this.move);
     this.marks();
+    if (this.d.notes?.length && !(this.external && this.v >= 1)) for (const n of this.d.notes) this.note(n);
     const order = [...this.parts.values()].sort((a, b) => cam.depth(a.x, a.y) - cam.depth(b.x, b.y));
     for (const l of order) this.drawPart(l);
     if (this.o.names) this.names(steady);
+    this.wireNames();
     if (this.o.tags) this.tagsOn();
     g.globalAlpha = 1;
   }
@@ -1046,6 +1051,67 @@ export class Flow {
     g.fill();
   }
 
+  /** A sheet of paper lying on the floor (the 2D editor shows its own, to write in). */
+  private note(n: FlowNote) {
+    const { g, cam, theme: t } = this, w = n.w * cam.ax, d = n.h * cam.ay, cx = n.x + n.w / 2, cy = n.y + n.h / 2, f = t.fam.yellow;
+    this.paint.poly(g, ring(w, d, 0.12).map((u) => cam.at(cx, cy, u[0], u[1], 0.01)));
+    g.fillStyle = css(t.hc ? t.bg : f[t.dark ? 3 : 0], t.dark && !t.hc ? 0.55 : 1);
+    g.fill();
+    g.strokeStyle = css(t.hc ? t.ink : f[t.dark ? 1 : 3], t.hc ? 1 : 0.7);
+    g.lineWidth = 1.2;
+    g.stroke();
+    const size = Math.min(0.34, d / 3), px = 40, o = cam.at(n.x, n.y, 0.18, 0.16, 0.01), X = cam.at(n.x, n.y, 1.18, 0.16, 0.01), Y = cam.at(n.x, n.y, 0.18, 1.16, 0.01);
+    if (cam.k * size < 5) return;
+    g.save();
+    g.transform((X[0] - o[0]) / px, (X[1] - o[1]) / px, (Y[0] - o[0]) / px, (Y[1] - o[1]) / px, o[0], o[1]);
+    const S = size * px, font = `500 ${S}px ${SANS_FONT}`, room = (w - 0.36) * px, rows = Math.max(1, Math.floor(((d - 0.2) * px) / (S * 1.3)));
+    g.fillStyle = css(t.ink);
+    g.textAlign = "left";
+    g.textBaseline = "top";
+    g.font = font;
+    const lines: string[] = [];
+    for (const para of n.text.split("\n")) {
+      let line = "";
+      for (const word of para.split(" ")) {
+        const next = line ? `${line} ${word}` : word;
+        if (line && this.paint.width(next, font) > room) {
+          lines.push(line);
+          line = word;
+        } else line = next;
+      }
+      lines.push(line);
+    }
+    g.font = font;
+    lines.slice(0, rows).forEach((l, i) => g.fillText(i === rows - 1 && lines.length > rows ? `${l.slice(0, -1)}…` : l, 0, i * S * 1.3, room));
+    g.restore();
+  }
+  /** Protocol names and measured rates stand on their wire, wherever they cover nothing. */
+  private wireNames() {
+    const { cam, theme: t, spot } = this, S = clamp(this.textScale, 0.7, 1.15), size = 10.5 * S;
+    if (this.textScale < 0.42 || this.turn) return;
+    let taken: Rect[] | null = null;
+    for (const l of this.wires.values()) {
+      const text = [l.w.labelShown ? l.w.label : "", l.w.rateText].filter(Boolean).join("  ");
+      if (!text || l.gone) continue;
+      taken ??= [...[...this.placed.values()].filter((p) => p.shown).map((p) => p.rect), ...[...this.parts.values()].map((p) => this.bodyForText(p)), ...this.tagRects()];
+      const { w, h } = this.paint.pillSize(text, size);
+      let best: Rect | null = null, least = Infinity;
+      for (const u of [0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8]) {
+        along(l.now, u, spot);
+        const [x, y] = cam.at(spot[0], spot[1]), r = { x: x - w / 2, y: y - h / 2, w, h }, over = taken.reduce((n, o) => n + (meet(r, o) ? 1 : 0), 0);
+        if (over < least) {
+          best = r;
+          least = over;
+        }
+        if (!over) break;
+      }
+      // Pointed at or selected: say it even in a crowd.
+      if (!best || (least && !l.w.ring && !l.w.rateText)) continue;
+      taken.push(best);
+      this.paint.pill(best.x + w / 2, best.y + h / 2, text, size, t.pill, t.ink, l.a * (l.w.dim ? 0.45 : 1), t.muted);
+    }
+  }
+
   /** A zone's name stands at the corner that is highest on screen (top left in 2D). */
   private zoneTag(z: FlowZone, cam: Camera): { x: number; y: number; size: number; rect: Rect; text: string } {
     const S = clamp(this.textScaleAt(cam.k), 0.62, 1.1), size = 11.5 * S, text = z.label || this.words.zone(z.kind), { w, h } = this.paint.pillSize(text, size);
@@ -1091,8 +1157,4 @@ export class Flow {
     const names = [...this.placed.values()].map((p) => ({ ...p, ...{ sub: this.blocksOf(this.parts.get(p.id)!.p)[p.block]?.sub ?? false } }));
     return { bodies, names, tags: this.tagRects(), wires: [...this.wires].map(([id, l]) => ({ id, from: l.w.from, to: l.w.to, path: l.path })), k: this.cam.k, scale: this.textScale };
   }
-  overlapsAny(r: Rect, others: readonly Rect[]) {
-    return others.some((o) => meet(r, o));
-  }
 }
-

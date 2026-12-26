@@ -2,7 +2,7 @@
 // real designs at work, and any shipped design in either view; `check` lays out all of them and
 // reports names that are hidden or in the way (`node scripts/flow-check.mjs` runs it).
 //   #/dev/flow?kinds   #/dev/flow?states   #/dev/flow?design=<part of a path>   #/dev/flow?check
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 import type { Design } from "@/bindings";
 import { FlowView, KINDS, type Diagram, type FlowPart, type PartLoad, type ViewName } from "@/flow";
@@ -29,7 +29,8 @@ function Kinds({ view, states }: { view: ViewName; states: boolean }) {
           const load: Record<string, PartLoad> | null = states ? { [kind]: { util: s === "hot" ? 97 : s === "copies" ? 72 : 38, queue: s === "hot" ? 48 : 0, down: s === "dead", overloaded: s === "hot" } } : null;
           return (
             <li key={kind + s} data-live className="overflow-hidden rounded-xl border bg-card">
-              <FlowView diagram={{ parts: [part], wires: [] }} view={view} measured={load} words={words} small bare grid={false} kmax={46} pad={[18, 14, 12, 14]} label={kind} className="h-36" />
+              <FlowView diagram={{ parts: [part], wires: [] }} view={view} measured={load} words={words} names={states} small bare grid={false} kmax={46} pad={[18, 14, 12, 14]} label={kind} className="h-36" />
+              {states ? null : <p className="px-2 pb-3 text-center text-sm font-semibold">{part.name}</p>}
             </li>
           );
         }),
@@ -73,7 +74,8 @@ function Check({ part }: { part: string }) {
 }
 
 export function DevFlow() {
-  const q = new URLSearchParams(window.location.hash.split("?")[1] ?? "");
+  const hash = useSyncExternalStore((on) => (window.addEventListener("hashchange", on), () => window.removeEventListener("hashchange", on)), () => window.location.hash);
+  const q = new URLSearchParams(hash.split("?")[1] ?? "");
   const [view, setView] = useState<ViewName>(q.has("2d") ? "2d" : "iso");
   if (q.has("check")) return <Check part={q.get("check") ?? ""} />;
   return (
@@ -81,7 +83,7 @@ export function DevFlow() {
       <button type="button" className="fixed right-4 top-4 z-10 rounded-md border bg-card px-3 py-1.5" onClick={() => setView((v) => (v === "iso" ? "2d" : "iso"))} data-testid="dev-view">
         {view}
       </button>
-      {q.has("design") ? <One path={q.get("design")!} view={view} /> : <Kinds view={view} states={q.has("states")} />}
+      {q.has("design") ? <One key={hash} path={q.get("design")!} view={view} /> : <Kinds view={view} states={q.has("states")} />}
     </main>
   );
 }

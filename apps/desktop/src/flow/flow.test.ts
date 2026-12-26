@@ -10,6 +10,7 @@ import { apart, Camera, fitFrame, spreadOf, UNIT } from "./camera";
 import { wireFaults } from "./check";
 import { waitingShown } from "./deco";
 import { Flow } from "./flow";
+import { travelsIn } from "./Legend";
 import { blocksOf, KINDS, lookOf, sizeOf } from "./kinds";
 import { placeLabels, wrap, type LabelItem } from "./labels";
 import { meet } from "./math";
@@ -290,9 +291,42 @@ describe("the engine", () => {
     f.setLoads({ a: { util: 20, queue: 0, down: false, overloaded: false }, b: { util: 0, queue: 0, down: true, overloaded: false }, c: { util: 99, queue: 40, down: false, overloaded: true } });
     f.draw();
     expect(f.report().tags).toHaveLength(2);
-    expect(f.legend().has("failed")).toBe(true);
     f.setLoads(null);
     expect(f.report().tags).toHaveLength(0);
     f.destroy();
+  });
+  it("shows a new part's measured load as it is, from the first frame", () => {
+    const f = make({ parts: [], wires: [] }), said = vi.fn(() => "");
+    f.setWords({ ...f.words, load: said });
+    f.setLoads(Object.fromEntries(d.parts.map((p) => [p.id, { util: 72, queue: 0, down: false, overloaded: false }])));
+    f.show(d);
+    f.draw();
+    expect(said).toHaveBeenCalledWith(72, false);
+    f.destroy();
+  });
+  it("runs one loop, also when a frame asks for the next one itself", () => {
+    const asked: FrameRequestCallback[] = [];
+    vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => asked.push(cb));
+    const f = make(d), draw = f.draw.bind(f);
+    f.draw = () => (draw(), f.kick());
+    f.kick();
+    for (let i = 1; i < 5; i++) asked.splice(0).forEach((cb) => cb(i * 16));
+    expect(asked).toHaveLength(1);
+    f.destroy();
+    vi.unstubAllGlobals();
+  });
+  it("writes protocol names on the wires when asked, and keeps them off the parts", () => {
+    const text = vi.fn(), f = make({ ...d, wires: d.wires.map((w) => ({ ...w, label: "HTTP", labelShown: true })) });
+    f.paint.pill = text;
+    f.draw();
+    expect(text.mock.calls.filter((c) => c[2] === "HTTP")).toHaveLength(d.wires.length);
+    f.destroy();
+  });
+});
+describe("the legend", () => {
+  it("names only what the design can show", () => {
+    const wire = (kind: "request" | "message" | "copy") => ({ id: kind, from: "a", to: "b", kind });
+    expect(travelsIn({ parts: [], wires: [wire("request")] })).toEqual(["request", "answer"]);
+    expect(travelsIn({ parts: [], wires: [wire("copy"), wire("message")] }, true)).toEqual(["failed", "message", "copy"]);
   });
 });

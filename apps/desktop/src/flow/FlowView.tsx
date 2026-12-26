@@ -104,6 +104,12 @@ export function FlowView(props: FlowViewProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const optKey = JSON.stringify(opts.current), optWas = useRef(optKey);
+  useLayoutEffect(() => {
+    if (!flow || optWas.current === optKey) return;
+    optWas.current = optKey;
+    flow.setOptions(opts.current);
+  }, [flow, optKey]);
   useLayoutEffect(() => flow?.setTheme(theme ?? page), [flow, theme, page]);
   useLayoutEffect(() => flow?.setReduced(reduced), [flow, reduced]);
   useLayoutEffect(() => {
