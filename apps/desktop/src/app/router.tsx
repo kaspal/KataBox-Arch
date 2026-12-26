@@ -45,6 +45,16 @@ const routeTree = rootRoute.addChildren([
     path: "/practice/$id",
     component: lazyRouteComponent(() => import("@/practice/TaskPage"), "TaskPage"),
   }),
+  createRoute({
+    getParentRoute: () => rootRoute,
+    path: "/grow",
+    component: lazyRouteComponent(() => import("@/grow/GrowPage"), "GrowPage"),
+  }),
+  createRoute({
+    getParentRoute: () => rootRoute,
+    path: "/grow/$id",
+    component: lazyRouteComponent(() => import("@/grow/SystemPage"), "SystemPage"),
+  }),
   // U6: `?tags=a,b` filters by topic.
   createRoute({ getParentRoute: () => rootRoute, path: "/problems", validateSearch: validProblemsSearch, component: ProblemsPage }),
   createRoute({

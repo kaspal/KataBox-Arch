@@ -2627,8 +2627,8 @@
     "dailyNote": "Um problema, uma reviravolta e uma estimativa",
     "againNote": "Problemas resolvidos, de novo",
     "work": "Coloque em prática",
-    "story": "Faça um sistema crescer",
-    "storyNote": "De 100 usuários a 100 milhões",
+    "story": "De 100 usuários a 100 milhões",
+    "storyNote": "Você cuida de um encurtador de links, capítulo a capítulo",
     "flawsNote": "Projetos com um problema",
     "replaysNote": "Tipos conhecidos de incidente para consertar",
     "gamedayNote": "Você de plantão quando quebra",
@@ -2776,5 +2776,13 @@
     "canvas": "No canvas",
     "fixYourself": "Conserte você mesmo",
     "try": "Tente outra coisa"
+  },
+  "grow": {
+    "unavailable": "Este sistema não está disponível",
+    "intro": "Sistemas completos em cinco tamanhos. Arraste o controle e veja o que entra, o que sai e por quê.",
+    "to": "Crescer até {{size}}",
+    "others": "Outros sistemas",
+    "size": "Tamanho {{n}} de {{total}}: {{size}}",
+    "seen": "{{n}} de {{total}} tamanhos vistos"
   }
 }
