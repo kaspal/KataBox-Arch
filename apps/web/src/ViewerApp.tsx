@@ -18,6 +18,7 @@ import { UI_LANGS, type UiLangCode } from "@/i18n";
 import { contentLang, pick } from "@/lib/lang";
 import { usePrefs } from "@/lib/prefs";
 import { useRegistry } from "@/lib/queries";
+import { useReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { ShareLinkError, ShareTooLarge, readShareLink, shareLink } from "@/lib/share";
 import { api } from "@/lib/api";
@@ -58,7 +59,7 @@ function LiveDesign({ design }: { design: Design }) {
   const [flow, setFlow] = useState<Flow | null>(null);
   const view = useCanvasView((s) => s.view);
   const status = useRun((s) => s.status), info = useRun((s) => s.info), live = status !== "idle" && info !== null;
-  const byId = useTelemetry((s) => s.byId);
+  const byId = useTelemetry((s) => s.byId), reduced = useReducedMotion(), rates = useTelemetry((s) => (reduced ? s.edgeRates : null));
   useEffect(() => onFrame((f) => flow?.push(f)), [flow]);
   // The people using the system are not a part that can be busy.
   const measured = useMemo(() => {
@@ -74,6 +75,7 @@ function LiveDesign({ design }: { design: Design }) {
       measured={measured}
       source={live ? "live" : "calm"}
       edges={info?.edges}
+      rates={live ? rates : null}
       playing={!live || status === "playing"}
       pad={PAD}
       notes

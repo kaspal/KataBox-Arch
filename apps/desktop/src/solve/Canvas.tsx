@@ -41,7 +41,7 @@ export { FIT_MIN_ZOOM, GRID };
 export const KIND_MIME = "application/x-katabox-arch-item";
 const SPACING: Record<PacketDensity, number> = { few: 2.5, normal: 1, many: 0.5 };
 /** Room for what stands on the canvas: the hint and the switch above, the tip below. */
-const PAD = [84, 40, 132, 40] as const;
+const PAD = [84, 40, 140, 40] as const;
 const SLIDE_MS = 260;
 
 type Picker =
@@ -152,9 +152,10 @@ function CanvasInner({ ways }: { ways: Ways }) {
   const loads = useMemo(() => all && Object.fromEntries(Object.entries(all).filter(([id]) => doc.nodes.some((n) => n.id === id && n.kind !== "client"))), [all, doc.nodes]);
   const rings = useMemo(() => {
     const r: Record<string, RingState> = {};
+    for (const id of selection) r[id] = "select";
+    // What an answer or a verdict points at shows as that, selected or not.
     for (const id of marked) r[id] = "mark";
     if (pulsing) r[pulsing] = "mark";
-    for (const id of selection) r[id] = "select";
     if (connect) {
       r[connect.from] = "source";
       if (connect.target) r[connect.target] = check?.ok ? "ok" : "blocked";
@@ -453,8 +454,8 @@ function CanvasInner({ ways }: { ways: Ways }) {
       }} />}
 
       <div className="pointer-events-none absolute inset-x-4 top-4 z-10 flex items-start justify-between gap-3">
-        {problem?.results ? <ReplayCard results={problem.results} /> : <WhatIf registry={registry} />}
-        {!running && !problem?.results && (!empty || connect) && <p className="hidden rounded-xl bg-card px-4 py-2.5 text-sm font-semibold shadow-card @lg:block" data-testid="canvas-hint">{hint}</p>}
+        {connect ? null : problem?.results ? <ReplayCard results={problem.results} /> : <WhatIf registry={registry} />}
+        {(connect || (!running && !problem?.results && !empty)) && <p className={cn("rounded-xl bg-card px-4 py-2.5 text-sm font-semibold shadow-card", !connect && "hidden @xl:block")} data-testid="canvas-hint">{hint}</p>}
         <ViewToggle view={view} />
       </div>
       <div className="pointer-events-none absolute inset-x-4 bottom-4 z-10 flex flex-col gap-3">

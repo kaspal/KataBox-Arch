@@ -16,7 +16,7 @@ export const FIT_MAX_ZOOM = 1.6;
 const REAL = { w: 1400, h: 800 };
 /** Room kept free for what floats over the canvas: the hint and the views above, the zoom and what the
  * quiet check says below (less in a low view, where that leaves nothing for the design). */
-const ROOM = { top: 84, bottom: 132, low: 60, side: 48 };
+const ROOM = { top: 84, bottom: 132, low: 78, side: 48 };
 type Box = { x: number; y: number; w: number; h: number };
 /** The 2D viewport that shows a whole design never below the readable zoom; it grows past
  * its real size only when the view is large.  */

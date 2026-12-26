@@ -311,7 +311,7 @@
     "hero": {
       "normal": "Tráfego normal",
       "failure": "Um servidor cai",
-      "scaled": "Escalado automático",
+      "scaled": "Com autoscaling",
       "added": "mais um servidor",
       "states": "O que acontece com ele",
       "alt": "Pessoas, um balanceador, servidores e um banco de dados trabalhando. {{state}}."
@@ -339,7 +339,7 @@
       "high": "Alto"
     },
     "motion": "Movimento",
-    "motionHint": "Completo segue a opção de reduzir movimento do seu sistema. Com os outros dois, todas as imagens ficam paradas.",
+    "motionHint": "Completo segue a opção de reduzir movimento do seu sistema. Com os outros dois, as imagens ficam paradas, e uma execução escreve suas requisições por segundo nas conexões.",
     "motionValue": {
       "system": "Completo",
       "reduced": "Reduzido",
@@ -910,9 +910,9 @@
       "traffic": "Três vezes o tráfego",
       "kill": "{{name}} cai",
       "killHint": "Pare esta peça agora. Selecione outra para testar nela.",
-      "slow": "{{name}} fica lento",
+      "slow": "{{name}} fica devagar",
       "slowHint": "200 ms a mais por requisição, por 10 s. Selecione outra peça para testar nela.",
-      "flush": "{{name}} é esvaziado",
+      "flush": "{{name}} se esvazia",
       "flushHint": "Tudo o que ele guarda é apagado de uma vez."
     },
     "line": {
@@ -920,16 +920,16 @@
       "downFine": "{{name}} caiu, e as requisições ainda têm resposta",
       "fails": "{{fails}} das requisições falham",
       "slow": "Mais lento que a meta",
-      "full": "{{name}} está cheio",
+      "full": "{{name}} não dá conta",
       "hot": "{{name}} está perto do limite",
       "calm": "Tudo vai bem",
       "within": "Tudo dentro das metas"
     },
     "story": {
-      "down": "{{name}} caiu. As requisições que precisam dele falham, a menos que outra cópia assuma.",
+      "down": "{{name}} caiu. As requisições que precisam desta peça falham, a menos que outra cópia assuma.",
       "full": "{{name}} não dá conta. Na fila: {{queue}}. Quando a fila enche, as novas requisições são recusadas.",
-      "hot": "{{name}} está {{util}}% ocupado. A partir de 85%, as requisições começam a esperar.",
-      "cache": "{{name}} responde parte das requisições sozinho. Elas não chegam às peças atrás dele.",
+      "hot": "{{name}} trabalha a {{util}}%. A partir de 85%, as requisições começam a esperar.",
+      "cache": "{{name}} responde parte das requisições. Elas não chegam às peças que vêm depois.",
       "calm": "{{name}} é a peça mais ocupada, com {{util}}%. Ainda há folga.",
       "idle": "Nenhuma requisição chegou ainda."
     }
@@ -1148,7 +1148,7 @@
     "view": "Visão",
     "view2d": "2D",
     "viewIso": "Iso",
-    "busiest": "Mais ocupado: {{name}}",
+    "busiest": "Com mais carga: {{name}}",
     "sequence": "Sequência",
     "sequenceLabel": "Mostrar a sequência de requisições desta execução"
   },
@@ -1184,7 +1184,7 @@
   },
   "guide": {
     "title": "Guia de componentes",
-    "subtitle": "O que cada parte faz e quando usá-la. {{read}} de {{total}} lidas.",
+    "subtitle": "O que cada peça faz e quando usá-la. {{read}} de {{total}} lidas.",
     "search": "Buscar: cache, fan-out, replicação",
     "searchLabel": "Buscar no Guia",
     "startHere": "Comece por estas seis",
@@ -1260,7 +1260,8 @@
     "problem": "O problema",
     "howItWorks": "Como funciona",
     "template": "O modelo",
-    "builtFrom": "Feito com"
+    "builtFrom": "Feito com",
+    "templateHint": "Inserir no Sandbox adiciona estas peças ao design que você está editando. Um desfazer as remove."
   },
   "decide": {
     "title": "Qual eu preciso?",
@@ -2341,7 +2342,7 @@
       "recovered": "Recuperou e continuou recuperado"
     },
     "again": "Jogar de novo",
-    "system": "O sistema que você cuida"
+    "system": "O sistema sob seus cuidados"
   },
   "story": {
     "title": "História",
@@ -2532,8 +2533,8 @@
     }
   },
   "atWork": {
-    "title": "As partes em ação",
-    "intro": "Como doze partes se comportam. As imagens se revezam; aponte para uma para mantê-la em movimento.",
+    "title": "As peças em ação",
+    "intro": "Como doze peças se comportam. As imagens se revezam; aponte para uma para mantê-la em movimento.",
     "alt": "{{title}} em ação. {{body}}",
     "lb": {
       "title": "Balanceador de carga",

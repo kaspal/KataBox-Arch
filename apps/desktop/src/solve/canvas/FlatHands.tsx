@@ -193,7 +193,17 @@ function Inner({ flow, snapping, shown, names, onReady, onZoom, onWire }: Props)
   const isValidConnection = useCallback((c: Connection | RFEdge) => checkWire(wiring, store().doc.nodes, store().doc.edges, c.source, c.target).ok, [store, wiring]);
 
   return (
-    <div ref={host} className="absolute inset-0" style={shown ? undefined : { opacity: 0, pointerEvents: "none" }}>
+    <div
+      ref={host}
+      className="absolute inset-0"
+      style={shown ? undefined : { opacity: 0, pointerEvents: "none" }}
+      // A connection with the keyboard shows its name, as one under the pointer does.
+      onFocusCapture={(e) => {
+        const id = (e.target as Element).closest?.(".react-flow__edge")?.getAttribute("data-id");
+        if (id) flow?.setHover({ type: "wire", id });
+      }}
+      onBlurCapture={(e) => (e.target as Element).closest?.(".react-flow__edge") && flow?.setHover(null)}
+    >
       <ReactFlow<FlowNode, WireFlowEdge>
         nodes={nodes}
         edges={edges}

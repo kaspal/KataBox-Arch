@@ -47,8 +47,8 @@ export function TipBar() {
         {said}
       </span>
       {words && (
-        <section aria-label={t("quiet.region")} className="pointer-events-auto flex items-center gap-4 rounded-2xl bg-card px-4 py-3 shadow-float" data-testid="tip-bar">
-          <span aria-hidden className="grid size-8.5 shrink-0 place-items-center rounded-[10px] bg-[color-mix(in_srgb,var(--fam-orange-base)_24%,var(--card))] font-mono font-bold text-terracotta-ink">
+        <section aria-label={t("quiet.region")} className="pointer-events-auto flex items-center gap-4 rounded-2xl bg-card px-4 py-3 shadow-float @max-xl:gap-2.5 @max-xl:py-2.5" data-testid="tip-bar">
+          <span aria-hidden className="grid size-8.5 shrink-0 @max-xl:hidden place-items-center rounded-[10px] bg-[color-mix(in_srgb,var(--fam-orange-base)_24%,var(--card))] font-mono font-bold text-terracotta-ink">
             {tip ? "!" : "i"}
           </span>
           <div className="min-w-0 flex-1 text-sm">

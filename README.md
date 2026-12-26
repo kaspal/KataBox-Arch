@@ -17,13 +17,14 @@
 - **12 game days:** live incident drills. Something fails at a moment you don't know; watch the alerts, follow the runbook and mitigate while the clock runs. Scored on time to act and recover, failed requests and cost, with a timeline and exact replays.
 - **20 outage replays:** watch a real kind of incident (a retry storm, a cache stampede, split brain, a bad config push) unfold step by step, then fix it and submit the fix. Each links to real public postmortems (39 in all).
 - **10 "Find the flaw" drills:** designs that look fine and pass a normal day, each with one flaw a test exposes.
-- **The simulator:** deterministic, with every request drawn as a moving packet and each card showing its load. Inject chaos while it runs (kill a card, slow it down, flush a cache, triple the traffic). It models failover, replication lag and stale reads, client retries and timeouts, circuit breakers, load shedding and autoscaling. **Find breaking point** finds how much traffic a design holds, and costs come from cited list prices.
-- **The judge:** hidden tests for spikes, dead nodes and hot keys; a score out of 100 for correctness, cost and latency headroom; **Replay at failure** jumps to the moment a test broke, hidden ones included; once solved, **Compare with reference**; and a cost vs latency chart of every run you submit, against the reference and naive designs.
-- **"Same SLO, half the cost":** 73 problems have a cost challenge that unlocks once you solve them: pass every test again on half the reference's budget (or 20–45% less, where half can't be done).
+- **The simulator:** deterministic, with requests drawn as they travel and each part showing its load. Ask **What if** while it runs: a part dies, slows down or is emptied, or the traffic triples. It models failover, replication lag and stale reads, client retries and timeouts, circuit breakers, load shedding and autoscaling. **Find breaking point** finds how much traffic a design holds, and costs come from cited list prices.
+- **The judge:** hidden tests for spikes, dead nodes and hot keys; a score out of 100 for correctness, cost and latency headroom; press any test in the results to watch it on your design, a failed one from just before it broke, hidden ones included; once solved, **Compare with reference**; and a cost vs latency chart of every run you submit, against the reference and naive designs.
+- **"Same SLO, half the cost":** 75 problems have a cost challenge that unlocks once you solve them: pass every test again on half the reference's budget (or 20–45% less, where half can't be done).
 - **Lessons:** 37 played lessons that build a design step by step with live traffic, call out the number that changed, explain terms as you read and end with a two-question check.
-- **Learn:** the Component Guide (42 entries, each with an animated concept card), 10 patterns, 8 decision guides, a glossary of 62 terms and a numbers cheat sheet of 43 figures.
+- **Learn:** one page with your next step and everything that teaches; the Component Guide (42 entries, each opening with an animated concept card), **Parts at work** (how twelve parts behave, in small moving pictures), 10 patterns, 8 decision guides, a glossary of 62 terms and a numbers cheat sheet of 43 figures.
 - **Practice:** 8 learning paths, 156 quiz questions with spaced review of the ones you miss, 416 back-of-the-envelope estimation drills with a trainer that shows how far off you were and the worked answer, numbers flashcards in a daily mini-deck, an interview mode with a timer and a debrief, and badges. **Daily kata:** one problem, one twist and one estimation a day, with an optional clock and a streak; timed estimation drills; and **re-solve reminders** that bring solved problems back on a spaced schedule.
-- **Watch it run:** Edit · 2D or Watch · Iso, an isometric scene of the run with pan and zoom; Paper and Ink themes; after a submit, **Why this verdict** and a comparison with your previous run; a **sequence view** of the route one request takes, with each hop's time.
+- **One living picture:** every design in the app is the same moving diagram, from the side (Iso) or from above (2D), and you can edit it in both. A ball is a request, a ring its answer, a cross a failure. Paper, Ink and Blueprint themes; a **sequence view** of the way one request takes, with the time of each step.
+- **Check while you edit:** after each change the app tries a normal day, shows how busy each part is and says what breaks first. It stays silent in interviews, cost challenges and class assignments.
 - **AI review (optional, off by default):** **Review my design**, **Explain my design** and an **AI interviewer**, with your own Anthropic key or a free model on your computer (Ollama, LM Studio). A preview shows exactly what is sent, only when you press a button, and the AI never changes a score.
 - **Write your own problems** in the app and check them like built-in ones, then share them as packs. **Problem packs:** share problem sets as `.kbpack` files. A pack holds only text and designs, and every import is checked first (checksums, sizes, markup) and judged before anything is installed.
 - **Classroom mode:** assignments and hand-ins as files; the teacher's app judges every handed-in design again. No server, no accounts.
@@ -36,32 +37,32 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-ink.png">
-  <img src="docs/images/home-paper.png" alt="Home in the Paper theme: an isometric scene of a design under load, practice cards (a review, the problem to continue, the next step on a learning path, estimation drills) and the streak">
+  <img src="docs/images/home-paper.png" alt="Home: a small system at work with requests and answers on its wires, the problem to continue, and what to do next">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/solve-ink.png">
-  <img src="docs/images/solve-paper.png" alt="Solving a problem in Edit · 2D: the component library, a design on the canvas during a live run with each card's load, live checks and cost, and the metrics panel">
+  <img src="docs/images/solve-paper.png" alt="Solving a problem in 2D during a run: the library, the design with the load of each part, the panel with the latency line, and the goals">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/watch-iso-ink.png">
-  <img src="docs/images/watch-iso-paper.png" alt="Watch · Iso: a live run of the News Feed reference drawn as an isometric scene, with requests moving between the cards and the busiest card called out">
+  <img src="docs/images/watch-iso-paper.png" alt="The same run in Iso: solid parts, requests as balls, answers as rings, messages as capsules">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/lesson-ink.png">
-  <img src="docs/images/lesson-paper.png" alt="A lesson: step 3 of Flash Sale, with a caption, the error rate before and after the change, and the busiest card while traffic plays">
+  <img src="docs/images/lesson-paper.png" alt="A lesson: the system in the middle, the numbers of this step at the top, and the text with the next step below">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/guide-ink.png">
-  <img src="docs/images/guide-paper.png" alt="A Component Guide entry: key numbers as chips, what it does, when to use it or skip it, a concept card and the products compared">
+  <img src="docs/images/guide-paper.png" alt="A Component Guide entry: the part at work, when to use it or skip it, and what you can set">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/results-ink.png">
-  <img src="docs/images/results-paper.png" alt="Results after a submit: the score, Why this verdict with the broken limit and the card that gave way, and the comparison with the previous run">
+  <img src="docs/images/results-paper.png" alt="Results after a submit, beside the design: the tests with what broke, what to try, and the score">
 </picture>
 
 

@@ -5,6 +5,7 @@ import { Link } from "@tanstack/react-router";
 import { Check, X } from "lucide-react";
 import { formatMs, percentileLabel } from "@/lib/format";
 import { contentLang, pick } from "@/lib/lang";
+import { BUSY, HOT } from "@/flow/flow";
 import { cn } from "@/lib/utils";
 import { useGuideLinks } from "@/solve/guideLinks";
 import { useProblemMode } from "@/solve/problem/context";
@@ -107,7 +108,7 @@ export function MetricsPanel() {
                     <span className={cn("font-mono tabular-nums", (b.down || b.util >= 85) && "text-destructive")}>{b.down ? t("metrics.down") : `${b.util}%`}</span>
                   </div>
                   <div className="h-2 rounded-full bg-muted" aria-hidden>
-                    <div className={cn("h-full rounded-full transition-[width] duration-200", b.util >= 85 ? "bg-destructive" : b.util >= 60 ? "bg-amber" : "bg-green")} style={{ width: `${Math.min(100, b.util)}%` }} />
+                    <div className={cn("h-full rounded-full transition-[width] duration-200", b.util >= HOT * 100 ? "bg-destructive" : b.util >= BUSY * 100 ? "bg-amber" : "bg-green")} style={{ width: `${Math.min(100, b.util)}%` }} />
                   </div>
                 </li>
               );

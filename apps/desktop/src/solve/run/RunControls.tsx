@@ -17,7 +17,7 @@ import { contentLang, pick } from "@/lib/lang";
 export const PRESETS: SandboxPreset[] = ["normal", "spike", "kill_node"];
 
 /** Announces the run's state to screen readers (M7.1); silent while idle. */
-function RunAnnouncer() {
+export function RunAnnouncer() {
   const { t } = useTranslation();
   const status = useRun((s) => s.status);
   return (

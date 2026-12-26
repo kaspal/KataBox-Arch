@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { act, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { useFakeApi } from "@/test/mockApi";
 import { renderApp } from "@/test/renderApp";
 import { unnamed } from "@/test/a11y";
@@ -71,6 +71,10 @@ describe("the Component Guide", () => {
     expect(within(stage).getAllByTestId("concept-state")[0]).toHaveAttribute("aria-pressed", "true");
     await waitFor(() => expect(fake().runs).toBe(1));
     expect(within(stage).getAllByTestId("diagram-part").length).toBeGreaterThan(1);
+    // Right and left go through the states, as in a lesson; the last one stays the last.
+    const states = within(stage).getAllByTestId("concept-state"), last = states.length - 1;
+    for (let i = 0; i <= last; i++) fireEvent.keyDown(window, { key: "ArrowRight" });
+    expect(states[last]).toHaveAttribute("aria-pressed", "true");
     // Every state was looked at: the concept counts as played (learning paths).
     await waitFor(() => expect(fake().api.setConceptPlayed).toHaveBeenCalledWith("cache"));
     expect(unnamed(stage)).toEqual([]);

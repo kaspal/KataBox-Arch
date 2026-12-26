@@ -339,7 +339,7 @@
       "high": "High"
     },
     "motion": "Motion",
-    "motionHint": "Full follows your system's reduce-motion. With the other two, every picture stands still.",
+    "motionHint": "Full follows your system's reduce-motion. With the other two, pictures stand still, and a run writes its requests a second on the connections.",
     "motionValue": {
       "system": "Full",
       "reduced": "Reduced",
@@ -1260,7 +1260,8 @@
     "problem": "The problem",
     "howItWorks": "How it works",
     "template": "The template",
-    "builtFrom": "Built from"
+    "builtFrom": "Built from",
+    "templateHint": "Insert into the Sandbox adds these parts to the design you are editing. One undo takes them back."
   },
   "decide": {
     "title": "Which one do I need?",

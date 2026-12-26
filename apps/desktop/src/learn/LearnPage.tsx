@@ -120,7 +120,7 @@ function Paths() {
         </Link>
       }
     >
-      <ul className="grid grid-cols-[repeat(auto-fill,minmax(15.5rem,1fr))] gap-4">
+      <ul className="grid grid-cols-[repeat(auto-fit,minmax(15.5rem,1fr))] gap-4">
         {paths.data.map((p) => {
           const done = p.items.filter((i) => i.done).length, design = designs.get(p.id), name = es ? p.title_es : p.title;
           return (

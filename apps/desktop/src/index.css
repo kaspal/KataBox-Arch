@@ -177,6 +177,10 @@
   outline: 2px dashed var(--ring);
   outline-offset: 3px;
 }
+/* A connection has the keyboard: its whole way shows. */
+.kb-canvas .react-flow__edge:focus-visible .kb-wire {
+  stroke: color-mix(in srgb, var(--ring) 45%, transparent);
+}
 /* Zones: only the label (drag handle) and the resize controls take the pointer, so
    cards, edges and the pane inside a zone stay clickable. */
 .kb-canvas .react-flow__node.kb-zone {

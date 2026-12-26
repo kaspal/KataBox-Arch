@@ -339,7 +339,7 @@
       "high": "Alto"
     },
     "motion": "Movimiento",
-    "motionHint": "Completo sigue el ajuste de movimiento reducido del sistema. Con los otros dos, todas las imágenes se quedan quietas.",
+    "motionHint": "Completo sigue el ajuste de movimiento reducido del sistema. Con los otros dos, las imágenes se quedan quietas y una ejecución escribe sus peticiones por segundo en las conexiones.",
     "motionValue": {
       "system": "Completo",
       "reduced": "Reducido",
@@ -910,26 +910,26 @@
       "traffic": "Triple de tráfico",
       "kill": "{{name}} se cae",
       "killHint": "Detén esta pieza ahora. Selecciona otra para probarlo en ella.",
-      "slow": "{{name}} va lento",
+      "slow": "{{name}} va despacio",
       "slowHint": "200 ms más por petición durante 10 s. Selecciona otra pieza para probarlo en ella.",
       "flush": "{{name}} se vacía",
       "flushHint": "Todo lo que guarda se borra de golpe."
     },
     "line": {
-      "downFail": "{{name}} está caído: falla el {{fails}} de las peticiones",
-      "downFine": "{{name}} está caído y las peticiones aún reciben respuesta",
+      "downFail": "{{name}} no funciona: falla el {{fails}} de las peticiones",
+      "downFine": "{{name}} no funciona y las peticiones aún reciben respuesta",
       "fails": "Falla el {{fails}} de las peticiones",
       "slow": "Más lento que la meta",
-      "full": "{{name}} está lleno",
+      "full": "{{name}} no da abasto",
       "hot": "{{name}} está cerca de su límite",
       "calm": "Todo va bien",
       "within": "Todo dentro de sus metas"
     },
     "story": {
-      "down": "{{name}} está caído. Las peticiones que lo necesitan fallan, salvo que otra copia tome el relevo.",
+      "down": "{{name}} no funciona. Las peticiones que necesitan esta pieza fallan, salvo que otra copia tome el relevo.",
       "full": "{{name}} no da abasto. En la fila: {{queue}}. Cuando la fila se llena, las peticiones nuevas se rechazan.",
-      "hot": "{{name}} está ocupado al {{util}}%. A partir del 85%, las peticiones empiezan a esperar.",
-      "cache": "{{name}} responde parte de las peticiones por sí solo. Esas no llegan a lo que hay detrás.",
+      "hot": "{{name}} trabaja al {{util}}%. A partir del 85%, las peticiones empiezan a esperar.",
+      "cache": "{{name}} responde parte de las peticiones. Esas no llegan a las piezas que hay detrás.",
       "calm": "{{name}} es la pieza más ocupada, al {{util}}%. Queda margen.",
       "idle": "Todavía no ha llegado ninguna petición."
     }
@@ -1085,9 +1085,9 @@
       "invalid_design": "Diseño no válido"
     },
     "bottleneck": {
-      "saturated": "{{name}} saturado desde los {{at}} s.",
+      "saturated": "{{name}} no dio abasto desde los {{at}} s.",
       "queue_overflow": "{{name}} desbordó su cola desde los {{at}} s.",
-      "down": "{{name}} estuvo caído desde los {{at}} s."
+      "down": "{{name}} dejó de funcionar a los {{at}} s."
     },
     "stuck": "Qué probar",
     "retried_one": "{{n}} intento falló y se reintentó: no es un error, porque el mensaje se entregó o se guardó igualmente.",
@@ -1148,7 +1148,7 @@
     "view": "Vista",
     "view2d": "2D",
     "viewIso": "Iso",
-    "busiest": "Más ocupado: {{name}}",
+    "busiest": "Con más carga: {{name}}",
     "sequence": "Secuencia",
     "sequenceLabel": "Mostrar la secuencia de peticiones de esta ejecución"
   },
@@ -1184,7 +1184,7 @@
   },
   "guide": {
     "title": "Guía de componentes",
-    "subtitle": "Qué hace cada parte y cuándo usarla. {{read}} de {{total}} leídas.",
+    "subtitle": "Qué hace cada pieza y cuándo usarla. {{read}} de {{total}} leídas.",
     "search": "Buscar: caché, fan-out, replicación",
     "searchLabel": "Buscar en la guía",
     "startHere": "Empieza por estas seis",
@@ -1260,7 +1260,8 @@
     "problem": "El problema",
     "howItWorks": "Cómo funciona",
     "template": "La plantilla",
-    "builtFrom": "Hecho con"
+    "builtFrom": "Hecho con",
+    "templateHint": "Insertar en el Sandbox añade estas piezas al diseño que editas. Un deshacer las quita."
   },
   "decide": {
     "title": "¿Cuál necesito?",
@@ -2532,8 +2533,8 @@
     }
   },
   "atWork": {
-    "title": "Las partes en acción",
-    "intro": "Cómo se comportan doce partes. Las imágenes se turnan; apunta a una para que siga en movimiento.",
+    "title": "Las piezas en acción",
+    "intro": "Cómo se comportan doce piezas. Las imágenes se turnan; apunta a una para que siga en movimiento.",
     "alt": "{{title}} en acción. {{body}}",
     "lb": {
       "title": "Balanceador de carga",

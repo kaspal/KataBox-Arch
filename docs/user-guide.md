@@ -2,62 +2,70 @@
 
 KataBox Arch is a desktop app for practising system design. You place real-product components (PostgreSQL, Redis, Kafka, NGINX and many more) on a free-form canvas, wire them together, and run a traffic simulation that animates every request. When you work on a problem, the app grades your design against the problem's targets.
 
-Everything runs on your computer, offline. This guide describes release 0.7.0 and uses the English names of buttons and tabs. It is also available in [Spanish](user-guide.es.md) and [Brazilian Portuguese](user-guide.pt-BR.md).
+Everything runs on your computer, offline. This guide describes the 1.0 look and uses the English names of buttons and tabs. It is also available in [Spanish](user-guide.es.md) and [Brazilian Portuguese](user-guide.pt-BR.md).
 
 ## Getting started
 
-1. **Open the app.** You land on **Home**. The first time, Home offers a tour: **Start the tour** plays "Hello, Traffic", a short lesson that shows the canvas, a live run and the metrics in about a minute and a half. **Not now** hides the offer; the tour stays in **Samples**.
+1. **Open the app.** You land on **Home**, with a small system at work. The first time, Home offers a tour: **Start the tour** plays "Hello, Traffic", a short lesson that shows the canvas, a live run and the numbers in about a minute and a half. **Not now** hides the offer; the tour stays in **Samples**.
 2. **Watch a lesson.** Open **Samples** in the left rail and pick one, for example "URL Shortener at scale". Step through it with the next-step button, which names the step that comes next. Each step loads a design, runs traffic on it and calls out the number that changed. On any step, **Try it yourself** copies that step's design into the Sandbox so you can change it.
-3. **Solve your first problem.** Open **Problems** and pick **#1 URL Shortener** (Easy). The canvas opens with the **Brief** tab on the right. Read the targets, then build a first design: drag a **Client**, a **Load Balancer**, an **App Server** and a **SQL Database** from the **Library** onto the canvas and connect them in that order.
-4. **Run it.** Pick a test in the test picker and press **Run**. Watch the requests flow, then open the **Metrics** tab.
-5. **Submit it.** Press **Submit**. The **Results** show a verdict for every test, including the hidden ones, and a score out of 100. If a test failed, **Why this verdict** says which limit broke, and **Replay at failure** shows you the moment it went wrong. Fix the design (the hints help) and submit again.
+3. **Solve your first problem.** Open **Problems**, pick **#1 URL Shortener** (Easy) and press **Start**. The canvas opens with the **Brief** tab on the right. Read the targets, then build a first design: drag a **Client**, a **Load Balancer**, an **App Server** and a **SQL Database** from the **Library** onto the canvas and connect them in that order.
+4. **Run it.** Pick a test in the test picker and press **Run**. Watch the requests travel: orange balls go out, blue rings come back, red crosses failed. The **Metrics** tab has the numbers.
+5. **Submit it.** Press **Submit**. The **Results** show every test, including the hidden ones, and a score out of 100. Press a test to watch it again on your design: a failed one starts just before it went wrong. **What to try** has a hint. Fix the design and submit again.
 
 ## Finding your way around
 
-The left rail has the main pages: **Home**, **Problems**, **Sandbox**, **Guide**, **Samples**, **Progress**, and **Settings** at the bottom.
+The rail on the left has the main pages: **Home**, **Learn**, **Problems**, **Sandbox**, **Guide**, **Samples** and **Progress**, with **Search** and **Settings** at the bottom.
 
-Some pages are not in the rail. You reach them from other pages or from the command palette:
+**Every picture is a real system.** Wherever the app shows a design, it is the same living picture: solid parts, wires, and small balls that travel the way requests travel. You can look at it from the side (**Iso**) or from above (**2D**). See [How to read the picture](#how-to-read-the-picture).
 
-- **Patterns** and **Glossary**: links at the top of the Guide.
+**Learn** gathers everything that teaches: **Continue** with your next step, what is waiting **Today** (the daily kata, reviews, solved problems that are due again), **Put it to work** (the story, Find the flaw, Outage replays, Game days, Estimation drills), the **Learning paths**, and **Look it up** (the Guide, Parts at work, Patterns, the Numbers cheat sheet and the Glossary).
+
+Some pages open from others:
+
+- **Parts at work**, **Patterns**, the **Numbers cheat sheet** and the **Glossary**: at the top of the Guide, and in Learn.
 - **Which one do I need?** (decision guides): on the Guide page.
-- **Review**, **Learning paths**, **Numbers cheat sheet**, **Estimation drills**, **Find the flaw** and **Outage replays**: in the command palette.
-- **Interview mode**: from a problem's Brief (see Interview mode).
+- **Review**, **Learning paths**, **Estimation drills**, **Find the flaw**, **Outage replays**, **Game days**, the **Story** and the **Daily kata**: in Learn.
+- **Classroom** and **Import pack…**: under **More** on the Problems page.
+- **Interview mode**: **Practise as an interview** beside a problem on the Problems page, or in its Brief (see Interview mode).
 - **Badges**: the **Badges** tab of the Progress page.
 
-**The command palette.** Press **Ctrl+K** anywhere. Type part of a name to jump to a page, create, open or save a design, open a recent file, open a Guide entry or a pattern, add a component to the canvas, or change the theme or language. Matching ignores accents and punctuation.
+**Search and commands.** Press **Ctrl+K** anywhere, or **Search** in the rail. Type part of a name to jump to a page, create, open or save a design, open a recent file, open a Guide entry or a pattern, add a component to the canvas, or change the theme or language. Matching ignores accents and punctuation.
 
 ## Home
 
-Home is your desk. From top to bottom:
+Home has, from top to bottom:
 
-- **New design** and **Open…** start a blank design or open a `.kbarch` file.
-- **Practice** shows these cards when they apply:
+- **A system at work.** **Normal traffic**, **A server dies** and **Autoscaled** change what happens to it. **New design** starts a blank design, **Watch a run** plays the first lesson, and **Open…** opens a `.kbarch` file. **Search anything** is the same search as Ctrl+K.
+- **What to do next**, beside it, when it applies:
   - **Due for review**: how many missed quiz questions are due today (see Review).
-  - **Continue**: the last problem you worked on.
+  - **Continue**: the last problem you worked on, with a picture of your design.
   - **Recommended next**: if you follow a learning path, its next unfinished step, with how far along you are ("2 of 9 done"). Otherwise, the next problem you haven't solved.
   - **Daily kata**: how much of today's kata is done (see Daily kata).
   - **Due for a re-solve**: solved problems that are due to be solved again (see After you solve it).
   - **Streak**: how many days in a row you have finished the daily kata, with a strip for the last seven days.
   - **Back of the envelope**: opens the **Estimation drills**, with how many you have done ("12 of 416 drills done").
-- **Watch how it works**: up to five lessons: the first-run tour until you have watched it, then lessons you haven't watched yet, then the rest, in an order that changes once a day. **All samples →** opens the full list.
+- **Watch how it works**: up to five lessons: the first-run tour until you have watched it, then lessons you haven't watched yet, then the rest, in an order that changes once a day. **All samples** opens the full list.
 - **Recent designs**: files you opened or saved. **Open** reopens one; **Forget** removes it from the list (the file itself is not touched). A file that was moved or deleted shows "File not found".
 
 ## Problems
 
-**Problems** lists 170 built-in problems in three tracks. **Core** has 90 in six sets of 15: Set 1 (#1–#15, from URL Shortener to Online Judge), Set 2 (#16–#30, from Image Thumbnails to Order-Matching Exchange), Set 3 (#31–#45, from Weather API Proxy to Payment Fraud Scoring), Set 4, product features (#46–#60, from Link Previews to Newsletter to 50 Million Readers), Set 5, platforms and infrastructure (#61–#75, from Uptime Checker to Zero-Downtime Schema Migration) and Set 6, scale and resilience (#76–#90, from Read-Heavy Wiki to Core Banking Ledger Across Regions). **AI systems** and **Data engineering** have 40 each, in two sets of 20. Each row shows the number, the title, what the problem teaches, the difficulty, your status (**Solved**, **Attempted** or **Not started**), your best score, and how many estimation drills you have done for it.
+**Problems** lists 170 built-in problems in three tracks. **Core** has 90 in six sets of 15: Set 1 (#1–#15, from URL Shortener to Online Judge), Set 2 (#16–#30, from Image Thumbnails to Order-Matching Exchange), Set 3 (#31–#45, from Weather API Proxy to Payment Fraud Scoring), Set 4, product features (#46–#60, from Link Previews to Newsletter to 50 Million Readers), Set 5, platforms and infrastructure (#61–#75, from Uptime Checker to Zero-Downtime Schema Migration) and Set 6, scale and resilience (#76–#90, from Read-Heavy Wiki to Core Banking Ledger Across Regions). **AI systems** and **Data engineering** have 40 each, in two sets of 20. Each row shows the number, the title, what the problem teaches, the difficulty, whether you solved it, your best score, and how many estimation drills you have done for it.
+
+**Press a problem to see it** on the right: a picture of your design (or, before you start, of a first draft that is not good enough yet), what it asks, its targets and its topics. **Start** (later **Keep going** or **Open it again**) opens it, and so do Enter and a double click. On a narrow window the picture hides and a click opens the problem.
 
 To narrow the list:
 
-- **Search problems** matches titles, what they teach and their topics, in English and Spanish.
+- The search box matches titles, what they teach and their topics, in English and Spanish.
 - The difficulty buttons: **All**, **Easy**, **Medium**, **Hard**.
-- **Topics** opens the list of topics (for example `#caching`), grouped under eight families: Scale, Data, Async, Reliability, Real-time, Latency, Cost, and Security & abuse. Search it and tick as many as you like: a problem with any of them is shown. The topics you pick appear as chips next to the filters; click a chip to remove it. Pointing at a problem, or moving to it with Tab, shows two of its topics.
+- **Topics** opens the list of topics (for example `#caching`), grouped under eight families: Scale, Data, Async, Reliability, Real-time, Latency, Cost, and Security & abuse. Search it and tick as many as you like: a problem with any of them is shown. The topics you pick appear as chips next to the filters; click a chip to remove it.
 - **Source** (**All**, **Built-in**, **Packs**) appears once you have installed a problem pack. Problems from a pack carry a badge: "From the pack <name>".
 
 At the top of the page:
 
 - **Continue: <title>** reopens the problem you worked on last.
-- **Random problem** opens a problem you haven't solved yet.
-- **Import pack…** adds a problem pack (see Problem packs).
+- **Surprise me** opens a problem you haven't solved yet.
+- **Write your own** opens your own problems (see Writing your own problems).
+- **More** has **Classroom** and **Import pack…** (see Problem packs).
 
 **Cost challenges.** Some problems have a second goal, "same SLO, half the cost" (or another share): pass every test
 within a lower monthly budget than the reference. The challenge opens once you have solved the problem; the
@@ -65,7 +73,7 @@ within a lower monthly budget than the reference. The challenge opens once you h
 against it. Each challenge is proven by a design that meets it, and only targets of 80% of the reference's cost or
 less are offered.
 
-**Outage replays** (in the command palette and the Incident response path) are 20 well-known kinds of incident, told
+**Outage replays** (in Learn and in the Incident response path) are 20 well-known kinds of incident, told
 plainly: watch the design as it was fail, then **Fix it** so it passes the incident, a normal day and the aftershock.
 Each replay is a composite of a common failure, not a record of one company's outage.
 
@@ -92,18 +100,16 @@ The **Brief** tab holds everything the problem tells you:
 
 **Run** plays one test live on the canvas. Choose it in the test picker next to Run. The picker lists the visible tests; hidden ones only appear there when you replay them from the Results.
 
-**Submit** judges the design on every test, hidden ones included. While it works, the button says **Judging…**. Then the **Results** open:
+**Submit** judges the design on every test, hidden ones included. While it works, the button says **Judging…**. Then the **Results** open beside your design:
 
-- A summary, such as "3 of 4 tests passed; the design costs $1,840 a month."
+- How many tests passed, such as "3 of 4 tests passed", and what the design costs a month.
+- **Tests**: every test with a tick or a cross and its number. **Press one to watch it** on your own design, hidden ones included. A failed test starts about two seconds before the moment it went wrong, with the part that gave way selected. Each failed test says what it broke and by how much ("p95 1.2 s, over the 300 ms limit"). The one you are watching also says which part gave way and when ("PostgreSQL saturated from 34 s."), has **Show the moment** to see it again, and **All its numbers**.
+- **What to try**, when a test failed: your latest hint, or the next one to unlock.
 - **Score**, split into **Correctness**, **Cost** (yours against the reference's) and **Latency headroom**, plus your best score on this problem.
-- **Why this verdict**, when a test failed: for each failed test, the limit it broke and by how much ("p95 1.2 s, over the 300 ms limit"), and the card that gave way and when ("PostgreSQL gave way from 34 s."). **Show the moment** starts that test's replay at that point, and the card that gave way pulses for a moment.
-- Each test with its verdict, its p95 (and p99 where the problem sets one), error rate and availability, and, for a failed test, the bottleneck: for example "PostgreSQL saturated from 34 s." or "Redis was down from 30 s."
-- **Replay at failure** starts that test's live run about two seconds before the bottleneck appeared, with the failing card selected. This works for hidden tests too.
-- **Compared with your previous run**, from your second Submit of the same problem: each test's verdict in the **Previous run** and **This run**, **What changed** in the design (cards added, removed or changed), and **Where the cost moved (per month)**, a waterfall from the old monthly cost to the new one. The previous run is kept in memory only, for as long as the app stays open.
-- **Stuck?** shows your latest hint, or unlocks the next one.
+- **Compared with your previous run**, from your second Submit of the same problem: each test's verdict in the **Previous run** and **This run**, **What changed** in the design (parts added, removed or changed), and **Where the cost moved (per month)**, a waterfall from the old monthly cost to the new one. The previous run is kept in memory only, for as long as the app stays open.
 - Once the problem is solved, **Compare with reference** is here too.
 
-The first time you pass every test, the Results say "Solved! The editorial is now in the Brief tab."
+**Back to the design** closes the Results; the **Results** button brings them back until you change the design. The first time you pass every test, they say "Solved! The editorial is now in the Brief tab."
 
 ### After you solve it
 
@@ -117,7 +123,7 @@ The Brief gains a **Compare** section:
 
 Interview mode turns a problem into a timed mock interview. It has no AI: the score comes from the same judge as Submit and a fixed rubric, so the same design and the same questions always get the same score. With AI review set up, you can also choose an [AI interviewer](#ai-interviewer).
 
-1. **Start it.** In the problem's Brief, press **Practise it as an interview**. The page "Interview: <title>" opens with a 45-minute clock in the corner.
+1. **Start it.** Press **Practise as an interview** beside the problem on the Problems page, or **Practise it as an interview** in its Brief. The page "Interview: <title>" opens with a 45-minute clock in the corner.
 2. **Ask about the requirements.** Under **1. Ask about the requirements** you see eleven questions you could ask an interviewer, such as "How much traffic at peak?" or "What colours should the app use?". **Ask** reveals the answer, taken from the brief. Questions that shape the design earn points; the others cost a little, as time spent on them would in a real interview.
 3. **Design and run.** **Start designing** takes you to the problem's canvas. An **Interview mode** bar at the top shows the clock and **Finish and score**. Build and run the design as usual. **Quit** ends the interview without a score.
 4. **Read the debrief.** **Finish and score** judges the design on every test, hidden ones included, and opens the **Debrief**: a **Score** out of 100 and a line per point, each marked **Good** or **To work on** (questions not asked, questions beside the point, failed tests, cost against the budget, missing key pieces, and the time used). **Try again** starts a new interview of the same problem; **Back to the problem** leaves.
@@ -171,17 +177,17 @@ The **Sandbox** is a free canvas with no problem attached. It has three areas: t
 
 ### Adding components
 
-The **Library** groups components into **Clients & Edge**, **Compute**, **Data**, **Async** and **Ops**, followed by **Zones & notes**. **Search components** filters the list.
+The **Library** groups parts into **Clients & Edge**, **Compute**, **Data**, **Async** and **Ops**, followed by **Zones & notes**. The buttons at the top show one group at a time, and **Find a part** filters the list. **«** folds the Library into a narrow strip of icons, and **»** opens it again.
 
-- Drag an item onto the canvas, or focus it and press **Enter** to add it in the middle of the view.
+- Drag a part onto the canvas, or click it (or focus it and press **Enter**) to add it in the middle of the view.
 - If a component comes in several products, a picker asks "Which Cache?" (for example **Redis** or **Memcached**). You can change the product later in the inspector.
 - Each item has an **About** button with a short description, its flavours, what to watch for, and **Open in Guide**.
 - An empty canvas says **Start from something** and offers three small starter designs: **Client + server**, **Web app + DB** and **Queue + workers**. Each one is added to the canvas and edited like any other.
-- Once the design has cards, the Library folds into a narrow strip of icons. Drag an icon, or press **Enter** on it, to add that component; **» open** shows the full Library again.
+- This works in 2D and in Iso.
 
 ### Wiring
 
-Drag from one card to another to connect them. The app checks the wiring rules as you drag and explains a refusal, for example:
+Point at a part and drag from the dot at its edge to another part to connect them. The app checks the wiring rules as you drag and explains a refusal, for example:
 
 - "A client can't reach a data store directly. Put a service in between."
 - "Messages leave a queue or stream only through a consumer service."
@@ -193,14 +199,14 @@ From the keyboard: select one card and press **C**. Pick a target with the arrow
 
 ### The inspector
 
-Select a card, a connection or a zone to edit it in the **Inspect** tab. For a card you can change the **Label**, the **Flavour** (the product) and its **Properties**: instances, service time, read replicas, TTL, memory and so on, depending on the kind.
+Select a part, a connection or a zone to edit it in the **Inspect** tab. For a part you can change the **Label**, the **Product**, how many **Copies** there are, and its **Properties**: service time, read replicas, TTL, memory and so on, depending on the kind.
 
 Some properties carry a tag:
 
 - **cited**: a calibrated default taken from a cited source.
 - **ballpark**: a calibrated default, a conservative figure whose source is still being confirmed.
 
-Untagged values are design choices for you to set. A property you have changed shows a reset button that puts it back to its default. **Learn more** opens the component's Guide entry at its "In the simulator" section.
+Untagged values are design choices for you to set. A property you have changed shows a reset button that puts it back to its default. **Read more** opens the part's Guide entry, and **Remove** takes the part out of the design.
 
 With nothing selected, the inspector shows the **Design name** and counts of components, connections, zones and notes.
 
@@ -215,42 +221,56 @@ With nothing selected, the inspector shows the **Design name** and counts of com
 - **Undo** (Ctrl+Z) and **Redo** (Ctrl+Y or Ctrl+Shift+Z) are in the toolbar.
 - **Delete** or **Backspace** removes the selection.
 - **Snap to grid** snaps cards to an 8 px grid. Hold **Alt** while dragging to place a card freely. You can also set snapping in Settings.
-- The zoom buttons and **Fit the design** sit in the corner of the canvas, with a minimap.
-- When the window is narrower than 1600 px, the file and editing buttons (**New design**, **Open design**, **Import docker-compose…**, **Save**, **Save as…**, **Undo**, **Redo** and **Snap to grid**) fold into one **⋯** menu, so **Submit** always fits. The **Export** menu stays in the toolbar.
+- The zoom buttons and **Fit the design** sit in the corner of the canvas. In 2D there is also a minimap.
+- **New design**, **Open design**, **Import docker-compose…**, **Save as…** and **Snap to grid** are in the **⋯** menu of the toolbar. **Undo**, **Redo**, **Save** and **Export** have their own buttons.
 
-### Edit · 2D and Watch · Iso
+### Iso and 2D
 
-The toggle in the toolbar switches between two views of the same design:
+The **Iso** and **2D** buttons on the canvas turn the picture. It is the same design, and you can edit it in both:
 
-- **Edit · 2D** is the canvas where you build and edit.
-- **Watch · Iso** shows the design read-only, as shapes on an isometric stage. While a run plays, each card shows its load as a bar and a busy percentage, a cross when it is down, and requests moving along the connections. Drag to pan and use the mouse wheel to zoom, or the **Zoom in**, **Zoom out** and **Reset the view** buttons in the corner. On a design with 12 or more cards, only the cards you hover or select, and cards that are down or at least 85% busy, keep their name tag, so the labels don't crowd each other.
+- **2D** shows it from above, with the minimap. Selecting several parts by dragging a box, resizing zones and writing notes are done here.
+- **Iso** shows it from the side. You can add, move, connect and remove parts here too. Drag the floor to move the view, and use the mouse wheel to zoom.
 
-**Systems open in** (Settings › Appearance) chooses the view a design opens in.
+**Systems open in** (Settings › Appearance) chooses the view a design opens in: **2D**, **Iso** or **The last one used**.
+
+### How to read the picture
+
+- **An orange ball** is a request. **A blue ring** is its answer. **A red cross** is a request that failed. **A green capsule** is a message: nobody waits for it. **A violet square** is a copy of data. The legend under the picture names the ones in this design.
+- **The bar under a part** says how busy it is. From 85% on, requests start to wait, and the part turns red when it is overloaded.
+- **A grey, dark part marked "down"** is dead: nothing goes through it.
+- **A stack** is several copies of the same part. From five on, a number says how many.
+- Work waiting in a queue stands in line on it.
+
+While no run is on, a few balls show which way requests go. Only a run, or the check below, shows load.
+
+### Check while you edit
+
+In the Sandbox and in problems, the app tries a normal day about a second after each change and shows how busy each part is. It says **what breaks first** under the canvas, for example "If SQL Database dies, nothing takes over", and may offer a fix, such as **Add a replica**. **Undo** takes the fix back, and the cross hides the tip.
+
+It says nothing in an interview, in a cost challenge you have not passed yet, or in a class assignment, where a tip would give something away. **Check while you edit** in Settings › Canvas turns it off.
 
 ## Live runs
 
 A live run animates every request through your design, in simulated time.
 
-**Starting a run.** In the Sandbox, choose the **Traffic** preset (**Normal traffic**, **Spike ×4** or **Kill a node at 20 s**) and press **Run**. On a problem, choose a test instead. When the run ends, **Run again** starts it once more. A Sandbox run lasts 60 seconds unless you change **Run length** in Settings › Simulation; problem tests keep their own length.
+**Starting a run.** In the Sandbox, choose the **Traffic** preset (**Normal traffic**, **Spike ×4** or **Kill a node at 20 s**) and press **Run**. On a problem, choose a test instead. When it ends, **Run again** starts it once more. A Sandbox run lasts 60 seconds unless you change **Run length** in Settings › Simulation; problem tests keep their own length.
 
-**The timeline** under the canvas has **Pause** and **Resume**, the simulated clock ("12.0 s of 60 s"), a scrubber, and the **Speed** (0.25× to 8×). Diamonds on the scrubber mark failures, with a tooltip such as "A card dies at 20 s". Dragging the scrubber jumps to that moment and pauses there; because the run is deterministic, you see exactly what happened.
+**The panel under the canvas** says in one line how the run is going ("PostgreSQL is close to its limit"), draws the latency second by second with the problem's limit, and has **Pause** and **Resume**, the simulated clock ("12.0 s of 60 s"), a scrubber, and the **Speed** (0.25× to 8×). Marks on the scrubber show failures, with a tooltip such as "A part dies at 20 s". Dragging the scrubber jumps to that moment and pauses there; because the run is deterministic, you see exactly what happened.
 
-**Inject failures.** While a run is playing, select a card and open **Inject**:
+**What if.** While a run is on, the buttons over the canvas break it on purpose. They act on the part you select, or on one the app picks:
 
-- **Kill it**
-- **Slow it down (+200 ms for 10 s)**
-- **Flush it (empty the cache)**, for a Cache or CDN card
-- **Triple the traffic for 10 s** (needs no selected card)
+- **(part) dies**
+- **(part) slows down**: 200 ms more for each request, for 10 s
+- **(part) is emptied**, for a Cache or a CDN
+- **Three times the traffic**, for 10 s
 
 **Stop** ends the run. If you edit the design during a run, the app starts a fresh run of the edited design with the same seed and traffic.
 
-**Live results** sit in a strip under the canvas while a run plays: **Live checks** (p95 latency and availability, each marked against the problem's target on a problem), the **Hot spot** (the busiest card), and the **Cost** of this design against the budget.
-
-**The Metrics tab** shows **p95 latency**, **Throughput**, **Error rate** and **Monthly cost** for the last simulated second, plus a p95 trend line and the **Busiest components**. Some designs also show **p99 latency**, **Availability**, **Stale reads** or **Retries**. On heavy traffic, the simulator follows only a share of the requests and scales the counts back up; the tab says so when it does.
+**The Metrics tab** shows the **Goals** (each number against the problem's target), what is true **Right now** (**Slowest 1 in 20**, which is the p95 latency, **Failed requests**, **Requests a second** and **Cost a month**), **What is happening** in words, and the **Busiest parts**. Some designs also show **p99 latency**, **Availability**, **Stale reads** or **Retries**. On heavy traffic, the simulator follows only a share of the requests and scales the counts back up; the tab says so when it does.
 
 **Find breaking point** pushes the traffic up in 20-second runs until the design breaks, meaning p95 above 200 ms or more than 1% errors. It reports how much it holds ("Holds about 9,600 req/s (2.4× the clients' traffic)") and which card gives way first. If you change the design afterwards, run it again.
 
-**Sequence view.** **Sequence** (in the run controls, and in a lesson step that plays a run) draws the route one request takes through the design, as a sequence diagram: the cards as lifelines, calls as solid arrows with their network time, answers as dashed arrows back, and a bar for the time spent at each card (queue and service). It replays the run you have chosen (the Sandbox's traffic, or a problem's test) and shows the first request of each type that succeeded, with mean times over the whole run. Pick a **Request type** when there are several. The same hops are listed in words under the drawing.
+**Sequence view.** **Sequence** (in the run controls, and in a lesson step that plays a run) shows the way one request takes through the design: the parts side by side, the request going out in orange, the answer coming back as blue dots, messages in green, and a thick bar for the time each part needed. It replays the run you have chosen (the Sandbox's traffic, or a problem's test) and shows the first request of each type that succeeded, with mean times over the whole run. Pick a **Request type** when there are several. The same steps are listed in words.
 
 ## Files and export
 
@@ -272,11 +292,11 @@ The **Export** menu in the toolbar turns the design into:
 - **Design document (Markdown)…** and **Design document (PDF)…**: the design as a document to keep or share: the 2D and isometric diagrams, the requirements and targets, what it measured on each test (with the cost vs latency chart), what each card costs, the trade-offs and the open risks (failed tests, cards over 80% busy, single points of failure). Markdown saves the pictures as SVG files next to the document.
 - **Copy as Mermaid** and **Save as Mermaid…**: a Mermaid diagram you can paste into Markdown documents.
 - **Copy share link**: a link that holds the whole design (see below).
-- **Save as SVG image…** and **Save as PNG image…**: a picture of the design.
+- **Save as PNG image…**: the design as you see it, in the view and theme on screen. **Save as SVG image…**: a line drawing of it that stays sharp at any size.
 - **Save animation (WebM)…**: a video of the run, with moving requests, each card's load and a line with the time,
   p95, throughput and errors. Pick a start and a length (up to 60 s); it records in real time, so keep the window open.
-  It shows the Sandbox's traffic, or the problem test Run is playing.
-- In **Results**, a failed test has **Export replay** next to Replay: the same video of the part Replay shows, hidden
+  It uses the view on screen and shows the Sandbox's traffic, or the problem test Run is playing.
+- In **Results**, a failed test you are watching has **Export replay**: the same video of the part it plays, hidden
   tests included (nothing before Replay's start is ever shown).
 
 **Share links and the web viewer.** **Copy share link** puts a link on the clipboard. The design travels compressed inside the link itself, after the `#`, so it is never uploaded anywhere. A design too large for a link is refused with "This design is too big for a link. Share the .kbarch file instead." The link opens in the KataBox Arch web viewer, a read-only page that shows the design in 2D or Iso and plays it with the Sandbox's traffic presets, using the same simulator in the browser. It also has **Download .kbarch** and a gallery of the lessons' designs. The viewer opens designs of up to 150 cards. Links work once the viewer site is published; until then they lead nowhere, and sharing the `.kbarch` file is the way to pass a design on.
@@ -291,17 +311,17 @@ The **Export** menu in the toolbar turns the design into:
 
 ### The Component Guide
 
-**Guide** has an entry for each of the 42 component kinds, with a count of how many you have read. **Start here** lists the six pieces almost every design uses. Search with words such as "cache", "fan-out" or "replication".
+**Guide** has an entry for each of the 42 component kinds, with a count of how many you have read. **Start with these six** shows the pieces almost every design uses, in one system. Search with words such as "cache", "fan-out" or "replication". **Parts at work** shows how twelve parts behave: a load balancer that walks around a dead server, a queue whose line grows, and so on.
 
 An entry covers **What it does**, **Use it when**, **Skip it when**, **In the simulator** (the simulator's own figures for each product; with more than three products, one row per figure, and a figure every product shares is shown once), **What isn't simulated**, **Common pitfalls**, **Trade-offs**, **The products compared** (a ✓ or ✕ marks plain yes-or-no rows), **Practice it** (problems that use it, with their pieces), **Works with**, an **Interview tip** and **Sources**. **Mark as read** records the entry as read.
 
-Every entry has a **Concept card**: a short played lesson about that component, started with **Play the concept card**. It works like the lessons (see Lessons), and **Try it yourself** copies the step's design into the Sandbox.
+Every entry opens with a **concept card**: a short played lesson about that part, right at the top of the page. The buttons over the picture are its steps, and **Try it yourself** copies the step's design into the Sandbox. **What you can set** and **Which product?** follow, one product at a time or **Side by side**.
 
 Each entry ends with a **Quick check** of three questions. A missed question comes back for review (see Review).
 
 **Related in KataBox**, on entries, patterns and problems, lists KataBox topics and problems; click one to open it in KataBox (see The brief).
 
-You can reach the Guide from the canvas too: **Open in Guide** in the Library's About panel, and **Learn more** in the inspector.
+You can reach the Guide from the canvas too: **Open in Guide** in the Library's About panel, and **Read more** in the inspector.
 
 **Print** (on the Guide, on each entry and pattern, and on each learning path) saves a paper copy: **Save as PDF…** (Windows) or **Save print-ready HTML…** (everywhere; open it in a browser to print it). The whole Guide prints one entry per page, then the glossary; a pattern includes its template's picture; a path lists what it covers, with its Guide entries and patterns. If a PDF can't be made, the app offers the HTML instead.
 
@@ -328,9 +348,9 @@ To narrow the list, pick **All** or a learning path (each chip shows how many le
 In a lesson:
 
 - Each step loads a design, focuses on the cards that matter and dims the rest, and may play live traffic. A caption explains the step; glossary terms in it are underlined (see Glossary).
-- A card in the corner calls out the number the step is about, such as p95 latency, the error rate or the cost per month, with the value before the change struck through and the target. While traffic plays, a second card shows the busiest card in focus ("Busiest: PostgreSQL") and how busy it is.
+- The cards at the top show the number the step is about, such as p95 latency, the error rate or the cost per month, with the value before the change and the target, and the busiest part ("Busiest: PostgreSQL").
 - **Previous**, the next-step button (it names the next step; on the last step it says **The end**), the step dots and the **Left** and **Right** arrow keys move between steps. **Replay step** plays the current step again.
-- The **2D** and **Iso** buttons switch the view. Lessons open in Iso.
+- The **Iso** and **2D** buttons switch the view.
 - **Try it yourself** copies the current step's design into the Sandbox as "<title> (my copy)".
 - **Check yourself**, next to the lesson's title, opens the **Lesson check**: two questions on the lesson. The button stands out once you reach the last step. A missed question comes back for review (see Review).
 
@@ -373,7 +393,7 @@ Ten designs that look fine and pass a normal day, but each has one flaw a test e
 
 ## Story mode
 
-**From 100 users to 100 million** grows one link shortener over eight chapters: a launch weekend, the first article, hot links, a million users, a lost Region, European customers, a viral week and a hundred million users. Home shows the chapter map and where to continue; the **Story** page lists every chapter.
+**From 100 users to 100 million** grows one link shortener over eight chapters: a launch weekend, the first article, hot links, a million users, a lost Region, European customers, a viral week and a hundred million users. The **Story** page (in Learn) shows one chapter at a time with its system; **Drag to grow it** moves through the chapters. A chapter you have not reached shows a drawing of its size, marked as not a solution.
 
 - A chapter opens when you solve the one before, and starts from your own design of it: what you built carries forward, weak spots included.
 - A short lesson comes before each chapter, and a game day after it.
@@ -381,9 +401,9 @@ Ten designs that look fine and pass a normal day, but each has one flaw a test e
 
 ## Game days
 
-A game day puts you on call. Pick a drill on the **Game days** page (from **Replays**, or the command palette), read the briefing and start the shift.
+A game day puts you on call. Pick a drill on the **Game days** page (in Learn), read the briefing and start the shift.
 
-- Something fails at a moment you don't know. The dashboard charts the error rate, p95 and requests as the clock runs, with each kind of card's busiest card; **Alerts** fire when a metric crosses its line.
+- Something fails at a moment you don't know. **The system you look after** shows it as it happens; the dashboard charts the error rate, p95 and requests as the clock runs, with each kind of part's busiest one; **Alerts** fire when a metric crosses its line.
 - The **runbook** says what to look at and what each action does. **Mitigations** are the actions on offer: roll back, restart, fail over, switch to a fallback, add instances, shed traffic. Some don't help.
 - Pause whenever you like, and run at 1× to 8×. An action takes effect from the second you take it.
 - At the end you get a score out of 100 (time to act 25, time to recover 35, failed or turned-away requests 30, cost 10) and a timeline: when the incident started, the alerts, your actions and the recovery. Past plays replay exactly.
@@ -396,7 +416,7 @@ Every Guide entry and pattern ends with three quiz questions, and every lesson h
 - Each time you get it right in review, it comes back later: after 1, then 3, then 7, then 21 days. Right again after the 21-day gap, and it leaves the queue.
 - If you get it wrong in review, it starts over and is due the next day.
 
-When questions are due, Home shows a **Due for review** card. Open it, or open **Review** from the command palette, and work through the questions one by one with **Next question** and **Finish**. Questions with the most misses come first. On a day with nothing due, the page says "Nothing to review today".
+When questions are due, Home and Learn show **Due for review**. Open it and work through the questions one by one with **Next question** and **Finish**. Questions with the most misses come first. On a day with nothing due, the page says "Nothing to review today".
 
 ## Progress
 
@@ -404,7 +424,8 @@ The **Progress** page has three tabs. The tab you pick is kept in the page's add
 
 **Overview**, for the built-in problems:
 
-- A card per track (**Core**, **AI systems**, **Data engineering**) with how many problems you have solved, a picture with a block per solved problem, and the count solved at each difficulty.
+- **Your city**: every problem has a plot, and solving it puts up a building. Harder problems give taller buildings; orange ones are due again. Point at one to see its name, and press it to open the problem. **The same as a list** says it all in words.
+- **Problem sets**: how many you have solved in each track, and at each difficulty.
 - **Cost challenges**: a coin for each challenge you have passed, out of all of them; your streak; and how many estimation drills you have done ("12 of 416 estimations done").
 - **Strongest and weakest tags**: the topics where you have solved the largest and smallest share of problems (only topics with at least three problems).
 
@@ -494,14 +515,15 @@ The list on the left opens one section at a time: **Appearance**, **Canvas**, **
 
 - **Theme**: **Paper** (light), **Ink** (dark), **Blueprint** (dark), or **System**, which uses Paper or Ink to match your system.
 - **Contrast**: **Normal** or **High**. High contrast uses stronger text, borders and focus rings.
-- **Motion**: **Full**, **Reduced** or **Off**. Full follows your system's reduce-motion setting. Reduced shows still frames, and connections show request counters instead of moving dots. Off also stops every animated scene.
-- **Systems open in**: **Edit · 2D**, **Watch · Iso**, or **Remember per screen**.
+- **Motion**: **Full**, **Reduced** or **Off**. Full follows your system's reduce-motion setting. With the other two nothing moves: every picture stands still, and a run writes its requests a second on the connections.
+- **Systems open in**: **2D**, **Iso** or **The last one used**.
 
 **Canvas**
 
 - **Snap to grid**: on or off.
 - **Connection labels**: **Always**, **On hover** or **Never**.
-- **Load on cards**: the bars and busy percentage while a run plays, on or off.
+- **Check while you edit**: see [Check while you edit](#check-while-you-edit). On or off.
+- **Load on cards**: the bars and busy percentage, on or off.
 - **Packet density**: **Few**, **Normal** or **Many** moving requests.
 
 **Simulation**

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { contentLang, pick } from "@/lib/lang";
 import { useProgress } from "@/lib/queries";
 import { useProblemMode, type Results } from "@/solve/problem/context";
+import { RunAnnouncer } from "@/solve/run/RunControls";
 
 export function ResultsHeader({ results }: { results: Results }) {
   const { t, i18n } = useTranslation();
@@ -18,6 +19,7 @@ export function ResultsHeader({ results }: { results: Results }) {
   const s = mode?.brief.summary;
   return (
     <header className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 py-4">
+      <RunAnnouncer />
       <div className="min-w-[220px] flex-1">
         <p className="truncate text-[13px] text-muted-foreground">{s && pick(contentLang(i18n.language), s.title_en, s.title_es, s.title_pt)}</p>
         <h1 className="text-xl leading-tight" data-testid="results-heading">
