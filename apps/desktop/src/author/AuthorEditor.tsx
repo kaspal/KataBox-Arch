@@ -24,7 +24,7 @@ const SELECT = "h-9 rounded-md border border-line bg-background px-2 text-sm";
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section aria-labelledby={id} className="flex flex-col gap-3 rounded-xl border bg-card p-4">
+    <section aria-labelledby={id} className="panel flex flex-col gap-3 p-4">
       <h2 id={id} className="font-display text-xl font-semibold">
         {title}
       </h2>

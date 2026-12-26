@@ -61,7 +61,7 @@ function Flow({ flow, registry }: { flow: DecideFlow; registry: Registry }) {
         </ol>
       )}
       {question && (
-        <section className="space-y-3 rounded-xl border bg-card p-5" aria-labelledby="decide-q" data-testid="decide-question">
+        <section className="panel space-y-3 p-5" aria-labelledby="decide-q" data-testid="decide-question">
           <h2 id="decide-q" className="text-xl font-semibold">
             {L(question.text, question.text_es, question.text_pt)}
           </h2>
@@ -77,7 +77,7 @@ function Flow({ flow, registry }: { flow: DecideFlow; registry: Registry }) {
       )}
       </div>
       {result && last && (
-        <section className="space-y-3 rounded-xl border bg-card p-5" aria-labelledby="decide-r" data-testid="decide-result">
+        <section className="panel space-y-3 p-5" aria-labelledby="decide-r" data-testid="decide-result">
           <AnswerScene kind={result} />
           <h2 id="decide-r" className="text-xs font-semibold tracking-wide uppercase">
             {t("decide.result")}
@@ -128,7 +128,7 @@ function ProblemsUsing({ kind }: { kind: string }) {
       <ul className="flex flex-wrap gap-2">
         {list.map((p) => (
           <li key={p.id}>
-            <Link to="/problems/$id" params={{ id: p.id }} className="inline-flex items-center gap-2 rounded-xl border bg-background py-1 pr-3 pl-1 text-sm hover:border-primary">
+            <Link to="/problems/$id" params={{ id: p.id }} className="well inline-flex items-center gap-2 py-1 pr-3 pl-1 text-sm hover:border-primary">
               <ChipGlyph kind={chipKind(p.pieces, kind)} />
               {loc.title(p)}
             </Link>
@@ -213,7 +213,7 @@ export function GlossaryPage() {
       {terms.length === 0 ? (
         <p className="text-muted-foreground">{t("guide.noMatch")}</p>
       ) : (
-        <dl className="divide-y rounded-xl border bg-card" data-testid="glossary">
+        <dl className="panel divide-y" data-testid="glossary">
           {terms.map(({ g, term, def }) => (
             <div
               key={g.id}

@@ -35,7 +35,7 @@ function Tile({ g }: { g: GuideSummary; registry: Registry }) {
       <Link
         to="/guide/$kind"
         params={{ kind: g.kind }}
-        className="flex items-center gap-3 rounded-xl border bg-card p-3 transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-ring"
+        className="panel flex items-center gap-3 p-3 transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-ring"
         data-testid="guide-tile"
       >
         <KindShape kind={g.kind} />
@@ -106,7 +106,7 @@ export function GuideIndex() {
         {t("guide.subtitle", { read, total: all.length })}
       </p>
       {!needle && (
-        <section className="grid items-center gap-x-6 gap-y-3 rounded-xl border bg-card p-4 lg:grid-cols-[1fr_1.1fr]" aria-labelledby="start-here" data-testid="start-here">
+        <section className="panel grid items-center gap-x-6 gap-y-3 p-4 lg:grid-cols-[1fr_1.1fr]" aria-labelledby="start-here" data-testid="start-here">
           <div className="space-y-3">
             <h2 id="start-here" className="font-display text-xl">
               {t("guide.startHere")}

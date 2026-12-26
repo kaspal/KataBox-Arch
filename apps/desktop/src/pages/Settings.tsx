@@ -57,7 +57,7 @@ function Section({ id, title, labels, children }: { id: SectionId; title: string
   const q = useContext(QueryContext);
   if (!matches(q, title, ...labels)) return null;
   return (
-    <section id={`settings-${id}`} aria-labelledby={`settings-${id}-h`} className="space-y-5 rounded-xl border bg-card p-6" data-testid={`settings-${id}`}>
+    <section id={`settings-${id}`} aria-labelledby={`settings-${id}-h`} className="panel space-y-5 p-6" data-testid={`settings-${id}`}>
       <h2 id={`settings-${id}-h`} className="font-display text-xl font-bold">
         {title}
       </h2>

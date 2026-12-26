@@ -37,7 +37,7 @@ function NewDraft() {
     }
   }
   return (
-    <form onSubmit={create} className="flex flex-col gap-2 rounded-xl border bg-card p-4" aria-labelledby="author-new">
+    <form onSubmit={create} className="panel flex flex-col gap-2 p-4" aria-labelledby="author-new">
       <h2 id="author-new" className="font-display text-xl font-semibold">
         {t("author.new.title")}
       </h2>
@@ -85,7 +85,7 @@ function ExportForm({ ids, onDone }: { ids: string[]; onDone: (msg: string) => v
     }
   }
   return (
-    <form onSubmit={exportPack} className="flex flex-col gap-3 rounded-xl border bg-card p-4" aria-labelledby="author-export">
+    <form onSubmit={exportPack} className="panel flex flex-col gap-3 p-4" aria-labelledby="author-export">
       <h2 id="author-export" className="font-display text-xl font-semibold">
         {t("author.export.title", { count: ids.length })}
       </h2>
@@ -141,7 +141,7 @@ export function AuthorPage() {
               const title = (es ? d.title_es || d.title : d.title || d.title_es) || d.id;
               const designs = d.has_reference && d.has_naive;
               return (
-                <li key={d.id} className="flex flex-wrap items-center gap-3 rounded-xl border bg-card p-3" data-testid="author-draft">
+                <li key={d.id} className="panel flex flex-wrap items-center gap-3 p-3" data-testid="author-draft">
                   <input
                     type="checkbox"
                     className="size-4"

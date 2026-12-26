@@ -412,7 +412,7 @@ export function ProblemsPage() {
       </div>
       {problems.isLoading && <Skeleton className="h-40 w-full" />}
       <div role="tabpanel" id="track-panel" aria-labelledby={`track-tab-${track}`}>
-      <ul className="divide-y rounded-xl border bg-card" data-testid="problem-list">
+      <ul className="panel divide-y" data-testid="problem-list">
         {shown.map((p, i) => (
           <Fragment key={p.id}>
           {/* H6: Set headings on the Core tab (built-in problems, in set order). */}

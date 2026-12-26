@@ -35,7 +35,7 @@ export function FlawsPage() {
       <p className="mb-6 text-sm" data-testid="flaws-progress">
         {t("flaws.progress", { solved, total: flaws.data.length })}
       </p>
-      <ul className="divide-y rounded-xl border bg-card" data-testid="flaw-list">
+      <ul className="panel divide-y" data-testid="flaw-list">
         {flaws.data.map((f) => (
           <li key={f.id}>
             <Link

@@ -55,7 +55,7 @@ export function PatternsIndex() {
             <Link
               to="/patterns/$id"
               params={{ id: p.id }}
-              className="flex h-full flex-col gap-3 rounded-xl border bg-card p-3 transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-ring"
+              className="panel flex h-full flex-col gap-3 p-3 transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-ring"
               data-testid="pattern-card"
             >
               <DesignThumb design={p.template} registry={registry.data} label={es ? p.title_es : p.title} />
@@ -81,7 +81,7 @@ export function PatternsIndex() {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="space-y-3 rounded-xl border bg-card p-5">
+    <section className="panel space-y-3 p-5">
       <h2 className="font-display text-2xl font-semibold">{title}</h2>
       {children}
     </section>
@@ -154,7 +154,7 @@ function Pattern({ page, registry }: { page: PatternPageData; registry: Registry
             <p className="text-sm text-muted-foreground">{t("patterns.templateHint")}</p>
           </Section>
           <div className="grid gap-6 sm:grid-cols-2">
-            <section className="space-y-2 rounded-xl border bg-card p-5">
+            <section className="panel space-y-2 p-5">
               <h2 className="font-semibold text-green">{t("guide.gains")}</h2>
               <ul className="space-y-2 text-sm">
                 {L(e.gains, e.gains_es).map((s) => (
@@ -165,7 +165,7 @@ function Pattern({ page, registry }: { page: PatternPageData; registry: Registry
                 ))}
               </ul>
             </section>
-            <section className="space-y-2 rounded-xl border bg-card p-5">
+            <section className="panel space-y-2 p-5">
               <h2 className="font-semibold text-destructive">{t("guide.costs")}</h2>
               <ul className="space-y-2 text-sm">
                 {L(e.costs, e.costs_es).map((s) => (
@@ -179,7 +179,7 @@ function Pattern({ page, registry }: { page: PatternPageData; registry: Registry
           </div>
         </div>
         <aside className="space-y-6">
-          <section className="space-y-2 rounded-xl border bg-card p-5">
+          <section className="panel space-y-2 p-5">
             <h2 className="font-semibold text-green">{t("guide.useWhen")}</h2>
             <ul className="space-y-2 text-sm">
               {L(e.use_when, e.use_when_es).map((s) => (
@@ -190,11 +190,11 @@ function Pattern({ page, registry }: { page: PatternPageData; registry: Registry
               ))}
             </ul>
           </section>
-          <section className="space-y-2 rounded-xl border bg-card p-5" data-testid="pattern-sim">
+          <section className="panel space-y-2 p-5" data-testid="pattern-sim">
             <h2 className="text-xs font-semibold tracking-wide uppercase">{t("guide.inSimulator")}</h2>
             <p className="text-sm">{L(e.in_simulator, e.in_simulator_es)}</p>
           </section>
-          <section className="space-y-2 rounded-xl border bg-card p-5">
+          <section className="panel space-y-2 p-5">
             <h2 className="text-xs font-semibold tracking-wide uppercase">{t("patterns.builtFrom")}</h2>
             <ul className="flex flex-wrap gap-2">
               {e.kinds.map((k) => {
@@ -211,7 +211,7 @@ function Pattern({ page, registry }: { page: PatternPageData; registry: Registry
             </ul>
           </section>
           {(e.practice ?? []).length > 0 && (
-            <section className="space-y-2 rounded-xl border bg-card p-5">
+            <section className="panel space-y-2 p-5">
               <h2 className="text-xs font-semibold tracking-wide uppercase">{t("guide.practice")}</h2>
               <ul className="divide-y">
                 {(e.practice ?? []).map((pid) => {

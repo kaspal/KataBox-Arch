@@ -123,7 +123,7 @@ function StudentAssignment({ v }: { v: AssignmentView }) {
       if (out) setNotice(t("classroom.handin.saved", { path: out[0], count: out[1] }));
     });
   return (
-    <li className="flex flex-col gap-3 rounded-xl border bg-card p-4" data-testid="class-assignment">
+    <li className="panel flex flex-col gap-3 p-4" data-testid="class-assignment">
       <Head v={v} />
       <Items items={v.items} />
       {(v.assignment.lessons?.length ?? 0) > 0 && (
@@ -255,7 +255,7 @@ function NewAssignment() {
     });
   return (
     <form
-      className="flex flex-col gap-3 rounded-xl border bg-card p-4"
+      className="panel flex flex-col gap-3 p-4"
       aria-labelledby="class-new"
       onSubmit={(e) => {
         e.preventDefault();
@@ -401,7 +401,7 @@ function TeacherAssignment({ v }: { v: AssignmentView }) {
   const [imports, setImports] = useState<HandInImport[]>([]);
   const id = v.assignment.id;
   return (
-    <li className="flex flex-col gap-3 rounded-xl border bg-card p-4" data-testid="class-assignment">
+    <li className="panel flex flex-col gap-3 p-4" data-testid="class-assignment">
       <Head v={v} />
       <Items items={v.items} />
       <div className="flex flex-wrap gap-2 border-t pt-3">

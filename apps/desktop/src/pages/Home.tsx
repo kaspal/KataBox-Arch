@@ -40,7 +40,7 @@ function TourOffer() {
   };
   const title = pick(contentLang(i18n.language), tour.title, tour.title_es, tour.title_pt);
   return (
-    <section className="flex flex-wrap items-center justify-between gap-4 rounded-xl border bg-card p-4" aria-labelledby="tour-offer-title" data-testid="tour-offer">
+    <section className="panel flex flex-wrap items-center justify-between gap-4 p-4" aria-labelledby="tour-offer-title" data-testid="tour-offer">
       <div className="space-y-1">
         <h2 id="tour-offer-title" className="font-semibold">
           {t("home.tourTitle")}
@@ -80,7 +80,7 @@ function DueForReview() {
   return (
     <Link
       to="/review"
-      className="flex flex-col gap-1 rounded-xl border bg-card p-4 shadow-[0_1px_0_var(--desk)] hover:bg-accent/50"
+      className="panel flex flex-col gap-1 p-4 shadow-[0_1px_0_var(--desk)] hover:bg-accent/50"
       data-testid="home-review"
     >
       <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("home.dueForReview")}</span>
@@ -107,7 +107,7 @@ function PathNext() {
   return (
     <ItemLink
       item={item}
-      className="flex items-center gap-4 rounded-xl border bg-card p-4 shadow-[0_1px_0_var(--desk)] hover:bg-accent/50"
+      className="panel flex items-center gap-4 p-4 shadow-[0_1px_0_var(--desk)] hover:bg-accent/50"
       testId="home-path-next"
     >
       {pieces && pieces.length > 0 && <ProblemScene pieces={pieces} />}
@@ -143,7 +143,7 @@ function PracticeCards() {
     <Link
       to="/problems/$id"
       params={{ id: p.id }}
-      className="flex items-center gap-4 rounded-xl border bg-card p-4 shadow-[0_1px_0_var(--desk)] hover:bg-accent/50"
+      className="panel flex items-center gap-4 p-4 shadow-[0_1px_0_var(--desk)] hover:bg-accent/50"
       data-testid={testId}
     >
       {scene && p.pieces.length > 0 && <ProblemScene pieces={p.pieces} />}
@@ -184,7 +184,7 @@ function DailyCard() {
   const total = 1 + (k.twist ? 1 : 0) + (k.drill ? 1 : 0);
   const done = (k.problem.done ? 1 : 0) + (k.twist?.done ? 1 : 0) + (k.drill?.done ? 1 : 0);
   return (
-    <Link to="/daily" className="flex items-center gap-4 rounded-xl border bg-card p-4 shadow-[0_1px_0_var(--desk)] hover:bg-accent/50" data-testid="home-daily">
+    <Link to="/daily" className="panel flex items-center gap-4 p-4 shadow-[0_1px_0_var(--desk)] hover:bg-accent/50" data-testid="home-daily">
       <CalendarCheck aria-hidden className="size-8 shrink-0 text-primary" />
       <span className="flex min-w-0 flex-col gap-1">
         <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("home.dailyTitle")}</span>
@@ -207,7 +207,7 @@ function EstimateCard() {
     <Link
       to="/estimate"
       search={{}}
-      className="flex items-center gap-4 rounded-xl border bg-card p-4 shadow-[0_1px_0_var(--desk)] hover:bg-accent/50"
+      className="panel flex items-center gap-4 p-4 shadow-[0_1px_0_var(--desk)] hover:bg-accent/50"
       data-testid="home-estimate"
     >
       <Ruler aria-hidden className="size-8 shrink-0 text-primary" />
@@ -239,7 +239,7 @@ function StreakCard({ streak }: { streak: number }) {
   const { t } = useTranslation();
   const lit = Math.min(7, Math.max(0, streak));
   return (
-    <div className="flex flex-col items-center justify-center gap-2 rounded-xl border bg-card p-4 text-center shadow-[0_1px_0_var(--desk)]" data-testid="home-streak">
+    <div className="panel flex flex-col items-center justify-center gap-2 p-4 text-center shadow-[0_1px_0_var(--desk)]" data-testid="home-streak">
       <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("home.streakTitle")}</span>
       <span className="sr-only">{t("home.streak", { count: streak })}</span>
       <span aria-hidden className="font-mono text-[34px] font-extrabold leading-none tabular-nums">
@@ -265,7 +265,7 @@ function HeroScene() {
   const alts = useMemo(() => [t("home.hero.normal"), t("home.hero.failure"), t("home.hero.scaled")] as const, [t]);
   const scene = useMemo(() => heroScene(step, alts), [step, alts]);
   return (
-    <div className="relative hidden aspect-[16/10] overflow-hidden rounded-2xl border bg-card lg:block" data-testid="home-hero-scene">
+    <div className="panel relative hidden aspect-[16/10] overflow-hidden lg:block" data-testid="home-hero-scene">
       <span className="absolute left-4 top-3 z-10 rounded-full border-[1.5px] border-ol bg-chip px-2.5 py-0.5 font-mono text-xs" aria-live="polite">
         {alts[step]}
       </span>
@@ -321,7 +321,7 @@ export function Home() {
         </h2>
         {recents.isLoading && <Skeleton className="h-28 w-full" />}
         {recents.data?.length === 0 && (
-          <div className="rounded-xl border border-dashed bg-card px-6 py-10 text-center text-muted-foreground">
+          <div className="panel border-dashed px-6 py-10 text-center text-muted-foreground">
             {t("home.noRecent")}
           </div>
         )}
@@ -329,7 +329,7 @@ export function Home() {
           {(recents.data ?? []).map((r) => (
             <li
               key={r.path}
-              className="flex flex-col gap-3 rounded-xl border bg-card p-4 shadow-[0_1px_0_var(--desk)] data-[missing=true]:opacity-70"
+              className="panel flex flex-col gap-3 p-4 shadow-[0_1px_0_var(--desk)] data-[missing=true]:opacity-70"
               data-missing={!r.exists}
               data-testid="recent-file"
             >

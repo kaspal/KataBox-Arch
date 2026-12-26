@@ -5,20 +5,21 @@
  * terracotta-ink, green, amber-ink, destructive. Fill-only (never text): terracotta, amber and
  * the family top/base/side shades. Family fills are always outlined in --ol; their mark shade
  * is the one for glyphs and small graphics (>= 3:1). Values from the approved mockups; Paper's text
- * shades are darkened where the reference fell under 4.5:1. Text never sits on the desk. */
+ * shades are darkened where the reference fell under 4.5:1. The 1.0 look (V2):
+ * panels have no line but a soft shadow; `card-line` gives them one in high contrast. */
 
 :root,
 [data-theme="paper"] {
   color-scheme: light;
 
-  --radius: 0.75rem;
+  --radius: 0.875rem;
   --font-size-ui: 0.875rem;
 
   /* Stage surfaces and roles (the approved mockups). */
-  --bg: #f6f1e7;
-  --panel: #fffaf1;
-  --panel2: #fbf6ec;
-  --line: #e2d8c4;
+  --bg: #f5efe3;
+  --panel: #fffdf8;
+  --panel2: #f3ebdc;
+  --line: #e9dfcc;
   --chip: #ffffff;
   --ol: #26231f;
   --accent-soft: #dbe9fb;
@@ -29,34 +30,34 @@
   --stage-accent-ink: #ffffff;
 
   /* App roles (shadcn names), mapped onto the stage palette. */
-  --desk: #efe7d8;
-  --background: #f6f1e7;
-  --card: #fffaf1;
-  --popover: #fffaf1;
-  --canvas: #fbf6ec;
+  --desk: #f5efe3;
+  --background: #f5efe3;
+  --card: #fffdf8;
+  --popover: #fffdf8;
+  --canvas: #fffaf1;
   --canvas-dot: #e0d5bf;
-  --muted: #fbf6ec;
-  --accent: #f1e9d9;
+  --muted: #f3ebdc;
+  --accent: #efe5d3;
   --foreground: #26231f;
   --card-foreground: #26231f;
   --popover-foreground: #26231f;
   --accent-foreground: #26231f;
-  --secondary: #fbf6ec;
+  --secondary: #efe5d3;
   --secondary-foreground: #26231f;
   --muted-foreground: #625c50;
-  --border: #e2d8c4;
-  --input: #e2d8c4;
+  --border: #e6dbc6;
+  --input: #e2d6bf;
   --ring: #2a64bd;
   --primary: #2a64bd;
   --primary-foreground: #ffffff;
-  --primary-ink: #2a62b8;
+  --primary-ink: #2459ac;
   --terracotta: #e07f44;
-  --terracotta-ink: #a8481c;
-  --green: #1f7340;
+  --terracotta-ink: #96400f;
+  --green: #1c693a;
   --amber: #d98a0b;
   --amber-base: #c98535;
-  --amber-ink: #8a5a00;
-  --destructive: #c0392a;
+  --amber-ink: #7f5200;
+  --destructive: #b23a2a;
   --destructive-foreground: #ffffff;
 
   /* Families (D3): top, base, side for fills (always outlined in --ol); mark for glyphs (>= 3:1). */
@@ -125,6 +126,14 @@
   --req-6: #6b6b12;
   --dev-badge: #a8481c;
   --dev-badge-foreground: #ffffff;
+  --rail: #fffaf1;
+  --nav-on: #dbe9fb;
+  --nav-on-ink: #1f4f97;
+  --control: #efe5d3;
+  --control-hover: #e6dac3;
+  --card-line: transparent;
+  --card-shadow: 0 10px 26px rgb(90 66 28 / 0.14);
+  --float-shadow: 0 14px 44px rgb(90 66 28 / 0.22);
 }
 
 [data-theme="ink"] {
@@ -132,10 +141,10 @@
   --on-fam: #16171a;
 
   /* Stage surfaces and roles (the approved mockups). */
-  --bg: #141518;
-  --panel: #1c1e22;
-  --panel2: #18191d;
-  --line: #33363d;
+  --bg: #121317;
+  --panel: #1c1e23;
+  --panel2: #24272d;
+  --line: #2e3138;
   --chip: #232529;
   --ol: #efe9dc;
   --accent-soft: #1d3150;
@@ -146,27 +155,27 @@
   --stage-accent-ink: #0b0d10;
 
   /* App roles (shadcn names), mapped onto the stage palette. */
-  --desk: #0e0f11;
-  --background: #141518;
-  --card: #1c1e22;
-  --popover: #1c1e22;
-  --canvas: #18191d;
-  --canvas-dot: #2c2f35;
-  --muted: #18191d;
-  --accent: #24262b;
+  --desk: #121317;
+  --background: #121317;
+  --card: #1c1e23;
+  --popover: #1f2127;
+  --canvas: #17181c;
+  --canvas-dot: #2a2d34;
+  --muted: #24272d;
+  --accent: #2b2e36;
   --foreground: #f3eee4;
   --card-foreground: #f3eee4;
   --popover-foreground: #f3eee4;
   --accent-foreground: #f3eee4;
-  --secondary: #18191d;
+  --secondary: #2b2e36;
   --secondary-foreground: #f3eee4;
-  --muted-foreground: #aaa396;
-  --border: #33363d;
-  --input: #33363d;
+  --muted-foreground: #b0a99c;
+  --border: #30333b;
+  --input: #3a3e47;
   --ring: #6aa8ff;
   --primary: #6aa8ff;
   --primary-foreground: #0b0d10;
-  --primary-ink: #6aa8ff;
+  --primary-ink: #8fbdff;
   --terracotta: #ffa25c;
   --terracotta-ink: #ffa25c;
   --green: #4fe08a;
@@ -239,6 +248,14 @@
   --req-6: #cfcf6a;
   --dev-badge: #ffa25c;
   --dev-badge-foreground: #0b0d10;
+  --rail: #17181c;
+  --nav-on: #26324a;
+  --nav-on-ink: #b9d5ff;
+  --control: #2b2e36;
+  --control-hover: #363a44;
+  --card-line: transparent;
+  --card-shadow: 0 10px 26px rgb(0 0 0 / 0.28);
+  --float-shadow: 0 16px 48px rgb(0 0 0 / 0.5);
 }
 
 [data-theme="blueprint"] {
@@ -248,7 +265,7 @@
   /* Stage surfaces and roles (the approved mockups). */
   --bg: #0b1730;
   --panel: #0f1f3d;
-  --panel2: #0d1b36;
+  --panel2: #13264a;
   --line: #203a66;
   --chip: #13264a;
   --ol: #8fd3ff;
@@ -260,21 +277,21 @@
   --stage-accent-ink: #04121f;
 
   /* App roles (shadcn names), mapped onto the stage palette. */
-  --desk: #081227;
+  --desk: #0b1730;
   --background: #0b1730;
   --card: #0f1f3d;
   --popover: #0f1f3d;
   --canvas: #0d1b36;
   --canvas-dot: #18315c;
-  --muted: #0d1b36;
-  --accent: #16294d;
+  --muted: #13264a;
+  --accent: #19305a;
   --foreground: #e4eeff;
   --card-foreground: #e4eeff;
   --popover-foreground: #e4eeff;
   --accent-foreground: #e4eeff;
-  --secondary: #0d1b36;
+  --secondary: #19305a;
   --secondary-foreground: #e4eeff;
-  --muted-foreground: #8ea6cc;
+  --muted-foreground: #a0b5d8;
   --border: #203a66;
   --input: #203a66;
   --ring: #4cc9ff;
@@ -353,11 +370,19 @@
   --req-6: #cfcf6a;
   --dev-badge: #ffb15c;
   --dev-badge-foreground: #04121f;
+  --rail: #0d1b36;
+  --nav-on: #123a5c;
+  --nav-on-ink: #bfe8ff;
+  --control: #19305a;
+  --control-hover: #22407a;
+  --card-line: #203a66;
+  --card-shadow: 0 10px 26px rgb(0 0 0 / 0.3);
+  --float-shadow: 0 16px 48px rgb(0 0 0 / 0.5);
 }
 
 /* High contrast (ui.contrast = high). Placed after .dark so `.hc` and `.dark.hc` win. */
 .hc {
-  --desk: #e8e8e8;
+  --desk: #ffffff;
   --background: #ffffff;
   --card: #ffffff;
   --popover: #ffffff;
@@ -395,6 +420,15 @@
   --note-foreground: #000000;
   --note-border: #26302b;
   --zone-line: #26302b;
+  --secondary: #eaeaea;
+  --rail: #ffffff;
+  --nav-on: #0b3e6e;
+  --nav-on-ink: #ffffff;
+  --control: #ffffff;
+  --control-hover: #eaeaea;
+  --card-line: #26302b;
+  --card-shadow: none;
+  --float-shadow: none;
 }
 
 .dark.hc {
@@ -437,4 +471,13 @@
   --note-foreground: #ffffff;
   --note-border: #a4a9a5;
   --zone-line: #a4a9a5;
+  --secondary: #1c1f1d;
+  --rail: #000000;
+  --nav-on: #9cc3ee;
+  --nav-on-ink: #000000;
+  --control: #0e100f;
+  --control-hover: #1c1f1d;
+  --card-line: #a4a9a5;
+  --card-shadow: none;
+  --float-shadow: none;
 }

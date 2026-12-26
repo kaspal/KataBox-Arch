@@ -87,7 +87,7 @@ export function BadgesSection() {
   if (!badges.data || badges.data.length === 0) return null;
   const earned = badges.data.filter((b) => b.earned).length;
   return (
-    <section className="space-y-3 rounded-xl border bg-card p-5" aria-labelledby="progress-badges" data-testid="progress-badges">
+    <section className="panel space-y-3 p-5" aria-labelledby="progress-badges" data-testid="progress-badges">
       <div className="flex items-baseline justify-between">
         <h2 id="progress-badges" className="flex items-center gap-2 font-semibold">
           <Award aria-hidden className="size-4" />

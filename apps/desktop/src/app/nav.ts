@@ -1,5 +1,5 @@
-// The left navigation (matches the Home mockup). Settings sits at the bottom of the rail.
-import { BarChart3, BookOpen, Home, LayoutGrid, List, PlayCircle, Settings, type LucideIcon } from "lucide-react";
+// The left navigation (icons with words, D7). Settings sits at the bottom of the rail.
+import { BookOpen, ChartColumn, CirclePlay, House, LayoutGrid, List, SlidersHorizontal, type LucideIcon } from "lucide-react";
 
 export type NavItem = {
   to: "/" | "/problems" | "/sandbox" | "/guide" | "/samples" | "/progress" | "/settings";
@@ -15,12 +15,12 @@ export type NavItem = {
 };
 
 export const NAV: NavItem[] = [
-  { to: "/", labelKey: "nav.home", icon: Home },
+  { to: "/", labelKey: "nav.home", icon: House },
   { to: "/problems", labelKey: "nav.problems", icon: List },
   { to: "/sandbox", labelKey: "nav.sandbox", icon: LayoutGrid },
   { to: "/guide", labelKey: "nav.guide", icon: BookOpen },
-  { to: "/samples", labelKey: "nav.samples", icon: PlayCircle },
-  { to: "/progress", labelKey: "nav.progress", icon: BarChart3 },
+  { to: "/samples", labelKey: "nav.samples", icon: CirclePlay },
+  { to: "/progress", labelKey: "nav.progress", icon: ChartColumn },
 ];
 
-export const SETTINGS_NAV: NavItem = { to: "/settings", labelKey: "nav.settings", icon: Settings };
+export const SETTINGS_NAV: NavItem = { to: "/settings", labelKey: "nav.settings", icon: SlidersHorizontal };

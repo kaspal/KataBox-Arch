@@ -70,7 +70,7 @@ export function NumbersDeck() {
     setAt((i) => i + 1);
   };
   return (
-    <section aria-labelledby="numbers-deck-title" className="space-y-3 rounded-xl border bg-card p-5" data-testid="numbers-deck">
+    <section aria-labelledby="numbers-deck-title" className="panel space-y-3 p-5" data-testid="numbers-deck">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="numbers-deck-title" className="flex items-center gap-2 font-display text-2xl font-semibold">
           <Hash aria-hidden className="size-5 text-primary" />

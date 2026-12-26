@@ -227,7 +227,7 @@ function Entry({ page, registry }: { page: GuidePage; registry: Registry }) {
       </header>
 
       {playing && concept.data && (
-        <section className="h-[38rem] overflow-hidden rounded-xl border bg-card" aria-label={t("guide.conceptCard")} data-testid="concept-player">
+        <section className="panel h-[38rem] overflow-hidden" aria-label={t("guide.conceptCard")} data-testid="concept-player">
           <Player
             story={{
               title: pick(contentLang(i18n.language), concept.data.def.title, concept.data.def.title_es, concept.data.def.title_pt),
@@ -262,7 +262,7 @@ function Entry({ page, registry }: { page: GuidePage; registry: Registry }) {
             <Markdown>{L(page.md_en, page.md_es)}</Markdown>
           </Card>
           <div className="grid gap-6 sm:grid-cols-2">
-            <section className="space-y-2 rounded-xl border bg-card p-5" aria-labelledby="use-when">
+            <section className="panel space-y-2 p-5" aria-labelledby="use-when">
               <h2 id="use-when" className="font-semibold text-green">
                 {t("guide.useWhen")}
               </h2>
@@ -275,7 +275,7 @@ function Entry({ page, registry }: { page: GuidePage; registry: Registry }) {
                 ))}
               </ul>
             </section>
-            <section className="space-y-2 rounded-xl border bg-card p-5" aria-labelledby="skip-when">
+            <section className="panel space-y-2 p-5" aria-labelledby="skip-when">
               <h2 id="skip-when" className="font-semibold text-destructive">
                 {t("guide.skipWhen")}
               </h2>
@@ -358,7 +358,7 @@ function Entry({ page, registry }: { page: GuidePage; registry: Registry }) {
 
         <aside className="space-y-6">
           {concept.data && !playing && (
-            <section className="space-y-3 rounded-xl border bg-card p-5" aria-labelledby="concept-card" data-testid="concept-card">
+            <section className="panel space-y-3 p-5" aria-labelledby="concept-card" data-testid="concept-card">
               <h2 id="concept-card" className="text-xs font-semibold tracking-wide uppercase">
                 {t("guide.conceptCard")}
               </h2>
@@ -432,7 +432,7 @@ function Entry({ page, registry }: { page: GuidePage; registry: Registry }) {
               </ul>
             </Card>
           )}
-          <section className="space-y-2 rounded-xl border bg-card p-5" aria-labelledby="works-with">
+          <section className="panel space-y-2 p-5" aria-labelledby="works-with">
             <h2 id="works-with" className="text-xs font-semibold tracking-wide uppercase">
               {t("guide.worksWith")}
             </h2>
@@ -450,7 +450,7 @@ function Entry({ page, registry }: { page: GuidePage; registry: Registry }) {
               })}
             </ul>
           </section>
-          <section className="flex gap-3 rounded-xl border bg-card p-5" aria-labelledby="tip" data-testid="interview-tip">
+          <section className="panel flex gap-3 p-5" aria-labelledby="tip" data-testid="interview-tip">
             <Lightbulb aria-hidden className="mt-1 size-5 shrink-0 text-[var(--amber-ink)]" />
             <div>
               <h2 id="tip" className="text-xs font-semibold tracking-wide uppercase">
@@ -459,7 +459,7 @@ function Entry({ page, registry }: { page: GuidePage; registry: Registry }) {
               <p className="font-display text-lg leading-snug">{L(e.interview_tip, e.interview_tip_es)}</p>
             </div>
           </section>
-          <section className="space-y-2 rounded-xl border bg-card p-5 text-sm" aria-labelledby="sources">
+          <section className="panel space-y-2 p-5 text-sm" aria-labelledby="sources">
             <h2 id="sources" className="text-xs font-semibold tracking-wide uppercase">
               {t("guide.sources")}
             </h2>

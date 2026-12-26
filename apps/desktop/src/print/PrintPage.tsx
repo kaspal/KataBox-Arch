@@ -245,7 +245,7 @@ export function PrintPage({ search }: { search: PrintSearch }) {
     <div className="print-doc min-h-full bg-white">
       {acting && (
         <div data-print-overlay className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 print:hidden" data-testid="print-overlay">
-          <div role="status" aria-live="polite" className="flex flex-col items-center gap-3 rounded-xl border bg-card p-6 text-card-foreground shadow-lg">
+          <div role="status" aria-live="polite" className="panel flex flex-col items-center gap-3 p-6 text-card-foreground shadow-lg">
             <span className="size-6 animate-spin rounded-full border-2 border-primary border-t-transparent" aria-hidden />
             <p className="text-sm font-medium">{search.pdf !== undefined ? t("print.preparingPdf") : t("print.preparingHtml")}</p>
             <Button

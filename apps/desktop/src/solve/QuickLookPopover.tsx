@@ -157,7 +157,7 @@ export function QuickLookPopover({
             </span>
           ))}
         </div>
-        <div className="overflow-hidden rounded-xl border border-line bg-canvas" aria-hidden>
+        <div className="well overflow-hidden border-line" aria-hidden>
           <Stage scene={scene} theme={currentTheme()} className="h-28 w-full" />
         </div>
         {children}

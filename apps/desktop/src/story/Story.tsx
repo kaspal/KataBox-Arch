@@ -45,7 +45,7 @@ export function StoryMap({ variant = "home" }: { variant?: "home" | "page" }) {
   const page = variant === "page";
   const progress = t("story.progress", { solved: s.solved, total: s.chapters.length });
   return (
-    <section aria-labelledby="story-map-title" className="flex flex-col gap-3 rounded-xl border bg-card p-4" data-testid={page ? "story-map-page" : "story-map"}>
+    <section aria-labelledby="story-map-title" className="panel flex flex-col gap-3 p-4" data-testid={page ? "story-map-page" : "story-map"}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="story-map-title" className="font-display text-xl font-semibold">
           {page ? t("story.mapTitle") : pick(lang, s.title, s.title_es, s.title_pt)}
@@ -128,7 +128,7 @@ function Chapter({ c }: { c: ChapterView }) {
   const locked = c.status === "locked";
   const art = useMemo(() => chapterScene(c.id), [c.id]);
   return (
-    <li id={`chapter-${c.id}`} className={cn("flex flex-col gap-3 rounded-xl border bg-card p-4", locked && "opacity-80")} data-testid="story-chapter">
+    <li id={`chapter-${c.id}`} className={cn("panel flex flex-col gap-3 p-4", locked && "opacity-80")} data-testid="story-chapter">
       {c.lesson && (
         <Link to="/samples/$id" params={{ id: c.lesson.id }} className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
           <BookOpen aria-hidden className="size-4" />

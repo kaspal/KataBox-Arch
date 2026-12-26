@@ -174,7 +174,7 @@ function Debrief({ id, rubric }: { id: string; rubric: InterviewRubric }) {
   ];
   return (
     <section className="grid gap-6 lg:grid-cols-[18rem_1fr]" aria-labelledby="interview-score" data-testid="interview-debrief">
-      <div className="space-y-4 rounded-xl border bg-card p-5">
+      <div className="panel space-y-4 p-5">
         <h2 id="interview-score" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
           {t("interview.score")}
         </h2>

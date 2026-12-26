@@ -237,7 +237,7 @@ function Callout({ step }: { step: StoryStep }) {
     }
   };
   return (
-    <aside className="absolute right-4 top-4 w-56 rounded-xl border bg-card p-4 shadow-sm" data-testid="callout">
+    <aside className="panel absolute right-4 top-4 w-56 p-4" data-testid="callout">
       <div className="text-sm text-muted-foreground">{t(`player.metric.${c.metric}`)}</div>
       {c.before !== null && c.before !== undefined && (
         <div className="font-mono text-sm text-muted-foreground line-through" aria-label={t("player.before", { v: fmt(c.metric, c.before) })}>
@@ -268,7 +268,7 @@ function LoadCard({ step, design }: { step: StoryStep; design: Design | undefine
   const name = node ? sceneName(t, node) : best.id;
   return (
     <aside
-      className={cn("absolute right-4 w-56 rounded-xl border bg-card p-4 shadow-sm", step.callout ? "top-44" : "top-4")}
+      className={cn("panel absolute right-4 w-56 p-4", step.callout ? "top-44" : "top-4")}
       data-testid="load-card"
       aria-live="off"
     >
@@ -414,7 +414,7 @@ export function Player({
         <Callout step={step} />
         <LoadCard step={step} design={design} />
         <section
-          className="absolute bottom-4 left-4 max-w-lg rounded-xl border bg-card p-4 shadow-sm"
+          className="panel absolute bottom-4 left-4 max-w-lg p-4"
           aria-labelledby="player-step-title"
           data-testid="caption"
         >

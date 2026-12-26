@@ -18,8 +18,8 @@ Components never hard-code a colour.
 
 ## Type
 
-- **Inter** for text.
-- **JetBrains Mono** for headings, numbers, code and chips.
+- **Inter** for headings and text.
+- **JetBrains Mono** for numbers, code and the brand.
 
 Both are bundled (Latin and Latin Extended subsets); the CSP allows no network fonts.
 
@@ -54,12 +54,13 @@ always outlined in ink (`--ol`, at least 3:1), so a shape never depends on its f
 **Status colours** (ok green, warn amber, bad red) always come with an icon or a word: "✕ down", "hot", "93%",
 "PASS". Never colour alone.
 
-## Solid versus flat
+## Panels, wells and buttons
 
-- **Solid** (a fill, a 2 px ink outline and a hard drop shadow in the side colour) is for the few things you act
-  on: primary buttons, the shapes on the stage, cards on the canvas.
-- **Flat** (a hairline border, no drop) is for everything else: panels, tables, chips, inputs, secondary buttons.
-- Text never sits on the desk (the frame around the sheets); only on panels, cards and the page.
+- **Solid** is for the diagram only: its parts have light, depth and a shadow (ADR 0037).
+- **Panels** (`panel`) are rounded boxes with a soft shadow and no line; a box inside a panel is a `well`. High contrast gives
+  both a line (`--card-line`).
+- **Buttons** have a quiet fill (`--control`). The one main action of an area has the accent fill.
+- Pages use the full width beside a slim rail of icons with words.
 
 ## Motion budget
 
@@ -77,4 +78,4 @@ always outlined in ink (`--ol`, at least 3:1), so a shape never depends on its f
 - **Do** draw a component kind with its catalogue shape everywhere (Guide, Problems glyphs, canvas, replays);
   **don't** invent a shape per screen.
 - **Do** use JetBrains Mono for numbers (p95s, costs) so columns line up; **don't** use it for paragraphs.
-- **Do** keep one solid primary action per area; **don't** make every button solid.
+- **Do** keep one main button per area; **don't** fill every button with the accent.

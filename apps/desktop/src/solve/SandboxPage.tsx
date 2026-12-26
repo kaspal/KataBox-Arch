@@ -137,7 +137,7 @@ function Toolbar() {
   const canRedo = useStore(useEditor.temporal, (s) => s.futureStates.length > 0);
   const [snap, setSnap] = useSnap();
   return (
-    <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b bg-background px-4">
+    <header className="flex min-h-16 shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-background px-4 py-2.5">
       {/* R6: the name keeps at least 220 px, with the save state under it (not beside it). */}
       <div className="flex min-w-[220px] flex-1 flex-col justify-center gap-1" data-testid="design-title">
         <h1 className="truncate font-display text-xl font-semibold leading-none" title={name} data-testid="design-name">

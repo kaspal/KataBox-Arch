@@ -187,7 +187,7 @@ export function PacksSettings() {
     }
   };
   return (
-    <section aria-labelledby="settings-packs" className="space-y-4 rounded-xl border bg-card p-6" data-testid="packs-settings">
+    <section aria-labelledby="settings-packs" className="panel space-y-4 p-6" data-testid="packs-settings">
       <h2 id="settings-packs" className="font-display text-2xl font-semibold">
         {t("packs.title")}
       </h2>

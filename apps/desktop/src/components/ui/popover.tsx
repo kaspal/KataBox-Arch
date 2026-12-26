@@ -19,7 +19,7 @@ function PopoverContent({ className, align = "start", sideOffset = 6, ...props }
         align={align}
         sideOffset={sideOffset}
         className={cn(
-          "z-50 w-80 rounded-xl border bg-popover p-3 text-popover-foreground shadow-md outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0",
+          "z-50 w-80 rounded-2xl border border-card-line bg-popover p-4 text-popover-foreground shadow-float outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0",
           className,
         )}
         {...props}

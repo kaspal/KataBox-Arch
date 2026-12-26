@@ -98,7 +98,7 @@ function Overview() {
           if (inTrack.length === 0) return null;
           const solved = inTrack.filter((x) => x.status === "solved").length;
           return (
-            <section key={tr} className="flex flex-col gap-3 rounded-xl border bg-card p-5" aria-labelledby={`progress-${tr}`}>
+            <section key={tr} className="panel flex flex-col gap-3 p-5" aria-labelledby={`progress-${tr}`}>
               <div className="flex items-baseline justify-between">
                 <h2 id={`progress-${tr}`} className="font-semibold">
                   {t(`problems.track.${tr}`)}
@@ -127,7 +127,7 @@ function Overview() {
         })}
       </div>
       <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
-        <section className="space-y-3 rounded-xl border bg-card p-5" aria-labelledby="progress-coins">
+        <section className="panel space-y-3 p-5" aria-labelledby="progress-coins">
           <div className="flex items-baseline justify-between">
             <h2 id="progress-coins" className="font-semibold">
               {t("progress.challengesTitle")}
@@ -158,7 +158,7 @@ function Overview() {
             <EstimationsDone />
           </div>
         </section>
-        <section className="space-y-3 rounded-xl border bg-card p-5" aria-labelledby="progress-tags" data-testid="progress-tags">
+        <section className="panel space-y-3 p-5" aria-labelledby="progress-tags" data-testid="progress-tags">
           <h2 id="progress-tags" className="font-semibold">
             {t("progress.tags")}
           </h2>
@@ -191,7 +191,7 @@ function when(ms: number, lang: string): string {
 
 function HistoryList({ id, title, empty, count, children }: { id: string; title: string; empty: string; count: number; children: React.ReactNode }) {
   return (
-    <section className="space-y-3 rounded-xl border bg-card p-5" aria-labelledby={`history-${id}`} data-testid={`history-${id}`}>
+    <section className="panel space-y-3 p-5" aria-labelledby={`history-${id}`} data-testid={`history-${id}`}>
       <h2 id={`history-${id}`} className="font-semibold">
         {title}
       </h2>
@@ -221,7 +221,7 @@ function HistoryChart({ problemIds, title }: { problemIds: string[]; title: (id:
   const chart = useTradeOff(id);
   if (!id) return null;
   return (
-    <section className="space-y-3 rounded-xl border bg-card p-5" aria-labelledby="history-chart" data-testid="history-chart">
+    <section className="panel space-y-3 p-5" aria-labelledby="history-chart" data-testid="history-chart">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id="history-chart" className="font-semibold">
           {t("tradeoff.historyTitle")}
