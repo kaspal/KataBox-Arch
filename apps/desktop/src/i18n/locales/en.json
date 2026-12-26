@@ -133,7 +133,11 @@
     "later": "Arrives in {{milestone}}",
     "submitProblem": "Open a problem to submit a design",
     "judging": "Judging…",
-    "more": "More: files and editing"
+    "more": "More: files and editing",
+    "parts_one": "{{count}} part",
+    "parts_other": "{{count}} parts",
+    "cost": "${{cost}} a month",
+    "files": "File and editing"
   },
   "canvas": {
     "label": "Canvas",
@@ -180,7 +184,14 @@
     "isoAlt": "The design on the stage: {{count}} components.",
     "isoEmpty": "Add components in Edit · 2D to watch them here.",
     "zoomReset": "Reset the view",
-    "isoZoom": "Zoom the stage"
+    "isoZoom": "Zoom the stage",
+    "alt_one": "The design as a picture: {{count}} part.",
+    "alt_other": "The design as a picture: {{count}} parts.",
+    "hintFlat": "Drag a part to move it. Pick one on the left to add it.",
+    "hintIso": "The same design from the side. You can still move parts.",
+    "hintFlatOnly": "To resize this or write on the canvas, switch to 2D.",
+    "portHint": "Drag to another part to connect them, or click and then pick the part",
+    "isoList": "Everything in the design"
   },
   "wiring": {
     "reason": {
@@ -215,7 +226,7 @@
   "library": {
     "title": "Library",
     "hint": "drag onto canvas",
-    "search": "Search components",
+    "search": "Find a part",
     "searchLabel": "Search the library",
     "noMatch": "No component matches.",
     "meta": "Zones & notes",
@@ -225,7 +236,11 @@
     "watchFor": "Watch for:",
     "dragHint": "Drag the item onto the canvas to add it",
     "openInGuide": "Open in Guide",
-    "open": "» open"
+    "open": "» open",
+    "all": "All",
+    "groups": "Kinds of parts",
+    "fold": "Fold the library",
+    "unfold": "Open the library"
   },
   "inspector": {
     "title": "Inspect",
@@ -274,7 +289,11 @@
       "none": "None",
       "istio": "Istio",
       "linkerd": "Linkerd"
-    }
+    },
+    "copies": "Copies",
+    "product": "Product",
+    "readMore": "Read more",
+    "remove": "Remove"
   },
   "home": {
     "eyebrow": "Your system design desk",
@@ -342,9 +361,9 @@
     "view": "Systems open in",
     "viewHint": "The view a design opens in.",
     "viewValue": {
-      "edit": "Edit · 2D",
-      "watch": "Watch · Iso",
-      "remember": "Remember per screen"
+      "edit": "2D",
+      "watch": "Iso",
+      "remember": "The last one used"
     },
     "labels": "Connection labels",
     "labelsValue": {
@@ -2397,7 +2416,8 @@
       "inSequence": "Show in the sequence view",
       "aboutRun": "How requests move through this design, using its last run.",
       "aboutDesign": "How requests move through this design (no run yet)."
-    }
+    },
+    "markedShort": "AI"
   },
   "flow": {
     "down": "down",
@@ -2411,6 +2431,39 @@
       "failed": "failed",
       "message": "message",
       "copy": "copy of data"
+    }
+  },
+  "quiet": {
+    "on": "Check while you edit",
+    "onHint": "A second after your last change, the app tries the design on a normal day and shows how busy each part is.",
+    "busy": "Busy on a normal day",
+    "busyRun": "Busy now",
+    "region": "What breaks first",
+    "away": "Hide this tip",
+    "applied": "Done. Undo takes it back.",
+    "fact": "{{part}} is {{util}}% busy on a normal day",
+    "factHint": "It is the busiest part of this design.",
+    "over_limit": {
+      "title": "{{part}} is over its limit",
+      "body": "It is {{util}}% busy on a normal day. From 85% on, requests start to wait."
+    },
+    "slow_job": {
+      "title": "The user waits for {{part}}",
+      "body": "The job takes {{ms}} ms, and the caller waits until it is done. A queue lets it answer at once."
+    },
+    "no_cache": {
+      "title": "{{part}} answers every read",
+      "body": "It is {{util}}% busy on a normal day. {{reads}}% of the requests are reads, and most ask for the same few things."
+    },
+    "single_copy": {
+      "title": "If {{part}} dies, nothing takes over",
+      "body": "We tried it: without it, {{failed}}% of the requests fail."
+    },
+    "fix": {
+      "add_copies": "Add copies",
+      "add_cache": "Add a cache",
+      "add_queue": "Add a queue",
+      "add_replica": "Add a replica"
     }
   }
 }

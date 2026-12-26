@@ -168,7 +168,7 @@ export function ExportMenu() {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon" className="size-8" aria-label={t("export.menu")} data-testid="export-menu">
+          <Button variant="ghost" size="icon" aria-label={t("export.menu")} data-testid="export-menu">
             <Share2 aria-hidden className="size-4" />
           </Button>
         </DropdownMenuTrigger>

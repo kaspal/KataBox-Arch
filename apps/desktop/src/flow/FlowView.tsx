@@ -62,9 +62,9 @@ export function FlowView(props: FlowViewProps) {
   const host = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null);
   const [flow, setFlow] = useState<Flow | null>(null);
   const reduced = useReducedMotion(), page = usePageTheme(), first = useRef(true);
-  const { pad, kmax, names, tags, grid, bare, exact, fps } = props;
+  const { pad, kmax, names, tags, grid, bare, exact, notes, fps } = props;
   const opts = useRef<Omit<FlowOptions, "glyph">>({});
-  opts.current = Object.fromEntries(Object.entries({ pad, kmax, names, tags, grid, bare, exact, fps: fps ?? (small ? 30 : 0), loads: props.loads }).filter(([, v]) => v !== undefined));
+  opts.current = Object.fromEntries(Object.entries({ pad, kmax, names, tags, grid, bare, exact, notes, fps: fps ?? (small ? 30 : 0), loads: props.loads }).filter(([, v]) => v !== undefined));
 
   useLayoutEffect(() => {
     const cv = canvas.current, el = host.current;

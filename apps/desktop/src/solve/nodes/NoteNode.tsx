@@ -43,9 +43,8 @@ export const NoteNode = memo(function NoteNode({ data, selected }: NodeProps<Not
       />
       <div
         className={cn(
-          // A sticky card (screen 21): note yellow, an ink outline, a hard drop and a folded corner.
-          "kb-note h-full w-full rounded-[4px] border-[1.5px] bg-note p-3 font-hand text-sm leading-snug text-note-foreground shadow-[0_3px_0_var(--ol)]",
-          selected ? "border-primary" : "border-ol",
+          "kb-note h-full w-full rounded-lg border-2 bg-note p-3 font-hand text-sm leading-snug text-note-foreground shadow-card",
+          selected ? "border-primary" : "border-transparent",
         )}
         onDoubleClick={() => setEditing(true)}
         onKeyDown={(e) => {

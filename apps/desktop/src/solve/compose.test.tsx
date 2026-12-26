@@ -45,7 +45,8 @@ describe("docker-compose import", () => {
   it("opens the file as a new unsaved design and summarises what it guessed", async () => {
     setFakeApi({ composeImport: IMPORTED });
     const { user } = renderApp("/sandbox");
-    await user.click(await screen.findByRole("button", { name: "Import docker-compose…" }));
+    await user.click(await screen.findByTestId("toolbar-more"));
+    await user.click(await screen.findByRole("menuitem", { name: "Import docker-compose…" }));
     const summary = await screen.findByTestId("compose-summary");
     expect(fake().api.importComposeDialog).toHaveBeenCalled();
     expect(summary).toHaveTextContent("3 cards and 2 connections");
@@ -70,9 +71,10 @@ describe("docker-compose import", () => {
   it("asks about unsaved changes first, and does nothing when cancelled", async () => {
     setFakeApi({ composeImport: IMPORTED });
     const { user } = renderApp("/sandbox");
-    await screen.findByRole("button", { name: "Import docker-compose…" });
+    await screen.findByTestId("toolbar-more");
     act(() => useEditor.getState().rename("Edited"));
-    await user.click(screen.getByRole("button", { name: "Import docker-compose…" }));
+    await user.click(screen.getByTestId("toolbar-more"));
+    await user.click(await screen.findByRole("menuitem", { name: "Import docker-compose…" }));
     const ask = await screen.findByTestId("unsaved-dialog");
     await user.click(within(ask).getByRole("button", { name: "Cancel" }));
     expect(fake().api.importComposeDialog).not.toHaveBeenCalled();

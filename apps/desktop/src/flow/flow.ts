@@ -27,11 +27,14 @@ export type FlowOptions = {
   bare?: boolean;
   /** Draw parts exactly where they are saved, even on top of each other (the editor). */
   exact?: boolean;
+  /** Draw the design's notes (the 2D editor shows its own, to write in). */
+  notes?: boolean;
   /** Frames per second at most (small pictures). */
   fps?: number;
 };
 export type Source = "calm" | "live" | "none";
-export type Target = { type: "part" | "wire" | "zone"; id: string };
+/** What a point is on. `grip`: on the name of a zone, which is where it is taken hold of. */
+export type Target = { type: "part" | "wire" | "zone" | "note"; id: string; grip?: boolean };
 
 type LivePart = { p: FlowPart; x: number; y: number; from: Pt; a: number; fromA: number; lift: number; gone: boolean; state: PartState; mix: number; old: PartState; load: number; seed: number };
 type LiveWire = { w: FlowWire; now: Track; path: Pt[]; from: Pt[] | null; a: number; fromA: number; gone: boolean };
@@ -52,6 +55,7 @@ const MAX_PIXELS = 5_000_000;
 export const BUSY = 0.65;
 export const HOT = 0.85;
 
+const grown = (r: Rect, by: number): Rect => (by ? { x: r.x - by, y: r.y - by, w: r.w + 2 * by, h: r.h + 2 * by } : r);
 const seedOf = (id: string) => {
   let h = 7;
   for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 9973;
@@ -70,6 +74,12 @@ export class Flow {
   /** ms of drawing per frame, newest last (the speed page reads it). */
   timing: number[] = [];
   onIdle: (() => void) | null = null;
+  /** Called at the start of every frame, before anything moves (the 2D editor reads React Flow's
+   * viewport here), and after every picture (whatever stands beside a part follows it). */
+  onFrame: (() => void) | null = null;
+  onDrawn: (() => void) | null = null;
+  /** The wires have new ways (hit areas follow them). */
+  onRoutes: (() => void) | null = null;
 
   private g: CanvasRenderingContext2D;
   private o: Required<Omit<FlowOptions, "glyph" | "fps">> & { fps: number };
@@ -120,7 +130,7 @@ export class Flow {
     const g = cv.getContext("2d");
     if (!g) throw new Error("no 2D canvas");
     this.g = g;
-    this.o = { pad: [28, 28, 28, 28], kmax: 54, names: true, loads: true, tags: true, grid: true, bare: false, exact: false, fps: 0, ...o };
+    this.o = { pad: [28, 28, 28, 28], kmax: 54, names: true, loads: true, tags: true, grid: true, bare: false, exact: false, notes: true, fps: 0, ...o };
     this.paint = new Painter(g, o.glyph);
   }
 
@@ -202,6 +212,10 @@ export class Flow {
     }
     this.d = d;
     this.version++;
+    const same = prev.parts.length === d.parts.length && prev.wires.length === d.wires.length && prev.parts.every((p, i) => p.id === d.parts[i]!.id && p.x === d.parts[i]!.x && p.y === d.parts[i]!.y && p.kind === d.parts[i]!.kind) && prev.wires.every((w, i) => w.id === d.wires[i]!.id && w.from === d.wires[i]!.from && w.to === d.wires[i]!.to);
+    // Only a colour or a word changed: whatever is on its way keeps going.
+    const going = same && !first ? this.move : null;
+    if (going) ms = 0;
     if (!this.frozen || first) {
       const s = spreadOf(d.parts);
       // While someone edits, the floor keeps its scale; it is chosen again on "fit".
@@ -214,20 +228,27 @@ export class Flow {
       if (!old || old.gone) {
         this.parts.set(p.id, { p, x: p.x, y: p.y, from: [p.x, p.y], a: ms ? 0 : 1, fromA: ms ? 0 : 1, lift: ms ? 1.6 : 0, gone: false, state, old: state, mix: 1, load: (this.loadOf(p.id)?.util ?? 0) / 100, seed: seedOf(p.id) });
       } else {
-        old.from = [old.x, old.y];
-        old.fromA = old.a;
+        if (!going) {
+          old.from = [old.x, old.y];
+          old.fromA = old.a;
+        }
         if (old.p.name !== p.name || old.p.sub !== p.sub) this.blocks.delete(p.id);
         old.p = p;
+        if (going) {
+          this.setState(old, state);
+          continue;
+        }
         if (!ms) {
           old.x = p.x;
           old.y = p.y;
           old.a = 1;
+          old.lift = 0;
         }
         this.setState(old, state);
       }
     }
     for (const [id, l] of this.parts)
-      if (!seen.has(id)) {
+      if (!seen.has(id) && !(going && l.gone)) {
         if (!ms) this.parts.delete(id);
         else {
           l.gone = true;
@@ -235,22 +256,35 @@ export class Flow {
           l.fromA = l.a;
         }
       }
-    const same = prev.parts.length === d.parts.length && prev.wires.length === d.wires.length && prev.parts.every((p, i) => p.id === d.parts[i]!.id && p.x === d.parts[i]!.x && p.y === d.parts[i]!.y && p.kind === d.parts[i]!.kind) && prev.wires.every((w, i) => w.id === d.wires[i]!.id && w.from === d.wires[i]!.from && w.to === d.wires[i]!.to);
     if (same && !first) {
       for (const w of d.wires) this.wires.get(w.id)!.w = w;
       this.feed();
-    } else this.reroute(ms);
-    this.move = ms ? { t: 0, ms } : null;
+    } else {
+      // While something is dragged only its own wires find a new way; the rest wait for the drop.
+      const moved = this.frozen && prev.wires.length === d.wires.length ? new Set(d.parts.filter((p, i) => prev.parts[i]?.id !== p.id || prev.parts[i]!.x !== p.x || prev.parts[i]!.y !== p.y).map((p) => p.id)) : null;
+      this.stale ||= !!moved;
+      this.reroute(ms, moved);
+    }
+    this.move = going ?? (ms ? { t: 0, ms } : null);
     if (!this.external && !this.frozen && !this.handled) this.fit(!!ms);
     this.dirty();
   }
-  private reroute(ms: number) {
-    const paths = routeWires(this.d.parts, this.d.wires, this.spread), seen = new Set<string>();
+  /** Some wires still lie as they did before the drag. */
+  private stale = false;
+  private reroute(ms: number, moved: ReadonlySet<string> | null = null) {
+    const keep = moved ? new Map(this.d.wires.flatMap((w) => (moved.has(w.from) || moved.has(w.to) || !this.wires.has(w.id) ? [] : [[w.id, this.wires.get(w.id)!.path] as const]))) : undefined;
+    if (!moved) this.stale = false;
+    const paths = routeWires(this.d.parts, this.d.wires, this.spread, keep), seen = new Set<string>();
     for (const w of this.d.wires) {
       const path = paths.get(w.id);
       if (!path) continue;
       seen.add(w.id);
-      const now = track(path), old = this.wires.get(w.id);
+      const old = this.wires.get(w.id);
+      if (old && !old.gone && keep?.has(w.id)) {
+        old.w = w;
+        continue;
+      }
+      const now = track(path);
       if (!old || old.gone) this.wires.set(w.id, { w, now, path, from: null, a: ms ? 0 : 1, fromA: ms ? 0 : 1, gone: false });
       else {
         old.from = ms ? resample(old.now) : null;
@@ -273,6 +307,7 @@ export class Flow {
         }
       }
     this.feed();
+    this.onRoutes?.();
   }
   /** Tell the traffic about the wires. */
   private feed() {
@@ -335,6 +370,10 @@ export class Flow {
     this.feed();
     this.dirty();
   }
+  /** Settings: how close together the balls of a run may ride (1 is normal, 2.5 is few). */
+  setSpacing(s: number) {
+    this.live.spacing = s;
+  }
   setPlaying(on: boolean) {
     this.playing = on;
     this.kick();
@@ -372,7 +411,30 @@ export class Flow {
   }
   /** While something is dragged the floor and the framing stay put. */
   freeze(on: boolean) {
+    if (this.frozen === on) return;
     this.frozen = on;
+    if (on || !this.stale) return;
+    this.reroute(this.reduced ? 0 : 260);
+    this.settle(260);
+  }
+  /** Let the wires slide to where they now belong. */
+  private settle(ms: number) {
+    for (const l of this.parts.values()) {
+      l.from = [l.x, l.y];
+      l.fromA = l.a;
+    }
+    this.move = this.reduced ? null : { t: 0, ms };
+    this.dirty();
+  }
+  /** Point at something without choosing it. */
+  setHover(to: Target | null) {
+    if (this.over?.id === to?.id && this.over?.type === to?.type) return;
+    this.over = to;
+    this.dirty();
+  }
+  private over: Target | null = null;
+  private ringOf(p: FlowPart) {
+    return p.ring ?? (this.over?.id === p.id ? "hover" : undefined);
   }
   get flatFrame() {
     return { ...this.flat };
@@ -383,7 +445,8 @@ export class Flow {
   /** Choose the floor's scale again and frame the whole design (or `ids`) in both views. */
   fit(animate = true, ids?: readonly string[]) {
     if (!this.W) return;
-    this.handled = false;
+    // In the editor only the user (or a new design) moves the camera: a change never does.
+    this.handled = this.o.exact && this.W > 0;
     const all = this.d.parts, some = ids?.length ? all.filter((p) => ids.includes(p.id)) : all, use = some.length ? some : all;
     const was: [Frame2, Frame2] = [{ ...this.iso }, { ...this.flat }], before = this.spread;
     this.spread = spreadOf(all);
@@ -518,10 +581,21 @@ export class Flow {
         a = b;
       }
     }
+    if (this.o.tags)
+      for (const z of [...(this.d.zones ?? [])].reverse()) {
+        const r = this.zoneTag(z, cam).rect;
+        if (x >= r.x - 2 && x <= r.x + r.w + 2 && y >= r.y - 2 && y <= r.y + r.h + 2) return { type: "zone", id: z.id, grip: true };
+      }
     if (wire) return { type: "wire", id: wire };
     const [fx, fy] = cam.floor(x, y);
+    if (this.o.notes) for (const n of [...(this.d.notes ?? [])].reverse()) if (fx >= n.x && fx <= n.x + n.w && fy >= n.y && fy <= n.y + n.h) return { type: "note", id: n.id };
     for (const z of [...(this.d.zones ?? [])].reverse()) if (fx >= z.x && fx <= z.x + z.w && fy >= z.y && fy <= z.y + z.h) return { type: "zone", id: z.id };
     return null;
+  }
+  /** Where a wire ends up lying, whatever is still moving. */
+  wayOf(id: string): Track | null {
+    const l = this.wires.get(id);
+    return l && !l.gone ? track(l.path) : null;
   }
   trackOf(id: string): Track | null {
     return this.wires.get(id)?.now ?? null;
@@ -637,6 +711,7 @@ export class Flow {
       if (this.source === "live") this.live.clock += dt;
       else this.calm.clock += dt / 1000;
     }
+    this.onFrame?.();
     const busy = this.step(dt);
     const t0 = performance.now();
     this.draw();
@@ -692,13 +767,14 @@ export class Flow {
     g.setTransform(this.q, 0, 0, this.q, 0, 0);
     this.ground(steady && !this.move);
     this.marks();
-    if (this.d.notes?.length && !(this.external && this.v >= 1)) for (const n of this.d.notes) this.note(n);
+    if (this.o.notes) for (const n of this.d.notes ?? []) this.note(n);
     const order = [...this.parts.values()].sort((a, b) => cam.depth(a.x, a.y) - cam.depth(b.x, b.y));
     for (const l of order) this.drawPart(l);
     if (this.o.names) this.names(steady);
     this.wireNames();
     if (this.o.tags) this.tagsOn();
     g.globalAlpha = 1;
+    this.onDrawn?.();
   }
 
   /** Floor, zones and wires: kept as one picture while nothing in them changes. */
@@ -795,7 +871,8 @@ export class Flow {
         g.stroke();
       };
       g.globalAlpha = a;
-      if (l.w.ring) line(0, th + 7, css(l.w.ring === "mark" ? t.tone.p : t.tone.n, l.w.ring === "hover" ? 0.28 : 0.55));
+      const ringed = l.w.ring ?? (this.over?.id === l.w.id ? "hover" : undefined);
+      if (ringed) line(0, th + 7, css(ringed === "mark" ? t.tone.p : t.tone.n, ringed === "hover" ? 0.28 : 0.55));
       if (dash === "dashed") g.setLineDash([th * 2.6, th * 2]);
       else if (dash === "dotted") g.setLineDash([th * 0.3, th * 2]);
       if (t.shadowAlpha > 0) line(2.2, th + 2, css(t.shadow, t.shadowAlpha * 0.55));
@@ -837,8 +914,9 @@ export class Flow {
     const { g, cam, theme: t, now } = this;
     for (const l of this.parts.values()) {
       const s = sizeOf(l.p.kind), quiet = this.reduced || l.gone || l.p.dim;
-      if (l.p.ring) {
-        const r = l.p.ring, tone = r === "blocked" ? t.fam.red[t.dark ? 1 : 3] : r === "mark" ? t.tone.p : t.tone.n;
+      const r = this.ringOf(l.p);
+      if (r) {
+        const tone = r === "blocked" ? t.fam.red[t.dark ? 1 : 3] : r === "mark" ? t.tone.p : t.tone.n;
         this.floorRing(l.x, l.y, s.w + 0.62, s.d + 0.62, 0.5, tone, l.a * (r === "hover" ? 0.5 : 1), r === "hover" ? 1.8 : 2.6, r === "ok" ? [7, 5] : r === "blocked" ? [3, 5] : r === "mark" ? [12, 4] : []);
       }
       if (quiet) continue;
@@ -949,7 +1027,7 @@ export class Flow {
   /** Names that show whatever is in the way: pointed at, selected, spoken about, in trouble. */
   private pinnedNow() {
     const s = new Set<string>();
-    for (const l of this.parts.values()) if (l.p.ring || (l.state !== "ok" && !l.gone)) s.add(l.p.id);
+    for (const l of this.parts.values()) if (this.ringOf(l.p) || (l.state !== "ok" && !l.gone)) s.add(l.p.id);
     return s;
   }
   private layoutNames(steady: boolean) {
@@ -979,12 +1057,14 @@ export class Flow {
   }
   private place(cam: Camera, S: number, pinned: ReadonlySet<string>) {
     const items: LabelItem[] = [];
+    // In the 2D editor a name keeps clear of the line and the ports round a selected part.
+    const clear = this.o.exact && this.v > 0.5 ? (11 * cam.k) / UNIT : 0;
     for (const l of this.parts.values()) {
       if (l.gone) continue;
       const prev = this.placed.get(l.p.id);
       items.push({
         id: l.p.id,
-        body: this.bodyForText(l, cam),
+        body: grown(this.bodyForText(l, cam), clear),
         blocks: this.blocksOf(l.p).map((b) => ({ ...b, w: b.w * S, h: b.h * S })),
         pinned: pinned.has(l.p.id),
         prev: prev && { side: prev.side, block: prev.block },
@@ -1053,12 +1133,12 @@ export class Flow {
 
   /** A sheet of paper lying on the floor (the 2D editor shows its own, to write in). */
   private note(n: FlowNote) {
-    const { g, cam, theme: t } = this, w = n.w * cam.ax, d = n.h * cam.ay, cx = n.x + n.w / 2, cy = n.y + n.h / 2, f = t.fam.yellow;
+    const { g, cam, theme: t } = this, ringed = n.ring ?? (this.over?.id === n.id ? "hover" : undefined), w = n.w * cam.ax, d = n.h * cam.ay, cx = n.x + n.w / 2, cy = n.y + n.h / 2, f = t.fam.yellow;
     this.paint.poly(g, ring(w, d, 0.12).map((u) => cam.at(cx, cy, u[0], u[1], 0.01)));
     g.fillStyle = css(t.hc ? t.bg : f[t.dark ? 3 : 0], t.dark && !t.hc ? 0.55 : 1);
     g.fill();
-    g.strokeStyle = css(t.hc ? t.ink : f[t.dark ? 1 : 3], t.hc ? 1 : 0.7);
-    g.lineWidth = 1.2;
+    g.strokeStyle = ringed ? css(t.tone.n, ringed === "hover" ? 0.6 : 1) : css(t.hc ? t.ink : f[t.dark ? 1 : 3], t.hc ? 1 : 0.7);
+    g.lineWidth = ringed ? 2.4 : 1.2;
     g.stroke();
     const size = Math.min(0.34, d / 3), px = 40, o = cam.at(n.x, n.y, 0.18, 0.16, 0.01), X = cam.at(n.x, n.y, 1.18, 0.16, 0.01), Y = cam.at(n.x, n.y, 0.18, 1.16, 0.01);
     if (cam.k * size < 5) return;
@@ -1091,7 +1171,7 @@ export class Flow {
     if (this.textScale < 0.42 || this.turn) return;
     let taken: Rect[] | null = null;
     for (const l of this.wires.values()) {
-      const text = [l.w.labelShown ? l.w.label : "", l.w.rateText].filter(Boolean).join("  ");
+      const near = !!l.w.ring || this.over?.id === l.w.id, text = [l.w.labelShown || (near && l.w.labelShown !== false) ? l.w.label : "", l.w.rateText].filter(Boolean).join("  ");
       if (!text || l.gone) continue;
       taken ??= [...[...this.placed.values()].filter((p) => p.shown).map((p) => p.rect), ...[...this.parts.values()].map((p) => this.bodyForText(p)), ...this.tagRects()];
       const { w, h } = this.paint.pillSize(text, size);
@@ -1106,7 +1186,7 @@ export class Flow {
         if (!over) break;
       }
       // Pointed at or selected: say it even in a crowd.
-      if (!best || (least && !l.w.ring && !l.w.rateText)) continue;
+      if (!best || (least && !near && !l.w.rateText)) continue;
       taken.push(best);
       this.paint.pill(best.x + w / 2, best.y + h / 2, text, size, t.pill, t.ink, l.a * (l.w.dim ? 0.45 : 1), t.muted);
     }

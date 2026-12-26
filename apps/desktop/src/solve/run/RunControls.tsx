@@ -15,6 +15,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { flavourName } from "@/solve/registry";
 import { chaos } from "@/solve/run/chaos";
 import { useProblemMode } from "@/solve/problem/context";
@@ -38,7 +39,7 @@ function InjectMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="sm" className="gap-2" disabled={status === "starting"}>
+        <Button variant="secondary" disabled={status === "starting"}>
           <Zap aria-hidden className="size-4" />
           {t("run.inject")}
         </Button>
@@ -107,7 +108,7 @@ function RunControlsInner() {
     return (
       <div className="flex items-center gap-2" role="group" aria-label={t("run.controls")}>
         <InjectMenu />
-        <Button variant="outline" size="sm" className="gap-2" onClick={run.stop}>
+        <Button variant="secondary" onClick={run.stop}>
           <Square aria-hidden className="size-4" />
           {t("run.stop")}
         </Button>
@@ -121,7 +122,7 @@ function RunControlsInner() {
           value={testId ?? ""}
           onValueChange={(v) => run.setProblemTest({ problem_id: problem.id, test_id: v })}
         >
-          <SelectTrigger size="sm" className="w-44 bg-card" aria-label={t("run.test")}>
+          <SelectTrigger className="w-44" aria-label={t("run.test")}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -136,7 +137,7 @@ function RunControlsInner() {
         </Select>
       ) : (
         <Select value={preset} onValueChange={(v) => run.setPreset(v as SandboxPreset)}>
-          <SelectTrigger size="sm" className="w-40 bg-card" aria-label={t("run.preset")}>
+          <SelectTrigger className="w-40" aria-label={t("run.preset")}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -148,23 +149,27 @@ function RunControlsInner() {
           </SelectContent>
         </Select>
       )}
-      <Button variant="outline" size="sm" className="gap-2" onClick={start}>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={t("run.sequence")}
+            disabled={problem ? !testId : false}
+            onClick={() => {
+              const design = toDesign(useEditor.getState());
+              openSequence(problem && testId ? { type: "test", design, problem_id: problem.id, test_id: testId } : { type: "sandbox", design, preset });
+            }}
+          >
+            <ListOrdered aria-hidden className="size-4" />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent>{t("run.sequenceLabel")}</TooltipContent>
+      </Tooltip>
+      {/* In the Sandbox, Run is the main button; on a problem that is Submit. */}
+      <Button variant={problem ? "secondary" : "default"} size={problem ? "default" : "lg"} onClick={start}>
         {status === "finished" ? <RotateCcw aria-hidden className="size-4" /> : <Play aria-hidden className="size-4" />}
         {status === "finished" ? t("run.runAgain") : t("sandbox.run")}
-      </Button>
-      <Button
-        variant="ghost"
-        size="sm"
-        className="gap-2"
-        title={t("run.sequenceLabel")}
-        disabled={problem ? !testId : false}
-        onClick={() => {
-          const design = toDesign(useEditor.getState());
-          openSequence(problem && testId ? { type: "test", design, problem_id: problem.id, test_id: testId } : { type: "sandbox", design, preset });
-        }}
-      >
-        <ListOrdered aria-hidden className="size-4" />
-        {t("run.sequence")}
       </Button>
     </div>
   );

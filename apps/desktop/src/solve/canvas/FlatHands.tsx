@@ -1,0 +1,237 @@
+// The 2D editor's hands (ADR 0038): React Flow selects, marquees, wires, resizes and speaks to
+// screen readers. Its parts and wires are see-through; the living diagram draws under them and
+// looks exactly where React Flow looks, in the same frame.
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { ConnectionMode, MiniMap, ReactFlow, ReactFlowProvider, useReactFlow, type Connection, type Edge as RFEdge, type EdgeChange, type EdgeTypes, type NodeChange, type NodeTypes } from "@xyflow/react";
+import { useTranslation } from "react-i18next";
+import type { Point } from "@/bindings";
+import type { Flow } from "@/flow/flow";
+import { reducedMotion } from "@/lib/motion";
+import { useCanvas } from "@/solve/context";
+import { PartNode, type PartFlowNode } from "@/solve/canvas/PartNode";
+import { FIT_MIN_ZOOM, GRID, type Hands } from "@/solve/canvas/shared";
+import { WireEdge, type WireFlowEdge } from "@/solve/canvas/WireEdge";
+import { ConnectionLine } from "@/solve/edges/ConnectionLine";
+import { NoteNode, type NoteFlowNode } from "@/solve/nodes/NoteNode";
+import { ZoneNode, type ZoneFlowNode } from "@/solve/nodes/ZoneNode";
+import { kindSpec } from "@/solve/registry";
+import { CARD_H, CARD_W, useEditor } from "@/solve/store";
+import { checkWire } from "@/solve/wiring";
+
+const nodeTypes: NodeTypes = { component: PartNode, zone: ZoneNode, note: NoteNode };
+const edgeTypes: EdgeTypes = { wire: WireEdge };
+type FlowNode = PartFlowNode | ZoneFlowNode | NoteFlowNode;
+const BOX = { width: CARD_W, height: CARD_H };
+
+type Props = {
+  flow: Flow | null;
+  snapping: boolean;
+  /** The camera has arrived: until then the diagram is still turning. */
+  shown: boolean;
+  names: { part: (id: string) => string; wire: (id: string) => string };
+  onReady: (hands: Hands | null) => void;
+  onZoom: (zoom: number) => void;
+  onWire: (from: string, to: string) => void;
+};
+
+export function FlatHands(props: Props) {
+  return (
+    <ReactFlowProvider>
+      <Inner {...props} />
+    </ReactFlowProvider>
+  );
+}
+
+function Inner({ flow, snapping, shown, names, onReady, onZoom, onWire }: Props) {
+  const { t } = useTranslation();
+  const { registry, wiring } = useCanvas();
+  const doc = useEditor((s) => s.doc), selection = useEditor((s) => s.selection), store = useEditor.getState;
+  const rf = useReactFlow<FlowNode, WireFlowEdge>();
+  const host = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(false);
+
+  // The diagram reads the transform React Flow has put on the page, at the start of its own
+  // frame: both are painted together, so nothing trails while panning.
+  useLayoutEffect(() => {
+    const el = host.current?.querySelector<HTMLElement>(".react-flow__viewport");
+    if (!flow || !el || !ready) return;
+    const read = () => {
+      const m = /translate\(([-\d.e]+)px,\s*([-\d.e]+)px\)\s*scale\(([-\d.e]+)\)/.exec(el.style.transform);
+      if (m) flow.setFlat(Number(m[1]), Number(m[2]), Number(m[3]));
+    };
+    read();
+    flow.onFrame = read;
+    const seen = new MutationObserver(() => flow.kick());
+    seen.observe(el, { attributes: true, attributeFilter: ["style"] });
+    return () => {
+      seen.disconnect();
+      if (flow.onFrame === read) flow.onFrame = null;
+    };
+  }, [flow, ready]);
+
+  // A new size keeps what was in the middle in the middle, as the Iso view does.
+  useEffect(() => {
+    const el = host.current;
+    if (!ready || !el) return;
+    let was = [el.clientWidth, el.clientHeight];
+    const ro = new ResizeObserver(() => {
+      const now = [el.clientWidth, el.clientHeight], vp = rf.getViewport();
+      if (was[0] && now[0] && (was[0] !== now[0] || was[1] !== now[1])) void rf.setViewport({ ...vp, x: vp.x + (now[0]! - was[0]!) / 2, y: vp.y + (now[1]! - was[1]!) / 2 });
+      was = now;
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [ready, rf]);
+
+  useEffect(() => {
+    if (!ready) return;
+    const still = () => reducedMotion();
+    onReady({
+      toDesign: (p) => rf.screenToFlowPosition(p, { snapToGrid: false }),
+      toClient: (p) => rf.flowToScreenPosition(p),
+      zoomBy: (f) => void (f > 1 ? rf.zoomIn() : rf.zoomOut()),
+      fit: (ids, animate = true) =>
+        void rf.fitView(
+          ids?.length
+            ? { nodes: ids.map((id) => ({ id })), padding: 0.4, maxZoom: 1, minZoom: FIT_MIN_ZOOM, duration: still() || !animate ? 0 : 300 }
+            : { padding: 0.2, duration: still() || !animate ? 0 : 200, minZoom: FIT_MIN_ZOOM, ...(animate ? {} : { maxZoom: 1 }) },
+        ),
+    });
+    return () => onReady(null);
+  }, [ready, rf, onReady]);
+
+  const selected = useMemo(() => new Set(selection), [selection]);
+  const nodes = useMemo<FlowNode[]>(
+    () => [
+      ...doc.groups.map((g): ZoneFlowNode => ({
+        id: g.id,
+        type: "zone",
+        position: g.position,
+        data: { group: g },
+        width: g.size.w,
+        height: g.size.h,
+        measured: { width: g.size.w, height: g.size.h },
+        style: { width: g.size.w, height: g.size.h },
+        className: "kb-zone",
+        dragHandle: ".kb-zone-handle",
+        selected: selected.has(g.id),
+        zIndex: g.kind === "region" ? -2 : -1,
+        ariaLabel: `${t(`canvas.zone.${g.kind}`)} ${g.label}`.trim(),
+      })),
+      ...doc.notes.map((n): NoteFlowNode => ({
+        id: n.id,
+        type: "note",
+        position: n.position,
+        data: { note: n, maxLength: registry.limits.max_note },
+        width: n.size.w,
+        height: n.size.h,
+        measured: { width: n.size.w, height: n.size.h },
+        style: { width: n.size.w, height: n.size.h },
+        selected: selected.has(n.id),
+        ariaLabel: t("canvas.noteAria", { text: n.text.slice(0, 60) }),
+      })),
+      ...doc.nodes.map((n): PartFlowNode => ({ id: n.id, type: "component", position: n.position, data: { node: n }, selected: selected.has(n.id), ...BOX, measured: BOX, ariaLabel: names.part(n.id) })),
+    ],
+    [doc.groups, doc.notes, doc.nodes, selected, registry, t, names],
+  );
+  const edges = useMemo<WireFlowEdge[]>(() => doc.edges.map((e) => ({ id: e.id, source: e.from, target: e.to, type: "wire", data: { protocol: e.protocol }, selected: selected.has(e.id), ariaLabel: names.wire(e.id) })), [doc.edges, selected, names]);
+
+  const onNodesChange = useCallback(
+    (changes: NodeChange<FlowNode>[]) => {
+      const s = store(), moves: { id: string; position: Point }[] = [], removed: string[] = [];
+      let sel: Set<string> | null = null;
+      for (const c of changes) {
+        if (c.type === "position" && c.position) moves.push({ id: c.id, position: { x: c.position.x, y: c.position.y } });
+        else if (c.type === "dimensions" && c.dimensions && c.setAttributes) {
+          // Someone pulls at a corner.
+          const size = { w: c.dimensions.width, h: c.dimensions.height };
+          if (s.doc.groups.some((g) => g.id === c.id)) s.updateGroup(c.id, { size });
+          else if (s.doc.notes.some((n) => n.id === c.id)) s.updateNote(c.id, { size });
+        } else if (c.type === "select") {
+          sel ??= new Set(s.selection);
+          if (c.selected) sel.add(c.id);
+          else sel.delete(c.id);
+        } else if (c.type === "remove") removed.push(c.id);
+      }
+      if (moves.length) s.moveItems(moves);
+      if (sel) s.setSelection([...sel]);
+      if (removed.length) s.removeItems(removed);
+    },
+    [store],
+  );
+  const onEdgesChange = useCallback(
+    (changes: EdgeChange<WireFlowEdge>[]) => {
+      const s = store(), removed: string[] = [];
+      let sel: Set<string> | null = null;
+      for (const c of changes) {
+        if (c.type === "select") {
+          sel ??= new Set(s.selection);
+          if (c.selected) sel.add(c.id);
+          else sel.delete(c.id);
+        } else if (c.type === "remove") removed.push(c.id);
+      }
+      if (sel) s.setSelection([...sel]);
+      if (removed.length) s.removeItems(removed);
+    },
+    [store],
+  );
+  const begin = useCallback(() => store().beginDrag(), [store]), end = useCallback(() => store().endDrag(), [store]);
+  const isValidConnection = useCallback((c: Connection | RFEdge) => checkWire(wiring, store().doc.nodes, store().doc.edges, c.source, c.target).ok, [store, wiring]);
+
+  return (
+    <div ref={host} className="absolute inset-0" style={shown ? undefined : { opacity: 0, pointerEvents: "none" }}>
+      <ReactFlow<FlowNode, WireFlowEdge>
+        nodes={nodes}
+        edges={edges}
+        nodeTypes={nodeTypes}
+        edgeTypes={edgeTypes}
+        onInit={() => {
+          setReady(true);
+          onZoom(rf.getZoom());
+        }}
+        onNodesChange={onNodesChange}
+        onEdgesChange={onEdgesChange}
+        onNodeDragStart={begin}
+        onNodeDragStop={end}
+        onSelectionDragStart={begin}
+        onSelectionDragStop={end}
+        onNodeMouseEnter={(_, n) => flow?.setHover({ type: n.type === "component" ? "part" : n.type === "zone" ? "zone" : "note", id: n.id })}
+        onNodeMouseLeave={() => flow?.setHover(null)}
+        onEdgeMouseEnter={(_, e) => flow?.setHover({ type: "wire", id: e.id })}
+        onEdgeMouseLeave={() => flow?.setHover(null)}
+        onConnect={(c) => onWire(c.source, c.target)}
+        isValidConnection={isValidConnection}
+        connectionMode={ConnectionMode.Loose}
+        connectionLineComponent={ConnectionLine}
+        connectionRadius={28}
+        defaultViewport={store().viewport}
+        onMove={(_, vp) => onZoom(vp.zoom)}
+        onMoveEnd={(_, vp) => store().setViewport({ x: vp.x, y: vp.y, zoom: vp.zoom })}
+        snapToGrid={snapping}
+        snapGrid={[GRID, GRID]}
+        elevateNodesOnSelect={false}
+        elevateEdgesOnSelect={false}
+        deleteKeyCode={["Delete", "Backspace"]}
+        attributionPosition="bottom-center"
+        minZoom={0.2}
+        maxZoom={2.5}
+        style={{ background: "transparent" }}
+      >
+        {nodes.length > 0 && <MiniMap
+          className="kb-minimap"
+          style={{ width: 150, height: 104 }}
+          pannable
+          zoomable
+          position="bottom-right"
+          ariaLabel={t("canvas.minimap")}
+          // Inline colours: the minimap styles each node inline, so CSS classes don't apply.
+          nodeColor={(n) => (n.type === "component" ? `var(--cat-${kindSpec(registry, (n as PartFlowNode).data.node.kind).category})` : n.type === "note" ? "var(--note)" : "transparent")}
+          nodeStrokeColor={(n) => (n.type === "zone" ? "var(--zone-line)" : "transparent")}
+          nodeStrokeWidth={3}
+          bgColor="var(--card)"
+          maskColor="color-mix(in srgb, var(--desk) 55%, transparent)"
+        />}
+      </ReactFlow>
+    </div>
+  );
+}

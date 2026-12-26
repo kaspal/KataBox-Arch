@@ -1,25 +1,13 @@
-// The Sandbox (matches the Solve mockup, without a brief): library | canvas | inspector,
-// with the file and edit actions on top, the live Run controls, Review my design (A9.2) and
-// Submit.
+// The Sandbox and a problem's editor: the top bar (what the design is, undo, files, the AI's
+// explanations, the run controls, Submit on a problem) over three panels: library, canvas,
+// inspector.
 import { InterviewBar } from "@/interview/InterviewBar";
 import { AiInterviewPanel } from "@/interview/AiInterviewPanel";
 import { AiExplainButton } from "@/ai/AiExplainButton";
 import { AiReviewButton } from "@/ai/AiReviewButton";
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  FileInput,
-  FilePlus2,
-  FolderOpen,
-  Grid3x3,
-  Loader2,
-  MoreHorizontal,
-  Redo2,
-  Save,
-  SaveAll,
-  Send,
-  Undo2,
-} from "lucide-react";
+import { FileInput, FilePlus2, FolderOpen, Loader2, MoreHorizontal, Redo2, Save, SaveAll, Send, Undo2 } from "lucide-react";
 import { useStore } from "zustand";
 import { useReportError } from "@/app/dialogs";
 import type { Registry } from "@/bindings";
@@ -35,45 +23,32 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Toggle } from "@/components/ui/toggle";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useRegistry } from "@/lib/queries";
 import { parseLayout, useCanvasViewPref, useLessonRecorder, useRunLength, useSetting, useSnap, type SandboxLayout } from "@/lib/settings";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { IsoView } from "@/solve/IsoView";
 import { LiveStrip } from "@/solve/run/LiveStrip";
-import { useCanvasView, type CanvasView } from "@/solve/view";
+import { useCanvasView } from "@/solve/view";
 import { Canvas } from "@/solve/Canvas";
+import { isTyping } from "@/solve/canvas/shared";
 import { ExportMenu } from "@/solve/export/ExportMenu";
 import { displayName, useFileActions } from "@/solve/files";
 import { InspectorPanel } from "@/solve/InspectorPanel";
 import { LibraryPanel, LibraryStrip } from "@/solve/LibraryPanel";
 import { useProblemMode } from "@/solve/problem/context";
+import { useQuiet, useQuietCheck } from "@/solve/quiet/quietStore";
 import { RunControls } from "@/solve/run/RunControls";
 import { Timeline } from "@/solve/run/Timeline";
 import { isActive, simKey, useRun } from "@/solve/run/runStore";
 import { startTelemetry } from "@/solve/run/telemetry";
 import { redo, toDesign, undo, useDirty, useEditor } from "@/solve/store";
 
-function IconAction({
-  label,
-  shortcut,
-  onClick,
-  disabled,
-  children,
-}: {
-  label: string;
-  shortcut?: string;
-  onClick?: () => void;
-  disabled?: boolean;
-  children: React.ReactNode;
-}) {
+function IconAction({ label, shortcut, onClick, disabled, children }: { label: string; shortcut?: string; onClick?: () => void; disabled?: boolean; children: React.ReactNode }) {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
         {/* A disabled button gets no pointer events: the span keeps its tooltip working. */}
         <span tabIndex={disabled ? 0 : -1} className="inline-flex outline-none">
-          <Button variant="ghost" size="icon" className="size-8" aria-label={label} onClick={onClick} disabled={disabled}>
+          <Button variant="ghost" size="icon" aria-label={label} onClick={onClick} disabled={disabled}>
             {children}
           </Button>
         </span>
@@ -83,47 +58,94 @@ function IconAction({
   );
 }
 
-function Later({ label, tip, icon: Icon, primary }: { label: string; tip: string; icon: typeof Send; primary?: boolean }) {
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <span tabIndex={0} className="inline-flex rounded-md" aria-label={`${label}: ${tip}`}>
-          <Button variant={primary ? "default" : "outline"} size="sm" className="gap-2" disabled tabIndex={-1}>
-            <Icon aria-hidden className="size-4" />
-            {label}
-          </Button>
-        </span>
-      </TooltipTrigger>
-      <TooltipContent>{tip}</TooltipContent>
-    </Tooltip>
-  );
-}
-
+/** On a problem, Submit is the main button; the Sandbox has nothing to submit. */
 function SubmitButton() {
   const { t } = useTranslation();
   const problem = useProblemMode();
-  if (!problem) return <Later label={t("sandbox.submit")} tip={t("sandbox.submitProblem")} icon={Send} primary />;
+  if (!problem) return null;
   return (
-    <Button size="sm" className="gap-2" onClick={problem.submit} disabled={problem.submitting}>
+    <Button size="lg" onClick={problem.submit} disabled={problem.submitting}>
       {problem.submitting ? <Loader2 aria-hidden className="size-4 animate-spin motion-reduce:animate-none" /> : <Send aria-hidden className="size-4" />}
       {problem.submitting ? t("sandbox.judging") : t("sandbox.submit")}
     </Button>
   );
 }
 
-/** Edit · 2D / Watch · Iso (D5): two views of the same design. */
-function ViewToggle() {
-  const { t } = useTranslation();
-  const view = useCanvasView((s) => s.view);
+/** What the design is: saved or not, how many parts, and what it costs once that is measured. */
+function DesignState() {
+  const { t, i18n } = useTranslation();
+  const name = useEditor((s) => s.doc.name), path = useEditor((s) => s.path), parts = useEditor((s) => s.doc.nodes.length);
+  const dirty = useDirty();
+  const quiet = useQuiet((s) => s.check?.cost_month), live = useRun((s) => (isActive(s.status) || s.status === "finished" ? s.frame?.costMonth : undefined));
+  const cost = live ?? quiet;
   return (
-    <ToggleGroup type="single" variant="outline" size="sm" value={view} onValueChange={(v) => v && useCanvasView.getState().set(v as CanvasView)} aria-label={t("canvas.viewToggle")} data-testid="view-toggle">
-      <ToggleGroupItem value="edit" className="px-2.5 text-xs">
-        {t("settings.viewValue.edit")}
-      </ToggleGroupItem>
-      <ToggleGroupItem value="watch" className="px-2.5 text-xs">
-        {t("settings.viewValue.watch")}
-      </ToggleGroupItem>
-    </ToggleGroup>
+    <p className="flex min-w-0 items-center gap-1.5 text-[13px] leading-none text-muted-foreground">
+      <span className="truncate" data-testid="file-name">
+        {path ? displayName(path, name) : t("files.notSaved")}
+        {dirty && (
+          <span className="ml-1 text-terracotta-ink" role="img" aria-label={t("files.unsavedChanges")} title={t("files.unsavedChanges")}>
+            ●
+          </span>
+        )}
+      </span>
+      {parts > 0 && (
+        <span className="shrink-0" data-testid="design-size">
+          · {t("sandbox.parts", { count: parts })}
+          {cost !== undefined && `, ${t("sandbox.cost", { cost: new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 0 }).format(cost) })}`}
+        </span>
+      )}
+    </p>
+  );
+}
+
+function FileMenu() {
+  const { t } = useTranslation();
+  const files = useFileActions();
+  const [snap, setSnap] = useSnap();
+  return (
+    <DropdownMenu>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" size="icon" aria-label={t("sandbox.more")} data-testid="toolbar-more">
+              <MoreHorizontal aria-hidden className="size-4" />
+            </Button>
+          </DropdownMenuTrigger>
+        </TooltipTrigger>
+        <TooltipContent>{t("sandbox.files")}</TooltipContent>
+      </Tooltip>
+      <DropdownMenuContent align="end" className="w-64">
+        <DropdownMenuItem onSelect={() => void files.newDesign()}>
+          <FilePlus2 aria-hidden className="size-4" />
+          {t("files.new")}
+          <DropdownMenuShortcut>Ctrl+N</DropdownMenuShortcut>
+        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => void files.open()}>
+          <FolderOpen aria-hidden className="size-4" />
+          {t("files.open")}
+          <DropdownMenuShortcut>Ctrl+O</DropdownMenuShortcut>
+        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => void files.importCompose()}>
+          <FileInput aria-hidden className="size-4" />
+          {t("compose.import")}
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onSelect={() => void files.save()}>
+          <Save aria-hidden className="size-4" />
+          {t("files.save")}
+          <DropdownMenuShortcut>Ctrl+S</DropdownMenuShortcut>
+        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => void files.saveAs()}>
+          <SaveAll aria-hidden className="size-4" />
+          {t("files.saveAs")}
+          <DropdownMenuShortcut>Ctrl+Shift+S</DropdownMenuShortcut>
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuCheckboxItem checked={snap} onCheckedChange={(v) => setSnap(v === true)} title={t("canvas.snapHint")}>
+          {t("canvas.snap")}
+        </DropdownMenuCheckboxItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
 
@@ -131,117 +153,34 @@ function Toolbar() {
   const { t } = useTranslation();
   const files = useFileActions();
   const name = useEditor((s) => s.doc.name);
-  const path = useEditor((s) => s.path);
-  const dirty = useDirty();
   const canUndo = useStore(useEditor.temporal, (s) => s.pastStates.length > 0);
   const canRedo = useStore(useEditor.temporal, (s) => s.futureStates.length > 0);
-  const [snap, setSnap] = useSnap();
   return (
-    <header className="flex min-h-16 shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-background px-4 py-2.5">
+    <header className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 py-4">
       {/* R6: the name keeps at least 220 px, with the save state under it (not beside it). */}
-      <div className="flex min-w-[220px] flex-1 flex-col justify-center gap-1" data-testid="design-title">
-        <h1 className="truncate font-display text-xl font-semibold leading-none" title={name} data-testid="design-name">
+      <div className="flex min-w-[220px] flex-1 flex-col justify-center gap-1.5" data-testid="design-title">
+        <h1 className="truncate text-xl leading-tight" title={name} data-testid="design-name">
           {name}
         </h1>
-        <span className="truncate font-mono text-xs leading-none text-muted-foreground" data-testid="file-name">
-          {path ? displayName(path, name) : t("files.notSaved")}
-          {dirty && (
-            <span className="ml-1 text-terracotta-ink" aria-label={t("files.unsavedChanges")}>
-              ●
-            </span>
-          )}
-        </span>
+        <DesignState />
       </div>
-      <div className="flex shrink-0 items-center gap-1" role="toolbar" aria-label={t("sandbox.toolbar")}>
-        {/* A8.1: below 1600 px the file and edit icons fold into one menu, so Submit always fits. */}
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" className="size-8 min-[1600px]:hidden" aria-label={t("sandbox.more")} data-testid="toolbar-more">
-              <MoreHorizontal aria-hidden className="size-4" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="start" className="w-60">
-            <DropdownMenuItem onSelect={() => void files.newDesign()} className="gap-2">
-              <FilePlus2 aria-hidden className="size-4" />
-              {t("files.new")}
-              <DropdownMenuShortcut>Ctrl+N</DropdownMenuShortcut>
-            </DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => void files.open()} className="gap-2">
-              <FolderOpen aria-hidden className="size-4" />
-              {t("files.open")}
-              <DropdownMenuShortcut>Ctrl+O</DropdownMenuShortcut>
-            </DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => void files.importCompose()} className="gap-2">
-              <FileInput aria-hidden className="size-4" />
-              {t("compose.import")}
-            </DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => void files.save()} className="gap-2">
-              <Save aria-hidden className="size-4" />
-              {t("files.save")}
-              <DropdownMenuShortcut>Ctrl+S</DropdownMenuShortcut>
-            </DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => void files.saveAs()} className="gap-2">
-              <SaveAll aria-hidden className="size-4" />
-              {t("files.saveAs")}
-              <DropdownMenuShortcut>Ctrl+Shift+S</DropdownMenuShortcut>
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem onSelect={undo} disabled={!canUndo} className="gap-2">
-              <Undo2 aria-hidden className="size-4" />
-              {t("edit.undo")}
-              <DropdownMenuShortcut>Ctrl+Z</DropdownMenuShortcut>
-            </DropdownMenuItem>
-            <DropdownMenuItem onSelect={redo} disabled={!canRedo} className="gap-2">
-              <Redo2 aria-hidden className="size-4" />
-              {t("edit.redo")}
-              <DropdownMenuShortcut>Ctrl+Y</DropdownMenuShortcut>
-            </DropdownMenuItem>
-            <DropdownMenuCheckboxItem checked={snap} onCheckedChange={(v) => setSnap(v === true)}>
-              {t("canvas.snap")}
-            </DropdownMenuCheckboxItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-        <div className="hidden items-center gap-1 min-[1600px]:flex" data-testid="toolbar-icons">
-        <IconAction label={t("files.new")} shortcut="Ctrl+N" onClick={() => void files.newDesign()}>
-          <FilePlus2 aria-hidden className="size-4" />
-        </IconAction>
-        <IconAction label={t("files.open")} shortcut="Ctrl+O" onClick={() => void files.open()}>
-          <FolderOpen aria-hidden className="size-4" />
-        </IconAction>
-        <IconAction label={t("compose.import")} onClick={() => void files.importCompose()}>
-          <FileInput aria-hidden className="size-4" />
-        </IconAction>
-        <IconAction label={t("files.save")} shortcut="Ctrl+S" onClick={() => void files.save()}>
-          <Save aria-hidden className="size-4" />
-        </IconAction>
-        <IconAction label={t("files.saveAs")} shortcut="Ctrl+Shift+S" onClick={() => void files.saveAs()}>
-          <SaveAll aria-hidden className="size-4" />
-        </IconAction>
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center" role="toolbar" aria-label={t("sandbox.toolbar")}>
+          <IconAction label={t("edit.undo")} shortcut="Ctrl+Z" onClick={undo} disabled={!canUndo}>
+            <Undo2 aria-hidden className="size-4" />
+          </IconAction>
+          <IconAction label={t("edit.redo")} shortcut="Ctrl+Y" onClick={redo} disabled={!canRedo}>
+            <Redo2 aria-hidden className="size-4" />
+          </IconAction>
+          <IconAction label={t("files.save")} shortcut="Ctrl+S" onClick={() => void files.save()}>
+            <Save aria-hidden className="size-4" />
+          </IconAction>
+          <ExportMenu />
+          <FileMenu />
         </div>
-        <ExportMenu />
-        <div className="hidden items-center gap-1 min-[1600px]:flex">
-        <span className="mx-1 h-5 w-px bg-border" aria-hidden />
-        <IconAction label={t("edit.undo")} shortcut="Ctrl+Z" onClick={undo} disabled={!canUndo}>
-          <Undo2 aria-hidden className="size-4" />
-        </IconAction>
-        <IconAction label={t("edit.redo")} shortcut="Ctrl+Y" onClick={redo} disabled={!canRedo}>
-          <Redo2 aria-hidden className="size-4" />
-        </IconAction>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Toggle size="sm" pressed={snap} onPressedChange={(v) => setSnap(v)} aria-label={t("canvas.snap")} className="gap-1.5">
-              <Grid3x3 aria-hidden className="size-4" />
-            </Toggle>
-          </TooltipTrigger>
-          <TooltipContent>{t("canvas.snapHint")}</TooltipContent>
-        </Tooltip>
-        </div>
-      </div>
-      <div className="flex shrink-0 items-center gap-2">
-        <ViewToggle />
-        <RunControls />
         <AiExplainButton />
         <AiReviewButton />
+        <RunControls />
         <SubmitButton />
       </div>
     </header>
@@ -283,25 +222,27 @@ function useRunFollowsEdits() {
   }, [report]);
 }
 
-const isTyping = (t: EventTarget | null) =>
-  t instanceof HTMLElement && (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName));
-
 function Workspace({ registry }: { registry: Registry }) {
   const { t } = useTranslation();
   useRunFollowsEdits();
+  useQuietCheck();
   useEffect(() => startTelemetry(), []);
   // A8.5: Sandbox runs last as long as Settings says.
   const [runLength] = useRunLength();
   useEffect(() => useRun.getState().setDurationS(Number(runLength)), [runLength]);
+  // Only a width the user pulled is kept, and it stays that wide in any window.
   const [layout, setLayout] = useSetting<SandboxLayout>("sandbox.layout", {}, parseLayout, { mirror: true });
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const row = useRef<HTMLDivElement>(null), timer = useRef<ReturnType<typeof setTimeout>>(undefined), pulled = useRef(false);
   const saveLayout = useCallback(
     (l: SandboxLayout) => {
+      if (!pulled.current) return;
       clearTimeout(timer.current);
-      timer.current = setTimeout(() => setLayout(l), 400);
+      timer.current = setTimeout(() => setLayout({ ...l, [OF]: (row.current?.clientWidth ?? 0) / 100 }), 400);
     },
     [setLayout],
   );
+  const pull = () => (pulled.current = true);
+  const wide = (id: "library" | "inspector", or: number) => (layout[OF] && layout[id] ? Math.round(layout[id] * layout[OF]) : or);
 
   // Undo / redo anywhere in the Sandbox except while typing.
   useEffect(() => {
@@ -320,45 +261,64 @@ function Workspace({ registry }: { registry: Registry }) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  // Screen 21: while a design is open the library folds to a strip of icon tiles; it opens
-  // again on request (and stays open), or by itself on an empty canvas.
-  const hasCards = useEditor((s) => s.doc.nodes.length > 0);
-  // Edit · 2D / Watch · Iso: open in the view Settings asks for, per screen.
+  // The view this screen opens in, as Settings asks.
   const problemMode = useProblemMode();
   const [viewPref] = useCanvasViewPref();
-  const view = useCanvasView((s) => s.view);
   useEffect(() => {
     useCanvasView.getState().open(problemMode ? "problem" : "sandbox", viewPref);
   }, [problemMode, viewPref]);
-  const [libraryOpen, setLibraryOpen] = useState(false);
-  const folded = hasCards && !libraryOpen;
+  // A narrow window gives the room to the design: with one open the library folds to a strip of
+  // tiles. It opens (and folds) on request, and by itself on an empty canvas.
+  const hasCards = useEditor((s) => s.doc.nodes.length > 0);
+  const [wanted, setWanted] = useState<boolean | null>(null);
+  const roomy = useRoomy();
+  const folded = hasCards && !(wanted ?? roomy);
   return (
-    <div className="flex min-h-0 flex-1">
-      {folded && <LibraryStrip registry={registry} onOpen={() => setLibraryOpen(true)} />}
-    <ResizablePanelGroup orientation="horizontal" className="min-h-0 flex-1" defaultLayout={folded ? undefined : layout} onLayoutChanged={folded ? undefined : saveLayout} key={folded ? "folded" : "open"}>
-      {!folded && (
-        <>
-          <ResizablePanel id="library" defaultSize="20" minSize="14" maxSize="35">
-            <LibraryPanel registry={registry} />
-          </ResizablePanel>
-          <ResizableHandle />
-        </>
-      )}
-      <ResizablePanel id="canvas" defaultSize="58" minSize="30">
-        <section aria-label={t("canvas.label")} className="flex h-full flex-col">
-          <div className="min-h-0 flex-1">{view === "watch" ? <IsoView /> : <Canvas registry={registry} />}</div>
-          <LiveStrip />
-          <Timeline />
-        </section>
-      </ResizablePanel>
-      <ResizableHandle />
-      <ResizablePanel id="inspector" defaultSize="22" minSize="16" maxSize="40">
-        <InspectorPanel registry={registry} />
-      </ResizablePanel>
-    </ResizablePanelGroup>
+    <div ref={row} className="flex min-h-0 flex-1 px-6 pb-6">
+      {folded && <LibraryStrip registry={registry} onOpen={() => setWanted(true)} />}
+      <ResizablePanelGroup orientation="horizontal" className="min-h-0 flex-1" onLayoutChanged={folded ? undefined : saveLayout} key={folded ? "folded" : "open"}>
+        {!folded && (
+          <>
+            <ResizablePanel id="library" style={OPEN} defaultSize={wide("library", 268)} minSize={190} maxSize="35" groupResizeBehavior="preserve-pixel-size">
+              <LibraryPanel registry={registry} onFold={hasCards ? () => setWanted(false) : undefined} />
+            </ResizablePanel>
+            <ResizableHandle className={GAP} onPointerDown={pull} onKeyDown={pull} />
+          </>
+        )}
+        <ResizablePanel id="canvas" minSize="30">
+          <section aria-label={t("canvas.label")} className="flex h-full flex-col overflow-hidden rounded-3xl bg-canvas">
+            <div className="min-h-0 flex-1">
+              <Canvas registry={registry} />
+            </div>
+            <LiveStrip />
+            <Timeline />
+          </section>
+        </ResizablePanel>
+        <ResizableHandle className={GAP} onPointerDown={pull} onKeyDown={pull} />
+        <ResizablePanel id="inspector" style={OPEN} defaultSize={wide("inspector", window.innerWidth < 1100 ? 256 : 312)} minSize={230} maxSize="40" groupResizeBehavior="preserve-pixel-size">
+          <InspectorPanel registry={registry} />
+        </ResizablePanel>
+      </ResizablePanelGroup>
     </div>
   );
 }
+function useRoomy(): boolean {
+  const [roomy, set] = useState(() => window.innerWidth >= ROOMY);
+  useEffect(() => {
+    const read = () => set(window.innerWidth >= ROOMY);
+    window.addEventListener("resize", read);
+    return () => window.removeEventListener("resize", read);
+  }, []);
+  return roomy;
+}
+/** From this width on, the open library and a design fit side by side. */
+const ROOMY = 1280;
+/** The gap between two panels is what resizes them; a line shows under the pointer. */
+/** The width the saved shares are of, in hundreds of pixels (the setting holds shares up to 100). */
+const OF = "of";
+/** A panel's shadow may fall outside it. */
+const OPEN = { overflow: "visible" } as const;
+const GAP = "w-4 bg-transparent after:my-auto after:h-16 after:rounded-full hover:after:bg-control-hover focus-visible:after:bg-ring";
 
 // L0: the lesson recorder, a developer tool. The dynamic import sits behind
 // `import.meta.env.DEV`, so release bundles leave it out.
@@ -386,9 +346,9 @@ export function SandboxPage() {
       {registry.data ? (
         <Workspace registry={registry.data} />
       ) : (
-        <div className="flex flex-1 gap-4 p-4">
-          <Skeleton className="h-full w-64" />
-          <Skeleton className="h-full flex-1" />
+        <div className="flex flex-1 gap-4 px-6 pb-6">
+          <Skeleton className="h-full w-64 rounded-3xl" />
+          <Skeleton className="h-full flex-1 rounded-3xl" />
         </div>
       )}
     </div>

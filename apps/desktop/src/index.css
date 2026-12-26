@@ -104,6 +104,7 @@
   h2,
   h3 {
     letter-spacing: -0.015em;
+    font-weight: 700;
   }
   * {
     @apply border-border;
@@ -205,8 +206,8 @@
   width: 10px;
   height: 10px;
   border-radius: 9999px;
-  /* Ports (stage language): card-coloured dots with an ink outline. */
-  border: 1.8px solid var(--ol);
+  /* Ports: small dots beside the drawn part. */
+  border: 2px solid var(--primary);
   background: var(--card);
   opacity: 0;
   transition: opacity 120ms var(--ease-out);
@@ -237,14 +238,29 @@
 }
 .kb-canvas .react-flow__minimap {
   background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  border: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+}
+@container (max-width: 40rem) {
+  .kb-minimap {
+    display: none;
+  }
 }
 .kb-canvas .react-flow__attribution {
   background: transparent;
 }
 .kb-canvas .react-flow__attribution a {
   color: var(--muted-foreground);
+}
+/* A part has the keyboard: a line round what is drawn, not round its see-through box. */
+.kb-canvas .react-flow__node-component:focus-visible {
+  outline: none;
+}
+.react-flow__node-component:focus-visible .kb-part-focus {
+  outline: 2px dashed var(--ring);
+  outline-offset: 3px;
 }
 /* Zones: only the label (drag handle) and the resize controls take the pointer, so
    cards, edges and the pane inside a zone stay clickable. */
@@ -344,20 +360,4 @@
     animation: none;
     display: none;
   }
-}
-
-/* A5: a note's folded corner (decorative). */
-.kb-note {
-  position: relative;
-}
-.kb-note::after {
-  content: "";
-  position: absolute;
-  right: -1.5px;
-  bottom: -1.5px;
-  width: 14px;
-  height: 14px;
-  background: linear-gradient(135deg, var(--note-border) 50%, var(--canvas) 50%);
-  border-left: 1.5px solid var(--ol);
-  border-top: 1.5px solid var(--ol);
 }

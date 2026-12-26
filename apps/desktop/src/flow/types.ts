@@ -39,6 +39,7 @@ export type FlowWire = {
   dash?: "solid" | "dashed" | "dotted";
   /** A short name on the wire ("HTTP"). */
   label?: string;
+  /** Always, or (absent) while it is pointed at or selected; false: never. */
   labelShown?: boolean;
   dim?: boolean;
   ring?: "select" | "hover" | "mark";
@@ -49,7 +50,7 @@ export type FlowWire = {
 };
 
 export type FlowZone = { id: string; kind: string; label: string; x: number; y: number; w: number; h: number; dim?: boolean; ring?: "select" };
-export type FlowNote = { id: string; text: string; x: number; y: number; w: number; h: number };
+export type FlowNote = { id: string; text: string; x: number; y: number; w: number; h: number; ring?: "select" };
 export type TagTone = "info" | "note" | "bad" | "good";
 export type FlowTag = { at: string; text: string; tone: TagTone };
 

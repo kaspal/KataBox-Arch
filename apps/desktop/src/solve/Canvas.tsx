@@ -1,93 +1,56 @@
-// The free-form canvas (ADR 0004): React Flow drawing the editor store. Cards go
-// anywhere (8 px snapping, Alt to place freely), edges are curves that follow, wiring is
-// checked against Rust's rule table as you drag, and everything works from the keyboard.
+// The design canvas (ADR 0038): one living diagram, and two pairs of hands on it. In 2D React
+// Flow does the selecting, wiring and resizing with see-through parts; in Iso our own pointer
+// code works on the floor. Both write the same saved positions, wiring is checked against Rust's
+// rule table either way, and everything works from the keyboard.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import {
-  Background,
-  BackgroundVariant,
-  ConnectionMode,
-  MiniMap,
-  ReactFlow,
-  ReactFlowProvider,
-  useNodesInitialized,
-  useReactFlow,
-  useViewport,
-  type Connection,
-  type Edge as RFEdge,
-  type EdgeChange,
-  type NodeChange,
-  type NodeTypes,
-  type EdgeTypes,
-} from "@xyflow/react";
 import { useTranslation } from "react-i18next";
 import { Maximize, Minus, Plus } from "lucide-react";
 import type { ComponentKind, Flavour, Point, Protocol, Registry } from "@/bindings";
-import { Button } from "@/components/ui/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { useSnap } from "@/lib/settings";
-import { CanvasContext, useCanvas } from "@/solve/context";
-import { ConnectionLine } from "@/solve/edges/ConnectionLine";
-import { CurvedEdge, type CurvedFlowEdge } from "@/solve/edges/CurvedEdge";
-import { FloatingPicker } from "@/solve/FloatingPicker";
-import { assignSlots } from "@/solve/geometry/slots";
-import { cycle, nearestInDirection, type Direction, type Placed } from "@/solve/keyboardWiring";
-import { registerCanvasAdd, type AddRequest } from "@/solve/bridge";
-import { ComponentCard, type CardFlowNode } from "@/solve/nodes/ComponentCard";
-import { PacketLayer } from "@/solve/run/PacketLayer";
-import { EmptyCanvas } from "@/solve/EmptyCanvas";
-import { NoteNode, type NoteFlowNode } from "@/solve/nodes/NoteNode";
-import { ZoneNode, type ZoneFlowNode } from "@/solve/nodes/ZoneNode";
-import { reducedMotion } from "@/lib/motion";
 import { useAiFocus } from "@/ai/focus";
+import { Button } from "@/components/ui/button";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import type { Flow } from "@/flow/flow";
+import { FlowView } from "@/flow/FlowView";
+import { Legend, travelsIn } from "@/flow/Legend";
+import type { FlowTag, FlowWire, RingState } from "@/flow/types";
+import { reducedMotion, useReducedMotion, useRootSetting } from "@/lib/motion";
+import { EDGE_LABELS, PACKET_DENSITIES, useSnap, type PacketDensity } from "@/lib/settings";
+import { cn } from "@/lib/utils";
+import { registerCanvasAdd, type AddRequest } from "@/solve/bridge";
+import { FlatHands } from "@/solve/canvas/FlatHands";
+import { IsoHands, type Connect } from "@/solve/canvas/IsoHands";
+import { useLoads } from "@/solve/canvas/loads";
+import { FIT_MIN_ZOOM, GRID, isTyping, snapTo, Ways, WaysContext, type Hands } from "@/solve/canvas/shared";
+import { CanvasContext, useCanvas } from "@/solve/context";
+import { copiesOf, diagramOf, flowWords } from "@/solve/diagram";
+import { EmptyCanvas } from "@/solve/EmptyCanvas";
+import { FloatingPicker } from "@/solve/FloatingPicker";
+import { cycle, nearestInDirection, type Direction, type Placed } from "@/solve/keyboardWiring";
+import { usePulse } from "@/solve/problem/runHistory";
+import { TipBar } from "@/solve/quiet/TipBar";
 import { defaultProps, flavourName, kindName, kindSpec } from "@/solve/registry";
+import { onFrame, useRun } from "@/solve/run/runStore";
+import { useTelemetry } from "@/solve/run/telemetry";
 import { CARD_H, CARD_W, NOTE_SIZE, ZONE_SIZE, useEditor } from "@/solve/store";
+import { useCanvasView, type CanvasView } from "@/solve/view";
 import { checkWire, makeWiring } from "@/solve/wiring";
 
+export { FIT_MIN_ZOOM, GRID };
 export const KIND_MIME = "application/x-katabox-arch-item";
-export const GRID = 8;
-/** "Fit the design" never zooms out past this: card text stays readable (F5). */
-export const FIT_MIN_ZOOM = 0.8;
-
-/** True once `el` has a size. React Flow warns when it mounts in a 0×0 box (F6), which
- * happens for a moment while the resizable panels measure themselves. */
-function useHasSize(ref: React.RefObject<HTMLElement | null>): boolean {
-  const [ready, setReady] = useState(false);
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const check = () => el.clientWidth > 0 && el.clientHeight > 0;
-    if (check()) {
-      setReady(true);
-      return;
-    }
-    const ro = new ResizeObserver(() => {
-      if (check()) {
-        setReady(true);
-        ro.disconnect();
-      }
-    });
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [ref]);
-  return ready;
-}
-
-const nodeTypes: NodeTypes = { component: ComponentCard, zone: ZoneNode, note: NoteNode };
-const edgeTypes: EdgeTypes = { curved: CurvedEdge };
-
-type FlowNode = CardFlowNode | ZoneFlowNode | NoteFlowNode;
+const SPACING: Record<PacketDensity, number> = { few: 2.5, normal: 1, many: 0.5 };
+/** Room for what stands on the canvas: the hint and the switch above, the tip below. */
+const PAD = [84, 40, 104, 40] as const;
+const SLIDE_MS = 260;
 
 type Picker =
-  | { type: "flavour"; kind: ComponentKind; at: Point; screen: Point }
+  | { type: "flavour"; kind: ComponentKind; at: Point; screen: Point; free: boolean }
   | { type: "protocol"; from: string; to: string; protocols: Protocol[]; screen: Point };
-
-const snapTo = (v: number) => Math.round(v / GRID) * GRID;
 
 function useAltKey() {
   const [alt, setAlt] = useState(false);
   useEffect(() => {
-    const on = (e: KeyboardEvent) => setAlt(e.altKey);
-    const off = () => setAlt(false);
+    const on = (e: KeyboardEvent) => setAlt(e.altKey), off = () => setAlt(false);
     window.addEventListener("keydown", on);
     window.addEventListener("keyup", on);
     window.addEventListener("blur", off);
@@ -100,289 +63,258 @@ function useAltKey() {
   return alt;
 }
 
-const isTyping = (t: EventTarget | null) =>
-  t instanceof HTMLElement && (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName));
+const isFree = (parts: readonly { position: Point }[], q: Point) => parts.every((n) => Math.abs(n.position.x + CARD_W / 2 - q.x) >= CARD_W - 24 || Math.abs(n.position.y + CARD_H / 2 - q.y) >= CARD_H + 32);
+/** Beside the part `at`, where the next part of a design usually goes: right of it, else below. */
+export function nextTo(parts: readonly { position: Point }[], at: Point, inView: (p: Point) => boolean): Point | null {
+  const c = { x: at.x + CARD_W / 2, y: at.y + CARD_H / 2 };
+  return [{ x: c.x + 232, y: c.y }, { x: c.x, y: c.y + 144 }, { x: c.x, y: c.y - 144 }, { x: c.x - 232, y: c.y }].find((p) => isFree(parts, p) && inView(p)) ?? null;
+}
+/** The free place nearest to `p` (a part's centre) that hides no other part. */
+export function freeSpot(parts: readonly { position: Point }[], p: Point): Point {
+  const free = (q: Point) => isFree(parts, q);
+  let best = p, least = Infinity;
+  for (let row = -5; row <= 5; row++)
+    for (let col = -5; col <= 5; col++) {
+      const q = { x: p.x + col * 232, y: p.y + row * 128 }, far = Math.abs(col) * 232 + Math.abs(row) * 200 + (col < 0 ? 4 : 0) + (row < 0 ? 6 : 0);
+      if (far < least && free(q)) {
+        best = q;
+        least = far;
+      }
+    }
+  return best;
+}
 
 export function Canvas({ registry }: { registry: Registry }) {
   const wiring = useMemo(() => makeWiring(registry), [registry]);
   const ctx = useMemo(() => ({ registry, wiring }), [registry, wiring]);
+  const [ways] = useState(() => new Ways());
   return (
     <CanvasContext.Provider value={ctx}>
-      <ReactFlowProvider>
-        <CanvasInner />
-      </ReactFlowProvider>
+      <WaysContext.Provider value={ways}>
+        <CanvasInner ways={ways} />
+      </WaysContext.Provider>
     </CanvasContext.Provider>
   );
 }
 
-function CanvasInner() {
-  const { t } = useTranslation();
+function CanvasInner({ ways }: { ways: Ways }) {
+  const { t, i18n } = useTranslation();
   const { registry, wiring } = useCanvas();
-  const doc = useEditor((s) => s.doc);
-  const selection = useEditor((s) => s.selection);
+  const doc = useEditor((s) => s.doc), selection = useEditor((s) => s.selection), dragging = useEditor((s) => s.dragging);
   const store = useEditor.getState;
-  const rf = useReactFlow<FlowNode, CurvedFlowEdge>();
+  const view = useCanvasView((s) => s.view), flat = view === "edit";
   const [snap] = useSnap();
-  const alt = useAltKey();
+  const snapping = snap && !useAltKey();
   const wrapper = useRef<HTMLDivElement>(null);
-  const sizes = useRef(new Map<string, { w: number; h: number }>());
-  // Measured sizes, handed back to React Flow on each node (the minimap and fitView read
-  // them from the nodes we pass in).
-  const [measured, setMeasured] = useState<ReadonlyMap<string, { width: number; height: number }>>(new Map());
+  const [flow, setFlow] = useState<Flow | null>(null);
+  const [hands, setHands] = useState<Hands | null>(null);
+  const [zoom, setZoom] = useState(1);
   const [picker, setPicker] = useState<Picker | null>(null);
-  const [connect, setConnect] = useState<{ from: string; target: string | null } | null>(null);
+  const [connect, setConnect] = useState<Connect | null>(null);
   const [announce, setAnnounce] = useState("");
-  const snapping = snap && !alt;
-  const sized = useHasSize(wrapper);
+  const onZoom = useCallback((z: number) => setZoom((was) => (Math.round(was * 100) === Math.round(z * 100) ? was : z)), []);
 
-  // --- What React Flow draws -------------------------------------------------------
-  const selected = useMemo(() => new Set(selection), [selection]);
-  const connectCheck = useMemo(
-    () => (connect?.target ? checkWire(wiring, doc.nodes, doc.edges, connect.from, connect.target) : null),
-    [connect, wiring, doc.nodes, doc.edges],
-  );
-  const nodes = useMemo<FlowNode[]>(() => {
-    const zones: ZoneFlowNode[] = doc.groups.map((g) => ({
-      id: g.id,
-      type: "zone",
-      position: g.position,
-      data: { group: g },
-      width: g.size.w,
-      measured: { width: g.size.w, height: g.size.h },
-      height: g.size.h,
-      style: { width: g.size.w, height: g.size.h },
-      className: "kb-zone",
-      dragHandle: ".kb-zone-handle",
-      selected: selected.has(g.id),
-      zIndex: g.kind === "region" ? -2 : -1,
-      ariaLabel: `${t(`canvas.zone.${g.kind}`)} ${g.label}`.trim(),
-    }));
-    const notes: NoteFlowNode[] = doc.notes.map((n) => ({
-      id: n.id,
-      type: "note",
-      position: n.position,
-      data: { note: n, maxLength: registry.limits.max_note },
-      width: n.size.w,
-      measured: { width: n.size.w, height: n.size.h },
-      height: n.size.h,
-      style: { width: n.size.w, height: n.size.h },
-      selected: selected.has(n.id),
-      ariaLabel: t("canvas.noteAria", { text: n.text.slice(0, 60) }),
-    }));
-    // Screen-reader names (M7.1): "Primary, PostgreSQL SQL Database, 3 instances".
-    const cardName = (n: (typeof doc.nodes)[number]) => {
-      const spec = kindSpec(registry, n.kind);
-      const inst = n.props.instances ?? defaultProps(spec, n.flavour).instances;
-      const count = typeof inst === "number" ? inst : null;
-      return [
-        n.label.trim() || flavourName(t, n.flavour),
-        `${flavourName(t, n.flavour)} ${kindName(t, n.kind)}`,
-        ...(count !== null ? [t("canvas.instances", { count })] : []),
-      ].join(", ");
-    };
-    const cards: CardFlowNode[] = doc.nodes.map((n) => {
-      const mark =
-        connect?.from === n.id
-          ? ("source" as const)
-          : connect?.target === n.id
-            ? connectCheck?.ok
-              ? ("target-ok" as const)
-              : ("target-blocked" as const)
-            : undefined;
-      return {
-        id: n.id,
-        type: "component",
-        position: n.position,
-        data: { node: n, spec: kindSpec(registry, n.kind), wiring: mark },
-        selected: selected.has(n.id),
-        measured: measured.get(n.id),
-        ariaLabel: cardName(n),
-      };
-    });
-    return [...zones, ...notes, ...cards];
-  }, [doc, selected, connect, connectCheck, registry, t, measured]);
-
-  // Edges sharing a side of a card spread into slots, from the cards' live boxes (F1).
-  const slots = useMemo(() => {
-    const rects = new Map(
-      doc.nodes.map((n) => {
-        const m = measured.get(n.id);
-        return [n.id, { x: n.position.x, y: n.position.y, w: m?.width ?? CARD_W, h: m?.height ?? CARD_H }];
-      }),
-    );
-    return assignSlots(doc.edges, rects);
-  }, [doc.nodes, doc.edges, measured]);
-
-  const endName = useCallback(
-    (id: string) => {
-      const n = doc.nodes.find((x) => x.id === id);
+  // --- Names ------------------------------------------------------------------------
+  // Screen-reader names (M7.1): "Primary, PostgreSQL SQL Database, 3 instances".
+  const names = useMemo(() => {
+    const byId = new Map(doc.nodes.map((n) => [n.id, n])), wires = new Map(doc.edges.map((e) => [e.id, e]));
+    const short = (id: string) => {
+      const n = byId.get(id);
       return n ? n.label.trim() || flavourName(t, n.flavour) : id;
-    },
-    [doc.nodes, t],
-  );
-  const edges = useMemo<CurvedFlowEdge[]>(
-    () =>
-      doc.edges.map((e) => ({
-        id: e.id,
-        source: e.from,
-        target: e.to,
-        type: "curved",
-        data: { protocol: e.protocol, slots: slots.get(e.id) },
-        selected: selected.has(e.id),
-        ariaLabel: t("canvas.edgeAria", {
-          protocol: t(`protocol.${e.protocol}` as "protocol.http"),
-          from: endName(e.from),
-          to: endName(e.to),
-        }),
-      })),
-    [doc.edges, selected, slots, t, endName],
-  );
+    };
+    return {
+      short,
+      part: (id: string) => {
+        const n = byId.get(id);
+        if (!n) return id;
+        const inst = n.props.instances ?? defaultProps(kindSpec(registry, n.kind), n.flavour).instances;
+        return [short(id), `${flavourName(t, n.flavour)} ${kindName(t, n.kind)}`, ...(typeof inst === "number" ? [t("canvas.instances", { count: inst })] : [])].join(", ");
+      },
+      wire: (id: string) => {
+        const e = wires.get(id);
+        return e ? t("canvas.edgeAria", { protocol: t(`protocol.${e.protocol}`), from: short(e.from), to: short(e.to) }) : id;
+      },
+    };
+  }, [doc.nodes, doc.edges, registry, t]);
 
-  // --- Changes from React Flow ----------------------------------------------------
-  const onNodesChange = useCallback(
-    (changes: NodeChange<FlowNode>[]) => {
-      const s = store();
-      const moves: { id: string; position: Point }[] = [];
-      const removed: string[] = [];
-      let sel: Set<string> | null = null;
-      let sized = false;
-      for (const c of changes) {
-        if (c.type === "position" && c.position) {
-          moves.push({ id: c.id, position: { x: c.position.x, y: c.position.y } });
-        } else if (c.type === "dimensions" && c.dimensions) {
-          // Only a real change re-renders: a fresh map on every report feeds React Flow's
-          // ResizeObserver back into itself (a loop, 60 times a second, with zones on screen).
-          const prev = sizes.current.get(c.id);
-          if (!prev || prev.w !== c.dimensions.width || prev.h !== c.dimensions.height) {
-            sizes.current.set(c.id, { w: c.dimensions.width, h: c.dimensions.height });
-            sized = true;
-          }
-          if (c.setAttributes) {
-            const size = { w: c.dimensions.width, h: c.dimensions.height };
-            if (s.doc.groups.some((g) => g.id === c.id)) s.updateGroup(c.id, { size });
-            else if (s.doc.notes.some((n) => n.id === c.id)) s.updateNote(c.id, { size });
-          }
-        } else if (c.type === "select") {
-          sel ??= new Set(s.selection);
-          if (c.selected) sel.add(c.id);
-          else sel.delete(c.id);
-        } else if (c.type === "remove") {
-          removed.push(c.id);
-        }
+  // --- The picture --------------------------------------------------------------------
+  const check = useMemo(() => (connect?.target ? checkWire(wiring, doc.nodes, doc.edges, connect.from, connect.target) : null), [connect, wiring, doc.nodes, doc.edges]);
+  const pulsing = usePulse((s) => s.id), marked = useAiFocus((s) => s.highlight);
+  const labels = useRootSetting("edgeLabels", "always", EDGE_LABELS), cardLoad = useRootSetting("cardLoad", "on", ["on", "off"] as const) === "on";
+  const density = useRootSetting("packets", "normal", PACKET_DENSITIES), reduced = useReducedMotion();
+  const status = useRun((s) => s.status), info = useRun((s) => s.info), live = status !== "idle" && info !== null;
+  const rates = useTelemetry((s) => (reduced ? s.edgeRates : null));
+  const loads = useLoads();
+  const rings = useMemo(() => {
+    const r: Record<string, RingState> = {};
+    for (const id of marked) r[id] = "mark";
+    if (pulsing) r[pulsing] = "mark";
+    for (const id of selection) r[id] = "select";
+    if (connect) {
+      r[connect.from] = "source";
+      if (connect.target) r[connect.target] = check?.ok ? "ok" : "blocked";
+    }
+    return r;
+  }, [marked, pulsing, selection, connect, check]);
+  const base = useMemo(() => {
+    const copies = (n: (typeof doc.nodes)[number]) => copiesOf({ props: { ...defaultProps(kindSpec(registry, n.kind), n.flavour), ...n.props } });
+    const range = (g: (typeof doc.groups)[number]) => {
+      if (!g.scaling) return "";
+      const p = { ...defaultProps(kindSpec(registry, "autoscale"), g.scaling.flavour), ...g.scaling.props };
+      return `${String(p.min_instances)}–${String(p.max_instances)} · ${flavourName(t, g.scaling.flavour)}`;
+    };
+    const d = diagramOf(t, { nodes: doc.nodes, edges: doc.edges, groups: doc.groups, notes: doc.notes });
+    return {
+      ...d,
+      parts: d.parts.map((p, i) => ({ ...p, copies: copies(doc.nodes[i]!) })),
+      zones: d.zones!.map((z, i) => ({ ...z, label: [z.label.trim(), t(`canvas.zone.${doc.groups[i]!.kind}`), range(doc.groups[i]!)].filter(Boolean).join(" · ") })),
+    };
+  }, [doc.nodes, doc.edges, doc.groups, doc.notes, registry, t]);
+  const diagram = useMemo(() => {
+    const compact = new Intl.NumberFormat(i18n.language, { notation: "compact", maximumFractionDigits: 1 });
+    const wire = (w: FlowWire): FlowWire => {
+      const chosen = selection.includes(w.id), rate = live && rates ? rates[w.id] : undefined;
+      return { ...w, ring: chosen ? "select" : undefined, labelShown: labels === "always" || (labels === "never" ? chosen : undefined), rateText: rate === undefined ? undefined : t("canvas.rate", { rate: compact.format(rate) }) };
+    };
+    const tags: FlowTag[] = marked.map((id) => ({ at: id, text: t("ai.markedShort"), tone: "info" }));
+    const chosen = (id: string) => (rings[id] === "select" ? ("select" as const) : undefined);
+    return {
+      parts: base.parts.map((p) => (rings[p.id] ? { ...p, ring: rings[p.id] } : p)),
+      wires: base.wires.map(wire),
+      zones: base.zones.map((z) => ({ ...z, ring: chosen(z.id) })),
+      notes: base.notes!.map((n) => ({ ...n, ring: chosen(n.id) })),
+      tags,
+    };
+  }, [base, rings, selection, labels, live, rates, marked, i18n.language, t]);
+  const words = useMemo(() => flowWords(t, i18n.language), [t, i18n.language]);
+
+  useEffect(() => onFrame((f) => flow?.push(f)), [flow]);
+  // For the scripts that measure and drive the editor in a development build.
+  useEffect(() => {
+    if (import.meta.env.DEV) Object.assign(window, { __arch: { flow, editor: useEditor, view: useCanvasView } });
+  }, [flow]);
+  useEffect(() => flow?.setSpacing(SPACING[density]), [flow, density]);
+  useLayoutEffect(() => flow?.freeze(dragging), [flow, dragging]);
+  useEffect(() => {
+    ways.attach(flow);
+    return () => ways.attach(null);
+  }, [ways, flow]);
+
+  // --- Two views, one camera -------------------------------------------------------------
+  // The hands of a view come on when its camera has arrived.
+  const [arrived, setArrived] = useState(view);
+  useEffect(() => {
+    if (arrived === view) return;
+    if (!flow || reducedMotion()) {
+      setArrived(view);
+      return;
+    }
+    const wait = setInterval(() => !flow.turning && setArrived(view), 30);
+    return () => clearInterval(wait);
+  }, [arrived, view, flow]);
+  // A design that changed since a view last showed it is framed again when that view comes back.
+  const seen = useRef({ edit: doc, watch: null as typeof doc | null, was: view });
+  useLayoutEffect(() => {
+    const s = seen.current;
+    if (!flow) return;
+    if (s.was !== view) {
+      if (view === "watch" && s.watch !== doc) flow.fit(false);
+      if (view === "edit" && s.edit !== doc) {
+        const box = wrapper.current, vp = frameFlat(doc, box?.clientWidth ?? 0, box?.clientHeight ?? 0);
+        if (vp) store().setViewport(vp);
       }
-      if (sized) {
-        setMeasured(new Map([...sizes.current].map(([id, z]) => [id, { width: z.w, height: z.h }])));
+      if (view === "edit") {
+        const vp = store().viewport;
+        flow.setFlat(vp.x, vp.y, vp.zoom);
       }
-      if (moves.length) s.moveItems(moves);
-      if (sel) s.setSelection([...sel]);
-      if (removed.length) s.removeItems(removed);
-    },
-    [store],
-  );
+      s.was = view;
+    }
+    s[view] = doc;
+  }, [flow, view, doc, store]);
+  const docId = useRef(doc.id);
+  useLayoutEffect(() => {
+    if (!flow || docId.current === doc.id) return;
+    docId.current = doc.id;
+    flow.fit(false);
+  }, [flow, doc.id]);
 
-  const onEdgesChange = useCallback(
-    (changes: EdgeChange<CurvedFlowEdge>[]) => {
-      const s = store();
-      let sel: Set<string> | null = null;
-      const removed: string[] = [];
-      for (const c of changes) {
-        if (c.type === "select") {
-          sel ??= new Set(s.selection);
-          if (c.selected) sel.add(c.id);
-          else sel.delete(c.id);
-        } else if (c.type === "remove") {
-          removed.push(c.id);
-        }
-      }
-      if (sel) s.setSelection([...sel]);
-      if (removed.length) s.removeItems(removed);
-    },
-    [store],
-  );
-
-  const beginDrag = useCallback(() => store().beginDrag(), [store]);
-  const endDrag = useCallback(() => store().endDrag(sizes.current), [store]);
-
-  // --- Positions -------------------------------------------------------------------
-  const toLocal = useCallback((screen: Point): Point => {
+  // --- Positions ---------------------------------------------------------------------------
+  const toLocal = useCallback((client: Point): Point => {
     const r = wrapper.current?.getBoundingClientRect();
-    return { x: screen.x - (r?.left ?? 0), y: screen.y - (r?.top ?? 0) };
+    return { x: client.x - (r?.left ?? 0), y: client.y - (r?.top ?? 0) };
   }, []);
-
-  const viewportCentre = useCallback((): { flow: Point; local: Point } => {
+  const middle = useCallback((): Point => {
     const r = wrapper.current?.getBoundingClientRect();
-    const screen = { x: (r?.left ?? 0) + (r?.width ?? 800) / 2, y: (r?.top ?? 0) + (r?.height ?? 600) / 2 };
-    return { flow: rf.screenToFlowPosition(screen), local: toLocal(screen) };
-  }, [rf, toLocal]);
-
+    return { x: (r?.left ?? 0) + (r?.width ?? 800) / 2, y: (r?.top ?? 0) + (r?.height ?? 600) / 2 };
+  }, []);
   /** Top-left for an item of size `size` centred on `p`, snapped when snapping is on. */
   const placeAt = useCallback(
     (p: Point, size: { w: number; h: number }): Point => {
-      const x = p.x - size.w / 2;
-      const y = p.y - size.h / 2;
+      const x = p.x - size.w / 2, y = p.y - size.h / 2;
       return snapping ? { x: snapTo(x), y: snapTo(y) } : { x, y };
     },
     [snapping],
   );
-
-  /** A card, or for a wrapper kind (Autoscaling) a frame holding its policy. */
+  /** Where a part asked for by name goes: beside the selected one, else near `centre`. */
+  const spot = useCallback(
+    (centre: Point): Point => {
+      const { doc: d, selection: sel } = store(), at = sel.length === 1 ? d.nodes.find((n) => n.id === sel[0]) : undefined, r = wrapper.current?.getBoundingClientRect();
+      const inView = (p: Point) => {
+        const c = hands?.toClient(p);
+        return !!c && !!r && c.x > r.left + 70 && c.x < r.right - 70 && c.y > r.top + 90 && c.y < r.bottom - 110;
+      };
+      return (at && nextTo(d.nodes, at.position, inView)) ?? freeSpot(d.nodes, centre);
+    },
+    [hands, store],
+  );
+  /** A part, or for a wrapper kind (Autoscaling) a frame holding its policy. */
   const placeKind = useCallback(
-    (kind: ComponentKind, flavour: Flavour, centre: Point) => {
-      const spec = kindSpec(registry, kind);
-      if (spec.placement === "wrapper") {
-        store().addGroup("autoscale", placeAt(centre, ZONE_SIZE.autoscale), { flavour, props: {} });
-      } else {
-        store().addNode(registry, kind, flavour, placeAt(centre, { w: CARD_W, h: CARD_H }));
-      }
+    (kind: ComponentKind, flavour: Flavour, centre: Point, free: boolean) => {
+      if (kindSpec(registry, kind).placement === "wrapper") store().addGroup("autoscale", placeAt(centre, ZONE_SIZE.autoscale), { flavour, props: {} });
+      else store().addNode(registry, kind, flavour, placeAt(free ? spot(centre) : centre, { w: CARD_W, h: CARD_H }));
     },
-    [placeAt, registry, store],
+    [placeAt, registry, store, spot],
   );
-
+  const early = useRef<[AddRequest, Point | undefined][]>([]);
   const add = useCallback(
-    (req: AddRequest, at?: { flow: Point; local: Point }) => {
-      const where = at ?? viewportCentre();
-      const s = store();
-      if ("pattern" in req) {
-        s.insertDesign(req.pattern, where.flow);
-      } else if ("kind" in req) {
-        if (req.pick) {
-          setPicker({ type: "flavour", kind: req.kind, at: where.flow, screen: where.local });
-        } else {
-          placeKind(req.kind, kindSpec(registry, req.kind).default_flavour, where.flow);
-        }
-      } else if (req.meta === "note") {
-        s.addNote(placeAt(where.flow, NOTE_SIZE));
-      } else {
-        s.addGroup(req.meta, placeAt(where.flow, ZONE_SIZE[req.meta]));
+    (req: AddRequest, at?: Point) => {
+      if (!hands) {
+        // The view is still turning or opening: put it down when its hands are there.
+        early.current.push([req, at]);
+        return;
       }
+      const client = at ?? middle(), where = hands.toDesign(client), s = store();
+      if ("pattern" in req) s.insertDesign(req.pattern, where);
+      else if ("kind" in req) {
+        // Put down by hand: exactly there. Asked for by name: the nearest free place.
+        if (req.pick) setPicker({ type: "flavour", kind: req.kind, at: where, screen: toLocal(client), free: !at });
+        else placeKind(req.kind, kindSpec(registry, req.kind).default_flavour, where, !at);
+      } else if (req.meta === "note") s.addNote(placeAt(where, NOTE_SIZE));
+      else s.addGroup(req.meta, placeAt(where, ZONE_SIZE[req.meta]));
     },
-    [placeAt, placeKind, registry, store, viewportCentre],
+    [hands, middle, placeAt, placeKind, registry, store, toLocal],
   );
-
-  // Take add requests (palette, patterns) only once React Flow has its viewport: before
-  // that, screen-to-flow conversion is wrong and inserted items land off screen.
-  const [rfReady, setRfReady] = useState(false);
-  // H6: fit the design in view when asked (a draft loaded), once the cards are measured;
-  // never below the readable zoom.
-  const fitRequest = useEditor((s) => s.fitRequest);
-  const cardsMeasured = useNodesInitialized();
-  const fitted = useRef(0);
   useEffect(() => {
-    if (!rfReady || !cardsMeasured || fitRequest === fitted.current) return;
+    if (hands) for (const [req, at] of early.current.splice(0)) add(req, at);
+  }, [add, hands]);
+  // Take add requests (palette, patterns) only once the view knows where it looks.
+  useEffect(() => (hands ? registerCanvasAdd((req) => add(req)) : undefined), [add, hands]);
+
+  // H6: fit the design in view when asked (a draft loaded). A9: an answer's parts come into view.
+  const fitRequest = useEditor((s) => s.fitRequest), fitted = useRef(0);
+  useEffect(() => {
+    if (!hands || fitRequest === fitted.current) return;
     fitted.current = fitRequest;
-    void rf.fitView({ padding: 0.2, duration: 0, minZoom: FIT_MIN_ZOOM, maxZoom: 1 });
-  }, [cardsMeasured, fitRequest, rf, rfReady]);
-  // A9: an AI answer's node chips bring their cards into view.
-  const aiFocus = useAiFocus((s) => s.focus);
-  const aiFocused = useRef(0);
+    hands.fit(undefined, false);
+  }, [fitRequest, hands]);
+  const aiFocus = useAiFocus((s) => s.focus), focused = useRef(0);
   useEffect(() => {
-    if (!rfReady || aiFocus.n === aiFocused.current || aiFocus.ids.length === 0) return;
-    aiFocused.current = aiFocus.n;
-    void rf.fitView({ nodes: aiFocus.ids.map((id) => ({ id })), padding: 0.4, maxZoom: 1, minZoom: FIT_MIN_ZOOM, duration: reducedMotion() ? 0 : 300 });
-  }, [aiFocus, rf, rfReady]);
-  useEffect(() => (rfReady ? registerCanvasAdd((req) => add(req)) : undefined), [add, rfReady]);
+    if (!hands || aiFocus.n === focused.current || aiFocus.ids.length === 0) return;
+    focused.current = aiFocus.n;
+    hands.fit(aiFocus.ids);
+  }, [aiFocus, hands]);
 
-  // --- Drag and drop from the library ----------------------------------------------
+  // --- Drag and drop from the library ----------------------------------------------------------
   const onDragOver = (e: React.DragEvent) => {
     if (!e.dataTransfer.types.includes(KIND_MIME)) return;
     e.preventDefault();
@@ -392,70 +324,41 @@ function CanvasInner() {
     const raw = e.dataTransfer.getData(KIND_MIME);
     if (!raw) return;
     e.preventDefault();
-    const req = JSON.parse(raw) as AddRequest;
-    const screen = { x: e.clientX, y: e.clientY };
-    add({ ...req, pick: true }, { flow: rf.screenToFlowPosition(screen), local: toLocal(screen) });
+    add({ ...(JSON.parse(raw) as AddRequest), pick: true }, { x: e.clientX, y: e.clientY });
   };
 
-  // --- Wiring ----------------------------------------------------------------------
-  const isValidConnection = useCallback(
-    (c: Connection | RFEdge) => {
-      const s = store();
-      return checkWire(wiring, s.doc.nodes, s.doc.edges, c.source, c.target).ok;
-    },
-    [store, wiring],
-  );
-
+  // --- Wiring ------------------------------------------------------------------------------------
   const wire = useCallback(
     (from: string, to: string) => {
-      const s = store();
-      const check = checkWire(wiring, s.doc.nodes, s.doc.edges, from, to);
-      if (!check.ok) {
-        setAnnounce(t(`wiring.reason.${check.reason}`));
+      const s = store(), ok = checkWire(wiring, s.doc.nodes, s.doc.edges, from, to);
+      if (!ok.ok) {
+        setAnnounce(t(`wiring.reason.${ok.reason}`));
         return;
       }
-      if (check.protocols.length === 1) {
-        s.addEdge(from, to, check.protocols[0]);
-        setAnnounce(t("wiring.added", { protocol: t(`protocol.${check.protocols[0]}`) }));
+      if (ok.protocols.length === 1) {
+        s.addEdge(from, to, ok.protocols[0]!);
+        setAnnounce(t("wiring.added", { protocol: t(`protocol.${ok.protocols[0]!}`) }));
         return;
       }
-      const target = rf.getInternalNode(to);
-      const p = target ? target.internals.positionAbsolute : { x: 0, y: 0 };
-      const screen = rf.flowToScreenPosition({ x: p.x + (target?.measured.width ?? CARD_W) / 2, y: p.y });
-      setPicker({ type: "protocol", from, to, protocols: check.protocols, screen: toLocal(screen) });
+      const n = s.doc.nodes.find((x) => x.id === to), p = { x: (n?.position.x ?? 0) + CARD_W / 2, y: (n?.position.y ?? 0) + CARD_H };
+      setPicker({ type: "protocol", from, to, protocols: ok.protocols, screen: toLocal(hands?.toClient(p) ?? p) });
     },
-    [rf, store, t, toLocal, wiring],
+    [hands, store, t, toLocal, wiring],
   );
 
-  const onConnect = useCallback((c: Connection) => wire(c.source, c.target), [wire]);
-
-  // --- Keyboard wiring -------------------------------------------------------------
-  const placed = useCallback((): Placed[] => {
-    return store().doc.nodes.map((n) => {
-      const size = sizes.current.get(n.id) ?? { w: CARD_W, h: CARD_H };
-      return { id: n.id, x: n.position.x + size.w / 2, y: n.position.y + size.h / 2 };
-    });
-  }, [store]);
-
-  const describeTarget = useCallback(
-    (from: string, target: string | null) => {
-      const s = store();
-      const n = s.doc.nodes.find((x) => x.id === target);
-      if (!n || !target) return;
-      const name = n.label.trim() || flavourName(t, n.flavour);
-      const check = checkWire(wiring, s.doc.nodes, s.doc.edges, from, target);
-      setAnnounce(
-        check.ok
-          ? t("wiring.keyboard.target", {
-              name,
-              protocols: check.protocols.map((p) => t(`protocol.${p}`)).join(", "),
-            })
-          : t("wiring.keyboard.blocked", { name, reason: t(`wiring.reason.${check.reason}`) }),
-      );
-    },
-    [store, t, wiring],
+  /** Where the parts stand as the user sees them: the arrow keys follow the screen. */
+  const placed = useCallback(
+    (): Placed[] =>
+      store().doc.nodes.map((n) => {
+        const c = { x: n.position.x + CARD_W / 2, y: n.position.y + CARD_H / 2 }, p = flat || !hands ? c : hands.toClient(c);
+        return { id: n.id, x: p.x, y: p.y };
+      }),
+    [store, flat, hands],
   );
-
+  const describeTarget = (from: string, target: string) => {
+    const s = store(), ok = checkWire(wiring, s.doc.nodes, s.doc.edges, from, target), name = names.short(target);
+    setAnnounce(ok.ok ? t("wiring.keyboard.target", { name, protocols: ok.protocols.map((p) => t(`protocol.${p}`)).join(", ") }) : t("wiring.keyboard.blocked", { name, reason: t(`wiring.reason.${ok.reason}`) }));
+  };
   const onKeyDownCapture = (e: React.KeyboardEvent) => {
     if (isTyping(e.target) || picker) return;
     const s = store();
@@ -465,35 +368,24 @@ function CanvasInner() {
         e.preventDefault();
         e.stopPropagation();
         setConnect({ from: only.id, target: null });
-        setAnnounce(t("wiring.keyboard.start", { name: only.label.trim() || flavourName(t, only.flavour) }));
+        setAnnounce(t("wiring.keyboard.start", { name: names.short(only.id) }));
       }
       return;
     }
     const arrows: Record<string, Direction> = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
     let next: string | null | undefined;
     if (e.key in arrows) {
-      const cards = placed();
-      const at = cards.find((c) => c.id === (connect.target ?? connect.from));
-      next = at ? (nearestInDirection(cards, at, arrows[e.key], [connect.from]) ?? connect.target) : null;
-    } else if (e.key === "Tab") {
-      next = cycle(placed(), connect.target, e.shiftKey ? -1 : 1, [connect.from]);
-    } else if (e.key === "Enter") {
-      e.preventDefault();
-      e.stopPropagation();
-      if (connect.target) {
-        setConnect(null);
-        wire(connect.from, connect.target);
-      }
-      return;
-    } else if (e.key === "Escape") {
+      const cards = placed(), at = cards.find((c) => c.id === (connect.target ?? connect.from));
+      next = at ? (nearestInDirection(cards, at, arrows[e.key]!, [connect.from]) ?? connect.target) : null;
+    } else if (e.key === "Tab") next = cycle(placed(), connect.target, e.shiftKey ? -1 : 1, [connect.from]);
+    else if (e.key === "Enter" || e.key === "Escape") {
       e.preventDefault();
       e.stopPropagation();
       setConnect(null);
-      setAnnounce(t("wiring.keyboard.cancelled"));
+      if (e.key === "Escape") setAnnounce(t("wiring.keyboard.cancelled"));
+      else if (connect.target) wire(connect.from, connect.target);
       return;
-    } else {
-      return;
-    }
+    } else return;
     e.preventDefault();
     e.stopPropagation();
     if (next) {
@@ -501,107 +393,72 @@ function CanvasInner() {
       describeTarget(connect.from, next);
     }
   };
-
-  // Cancel keyboard wiring if its source card disappears.
+  // Stop connecting when its first part disappears.
   useEffect(() => {
     if (connect && !doc.nodes.some((n) => n.id === connect.from)) setConnect(null);
   }, [connect, doc.nodes]);
 
-  // --- Picker results --------------------------------------------------------------
-  const pickFlavour = (p: Extract<Picker, { type: "flavour" }>, flavour: Flavour) => {
+  // --- Picker results --------------------------------------------------------------------------------
+  const back = () => {
     setPicker(null);
-    placeKind(p.kind, flavour, p.at);
     wrapper.current?.focus();
   };
-  const pickProtocol = (p: Extract<Picker, { type: "protocol" }>, protocol: Protocol) => {
-    setPicker(null);
-    store().addEdge(p.from, p.to, protocol);
-    setAnnounce(t("wiring.added", { protocol: t(`protocol.${protocol}`) }));
-    wrapper.current?.focus();
-  };
-
+  const empty = doc.nodes.length === 0 && doc.groups.length === 0 && doc.notes.length === 0;
+  const paper = selection.length === 1 && (doc.groups.some((g) => g.id === selection[0]) || doc.notes.some((n) => n.id === selection[0]));
+  const hint = connect ? t("wiring.keyboard.hint") : flat ? t("canvas.hintFlat") : paper ? t("canvas.hintFlatOnly") : t("canvas.hintIso");
   return (
-    <div
-      ref={wrapper}
-      className="kb-canvas relative h-full w-full bg-canvas outline-none"
-      onDragOver={onDragOver}
-      onDrop={onDrop}
-      onKeyDownCapture={onKeyDownCapture}
-      tabIndex={-1}
-      data-testid="canvas"
-    >
-      {sized && (
-      <ReactFlow<FlowNode, CurvedFlowEdge>
-        key={doc.id}
-        nodes={nodes}
-        edges={edges}
-        nodeTypes={nodeTypes}
-        edgeTypes={edgeTypes}
-        onInit={() => setRfReady(true)}
-        onNodesChange={onNodesChange}
-        onEdgesChange={onEdgesChange}
-        onNodeDragStart={beginDrag}
-        onNodeDragStop={endDrag}
-        onSelectionDragStart={beginDrag}
-        onSelectionDragStop={endDrag}
-        onConnect={onConnect}
-        isValidConnection={isValidConnection}
-        connectionMode={ConnectionMode.Loose}
-        connectionLineComponent={ConnectionLine}
-        connectionRadius={28}
-        defaultViewport={store().viewport}
-        onMoveEnd={(_, vp) => store().setViewport({ x: vp.x, y: vp.y, zoom: vp.zoom })}
-        snapToGrid={snapping}
-        snapGrid={[GRID, GRID]}
-        elevateNodesOnSelect={false}
-        elevateEdgesOnSelect={false}
-        deleteKeyCode={["Delete", "Backspace"]}
-        minZoom={0.2}
-        maxZoom={2.5}
-      >
-        <Background variant={BackgroundVariant.Dots} gap={16} size={1.3} color="var(--canvas-dot)" bgColor="var(--canvas)" />
-        <PacketLayer />
-        <MiniMap
-          pannable
-          zoomable
-          position="bottom-right"
-          ariaLabel={t("canvas.minimap")}
-          // Inline colours: the minimap styles each node inline, so CSS classes don't apply.
-          nodeColor={(n) =>
-            n.type === "component"
-              ? `var(--cat-${(n as CardFlowNode).data.spec.category})`
-              : n.type === "note"
-                ? "var(--note)"
-                : "transparent"
-          }
-          nodeStrokeColor={(n) => (n.type === "zone" ? "var(--zone-line)" : "transparent")}
-          nodeStrokeWidth={3}
-          bgColor="var(--card)"
-          maskColor="color-mix(in srgb, var(--desk) 55%, transparent)"
-        />
-        <ZoomControls />
-      </ReactFlow>
+    <div ref={wrapper} className="kb-canvas @container relative h-full w-full overflow-hidden bg-canvas outline-none" onDragOver={onDragOver} onDrop={onDrop} onKeyDownCapture={onKeyDownCapture} tabIndex={-1} data-testid="canvas" data-canvas-view={flat ? "2d" : "iso"}>
+      <FlowView
+        diagram={diagram}
+        view={flat ? "2d" : "iso"}
+        measured={loads}
+        source={live ? "live" : "calm"}
+        edges={info?.edges}
+        playing={!live || status === "playing"}
+        ms={dragging ? 0 : SLIDE_MS}
+        words={words}
+        label={empty ? "" : t("canvas.alt", { count: doc.nodes.length })}
+        pad={PAD}
+        exact
+        loads={cardLoad}
+        notes={!(flat && arrived === "edit")}
+        className="absolute inset-0"
+        testId="living-diagram"
+        onFlow={setFlow}
+      />
+      {flat ? (
+        <FlatHands key={doc.id} flow={flow} snapping={snapping} shown={arrived === "edit"} names={names} onReady={setHands} onZoom={onZoom} onWire={wire} />
+      ) : (
+        <IsoHands flow={flow} snapping={snapping} names={names} connect={connect} blocked={check && !check.ok ? t(`wiring.reason.${check.reason}`) : null} setConnect={setConnect} onReady={setHands} onZoom={onZoom} onWire={wire} />
       )}
 
-      {doc.nodes.length === 0 && doc.groups.length === 0 && doc.notes.length === 0 && rfReady && (
-        <EmptyCanvas
-          onStart={(d) => {
-            const box = wrapper.current?.getBoundingClientRect();
-            const centre = box ? rf.screenToFlowPosition({ x: box.left + box.width / 2, y: box.top + box.height / 2 }) : { x: 0, y: 0 };
-            store().insertDesign(d, centre);
-          }}
-        />
-      )}
+      {empty && hands && <EmptyCanvas onStart={(d) => {
+        store().insertDesign(d, hands.toDesign(middle()));
+        store().requestFit();
+      }} />}
+
+      <div className="pointer-events-none absolute inset-x-4 top-4 z-10 flex items-start justify-between gap-3">
+        {(!empty || connect) && <p className="hidden rounded-xl bg-card px-4 py-2.5 text-sm font-semibold shadow-card @lg:block" data-testid="canvas-hint">{hint}</p>}
+        <ViewToggle view={view} />
+      </div>
+      <div className="pointer-events-none absolute inset-x-4 bottom-4 z-10 flex flex-col gap-3">
+        <div className="flex items-end justify-between gap-3">
+          <ZoomControls zoom={zoom} hands={hands} />
+          {!empty && <Legend show={travelsIn(diagram, live)} className={cn("hidden rounded-xl bg-card px-3 py-2 shadow-card", flat ? "@3xl:mr-44 @3xl:flex" : "@xl:flex")} />}
+        </div>
+        <TipBar />
+      </div>
+
       {picker?.type === "flavour" && (
         <FloatingPicker
           title={t("canvas.pickFlavour", { kind: kindName(t, picker.kind) })}
-          options={kindSpec(registry, picker.kind).flavours.map((f) => ({
-            value: f.flavour,
-            label: flavourName(t, f.flavour),
-          }))}
+          options={kindSpec(registry, picker.kind).flavours.map((f) => ({ value: f.flavour, label: flavourName(t, f.flavour) }))}
           initial={kindSpec(registry, picker.kind).default_flavour}
           at={picker.screen}
-          onPick={(f) => pickFlavour(picker, f)}
+          onPick={(f) => {
+            placeKind(picker.kind, f, picker.at, picker.free);
+            back();
+          }}
           onCancel={() => setPicker(null)}
         />
       )}
@@ -610,14 +467,13 @@ function CanvasInner() {
           title={t("canvas.pickProtocol")}
           options={picker.protocols.map((p) => ({ value: p, label: t(`protocol.${p}`) }))}
           at={picker.screen}
-          onPick={(p) => pickProtocol(picker, p)}
+          onPick={(p) => {
+            store().addEdge(picker.from, picker.to, p);
+            setAnnounce(t("wiring.added", { protocol: t(`protocol.${p}`) }));
+            back();
+          }}
           onCancel={() => setPicker(null)}
         />
-      )}
-      {connect && (
-        <div className="pointer-events-none absolute left-1/2 top-3 z-10 -translate-x-1/2 rounded-full border bg-card px-3 py-1 text-xs shadow-sm">
-          {t("wiring.keyboard.hint")}
-        </div>
       )}
       <div className="sr-only" role="status" aria-live="polite" data-testid="canvas-announce">
         {announce}
@@ -626,46 +482,51 @@ function CanvasInner() {
   );
 }
 
-function ZoomControls() {
+/** The 2D viewport that shows a whole design, never below the readable zoom. */
+export function frameFlat(doc: { nodes: readonly { position: Point }[]; groups: readonly { position: Point; size: { w: number; h: number } }[] }, w: number, h: number) {
+  const boxes = [...doc.nodes.map((n) => ({ ...n.position, w: CARD_W, h: CARD_H })), ...doc.groups.map((g) => ({ ...g.position, ...g.size }))];
+  if (!boxes.length || !w || !h) return null;
+  const x0 = Math.min(...boxes.map((b) => b.x)), y0 = Math.min(...boxes.map((b) => b.y)), x1 = Math.max(...boxes.map((b) => b.x + b.w)), y1 = Math.max(...boxes.map((b) => b.y + b.h));
+  const zoom = Math.min(1, Math.max(FIT_MIN_ZOOM, Math.min(w / (x1 - x0), h / (y1 - y0)) * 0.8));
+  return { zoom, x: w / 2 - ((x0 + x1) / 2) * zoom, y: h / 2 - ((y0 + y1) / 2) * zoom };
+}
+
+/** Iso and 2D: the same design from two sides, both to edit in. */
+function ViewToggle({ view }: { view: CanvasView }) {
   const { t } = useTranslation();
-  const rf = useReactFlow();
-  const { zoom } = useViewport();
-  const btn = "size-8 bg-card";
   return (
-    <div className="absolute bottom-3 left-3 z-10 flex items-center gap-1.5" data-testid="zoom-controls">
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <Button variant="outline" size="icon" className={btn} aria-label={t("canvas.zoomOut")} onClick={() => void rf.zoomOut()}>
-            <Minus aria-hidden className="size-4" />
-          </Button>
-        </TooltipTrigger>
-        <TooltipContent>{t("canvas.zoomOut")}</TooltipContent>
-      </Tooltip>
-      <span className="flex h-8 min-w-14 items-center justify-center rounded-md border bg-card px-2 font-mono text-xs" aria-live="off">
+    <ToggleGroup type="single" variant="outline" size="lg" value={view} onValueChange={(v) => v && useCanvasView.getState().set(v as CanvasView)} aria-label={t("canvas.viewToggle")} className="pointer-events-auto ml-auto border-card-line bg-card shadow-card" data-testid="view-toggle">
+      <ToggleGroupItem value="watch" className="px-4">
+        {t("settings.viewValue.watch")}
+      </ToggleGroupItem>
+      <ToggleGroupItem value="edit" className="px-4">
+        {t("settings.viewValue.edit")}
+      </ToggleGroupItem>
+    </ToggleGroup>
+  );
+}
+
+const STEP = 1.25;
+function ZoomControls({ zoom, hands }: { zoom: number; hands: Hands | null }) {
+  const { t } = useTranslation();
+  const one = (label: string, icon: React.ReactNode, act: () => void) => (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button variant="ghost" size="icon-sm" aria-label={label} onClick={act}>
+          {icon}
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent>{label}</TooltipContent>
+    </Tooltip>
+  );
+  return (
+    <div className="pointer-events-auto flex items-center gap-0.5 rounded-xl bg-card p-1 shadow-card" data-testid="zoom-controls">
+      {one(t("canvas.zoomOut"), <Minus aria-hidden className="size-4" />, () => hands?.zoomBy(1 / STEP))}
+      <span className="min-w-12 text-center font-mono text-xs" aria-live="off">
         {Math.round(zoom * 100)}%
       </span>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <Button variant="outline" size="icon" className={btn} aria-label={t("canvas.zoomIn")} onClick={() => void rf.zoomIn()}>
-            <Plus aria-hidden className="size-4" />
-          </Button>
-        </TooltipTrigger>
-        <TooltipContent>{t("canvas.zoomIn")}</TooltipContent>
-      </Tooltip>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <Button
-            variant="outline"
-            size="icon"
-            className={btn}
-            aria-label={t("canvas.fit")}
-            onClick={() => void rf.fitView({ padding: 0.2, duration: reducedMotion() ? 0 : 200, minZoom: FIT_MIN_ZOOM })}
-          >
-            <Maximize aria-hidden className="size-4" />
-          </Button>
-        </TooltipTrigger>
-        <TooltipContent>{t("canvas.fit")}</TooltipContent>
-      </Tooltip>
+      {one(t("canvas.zoomIn"), <Plus aria-hidden className="size-4" />, () => hands?.zoomBy(STEP))}
+      {one(t("canvas.fit"), <Maximize aria-hidden className="size-4" />, () => hands?.fit())}
     </div>
   );
 }

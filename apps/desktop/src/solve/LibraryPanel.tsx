@@ -1,20 +1,20 @@
-// The component library (left panel): every kind as a row with its own icon tile, grouped
-// by category with collapsible headers and counts, plus zones and notes. Rows drag onto
-// the canvas; Enter adds at the viewport centre (both open the flavour picker).
+// The component library (left panel): every kind as a drawn part, by category, plus zones and
+// notes. A click (or Enter) adds the part where there is room; dragging puts it exactly there.
+// Both open the product picker. Folded, it is a strip of small tiles.
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Check, ChevronDown, ChevronRight, Info, Search } from "lucide-react";
+import { Check, ChevronRight, ChevronsLeft, ChevronsRight, Info, Search } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import type { Category, ComponentKind, KindSpec, MetaKind, Registry } from "@/bindings";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
+import { PartPicture } from "@/flow/PartPicture";
 import { useGuidePage } from "@/lib/queries";
 import { normalizeForSearch } from "@/app/paletteFilter";
-import { cn } from "@/lib/utils";
 import { requestAdd, type AddRequest } from "@/solve/bridge";
 import { KIND_MIME } from "@/solve/Canvas";
-import { Glyph, GlyphTile } from "@/solve/icons";
+import { Glyph } from "@/solve/icons";
 import { categoryName, flavourName, kindName } from "@/solve/registry";
 import { QuickLookPopover } from "@/solve/QuickLookPopover";
 import { useGuideLinks } from "@/solve/guideLinks";
@@ -28,13 +28,14 @@ function startDrag(e: React.DragEvent, req: AddRequest) {
   e.dataTransfer.effectAllowed = "copy";
 }
 
-export function LibraryPanel({ registry }: { registry: Registry }) {
+export function LibraryPanel({ registry, onFold }: { registry: Registry; onFold?: () => void }) {
   const { t } = useTranslation();
   const [query, setQuery] = useState("");
-  const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
+  const [group, setGroup] = useState<string>("all");
   const [quickLook, setQuickLook] = useState<{ spec: KindSpec; anchor: HTMLElement } | null>(null);
   const asideRef = useRef<HTMLElement>(null);
 
+  const chips = useMemo(() => [{ id: "all", title: t("library.all") }, ...registry.categories.map((c) => ({ id: c as string, title: categoryName(t, c) })), { id: "meta", title: t("library.meta") }], [registry, t]);
   const groups = useMemo(() => {
     const q = normalizeForSearch(query);
     const matches = (texts: string[]) => q === "" || texts.some((s) => normalizeForSearch(s).includes(q));
@@ -44,128 +45,104 @@ export function LibraryPanel({ registry }: { registry: Registry }) {
       rows: registry.kinds
         .filter((k) => k.category === c)
         .filter((k) => matches([kindName(t, k.kind), ...k.flavours.map((f) => flavourName(t, f.flavour))]))
-        .map((k) => ({
-          key: k.kind,
-          label: kindName(t, k.kind),
-          icon: k.icon,
-          category: k.category,
-          req: { kind: k.kind },
-          spec: k,
-        })),
+        .map((k) => ({ key: k.kind, label: kindName(t, k.kind), icon: k.icon, category: k.category, req: { kind: k.kind }, spec: k })),
     }));
     const meta: Row[] = registry.meta
-      .filter((m) => matches([t(`canvas.zone.${m.kind === "note" ? "note" : m.kind}`)]))
-      .map((m) => ({
-        key: m.kind,
-        label: t(`canvas.zone.${m.kind === "note" ? "note" : m.kind}`),
-        icon: META_ICON[m.kind],
-        category: "meta",
-        req: { meta: m.kind },
-      }));
+      .filter((m) => matches([t(`canvas.zone.${m.kind}`)]))
+      .map((m) => ({ key: m.kind, label: t(`canvas.zone.${m.kind}`), icon: META_ICON[m.kind], category: "meta", req: { meta: m.kind } }));
     out.push({ id: "meta", title: t("library.meta"), rows: meta });
-    return out.filter((g) => g.rows.length > 0);
-  }, [query, registry, t]);
-
-  const toggle = (id: string) =>
-    setCollapsed((s) => {
-      const next = new Set(s);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
+    // A search looks everywhere, whatever chip is on.
+    return out.filter((g) => g.rows.length > 0 && (q !== "" || group === "all" || g.id === group));
+  }, [query, group, registry, t]);
 
   return (
-    <aside ref={asideRef} aria-label={t("library.title")} className="flex h-full min-h-0 flex-col bg-background" data-testid="library">
-      <div className="flex items-baseline justify-between px-4 pb-2 pt-4">
-        <h2 className="text-base font-semibold">{t("library.title")}</h2>
-        <span className="text-xs text-muted-foreground">{t("library.hint")}</span>
+    <aside ref={asideRef} aria-label={t("library.title")} className="panel flex h-full min-h-0 flex-col overflow-hidden rounded-3xl" data-testid="library">
+      <div className="flex items-center gap-2 px-3 pt-4">
+        <div className="relative min-w-0 flex-1">
+          <Search aria-hidden className="pointer-events-none absolute left-3.5 top-3.5 size-4 text-muted-foreground" />
+          <Input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("library.search")} aria-label={t("library.searchLabel")} className="h-11 pl-10" data-testid="library-search" />
+        </div>
+        {onFold && (
+          <Button variant="ghost" size="icon-sm" aria-label={t("library.fold")} title={t("library.fold")} onClick={onFold} data-testid="library-fold">
+            <ChevronsLeft aria-hidden className="size-4" />
+          </Button>
+        )}
       </div>
-      <div className="relative px-4 pb-3">
-        <Search aria-hidden className="pointer-events-none absolute left-6.5 top-2.5 size-4 text-muted-foreground" />
-        <Input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder={t("library.search")}
-          aria-label={t("library.searchLabel")}
-          className="bg-card pl-8"
-          data-testid="library-search"
-        />
-      </div>
-      <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-4">
-        {groups.length === 0 && <p className="px-2 py-4 text-sm text-muted-foreground">{t("library.noMatch")}</p>}
-        {groups.map((g) => {
-          const open = query !== "" || !collapsed.has(g.id);
-          const headId = `library-${g.id}`;
+      <div role="group" aria-label={t("library.groups")} className="flex flex-wrap gap-1.5 px-3 pb-3 pt-2.5">
+        {chips.map((c) => {
+          const on = query === "" && c.id === group;
           return (
-            <section key={g.id} aria-labelledby={headId} className="mb-1">
-              <h3 id={headId}>
-                <button
-                  type="button"
-                  className="flex w-full items-center justify-between rounded-md px-2 py-1.5 text-xs font-medium text-muted-foreground hover:bg-accent"
-                  aria-expanded={open}
-                  onClick={() => toggle(g.id)}
-                >
-                  <span>
-                    {g.title} · {g.rows.length}
-                  </span>
-                  {open ? <ChevronDown aria-hidden className="size-3.5" /> : <ChevronRight aria-hidden className="size-3.5" />}
-                </button>
-              </h3>
-              {open && (
-                <ul className="space-y-0.5">
-                  {g.rows.map((r) => (
-                    <li key={r.key} className="group flex items-center gap-1">
-                      <div
-                        role="button"
-                        tabIndex={0}
-                        draggable
-                        onDragStart={(e) => startDrag(e, r.req)}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter" || e.key === " ") {
-                            e.preventDefault();
-                            requestAdd({ ...r.req, pick: true });
-                          }
-                        }}
-                        onDoubleClick={() => requestAdd({ ...r.req, pick: true })}
-                        aria-label={t("library.add", { name: r.label })}
-                        className={cn(
-                          "flex min-w-0 flex-1 cursor-grab items-center gap-2.5 rounded-md px-2 py-1.5 text-sm hover:bg-accent active:cursor-grabbing",
-                        )}
-                        data-testid="library-row"
-                        data-kind={r.key}
-                      >
-                        {r.category === "meta" ? (
-                          <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground" aria-hidden>
-                            <Glyph icon={r.icon} />
-                          </span>
-                        ) : (
-                          <GlyphTile icon={r.icon} category={r.category} kind={r.spec?.kind} />
-                        )}
-                        <span className="truncate">{r.label}</span>
-                      </div>
-                      {r.spec && (
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="size-7 text-muted-foreground opacity-60 group-hover:opacity-100 focus-visible:opacity-100"
-                          aria-label={t("library.quickLook", { name: r.label })}
-                          aria-expanded={quickLook?.spec.kind === r.spec.kind}
-                          onClick={(e) => {
-                            const row = (e.currentTarget as HTMLElement).closest("li") as HTMLElement;
-                            setQuickLook(quickLook?.spec.kind === r.spec!.kind ? null : { spec: r.spec!, anchor: row });
-                          }}
-                        >
-                          <Info aria-hidden className="size-3.5" />
-                        </Button>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </section>
+            <button
+              key={c.id}
+              type="button"
+              aria-pressed={on}
+              onClick={() => {
+                setGroup(c.id);
+                setQuery("");
+              }}
+              className="h-8 rounded-[10px] bg-control px-2.5 text-[13px] font-semibold hover:bg-control-hover aria-pressed:bg-foreground aria-pressed:text-background"
+              data-testid={`library-group-${c.id}`}
+            >
+              {c.title}
+            </button>
           );
         })}
+      </div>
+      <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-4">
+        {groups.length === 0 && <p className="px-1 py-4 text-sm text-muted-foreground">{t("library.noMatch")}</p>}
+        {groups.map((g) => (
+          <section key={g.id} aria-labelledby={`library-${g.id}`} className="mb-4">
+            <h3 id={`library-${g.id}`} className={groups.length > 1 ? "mb-1.5 px-1 text-[13px] text-muted-foreground" : "sr-only"}>
+              {g.title}
+            </h3>
+            <ul className="grid grid-cols-[repeat(auto-fill,minmax(6.25rem,1fr))] gap-2">
+              {g.rows.map((r) => (
+                <li key={r.key} className="group relative">
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    draggable
+                    onDragStart={(e) => startDrag(e, r.req)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        requestAdd({ ...r.req, pick: true });
+                      }
+                    }}
+                    onClick={() => requestAdd({ ...r.req, pick: true })}
+                    aria-label={t("library.add", { name: r.label })}
+                    className="well flex h-full cursor-pointer flex-col items-center justify-start rounded-2xl px-1 pb-2.5 pt-1 text-center outline-none hover:bg-control-hover focus-visible:ring-[3px] focus-visible:ring-ring active:cursor-grabbing"
+                    data-testid="library-row"
+                    data-kind={r.key}
+                  >
+                    {r.category === "meta" ? (
+                      <span className="grid h-[78px] w-24 place-items-center text-muted-foreground" aria-hidden>
+                        <Glyph icon={r.icon} className="size-9" />
+                      </span>
+                    ) : (
+                      <PartPicture kind={r.key} />
+                    )}
+                    <span className="max-w-full text-[12.5px] font-semibold leading-tight [overflow-wrap:anywhere]">{r.label}</span>
+                  </div>
+                  {r.spec && (
+                    <button
+                      type="button"
+                      className="absolute right-1 top-1 grid size-7 place-items-center rounded-[9px] text-muted-foreground opacity-60 outline-none hover:bg-control hover:text-foreground focus-visible:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring group-hover:opacity-100"
+                      aria-label={t("library.quickLook", { name: r.label })}
+                      aria-expanded={quickLook?.spec.kind === r.spec.kind}
+                      onClick={(e) => {
+                        const row = (e.currentTarget as HTMLElement).closest("li") as HTMLElement;
+                        setQuickLook(quickLook?.spec.kind === r.spec!.kind ? null : { spec: r.spec!, anchor: row });
+                      }}
+                    >
+                      <Info aria-hidden className="size-3.5" />
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </div>
       {quickLook && (
         <QuickLookPopover
@@ -191,12 +168,12 @@ function QuickLookEntry({ kind, onOpen }: { kind: ComponentKind; onOpen: () => v
   if (page.isLoading) return <Skeleton className="h-24 w-full" />;
   const e = page.data?.entry;
   return (
-    <div className="space-y-3 pt-2" data-testid="quick-look-entry">
+    <div className="space-y-3 pt-1" data-testid="quick-look-entry">
       {e && (
         <>
           <p className="text-base">{es ? e.one_liner_es : e.one_liner}</p>
           <div>
-            <h4 className="mb-1 text-xs font-semibold tracking-wide text-green uppercase">{t("guide.useWhen")}</h4>
+            <h4 className="mb-1 font-[650]">{t("guide.useWhen")}</h4>
             <ul className="space-y-1">
               {(es ? e.use_when_es : e.use_when).slice(0, 3).map((s) => (
                 <li key={s} className="flex gap-2">
@@ -207,16 +184,16 @@ function QuickLookEntry({ kind, onOpen }: { kind: ComponentKind; onOpen: () => v
             </ul>
           </div>
           {e.pitfalls[0] && (
-            <p className="rounded-md border bg-muted p-3">
+            <p className="well rounded-2xl p-3.5">
               <span className="font-semibold">{t("library.watchFor")}</span> {es ? e.pitfalls[0].body_es : e.pitfalls[0].body}
             </p>
           )}
         </>
       )}
-      <div className="flex items-center justify-between gap-3 border-t pt-3 text-xs text-muted-foreground">
+      <div className="flex items-center justify-between gap-3 pt-1 text-xs text-muted-foreground">
         <span>{t("library.dragHint")}</span>
         {guideLinks && (
-          <Link to="/guide/$kind" params={{ kind }} onClick={onOpen} className="flex items-center gap-1 text-sm font-semibold text-primary underline underline-offset-4">
+          <Link to="/guide/$kind" params={{ kind }} onClick={onOpen} className="flex shrink-0 items-center gap-1 text-sm font-semibold text-primary-ink underline-offset-4 hover:underline">
             {t("library.openInGuide")}
             <ChevronRight aria-hidden className="size-4" />
           </Link>
@@ -226,13 +203,15 @@ function QuickLookEntry({ kind, onOpen }: { kind: ComponentKind; onOpen: () => v
   );
 }
 
-/** The folded library (screen 21): one draggable tile per kind, its name on hover, and a
- * button that opens the full library. Keyboard: Enter on a tile adds it (flavour picker). */
+/** The folded library: one tile per kind, its name on hover, and a button that opens it all. */
 export function LibraryStrip({ registry, onOpen }: { registry: Registry; onOpen: () => void }) {
   const { t } = useTranslation();
   return (
-    <aside aria-label={t("library.title")} className="flex h-full w-14 shrink-0 flex-col items-center border-r bg-background" data-testid="library-strip">
-      <ul className="min-h-0 flex-1 space-y-1.5 overflow-y-auto py-3">
+    <aside aria-label={t("library.title")} className="panel mr-4 flex h-full w-16 shrink-0 flex-col items-center rounded-3xl py-3" data-testid="library-strip">
+      <Button variant="ghost" size="icon-sm" onClick={onOpen} aria-label={t("library.unfold")} title={t("library.unfold")} data-testid="library-open">
+        <ChevronsRight aria-hidden className="size-4" />
+      </Button>
+      <ul className="mt-1 min-h-0 flex-1 space-y-0.5 overflow-y-auto [scrollbar-width:none]">
         {registry.kinds.map((k) => {
           const label = kindName(t, k.kind);
           return (
@@ -249,21 +228,18 @@ export function LibraryStrip({ registry, onOpen }: { registry: Registry; onOpen:
                     requestAdd({ kind: k.kind, pick: true });
                   }
                 }}
-                onDoubleClick={() => requestAdd({ kind: k.kind, pick: true })}
+                onClick={() => requestAdd({ kind: k.kind, pick: true })}
                 aria-label={t("library.add", { name: label })}
-                className="cursor-grab rounded-[10px] p-0.5 hover:bg-accent active:cursor-grabbing"
+                className="cursor-pointer rounded-xl outline-none hover:bg-control focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring active:cursor-grabbing"
                 data-testid="library-row"
                 data-kind={k.kind}
               >
-                <GlyphTile icon={k.icon} category={k.category} kind={k.kind} className="size-9 [&_svg]:size-5" />
+                <PartPicture kind={k.kind} w={54} h={46} />
               </div>
             </li>
           );
         })}
       </ul>
-      <button type="button" onClick={onOpen} className="mb-3 rounded-md px-1.5 py-1 font-mono text-[11px] text-muted-foreground hover:bg-accent hover:text-foreground" data-testid="library-open">
-        {t("library.open")}
-      </button>
     </aside>
   );
 }

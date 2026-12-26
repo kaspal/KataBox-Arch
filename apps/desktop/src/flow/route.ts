@@ -47,7 +47,7 @@ function channels(spans: [number, number][]): number[] {
   return out;
 }
 
-export function routeWires(parts: readonly RoutePart[], wires: readonly RouteWire[], spread: Spread): Map<string, Pt[]> {
+export function routeWires(parts: readonly RoutePart[], wires: readonly RouteWire[], spread: Spread, keep?: ReadonlyMap<string, Pt[]>): Map<string, Pt[]> {
   const byId = new Map(parts.map((p) => [p.id, p]));
   const box = new Map(parts.map((p) => [p.id, footprint(p, spread)]));
   const boxes = parts.map((p) => ({ id: p.id, r: box.get(p.id)! }));
@@ -117,7 +117,14 @@ export function routeWires(parts: readonly RoutePart[], wires: readonly RouteWir
     })
     .sort((a, b) => a.key - b.key || (a.w.id < b.w.id ? -1 : 1));
 
+  const lay = (w: RouteWire, path: Pt[]) => {
+    out.set(w.id, path);
+    for (let k = 1; k < path.length; k++) done.push({ a: path[k - 1]!, b: path[k]!, from: w.from, to: w.to });
+  };
+  // Wires that stay where they are (a drag moves only the wires of what is dragged).
+  if (keep) for (const { w } of order) if (keep.has(w.id)) lay(w, keep.get(w.id)!);
   for (const { w } of order) {
+    if (keep?.has(w.id)) continue;
     const A = byId.get(w.from)!, B = byId.get(w.to)!;
     // The lane is measured from the pair, not from the wire's direction, so opposite wires part.
     const o = lane.get(w.id) ?? 0;
@@ -158,9 +165,7 @@ export function routeWires(parts: readonly RoutePart[], wires: readonly RouteWir
           tryPath([[a[0], a[1] + o], [n, a[1] + o], [n, m], [b[0] + o, m], [b[0] + o, b[1]]]);
         }
     }
-    const path = tidy(best ?? [a, b]);
-    out.set(w.id, path);
-    for (let k = 1; k < path.length; k++) done.push({ a: path[k - 1]!, b: path[k]!, from: w.from, to: w.to });
+    lay(w, tidy(best ?? [a, b]));
   }
   return out;
 }

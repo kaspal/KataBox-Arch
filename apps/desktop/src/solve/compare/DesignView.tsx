@@ -16,7 +16,7 @@ import { CurvedEdge, type CurvedFlowEdge } from "@/solve/edges/CurvedEdge";
 import { assignSlots } from "@/solve/geometry/slots";
 import { ComponentCard, type CardFlowNode } from "@/solve/nodes/ComponentCard";
 import { NoteNode, type NoteFlowNode } from "@/solve/nodes/NoteNode";
-import { ZoneNode, type ZoneFlowNode } from "@/solve/nodes/ZoneNode";
+import { ZoneNode, type ZoneFlowNode } from "@/solve/compare/ZoneFrame";
 import { flavourName, kindName, kindSpec } from "@/solve/registry";
 import { CARD_H, CARD_W } from "@/solve/store";
 

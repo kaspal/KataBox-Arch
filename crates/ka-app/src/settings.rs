@@ -22,6 +22,8 @@ pub const UI_SETTINGS: &[&str] = &[
     "canvas.labels",
     "canvas.load",
     "canvas.packets",
+    // The quiet check while editing (ADR 0039; on by default).
+    "canvas.quiet",
     "sandbox.preset",
     // A8.5: the Sandbox run length (60, 120 or 300 s).
     "sandbox.duration",

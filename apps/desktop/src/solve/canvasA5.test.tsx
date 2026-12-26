@@ -57,19 +57,25 @@ describe("the library while a design is open (screen 21)", () => {
   });
 });
 
-describe("Edit · 2D / Watch · Iso (D5)", () => {
-  it("draws the same design on the stage and keeps the choice per screen", async () => {
+describe("2D and Iso (D4)", () => {
+  it("shows the same design from both sides, to edit in both, and keeps the choice per screen", async () => {
     act(() => useEditor.getState().load(starterDesign(STARTERS[1]!, "iso"), null));
     const { user } = renderApp("/sandbox");
-    await user.click(await screen.findByRole("radio", { name: "Watch · Iso" }));
-    const iso = await screen.findByTestId("iso-view");
-    expect(iso.querySelector('svg[role="img"]')).toHaveAttribute("aria-label", "The design on the stage: 4 components.");
-    expect(screen.queryByTestId("canvas")).not.toBeInTheDocument();
+    const canvas = await screen.findByTestId("canvas");
+    expect(canvas).toHaveAttribute("data-canvas-view", "2d");
+    const before = useEditor.getState().doc;
+    await user.click(screen.getByRole("radio", { name: "Iso" }));
+    expect(canvas).toHaveAttribute("data-canvas-view", "iso");
+    expect(await screen.findAllByTestId("iso-part")).toHaveLength(4);
+    // Looking changes nothing.
+    expect(useEditor.getState().doc).toBe(before);
     expect(localStorage.getItem("katabox-arch.view.sandbox")).toBe("watch");
-    await user.click(screen.getByRole("radio", { name: "Edit · 2D" }));
-    expect(await screen.findByTestId("canvas")).toBeInTheDocument();
+    await user.click(screen.getByRole("radio", { name: "2D" }));
+    expect(canvas).toHaveAttribute("data-canvas-view", "2d");
   });
+});
 
+describe("the stage's Iso drawing (samples, exports)", () => {
   it("builds one shape per card, with load and badges only while running", async () => {
     const { isoScene } = await import("@/solve/IsoView");
     const { PAPER, toSvgString } = await import("@katabox/stage");
