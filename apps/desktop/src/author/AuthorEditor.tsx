@@ -16,16 +16,17 @@ import { api } from "@/lib/api";
 import { describeError } from "@/lib/errors";
 import { queryKeys, useDraft } from "@/lib/queries";
 import { cn } from "@/lib/utils";
+import { DesignFlow } from "@/solve/DesignFlow";
 import { toDesign, useEditor } from "@/solve/store";
 import { missing, newRequestType, newTest, ROUTES, shareTotal, TEST_KINDS, testOfKind } from "./draft";
 
-const AREA = "min-h-24 w-full rounded-md border border-line bg-background px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring";
-const SELECT = "h-9 rounded-md border border-line bg-background px-2 text-sm";
+const AREA = "min-h-24 w-full rounded-[13px] border border-card-line bg-muted px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring";
+const SELECT = "h-11 rounded-[13px] border border-card-line bg-muted px-3 text-sm";
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section aria-labelledby={id} className="panel flex flex-col gap-3 p-4">
-      <h2 id={id} className="font-display text-xl font-semibold">
+    <section aria-labelledby={id} className="panel flex min-w-0 flex-col gap-4 p-6">
+      <h2 id={id} className="text-xl font-[750]">
         {title}
       </h2>
       {children}
@@ -54,7 +55,7 @@ function Num({ label, value, onChange, step }: { label: string; value: number; o
 function RequestRow({ r, set, remove }: { r: DraftRequestType; set: (r: DraftRequestType) => void; remove: () => void }) {
   const { t } = useTranslation();
   return (
-    <li className="grid gap-2 rounded-lg border border-line p-3 sm:grid-cols-[1fr_1fr_7rem_10rem_auto]" data-testid="author-request">
+    <li className="grid gap-2 well p-3 sm:grid-cols-[1fr_1fr_5.5rem_10rem_auto]" data-testid="author-request">
       <Text label={t("author.traffic.name")} value={r.name} onChange={(name) => set({ ...r, name })} />
       <Text label={t("author.traffic.nameEs")} value={r.name_es} onChange={(name_es) => set({ ...r, name_es })} />
       <Num label={t("author.traffic.share")} value={Math.round(r.share * 1000) / 10} onChange={(v) => set({ ...r, share: v / 100 })} />
@@ -81,7 +82,7 @@ function TestRow({ x, set, remove }: { x: DraftTest; set: (x: DraftTest) => void
   const k = x.test;
   const setK = (test: DraftTestKind) => set({ ...x, test });
   return (
-    <li className="flex flex-col gap-2 rounded-lg border border-line p-3" data-testid="author-test">
+    <li className="flex flex-col gap-2 well p-3" data-testid="author-test">
       <div className="grid gap-2 sm:grid-cols-[1fr_1fr_10rem_auto]">
         <Text label={t("author.tests.name")} value={x.name} onChange={(name) => set({ ...x, name })} />
         <Text label={t("author.tests.nameEs")} value={x.name_es} onChange={(name_es) => set({ ...x, name_es })} />
@@ -252,7 +253,7 @@ export function AuthorEditor() {
       }
     >
       {error && (
-        <p role="alert" className="flex items-center gap-2 rounded-lg border border-destructive p-3 text-sm text-destructive">
+        <p role="alert" className="flex items-center gap-2 well border-destructive p-3 text-sm text-destructive">
           <AlertTriangle aria-hidden className="size-4" />
           {error}
         </p>
@@ -301,6 +302,8 @@ export function AuthorEditor() {
           <Text area label={t("author.brief.editorialEs")} value={d.editorial_es} onChange={(editorial_es) => edit({ editorial_es })} />
         </div>
       </Section>
+      <div className="grid items-start gap-5 xl:grid-cols-2">
+      <div className="flex min-w-0 flex-col gap-5">
       <Section id="author-numbers" title={t("author.numbers.title")}>
         <div className="grid gap-3 sm:grid-cols-3">
           <Num label={t("author.numbers.peak")} value={d.nfr.peak_rps} onChange={(peak_rps) => edit({ nfr: { ...d.nfr, peak_rps } })} />
@@ -331,6 +334,7 @@ export function AuthorEditor() {
           </span>
         </div>
       </Section>
+      </div>
       <Section id="author-tests" title={t("author.tests.title")}>
         <p className="text-sm text-muted-foreground">{t("author.tests.body")}</p>
         <ul className="flex flex-col gap-2">
@@ -350,6 +354,7 @@ export function AuthorEditor() {
           </Button>
         </div>
       </Section>
+      </div>
       <Section id="author-designs" title={t("author.designs.title")}>
         <p className="text-sm text-muted-foreground">{t("author.designs.body")}</p>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -357,11 +362,12 @@ export function AuthorEditor() {
             const has = naive ? d.naive : d.reference;
             const name = naive ? t("author.designs.naive") : t("author.designs.reference");
             return (
-              <div key={String(naive)} className="flex flex-col gap-2 rounded-lg border border-line p-3">
+              <div key={String(naive)} className="flex flex-col gap-2 well p-3">
                 <span className="flex items-center gap-2 font-semibold">
                   {has ? <CheckCircle2 aria-hidden className="size-4 text-ok" /> : <AlertTriangle aria-hidden className="size-4 text-muted-foreground" />}
                   {name}
                 </span>
+                {has && <DesignFlow design={has} label={name} hands={false} notes={false} className="h-56 rounded-xl bg-canvas" />}
                 <span className="text-sm text-muted-foreground">
                   {has ? t("author.designs.cards", { count: has.nodes.length }) : t("author.designs.none")}
                 </span>

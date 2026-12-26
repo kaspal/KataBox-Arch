@@ -228,7 +228,7 @@ function HistoryChart({ problemIds, title }: { problemIds: string[]; title: (id:
         </h2>
         <label className="flex items-center gap-2 text-sm">
           <span className="text-muted-foreground">{t("tradeoff.pick")}</span>
-          <select className="h-8 rounded-md border bg-background px-2 text-sm" value={id} onChange={(e) => setPicked(e.target.value)} data-testid="history-chart-pick">
+          <select className="h-8 rounded-[13px] border border-card-line bg-muted px-2 text-sm" value={id} onChange={(e) => setPicked(e.target.value)} data-testid="history-chart-pick">
             {problemIds.map((p) => (
               <option key={p} value={p}>
                 {title(p)}

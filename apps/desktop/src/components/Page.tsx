@@ -1,4 +1,5 @@
 // A page: full width, a title, its actions, and the content.
+import { PartPicture } from "@/flow/PartPicture";
 import { cn } from "@/lib/utils";
 
 export function Page({
@@ -29,14 +30,22 @@ export function Page({
   );
 }
 
-/** A friendly "not yet" card for features of later milestones. */
-export function EmptyState({ icon: Icon, title, body }: { icon: React.ComponentType<{ className?: string }>; title: string; body: string }) {
+/** Nothing here yet, or something went wrong: said kindly, with a few drawn parts or an icon. */
+export function EmptyState({ icon: Icon, kinds, title, body }: { icon: React.ComponentType<{ className?: string }>; kinds?: readonly string[]; title: string; body: string }) {
   return (
     <section className="panel flex flex-col items-center gap-3 px-8 py-16 text-center" data-testid="empty-state">
-      <span className="flex size-12 items-center justify-center rounded-xl bg-muted text-muted-foreground" aria-hidden>
-        <Icon className="size-6" />
-      </span>
-      <h2 className="font-display text-2xl font-semibold">{title}</h2>
+      {kinds ? (
+        <div className="flex gap-2">
+          {kinds.map((k) => (
+            <PartPicture key={k} kind={k} />
+          ))}
+        </div>
+      ) : (
+        <span className="flex size-12 items-center justify-center rounded-xl bg-muted text-muted-foreground" aria-hidden>
+          <Icon className="size-6" />
+        </span>
+      )}
+      <h2 className="text-2xl font-[750]">{title}</h2>
       <p className="max-w-md text-muted-foreground">{body}</p>
     </section>
   );

@@ -13,6 +13,7 @@ export const queryKeys = {
   progress: ["progress"] as const,
   submissions: (id: string) => ["submissions", id] as const,
   tradeOff: (id: string) => ["tradeOff", id] as const,
+  problemPreview: (id: string) => ["problemPreview", id] as const,
   numbersDeck: (today: string) => ["numbersDeck", today] as const,
   drafts: ["author-drafts"] as const,
   draft: (id: string) => ["author-draft", id] as const,
@@ -64,6 +65,11 @@ export function useProblemBrief(id: string) {
 
 export function useSubmissions(id: string) {
   return useQuery({ queryKey: queryKeys.submissions(id), queryFn: () => api.submissions(id) });
+}
+
+/** The design beside the problem list, measured. It is asked for again every time: your draft may have changed. */
+export function useProblemPreview(id: string) {
+  return useQuery({ queryKey: queryKeys.problemPreview(id), queryFn: () => api.problemPreview(id), staleTime: 0 });
 }
 
 /** N1: a problem's cost vs latency chart (null id: nothing to load). */

@@ -997,7 +997,7 @@
     },
     "estimated": "Estimation drills done",
     "best": "Best {{score}}",
-    "random": "Random problem",
+    "random": "Surprise me",
     "continue": "Continue: {{title}}",
     "none": "No problem matches.",
     "unavailable": "Problems are unavailable",
@@ -1033,6 +1033,21 @@
       "cost": "Cost",
       "security": "Security & abuse",
       "other": "Other"
+    },
+    "searchN": "Search {{count}} problems",
+    "more": "More",
+    "preview": {
+      "first": "A first draft",
+      "firstLoads": "A first draft, on a normal day",
+      "own": "Your design",
+      "ownLoads": "Your design, on a normal day",
+      "none": "Your design will show here once you start.",
+      "budget": "Budget a month",
+      "pieces": "Parts that one good answer uses",
+      "start": "Start",
+      "keep": "Keep going",
+      "again": "Open it again",
+      "interview": "Practise as an interview"
     }
   },
   "brief": {
@@ -1745,6 +1760,11 @@
       "inProgress": "In progress",
       "history": "AI interviews",
       "historyEmpty": "No AI interviews yet."
+    },
+    "steps": {
+      "ask": "Ask",
+      "design": "Design",
+      "score": "Score"
     }
   },
   "badges": {
@@ -2244,7 +2264,9 @@
       "import": "Import hand-ins…",
       "imported": "{{file}}: {{student}}, verified.",
       "importedMismatch": "{{file}}: {{student}}, but a claimed result doesn't match what the design measures.",
-      "importFailed": "{{file}}: not imported ({{reason}})"
+      "importFailed": "{{file}}: not imported ({{reason}})",
+      "emptyTitle": "Nothing handed out yet",
+      "emptyBody": "Pick a few problems, give the assignment a title, and send the file to your class. Their hand-ins and results show here."
     },
     "results": {
       "title_one": "Results ({{count}} hand-in)",

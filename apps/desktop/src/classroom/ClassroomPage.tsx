@@ -8,6 +8,7 @@ import { Link } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { CheckCircle2, CircleDashed, CircleDot, FileDown, FileUp, GraduationCap, ShieldAlert, ShieldCheck, Trash2, XCircle } from "lucide-react";
 import type { AssignmentView, ClassItem, HandInImport } from "@/bindings";
+import { chip } from "@/components/chip";
 import { EmptyState, Page } from "@/components/Page";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -75,7 +76,7 @@ function Items({ items }: { items: ClassItem[] }) {
             ) : (
               <span className="font-mono text-muted-foreground">{it.problem_id}</span>
             )}
-            {twist && <span className="rounded border px-1 text-xs">{t("classroom.twist")}</span>}
+            {twist && <span className="well rounded-full px-2 text-xs">{t("classroom.twist")}</span>}
             {title ? <StatusMark status={it.status} /> : <span className="text-xs text-destructive">{t("classroom.notInstalled")}</span>}
           </li>
         );
@@ -89,7 +90,7 @@ function Head({ v }: { v: AssignmentView }) {
   const a = v.assignment;
   return (
     <div className="flex flex-col gap-1">
-      <h3 className="font-display text-xl font-semibold">{a.title}</h3>
+      <h3 className="text-xl font-[750]">{a.title}</h3>
       {a.due && <p className="text-sm text-muted-foreground">{t("classroom.due", { date: new Date(`${a.due}T00:00:00`).toLocaleDateString(i18n.language) })}</p>}
       {a.note && <p className="whitespace-pre-wrap text-sm">{a.note}</p>}
     </div>
@@ -123,7 +124,7 @@ function StudentAssignment({ v }: { v: AssignmentView }) {
       if (out) setNotice(t("classroom.handin.saved", { path: out[0], count: out[1] }));
     });
   return (
-    <li className="panel flex flex-col gap-3 p-4" data-testid="class-assignment">
+    <li className="panel flex flex-col gap-4 p-6" data-testid="class-assignment">
       <Head v={v} />
       <Items items={v.items} />
       {(v.assignment.lessons?.length ?? 0) > 0 && (
@@ -204,9 +205,9 @@ function StudentTab() {
       ) : !list.data ? (
         <Skeleton className="h-40 w-full" />
       ) : list.data.length === 0 ? (
-        <EmptyState icon={GraduationCap} title={t("classroom.student.emptyTitle")} body={t("classroom.student.emptyBody")} />
+        <EmptyState icon={GraduationCap} kinds={["client", "lb", "app", "sql"]} title={t("classroom.student.emptyTitle")} body={t("classroom.student.emptyBody")} />
       ) : (
-        <ul className="flex flex-col gap-3">
+        <ul className="grid items-start gap-5 xl:grid-cols-2">
           {list.data.map((v) => (
             <StudentAssignment key={v.assignment.id} v={v} />
           ))}
@@ -255,14 +256,14 @@ function NewAssignment() {
     });
   return (
     <form
-      className="panel flex flex-col gap-3 p-4"
+      className="panel flex flex-col gap-4 p-6"
       aria-labelledby="class-new"
       onSubmit={(e) => {
         e.preventDefault();
         void create();
       }}
     >
-      <h2 id="class-new" className="font-display text-xl font-semibold">
+      <h2 id="class-new" className="text-xl font-[750]">
         {t("classroom.teacher.new")}
       </h2>
       <div className="grid gap-3 sm:grid-cols-[1fr_12rem]">
@@ -277,7 +278,7 @@ function NewAssignment() {
       </div>
       <label className="flex flex-col gap-1 text-sm">
         {t("classroom.teacher.note")}
-        <textarea className="min-h-20 rounded-md border border-line bg-background px-3 py-2 text-sm" value={note} onChange={(e) => setNote(e.target.value)} />
+        <textarea className="min-h-20 rounded-[13px] border border-card-line bg-muted px-3 py-2 text-sm" value={note} onChange={(e) => setNote(e.target.value)} />
       </label>
       <fieldset className="flex flex-col gap-2">
         <legend className="text-sm">{t("classroom.teacher.problems", { count: picked.length })}</legend>
@@ -295,7 +296,7 @@ function NewAssignment() {
         )}
         <Input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("classroom.teacher.search")} aria-label={t("classroom.teacher.search")} />
         {shown.length > 0 && (
-          <ul className="flex max-h-60 flex-col gap-1 overflow-auto rounded-md border border-line p-2">
+          <ul className="flex max-h-60 flex-col gap-1 overflow-auto well p-2">
             {shown.map((o) => (
               <li key={o.id}>
                 <label className="flex items-center gap-2 text-sm">
@@ -346,11 +347,11 @@ function Results({ id }: { id: string }) {
       <table className="w-full text-sm" data-testid="class-results">
         <caption className="sr-only">{t("classroom.results.caption", { title: res.data.assignment.title })}</caption>
         <thead>
-          <tr className="border-b text-left">
-            <th scope="col" className="py-1 pr-3">{t("classroom.results.student")}</th>
-            <th scope="col" className="py-1 pr-3">{t("classroom.results.check")}</th>
+          <tr className="border-b text-left text-muted-foreground">
+            <th scope="col" className="py-2 pr-4">{t("classroom.results.student")}</th>
+            <th scope="col" className="py-2 pr-4">{t("classroom.results.check")}</th>
             {res.data.items.map((it) => (
-              <th key={it.problem_id} scope="col" className="py-1 pr-3">
+              <th key={it.problem_id} scope="col" className="py-2 pr-4">
                 {itemTitle(it, es) ?? it.problem_id}
               </th>
             ))}
@@ -360,15 +361,15 @@ function Results({ id }: { id: string }) {
         <tbody>
           {res.data.rows.map((r) => (
             <tr key={r.student} className="border-b last:border-0">
-              <th scope="row" className="py-1 pr-3 text-left font-semibold">{r.student}</th>
-              <td className="py-1 pr-3">
+              <th scope="row" className="py-2 pr-4 text-left font-semibold">{r.student}</th>
+              <td className="py-2 pr-4">
                 <span className={cn("flex items-center gap-1", r.verified ? "text-ok" : "text-destructive")}>
                   {r.verified ? <ShieldCheck aria-hidden className="size-4" /> : <ShieldAlert aria-hidden className="size-4" />}
                   {r.verified ? t("classroom.results.verified") : t("classroom.results.mismatch")}
                 </span>
               </td>
               {r.cells.map((c, i) => (
-                <td key={res.data.items[i]?.problem_id ?? i} className="py-1 pr-3">
+                <td key={res.data.items[i]?.problem_id ?? i} className="py-2 pr-4">
                   {c ? (
                     <span className="flex flex-col">
                       <span className="flex items-center gap-1">
@@ -401,7 +402,7 @@ function TeacherAssignment({ v }: { v: AssignmentView }) {
   const [imports, setImports] = useState<HandInImport[]>([]);
   const id = v.assignment.id;
   return (
-    <li className="panel flex flex-col gap-3 p-4" data-testid="class-assignment">
+    <li className="panel flex flex-col gap-4 p-6" data-testid="class-assignment">
       <Head v={v} />
       <Items items={v.items} />
       <div className="flex flex-wrap gap-2 border-t pt-3">
@@ -477,18 +478,22 @@ function TeacherTab() {
       <p id="class-teacher" className="max-w-2xl text-muted-foreground">
         {t("classroom.teacher.intro")}
       </p>
+      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
       <NewAssignment />
       {list.error ? (
         <Alert text={describeError(i18n, list.error).summary} />
       ) : !list.data ? (
         <Skeleton className="h-40 w-full" />
-      ) : list.data.length === 0 ? null : (
-        <ul className="flex flex-col gap-3">
+      ) : list.data.length === 0 ? (
+        <EmptyState icon={GraduationCap} kinds={["client", "gateway", "queue", "worker"]} title={t("classroom.teacher.emptyTitle")} body={t("classroom.teacher.emptyBody")} />
+      ) : (
+        <ul className="flex min-w-0 flex-col gap-5">
           {list.data.map((v) => (
             <TeacherAssignment key={v.assignment.id} v={v} />
           ))}
         </ul>
       )}
+      </div>
     </section>
   );
 }
@@ -498,11 +503,11 @@ export function ClassroomPage() {
   const [role, setRole] = useState<Role>("student");
   return (
     <Page eyebrow={t("classroom.eyebrow")} title={t("classroom.title")}>
-      <div className="flex gap-2" role="tablist" aria-label={t("classroom.roles")}>
+      <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label={t("classroom.roles")}>
         {(["student", "teacher"] as const).map((r) => (
-          <Button key={r} role="tab" aria-selected={role === r} variant={role === r ? "default" : "outline"} onClick={() => setRole(r)}>
+          <button key={r} type="button" role="tab" aria-selected={role === r} className={chip(role === r)} onClick={() => setRole(r)}>
             {t(`classroom.role.${r}`)}
-          </Button>
+          </button>
         ))}
       </div>
       <p className="text-sm text-muted-foreground">{t("classroom.offline")}</p>

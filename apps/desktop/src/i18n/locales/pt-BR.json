@@ -997,7 +997,7 @@
     },
     "estimated": "Exercícios de estimativa feitos",
     "best": "Melhor {{score}}",
-    "random": "Problema aleatório",
+    "random": "Surpreenda-me",
     "continue": "Continuar: {{title}}",
     "none": "Nenhum problema corresponde.",
     "unavailable": "Os problemas não estão disponíveis",
@@ -1033,6 +1033,21 @@
       "cost": "Custo",
       "security": "Segurança e abuso",
       "other": "Outros"
+    },
+    "searchN": "Buscar em {{count}} problemas",
+    "more": "Mais",
+    "preview": {
+      "first": "Um primeiro rascunho",
+      "firstLoads": "Um primeiro rascunho, em um dia normal",
+      "own": "Seu design",
+      "ownLoads": "Seu design, em um dia normal",
+      "none": "Seu design aparecerá aqui quando você começar.",
+      "budget": "Orçamento por mês",
+      "pieces": "Peças que uma boa resposta usa",
+      "start": "Começar",
+      "keep": "Continuar",
+      "again": "Abrir de novo",
+      "interview": "Praticar como entrevista"
     }
   },
   "brief": {
@@ -1745,6 +1760,11 @@
       "inProgress": "Em andamento",
       "history": "Entrevistas com IA",
       "historyEmpty": "Ainda não há entrevistas com IA."
+    },
+    "steps": {
+      "ask": "Perguntar",
+      "design": "Projetar",
+      "score": "Pontuação"
     }
   },
   "badges": {
@@ -2244,7 +2264,9 @@
       "import": "Importar entregas…",
       "imported": "{{file}}: {{student}}, verificada.",
       "importedMismatch": "{{file}}: {{student}}, mas um resultado declarado não bate com o que o design mede.",
-      "importFailed": "{{file}}: não importada ({{reason}})"
+      "importFailed": "{{file}}: não importada ({{reason}})",
+      "emptyTitle": "Nada entregue ainda",
+      "emptyBody": "Escolha alguns problemas, dê um título à tarefa e envie o arquivo para a turma. As entregas e os resultados aparecem aqui."
     },
     "results": {
       "title_one": "Resultados ({{count}} entrega)",

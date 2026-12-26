@@ -37,8 +37,8 @@ function NewDraft() {
     }
   }
   return (
-    <form onSubmit={create} className="panel flex flex-col gap-2 p-4" aria-labelledby="author-new">
-      <h2 id="author-new" className="font-display text-xl font-semibold">
+    <form onSubmit={create} className="panel flex flex-col gap-3 p-6" aria-labelledby="author-new">
+      <h2 id="author-new" className="text-xl font-[750]">
         {t("author.new.title")}
       </h2>
       <div className="flex flex-wrap items-end gap-3">
@@ -85,8 +85,8 @@ function ExportForm({ ids, onDone }: { ids: string[]; onDone: (msg: string) => v
     }
   }
   return (
-    <form onSubmit={exportPack} className="panel flex flex-col gap-3 p-4" aria-labelledby="author-export">
-      <h2 id="author-export" className="font-display text-xl font-semibold">
+    <form onSubmit={exportPack} className="panel flex flex-col gap-4 p-6" aria-labelledby="author-export">
+      <h2 id="author-export" className="text-xl font-[750]">
         {t("author.export.title", { count: ids.length })}
       </h2>
       <p className="text-sm text-muted-foreground">{t("author.export.body")}</p>
@@ -124,57 +124,61 @@ export function AuthorPage() {
   return (
     <Page eyebrow={t("author.eyebrow")} title={t("author.title")}>
       <p className="max-w-3xl text-muted-foreground">{t("author.intro")}</p>
-      <NewDraft />
-      {drafts.error ? (
-        <EmptyState icon={PencilLine} title={t("guide.unavailable")} body={describeError(i18n, drafts.error).summary} />
-      ) : !drafts.data ? (
-        <Skeleton className="h-40 w-full" />
-      ) : drafts.data.length === 0 ? (
-        <EmptyState icon={PencilLine} title={t("author.empty.title")} body={t("author.empty.body")} />
-      ) : (
-        <section aria-labelledby="author-drafts" className="flex flex-col gap-3">
-          <h2 id="author-drafts" className="font-display text-xl font-semibold">
-            {t("author.drafts")}
-          </h2>
-          <ul className="flex flex-col gap-2">
-            {drafts.data.map((d) => {
-              const title = (es ? d.title_es || d.title : d.title || d.title_es) || d.id;
-              const designs = d.has_reference && d.has_naive;
-              return (
-                <li key={d.id} className="panel flex flex-wrap items-center gap-3 p-3" data-testid="author-draft">
-                  <input
-                    type="checkbox"
-                    className="size-4"
-                    checked={picked.includes(d.id)}
-                    onChange={(e) => setPicked((p) => (e.target.checked ? [...p, d.id] : p.filter((x) => x !== d.id)))}
-                    aria-label={t("author.pick", { title })}
-                  />
-                  <span className="flex min-w-0 flex-1 flex-col">
-                    <Link to="/author/$id" params={{ id: d.id }} className="truncate font-semibold hover:underline">
-                      {title}
-                    </Link>
-                    <span className="font-mono text-xs text-muted-foreground">{d.id}</span>
-                  </span>
-                  <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                    {designs ? <CheckCircle2 aria-hidden className="size-4 text-ok" /> : <CircleDashed aria-hidden className="size-4" />}
-                    {designs ? t("author.designsReady") : t("author.designsMissing")}
-                  </span>
-                  <Button variant="ghost" size="sm" onClick={() => void remove(d.id)} aria-label={t("author.delete", { title })}>
-                    <Trash2 aria-hidden />
-                  </Button>
-                </li>
-              );
-            })}
-          </ul>
-          {notice && (
-            <p role="status" className="rounded-lg border bg-card p-3 text-sm">
-              {notice}
-            </p>
-          )}
+      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div className="flex min-w-0 flex-col gap-5 xl:col-start-2 xl:row-start-1">
+          <NewDraft />
           {picked.length > 0 && <ExportForm ids={picked} onDone={setNotice} />}
-          {picked.length === 0 && <p className="text-sm text-muted-foreground">{t("author.pickHint")}</p>}
-        </section>
-      )}
+        </div>
+        {drafts.error ? (
+          <EmptyState icon={PencilLine} title={t("guide.unavailable")} body={describeError(i18n, drafts.error).summary} />
+        ) : !drafts.data ? (
+          <Skeleton className="h-40 w-full" />
+        ) : drafts.data.length === 0 ? (
+          <EmptyState icon={PencilLine} kinds={["client", "lb", "app", "cache", "sql"]} title={t("author.empty.title")} body={t("author.empty.body")} />
+        ) : (
+          <section aria-labelledby="author-drafts" className="panel flex min-w-0 flex-col gap-3 p-6">
+            <h2 id="author-drafts" className="text-xl font-[750]">
+              {t("author.drafts")}
+            </h2>
+            <ul className="flex flex-col gap-2">
+              {drafts.data.map((d) => {
+                const title = (es ? d.title_es || d.title : d.title || d.title_es) || d.id;
+                const designs = d.has_reference && d.has_naive;
+                return (
+                  <li key={d.id} className="well flex flex-wrap items-center gap-4 px-4 py-3" data-testid="author-draft">
+                    <input
+                      type="checkbox"
+                      className="size-4"
+                      checked={picked.includes(d.id)}
+                      onChange={(e) => setPicked((p) => (e.target.checked ? [...p, d.id] : p.filter((x) => x !== d.id)))}
+                      aria-label={t("author.pick", { title })}
+                    />
+                    <span className="flex min-w-0 flex-1 flex-col">
+                      <Link to="/author/$id" params={{ id: d.id }} className="truncate text-[15px] font-semibold hover:underline">
+                        {title}
+                      </Link>
+                      <span className="font-mono text-xs text-muted-foreground">{d.id}</span>
+                    </span>
+                    <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                      {designs ? <CheckCircle2 aria-hidden className="size-4 text-ok" /> : <CircleDashed aria-hidden className="size-4" />}
+                      {designs ? t("author.designsReady") : t("author.designsMissing")}
+                    </span>
+                    <Button variant="ghost" size="icon-sm" onClick={() => void remove(d.id)} aria-label={t("author.delete", { title })}>
+                      <Trash2 aria-hidden />
+                    </Button>
+                  </li>
+                );
+              })}
+            </ul>
+            {notice && (
+              <p role="status" className="well p-3 text-sm">
+                {notice}
+              </p>
+            )}
+            {picked.length === 0 && <p className="text-sm text-muted-foreground">{t("author.pickHint")}</p>}
+          </section>
+        )}
+      </div>
     </Page>
   );
 }

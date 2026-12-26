@@ -705,7 +705,7 @@ export function InspectorPanel({ registry }: { registry: Registry }) {
           </button>
         ))}
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto p-5 text-sm" role="tabpanel" id="tabpanel-side" aria-labelledby={`tab-${tab}`}>
+      <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto p-5 text-sm break-words" role="tabpanel" id="tabpanel-side" aria-labelledby={`tab-${tab}`}>
         {tab === "brief" && problem ? <BriefPanel brief={problem.brief} /> : tab === "metrics" ? <MetricsPanel /> : body}
       </div>
     </aside>

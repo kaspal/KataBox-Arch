@@ -120,7 +120,7 @@ function ThemePreview({ theme, selected, label, onSelect }: { theme: ThemePref; 
   const tile = (t: Exclude<ThemePref, "system">, className?: string) => (
     <div data-theme={t} className={cn(t !== "paper" && "dark", "flex flex-col gap-2 bg-background p-3", className)} aria-hidden>
       <div className="h-1.5 w-14 rounded-full bg-foreground" />
-      <div className="flex h-9 items-center rounded-lg border border-line bg-card px-2">
+      <div className="flex h-9 items-center rounded-[13px] border border-card-line bg-muted px-2">
         <div className="h-3 w-8 rounded-full border border-ol bg-primary" />
       </div>
     </div>

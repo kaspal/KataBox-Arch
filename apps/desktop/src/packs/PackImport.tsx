@@ -70,7 +70,8 @@ function PreviewBody({ p }: { p: PackPreview }) {
 }
 
 /** "Import pack…": the dialog flow. */
-export function ImportPackButton() {
+/** "Import pack…": what starts it, and the dialogs it may open. */
+export function usePackImport() {
   const { t, i18n } = useTranslation();
   const refresh = useRefresh();
   const [busy, setBusy] = useState(false);
@@ -110,12 +111,8 @@ export function ImportPackButton() {
     }
   };
 
-  return (
+  const dialog = (
     <>
-      <Button variant="outline" className="gap-2 bg-card" onClick={() => void start()} disabled={busy} data-testid="import-pack">
-        {busy && !preview ? <Loader2 aria-hidden className="size-4 animate-spin" /> : <Package aria-hidden className="size-4" />}
-        {busy && !preview ? t("packs.checking") : t("packs.import")}
-      </Button>
       <span className="sr-only" role="status" aria-live="polite">
         {busy && !preview ? t("packs.checking") : done ? t("packs.installed", { name: done.name }) : ""}
       </span>
@@ -159,6 +156,21 @@ export function ImportPackButton() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+    </>
+  );
+  return { pick: () => void start(), busy, checking: busy && !preview, dialog };
+}
+
+export function ImportPackButton() {
+  const { t } = useTranslation();
+  const { pick, busy, checking, dialog } = usePackImport();
+  return (
+    <>
+      <Button variant="outline" className="gap-2 bg-card" onClick={pick} disabled={busy} data-testid="import-pack">
+        {checking ? <Loader2 aria-hidden className="size-4 animate-spin" /> : <Package aria-hidden className="size-4" />}
+        {checking ? t("packs.checking") : t("packs.import")}
+      </Button>
+      {dialog}
     </>
   );
 }

@@ -617,6 +617,16 @@ impl ProblemDir {
         })
     }
 
+    /// 1.0: the obvious first design as a `first` docs row, for the picture beside the list.
+    pub fn first_doc(&self, registry: &Registry) -> Result<ka_store::DocRow, String> {
+        let bytes = ka_app::kbarch::to_bytes(&self.naive, registry).map_err(|e| e.message)?;
+        Ok(ka_store::DocRow {
+            kind: "first".into(),
+            id: self.def.id.clone(),
+            json: String::from_utf8(bytes).map_err(|e| e.to_string())?,
+        })
+    }
+
     /// N4: each twist's reference as a `twist` docs row (`<problem>~<twist>`): its design and
     /// its monthly cost on the twist's first test (the bar the cost score uses).
     pub fn twist_docs(&self, registry: &Registry) -> Result<Vec<ka_store::DocRow>, String> {

@@ -28,8 +28,8 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   );
 }
 
-const area = "min-h-14 w-full rounded-md border border-line bg-chip px-2 py-1 text-sm text-foreground";
-const select = "h-8 w-full rounded-md border border-line bg-chip px-2 text-sm text-foreground";
+const area = "min-h-14 w-full rounded-[13px] border border-card-line bg-muted px-2 py-1 text-sm text-foreground";
+const select = "h-8 w-full rounded-[13px] border border-card-line bg-muted px-2 text-sm text-foreground";
 
 /** Measure a step's run on its design, and on the previous step's design (for `before`). */
 async function measureStep(step: RecorderStep, prev: RecorderStep | undefined, problem: string | null) {
@@ -67,7 +67,7 @@ function StepEditor({ i }: { i: number }) {
     }
   };
   return (
-    <div className="grid gap-2 rounded-lg border border-line bg-background p-2" data-testid="recorder-editor">
+    <div className="grid gap-2 well p-2" data-testid="recorder-editor">
       <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-2">
         <Field label={t("recorder.titleEn")}>
           <Input value={step.title} onChange={(e) => set({ title: e.target.value })} data-testid="recorder-step-title" />

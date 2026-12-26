@@ -59,7 +59,7 @@ function Chart({ run, t, value, max, label, limit }: { run: DrillRun; t: number;
   return (
     <figure className="flex flex-col gap-1">
       <figcaption className="text-xs text-muted-foreground">{label}</figcaption>
-      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-20 w-full rounded-md border border-line bg-background" role="img" aria-label={label}>
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-20 w-full well overflow-hidden" role="img" aria-label={label}>
         {limit != null && limit <= max && <line x1={0} x2={W} y1={H - (limit / max) * H} y2={H - (limit / max) * H} className="stroke-muted-foreground" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />}
         <polyline points={polyline(shown, value, run.duration_s, max, W, H)} fill="none" className="stroke-foreground" strokeWidth={2} vectorEffect="non-scaling-stroke" />
         <line x1={(t / run.duration_s) * W} x2={(t / run.duration_s) * W} y1={0} y2={H} className="stroke-terracotta-ink" strokeWidth={1} vectorEffect="non-scaling-stroke" />

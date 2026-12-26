@@ -39,8 +39,8 @@ function PhaseTimer({ iv, elapsed }: { iv: AiInterview; elapsed: number }) {
               key={p.id}
               aria-current={current ? "step" : undefined}
               className={cn(
-                "rounded-full border px-2 py-0.5 text-xs",
-                current ? "border-ol bg-foreground font-semibold text-background" : past ? "border-line text-muted-foreground line-through" : "border-line",
+                "rounded-full px-2.5 py-1 text-xs",
+                current ? "bg-foreground font-semibold text-background" : past ? "text-muted-foreground line-through" : "bg-control",
                 // Narrower windows show only the current phase; the others stay for screen readers.
                 !current && "sr-only min-[1600px]:not-sr-only",
               )}
@@ -139,7 +139,7 @@ export function AiInterviewPanel({ problemId }: { problemId: string }) {
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-3 border-b border-line bg-chip px-4 py-2 text-sm" role="region" aria-label={t("interview.ai.title")} data-testid="ai-interview-bar">
+      <div className="panel mx-6 mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 text-sm" role="region" aria-label={t("interview.ai.title")} data-testid="ai-interview-bar">
         <Sparkles aria-hidden className="size-4 text-primary" />
         <span className="font-semibold">{t("interview.ai.title")}</span>
         <PhaseTimer iv={iv} elapsed={elapsed} />
@@ -165,9 +165,9 @@ export function AiInterviewPanel({ problemId }: { problemId: string }) {
         </div>
       </div>
       {open && (
-        <aside className="fixed right-4 bottom-4 top-32 z-40 flex w-[min(26rem,calc(100vw-2rem))] flex-col rounded-lg border bg-background shadow-lg" aria-label={t("interview.ai.chat")} data-testid="ai-chat">
-          <header className="flex items-center justify-between border-b px-3 py-2">
-            <h2 className="flex items-center gap-2 text-sm font-semibold">
+        <aside className="fixed right-4 bottom-4 top-32 z-40 flex w-[min(26rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-card-line bg-card shadow-float" aria-label={t("interview.ai.chat")} data-testid="ai-chat">
+          <header className="flex items-center justify-between border-b border-card-line px-5 py-3">
+            <h2 className="flex items-center gap-2 text-[15px] font-bold">
               <Sparkles aria-hidden className="size-4" />
               {t("interview.ai.chat")}
             </h2>
@@ -175,7 +175,7 @@ export function AiInterviewPanel({ problemId }: { problemId: string }) {
               <Minimize2 aria-hidden className="size-4" />
             </Button>
           </header>
-          <ol className="flex-1 space-y-3 overflow-y-auto p-3 text-sm" aria-live="polite" data-testid="ai-transcript">
+          <ol className="flex-1 space-y-3 overflow-y-auto p-5 text-sm" aria-live="polite" data-testid="ai-transcript">
             {iv.turns.length === 0 && (
               <li className="space-y-2" data-testid="ai-begin">
                 <p>{t("interview.ai.beginIntro")}</p>
@@ -183,7 +183,7 @@ export function AiInterviewPanel({ problemId }: { problemId: string }) {
               </li>
             )}
             {iv.turns.map((x) => (
-              <li key={x.n} className={cn("space-y-1", !x.ai && "rounded-md bg-muted p-2")} data-testid={x.ai ? "ai-turn-ai" : "ai-turn-user"}>
+              <li key={x.n} className={cn("space-y-1", !x.ai && "ml-8 well px-3.5 py-2.5")} data-testid={x.ai ? "ai-turn-ai" : "ai-turn-user"}>
                 <span className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground">
                   {x.ai ? <Sparkles aria-hidden className="size-3" /> : <User aria-hidden className="size-3" />}
                   {x.ai ? t("interview.ai.interviewer") : t("interview.ai.you")}
@@ -195,7 +195,7 @@ export function AiInterviewPanel({ problemId }: { problemId: string }) {
             ))}
             <li ref={endRef} aria-hidden />
           </ol>
-          <div className="space-y-2 border-t p-3">
+          <div className="space-y-2 border-t border-card-line p-4">
             {turn.kind === "error" && (
               <AiError code={turn.code} message={turn.message} onRetry={turn.retry || iv.turns.length === 0 ? () => void send(turn.retry) : () => setTurn({ kind: "idle" })} />
             )}
@@ -234,7 +234,7 @@ export function AiInterviewPanel({ problemId }: { problemId: string }) {
                   disabled={busy || iv.paused}
                   aria-label={t("interview.ai.answer")}
                   placeholder={t("interview.ai.placeholder")}
-                  className="min-h-16 flex-1 resize-y rounded-md border bg-card p-2 text-sm"
+                  className="min-h-16 flex-1 resize-y well px-3 py-2 text-sm"
                   lang={i18n.language}
                 />
                 <Button type="submit" size="sm" className="gap-1" disabled={busy || iv.paused || !text.trim()}>

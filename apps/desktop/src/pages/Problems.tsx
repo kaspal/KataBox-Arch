@@ -2,24 +2,25 @@
 // "Continue" (the last attempted, unsolved problem) and "Random problem" (an unsolved one).
 // U6: topics are picked in one Topics popover (searchable, by family), shown as removable chips
 // and kept in the route (`?tags=`); a row shows two of its tags on hover or focus.
-import { Fragment, memo, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
-import { CheckCircle2, CircleDashed, CircleDot, CircleDollarSign, GraduationCap, List, Package, PencilLine, Play, Ruler, Search, Shuffle, Tags, X } from "lucide-react";
+import { Check, CheckCircle2, ChevronDown, CircleDashed, CircleDollarSign, CircleDot, Ellipsis, GraduationCap, List, Loader2, Package, PencilLine, Play, Ruler, Search, Shuffle, Tags, X } from "lucide-react";
 import type { Difficulty, ProblemSummary } from "@/bindings";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Skeleton } from "@/components/ui/skeleton";
+import { chip } from "@/components/chip";
 import { EmptyState, Page } from "@/components/Page";
 import { describeError } from "@/lib/errors";
 import { contentLang, pick } from "@/lib/lang";
 import { useEstimateStatuses, useProblems, useProgress } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 import { familyOf, groupTags, parseTags } from "@/pages/tagFamilies";
-import { SceneView } from "@/scenes/SceneView";
-import { kindsGlyph } from "@/scenes/scenes";
-import { ImportPackButton } from "@/packs/PackImport";
+import { ProblemPreview } from "@/pages/ProblemPreview";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { usePackImport } from "@/packs/PackImport";
 
 const DIFFICULTIES: Difficulty[] = ["easy", "medium", "hard"];
 
@@ -107,14 +108,6 @@ export function ProgressRing({ solved, total, label }: { solved: number; total: 
   );
 }
 
-/** Screen 10: the reference's key pieces as tiny shapes (a cylinder means storage, a slab a
- * queue): decorative, the row's words say what the problem teaches. */
-const PiecesGlyph = memo(function PiecesGlyph({ pieces }: { pieces: string[] }) {
-  const key = pieces.join(",");
-  const scene = useMemo(() => kindsGlyph(key ? key.split(",") : []), [key]);
-  return pieces.length ? <SceneView scene={scene} className="h-9 w-[5.5rem]" pad={6} testId="pieces-glyph" /> : <span />;
-});
-
 /** Screen 10: a set's progress beside its heading: "3 of 15", and one dot per problem
  * (filled when solved). */
 function SetProgress({ problems }: { problems: ProblemSummary[] }) {
@@ -122,8 +115,8 @@ function SetProgress({ problems }: { problems: ProblemSummary[] }) {
   const solved = problems.filter((q) => q.status === "solved").length;
   return (
     <>
-      <span className="text-xs text-muted-foreground">{t("problems.setSolved", { solved, total: problems.length })}</span>
-      <span aria-hidden className="ml-auto flex gap-1">
+      <span className="shrink-0 text-xs text-muted-foreground">{t("problems.setSolved", { solved, total: problems.length })}</span>
+      <span aria-hidden className="ml-auto flex min-w-0 gap-1 overflow-hidden">
         {problems.map((q) => (
           <span key={q.id} className={cn("h-1.5 w-3 rounded-full", q.status === "solved" ? "bg-primary" : "bg-line")} />
         ))}
@@ -178,7 +171,7 @@ function TopicsPicker({ tags, counts, selected, onToggle, onClear }: { tags: str
   return (
     <Popover onOpenChange={(open) => !open && setQ("")}>
       <PopoverTrigger asChild>
-        <Button variant="outline" className="h-9 gap-2 bg-chip" data-testid="topics-button">
+        <Button variant="ghost" className={chip(false)} data-testid="topics-button">
           <Tags aria-hidden className="size-4" />
           {t("problems.topics")}
           {selected.length > 0 && <span className="rounded-full bg-foreground px-1.5 font-mono text-[11px] text-background">{selected.length}</span>}
@@ -268,6 +261,17 @@ export function ProblemsPage() {
   const hasPacks = all.some((p) => p.pack !== null);
   const unsolved = all.filter((p) => p.status !== "solved");
   const continueWith = all.find((p) => p.id === progress.data?.continue_with);
+  // The one shown beside the list: the one picked, else the one to go on with, else the first.
+  const [chosen, setChosen] = useState<string | null>(null);
+  const current = shown.find((p) => p.id === chosen) ?? shown.find((p) => p.id === progress.data?.continue_with) ?? shown[0];
+  const list = useRef<HTMLUListElement>(null);
+  const packs = usePackImport();
+  const scrolled = useRef(false);
+  useEffect(() => {
+    if (scrolled.current || !current || !progress.data) return;
+    scrolled.current = true;
+    list.current?.querySelector(`[data-problem="${CSS.escape(current.id)}"]`)?.scrollIntoView?.({ block: "center" });
+  }, [current, progress.data]);
   const open = (p: ProblemSummary) => void navigate({ to: "/problems/$id", params: { id: p.id } });
 
   if (problems.error) {
@@ -277,121 +281,100 @@ export function ProblemsPage() {
       </Page>
     );
   }
+  const go = (step: number) => {
+    const to = shown[Math.max(0, Math.min(shown.length - 1, shown.findIndex((p) => p.id === current?.id) + step))];
+    if (!to) return;
+    setChosen(to.id);
+    list.current?.querySelector<HTMLElement>(`[data-problem="${CSS.escape(to.id)}"]`)?.focus();
+  };
   return (
     <Page
+      className="h-full min-h-0 pb-6"
       title={t("nav.problems")}
       actions={
         <>
-          {continueWith && (
-            <Button className="gap-2" onClick={() => open(continueWith)}>
-              <Play aria-hidden className="size-4" />
-              {t("problems.continue", { title: loc.title(continueWith) })}
-            </Button>
-          )}
-          <Button
-            variant="outline"
-            className="gap-2 bg-card"
-            disabled={unsolved.length === 0}
-            onClick={() => open(unsolved[Math.floor(Math.random() * unsolved.length)])}
-          >
+          <div className="relative">
+            <Search aria-hidden className="absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
+            <Input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("problems.searchN", { count: all.length })} aria-label={t("problems.search")} className="w-60 pl-10 max-[1100px]:w-48" />
+          </div>
+          <Button variant="secondary" className="gap-2" disabled={unsolved.length === 0} onClick={() => open(unsolved[Math.floor(Math.random() * unsolved.length)]!)}>
             <Shuffle aria-hidden className="size-4" />
             {t("problems.random")}
           </Button>
-          <ImportPackButton />
-          <Button variant="outline" className="gap-2 bg-card" asChild>
+          <Button variant="secondary" className="gap-2" asChild>
             <Link to="/author">
               <PencilLine aria-hidden className="size-4" />
               {t("author.write")}
             </Link>
           </Button>
-          <Button variant="outline" className="gap-2 bg-card" asChild>
-            <Link to="/classroom">
-              <GraduationCap aria-hidden className="size-4" />
-              {t("classroom.title")}
-            </Link>
-          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="secondary" className="gap-2" data-testid="problems-more">
+                {packs.checking ? t("packs.checking") : t("problems.more")}
+                {packs.checking ? <Loader2 aria-hidden className="size-4 animate-spin" /> : <ChevronDown aria-hidden className="size-4" />}
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              {continueWith && (
+                <DropdownMenuItem onSelect={() => open(continueWith)}>
+                  <Play aria-hidden />
+                  {t("problems.continue", { title: loc.title(continueWith) })}
+                </DropdownMenuItem>
+              )}
+              <DropdownMenuItem onSelect={() => void navigate({ to: "/classroom" })}>
+                <GraduationCap aria-hidden />
+                {t("classroom.title")}
+              </DropdownMenuItem>
+              <DropdownMenuItem onSelect={packs.pick} disabled={packs.busy} data-testid="import-pack">
+                <Package aria-hidden />
+                {t("packs.import")}
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+          {packs.dialog}
         </>
       }
     >
-      <div className="space-y-3">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
         <div className="flex flex-wrap gap-2" role="tablist" aria-label={t("problems.tracks")}>
           {TRACKS.map((tr) => {
             const inTrack = everything.filter((p) => (p.track || "core") === tr);
             if (tr !== "core" && inTrack.length === 0) return null;
             return (
-              <Button
-                key={tr}
-                role="tab"
-                id={`track-tab-${tr}`}
-                aria-controls="track-panel"
-                aria-selected={track === tr}
-                variant={track === tr ? "default" : "outline"}
-                className="gap-2"
-                onClick={() => setTrack(tr)}
-                data-testid={`track-${tr}`}
-              >
+              <button key={tr} type="button" role="tab" id={`track-tab-${tr}`} aria-controls="track-panel" aria-selected={track === tr} className={chip(track === tr, "gap-2.5 pr-3")} onClick={() => setTrack(tr)} data-testid={`track-${tr}`}>
                 {t(`problems.track.${tr}`)}
                 <ProgressRing solved={inTrack.filter((p) => p.status === "solved").length} total={inTrack.length} label={t("problems.solvedOf")} />
-              </Button>
+              </button>
             );
           })}
         </div>
-        {/* Screen 10: search, the difficulty segments and the cost-challenge chip on one row. */}
-        <div className="flex flex-wrap items-center gap-3">
-          <Input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={t("problems.search")}
-            aria-label={t("problems.search")}
-            className="h-9 max-w-xs bg-chip"
-          />
-          <div className="inline-flex overflow-hidden rounded-[10px] border border-line bg-chip" role="group" aria-label={t("problems.filterDifficulty")}>
-            {[null, ...DIFFICULTIES].map((d) => (
-              <button
-                key={d ?? "all"}
-                type="button"
-                aria-pressed={difficulty === d}
-                onClick={() => setDifficulty(d)}
-                className={cn(
-                  "h-9 border-r border-line px-3.5 text-sm font-semibold last:border-r-0",
-                  difficulty === d ? "bg-foreground text-background" : "hover:bg-accent",
-                )}
-              >
-                {d ? (
-                  <span className={cn(difficulty === d && "[&_*]:text-background [&_.bg-line]:bg-background/30")}>
-                    <DifficultyBadge d={d} />
-                  </span>
-                ) : (
-                  t("problems.all")
-                )}
-              </button>
-            ))}
-          </div>
-          <button
-            type="button"
-            aria-pressed={challengeOnly}
-            onClick={() => setChallengeOnly(!challengeOnly)}
-            data-testid="challenge-filter"
-            className={cn(
-              "inline-flex h-8 items-center gap-1.5 rounded-full border-[1.5px] border-ol px-3 font-mono text-xs",
-              challengeOnly ? "bg-foreground text-background" : "bg-chip hover:bg-accent",
-            )}
-          >
-            <CircleDollarSign aria-hidden className="size-3.5" />
+        <div className="flex flex-wrap gap-2" role="group" aria-label={t("problems.filterDifficulty")}>
+          {[null, ...DIFFICULTIES].map((d) => (
+            <button key={d ?? "all"} type="button" aria-pressed={difficulty === d} onClick={() => setDifficulty(d)} className={chip(difficulty === d)}>
+              {d ? t(`problems.difficulty.${d}`) : t("problems.all")}
+            </button>
+          ))}
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="button" aria-pressed={challengeOnly} onClick={() => setChallengeOnly(!challengeOnly)} data-testid="challenge-filter" className={chip(challengeOnly)}>
+            <CircleDollarSign aria-hidden className="size-4" />
             {t("challenge.filter")}
           </button>
           {tags.length > 0 && <TopicsPicker tags={tags} counts={tagCounts} selected={selected} onToggle={toggleTag} onClear={() => setSelected([])} />}
+          {hasPacks && (
+            <div className="flex flex-wrap gap-2" role="group" aria-label={t("problems.source.label")}>
+              {(["all", "builtin", "packs"] as const).map((s) => (
+                <button key={s} type="button" aria-pressed={source === s} onClick={() => setSource(s)} className={chip(source === s)}>
+                  {t(`problems.source.${s}`)}
+                </button>
+              ))}
+            </div>
+          )}
           {selected.length > 0 && (
             <ul className="flex flex-wrap items-center gap-1.5" aria-label={t("problems.topicsSelected")} data-testid="topic-chips">
               {selected.map((tag) => (
                 <li key={tag}>
-                  <button
-                    type="button"
-                    onClick={() => toggleTag(tag)}
-                    aria-label={t("problems.topicRemove", { tag })}
-                    className="inline-flex h-7 items-center gap-1 rounded-full border border-ol bg-accent px-2.5 font-mono text-xs hover:bg-chip"
-                  >
+                  <button type="button" onClick={() => toggleTag(tag)} aria-label={t("problems.topicRemove", { tag })} className="inline-flex h-8 items-center gap-1 rounded-full bg-accent px-3 font-mono text-xs hover:bg-control">
                     #{tag}
                     <X aria-hidden className="size-3" />
                   </button>
@@ -400,78 +383,105 @@ export function ProblemsPage() {
             </ul>
           )}
         </div>
-        {hasPacks && (
-          <div className="flex flex-wrap gap-2" role="group" aria-label={t("problems.source.label")}>
-            {(["all", "builtin", "packs"] as const).map((s) => (
-              <Button key={s} size="sm" variant={source === s ? "default" : "outline"} aria-pressed={source === s} onClick={() => setSource(s)}>
-                {t(`problems.source.${s}`)}
-              </Button>
-            ))}
-          </div>
-        )}
       </div>
-      {problems.isLoading && <Skeleton className="h-40 w-full" />}
-      <div role="tabpanel" id="track-panel" aria-labelledby={`track-tab-${track}`}>
-      <ul className="panel divide-y" data-testid="problem-list">
-        {shown.map((p, i) => (
-          <Fragment key={p.id}>
-          {/* H6: Set headings on the Core tab (built-in problems, in set order). */}
-          {track === "core" && p.pack === null && (i === 0 || shown[i - 1]!.set !== p.set || shown[i - 1]!.pack !== null) && (
-            <li className="flex items-center gap-3 bg-muted/40 px-4 py-2" data-testid="set-heading">
-              <h2 className="font-display text-sm font-bold uppercase tracking-wide">{t("problems.setHeading", { n: p.set })}</h2>
-              <SetProgress problems={shown.filter((q) => q.pack === null && q.set === p.set)} />
-            </li>
-          )}
-          <li>
-            <Link
-              to="/problems/$id"
-              params={{ id: p.id }}
-              className="group grid grid-cols-[3.5rem_5.5rem_1fr_auto] items-center gap-4 px-4 py-3 hover:bg-accent/50"
-              data-testid="problem-row"
-            >
-              <span className="font-mono text-sm text-muted-foreground">{problemNumber(p)}</span>
-              <PiecesGlyph pieces={p.pieces} />
-              <span className="min-w-0">
-                <span className="block truncate font-semibold">{loc.title(p)}</span>
-                <span className="block truncate text-xs text-muted-foreground">{loc.teaches(p)}</span>
-                {p.tags.length > 0 && (
-                  <span className="hidden gap-2 pt-0.5 font-mono text-[11px] text-muted-foreground group-hover:flex group-focus-visible:flex" data-testid="row-tags">
-                    {[...p.tags].sort((a, b) => Number(selected.includes(b)) - Number(selected.includes(a))).slice(0, 2).map((g) => (
-                      <span key={g}>#{g}</span>
-                    ))}
-                  </span>
+      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-5" role="tabpanel" id="track-panel" aria-labelledby={`track-tab-${track}`}>
+        <div className="panel flex min-h-0 flex-col overflow-hidden">
+          {problems.isLoading && <Skeleton className="m-2.5 h-40" />}
+          <ul ref={list} className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto p-2.5" data-testid="problem-list" onKeyDown={(e) => {
+            const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+            if (!step) return;
+            e.preventDefault();
+            go(step);
+          }}>
+            {shown.map((p, i) => (
+              <Fragment key={p.id}>
+                {/* H6: Set headings on the Core tab (built-in problems, in set order). */}
+                {track === "core" && p.pack === null && (i === 0 || shown[i - 1]!.set !== p.set || shown[i - 1]!.pack !== null) && (
+                  <li className="flex items-center gap-3 px-4 pt-4 pb-2 first:pt-2" data-testid="set-heading">
+                    <h2 className="shrink-0 text-sm font-bold">{t("problems.setHeading", { n: p.set })}</h2>
+                    <SetProgress problems={shown.filter((q) => q.pack === null && q.set === p.set)} />
+                  </li>
                 )}
-                {p.pack !== null && (
-                  <span className="mt-0.5 inline-flex items-center gap-1 text-xs text-muted-foreground" data-testid="pack-badge">
-                    <Package aria-hidden className="size-3.5" />
-                    {t("problems.fromPack", { name: p.pack })}
-                  </span>
-                )}
-              </span>
-              <span className="flex items-center gap-4">
-                <ChallengeBadge p={p} />
-                <DifficultyBadge d={p.difficulty} />
-                {estimated.has(p.id) && (
-                  <span className="inline-flex items-center gap-1 text-xs text-muted-foreground" title={t("problems.estimated")} data-testid="estimated-mark">
-                    <Ruler aria-hidden className="size-3.5" />
-                    <span className="sr-only">{t("problems.estimated")}</span>
-                    {estimated.get(p.id)}
-                  </span>
-                )}
-                <StatusMark status={p.status} />
-                <span className="w-16 text-right font-mono text-xs tabular-nums text-muted-foreground">
-                  {p.best_score === null ? "—" : t("problems.best", { score: p.best_score })}
-                </span>
-              </span>
-            </Link>
-          </li>
-          </Fragment>
-        ))}
-        {!problems.isLoading && shown.length === 0 && (
-          <li className="px-4 py-8 text-center text-sm text-muted-foreground">{t("problems.none")}</li>
-        )}
-      </ul>
+                <Row p={p} on={p.id === current?.id} selected={selected} estimated={estimated.get(p.id)} onChoose={() => setChosen(p.id)} onOpen={() => open(p)} />
+              </Fragment>
+            ))}
+            {!problems.isLoading && shown.length === 0 && <li className="px-4 py-8 text-center text-sm text-muted-foreground">{t("problems.none")}</li>}
+          </ul>
+        </div>
+        {current ? <ProblemPreview key={current.id} p={current} /> : <div className="panel" aria-hidden />}
       </div>
     </Page>
+  );
+}
+
+/** One problem: a press shows it beside the list, a second one (or Enter) opens it. */
+function Row({ p, on, selected, estimated, onChoose, onOpen }: { p: ProblemSummary; on: boolean; selected: string[]; estimated: number | undefined; onChoose: () => void; onOpen: () => void }) {
+  const { t } = useTranslation();
+  const loc = useLocalized();
+  return (
+    <li style={{ contentVisibility: "auto", containIntrinsicSize: "auto 62px" }}>
+      <button
+        type="button"
+        aria-current={on || undefined}
+        data-problem={p.id}
+        className={cn("group grid w-full grid-cols-[3.25rem_minmax(0,1fr)_auto] items-center gap-2 rounded-xl px-4 py-2.5 text-left", on ? "bg-nav-on [.hc_&]:bg-card [.hc_&]:ring-2 [.hc_&]:ring-foreground [.hc_&]:ring-inset" : "hover:bg-control/60")}
+        onClick={onChoose}
+        onDoubleClick={onOpen}
+        onKeyDown={(e) => {
+          if (e.key !== "Enter") return;
+          e.preventDefault();
+          onOpen();
+        }}
+        data-testid="problem-row"
+      >
+        <span className="font-mono text-sm text-muted-foreground">{problemNumber(p)}</span>
+        <span className="min-w-0">
+          <span className="block truncate text-[15px] font-semibold">{loc.title(p)}</span>
+          <span className="block truncate text-[13px] text-muted-foreground">{loc.teaches(p)}</span>
+          {p.tags.length > 0 && (
+            <span className="hidden gap-2 pt-0.5 font-mono text-[11px] text-muted-foreground group-hover:flex group-focus-visible:flex" data-testid="row-tags">
+              {[...p.tags].sort((a, b) => Number(selected.includes(b)) - Number(selected.includes(a))).slice(0, 2).map((g) => (
+                <span key={g}>#{g}</span>
+              ))}
+            </span>
+          )}
+          {p.pack !== null && (
+            <span className="mt-0.5 inline-flex items-center gap-1 text-xs text-muted-foreground" data-testid="pack-badge">
+              <Package aria-hidden className="size-3.5" />
+              {t("problems.fromPack", { name: p.pack })}
+            </span>
+          )}
+        </span>
+        <span className="flex items-center gap-3">
+          {estimated !== undefined && (
+            <span className="inline-flex items-center gap-1 text-xs text-muted-foreground" title={t("problems.estimated")} data-testid="estimated-mark">
+              <Ruler aria-hidden className="size-3.5" />
+              <span className="sr-only">{t("problems.estimated")}</span>
+              {estimated}
+            </span>
+          )}
+          <span className="hidden @4xl:block">
+            <ChallengeBadge p={p} />
+          </span>
+          <span className="flex flex-col items-end">
+            <DifficultyBadge d={p.difficulty} />
+            {p.best_score !== null && <span className="font-mono text-[11px] text-muted-foreground tabular-nums">{t("problems.best", { score: p.best_score })}</span>}
+          </span>
+          <StatusBox status={p.status} />
+        </span>
+      </button>
+    </li>
+  );
+}
+
+/** Solved, tried or new, as a small square with its own mark. */
+export function StatusBox({ status }: { status: string | null }) {
+  const { t } = useTranslation();
+  const label = t(`problems.status.${status === "solved" || status === "attempted" ? status : "new"}`);
+  return (
+    <span className={cn("grid size-7 shrink-0 place-items-center rounded-lg", status === "solved" ? "bg-green/20 text-green" : status === "attempted" ? "bg-amber/20 text-amber-ink" : "bg-control [.hc_&]:border")} title={label}>
+      {status === "solved" ? <Check aria-hidden className="size-4" strokeWidth={3} /> : status === "attempted" ? <Ellipsis aria-hidden className="size-4" strokeWidth={3} /> : null}
+      <span className="sr-only">{label}</span>
+    </span>
   );
 }

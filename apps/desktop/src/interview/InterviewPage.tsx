@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useParams } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { CheckCircle2, CircleHelp, Mic, Shuffle, Sparkles, Timer, XCircle } from "lucide-react";
+import { Check, CheckCircle2, CircleHelp, Mic, Shuffle, Sparkles, Timer, XCircle } from "lucide-react";
 import type { InterviewAnswer, InterviewAsk, InterviewRubric } from "@/bindings";
 import { EmptyState, Page } from "@/components/Page";
 import { Button } from "@/components/ui/button";
@@ -15,7 +15,10 @@ import { describeError } from "@/lib/errors";
 import { contentLang, pick } from "@/lib/lang";
 import { useAiConfig, useProblemBrief, useProblems } from "@/lib/queries";
 import { aiReady } from "@/ai/useAiRequest";
+import { Markdown } from "@/components/Markdown";
+import { PartPicture } from "@/flow/PartPicture";
 import { cn } from "@/lib/utils";
+import { firstWords } from "@/pages/ProblemPreview";
 import { kindName } from "@/solve/registry";
 import { INTERVIEW_MINUTES, clock, useInterview } from "./interviewStore";
 
@@ -37,7 +40,7 @@ function ClockBadge() {
   const left = useInterviewClock();
   return (
     <span
-      className={cn("inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-sm tabular-nums", left < 0 ? "border-destructive text-destructive" : "border-line")}
+      className={cn("inline-flex h-11 items-center gap-2 rounded-xl bg-card px-4 font-mono text-base tabular-nums [.hc_&]:border", left < 0 ? "text-destructive" : "")}
       role="timer"
       aria-label={left < 0 ? t("interview.overTime", { time: clock(-left) }) : t("interview.timeLeft", { time: clock(left) })}
       data-testid="interview-clock"
@@ -79,6 +82,29 @@ function useAnswerText() {
   };
 }
 
+/** Where the interview is, and what the product is about. */
+function Steps({ id, at }: { id: string; at: number }) {
+  const { t, i18n } = useTranslation();
+  const b = useProblemBrief(id).data, story = b ? firstWords(pick(contentLang(i18n.language), b.statement_en, b.statement_es, b.statement_pt) ?? "") : "";
+  return (
+    <aside className="panel space-y-5 p-6">
+      <ol className="space-y-3">
+        {(["ask", "design", "score"] as const).map((s, i) => (
+          <li key={s} className={cn("flex items-center gap-3 font-semibold", i !== at && "text-muted-foreground")} aria-current={i === at ? "step" : undefined}>
+            <span className={cn("grid size-8 place-items-center rounded-full font-mono text-sm", i < at ? "bg-green/20 text-green" : i === at ? "bg-primary text-primary-foreground" : "bg-control")}>{i < at ? <Check aria-hidden className="size-4" /> : i + 1}</span>
+            {t(`interview.steps.${s}`)}
+          </li>
+        ))}
+      </ol>
+      {story && (
+        <div className="border-t pt-4 text-[15px] leading-relaxed text-muted-foreground">
+          <Markdown trust={b?.summary.pack ? "pack" : "app"}>{story}</Markdown>
+        </div>
+      )}
+    </aside>
+  );
+}
+
 function Requirements({ id }: { id: string }) {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
@@ -88,18 +114,19 @@ function Requirements({ id }: { id: string }) {
   if (answers.error) return <p className="text-sm text-destructive">{describeError(i18n, answers.error).summary}</p>;
   if (!answers.data) return <Skeleton className="h-64 w-full" />;
   return (
-    <section className="space-y-4" aria-labelledby="interview-req">
+    <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_24rem]">
+    <section className="panel space-y-5 p-6" aria-labelledby="interview-req">
       <div>
-        <h2 id="interview-req" className="font-display text-xl font-semibold">
+        <h2 id="interview-req" className="text-xl font-[750]">
           {t("interview.step1")}
         </h2>
         <p className="max-w-2xl text-sm text-muted-foreground">{t("interview.step1Intro")}</p>
       </div>
-      <ul className="grid gap-2 md:grid-cols-2" data-testid="interview-questions">
+      <ul className="grid gap-2.5 md:grid-cols-2" data-testid="interview-questions">
         {answers.data.map((a) => {
           const was = asked.includes(a.ask);
           return (
-            <li key={a.ask} className="rounded-lg border bg-card p-3" data-testid="interview-question">
+            <li key={a.ask} className={cn("well px-4 py-3.5", was && "border-primary/50")} data-testid="interview-question">
               <div className="flex items-start justify-between gap-3">
                 <span className="text-sm font-semibold">{t(`interview.ask.${a.ask}`)}</span>
                 {!was && (
@@ -110,7 +137,8 @@ function Requirements({ id }: { id: string }) {
                 )}
               </div>
               {was && (
-                <p className="mt-1 text-sm text-muted-foreground" data-testid="interview-answer">
+                <p className="mt-1.5 flex items-start gap-2 text-sm text-muted-foreground" data-testid="interview-answer">
+                  <CheckCircle2 aria-hidden className="mt-0.5 size-4 shrink-0 text-green" />
                   {text(a)}
                 </p>
               )}
@@ -128,6 +156,8 @@ function Requirements({ id }: { id: string }) {
         {t("interview.toDesign")}
       </Button>
     </section>
+    <Steps id={id} at={0} />
+    </div>
   );
 }
 
@@ -173,9 +203,9 @@ function Debrief({ id, rubric }: { id: string; rubric: InterviewRubric }) {
     { ok: used <= INTERVIEW_MINUTES * 60, text: t("interview.debrief.time", { time: clock(used), limit: INTERVIEW_MINUTES }) },
   ];
   return (
-    <section className="grid gap-6 lg:grid-cols-[18rem_1fr]" aria-labelledby="interview-score" data-testid="interview-debrief">
-      <div className="panel space-y-4 p-5">
-        <h2 id="interview-score" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+    <section className="grid items-start gap-5 lg:grid-cols-[22rem_minmax(0,1fr)]" aria-labelledby="interview-score" data-testid="interview-debrief">
+      <div className="panel space-y-4 p-6">
+        <h2 id="interview-score" className="text-[15px] font-bold">
           {t("interview.score")}
         </h2>
         <p className="font-mono text-6xl font-extrabold tabular-nums" data-testid="interview-total">
@@ -187,11 +217,11 @@ function Debrief({ id, rubric }: { id: string; rubric: InterviewRubric }) {
         <Bar label={t("interview.rubric.cost")} points={rubric.cost.points} max={rubric.cost.max} testId="rubric-cost" />
         <Bar label={t("interview.rubric.pieces")} points={rubric.pieces.points} max={rubric.pieces.max} testId="rubric-pieces" />
       </div>
-      <div className="space-y-3">
-        <h2 className="font-display text-xl font-semibold">{t("interview.debriefTitle")}</h2>
-        <ul className="space-y-2" data-testid="interview-lines">
+      <div className="panel space-y-4 p-6">
+        <h2 className="text-xl font-[750]">{t("interview.debriefTitle")}</h2>
+        <ul className="grid gap-2.5 2xl:grid-cols-2" data-testid="interview-lines">
           {lines.map((l, i) => (
-            <li key={i} className="flex items-start gap-2 text-sm">
+            <li key={i} className="well flex items-start gap-2.5 px-4 py-3 text-sm">
               {l.ok ? <CheckCircle2 aria-label={t("interview.good")} className="mt-0.5 size-4 shrink-0 text-green" /> : <XCircle aria-label={t("interview.toWork")} className="mt-0.5 size-4 shrink-0 text-destructive" />}
               <div>
                 <span>{l.text}</span>
@@ -231,20 +261,22 @@ function ChoiceCard({ id, onClassic }: { id: string; onClassic: () => void }) {
     void navigate({ to: "/interview/$id/ai", params: { id: next }, search: {} });
   };
   return (
-    <section className="max-w-3xl space-y-4" aria-labelledby="interview-choice-h" data-testid="interview-choice">
-      <h2 id="interview-choice-h" className="font-display text-xl font-semibold">
+    <section className="max-w-5xl space-y-5" aria-labelledby="interview-choice-h" data-testid="interview-choice">
+      <h2 id="interview-choice-h" className="text-xl font-[750]">
         {t("interview.ai.choiceTitle")}
       </h2>
-      <div className="grid gap-3 md:grid-cols-2">
-        <button type="button" autoFocus onClick={onClassic} className="space-y-1 rounded-lg border bg-card p-4 text-left hover:bg-accent">
-          <span className="flex items-center gap-2 font-semibold">
+      <div className="grid gap-5 md:grid-cols-2">
+        <button type="button" autoFocus onClick={onClassic} className="panel space-y-2 p-6 text-left hover:bg-control">
+          <PartPicture kind="client" w={120} h={96} />
+          <span className="flex items-center gap-2 text-lg font-bold">
             <Mic aria-hidden className="size-4" />
             {t("interview.ai.classic")}
           </span>
           <span className="block text-sm text-muted-foreground">{t("interview.ai.classicHint")}</span>
         </button>
-        <Link to="/interview/$id/ai" params={{ id }} search={{}} className="space-y-1 rounded-lg border bg-card p-4 hover:bg-accent">
-          <span className="flex items-center gap-2 font-semibold">
+        <Link to="/interview/$id/ai" params={{ id }} search={{}} className="panel space-y-2 p-6 hover:bg-control">
+          <PartPicture kind="infer" w={120} h={96} />
+          <span className="flex items-center gap-2 text-lg font-bold">
             <Sparkles aria-hidden className="size-4" />
             {t("interview.ai.aiOption")}
           </span>
@@ -295,9 +327,12 @@ export function InterviewPage() {
       ) : phase === "debrief" && rubric ? (
         <Debrief id={id} rubric={rubric} />
       ) : phase === "design" ? (
-        <div className="space-y-3">
-          <p className="text-sm">{t("interview.designing")}</p>
+        <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_24rem]">
+        <section className="panel space-y-4 p-6">
+          <p>{t("interview.designing")}</p>
           <Button onClick={() => void navigate({ to: "/problems/$id", params: { id } })}>{t("interview.backToCanvas")}</Button>
+        </section>
+        <Steps id={id} at={1} />
         </div>
       ) : (
         <Requirements id={id} />
