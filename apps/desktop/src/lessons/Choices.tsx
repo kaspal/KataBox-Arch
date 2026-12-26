@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { CheckCircle2, CircleX } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { busyWith } from "@/lessons/SceneStage";
+import { busyWith } from "@/lessons/keys";
 
 /** Calls `pick` with 0 to 3 for the keys 1 to 4 while `on`. */
 export function useNumberKeys(on: boolean, count: number, pick: (i: number) => void) {

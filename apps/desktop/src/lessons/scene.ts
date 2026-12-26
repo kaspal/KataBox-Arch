@@ -2,16 +2,12 @@
 // their corners, what travels, callouts. Everything a state needs is written in its file; here it
 // is only put into the diagram's words and into Arch's colours.
 import type { TFunction } from "i18next";
-import type { ComponentKind, Mood, Scene, ScenePart, SceneState, StoryColour, Tone, Words } from "@/bindings";
+import type { ComponentKind, Mood, Scene, ScenePart, SceneState, StoryColour, Tone } from "@/bindings";
 import { busyOf, SLOT, variant, type Diagram, type FlowPart, type FlowStream, type FlowTrip, type FlowWire, type TagTone } from "@/flow";
 import { sizeOf } from "@/flow/kinds";
 import { UNIT } from "@/flow/camera";
 import { kindName } from "@/solve/registry";
-
-/** Lessons are written in these two languages; every other reader gets English, as in the Guide. */
-export type LessonLang = "en" | "es";
-export const lessonLang = (ui: string): LessonLang => (ui.startsWith("es") ? "es" : "en");
-export const say = (w: Words | null | undefined, lang: LessonLang) => w?.[lang] ?? "";
+import type { LessonLang } from "./lang";
 
 const TONES: Record<Tone, TagTone> = { ok: "good", warn: "note", bad: "bad", note: "info" };
 const STATES: Partial<Record<Mood, FlowPart["state"]>> = { hot: "hot", down: "dead" };

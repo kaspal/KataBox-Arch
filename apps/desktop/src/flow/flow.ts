@@ -1530,6 +1530,15 @@ export class Flow {
   private tagRects(cam = this.cam): Rect[] {
     return this.o.tags ? [...this.allTags().flatMap((t) => this.tagPlace(t, cam)?.rect ?? []), ...this.zoneNames().map((z) => this.zoneTag(z, cam).rect)] : [];
   }
+  /** The box of a part for the line of its callout. A long tray lies across its box, mostly beside
+   * it: there it is the box of the piece of tray that is nearest. */
+  private bodyNear(l: LivePart, r: Rect): Rect {
+    const b = this.cam.bodyBox(l.x, l.y, l.p.kind, l.state === "dead", drawnCopies(l.p.copies)), { w, d } = sizeOf(l.p.kind), far = (w - d) / 2;
+    if (far < 0.3) return b;
+    const A = this.cam.at(l.x, l.y, -far, 0), B = this.cam.at(l.x, l.y, far, 0), dx = B[0] - A[0], dy = B[1] - A[1], u = clamp(((r.x + r.w / 2 - A[0]) * dx + (r.y + r.h / 2 - A[1]) * dy) / (dx * dx + dy * dy || 1), 0, 1);
+    const bw = b.w - Math.abs(dx), bh = b.h - Math.abs(dy);
+    return { x: b.x + (dx < 0 ? 1 - u : u) * Math.abs(dx), y: b.y + (dy < 0 ? 1 - u : u) * Math.abs(dy), w: bw, h: bh };
+  }
   /** A callout that had to stand further away keeps a line to its part. */
   private leader(b: Rect, r: Rect, col: RGB, alpha: number) {
     // The corners of a part's box are empty floor: what counts is the way to the part itself.
@@ -1557,7 +1566,7 @@ export class Flow {
     }
     for (const tag of this.allTags()) {
       const p = this.tagPlace(tag), l = this.parts.get(tag.at);
-      if (p && l && this.d.scene) this.leader(this.cam.bodyBox(l.x, l.y, l.p.kind, l.state === "dead", drawnCopies(l.p.copies)), p.rect, tone[tag.tone][0], l.a);
+      if (p && l && this.d.scene) this.leader(this.bodyNear(l, p.rect), p.rect, tone[tag.tone][0], l.a);
       if (p && l) this.paint.pill(p.x, p.y, tag.text, p.size, tone[tag.tone][0], tone[tag.tone][1], l.a);
     }
   }

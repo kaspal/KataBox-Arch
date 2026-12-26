@@ -16,6 +16,7 @@ import { contentLang, pick } from "@/lib/lang";
 import { useReducedMotion } from "@/lib/motion";
 import { useGuide } from "@/lib/queries";
 import { cn } from "@/lib/utils";
+import { busyWith } from "@/lessons/keys";
 import { useLessonText } from "@/lessons/learning";
 import { partWords, sceneWords, spokenName } from "@/lessons/sceneWords";
 import { flowWords } from "@/solve/diagram";
@@ -106,16 +107,6 @@ export function SceneStage({ diagram, label, cards = [], onPick, marks, keys = t
       </div>
     </section>
   );
-}
-
-/** The key belongs to something else: a text, a list of choices, an open card. */
-export function busyWith(e: KeyboardEvent): boolean {
-  if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return true;
-  const el = e.target;
-  if (!(el instanceof HTMLElement)) return false;
-  if (["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName) || el.closest('[role="dialog"],[role="radiogroup"],[role="menu"],[role="slider"]')) return true;
-  if (e.key === " " || e.key === "Enter") return el.closest("button,a,summary") !== null;
-  return e.key.startsWith("Arrow") && el.closest('[role="group"],[role="tablist"]') !== null;
 }
 
 /** Buttons over the parts. They follow the picture without React: it may move every frame. */

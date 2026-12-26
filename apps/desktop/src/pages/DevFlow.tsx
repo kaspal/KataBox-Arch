@@ -13,7 +13,8 @@ import { diagramOf, flowWords } from "@/solve/diagram";
 import { kindName } from "@/solve/registry";
 import { STAGE_KMAX, stagePad } from "@/flow/stage";
 import { checkDesigns, checkScenes, type Fault } from "@/flow/check";
-import { sceneDiagrams, type LessonLang } from "@/lessons/scene";
+import type { LessonLang } from "@/lessons/lang";
+import { sceneDiagrams } from "@/lessons/scene";
 
 const FILES = import.meta.glob("../../../../content/**/*.kbarch", { query: "?raw", import: "default" }) as Record<string, () => Promise<string>>;
 const SCENES = import.meta.glob(["../../../../content/lessons/lessons/*.json", "../../../../content/lessons/tasks/*.json", "../../../../content/lessons/blueprints/*.json"], { import: "default" }) as Record<string, () => Promise<{ id: string; scene?: Scene }>>;

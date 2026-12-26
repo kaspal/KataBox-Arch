@@ -12,7 +12,8 @@ import { coloursIn, travelsIn } from "@/flow/Legend";
 import { emptied, speaking } from "@/flow/story";
 import { fakeFlow } from "@/test/fakeCanvas";
 import "@/i18n";
-import { lessonLang, sceneDiagrams } from "./scene";
+import { lessonLang } from "./lang";
+import { sceneDiagrams } from "./scene";
 
 const root = path.resolve(import.meta.dirname, "../../../../content/lessons"), t = i18n.getFixedT("en");
 const all = ["lessons", "tasks", "blueprints"].flatMap((dir) =>
