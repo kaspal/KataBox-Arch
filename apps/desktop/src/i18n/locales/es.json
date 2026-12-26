@@ -1735,6 +1735,8 @@
         "wrap_up": "Cierre"
       },
       "clockLabel": "Quedan {{phase}} en esta fase, {{total}} en total",
+      "moveOn": "Avanzar",
+      "moveOnTo": "Pasar ya a la fase siguiente: {{phase}}",
       "questions": "Pregunta {{n}} de {{max}}",
       "paused": "En pausa",
       "pause": "Pausar",

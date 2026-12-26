@@ -428,6 +428,17 @@ async aiInterviewPause(id: number, paused: boolean) : Promise<Result<AiInterview
     else return { status: "error", error: e  as any };
 }
 },
+/**
+ * Go on to the interview's next phase before the clock does.
+ */
+async aiInterviewMoveOn(id: number) : Promise<Result<AiInterview, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("ai_interview_move_on", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
 async aiInterviewTurn(id: number, answer: string, design: Design, requestId: number) : Promise<Result<AiInterview, AppError>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("ai_interview_turn", { id, answer, design, requestId }) };
@@ -597,11 +608,22 @@ async tradeOff(id: string) : Promise<Result<TradeOff, AppError>> {
 }
 },
 /**
- * The picture beside the problem list: a design and its loads on a normal day.
+ * The picture beside the problem list: a design. Its loads come on their own (`problem_loads`).
  */
 async problemPreview(id: string) : Promise<Result<ProblemPreview, AppError>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("problem_preview", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * How busy the parts of that design are on a normal day.
+ */
+async problemLoads(id: string) : Promise<Result<QuietLoad[], AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("problem_loads", { id }) };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
@@ -1537,7 +1559,7 @@ export type AiInterviewTurn = { n: number;
  */
 ai: boolean; 
 /**
- * The phase the turn belongs to: the model's own for its turns, the clock's for the user's.
+ * The clock's phase when the turn was sent.
  */
 phase: Phase; text: string; 
 /**
@@ -2604,7 +2626,11 @@ export type DrillSummary = { id: string; number: number; title: string; title_es
 /**
  * ADR 0026: Brazilian Portuguese; None when the content has none (show English).
  */
-title_pt: string | null; outage: string; plays: number; best: number | null }
+title_pt: string | null; outage: string; plays: number; best: number | null; 
+/**
+ * The system on call, healthy and unmeasured: what will go wrong is not in it.
+ */
+design: Design }
 export type Edge = { id: string; from: string; to: string; protocol: Protocol }
 export type EstimateCheck = { ok: boolean; closeness: Closeness; answer: number; 
 /**
@@ -3323,11 +3349,7 @@ design: Design | null;
 /**
  * It is the user's own work.
  */
-own: boolean; 
-/**
- * Measured on the problem's own normal day.
- */
-loads: QuietLoad[] }
+own: boolean }
 export type ProblemSummary = { id: string; number: number; set: number; difficulty: Difficulty; title_en: string; title_es: string; 
 /**
  * ADR 0026: Brazilian Portuguese; None when the content has none (show English).

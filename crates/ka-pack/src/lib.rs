@@ -99,6 +99,36 @@ fn collect(root: &Path, dir: &Path, out: &mut Vec<String>) -> std::io::Result<()
     Ok(())
 }
 
+/// `f` for each item, on as many threads as the machine has; the answers keep the items' order.
+pub(crate) fn on_threads<T: Sync, R: Send>(items: &[T], f: impl Fn(&T) -> R + Sync) -> Vec<R> {
+    let next = std::sync::atomic::AtomicUsize::new(0);
+    let workers = std::thread::available_parallelism()
+        .map_or(4, |n| n.get())
+        .min(items.len());
+    let mut done: Vec<(usize, R)> = std::thread::scope(|s| {
+        let hands: Vec<_> = (0..workers)
+            .map(|_| {
+                s.spawn(|| {
+                    let mut mine = Vec::new();
+                    loop {
+                        let i = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                        let Some(item) = items.get(i) else {
+                            return mine;
+                        };
+                        mine.push((i, f(item)));
+                    }
+                })
+            })
+            .collect();
+        hands
+            .into_iter()
+            .flat_map(|h| h.join().expect("a worker of the content build"))
+            .collect()
+    });
+    done.sort_by_key(|(i, _)| *i);
+    done.into_iter().map(|(_, r)| r).collect()
+}
+
 /// Build the rows of `content.db` from validated content.
 pub fn build_content(
     root: &Path,
@@ -127,26 +157,25 @@ pub fn build_content(
         content_hash(root).map_err(|e| vec![issue(root.display().to_string(), e.to_string())])?;
     let mut rows = Vec::new();
     let mut points = Vec::new();
-    for p in &problems {
-        rows.push(p.row(registry).map_err(|m| vec![issue(p.dir.clone(), m)])?);
-        points.push(
-            p.points_doc(registry)
-                .map_err(|m| vec![issue(p.dir.clone(), m)])?,
-        );
-        points.push(
-            p.first_doc(registry)
-                .map_err(|m| vec![issue(p.dir.clone(), m)])?,
-        );
-        points.extend(
-            p.twist_docs(registry)
-                .map_err(|m| vec![issue(p.dir.clone(), m)])?,
-        );
+    // Each problem and sample is simulated here, which is most of the work of a build.
+    for made in on_threads(&problems, |p| {
+        let mut docs = vec![p.points_doc(registry)?, p.first_doc(registry)?];
+        docs.extend(p.twist_docs(registry)?);
+        Ok((p.row(registry)?, docs))
+    })
+    .into_iter()
+    .zip(&problems)
+    .map(|(r, p)| r.map_err(|m: String| vec![issue(p.dir.clone(), m)]))
+    {
+        let (row, docs) = made?;
+        rows.push(row);
+        points.extend(docs);
     }
-    let mut sample_rows = Vec::new();
-    for s in &samples {
-        sample_rows
-            .push(samples::sample_row(s, registry).map_err(|m| vec![issue(s.dir.clone(), m)])?);
-    }
+    let sample_rows = on_threads(&samples, |s| samples::sample_row(s, registry))
+        .into_iter()
+        .zip(&samples)
+        .map(|(r, s)| r.map_err(|m| vec![issue(s.dir.clone(), m)]))
+        .collect::<Result<Vec<_>, _>>()?;
     Ok(ka_store::ContentData {
         meta: vec![
             ("content_hash".into(), hash),

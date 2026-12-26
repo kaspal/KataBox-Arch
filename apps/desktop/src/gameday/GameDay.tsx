@@ -17,6 +17,7 @@ import type { ViewName } from "@/flow/flow";
 import { PartPicture } from "@/flow/PartPicture";
 import type { PartLoad } from "@/flow/types";
 import { DesignFlow } from "@/solve/DesignFlow";
+import { DesignPicture } from "@/solve/DesignPicture";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
 import { describeError } from "@/lib/errors";
@@ -40,16 +41,19 @@ export function GameDaysPage() {
         <ul className="grid grid-cols-[repeat(auto-fill,minmax(18rem,1fr))] gap-4">
           {list.data.map((d) => (
             <li key={d.id}>
-              <Link to="/gameday/$id" params={{ id: d.id }} className="panel flex h-full items-center gap-4 px-5 py-4 hover:bg-control" data-testid="drill-card">
-                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-control font-mono text-lg font-semibold">
-                  <span className="sr-only">{t("gameday.number", { n: d.number })}</span>
-                  <span aria-hidden>{d.number}</span>
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-base font-bold">{pick(lang, d.title, d.title_es, d.title_pt)}</span>
-                  <span className="mt-0.5 flex items-center gap-1.5 text-sm text-muted-foreground">
-                    {d.best != null ? <CheckCircle2 aria-hidden className="size-4 text-ok" /> : <CircleDot aria-hidden className="size-4" />}
-                    {d.best != null ? t("gameday.best", { points: d.best, count: d.plays }) : t("gameday.notPlayed")}
+              <Link to="/gameday/$id" params={{ id: d.id }} className="panel block h-full overflow-hidden hover:bg-control" data-live data-testid="drill-card">
+                <DesignPicture design={d.design} className="h-40 bg-canvas" testId="drill-picture" />
+                <span className="flex items-center gap-4 px-5 py-4">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-control font-mono text-lg font-semibold">
+                    <span className="sr-only">{t("gameday.number", { n: d.number })}</span>
+                    <span aria-hidden>{d.number}</span>
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-base font-bold">{pick(lang, d.title, d.title_es, d.title_pt)}</span>
+                    <span className="mt-0.5 flex items-center gap-1.5 text-sm text-muted-foreground">
+                      {d.best != null ? <CheckCircle2 aria-hidden className="size-4 text-ok" /> : <CircleDot aria-hidden className="size-4" />}
+                      {d.best != null ? t("gameday.best", { points: d.best, count: d.plays }) : t("gameday.notPlayed")}
+                    </span>
                   </span>
                 </span>
               </Link>

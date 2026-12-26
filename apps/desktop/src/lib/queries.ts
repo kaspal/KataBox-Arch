@@ -14,6 +14,7 @@ export const queryKeys = {
   submissions: (id: string) => ["submissions", id] as const,
   tradeOff: (id: string) => ["tradeOff", id] as const,
   problemPreview: (id: string) => ["problemPreview", id] as const,
+  problemLoads: (id: string) => ["problemLoads", id] as const,
   numbersDeck: (today: string) => ["numbersDeck", today] as const,
   drafts: ["author-drafts"] as const,
   draft: (id: string) => ["author-draft", id] as const,
@@ -67,7 +68,11 @@ export function useSubmissions(id: string) {
   return useQuery({ queryKey: queryKeys.submissions(id), queryFn: () => api.submissions(id) });
 }
 
-/** The design beside the problem list, measured. It is asked for again every time: your draft may have changed. */
+/** How busy its parts are on a normal day. It needs a run, so it comes after the picture. */
+export function useProblemLoads(id: string | null) {
+  return useQuery({ queryKey: queryKeys.problemLoads(id ?? ""), queryFn: () => api.problemLoads(id!), staleTime: 0, enabled: id !== null });
+}
+/** The design beside the problem list. It is asked for again every time: your draft may have changed. */
 export function useProblemPreview(id: string | null) {
   return useQuery({ queryKey: queryKeys.problemPreview(id ?? ""), queryFn: () => api.problemPreview(id!), staleTime: 0, enabled: id !== null });
 }

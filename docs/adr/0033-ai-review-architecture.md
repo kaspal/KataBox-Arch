@@ -26,7 +26,7 @@ reach storage, logs, errors, IPC or screenshots.
   - keys;
   - the payload builder;
   - the output contract (ADR 0035);
-  - the versioned prompts in `content/review/*.v1.md`, checked by `ka-pack validate`;
+  - the versioned prompts in `content/review/*.v<n>.md`, checked by `ka-pack validate`;
   - prices;
   - the eval set (`ka-review eval`).
   It knows nothing about `user.db`, Tauri or file paths. ka-app calls it, and ka-pack uses its pure prompt checks.

@@ -25,6 +25,15 @@ ANTHROPIC_API_KEY=… cargo run --release -p ka-review --bin ka-review -- eval -
 cargo run --release -p ka-review --bin ka-review -- eval --provider openai-compat --base-url http://localhost:11434/v1 --model llama3.1
 ```
 
+In PowerShell (Windows), the key is set on its own line. This way it is asked for, so it does not stay in the command history, and it is
+forgotten afterwards:
+
+```powershell
+$env:ANTHROPIC_API_KEY = Read-Host "API key" -MaskInput
+cargo run --release -p ka-review --bin ka-review -- eval --provider anthropic --model claude-sonnet-5-5
+Remove-Item Env:ANTHROPIC_API_KEY
+```
+
 Without the environment variable, the key comes from the keychain entry Settings › AI stored: a release build
 (`--release`) reads the installed app's entry, and a debug build reads the development app's. The key is never
 printed or written. Options:

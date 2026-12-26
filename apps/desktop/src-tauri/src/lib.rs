@@ -1592,7 +1592,7 @@ async fn numbers_deck(
     state.app()?.numbers_deck(&today, 5).await
 }
 
-/// The picture beside the problem list: a design and its loads on a normal day.
+/// The picture beside the problem list: a design. Its loads come on their own (`problem_loads`).
 #[tauri::command]
 #[specta::specta]
 async fn problem_preview(
@@ -1600,6 +1600,16 @@ async fn problem_preview(
     id: String,
 ) -> Res<ka_app::problems::ProblemPreview> {
     state.app()?.problem_preview(&id).await
+}
+
+/// How busy the parts of that design are on a normal day.
+#[tauri::command]
+#[specta::specta]
+async fn problem_loads(
+    state: State<'_, AppState>,
+    id: String,
+) -> Res<Vec<ka_app::quiet::QuietLoad>> {
+    state.app()?.problem_loads(&id).await
 }
 
 /// N1: a problem's cost vs latency chart.
@@ -1848,6 +1858,13 @@ async fn ai_interview_pause(
     state.app()?.ai_interview_pause(id, paused).await
 }
 
+/// Go on to the interview's next phase before the clock does.
+#[tauri::command]
+#[specta::specta]
+async fn ai_interview_move_on(state: State<'_, AppState>, id: i64) -> Res<ka_app::ai::AiInterview> {
+    state.app()?.ai_interview_move_on(id).await
+}
+
 #[tauri::command]
 #[specta::specta]
 async fn ai_interview_turn(
@@ -1939,6 +1956,7 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         ai_interview,
         ai_interviews,
         ai_interview_pause,
+        ai_interview_move_on,
         ai_interview_turn,
         ai_interview_debrief,
         ai_usage,
@@ -1957,6 +1975,7 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         submissions,
         trade_off,
         problem_preview,
+        problem_loads,
         numbers_deck,
         design_doc,
         quiet_check,

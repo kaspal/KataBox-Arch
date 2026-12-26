@@ -14,7 +14,7 @@ import { PartPicture } from "@/flow/PartPicture";
 import { formatMs, percentileLabel } from "@/lib/format";
 import { pick } from "@/lib/lang";
 import { cn } from "@/lib/utils";
-import { useProblemBrief, useProblemPreview } from "@/lib/queries";
+import { useProblemBrief, useProblemLoads, useProblemPreview } from "@/lib/queries";
 import { ChallengeBadge, DifficultyBadge, useLocalized } from "@/pages/Problems";
 import { DesignFlow } from "@/solve/DesignFlow";
 import { kindName } from "@/solve/registry";
@@ -43,11 +43,12 @@ const watchLow = (on: () => void) => {
 export function ProblemPreview({ p }: { p: ProblemSummary }) {
   const { t, i18n } = useTranslation(), low = useSyncExternalStore(watchLow, () => media()?.matches ?? false);
   const loc = useLocalized();
-  const brief = useProblemBrief(p.id).data, preview = useProblemPreview(p.id), pic = preview.data;
+  const brief = useProblemBrief(p.id).data, preview = useProblemPreview(p.id), pic = preview.data, measured = useProblemLoads(pic?.design ? p.id : null).data;
   const loads = useMemo(() => {
-    if (!pic?.loads.length) return null;
-    return Object.fromEntries(pic.loads.map((l): [string, PartLoad] => [l.id, { util: l.util, queue: 0, down: false, overloaded: l.overloaded }]));
-  }, [pic]);
+    // Only what was measured on the design that is shown: a draft may have changed meanwhile.
+    if (!measured?.length || !pic?.design || measured.some((l) => !pic.design!.nodes.some((n) => n.id === l.id))) return null;
+    return Object.fromEntries(measured.map((l): [string, PartLoad] => [l.id, { util: l.util, queue: 0, down: false, overloaded: l.overloaded }]));
+  }, [pic, measured]);
   const n0 = new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 0 }), pct = new Intl.NumberFormat(i18n.language, { style: "percent", maximumFractionDigits: 2 });
   const usd = new Intl.NumberFormat(i18n.language, { style: "currency", currency: "USD", maximumFractionDigits: 0 });
   const label = t(pic?.own ? "problems.preview.own" : "problems.preview.first");

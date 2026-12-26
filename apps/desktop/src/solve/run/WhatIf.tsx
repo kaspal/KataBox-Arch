@@ -13,7 +13,7 @@ import { toDesign, useEditor } from "@/solve/store";
 
 const isCache = (n: Node) => n.kind === "cache" || n.kind === "cdn";
 
-export function WhatIf({ registry, className }: { registry: Registry; className?: string }) {
+export function WhatIf({ registry, column = false, className }: { registry: Registry; /** One under the other: the design stands beside them. */ column?: boolean; className?: string }) {
   const { t } = useTranslation();
   const report = useReportError(), here = useGuideLinks();
   const status = useRun((s) => s.status), byId = useTelemetry((s) => s.byId), info = useRun((s) => s.info), now = useRun((s) => Math.floor((s.frame?.tMs ?? 0) / 500) / 2);
@@ -36,7 +36,7 @@ export function WhatIf({ registry, className }: { registry: Registry; className?
   }
   if (cache) all.push({ id: "flush", on: false, label: t("run.whatIf.flush", { name: sceneName(t, cache) }), hint: t("run.whatIf.flushHint"), event: chaos.flush(cache.id) });
   return (
-    <div role="group" aria-label={t("run.whatIf.title")} className={cn("flex min-w-0 flex-wrap items-center gap-1.5 @xl:gap-2", className)} data-testid="what-if">
+    <div role="group" aria-label={t("run.whatIf.title")} className={cn("flex min-w-0 gap-1.5", column ? "max-w-44 flex-col items-start" : "flex-wrap items-center @xl:gap-2", className)} data-testid="what-if">
       <span aria-hidden className="mr-1 hidden text-sm font-semibold text-muted-foreground @2xl:inline">
         {t("run.whatIf.title")}
       </span>

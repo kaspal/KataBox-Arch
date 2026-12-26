@@ -243,6 +243,8 @@ pub struct Turn {
 #[derive(Clone, PartialEq, Debug)]
 pub struct InterviewState {
     pub phase: Phase,
+    /// The interviewer's last question belonged to another phase.
+    pub moved: bool,
     /// Seconds left in the current phase and in the whole interview.
     pub phase_left_s: i64,
     pub total_left_s: i64,
@@ -469,8 +471,13 @@ pub fn build(input: &PayloadInput) -> Payload {
                 .as_ref()
                 .map(|s| {
                     format!(
-                        "Phase: {}. Time left in this phase: {} s; in the interview: {} s. Questions asked so far: {} of {}.",
+                        "Phase: {}.{} Time left in this phase: {} s; in the interview: {} s. Questions asked so far: {} of {}.",
                         s.phase.id(),
+                        if s.moved {
+                            " It has just begun: the phase of your last question is over."
+                        } else {
+                            ""
+                        },
                         s.phase_left_s.max(0),
                         s.total_left_s.max(0),
                         s.turns_used,
@@ -811,6 +818,7 @@ pub(crate) mod tests {
         ];
         i.interview = Some(InterviewState {
             phase: Phase::Design,
+            moved: true,
             phase_left_s: 600,
             total_left_s: 1500,
             turns_used: 3,
@@ -822,7 +830,7 @@ pub(crate) mod tests {
         assert!(last.contains("<<<DATA name=\"design\""), "{last}");
         assert!(last.contains("design_diff"), "{last}");
         assert!(last.contains("Renamed"));
-        assert!(last.contains("Phase: design"));
+        assert!(last.contains("Phase: design. It has just begun"));
         // Nothing changed: no diff block.
         i.interview.as_mut().unwrap().previous = Some(i.design.clone());
         let last = build(&i).request.messages.last().unwrap().text.clone();
@@ -835,6 +843,7 @@ pub(crate) mod tests {
         let mut i = input(Feature::InterviewTurn);
         i.interview = Some(InterviewState {
             phase: Phase::Requirements,
+            moved: false,
             phase_left_s: 300,
             total_left_s: 2700,
             turns_used: 0,

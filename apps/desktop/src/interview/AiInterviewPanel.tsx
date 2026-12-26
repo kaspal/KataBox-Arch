@@ -6,7 +6,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Loader2, MessageSquare, Minimize2, Pause, Play, Send, Sparkles, User, X } from "lucide-react";
+import { ChevronsRight, Loader2, MessageSquare, Minimize2, Pause, Play, Send, Sparkles, User, X } from "lucide-react";
 import type { AiInterview } from "@/bindings";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
@@ -106,7 +106,7 @@ export function AiInterviewPanel({ problemId }: { problemId: string }) {
   const timeUp = elapsed >= TOTAL_MS;
   const finished = iv.finished || timeUp;
   const busy = turn.kind === "sending";
-  const set = (next: AiInterview) => qc.setQueryData(queryKeys.aiInterview(next.id), next);
+  const set = (now: AiInterview) => qc.setQueryData(queryKeys.aiInterview(now.id), now);
 
   const send = async (answer: string) => {
     const id = newRequestId();
@@ -121,6 +121,7 @@ export function AiInterviewPanel({ problemId }: { problemId: string }) {
     }
   };
   const pause = async (paused: boolean) => set(await api.aiInterviewPause(iv.id, paused));
+  const next = PHASES[PHASES.findIndex((p) => p.id === phaseAt(elapsed).phase) + 1];
   const submit = async () => {
     setEnding("submitting");
     try {
@@ -155,6 +156,12 @@ export function AiInterviewPanel({ problemId }: { problemId: string }) {
         <span className="font-semibold">{t("interview.ai.title")}</span>
         <PhaseTimer iv={iv} elapsed={elapsed} />
         <div className="ml-auto flex items-center gap-1">
+          {!finished && next && iv.turns.length > 0 && (
+            <Button size="sm" variant="ghost" className="gap-1" onClick={async () => set(await api.aiInterviewMoveOn(iv.id))} disabled={busy || iv.paused} title={t("interview.ai.moveOnTo", { phase: t(`interview.ai.phase.${next.id}`) })} data-testid="ai-move-on">
+              <ChevronsRight aria-hidden className="size-4" />
+              {t("interview.ai.moveOn")}
+            </Button>
+          )}
           {!finished && (
             <Button size="sm" variant="ghost" className="gap-1" onClick={() => void pause(!iv.paused)} disabled={busy} data-testid="ai-pause">
               {iv.paused ? <Play aria-hidden className="size-4" /> : <Pause aria-hidden className="size-4" />}
