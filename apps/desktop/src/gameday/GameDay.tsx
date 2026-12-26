@@ -36,7 +36,7 @@ export function GameDaysPage() {
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {list.data.map((d) => (
             <li key={d.id}>
-              <Link to="/gameday/$id" params={{ id: d.id }} className="flex h-full flex-col gap-2 rounded-xl border bg-card p-4 hover:border-ol" data-testid="drill-card">
+              <Link to="/gameday/$id" params={{ id: d.id }} className="panel flex h-full flex-col gap-2 p-4 hover:border-ol" data-testid="drill-card">
                 <span className="font-mono text-xs text-muted-foreground">{t("gameday.number", { n: d.number })}</span>
                 <span className="font-display text-lg font-semibold">{pick(lang, d.title, d.title_es, d.title_pt)}</span>
                 <span className="mt-auto flex items-center gap-1 text-sm text-muted-foreground">
@@ -78,7 +78,7 @@ function Dashboard({ b, run, t }: { b: DrillBriefing; run: DrillRun; t: number }
   const fmt = new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 1 });
   return (
     <div className="grid gap-4 lg:grid-cols-[2fr_1fr]">
-      <section aria-labelledby="gd-metrics" className="flex flex-col gap-3 rounded-xl border bg-card p-4">
+      <section aria-labelledby="gd-metrics" className="panel flex flex-col gap-3 p-4">
         <h2 id="gd-metrics" className="sr-only">
           {tr("gameday.metrics")}
         </h2>
@@ -123,7 +123,7 @@ function Dashboard({ b, run, t }: { b: DrillBriefing; run: DrillRun; t: number }
           })}
         </ul>
       </section>
-      <section aria-labelledby="gd-alerts" className="flex flex-col gap-2 rounded-xl border bg-card p-4">
+      <section aria-labelledby="gd-alerts" className="panel flex flex-col gap-2 p-4">
         <h2 id="gd-alerts" className="flex items-center gap-2 font-semibold">
           <BellRing aria-hidden className="size-4" />
           {tr("gameday.alerts")}
@@ -304,7 +304,7 @@ export function DrillPlayer() {
     const money = new Intl.NumberFormat(i18n.language, { style: "currency", currency: "USD", maximumFractionDigits: 0 });
     return (
       <Page eyebrow={t("gameday.number", { n: b.number })} title={title} actions={back}>
-        <section aria-labelledby="gd-score" className="flex flex-col gap-3 rounded-xl border bg-card p-4" data-testid="gd-score">
+        <section aria-labelledby="gd-score" className="panel flex flex-col gap-3 p-4" data-testid="gd-score">
           <h2 id="gd-score" className="font-display text-2xl font-semibold">
             {phase.replay ? t("gameday.replayScore", { points: s.points }) : t("gameday.score", { points: s.points })}
           </h2>
@@ -328,7 +328,7 @@ export function DrillPlayer() {
           </dl>
           <Chart run={r} t={r.duration_s} value={(x) => errorRate(x) * 100} max={100} label={t("gameday.errorsChart")} />
         </section>
-        <section aria-labelledby="gd-timeline" className="flex flex-col gap-2 rounded-xl border bg-card p-4">
+        <section aria-labelledby="gd-timeline" className="panel flex flex-col gap-2 p-4">
           <h2 id="gd-timeline" className="font-semibold">
             {t("gameday.timeline")}
           </h2>
@@ -399,13 +399,13 @@ export function DrillPlayer() {
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
       {run && <Dashboard b={b} run={run} t={clockS} />}
       <div className="grid gap-4 lg:grid-cols-[2fr_1fr]">
-        <section aria-labelledby="gd-runbook" className="rounded-xl border bg-card p-4">
+        <section aria-labelledby="gd-runbook" className="panel p-4">
           <h2 id="gd-runbook" className="mb-2 font-semibold">
             {t("gameday.runbook")}
           </h2>
           <Markdown>{pick(lang, b.runbook, b.runbook_es, b.runbook_pt)}</Markdown>
         </section>
-        <section aria-labelledby="gd-actions" className="flex flex-col gap-2 rounded-xl border bg-card p-4">
+        <section aria-labelledby="gd-actions" className="panel flex flex-col gap-2 p-4">
           <h2 id="gd-actions" className="flex items-center gap-2 font-semibold">
             <Wrench aria-hidden className="size-4" />
             {t("gameday.mitigations")}

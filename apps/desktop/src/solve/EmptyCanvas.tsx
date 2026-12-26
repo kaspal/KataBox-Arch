@@ -120,7 +120,7 @@ export function EmptyCanvas({ onStart }: { onStart: (d: Design) => void }) {
             <button
               type="button"
               onClick={() => onStart(starterDesign(s))}
-              className="flex w-36 flex-col items-center gap-1 rounded-xl border border-line bg-card p-2 text-sm font-semibold hover:border-ol"
+              className="panel flex w-36 flex-col items-center gap-1 border-line p-2 text-sm font-semibold hover:border-ol"
               data-testid={`starter-${s.id}`}
             >
               <Stage scene={scenes[i]!} theme={theme()} className="h-20 w-full" />

@@ -52,7 +52,7 @@ export function ReplaysPage() {
       {outages.data.length === 0 ? (
         <EmptyState icon={History} title={t("replays.none")} body={t("replays.noneBody")} />
       ) : (
-        <ul className="divide-y rounded-xl border bg-card" data-testid="replay-list">
+        <ul className="panel divide-y" data-testid="replay-list">
           {outages.data.map((o) => (
             <li key={o.id}>
               <Link

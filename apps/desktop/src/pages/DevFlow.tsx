@@ -28,7 +28,7 @@ function Kinds({ view, states }: { view: ViewName; states: boolean }) {
           const part: FlowPart = { id: kind, kind, x: 0, y: 0, name: kindName(t, kind as never), state: s === "copies" ? "ok" : s, copies: s === "copies" ? 6 : 1 };
           const load: Record<string, PartLoad> | null = states ? { [kind]: { util: s === "hot" ? 97 : s === "copies" ? 72 : 38, queue: s === "hot" ? 48 : 0, down: s === "dead", overloaded: s === "hot" } } : null;
           return (
-            <li key={kind + s} data-live className="overflow-hidden rounded-xl border bg-card">
+            <li key={kind + s} data-live className="panel overflow-hidden">
               <FlowView diagram={{ parts: [part], wires: [] }} view={view} measured={load} words={words} names={states} small bare grid={false} kmax={46} pad={[18, 14, 12, 14]} label={kind} className="h-36" />
               {states ? null : <p className="px-2 pb-3 text-center text-sm font-semibold">{part.name}</p>}
             </li>

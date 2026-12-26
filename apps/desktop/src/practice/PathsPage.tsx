@@ -20,7 +20,7 @@ function PathCard({ path, active, onFollow }: { path: PathView; active: boolean;
   const total = path.items.length;
   const head = `path-${path.id}`;
   return (
-    <section aria-labelledby={head} className="space-y-3 rounded-xl border bg-card p-5" data-testid="path">
+    <section aria-labelledby={head} className="panel space-y-3 p-5" data-testid="path">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
           <h2 id={head} className="font-display text-2xl font-semibold">

@@ -83,7 +83,7 @@ export function NumbersPage() {
                 <h2 id={head} className="font-display text-xl font-semibold">
                   {t(`numbers.group.${g}`)}
                 </h2>
-                <dl className="divide-y rounded-xl border bg-card">
+                <dl className="panel divide-y">
                   {rows.map((f) => (
                     <div key={f.id} id={f.id} className="grid gap-1 px-5 py-3 sm:grid-cols-[16rem_9rem_1fr] sm:gap-6">
                       <dt className="font-semibold">{es ? f.label_es : f.label}</dt>

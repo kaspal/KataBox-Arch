@@ -122,7 +122,7 @@ export function HomeSamples() {
                 <Link
                   to="/samples/$id"
                   params={{ id: s.id }}
-                  className="flex h-full flex-col gap-3 rounded-xl border bg-card p-3 transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-ring"
+                  className="panel flex h-full flex-col gap-3 p-3 transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-ring"
                   onFocus={() => setPointed(s.id)}
                   onBlur={() => setPointed((p) => (p === s.id ? null : p))}
                   data-testid="home-sample"

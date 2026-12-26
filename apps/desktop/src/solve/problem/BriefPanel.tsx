@@ -83,7 +83,7 @@ export function ChallengeBanner({ brief }: { brief: ProblemBrief }) {
     }
   };
   return (
-    <section className="space-y-2 rounded-xl border border-dashed bg-card p-3" data-testid="challenge-banner" aria-labelledby="challenge-h">
+    <section className="panel space-y-2 border-dashed p-3" data-testid="challenge-banner" aria-labelledby="challenge-h">
       <h3 id="challenge-h" className="flex items-center gap-1.5 text-sm font-semibold">
         <Wallet aria-hidden className="size-4" />
         {t("challenge.filter")}

@@ -9,10 +9,11 @@
 
 /* Tailwind utilities read the tokens. */
 @theme inline {
-  /* ADR 0012 (D2): Inter for text, notes and step captions (hand); JetBrains Mono for headings (display), numbers and code. */
+  /* Inter for headings and text; JetBrains Mono for numbers, code and the brand (brand). */
+  --font-brand: "JetBrains Mono Variable", ui-monospace, "Cascadia Code", monospace;
   --font-sans: "Inter Variable", system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, "Cascadia Code", monospace;
-  --font-display: "JetBrains Mono Variable", ui-monospace, "Cascadia Code", monospace;
+  --font-display: "Inter Variable", system-ui, sans-serif;
   --font-hand: "Inter Variable", system-ui, sans-serif;
 
   --color-desk: var(--desk);
@@ -64,16 +65,46 @@
   --color-fam-sand: var(--fam-sand-base);
   --color-fam-red: var(--fam-red-base);
 
-  --radius-sm: calc(var(--radius) - 4px);
+  --color-rail: var(--rail);
+  --color-nav-on: var(--nav-on);
+  --color-nav-on-ink: var(--nav-on-ink);
+  --color-control: var(--control);
+  --color-control-hover: var(--control-hover);
+  --color-card-line: var(--card-line);
+
+  --radius-sm: calc(var(--radius) - 5px);
   --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 2px); /* cards: 12px */
+  --radius-lg: var(--radius); /* buttons, fields: 14px */
+  --radius-xl: calc(var(--radius) + 2px); /* boxes inside a panel: 16px */
+  --radius-2xl: 1.25rem; /* cards: 20px */
+  --radius-3xl: 1.5rem; /* panels: 24px */
+
+  --shadow-card: var(--card-shadow);
+  --shadow-float: var(--float-shadow);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-stroke: cubic-bezier(0.37, 0, 0.63, 1);
 }
 
+/* A panel on the page, and a quiet box inside a panel. */
+@utility panel {
+  background-color: var(--card);
+  border: 1px solid var(--card-line);
+  border-radius: 1.25rem;
+  box-shadow: var(--card-shadow);
+}
+@utility well {
+  background-color: var(--muted);
+  border: 1px solid var(--card-line);
+  border-radius: 1rem;
+}
+
 @layer base {
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.015em;
+  }
   * {
     @apply border-border;
   }
@@ -85,8 +116,15 @@
   }
 
   body {
-    @apply bg-desk text-foreground font-sans antialiased;
+    @apply bg-background text-foreground font-sans antialiased;
+    font-variant-ligatures: none;
     font-size: var(--font-size-ui);
+  }
+
+  /* Slim scrollbars in the page's own colours. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--muted-foreground) 45%, transparent) transparent;
   }
 
   /* Visible keyboard focus everywhere; never removed, only restyled. */

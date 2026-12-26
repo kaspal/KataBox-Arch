@@ -58,7 +58,7 @@ export function DueForResolve() {
   const due = q.data?.due ?? [];
   if (due.length === 0) return null;
   return (
-    <section aria-labelledby="resolve-title" className="flex flex-col gap-3 rounded-xl border bg-card p-4 shadow-[0_1px_0_var(--desk)]" data-testid="home-resolve">
+    <section aria-labelledby="resolve-title" className="panel flex flex-col gap-3 p-4 shadow-[0_1px_0_var(--desk)]" data-testid="home-resolve">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="resolve-title" className="font-display text-xl font-semibold">
           {t("resolve.dueTitle")}
@@ -87,7 +87,7 @@ export function ResolvePanel() {
   if (!q.data) return null;
   const { due, upcoming, retired } = q.data;
   return (
-    <section aria-labelledby="resolve-panel-title" className="flex flex-col gap-3 rounded-xl border bg-card p-4" data-testid="progress-resolve">
+    <section aria-labelledby="resolve-panel-title" className="panel flex flex-col gap-3 p-4" data-testid="progress-resolve">
       <h2 id="resolve-panel-title" className="font-display text-xl font-semibold">
         {t("resolve.progressTitle")}
       </h2>

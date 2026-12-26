@@ -46,7 +46,7 @@ function ProblemPart({ part, label, testId }: { part: DailyProblem; label: strin
     <Link
       to="/problems/$id"
       params={{ id: part.id }}
-      className="flex flex-col gap-1 rounded-xl border bg-card p-4 shadow-[0_1px_0_var(--desk)] hover:bg-accent/50"
+      className="panel flex flex-col gap-1 p-4 shadow-[0_1px_0_var(--desk)] hover:bg-accent/50"
       data-testid={testId}
     >
       <span className="flex items-center justify-between gap-2">
@@ -121,7 +121,7 @@ export function DailyPage() {
       </div>
 
       {!k.done && (
-        <div className="flex flex-wrap items-center gap-3 rounded-xl border bg-card p-3" data-testid="daily-clock">
+        <div className="panel flex flex-wrap items-center gap-3 p-3" data-testid="daily-clock">
           <Timer aria-hidden className="size-5" />
           {timing ? (
             <>

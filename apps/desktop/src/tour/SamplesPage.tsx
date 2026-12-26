@@ -38,7 +38,7 @@ function SampleCard({ s, registry, watched }: { s: SampleSummary; registry: Regi
       <Link
         to="/samples/$id"
         params={{ id: s.id }}
-        className="flex h-full flex-col gap-3 rounded-xl border bg-card p-3 transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-ring"
+        className="panel flex h-full flex-col gap-3 p-3 transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-ring"
         data-testid="sample-card"
         data-watched={watched || undefined}
       >
@@ -157,7 +157,7 @@ export function SamplesPage() {
             </div>
           </div>
           {shown.length === 0 ? (
-            <p className="rounded-xl border bg-card p-6 text-sm text-muted-foreground" data-testid="samples-empty">
+            <p className="panel p-6 text-sm text-muted-foreground" data-testid="samples-empty">
               {t("samples.noMatch")}
             </p>
           ) : (
