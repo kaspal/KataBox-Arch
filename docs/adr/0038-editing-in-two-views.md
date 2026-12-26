@@ -14,16 +14,16 @@ and names for screen readers. It cannot draw in Iso.
 
 - **2D: React Flow is the hands, the diagram is the eyes.** Cards stay as see-through elements with the same 208 × 64 size,
   handles, focus order and accessible names. The diagram is one canvas under them and reads React Flow's viewport when it
-  draws, so both move in the same frame. Connections keep a 14 px see-through path along the diagram's own route. Notes, zone
-  names while editing, and protocol names stay HTML.
-- **Iso: our own pointer code on the diagram's floor** (`solve/iso/`): select, move, add by drag or click, wire two parts, delete,
+  draws, so both move in the same frame. Connections keep a 14 px see-through path along the diagram's own route. Notes stay
+  HTML, to write in; the diagram draws everything else.
+- **Iso: our own pointer code on the diagram's floor** (`solve/canvas/IsoHands.tsx`): select, move, add by drag or click, wire two parts, delete,
   undo, zoom, pan, and the same keyboard actions. A list of real buttons, one per part, lies over the canvas in reading order for
   the keyboard and for screen readers.
 - **Zone resizing, marquee and note editing stay in 2D.** The Iso view says so and offers the switch.
 - **One store, one set of positions.** Both views write the same design px with the same 8 px snapping and the same undo steps.
   In Iso the spread between floor and px is fixed from the start of a drag, and stays after it until "Fit".
-- **The way back,** if React Flow cannot be kept in step: draw the diagram on a canvas inside React Flow's viewport layer. See the
-  run's report for which one is used and the measured reason.
+- **The way back,** if React Flow cannot be kept in step: draw the diagram on a canvas inside React Flow's viewport layer. It was not
+  needed: the diagram reads the transform React Flow has put on the page at the start of its own frame.
 
 ## Consequences
 

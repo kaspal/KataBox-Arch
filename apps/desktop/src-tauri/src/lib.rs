@@ -1522,6 +1522,37 @@ async fn design_doc(
         .await
 }
 
+/// The newest quiet check: an older one stops within a simulated second.
+#[derive(Default)]
+struct QuietTurn(std::sync::Arc<std::sync::atomic::AtomicU64>);
+
+/// ADR 0039: run the design being edited once on normal traffic, in the background. `None`: there
+/// is nothing to say, or a newer check (or `quiet_stop`) took its place.
+#[tauri::command]
+#[specta::specta]
+async fn quiet_check(
+    state: State<'_, AppState>,
+    turn: State<'_, QuietTurn>,
+    design: Design,
+    problem_id: Option<String>,
+) -> Res<Option<ka_app::quiet::QuietCheck>> {
+    let newest = turn.0.clone();
+    let mine = newest.fetch_add(1, Ordering::SeqCst) + 1;
+    state
+        .app()?
+        .quiet_check(design, problem_id.as_deref(), move || {
+            newest.load(Ordering::SeqCst) != mine
+        })
+        .await
+}
+
+/// Stop the quiet check that is running, if any (the design changed, or the editor closed).
+#[tauri::command]
+#[specta::specta]
+fn quiet_stop(turn: State<'_, QuietTurn>) {
+    turn.0.fetch_add(1, Ordering::SeqCst);
+}
+
 /// N3: show the Save dialog and write a Markdown design document with its SVG pictures next
 /// to it. `None` when cancelled.
 #[tauri::command]
@@ -1917,6 +1948,8 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         trade_off,
         numbers_deck,
         design_doc,
+        quiet_check,
+        quiet_stop,
         author_list,
         author_get,
         author_new,
@@ -2142,6 +2175,7 @@ pub fn run_app() {
             });
         }
         app.manage(CloseGuard::default());
+        app.manage(QuietTurn::default());
         app.manage(LaunchLink(std::sync::Mutex::new(
             ka_app::links::link_in_args(std::env::args().skip(1)),
         )));

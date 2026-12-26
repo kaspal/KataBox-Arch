@@ -59,7 +59,8 @@ export function useSetting<T>(
 
 // --- Sandbox ----------------------------------------------------------------------------
 
-/** Panel sizes (percent) of the Sandbox: library | canvas | inspector. */
+/** Panel sizes (percent) of the Sandbox: library | canvas | inspector, and `of`: the width they
+ * are shares of, in hundreds of pixels (a panel keeps its width in another window). */
 export type SandboxLayout = { [id: string]: number };
 
 export const parseLayout = (v: JsonValue | null): SandboxLayout | undefined => {
@@ -84,11 +85,11 @@ const oneOf =
 
 // --- A4: Settings (screen 20) ------------------------------------------------------------
 
-/** Which view a design opens in (Edit · 2D, Watch · Iso, or the last one per screen). */
+/** Which view a design opens in: 2D ("edit"), Iso ("watch"), or the last one used per screen. */
 export const CANVAS_VIEWS = ["edit", "watch", "remember"] as const;
 export type CanvasViewPref = (typeof CANVAS_VIEWS)[number];
 export function useCanvasViewPref() {
-  return useSetting<CanvasViewPref>("canvas.view", "edit", oneOf(CANVAS_VIEWS), { mirror: true });
+  return useSetting<CanvasViewPref>("canvas.view", "remember", oneOf(CANVAS_VIEWS), { mirror: true });
 }
 
 /** Protocol chips on connections: always, only when the pointer is over the connection, never. */

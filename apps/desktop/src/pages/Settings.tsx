@@ -33,6 +33,7 @@ import {
 import { cn } from "@/lib/utils";
 import { PacksSettings } from "@/packs/PackImport";
 import { PRESETS } from "@/solve/run/RunControls";
+import { useQuietSetting } from "@/solve/quiet/quietStore";
 import { isActive, useRun } from "@/solve/run/runStore";
 import { AboutBody } from "@/pages/settings/AboutSection";
 import { DataBody } from "@/pages/settings/DataSection";
@@ -155,6 +156,7 @@ export function Settings() {
   const current: SectionId = validSettingsSearch(search).section ?? "appearance";
   const [snap, setSnap] = useSnap();
   const [view, setView] = useCanvasViewPref();
+  const [quiet, setQuiet] = useQuietSetting();
   const [labels, setLabels] = useEdgeLabels();
   const [cardLoad, setCardLoad] = useCardLoad();
   const [density, setDensity] = usePacketDensity();
@@ -168,7 +170,7 @@ export function Settings() {
   // Every setting's label, per section, for the search (the visible text of each row).
   const rowLabels: Record<SectionId, string[]> = {
     appearance: [t("settings.theme"), t("settings.contrast"), t("settings.motion"), t("settings.view")],
-    canvas: [t("canvas.snap"), t("settings.labels"), t("settings.cardLoad"), t("settings.packets")],
+    canvas: [t("canvas.snap"), t("quiet.on"), t("settings.labels"), t("settings.cardLoad"), t("settings.packets")],
     simulation: [t("settings.defaultTraffic"), t("settings.runLength"), t("settings.prices"), t("settings.seed")],
     ai: [t("settings.ai.provider"), t("settings.ai.model"), t("settings.ai.key"), t("settings.ai.test"), t("settings.ai.timeouts"), t("settings.ai.usage"), t("settings.ai.clear"), t("settings.ai.privacyTitle")],
     language: [t("settings.uiLanguage")],
@@ -250,10 +252,13 @@ export function Settings() {
             {shown("canvas") && <Section
               id="canvas"
               title={t("settings.canvas")}
-              labels={[t("canvas.snap"), t("settings.labels"), t("settings.cardLoad"), t("settings.packets")]}
+              labels={rowLabels.canvas}
             >
               <Row label={t("canvas.snap")} hint={t("canvas.snapHint")}>
                 <Switch label={t("canvas.snap")} checked={snap} onChange={setSnap} />
+              </Row>
+              <Row label={t("quiet.on")} hint={t("quiet.onHint")}>
+                <Switch label={t("quiet.on")} checked={quiet} onChange={setQuiet} />
               </Row>
               <Row label={t("settings.labels")}>
                 <Segmented label={t("settings.labels")} value={labels} values={EDGE_LABELS} onChange={(v: EdgeLabelsPref) => setLabels(v)} text={(v) => t(`settings.labelsValue.${v}`)} />

@@ -19,7 +19,7 @@ export function CompareButton({ reference, onOpen }: { reference: Design; onOpen
       <Button
         variant="outline"
         size="sm"
-        className="gap-2"
+        className="h-auto min-h-9 max-w-full gap-2 py-1.5 text-left whitespace-normal"
         onClick={() => {
           onOpen?.();
           setMine(toDesign(useEditor.getState()));

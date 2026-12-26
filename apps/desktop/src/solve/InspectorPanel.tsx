@@ -1,22 +1,27 @@
 // The Inspector (right panel): edits what is selected. Card props are generated from the
 // registry's PropSpecs (ranges, steps and units come from Rust); a value outside its range
-// is shown as an error and never stored.
+// is shown as an error and never stored. A part starts with how busy it is, its copies and its
+// product: what matters most, first.
 import { useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
-import { Trash2, BookOpen, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import type { TFunction } from "i18next";
 import type { CalibrationStatus, Edge, Flavour, Group, Node, Note, PropSpec, PropValue, Protocol, Registry, Scaling } from "@/bindings";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { GlyphTile } from "@/solve/icons";
-import { choiceName, defaultProps, flavourName, kindName, kindSpec, propName, unitName } from "@/solve/registry";
+import { useGuidePage } from "@/lib/queries";
+import { useLoadOf } from "@/solve/canvas/loads";
+import { categoryName, choiceName, defaultProps, flavourName, kindName, kindSpec, propName, unitName } from "@/solve/registry";
 import { BriefPanel } from "@/solve/problem/BriefPanel";
 import { useProblemMode } from "@/solve/problem/context";
 import { MetricsPanel } from "@/solve/run/MetricsPanel";
 import { useRun } from "@/solve/run/runStore";
 import { useEditor } from "@/solve/store";
+import { BUSY, HOT } from "@/flow/flow";
+import { cn } from "@/lib/utils";
+import { useTelemetry } from "@/solve/run/telemetry";
 import { useGuideLinks } from "@/solve/guideLinks";
 import { checkWire, makeWiring } from "@/solve/wiring";
 
@@ -40,13 +45,13 @@ function Field({
   return (
     <div className="space-y-1">
       <div className="flex items-center justify-between gap-2">
-        <label htmlFor={htmlFor} className="text-xs font-medium text-muted-foreground">
+        <label htmlFor={htmlFor} className="text-[13px] font-semibold">
           {label}
         </label>
         <span className="flex items-center gap-1">
           {action}
           {tag && (
-            <span title={tag.title} data-testid="calibration-tag" className="rounded-full border border-ol bg-chip px-1.5 font-mono text-[10px] leading-4 text-foreground">
+            <span title={tag.title} data-testid="calibration-tag" className="shrink-0 whitespace-nowrap rounded-[7px] bg-control px-1.5 text-[11px] font-medium leading-5 text-muted-foreground">
               {tag.text}
             </span>
           )}
@@ -92,7 +97,7 @@ function TextField({
           rows={5}
           onChange={(e) => setDraft(e.target.value)}
           onBlur={commit}
-          className="w-full rounded-md border bg-card px-3 py-2 font-hand text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="w-full rounded-xl border border-card-line bg-control px-3.5 py-2.5 font-hand text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
         />
       ) : (
         <Input
@@ -103,7 +108,6 @@ function TextField({
           onChange={(e) => setDraft(e.target.value)}
           onBlur={commit}
           onKeyDown={(e) => e.key === "Enter" && commit()}
-          className="bg-card"
         />
       )}
     </Field>
@@ -120,12 +124,15 @@ function PropField({
   fallback,
   onChange,
   onReset,
+  slider,
 }: {
   spec: PropSpec;
   value: PropValue | undefined;
   fallback: PropValue | undefined;
   onChange: (v: PropValue) => void;
   onReset?: () => void;
+  /** Pull it as well as type it (how many copies). */
+  slider?: boolean;
 }) {
   const { t } = useTranslation();
   const id = useId();
@@ -178,7 +185,7 @@ function PropField({
           maxLength={40}
           placeholder={t("inspector.bindingHint")}
           onChange={(e) => onChange(e.target.value.replace(/[^A-Za-z0-9_-]/g, ""))}
-          className="bg-card font-mono"
+          className="font-mono"
         />
       </Field>
     );
@@ -187,7 +194,7 @@ function PropField({
     return (
       <Field label={label} htmlFor={id} action={reset}>
         <Select value={String(current)} onValueChange={(v) => onChange(v)}>
-          <SelectTrigger id={id} className="w-full bg-card">
+          <SelectTrigger id={id} className="w-full">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -225,9 +232,37 @@ function PropField({
         onChange={(e) => setDraft(e.target.value)}
         onBlur={commit}
         onKeyDown={(e) => e.key === "Enter" && commit()}
-        className="bg-card font-mono"
+        className="font-mono"
       />
+      {slider && typeof current === "number" && ty.type === "int" && <CopiesSlider value={current} min={ty.min} max={ty.max} onChange={onChange} />}
     </Field>
+  );
+}
+
+/** Up to sixteen copies by hand (or as many as there are); any other number is typed. */
+function CopiesSlider({ value, min, max, onChange }: { value: number; min: number; max: number; onChange: (v: number) => void }) {
+  const { t } = useTranslation();
+  const beginDrag = useEditor((s) => s.beginDrag), endDrag = useEditor((s) => s.endDrag);
+  // One pull is one undo step, and its end does not move under the pointer.
+  const [end, setEnd] = useState(() => Math.min(max, Math.max(16, value)));
+  useEffect(() => {
+    if (!useEditor.getState().dragging) setEnd(Math.min(max, Math.max(16, value)));
+  }, [value, max]);
+  return (
+    <input
+      type="range"
+      min={min}
+      max={end}
+      step={1}
+      value={value}
+      aria-label={t("inspector.copies")}
+      className="h-9 w-full accent-[var(--primary)]"
+      onPointerDown={beginDrag}
+      onPointerUp={() => endDrag()}
+      onPointerCancel={() => endDrag()}
+      onChange={(e) => onChange(Number(e.target.value))}
+      data-testid="copies-slider"
+    />
   );
 }
 
@@ -257,16 +292,55 @@ function calibrationTag(t: TFunction, status: CalibrationStatus): { text: string
   }
 }
 
-function DeleteButton({ ids }: { ids: string[] }) {
+function RemoveButton({ ids, className }: { ids: string[]; className?: string }) {
   const { t } = useTranslation();
   const removeItems = useEditor((s) => s.removeItems);
   return (
-    <Button variant="outline" size="sm" className="gap-2 text-destructive" onClick={() => removeItems(ids)}>
-      <Trash2 aria-hidden className="size-4" />
-      {t("inspector.delete")}
+    <Button variant="secondary" className={cn("text-destructive hover:text-destructive", className)} onClick={() => removeItems(ids)}>
+      {t("inspector.remove")}
     </Button>
   );
 }
+
+function Head({ small, name }: { small?: string; name: string }) {
+  return (
+    <div className="min-w-0">
+      {small && <p className="truncate text-[13px] text-muted-foreground">{small}</p>}
+      <h2 className="text-xl leading-tight [overflow-wrap:anywhere]">{name}</h2>
+    </div>
+  );
+}
+
+/** How busy the part is: in the run while there is one, else on a normal day (the quiet check). */
+function BusyBar({ id }: { id: string }) {
+  const { t } = useTranslation();
+  const load = useLoadOf(id), running = useTelemetry((s) => s.byId[id] !== undefined);
+  if (!load) return null;
+  const tone = load.down || load.util >= HOT * 100 ? "var(--fam-red-mark)" : load.util >= BUSY * 100 ? "var(--fam-orange-mark)" : "var(--fam-green-mark)";
+  return (
+    <div data-testid="inspector-busy">
+      <div className="mb-1.5 flex justify-between gap-3">
+        <span className="text-muted-foreground">{t(running ? "quiet.busyRun" : "quiet.busy")}</span>
+        <span className="font-mono font-bold">{load.down ? t("flow.down") : `${load.util}%`}</span>
+      </div>
+      <div className="h-2.5 overflow-hidden rounded-full bg-control" aria-hidden>
+        <div className="h-full rounded-full transition-[width] duration-300" style={{ width: `${load.down ? 0 : Math.min(100, load.util)}%`, background: tone }} />
+      </div>
+    </div>
+  );
+}
+
+/** What the part is, in one sentence of the Guide. */
+function About({ kind }: { kind: Node["kind"] }) {
+  const { i18n } = useTranslation();
+  const entry = useGuidePage(kind).data?.entry;
+  if (!entry) return null;
+  return <p className="well rounded-2xl px-4 py-3.5 leading-normal text-muted-foreground">{i18n.language.startsWith("es") ? entry.one_liner_es : entry.one_liner}</p>;
+}
+
+/** Few products: all in view. Many: a list. */
+const CHIPS = 6;
+const COPIES = ["instances", "shards", "nodes"];
 
 function NodeInspector({ registry, node }: { registry: Registry; node: Node }) {
   const { t } = useTranslation();
@@ -284,26 +358,58 @@ function NodeInspector({ registry, node }: { registry: Registry; node: Node }) {
   // F5: props that mean nothing for this flavour (a hosted model's GPU instances) are hidden.
   const hidden = spec.flavours.find((f) => f.flavour === node.flavour)?.hidden_props ?? [];
   const guideLinks = useGuideLinks();
+  const props = spec.props.filter((p) => !hidden.includes(p.key));
+  const copies = COPIES.map((k) => props.find((p) => p.key === k && p.ty.type === "int" && pinned(k) == null)).find(Boolean);
+  const field = (p: PropSpec, slider = false) => {
+    const fixed = pinned(p.key);
+    return fixed != null ? (
+      <PinnedField key={p.key} spec={p} value={fixed} />
+    ) : (
+      <PropField key={p.key} spec={p} value={node.props[p.key]} fallback={defaults[p.key]} onChange={(v) => setProp(node.id, p.key, v)} onReset={() => resetProp(node.id, p.key)} slider={slider} />
+    );
+  };
+  const rest = props.filter((p) => p !== copies);
   return (
-    <div className="space-y-4" data-testid="inspector-node">
-      <div className="flex items-center gap-3">
-        <GlyphTile icon={spec.icon} category={spec.category} className="size-9 [&_svg]:size-5" />
-        <div className="min-w-0">
-          <div className="truncate font-semibold">{node.label.trim() || flavourName(t, node.flavour)}</div>
-          <div className="text-xs text-muted-foreground">{kindName(t, node.kind)}</div>
+    <div className="flex min-h-full flex-col gap-5" data-testid="inspector-node">
+      <Head small={node.label.trim() ? kindName(t, node.kind) : categoryName(t, spec.category)} name={node.label.trim() || kindName(t, node.kind)} />
+      <BusyBar id={node.id} />
+      {copies && field(copies, true)}
+      {spec.flavours.length <= CHIPS ? (
+        <div role="radiogroup" aria-labelledby={flavourId}>
+          <span id={flavourId} className="mb-2 block text-[13px] font-semibold">
+            {t("inspector.product")}
+          </span>
+          <div className="flex flex-wrap gap-2">
+            {spec.flavours.map((f) => (
+              <button
+                key={f.flavour}
+                type="button"
+                role="radio"
+                aria-checked={f.flavour === node.flavour}
+                onClick={() => setFlavour(registry, node.id, f.flavour)}
+                className="h-10 rounded-[13px] border border-transparent bg-control px-3.5 text-sm font-semibold hover:bg-control-hover aria-checked:border-card-line aria-checked:bg-nav-on aria-checked:text-nav-on-ink"
+              >
+                {flavourName(t, f.flavour)}
+              </button>
+            ))}
+          </div>
         </div>
-        {guideLinks && (
-          <Link
-            to="/guide/$kind"
-            params={{ kind: node.kind }}
-            search={{ section: "sim" }}
-            className="ml-auto flex shrink-0 items-center gap-1 text-xs font-semibold text-primary underline-offset-4 hover:underline"
-          >
-            <BookOpen aria-hidden className="size-3.5" />
-            {t("inspector.learnMore")}
-          </Link>
-        )}
-      </div>
+      ) : (
+        <Field label={t("inspector.product")} htmlFor={flavourId}>
+          <Select value={node.flavour} onValueChange={(f) => setFlavour(registry, node.id, f as Node["flavour"])}>
+            <SelectTrigger id={flavourId} className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {spec.flavours.map((f) => (
+                <SelectItem key={f.flavour} value={f.flavour}>
+                  {flavourName(t, f.flavour)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Field>
+      )}
       <TextField
         label={t("inspector.label")}
         value={node.label}
@@ -311,40 +417,24 @@ function NodeInspector({ registry, node }: { registry: Registry; node: Node }) {
         placeholder={flavourName(t, node.flavour)}
         onCommit={(label) => updateNode(node.id, { label })}
       />
-      <Field label={t("inspector.flavour")} htmlFor={flavourId}>
-        <Select value={node.flavour} onValueChange={(f) => setFlavour(registry, node.id, f as Node["flavour"])}>
-          <SelectTrigger id={flavourId} className="w-full bg-card">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {spec.flavours.map((f) => (
-              <SelectItem key={f.flavour} value={f.flavour}>
-                {flavourName(t, f.flavour)}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </Field>
-      <div className="space-y-3 border-t pt-4">
-        <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("inspector.props")}</h3>
-        {spec.props.filter((p) => !hidden.includes(p.key)).map((p) => {
-          const fixed = pinned(p.key);
-          return fixed != null ? (
-            <PinnedField key={p.key} spec={p} value={fixed} />
-          ) : (
-            <PropField
-              key={p.key}
-              spec={p}
-              value={node.props[p.key]}
-              fallback={defaults[p.key]}
-              onChange={(v) => setProp(node.id, p.key, v)}
-              onReset={() => resetProp(node.id, p.key)}
-            />
-          );
-        })}
-        {spec.props.some((p) => p.calibration) && <p className="text-xs text-muted-foreground">{t("inspector.calibrationNote")}</p>}
+      <About kind={node.kind} />
+      {rest.length > 0 && (
+        <div className="space-y-3.5">
+          <h3 className="text-base">{t("inspector.props")}</h3>
+          {rest.map((p) => field(p))}
+          {spec.props.some((p) => p.calibration) && <p className="text-xs text-muted-foreground">{t("inspector.calibrationNote")}</p>}
+        </div>
+      )}
+      <div className="sticky -bottom-5 mt-auto flex gap-2.5 bg-card py-5">
+        {guideLinks && (
+          <Button asChild variant="secondary" className="flex-1">
+            <Link to="/guide/$kind" params={{ kind: node.kind }} search={{ section: "sim" }}>
+              {t("inspector.readMore")}
+            </Link>
+          </Button>
+        )}
+        <RemoveButton ids={[node.id]} className={guideLinks ? undefined : "flex-1"} />
       </div>
-      <DeleteButton ids={[node.id]} />
     </div>
   );
 }
@@ -353,8 +443,8 @@ function GroupInspector({ registry, group }: { registry: Registry; group: Group 
   const { t } = useTranslation();
   const updateGroup = useEditor((s) => s.updateGroup);
   return (
-    <div className="space-y-4" data-testid="inspector-zone">
-      <div className="font-semibold">{t(`canvas.zone.${group.kind}`)}</div>
+    <div className="space-y-5" data-testid="inspector-zone">
+      <Head small={group.label.trim() ? t(`canvas.zone.${group.kind}`) : undefined} name={group.label.trim() || t(`canvas.zone.${group.kind}`)} />
       <TextField
         label={t("inspector.label")}
         value={group.label}
@@ -367,7 +457,7 @@ function GroupInspector({ registry, group }: { registry: Registry; group: Group 
         <p className="text-xs text-muted-foreground">{t("inspector.zoneHint")}</p>
       )}
       {group.kind !== "autoscale" && <ZoneSettings registry={registry} group={group} />}
-      <DeleteButton ids={[group.id]} />
+      <RemoveButton ids={[group.id]} />
     </div>
   );
 }
@@ -379,7 +469,7 @@ function ZoneSettings({ registry, group }: { registry: Registry; group: Group })
   const meshId = useId();
   const mesh = group.mesh ?? null;
   return (
-    <div className="space-y-3 border-t pt-4" data-testid="zone-settings">
+    <div className="space-y-3.5" data-testid="zone-settings">
       {group.kind === "region" && (
         <TextField
           label={t("inspector.regionTag")}
@@ -396,7 +486,7 @@ function ZoneSettings({ registry, group }: { registry: Registry; group: Group })
           value={mesh?.flavour ?? "none"}
           onValueChange={(f) => updateGroup(group.id, { mesh: f === "none" ? null : { flavour: f as "istio" | "linkerd", props: mesh?.props ?? {} } })}
         >
-          <SelectTrigger id={meshId} className="w-full bg-card">
+          <SelectTrigger id={meshId} className="w-full">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -430,11 +520,11 @@ function ScalingFields({ registry, group, scaling }: { registry: Registry; group
   const flavourId = useId();
   const defaults = defaultProps(spec, scaling.flavour);
   return (
-    <div className="space-y-3 border-t pt-4">
-      <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("inspector.scaling")}</h3>
+    <div className="space-y-3.5">
+      <h3 className="text-base">{t("inspector.scaling")}</h3>
       <Field label={t("inspector.flavour")} htmlFor={flavourId}>
         <Select value={scaling.flavour} onValueChange={(f) => updateScaling(group.id, { ...scaling, flavour: f as Flavour })}>
-          <SelectTrigger id={flavourId} className="w-full bg-card">
+          <SelectTrigger id={flavourId} className="w-full">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -477,7 +567,7 @@ function NoteInspector({ registry, note }: { registry: Registry; note: Note }) {
         multiline
         onCommit={(text) => updateNote(note.id, { text })}
       />
-      <DeleteButton ids={[note.id]} />
+      <RemoveButton ids={[note.id]} />
     </div>
   );
 }
@@ -496,15 +586,13 @@ function EdgeInspector({ registry, edge }: { registry: Registry; edge: Edge }) {
   const name = (n?: Node) => (n ? n.label.trim() || flavourName(t, n.flavour) : "?");
   return (
     <div className="space-y-4" data-testid="inspector-edge">
-      <div className="font-semibold">
-        {name(from)} → {name(to)}
-      </div>
+      <Head small={t(`protocol.${edge.protocol}`)} name={`${name(from)} → ${name(to)}`} />
       <Field label={t("inspector.protocol")} htmlFor={id}>
         <Select
           value={edge.protocol}
           onValueChange={(p) => setEdgeProtocol(edge.id, p as Protocol)}
         >
-          <SelectTrigger id={id} className="w-full bg-card">
+          <SelectTrigger id={id} className="w-full">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -516,7 +604,7 @@ function EdgeInspector({ registry, edge }: { registry: Registry; edge: Edge }) {
           </SelectContent>
         </Select>
       </Field>
-      <DeleteButton ids={[edge.id]} />
+      <RemoveButton ids={[edge.id]} />
     </div>
   );
 }
@@ -568,7 +656,7 @@ export function InspectorPanel({ registry }: { registry: Registry }) {
     body = (
       <div className="space-y-4" data-testid="inspector-multi">
         <p className="text-sm">{t("inspector.many", { count: selection.length })}</p>
-        <DeleteButton ids={selection} />
+        <RemoveButton ids={selection} />
       </div>
     );
   } else if (selection.length === 1) {
@@ -591,39 +679,33 @@ export function InspectorPanel({ registry }: { registry: Registry }) {
   } else {
     body = <DesignSummary registry={registry} />;
   }
-  const tabClass = (on: boolean) =>
-    `-mb-px border-b-2 pb-2 ${on ? "border-primary font-medium" : "border-transparent text-muted-foreground hover:text-foreground"}`;
+  const tabClass = "h-9 rounded-[11px] shrink-0 px-1.5 text-[12.5px] @[15rem]:px-2 @[15rem]:text-[13px] font-semibold @[17.5rem]:px-2.5 @[19rem]:px-3.5 @[19rem]:text-sm text-muted-foreground hover:text-foreground aria-selected:bg-control aria-selected:text-foreground";
+  const tabs = (problem ? ["brief", "inspect", "metrics"] : ["inspect", "metrics"]) as (typeof tab)[];
+  const words = { brief: t("inspector.brief"), inspect: t("inspector.title"), metrics: t("inspector.metrics") };
   return (
-    <aside aria-label={t("inspector.title")} className="flex h-full min-h-0 flex-col bg-background" data-testid="inspector">
+    <aside aria-label={t("inspector.title")} className="panel flex h-full min-h-0 flex-col overflow-hidden rounded-3xl" data-testid="inspector">
       <div
-        className="flex gap-4 border-b px-4 pt-3 text-sm"
+        className="@container flex gap-0.5 px-3 @[17.5rem]:gap-1 @[17.5rem]:px-4 pt-3.5"
         role="tablist"
         aria-label={t("inspector.tabs")}
         onKeyDown={(e) => {
           // The ARIA tabs pattern: arrows (and Home/End) move between tabs.
-          const order = (problem ? ["brief", "inspect", "metrics"] : ["inspect", "metrics"]) as (typeof tab)[];
-          const i = order.indexOf(tab);
+          const i = tabs.indexOf(tab);
           const next =
-            e.key === "ArrowRight" ? order[(i + 1) % order.length] : e.key === "ArrowLeft" ? order[(i - 1 + order.length) % order.length] : e.key === "Home" ? order[0] : e.key === "End" ? order[order.length - 1] : null;
+            e.key === "ArrowRight" ? tabs[(i + 1) % tabs.length] : e.key === "ArrowLeft" ? tabs[(i - 1 + tabs.length) % tabs.length] : e.key === "Home" ? tabs[0] : e.key === "End" ? tabs[tabs.length - 1] : null;
           if (!next) return;
           e.preventDefault();
           setTab(next);
           document.getElementById(`tab-${next}`)?.focus();
         }}
       >
-        {problem && (
-          <button type="button" role="tab" id="tab-brief" tabIndex={tab === "brief" ? 0 : -1} aria-selected={tab === "brief"} aria-controls="tabpanel-side" className={tabClass(tab === "brief")} onClick={() => setTab("brief")}>
-            {t("inspector.brief")}
+        {tabs.map((id) => (
+          <button key={id} type="button" role="tab" id={`tab-${id}`} tabIndex={tab === id ? 0 : -1} aria-selected={tab === id} aria-controls="tabpanel-side" className={tabClass} onClick={() => setTab(id)}>
+            {words[id]}
           </button>
-        )}
-        <button type="button" role="tab" id="tab-inspect" tabIndex={tab === "inspect" ? 0 : -1} aria-selected={tab === "inspect"} aria-controls="tabpanel-side" className={tabClass(tab === "inspect")} onClick={() => setTab("inspect")}>
-          {t("inspector.title")}
-        </button>
-        <button type="button" role="tab" id="tab-metrics" tabIndex={tab === "metrics" ? 0 : -1} aria-selected={tab === "metrics"} aria-controls="tabpanel-side" className={tabClass(tab === "metrics")} onClick={() => setTab("metrics")}>
-          {t("inspector.metrics")}
-        </button>
+        ))}
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto p-4" role="tabpanel" id="tabpanel-side" aria-labelledby={`tab-${tab}`}>
+      <div className="min-h-0 flex-1 overflow-y-auto p-5 text-sm" role="tabpanel" id="tabpanel-side" aria-labelledby={`tab-${tab}`}>
         {tab === "brief" && problem ? <BriefPanel brief={problem.brief} /> : tab === "metrics" ? <MetricsPanel /> : body}
       </div>
     </aside>

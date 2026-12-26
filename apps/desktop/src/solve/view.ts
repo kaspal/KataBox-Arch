@@ -1,7 +1,6 @@
-// Edit · 2D / Watch · Iso (A5, D5): two views of one design. Editing happens in 2D (React
-// Flow); Watch · Iso draws the same design on the stage from the run's frames. The view a
-// design opens in comes from Settings → "Systems open in" (edit, watch, or the last one per
-// screen, remembered here per screen in localStorage).
+// 2D and Iso (ADR 0038): two views of one design, both to edit in. The view a design opens in
+// comes from Settings → "Systems open in": 2D ("edit"), Iso ("watch"), or the last one used,
+// remembered here per screen in localStorage.
 import { create } from "zustand";
 
 export type CanvasView = "edit" | "watch";

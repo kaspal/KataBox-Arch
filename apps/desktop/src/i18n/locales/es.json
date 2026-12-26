@@ -1,7 +1,7 @@
 {
   "app": {
     "skipToContent": "Saltar al contenido",
-    "devData": "DATOS DE DESARROLLO",
+    "devData": "DATOS DEV",
     "devDataHint": "Compilación de desarrollo: los datos van en carpetas -dev aparte, nunca en tu perfil real."
   },
   "nav": {
@@ -133,7 +133,11 @@
     "later": "Llega en {{milestone}}",
     "submitProblem": "Abre un problema para enviar un diseño",
     "judging": "Evaluando…",
-    "more": "Más: archivos y edición"
+    "more": "Más: archivos y edición",
+    "parts_one": "{{count}} pieza",
+    "parts_other": "{{count}} piezas",
+    "cost": "{{cost}} $ al mes",
+    "files": "Archivo y edición"
   },
   "canvas": {
     "label": "Lienzo",
@@ -169,7 +173,7 @@
     "badge": "{{util}} %",
     "badgeHot": "{{util}} % saturado",
     "empty": {
-      "drop": "Suelta un componente aquí",
+      "drop": "Suelta una pieza aquí",
       "title": "Empieza por algo",
       "client-server": "Cliente + servidor",
       "web-db": "App web + base de datos",
@@ -180,7 +184,14 @@
     "isoAlt": "El diseño en el escenario: {{count}} componentes.",
     "isoEmpty": "Añade componentes en Editar · 2D para verlos aquí.",
     "zoomReset": "Restablecer la vista",
-    "isoZoom": "Ampliar el escenario"
+    "isoZoom": "Ampliar el escenario",
+    "alt_one": "El diseño como imagen: {{count}} pieza.",
+    "alt_other": "El diseño como imagen: {{count}} piezas.",
+    "hintFlat": "Arrastra una pieza para moverla. Elige una a la izquierda para añadirla.",
+    "hintIso": "El mismo diseño visto de lado. También aquí puedes mover piezas.",
+    "hintFlatOnly": "Para cambiar su tamaño o escribir en el lienzo, pasa a 2D.",
+    "portHint": "Arrastra hasta otra pieza para conectarlas, o haz clic y elige la pieza",
+    "isoList": "Todo lo que hay en el diseño"
   },
   "wiring": {
     "reason": {
@@ -215,7 +226,7 @@
   "library": {
     "title": "Biblioteca",
     "hint": "arrastra al lienzo",
-    "search": "Buscar componentes",
+    "search": "Buscar una pieza",
     "searchLabel": "Buscar en la biblioteca",
     "noMatch": "Ningún componente coincide.",
     "meta": "Zonas y notas",
@@ -225,7 +236,11 @@
     "watchFor": "Atención:",
     "dragHint": "Arrastra el elemento al lienzo para añadirlo",
     "openInGuide": "Abrir en la guía",
-    "open": "» abrir"
+    "open": "» abrir",
+    "all": "Todo",
+    "groups": "Tipos de piezas",
+    "fold": "Plegar la biblioteca",
+    "unfold": "Abrir la biblioteca"
   },
   "inspector": {
     "title": "Inspeccionar",
@@ -251,7 +266,7 @@
       "notes": "Notas"
     },
     "notSaved": "Sin guardar todavía",
-    "nothingSelected": "Selecciona una tarjeta, una conexión o una zona para editarla.",
+    "nothingSelected": "Selecciona una pieza, una conexión o una zona para editarla.",
     "many_one": "{{count}} elemento seleccionado",
     "many_other": "{{count}} elementos seleccionados",
     "range": "Escribe un número de {{min}} a {{max}}.",
@@ -274,7 +289,11 @@
       "none": "Ninguna",
       "istio": "Istio",
       "linkerd": "Linkerd"
-    }
+    },
+    "copies": "Copias",
+    "product": "Producto",
+    "readMore": "Leer más",
+    "remove": "Quitar"
   },
   "home": {
     "eyebrow": "Tu mesa de diseño de sistemas",
@@ -342,9 +361,9 @@
     "view": "Los sistemas se abren en",
     "viewHint": "La vista en la que se abre un diseño.",
     "viewValue": {
-      "edit": "Editar · 2D",
-      "watch": "Ver · Iso",
-      "remember": "Recordar por pantalla"
+      "edit": "2D",
+      "watch": "Iso",
+      "remember": "La última usada"
     },
     "labels": "Etiquetas de conexión",
     "labelsValue": {
@@ -2397,7 +2416,8 @@
       "inSequence": "Ver en la vista de secuencia",
       "aboutRun": "Cómo se mueven las peticiones por este diseño, con su última ejecución.",
       "aboutDesign": "Cómo se mueven las peticiones por este diseño (aún sin ejecución)."
-    }
+    },
+    "markedShort": "IA"
   },
   "flow": {
     "down": "caído",
@@ -2411,6 +2431,39 @@
       "failed": "fallo",
       "message": "mensaje",
       "copy": "copia de datos"
+    }
+  },
+  "quiet": {
+    "on": "Comprobar mientras editas",
+    "onHint": "Tras cada cambio, prueba un día normal y muestra lo ocupada que está cada pieza.",
+    "busy": "Ocupación en un día normal",
+    "busyRun": "Ocupación ahora",
+    "region": "Qué falla primero",
+    "away": "Ocultar este consejo",
+    "applied": "Hecho. Deshacer lo revierte.",
+    "fact": "{{part}} está al {{util}}% en un día normal",
+    "factHint": "Es la pieza más ocupada de este diseño.",
+    "over_limit": {
+      "title": "{{part}} pasa de su límite",
+      "body": "Está al {{util}}% en un día normal. A partir del 85%, las peticiones empiezan a esperar."
+    },
+    "slow_job": {
+      "title": "El usuario espera a {{part}}",
+      "body": "El trabajo tarda {{ms}} ms y quien llama espera a que termine. Una cola permite responder al momento."
+    },
+    "no_cache": {
+      "title": "{{part}} responde a todas las lecturas",
+      "body": "Está al {{util}}% en un día normal. El {{reads}}% de las peticiones son lecturas, y la mayoría pide las mismas pocas cosas."
+    },
+    "single_copy": {
+      "title": "Si {{part}} se cae, nada toma su lugar",
+      "body": "Lo hemos probado: sin ella, falla el {{failed}}% de las peticiones."
+    },
+    "fix": {
+      "add_copies": "Añadir copias",
+      "add_cache": "Añadir una caché",
+      "add_queue": "Añadir una cola",
+      "add_replica": "Añadir una réplica"
     }
   }
 }

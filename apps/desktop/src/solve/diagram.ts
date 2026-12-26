@@ -57,7 +57,7 @@ export function diagramOf(t: TFunction, d: DesignLike, x: DiagramExtras = {}): D
     parts: d.nodes.map((n) => partOf(t, n, x)),
     wires: d.edges.map((e) => wireOf(t, e, x)),
     zones: (d.groups ?? []).map((g) => ({ id: g.id, kind: g.kind, label: g.label, x: g.position.x, y: g.position.y, w: g.size.w, h: g.size.h, ring: x.rings?.[g.id] === "select" ? ("select" as const) : undefined })),
-    notes: (d.notes ?? []).map((n) => ({ id: n.id, text: n.text, x: n.position.x, y: n.position.y, w: n.size.w, h: n.size.h })),
+    notes: (d.notes ?? []).map((n) => ({ id: n.id, text: n.text, x: n.position.x, y: n.position.y, w: n.size.w, h: n.size.h, ring: x.rings?.[n.id] === "select" ? ("select" as const) : undefined })),
     tags: x.tags,
   };
 }

@@ -87,6 +87,8 @@ type Actions = {
   addNote: (at: Point) => string;
   /** Add every item of `design` (ids already fresh), centred on `centre`: one undo step. */
   insertDesign: (design: Design, centre: Point) => void;
+  /** Put `design`'s parts, wires and zones in place of the present ones: one undo step. */
+  applyDesign: (design: Design) => void;
   addEdge: (from: string, to: string, protocol: Protocol) => string;
   setEdgeProtocol: (id: string, protocol: Protocol) => void;
   removeItems: (ids: string[]) => void;
@@ -298,6 +300,11 @@ export const useEditor = create<EditorStore>()(
           patchDoc((d) => ({ ...d, notes: [...d.notes, { id, text: "", position: at, size: NOTE_SIZE }] }));
           set({ selection: [id] });
           return id;
+        },
+        applyDesign: (design) => {
+          const old = new Set(get().doc.nodes.map((n) => n.id));
+          patchDoc((d) => withMembership({ ...d, nodes: design.nodes, edges: design.edges, groups: design.groups }));
+          set({ selection: design.nodes.filter((n) => !old.has(n.id)).map((n) => n.id) });
         },
         addEdge: (from, to, protocol) => {
           const id = newId("edge");

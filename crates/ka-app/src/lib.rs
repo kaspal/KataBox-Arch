@@ -29,6 +29,7 @@ pub mod packs;
 pub mod patterns;
 pub mod practice;
 pub mod problems;
+pub mod quiet;
 pub mod resolve;
 mod runs;
 pub mod samples;

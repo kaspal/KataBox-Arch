@@ -69,10 +69,10 @@ describe("pages", () => {
     expect(await screen.findByTestId("dev-data-badge")).toHaveTextContent("DEV DATA");
   });
 
-  it("Submit needs a problem; Review my design opens the AI setup notice while AI is off", async () => {
+  it("the Sandbox has nothing to submit; Review my design opens the AI setup notice while AI is off", async () => {
     const { user } = renderApp("/sandbox");
     await screen.findByTestId("library");
-    expect(screen.getByRole("button", { name: /^Submit/ })).toBeDisabled();
+    expect(screen.queryByRole("button", { name: /^Submit/ })).not.toBeInTheDocument();
     // A9.2: AI is off by default, so the button explains how to set it up.
     await user.click(await screen.findByTestId("ai-review-button"));
     expect(await screen.findByTestId("ai-setup")).toHaveTextContent("AI review isn't set up");
@@ -95,13 +95,25 @@ describe("library", () => {
     expect(screen.getByText("No component matches.")).toBeInTheDocument();
   });
 
-  it("categories collapse and show their counts", async () => {
+  it("shows every part, or one category at a time; a search looks everywhere", async () => {
     const { user } = renderApp("/sandbox");
-    const header = await screen.findByRole("button", { name: "Clients & Edge · 10" });
-    expect(header).toHaveAttribute("aria-expanded", "true");
-    await user.click(header);
-    expect(header).toHaveAttribute("aria-expanded", "false");
-    expect(screen.getAllByTestId("library-row")).toHaveLength(42 + 3 - 10);
+    const chip = await screen.findByRole("button", { name: "Clients & Edge" });
+    expect(screen.getAllByTestId("library-row")).toHaveLength(42 + 3);
+    await user.click(chip);
+    expect(chip).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getAllByTestId("library-row")).toHaveLength(10);
+    await user.type(screen.getByTestId("library-search"), "redis");
+    expect(screen.getAllByTestId("library-row").map((r) => r.dataset.kind)).toContain("cache");
+  });
+
+  it("a click on a part adds it too, beside what is there already", async () => {
+    const { user } = renderApp("/sandbox");
+    for (let i = 0; i < 2; i++) {
+      await user.click((await screen.findAllByTestId("library-row")).find((r) => r.dataset.kind === "cache")!);
+      await user.click(within(await screen.findByTestId("floating-picker")).getAllByRole("option")[0]!);
+    }
+    const [a, b] = useEditor.getState().doc.nodes.map((n) => n.position);
+    expect(Math.abs(a!.x - b!.x) >= 184 || Math.abs(a!.y - b!.y) >= 96).toBe(true);
   });
 
   it("Enter on a row opens the flavour picker with the default preselected, then adds the card", async () => {
@@ -219,7 +231,7 @@ describe("files", () => {
     expect(title.className).toContain("flex-col");
     const name = within(title).getByTestId("design-name");
     expect(name).toHaveAttribute("title", "One Data Platform for Every Region and Team");
-    expect(name.nextElementSibling).toBe(within(title).getByTestId("file-name"));
+    expect(name.nextElementSibling).toContainElement(within(title).getByTestId("file-name"));
   });
 
   it("Save asks for a path the first time, then the title shows the file without the dirty marker", async () => {
@@ -255,7 +267,8 @@ describe("files", () => {
     act(() => useEditor.getState().load(design, null));
     act(() => void useEditor.getState().addNote({ x: 0, y: 0 }));
     const { user } = renderApp("/sandbox");
-    await user.click(await screen.findByRole("button", { name: "New design" }));
+    await user.click(await screen.findByTestId("toolbar-more"));
+    await user.click(await screen.findByRole("menuitem", { name: /^New design/ }));
     const dialog = await screen.findByTestId("unsaved-dialog");
     await user.click(within(dialog).getByRole("button", { name: "Cancel" }));
     expect(useEditor.getState().doc.id).toBe("design-1");
@@ -323,7 +336,7 @@ describe("settings (A4, screen 20)", () => {
     await waitFor(() => expect(document.documentElement.dataset.packets).toBe("few"));
     // The view designs open in is under Appearance.
     await user.click(screen.getByTestId("settings-nav-appearance"));
-    await user.click(await screen.findByRole("radio", { name: "Watch · Iso" }));
+    await user.click(await screen.findByRole("radio", { name: "Iso" }));
     expect(fake().api.setSetting).toHaveBeenCalledWith("canvas.labels", "never");
     expect(fake().api.setSetting).toHaveBeenCalledWith("canvas.load", false);
     expect(fake().api.setSetting).toHaveBeenCalledWith("canvas.packets", "few");
@@ -395,14 +408,12 @@ describe("live runs", () => {
       const { user } = renderApp("/sandbox");
       await user.click(await screen.findByRole("button", { name: "Run" }));
       await waitFor(() => expect(fake().runs).toBe(1));
-      expect(screen.queryByTestId("packet-layer")).not.toBeInTheDocument();
       act(() => fake().pushFrame(frame()));
       // The app (frame node 1 → card a1) is busy; health refreshes within 100 ms.
       const stats = await screen.findAllByTestId("card-stat");
-      // The full stat is the tooltip and the screen-reader text; the card shows a short form (F5).
-      expect(stats.map((s) => s.getAttribute("title"))).toEqual([expect.stringMatching(/^0% busy/), expect.stringMatching(/^\d+% busy/)]);
-      expect(stats.map((s) => s.querySelector("[aria-hidden]")?.textContent)).toEqual(["0%", expect.stringMatching(/^\d+%($| · q\d+$)/)]);
-      // React Flow draws no edges in jsdom: the chip's number comes from here (checked in the real app).
+      // The picture shows a bar and a number; a screen reader hears the whole stat.
+      expect(stats.map((s) => s.textContent)).toEqual([expect.stringMatching(/^0% busy/), expect.stringMatching(/^\d+% busy/)]);
+      // The number the diagram writes on a wire when nothing may move.
       expect(useTelemetry.getState().edgeRates.e1).toBeGreaterThan(0);
       act(() => useRun.getState().stop());
       await waitFor(() => expect(screen.queryByTestId("card-stat")).not.toBeInTheDocument());
@@ -412,10 +423,12 @@ describe("live runs", () => {
     }
   });
 
-  it("the packet layer is on the canvas when motion is allowed", async () => {
+  it("one living diagram draws the design, and says so to someone who cannot see it", async () => {
     act(() => useEditor.getState().load(design, null));
     renderApp("/sandbox");
-    expect(await screen.findByTestId("packet-layer")).toBeInTheDocument();
+    const picture = await screen.findByTestId("living-diagram");
+    expect(picture).toHaveAttribute("data-parts", String(design.nodes.length));
+    expect(within(picture).getByRole("img")).toHaveAccessibleName(`The design as a picture: ${design.nodes.length} parts.`);
   });
 
   it("Inject kills the selected card at the current moment and the run continues from there", async () => {

@@ -620,6 +620,24 @@ async designDoc(design: Design, problemId: string | null) : Promise<Result<Desig
 }
 },
 /**
+ * ADR 0039: run the design being edited once on normal traffic, in the background. `None`: there
+ * is nothing to say, or a newer check (or `quiet_stop`) took its place.
+ */
+async quietCheck(design: Design, problemId: string | null) : Promise<Result<QuietCheck | null, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("quiet_check", { design, problemId }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Stop the quiet check that is running, if any (the design changed, or the editor closed).
+ */
+async quietStop() : Promise<void> {
+    await TAURI_INVOKE("quiet_stop");
+},
+/**
  * N5: the editor's drafts, newest first.
  */
 async authorList() : Promise<Result<DraftSummary[], AppError>> {
@@ -3366,6 +3384,51 @@ export type PropValue = number | boolean | string
  * sync calls solid, async messages dashed, replication dotted.
  */
 export type Protocol = "http" | "grpc" | "ws" | "query" | "publish" | "consume" | "replicate"
+export type QuietCheck = { loads: QuietLoad[]; cost_month: number; 
+/**
+ * The busiest part: the plain fact a problem shows.
+ */
+busiest: QuietLoad | null; 
+/**
+ * The Sandbox's one tip.
+ */
+tip: QuietTip | null }
+/**
+ * What the check noticed. Every variant carries the number it rests on.
+ */
+export type QuietFact = 
+/**
+ * A part above its limit.
+ */
+{ rule: "over_limit"; part: string; util: number } | 
+/**
+ * A slow job is done while the user waits: a synchronous call that takes `ms`.
+ */
+{ rule: "slow_job"; part: string; ms: number } | 
+/**
+ * A busy data store answers reads that repeat, and there is no cache.
+ */
+{ rule: "no_cache"; part: string; util: number; reads_pct: number } | 
+/**
+ * Without this one part, `failed_pct` of the requests fail.
+ */
+{ rule: "single_copy"; part: string; failed_pct: number }
+export type QuietFix = { kind: QuietFixKind; design: Design }
+/**
+ * The change behind a tip's button. The words are the UI's; the change itself is the whole
+ * design after it, so applying it is one step to undo.
+ */
+export type QuietFixKind = "add_copies" | "add_cache" | "add_queue" | "add_replica"
+export type QuietLoad = { id: string; 
+/**
+ * Busy share of the run, in percent.
+ */
+util: number; 
+/**
+ * It turned requests away, or was as good as always busy.
+ */
+overloaded: boolean }
+export type QuietTip = { fact: QuietFact; fix: QuietFix | null }
 /**
  * A question as the UI gets it before answering: no answer, no explanation.
  */

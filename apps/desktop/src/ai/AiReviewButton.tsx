@@ -22,9 +22,9 @@ function ReviewButton({ ready, blockedTip, onOpen }: { ready: boolean; blockedTi
   const { t } = useTranslation();
   const blocked = ready && blockedTip !== null;
   const button = (
-    <Button variant="outline" size="sm" className="gap-2" onClick={onOpen} disabled={blocked} tabIndex={blocked ? -1 : undefined} data-testid="ai-review-button">
+    <Button variant="secondary" title={t("sandbox.aiReview")} onClick={onOpen} disabled={blocked} tabIndex={blocked ? -1 : undefined} data-testid="ai-review-button">
       <Sparkles aria-hidden className="size-4" />
-      {t("sandbox.aiReview")}
+      <span className="sr-only min-[1640px]:not-sr-only">{t("sandbox.aiReview")}</span>
     </Button>
   );
   if (!blocked) return button;

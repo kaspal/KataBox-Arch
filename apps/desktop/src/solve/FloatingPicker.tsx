@@ -1,7 +1,7 @@
 // A small keyboard-first list that opens at a point on the canvas: the flavour picker on
 // drop, and the protocol picker when a wire is made. Arrow keys move, Enter or a click
 // picks, Escape or a click outside cancels.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 export type PickerOption<T extends string> = { value: T; label: string; hint?: string };
@@ -29,6 +29,14 @@ export function FloatingPicker<T extends string>({
   useEffect(() => {
     list.current?.focus();
   }, []);
+  // Near the canvas's edge the list moves in, so every choice stays in view.
+  const box = useRef<HTMLDivElement>(null);
+  const [shift, setShift] = useState({ x: 0, y: 0 });
+  useLayoutEffect(() => {
+    const el = box.current, room = el?.offsetParent;
+    if (!el || !room) return;
+    setShift({ x: Math.min(0, room.clientWidth - 12 - at.x - el.offsetWidth), y: Math.min(0, room.clientHeight - 12 - at.y - el.offsetHeight) });
+  }, [at.x, at.y, options.length]);
 
   useEffect(() => {
     const onDown = (e: PointerEvent) => {
@@ -40,11 +48,12 @@ export function FloatingPicker<T extends string>({
 
   return (
     <div
-      className="absolute z-20 min-w-48 rounded-lg border bg-popover p-1 text-popover-foreground shadow-lg"
-      style={{ left: at.x, top: at.y }}
+      ref={box}
+      className="absolute z-20 max-h-[70%] min-w-52 overflow-y-auto rounded-2xl border border-card-line bg-popover p-1.5 text-popover-foreground shadow-float"
+      style={{ left: at.x + shift.x, top: at.y + shift.y }}
       data-testid="floating-picker"
     >
-      <div id={`${id}-title`} className="px-2 py-1 text-xs font-medium text-muted-foreground">
+      <div id={`${id}-title`} className="px-3 py-1.5 text-[13px] text-muted-foreground">
         {title}
       </div>
       <div
@@ -78,7 +87,7 @@ export function FloatingPicker<T extends string>({
             role="option"
             aria-selected={i === active}
             className={cn(
-              "flex cursor-default items-center justify-between gap-4 rounded-md px-2 py-1.5 text-sm",
+              "flex cursor-default items-center justify-between gap-4 rounded-[11px] px-3 py-2 text-sm font-semibold",
               // A ring as well as the fill: accent is close to the popover in dark mode.
               i === active && "bg-accent ring-1 ring-primary ring-inset",
             )}

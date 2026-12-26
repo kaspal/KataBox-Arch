@@ -1,11 +1,11 @@
 // The empty canvas (A5, screen 15): it says what to do. A drop target, three starter systems
 // to begin from (each a small design inserted at the centre, then edited like any other),
 // and the keys that find anything.
-import { useEffect, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Stage } from "@katabox/stage/react";
-import { SHAPES, Scene, UV, layersOf, lookOf, ringFor, type Theme, type ThemeId } from "@katabox/stage";
 import type { Design, Protocol } from "@/bindings";
+import { FlowView } from "@/flow/FlowView";
+import { diagramOf } from "@/solve/diagram";
 import { SCHEMA_VERSION } from "@/solve/store";
 
 type StarterNode = { key: string; kind: Design["nodes"][number]["kind"]; flavour: Design["nodes"][number]["flavour"]; x: number; y: number };
@@ -66,34 +66,11 @@ export function starterDesign(s: Starter, stamp = Date.now().toString(36)): Desi
   } as Design;
 }
 
-function thumbScene(s: Starter) {
-  return ({ theme }: { theme: Theme }) => {
-    const sc = new Scene(theme);
-    sc.floor({ x0: -3.5, x1: 3.5, y0: -3.5, y1: 3.5 });
-    // Lay the chain out left to right on the floor.
-    const at = (i: number) => UV(-3 + (i * 6) / Math.max(1, s.nodes.length - 1), 0);
-    s.edges.forEach(([a, b]) => {
-      const ia = s.nodes.findIndex((n) => n.key === a),
-        ib = s.nodes.findIndex((n) => n.key === b);
-      sc.wire(at(ia), at(ib), { ra: 0.8, rb: 0.8 });
-    });
-    s.nodes.forEach((n, i) => {
-      const look = lookOf(n.kind);
-      const [x, y] = at(i);
-      sc.prism({ x, y, ring: look.shape === "crowd" ? SHAPES.slab(1.4, 1.1, 0.3) : ringFor(look, 0.55), h: look.shape === "crowd" ? 0.2 : look.h * 0.6, fam: look.family, icon: look.icon, iconSize: 0.4 });
-    });
-    return { layers: layersOf(sc.build()), alt: "" };
-  };
-}
-
-function theme(): ThemeId {
-  const v = document.documentElement.dataset.theme;
-  return v === "ink" || v === "blueprint" ? v : "paper";
-}
+const PAD = [6, 4, 8, 4] as const;
 
 export function EmptyCanvas({ onStart }: { onStart: (d: Design) => void }) {
   const { t } = useTranslation();
-  const [scenes] = useState(() => STARTERS.map(thumbScene));
+  const pictures = useMemo(() => STARTERS.map((s) => diagramOf(t, starterDesign(s, "still"))), [t]);
   // F3: "/" (as the hint says) focuses the library's search, unless you're typing somewhere.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -109,29 +86,20 @@ export function EmptyCanvas({ onStart }: { onStart: (d: Design) => void }) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
   return (
-    <div className="pointer-events-none absolute inset-0 z-[5] flex flex-col items-center justify-center gap-5" data-testid="empty-canvas">
-      <div className="kb-drop-hint rounded-2xl border-2 border-dashed border-primary bg-accent-soft/60 px-6 py-5 font-semibold text-primary-ink">
-        {t("canvas.empty.drop")}
-      </div>
-      <h2 className="font-display text-lg font-bold">{t("canvas.empty.title")}</h2>
-      <ul className="pointer-events-auto flex gap-3">
+    <div className="pointer-events-none absolute inset-0 z-[5] flex flex-col items-center justify-center gap-4 overflow-hidden px-6 pb-6 pt-20" data-testid="empty-canvas">
+      <p className="kb-drop-hint shrink-0 rounded-2xl border-2 border-dashed border-primary bg-card px-6 py-4 text-center font-semibold text-primary-ink">{t("canvas.empty.drop")}</p>
+      <h2 className="mt-2 shrink-0 text-lg">{t("canvas.empty.title")}</h2>
+      <ul className="pointer-events-auto grid w-full max-w-3xl shrink-0 grid-cols-3 gap-3">
         {STARTERS.map((s, i) => (
           <li key={s.id}>
-            <button
-              type="button"
-              onClick={() => onStart(starterDesign(s))}
-              className="panel flex w-36 flex-col items-center gap-1 border-line p-2 text-sm font-semibold hover:border-ol"
-              data-testid={`starter-${s.id}`}
-            >
-              <Stage scene={scenes[i]!} theme={theme()} className="h-20 w-full" />
+            <button type="button" onClick={() => onStart(starterDesign(s))} className="panel flex size-full flex-col items-center gap-1 rounded-2xl p-2 pb-3 text-sm font-semibold hover:bg-control" data-testid={`starter-${s.id}`}>
+              <FlowView small diagram={pictures[i]!} label="" bare grid={false} names={false} pad={PAD} className="h-32 w-full" />
               {t(`canvas.empty.${s.id}`)}
             </button>
           </li>
         ))}
       </ul>
-      <p className="text-xs text-muted-foreground">
-        {t("canvas.empty.keys", { slash: "/", palette: "Ctrl K" })}
-      </p>
+      <p className="shrink-0 text-center text-xs text-muted-foreground">{t("canvas.empty.keys", { slash: "/", palette: "Ctrl K" })}</p>
     </div>
   );
 }

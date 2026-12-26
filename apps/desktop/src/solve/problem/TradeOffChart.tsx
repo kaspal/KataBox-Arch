@@ -459,7 +459,7 @@ export function TradeOffChart({ data }: { data: TradeOff }) {
           <summary className="cursor-pointer text-muted-foreground">
             {t("tradeoff.table", { n })}
           </summary>
-          <table
+          <div className="overflow-x-auto"><table
             className="mt-2 w-full border-collapse font-mono tabular-nums"
             data-testid="tradeoff-table"
           >
@@ -504,7 +504,7 @@ export function TradeOffChart({ data }: { data: TradeOff }) {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </details>
       )}
     </figure>

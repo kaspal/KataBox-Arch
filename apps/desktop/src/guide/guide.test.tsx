@@ -93,7 +93,7 @@ describe("the Guide from the editor", () => {
     await waitFor(() => expect(history.location.pathname).toBe("/guide/cache"));
   });
 
-  it("the Inspector's Learn more opens the entry at In the simulator", async () => {
+  it("the Inspector's Read more opens the entry at In the simulator", async () => {
     const { user, history } = renderApp("/sandbox");
     await screen.findByTestId("canvas");
     act(() => {
@@ -114,7 +114,7 @@ describe("the Guide from the editor", () => {
       );
       useEditor.getState().setSelection(["c1"]);
     });
-    await user.click(await screen.findByRole("link", { name: "Learn more" }));
+    await user.click(await screen.findByRole("link", { name: "Read more" }));
     await waitFor(() => expect(history.location.pathname).toBe("/guide/cache"));
     expect(history.location.search).toContain("section=sim");
     expect(await screen.findByTestId("sim-table")).toBeInTheDocument();

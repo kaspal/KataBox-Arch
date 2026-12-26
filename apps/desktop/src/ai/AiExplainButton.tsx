@@ -17,9 +17,9 @@ export function AiExplainButton() {
   const hasRun = useHasRunData();
   return (
     <>
-      <Button variant="ghost" size="sm" className="gap-2" onClick={() => setOpen(true)} title={t("ai.explain.title")} data-testid="ai-explain-button">
+      <Button variant="secondary" onClick={() => setOpen(true)} title={t("ai.explain.title")} data-testid="ai-explain-button">
         <Route aria-hidden className="size-4" />
-        <span className="sr-only min-[1600px]:not-sr-only">{t("ai.explain.button")}</span>
+        <span className="sr-only min-[1400px]:not-sr-only">{t("ai.explain.title")}</span>
       </Button>
       <AiDock open={open} onOpenChange={setOpen} title={t("ai.explain.title")} description={hasRun ? t("ai.explain.aboutRun") : t("ai.explain.aboutDesign")} testId="ai-explain-sheet">
         <ExplainPanel problemId={problem?.id ?? null} />

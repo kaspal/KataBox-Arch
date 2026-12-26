@@ -198,3 +198,16 @@ describe("autoscaling wrappers (F2)", () => {
     expect(s().doc.groups.find((x) => x.id === asg)!.scaling!.props.max_instances).toBe(20);
   });
 });
+
+describe("applyDesign (a tip's fix)", () => {
+  it("takes over the changed design as one undo step, and selects what is new", () => {
+    const s = useEditor.getState();
+    s.newDesign("Tip");
+    const a = s.addNode(REGISTRY, "app", "go", { x: 0, y: 0 }), doc = useEditor.getState().doc;
+    useEditor.temporal.getState().clear();
+    useEditor.getState().applyDesign({ ...toDesign(useEditor.getState()), nodes: [...doc.nodes, { ...doc.nodes[0]!, id: "app-new", position: { x: 300, y: 0 } }] });
+    expect(useEditor.getState().doc.nodes.map((n) => n.id)).toEqual([a, "app-new"]);
+    expect(useEditor.getState().selection).toEqual(["app-new"]);
+    expect(useEditor.temporal.getState().pastStates).toHaveLength(1);
+  });
+});

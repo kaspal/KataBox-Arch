@@ -102,6 +102,7 @@ import {
   ImportPreview,
   ImportResult,
   TransferCounts,
+  QuietCheck,
 } from "@/bindings";
 
 /** What an export saves (`ka_app::ExportFormat`). */
@@ -336,6 +337,9 @@ export const api = {
   listSamples: (): Promise<SampleSummary[]> => call(commands.listSamples()),
   /** One sample for the player: steps and design snapshots. */
   sample: (id: string): Promise<Sample> => call(commands.sample(id)),
+  // The quiet check while editing (ADR 0039): null when there is nothing to say, or it was stopped.
+  quietCheck: (design: Design, problemId: string | null): Promise<QuietCheck | null> => call(commands.quietCheck(design, problemId)),
+  quietStop: (): Promise<unknown> => commands.quietStop(),
   // L0 lesson recorder (debug builds only; release answers `dev_only`).
   lessonMeasure: (design: Design, run: StepRun, problem: string | null): Promise<StepMeasure> =>
     call(commands.lessonMeasure(design, run, problem)),
