@@ -194,6 +194,11 @@ const routeTree = rootRoute.addChildren([
           path: "/dev/perf",
           component: lazyRouteComponent(() => import("@/pages/DevPerf"), "DevPerf"),
         }),
+        createRoute({
+          getParentRoute: () => rootRoute,
+          path: "/dev/flow",
+          component: lazyRouteComponent(() => import("@/pages/DevFlow"), "DevFlow"),
+        }),
       ]
     : []),
 ]);

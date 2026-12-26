@@ -1,0 +1,71 @@
+// The living diagram's input (ADR 0037). Positions are the design's own px (a part's centre);
+// nothing here knows about React, the store or the simulator.
+
+/** What a wire carries: a request and its answer, a message, or a copy of data. */
+export type WireKind = "request" | "message" | "copy";
+
+/** Lines drawn on the floor around a part. Each has its own pattern, not only its own colour. */
+export type RingState = "select" | "hover" | "source" | "ok" | "blocked" | "mark";
+
+export type PartState = "ok" | "hot" | "dead";
+
+export type FlowPart = {
+  id: string;
+  /** A component kind of the registry. */
+  kind: string;
+  /** The part's centre, in design px. */
+  x: number;
+  y: number;
+  /** What it is called, and the product under it. */
+  name: string;
+  sub?: string;
+  /** How many copies run (1 when absent). Up to four are drawn; from five a number says it. */
+  copies?: number;
+  /** Not part of the current step: faded. */
+  dim?: boolean;
+  ring?: RingState;
+  /** A calm picture may hold a state still (a dead server in the Guide). */
+  state?: PartState;
+  /** Draw at the cache: nothing in it yet. */
+  empty?: boolean;
+};
+
+export type FlowWire = {
+  id: string;
+  from: string;
+  to: string;
+  kind: WireKind;
+  /** Line pattern of the protocol, so the kind never rests on colour alone. */
+  dash?: "solid" | "dashed" | "dotted";
+  /** A short name on the wire ("HTTP"). */
+  label?: string;
+  labelShown?: boolean;
+  dim?: boolean;
+  ring?: "select" | "hover" | "mark";
+  /** How busy a calm loop looks here (1 = a few balls). Never a measurement. */
+  rate?: number;
+  /** A measured rate, written on the wire when the picture stands still. */
+  rateText?: string;
+};
+
+export type FlowZone = { id: string; kind: string; label: string; x: number; y: number; w: number; h: number; dim?: boolean; ring?: "select" };
+export type FlowNote = { id: string; text: string; x: number; y: number; w: number; h: number };
+export type TagTone = "info" | "note" | "bad" | "good";
+export type FlowTag = { at: string; text: string; tone: TagTone };
+
+export type Diagram = {
+  parts: readonly FlowPart[];
+  wires: readonly FlowWire[];
+  zones?: readonly FlowZone[];
+  notes?: readonly FlowNote[];
+  tags?: readonly FlowTag[];
+};
+
+/** What a run measured for one part. */
+export type PartLoad = { util: number; queue: number; down: boolean; overloaded: boolean };
+
+/** Words the picture writes itself, in the reader's language. */
+export type Words = { down: string; overloaded: string; waiting: (n: number) => string; load: (percent: number, hot: boolean) => string; zone: (kind: string) => string };
+export const WORDS: Words = { down: "down", overloaded: "overloaded", waiting: (n) => `${n} waiting`, load: (p, hot) => `${p}%${hot ? " hot" : ""}`, zone: (k) => k };
+
+export const EMPTY: Diagram = { parts: [], wires: [] };
