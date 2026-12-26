@@ -36,7 +36,7 @@ export function placeBesideRow(row: { top: number; height: number }, height: num
   return { top, pointerY: pointerY >= POINTER_INSET && pointerY <= height - POINTER_INSET ? pointerY : null };
 }
 
-const PAD = [22, 20, 26, 20] as const;
+const PAD = [6, 8, 8, 8] as const;
 
 export function QuickLookPopover({
   spec,
@@ -59,7 +59,7 @@ export function QuickLookPopover({
   const [place, setPlace] = useState<Placement & { left: number }>({ top: -9999, left: -9999, pointerY: null });
   // A tiny scene: traffic reaching the kind.
   const scene = useMemo((): Diagram => {
-    const kind = { id: "it", kind: spec.kind, x: 220, y: 0, name: kindName(t, spec.kind) };
+    const kind = { id: "it", kind: spec.kind, x: 170, y: 0, name: kindName(t, spec.kind) };
     return spec.kind === "client" ? { parts: [kind], wires: [] } : { parts: [{ id: "user", kind: "client", x: 0, y: 0, name: kindName(t, "client") }, kind], wires: [{ id: "w", from: "user", to: "it", kind: "request", labelShown: false }] };
   }, [spec.kind, t]);
 

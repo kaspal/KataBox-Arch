@@ -173,7 +173,7 @@
     "badge": "{{util}}%",
     "badgeHot": "{{util}}% quente",
     "empty": {
-      "drop": "Solte um componente aqui",
+      "drop": "Solte uma peça aqui",
       "title": "Comece por algo",
       "client-server": "Cliente + servidor",
       "web-db": "App web + BD",
@@ -266,7 +266,7 @@
       "notes": "Notas"
     },
     "notSaved": "Ainda não salvo",
-    "nothingSelected": "Selecione um cartão, uma conexão ou uma zona para editar.",
+    "nothingSelected": "Selecione uma peça, uma conexão ou uma zona para editar.",
     "many_one": "{{count}} item selecionado",
     "many_other": "{{count}} itens selecionados",
     "range": "Digite um número de {{min}} a {{max}}.",
@@ -2435,7 +2435,7 @@
   },
   "quiet": {
     "on": "Verificar enquanto você edita",
-    "onHint": "Um segundo depois da sua última mudança, o app testa o design em um dia normal e mostra o quanto cada peça está ocupada.",
+    "onHint": "Depois de cada mudança, testa um dia normal e mostra o quanto cada peça está ocupada.",
     "busy": "Ocupação em um dia normal",
     "busyRun": "Ocupação agora",
     "region": "O que falha primeiro",

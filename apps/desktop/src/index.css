@@ -300,7 +300,9 @@
 
 /* High contrast: the selected toggle or tab gets a ring, not only a lighter fill. */
 .hc [data-state="on"],
-.hc [role="tab"][data-state="active"] {
+.hc [role="tab"][data-state="active"],
+.hc [role="tab"][aria-selected="true"],
+.hc [role="radio"][aria-checked="true"] {
   box-shadow: inset 0 0 0 2px var(--ring);
 }
 

@@ -14,7 +14,7 @@ describe("the empty canvas (screen 15)", () => {
     act(() => useEditor.getState().newDesign("Empty"));
     const { user } = renderApp("/sandbox");
     const start = await screen.findByTestId("starter-web-db");
-    expect(screen.getByText("Drop a component here")).toBeInTheDocument();
+    expect(screen.getByText("Drop a part here")).toBeInTheDocument();
     await user.click(start);
     await waitFor(() => expect(useEditor.getState().doc.nodes.map((n) => n.kind)).toEqual(["client", "lb", "app", "sql"]));
     expect(useEditor.getState().doc.edges.map((e) => e.protocol)).toEqual(["http", "http", "query"]);

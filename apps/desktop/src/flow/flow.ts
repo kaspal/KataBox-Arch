@@ -62,6 +62,8 @@ const seedOf = (id: string) => {
   return h / 9973;
 };
 
+/** The app's light high contrast stands on pure white, so its diagrams do too. */
+const WHITE: StageTheme = { ...THEMES["paper-hc"], bg: [255, 255, 255], bg2: [255, 255, 255] };
 export class Flow {
   readonly cam = new Camera();
   readonly live = new LiveTraffic();
@@ -143,7 +145,7 @@ export class Flow {
   }
   setTheme(name: ThemeName) {
     if (this.theme.name === name && this.version) return;
-    this.theme = THEMES[name];
+    this.theme = name === "paper-hc" ? WHITE : THEMES[name];
     this.dirty();
   }
   setWords(w: Words) {
@@ -1170,6 +1172,9 @@ export class Flow {
     const { cam, theme: t, spot } = this, S = clamp(this.textScale, 0.7, 1.15), size = 10.5 * S;
     if (this.textScale < 0.42 || this.turn) return;
     let taken: Rect[] | null = null;
+    // Many wires out of one part, all with the same name: say it here and there, not on each.
+    const fans = new Map<string, number>(), said = new Map<string, Rect[]>(), fan = (l: { w: FlowWire }) => `${l.w.from} ${l.w.label}`;
+    for (const l of this.wires.values()) if (l.w.label && !l.gone) fans.set(fan(l), (fans.get(fan(l)) ?? 0) + 1);
     for (const l of this.wires.values()) {
       const near = !!l.w.ring || this.over?.id === l.w.id, text = [l.w.labelShown || (near && l.w.labelShown !== false) ? l.w.label : "", l.w.rateText].filter(Boolean).join("  ");
       if (!text || l.gone) continue;
@@ -1187,6 +1192,11 @@ export class Flow {
       }
       // Pointed at or selected: say it even in a crowd.
       if (!best || (least && !near && !l.w.rateText)) continue;
+      if (!l.w.rateText && (fans.get(fan(l)) ?? 0) > 4) {
+        const others = said.get(fan(l)) ?? [], { x, y } = best;
+        if (!near && others.some((o) => Math.hypot(o.x - x, o.y - y) < 420 * S)) continue;
+        said.set(fan(l), [...others, best]);
+      }
       taken.push(best);
       this.paint.pill(best.x + w / 2, best.y + h / 2, text, size, t.pill, t.ink, l.a * (l.w.dim ? 0.45 : 1), t.muted);
     }

@@ -9,7 +9,7 @@ import type { Flow } from "@/flow/flow";
 import { reducedMotion } from "@/lib/motion";
 import { useCanvas } from "@/solve/context";
 import { PartNode, type PartFlowNode } from "@/solve/canvas/PartNode";
-import { FIT_MIN_ZOOM, GRID, type Hands } from "@/solve/canvas/shared";
+import { FIT_MIN_ZOOM, GRID, frameFlat, type Hands } from "@/solve/canvas/shared";
 import { WireEdge, type WireFlowEdge } from "@/solve/canvas/WireEdge";
 import { ConnectionLine } from "@/solve/edges/ConnectionLine";
 import { NoteNode, type NoteFlowNode } from "@/solve/nodes/NoteNode";
@@ -69,19 +69,29 @@ function Inner({ flow, snapping, shown, names, onReady, onZoom, onWire }: Props)
     };
   }, [flow, ready]);
 
-  // A new size keeps what was in the middle in the middle, as the Iso view does.
+  // A design that was just framed is framed again at a new size (the panels settle while a page
+  // opens). After that, what was in the middle stays in the middle, as in the Iso view.
+  const framed = useRef<typeof doc | null>(null);
+  const frame = useCallback((duration = 0) => {
+    const { doc: d } = store(), el = host.current, vp = el && frameFlat(d, el.clientWidth, el.clientHeight);
+    framed.current = d;
+    if (vp) void rf.setViewport(vp, { duration });
+  }, [rf, store]);
   useEffect(() => {
     const el = host.current;
     if (!ready || !el) return;
     let was = [el.clientWidth, el.clientHeight];
     const ro = new ResizeObserver(() => {
       const now = [el.clientWidth, el.clientHeight], vp = rf.getViewport();
-      if (was[0] && now[0] && (was[0] !== now[0] || was[1] !== now[1])) void rf.setViewport({ ...vp, x: vp.x + (now[0]! - was[0]!) / 2, y: vp.y + (now[1]! - was[1]!) / 2 });
+      if (was[0] && now[0] && (was[0] !== now[0] || was[1] !== now[1])) {
+        if (framed.current === store().doc) frame();
+        else void rf.setViewport({ ...vp, x: vp.x + (now[0]! - was[0]!) / 2, y: vp.y + (now[1]! - was[1]!) / 2 });
+      }
       was = now;
     });
     ro.observe(el);
     return () => ro.disconnect();
-  }, [ready, rf]);
+  }, [ready, rf, frame, store]);
 
   useEffect(() => {
     if (!ready) return;
@@ -91,14 +101,12 @@ function Inner({ flow, snapping, shown, names, onReady, onZoom, onWire }: Props)
       toClient: (p) => rf.flowToScreenPosition(p),
       zoomBy: (f) => void (f > 1 ? rf.zoomIn() : rf.zoomOut()),
       fit: (ids, animate = true) =>
-        void rf.fitView(
-          ids?.length
-            ? { nodes: ids.map((id) => ({ id })), padding: 0.4, maxZoom: 1, minZoom: FIT_MIN_ZOOM, duration: still() || !animate ? 0 : 300 }
-            : { padding: 0.2, duration: still() || !animate ? 0 : 200, minZoom: FIT_MIN_ZOOM, ...(animate ? {} : { maxZoom: 1 }) },
-        ),
+        ids?.length
+          ? void rf.fitView({ nodes: ids.map((id) => ({ id })), padding: 0.4, maxZoom: 1, minZoom: FIT_MIN_ZOOM, duration: still() || !animate ? 0 : 300 })
+          : frame(still() || !animate ? 0 : 200),
     });
     return () => onReady(null);
-  }, [ready, rf, onReady]);
+  }, [ready, rf, onReady, frame]);
 
   const selected = useMemo(() => new Set(selection), [selection]);
   const nodes = useMemo<FlowNode[]>(
@@ -205,6 +213,9 @@ function Inner({ flow, snapping, shown, names, onReady, onZoom, onWire }: Props)
         connectionLineComponent={ConnectionLine}
         connectionRadius={28}
         defaultViewport={store().viewport}
+        onMoveStart={(e) => {
+          if (e) framed.current = null;
+        }}
         onMove={(_, vp) => onZoom(vp.zoom)}
         onMoveEnd={(_, vp) => store().setViewport({ x: vp.x, y: vp.y, zoom: vp.zoom })}
         snapToGrid={snapping}

@@ -276,7 +276,7 @@ function Workspace({ registry }: { registry: Registry }) {
   return (
     <div ref={row} className="flex min-h-0 flex-1 px-6 pb-6">
       {folded && <LibraryStrip registry={registry} onOpen={() => setWanted(true)} />}
-      <ResizablePanelGroup orientation="horizontal" className="min-h-0 flex-1" onLayoutChanged={folded ? undefined : saveLayout} key={folded ? "folded" : "open"}>
+      <ResizablePanelGroup orientation="horizontal" className="min-h-0 flex-1" style={OPEN} onLayoutChanged={folded ? undefined : saveLayout} key={folded ? "folded" : "open"}>
         {!folded && (
           <>
             <ResizablePanel id="library" style={OPEN} defaultSize={wide("library", 268)} minSize={190} maxSize="35" groupResizeBehavior="preserve-pixel-size">
@@ -286,7 +286,7 @@ function Workspace({ registry }: { registry: Registry }) {
           </>
         )}
         <ResizablePanel id="canvas" minSize="30">
-          <section aria-label={t("canvas.label")} className="flex h-full flex-col overflow-hidden rounded-3xl bg-canvas">
+          <section aria-label={t("canvas.label")} className="flex h-full flex-col overflow-hidden rounded-3xl bg-canvas [.hc_&]:border [.hc_&]:border-card-line">
             <div className="min-h-0 flex-1">
               <Canvas registry={registry} />
             </div>

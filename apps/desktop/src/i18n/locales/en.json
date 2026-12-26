@@ -173,7 +173,7 @@
     "badge": "{{util}}%",
     "badgeHot": "{{util}}% hot",
     "empty": {
-      "drop": "Drop a component here",
+      "drop": "Drop a part here",
       "title": "Start from something",
       "client-server": "Client + server",
       "web-db": "Web app + DB",
@@ -266,7 +266,7 @@
       "notes": "Notes"
     },
     "notSaved": "Not saved yet",
-    "nothingSelected": "Select a card, a connection or a zone to edit it.",
+    "nothingSelected": "Select a part, a connection or a zone to edit it.",
     "many_one": "{{count}} item selected",
     "many_other": "{{count}} items selected",
     "range": "Enter a number from {{min}} to {{max}}.",
@@ -2435,7 +2435,7 @@
   },
   "quiet": {
     "on": "Check while you edit",
-    "onHint": "A second after your last change, the app tries the design on a normal day and shows how busy each part is.",
+    "onHint": "After each change, tries a normal day and shows how busy each part is.",
     "busy": "Busy on a normal day",
     "busyRun": "Busy now",
     "region": "What breaks first",

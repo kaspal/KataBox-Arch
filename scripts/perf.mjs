@@ -3,8 +3,9 @@
 //   2. the app started with WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9377
 //   3. node scripts/perf.mjs [--out file.json]
 // It opens the largest shipped design with 30 synthetic frames a second, and for each of: rest,
-// pan, drag a card, zoom, type a name, says how long the main thread worked per frame (scripts,
-// style, layout and paint) and how far apart frames were. Then it opens the editor five times.
+// pan, drag a card, zoom, says how long the main thread worked per frame (scripts,
+// style, layout and paint) and how far apart frames were. Then it opens the
+// editor five times and types into the library's search there.
 import fs from "node:fs";
 
 const arg = (k, d) => (process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : d);
@@ -79,6 +80,19 @@ for (let i = 0; i < 6; i++) {
 // The first time also loads code.
 out.openFirstMs = round(opens[0]);
 out.openMs = round(at(opens.slice(1), 0.5));
+// Typing: the same clock as the page above, put into the editor from here.
+await ev(`const log = (window.perf = { gap: [], work: [], reset() { log.gap.length = log.work.length = 0; } }), after = new MessageChannel(); let last = 0, start = 0;
+after.port1.onmessage = () => log.work.push(performance.now() - start);
+const tick = (t) => { requestAnimationFrame(tick); start = performance.now(); if (last) log.gap.push(t - last); last = t; after.port2.postMessage(0); }; requestAnimationFrame(tick);
+document.querySelector("[data-testid=library-search]").focus();`);
+await sleep(500);
+await ev("window.perf.reset()");
+for (const ch of "load balancer cache queue database worker") {
+  await send("Input.dispatchKeyEvent", { type: "keyDown", key: ch, text: ch });
+  await send("Input.dispatchKeyEvent", { type: "keyUp", key: ch });
+  await sleep(50);
+}
+out.type = await read();
 await send("Emulation.clearDeviceMetricsOverride");
 console.log(JSON.stringify(out, null, 1));
 if (arg("--out")) fs.writeFileSync(arg("--out"), JSON.stringify(out, null, 1));

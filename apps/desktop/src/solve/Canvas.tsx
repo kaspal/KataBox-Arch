@@ -21,7 +21,7 @@ import { registerCanvasAdd, type AddRequest } from "@/solve/bridge";
 import { FlatHands } from "@/solve/canvas/FlatHands";
 import { IsoHands, type Connect } from "@/solve/canvas/IsoHands";
 import { useLoads } from "@/solve/canvas/loads";
-import { FIT_MIN_ZOOM, GRID, isTyping, snapTo, Ways, WaysContext, type Hands } from "@/solve/canvas/shared";
+import { FIT_MIN_ZOOM, GRID, frameFlat, isTyping, snapTo, Ways, WaysContext, type Hands } from "@/solve/canvas/shared";
 import { CanvasContext, useCanvas } from "@/solve/context";
 import { copiesOf, diagramOf, flowWords } from "@/solve/diagram";
 import { EmptyCanvas } from "@/solve/EmptyCanvas";
@@ -480,15 +480,6 @@ function CanvasInner({ ways }: { ways: Ways }) {
       </div>
     </div>
   );
-}
-
-/** The 2D viewport that shows a whole design, never below the readable zoom. */
-export function frameFlat(doc: { nodes: readonly { position: Point }[]; groups: readonly { position: Point; size: { w: number; h: number } }[] }, w: number, h: number) {
-  const boxes = [...doc.nodes.map((n) => ({ ...n.position, w: CARD_W, h: CARD_H })), ...doc.groups.map((g) => ({ ...g.position, ...g.size }))];
-  if (!boxes.length || !w || !h) return null;
-  const x0 = Math.min(...boxes.map((b) => b.x)), y0 = Math.min(...boxes.map((b) => b.y)), x1 = Math.max(...boxes.map((b) => b.x + b.w)), y1 = Math.max(...boxes.map((b) => b.y + b.h));
-  const zoom = Math.min(1, Math.max(FIT_MIN_ZOOM, Math.min(w / (x1 - x0), h / (y1 - y0)) * 0.8));
-  return { zoom, x: w / 2 - ((x0 + x1) / 2) * zoom, y: h / 2 - ((y0 + y1) / 2) * zoom };
 }
 
 /** Iso and 2D: the same design from two sides, both to edit in. */

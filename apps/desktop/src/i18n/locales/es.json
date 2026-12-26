@@ -1,7 +1,7 @@
 {
   "app": {
     "skipToContent": "Saltar al contenido",
-    "devData": "DATOS DE DESARROLLO",
+    "devData": "DATOS DEV",
     "devDataHint": "Compilación de desarrollo: los datos van en carpetas -dev aparte, nunca en tu perfil real."
   },
   "nav": {
@@ -173,7 +173,7 @@
     "badge": "{{util}} %",
     "badgeHot": "{{util}} % saturado",
     "empty": {
-      "drop": "Suelta un componente aquí",
+      "drop": "Suelta una pieza aquí",
       "title": "Empieza por algo",
       "client-server": "Cliente + servidor",
       "web-db": "App web + base de datos",
@@ -266,7 +266,7 @@
       "notes": "Notas"
     },
     "notSaved": "Sin guardar todavía",
-    "nothingSelected": "Selecciona una tarjeta, una conexión o una zona para editarla.",
+    "nothingSelected": "Selecciona una pieza, una conexión o una zona para editarla.",
     "many_one": "{{count}} elemento seleccionado",
     "many_other": "{{count}} elementos seleccionados",
     "range": "Escribe un número de {{min}} a {{max}}.",
@@ -2435,7 +2435,7 @@
   },
   "quiet": {
     "on": "Comprobar mientras editas",
-    "onHint": "Un segundo después de tu último cambio, la app prueba el diseño en un día normal y muestra lo ocupada que está cada pieza.",
+    "onHint": "Tras cada cambio, prueba un día normal y muestra lo ocupada que está cada pieza.",
     "busy": "Ocupación en un día normal",
     "busyRun": "Ocupación ahora",
     "region": "Qué falla primero",

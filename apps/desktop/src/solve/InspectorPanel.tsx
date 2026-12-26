@@ -679,13 +679,13 @@ export function InspectorPanel({ registry }: { registry: Registry }) {
   } else {
     body = <DesignSummary registry={registry} />;
   }
-  const tabClass = "h-9 rounded-[11px] px-3.5 text-sm font-semibold text-muted-foreground hover:text-foreground aria-selected:bg-control aria-selected:text-foreground";
+  const tabClass = "h-9 rounded-[11px] shrink-0 px-1.5 text-[12.5px] @[15rem]:px-2 @[15rem]:text-[13px] font-semibold @[17.5rem]:px-2.5 @[19rem]:px-3.5 @[19rem]:text-sm text-muted-foreground hover:text-foreground aria-selected:bg-control aria-selected:text-foreground";
   const tabs = (problem ? ["brief", "inspect", "metrics"] : ["inspect", "metrics"]) as (typeof tab)[];
   const words = { brief: t("inspector.brief"), inspect: t("inspector.title"), metrics: t("inspector.metrics") };
   return (
     <aside aria-label={t("inspector.title")} className="panel flex h-full min-h-0 flex-col overflow-hidden rounded-3xl" data-testid="inspector">
       <div
-        className="flex gap-1 px-4 pt-3.5"
+        className="@container flex gap-0.5 px-3 @[17.5rem]:gap-1 @[17.5rem]:px-4 pt-3.5"
         role="tablist"
         aria-label={t("inspector.tabs")}
         onKeyDown={(e) => {
