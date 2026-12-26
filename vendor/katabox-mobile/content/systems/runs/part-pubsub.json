@@ -1,0 +1,20 @@
+{
+  "about": "A weather office warns of a storm. The fire brigade, the schools and the ferries each need 200 ms to take a message. The office calls one after another, or gives the message once to a topic.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "storm": {"peak_rps":5,"duration_s":60,"externals":[{"name":"fire","median_ms":200,"p99_ms":600},{"name":"school","median_ms":200,"p99_ms":600},{"name":"ferry","median_ms":200,"p99_ms":600}],"request_types":[{"id":"warn","share":1,"route":["compute","external:fire","external:school","external:ferry"]}]},
+    "topic": {"peak_rps":5,"duration_s":60,"request_types":[{"id":"warn","share":1,"route":["compute","broker","worker"]}]}
+  },
+  "runs": {
+    "each": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=1","a":"external:generic binding=fire","b":"external:generic binding=school","c":"external:generic binding=ferry"},"wires":["users>app:http","app>a:http","app>b:http","app>c:http"]},
+      "traffic": "storm",
+      "result": {"p50":644.8,"p95":1037,"p99":1215,"errors":0,"rps":5.217,"cost":70,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.05399,"queue":0,"drops":0,"rps":5.217,"cost":70},"a":{"busy":0,"queue":0,"drops":0,"rps":5.217,"cost":0},"b":{"busy":0,"queue":0,"drops":0,"rps":5.217,"cost":0},"c":{"busy":0,"queue":0,"drops":0,"rps":5.217,"cost":0}}}
+    },
+    "once": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=1","bus":"pubsub:sns","a":"worker:celery instances=1","b":"worker:celery instances=1","c":"worker:celery instances=1"},"wires":["users>app:http","app>bus:publish","bus>a:consume","bus>b:consume","bus>c:consume"]},
+      "traffic": "topic",
+      "result": {"p50":13.56,"p95":22.7,"p99":26.07,"errors":0,"rps":5.217,"cost":286.9,"done":{"p50":167.7,"p95":349,"p99":433.9},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.000475,"queue":0,"drops":0,"rps":5.217,"cost":70},"bus":{"busy":0,"queue":0,"drops":0,"rps":5.217,"cost":6.86},"a":{"busy":0.0754,"queue":0,"drops":0,"rps":5.217,"cost":70},"b":{"busy":0.07645,"queue":0,"drops":0,"rps":5.217,"cost":70},"c":{"busy":0.07609,"queue":0,"drops":0,"rps":5.217,"cost":70}}}
+    }
+  }
+}

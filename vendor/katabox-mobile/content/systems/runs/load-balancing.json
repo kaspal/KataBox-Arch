@@ -1,0 +1,36 @@
+{
+  "about": "On Monday at 8 a clinic opens its bookings: 240 requests a second for three equal servers, 40 ms each. Then server 3 makes a backup at the same time and needs 120 ms for the same work. In the last two runs server 1 stops after 60 s, and the balancer needs 2 s to notice.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "monday": {"peak_rps":240,"duration_s":300,"request_types":[{"id":"book","share":1,"route":["edge?","compute"]}]}
+  },
+  "runs": {
+    "equal": {
+      "design": {"parts":{"client":"client:web","lb":"lb:nginx algorithm=round_robin","s1":"app:nodejs instances=1 concurrency=8 service_ms=40","s2":"app:nodejs instances=1 concurrency=8 service_ms=40","s3":"app:nodejs instances=1 concurrency=8 service_ms=40"},"wires":["client>lb:http","lb>s1:http","lb>s2:http","lb>s3:http"]},
+      "traffic": "monday",
+      "result": {"p50":43.63,"p95":110.7,"p99":161.2,"errors":0,"rps":240.9,"cost":235,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00001343,"queue":0,"drops":0,"rps":240.9,"cost":25},"s1":{"busy":0.4792,"queue":4,"drops":0,"rps":80.31,"cost":70},"s2":{"busy":0.4778,"queue":3,"drops":0,"rps":80.32,"cost":70},"s3":{"busy":0.4792,"queue":4,"drops":0,"rps":80.32,"cost":70}}}
+    },
+    "turns": {
+      "design": {"parts":{"client":"client:web","lb":"lb:nginx algorithm=round_robin","s1":"app:nodejs instances=1 concurrency=8 service_ms=40","s2":"app:nodejs instances=1 concurrency=8 service_ms=40","s3":"app:nodejs instances=1 concurrency=8 service_ms=120"},"wires":["client>lb:http","lb>s1:http","lb>s2:http","lb>s3:http"]},
+      "traffic": "monday",
+      "result": {"p50":56.44,"p95":1368,"p99":1541,"errors":0.1005,"rps":216.7,"cost":235,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00001343,"queue":0,"drops":0,"rps":240.9,"cost":25},"s1":{"busy":0.4792,"queue":4,"drops":0,"rps":80.31,"cost":70},"s2":{"busy":0.4778,"queue":3,"drops":0,"rps":80.32,"cost":70},"s3":{"busy":0.9999,"queue":64,"drops":7265,"rps":56.1,"cost":70}}}
+    },
+    "least": {
+      "design": {"parts":{"client":"client:web","lb":"lb:nginx algorithm=least_conn","s1":"app:nodejs instances=1 concurrency=8 service_ms=40","s2":"app:nodejs instances=1 concurrency=8 service_ms=40","s3":"app:nodejs instances=1 concurrency=8 service_ms=120"},"wires":["client>lb:http","lb>s1:http","lb>s2:http","lb>s3:http"]},
+      "traffic": "monday",
+      "result": {"p50":48.17,"p95":171.1,"p99":303.8,"errors":0,"rps":240.9,"cost":235,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00001343,"queue":0,"drops":0,"rps":240.9,"cost":25},"s1":{"busy":0.6317,"queue":5,"drops":0,"rps":106,"cost":70},"s2":{"busy":0.5891,"queue":4,"drops":0,"rps":99.19,"cost":70},"s3":{"busy":0.6387,"queue":3,"drops":0,"rps":35.76,"cost":70}}}
+    },
+    "deadturns": {
+      "design": {"parts":{"client":"client:web","lb":"lb:nginx algorithm=round_robin","s1":"app:nodejs instances=1 concurrency=8 service_ms=40","s2":"app:nodejs instances=1 concurrency=8 service_ms=40","s3":"app:nodejs instances=1 concurrency=8 service_ms=40"},"wires":["client>lb:http","lb>s1:http","lb>s2:http","lb>s3:http"]},
+      "traffic": {"use":"monday","chaos":[{"kill":{"kind":"app","at":60}}]},
+      "window": [60,62],
+      "result": {"p50":45.39,"p95":112.9,"p99":164.4,"errors":0.002241,"rps":240.4,"cost":235,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00001343,"queue":0,"drops":0,"rps":240.9,"cost":25},"s1":{"busy":0.09449,"queue":2,"drops":0,"rps":16.04,"cost":70},"s2":{"busy":0.6669,"queue":12,"drops":0,"rps":112.2,"cost":70},"s3":{"busy":0.6691,"queue":11,"drops":0,"rps":112.2,"cost":70}},"window":{"errors":0.3347,"p95":117.4,"rps":239,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.00001308,"queue":0,"drops":0},"s1":{"busy":0.006398,"queue":0,"drops":0},"s2":{"busy":0.4658,"queue":0,"drops":0},"s3":{"busy":0.4996,"queue":0,"drops":0}}}}
+    },
+    "deadleast": {
+      "design": {"parts":{"client":"client:web","lb":"lb:nginx algorithm=least_conn","s1":"app:nodejs instances=1 concurrency=8 service_ms=40","s2":"app:nodejs instances=1 concurrency=8 service_ms=40","s3":"app:nodejs instances=1 concurrency=8 service_ms=40"},"wires":["client>lb:http","lb>s1:http","lb>s2:http","lb>s3:http"]},
+      "traffic": {"use":"monday","chaos":[{"kill":{"kind":"app","at":60}}]},
+      "window": [60,62],
+      "result": {"p50":44.5,"p95":110.7,"p99":164.4,"errors":0.006571,"rps":239.4,"cost":235,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00001343,"queue":0,"drops":0,"rps":240.9,"cost":25},"s1":{"busy":0.1014,"queue":2,"drops":0,"rps":17.18,"cost":70},"s2":{"busy":0.6831,"queue":10,"drops":0,"rps":115,"cost":70},"s3":{"busy":0.6393,"queue":9,"drops":0,"rps":107.2,"cost":70}},"window":{"errors":0.9774,"p95":108.5,"rps":239,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.00001308,"queue":0,"drops":0},"s1":{"busy":0.008991,"queue":0,"drops":0},"s2":{"busy":0.01036,"queue":0,"drops":0},"s3":{"busy":0.01478,"queue":0,"drops":0}}}}
+    }
+  }
+}

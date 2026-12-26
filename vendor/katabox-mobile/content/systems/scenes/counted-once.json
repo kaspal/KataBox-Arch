@@ -1,0 +1,76 @@
+{
+  "parts": {
+    "machines": {"kind":"client","gl":"device","at":[3.8,0],"name":{"en":"Bottle machines","es":"Máquinas"}},
+    "log": {"kind":"stream","at":[3.8,3.4],"name":{"en":"List","es":"Lista"}},
+    "sum": {"kind":"worker","at":[3.8,7],"name":{"en":"Counter","es":"Contador"}},
+    "note": {"kind":"object","gl":"notes","at":[0,7],"name":{"en":"Bookmark","es":"Marcador"}},
+    "bal": {"kind":"sql","at":[7.6,7],"name":{"en":"Balances","es":"Saldos"}},
+    "lena": {"kind":"client","gl":"phone","at":[7.6,3.4],"name":{"en":"Lena","es":"Lena"}},
+    "sms": {"kind":"external","gl":"mail","at":[0,7],"name":{"en":"SMS","es":"SMS"}}
+  },
+  "wires": {"machines-log":[],"log-sum":[],"sum-note":[],"sum-bal":[],"lena-bal":[],"sum-sms":[]},
+  "states": {
+    "bottle": {
+      "show": ["machines","log","sum","bal","lena"],
+      "parts": {"log":{"items":4}},
+      "flows": [{"trip":["machines","log","sum","bal"],"stay":{"log":0.4,"sum":0.4,"bal":0.5},"rest":0.4,"oneway":true}],
+      "calls": [{"at":"lena","t":{"en":"12 bottles","es":"12 botellas"},"c":"note"}]
+    },
+    "mark": {
+      "show": ["machines","log","sum","note","bal","lena"],
+      "parts": {"log":{"items":6},"note":"new","lena":"faint"},
+      "wires": ["machines-log","log-sum","sum-bal","sum-note","lena-bal dim"],
+      "flows": ["machines-log 200 copy","log-sum 200 copy","sum-bal 200 copy","sum-note 10 copy"],
+      "calls": [{"at":"note","t":{"en":"read up to 40","es":"leído hasta la 40"},"c":"note"}]
+    },
+    "dead": {
+      "show": ["machines","log","sum","note","bal"],
+      "parts": {"log":{"items":8},"sum":"down"},
+      "wires": ["machines-log","log-sum dim","sum-bal dim","sum-note dim"],
+      "flows": ["machines-log 200 copy"],
+      "calls": [{"at":"note","t":{"en":"read up to 40","es":"leído hasta la 40"},"c":"note"},{"at":"sum","t":{"en":"stopped at 47","es":"parado en la 47"},"c":"bad"}]
+    },
+    "twice": {
+      "show": ["machines","log","sum","note","bal","lena"],
+      "parts": {"log":{"items":8},"bal":"hot"},
+      "wires": ["machines-log","log-sum","sum-bal","sum-note","lena-bal"],
+      "flows": ["machines-log 200 copy","log-sum 400 copy yellow fast","sum-bal 400 copy yellow fast","lena-bal 20"],
+      "calls": [{"at":"bal","t":{"en":"twice","es":"dos veces"},"c":"bad"}]
+    },
+    "before": {
+      "show": ["machines","log","sum","note","bal"],
+      "parts": {"log":{"items":8},"bal":"hot"},
+      "wires": ["machines-log","log-sum","sum-bal","sum-note"],
+      "flows": ["machines-log 200 copy","log-sum 200 copy","sum-note 200 copy","sum-bal 100 fail"],
+      "calls": [{"at":"note","t":{"en":"read up to 47","es":"leído hasta la 47"},"c":"note"},{"at":"bal","t":{"en":"47 never came","es":"la 47 no llegó"},"c":"bad"}]
+    },
+    "tick": {
+      "show": ["machines","log","sum","note","bal"],
+      "parts": {"log":{"items":8}},
+      "wires": ["machines-log","log-sum","sum-bal","sum-note"],
+      "flows": ["machines-log 200 copy","log-sum 400 copy yellow fast","sum-bal 400 copy yellow fast","sum-note 10 copy"],
+      "calls": [{"at":"bal","t":{"en":"47? I have it","es":"¿47? Ya la tengo"},"c":"ok"}]
+    },
+    "total": {
+      "show": ["machines","log","sum","note","bal"],
+      "parts": {"log":{"items":8}},
+      "wires": ["machines-log","log-sum","sum-bal","sum-note"],
+      "flows": ["machines-log 200 copy","log-sum 400 copy fast","sum-bal 40 copy green slow big","sum-note 10 copy"],
+      "calls": [{"at":"sum","t":{"en":"Lena has 12","es":"Lena tiene 12"},"c":"ok"},{"at":"note","t":{"en":"40, Lena has 11","es":"40, Lena tiene 11"},"c":"note"}]
+    },
+    "together": {
+      "show": ["machines","log","sum","bal","lena"],
+      "parts": {"log":{"items":8},"bal":"new"},
+      "wires": ["machines-log","log-sum","sum-bal","lena-bal"],
+      "flows": ["machines-log 200 copy","log-sum 200 copy","sum-bal 60 copy green big","lena-bal 20"],
+      "calls": [{"at":"bal","t":{"en":"paid","es":"pagado"},"c":"ok"}]
+    },
+    "sms": {
+      "show": ["machines","log","sum","bal","lena","sms"],
+      "parts": {"log":{"items":8},"sms":"hot"},
+      "wires": ["machines-log","log-sum","sum-bal","lena-bal dim","sum-sms"],
+      "flows": ["machines-log 200 copy","log-sum 400 copy fast","sum-bal 200 copy","sum-sms 400 copy fast"],
+      "calls": [{"at":"sms","t":{"en":"thanks, thanks","es":"gracias, gracias"},"c":"bad"},{"at":"bal","t":{"en":"all correct","es":"todo correcto"},"c":"ok"}]
+    }
+  }
+}

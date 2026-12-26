@@ -1,0 +1,26 @@
+{
+  "about": "A hospital at night. Nurses open 200 patient charts a second, each a 40 ms question to the database. Three jobs belong to the night: backup, bills and reports. Each asks the same database 800 times a second while it runs. In one run all three work at the same time, in the other only one.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "evening": {"peak_rps":200,"duration_s":60,"request_types":[{"id":"nurse","share":1,"route":["compute","datastore"]}]},
+    "three": {"peak_rps":2600,"duration_s":60,"request_types":[{"id":"nurse","share":0.0769,"route":["compute","datastore"]},{"id":"job","share":0.9231,"route":["broker","worker","datastore"],"source":"scheduler","measure":"completion"}]},
+    "one": {"peak_rps":1000,"duration_s":60,"request_types":[{"id":"nurse","share":0.2,"route":["compute","datastore"]},{"id":"job","share":0.8,"route":["broker","worker","datastore"],"source":"scheduler","measure":"completion"}]}
+  },
+  "runs": {
+    "evening": {
+      "design": {"parts":{"nurses":"client:web","app":"app:go","db":"sql:postgresql service_ms=40"},"wires":["nurses>app:http","app>db:query"]},
+      "traffic": "evening",
+      "result": {"p50":49.14,"p95":137.6,"p99":221.3,"errors":0,"rps":197.4,"cost":400,"parts":{"nurses":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.09203,"queue":0,"drops":0,"rps":197.4,"cost":140},"db":{"busy":0.1036,"queue":0,"drops":0,"rps":197.4,"cost":260}}}
+    },
+    "midnight": {
+      "design": {"parts":{"nurses":"client:web","app":"app:go","clock":"scheduler:cron","line":"queue:rabbitmq max_depth=1000000","jobs":"worker:celery instances=20 concurrency=64 service_ms=5","db":"sql:postgresql service_ms=40"},"wires":["nurses>app:http","app>db:query","clock>line:publish","line>jobs:consume","jobs>db:query"]},
+      "traffic": "three",
+      "result": {"p50":1239,"p95":7222,"p99":7366,"errors":0.05852,"rps":2059,"cost":1890,"lost":24650,"retried":193500,"done":{"p50":1239,"p95":7222,"p99":7366},"types":{"nurse":{"p50":254.2,"p95":342.1,"p99":425.4,"errors":0.6486,"requests":11840},"job":{"p50":1239,"p95":7222,"p99":7366,"errors":0,"requests":144000}},"parts":{"nurses":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.1481,"queue":0,"drops":0,"rps":197.3,"cost":140},"clock":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":20},"line":{"busy":0,"queue":1,"drops":0,"rps":2400,"cost":70},"jobs":{"busy":0.4089,"queue":0,"drops":0,"rps":5626,"cost":1400},"db":{"busy":0.9994,"queue":400,"drops":225900,"rps":2059,"cost":260}}}
+    },
+    "spread": {
+      "design": {"parts":{"nurses":"client:web","app":"app:go","clock":"scheduler:cron","line":"queue:rabbitmq max_depth=1000000","jobs":"worker:celery instances=20 concurrency=64 service_ms=5","db":"sql:postgresql service_ms=40"},"wires":["nurses>app:http","app>db:query","clock>line:publish","line>jobs:consume","jobs>db:query"]},
+      "traffic": "one",
+      "result": {"p50":50.12,"p95":137.6,"p99":212.7,"errors":0,"rps":995.8,"cost":1890,"done":{"p50":50.12,"p95":134.9,"p99":208.5},"types":{"nurse":{"p50":50.12,"p95":137.6,"p99":221.3,"errors":0,"requests":11840},"job":{"p50":50.12,"p95":134.9,"p99":208.5,"errors":0,"requests":47910}},"parts":{"nurses":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.09152,"queue":0,"drops":0,"rps":197.4,"cost":140},"clock":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":20},"line":{"busy":0,"queue":1,"drops":0,"rps":798.4,"cost":70},"jobs":{"busy":0.03717,"queue":0,"drops":0,"rps":798.4,"cost":1400},"db":{"busy":0.5121,"queue":0,"drops":0,"rps":995.8,"cost":260}}}
+    }
+  }
+}

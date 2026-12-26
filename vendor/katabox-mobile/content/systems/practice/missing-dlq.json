@@ -1,0 +1,176 @@
+{
+ "version": 1,
+ "kind": "weak",
+ "module": "services-that-talk",
+ "title": {
+  "en": "No swimming today",
+  "es": "Hoy no hay piscina"
+ },
+ "line": {
+  "en": "Some messages vanished, and nobody knows which",
+  "es": "Unos mensajes desaparecieron y nadie sabe cuáles"
+ },
+ "given": {
+  "5": "300 s in minutes"
+ },
+ "ask": {
+  "scene": "look",
+  "body": {
+   "en": "A storm closes the pools, and parents get a text. The phone company was away for 30 s. {gone.lost} texts were never sent, and nobody can say which. Which part lost them?",
+   "es": "La tormenta cierra las piscinas y se avisa por SMS. La operadora falló 30 s. {gone.lost} mensajes no salieron nunca, y nadie sabe cuáles. ¿Qué parte los perdió?"
+  }
+ },
+ "part": "queue",
+ "wrong": {
+  "schools": {
+   "en": "They wrote every message, and each one was taken.",
+   "es": "Escribieron todos los mensajes, y todos fueron aceptados."
+  },
+  "api": {
+   "en": "It put every message in the queue without a single error.",
+   "es": "Puso todos los mensajes en la cola sin un solo error."
+  },
+  "senders": {
+   "en": "They tried. When nobody answered, they gave the message back to the queue.",
+   "es": "Lo intentaron. Como nadie contestó, devolvieron el mensaje a la cola."
+  },
+  "sms": {
+   "en": "It was away for 30 s. That happens. A message should outlive it.",
+   "es": "Estuvo caída 30 s. Son cosas que pasan. Un mensaje debería sobrevivir a eso."
+  }
+ },
+ "found": {
+  "scene": "found",
+  "body": {
+   "en": "The queue offers a message a few times. When every try has failed, it throws the message away, and tells nobody.",
+   "es": "La cola ofrece cada mensaje unas pocas veces. Si ninguna sirve, lo tira, y no avisa a nadie."
+  },
+  "metrics": [
+   {
+    "label": {
+     "en": "Never sent",
+     "es": "Nunca enviados"
+    },
+    "from": "gone.lost",
+    "tone": "bad"
+   },
+   {
+    "label": {
+     "en": "Set aside",
+     "es": "Apartados"
+    },
+    "from": "=0",
+    "tone": "bad"
+   },
+   "gone.cost note"
+  ]
+ },
+ "options": [
+  {
+   "t": {
+    "en": "12 senders instead of 4",
+    "es": "12 mensajeros en vez de 4"
+   },
+   "scene": "senders",
+   "verdict": "worse",
+   "metrics": [
+    {
+     "label": {
+      "en": "Never sent",
+      "es": "Nunca enviados"
+     },
+     "from": "senders.lost",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Set aside",
+      "es": "Apartados"
+     },
+     "from": "=0",
+     "tone": "bad"
+    },
+    "senders.cost bad"
+   ],
+   "after": {
+    "en": "Now {senders.lost} are lost, not {gone.lost}. More hands use up the tries faster, and all of them fall in the same bad half minute.",
+    "es": "Ahora se pierden {senders.lost}, no {gone.lost}. Con más manos los intentos se gastan antes, y todos caen en el mismo mal medio minuto."
+   }
+  },
+  {
+   "t": {
+    "en": "Set aside what has failed too often",
+    "es": "Apartar lo que falla demasiadas veces"
+   },
+   "scene": "aside",
+   "verdict": "fixed",
+   "metrics": [
+    {
+     "label": {
+      "en": "Never sent",
+      "es": "Nunca enviados"
+     },
+     "from": "=0",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Set aside",
+      "es": "Apartados"
+     },
+     "from": "aside.dead_lettered",
+     "tone": "note"
+    },
+    "aside.cost note"
+   ],
+   "after": {
+    "en": "The {aside.dead_lettered} messages now lie in a queue of their own. Somebody sees them and sends them again when the phone company is back. None is lost.",
+    "es": "Los {aside.dead_lettered} mensajes quedan ahora en una cola aparte. Alguien los ve y los reenvía cuando la operadora vuelve. No se pierde ninguno."
+   }
+  },
+  {
+   "t": {
+    "en": "Try 6 times more instead of 3",
+    "es": "Reintentar 6 veces en vez de 3"
+   },
+   "scene": "six",
+   "verdict": "helps",
+   "metrics": [
+    {
+     "label": {
+      "en": "Never sent",
+      "es": "Nunca enviados"
+     },
+     "from": "=0",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Set aside",
+      "es": "Apartados"
+     },
+     "from": "=0",
+     "tone": "bad"
+    },
+    "six.cost note"
+   ],
+   "after": {
+    "en": "This time it is enough: the last tries come after the bad half minute. But if the company is away for 5 minutes, {sixlong.lost} vanish again, just as silently.",
+    "es": "Esta vez basta: los últimos intentos llegan tras el mal medio minuto. Pero si la operadora falla 5 minutos, {sixlong.lost} vuelven a perderse, en el mismo silencio."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "queues"
+  ],
+  "practice": [
+   "poison-message",
+   "sync-email"
+  ],
+  "parts": [
+   "queue",
+   "dlq"
+  ]
+ }
+}

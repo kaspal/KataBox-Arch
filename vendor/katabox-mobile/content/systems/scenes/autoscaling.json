@@ -1,0 +1,71 @@
+{
+  "parts": {
+    "students": { "kind": "client", "at": [4.8, -3.6], "name": { "en": "Students", "es": "Estudiantes" } },
+    "lb": { "kind": "lb", "at": [4.8, 0], "name": { "en": "Balancer", "es": "Balanceador" } },
+    "a": { "kind": "app", "at": [0, 3.6], "name": { "en": "2 servers", "es": "2 servidores" } },
+    "b": { "kind": "app", "at": [3.2, 3.6], "name": { "en": "2 servers", "es": "2 servidores" } },
+    "c": { "kind": "app", "at": [6.4, 3.6], "name": { "en": "2 more", "es": "2 más" } },
+    "d": { "kind": "app", "at": [9.6, 3.6], "name": { "en": "3 more", "es": "3 más" } },
+    "auto": { "kind": "autoscale", "at": [4.8, 7.2], "name": { "en": "Autoscaler", "es": "Autoescalado" } },
+    "db": { "kind": "sql", "at": [4.8, 7.2] }
+  },
+  "wires": {
+    "students-lb": [], "lb-a": [[0, 0]], "lb-b": [[3.2, 0]], "lb-c": [[6.4, 0]], "lb-d": [[9.6, 0]],
+    "auto-a": [[0, 7.2]], "auto-b": [[3.2, 7.2]], "auto-c": [[6.4, 7.2]], "auto-d": [[9.6, 7.2]],
+    "a-db": [[0, 7.2]], "b-db": [[3.2, 7.2]], "c-db": [[6.4, 7.2]], "d-db": [[9.6, 7.2]]
+  },
+  "states": {
+    "calm": {
+      "show": ["students", "lb", "a", "b"],
+      "flows": ["students-lb 700", "lb-a 350", "lb-b 350"],
+      "calls": [{ "at": "a", "t": { "en": "{calm.app.busy} busy", "es": "{calm.app.busy} ocupados" }, "c": "ok" }]
+    },
+    "rush": {
+      "show": ["students", "lb", "a", "b"], "parts": { "students": { "people": 9 }, "a": "hot", "b": "hot" },
+      "flows": ["students-lb 2400", "lb-a 600 slow", "lb-b 600 slow", "lb-b 1200 fail"], "queues": { "a": 8, "b": 6 },
+      "calls": [{ "at": "a", "t": { "en": "full", "es": "llenos" }, "c": "bad" }]
+    },
+    "order": {
+      "show": ["students", "lb", "a", "b", "c", "auto"], "parts": { "students": { "people": 9 }, "a": "hot", "b": "hot", "c": "empty" },
+      "wires": ["students-lb", "lb-a", "lb-b", "auto-a dash", "auto-b dash", "auto-c dash"],
+      "flows": ["students-lb 2400", "lb-a 600 slow", "lb-b 600 slow", "auto-c 2 copy"], "queues": { "a": 8, "b": 6 },
+      "calls": [{ "at": "a", "t": { "en": "full", "es": "llenos" }, "c": "bad" }, { "at": "c", "t": { "en": "ready in 60 s", "es": "listos en 60 s" }, "c": "warn" }]
+    },
+    "arrive": {
+      "show": ["students", "lb", "a", "b", "c", "auto"], "parts": { "students": { "people": 9 }, "c": "new" },
+      "wires": ["students-lb", "lb-a", "lb-b", "lb-c", "auto-a dash", "auto-b dash", "auto-c dash"],
+      "flows": ["students-lb 2400 ask"],
+      "calls": [{ "at": "c", "t": { "en": "ready", "es": "listos" }, "c": "ok" }]
+    },
+    "short": {
+      "show": ["students", "lb", "a", "b", "c", "d", "auto"], "parts": { "students": { "people": 9 }, "a": "hot", "b": "hot", "c": "hot", "d": "empty" },
+      "wires": ["students-lb", "lb-a", "lb-b", "lb-c", "auto-a dash", "auto-b dash", "auto-c dash", "auto-d dash"],
+      "flows": ["students-lb 2400", "lb-a 600 slow", "lb-b 600 slow", "lb-c 600 slow", "auto-d 2 copy"], "queues": { "a": 6, "b": 5, "c": 5 },
+      "calls": [{ "at": "a", "t": { "en": "still full", "es": "aún llenos" }, "c": "bad" }, { "at": "d", "t": { "en": "60 s more", "es": "otros 60 s" }, "c": "warn" }]
+    },
+    "enough": {
+      "show": ["students", "lb", "a", "b", "c", "d", "auto"], "parts": { "students": { "people": 9 }, "d": "new" },
+      "wires": ["students-lb", "lb-a", "lb-b", "lb-c", "lb-d", "auto-a dash", "auto-b dash", "auto-c dash", "auto-d dash"],
+      "flows": ["students-lb 2400", "lb-a 530", "lb-b 530", "lb-c 530", "lb-d 800"],
+      "calls": [{ "at": "a", "t": { "en": "{enough.window.app.busy} busy", "es": "{enough.window.app.busy} ocupados" }, "c": "ok" }]
+    },
+    "early": {
+      "show": ["students", "lb", "a", "b", "c", "d"],
+      "parts": { "a": { "name": { "en": "5 servers", "es": "5 servidores" } }, "b": { "name": { "en": "5 servers", "es": "5 servidores" } }, "c": { "name": { "en": "4 more", "es": "4 más" } }, "d": { "name": { "en": "4 more", "es": "4 más" } } },
+      "flows": ["students-lb 700", "lb-a 190", "lb-b 190", "lb-c 160", "lb-d 160"],
+      "calls": [{ "at": "lb", "t": { "en": "9:50", "es": "9:50" }, "c": "note" }, { "at": "b", "t": { "en": "{kept.app.busy} busy", "es": "{kept.app.busy} ocupados" }, "c": "warn" }]
+    },
+    "again": {
+      "show": ["students", "lb", "a", "b", "c", "d", "auto"], "parts": { "students": { "people": 9 }, "a": "hot", "b": "hot", "c": { "mood": "hot", "name": { "en": "1 more", "es": "1 más" } }, "d": { "mood": "down", "name": { "en": "4 sent home", "es": "4 a casa" } } },
+      "wires": ["students-lb", "lb-a", "lb-b", "lb-c", "lb-d dim", "auto-a dash", "auto-b dash", "auto-c dash", "auto-d dash"],
+      "flows": ["students-lb 2400", "lb-a 600 slow", "lb-b 600 slow", "lb-c 300 slow"], "queues": { "a": 6, "b": 5, "c": 5 },
+      "calls": [{ "at": "a", "t": { "en": "full again", "es": "llenos otra vez" }, "c": "bad" }]
+    },
+    "database": {
+      "show": ["lb", "a", "b", "c", "d", "db"],
+      "parts": { "db": "hot", "a": { "name": { "en": "Servers", "es": "Servidores" } }, "b": { "name": { "en": "Servers", "es": "Servidores" } }, "c": { "name": { "en": "Servers", "es": "Servidores" } }, "d": { "name": { "en": "Even more", "es": "Aún más" } } },
+      "flows": ["lb-a 600", "lb-b 600", "lb-c 600", "lb-d 600", "a-db 600 slow", "b-db 600 slow", "c-db 600 slow", "d-db 600 slow"], "queues": { "db<c": 8 },
+      "calls": [{ "at": "db", "t": { "en": "{database.window.db.busy} busy", "es": "{database.window.db.busy} ocupada" }, "c": "bad" }]
+    }
+  }
+}

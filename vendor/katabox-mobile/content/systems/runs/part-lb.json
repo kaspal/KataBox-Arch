@@ -1,0 +1,31 @@
+{
+  "about": "The audio guide of a museum, 1,800 requests a second, 40 ms of work each. One server, or three behind a balancer. In the last runs server B dies at second 20; one window looks at the first 2 s, the other at the time after.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "guide": {"peak_rps":1800,"duration_s":40,"request_types":[{"id":"page","share":1,"route":["edge?","compute"]}]}
+  },
+  "runs": {
+    "one": {
+      "design": {"parts":{"users":"client:mobile","b":"app:go instances=1 service_ms=40"},"wires":["users>b:http"]},
+      "traffic": "guide",
+      "result": {"p50":425.4,"p95":488.7,"p99":539.5,"errors":0.2551,"rps":1353,"cost":70,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"b":{"busy":0.9994,"queue":512,"drops":18530,"rps":1353,"cost":70}}}
+    },
+    "three": {
+      "design": {"parts":{"users":"client:mobile","lb":"lb:nginx","a":"app:go instances=1 service_ms=40","b":"app:go instances=1 service_ms=40","c":"app:go instances=1 service_ms=40"},"wires":["users>lb:http","lb>a:http","lb>b:http","lb>c:http"]},
+      "traffic": "guide",
+      "result": {"p50":43.63,"p95":110.7,"p99":161.2,"errors":0,"rps":1816,"cost":235,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001012,"queue":0,"drops":0,"rps":1816,"cost":25},"a":{"busy":0.4516,"queue":0,"drops":0,"rps":605.3,"cost":70},"b":{"busy":0.4485,"queue":0,"drops":0,"rps":605.3,"cost":70},"c":{"busy":0.4524,"queue":0,"drops":0,"rps":605.3,"cost":70}}}
+    },
+    "gap": {
+      "design": {"parts":{"users":"client:mobile","lb":"lb:nginx","a":"app:go instances=1 service_ms=40","b":"app:go instances=1 service_ms=40","c":"app:go instances=1 service_ms=40"},"wires":["users>lb:http","lb>a:http","lb>b:http","lb>c:http"]},
+      "window": [20,22],
+      "traffic": {"use":"guide","chaos":[{"kill":{"id":"b","at":20}}]},
+      "result": {"p50":43.63,"p95":110.7,"p99":161.2,"errors":0.01699,"rps":1785,"cost":235,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001012,"queue":0,"drops":0,"rps":1816,"cost":25},"a":{"busy":0.5525,"queue":3,"drops":0,"rps":741.4,"cost":70},"b":{"busy":0.2249,"queue":0,"drops":0,"rps":303,"cost":70},"c":{"busy":0.5551,"queue":0,"drops":0,"rps":741.4,"cost":70}},"window":{"errors":0.3384,"p95":115.1,"rps":1802,"parts":{"users":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0001008,"queue":0,"drops":0},"a":{"busy":0.4553,"queue":0,"drops":0},"b":{"busy":0.00826,"queue":0,"drops":0},"c":{"busy":0.4543,"queue":0,"drops":0}}}}
+    },
+    "after": {
+      "design": {"parts":{"users":"client:mobile","lb":"lb:nginx","a":"app:go instances=1 service_ms=40","b":"app:go instances=1 service_ms=40","c":"app:go instances=1 service_ms=40"},"wires":["users>lb:http","lb>a:http","lb>b:http","lb>c:http"]},
+      "window": [23,40],
+      "traffic": {"use":"guide","chaos":[{"kill":{"id":"b","at":20}}]},
+      "result": {"p50":43.63,"p95":110.7,"p99":161.2,"errors":0.01699,"rps":1785,"cost":235,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001012,"queue":0,"drops":0,"rps":1816,"cost":25},"a":{"busy":0.5525,"queue":3,"drops":0,"rps":741.4,"cost":70},"b":{"busy":0.2249,"queue":0,"drops":0,"rps":303,"cost":70},"c":{"busy":0.5551,"queue":0,"drops":0,"rps":741.4,"cost":70}},"window":{"errors":0,"p95":119.8,"rps":1813,"parts":{"users":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0001011,"queue":0,"drops":0},"a":{"busy":0.6774,"queue":3,"drops":0},"b":{"busy":0,"queue":0,"drops":0},"c":{"busy":0.6807,"queue":0,"drops":0}}}}
+    }
+  }
+}

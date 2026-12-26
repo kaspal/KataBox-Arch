@@ -1,0 +1,37 @@
+{
+  "about": "A site with flats to rent, 40 changes a second. Either the app writes each change to the database and then to the search index, or a connector follows the change log of the database and writes to the index with 4 hands. In one run the index is silent for 40 s. When a big landlord raises every rent, 160 changes a second arrive for 30 s.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "both": {"peak_rps":40,"duration_s":90,"request_types":[{"id":"flat","share":1,"route":["compute","datastore:write:sql","datastore:write:search"],"key_space":100000}]},
+    "one": {"peak_rps":40,"duration_s":90,"request_types":[{"id":"flat","share":1,"route":["compute","datastore:write:sql"],"key_space":100000}]},
+    "log": {"peak_rps":40,"duration_s":90,"request_types":[{"id":"flat","share":1,"route":["compute","datastore:write:sql","cdc","worker","datastore:write:search"],"key_space":100000,"measure":"completion"}]}
+  },
+  "runs": {
+    "both": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=2","db":"sql:postgresql","find":"search:elasticsearch"},"wires":["users>app:http","app>db:query","app>find:query"]},
+      "traffic": "both",
+      "result": {"p50":36.51,"p95":70.18,"p99":100.2,"errors":0,"rps":40.16,"cost":650,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.01212,"queue":0,"drops":0,"rps":40.16,"cost":140},"db":{"busy":0.002561,"queue":0,"drops":0,"rps":40.16,"cost":260},"find":{"busy":0.03687,"queue":0,"drops":0,"rps":40.16,"cost":250}}}
+    },
+    "down": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=2","db":"sql:postgresql","find":"search:elasticsearch"},"wires":["users>app:http","app>db:query","app>find:query"]},
+      "window": [21,58],
+      "traffic": {"use":"both","chaos":[{"kill":{"id":"find","at":20,"for":40}}]},
+      "result": {"p50":35.79,"p95":68.8,"p99":102.2,"errors":0.4305,"rps":22.87,"cost":650,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.008769,"queue":0,"drops":0,"rps":40.16,"cost":140},"db":{"busy":0.002561,"queue":0,"drops":0,"rps":40.16,"cost":260},"find":{"busy":0.02078,"queue":0,"drops":0,"rps":22.88,"cost":250}},"window":{"errors":1,"p95":0,"rps":38.22,"parts":{"users":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.004245,"queue":0,"drops":0},"db":{"busy":0.002487,"queue":0,"drops":0},"find":{"busy":0,"queue":0,"drops":0}}}}
+    },
+    "one": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=2","db":"sql:postgresql","log":"stream:kafka partitions=24","copy":"connector:kafka_connect","find":"search:elasticsearch"},"wires":["users>app:http","app>db:query","db>log:publish","log>copy:consume","copy>find:query"]},
+      "traffic": "one",
+      "result": {"p50":13.56,"p95":27.13,"p99":37.24,"errors":0,"rps":40.16,"cost":873,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.004253,"queue":0,"drops":0,"rps":40.16,"cost":140},"db":{"busy":0.002561,"queue":0,"drops":0,"rps":40.16,"cost":260},"log":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":153},"copy":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":70},"find":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":250}}}
+    },
+    "lag": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=2","db":"sql:postgresql","log":"stream:kafka partitions=24","copy":"connector:kafka_connect","find":"search:elasticsearch"},"wires":["users>app:http","app>db:query","db>log:publish","log>copy:consume","copy>find:query"]},
+      "traffic": "log",
+      "result": {"p50":146,"p95":417.1,"p99":539.5,"errors":0,"rps":40.16,"cost":873,"done":{"p50":146,"p95":417.1,"p99":539.5},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.004253,"queue":0,"drops":0,"rps":40.16,"cost":140},"db":{"busy":0.002561,"queue":0,"drops":0,"rps":40.16,"cost":260},"log":{"busy":0,"queue":24,"drops":0,"rps":40.16,"cost":153},"copy":{"busy":0.8591,"queue":0,"drops":0,"rps":40.16,"cost":70},"find":{"busy":0.03683,"queue":0,"drops":0,"rps":40.16,"cost":250}}}
+    },
+    "burst": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=2","db":"sql:postgresql","log":"stream:kafka partitions=24","copy":"connector:kafka_connect","find":"search:elasticsearch"},"wires":["users>app:http","app>db:query","db>log:publish","log>copy:consume","copy>find:query"]},
+      "traffic": {"use":"log","traffic":{"spike":{"at":20,"x":4,"for":30}}},
+      "result": {"p50":38110,"p95":69030,"p99":70410,"errors":0,"rps":81.18,"cost":873,"done":{"p50":38110,"p95":69030,"p99":70410},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.008549,"queue":0,"drops":0,"rps":81.18,"cost":140},"db":{"busy":0.005171,"queue":0,"drops":0,"rps":81.18,"cost":260},"log":{"busy":0,"queue":3455,"drops":0,"rps":81.18,"cost":153},"copy":{"busy":0.9743,"queue":0,"drops":0,"rps":60.74,"cost":70},"find":{"busy":0.04177,"queue":0,"drops":0,"rps":60.73,"cost":250}}}
+    }
+  }
+}

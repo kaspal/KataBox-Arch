@@ -1,0 +1,200 @@
+{
+ "version": 1,
+ "kind": "weak",
+ "module": "ai-systems",
+ "title": {
+  "en": "Hands in the dough",
+  "es": "Las manos en la masa"
+ },
+ "line": {
+  "en": "A voice helps with the baking, but not before Christmas",
+  "es": "Una voz ayuda con la masa, pero no en Navidad"
+ },
+ "ask": {
+  "scene": "look",
+  "body": {
+   "en": "“What comes next?” One model listens, one thinks, one speaks. The day before Christmas {one.errors} of the questions get no answer. Which part cannot keep up?",
+   "es": "«¿Qué va ahora?» Un modelo escucha, otro piensa y otro habla. En Nochebuena se queda sin respuesta el {one.errors} de las preguntas. ¿Qué parte no da abasto?"
+  }
+ },
+ "part": "llm",
+ "wrong": {
+  "users": {
+   "en": "Hands full of dough, one short question. Nothing to blame there.",
+   "es": "Las manos llenas de masa y una pregunta corta. Nada que reprochar."
+  },
+  "app": {
+   "en": "It mostly waits. It is as full as it is because one answer takes so long.",
+   "es": "Sobre todo espera. Si está lleno es porque una respuesta tarda mucho."
+  },
+  "stt": {
+   "en": "It hears a short sentence and is done at once. Plenty of room left.",
+   "es": "Oye una frase corta y termina enseguida. Le sobra sitio."
+  },
+  "tts": {
+   "en": "It speaks as soon as it gets words. Today it gets very few.",
+   "es": "Habla en cuanto le llegan palabras. Hoy le llegan muy pocas."
+  }
+ },
+ "found": {
+  "scene": "found",
+  "body": {
+   "en": "Listening and speaking are quick. Thinking writes word after word and is {one.llm.busy} busy. Three stages in a row are as good as the fullest one.",
+   "es": "Escuchar y hablar es rápido. Pensar es escribir palabra a palabra, y va al {one.llm.busy}. Tres pasos seguidos valen lo que el más lleno."
+  },
+  "metrics": [
+   {
+    "label": {
+     "en": "No answer",
+     "es": "Sin respuesta"
+    },
+    "from": "one.errors",
+    "tone": "bad"
+   },
+   {
+    "label": {
+     "en": "Typical wait",
+     "es": "Espera típica"
+    },
+    "from": "one.p50",
+    "tone": "bad"
+   },
+   {
+    "label": {
+     "en": "Cost a month",
+     "es": "Coste al mes"
+    },
+    "from": "one.cost",
+    "tone": "note"
+   }
+  ]
+ },
+ "options": [
+  {
+   "t": {
+    "en": "Three machines that listen",
+    "es": "Tres máquinas que escuchan"
+   },
+   "scene": "ears",
+   "verdict": "same",
+   "metrics": [
+    {
+     "label": {
+      "en": "No answer",
+      "es": "Sin respuesta"
+     },
+     "from": "ears.errors",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Typical wait",
+      "es": "Espera típica"
+     },
+     "from": "ears.p50",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "ears.cost",
+     "tone": "bad"
+    }
+   ],
+   "after": {
+    "en": "Now three of them hear the question in no time and pass it to the same queue. The thinking takes as long as before.",
+    "es": "Ahora son tres las que oyen la pregunta al instante y la pasan a la misma cola. Pensar tarda lo mismo."
+   }
+  },
+  {
+   "t": {
+    "en": "Two machines that think",
+    "es": "Dos máquinas que piensan"
+   },
+   "scene": "two",
+   "verdict": "fixed",
+   "metrics": [
+    {
+     "label": {
+      "en": "No answer",
+      "es": "Sin respuesta"
+     },
+     "from": "two.errors",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Typical wait",
+      "es": "Espera típica"
+     },
+     "from": "two.p50",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "two.cost",
+     "tone": "warn"
+    }
+   ],
+   "after": {
+    "en": "Each has half the questions, and nobody is left waiting. One more expensive machine, but in the one place where it counts.",
+    "es": "Cada una tiene la mitad de las preguntas, y nadie se queda esperando. Es otra máquina cara, pero en el único sitio donde cuenta."
+   }
+  },
+  {
+   "t": {
+    "en": "Six servers for the recipe voice",
+    "es": "Seis servidores para la voz"
+   },
+   "scene": "servers",
+   "verdict": "same",
+   "metrics": [
+    {
+     "label": {
+      "en": "No answer",
+      "es": "Sin respuesta"
+     },
+     "from": "servers.errors",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Typical wait",
+      "es": "Espera típica"
+     },
+     "from": "servers.p50",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "servers.cost",
+     "tone": "warn"
+    }
+   ],
+   "after": {
+    "en": "More places to wait for the same model. The queue only moves to another door.",
+    "es": "Más sitios donde esperar al mismo modelo. La cola solo cambia de puerta."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "run-your-own-model",
+   "busy-servers"
+  ],
+  "practice": [
+   "servers-needed"
+  ],
+  "parts": [
+   "infer"
+  ]
+ }
+}

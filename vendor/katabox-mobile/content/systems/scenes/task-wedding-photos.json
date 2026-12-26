@@ -1,0 +1,250 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    0
+   ],
+   "people": 9,
+   "name": {
+    "en": "Guests",
+    "es": "Invitados"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.7,
+    0
+   ],
+   "name": {
+    "en": "Photo app",
+    "es": "App de fotos"
+   }
+  },
+  "small": {
+   "kind": "worker",
+   "at": [
+    7.4,
+    0
+   ],
+   "name": {
+    "en": "Small pictures",
+    "es": "Miniaturas"
+   }
+  },
+  "gap": {
+   "kind": "slot",
+   "at": [
+    3.7,
+    3.7
+   ],
+   "tap": false,
+   "name": {
+    "en": "Empty place",
+    "es": "Hueco"
+   }
+  },
+  "cache": {
+   "kind": "cache",
+   "at": [
+    3.7,
+    3.7
+   ]
+  },
+  "queue": {
+   "kind": "queue",
+   "at": [
+    3.7,
+    3.7
+   ]
+  },
+  "fn": {
+   "kind": "serverless",
+   "at": [
+    3.7,
+    3.7
+   ]
+  }
+ },
+ "wires": {
+  "users-app": [],
+  "app-small": [],
+  "app-gap": [],
+  "app-cache": [],
+  "app-queue": [],
+  "queue-small": [
+   [
+    7.4,
+    3.7
+   ]
+  ],
+  "app-fn": []
+ },
+ "states": {
+  "ask": {
+   "show": [
+    "users",
+    "app",
+    "small",
+    "gap"
+   ],
+   "wires": [
+    "users-app",
+    "app-small",
+    "app-gap dash"
+   ],
+   "parts": {
+    "small": "hot"
+   },
+   "flows": [
+    "users-app 8 ask",
+    "users-app 52 fail",
+    "app-small 15 ask slow"
+   ],
+   "queues": {
+    "small": 7
+   },
+   "calls": [
+    {
+     "at": "small",
+     "t": {
+      "en": "2 s for each",
+      "es": "2 s cada una"
+     },
+     "c": "bad"
+    },
+    {
+     "at": "users",
+     "t": {
+      "en": "still uploading",
+      "es": "sigue subiendo"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "cache": {
+   "show": [
+    "users",
+    "app",
+    "small",
+    "cache"
+   ],
+   "wires": [
+    "users-app",
+    "app-small",
+    "app-cache"
+   ],
+   "parts": {
+    "small": "hot",
+    "cache": "new"
+   },
+   "flows": [
+    "users-app 8 ask",
+    "users-app 52 fail",
+    "app-cache 60 ask",
+    "app-small 15 ask slow"
+   ],
+   "queues": {
+    "small": 7
+   },
+   "calls": [
+    {
+     "at": "cache",
+     "t": {
+      "en": "never seen it",
+      "es": "no la conozco"
+     },
+     "c": "warn"
+    },
+    {
+     "at": "small",
+     "t": {
+      "en": "still full",
+      "es": "sigue lleno"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "queue": {
+   "show": [
+    "users",
+    "app",
+    "small",
+    "queue"
+   ],
+   "wires": [
+    "users-app",
+    "app-queue",
+    "queue-small"
+   ],
+   "parts": {
+    "queue": {
+     "mood": "new",
+     "items": 6
+    }
+   },
+   "flows": [
+    "users-app 60",
+    "app-queue 60 copy",
+    "queue-small 15 copy"
+   ],
+   "calls": [
+    {
+     "at": "users",
+     "t": {
+      "en": "done",
+      "es": "listo"
+     },
+     "c": "ok"
+    },
+    {
+     "at": "small",
+     "t": {
+      "en": "one by one",
+      "es": "una a una"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "fn": {
+   "show": [
+    "users",
+    "app",
+    "small",
+    "fn"
+   ],
+   "wires": [
+    "users-app",
+    "app-fn"
+   ],
+   "parts": {
+    "fn": "new",
+    "small": "faint",
+    "app": "hot"
+   },
+   "flows": [
+    "users-app 51 slow",
+    "users-app 9 fail",
+    "app-fn 60 slow"
+   ],
+   "queues": {
+    "app": 4
+   },
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "all seats taken",
+      "es": "todo ocupado"
+     },
+     "c": "bad"
+    }
+   ]
+  }
+ }
+}

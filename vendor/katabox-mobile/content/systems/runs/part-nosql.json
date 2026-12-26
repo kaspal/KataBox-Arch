@@ -1,0 +1,24 @@
+{
+  "about": "90,000 rented scooters tell where they are every 3 s: 30,000 changes a second. One ordinary database, or one cut into 16 pieces. The pieces are chosen by the number of the scooter, or in the last run by its city; there are 40 cities, and a few have most of the scooters.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "where": {"peak_rps":30000,"duration_s":30,"request_types":[{"id":"where","share":1,"route":["compute","datastore:write"],"key_space":90000}]}
+  },
+  "runs": {
+    "one": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=16","db":"sql:postgresql"},"wires":["users>app:http","app>db:query"]},
+      "traffic": "where",
+      "result": {"p50":39.52,"p95":53.19,"p99":63.56,"errors":0.4826,"rps":15550,"cost":1380,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.6873,"queue":0,"drops":0,"rps":30060,"cost":1120},"db":{"busy":0.9997,"queue":402,"drops":435200,"rps":15550,"cost":260}}}
+    },
+    "many": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=16","db":"nosql:cassandra partitions=16"},"wires":["users>app:http","app>db:query"]},
+      "traffic": "where",
+      "result": {"p50":11.13,"p95":20.56,"p99":27.13,"errors":0.0009315,"rps":30030,"cost":5120,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.3103,"queue":0,"drops":0,"rps":30060,"cost":1120},"db":{"busy":0.2128,"queue":12,"drops":840,"rps":30030,"cost":4000}}}
+    },
+    "city": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=16","db":"nosql:cassandra partitions=16"},"wires":["users>app:http","app>db:query"]},
+      "traffic": {"use":"where","request_types":[{"id":"where","share":1,"route":["compute","datastore:write"],"key_space":40,"key_skew":{"zipf":1.3}}]},
+      "result": {"p50":11.13,"p95":20.56,"p99":27.13,"errors":0.1213,"rps":26410,"cost":5120,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.2982,"queue":0,"drops":0,"rps":30060,"cost":1120},"db":{"busy":0.1872,"queue":18,"drops":109400,"rps":26410,"cost":4000}}}
+    }
+  }
+}

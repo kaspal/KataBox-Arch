@@ -1,0 +1,39 @@
+{
+  "about": "The gates of a festival: 300 tickets a second for a minute, 100,000 tickets. Each check first reads the ticket and then writes it as used. One scan in ten is one of 20 copied tickets that turn up at several gates at once. In options: 6 servers instead of 2, a database that takes 1 ms for a step, or a write with a condition. The simulator counts the tickets that were let in twice.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "gate": {"peak_rps":300,"duration_s":60,"request_types":[{"id":"scan","share":1,"route":["compute","cache?","datastore","datastore:write"],"key_space":100000,"contended":{"keys":20,"share":0.1}}]}
+  },
+  "runs": {
+    "loose": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=2","db":"sql:postgresql"},"wires":["client>app:http","app>db:query"]},
+      "traffic": "gate",
+      "result": {"p50":20.97,"p95":37.98,"p99":49.14,"errors":0,"rps":299.3,"cost":400,"conflicts":47,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.0498,"queue":0,"drops":0,"rps":299.3,"cost":140},"db":{"busy":0.03862,"queue":0,"drops":0,"rps":598.5,"cost":260}}}
+    },
+    "servers": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=2","db":"sql:postgresql"},"wires":["client>app:http","app>db:query"]},
+      "traffic": "gate",
+      "change": {"app":{"instances":6}},
+      "result": {"p50":20.97,"p95":37.98,"p99":49.14,"errors":0,"rps":299.3,"cost":680,"conflicts":47,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.0166,"queue":0,"drops":0,"rps":299.3,"cost":420},"db":{"busy":0.03862,"queue":0,"drops":0,"rps":598.5,"cost":260}}}
+    },
+    "fast": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=2","db":"sql:postgresql"},"wires":["client>app:http","app>db:query"]},
+      "traffic": "gate",
+      "change": {"db":{"service_ms":1}},
+      "result": {"p50":11.58,"p95":20.16,"p99":26.59,"errors":0,"rps":299.3,"cost":400,"conflicts":14,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.02566,"queue":0,"drops":0,"rps":299.3,"cost":140},"db":{"busy":0.007723,"queue":0,"drops":0,"rps":598.5,"cost":260}}}
+    },
+    "cache": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=2","db":"sql:postgresql"},"wires":["client>app:http","app>db:query"]},
+      "traffic": "gate",
+      "change": {"cache":"cache:redis"},
+      "wire": ["app>cache:query"],
+      "result": {"p50":20.56,"p95":37.98,"p99":50.12,"errors":0,"rps":299.3,"cost":424.4,"stale_rate":0.1682,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.04668,"queue":0,"drops":0,"rps":299.3,"cost":140},"db":{"busy":0.03221,"queue":0,"drops":0,"rps":497.9,"cost":260},"cache":{"busy":0.003201,"queue":1,"drops":0,"rps":299.3,"cost":24.4}}}
+    },
+    "once": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=2","db":"sql:postgresql"},"wires":["client>app:http","app>db:query"]},
+      "traffic": "gate",
+      "change": {"db":{"conditional_writes":true}},
+      "result": {"p50":20.97,"p95":37.98,"p99":49.14,"errors":0,"rps":299.3,"cost":400,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.0498,"queue":0,"drops":0,"rps":299.3,"cost":140},"db":{"busy":0.03862,"queue":0,"drops":0,"rps":598.5,"cost":260}}}
+    }
+  }
+}

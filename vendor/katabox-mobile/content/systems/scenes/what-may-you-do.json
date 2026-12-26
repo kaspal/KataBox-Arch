@@ -1,0 +1,23 @@
+{
+  "parts": {
+    "leo": { "kind": "client", "gl": "phone", "at": [0, 0], "name": { "en": "Leo", "es": "Leo" } },
+    "log": { "kind": "logs", "at": [0, 3], "name": { "en": "Notebook", "es": "Registro" } },
+    "nora": { "kind": "client", "gl": "office", "at": [0, 6], "name": { "en": "Nora", "es": "Nora" } },
+    "app": { "kind": "app", "at": [3.8, 0], "name": { "en": "Customer app", "es": "App de clientes" } },
+    "rules": { "kind": "coord", "gl": "badge", "at": [3.8, 3], "name": { "en": "Rules", "es": "Reglas" } },
+    "office": { "kind": "app", "at": [3.8, 6], "name": { "en": "Office app", "es": "App de oficina" } },
+    "db": { "kind": "sql", "at": [7.6, 3], "name": { "en": "Bills", "es": "Facturas" } }
+  },
+  "wires": { "leo-app": [], "nora-office": [], "app-db": [[7.6, 0]], "office-db": [[7.6, 6]], "app-rules": [], "office-rules": [], "rules-log": [] },
+  "states": {
+    "own": { "show": ["leo", "app", "db"], "flows": [{ "trip": ["leo", "app", "db", "app", "leo"], "stay": { "db": 0.7 } }], "calls": [{ "at": "leo", "t": { "en": "my bill, 1041", "es": "mi factura, 1041" }, "c": "ok" }] },
+    "other": { "show": ["leo", "app", "db"], "flows": [{ "trip": ["leo", "app", "db", "app", "leo"], "stay": { "db": 0.7 }, "f": "orange" }], "calls": [{ "at": "leo", "t": { "en": "Ana's bill, 1042", "es": "la de Ana, 1042" }, "c": "bad" }, { "at": "app", "t": { "en": "knows: it is Leo", "es": "sabe que es Leo" }, "c": "note" }] },
+    "hidden": { "show": ["leo", "app", "db"], "parts": { "app": "hot" }, "flows": ["leo-app 40 ask", "app-db 40", "leo-app 40 answer back orange"], "calls": [{ "at": "leo", "t": { "en": "no button here", "es": "aquí no hay botón" }, "c": "note" }, { "at": "app", "t": { "en": "answers anyway", "es": "responde igual" }, "c": "bad" }] },
+    "asks": { "show": ["leo", "app", "db"], "wires": ["leo-app", "app-db dim"], "flows": ["leo-app 40 ask"], "calls": [{ "at": "app", "t": { "en": "bill 1042?", "es": "¿factura 1042?" }, "c": "note" }] },
+    "check": { "show": ["leo", "app", "db"], "flows": ["leo-app 40 fail", "app-db 40"], "calls": [{ "at": "db", "t": { "en": "1042 is Ana's", "es": "1042 es de Ana" }, "c": "note" }, { "at": "leo", "t": { "en": "not found", "es": "no existe" }, "c": "ok" }] },
+    "role": { "show": ["db", "nora", "office"], "flows": ["nora-office 60", "office-db 60"], "calls": [{ "at": "nora", "t": { "en": "role: help desk", "es": "rol: atención" }, "c": "note" }, { "at": "db", "t": { "en": "may be read", "es": "se pueden leer" }, "c": "ok" }] },
+    "least": { "show": ["db", "nora", "office"], "parts": { "nora": "hot" }, "flows": ["nora-office 60 fail"], "calls": [{ "at": "nora", "t": { "en": "stolen account", "es": "cuenta robada" }, "c": "bad" }, { "at": "office", "t": { "en": "no changes", "es": "sin cambios" }, "c": "ok" }] },
+    "rules": { "show": ["leo", "app", "db", "nora", "office", "rules"], "flows": ["leo-app 40", "nora-office 40", "app-rules 40", "office-rules 40", "app-db 40", "office-db 40"], "calls": [{ "at": "rules", "t": { "en": "no rule: no", "es": "sin regla: no" }, "c": "ok" }] },
+    "log": { "show": ["nora", "office", "rules", "log", "db"], "flows": ["nora-office 40", "office-rules 40", "rules-log 60 copy", "office-db 40"], "calls": [{ "at": "log", "t": { "en": "Nora read 1042", "es": "Nora leyó 1042" }, "c": "note" }] }
+  }
+}

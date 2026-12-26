@@ -1,0 +1,238 @@
+{
+ "version": 1,
+ "kind": "check",
+ "module": "whole-designs",
+ "title": {
+  "en": "Whole designs",
+  "es": "Diseños completos"
+ },
+ "line": {
+  "en": "Small questions about large drawings",
+  "es": "Preguntas pequeñas sobre dibujos grandes"
+ },
+ "questions": [
+  {
+   "lesson": "how-to-design",
+   "q": {
+    "en": "You design an app for lost cats. People search twenty thousand times a day and add five cats. What do these numbers tell you?",
+    "es": "Diseñas una app de gatos perdidos. La gente busca veinte mil veces al día y añade cinco gatos. ¿Qué te dicen esos números?"
+   },
+   "o": [
+    {
+     "en": "New cats should go through a queue",
+     "es": "Los gatos nuevos deben pasar por una cola"
+    },
+    {
+     "en": "Reading is the work, saving is easy",
+     "es": "El trabajo es leer; guardar es fácil"
+    },
+    {
+     "en": "The database must be cut into pieces",
+     "es": "Hay que partir la base de datos en trozos"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "So think about searches first. Five cats a day fill neither a queue nor a second database.",
+    "es": "Piensa primero en las búsquedas. Cinco gatos al día no llenan ni una cola ni otra base de datos."
+   }
+  },
+  {
+   "lesson": "how-to-design",
+   "q": {
+    "en": "Somebody points at your drawing: “Why is there a queue?” Which answer is a good one?",
+    "es": "Alguien señala tu dibujo: «¿Por qué hay una cola?». ¿Qué respuesta es buena?"
+   },
+   "o": [
+    {
+     "en": "Emails can wait, and sending them is slow",
+     "es": "Los correos pueden esperar, y enviarlos es lento"
+    },
+    {
+     "en": "Large companies always have one in the middle",
+     "es": "Las empresas grandes siempre ponen una en medio"
+    },
+    {
+     "en": "It may be useful if we ever grow a lot",
+     "es": "Puede venir bien si algún día crecemos mucho"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "A reason names what goes wrong without the part. If you cannot think of one, take the part out.",
+    "es": "Un motivo dice qué saldría mal sin la pieza. Si no se te ocurre ninguno, quítala."
+   }
+  },
+  {
+   "lesson": "link-shortener",
+   "q": {
+    "en": "Owners of short links want to change where they lead. Your cache keeps each code for a day. What do you add?",
+    "es": "Quienes crean enlaces cortos quieren cambiar adónde llevan. Tu caché guarda cada código un día. ¿Qué añades?"
+   },
+   "o": [
+    {
+     "en": "Nothing, a day is quickly over",
+     "es": "Nada, un día pasa pronto"
+    },
+    {
+     "en": "A second cache for changed links",
+     "es": "Otra caché para los enlaces cambiados"
+    },
+    {
+     "en": "A change also deletes the copy",
+     "es": "Un cambio borra también la copia"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "The next visitor misses and fetches the new address. All other codes stay in the cache.",
+    "es": "La siguiente visita no la encuentra y trae la dirección nueva. Los demás códigos siguen en la caché."
+   }
+  },
+  {
+   "lesson": "link-shortener",
+   "q": {
+    "en": "Your short codes are given out in order, one after another. Some links lead to private photos. What can a curious person do?",
+    "es": "Tus códigos cortos se dan en orden, uno tras otro. Algunos llevan a fotos privadas. ¿Qué puede hacer alguien curioso?"
+   },
+   "o": [
+    {
+     "en": "Change where a code leads",
+     "es": "Cambiar adónde lleva un código"
+    },
+    {
+     "en": "Try the next codes and look",
+     "es": "Probar los códigos siguientes y mirar"
+    },
+    {
+     "en": "Nothing, codes say nothing",
+     "es": "Nada, los códigos no dicen nada"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Whoever has one code can guess its neighbours. Mix up the order, and put a sign-in before private things.",
+    "es": "Quien tiene un código adivina los vecinos. Desordénalos, y pon un inicio de sesión ante lo privado."
+   }
+  },
+  {
+   "lesson": "news-feed",
+   "q": {
+    "en": "Leo stops following a noisy account. Its old posts are still on his shelf. What is the simplest way to be rid of them?",
+    "es": "Leo deja de seguir una cuenta ruidosa. Sus publicaciones viejas siguen en su estante. ¿Cuál es la forma más simple de quitarlas?"
+   },
+   "o": [
+    {
+     "en": "Leave them out when the feed is shown",
+     "es": "Saltarlas al mostrar la lista"
+    },
+    {
+     "en": "Delete the posts from the database",
+     "es": "Borrarlas de la base de datos"
+    },
+    {
+     "en": "Build all shelves again at night",
+     "es": "Rehacer todos los estantes por la noche"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "The app knows whom Leo follows and skips the rest. The posts still belong to others who like the noise.",
+    "es": "La app sabe a quién sigue Leo y se salta el resto. A otras personas aún les gusta ese ruido."
+   }
+  },
+  {
+   "lesson": "group-chat",
+   "q": {
+    "en": "You read three messages on your phone. The tablet still says “3 new”. What is missing in the design?",
+    "es": "Lees tres mensajes en el móvil. La tableta sigue diciendo «3 nuevos». ¿Qué falta en el diseño?"
+   },
+   "o": [
+    {
+     "en": "A faster line from server to tablet",
+     "es": "Una línea más rápida con la tableta"
+    },
+    {
+     "en": "Sending each message twice",
+     "es": "Enviar cada mensaje dos veces"
+    },
+    {
+     "en": "A shared note of what you have read",
+     "es": "Una nota común de lo que has leído"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "What you have read belongs to you, not to a device. One number for each chat is enough to tell the others.",
+    "es": "Lo leído es tuyo, no de un aparato. Basta un número por chat para contárselo a los demás."
+   }
+  },
+  {
+   "lesson": "group-chat",
+   "q": {
+    "en": "A server that holds thousands of open lines restarts. No message is lost, though some arrive a little later. Why?",
+    "es": "Se reinicia un servidor con miles de líneas abiertas. No se pierde ningún mensaje, aunque alguno llega algo después. ¿Por qué?"
+   },
+   "o": [
+    {
+     "en": "Messages are saved before they are passed on",
+     "es": "Los mensajes se guardan antes de repartirse"
+    },
+    {
+     "en": "The server keeps them in memory while it restarts",
+     "es": "El servidor los tiene en memoria mientras reinicia"
+    },
+    {
+     "en": "Nobody writes while a server is restarting",
+     "es": "Nadie escribe mientras un servidor se reinicia"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "The line is only the quick way. A phone that calls again asks for all that came after its last message.",
+    "es": "La línea es solo el camino rápido. El teléfono vuelve a llamar y pide lo que vino tras su último mensaje."
+   }
+  },
+  {
+   "lesson": "video-library",
+   "q": {
+    "en": "Somebody opens a long film and jumps straight to the end. What does the player fetch?",
+    "es": "Alguien abre una película larga y salta directamente al final. ¿Qué pide el reproductor?"
+   },
+   "o": [
+    {
+     "en": "The whole film, and then it jumps",
+     "es": "La película entera, y luego salta"
+    },
+    {
+     "en": "Only the small pieces near the end",
+     "es": "Solo los trozos pequeños del final"
+    },
+    {
+     "en": "A new film that begins there",
+     "es": "Una película nueva que empieza ahí"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Each piece can be played by itself, and a list says which one belongs to which moment.",
+    "es": "Cada trozo se puede ver por separado, y una lista dice cuál corresponde a cada momento."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "how-to-design",
+   "news-feed"
+  ],
+  "blueprints": [
+   "link-shortener",
+   "chat",
+   "news-feed",
+   "video-library"
+  ],
+  "guides": [
+   "push-or-pull-fan-out"
+  ]
+ }
+}

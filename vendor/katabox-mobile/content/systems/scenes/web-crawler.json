@@ -1,0 +1,42 @@
+{
+  "parts": {
+    "clock": { "kind": "scheduler", "at": [0, 0], "name": { "en": "Come back", "es": "Volver" } },
+    "list": { "kind": "queue", "at": [3.8, 0], "name": { "en": "To visit", "es": "Por visitar" } },
+    "seen": { "kind": "cache", "gl": "notes", "at": [0, 3.7], "name": { "en": "Seen", "es": "Ya vistas" } },
+    "crawl": { "kind": "worker", "at": [3.8, 3.7], "name": { "en": "Crawlers", "es": "Rastreadores" } },
+    "store": { "kind": "object", "at": [7.6, 3.7], "name": { "en": "Archive", "es": "Archivo" } },
+    "ferry": { "kind": "external", "gl": "browser", "at": [0, 7.6], "name": { "en": "Ferry", "es": "Ferri" }, "tap": false },
+    "light": { "kind": "external", "gl": "browser", "at": [3.8, 7.6], "name": { "en": "Lighthouse", "es": "Faro" }, "tap": false },
+    "tides": { "kind": "external", "gl": "browser", "at": [7.6, 7.6], "name": { "en": "Tides", "es": "Mareas" }, "tap": false }
+  },
+  "wires": { "clock-list": [], "list-crawl": [], "crawl-list": [], "crawl-seen": [], "crawl-store": [], "crawl-ferry": [[3.8, 5.65], [0, 5.65]], "crawl-light": [], "crawl-tides": [[3.8, 5.65], [7.6, 5.65]] },
+  "states": {
+    "first": { "show": ["list", "crawl", "store", "light"], "wires": ["list-crawl", "crawl-store", "crawl-light"], "parts": { "list": { "items": 3 }, "crawl": { "name": { "en": "Crawler", "es": "Rastreador" } } },
+      "flows": [{ "trip": ["list", "crawl", "light", "crawl", "store", "crawl", "list"], "stay": { "light": 0.8, "store": 0.5, "crawl": 0.2, "list": 0.6 } }],
+      "calls": [{ "at": "list", "t": { "en": "+ 3 links", "es": "+ 3 enlaces" }, "c": "ok" }] },
+    "repeat": { "show": ["list", "crawl", "store", "ferry", "light", "tides"], "wires": ["list-crawl", "crawl-store", "crawl-ferry", "crawl-light", "crawl-tides"], "parts": { "list": { "items": 8 }, "crawl": "hot" },
+      "flows": ["list-crawl 1330 ask", "crawl-ferry 400 slow", "crawl-light 400 slow", "crawl-tides 400 slow", "crawl-store 1330 copy"],
+      "calls": [{ "at": "list", "t": { "en": "{twice.queue.queue} waiting", "es": "{twice.queue.queue} en fila" }, "c": "bad" }, { "at": "crawl", "t": { "en": "you again?", "es": "¿otra vez tú?" }, "c": "bad" }] },
+    "seen": { "show": ["list", "seen", "crawl", "store", "ferry", "light", "tides"], "wires": ["list-crawl", "crawl-seen", "crawl-store", "crawl-ferry", "crawl-light", "crawl-tides"], "parts": { "seen": "new", "list": { "items": 1 } },
+      "flows": ["list-crawl 1600 ask", "crawl-seen 1600", "crawl-light 6", "crawl-store 6 copy"],
+      "calls": [{ "at": "seen", "t": { "en": "had that one", "es": "esa ya la tengo" }, "c": "ok" }] },
+    "ask": { "show": ["list", "seen", "crawl", "store", "ferry", "light", "tides"], "wires": ["list-crawl", "crawl-seen", "crawl-store", "crawl-ferry", "crawl-light", "crawl-tides"], "parts": { "list": { "items": 8, "name": { "en": "All lighthouse", "es": "Todo del faro" } } },
+      "flows": ["list-crawl 800 ask", "crawl-light 3000 ask fast"],
+      "calls": [{ "at": "crawl", "t": { "en": "384 at once", "es": "384 a la vez" }, "c": "note" }] },
+    "polite": { "show": ["list", "seen", "crawl", "store", "ferry", "light", "tides"], "wires": ["list-crawl", "crawl-seen", "crawl-store", "crawl-ferry", "crawl-light", "crawl-tides"], "parts": { "list": { "items": 6, "name": { "en": "One line a site", "es": "Una cola por sitio" } } },
+      "flows": ["list-crawl 60 ask", "crawl-ferry 5", "crawl-light 5", "crawl-tides 5", "crawl-store 60 copy"],
+      "calls": [{ "at": "light", "t": { "en": "one, then a rest", "es": "una, y descanso" }, "c": "ok" }] },
+    "hours": { "show": ["list", "seen", "crawl", "store", "ferry", "light", "tides"], "wires": ["list-crawl", "crawl-seen", "crawl-store", "crawl-ferry", "crawl-light", "crawl-tides"], "parts": { "list": { "items": 6, "name": { "en": "One line a site", "es": "Una cola por sitio" } }, "ferry": { "name": { "en": "Other sites", "es": "Otros sitios" }, "gl": "globe" }, "tides": { "name": { "en": "More sites", "es": "Más sitios" }, "gl": "globe" } },
+      "flows": ["list-crawl 800 ask", "crawl-ferry 400", "crawl-light 2 slow", "crawl-tides 400", "crawl-store 800 copy"],
+      "calls": [{ "at": "light", "t": { "en": "{hours} for me", "es": "{hours} para mí" }, "c": "warn" }] },
+    "sign": { "show": ["list", "seen", "crawl", "store", "ferry", "light", "tides"], "wires": ["list-crawl", "crawl-seen dim", "crawl-store dim", "crawl-ferry", "crawl-light dim", "crawl-tides dim"], "parts": { "list": { "items": 3 }, "light": "faint", "tides": "faint", "seen": "faint", "store": "faint" },
+      "flows": [{ "trip": ["crawl", "ferry", "crawl"], "stay": { "ferry": 0.9, "crawl": 0.4 } }],
+      "calls": [{ "at": "ferry", "t": { "en": "no robots in here", "es": "sin robots aquí" }, "c": "note" }] },
+    "trap": { "show": ["list", "seen", "crawl", "store", "ferry", "light", "tides"], "wires": ["crawl-list", "crawl-seen", "crawl-store", "crawl-ferry dim", "crawl-light dim", "crawl-tides"], "parts": { "list": { "items": 8, "mood": "hot" }, "ferry": "faint", "light": "faint" },
+      "flows": ["crawl-tides 400", "crawl-seen 400", "crawl-list 400 copy yellow"],
+      "calls": [{ "at": "tides", "t": { "en": "next month >", "es": "mes siguiente >" }, "c": "bad" }, { "at": "seen", "t": { "en": "never seen it", "es": "nunca la vi" }, "c": "warn" }] },
+    "gone": { "wires": ["clock-list", "list-crawl", "crawl-seen", "crawl-store", "crawl-ferry", "crawl-light", "crawl-tides"], "parts": { "clock": "new", "list": { "items": 2 }, "light": "down" },
+      "flows": ["clock-list 5 copy", "list-crawl 60 ask", "crawl-ferry 60", "crawl-tides 5", "crawl-light 5 fail"],
+      "calls": [{ "at": "light", "t": { "en": "gone", "es": "ya no existe" }, "c": "bad" }, { "at": "store", "t": { "en": "still here", "es": "aquí sigue" }, "c": "ok" }] }
+  }
+}

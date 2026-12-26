@@ -1,0 +1,166 @@
+{
+ "version": 1,
+ "kind": "weak",
+ "module": "ai-systems",
+ "title": {
+  "en": "When is the glass collected?",
+  "es": "¿Cuándo recogen el vidrio?"
+ },
+ "line": {
+  "en": "A short question with an enormous bill",
+  "es": "Una pregunta corta con una factura enorme"
+ },
+ "ask": {
+  "scene": "look",
+  "body": {
+   "en": "A rented model answers a town's questions from its handbook, one every 2 s. “When is the glass collected?” takes {whole.p50}, a month costs {whole.cost}. Which part wastes money?",
+   "es": "Un modelo alquilado contesta con el manual del pueblo, una pregunta cada 2 s. «¿Cuándo recogen el vidrio?» tarda {whole.p50}, y el mes cuesta {whole.cost}. ¿Qué parte malgasta?"
+  }
+ },
+ "part": "app",
+ "wrong": {
+  "users": {
+   "en": "Five words and a question mark. It does not get shorter than that.",
+   "es": "Cuatro palabras y dos signos. Más corto no puede ser."
+  },
+  "book": {
+   "en": "A handbook may be long. The question is who has to read all of it.",
+   "es": "Un manual puede ser largo. La cuestión es quién tiene que leerlo entero."
+  },
+  "llm": {
+   "en": "It reads what it is given, and charges for that. Look at who hands it over.",
+   "es": "Lee lo que le dan, y por eso cobra. Mira quién se lo da."
+  }
+ },
+ "found": {
+  "scene": "found",
+  "body": {
+   "en": "It sends the whole handbook along with every question: {=40000|exact} tokens, for one line about glass. The model reads it all, each time.",
+   "es": "Manda el manual entero con cada pregunta: {=40000|exact} tokens, por una línea sobre el vidrio. El modelo lo lee todo, cada vez."
+  },
+  "metrics": [
+   {
+    "label": {
+     "en": "Typical answer",
+     "es": "Respuesta típica"
+    },
+    "from": "whole.p50",
+    "tone": "bad"
+   },
+   {
+    "label": {
+     "en": "Cost a month",
+     "es": "Coste al mes"
+    },
+    "from": "whole.cost",
+    "tone": "bad"
+   }
+  ]
+ },
+ "options": [
+  {
+   "t": {
+    "en": "Look up the right pages first",
+    "es": "Buscar antes las páginas que tocan"
+   },
+   "scene": "pages",
+   "verdict": "fixed",
+   "metrics": [
+    {
+     "label": {
+      "en": "Typical answer",
+      "es": "Respuesta típica"
+     },
+     "from": "pages.p50",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "pages.cost",
+     "tone": "ok"
+    }
+   ],
+   "after": {
+    "en": "A search finds the pages about glass, and only those go to the model. The bill shrinks with the reading. Now the search has to be good.",
+    "es": "Un buscador da con las páginas del vidrio, y solo esas van al modelo. Menos lectura, menos factura. Eso sí, hay que buscar bien."
+   }
+  },
+  {
+   "t": {
+    "en": "Ask for answers half as long",
+    "es": "Pedir respuestas la mitad de largas"
+   },
+   "scene": "brief",
+   "verdict": "same",
+   "metrics": [
+    {
+     "label": {
+      "en": "Typical answer",
+      "es": "Respuesta típica"
+     },
+     "from": "brief.p50",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "brief.cost",
+     "tone": "bad"
+    }
+   ],
+   "after": {
+    "en": "The answer was never long. Nearly all of the money goes into reading, and the model still reads the whole handbook.",
+    "es": "La respuesta nunca fue larga. Casi todo el dinero se va en leer, y el modelo sigue leyendo el manual entero."
+   }
+  },
+  {
+   "t": {
+    "en": "Six servers for the helper, not two",
+    "es": "Seis servidores para la ayuda, no dos"
+   },
+   "scene": "servers",
+   "verdict": "same",
+   "metrics": [
+    {
+     "label": {
+      "en": "Typical answer",
+      "es": "Respuesta típica"
+     },
+     "from": "servers.p50",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "servers.cost",
+     "tone": "bad"
+    }
+   ],
+   "after": {
+    "en": "They all carry the same thick book to the model. The model takes just as long to read it.",
+    "es": "Todos llevan al modelo el mismo libro gordo. Y él tarda lo mismo en leerlo."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "ask-your-documents",
+   "token-budgets",
+   "what-it-costs"
+  ],
+  "practice": [
+   "tokens-a-day"
+  ],
+  "parts": [
+   "infer",
+   "search"
+  ]
+ }
+}

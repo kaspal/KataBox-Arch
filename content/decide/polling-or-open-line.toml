@@ -1,0 +1,50 @@
+id = "polling-or-open-line"
+number = 10
+title = "Polling or an open connection?"
+title_es = "¿Sondeo o conexión abierta?"
+title_pt = "Polling ou conexão aberta?"
+intro = "A screen can ask again and again, or keep a connection open and be told. Polling is simple, and any server can answer it. An open connection is faster, but every screen holds a place on a server."
+intro_es = "Una pantalla puede preguntar una y otra vez, o mantener abierta una conexión y recibir los avisos. El sondeo es sencillo y lo contesta cualquier servidor. Una conexión abierta es más rápida, pero cada pantalla ocupa un sitio en un servidor."
+intro_pt = "Uma tela pode perguntar várias vezes, ou manter uma conexão aberta e ser avisada. Polling é simples, e qualquer servidor responde. Uma conexão aberta é mais rápida, mas cada tela ocupa um lugar em um servidor."
+start = "late"
+
+[[question]]
+id = "late"
+text = "How late may the news be?"
+text_es = "¿Cuánto puede tardar la noticia?"
+text_pt = "Quanto a novidade pode atrasar?"
+options = [
+  { label = "A minute or more is fine", label_es = "Un minuto o más está bien", label_pt = "Um minuto ou mais está bom", next = "closed", why = "Then nothing has to stay open.", why_es = "Entonces nada tiene que quedarse abierto.", why_pt = "Então nada precisa ficar aberto." },
+  { label = "It must be there within about a second", label_es = "Debe estar en un segundo, más o menos", label_pt = "Precisa chegar em cerca de um segundo", next = "ways", why = "Asking every second would be mostly empty answers. The server should speak first.", why_es = "Preguntar cada segundo daría casi solo respuestas vacías. Es mejor que hable primero el servidor.", why_pt = "Perguntar a cada segundo daria quase só respostas vazias. É melhor que o servidor fale primeiro." },
+]
+
+[[question]]
+id = "closed"
+text = "Should people hear of it when the app is closed?"
+text_es = "¿Deben enterarse con la aplicación cerrada?"
+text_pt = "As pessoas devem saber com o aplicativo fechado?"
+options = [
+  { label = "Yes, on their phone", label_es = "Sí, en su móvil", label_pt = "Sim, no celular", result = "external", why = "Neither: a push notification goes through the service of the phone's maker, which keeps its own connection. Nobody promises when it arrives, or that it does.", why_es = "Ninguna de las dos: una notificación pasa por el servicio del fabricante del móvil, que ya mantiene su conexión. Nadie promete cuándo llega, ni que llegue.", why_pt = "Nenhuma das duas: uma notificação passa pelo serviço do fabricante do celular, que já mantém a própria conexão. Ninguém promete quando ela chega, nem que chegue." },
+  { label = "No, only while they look", label_es = "No, solo mientras miran", label_pt = "Não, só enquanto olham", next = "often", why = "How often something changes decides how often to ask.", why_es = "Cada cuánto cambia algo decide cada cuánto preguntar.", why_pt = "A frequência das mudanças decide a frequência das perguntas." },
+]
+
+[[question]]
+id = "often"
+text = "How often does something change?"
+text_es = "¿Cada cuánto cambia algo?"
+text_pt = "Com que frequência algo muda?"
+options = [
+  { label = "Every few minutes", label_es = "Cada pocos minutos", label_pt = "A cada poucos minutos", result = "app", why = "Polling: ask every half minute. A restarted server goes unnoticed, because the next question goes to another. With very many screens the empty answers become most of the work: keep the answer in a cache.", why_es = "Sondeo: pregunta cada medio minuto. Si un servidor se reinicia nadie lo nota, porque la siguiente pregunta va a otro. Con muchísimas pantallas, las respuestas vacías son casi todo el trabajo: guarda la respuesta en una caché.", why_pt = "Polling: pergunte a cada meio minuto. Se um servidor reinicia ninguém percebe, porque a próxima pergunta vai para outro. Com muitas telas, as respostas vazias viram quase todo o trabalho: guarde a resposta em um cache." },
+  { label = "Once a day or less", label_es = "Una vez al día o menos", label_pt = "Uma vez por dia ou menos", result = "app", why = "Neither: load it when the page opens. A page left open for days shows old data.", why_es = "Ninguna de las dos: cárgalo al abrir la página. Una página abierta varios días muestra datos antiguos.", why_pt = "Nenhuma das duas: carregue ao abrir a página. Uma página aberta por dias mostra dados antigos." },
+]
+
+[[question]]
+id = "ways"
+text = "Who has something to say?"
+text_es = "¿Quién tiene algo que decir?"
+text_pt = "Quem tem algo a dizer?"
+options = [
+  { label = "Only the server", label_es = "Solo el servidor", label_pt = "Só o servidor", result = "app", why = "Server-sent events: one ordinary request whose answer never ends. Browsers connect again by themselves. Every screen still holds a connection.", why_es = "Eventos enviados por el servidor (SSE): una petición normal cuya respuesta no termina. El navegador vuelve a conectar solo. Cada pantalla sigue ocupando una conexión.", why_pt = "Eventos enviados pelo servidor (SSE): uma requisição comum cuja resposta não termina. O navegador se reconecta sozinho. Cada tela ainda ocupa uma conexão." },
+  { label = "Both sides, all the time", label_es = "Los dos lados, todo el rato", label_pt = "Os dois lados, o tempo todo", result = "ws", why = "WebSocket: once it is open, a message costs hardly anything in either direction. You must know which server holds whom, and after a restart everybody connects again at once.", why_es = "WebSocket: una vez abierta, un mensaje casi no cuesta en ningún sentido. Tienes que saber qué servidor tiene a quién, y tras un reinicio todos vuelven a conectar a la vez.", why_pt = "WebSocket: depois de aberta, uma mensagem quase não custa em nenhum sentido. Você precisa saber qual servidor tem quem, e depois de reiniciar todos se reconectam ao mesmo tempo." },
+  { label = "Another company's server, not a screen", label_es = "El servidor de otra empresa, no una pantalla", label_pt = "O servidor de outra empresa, não uma tela", result = "gateway", why = "Neither: a webhook. They call your address when something happens. The same call can come twice, so store it first and then do the work.", why_es = "Ninguna de las dos: un webhook. Ellos llaman a tu dirección cuando pasa algo. La misma llamada puede llegar dos veces, así que guárdala primero y luego haz el trabajo.", why_pt = "Nenhuma das duas: um webhook. Eles chamam o seu endereço quando algo acontece. A mesma chamada pode chegar duas vezes, então guarde primeiro e depois faça o trabalho." },
+]

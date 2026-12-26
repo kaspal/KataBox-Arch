@@ -1,0 +1,283 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    0
+   ],
+   "people": 6,
+   "name": {
+    "en": "Families",
+    "es": "Familias"
+   }
+  },
+  "robot": {
+   "kind": "client",
+   "at": [
+    8.2,
+    0
+   ],
+   "gl": "device",
+   "name": {
+    "en": "Robot",
+    "es": "Robot"
+   }
+  },
+  "gap": {
+   "kind": "slot",
+   "at": [
+    4.2,
+    0
+   ],
+   "tap": false,
+   "name": {
+    "en": "Empty place",
+    "es": "Hueco"
+   }
+  },
+  "cdn": {
+   "kind": "cdn",
+   "at": [
+    4.2,
+    0
+   ]
+  },
+  "limit": {
+   "kind": "ratelimit",
+   "at": [
+    4.2,
+    0
+   ]
+  },
+  "lb": {
+   "kind": "lb",
+   "at": [
+    4.2,
+    0
+   ]
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    4.2,
+    3.8
+   ],
+   "name": {
+    "en": "Theatre",
+    "es": "Teatro"
+   }
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    8,
+    3.8
+   ],
+   "name": {
+    "en": "Seats",
+    "es": "Asientos"
+   }
+  }
+ },
+ "wires": {
+  "users-gap": [],
+  "robot-gap": [],
+  "gap-app": [],
+  "app-db": [],
+  "users-cdn": [],
+  "robot-cdn": [],
+  "users-limit": [],
+  "robot-limit": [],
+  "users-lb": [],
+  "robot-lb": [],
+  "cdn-app": [],
+  "limit-app": [],
+  "lb-app": []
+ },
+ "states": {
+  "ask": {
+   "show": [
+    "users",
+    "robot",
+    "gap",
+    "app",
+    "db"
+   ],
+   "wires": [
+    "users-gap",
+    "robot-gap",
+    "gap-app",
+    "app-db"
+   ],
+   "parts": {
+    "db": "hot"
+   },
+   "flows": [
+    "users-gap 100",
+    "users-gap 200 fail",
+    "robot-gap 6000 ask",
+    "gap-app 6300 ask",
+    "app-db 2000 ask slow"
+   ],
+   "queues": {
+    "db": 6
+   },
+   "calls": [
+    {
+     "at": "robot",
+     "t": {
+      "en": "me, me, me",
+      "es": "yo, yo, yo"
+     },
+     "c": "bad"
+    },
+    {
+     "at": "users",
+     "t": {
+      "en": "no answer",
+      "es": "sin respuesta"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "cdn": {
+   "show": [
+    "users",
+    "robot",
+    "cdn",
+    "app",
+    "db"
+   ],
+   "wires": [
+    "users-cdn",
+    "robot-cdn",
+    "cdn-app",
+    "app-db"
+   ],
+   "parts": {
+    "db": "hot",
+    "cdn": "new"
+   },
+   "flows": [
+    "users-cdn 100",
+    "users-cdn 200 fail",
+    "robot-cdn 6000 ask",
+    "cdn-app 6300 ask",
+    "app-db 2000 ask slow"
+   ],
+   "queues": {
+    "db": 6
+   },
+   "calls": [
+    {
+     "at": "cdn",
+     "t": {
+      "en": "I may not keep it",
+      "es": "no puedo guardarlo"
+     },
+     "c": "warn"
+    },
+    {
+     "at": "db",
+     "t": {
+      "en": "no time",
+      "es": "sin tiempo"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "lb": {
+   "show": [
+    "users",
+    "robot",
+    "lb",
+    "app",
+    "db"
+   ],
+   "wires": [
+    "users-lb",
+    "robot-lb",
+    "lb-app",
+    "app-db"
+   ],
+   "parts": {
+    "db": "hot",
+    "lb": "new"
+   },
+   "flows": [
+    "users-lb 100",
+    "users-lb 200 fail",
+    "robot-lb 6000 ask",
+    "lb-app 6300 ask",
+    "app-db 2000 ask slow"
+   ],
+   "queues": {
+    "db": 6
+   },
+   "calls": [
+    {
+     "at": "lb",
+     "t": {
+      "en": "I take everyone",
+      "es": "dejo pasar a todos"
+     },
+     "c": "warn"
+    },
+    {
+     "at": "db",
+     "t": {
+      "en": "no time",
+      "es": "sin tiempo"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "limit": {
+   "show": [
+    "users",
+    "robot",
+    "limit",
+    "app",
+    "db"
+   ],
+   "wires": [
+    "users-limit",
+    "robot-limit",
+    "limit-app",
+    "app-db"
+   ],
+   "parts": {
+    "limit": "new"
+   },
+   "flows": [
+    "users-limit 300",
+    "robot-limit 5",
+    "robot-limit 6000 fail",
+    "limit-app 305",
+    "app-db 305"
+   ],
+   "calls": [
+    {
+     "at": "limit",
+     "t": {
+      "en": "5 a second each",
+      "es": "5 por segundo"
+     },
+     "c": "ok"
+    },
+    {
+     "at": "db",
+     "t": {
+      "en": "time again",
+      "es": "ya respiro"
+     },
+     "c": "ok"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,133 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    3.6
+   ],
+   "people": 6,
+   "name": {
+    "en": "At the gate",
+    "es": "En la puerta"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.6,
+    3.6
+   ],
+   "name": {
+    "en": "Ticket check",
+    "es": "Control"
+   }
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    7.2,
+    3.6
+   ],
+   "name": {
+    "en": "Tickets",
+    "es": "Entradas"
+   }
+  }
+ },
+ "wires": {
+  "users-app": [],
+  "app-db": []
+ },
+ "states": {
+  "look": {
+   "flows": [
+    "users-app 300",
+    "app-db 300"
+   ]
+  },
+  "found": {
+   "parts": {
+    "db": "hot"
+   },
+   "flows": [
+    "users-app 300",
+    "app-db 300"
+   ],
+   "calls": [
+    {
+     "at": "db",
+     "t": {
+      "en": "unused? take both",
+      "es": "¿sin usar? los dos"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "servers": {
+   "parts": {
+    "db": "hot",
+    "app": {
+     "mood": "new",
+     "name": {
+      "en": "6 servers",
+      "es": "6 servidores"
+     }
+    }
+   },
+   "flows": [
+    "users-app 300",
+    "app-db 300"
+   ],
+   "calls": [
+    {
+     "at": "db",
+     "t": {
+      "en": "still both",
+      "es": "siguen los dos"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "fast": {
+   "parts": {
+    "db": "new"
+   },
+   "flows": [
+    "users-app 300",
+    "app-db 300"
+   ],
+   "calls": [
+    {
+     "at": "db",
+     "t": {
+      "en": "a shorter gap",
+      "es": "un hueco menor"
+     },
+     "c": "warn"
+    }
+   ]
+  },
+  "once": {
+   "parts": {
+    "db": "new"
+   },
+   "flows": [
+    "users-app 300",
+    "app-db 300"
+   ],
+   "calls": [
+    {
+     "at": "db",
+     "t": {
+      "en": "only the first",
+      "es": "solo la primera"
+     },
+     "c": "ok"
+    }
+   ]
+  }
+ }
+}

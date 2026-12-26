@@ -1,0 +1,489 @@
+{
+ "version": 1,
+ "minutes": 5,
+ "chip": "consensus",
+ "title": {
+  "en": "Five servers, one answer",
+  "es": "Cinco servidores, una respuesta"
+ },
+ "line": {
+  "en": "How machines agree while some of them are gone",
+  "es": "Cómo se ponen de acuerdo aunque falten algunas máquinas"
+ },
+ "facts": {
+  "lose3": {
+   "sum": "floor((3 - 1) / 2)"
+  },
+  "lose4": {
+   "sum": "floor((4 - 1) / 2)"
+  },
+  "lose5": {
+   "sum": "floor((5 - 1) / 2)"
+  }
+ },
+ "given": {
+  "4": "a group of four",
+  "5": "a group of five"
+ },
+ "steps": [
+  {
+   "id": "both",
+   "scene": "both",
+   "title": {
+    "en": "Two green lights on one track",
+    "es": "Dos luces verdes en una vía"
+   },
+   "body": {
+    "en": "Two trains want to enter the same single track. Two servers guard it, and the link between them breaks. Each thinks the other is dead, and both say green.",
+    "es": "Dos trenes quieren entrar en la misma vía única. La vigilan dos servidores, y su conexión se rompe. Cada uno cree que el otro ha muerto, y los dos dan verde."
+   },
+   "tip": {
+    "en": "Two leaders at once is called split brain.",
+    "es": "Tener dos jefes a la vez se llama split brain."
+   },
+   "short": {
+    "en": "two trains, one track",
+    "es": "dos trenes, una vía"
+   }
+  },
+  {
+   "id": "vote",
+   "scene": "vote",
+   "title": {
+    "en": "Five vote, and three are enough",
+    "es": "Votan cinco, y bastan tres"
+   },
+   "body": {
+    "en": "Now five servers guard the track, and they choose a leader. More than half must agree. Two groups of three cannot exist among five, so there is never a second winner.",
+    "es": "Ahora vigilan cinco servidores y eligen quién dirige. Debe estar de acuerdo más de la mitad. Entre cinco no caben dos grupos de tres: nunca hay dos ganadores."
+   },
+   "short": {
+    "en": "let five vote",
+    "es": "que voten cinco"
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Votes for A",
+      "es": "Votos para A"
+     },
+     "text": {
+      "en": "3 of 5",
+      "es": "3 de 5"
+     },
+     "source": "counted on screen",
+     "tone": "ok"
+    }
+   ]
+  },
+  {
+   "id": "write",
+   "scene": "write",
+   "title": {
+    "en": "Green only after three notes",
+    "es": "Verde solo tras tres notas"
+   },
+   "body": {
+    "en": "A driver asks for the track. Leader A sends the decision to all and waits until three, itself included, have written it down. E is slow, and nobody has to wait for it.",
+    "es": "Un tren pide la vía. A, que dirige, envía la decisión a todos y espera a que tres la anoten, contándose a sí mismo. E va lento, y nadie tiene que esperarlo."
+   },
+   "tip": {
+    "en": "The price: each decision needs a trip to other servers.",
+    "es": "El precio: cada decisión necesita un viaje a otros servidores."
+   },
+   "short": {
+    "en": "one decision",
+    "es": "una decisión"
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Written down by",
+      "es": "Anotado por"
+     },
+     "text": {
+      "en": "3 of 5",
+      "es": "3 de 5"
+     },
+     "source": "counted on screen",
+     "tone": "ok"
+    }
+   ]
+  },
+  {
+   "id": "gone",
+   "scene": "gone",
+   "title": {
+    "en": "Two are gone, the trains still run",
+    "es": "Faltan dos y los trenes siguen"
+   },
+   "body": {
+    "en": "A and B lose power, and A was the leader. The other three notice the silence and vote for D. Any decision that three had noted is known to at least one of them.",
+    "es": "A y B se quedan sin luz, y A dirigía. Los otros tres notan el silencio y votan por D. Lo que tres habían anotado lo sabe al menos uno de ellos."
+   },
+   "short": {
+    "en": "lose two servers",
+    "es": "perder dos"
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Still there",
+      "es": "Siguen en pie"
+     },
+     "text": {
+      "en": "3 of 5",
+      "es": "3 de 5"
+     },
+     "source": "counted on screen",
+     "tone": "ok"
+    }
+   ]
+  },
+  {
+   "id": "stop",
+   "scene": "stop",
+   "ask": "third",
+   "title": {
+    "en": "And if a third one falls?",
+    "es": "¿Y si cae un tercero?"
+   },
+   "body": {
+    "en": "C fails as well. D and E are healthy and can talk to each other. A driver asks for the track. What should the two do?",
+    "es": "También cae C. D y E están sanos y pueden hablar entre sí. Un tren pide la vía. ¿Qué deben hacer los dos?"
+   },
+   "short": {
+    "en": "lose a third one",
+    "es": "perder el tercero"
+   },
+   "predict": {
+    "options": [
+     {
+      "en": "Decide: two of two agree",
+      "es": "Decidir: están de acuerdo los dos"
+     },
+     {
+      "en": "Let D decide, it is the leader",
+      "es": "Que decida D, que dirige"
+     },
+     {
+      "en": "Stop and keep the light red",
+      "es": "Parar y dejar la luz en rojo"
+     }
+    ],
+    "answer": 2,
+    "after": {
+     "en": "Two are not more than half of five. For all they know, the other three are alive behind a broken cable and have just said green. So the light stays red.",
+     "es": "Dos no son más de la mitad de cinco. Quizá los otros tres viven detrás de un cable roto y acaban de dar verde. Por eso la luz sigue en rojo."
+    }
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Still there",
+      "es": "Siguen en pie"
+     },
+     "text": {
+      "en": "2 of 5",
+      "es": "2 de 5"
+     },
+     "source": "counted on screen",
+     "tone": "bad"
+    }
+   ]
+  },
+  {
+   "id": "split",
+   "scene": "split",
+   "title": {
+    "en": "The cable breaks again",
+    "es": "El cable se rompe otra vez"
+   },
+   "body": {
+    "en": "All five are alive, but A and B are cut off from the rest. A finds only two votes and says red. The other three choose D and go on. There is one green light, not two.",
+    "es": "Los cinco viven, pero A y B quedan separados del resto. A solo reúne dos votos y da rojo. Los otros tres eligen a D y siguen. Hay una luz verde, no dos."
+   },
+   "short": {
+    "en": "cut the network",
+    "es": "cortar la red"
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Side of A",
+      "es": "Lado de A"
+     },
+     "text": {
+      "en": "2 of 5",
+      "es": "2 de 5"
+     },
+     "source": "counted on screen",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Side of D",
+      "es": "Lado de D"
+     },
+     "text": {
+      "en": "3 of 5",
+      "es": "3 de 5"
+     },
+     "source": "counted on screen",
+     "tone": "ok"
+    }
+   ]
+  },
+  {
+   "id": "old",
+   "scene": "old",
+   "title": {
+    "en": "The leader who slept",
+    "es": "Quien dirigía se durmió"
+   },
+   "body": {
+    "en": "A froze for a moment, and the others chose D. Now A wakes up and still gives orders. Every leader has a number, and the servers refuse orders with an older one.",
+    "es": "A se quedó congelado un momento y los demás eligieron a D. Ahora A despierta y sigue dando órdenes. Cada jefe tiene un número, y los servidores rechazan los anteriores."
+   },
+   "tip": {
+    "en": "Whatever the leader controls, such as a database, should check that number too.",
+    "es": "Lo que controla el jefe, como una base de datos, también debería mirar ese número."
+   },
+   "short": {
+    "en": "an old leader",
+    "es": "un jefe antiguo"
+   }
+  },
+  {
+   "id": "four",
+   "scene": "four",
+   "title": {
+    "en": "A fourth server buys nothing",
+    "es": "Un cuarto servidor no aporta nada"
+   },
+   "body": {
+    "en": "More than half of four is three. So four servers survive one loss, just like three. And if they split into two and two, both sides stop.",
+    "es": "Más de la mitad de cuatro son tres. Cuatro servidores aguantan una pérdida, igual que tres. Y si se parten en dos y dos, los dos lados paran."
+   },
+   "tip": {
+    "en": "Use three or five, and only for small, important facts: who leads, who holds a lock.",
+    "es": "Usa tres o cinco, y solo para datos pequeños e importantes: quién dirige, quién tiene la llave."
+   },
+   "short": {
+    "en": "why not four",
+    "es": "por qué no cuatro"
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Of 3, may fail",
+      "es": "Fallos con 3"
+     },
+     "from": "lose3",
+     "tone": "note"
+    },
+    {
+     "label": {
+      "en": "Of 4, may fail",
+      "es": "Fallos con 4"
+     },
+     "from": "lose4",
+     "tone": "warn"
+    },
+    {
+     "label": {
+      "en": "Of 5, may fail",
+      "es": "Fallos con 5"
+     },
+     "from": "lose5",
+     "tone": "note"
+    }
+   ]
+  }
+ ],
+ "sheet": {
+  "scene": "split",
+  "idea": {
+   "en": "A decision counts when more than half have written it down. Any smaller group must stop.",
+   "es": "Una decisión vale cuando la anota más de la mitad. Cualquier grupo menor debe parar."
+  },
+  "ideaStep": "vote",
+  "numbers": [
+   {
+    "n": "lose3",
+    "t": {
+     "en": "Servers that a group of 3 can lose",
+     "es": "Servidores que puede perder un grupo de 3"
+    },
+    "step": "four"
+   },
+   {
+    "n": "lose5",
+    "t": {
+     "en": "Servers that a group of 5 can lose",
+     "es": "Servidores que puede perder un grupo de 5"
+    },
+    "step": "gone"
+   }
+  ],
+  "good": [
+   {
+    "en": "Choosing one leader for a job",
+    "es": "Elegir un solo jefe para una tarea"
+   },
+   {
+    "en": "A lock that only one may hold",
+    "es": "Una llave que solo puede tener uno"
+   },
+   {
+    "en": "Settings that must be the same everywhere",
+    "es": "Ajustes que deben ser iguales en todas partes"
+   }
+  ],
+  "bad": [
+   {
+    "en": "Large amounts of data",
+    "es": "Grandes cantidades de datos"
+   },
+   {
+    "en": "Likes and visits, where nobody has to agree",
+    "es": "Me gusta y visitas, donde no hace falta acuerdo"
+   }
+  ],
+  "watch": [
+   {
+    "t": {
+     "en": "All servers in one building. One power cut takes the majority.",
+     "es": "Todos los servidores en un edificio. Un apagón se lleva la mayoría."
+    },
+    "step": "stop"
+   },
+   {
+    "t": {
+     "en": "A leader that wakes up late and still writes. Check its number.",
+     "es": "Un jefe que despierta tarde y sigue escribiendo. Mira su número."
+    },
+    "step": "old"
+   }
+  ],
+  "parts": [
+   "coord"
+  ],
+  "lessons": [
+   "fresh-or-available",
+   "replicas",
+   "scheduled-jobs"
+  ],
+  "topics": []
+ },
+ "quiz": [
+  {
+   "q": {
+    "en": "Seven servers vote. How many may fail before the group has to stop?",
+    "es": "Votan siete servidores. ¿Cuántos pueden faltar sin que el grupo pare?"
+   },
+   "o": [
+    {
+     "en": "One",
+     "es": "Uno"
+    },
+    {
+     "en": "Three",
+     "es": "Tres"
+    },
+    {
+     "en": "Four",
+     "es": "Cuatro"
+    },
+    {
+     "en": "Six",
+     "es": "Seis"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "More than half of seven is four. With three gone, exactly four are left.",
+    "es": "Más de la mitad de siete son cuatro. Si faltan tres, quedan justo cuatro."
+   }
+  },
+  {
+   "q": {
+    "en": "Five servers stand in two buildings, three in one and two in the other. The larger building burns down. What now?",
+    "es": "Hay cinco servidores en dos edificios: tres en uno y dos en el otro. Arde el grande. ¿Y ahora?"
+   },
+   "o": [
+    {
+     "en": "The two that are left cannot decide anything",
+     "es": "Los dos que quedan no pueden decidir nada"
+    },
+    {
+     "en": "The two that are left become the new majority",
+     "es": "Los dos que quedan son la nueva mayoría"
+    },
+    {
+     "en": "One of the two votes twice",
+     "es": "Uno de los dos vota dos veces"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "They still need three of five. A third building would have saved the group.",
+    "es": "Siguen necesitando tres de cinco. Un tercer edificio habría salvado al grupo."
+   }
+  },
+  {
+   "q": {
+    "en": "Why does the leader not wait for all five to write a decision down?",
+    "es": "¿Por qué quien dirige no espera a que los cinco anoten la decisión?"
+   },
+   "o": [
+    {
+     "en": "Because the leader may decide alone",
+     "es": "Porque puede decidir por su cuenta"
+    },
+    {
+     "en": "Because the slow ones will vote against it",
+     "es": "Porque los lentos votarán en contra"
+    },
+    {
+     "en": "Because one dead server would stop everything",
+     "es": "Porque un servidor caído lo pararía todo"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "Three are enough to remember it. The others catch up later.",
+    "es": "Bastan tres para recordarla. Los demás se ponen al día después."
+   }
+  },
+  {
+   "q": {
+    "en": "Which job should not go through such a vote?",
+    "es": "¿Qué tarea no debería pasar por una votación así?"
+   },
+   "o": [
+    {
+     "en": "Choosing the main database",
+     "es": "Elegir la base de datos principal"
+    },
+    {
+     "en": "Counting every visit to a page",
+     "es": "Contar cada visita a una página"
+    },
+    {
+     "en": "Holding the only key to a file",
+     "es": "Guardar la única llave de un archivo"
+    },
+    {
+     "en": "Deciding who sends the monthly bills",
+     "es": "Decidir quién envía las facturas del mes"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "It happens all the time and harms nobody if it is slightly wrong. Every vote costs a trip.",
+    "es": "Pasa sin parar, y un pequeño error no daña a nadie. Cada votación cuesta un viaje."
+   }
+  }
+ ]
+}

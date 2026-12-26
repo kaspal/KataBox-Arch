@@ -1,0 +1,377 @@
+{
+ "version": 1,
+ "title": {
+  "en": "A camera on the reef",
+  "es": "Una cámara en el arrecife"
+ },
+ "line": {
+  "en": "Live under water every Friday, with a chat next to it",
+  "es": "En directo bajo el agua cada viernes, con un chat al lado"
+ },
+ "facts": {
+  "piece": {
+   "arch": "content/estimation/video-streaming.toml",
+   "quote": "segment_mb = 2 }",
+   "v": 2000000,
+   "as": "bytes"
+  },
+  "out": {
+   "arch": "docs/calibration.md",
+   "quote": "| `object.cost.meter.gb_out` | 0.09 |",
+   "v": 0.09,
+   "as": "usd"
+  },
+  "near": {
+   "arch": "content/problems/de-geo-tiles/statement.md",
+   "quote": "$0.085 per GB",
+   "v": 0.085,
+   "as": "usd"
+  },
+  "perm": {
+   "arch": "content/problems/de-geo-tiles/statement.md",
+   "quote": "A CDN costs $1 per million requests",
+   "v": 1,
+   "as": "usd"
+  },
+  "send1": {
+   "sum": "100 * 900 * num.seconds-per-month / 604800 * piece / 1000000000 * out",
+   "as": "usd"
+  },
+  "send2": {
+   "sum": "10000 * 900 * num.seconds-per-month / 604800 * (piece / 1000000000 * near + perm / 1000000)",
+   "as": "usd"
+  },
+  "send3": {
+   "sum": "100000 * 900 * num.seconds-per-month / 604800 * (piece / 1000000000 * near + perm / 1000000)",
+   "as": "usd"
+  },
+  "send4": {
+   "sum": "1000000 * 900 * num.seconds-per-month / 604800 * (piece / 1000000000 * near + perm / 1000000)",
+   "as": "usd"
+  },
+  "send5": {
+   "sum": "10000000 * 900 * num.seconds-per-month / 604800 * (piece / 1000000000 * near + perm / 1000000)",
+   "as": "usd"
+  },
+  "all1": {
+   "sum": "s1.cost + send1",
+   "as": "usd"
+  },
+  "all2": {
+   "sum": "s2.cost - s2.cdn.cost - s2.films.cost + send2",
+   "as": "usd"
+  },
+  "all3": {
+   "sum": "s3.cost - s3.cdn.cost - s3.films.cost + send3",
+   "as": "usd"
+  },
+  "all4": {
+   "sum": "s4.cost - s4.cdn.cost - s4.films.cost + send4",
+   "as": "usd"
+  },
+  "all5": {
+   "sum": "s5.cost - s5.cdn.cost - s5.films.cost + send5",
+   "as": "usd"
+  },
+  "each": {
+   "sum": "send5 / 10000000",
+   "as": "usd"
+  },
+  "outside": {
+   "sum": "1000000 - 2 * 100000",
+   "as": "n"
+  },
+  "held": {
+   "sum": "2 * 100000",
+   "as": "n"
+  },
+  "box5": {
+   "sum": "s5.cost - s5.cdn.cost - s5.films.cost",
+   "as": "usd"
+  },
+  "burst": {
+   "sum": "burst5.films.rps / s5.films.rps",
+   "as": "x"
+  }
+ },
+ "given": {
+  "3": "machines of size 2: encoder, server, database",
+  "4": "seconds of a piece",
+  "6": "encoder, server, database, balancer, 2 gateways",
+  "24": "gateways in the run s4",
+  "30": "balancer, encoder, 2 servers, 2 databases, 24 gateways",
+  "120": "gateways in the run s5",
+  "131": "balancer, 2 encoders, 6 servers, 2 databases, 120 gateways"
+ },
+ "notes": "Cost a month = machines from the run (without its CDN and storage, which count a month of non-stop show) + the pieces sent in one hour a week at Arch's prices for the CDN. List prices; large customers pay less. The storage of an hour of film is left out: it is less than a dollar.",
+ "sizes": [
+  {
+   "at": "100",
+   "scene": "one",
+   "title": {
+    "en": "One machine by the sea",
+    "es": "Una máquina junto al mar"
+   },
+   "body": {
+    "en": "Every Friday a camera shows a reef for an hour. A machine cuts the film into pieces of 4 s and hands them out. With a hundred viewers it is {s1.b.busy} busy.",
+    "es": "Cada viernes una cámara enseña un arrecife durante una hora. Una máquina corta el vídeo en trozos de 4 s y los reparte. Con cien personas está ocupada al {s1.b.busy}."
+   },
+   "tip": {
+    "en": "Live here means some seconds late. A piece must be finished before anybody can fetch it.",
+    "es": "«En directo» es aquí unos segundos tarde: un trozo debe estar acabado para poder pedirlo."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Pieces, peak",
+      "es": "Trozos, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s1.rps} / s",
+      "es": "{s1.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "1",
+      "es": "1"
+     },
+     "source": "counted in the design: one server"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "all1",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "at": "10K",
+   "scene": "cdn",
+   "title": {
+    "en": "The octopus gets famous",
+    "es": "El pulpo se hace famoso"
+   },
+   "body": {
+    "en": "One machine would lose {old2.errors} of the pieces. Now an encoder makes them, a storage keeps them, and a CDN hands them out near the viewers. Phones ask every 4 s what is new in the chat.",
+    "es": "Una máquina perdería el {old2.errors} de los trozos. Ahora un codificador los hace, un almacén los guarda y una CDN los reparte. Los móviles preguntan cada 4 s qué hay en el chat."
+   },
+   "tip": {
+    "en": "What can wait: open lines for the chat. One server can still answer all the questions.",
+    "es": "Lo que puede esperar: líneas abiertas para el chat. Un servidor puede con todas las preguntas."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Pieces, peak",
+      "es": "Trozos, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s2.cdn.rps} / s",
+      "es": "{s2.cdn.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "3",
+      "es": "3"
+     },
+     "source": "counted in the design: encoder, server, database; storage and CDN are rented"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "all2",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "at": "100K",
+   "scene": "lines",
+   "title": {
+    "en": "The film runs, the chat is stuck",
+    "es": "El vídeo va, el chat se atasca"
+   },
+   "body": {
+    "en": "The CDN does not notice the crowd. But {old3.ask.errors} of the questions to the chat fail, and most would have heard “nothing new”. Now each phone keeps a line open, and the chat calls.",
+    "es": "La CDN no nota el gentío. Pero falla el {old3.ask.errors} de las preguntas al chat, y casi todas traían «nada nuevo». Ahora cada móvil deja una línea abierta y el chat avisa."
+   },
+   "tip": {
+    "en": "Keep film and chat apart. When one of them has trouble, people still have the other.",
+    "es": "Separa el vídeo del chat. Si uno tiene problemas, a la gente le queda el otro."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Pieces, peak",
+      "es": "Trozos, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s3.cdn.rps} / s",
+      "es": "{s3.cdn.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "6",
+      "es": "6"
+     },
+     "source": "counted in the design: encoder, server, database, balancer, 2 gateways; storage and CDN are rented"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "all3",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "at": "1M",
+   "scene": "bundles",
+   "title": {
+    "en": "A whale swims by",
+    "es": "Pasa una ballena"
+   },
+   "body": {
+    "en": "Ten gateways could hold a million lines. But they also send every message on, so there are 24. Then a whale comes, and all write. Messages arrive {whale4.chat.p50} late. In one bundle a second, they are on time.",
+    "es": "Un millón de líneas caben en diez pasarelas. Pero también reparten cada mensaje: por eso hay 24. Pasa una ballena, todos escriben y los mensajes llegan {whale4.chat.p50} tarde. En un paquete por segundo, a tiempo."
+   },
+   "tip": {
+    "en": "Nobody can read a thousand lines a second. Show each viewer a few, and nobody will miss the rest.",
+    "es": "Nadie lee mil líneas por segundo. Enseña unas pocas a cada persona; el resto no se echa de menos."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Pieces, peak",
+      "es": "Trozos, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s4.cdn.rps} / s",
+      "es": "{s4.cdn.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "30",
+      "es": "30"
+     },
+     "source": "counted in the design: balancer, encoder, 2 servers, 2 databases, 24 gateways; storage and CDN are rented"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "all4",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "at": "10M",
+   "scene": "many",
+   "title": {
+    "en": "Everybody wants the newest piece",
+    "es": "Todos quieren el trozo más nuevo"
+   },
+   "body": {
+    "en": "Every 4 s a new piece appears, and all ask before the CDN has it: {burst5.films.rps} requests a second reach the storage. Now one asks and the rest wait a blink: {s5.films.rps}.",
+    "es": "Cada 4 s sale un trozo nuevo y todos lo piden antes de que la CDN lo tenga: {burst5.films.rps} peticiones por segundo al almacén. Ahora pide uno y el resto espera un instante: {s5.films.rps}."
+   },
+   "tip": {
+    "en": "One viewer costs {each} a month, nearly all of it for sending. The machines are only {box5} of the bill.",
+    "es": "Cada persona cuesta {each} al mes, casi todo por enviar. Las máquinas son solo {box5} de la factura."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Pieces, peak",
+      "es": "Trozos, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{=s5.cdn.rps / 1000000|n}M / s",
+      "es": "{=s5.cdn.rps / 1000000|n}M / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "131",
+      "es": "131"
+     },
+     "source": "counted in the design: balancer, 2 encoders, 6 servers, 2 databases, 120 gateways; storage and CDN are rented"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "all5",
+     "tone": "note"
+    }
+   ]
+  }
+ ],
+ "links": {
+  "lessons": [
+   "live-updates",
+   "closer-to-people",
+   "video-library"
+  ],
+  "practice": [
+   "cache-stampede",
+   "open-lines",
+   "reconnect-storm"
+  ],
+  "parts": [
+   "cdn",
+   "ws",
+   "media"
+  ],
+  "guides": [
+   "polling-or-open-line"
+  ],
+  "topics": [
+   "sliding-window"
+  ]
+ }
+}

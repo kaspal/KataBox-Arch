@@ -1,0 +1,21 @@
+{
+  "parts": {
+    "nilo": { "kind": "client", "at": [0, 0], "name": { "en": "Nilo", "es": "Nilo" } },
+    "page": { "kind": "queue", "f": "slab", "at": [4.4, 0], "name": { "en": "On the tablet", "es": "En la tableta" }, "tap": false },
+    "kids": { "kind": "client", "at": [0, 0], "name": { "en": "Children", "es": "Niños" } },
+    "app": { "kind": "app", "at": [4.4, 3.9], "name": { "en": "Server", "es": "Servidor" } },
+    "model": { "kind": "infer", "at": [0, 3.9], "name": { "en": "4 GPUs", "es": "4 GPU" } },
+    "more": { "kind": "infer", "at": [4.4, 7.8], "name": { "en": "2 more GPUs", "es": "2 GPU más" } }
+  },
+  "wires": { "nilo-page": [], "page-app": [], "kids-app": [[4.4, 0]], "app-model": [], "app-more": [] },
+  "states": {
+    "blank": { "show": ["nilo", "page", "app", "model"], "parts": { "nilo": { "people": 1 }, "page": { "items": 0 }, "model": { "name": { "en": "Model", "es": "Modelo" } } }, "flows": [{ "trip": ["nilo", "page", "app", "model", "app", "page", "nilo"], "stay": { "page": 0.1, "app": 0.1, "model": 3.5 }, "rest": 0.5 }], "calls": [{ "at": "page", "t": { "en": "still blank", "es": "aún en blanco" }, "c": "bad" }] },
+    "hold": { "show": ["nilo", "page", "app", "model"], "parts": { "nilo": { "people": 1 }, "page": { "items": 0 }, "model": { "name": { "en": "Model", "es": "Modelo" } } }, "flows": ["app-model 80 copy back"], "calls": [{ "at": "app", "t": { "en": "waits for the end", "es": "espera al final" }, "c": "warn" }] },
+    "ready": { "show": ["nilo", "page", "app", "model"], "parts": { "nilo": { "people": 1 }, "page": { "items": 1 }, "model": { "name": { "en": "Model", "es": "Modelo" } } }, "flows": ["app-model 80 copy back"], "calls": [{ "at": "app", "t": { "en": "passes each on", "es": "pasa cada trozo" }, "c": "note" }] },
+    "stream": { "show": ["nilo", "page", "app", "model"], "parts": { "nilo": { "people": 1 }, "page": { "items": 5 }, "model": { "name": { "en": "Model", "es": "Modelo" } } }, "flows": ["app-model 80 copy back", "page-app 80 copy back"], "calls": [{ "at": "page", "t": { "en": "Once upon a", "es": "Érase una vez" }, "c": "ok" }] },
+    "bed": { "show": ["kids", "app", "model"], "parts": { "kids": { "people": 9 }, "model": "hot" }, "flows": ["kids-app 20 ask", "app-model 20 ask", "app-model 80 copy back", "kids-app 80 copy back"], "queues": { "model": 10 }, "calls": [{ "at": "model", "t": { "en": "{bed.model.busy} busy", "es": "{bed.model.busy} ocupadas" }, "c": "bad" }] },
+    "room": { "show": ["kids", "app", "model", "more"], "parts": { "kids": { "people": 9 }, "more": "new" }, "flows": ["kids-app 20 ask", "kids-app 80 copy back", "app-model 60 copy back", "app-more 40 copy back"], "calls": [{ "at": "model", "t": { "en": "room again", "es": "hay sitio" }, "c": "ok" }] },
+    "lines": { "show": ["kids", "app", "model", "more"], "parts": { "kids": { "people": 9 }, "app": "hot" }, "flows": ["kids-app 20 ask", "kids-app 30 copy back slow", "app-model 15 copy back slow", "app-more 10 copy back slow"], "queues": { "app": 10 }, "calls": [{ "at": "app", "t": { "en": "all lines taken", "es": "líneas ocupadas" }, "c": "bad" }, { "at": "model", "t": { "en": "{lines.model.busy} busy", "es": "{lines.model.busy} ocupadas" }, "c": "note" }] },
+    "cut": { "show": ["nilo", "page", "app", "model"], "wires": ["nilo-page", "page-app dash", "app-model"], "parts": { "nilo": { "people": 1 }, "page": { "items": 4 }, "model": { "name": { "en": "Model", "es": "Modelo" } } }, "flows": ["page-app 20 copy back"], "calls": [{ "at": "page", "t": { "en": "I have 1 to 4", "es": "tengo del 1 al 4" }, "c": "note" }, { "at": "app", "t": { "en": "here is 5", "es": "va el 5" }, "c": "ok" }] }
+  }
+}

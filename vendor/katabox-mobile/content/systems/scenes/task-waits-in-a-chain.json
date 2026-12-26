@@ -1,0 +1,114 @@
+{
+ "parts": {
+  "app": {
+   "kind": "app",
+   "at": [
+    0,
+    3.6
+   ],
+   "name": {
+    "en": "Travel app",
+    "es": "App de viajes"
+   }
+  },
+  "ferry": {
+   "kind": "micro",
+   "at": [
+    0,
+    0
+   ],
+   "name": {
+    "en": "Ferry",
+    "es": "Ferri"
+   }
+  },
+  "weather": {
+   "kind": "micro",
+   "at": [
+    3.6,
+    3.6
+   ],
+   "name": {
+    "en": "Weather",
+    "es": "Tiempo"
+   }
+  },
+  "rooms": {
+   "kind": "micro",
+   "at": [
+    0,
+    7.2
+   ],
+   "name": {
+    "en": "Rooms",
+    "es": "Camas"
+   }
+  }
+ },
+ "wires": {
+  "app-ferry": [],
+  "app-weather": [],
+  "app-rooms": []
+ },
+ "states": {
+  "row": {
+   "flows": [
+    {
+     "trip": [
+      "app",
+      "ferry",
+      "app",
+      "weather",
+      "app",
+      "rooms",
+      "app"
+     ],
+     "rest": 0.6
+    }
+   ]
+  },
+  "sum": {
+   "flows": [
+    {
+     "trip": [
+      "app",
+      "ferry",
+      "app",
+      "weather",
+      "app",
+      "rooms",
+      "app"
+     ],
+     "rest": 0.6
+    }
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "{$answer} in a row",
+      "es": "{$answer} en fila"
+     },
+     "c": "warn"
+    }
+   ]
+  },
+  "together": {
+   "flows": [
+    "app-ferry 60",
+    "app-weather 60",
+    "app-rooms 60"
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "{$= trip+work |ms} at once",
+      "es": "{$= trip+work |ms} a la vez"
+     },
+     "c": "ok"
+    }
+   ]
+  }
+ }
+}

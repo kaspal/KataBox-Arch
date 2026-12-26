@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "minutes": 6,
+  "chip": "exactly once",
+  "title": {"en":"Every bottle counts once","es":"Cada botella cuenta una vez"},
+  "line": {"en":"A counter restarts, and three ways to end with the right sum","es":"Un contador que se reinicia y tres formas de acertar la suma"},
+  "facts": {"none":{"v":0,"as":"n","why":"runs/counted-once.json, run tick: the result has no duplicates"}},
+  "given": {
+    "5": "a number in the quiz",
+    "11": "her bottles at the bookmark, an example",
+    "12": "Lena's bottles, an example",
+    "25": "cents for a bottle, an example",
+    "30": "a number in the quiz",
+    "40": "where the bookmark stands, an example",
+    "41": "the next bottle",
+    "47": "the last bottle before the stop"
+  },
+  "notes": "Runs add and tick have the same traffic and the same restart; only the balance differs. Duplicates counts bottles added a second time. The ways with totals and with one transaction, and the bookmark that moves first, are general knowledge and have no cards.",
+  "steps": [
+    {
+      "id": "bottle",
+      "scene": "bottle",
+      "title": {"en":"Lena brings back 12 bottles","es":"Lena devuelve 12 botellas"},
+      "body": {
+        "en": "The machine in the supermarket swallows a bottle and writes one line in a list. A counter reads the list, line by line, and adds 25 cents to the balance on Lena's phone.",
+        "es": "La máquina del supermercado se traga una botella y escribe una línea en una lista. Un contador la lee, línea a línea, y suma 25 céntimos al saldo de Lena en su teléfono."
+      },
+      "short": {"en":"25 cents a bottle","es":"25 céntimos"}
+    },
+    {
+      "id": "mark",
+      "scene": "mark",
+      "title": {"en":"A bookmark in the list","es":"Un marcador en la lista"},
+      "body": {
+        "en": "Programs stop now and then. So that it need not start at line 1 again, the counter leaves a bookmark every 10 s: read up to 40. Saving it for each bottle would be slow.",
+        "es": "Los programas se paran de vez en cuando. Para no volver a la línea 1, el contador deja un marcador cada 10 s: leído hasta la 40. Guardarlo en cada botella sería lento."
+      },
+      "tip": {"en":"Such a bookmark is called a checkpoint.","es":"Ese marcador se llama checkpoint."},
+      "short": {"en":"a bookmark","es":"un marcador"}
+    },
+    {
+      "id": "twice",
+      "scene": "twice",
+      "ask": "dead",
+      "title": {"en":"It stops at bottle 47","es":"Se para en la botella 47"},
+      "body": {
+        "en": "The counter has added bottle 47 when it stops. A new one starts and looks at the bookmark: 40. What happens to bottles 41 to 47?",
+        "es": "El contador ya sumó la botella 47 cuando se para. Arranca otro y mira el marcador: 40. ¿Qué pasa con las botellas 41 a 47?"
+      },
+      "short": {"en":"the counter stops","es":"el contador se para"},
+      "predict": {
+        "options": [{"en":"They are lost","es":"Se pierden"},{"en":"They are added again","es":"Se suman otra vez"},{"en":"They wait for the next day","es":"Esperan al día siguiente"}],
+        "answer": 1,
+        "after": {
+          "en": "The new counter knows only the bookmark. It goes on at 41, and seven bottles are paid twice. In the whole country, one such stop adds {add.duplicates|n} bottles too many.",
+          "es": "El nuevo contador solo conoce el marcador. Sigue en la 41, y siete botellas se pagan dos veces. En todo el país, una parada así suma {add.duplicates|n} botellas de más."
+        }
+      },
+      "metrics": [{"label":{"en":"Counted twice","es":"Contadas dos veces"},"from":"add.duplicates|n","tone":"bad"}]
+    },
+    {
+      "id": "before",
+      "scene": "before",
+      "title": {"en":"Then move the bookmark first?","es":"¿Y mover antes el marcador?"},
+      "body": {
+        "en": "Bookmark to 47, then pay 47. Now nothing is paid twice. But the counter may stop between the two. The bookmark says “read”, and nobody ever pays Lena for number 47.",
+        "es": "Marcador a la 47 y luego pagar la 47. Ya nada se paga dos veces. Pero el contador puede pararse justo en medio. El marcador dice «leída», y nadie le paga a Lena la 47."
+      },
+      "tip": {"en":"Better twice than never: a repeated line can still be recognised.","es":"Mejor dos veces que ninguna: lo repetido aún se puede reconocer."},
+      "short": {"en":"bookmark first?","es":"¿primero marcar?"}
+    },
+    {
+      "id": "tick",
+      "scene": "tick",
+      "title": {"en":"One way: know each bottle","es":"Una forma: conocer cada botella"},
+      "body": {
+        "en": "Each bottle has a number of its own, and the balance keeps the numbers it has added. After the restart, 41 to 47 come again. The balance knows them and does nothing.",
+        "es": "Cada botella tiene su propio número, y el saldo guarda los que ya sumó. Tras el reinicio, las 41 a 47 llegan otra vez. El saldo las conoce y no hace nada."
+      },
+      "tip": {"en":"Doing it twice changes nothing more: that is called idempotent.","es":"Hacerlo dos veces no cambia nada más: se llama idempotente."},
+      "short": {"en":"number them","es":"numerarlas"},
+      "metrics": [{"label":{"en":"Before","es":"Antes"},"from":"add.duplicates|n","tone":"bad"},{"label":{"en":"Counted twice","es":"Contadas dos veces"},"from":"none","tone":"ok"}]
+    },
+    {
+      "id": "total",
+      "scene": "total",
+      "title": {"en":"Another way: write the total","es":"Otra forma: escribir el total"},
+      "body": {
+        "en": "The counter keeps Lena's total and saves it with the bookmark. It no longer says “add one”, but “Lena has 12”. After a restart it says so again, and the balance is still 12.",
+        "es": "El contador lleva el total de Lena y lo guarda junto al marcador. Ya no dice «suma una», sino «Lena tiene 12». Tras reiniciarse lo repite, y el saldo sigue en 12."
+      },
+      "tip": {"en":"This works while only one counter writes Lena's total.","es":"Funciona mientras un solo contador escriba el total de Lena."},
+      "short": {"en":"the whole sum","es":"la suma entera"}
+    },
+    {
+      "id": "together",
+      "scene": "together",
+      "title": {"en":"A third way: one single step","es":"La tercera: todo en un paso"},
+      "body": {
+        "en": "The bookmark moves into the same database as the money. Both change in one transaction: either both are saved, or neither. After a restart they always agree.",
+        "es": "El marcador se muda a la misma base de datos que el dinero. Ambos cambian en una transacción: o se guardan los dos, o ninguno. Tras un reinicio siempre coinciden."
+      },
+      "short": {"en":"all or nothing","es":"todo o nada"}
+    },
+    {
+      "id": "sms",
+      "scene": "sms",
+      "title": {"en":"A message cannot be unsent","es":"Un mensaje no se puede retirar"},
+      "body": {
+        "en": "The counter also sends “thank you” by text message. After a restart it sends some again. The phone company knows nothing of our bookmark, and Lena's phone rings twice.",
+        "es": "El contador también manda un «gracias» por SMS. Tras un reinicio repite algunos. La compañía telefónica no sabe nada de nuestro marcador, y el teléfono de Lena suena dos veces."
+      },
+      "tip": {"en":"Send the bottle's number along, if the other side can spot repeats.","es":"Manda también el número de la botella, si el otro lado sabe ver repetidos."},
+      "short": {"en":"and the messages?","es":"¿y los mensajes?"}
+    }
+  ],
+  "sheet": {
+    "scene": "tick",
+    "idea": {
+      "en": "After a restart, lines are read again. Make the second time change nothing.",
+      "es": "Tras un reinicio se releen líneas. Haz que la segunda vez no cambie nada."
+    },
+    "ideaStep": "tick",
+    "numbers": [
+      {"n":"add.duplicates|n","t":{"en":"Bottles paid twice here after one stop","es":"Botellas pagadas dos veces aquí tras una parada"},"step":"twice"},
+      {"n":"none","t":{"en":"Paid twice when the balance knows them","es":"Pagadas dos veces si el saldo las conoce"},"step":"tick"}
+    ],
+    "goodTitle": {"en":"Counts once","es":"Cuenta una vez"},
+    "badTitle": {"en":"Does not","es":"No lo asegura"},
+    "good": [
+      {"en":"Keep the number of each event with the sum","es":"Guardar el número de cada suceso con la suma"},
+      {"en":"Write totals instead of “one more”","es":"Escribir totales en vez de «una más»"},
+      {"en":"Save bookmark and result together","es":"Guardar juntos marcador y resultado"}
+    ],
+    "bad": [
+      {"en":"Hoping that the counter never stops","es":"Confiar en que el contador no se pare"},
+      {"en":"Moving the bookmark before the work","es":"Mover el marcador antes de trabajar"}
+    ],
+    "watch": [
+      {"t":{"en":"Check every place the counter writes to. One that only adds is enough for a wrong sum.","es":"Revisa cada sitio donde escribe el contador. Basta uno que solo sume para fallar."},"step":"tick"},
+      {"t":{"en":"Emails, payments and messages leave your system. Give them a number too.","es":"Correos, pagos y mensajes salen de tu sistema. Dales también un número."},"step":"sms"}
+    ],
+    "parts": ["streamproc","stream","sql"],
+    "lessons": ["transactions","late-events","queues"],
+    "practice": ["poison-message"]
+  },
+  "quiz": [
+    {
+      "q": {"en":"A program saves its bookmark every 30 s and stops after 5 s more. What does the next one do?","es":"Un programa guarda su marcador cada 30 s y se para 5 s después. ¿Qué hace el siguiente?"},
+      "o": [{"en":"It reads the last 5 s again","es":"Relee los últimos 5 s"},{"en":"It goes on where the first stopped","es":"Sigue justo donde paró el primero"},{"en":"It starts from the very beginning","es":"Empieza desde el principio"}],
+      "a": 0,
+      "why": {"en":"Nobody noted how far the first one got after the bookmark.","es":"Nadie apuntó hasta dónde llegó el primero después del marcador."}
+    },
+    {
+      "q": {"en":"Which of these may safely happen twice?","es":"¿Cuál de estas cosas puede pasar dos veces sin daño?"},
+      "o": [{"en":"Add 5 to the stock","es":"Sumar 5 a las existencias"},{"en":"Send the parcel","es":"Enviar el paquete"},{"en":"Set the stock to 5","es":"Poner las existencias en 5"},{"en":"Print a ticket","es":"Imprimir una entrada"}],
+      "a": 2,
+      "why": {"en":"Setting a value ends in the same place each time. The others do something more.","es":"Fijar un valor acaba siempre igual. Las demás hacen algo de más."}
+    },
+    {
+      "q": {"en":"The balance ignores repeats, but a yearly report just adds rows. What happens after a restart?","es":"El saldo ignora lo repetido, pero un informe anual solo añade filas. ¿Qué pasa tras un reinicio?"},
+      "o": [{"en":"Both are right, as the balance checks","es":"Ambos aciertan, pues el saldo revisa"},{"en":"The balance is right, the report is not","es":"El saldo acierta y el informe no"},{"en":"Both are wrong by the same amount","es":"Ambos fallan en lo mismo"}],
+      "a": 1,
+      "why": {"en":"Each place must protect itself. The repeated lines go to both.","es":"Cada sitio debe protegerse. Las líneas repetidas llegan a los dos."}
+    },
+    {
+      "q": {"en":"Somebody saves the bookmark first to avoid double payments. What is the new danger?","es":"Alguien guarda antes el marcador para no pagar dos veces. ¿Cuál es el nuevo peligro?"},
+      "o": [
+        {"en":"The list grows without an end","es":"La lista crece sin fin"},
+        {"en":"Bottles are paid three times","es":"Las botellas se pagan tres veces"},
+        {"en":"The machines have to wait","es":"Las máquinas tienen que esperar"},
+        {"en":"Some bottles are never paid","es":"Algunas botellas no se pagan nunca"}
+      ],
+      "a": 3,
+      "why": {"en":"If it stops between bookmark and payment, the next one believes the work is done.","es":"Si se para entre el marcador y el pago, el siguiente cree que el trabajo está hecho."}
+    }
+  ]
+}

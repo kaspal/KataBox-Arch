@@ -1,0 +1,341 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    3.6
+   ],
+   "name": {
+    "en": "Phones",
+    "es": "Móviles"
+   }
+  },
+  "lb": {
+   "kind": "lb",
+   "at": [
+    3.6,
+    3.6
+   ]
+  },
+  "a": {
+   "kind": "app",
+   "at": [
+    7.2,
+    0
+   ],
+   "name": {
+    "en": "Server",
+    "es": "Servidor"
+   }
+  },
+  "b": {
+   "kind": "app",
+   "at": [
+    7.2,
+    7.2
+   ],
+   "name": {
+    "en": "Server",
+    "es": "Servidor"
+   }
+  },
+  "map": {
+   "kind": "cache",
+   "at": [
+    7.2,
+    3.6
+   ],
+   "name": {
+    "en": "Map",
+    "es": "Mapa"
+   }
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    10.8,
+    3.6
+   ],
+   "name": {
+    "en": "Trips",
+    "es": "Viajes"
+   }
+  },
+  "copy": {
+   "kind": "sql",
+   "at": [
+    14.4,
+    3.6
+   ],
+   "name": {
+    "en": "Copy",
+    "es": "Copia"
+   }
+  },
+  "trail": {
+   "kind": "nosql",
+   "at": [
+    10.8,
+    0
+   ],
+   "name": {
+    "en": "Tracks",
+    "es": "Rutas"
+   }
+  }
+ },
+ "wires": {
+  "users-a": [],
+  "users-lb": [],
+  "lb-a": [
+   [
+    3.6,
+    0
+   ]
+  ],
+  "lb-b": [
+   [
+    3.6,
+    7.2
+   ]
+  ],
+  "a-map": [],
+  "b-map": [],
+  "a-db": [
+   [
+    8.7,
+    0
+   ],
+   [
+    8.7,
+    3.6
+   ]
+  ],
+  "b-db": [
+   [
+    8.7,
+    7.2
+   ],
+   [
+    8.7,
+    3.6
+   ]
+  ],
+  "db-copy": [],
+  "a-trail": [],
+  "b-trail": [
+   [
+    9.5,
+    7.2
+   ],
+   [
+    9.5,
+    0
+   ]
+  ]
+ },
+ "states": {
+  "one": {
+   "show": [
+    "users",
+    "a"
+   ],
+   "parts": {
+    "users": {
+     "people": 1,
+     "at": [
+      3.6,
+      0
+     ],
+     "name": {
+      "en": "One taxi",
+      "es": "Un taxi"
+     }
+    }
+   },
+   "wires": [
+    "users-a"
+   ],
+   "flows": [
+    "users-a 1"
+   ]
+  },
+  "saved": {
+   "show": [
+    "users",
+    "a",
+    "db"
+   ],
+   "parts": {
+    "users": {
+     "people": 3,
+     "at": [
+      3.6,
+      0
+     ]
+    },
+    "db": {
+     "name": {
+      "en": "Trips and tracks",
+      "es": "Viajes y rutas"
+     }
+    }
+   },
+   "wires": [
+    "users-a",
+    "a-db"
+   ],
+   "flows": [
+    "users-a 26",
+    "a-db 25"
+   ]
+  },
+  "pair": {
+   "show": [
+    "users",
+    "lb",
+    "a",
+    "b",
+    "map",
+    "db",
+    "copy"
+   ],
+   "parts": {
+    "users": {
+     "people": 5
+    },
+    "db": {
+     "name": {
+      "en": "Trips and tracks",
+      "es": "Viajes y rutas"
+     }
+    }
+   },
+   "wires": [
+    "users-lb",
+    "lb-a",
+    "lb-b",
+    "a-map",
+    "b-map",
+    "a-db",
+    "b-db",
+    "db-copy"
+   ],
+   "flows": [
+    "users-lb 2560",
+    "lb-a 1280",
+    "lb-b 1280",
+    "a-map 1280",
+    "b-map 1280",
+    "a-db 1250",
+    "b-db 1250",
+    "db-copy 2500 copy"
+   ]
+  },
+  "tracks": {
+   "parts": {
+    "users": {
+     "people": 7
+    },
+    "a": {
+     "name": {
+      "en": "4 servers",
+      "es": "4 servidores"
+     }
+    },
+    "b": {
+     "name": {
+      "en": "4 servers",
+      "es": "4 servidores"
+     }
+    },
+    "trail": {
+     "name": {
+      "en": "Tracks ×3",
+      "es": "Rutas ×3"
+     }
+    }
+   },
+   "wires": [
+    "users-lb",
+    "lb-a",
+    "lb-b",
+    "a-map",
+    "b-map",
+    "a-db",
+    "b-db",
+    "db-copy",
+    "a-trail",
+    "b-trail"
+   ],
+   "flows": [
+    "users-lb 25600",
+    "lb-a 12800",
+    "lb-b 12800",
+    "a-map 12800",
+    "b-map 12800",
+    "a-db 18",
+    "b-db 18",
+    "db-copy 36 copy",
+    "a-trail 12500",
+    "b-trail 12500"
+   ]
+  },
+  "many": {
+   "parts": {
+    "users": {
+     "people": 9
+    },
+    "a": {
+     "name": {
+      "en": "40 servers",
+      "es": "40 servidores"
+     }
+    },
+    "b": {
+     "name": {
+      "en": "40 servers",
+      "es": "40 servidores"
+     }
+    },
+    "map": {
+     "name": {
+      "en": "Map ×4",
+      "es": "Mapa ×4"
+     }
+    },
+    "trail": {
+     "name": {
+      "en": "Tracks ×32",
+      "es": "Rutas ×32"
+     }
+    }
+   },
+   "wires": [
+    "users-lb",
+    "lb-a",
+    "lb-b",
+    "a-map",
+    "b-map",
+    "a-db",
+    "b-db",
+    "db-copy",
+    "a-trail",
+    "b-trail"
+   ],
+   "flows": [
+    "users-lb 256000",
+    "lb-a 128000",
+    "lb-b 128000",
+    "a-map 128000",
+    "b-map 128000",
+    "a-db 180",
+    "b-db 180",
+    "db-copy 360 copy",
+    "a-trail 125000",
+    "b-trail 125000"
+   ]
+  }
+ }
+}

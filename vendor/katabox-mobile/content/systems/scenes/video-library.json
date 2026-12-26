@@ -1,0 +1,41 @@
+{
+  "parts": {
+    "nadia": { "kind": "client", "gl": "phone", "at": [0, 0], "name": { "en": "Nadia", "es": "Nadia" } },
+    "up": { "kind": "app", "at": [3.7, 0], "name": { "en": "Uploads", "es": "Subidas" } },
+    "line": { "kind": "queue", "at": [7.6, 0], "name": { "en": "Jobs", "es": "Tareas" } },
+    "make": { "kind": "worker", "gl": "film", "at": [7.6, 3.7], "name": { "en": "Converters", "es": "Conversores" } },
+    "files": { "kind": "object", "at": [3.7, 3.7], "name": { "en": "Videos", "es": "Vídeos" } },
+    "near": { "kind": "cdn", "at": [3.7, 7.4], "name": { "en": "Copies nearby", "es": "Copias cerca" } },
+    "viewers": { "kind": "client", "at": [0, 7.4], "name": { "en": "Viewers", "es": "Público" } }
+  },
+  "wires": { "nadia-up": [], "nadia-files": [[0, 3.7]], "up-line": [], "line-make": [], "make-files": [], "near-files": [], "viewers-near": [] },
+  "states": {
+    "upload": { "show": ["nadia", "up", "files"], "wires": ["nadia-up", "nadia-files"],
+      "flows": ["nadia-up 1", "nadia-files 300 copy big slow green"],
+      "calls": [{ "at": "nadia", "t": { "en": "{film}, in parts", "es": "{film}, en partes" }, "c": "note" }] },
+    "bus": { "show": ["nadia", "up", "files", "near", "viewers"], "wires": ["nadia-up dim", "nadia-files dim", "near-files", "viewers-near"], "parts": { "nadia": "faint", "up": "faint", "near": { "kind": "app", "name": { "en": "Video servers", "es": "Servidores" } }, "viewers": { "gl": "phone", "name": { "en": "Jon", "es": "Jon" } } },
+      "flows": ["near-files 300 copy back big", "viewers-near 20 copy back big slow"],
+      "calls": [{ "at": "viewers", "t": { "en": "stops and stops", "es": "se para y se para" }, "c": "bad" }] },
+    "sizes": { "show": ["nadia", "up", "line", "make", "files", "near", "viewers"], "wires": ["nadia-up", "nadia-files", "up-line", "line-make", "make-files", "near-files dim", "viewers-near dim"], "parts": { "line": { "mood": "new", "items": 6 }, "make": "new", "viewers": "faint", "near": { "kind": "app", "mood": "faint", "name": { "en": "Video servers", "es": "Servidores" } } },
+      "flows": ["up-line 300 copy", "line-make 300 copy", "make-files 300 copy green"],
+      "calls": [{ "at": "line", "t": { "en": "{jobs} jobs", "es": "{jobs} tareas" }, "c": "note" }, { "at": "files", "t": { "en": "6 sizes", "es": "6 tamaños" }, "c": "ok" }] },
+    "tunnel": { "show": ["nadia", "up", "line", "make", "files", "near", "viewers"], "wires": ["nadia-up dim", "nadia-files dim", "up-line dim", "line-make dim", "make-files dim", "near-files", "viewers-near"], "parts": { "nadia": "faint", "up": "faint", "line": { "mood": "faint", "items": 1 }, "make": "faint", "near": { "kind": "app", "name": { "en": "Video servers", "es": "Servidores" } }, "viewers": { "gl": "phone", "name": { "en": "Jon", "es": "Jon" } } },
+      "flows": ["viewers-near 20 copy back big slow"],
+      "calls": [{ "at": "viewers", "t": { "en": "a tunnel", "es": "un túnel" }, "c": "warn" }] },
+    "choose": { "show": ["nadia", "up", "line", "make", "files", "near", "viewers"], "wires": ["nadia-up dim", "nadia-files dim", "up-line dim", "line-make dim", "make-files dim", "near-files", "viewers-near"], "parts": { "nadia": "faint", "up": "faint", "line": { "mood": "faint", "items": 1 }, "make": "faint", "near": { "kind": "app", "name": { "en": "Video servers", "es": "Servidores" } }, "viewers": { "gl": "phone", "name": { "en": "Jon", "es": "Jon" } } },
+      "flows": ["viewers-near 1500 ask", "viewers-near 1500 copy back green", "near-files 1500 ask", "near-files 1500 copy back green"],
+      "calls": [{ "at": "viewers", "t": { "en": "small, please", "es": "uno pequeño" }, "c": "ok" }] },
+    "sunday": { "show": ["nadia", "up", "line", "make", "files", "near", "viewers"], "parts": { "line": { "items": 1 }, "viewers": { "people": 9 }, "near": { "kind": "app", "mood": "hot", "name": { "en": "4 video servers", "es": "4 servidores" } } },
+      "flows": ["viewers-near 3862 slow", "viewers-near 16000 fail", "near-files 3862"], "queues": { "near": 9 },
+      "calls": [{ "at": "near", "t": { "en": "{sunday.watch.busy} busy", "es": "{sunday.watch.busy} ocupados" }, "c": "bad" }] },
+    "near": { "show": ["nadia", "up", "line", "make", "files", "near", "viewers"], "parts": { "line": { "items": 1 }, "viewers": { "people": 9 }, "near": "new" },
+      "flows": ["viewers-near 20000 ask", "viewers-near 20000 copy back green", "near-files 1"],
+      "calls": [{ "at": "near", "t": { "en": "same pieces again", "es": "los mismos trozos" }, "c": "ok" }] },
+    "flood": { "show": ["nadia", "up", "line", "make", "files", "near", "viewers"], "parts": { "nadia": { "gl": "", "people": 9, "name": { "en": "Everybody", "es": "Todo el mundo" } }, "line": { "items": 8 }, "make": "hot", "viewers": { "people": 9 } },
+      "flows": ["nadia-up 60", "nadia-files 2000 copy big green", "up-line 54 copy", "line-make 14 copy slow", "make-files 14 copy green", "viewers-near 20000 ask", "viewers-near 20000 copy back green"],
+      "calls": [{ "at": "make", "t": { "en": "{flood.make.busy} busy", "es": "{flood.make.busy} ocupado" }, "c": "warn" }, { "at": "near", "t": { "en": "as before", "es": "como antes" }, "c": "ok" }] },
+    "rare": { "show": ["nadia", "up", "line", "make", "files", "near", "viewers"], "wires": ["nadia-up dim", "nadia-files dim", "up-line dim", "line-make dim", "make-files", "near-files", "viewers-near"], "parts": { "nadia": "faint", "up": "faint", "line": { "mood": "faint", "items": 0 }, "near": "empty", "viewers": { "people": 1, "name": { "en": "One viewer", "es": "Una persona" } } },
+      "flows": [{ "trip": ["viewers", "near", "files", "near", "viewers"], "stay": { "near": 0.5, "files": 0.9 } }],
+      "calls": [{ "at": "files", "t": { "en": "2 sizes kept", "es": "guarda 2 tamaños" }, "c": "note" }] }
+  }
+}

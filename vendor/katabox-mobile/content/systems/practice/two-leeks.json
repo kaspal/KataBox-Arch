@@ -1,0 +1,86 @@
+{
+ "version": 1,
+ "kind": "finish",
+ "module": "keeping-data",
+ "title": {
+  "en": "Two leeks and half a cheese",
+  "es": "Dos puerros y medio queso"
+ },
+ "line": {
+  "en": "Recipes for what is left in the kitchen",
+  "es": "Recetas para lo que queda en la cocina"
+ },
+ "notes": "Idea of Arch's problem recipe-search.",
+ "ask": {
+  "scene": "ask",
+  "body": {
+   "en": "People type what is left in their kitchen. For each search the database reads every recipe from start to end. What is missing?",
+   "es": "La gente escribe lo que le queda en la cocina. En cada búsqueda la base lee todas las recetas de principio a fin. ¿Qué falta aquí?"
+  },
+  "metrics": [
+   "ask.errors bad",
+   "ask.p50 bad",
+   "ask.cost note"
+  ]
+ },
+ "options": [
+  {
+   "part": "cache",
+   "scene": "cache",
+   "verdict": "helps",
+   "metrics": [
+    "cache.errors bad",
+    "cache.p50 bad",
+    "cache.cost note"
+   ],
+   "after": {
+    "en": "A few searches do come twice, so a few more people get an answer. But hardly two kitchens hold the same leftovers, and most still get none.",
+    "es": "Alguna búsqueda se repite, y unos pocos más reciben respuesta. Pero casi no hay dos cocinas con las mismas sobras, y la mayoría sigue sin nada."
+   }
+  },
+  {
+   "part": "sql",
+   "t": {
+    "en": "Second database",
+    "es": "Segunda base de datos"
+   },
+   "scene": "copy",
+   "verdict": "helps",
+   "metrics": [
+    "copy.errors bad",
+    "copy.p50 bad",
+    "copy.cost note"
+   ],
+   "after": {
+    "en": "Two databases read twice as many recipes, and each search takes as long as before. You would need many more.",
+    "es": "Dos bases leen el doble de recetas, pero cada búsqueda tarda lo mismo que antes. Harían falta muchas más."
+   }
+  },
+  {
+   "part": "search",
+   "scene": "search",
+   "verdict": "fits",
+   "metrics": [
+    "search.errors ok",
+    "search.p50 ok",
+    "search.cost note"
+   ],
+   "after": {
+    "en": "For each word it knows the recipes it stands in. “Leek” leads straight to them, and nobody reads the rest.",
+    "es": "De cada palabra sabe en qué recetas está. «Puerro» lleva directo a ellas, y las demás no las lee nadie."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "search",
+   "indexes"
+  ],
+  "parts": [
+   "search",
+   "sql",
+   "cache"
+  ],
+  "topics": []
+ }
+}

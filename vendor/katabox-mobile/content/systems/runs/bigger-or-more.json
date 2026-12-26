@@ -1,0 +1,36 @@
+{
+  "about": "A word game with a new puzzle every evening: 300 requests a second, 20 ms each. A small server has 2 cores and works on 5 requests at a time, one of twice the size on 10. In one run the only server is away for 60 s, in another one of three stops for good.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "evening": {"peak_rps":300,"duration_s":300,"request_types":[{"id":"guess","share":1,"route":["edge?","compute"]}]}
+  },
+  "runs": {
+    "small": {
+      "design": {"parts":{"client":"client:mobile","s2":"app:django instances=1"},"wires":["client>s2:http"]},
+      "traffic": "evening",
+      "result": {"p50":204.5,"p95":254.2,"p99":280.7,"errors":0.3003,"rps":209.9,"cost":70,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"s2":{"busy":0.9999,"queue":40,"drops":27030,"rps":209.9,"cost":70}}}
+    },
+    "big": {
+      "design": {"parts":{"client":"client:mobile","s2":"app:django instances=1 concurrency=10"},"wires":["client>s2:http"]},
+      "traffic": "evening",
+      "result": {"p50":22.7,"p95":57.57,"p99":83.87,"errors":0,"rps":300,"cost":70,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"s2":{"busy":0.7152,"queue":21,"drops":0,"rps":300,"cost":70}}}
+    },
+    "gone": {
+      "design": {"parts":{"client":"client:mobile","s2":"app:django instances=1 concurrency=10"},"wires":["client>s2:http"]},
+      "traffic": {"use":"evening","chaos":[{"kill":{"kind":"app","at":60,"for":60}}]},
+      "window": [61,119],
+      "result": {"p50":23.15,"p95":57.57,"p99":83.87,"errors":0.2002,"rps":240,"cost":70,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"s2":{"busy":0.5719,"queue":19,"drops":0,"rps":240,"cost":70}},"window":{"errors":1,"p95":0,"rps":300,"parts":{"client":{"busy":0,"queue":0,"drops":0},"s2":{"busy":0,"queue":0,"drops":0}}}}
+    },
+    "three": {
+      "design": {"parts":{"client":"client:mobile","lb":"lb:nginx","s1":"app:django instances=1","s2":"app:django instances=1","s3":"app:django instances=1"},"wires":["client>lb:http","lb>s1:http","lb>s2:http","lb>s3:http"]},
+      "traffic": "evening",
+      "result": {"p50":23.61,"p95":56.44,"p99":83.87,"errors":0,"rps":300,"cost":235,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00001677,"queue":0,"drops":0,"rps":300,"cost":25},"s1":{"busy":0.4793,"queue":5,"drops":0,"rps":100,"cost":70},"s2":{"busy":0.4745,"queue":5,"drops":0,"rps":100,"cost":70},"s3":{"busy":0.478,"queue":4,"drops":0,"rps":100,"cost":70}}}
+    },
+    "lost": {
+      "design": {"parts":{"client":"client:mobile","lb":"lb:nginx","s1":"app:django instances=1","s2":"app:django instances=1","s3":"app:django instances=1"},"wires":["client>lb:http","lb>s1:http","lb>s2:http","lb>s3:http"]},
+      "traffic": {"use":"evening","chaos":[{"kill":{"kind":"app","at":60}}]},
+      "window": [70,300],
+      "result": {"p50":25.06,"p95":59.9,"p99":87.26,"errors":0.002233,"rps":299.4,"cost":235,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00001677,"queue":0,"drops":0,"rps":300,"cost":25},"s1":{"busy":0.09576,"queue":4,"drops":0,"rps":19.97,"cost":70},"s2":{"busy":0.6652,"queue":18,"drops":0,"rps":139.7,"cost":70},"s3":{"busy":0.6656,"queue":12,"drops":0,"rps":139.7,"cost":70}},"window":{"errors":0,"p95":87.26,"rps":299.9,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.00001677,"queue":0,"drops":0},"s1":{"busy":0,"queue":0,"drops":0},"s2":{"busy":0.7154,"queue":18,"drops":0},"s3":{"busy":0.7134,"queue":12,"drops":0}}}}
+    }
+  }
+}

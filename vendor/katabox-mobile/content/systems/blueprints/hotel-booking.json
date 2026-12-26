@@ -1,0 +1,290 @@
+{
+ "version": 1,
+ "title": {
+  "en": "A night in a castle",
+  "es": "Una noche en un castillo"
+ },
+ "line": {
+  "en": "Many look, few book, and each room is sold once",
+  "es": "Muchos miran, pocos reservan, y cada cuarto se vende una vez"
+ },
+ "given": {
+  "3": "server, database, index",
+  "4": "search servers in the run s5",
+  "8": "parts of the index in the run s5; machines of size 4: balancer, 2 servers, 2 databases, 2 index machines, cache",
+  "18": "balancer, 4 search servers, 2 booking servers, 2 databases, 8 index machines, cache"
+ },
+ "notes": "race2 counts rooms sold twice in ten simulated minutes. The change that a booking makes in the index is drawn, not simulated.",
+ "sizes": [
+  {
+   "at": "100",
+   "scene": "one",
+   "title": {
+    "en": "A guest book on one machine",
+    "es": "Un libro de huéspedes digital"
+   },
+   "body": {
+    "en": "A few castles rent out rooms. To find a free one, the machine reads through the whole list, {s1.search.p50} each time. A hundred travellers do not mind.",
+    "es": "Unos pocos castillos alquilan cuartos. Para hallar uno libre, la máquina lee la lista entera: {s1.search.p50} cada vez. A cien viajeros no les importa."
+   },
+   "tip": {
+    "en": "Write down nights, not only days. A guest who leaves on Sunday frees the room for Sunday night.",
+    "es": "Apunta noches, no días. Quien se va el domingo deja libre la noche del domingo."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "3 / min",
+      "es": "3 / min"
+     },
+     "source": "sum: 100 people x 15 pages x 3 / 1440 minutes"
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "1",
+      "es": "1"
+     },
+     "source": "counted in the design: one server"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s1.cost",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "at": "10K",
+   "scene": "two",
+   "title": {
+    "en": "Two families, one tower room",
+    "es": "Dos familias y un cuarto en la torre"
+   },
+   "body": {
+    "en": "Both see “free”, and both book. In 10 busy minutes, {race2.conflicts|exact} rooms were sold twice. Now a database writes a booking only if the night is still free. The second family hears it at once.",
+    "es": "Las dos leen «libre» y las dos reservan. En 10 minutos de puente, {race2.conflicts|exact} cuartos se vendieron dos veces. Ahora una base de datos solo apunta si la noche sigue libre."
+   },
+   "tip": {
+    "en": "What can wait: anything for speed. The database is {s2.db.busy} busy.",
+    "es": "Lo que puede esperar: todo lo que da velocidad. La base solo trabaja al {s2.db.busy}."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s2.rps} / s",
+      "es": "{s2.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "2",
+      "es": "2"
+     },
+     "source": "counted in the design: server, database"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s2.cost",
+     "tone": "note"
+    }
+   ],
+   "why": "The old machine is 62% busy and still answers. The reason is that rooms are sold twice when two bookings read 'free' before either writes (run race2); with the condition none is (safe2)."
+  },
+  {
+   "at": "100K",
+   "scene": "index",
+   "title": {
+    "en": "A holiday weekend blocks the door",
+    "es": "Un puente bloquea la entrada"
+   },
+   "body": {
+    "en": "With 3 times the visitors, {holiday3.window.errors} of requests fail: each search still reads the whole list. An index, sorted by place and date, finds rooms in {s3.search.p50}. The database only books.",
+    "es": "Con 3 veces más visitas falla el {holiday3.window.errors}: cada búsqueda aún lee la lista entera. Un índice, ordenado por lugar y fecha, tarda {s3.search.p50}. La base solo reserva."
+   },
+   "tip": {
+    "en": "The index may be a moment behind. Let it suggest rooms, but never let it sell one.",
+    "es": "El índice puede ir un poco atrasado. Que proponga cuartos, pero que nunca los venda."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s3.rps} / s",
+      "es": "{s3.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "3",
+      "es": "3"
+     },
+     "source": "counted in the design: server, database, index"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s3.cost",
+     "tone": "note"
+    }
+   ],
+   "why": "On a normal day the old design holds. It fails on a holiday weekend (run holiday3); the new one does not (kept3)."
+  },
+  {
+   "at": "1M",
+   "scene": "cached",
+   "title": {
+    "en": "All want the lake in August",
+    "es": "Todos quieren el lago en agosto"
+   },
+   "body": {
+    "en": "The index is {old4.index.busy} busy, mostly with the same few questions. A second index machine and a cache that keeps answers for a minute bring that down to {s4.index.busy}. The bookings now have a copy.",
+    "es": "El índice está ocupado al {old4.index.busy}, casi siempre con las mismas preguntas. Otra máquina de índice y una caché que guarda las respuestas un minuto lo bajan al {s4.index.busy}. Las reservas ya tienen copia."
+   },
+   "tip": {
+    "en": "Never keep “your room is booked” in the cache. That answer comes from the database.",
+    "es": "No guardes «tu cuarto está reservado» en la caché. Eso lo dice la base de datos."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s4.rps} / s",
+      "es": "{s4.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "8",
+      "es": "8"
+     },
+     "source": "counted in the design: balancer, 2 servers, 2 databases, 2 index machines, cache"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s4.cost",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "at": "10M",
+   "scene": "lanes",
+   "title": {
+    "en": "Those who book get their own door",
+    "es": "Una puerta solo para reservar"
+   },
+   "body": {
+    "en": "On a holiday weekend people who only look fill both servers, and {oldholiday5.book.errors} of the bookings fail. So booking gets servers of its own. The searches get 4, and an index in 8 parts.",
+    "es": "En un puente, quienes solo miran llenan los dos servidores, y falla el {oldholiday5.book.errors} de las reservas. Ahora reservar tiene servidores propios. Buscar tiene 4, y un índice en 8 partes."
+   },
+   "tip": {
+    "en": "Only {s5.desk.rps} of {s5.rps} requests a second are bookings. They pay for all the others.",
+    "es": "Solo {s5.desk.rps} de {s5.rps} peticiones por segundo son reservas. Con ellas se pagan las demás."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s5.rps} / s",
+      "es": "{s5.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "18",
+      "es": "18"
+     },
+     "source": "counted in the design: balancer, 4 search servers, 2 booking servers, 2 databases, 8 index machines, cache"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s5.cost",
+     "tone": "note"
+    }
+   ]
+  }
+ ],
+ "links": {
+  "lessons": [
+   "search",
+   "transactions",
+   "caching"
+  ],
+  "practice": [
+   "cache-stampede"
+  ],
+  "parts": [
+   "search",
+   "sql",
+   "cache"
+  ],
+  "guides": [
+   "strong-or-eventual"
+  ],
+  "topics": [
+   "binary-search",
+   "merge-intervals"
+  ]
+ }
+}

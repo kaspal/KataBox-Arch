@@ -1,0 +1,44 @@
+{
+  "about": "A voice helper for recipes: 32 questions a second for a minute. Each goes through three models of our own in a row: speech to text, a language model (300 tokens in, 15 out on average) and text to speech. Each runs on one machine with one GPU. In options: 3 machines for speech to text, 2 for the language model, or 6 app servers instead of 2.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "eve": {"peak_rps":32,"duration_s":60,"request_types":[{"id":"turn","share":1,"route":["compute","model:embed","model:chat","model:classify"],"key_space":10000,"tokens_in":{"mean":300,"p95":450},"tokens_out":{"mean":15,"p95":30}}]}
+  },
+  "runs": {
+    "one": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=2","stt":"infer:triton model_type=embed prefill_tps=50000","llm":"infer:vllm instances=1","tts":"infer:triton model_type=classify prefill_tps=50000"},"wires":["client>app:http","app>stt:grpc","app>llm:grpc","app>tts:grpc"]},
+      "traffic": "eve",
+      "result": {"p50":2791,"p95":4765,"p99":4957,"errors":0.7451,"rps":8.1,"cost":3810,"first_token":{"p50":2382,"p95":4490,"p99":4671},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.8674,"queue":65,"drops":0,"rps":31.78,"cost":140},"stt":{"busy":0.002725,"queue":0,"drops":0,"rps":31.78,"cost":1468},"llm":{"busy":0.9933,"queue":134,"drops":0,"rps":25.63,"cost":734},"tts":{"busy":0.001513,"queue":0,"drops":0,"rps":8.167,"cost":1468}}}
+    },
+    "servers": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=2","stt":"infer:triton model_type=embed prefill_tps=50000","llm":"infer:vllm instances=1","tts":"infer:triton model_type=classify prefill_tps=50000"},"wires":["client>app:http","app>stt:grpc","app>llm:grpc","app>tts:grpc"]},
+      "traffic": "eve",
+      "change": {"app":{"instances":6}},
+      "result": {"p50":2791,"p95":4765,"p99":4957,"errors":0.7451,"rps":8.1,"cost":4090,"first_token":{"p50":2382,"p95":4490,"p99":4671},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.3503,"queue":0,"drops":0,"rps":31.78,"cost":420},"stt":{"busy":0.002775,"queue":0,"drops":0,"rps":31.78,"cost":1468},"llm":{"busy":0.9933,"queue":192,"drops":0,"rps":25.6,"cost":734},"tts":{"busy":0.001516,"queue":0,"drops":0,"rps":8.183,"cost":1468}}}
+    },
+    "ears": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=2","stt":"infer:triton model_type=embed prefill_tps=50000","llm":"infer:vllm instances=1","tts":"infer:triton model_type=classify prefill_tps=50000"},"wires":["client>app:http","app>stt:grpc","app>llm:grpc","app>tts:grpc"]},
+      "traffic": "eve",
+      "change": {"stt":{"instances":3}},
+      "result": {"p50":2791,"p95":4765,"p99":4957,"errors":0.7451,"rps":8.1,"cost":4544,"first_token":{"p50":2382,"p95":4490,"p99":4671},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.8674,"queue":65,"drops":0,"rps":31.78,"cost":140},"stt":{"busy":0.001817,"queue":0,"drops":0,"rps":31.78,"cost":2202},"llm":{"busy":0.9933,"queue":134,"drops":0,"rps":25.63,"cost":734},"tts":{"busy":0.001513,"queue":0,"drops":0,"rps":8.167,"cost":1468}}}
+    },
+    "four": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=2","stt":"infer:triton model_type=embed prefill_tps=50000","llm":"infer:vllm instances=1","tts":"infer:triton model_type=classify prefill_tps=50000"},"wires":["client>app:http","app>stt:grpc","app>llm:grpc","app>tts:grpc"]},
+      "traffic": "eve",
+      "change": {"llm":{"instances":4}},
+      "result": {"p50":528.9,"p95":755.5,"p99":902.9,"errors":0,"rps":31.78,"cost":6012,"first_token":{"p50":280.7,"p95":316.1,"p99":328.9},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.1351,"queue":0,"drops":0,"rps":31.78,"cost":140},"stt":{"busy":0.002775,"queue":0,"drops":0,"rps":31.78,"cost":1468},"llm":{"busy":0.2483,"queue":0,"drops":0,"rps":31.78,"cost":2936},"tts":{"busy":0.005863,"queue":0,"drops":0,"rps":31.78,"cost":1468}}}
+    },
+    "three": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=2","stt":"infer:triton model_type=embed prefill_tps=50000","llm":"infer:vllm instances=1","tts":"infer:triton model_type=classify prefill_tps=50000"},"wires":["client>app:http","app>stt:grpc","app>llm:grpc","app>tts:grpc"]},
+      "traffic": "eve",
+      "change": {"llm":{"instances":3}},
+      "result": {"p50":539.5,"p95":770.6,"p99":958.1,"errors":0,"rps":31.78,"cost":5278,"first_token":{"p50":280.7,"p95":316.1,"p99":328.9},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.1387,"queue":0,"drops":0,"rps":31.78,"cost":140},"stt":{"busy":0.002775,"queue":0,"drops":0,"rps":31.78,"cost":1468},"llm":{"busy":0.3407,"queue":0,"drops":0,"rps":31.78,"cost":2202},"tts":{"busy":0.005863,"queue":0,"drops":0,"rps":31.78,"cost":1468}}}
+    },
+    "two": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=2","stt":"infer:triton model_type=embed prefill_tps=50000","llm":"infer:vllm instances=1","tts":"infer:triton model_type=classify prefill_tps=50000"},"wires":["client>app:http","app>stt:grpc","app>llm:grpc","app>tts:grpc"]},
+      "traffic": "eve",
+      "change": {"llm":{"instances":2}},
+      "result": {"p50":572.6,"p95":867.8,"p99":1058,"errors":0,"rps":31.78,"cost":4544,"first_token":{"p50":280.7,"p95":316.1,"p99":328.9},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.1492,"queue":0,"drops":0,"rps":31.78,"cost":140},"stt":{"busy":0.002775,"queue":0,"drops":0,"rps":31.78,"cost":1468},"llm":{"busy":0.553,"queue":1,"drops":0,"rps":31.78,"cost":1468},"tts":{"busy":0.00586,"queue":0,"drops":0,"rps":31.78,"cost":1468}}}
+    }
+  }
+}

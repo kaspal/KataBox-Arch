@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "minutes": 5,
+  "chip": "columnar storage",
+  "title": {"en":"The same table, cut the other way","es":"La misma tabla, cortada al revés"},
+  "line": {"en":"Add up a million prices without reading a million orders","es":"Sumar un millón de precios sin leer un millón de pedidos"},
+  "facts": {
+    "whole": {"sum":"1000000 * 50 * 20","as":"bytes"},
+    "col": {"sum":"1000000 * 20","as":"bytes"},
+    "twhole": {"sum":"whole / 1e6 / num.warehouse-scan-rate * 1000","as":"ms"},
+    "tcol": {"sum":"col / 1e6 / num.warehouse-scan-rate * 1000","as":"ms"},
+    "small": {"sum":"col / num.parquet-compression","as":"bytes"},
+    "less": {"sum":"whole / col","as":"x"}
+  },
+  "given": {
+    "7": "a customer in the quiz question",
+    "20": "letters in a field, our assumption",
+    "49": "50 columns without the one that is read",
+    "50": "fields of an order in the example, our assumption",
+    "80": "columns in the quiz question",
+    "900": "equal teas in a row, an example on screen"
+  },
+  "notes": "Sizes: 1 million orders of 50 fields with 20 bytes each. Times are sums with Arch's scan rate of a small warehouse (numbers.toml, warehouse-scan-rate), without start-up time. Four of the 50 columns are drawn.",
+  "steps": [
+    {
+      "id": "question",
+      "scene": "question",
+      "title": {"en":"A short question, a long table","es":"Pregunta corta, tabla larga"},
+      "body": {
+        "en": "Omar sells tea by post, and has just sent order number 1 million. How much did all of them earn? Each order has 50 fields: date, tea, town, street, price. His question needs one.",
+        "es": "Omar vende té por correo y acaba de enviar el pedido 1 millón. ¿Cuánto ganó con todos? Cada pedido tiene 50 campos: fecha, té, ciudad, calle, precio. La pregunta solo necesita uno."
+      },
+      "short": {"en":"a million orders","es":"un millón de pedidos"}
+    },
+    {
+      "id": "rows",
+      "scene": "rows",
+      "title": {"en":"Stored row by row","es":"Guardado fila por fila"},
+      "body": {
+        "en": "The shop keeps each order together, one after another, from spring to winter. The prices lie scattered between streets and dates. To add them up, the reader goes through everything: {whole}.",
+        "es": "La tienda guarda cada pedido entero, uno tras otro, de primavera a invierno. Los precios están entre calles y fechas. Para sumarlos, el lector pasa por todo: {whole}."
+      },
+      "tip": {"en":"50 fields with 20 letters each, 1 million times.","es":"50 campos de 20 letras, 1 millón de veces."},
+      "short": {"en":"read by row","es":"leer por filas"},
+      "metrics": [{"label":{"en":"To read","es":"Por leer"},"from":"whole","tone":"bad"},{"label":{"en":"Time to read","es":"Tiempo de lectura"},"from":"twhole","tone":"bad"}]
+    },
+    {
+      "id": "column",
+      "scene": "column",
+      "ask": "cut",
+      "title": {"en":"Now cut it the other way","es":"Ahora, córtala al revés"},
+      "body": {
+        "en": "The same orders, stored in another way. All the dates lie together, then all the teas, all the towns and all the prices. What must the reader open for Omar's sum?",
+        "es": "Los mismos pedidos, guardados de otro modo. Todas las fechas juntas, luego todos los tés, las ciudades y los precios. ¿Qué debe abrir el lector para la suma de Omar?"
+      },
+      "short": {"en":"cut by column","es":"cortar por columnas"},
+      "predict": {
+        "options": [{"en":"All of them, to put each order together","es":"Todo, para recomponer cada pedido"},{"en":"Only the prices","es":"Solo los precios"},{"en":"The first part of each","es":"El principio de cada una"}],
+        "answer": 1,
+        "after": {
+          "en": "A sum does not care who bought the tea or where it went. The reader opens one column and skips 49: {col} instead of {whole}.",
+          "es": "A la suma le da igual quién compró el té o adónde fue. El lector abre una columna y se salta 49: {col} en vez de {whole}."
+        }
+      },
+      "metrics": [{"label":{"en":"To read","es":"Por leer"},"from":"col","tone":"ok"},{"label":{"en":"Time to read","es":"Tiempo de lectura"},"from":"tcol","tone":"ok"}]
+    },
+    {
+      "id": "squeeze",
+      "scene": "squeeze",
+      "title": {"en":"Neighbours that look alike","es":"Vecinos que se parecen"},
+      "body": {
+        "en": "In a column, the same words come again and again: mint, mint, mint. Instead of 900 times “mint” it is enough to store “mint × 900”. Files like this shrink to about a fifth.",
+        "es": "En una columna se repiten las mismas palabras: menta, menta, menta. En vez de 900 veces «menta», basta guardar «menta × 900». Estos archivos se quedan en más o menos un quinto."
+      },
+      "tip": {"en":"In a row, a tea stands next to a street and a price. Little repeats there.","es":"En una fila, el té está junto a una calle y un precio. Allí se repite poco."},
+      "short": {"en":"squeeze it","es":"apretarla"},
+      "metrics": [{"label":{"en":"One column","es":"Una columna"},"from":"col","tone":"note"},{"label":{"en":"Squeezed","es":"Comprimida"},"from":"small","tone":"ok"}]
+    },
+    {
+      "id": "order",
+      "scene": "order",
+      "title": {"en":"Ines wants to see one order","es":"Inés quiere ver un pedido"},
+      "body": {
+        "en": "She opens the app to check where her tea is. By row, her order lies in one place. By column, its date, its town and its price lie apart: 50 places for a single order.",
+        "es": "Abre la app para ver dónde está su té. Por filas, su pedido está en un solo sitio. Por columnas, la fecha, la ciudad y el precio están separados: 50 sitios para un solo pedido."
+      },
+      "short": {"en":"only one order","es":"un solo pedido"},
+      "metrics": [
+        {"label":{"en":"Places, by row","es":"Sitios, por filas"},"text":{"en":"1","es":"1"},"source":"one row holds the whole order","tone":"ok"},
+        {"label":{"en":"Places, by column","es":"Sitios, por columnas"},"text":{"en":"50","es":"50"},"source":"one place for each of the 50 fields","tone":"bad"}
+      ]
+    },
+    {
+      "id": "write",
+      "scene": "write",
+      "title": {"en":"New orders go in by the pack","es":"Lo nuevo entra por paquetes"},
+      "body": {
+        "en": "Storing one new order would also touch 50 places. So new orders wait until there are many, and go in together. The price: the newest ones are missing from the sum for a while.",
+        "es": "Guardar un pedido nuevo también tocaría 50 sitios. Por eso los nuevos esperan a ser muchos y entran juntos. El precio: a la suma le faltan un rato los últimos."
+      },
+      "tip": {"en":"Many tiny packs make many tiny files, and those are slow to read.","es":"Muchos paquetes pequeños dejan muchos archivos pequeños, lentos de leer."},
+      "short": {"en":"a new order","es":"un pedido nuevo"}
+    },
+    {
+      "id": "both",
+      "scene": "both",
+      "title": {"en":"Omar keeps both","es":"Omar se queda con las dos"},
+      "body": {
+        "en": "The shop works by row: Ines finds her order at once. A copy by column answers Omar's questions about all of them. Each question goes where it has little to read.",
+        "es": "La tienda trabaja por filas: Inés encuentra su pedido al momento. Una copia por columnas responde a Omar sobre todos. Cada pregunta va adonde hay poco que leer."
+      },
+      "short": {"en":"which one?","es":"¿cuál de las dos?"}
+    }
+  ],
+  "sheet": {
+    "scene": "both",
+    "idea": {
+      "en": "By row, one whole order is close together. By column, one field of all orders is.",
+      "es": "Por filas está junto un pedido entero. Por columnas, un campo de todos los pedidos."
+    },
+    "ideaStep": "column",
+    "numbers": [
+      {"n":"whole","t":{"en":"To read by row for one sum here","es":"Por leer aquí para una suma, por filas"},"step":"rows"},
+      {"n":"col","t":{"en":"The same sum by column","es":"La misma suma, por columnas"},"step":"column"},
+      {"n":"less","t":{"en":"Less to read: 1 field of 50","es":"Menos por leer: 1 campo de 50"},"step":"column"},
+      {"n":"num.parquet-compression|x","t":{"en":"How much column files often shrink","es":"Cuánto suelen encoger los archivos por columnas"},"step":"squeeze"}
+    ],
+    "goodTitle": {"en":"By column","es":"Por columnas"},
+    "badTitle": {"en":"By row","es":"Por filas"},
+    "good": [
+      {"en":"Sums and averages over many orders","es":"Sumas y medias de muchos pedidos"},
+      {"en":"Tables with many fields, few of them asked for","es":"Tablas con muchos campos y pocos en uso"}
+    ],
+    "bad": [
+      {"en":"One customer, one order, all its fields","es":"Un cliente, un pedido, todos sus campos"},
+      {"en":"Many small changes all day long","es":"Muchos cambios pequeños todo el día"}
+    ],
+    "watch": [
+      {"t":{"en":"Ask for the columns you need. “Give me everything” reads all of them again.","es":"Pide solo las columnas que necesitas. «Dámelo todo» vuelve a leerlas todas."},"step":"column"},
+      {"t":{"en":"Write in large packs. Tiny files make every question slower.","es":"Escribe en paquetes grandes. Los archivos diminutos frenan cada pregunta."},"step":"write"}
+    ],
+    "parts": ["warehouse","lakehouse","sql"],
+    "lessons": ["from-app-to-reports","indexes","sql-or-nosql"],
+    "topics": ["group-by"]
+  },
+  "quiz": [
+    {
+      "q": {"en":"A table has 80 columns. Which question gains the most from storage by column?","es":"Una tabla tiene 80 columnas. ¿Qué pregunta gana más si se guarda por columnas?"},
+      "o": [
+        {"en":"Show everything about customer 7","es":"Mostrar todo sobre el cliente 7"},
+        {"en":"Change the address of one customer","es":"Cambiar la dirección de un cliente"},
+        {"en":"Print the whole table","es":"Imprimir la tabla entera"},
+        {"en":"The average age of all customers","es":"La edad media de toda la clientela"}
+      ],
+      "a": 3,
+      "why": {"en":"It needs one column of all rows. The other questions need whole rows.","es":"Necesita una columna de todas las filas. Las demás piden filas enteras."}
+    },
+    {
+      "q": {"en":"Why do files by column shrink so well?","es":"¿Por qué encogen tanto los archivos por columnas?"},
+      "o": [{"en":"They leave out rare values","es":"Dejan fuera los valores raros"},{"en":"Similar values lie next to each other","es":"Los valores parecidos están juntos"},{"en":"They keep only the newest orders","es":"Solo guardan los pedidos nuevos"}],
+      "a": 1,
+      "why": {"en":"What repeats can be written once with a count. Nothing is lost.","es":"Lo que se repite se escribe una vez con su cuenta. No se pierde nada."}
+    },
+    {
+      "q": {"en":"Somebody puts the shop's checkout on a database by column. What will hurt?","es":"Alguien pone la caja de la tienda en una base por columnas. ¿Qué dolerá?"},
+      "o": [{"en":"Each single order touches many places","es":"Cada pedido toca muchos sitios"},{"en":"Prices can no longer be added","es":"Ya no se pueden sumar los precios"},{"en":"The table can only hold 50 orders","es":"La tabla solo admite 50 pedidos"}],
+      "a": 0,
+      "why": {"en":"A checkout reads and writes one order at a time, which is what rows are good at.","es":"La caja lee y escribe de pedido en pedido, y para eso son buenas las filas."}
+    },
+    {
+      "q": {"en":"A report by column asks for all fields, though it shows two. What happens?","es":"Un informe por columnas pide todos los campos y muestra dos. ¿Qué pasa?"},
+      "o": [
+        {"en":"It reads two and guesses the others","es":"Lee dos y adivina los demás"},
+        {"en":"It is as quick as with two","es":"Va igual de rápido que con dos"},
+        {"en":"It reads far more than it needs","es":"Lee mucho más de lo necesario"},
+        {"en":"The database refuses to answer","es":"La base se niega a responder"}
+      ],
+      "a": 2,
+      "why": {"en":"The gain comes from skipped columns. Asking for all of them skips nothing.","es":"La ventaja está en las columnas que se saltan. Si las pides todas, no se salta ninguna."}
+    }
+  ]
+}

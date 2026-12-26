@@ -1,0 +1,55 @@
+{
+  "about": "A photo lab gets 100 photos a second to print. Its 2 printers do 8 photos at a time each, and a photo typically takes 100 ms. For 30 s, 500 photos a second arrive. The line may hold 10 million photos, or 1,000, or 5. One run has 8 printers.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "calm": {"peak_rps":100,"duration_s":240,"request_types":[{"id":"photo","share":1,"route":["edge?","compute","broker","worker"],"key_space":1000000,"measure":"completion"}]},
+    "rush": {"peak_rps":100,"duration_s":240,"request_types":[{"id":"photo","share":1,"route":["edge?","compute","broker","worker"],"key_space":1000000,"measure":"completion"}],"traffic":{"spike":{"at":20,"x":5,"for":30}}}
+  },
+  "runs": {
+    "calm": {
+      "design": "outages/unbounded-queue/as_it_was",
+      "change": {"queue":{"max_depth":10000000}},
+      "traffic": "calm",
+      "result": {"p50":115.1,"p95":286.3,"p99":425.4,"errors":0,"rps":100.3,"cost":350,"done":{"p50":115.1,"p95":286.3,"p99":425.4},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.004701,"queue":0,"drops":0,"rps":100.3,"cost":140},"queue":{"busy":0,"queue":21,"drops":0,"rps":100.3,"cost":70},"workers":{"busy":0.7532,"queue":0,"drops":0,"rps":100.3,"cost":140}}}
+    },
+    "rush": {
+      "design": "outages/unbounded-queue/as_it_was",
+      "window": [20,50],
+      "traffic": "rush",
+      "result": {"p50":52320,"p95":79300,"p99":80880,"errors":0,"rps":149.9,"cost":350,"done":{"p50":52320,"p95":79300,"p99":80880},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.00702,"queue":0,"drops":0,"rps":149.9,"cost":140},"queue":{"busy":0,"queue":10990,"drops":0,"rps":149.9,"cost":70},"workers":{"busy":0.9819,"queue":0,"drops":0,"rps":146.7,"cost":140}},"window":{"errors":0,"p95":21890,"rps":500.3,"parts":{"client":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.02326,"queue":0,"drops":0},"queue":{"busy":0,"queue":10980,"drops":0},"workers":{"busy":1,"queue":0,"drops":0}}}}
+    },
+    "later": {
+      "design": "outages/unbounded-queue/as_it_was",
+      "window": [100,120],
+      "traffic": "rush",
+      "result": {"p50":52320,"p95":79300,"p99":80880,"errors":0,"rps":149.9,"cost":350,"done":{"p50":52320,"p95":79300,"p99":80880},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.00702,"queue":0,"drops":0,"rps":149.9,"cost":140},"queue":{"busy":0,"queue":10990,"drops":0,"rps":149.9,"cost":70},"workers":{"busy":0.9819,"queue":0,"drops":0,"rps":146.7,"cost":140}},"window":{"errors":0,"p95":73260,"rps":98.45,"parts":{"client":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.004632,"queue":0,"drops":0},"queue":{"busy":0,"queue":9270,"drops":0},"workers":{"busy":1,"queue":0,"drops":0}}}}
+    },
+    "end": {
+      "design": "outages/unbounded-queue/as_it_was",
+      "change": {"queue":{"max_depth":1000}},
+      "window": [20,50],
+      "traffic": "rush",
+      "result": {"p50":158.1,"p95":7513,"p99":7817,"errors":0.2777,"rps":108.3,"cost":350,"done":{"p50":158.1,"p95":7513,"p99":7817},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.00702,"queue":0,"drops":0,"rps":149.9,"cost":140},"queue":{"busy":0,"queue":1000,"drops":9992,"rps":108.3,"cost":70},"workers":{"busy":0.8135,"queue":0,"drops":0,"rps":108.3,"cost":140}},"window":{"errors":0.6656,"p95":7973,"rps":500.3,"parts":{"client":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.02326,"queue":0,"drops":0},"queue":{"busy":0,"queue":1000,"drops":9984},"workers":{"busy":1,"queue":0,"drops":0}}}}
+    },
+    "endlater": {
+      "design": "outages/unbounded-queue/as_it_was",
+      "change": {"queue":{"max_depth":1000}},
+      "window": [100,120],
+      "traffic": "rush",
+      "result": {"p50":158.1,"p95":7513,"p99":7817,"errors":0.2777,"rps":108.3,"cost":350,"done":{"p50":158.1,"p95":7513,"p99":7817},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.00702,"queue":0,"drops":0,"rps":149.9,"cost":140},"queue":{"busy":0,"queue":1000,"drops":9992,"rps":108.3,"cost":70},"workers":{"busy":0.8135,"queue":0,"drops":0,"rps":108.3,"cost":140}},"window":{"errors":0,"p95":335.4,"rps":98.45,"parts":{"client":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.004632,"queue":0,"drops":0},"queue":{"busy":0,"queue":9,"drops":0},"workers":{"busy":0.7416,"queue":0,"drops":0}}}}
+    },
+    "tiny": {
+      "design": "outages/unbounded-queue/as_it_was",
+      "change": {"queue":{"max_depth":5}},
+      "traffic": "calm",
+      "result": {"p50":110.7,"p95":280.7,"p99":417.1,"errors":0.01205,"rps":99.06,"cost":350,"done":{"p50":110.7,"p95":280.7,"p99":417.1},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.004701,"queue":0,"drops":0,"rps":100.3,"cost":140},"queue":{"busy":0,"queue":5,"drops":290,"rps":99.06,"cost":70},"workers":{"busy":0.7442,"queue":0,"drops":0,"rps":99.06,"cost":140}}}
+    },
+    "more": {
+      "design": "outages/unbounded-queue/as_it_was",
+      "change": {"queue":{"max_depth":1000},"workers":{"instances":8}},
+      "window": [20,50],
+      "traffic": "rush",
+      "result": {"p50":112.9,"p95":280.7,"p99":425.4,"errors":0,"rps":149.9,"cost":770,"done":{"p50":112.9,"p95":280.7,"p99":425.4},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.00702,"queue":0,"drops":0,"rps":149.9,"cost":140},"queue":{"busy":0,"queue":37,"drops":0,"rps":149.9,"cost":70},"workers":{"busy":0.283,"queue":0,"drops":0,"rps":149.9,"cost":560}},"window":{"errors":0,"p95":322.4,"rps":500.3,"parts":{"client":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.02326,"queue":0,"drops":0},"queue":{"busy":0,"queue":37,"drops":0},"workers":{"busy":0.9306,"queue":0,"drops":0}}}}
+    }
+  }
+}

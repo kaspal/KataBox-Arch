@@ -1,0 +1,39 @@
+{
+  "about": "Weather stations send their readings to one database, and fruit growers ask whether there will be frost tonight: 600 requests a second, and 1,800 for half a minute when the warning is on the radio. 2 app servers with 16 threads each; an answer takes the database about 20 ms. The window is the rush. Then: 64 threads in each server, a second database, 8 servers.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "calm": {
+      "design": "flaws/small-pool/broken",
+      "traffic": "flaws/small-pool#normal",
+      "result": {"p50":29.36,"p95":73.01,"p99":112.9,"errors":0,"rps":598.4,"cost":400,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.6189,"queue":7,"drops":0,"rps":598.4,"cost":140},"db":{"busy":0.1551,"queue":0,"drops":0,"rps":598.4,"cost":260}}}
+    },
+    "rush": {
+      "design": "flaws/small-pool/broken",
+      "window": [17,45],
+      "traffic": "flaws/small-pool#busy-hour",
+      "result": {"p50":280.7,"p95":328.9,"p99":363.1,"errors":0.347,"rps":791.1,"cost":400,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.811,"queue":256,"drops":25230,"rps":791.1,"cost":140},"db":{"busy":0.2027,"queue":0,"drops":0,"rps":791.1,"cost":260}},"window":{"errors":0.4662,"p95":349,"rps":1823,"parts":{"client":{"busy":0,"queue":0,"drops":0},"app":{"busy":1,"queue":256,"drops":23800},"db":{"busy":0.25,"queue":0,"drops":0}}}}
+    },
+    "threads": {
+      "design": "flaws/small-pool/broken",
+      "change": {"app":{"concurrency":64}},
+      "window": [17,45],
+      "traffic": "flaws/small-pool#busy-hour",
+      "result": {"p50":28.79,"p95":71.58,"p99":110.7,"errors":0,"rps":1212,"cost":400,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.3107,"queue":0,"drops":0,"rps":1212,"cost":140},"db":{"busy":0.3108,"queue":0,"drops":0,"rps":1212,"cost":260}},"window":{"errors":0,"p95":75.96,"rps":1823,"parts":{"client":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.4674,"queue":0,"drops":0},"db":{"busy":0.4675,"queue":0,"drops":0}}}}
+    },
+    "copy": {
+      "design": "flaws/small-pool/broken",
+      "change": {"r":"sql:postgresql service_ms=20"},
+      "wire": ["db>r:replicate"],
+      "window": [17,45],
+      "traffic": "flaws/small-pool#busy-hour",
+      "result": {"p50":280.7,"p95":328.9,"p99":363.1,"errors":0.3472,"rps":790.9,"cost":660,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.8121,"queue":256,"drops":25240,"rps":790.9,"cost":140},"db":{"busy":0.1012,"queue":0,"drops":0,"rps":395.5,"cost":260},"r":{"busy":0.1018,"queue":0,"drops":0,"rps":395.5,"cost":260}},"window":{"errors":0.4677,"p95":349,"rps":1823,"parts":{"client":{"busy":0,"queue":0,"drops":0},"app":{"busy":1,"queue":256,"drops":23880},"db":{"busy":0.1249,"queue":0,"drops":0},"r":{"busy":0.1253,"queue":0,"drops":0}}}}
+    },
+    "servers": {
+      "design": "flaws/small-pool/broken",
+      "change": {"app":{"instances":8}},
+      "window": [17,45],
+      "traffic": "flaws/small-pool#busy-hour",
+      "result": {"p50":28.79,"p95":71.58,"p99":110.7,"errors":0,"rps":1212,"cost":820,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.3107,"queue":0,"drops":0,"rps":1212,"cost":560},"db":{"busy":0.3108,"queue":0,"drops":0,"rps":1212,"cost":260}},"window":{"errors":0,"p95":75.96,"rps":1823,"parts":{"client":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.4674,"queue":0,"drops":0},"db":{"busy":0.4675,"queue":0,"drops":0}}}}
+    }
+  }
+}

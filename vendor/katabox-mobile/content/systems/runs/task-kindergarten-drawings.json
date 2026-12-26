@@ -1,0 +1,30 @@
+{
+  "about": "Kindergartens keep scanned drawings, 5 MB each. 260 requests a second: 80% open a drawing, 20% save one. Each is about another of 100,000 drawings.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "indb": {"peak_rps":260,"duration_s":40,"request_types":[{"id":"open","share":0.8,"route":["compute","cache?","datastore:sql"],"payload_kb":5000,"key_space":100000,"cacheable":true},{"id":"save","share":0.2,"route":["compute","datastore:write:sql"],"payload_kb":5000,"key_space":100000}]},
+    "out": {"peak_rps":520,"duration_s":40,"request_types":[{"id":"line","share":0.5,"route":["compute","datastore:sql"],"key_space":100000},{"id":"open","share":0.4,"route":["compute","datastore:object"],"payload_kb":5000,"key_space":100000},{"id":"save","share":0.1,"route":["compute","datastore:write:object"],"payload_kb":5000,"key_space":100000}]}
+  },
+  "runs": {
+    "ask": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=4","db":"sql:postgresql"},"wires":["users>app:http","app>db:query"]},
+      "traffic": "indb",
+      "result": {"p50":2737,"p95":4765,"p99":4957,"errors":0.659,"rps":89.22,"cost":540,"types":{"open":{"p50":2683,"p95":4765,"p99":4957,"errors":0.6608,"requests":8405},"save":{"p50":2791,"p95":4860,"p99":4957,"errors":0.6515,"requests":2060}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.9733,"queue":1104,"drops":0,"rps":261.6,"cost":280},"db":{"busy":0.9944,"queue":264,"drops":0,"rps":224.3,"cost":260}}}
+    },
+    "cache": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=4","cache":"cache:redis memory_gb=2","db":"sql:postgresql"},"wires":["users>app:http","app>cache:query","app>db:query"]},
+      "traffic": "indb",
+      "result": {"p50":2847,"p95":4765,"p99":4957,"errors":0.6305,"rps":96.67,"cost":564.4,"types":{"open":{"p50":2847,"p95":4765,"p99":4957,"errors":0.6275,"requests":8405},"save":{"p50":2791,"p95":4765,"p99":4957,"errors":0.6427,"requests":2060}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.9733,"queue":1086,"drops":0,"rps":261.6,"cost":280},"cache":{"busy":0.002034,"queue":1,"drops":0,"rps":210.1,"cost":24.4},"db":{"busy":0.9944,"queue":263,"drops":0,"rps":224.3,"cost":260}}}
+    },
+    "copy": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=4","db":"sql:postgresql","copy":"sql:postgresql"},"wires":["users>app:http","app>db:query","app>copy:query","db>copy:replicate"]},
+      "traffic": "indb",
+      "result": {"p50":400.9,"p95":1239,"p99":1994,"errors":0.0001911,"rps":261.6,"cost":800,"types":{"open":{"p50":400.9,"p95":1264,"p99":2033,"errors":0.000238,"requests":8405},"save":{"p50":408.9,"p95":1215,"p99":1806,"errors":0,"requests":2060}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.5157,"queue":0,"drops":0,"rps":261.6,"cost":280},"db":{"busy":0.782,"queue":0,"drops":0,"rps":156.6,"cost":260},"copy":{"busy":0.5197,"queue":0,"drops":0,"rps":105.1,"cost":260}}}
+    },
+    "object": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=4","db":"sql:postgresql","store":"object:s3"},"wires":["users>app:http","app>db:query","app>store:query"]},
+      "traffic": "out",
+      "result": {"p50":26.59,"p95":115.1,"p99":178,"errors":0,"rps":522,"cost":1465,"types":{"line":{"p50":13.56,"p95":26.59,"p99":37.24,"errors":0,"requests":10430},"open":{"p50":57.57,"p95":140.3,"p99":212.7,"errors":0,"requests":8297},"save":{"p50":59.9,"p95":140.3,"p99":212.7,"errors":0,"requests":2151}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.08163,"queue":0,"drops":0,"rps":522,"cost":280},"db":{"busy":0.01682,"queue":0,"drops":0,"rps":260.8,"cost":260},"store":{"busy":0.01547,"queue":0,"drops":0,"rps":261.2,"cost":925.3}}}
+    }
+  }
+}

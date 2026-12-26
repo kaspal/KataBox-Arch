@@ -1,0 +1,170 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    0
+   ],
+   "people": 9,
+   "name": {
+    "en": "Hiking club",
+    "es": "Club de montaña"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.7,
+    0
+   ],
+   "name": {
+    "en": "Tour app",
+    "es": "App de rutas"
+   }
+  },
+  "prof": {
+   "kind": "micro",
+   "at": [
+    3.7,
+    3.7
+   ],
+   "name": {
+    "en": "Profiles",
+    "es": "Perfiles"
+   }
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    7.4,
+    0
+   ],
+   "name": {
+    "en": "Tours",
+    "es": "Rutas"
+   }
+  }
+ },
+ "wires": {
+  "users-app": [],
+  "app-prof": [],
+  "app-db": []
+ },
+ "states": {
+  "trouble": {
+   "parts": {
+    "users": {
+     "people": 4
+    },
+    "prof": "hot"
+   },
+   "flows": [
+    "users-app 550 slow",
+    "app-prof 800 ask",
+    "app-prof 2800 fail",
+    "app-db 390"
+   ],
+   "queues": {
+    "prof": 8
+   },
+   "calls": [
+    {
+     "at": "prof",
+     "t": {
+      "en": "again and again",
+      "es": "otra vez y otra"
+     },
+     "c": "bad"
+    },
+    {
+     "at": "app",
+     "t": {
+      "en": "crowd is gone",
+      "es": "ya no hay gentío"
+     },
+     "c": "note"
+    }
+   ]
+  },
+  "patient": {
+   "parts": {
+    "users": {
+     "people": 4
+    },
+    "prof": "hot"
+   },
+   "flows": [
+    "users-app 550 slow",
+    "app-prof 800 ask",
+    "app-prof 6000 fail",
+    "app-db 190"
+   ],
+   "queues": {
+    "prof": 8
+   },
+   "calls": [
+    {
+     "at": "prof",
+     "t": {
+      "en": "even more",
+      "es": "todavía más"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "shed": {
+   "parts": {
+    "users": {
+     "people": 4
+    },
+    "prof": "new"
+   },
+   "flows": [
+    "users-app 550",
+    "app-prof 550",
+    "app-db 550"
+   ],
+   "calls": [
+    {
+     "at": "prof",
+     "t": {
+      "en": "8 may wait",
+      "es": "esperan 8, no más"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "double": {
+   "parts": {
+    "users": {
+     "people": 4
+    },
+    "prof": {
+     "mood": "new",
+     "name": {
+      "en": "Twice as many",
+      "es": "El doble"
+     }
+    }
+   },
+   "flows": [
+    "users-app 550",
+    "app-prof 550",
+    "app-db 550"
+   ],
+   "calls": [
+    {
+     "at": "prof",
+     "t": {
+      "en": "half asleep",
+      "es": "medio dormidos"
+     },
+     "c": "ok"
+    }
+   ]
+  }
+ }
+}

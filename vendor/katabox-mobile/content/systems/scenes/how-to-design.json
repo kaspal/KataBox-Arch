@@ -1,0 +1,40 @@
+{
+  "parts": {
+    "people": { "kind": "client", "at": [0, 3.7], "name": { "en": "Travellers", "es": "Viajeros" } },
+    "staff": { "kind": "client", "at": [0, 0], "name": { "en": "Staff", "es": "Personal" } },
+    "app": { "kind": "app", "at": [3.7, 3.7], "name": { "en": "Server", "es": "Servidor" } },
+    "db": { "kind": "sql", "at": [7.4, 3.7], "name": { "en": "Database", "es": "Base" } },
+    "photos": { "kind": "object", "at": [3.7, 0], "name": { "en": "Photos", "es": "Fotos" } },
+    "copy": { "kind": "sql", "at": [7.4, 0], "name": { "en": "Copy 2", "es": "Copia 2" } },
+    "third": { "kind": "sql", "at": [7.4, 7.4], "name": { "en": "Copy 3", "es": "Copia 3" } },
+    "words": { "kind": "search", "at": [3.7, 7.4], "name": { "en": "Word search", "es": "Búsqueda" } }
+  },
+  "wires": { "people-app": [], "staff-app": [[1.85, 0], [1.85, 3.7]], "app-db": [], "app-photos": [], "db-copy": [], "db-third": [], "app-copy": [[5.55, 3.7], [5.55, 0]], "app-third": [[5.55, 3.7], [5.55, 7.4]] },
+  "states": {
+    "ask": { "show": ["people", "staff", "app"], "wires": ["people-app dash", "staff-app dash"],
+      "parts": { "people": { "people": 1, "name": { "en": "Julia", "es": "Julia" } }, "staff": { "people": 1 }, "app": { "gl": "ask", "mood": "empty", "name": { "en": "Nothing yet", "es": "Aún nada" } } },
+      "calls": [{ "at": "people", "t": { "en": "is mine there?", "es": "¿está el mío?" }, "c": "note" }, { "at": "staff", "t": { "en": "found: umbrella", "es": "hallado: paraguas" }, "c": "note" }] },
+    "number": { "show": ["people", "staff", "app"],
+      "parts": { "people": { "people": 9 }, "staff": { "people": 3 }, "app": { "gl": "ask", "mood": "empty", "name": { "en": "Nothing yet", "es": "Aún nada" } } },
+      "flows": ["people-app 2 ask", "staff-app 1 ask"],
+      "calls": [{ "at": "app", "t": { "en": "{peak} a second", "es": "{peak} por segundo" }, "c": "ok" }] },
+    "simple": { "show": ["people", "staff", "app", "db"], "parts": { "people": { "people": 9 }, "staff": { "people": 3 } },
+      "flows": ["people-app 2", "staff-app 1", "app-db 2"],
+      "calls": [{ "at": "db", "t": { "en": "{small.db.busy} busy", "es": "{small.db.busy} ocupada" }, "c": "ok" }] },
+    "photos": { "show": ["people", "staff", "app", "db", "photos"], "parts": { "people": { "people": 9 }, "staff": { "people": 3 }, "photos": "new" },
+      "flows": ["people-app 2", "staff-app 40 copy big slow", "app-photos 40 copy big slow", "app-db 2"],
+      "calls": [{ "at": "photos", "t": { "en": "{pictures} a year", "es": "{pictures} al año" }, "c": "note" }, { "at": "db", "t": { "en": "only words", "es": "solo palabras" }, "c": "ok" }] },
+    "dies": { "show": ["people", "staff", "app", "db", "photos", "copy"], "wires": ["people-app", "staff-app", "app-photos", "app-db dim", "db-copy dim", "app-copy"], "parts": { "people": { "people": 9 }, "staff": { "people": 3 }, "db": "down" },
+      "flows": ["people-app 2", "staff-app 1", "app-copy 2"],
+      "calls": [{ "at": "db", "t": { "en": "stopped", "es": "parada" }, "c": "bad" }, { "at": "copy", "t": { "en": "takes over", "es": "toma el relevo" }, "c": "ok" }] },
+    "world": { "show": ["people", "staff", "app", "db", "photos", "copy"], "wires": ["people-app", "staff-app", "app-photos", "app-db", "db-copy dim", "app-copy dim"], "parts": { "people": { "people": 9 }, "staff": { "people": 9 }, "app": { "name": { "en": "4 servers", "es": "4 serv." } }, "db": "hot", "copy": "down" },
+      "flows": ["people-app 2085", "staff-app 65", "app-db 2150 slow"], "queues": { "db": 6 },
+      "calls": [{ "at": "db", "t": { "en": "{worldlost.window.db.busy} busy", "es": "{worldlost.window.db.busy} ocupada" }, "c": "bad" }] },
+    "third": { "show": ["people", "staff", "app", "db", "photos", "copy", "third"], "wires": ["people-app", "staff-app", "app-photos", "app-db", "db-copy dim", "app-copy dim", "db-third", "app-third"], "parts": { "people": { "people": 9 }, "staff": { "people": 9 }, "app": { "name": { "en": "4 servers", "es": "4 serv." } }, "copy": "down", "third": "new" },
+      "flows": ["people-app 2085", "staff-app 65", "app-db 1080", "app-third 1070"],
+      "calls": [{ "at": "db", "t": { "en": "{threelost.window.db.busy} busy", "es": "{threelost.window.db.busy} ocupada" }, "c": "ok" }] },
+    "left": { "wires": ["people-app", "staff-app", "app-photos", "app-db", "db-copy", "app-copy", "db-third", "app-third"], "parts": { "people": { "people": 9 }, "staff": { "people": 9 }, "app": { "name": { "en": "4 servers", "es": "4 serv." } }, "words": "faint" },
+      "flows": ["people-app 2085", "staff-app 65", "app-db 760", "app-copy 700", "app-third 700"],
+      "calls": [{ "at": "words", "t": { "en": "not now", "es": "ahora no" }, "c": "note" }] }
+  }
+}

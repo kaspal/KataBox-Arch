@@ -1,0 +1,37 @@
+{
+  "parts": {
+    "people": { "kind": "client", "at": [0, -0.2], "name": { "en": "Customers", "es": "Clientes" } },
+    "shop": { "kind": "app", "at": [3.7, -0.2], "name": { "en": "Shop", "es": "Tienda" } },
+    "mail": { "kind": "external", "gl": "mail", "at": [3.7, 3.7], "name": { "en": "Mail service", "es": "Correo" } },
+    "line": { "kind": "queue", "at": [7.6, -0.2] },
+    "helper": { "kind": "worker", "at": [7.6, 3.7], "name": { "en": "Helpers", "es": "Ayudantes" } },
+    "failed": { "kind": "dlq", "at": [7.6, -3.4], "name": { "en": "Set aside", "es": "Apartados" } }
+  },
+  "wires": { "people-shop": [], "shop-mail": [], "shop-line": [], "line-helper": [], "helper-mail": [], "line-failed": [] },
+  "states": {
+    "both": { "show": ["people", "shop", "mail"],
+      "flows": [{ "trip": ["people", "shop", "mail", "shop", "people"], "stay": { "shop": 0.2, "mail": 1 } }],
+      "calls": [{ "at": "mail", "t": { "en": "sending…", "es": "enviando…" }, "c": "note" }] },
+    "stuck": { "show": ["people", "shop", "mail"], "parts": { "people": { "people": 9 }, "shop": "hot" },
+      "flows": ["people-shop 300 fail", "shop-mail 40 slow"], "queues": { "shop": 9 },
+      "calls": [{ "at": "mail", "t": { "en": "3 s slower", "es": "3 s más lento" }, "c": "warn" }, { "at": "shop", "t": { "en": "waiting for mail", "es": "espera al correo" }, "c": "bad" }] },
+    "note": { "show": ["people", "shop", "mail", "line", "helper"], "wires": ["people-shop", "shop-line", "line-helper dim", "helper-mail dim"], "parts": { "line": { "items": 1 }, "helper": "faint", "mail": "faint" },
+      "flows": ["shop-line 60 copy"],
+      "calls": [{ "at": "line", "t": { "en": "a note: thank Ivo", "es": "nota: correo a Ivo" }, "c": "note" }] },
+    "answer": { "show": ["people", "shop", "mail", "line", "helper"], "wires": ["people-shop", "shop-line", "line-helper", "helper-mail"], "parts": { "line": { "items": 2 } },
+      "flows": ["people-shop 300", "shop-line 300 copy", "line-helper 300 copy", "helper-mail 300"],
+      "calls": [{ "at": "people", "t": { "en": "“Thank you”", "es": "«Gracias»" }, "c": "ok" }] },
+    "grows": { "show": ["people", "shop", "mail", "line", "helper"], "wires": ["people-shop", "shop-line", "line-helper", "helper-mail"], "parts": { "line": { "items": 8 } },
+      "flows": ["people-shop 300", "shop-line 300 copy", "line-helper 20 copy slow", "helper-mail 20 slow"],
+      "calls": [{ "at": "line", "t": { "en": "{held.window.queue.queue} wait", "es": "{held.window.queue.queue} esperan" }, "c": "warn" }, { "at": "mail", "t": { "en": "3 s slower", "es": "3 s más lento" }, "c": "warn" }] },
+    "late": { "show": ["people", "shop", "mail", "line", "helper"], "wires": ["people-shop", "shop-line", "line-helper", "helper-mail"], "parts": { "line": { "items": 4 } },
+      "flows": ["people-shop 300", "shop-line 300 copy", "line-helper 390 copy fast", "helper-mail 390 fast"],
+      "calls": [{ "at": "line", "t": { "en": "getting shorter", "es": "cada vez menos" }, "c": "ok" }, { "at": "mail", "t": { "en": "well again", "es": "ya va bien" }, "c": "ok" }] },
+    "twice": { "show": ["people", "shop", "mail", "line", "helper"], "wires": ["people-shop dim", "shop-line dim", "line-helper", "helper-mail"], "parts": { "people": "faint", "shop": "faint", "helper": "down", "line": { "items": 1 } },
+      "flows": ["line-helper 30 copy back"],
+      "calls": [{ "at": "helper", "t": { "en": "crash", "es": "se cae" }, "c": "bad" }, { "at": "line", "t": { "en": "the note is back", "es": "la nota vuelve" }, "c": "warn" }, { "at": "mail", "t": { "en": "sent already", "es": "ya enviado" }, "c": "note" }] },
+    "aside": { "show": ["shop", "mail", "line", "helper", "failed"], "wires": ["shop-line", "line-helper", "helper-mail", "line-failed"], "parts": { "line": { "items": 2 } },
+      "flows": ["shop-line 200 copy", "line-helper 200 copy", "helper-mail 200", "line-failed 10 copy red"],
+      "calls": [{ "at": "failed", "t": { "en": "ivo@@mail", "es": "ivo@@mail" }, "c": "bad" }] }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "about": "A city's app with three services, 300 requests a second. The gateway works 2 ms on a request. In the last run it also does work that belongs to the services: 30 ms, and only 4 at a time on each of its 2 machines.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "city": {"peak_rps":300,"duration_s":40,"request_types":[{"id":"page","share":1,"route":["edge?","compute"]}]}
+  },
+  "runs": {
+    "direct": {
+      "design": {"parts":{"users":"client:mobile","a":"micro:generic instances=1","b":"micro:generic instances=1","c":"micro:generic instances=1"},"wires":["users>a:http","users>b:http","users>c:http"]},
+      "traffic": "city",
+      "result": {"p50":11.35,"p95":28.22,"p99":40.31,"errors":0,"rps":303.6,"cost":210,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"a":{"busy":0.01867,"queue":0,"drops":0,"rps":101.2,"cost":70},"b":{"busy":0.01885,"queue":0,"drops":0,"rps":101.2,"cost":70},"c":{"busy":0.01874,"queue":0,"drops":0,"rps":101.2,"cost":70}}}
+    },
+    "door": {
+      "design": {"parts":{"users":"client:mobile","gw":"gateway:kong","a":"micro:generic instances=1","b":"micro:generic instances=1","c":"micro:generic instances=1"},"wires":["users>gw:http","gw>a:http","gw>b:http","gw>c:http"]},
+      "traffic": "city",
+      "result": {"p50":15.28,"p95":31.78,"p99":44.5,"errors":0,"rps":303.6,"cost":1128,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"gw":{"busy":0.001408,"queue":0,"drops":0,"rps":303.6,"cost":918.3},"a":{"busy":0.01867,"queue":0,"drops":0,"rps":101.2,"cost":70},"b":{"busy":0.01884,"queue":0,"drops":0,"rps":101.2,"cost":70},"c":{"busy":0.01874,"queue":0,"drops":0,"rps":101.2,"cost":70}}}
+    },
+    "heavy": {
+      "design": {"parts":{"users":"client:mobile","gw":"gateway:kong instances=2 concurrency=4 service_ms=30","a":"micro:generic instances=1","b":"micro:generic instances=1","c":"micro:generic instances=1"},"wires":["users>gw:http","gw>a:http","gw>b:http","gw>c:http"]},
+      "traffic": "city",
+      "result": {"p50":322.4,"p95":385.3,"p99":425.4,"errors":0.256,"rps":225.8,"cost":923.9,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"gw":{"busy":0.9999,"queue":64,"drops":3109,"rps":225.8,"cost":713.9},"a":{"busy":0.01363,"queue":0,"drops":0,"rps":75.28,"cost":70},"b":{"busy":0.01401,"queue":0,"drops":0,"rps":75.3,"cost":70},"c":{"busy":0.01389,"queue":0,"drops":0,"rps":75.28,"cost":70}}}
+    }
+  }
+}

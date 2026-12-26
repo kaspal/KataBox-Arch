@@ -1,0 +1,32 @@
+{
+  "version": 1, "kind": "fix", "module": "safe-and-shipped",
+  "title": { "en": "The update that hit everybody", "es": "La versión que llegó a todos" },
+  "line": { "en": "A taxi app, a small mistake and half a minute", "es": "Una app de taxis, un pequeño error y medio minuto" },
+  "facts": {
+    "lostall": { "sum": "before.window.errors * before.window.rps * 30" },
+    "lostservers": { "sum": "servers.window.errors * servers.window.rps * 30" },
+    "lostnight": { "sum": "night.window.errors * night.window.rps * 30" },
+    "loststages": { "sum": "stages.window.errors * stages.window.rps * 30" },
+    "lostwatched": { "sum": "watched.window.errors * watched.window.rps * 30" }
+  },
+  "ask": {
+    "scene": "all",
+    "body": { "en": "A taxi app sends its new version to all 6 servers at once. It has a mistake: 30% of the requests fail until somebody takes it back. How do you ship the next one?", "es": "Una app de taxis pone su versión nueva en los 6 servidores a la vez. Tiene un error y falla el 30% hasta que alguien la retira a mano. ¿Cómo publicas la próxima?" },
+    "metrics": [{ "label": { "en": "Failed requests", "es": "Fallidas" }, "from": "lostall", "tone": "bad" }, { "label": { "en": "Errors", "es": "Errores" }, "from": "before.window.errors", "tone": "bad" }, "before.cost note"]
+  },
+  "options": [
+    { "t": { "en": "On twice as many servers", "es": "Con el doble de servidores" }, "scene": "servers", "verdict": "same",
+      "metrics": [{ "label": { "en": "Failed requests", "es": "Fallidas" }, "from": "lostservers", "tone": "bad" }, { "label": { "en": "Errors", "es": "Errores" }, "from": "servers.window.errors", "tone": "bad" }, "servers.cost bad"],
+      "after": { "en": "Every one of the 12 servers runs the same faulty program. More machines help against crowds and against broken machines, not against a mistake they all share.", "es": "Los 12 servidores ejecutan el mismo programa con el mismo error. Más máquinas ayudan con mucha gente o con máquinas rotas, no con un fallo que todas comparten." } },
+    { "t": { "en": "At night, to all servers", "es": "De noche, en todos los servidores" }, "scene": "night", "verdict": "helps",
+      "metrics": [{ "label": { "en": "Failed requests", "es": "Fallidas" }, "from": "lostnight", "tone": "warn" }, { "label": { "en": "Errors", "es": "Errores" }, "from": "night.window.errors", "tone": "bad" }, "before.cost note"],
+      "after": { "en": "With a tenth of the riders, only a tenth as many requests fail. For those who are out at night it is as bad as ever, and the people who could repair it are asleep.", "es": "Con una décima parte de los pasajeros hay diez veces menos fallos. Para quien sale de noche es igual de malo, y quienes podrían arreglarlo están durmiendo." } },
+    { "t": { "en": "To 10%, with a watcher that can undo it", "es": "Al 10%, con un vigilante que la retira" }, "scene": "watched", "verdict": "fixed",
+      "metrics": [{ "label": { "en": "Failed requests", "es": "Fallidas" }, "from": "lostwatched", "tone": "ok" }, { "label": { "en": "Errors", "es": "Errores" }, "from": "watched.window.errors", "tone": "ok" }, "watched.cost note"],
+      "after": { "en": "Few riders meet the mistake, and only for a moment. The watcher compares errors and brings the old version back in seconds, long before a person has found the cause.", "es": "Pocos pasajeros se topan con el error, y solo un momento. El vigilante compara los fallos y repone la versión vieja en segundos, mucho antes que una persona." } },
+    { "t": { "en": "To 10% first, and take it back by hand", "es": "Primero al 10%, y retirarla a mano" }, "scene": "stages", "verdict": "helps",
+      "metrics": [{ "label": { "en": "Failed requests", "es": "Fallidas" }, "from": "loststages", "tone": "warn" }, { "label": { "en": "Errors", "es": "Errores" }, "from": "stages.window.errors", "tone": "warn" }, "stages.cost note"],
+      "after": { "en": "Nine of ten riders notice nothing. That is most of the gain, but the others wait for a person to see the alarm and act, and here that takes 30 s. Often it takes longer.", "es": "Nueve de cada diez pasajeros no notan nada. Es casi todo lo que se gana, pero el resto depende de que alguien vea la alarma. Aquí son 30 s; a menudo es más." } }
+  ],
+  "links": { "lessons": ["safe-releases", "seeing-inside"], "parts": ["app", "metrics"] }
+}

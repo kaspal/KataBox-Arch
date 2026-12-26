@@ -1,0 +1,90 @@
+{
+  "parts": {
+    "k": { "kind": "client", "at": [0, 0], "name": { "en": "Kofi", "es": "Kofi" }, "gl": "browser" },
+    "l": { "kind": "client", "at": [0, 7.6], "name": { "en": "Lena", "es": "Lena" }, "gl": "browser" },
+    "s": { "kind": "app", "at": [3.8, 3.8], "name": { "en": "Server", "es": "Servidor" } },
+    "d": { "kind": "sql", "at": [7.6, 3.8], "name": { "en": "Text", "es": "Texto" } },
+    "a": { "kind": "app", "at": [3.8, 0], "name": { "en": "Server A", "es": "Servidor A" } },
+    "b": { "kind": "app", "at": [3.8, 7.6], "name": { "en": "Server B", "es": "Servidor B" } },
+    "bus": { "kind": "pubsub", "at": [3.8, 3.8], "name": { "en": "All changes", "es": "Los cambios" } }
+  },
+  "wires": { "k-s": [[3.8, 0]], "l-s": [[3.8, 7.6]], "s-d": [], "k-a": [], "l-b": [], "a-bus": [], "b-bus": [], "bus-d": [] },
+  "states": {
+    "over": {
+      "show": ["k", "l", "s", "d"],
+      "wires": ["k-s", "l-s", "s-d"],
+      "flows": [{ "trip": ["k", "s", "d"], "stay": { "d": 0.2 }, "oneway": true }, { "trip": ["l", "s", "d"], "stay": { "d": 0.6 }, "oneway": true, "from": 0.8, "f": "orange" }],
+      "calls": [
+        { "at": "d", "t": { "en": "only Lena's", "es": "solo Lena" }, "c": "bad" },
+        { "at": "k", "t": { "en": "saved at 8:01", "es": "guarda a las 8:01" }, "c": "note" },
+        { "at": "l", "t": { "en": "saved at 8:02", "es": "guarda a las 8:02" }, "c": "note" }
+      ]
+    },
+    "pen": {
+      "show": ["k", "l", "s", "d"],
+      "parts": { "k": "faint" },
+      "wires": ["k-s dim", "l-s", "s-d dim"],
+      "flows": ["l-s 8 fail"],
+      "calls": [{ "at": "k", "t": { "en": "has the pen", "es": "tiene la llave" }, "c": "note" }, { "at": "l", "t": { "en": "may only read", "es": "solo puede leer" }, "c": "bad" }]
+    },
+    "small": {
+      "show": ["k", "l", "s", "d"],
+      "wires": ["k-s", "l-s", "s-d"],
+      "flows": [{ "trip": ["k", "s", "l"], "stay": { "s": 0.2, "l": 0.5 }, "rest": 0.2, "oneway": true }, { "trip": ["l", "s", "k"], "stay": { "s": 0.2, "k": 0.5 }, "rest": 0.2, "oneway": true, "f": "orange" }, "s-d 2 copy"],
+      "calls": [{ "at": "k", "t": { "en": "+ we miss you", "es": "+ tu clase te…" }, "c": "note" }]
+    },
+    "same": {
+      "show": ["k", "l", "s", "d"],
+      "wires": ["k-s", "l-s", "s-d"],
+      "calls": [
+        { "at": "k", "t": { "en": "“Dear Ana, ” at 0", "es": "«Hola Ana, » en 0" }, "c": "note" },
+        { "at": "l", "t": { "en": "“will ” at 3", "es": "«vieja » en 3" }, "c": "note" },
+        { "at": "d", "t": { "en": "we miss you", "es": "tu clase te extra…" }, "c": "ok" }
+      ]
+    },
+    "torn": {
+      "show": ["k", "l", "s", "d"],
+      "wires": ["k-s", "l-s", "s-d"],
+      "flows": [{ "trip": ["l", "s", "k"], "stay": { "s": 0.2, "k": 0.7 }, "rest": 0.2, "oneway": true, "f": "orange" }, { "trip": ["k", "s", "l"], "stay": { "s": 0.2, "l": 0.7 }, "rest": 0.2, "oneway": true }],
+      "calls": [{ "at": "k", "t": { "en": "Deawill r Ana…", "es": "Holvieja a Ana…" }, "c": "bad" }, { "at": "l", "t": { "en": "Dear Ana, we will…", "es": "Hola Ana, tu vieja" }, "c": "ok" }]
+    },
+    "shift": {
+      "show": ["k", "l", "s", "d"],
+      "wires": ["k-s", "l-s", "s-d"],
+      "flows": [{ "trip": ["l", "s", "k"], "stay": { "s": 0.8, "k": 0.5 }, "rest": 0.2, "oneway": true, "f": "orange" }],
+      "calls": [
+        { "at": "s", "t": { "en": "3 becomes 13", "es": "el 3 pasa a 13" }, "c": "ok" },
+        { "at": "k", "t": { "en": "Dear Ana, we will…", "es": "Hola Ana, tu vieja" }, "c": "ok" },
+        { "at": "l", "t": { "en": "the same text", "es": "el mismo texto" }, "c": "ok" }
+      ]
+    },
+    "names": {
+      "show": ["k", "l", "s", "d"],
+      "parts": { "l": { "name": { "en": "Lena, on a plane", "es": "Lena, en un avión" } } },
+      "wires": ["k-s", "l-s dash", "s-d"],
+      "flows": ["k-s 8", "s-d 4 copy"],
+      "calls": [{ "at": "l", "t": { "en": "after Kofi-4", "es": "tras Kofi-4" }, "c": "note" }, { "at": "s", "t": { "en": "no counting", "es": "aquí nadie cuenta" }, "c": "ok" }]
+    },
+    "sense": {
+      "show": ["k", "l", "s", "d"],
+      "wires": ["k-s", "l-s", "s-d"],
+      "flows": ["k-s 6 copy back", "l-s 6 copy back"],
+      "calls": [
+        { "at": "d", "t": { "en": "a great best day", "es": "un gran mejor día" }, "c": "warn" },
+        { "at": "k", "t": { "en": "good → great", "es": "buen → gran" }, "c": "note" },
+        { "at": "l", "t": { "en": "good → best", "es": "buen → mejor" }, "c": "note" }
+      ]
+    },
+    "school": {
+      "show": ["k", "l", "a", "b", "bus", "d"],
+      "wires": ["k-a", "l-b", "a-bus", "b-bus", "bus-d"],
+      "parts": { "b": "new", "bus": "new" },
+      "flows": [
+        { "trip": ["k", "a", "bus", "b", "l"], "stay": { "a": 0.2, "bus": 0.2, "b": 0.2, "l": 0.4 }, "rest": 0.2, "oneway": true },
+        { "trip": ["l", "b", "bus", "a", "k"], "stay": { "a": 0.2, "bus": 0.2, "b": 0.2, "k": 0.4 }, "rest": 0.2, "oneway": true, "f": "orange" },
+        "bus-d 6 copy"
+      ],
+      "calls": [{ "at": "a", "t": { "en": "for Kofi", "es": "para Kofi" }, "c": "note" }, { "at": "b", "t": { "en": "for Lena", "es": "para Lena" }, "c": "note" }]
+    }
+  }
+}

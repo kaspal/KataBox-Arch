@@ -1,0 +1,33 @@
+{
+  "about": "Arch's incident: 1,000 requests a second, 4 servers in each of two zones, 10 requests each at a time, 40 ms a request. Zone A is lost at second 20, the cloud's control plane does not work from second 15 on, and at 45 the traffic is 2 times as much. The window is second 60 to 150. In options: 8 servers in each zone, or 6 in each of three zones.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "before": {
+      "design": "outages/control-plane-down/as_it_was",
+      "traffic": "outages/control-plane-down#incident",
+      "window": [60,150],
+      "result": {"p50":460.5,"p95":528.9,"p99":584,"errors":0.5401,"rps":789.7,"cost":864,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00009615,"queue":0,"drops":0,"rps":1717,"cost":25},"app-a":{"busy":0.08771,"queue":2,"drops":0,"rps":66.43,"cost":270.3},"app-b":{"busy":0.9493,"queue":320,"drops":138100,"rps":723.5,"cost":309.2},"db":{"busy":0.08951,"queue":0,"drops":0,"rps":789.7,"cost":259.6}},"window":{"errors":0.6202,"p95":561.3,"rps":2001,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.000112,"queue":0,"drops":0},"app-a":{"busy":0,"queue":0,"drops":0},"app-b":{"busy":1,"queue":320,"drops":111700},"db":{"busy":0.08648,"queue":0,"drops":0}}}}
+    },
+    "three": {
+      "design": "outages/control-plane-down/fixed",
+      "traffic": "outages/control-plane-down#incident",
+      "window": [60,150],
+      "result": {"p50":49.14,"p95":115.1,"p99":167.7,"errors":0.002593,"rps":1713,"cost":1906,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00009615,"queue":0,"drops":0,"rps":1717,"cost":25},"app-a":{"busy":0.039,"queue":0,"drops":0,"rps":44.29,"cost":420},"app-b":{"busy":0.7322,"queue":20,"drops":0,"rps":834.3,"cost":449.2},"app-c":{"busy":0.7304,"queue":24,"drops":0,"rps":834.3,"cost":449.2},"db":{"busy":0.195,"queue":2,"drops":0,"rps":1713,"cost":563}},"window":{"errors":0,"p95":124.6,"rps":2001,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.000112,"queue":0,"drops":0},"app-a":{"busy":0,"queue":0,"drops":0},"app-b":{"busy":0.8786,"queue":20,"drops":0},"app-c":{"busy":0.8759,"queue":24,"drops":0},"db":{"busy":0.2281,"queue":2,"drops":0}}}}
+    },
+    "cache": {
+      "design": "outages/control-plane-down/as_it_was",
+      "traffic": "outages/control-plane-down#incident",
+      "window": [60,150],
+      "change": {"cache":"cache:redis"},
+      "wire": ["app-a>cache:query","app-b>cache:query"],
+      "result": {"p50":460.5,"p95":528.9,"p99":584,"errors":0.5401,"rps":789.7,"cost":888.4,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00009615,"queue":0,"drops":0,"rps":1717,"cost":25},"app-a":{"busy":0.08771,"queue":2,"drops":0,"rps":66.43,"cost":270.3},"app-b":{"busy":0.9493,"queue":320,"drops":138100,"rps":723.5,"cost":309.2},"db":{"busy":0.08951,"queue":0,"drops":0,"rps":789.7,"cost":259.6},"cache":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":24.4}},"window":{"errors":0.6202,"p95":561.3,"rps":2001,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.000112,"queue":0,"drops":0},"app-a":{"busy":0,"queue":0,"drops":0},"app-b":{"busy":1,"queue":320,"drops":111700},"db":{"busy":0.08648,"queue":0,"drops":0},"cache":{"busy":0,"queue":0,"drops":0}}}}
+    },
+    "double": {
+      "design": "outages/control-plane-down/as_it_was",
+      "traffic": "outages/control-plane-down#incident",
+      "window": [60,150],
+      "change": {"app-a":{"instances":8},"app-b":{"instances":8}},
+      "result": {"p50":460.5,"p95":528.9,"p99":584,"errors":0.1984,"rps":1377,"cost":1646,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00009615,"queue":0,"drops":0,"rps":1717,"cost":25},"app-a":{"busy":0.04385,"queue":0,"drops":0,"rps":66.43,"cost":550.3},"app-b":{"busy":0.8596,"queue":640,"drops":50100,"rps":1310,"cost":618.3},"db":{"busy":0.1562,"queue":2,"drops":0,"rps":1377,"cost":452.5}},"window":{"errors":0.2412,"p95":550.3,"rps":2001,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.000112,"queue":0,"drops":0},"app-a":{"busy":0,"queue":0,"drops":0},"app-b":{"busy":1,"queue":640,"drops":43440},"db":{"busy":0.1731,"queue":2,"drops":0}}}}
+    }
+  }
+}

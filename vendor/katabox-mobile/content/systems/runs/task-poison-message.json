@@ -1,0 +1,34 @@
+{
+  "about": "Arch's incident as a parcel company: 80 parcels a second, 2 web servers, a RabbitMQ queue, 2 workers with 10 labels at a time and 100 ms each. A new scanner sends one parcel in ten without a readable address: 8 a second. The queue tries a failed one up to 20 times and waits up to 32 s in between. The run lasts 600 s. Waits are from the scan to the printed label, good parcels only.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "before": {
+      "design": "outages/poison-message/as_it_was",
+      "traffic": "outages/poison-message#incident",
+      "result": {"p50":4490,"p95":317200,"p99":552200,"errors":0,"rps":80.15,"cost":350,"lost":113,"retried":54160,"done":{"p50":4490,"p95":317200,"p99":552200},"types":{"order":{"p50":2158,"p95":21890,"p99":24170,"errors":0,"requests":43310},"malformed":{"p50":323500,"p95":586000,"p99":609600,"errors":0,"requests":4780}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.003733,"queue":0,"drops":0,"rps":80.15,"cost":140},"queue":{"busy":0,"queue":4068,"drops":0,"rps":80.15,"cost":70},"workers":{"busy":0.9335,"queue":0,"drops":0,"rps":162.6,"cost":140}}}
+    },
+    "workers": {
+      "design": "outages/poison-message/as_it_was",
+      "change": {"workers":{"instances":4}},
+      "traffic": "outages/poison-message#incident",
+      "result": {"p50":117.4,"p95":222100,"p99":453000,"errors":0,"rps":80.15,"cost":490,"lost":945,"retried":69090,"done":{"p50":117.4,"p95":222100,"p99":453000},"types":{"order":{"p50":108.5,"p95":275.2,"p99":408.9,"errors":0,"requests":43310},"malformed":{"p50":276100,"p95":490300,"p99":510100,"errors":0,"requests":4780}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.003733,"queue":0,"drops":0,"rps":80.15,"cost":140},"queue":{"busy":0,"queue":10,"drops":0,"rps":80.15,"cost":70},"workers":{"busy":0.5503,"queue":0,"drops":0,"rps":188.9,"cost":280}}}
+    },
+    "shelf": {
+      "design": "outages/poison-message/fixed",
+      "traffic": "outages/poison-message#incident",
+      "result": {"p50":108.5,"p95":275.2,"p99":408.9,"errors":0,"rps":80.15,"cost":375.1,"dead_lettered":4780,"retried":14340,"done":{"p50":108.5,"p95":275.2,"p99":408.9},"types":{"order":{"p50":108.5,"p95":275.2,"p99":408.9,"errors":0,"requests":43310},"malformed":{"p50":0,"p95":0,"p99":0,"errors":0,"requests":4780}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.003733,"queue":0,"drops":0,"rps":80.15,"cost":140},"queue":{"busy":0,"queue":12,"drops":0,"rps":80.15,"cost":70},"dlq":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":25.14},"workers":{"busy":0.6278,"queue":0,"drops":0,"rps":104,"cost":140}}}
+    },
+    "three": {
+      "design": "outages/poison-message/as_it_was",
+      "change": {"queue":{"max_retries":3}},
+      "traffic": "outages/poison-message#incident",
+      "result": {"p50":108.5,"p95":275.2,"p99":408.9,"errors":0,"rps":80.15,"cost":350,"lost":4780,"retried":14340,"done":{"p50":108.5,"p95":275.2,"p99":408.9},"types":{"order":{"p50":108.5,"p95":275.2,"p99":408.9,"errors":0,"requests":43310},"malformed":{"p50":0,"p95":0,"p99":0,"errors":0,"requests":4780}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.003733,"queue":0,"drops":0,"rps":80.15,"cost":140},"queue":{"busy":0,"queue":12,"drops":0,"rps":80.15,"cost":70},"workers":{"busy":0.6278,"queue":0,"drops":0,"rps":104,"cost":140}}}
+    },
+    "late": {
+      "design": "outages/poison-message/fixed",
+      "change": {"queue":{"max_retries":20}},
+      "traffic": "outages/poison-message#incident",
+      "result": {"p50":4490,"p95":317200,"p99":552200,"errors":0,"rps":80.15,"cost":350.6,"dead_lettered":113,"retried":54160,"done":{"p50":4490,"p95":317200,"p99":552200},"types":{"order":{"p50":2158,"p95":21890,"p99":24170,"errors":0,"requests":43310},"malformed":{"p50":323500,"p95":586000,"p99":609600,"errors":0,"requests":4780}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.003733,"queue":0,"drops":0,"rps":80.15,"cost":140},"queue":{"busy":0,"queue":4068,"drops":0,"rps":80.15,"cost":70},"dlq":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0.59},"workers":{"busy":0.9335,"queue":0,"drops":0,"rps":162.6,"cost":140}}}
+    }
+  }
+}

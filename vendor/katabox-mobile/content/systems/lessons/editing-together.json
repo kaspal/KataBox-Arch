@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "minutes": 5,
+  "chip": "OT and CRDT",
+  "title": { "en": "Two people, one sentence", "es": "Dos personas, una frase" },
+  "line": { "en": "Both type in the same line, and both keep their words", "es": "Las dos escriben en la misma línea, y nada se pierde" },
+  "given": {
+    "4": "the fourth letter that Kofi typed",
+    "5": "letters in the quiz",
+    "6": "a place in the quiz",
+    "10": "the letters of 'Dear Ana, ' and of 'Hola Ana, '",
+    "11": "6 + 5",
+    "13": "3 + 10",
+    "20": "the second at which the server dies",
+    "8:01": "an example of a time",
+    "8:02": "an example of a time"
+  },
+  "notes": "The words: 'we miss you' + 'will ' at place 3 + 'Dear Ana, ' at place 0. On Kofi's screen, place 3 without a shift lies inside 'Dear': Dea|will |r Ana. In Spanish 'tu clase te extraña' + 'vieja ' at 3 + 'Hola Ana, ' gives Hol|vieja |a Ana. The runs are Arch's case collab-docs; each server there is a small group of machines that dies as a whole.",
+  "steps": [
+    {
+      "id": "over",
+      "scene": "over",
+      "title": { "en": "The last one to save wins", "es": "Gana quien guarda al final" },
+      "body": { "en": "Kofi and Lena write a farewell speech for their teacher. Both open it, both change it, both press save. Lena is a minute later, and that version replaces Kofi's.", "es": "Kofi y Lena escriben un discurso de despedida para su profesora. Abren el texto, lo cambian y lo guardan. Lena guarda un minuto después, y esa versión borra la de Kofi." },
+      "tip": { "en": "Kofi gets no message. The work is just gone the next time the file opens.", "es": "Kofi no recibe ningún aviso. Al volver a abrir el texto, su trabajo ya no está." },
+      "short": { "en": "a speech for two", "es": "un discurso a dos" }
+    },
+    {
+      "id": "pen",
+      "scene": "pen",
+      "title": { "en": "Only one may hold the pen", "es": "Solo una persona tiene la llave" },
+      "body": { "en": "So whoever opens the text locks it. Nothing is overwritten now. But Kofi has gone to lunch with the text still open, and Lena can only read.", "es": "Entonces, quien abre el texto lo bloquea. Ya no se borra nada. Pero Kofi se fue a comer con el texto abierto, y Lena solo puede leer." },
+      "short": { "en": "one at a time", "es": "de uno en uno" }
+    },
+    {
+      "id": "small",
+      "scene": "small",
+      "title": { "en": "Send the change, not the text", "es": "Envía el cambio, no el texto" },
+      "body": { "en": "Now each laptop keeps a line open to the server, and sends only what was typed. Kofi types three words, and they pop up in front of Lena. In the simulation, passing one on takes {day.op.p50}.", "es": "Ahora cada portátil mantiene una línea abierta con el servidor y envía solo lo que se escribe. Kofi escribe unas palabras, y Lena las ve aparecer. En la simulación, pasar una tarda {day.op.p50}." },
+      "tip": { "en": "The way through the internet comes on top.", "es": "A eso se suma el camino por internet." },
+      "short": { "en": "small changes", "es": "cambios pequeños" },
+      "metrics": [{ "label": { "en": "Passing on a change", "es": "Pasar un cambio" }, "from": "day.op.p50", "tone": "ok" }]
+    },
+    {
+      "id": "torn",
+      "scene": "torn",
+      "ask": "same",
+      "title": { "en": "Both type at the same moment", "es": "Escriben en el mismo momento" },
+      "body": { "en": "Kofi puts “Dear Ana, ” in front. At the same moment, Lena puts “will ” at place 3, right after “we ”. Then Lena's change reaches Kofi. Where does “will ” land there?", "es": "Kofi pone «Hola Ana, » delante. En el mismo momento, Lena pone «vieja » en el lugar 3, justo tras «tu ». Luego el cambio de Lena llega a Kofi. ¿Dónde cae allí «vieja »?" },
+      "short": { "en": "the same moment", "es": "el mismo momento" },
+      "predict": {
+        "options": [{ "en": "After “we ”, as Lena meant it", "es": "Tras «tu », como quería Lena" }, { "en": "In the middle of “Dear”", "es": "En medio de «Hola»" }, { "en": "At the end of the line", "es": "Al final de la línea" }],
+        "answer": 1,
+        "after": { "en": "On Kofi's screen, place 3 is now inside “Dear”. The two screens no longer show the same text, and nobody sees an error.", "es": "En la pantalla de Kofi, el lugar 3 está ahora dentro de «Hola». Las dos pantallas ya no enseñan el mismo texto, y nadie ve ningún error." }
+      }
+    },
+    {
+      "id": "shift",
+      "scene": "shift",
+      "title": { "en": "The server moves the number", "es": "El servidor corrige el número" },
+      "body": { "en": "The server puts all changes in one order. Kofi's 10 characters came first, so it turns Lena's 3 into 13 before passing it on. Now both laptops show the same line, with everybody's words in it.", "es": "El servidor pone los cambios en orden. Los 10 caracteres de Kofi van primero, así que convierte el 3 de Lena en 13 antes de pasarlo. Ahora los dos portátiles muestran la misma línea, y no falta nada." },
+      "tip": { "en": "This is called operational transformation, or OT. It needs one place that decides the order.", "es": "Se llama transformación operacional, u OT. Necesita un sitio que decida el orden." },
+      "short": { "en": "3 becomes 13", "es": "el 3 pasa a 13" }
+    },
+    {
+      "id": "names",
+      "scene": "names",
+      "title": { "en": "Give every letter a name", "es": "Dale un nombre a cada letra" },
+      "body": { "en": "Lena writes on a plane, without a line for hours. Counting would go wrong. So each letter gets a name, like Kofi-4, and a new one says which it follows. Any order of arrival gives the same text.", "es": "Lena escribe en un avión, horas sin conexión. Contar lugares fallaría. Por eso cada letra tiene nombre, como Kofi-4, y la nueva dice tras cuál va. Lleguen en el orden que lleguen, sale el mismo texto." },
+      "tip": { "en": "Such data is called a CRDT. The price: the names take more room than the letters.", "es": "Estos datos se llaman CRDT. El precio: los nombres ocupan más que las letras." },
+      "short": { "en": "without a line", "es": "sin conexión" }
+    },
+    {
+      "id": "sense",
+      "scene": "sense",
+      "title": { "en": "No word lost, but is it good?", "es": "Nada se pierde, pero ¿se entiende?" },
+      "body": { "en": "Both dislike the word “good”. Kofi makes it “great”, Lena makes it “best”. The machine keeps both words, exactly as promised. That the line now sounds odd, only a person can see.", "es": "La palabra «buen» no les convence. Kofi pone «gran» y Lena pone «mejor». La máquina guarda las dos palabras, como prometió. Que la frase suene rara solo lo nota una persona." },
+      "tip": { "en": "So show who is typing where. People keep out of each other's way.", "es": "Por eso enseña quién escribe y dónde. La gente se aparta sola." },
+      "short": { "en": "the same word", "es": "la misma palabra" }
+    },
+    {
+      "id": "school",
+      "scene": "school",
+      "title": { "en": "The whole school is writing", "es": "Toda la escuela escribe" },
+      "body": { "en": "If one server holds all lines and dies at second 20, {one.errors} of that minute's changes fail. With two, Kofi's laptop dials the other: {two.errors}. The two tell each other every change through a topic.", "es": "Un servidor tiene todas las líneas y muere en el segundo 20. Falla el {one.errors} de los cambios de ese minuto. Con dos, Kofi llama al otro, y falla el {two.errors}. Se cuentan todo por un tema común." },
+      "tip": { "en": "A topic is a noticeboard for programs: whoever listens gets every message.", "es": "Un tema es un tablón para programas: quien escucha recibe todos los mensajes." },
+      "short": { "en": "many more people", "es": "mucha más gente" },
+      "metrics": [{ "label": { "en": "One server dies", "es": "Muere el único" }, "from": "one.errors", "tone": "bad" }, { "label": { "en": "One of two dies", "es": "Muere uno de dos" }, "from": "two.errors", "tone": "ok" }]
+    }
+  ],
+  "sheet": {
+    "scene": "shift",
+    "idea": { "en": "Send small changes, not whole texts, and repair their places so that every screen ends up the same.", "es": "Envía cambios pequeños, no textos enteros, y corrige su lugar para que todas las pantallas coincidan." },
+    "ideaStep": "shift",
+    "numbers": [
+      { "n": "day.op.p50", "t": { "en": "Passing on one change, in this simulation", "es": "Pasar un cambio, en esta simulación" }, "step": "small" },
+      { "n": "one.errors", "t": { "en": "Changes that fail if the only server dies", "es": "Cambios que fallan si muere el único servidor" }, "step": "school" },
+      { "n": "two.errors", "t": { "en": "The same with a second server", "es": "Lo mismo con un segundo servidor" }, "step": "school" }
+    ],
+    "good": [
+      { "en": "Notes, plans and drawings made together", "es": "Notas, planes y dibujos en común" },
+      { "en": "Work that goes on without a connection", "es": "Trabajo que sigue sin conexión" },
+      { "en": "Lists that several people tick off", "es": "Listas que marcan varias personas" }
+    ],
+    "bad": [{ "en": "Money, seats and stock: they need one yes", "es": "Dinero, plazas, existencias: piden un solo sí" }, { "en": "Texts that one person edits: a lock is enough", "es": "Textos de una sola persona: basta un bloqueo" }],
+    "watch": [
+      { "t": { "en": "Places counted in a text that somebody else has just changed.", "es": "Lugares contados en un texto que otra persona acaba de cambiar." }, "step": "torn" },
+      { "t": { "en": "Locks held by people who went to lunch. Let them run out.", "es": "Bloqueos de gente que se fue a comer. Haz que caduquen." }, "step": "pen" },
+      { "t": { "en": "Merged does not mean right. Keep a history to go back to.", "es": "Juntar no es acertar. Guarda un historial para poder volver." }, "step": "sense" }
+    ],
+    "parts": ["ws", "pubsub", "app"],
+    "lessons": ["live-updates", "streams-and-topics", "fresh-or-available"],
+    "topics": [],
+    "blueprints": ["shared-documents"]
+  },
+  "quiz": [
+    {
+      "q": { "en": "You insert 5 letters at place 2. At the same moment, a friend deletes the letter at place 6. Which one must go on your screen?", "es": "Insertas 5 letras en el lugar 2. A la vez, otra persona borra la letra del lugar 6. ¿Cuál debe borrarse en tu pantalla?" },
+      "o": [{ "en": "The one at place 6", "es": "La del lugar 6" }, { "en": "The one at place 2", "es": "La del lugar 2" }, { "en": "The one at place 11", "es": "La del lugar 11" }],
+      "a": 2,
+      "why": { "en": "Your 5 letters pushed everything behind them. The letter your friend meant now stands at 11.", "es": "Tus 5 letras empujaron todo lo que venía detrás. La letra que quería borrar está ahora en el 11." }
+    },
+    {
+      "q": { "en": "A notes app has to work for days without a connection. Which idea fits best?", "es": "Una app de notas debe funcionar días sin conexión. ¿Qué idea encaja mejor?" },
+      "o": [
+        { "en": "Letters that carry names of their own", "es": "Letras que llevan su propio nombre" },
+        { "en": "A lock on every note that is open", "es": "Un bloqueo en cada nota abierta" },
+        { "en": "A server that puts each letter in order", "es": "Un servidor que ordena cada letra" },
+        { "en": "Saving the whole note, last one wins", "es": "Guardar la nota entera, gana la última" }
+      ],
+      "a": 0,
+      "why": { "en": "Names need nobody to count or decide, so devices can join their work later.", "es": "Los nombres no necesitan que nadie cuente ni decida: los aparatos juntan su trabajo después." }
+    },
+    {
+      "q": { "en": "Two people edit one text with a lock. What is the most common complaint?", "es": "Dos personas editan un texto con bloqueo. ¿Cuál es la queja más común?" },
+      "o": [
+        { "en": "Words end up inside other words", "es": "Aparecen palabras dentro de otras" },
+        { "en": "One waits while the other does nothing", "es": "Una espera mientras la otra no hace nada" },
+        { "en": "The two screens show different texts", "es": "Las dos pantallas muestran textos distintos" }
+      ],
+      "a": 1,
+      "why": { "en": "The lock keeps the text whole, but it also stops work that would not have clashed.", "es": "El bloqueo protege el texto, pero también frena trabajo que no habría chocado." }
+    },
+    {
+      "q": { "en": "Editors sit on two servers. What if the servers do not tell each other about changes?", "es": "La gente está repartida en dos servidores. ¿Y si estos no se cuentan los cambios?" },
+      "o": [
+        { "en": "The laptops become slower and slower", "es": "Los portátiles van cada vez más lentos" },
+        { "en": "The database refuses to save anything", "es": "La base se niega a guardar" },
+        { "en": "Nothing, both read the same database", "es": "Nada, los dos leen la misma base" },
+        { "en": "Some changes do not show up live", "es": "Algunos cambios no se ven en vivo" }
+      ],
+      "a": 3,
+      "why": { "en": "A server can pass on only what it has heard. The rest shows up after opening the text again.", "es": "Un servidor solo puede pasar lo que ha oído. El resto aparece al volver a abrir el texto." }
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    3.6
+   ],
+   "name": {
+    "en": "Drivers",
+    "es": "Conductores"
+   }
+  },
+  "stations": {
+   "kind": "client",
+   "at": [
+    3.6,
+    7.2
+   ],
+   "name": {
+    "en": "Petrol stations",
+    "es": "Gasolineras"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.6,
+    3.6
+   ],
+   "name": {
+    "en": "2 servers",
+    "es": "2 servidores"
+   }
+  },
+  "cache": {
+   "kind": "cache",
+   "at": [
+    3.6,
+    0
+   ]
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    7.2,
+    3.6
+   ],
+   "name": {
+    "en": "Prices",
+    "es": "Precios"
+   }
+  }
+ },
+ "wires": {
+  "users-app": [],
+  "stations-app": [],
+  "app-cache": [],
+  "app-db": []
+ },
+ "states": {
+  "look": {
+   "flows": [
+    "users-app 2850",
+    "stations-app 150",
+    "app-cache 2850",
+    "app-db 150"
+   ]
+  },
+  "found": {
+   "parts": {
+    "cache": "hot"
+   },
+   "flows": [
+    "users-app 2850",
+    "stations-app 150",
+    "app-cache 2850",
+    "app-db 150"
+   ],
+   "calls": [
+    {
+     "at": "cache",
+     "t": {
+      "en": "an old price",
+      "es": "un precio viejo"
+     },
+     "c": "bad"
+    },
+    {
+     "at": "db",
+     "t": {
+      "en": "the new price",
+      "es": "el precio nuevo"
+     },
+     "c": "note"
+    }
+   ]
+  },
+  "big": {
+   "parts": {
+    "cache": {
+     "mood": "hot",
+     "name": {
+      "en": "Cache, 16 GB",
+      "es": "Caché, 16 GB"
+     }
+    }
+   },
+   "flows": [
+    "users-app 2850",
+    "stations-app 150",
+    "app-cache 2850",
+    "app-db 150"
+   ],
+   "calls": [
+    {
+     "at": "cache",
+     "t": {
+      "en": "old as before",
+      "es": "viejo como antes"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "short": {
+   "parts": {
+    "cache": "new"
+   },
+   "flows": [
+    "users-app 2850",
+    "stations-app 150",
+    "app-cache 2850",
+    "app-db 900"
+   ],
+   "calls": [
+    {
+     "at": "cache",
+     "t": {
+      "en": "read anew: 5 s",
+      "es": "se renueva: 5 s"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "none": {
+   "show": [
+    "users",
+    "stations",
+    "app",
+    "db"
+   ],
+   "parts": {
+    "db": "hot"
+   },
+   "flows": [
+    "users-app 2850 fail",
+    "stations-app 150",
+    "app-db 1950 slow"
+   ],
+   "queues": {
+    "db": 8
+   },
+   "calls": [
+    {
+     "at": "db",
+     "t": {
+      "en": "all ask here",
+      "es": "todos preguntan"
+     },
+     "c": "bad"
+    }
+   ]
+  }
+ }
+}

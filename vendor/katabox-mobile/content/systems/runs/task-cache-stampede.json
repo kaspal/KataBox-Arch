@@ -1,0 +1,32 @@
+{
+  "about": "Arch's incident: product pages, 10,000 a second, 20 app servers, a Redis cache that keeps a product 30 s, one PostgreSQL database with a 200 ms query. The cache is emptied at 15 s of 75. The window is what comes after the first shock.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "before": {
+      "design": "outages/cache-stampede/as_it_was",
+      "traffic": "outages/cache-stampede#incident",
+      "window": [23,75],
+      "result": {"p50":9.687,"p95":20.16,"p99":1168,"errors":0.04136,"rps":9629,"cost":1783,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0005611,"queue":0,"drops":0,"rps":10040,"cost":25},"app":{"busy":0.2162,"queue":0,"drops":0,"rps":10040,"cost":1400},"cache":{"busy":0.1098,"queue":8,"drops":0,"rps":10040,"cost":97.6},"db":{"busy":0.5268,"queue":400,"drops":31030,"rps":206.5,"cost":260}},"window":{"errors":0.0215,"p95":561.3,"rps":10040,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0005607,"queue":0,"drops":0},"app":{"busy":0.2174,"queue":0,"drops":0},"cache":{"busy":0.1098,"queue":8,"drops":0},"db":{"busy":0.4852,"queue":400,"drops":11130}}}}
+    },
+    "servers": {
+      "design": "outages/cache-stampede/as_it_was",
+      "change": {"app":{"instances":40}},
+      "traffic": "outages/cache-stampede#incident",
+      "window": [23,75],
+      "result": {"p50":9.687,"p95":20.16,"p99":1168,"errors":0.04136,"rps":9629,"cost":3183,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0005611,"queue":0,"drops":0,"rps":10040,"cost":25},"app":{"busy":0.1081,"queue":0,"drops":0,"rps":10040,"cost":2800},"cache":{"busy":0.1098,"queue":8,"drops":0,"rps":10040,"cost":97.6},"db":{"busy":0.5268,"queue":400,"drops":31030,"rps":206.5,"cost":260}},"window":{"errors":0.0215,"p95":561.3,"rps":10040,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0005607,"queue":0,"drops":0},"app":{"busy":0.1087,"queue":0,"drops":0},"cache":{"busy":0.1098,"queue":8,"drops":0},"db":{"busy":0.4852,"queue":400,"drops":11130}}}}
+    },
+    "ttl": {
+      "design": "outages/cache-stampede/as_it_was",
+      "change": {"cache":{"ttl_s":3600}},
+      "traffic": "outages/cache-stampede#incident",
+      "window": [23,75],
+      "result": {"p50":9.687,"p95":18.62,"p99":31.78,"errors":0.02735,"rps":9769,"cost":1783,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0005611,"queue":0,"drops":0,"rps":10040,"cost":25},"app":{"busy":0.1262,"queue":0,"drops":0,"rps":10040,"cost":1400},"cache":{"busy":0.1098,"queue":8,"drops":0,"rps":10040,"cost":97.6},"db":{"busy":0.1956,"queue":400,"drops":20550,"rps":76.43,"cost":260}},"window":{"errors":0.00204,"p95":24.57,"rps":10040,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0005607,"queue":0,"drops":0},"app":{"busy":0.097,"queue":0,"drops":0},"cache":{"busy":0.1098,"queue":8,"drops":0},"db":{"busy":0.128,"queue":400,"drops":1040}}}}
+    },
+    "guard": {
+      "design": "outages/cache-stampede/fixed",
+      "traffic": "outages/cache-stampede#incident",
+      "window": [23,75],
+      "result": {"p50":9.687,"p95":29.36,"p99":561.3,"errors":0.009675,"rps":9947,"cost":1783,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0005611,"queue":0,"drops":0,"rps":10040,"cost":25},"app":{"busy":0.1621,"queue":3816,"drops":0,"rps":10040,"cost":1400},"cache":{"busy":0.1098,"queue":8,"drops":0,"rps":10040,"cost":97.6},"db":{"busy":0.3356,"queue":400,"drops":7222,"rps":131.3,"cost":260}},"window":{"errors":0.00003444,"p95":342.1,"rps":10040,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0005607,"queue":0,"drops":0},"app":{"busy":0.08835,"queue":0,"drops":0},"cache":{"busy":0.1098,"queue":8,"drops":0},"db":{"busy":0.2441,"queue":284,"drops":0}}}}
+    }
+  }
+}

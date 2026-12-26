@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "kind": "weak",
+ "module": "more-people",
+ "title": {
+  "en": "Is machine 4 free?",
+  "es": "¿Está libre la lavadora 4?"
+ },
+ "line": {
+  "en": "A part that was meant to help, and only costs",
+  "es": "Una pieza puesta para ayudar que solo cuesta"
+ },
+ "given": {
+  "4": "a number on a washing machine"
+ },
+ "facts": {
+  "saved": {
+   "sum": "cdn.app.cost - one.app.cost",
+   "as": "usd"
+  }
+ },
+ "ask": {
+  "scene": "look",
+  "body": {
+   "en": "An app shows which washing machines in the city's laundrettes are free right now. It works, but costs {cdn.cost} a month. Which part takes the money and does nothing for it?",
+   "es": "Una app dice qué lavadoras de las lavanderías están libres ahora mismo. Funciona, pero cuesta {cdn.cost} al mes. ¿Qué parte se lleva el dinero sin hacer nada?"
+  }
+ },
+ "part": "cdn",
+ "wrong": {
+  "users": {
+   "en": "They want to know if it is worth carrying the laundry there.",
+   "es": "Quieren saber si vale la pena cargar con la ropa."
+  },
+  "app": {
+   "en": "The two servers cost {cdn.app.cost} a month together, and they give every answer.",
+   "es": "Los dos servidores cuestan {cdn.app.cost} al mes entre ambos, y dan todas las respuestas."
+  },
+  "counts": {
+   "en": "It costs {cdn.counts.cost} a month and always knows which machines are running.",
+   "es": "Cuesta {cdn.counts.cost} al mes y siempre sabe qué lavadoras están en marcha."
+  }
+ },
+ "found": {
+  "scene": "found",
+  "body": {
+   "en": "A CDN earns its money with things it can keep. “Free right now” may be wrong a second later. So it passes on every question, and each one costs.",
+   "es": "Una CDN compensa si puede guardar cosas. «Libre ahora» puede ser falso un segundo después. Así que pasa cada pregunta, y cobra por cada una."
+  },
+  "metrics": [
+   "cdn.p50 note",
+   {
+    "label": {
+     "en": "The CDN alone",
+     "es": "Solo la CDN"
+    },
+    "from": "cdn.cdn.cost",
+    "tone": "bad"
+   },
+   "cdn.cost bad"
+  ]
+ },
+ "options": [
+  {
+   "t": {
+    "en": "Let the app talk to the servers directly",
+    "es": "Que la app vaya directa a los servidores"
+   },
+   "scene": "direct",
+   "verdict": "fixed",
+   "metrics": [
+    "direct.p50 ok",
+    {
+     "label": {
+      "en": "The CDN alone",
+      "es": "Solo la CDN"
+     },
+     "from": "=0|usd",
+     "tone": "ok"
+    },
+    "direct.cost ok"
+   ],
+   "after": {
+    "en": "The same two servers did all the work before, and they still do. One stop less makes answers a little faster. A CDN fits the logo and the photos, which stay the same.",
+    "es": "Los mismos dos servidores ya hacían todo el trabajo. Con una parada menos, la respuesta llega algo antes. Una CDN sirve para el logotipo y las fotos, que no cambian."
+   }
+  },
+  {
+   "t": {
+    "en": "Tell the CDN to keep things for a whole day",
+    "es": "Pedirle a la CDN que guarde todo un día"
+   },
+   "scene": "day",
+   "verdict": "same",
+   "metrics": [
+    "day.p50 note",
+    {
+     "label": {
+      "en": "The CDN alone",
+      "es": "Solo la CDN"
+     },
+     "from": "day.cdn.cost",
+     "tone": "bad"
+    },
+    "day.cost bad"
+   ],
+   "after": {
+    "en": "It would, but these answers carry a note: do not keep. And rightly so. With yesterday's list, people would carry their laundry to a full shop.",
+    "es": "Lo haría, pero estas respuestas llevan una nota: no guardar. Y con razón. Con la lista de ayer, la gente cargaría con la ropa hasta un local lleno."
+   }
+  },
+  {
+   "t": {
+    "en": "Run 1 server instead of 2",
+    "es": "Dejar 1 servidor en vez de 2"
+   },
+   "scene": "one",
+   "verdict": "helps",
+   "metrics": [
+    "one.p50 note",
+    {
+     "label": {
+      "en": "The CDN alone",
+      "es": "Solo la CDN"
+     },
+     "from": "one.cdn.cost",
+     "tone": "bad"
+    },
+    "one.cost bad"
+   ],
+   "after": {
+    "en": "That saves {saved} a month, and nobody waits longer. But the large sum is still there, and now nobody steps in when the server breaks.",
+    "es": "Ahorra {saved} al mes y nadie espera más. Pero la suma grande sigue ahí, y ahora no hay relevo si el servidor se rompe."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "closer-to-people",
+   "what-it-costs"
+  ],
+  "guides": [
+   "cache-or-cdn"
+  ],
+  "parts": [
+   "cdn"
+  ]
+ }
+}

@@ -1,0 +1,29 @@
+{
+  "about": "Carnival. Everybody opens the map of the parade. 3,000 requests a second: 90% want one of 40 pieces of the map, 10% report a lost child or a closed street. 2 servers send 20 answers each at a time, 40 ms an answer. The times leave out the distance.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "parade": {"peak_rps":3000,"duration_s":60,"request_types":[{"id":"map","share":0.9,"route":["edge?","compute"],"key_space":40,"cacheable":true},{"id":"report","share":0.1,"route":["edge?","compute"]}]}
+  },
+  "runs": {
+    "ask": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=2 concurrency=20 service_ms=40"},"wires":["users>app:http"]},
+      "traffic": "parade",
+      "result": {"p50":425.4,"p95":488.7,"p99":550.3,"errors":0.7185,"rps":845.3,"cost":140,"types":{"map":{"p50":425.4,"p95":488.7,"p99":550.3,"errors":0.7184,"requests":162000},"report":{"p50":425.4,"p95":488.7,"p99":539.5,"errors":0.7191,"requests":18160}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.9999,"queue":320,"drops":129400,"rps":845.3,"cost":140}}}
+    },
+    "cdn": {
+      "design": {"parts":{"users":"client:web","cdn":"cdn:cloudfront ttl_s=86400","app":"app:go instances=2 concurrency=20 service_ms=40"},"wires":["users>cdn:http","cdn>app:http"]},
+      "traffic": "parade",
+      "result": {"p50":3.599,"p95":45.39,"p99":90.78,"errors":0,"rps":3003,"cost":8677,"types":{"map":{"p50":3.391,"p95":6.782,"p99":9.497,"errors":0,"requests":162000},"report":{"p50":45.39,"p95":112.9,"p99":167.7,"errors":0,"requests":18160}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"cdn":{"busy":0.00007164,"queue":0,"drops":0,"rps":3003,"cost":8537},"app":{"busy":0.3632,"queue":0,"drops":0,"rps":302.6,"cost":140}}}
+    },
+    "limit": {
+      "design": {"parts":{"users":"client:web","limit":"ratelimit:envoy limit_rps=900","app":"app:go instances=2 concurrency=20 service_ms=40"},"wires":["users>limit:http","limit>app:http"]},
+      "traffic": "parade",
+      "result": {"p50":425.4,"p95":488.7,"p99":550.3,"errors":0.7185,"rps":845.3,"cost":170,"types":{"map":{"p50":425.4,"p95":488.7,"p99":539.5,"errors":0.7571,"requests":162000},"report":{"p50":425.4,"p95":498.4,"p99":550.3,"errors":0.3739,"requests":18160}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"limit":{"busy":0.0001005,"queue":0,"drops":0,"rps":3003,"cost":30},"app":{"busy":0.9999,"queue":320,"drops":21540,"rps":845.3,"cost":140}}}
+    },
+    "lb": {
+      "design": {"parts":{"users":"client:web","lb":"lb:nginx","app":"app:go instances=2 concurrency=20 service_ms=40"},"wires":["users>lb:http","lb>app:http"]},
+      "traffic": "parade",
+      "result": {"p50":425.4,"p95":498.4,"p99":550.3,"errors":0.7185,"rps":845.3,"cost":165,"types":{"map":{"p50":425.4,"p95":498.4,"p99":550.3,"errors":0.7186,"requests":162000},"report":{"p50":425.4,"p95":488.7,"p99":539.5,"errors":0.7171,"requests":18160}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001676,"queue":0,"drops":0,"rps":3003,"cost":25},"app":{"busy":0.9999,"queue":320,"drops":129400,"rps":845.3,"cost":140}}}
+    }
+  }
+}

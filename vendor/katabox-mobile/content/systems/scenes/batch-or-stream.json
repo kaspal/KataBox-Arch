@@ -1,0 +1,36 @@
+{
+  "parts": {
+    "fans": { "kind": "client", "at": [0, 0], "name": { "en": "Listeners", "es": "Oyentes" } },
+    "log": { "kind": "stream", "at": [4, 0], "name": { "en": "List of plays", "es": "Escuchas" } },
+    "night": { "kind": "batch", "at": [8, 0], "name": { "en": "Night job", "es": "De noche" } },
+    "live": { "kind": "streamproc", "at": [4, 3.8], "name": { "en": "Live counter", "es": "En vivo" } },
+    "again": { "kind": "streamproc", "at": [8, 0], "name": { "en": "Second counter", "es": "Otro contador" } },
+    "chart": { "kind": "sql", "gl": "columns", "at": [8, 3.8], "name": { "en": "Song page", "es": "Página" } },
+    "mara": { "kind": "client", "gl": "phone", "at": [8, 7.4], "name": { "en": "Mara", "es": "Mara" } }
+  },
+  "wires": { "fans-log": [], "log-night": [], "night-chart": [], "log-live": [], "live-chart": [], "mara-chart": [], "log-again": [], "again-chart": [] },
+  "wide": { "parts": { "mara": [11.8, 3.8] } },
+  "states": {
+    "noon": { "show": ["fans", "log", "night", "chart", "mara"], "parts": { "fans": { "people": 9 }, "night": "faint", "log": { "items": 8 } }, "wires": ["fans-log", "log-night dim", "night-chart dim", "mara-chart"],
+      "flows": ["fans-log 1500 copy", "mara-chart 20"],
+      "calls": [{ "at": "chart", "t": { "en": "0 plays", "es": "0 escuchas" }, "c": "bad" }] },
+    "night": { "show": ["fans", "log", "night", "chart", "mara"], "parts": { "log": { "items": 8 }, "mara": "faint" }, "wires": ["fans-log", "log-night", "night-chart", "mara-chart dim"],
+      "flows": ["fans-log 60 copy", "log-night 1500 copy fast big", "night-chart 60 copy"],
+      "calls": [{ "at": "night", "t": { "en": "the whole day", "es": "lee todo el día" }, "c": "note" }, { "at": "chart", "t": { "en": "yesterday, exact", "es": "ayer, exacto" }, "c": "ok" }] },
+    "often": { "show": ["fans", "log", "night", "chart", "mara"], "parts": { "fans": { "people": 9 }, "log": { "items": 8 }, "night": "hot" }, "wires": ["fans-log", "log-night", "night-chart", "mara-chart"],
+      "flows": ["fans-log 1500 copy", "log-night 1500 copy slow big", "mara-chart 20"], "queues": { "night": 9 },
+      "calls": [{ "at": "night", "t": { "en": "more are waiting", "es": "hay más esperando" }, "c": "bad" }] },
+    "live": { "show": ["fans", "log", "live", "chart", "mara"], "parts": { "fans": { "people": 9 }, "log": { "items": 2 }, "live": "new" }, "wires": ["fans-log", "log-live", "live-chart", "mara-chart"],
+      "flows": ["fans-log 1500 copy", "log-live 1500 copy", "live-chart 60 copy", "mara-chart 20"],
+      "calls": [{ "at": "live", "t": { "en": "minute by minute", "es": "minuto a minuto" }, "c": "ok" }, { "at": "chart", "t": { "en": "it moves", "es": "se mueve" }, "c": "ok" }] },
+    "awake": { "show": ["fans", "log", "night", "live", "chart"], "parts": { "log": { "items": 1 } }, "wires": ["fans-log", "log-night dim", "night-chart dim", "log-live", "live-chart"],
+      "flows": ["fans-log 6 copy slow", "log-live 6 copy slow"],
+      "calls": [{ "at": "live", "t": { "en": "awake all night", "es": "despierto siempre" }, "c": "warn" }, { "at": "night", "t": { "en": "done, gone home", "es": "acabó y se fue" }, "c": "ok" }] },
+    "replay": { "show": ["fans", "log", "live", "again", "chart"], "parts": { "log": { "items": 8 }, "again": "new" }, "wires": ["fans-log", "log-live", "live-chart", "log-again", "again-chart"],
+      "flows": ["fans-log 700 copy", "log-live 700 copy", "live-chart 60 copy", "log-again 1500 copy fast yellow", "again-chart 60 copy yellow"],
+      "calls": [{ "at": "again", "t": { "en": "last week, again", "es": "la semana pasada" }, "c": "note" }, { "at": "live", "t": { "en": "not disturbed", "es": "sin molestias" }, "c": "ok" }] },
+    "both": { "wires": ["fans-log", "log-live", "live-chart", "log-night", "night-chart", "mara-chart"], "show": ["fans", "log", "night", "live", "chart", "mara"], "parts": { "fans": { "people": 9 } },
+      "flows": ["fans-log 1500 copy", "log-live 1500 copy", "live-chart 60 copy", "log-night 300 copy", "night-chart 60 copy", "mara-chart 20"],
+      "calls": [{ "at": "live", "t": { "en": "quick", "es": "rápido" }, "c": "note" }, { "at": "night", "t": { "en": "exact", "es": "exacto" }, "c": "ok" }] }
+  }
+}

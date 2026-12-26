@@ -1,0 +1,250 @@
+{
+ "parts": {
+  "shops": {
+   "kind": "client",
+   "at": [
+    0,
+    3.6
+   ],
+   "name": {
+    "en": "{others} shops",
+    "es": "{others} tiendas"
+   }
+  },
+  "loop": {
+   "kind": "client",
+   "at": [
+    3.6,
+    7.2
+   ],
+   "name": {
+    "en": "Shop in a loop",
+    "es": "Tienda en bucle"
+   }
+  },
+  "door": {
+   "kind": "lb",
+   "at": [
+    3.6,
+    3.6
+   ]
+  },
+  "limit": {
+   "kind": "ratelimit",
+   "at": [
+    3.6,
+    3.6
+   ]
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    7.2,
+    3.6
+   ],
+   "name": {
+    "en": "2 servers",
+    "es": "2 servidores"
+   }
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    7.2,
+    0
+   ],
+   "name": {
+    "en": "Streets",
+    "es": "Calles"
+   }
+  },
+  "copy": {
+   "kind": "sql",
+   "at": [
+    10.8,
+    3.6
+   ],
+   "name": {
+    "en": "Copy",
+    "es": "Copia"
+   }
+  }
+ },
+ "wires": {
+  "shops-door": [],
+  "loop-door": [],
+  "door-app": [],
+  "shops-limit": [],
+  "loop-limit": [],
+  "limit-app": [],
+  "app-db": [],
+  "app-copy": [],
+  "db-copy": [
+   [
+    10.8,
+    0
+   ]
+  ]
+ },
+ "states": {
+  "look": {
+   "show": [
+    "shops",
+    "loop",
+    "door",
+    "app",
+    "db"
+   ],
+   "parts": {
+    "loop": {
+     "people": 1
+    }
+   },
+   "flows": [
+    "shops-door 3000",
+    "loop-door 9000",
+    "door-app 9400",
+    "app-db 9400"
+   ]
+  },
+  "found": {
+   "show": [
+    "shops",
+    "loop",
+    "door",
+    "app",
+    "db"
+   ],
+   "parts": {
+    "loop": {
+     "people": 1
+    },
+    "door": "hot"
+   },
+   "flows": [
+    "shops-door 3000 fail",
+    "loop-door 9000 fast",
+    "door-app 9400",
+    "app-db 9400"
+   ],
+   "queues": {
+    "app": 8
+   },
+   "calls": [
+    {
+     "at": "door",
+     "t": {
+      "en": "lets everybody in",
+      "es": "deja pasar a todos"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "limit": {
+   "show": [
+    "shops",
+    "loop",
+    "limit",
+    "app",
+    "db"
+   ],
+   "parts": {
+    "loop": {
+     "people": 1
+    },
+    "limit": "new"
+   },
+   "flows": [
+    "shops-limit 3000",
+    "loop-limit 9000 fail",
+    "limit-app 3200",
+    "app-db 3200"
+   ],
+   "calls": [
+    {
+     "at": "limit",
+     "t": {
+      "en": "enough for today",
+      "es": "por hoy, basta"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "servers": {
+   "show": [
+    "shops",
+    "loop",
+    "door",
+    "app",
+    "db"
+   ],
+   "parts": {
+    "loop": {
+     "people": 1
+    },
+    "app": {
+     "mood": "new",
+     "name": {
+      "en": "8 servers",
+      "es": "8 servidores"
+     }
+    }
+   },
+   "flows": [
+    "shops-door 3000",
+    "loop-door 9000 fast",
+    "door-app 12000",
+    "app-db 12000"
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "feed the loop too",
+      "es": "sirven al bucle"
+     },
+     "c": "warn"
+    }
+   ]
+  },
+  "copy": {
+   "show": [
+    "shops",
+    "loop",
+    "door",
+    "app",
+    "db",
+    "copy"
+   ],
+   "parts": {
+    "loop": {
+     "people": 1
+    },
+    "door": "hot",
+    "copy": "new"
+   },
+   "flows": [
+    "shops-door 3000 fail",
+    "loop-door 9000 fast",
+    "door-app 9400",
+    "app-db 4700",
+    "app-copy 4700"
+   ],
+   "queues": {
+    "app": 8
+   },
+   "calls": [
+    {
+     "at": "door",
+     "t": {
+      "en": "lets everybody in",
+      "es": "deja pasar a todos"
+     },
+     "c": "bad"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+  "about": "A site where 500 piano teachers keep their free hours: 1,000 requests a second in the first week of term, one in five changes something. 2 app servers, a main database and a copy that is 500 ms behind; reading is shared between the two. Then: a second copy, a main database twice as large, reading from the main one only.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "week": {"peak_rps":1000,"duration_s":60,"request_types":[{"id":"view","share":0.8,"route":["compute","datastore"],"key_space":500},{"id":"edit","share":0.2,"route":["compute","datastore:write"],"key_space":500}]}
+  },
+  "runs": {
+    "both": {
+      "design": "flaws/replica-reads/broken",
+      "sample_cap": 0,
+      "traffic": "week",
+      "result": {"p50":13.56,"p95":27.13,"p99":37.24,"errors":0,"rps":994.8,"cost":660,"stale_rate":0.0878,"types":{"view":{"p50":13.56,"p95":27.13,"p99":37.24,"errors":0,"requests":47890},"edit":{"p50":13.56,"p95":26.59,"p99":37.24,"errors":0,"requests":11800}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.1059,"queue":0,"drops":0,"rps":994.8,"cost":140},"db":{"busy":0.03853,"queue":0,"drops":0,"rps":595.7,"cost":260},"db-replica":{"busy":0.02572,"queue":0,"drops":0,"rps":399.1,"cost":260}}}
+    },
+    "two": {
+      "design": "flaws/replica-reads/broken",
+      "change": {"r2":"sql:postgresql replication_lag_ms=500"},
+      "wire": ["db>r2:replicate"],
+      "sample_cap": 0,
+      "traffic": "week",
+      "result": {"p50":13.56,"p95":27.13,"p99":37.24,"errors":0,"rps":994.8,"cost":920,"stale_rate":0.1182,"types":{"view":{"p50":13.56,"p95":27.13,"p99":37.24,"errors":0,"requests":47890},"edit":{"p50":13.56,"p95":27.13,"p99":37.98,"errors":0,"requests":11800}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.1059,"queue":0,"drops":0,"rps":994.8,"cost":140},"db":{"busy":0.03002,"queue":0,"drops":0,"rps":462.7,"cost":260},"db-replica":{"busy":0.0171,"queue":0,"drops":0,"rps":266.1,"cost":260},"r2":{"busy":0.01712,"queue":0,"drops":0,"rps":266.1,"cost":260}}}
+    },
+    "big": {
+      "design": "flaws/replica-reads/broken",
+      "change": {"db":{"concurrency":200}},
+      "sample_cap": 0,
+      "traffic": "week",
+      "result": {"p50":13.56,"p95":27.13,"p99":37.24,"errors":0,"rps":994.8,"cost":920,"stale_rate":0.0878,"types":{"view":{"p50":13.56,"p95":27.13,"p99":37.24,"errors":0,"requests":47890},"edit":{"p50":13.56,"p95":26.59,"p99":37.24,"errors":0,"requests":11800}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.1059,"queue":0,"drops":0,"rps":994.8,"cost":140},"db":{"busy":0.01927,"queue":0,"drops":0,"rps":595.7,"cost":520},"db-replica":{"busy":0.02572,"queue":0,"drops":0,"rps":399.1,"cost":260}}}
+    },
+    "main": {
+      "design": "flaws/replica-reads/broken",
+      "change": {"db":{"read_from":"primary"}},
+      "sample_cap": 0,
+      "traffic": "week",
+      "result": {"p50":13.56,"p95":27.13,"p99":37.24,"errors":0,"rps":994.8,"cost":660,"types":{"view":{"p50":13.56,"p95":26.59,"p99":36.51,"errors":0,"requests":47890},"edit":{"p50":13.84,"p95":27.67,"p99":37.98,"errors":0,"requests":11800}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.1059,"queue":0,"drops":0,"rps":994.8,"cost":140},"db":{"busy":0.06426,"queue":0,"drops":0,"rps":994.8,"cost":260},"db-replica":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":260}}}
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "parts": {
+    "guests": { "kind": "client", "at": [0, 0], "name": { "en": "Travellers", "es": "Viajeros" } },
+    "api": { "kind": "app", "at": [3.8, 0], "name": { "en": "Menu app", "es": "App de menús" } },
+    "primary": { "kind": "infer", "at": [7.6, 0], "name": { "en": "Provider A", "es": "Proveedor A" } },
+    "secondary": { "kind": "infer", "at": [7.6, 3.8], "name": { "en": "Provider B", "es": "Proveedor B" } },
+    "small": { "kind": "infer", "size": 0.8, "at": [3.8, 3.8], "name": { "en": "Our small one", "es": "El nuestro" } }
+  },
+  "wires": { "guests-api": [], "api-primary": [], "api-secondary": [[5.7, 0], [5.7, 3.8]], "api-small": [] },
+  "states": {
+    "calm": { "show": ["guests", "api", "primary"], "flows": ["guests-api 20", "api-primary 20"], "calls": [{ "at": "guests", "t": { "en": "nuts in this?", "es": "¿lleva nueces?" }, "c": "note" }] },
+    "down": { "show": ["guests", "api", "primary"], "parts": { "primary": "down" }, "flows": ["guests-api 20 ask", "guests-api 20 answer back red", "api-primary 20 fail"], "calls": [{ "at": "primary", "t": { "en": "gone", "es": "caído" }, "c": "bad" }] },
+    "hang": { "show": ["guests", "api", "primary"], "parts": { "primary": "hot", "api": "hot", "guests": { "people": 9 } }, "flows": ["guests-api 20 ask", "api-primary 20 ask slow"], "queues": { "primary": 5, "api": 5 }, "calls": [{ "at": "primary", "t": { "en": "not a word", "es": "acepta y calla" }, "c": "bad" }] },
+    "ask": { "show": ["guests", "api", "primary", "secondary"], "parts": { "primary": "hot", "secondary": "new" }, "flows": ["guests-api 20 ask", "api-primary 10 ask slow", "api-secondary 10"], "calls": [{ "at": "primary", "t": { "en": "still silent", "es": "sigue callado" }, "c": "bad" }] },
+    "pair": { "show": ["guests", "api", "primary", "secondary"], "parts": { "primary": "hot", "api": "hot", "guests": { "people": 9 } }, "flows": ["guests-api 20 ask", "guests-api 8 fail back", "api-primary 10 ask slow", "api-secondary 5"], "queues": { "api": 9 }, "calls": [{ "at": "api", "t": { "en": "no place free", "es": "ni un hueco" }, "c": "bad" }] },
+    "switch": { "show": ["guests", "api", "primary", "secondary"], "wires": ["guests-api", "api-primary dash", "api-secondary"], "parts": { "primary": "down" }, "flows": ["guests-api 20", "api-secondary 20"], "calls": [{ "at": "primary", "t": { "en": "ask again in 60 s", "es": "otra vez en 60 s" }, "c": "warn" }] },
+    "squeeze": { "show": ["guests", "api", "primary", "secondary"], "wires": ["guests-api", "api-primary dash", "api-secondary"], "parts": { "primary": "down", "guests": { "people": 9 } }, "flows": ["guests-api 20 ask", "guests-api 10 fail back", "api-secondary 10", "api-secondary 10 fail"], "calls": [{ "at": "secondary", "t": { "en": "over your limit", "es": "límite superado" }, "c": "bad" }] },
+    "small": { "show": ["guests", "api", "primary", "secondary", "small"], "wires": ["guests-api", "api-primary dash", "api-secondary", "api-small"], "parts": { "primary": "down", "small": "new" }, "flows": ["guests-api 20", "api-secondary 10", "api-small 10"], "calls": [{ "at": "small", "t": { "en": "I take the rest", "es": "yo hago el resto" }, "c": "ok" }] },
+    "honest": { "show": ["guests", "api", "primary", "secondary", "small"], "wires": ["guests-api", "api-primary dim", "api-secondary dim", "api-small dim"], "parts": { "primary": "down", "secondary": "faint", "small": "faint", "guests": { "people": 1, "name": { "en": "Bruno", "es": "Bruno" } } }, "flows": [{ "trip": ["guests", "api", "guests"], "stay": { "api": 0.4 } }], "calls": [{ "at": "guests", "t": { "en": "nuts in this?", "es": "¿lleva nueces?" }, "c": "note" }, { "at": "api", "t": { "en": "ask the kitchen", "es": "ve a la cocina" }, "c": "ok" }] }
+  }
+}

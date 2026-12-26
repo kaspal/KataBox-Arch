@@ -1,0 +1,24 @@
+{
+  "about": "A club for pen friends. People who leave ask to be forgotten: 20 requests a second on the day a newspaper writes about privacy. A helper needs 100 ms to find somebody, then deletes in three stores, one after another: the lake, the warehouse and the profiles. 2 helpers, or 8, each with 8 hands. From second 15 on, rewriting a file of the lake takes 3 s longer, for 50 s.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "leave": {"peak_rps":20,"duration_s":90,"request_types":[{"id":"erase","share":1,"route":["compute","broker","worker","datastore:write:lakehouse","datastore:write:warehouse","datastore:write:nosql"],"key_space":10000000,"measure":"completion"}]}
+  },
+  "runs": {
+    "calm": {
+      "design": {"parts":{"people":"client:mobile","app":"app:go instances=2","line":"queue:sqs","helper":"worker:celery instances=2","lake":"lakehouse:iceberg","wh":"warehouse:snowflake instances=2","profiles":"nosql:dynamodb"},"wires":["people>app:http","app>line:publish","line>helper:consume","helper>lake:query","helper>wh:query","helper>profiles:query"]},
+      "traffic": "leave",
+      "result": {"p50":518.6,"p95":920.9,"p99":1168,"errors":0,"rps":20.17,"cost":3532,"done":{"p50":518.6,"p95":920.9,"p99":1168},"parts":{"people":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.0009516,"queue":0,"drops":0,"rps":20.17,"cost":140},"line":{"busy":0,"queue":9,"drops":0,"rps":20.17,"cost":63.64},"helper":{"busy":0.6718,"queue":0,"drops":0,"rps":20.17,"cost":140},"lake":{"busy":0.001224,"queue":0,"drops":0,"rps":20.17,"cost":235.5},"wh":{"busy":0.4263,"queue":0,"drops":0,"rps":20.17,"cost":2920},"profiles":{"busy":0.006812,"queue":0,"drops":0,"rps":20.17,"cost":33.15}}}
+    },
+    "slow": {
+      "design": {"parts":{"people":"client:mobile","app":"app:go instances=2","line":"queue:sqs","helper":"worker:celery instances=2","lake":"lakehouse:iceberg","wh":"warehouse:snowflake instances=2","profiles":"nosql:dynamodb"},"wires":["people>app:http","app>line:publish","line>helper:consume","helper>lake:query","helper>wh:query","helper>profiles:query"]},
+      "traffic": {"use":"leave","chaos":[{"latency":{"kind":"lakehouse","add_ms":3000,"at":15,"for":50}}]},
+      "result": {"p50":26160,"p95":38870,"p99":39650,"errors":0,"rps":20.17,"cost":3532,"done":{"p50":26160,"p95":38870,"p99":39650},"parts":{"people":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.0009516,"queue":0,"drops":0,"rps":20.17,"cost":140},"line":{"busy":0,"queue":761,"drops":0,"rps":20.17,"cost":63.64},"helper":{"busy":0.9504,"queue":0,"drops":0,"rps":20.17,"cost":140},"lake":{"busy":0.008622,"queue":0,"drops":0,"rps":20.17,"cost":235.5},"wh":{"busy":0.2947,"queue":0,"drops":0,"rps":20.17,"cost":2920},"profiles":{"busy":0.004631,"queue":0,"drops":0,"rps":20.17,"cost":33.15}}}
+    },
+    "many": {
+      "design": {"parts":{"people":"client:mobile","app":"app:go instances=2","line":"queue:sqs","helper":"worker:celery instances=8","lake":"lakehouse:iceberg","wh":"warehouse:snowflake instances=2","profiles":"nosql:dynamodb"},"wires":["people>app:http","app>line:publish","line>helper:consume","helper>lake:query","helper>wh:query","helper>profiles:query"]},
+      "traffic": {"use":"leave","chaos":[{"latency":{"kind":"lakehouse","add_ms":3000,"at":15,"for":50}}]},
+      "result": {"p50":3471,"p95":7080,"p99":7817,"errors":0,"rps":20.17,"cost":3952,"done":{"p50":3471,"p95":7080,"p99":7817},"parts":{"people":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.0009516,"queue":0,"drops":0,"rps":20.17,"cost":140},"line":{"busy":0,"queue":76,"drops":0,"rps":20.17,"cost":63.64},"helper":{"busy":0.6509,"queue":0,"drops":0,"rps":20.17,"cost":560},"lake":{"busy":0.03122,"queue":0,"drops":0,"rps":20.17,"cost":235.5},"wh":{"busy":0.4263,"queue":42,"drops":0,"rps":20.17,"cost":2920},"profiles":{"busy":0.006812,"queue":0,"drops":0,"rps":20.17,"cost":33.15}}}
+    }
+  }
+}

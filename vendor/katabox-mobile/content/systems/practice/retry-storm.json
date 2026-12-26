@@ -1,0 +1,23 @@
+{
+  "version": 1, "kind": "fix", "module": "when-things-break",
+  "title": { "en": "The disk is fine, the app is not", "es": "El disco va bien, la app no" },
+  "line": { "en": "Ten slow seconds that never seem to end", "es": "Diez segundos lentos que no se acaban nunca" },
+  "given": { "4": "one try and up to 3 more" },
+  "ask": {
+    "scene": "storm",
+    "body": { "en": "A library's loans database was slow for 10 s. It is well again, but the app still fails: whoever gets no answer asks again at once, up to 3 times. What do you change?", "es": "La base de préstamos de una biblioteca fue lenta 10 s. Ya va bien, pero la app falla: quien no recibe respuesta repite al instante, hasta 3 veces. ¿Qué cambias?" },
+    "metrics": [{ "label": { "en": "Errors, disk fine", "es": "Errores, disco bien" }, "from": "before.window.errors", "tone": "bad" }, { "label": { "en": "Errors, shaky day", "es": "Errores, mal día" }, "from": "luckbefore.window.errors", "tone": "ok" }]
+  },
+  "options": [
+    { "t": { "en": "Pause a moment before each new try", "es": "Esperar un poco antes de cada reintento" }, "scene": "pause", "verdict": "same",
+      "metrics": [{ "label": { "en": "Errors, disk fine", "es": "Errores, disco bien" }, "from": "pause.window.errors", "tone": "bad" }, { "label": { "en": "Errors, shaky day", "es": "Errores, mal día" }, "from": "luckpause.window.errors", "tone": "ok" }],
+      "after": { "en": "The calls come more evenly, but just as many come. Four for every question is more than the database can answer, so it stays full and everyone goes on trying.", "es": "Las llamadas llegan más repartidas, pero son las mismas. Cuatro por cada pregunta es más de lo que la base puede responder: sigue llena y todos siguen insistiendo." } },
+    { "t": { "en": "Never try a second time", "es": "No intentarlo nunca una segunda vez" }, "scene": "never", "verdict": "helps",
+      "metrics": [{ "label": { "en": "Errors, disk fine", "es": "Errores, disco bien" }, "from": "never.window.errors", "tone": "ok" }, { "label": { "en": "Errors, shaky day", "es": "Errores, mal día" }, "from": "lucknever.window.errors", "tone": "bad" }],
+      "after": { "en": "The storm ends with the slow disk. But on a day when {lucknever.window.errors} of the calls fail by chance, each of them becomes an error on somebody's screen. One more try would have hidden it.", "es": "La tormenta acaba con el disco lento. Pero un día en que falla por azar el {lucknever.window.errors} de las llamadas, cada fallo llega a una pantalla. Otro intento lo habría tapado." } },
+    { "t": { "en": "Pause, and only 10% extra tries", "es": "Esperar, y solo un 10% de reintentos" }, "scene": "budget", "verdict": "fixed",
+      "metrics": [{ "label": { "en": "Errors, disk fine", "es": "Errores, disco bien" }, "from": "budget.window.errors", "tone": "ok" }, { "label": { "en": "Errors, shaky day", "es": "Errores, mal día" }, "from": "luckbudget.window.errors", "tone": "ok" }],
+      "after": { "en": "A little bad luck is still hidden by a second try. When everything fails at once, the 10% are used up quickly, the extra calls stop, and the database gets through its line.", "es": "Un segundo intento aún tapa la mala suerte puntual. Si falla todo a la vez, el 10% se gasta enseguida, cesan las llamadas de más y la base vacía su fila." } }
+  ],
+  "links": { "lessons": ["timeouts-and-retries", "circuit-breakers"], "parts": ["client", "sql"] }
+}

@@ -1,0 +1,33 @@
+{
+  "about": "Arch's incident: 110 messages a second in one RabbitMQ queue, 33 receipts and 77 photo jobs. 2 workers handle about 120. Object storage takes 2 s longer for 20 s (from second 20 to 40). The window is second 60 to 85, when storage has been fine for a while. In options: 3 workers, 6 app servers instead of 2, or a queue with priority.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "before": {
+      "design": "outages/backlog-recovery/as_it_was",
+      "traffic": "outages/backlog-recovery#incident",
+      "window": [60,85],
+      "result": {"p50":12.78,"p95":12820,"p99":17960,"errors":0,"rps":109.6,"cost":1791,"done":{"p50":254.2,"p95":17610,"p99":19440},"types":{"confirm":{"p50":254.2,"p95":17610,"p99":19440,"errors":0,"requests":8034},"thumbnail":{"p50":10.91,"p95":18.99,"p99":25.56,"errors":0,"requests":18270}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.005111,"queue":0,"drops":0,"rps":109.6,"cost":140},"queue":{"busy":0,"queue":2136,"drops":0,"rps":109.6,"cost":70},"workers":{"busy":0.915,"queue":0,"drops":0,"rps":109.6,"cost":140},"store":{"busy":0.007869,"queue":0,"drops":0,"rps":109.6,"cost":1441}},"window":{"errors":0,"p95":15950,"rps":108.2,"parts":{"client":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.005026,"queue":0,"drops":0},"queue":{"busy":0,"queue":1689,"drops":0},"workers":{"busy":1,"queue":0,"drops":0},"store":{"busy":0.007946,"queue":0,"drops":0}}}}
+    },
+    "first": {
+      "design": "outages/backlog-recovery/as_it_was",
+      "traffic": "outages/backlog-recovery#incident",
+      "window": [60,85],
+      "change": {"queue":{"priority":true}},
+      "result": {"p50":12.78,"p95":225.7,"p99":11390,"errors":0,"rps":109.6,"cost":1791,"done":{"p50":178,"p95":22770,"p99":25650},"types":{"confirm":{"p50":132.3,"p95":9529,"p99":14730,"errors":0,"requests":8034},"thumbnail":{"p50":10.91,"p95":18.99,"p99":25.56,"errors":0,"requests":18270}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.005111,"queue":0,"drops":0,"rps":109.6,"cost":140},"queue":{"busy":0,"queue":2136,"drops":0,"rps":109.6,"cost":70},"workers":{"busy":0.915,"queue":0,"drops":0,"rps":109.6,"cost":140},"store":{"busy":0.007869,"queue":0,"drops":0,"rps":109.6,"cost":1441}},"window":{"errors":0,"p95":234.9,"rps":108.2,"parts":{"client":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.005026,"queue":0,"drops":0},"queue":{"busy":0,"queue":1689,"drops":0},"workers":{"busy":1,"queue":0,"drops":0},"store":{"busy":0.007946,"queue":0,"drops":0}}}}
+    },
+    "worker": {
+      "design": "outages/backlog-recovery/as_it_was",
+      "traffic": "outages/backlog-recovery#incident",
+      "window": [60,85],
+      "change": {"workers":{"instances":3}},
+      "result": {"p50":12.78,"p95":1879,"p99":15330,"errors":0,"rps":109.6,"cost":1861,"done":{"p50":132.3,"p95":13880,"p99":17960},"types":{"confirm":{"p50":129.7,"p95":13880,"p99":17960,"errors":0,"requests":8034},"thumbnail":{"p50":10.91,"p95":18.99,"p99":25.56,"errors":0,"requests":18270}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.005111,"queue":0,"drops":0,"rps":109.6,"cost":140},"queue":{"busy":0,"queue":2055,"drops":0,"rps":109.6,"cost":70},"workers":{"busy":0.6378,"queue":0,"drops":0,"rps":109.6,"cost":210},"store":{"busy":0.008536,"queue":0,"drops":0,"rps":109.6,"cost":1441}},"window":{"errors":0,"p95":3757,"rps":108.2,"parts":{"client":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.005026,"queue":0,"drops":0},"queue":{"busy":0,"queue":379,"drops":0},"workers":{"busy":0.6182,"queue":0,"drops":0},"store":{"busy":0.007329,"queue":0,"drops":0}}}}
+    },
+    "servers": {
+      "design": "outages/backlog-recovery/as_it_was",
+      "traffic": "outages/backlog-recovery#incident",
+      "window": [60,85],
+      "change": {"app":{"instances":6}},
+      "result": {"p50":12.78,"p95":12820,"p99":17960,"errors":0,"rps":109.6,"cost":2071,"done":{"p50":254.2,"p95":17610,"p99":19440},"types":{"confirm":{"p50":254.2,"p95":17610,"p99":19440,"errors":0,"requests":8034},"thumbnail":{"p50":10.91,"p95":18.99,"p99":25.56,"errors":0,"requests":18270}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.001704,"queue":0,"drops":0,"rps":109.6,"cost":420},"queue":{"busy":0,"queue":2136,"drops":0,"rps":109.6,"cost":70},"workers":{"busy":0.915,"queue":0,"drops":0,"rps":109.6,"cost":140},"store":{"busy":0.007869,"queue":0,"drops":0,"rps":109.6,"cost":1441}},"window":{"errors":0,"p95":15950,"rps":108.2,"parts":{"client":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.001675,"queue":0,"drops":0},"queue":{"busy":0,"queue":1689,"drops":0},"workers":{"busy":1,"queue":0,"drops":0},"store":{"busy":0.007946,"queue":0,"drops":0}}}}
+    }
+  }
+}

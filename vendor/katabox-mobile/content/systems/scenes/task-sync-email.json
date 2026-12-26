@@ -1,0 +1,238 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    3.6
+   ],
+   "name": {
+    "en": "Buyers",
+    "es": "Compradores"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.6,
+    3.6
+   ],
+   "name": {
+    "en": "Checkout",
+    "es": "Pagos"
+   }
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    3.6,
+    0
+   ],
+   "name": {
+    "en": "Orders",
+    "es": "Pedidos"
+   }
+  },
+  "copy": {
+   "kind": "sql",
+   "at": [
+    7.2,
+    0
+   ],
+   "name": {
+    "en": "Copy",
+    "es": "Copia"
+   }
+  },
+  "queue": {
+   "kind": "queue",
+   "at": [
+    3.6,
+    7.2
+   ],
+   "name": {
+    "en": "Emails to send",
+    "es": "Por enviar"
+   }
+  },
+  "mailer": {
+   "kind": "worker",
+   "at": [
+    7.2,
+    7.2
+   ],
+   "name": {
+    "en": "Mailers",
+    "es": "Carteros"
+   }
+  },
+  "mail": {
+   "kind": "external",
+   "gl": "mail",
+   "at": [
+    7.2,
+    3.6
+   ],
+   "name": {
+    "en": "Email provider",
+    "es": "Correo de fuera"
+   }
+  }
+ },
+ "wires": {
+  "users-app": [],
+  "app-db": [],
+  "app-mail": [],
+  "db-copy": [],
+  "app-queue": [],
+  "queue-mailer": [],
+  "mailer-mail": []
+ },
+ "states": {
+  "look": {
+   "show": [
+    "users",
+    "app",
+    "db",
+    "mail"
+   ],
+   "flows": [
+    "users-app 300 slow",
+    "app-db 300",
+    "app-mail 300 slow"
+   ]
+  },
+  "found": {
+   "show": [
+    "users",
+    "app",
+    "db",
+    "mail"
+   ],
+   "parts": {
+    "app": "hot"
+   },
+   "flows": [
+    "users-app 300 fail",
+    "app-db 160",
+    "app-mail 160 slow"
+   ],
+   "queues": {
+    "app": 8
+   },
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "waits for the mail",
+      "es": "espera al correo"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "servers": {
+   "show": [
+    "users",
+    "app",
+    "db",
+    "mail"
+   ],
+   "parts": {
+    "app": {
+     "name": {
+      "en": "20 servers",
+      "es": "20 servidores"
+     },
+     "mood": "new"
+    }
+   },
+   "flows": [
+    "users-app 300 slow",
+    "app-db 300",
+    "app-mail 300 slow"
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "all still waiting",
+      "es": "todos esperando"
+     },
+     "c": "warn"
+    }
+   ]
+  },
+  "replica": {
+   "show": [
+    "users",
+    "app",
+    "db",
+    "mail",
+    "copy"
+   ],
+   "parts": {
+    "app": "hot",
+    "copy": "new"
+   },
+   "flows": [
+    "users-app 300 fail",
+    "app-db 160",
+    "app-mail 160 slow",
+    "db-copy 160 copy"
+   ],
+   "queues": {
+    "app": 8
+   },
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "waits as before",
+      "es": "espera igual"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "queue": {
+   "show": [
+    "users",
+    "app",
+    "db",
+    "mail",
+    "queue",
+    "mailer"
+   ],
+   "wires": [
+    "users-app",
+    "app-db",
+    "app-queue",
+    "queue-mailer",
+    "mailer-mail"
+   ],
+   "parts": {
+    "queue": {
+     "items": 7
+    }
+   },
+   "flows": [
+    "users-app 300",
+    "app-db 300",
+    "app-queue 300 copy",
+    "queue-mailer 280 copy",
+    "mailer-mail 280 slow"
+   ],
+   "calls": [
+    {
+     "at": "queue",
+     "t": {
+      "en": "emails wait here",
+      "es": "esperan aquí"
+     },
+     "c": "note"
+    }
+   ]
+  }
+ }
+}

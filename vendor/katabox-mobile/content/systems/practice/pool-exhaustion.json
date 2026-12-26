@@ -1,0 +1,22 @@
+{
+  "version": 1, "kind": "fix", "module": "when-things-break",
+  "title": { "en": "The shopping list that hangs", "es": "La lista de la compra se cuelga" },
+  "line": { "en": "It never asks the slow service, and fails with it", "es": "Nunca llama al servicio lento, y falla con él" },
+  "ask": {
+    "scene": "stuck",
+    "body": { "en": "Under each recipe stand a few tips from another service. Today it takes 3 s longer. Now shopping lists fail as well, although they show no tips. What do you change?", "es": "Bajo cada receta hay trucos que vienen de otro servicio. Hoy tarda 3 s más. Ahora también fallan las listas de la compra, que no llevan trucos. ¿Qué cambias?" },
+    "metrics": [{ "label": { "en": "Errors", "es": "Errores" }, "from": "before.window.errors", "tone": "bad" }, { "label": { "en": "Slowest recipes", "es": "Las más lentas" }, "from": "before.product.p99", "tone": "bad" }, "before.cost note"]
+  },
+  "options": [
+    { "t": { "en": "16 app servers instead of 4", "es": "16 servidores en vez de 4" }, "scene": "servers", "verdict": "helps",
+      "metrics": [{ "label": { "en": "Errors", "es": "Errores" }, "from": "servers.window.errors", "tone": "bad" }, { "label": { "en": "Slowest recipes", "es": "Las más lentas" }, "from": "servers.product.p99", "tone": "bad" }, "servers.cost bad"],
+      "after": { "en": "There are four times as many places, and recipes that wait for tips take them too. Fewer pages fail, but the cause is still there and the bill has doubled.", "es": "Hay cuatro veces más sitios, y las recetas que esperan sus trucos también los ocupan. Fallan menos páginas, pero la causa sigue ahí y la factura se duplica." } },
+    { "t": { "en": "Wait 200 ms for tips, then do without", "es": "Esperar los trucos 200 ms y seguir" }, "scene": "limit", "verdict": "fixed",
+      "metrics": [{ "label": { "en": "Errors", "es": "Errores" }, "from": "limit.window.errors", "tone": "ok" }, { "label": { "en": "Slowest recipes", "es": "Las más lentas" }, "from": "limit.product.p99", "tone": "ok" }, "limit.cost note"],
+      "after": { "en": "A recipe gives its place back after a moment and appears without tips. Nobody misses them while cooking. The lists always find a free place.", "es": "La receta deja su sitio al momento y sale sin trucos. Mientras cocina, nadie los echa de menos. Las listas siempre encuentran un sitio libre." } },
+    { "t": { "en": "Keep a few places just for tips", "es": "Reservar unos pocos sitios para los trucos" }, "scene": "share", "verdict": "helps",
+      "metrics": [{ "label": { "en": "Errors", "es": "Errores" }, "from": "share.window.errors", "tone": "ok" }, { "label": { "en": "Slowest recipes", "es": "Las más lentas" }, "from": "share.product.p99", "tone": "bad" }, "share.cost note"],
+      "after": { "en": "The lists are safe: tips can only fill their own corner, a bulkhead. But whoever opens a recipe there still looks at an empty page for 3 s. Good, together with a time limit.", "es": "Las listas están a salvo: los trucos solo llenan su rincón, un bulkhead. Pero quien abre una receta aún mira 3 s una página vacía. Va bien junto a un límite." } }
+  ],
+  "links": { "lessons": ["circuit-breakers", "timeouts-and-retries"], "parts": ["app", "micro"] }
+}

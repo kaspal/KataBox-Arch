@@ -1,0 +1,247 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    0
+   ],
+   "people": 9,
+   "name": {
+    "en": "Surfers",
+    "es": "Surfistas"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.7,
+    0
+   ],
+   "name": {
+    "en": "Wind app",
+    "es": "App del viento"
+   }
+  },
+  "wind": {
+   "kind": "external",
+   "at": [
+    7.4,
+    0
+   ],
+   "name": {
+    "en": "Weather service",
+    "es": "El tiempo"
+   }
+  },
+  "gap": {
+   "kind": "slot",
+   "at": [
+    3.7,
+    3.7
+   ],
+   "tap": false,
+   "name": {
+    "en": "Empty place",
+    "es": "Hueco"
+   }
+  },
+  "cache": {
+   "kind": "cache",
+   "at": [
+    3.7,
+    3.7
+   ]
+  },
+  "lb": {
+   "kind": "lb",
+   "at": [
+    3.7,
+    3.7
+   ]
+  },
+  "queue": {
+   "kind": "queue",
+   "at": [
+    3.7,
+    3.7
+   ]
+  }
+ },
+ "wires": {
+  "users-app": [],
+  "app-wind": [],
+  "app-gap": [],
+  "gap-wind": [
+   [
+    7.4,
+    3.7
+   ]
+  ],
+  "app-cache": [],
+  "app-lb": [],
+  "lb-wind": [
+   [
+    7.4,
+    3.7
+   ]
+  ],
+  "app-queue": [],
+  "queue-wind": [
+   [
+    7.4,
+    3.7
+   ]
+  ]
+ },
+ "states": {
+  "ask": {
+   "show": [
+    "users",
+    "app",
+    "wind",
+    "gap"
+   ],
+   "wires": [
+    "users-app",
+    "app-wind",
+    "app-gap dash"
+   ],
+   "parts": {
+    "wind": "hot"
+   },
+   "flows": [
+    "users-app 800 ask",
+    "app-wind 50",
+    "app-wind 750 fail"
+   ],
+   "queues": {
+    "wind": 6
+   },
+   "calls": [
+    {
+     "at": "wind",
+     "t": {
+      "en": "50 a second",
+      "es": "50 por segundo"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "cache": {
+   "show": [
+    "users",
+    "app",
+    "wind",
+    "cache"
+   ],
+   "wires": [
+    "users-app",
+    "app-wind",
+    "app-cache"
+   ],
+   "parts": {
+    "cache": "new"
+   },
+   "flows": [
+    "users-app 800",
+    "app-cache 800",
+    "app-wind 1"
+   ],
+   "calls": [
+    {
+     "at": "cache",
+     "t": {
+      "en": "I know all 60",
+      "es": "me sé las 60"
+     },
+     "c": "ok"
+    },
+    {
+     "at": "wind",
+     "t": {
+      "en": "hardly asked",
+      "es": "casi libre"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "lb": {
+   "show": [
+    "users",
+    "app",
+    "wind",
+    "lb"
+   ],
+   "wires": [
+    "users-app",
+    "app-lb",
+    "lb-wind"
+   ],
+   "parts": {
+    "lb": "new",
+    "wind": "hot"
+   },
+   "flows": [
+    "users-app 800 ask",
+    "app-lb 800 ask",
+    "lb-wind 50",
+    "lb-wind 750 fail"
+   ],
+   "calls": [
+    {
+     "at": "lb",
+     "t": {
+      "en": "only one to ask",
+      "es": "solo hay uno"
+     },
+     "c": "warn"
+    },
+    {
+     "at": "wind",
+     "t": {
+      "en": "still 50",
+      "es": "siguen 50"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "queue": {
+   "show": [
+    "users",
+    "app",
+    "wind",
+    "queue"
+   ],
+   "wires": [
+    "users-app",
+    "app-queue",
+    "queue-wind"
+   ],
+   "parts": {
+    "queue": {
+     "mood": "new",
+     "items": 8
+    }
+   },
+   "flows": [
+    "users-app 800 ask",
+    "app-queue 800 copy",
+    "queue-wind 50"
+   ],
+   "calls": [
+    {
+     "at": "queue",
+     "t": {
+      "en": "longer and longer",
+      "es": "cada vez más larga"
+     },
+     "c": "bad"
+    }
+   ]
+  }
+ }
+}

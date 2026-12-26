@@ -1,0 +1,80 @@
+{
+  "parts": {
+    "a": {"kind":"lakehouse","gl":"table","at":[0,0],"size":0.9,"name":{"en":"Dates","es":"Fechas"}},
+    "b": {"kind":"lakehouse","gl":"columns","at":[2.8,0],"size":0.9,"name":{"en":"Teas","es":"Tés"}},
+    "c": {"kind":"lakehouse","gl":"columns","at":[5.6,0],"size":0.9,"name":{"en":"Towns","es":"Ciudades"}},
+    "d": {"kind":"lakehouse","gl":"columns","at":[8.4,0],"size":0.9,"name":{"en":"Prices","es":"Precios"}},
+    "eng": {"kind":"warehouse","gl":"lens","at":[4.2,3.8],"name":{"en":"Reader","es":"Lector"}},
+    "omar": {"kind":"client","gl":"office","at":[4.2,7.4],"name":{"en":"Omar","es":"Omar"}},
+    "pack": {"kind":"queue","at":[0,3.8],"name":{"en":"New orders","es":"Pedidos nuevos"}},
+    "shop": {"kind":"sql","at":[8.4,3.8],"name":{"en":"Shop, by row","es":"Tienda, por filas"}},
+    "buyers": {"kind":"client","at":[8.4,7.4],"name":{"en":"Customers","es":"Clientela"}}
+  },
+  "wires": {
+    "eng-a": [[4.2,1.9],[0,1.9]],
+    "eng-b": [[4.2,1.9],[2.8,1.9]],
+    "eng-c": [[4.2,1.9],[5.6,1.9]],
+    "eng-d": [[4.2,1.9],[8.4,1.9]],
+    "omar-eng": [],
+    "pack-eng": [],
+    "shop-eng": [],
+    "buyers-shop": [],
+    "omar-shop": []
+  },
+  "states": {
+    "question": {
+      "show": ["shop","buyers","omar"],
+      "parts": {"shop":{"at":[4.2,3.8]},"buyers":{"at":[4.2,0],"people":6}},
+      "wires": ["buyers-shop","omar-shop"],
+      "flows": ["buyers-shop 100","omar-shop 5 ask"],
+      "calls": [{"at":"omar","t":{"en":"earned in all?","es":"¿cuánto en total?"},"c":"note"},{"at":"shop","t":{"en":"a million orders","es":"millón de pedidos"},"c":"note"}]
+    },
+    "rows": {
+      "show": ["eng","a","b","c","d","omar"],
+      "parts": {"a":{"name":{"en":"Spring","es":"Primavera"},"gl":"table"},"b":{"name":{"en":"Summer","es":"Verano"},"gl":"table"},"c":{"name":{"en":"Autumn","es":"Otoño"},"gl":"table"},"d":{"name":{"en":"Winter","es":"Invierno"},"gl":"table"},"eng":"hot"},
+      "flows": ["omar-eng 20 ask","eng-a 400 slow big","eng-b 400 slow big","eng-c 400 slow big","eng-d 400 slow big"],
+      "calls": [{"at":"eng","t":{"en":"I read it all","es":"lo leo todo"},"c":"bad"}]
+    },
+    "cut": {
+      "show": ["eng","a","b","c","d","omar"],
+      "parts": {"eng":{}},
+      "wires": ["omar-eng","eng-a","eng-b","eng-c","eng-d"],
+      "flows": ["omar-eng 20 ask"],
+      "calls": [{"at":"omar","t":{"en":"add the prices","es":"suma los precios"},"c":"note"}]
+    },
+    "column": {
+      "show": ["eng","a","b","c","d","omar"],
+      "parts": {"a":"faint","b":"faint","c":"faint"},
+      "wires": ["omar-eng","eng-a dim","eng-b dim","eng-c dim","eng-d"],
+      "flows": ["omar-eng 20","eng-d 100"],
+      "calls": [{"at":"d","t":{"en":"only me","es":"solo yo"},"c":"ok"}]
+    },
+    "squeeze": {
+      "show": ["eng","a","b","c","d","omar"],
+      "parts": {"a":"faint","c":"faint","d":"faint"},
+      "wires": ["omar-eng","eng-a dim","eng-b","eng-c dim","eng-d dim"],
+      "flows": ["omar-eng 20","eng-b 30 copy"],
+      "calls": [{"at":"b","t":{"en":"mint × 900","es":"menta × 900"},"c":"ok"}]
+    },
+    "order": {
+      "show": ["eng","a","b","c","d","omar"],
+      "parts": {"omar":{"name":{"en":"Ines","es":"Inés"},"gl":"phone"}},
+      "flows": ["omar-eng 20","eng-a 60 slow","eng-b 60 slow","eng-c 60 slow","eng-d 60 slow"],
+      "calls": [{"at":"omar","t":{"en":"just my order","es":"solo mi pedido"},"c":"note"},{"at":"eng","t":{"en":"50 places to look","es":"busco en 50 sitios"},"c":"warn"}]
+    },
+    "write": {
+      "show": ["eng","a","b","c","d","omar","pack"],
+      "parts": {"pack":{"items":8,"mood":"new"},"omar":"faint"},
+      "wires": ["omar-eng dim","pack-eng","eng-a","eng-b","eng-c","eng-d"],
+      "flows": ["pack-eng 100 copy big slow","eng-a 60 copy","eng-b 60 copy","eng-c 60 copy","eng-d 60 copy"],
+      "calls": [{"at":"pack","t":{"en":"leave together","es":"salen juntos"},"c":"ok"}]
+    },
+    "both": {
+      "show": ["eng","a","b","c","d","omar","shop","buyers"],
+      "parts": {"buyers":{"people":1,"name":{"en":"Ines","es":"Inés"}}},
+      "wires": ["omar-eng","shop-eng","buyers-shop","eng-a dim","eng-b dim","eng-c dim","eng-d"],
+      "flows": ["buyers-shop 200","shop-eng 30 copy","omar-eng 20","eng-d 100"],
+      "calls": [{"at":"shop","t":{"en":"one order","es":"un pedido"},"c":"ok"},{"at":"eng","t":{"en":"all orders","es":"todos los pedidos"},"c":"ok"}]
+    }
+  }
+}

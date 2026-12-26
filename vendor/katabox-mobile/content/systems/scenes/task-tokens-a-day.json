@@ -1,0 +1,105 @@
+{
+ "parts": {
+  "people": {
+   "kind": "client",
+   "at": [
+    0,
+    0
+   ],
+   "name": {
+    "en": "Night readers",
+    "es": "De noche"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.7,
+    0
+   ],
+   "name": {
+    "en": "Help desk",
+    "es": "Mostrador"
+   }
+  },
+  "pages": {
+   "kind": "vector",
+   "at": [
+    3.7,
+    3.7
+   ],
+   "name": {
+    "en": "Pages",
+    "es": "Páginas"
+   }
+  },
+  "model": {
+   "kind": "infer",
+   "at": [
+    7.4,
+    0
+   ],
+   "name": {
+    "en": "Model",
+    "es": "Modelo"
+   }
+  }
+ },
+ "wires": {
+  "people-app": [],
+  "app-pages": [],
+  "app-model": []
+ },
+ "states": {
+  "ask": {
+   "flows": [
+    "people-app 30",
+    "app-pages 30",
+    "app-model 30"
+   ]
+  },
+  "day": {
+   "flows": [
+    "people-app 30",
+    "app-pages 30",
+    "app-model 60 ask big",
+    "app-model 30 answer back"
+   ],
+   "calls": [
+    {
+     "at": "model",
+     "t": {
+      "en": "{$answer} a day",
+      "es": "{$answer}"
+     },
+     "c": "warn"
+    }
+   ]
+  },
+  "half": {
+   "flows": [
+    "people-app 30",
+    "app-pages 30",
+    "app-model 30"
+   ],
+   "calls": [
+    {
+     "at": "pages",
+     "t": {
+      "en": "half the pages",
+      "es": "media lectura"
+     },
+     "c": "ok"
+    },
+    {
+     "at": "model",
+     "t": {
+      "en": "{$= q*(read/2+say) |n}",
+      "es": "{$= q*(read/2+say) |n}"
+     },
+     "c": "ok"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,39 @@
+{
+  "about": "A parcel service tells online shops about each delivery: 200 messages a second, a fifth of them for Mia's shop. A shop answers in about 200 ms, Mia's in 100 ms. In one story her shop is off for 60 s, in the other it needs 10 s more for each answer. After a failed call the next tries follow after 1 s, 2 s, 4 s and so on.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "news": {"peak_rps":200,"duration_s":240,"externals":[{"name":"others","median_ms":200,"p99_ms":2000},{"name":"mia","median_ms":100,"p99_ms":800}],"request_types":[{"id":"others","share":0.8,"route":["compute","broker","worker","external:others"],"measure":"completion"},{"id":"mia","share":0.2,"route":["compute","broker","worker","external:mia"],"measure":"completion"}]}
+  },
+  "runs": {
+    "day": {
+      "design": {"parts":{"client":"client:web","hub":"app:go instances=2","line":"queue:rabbitmq max_retries=0","send":"worker:celery instances=6 concurrency=64 service_ms=5"},"wires":["client>hub:http","hub>line:publish","line>send:consume"]},
+      "traffic": "news",
+      "result": {"p50":188.9,"p95":939.3,"p99":1842,"errors":0,"rps":198.6,"cost":630,"done":{"p50":188.9,"p95":939.3,"p99":1842},"types":{"others":{"p50":212.7,"p95":1017,"p99":1994,"errors":0,"requests":38190},"mia":{"p50":115.1,"p95":460.5,"p99":834.1,"errors":0,"requests":9471}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"hub":{"busy":0.009252,"queue":0,"drops":0,"rps":198.6,"cost":140},"line":{"busy":0,"queue":1,"drops":0,"rps":198.6,"cost":70},"send":{"busy":0.1529,"queue":0,"drops":0,"rps":198.6,"cost":420}}}
+    },
+    "once": {
+      "design": {"parts":{"client":"client:web","hub":"app:go instances=2","line":"queue:rabbitmq max_retries=0","send":"worker:celery instances=6 concurrency=64 service_ms=5"},"wires":["client>hub:http","hub>line:publish","line>send:consume"]},
+      "traffic": {"use":"news","chaos":[{"external":{"name":"mia","at":20,"for":60,"down":true}}]},
+      "result": {"p50":192.7,"p95":958.1,"p99":1916,"errors":0,"rps":198.6,"cost":630,"lost":2422,"done":{"p50":192.7,"p95":958.1,"p99":1916},"types":{"others":{"p50":212.7,"p95":1037,"p99":2033,"errors":0,"requests":38190},"mia":{"p50":112.9,"p95":425.4,"p99":770.6,"errors":0,"requests":9471}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"hub":{"busy":0.009252,"queue":0,"drops":0,"rps":198.6,"cost":140},"line":{"busy":0,"queue":1,"drops":0,"rps":198.6,"cost":70},"send":{"busy":0.1757,"queue":0,"drops":0,"rps":198.6,"cost":420}}}
+    },
+    "three": {
+      "design": {"parts":{"client":"client:web","hub":"app:go instances=2","line":"queue:rabbitmq max_retries=3","send":"worker:celery instances=6 concurrency=64 service_ms=5"},"wires":["client>hub:http","hub>line:publish","line>send:consume"]},
+      "traffic": {"use":"news","chaos":[{"external":{"name":"mia","at":20,"for":60,"down":true}}]},
+      "result": {"p50":196.5,"p95":1037,"p99":2683,"errors":0,"rps":198.6,"cost":630,"lost":2037,"retried":6942,"done":{"p50":196.5,"p95":1037,"p99":2683},"types":{"others":{"p50":212.7,"p95":1037,"p99":1994,"errors":0,"requests":38190},"mia":{"p50":122.2,"p95":2074,"p99":10110,"errors":0,"requests":9471}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"hub":{"busy":0.009252,"queue":0,"drops":0,"rps":198.6,"cost":140},"line":{"busy":0,"queue":1,"drops":0,"rps":198.6,"cost":70},"send":{"busy":0.2476,"queue":0,"drops":0,"rps":227.5,"cost":420}}}
+    },
+    "eight": {
+      "design": {"parts":{"client":"client:web","hub":"app:go instances=2","line":"queue:rabbitmq max_retries=8","send":"worker:celery instances=6 concurrency=64 service_ms=5"},"wires":["client>hub:http","hub>line:publish","line>send:consume"]},
+      "traffic": {"use":"news","chaos":[{"external":{"name":"mia","at":20,"for":60,"down":true}}]},
+      "result": {"p50":208.5,"p95":3540,"p99":69030,"errors":0,"rps":198.6,"cost":630,"retried":11660,"done":{"p50":208.5,"p95":3540,"p99":69030},"types":{"others":{"p50":212.7,"p95":1017,"p99":2033,"errors":0,"requests":38190},"mia":{"p50":164.4,"p95":69030,"p99":69030,"errors":0,"requests":9471}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"hub":{"busy":0.009252,"queue":0,"drops":0,"rps":198.6,"cost":140},"line":{"busy":0,"queue":1,"drops":0,"rps":198.6,"cost":70},"send":{"busy":0.2804,"queue":0,"drops":0,"rps":247.2,"cost":420}}}
+    },
+    "held": {
+      "design": {"parts":{"client":"client:web","hub":"app:go instances=2","line":"queue:rabbitmq max_retries=8","send":"worker:celery instances=6 concurrency=64 service_ms=5"},"wires":["client>hub:http","hub>line:publish","line>send:consume"]},
+      "traffic": {"use":"news","chaos":[{"external":{"name":"mia","at":20,"for":60,"add_ms":10000}}]},
+      "result": {"p50":280.7,"p95":9719,"p99":17260,"errors":0,"rps":198.6,"cost":630,"done":{"p50":280.7,"p95":9719,"p99":17260},"types":{"others":{"p50":309.9,"p95":7973,"p99":9529,"errors":0,"requests":38190},"mia":{"p50":171.1,"p95":17260,"p99":19060,"errors":0,"requests":9471}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"hub":{"busy":0.009252,"queue":0,"drops":0,"rps":198.6,"cost":140},"line":{"busy":0,"queue":1879,"drops":0,"rps":198.6,"cost":70},"send":{"busy":0.3753,"queue":0,"drops":0,"rps":198.6,"cost":420}}}
+    },
+    "share": {
+      "design": {"parts":{"client":"client:web","hub":"app:go instances=2","line":"queue:rabbitmq max_retries=8","send":"worker:celery instances=6 concurrency=64 service_ms=5 bulkhead=true"},"wires":["client>hub:http","hub>line:publish","line>send:consume"]},
+      "traffic": {"use":"news","chaos":[{"external":{"name":"mia","at":20,"for":60,"add_ms":10000}}]},
+      "result": {"p50":204.5,"p95":3757,"p99":62530,"errors":0,"rps":198.6,"cost":630,"retried":7992,"done":{"p50":204.5,"p95":3757,"p99":62530},"types":{"others":{"p50":212.7,"p95":1037,"p99":2033,"errors":0,"requests":38190},"mia":{"p50":171.1,"p95":62530,"p99":63780,"errors":0,"requests":9471}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"hub":{"busy":0.009252,"queue":0,"drops":0,"rps":198.6,"cost":140},"line":{"busy":0,"queue":1,"drops":0,"rps":198.6,"cost":70},"send":{"busy":0.2786,"queue":0,"drops":0,"rps":231.9,"cost":420}}}
+    }
+  }
+}

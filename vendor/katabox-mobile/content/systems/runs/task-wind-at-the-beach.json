@@ -1,0 +1,30 @@
+{
+  "about": "A surf app asks a weather service for the wind at one of 60 beaches, 800 times a second. The service answers 50 questions a second for this app, 150 ms each. The cache keeps an answer for 5 minutes.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "direct": {"peak_rps":800,"duration_s":60,"externals":[{"name":"wind","median_ms":150,"p99_ms":600,"rate_limit":50}],"request_types":[{"id":"wind","share":1,"route":["compute","cache?","external:wind"],"key_space":60}]},
+    "line": {"peak_rps":800,"duration_s":60,"externals":[{"name":"wind","median_ms":150,"p99_ms":600,"rate_limit":50}],"request_types":[{"id":"wind","share":1,"route":["compute","broker","worker","external:wind"],"key_space":60,"measure":"completion"}]}
+  },
+  "runs": {
+    "ask": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=2","wind":"external:generic binding=wind"},"wires":["users>app:http","app>wind:http"]},
+      "traffic": "direct",
+      "result": {"p50":185.2,"p95":451.5,"p99":657.7,"errors":0.9363,"rps":50.85,"cost":140,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.983,"queue":127,"drops":0,"rps":797.8,"cost":140},"wind":{"busy":0,"queue":0,"drops":0,"rps":797.8,"cost":0}}}
+    },
+    "cache": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=2","cache":"cache:redis ttl_s=300","wind":"external:generic binding=wind"},"wires":["users>app:http","app>cache:query","app>wind:http"]},
+      "traffic": "direct",
+      "result": {"p50":7.638,"p95":15.89,"p99":22.7,"errors":0,"rps":797.8,"cost":164.4,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.04555,"queue":0,"drops":0,"rps":797.8,"cost":140},"cache":{"busy":0.008534,"queue":2,"drops":0,"rps":797.8,"cost":24.4},"wind":{"busy":0,"queue":0,"drops":0,"rps":0.5,"cost":0}}}
+    },
+    "lb": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=2","lb":"lb:nginx","wind":"external:generic binding=wind"},"wires":["users>app:http","app>lb:http","lb>wind:http"]},
+      "traffic": "direct",
+      "result": {"p50":185.2,"p95":451.5,"p99":657.7,"errors":0.9363,"rps":50.85,"cost":165,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.983,"queue":127,"drops":0,"rps":797.8,"cost":140},"lb":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":25},"wind":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0}}}
+    },
+    "queue": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=2","line":"queue:rabbitmq","work":"worker:celery instances=1 concurrency=8 service_ms=1","wind":"external:generic binding=wind"},"wires":["users>app:http","app>line:publish","line>work:consume","work>wind:http"]},
+      "traffic": "line",
+      "result": {"p50":56630,"p95":82500,"p99":84150,"errors":0,"rps":797.8,"cost":280,"done":{"p50":56630,"p95":82500,"p99":84150},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.03724,"queue":0,"drops":0,"rps":797.8,"cost":140},"line":{"busy":0,"queue":45270,"drops":0,"rps":797.8,"cost":70},"work":{"busy":0.9998,"queue":0,"drops":0,"rps":64.97,"cost":70},"wind":{"busy":0,"queue":0,"drops":0,"rps":64.97,"cost":0}}}
+    }
+  }
+}

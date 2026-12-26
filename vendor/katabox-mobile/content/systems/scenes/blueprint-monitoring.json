@@ -1,0 +1,314 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "gl": "server",
+   "at": [
+    0,
+    0
+   ],
+   "name": {
+    "en": "Servers",
+    "es": "Servidores"
+   }
+  },
+  "lb": {
+   "kind": "lb",
+   "at": [
+    3.6,
+    0
+   ]
+  },
+  "gate": {
+   "kind": "app",
+   "at": [
+    7.2,
+    0
+   ],
+   "name": {
+    "en": "Collector",
+    "es": "Recolector"
+   }
+  },
+  "log": {
+   "kind": "stream",
+   "at": [
+    10.8,
+    0
+   ],
+   "name": {
+    "en": "Log",
+    "es": "Registro"
+   }
+  },
+  "writer": {
+   "kind": "worker",
+   "at": [
+    14.4,
+    0
+   ],
+   "name": {
+    "en": "4 writers",
+    "es": "4 workers"
+   }
+  },
+  "tsdb": {
+   "kind": "tsdb",
+   "at": [
+    14.4,
+    3.6
+   ],
+   "name": {
+    "en": "Numbers",
+    "es": "Números"
+   }
+  },
+  "copy": {
+   "kind": "tsdb",
+   "at": [
+    14.4,
+    8
+   ],
+   "name": {
+    "en": "Copy",
+    "es": "Copia"
+   }
+  },
+  "alarm": {
+   "kind": "metrics",
+   "at": [
+    10.8,
+    3.6
+   ],
+   "name": {
+    "en": "Alarm",
+    "es": "Alarma"
+   }
+  },
+  "team": {
+   "kind": "client",
+   "gl": "phone",
+   "at": [
+    7.2,
+    3.6
+   ],
+   "name": {
+    "en": "Nuria",
+    "es": "Nuria"
+   }
+  }
+ },
+ "wires": {
+  "users-gate": [],
+  "users-lb": [],
+  "lb-gate": [],
+  "gate-team": [],
+  "gate-tsdb": [
+   [
+    14.4,
+    0
+   ]
+  ],
+  "gate-log": [],
+  "log-writer": [],
+  "writer-tsdb": [],
+  "tsdb-copy": [],
+  "tsdb-alarm": [],
+  "alarm-team": []
+ },
+ "states": {
+  "one": {
+   "show": [
+    "users",
+    "gate",
+    "team"
+   ],
+   "parts": {
+    "users": {
+     "at": [
+      3.6,
+      0
+     ],
+     "name": {
+      "en": "10 servers",
+      "es": "10 servidores"
+     }
+    },
+    "gate": {
+     "name": {
+      "en": "Watcher",
+      "es": "Vigía"
+     }
+    }
+   },
+   "wires": [
+    "users-gate",
+    "gate-team"
+   ],
+   "flows": [
+    "users-gate 2",
+    "gate-team 1 copy"
+   ]
+  },
+  "history": {
+   "show": [
+    "users",
+    "gate",
+    "tsdb",
+    "alarm",
+    "team"
+   ],
+   "parts": {
+    "users": {
+     "at": [
+      3.6,
+      0
+     ]
+    }
+   },
+   "wires": [
+    "users-gate",
+    "gate-tsdb",
+    "tsdb-alarm",
+    "alarm-team"
+   ],
+   "flows": [
+    "users-gate 20",
+    "gate-tsdb 20",
+    "tsdb-alarm 1 copy",
+    "alarm-team 1 copy"
+   ]
+  },
+  "pair": {
+   "show": [
+    "users",
+    "lb",
+    "gate",
+    "tsdb",
+    "copy",
+    "alarm",
+    "team"
+   ],
+   "parts": {
+    "gate": {
+     "name": {
+      "en": "Collector ×2",
+      "es": "Recolector ×2"
+     }
+    }
+   },
+   "wires": [
+    "users-lb",
+    "lb-gate",
+    "gate-tsdb",
+    "tsdb-copy",
+    "tsdb-alarm",
+    "alarm-team"
+   ],
+   "flows": [
+    "users-lb 210",
+    "lb-gate 210",
+    "gate-tsdb 200",
+    "tsdb-copy 200 copy",
+    "tsdb-alarm 10 copy",
+    "alarm-team 1 copy"
+   ]
+  },
+  "log": {
+   "parts": {
+    "gate": {
+     "name": {
+      "en": "Collector ×2",
+      "es": "Recolector ×2"
+     }
+    },
+    "tsdb": {
+     "name": {
+      "en": "Numbers ×2",
+      "es": "Números ×2"
+     }
+    },
+    "copy": {
+     "name": {
+      "en": "Copy ×2",
+      "es": "Copia ×2"
+     }
+    }
+   },
+   "wires": [
+    "users-lb",
+    "lb-gate",
+    "gate-log",
+    "log-writer",
+    "writer-tsdb",
+    "tsdb-copy",
+    "tsdb-alarm",
+    "alarm-team"
+   ],
+   "flows": [
+    "users-lb 2100",
+    "lb-gate 2100",
+    "gate-log 2000 copy",
+    "log-writer 2000 copy",
+    "writer-tsdb 2000 copy",
+    "tsdb-copy 2000 copy",
+    "tsdb-alarm 100 copy",
+    "alarm-team 1 copy"
+   ]
+  },
+  "many": {
+   "parts": {
+    "gate": {
+     "name": {
+      "en": "Collector ×10",
+      "es": "Recolector ×10"
+     }
+    },
+    "writer": {
+     "name": {
+      "en": "40 writers",
+      "es": "40 workers"
+     }
+    },
+    "tsdb": {
+     "name": {
+      "en": "Numbers ×20",
+      "es": "Números ×20"
+     }
+    },
+    "copy": {
+     "name": {
+      "en": "Copy ×20",
+      "es": "Copia ×20"
+     }
+    },
+    "team": {
+     "name": {
+      "en": "Nuria’s team",
+      "es": "Equipo de Nuria"
+     }
+    }
+   },
+   "wires": [
+    "users-lb",
+    "lb-gate",
+    "gate-log",
+    "log-writer",
+    "writer-tsdb",
+    "tsdb-copy",
+    "tsdb-alarm",
+    "alarm-team"
+   ],
+   "flows": [
+    "users-lb 21000",
+    "lb-gate 21000",
+    "gate-log 20000 copy",
+    "log-writer 20000 copy",
+    "writer-tsdb 20000 copy",
+    "tsdb-copy 20000 copy",
+    "tsdb-alarm 1000 copy",
+    "alarm-team 1 copy"
+   ]
+  }
+ }
+}

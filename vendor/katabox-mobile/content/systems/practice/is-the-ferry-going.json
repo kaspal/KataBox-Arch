@@ -1,0 +1,174 @@
+{
+ "version": 1,
+ "kind": "weak",
+ "module": "when-things-break",
+ "title": {
+  "en": "Is the ferry sailing?",
+  "es": "¿Sale el ferri?"
+ },
+ "line": {
+  "en": "The page for bad days is only there on good days",
+  "es": "La página para los días malos solo va los días buenos"
+ },
+ "ask": {
+  "scene": "look",
+  "body": {
+   "en": "One page tells people whether the ferry sails. Today the ticket shop broke, and the page went with it, just when everybody looked. Which part ties the two together?",
+   "es": "Una página dice si sale el ferri. Hoy se cayó la venta de billetes, y con ella la página, justo cuando todos querían mirarla. ¿Qué parte ata una cosa a la otra?"
+  }
+ },
+ "part": "db",
+ "wrong": {
+  "users": {
+   "en": "They stand in the rain and would like to know. That is what the page is for.",
+   "es": "Están bajo la lluvia y quieren saberlo. Para eso está la página."
+  },
+  "app": {
+   "en": "It is up. It just has nobody left to ask for the answer.",
+   "es": "Está en marcha. Solo que ya no tiene a quién preguntar."
+  },
+  "shop": {
+   "en": "It is a victim too. It lost the same part as the page.",
+   "es": "También es víctima. Perdió la misma parte que la página."
+  }
+ },
+ "found": {
+  "scene": "found",
+  "body": {
+   "en": "The page reads from the shop's database. When that one goes, both go. A page for bad days must not need what breaks on bad days.",
+   "es": "La página lee de la base de la tienda. Si cae, caen las dos. La página de los días malos no puede depender de lo que se rompe esos días."
+  },
+  "metrics": [
+   {
+    "label": {
+     "en": "Fail in the gap",
+     "es": "Fallan ese rato"
+    },
+    "from": "shared.window.errors",
+    "tone": "bad"
+   },
+   {
+    "label": {
+     "en": "Cost a month",
+     "es": "Coste al mes"
+    },
+    "from": "shared.cost",
+    "tone": "note"
+   }
+  ]
+ },
+ "options": [
+  {
+   "t": {
+    "en": "Six servers for the page, not two",
+    "es": "Seis servidores para la página, no dos"
+   },
+   "scene": "servers",
+   "verdict": "same",
+   "metrics": [
+    {
+     "label": {
+      "en": "Fail in the gap",
+      "es": "Fallan ese rato"
+     },
+     "from": "servers.window.errors",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "servers.cost",
+     "tone": "bad"
+    }
+   ],
+   "after": {
+    "en": "Six servers now say “I do not know”. The answer lay in the database, and that one is still away.",
+    "es": "Ahora son seis servidores los que dicen «no lo sé». La respuesta estaba en la base, y sigue sin haberla."
+   }
+  },
+  {
+   "t": {
+    "en": "Keep the page's few lines in plain files",
+    "es": "Guardar sus cuatro líneas en archivos"
+   },
+   "scene": "own",
+   "verdict": "fixed",
+   "metrics": [
+    {
+     "label": {
+      "en": "Fail in the gap",
+      "es": "Fallan ese rato"
+     },
+     "from": "own.window.errors",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Typical wait",
+      "es": "Espera típica"
+     },
+     "from": "own.p50",
+     "tone": "warn"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "own.cost",
+     "tone": "note"
+    }
+   ],
+   "after": {
+    "en": "The page has a place of its own now and does not notice the outage. A file takes longer to fetch than a row, {own.p50}, and nobody on the pier minds.",
+    "es": "La página tiene ya su propio sitio y no nota el corte. Traer un archivo tarda más que una fila, {own.p50}, y en el muelle a nadie le importa."
+   }
+  },
+  {
+   "t": {
+    "en": "A copy of the shop's database",
+    "es": "Una copia de la base de la tienda"
+   },
+   "scene": "copy",
+   "verdict": "helps",
+   "metrics": [
+    {
+     "label": {
+      "en": "Fail in the gap",
+      "es": "Fallan ese rato"
+     },
+     "from": "copy.window.errors",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "copy.cost",
+     "tone": "bad"
+    }
+   ],
+   "after": {
+    "en": "Good against one broken machine. But this time a bad change took down the shop's database with its copy, and the page still hangs on both.",
+    "es": "Sirve si se rompe una máquina. Pero esta vez un mal cambio tumbó la base con su copia, y la página sigue colgando de las dos."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "spare-parts",
+   "circuit-breakers"
+  ],
+  "practice": [
+   "single-primary",
+   "cascading-dependency"
+  ],
+  "parts": [
+   "sql",
+   "object"
+  ]
+ }
+}

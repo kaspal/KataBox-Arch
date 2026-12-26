@@ -1,0 +1,40 @@
+{
+  "parts": {
+    "fans": { "kind": "client", "at": [0, 0], "name": { "en": "Fans", "es": "Fans" } },
+    "web": { "kind": "app", "at": [3.7, 0], "name": { "en": "2 web servers", "es": "2 servidores web" } },
+    "queue": { "kind": "queue", "at": [3.7, 3.7], "name": { "en": "Orders", "es": "Pedidos" } },
+    "work": { "kind": "worker", "at": [0, 3.7], "name": { "en": "2 ticket makers", "es": "2 taquilleros" } },
+    "more": { "kind": "worker", "at": [7.4, 3.7], "name": { "en": "4 more", "es": "4 más" } }
+  },
+  "wires": { "fans-web": [], "web-queue": [], "queue-work": [], "queue-more": [] },
+  "states": {
+    "burst": {
+      "show": ["fans", "web", "queue", "work"],
+      "parts": { "fans": { "people": 9 }, "queue": { "items": 8, "mood": "hot" } },
+      "flows": ["fans-web 500", "web-queue 500 copy", "queue-work 160 copy"],
+      "calls": [{ "at": "queue", "t": { "en": "{before.queue.queue} waiting", "es": "{before.queue.queue} en fila" }, "c": "bad" }]
+    },
+    "web": {
+      "show": ["fans", "web", "queue", "work"],
+      "parts": { "fans": { "people": 9 }, "queue": { "items": 8, "mood": "hot" }, "web": { "mood": "new", "name": { "en": "6 web servers", "es": "6 servidores web" } } },
+      "flows": ["fans-web 500", "web-queue 500 copy", "queue-work 160 copy"],
+      "calls": [{ "at": "queue", "t": { "en": "just as long", "es": "igual de larga" }, "c": "bad" }]
+    },
+    "cap": {
+      "show": ["fans", "web", "queue", "work"],
+      "parts": { "fans": { "people": 9 }, "queue": { "items": 5 } },
+      "flows": ["fans-web 160", "fans-web 340 fail", "web-queue 160 copy", "queue-work 160 copy"],
+      "calls": [{ "at": "queue", "t": { "en": "3,000, then full", "es": "3000 y se llena" }, "c": "warn" }]
+    },
+    "six": {
+      "parts": { "fans": { "people": 9 }, "queue": { "items": 4 }, "more": "new" },
+      "flows": ["fans-web 500", "web-queue 500 copy", "queue-work 160 copy", "queue-more 320 copy"],
+      "calls": [{ "at": "more", "t": { "en": "idle most days", "es": "de sobra" }, "c": "warn" }]
+    },
+    "both": {
+      "parts": { "fans": { "people": 9 }, "queue": { "items": 3 }, "more": { "mood": "new", "name": { "en": "Up to 4 more", "es": "Hasta 4 más" } } },
+      "flows": ["fans-web 500", "web-queue 480 copy", "queue-work 160 copy", "queue-more 320 copy"],
+      "calls": [{ "at": "queue", "t": { "en": "3,000 at most", "es": "3000 como mucho" }, "c": "note" }, { "at": "more", "t": { "en": "come when needed", "es": "solo si hay fila" }, "c": "ok" }]
+    }
+  }
+}

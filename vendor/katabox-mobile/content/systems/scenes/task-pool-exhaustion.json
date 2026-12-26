@@ -1,0 +1,31 @@
+{
+  "parts": {
+    "cooks": { "kind": "client", "at": [0, 3.6], "name": { "en": "Cooks at home", "es": "Gente que cocina" } },
+    "app": { "kind": "app", "at": [3.6, 3.6], "name": { "en": "4 app servers", "es": "4 servidores" } },
+    "tips": { "kind": "micro", "at": [3.6, 0], "name": { "en": "Tips service", "es": "Servicio: trucos" } },
+    "db": { "kind": "sql", "at": [7.4, 3.6], "name": { "en": "Recipes, lists", "es": "Recetas, listas" } }
+  },
+  "wires": { "cooks-app": [], "app-tips": [], "app-db": [] },
+  "states": {
+    "stuck": {
+      "parts": { "cooks": { "people": 9 }, "app": "hot" },
+      "flows": ["cooks-app 1100 fail", "cooks-app 400 slow", "app-tips 90 slow", "app-db 390"], "queues": { "app": 9 },
+      "calls": [{ "at": "tips", "t": { "en": "3 s slower", "es": "3 s más lento" }, "c": "warn" }, { "at": "app", "t": { "en": "no place free", "es": "sin sitio libre" }, "c": "bad" }]
+    },
+    "servers": {
+      "parts": { "cooks": { "people": 9 }, "app": { "mood": "hot", "name": { "en": "16 app servers", "es": "16 servidores" } } },
+      "flows": ["cooks-app 420 fail", "cooks-app 1080 slow", "app-tips 300 slow", "app-db 1080"], "queues": { "app": 6 },
+      "calls": [{ "at": "tips", "t": { "en": "3 s slower", "es": "3 s más lento" }, "c": "warn" }, { "at": "app", "t": { "en": "full a bit later", "es": "lleno algo después" }, "c": "bad" }]
+    },
+    "limit": {
+      "parts": { "cooks": { "people": 9 }, "tips": "faint" },
+      "flows": ["cooks-app 1500", "app-tips 450 ask", "app-db 1500"],
+      "calls": [{ "at": "app", "t": { "en": "waits 200 ms", "es": "espera 200 ms" }, "c": "ok" }]
+    },
+    "share": {
+      "parts": { "cooks": { "people": 9 } },
+      "flows": ["cooks-app 1050", "cooks-app 450 slow", "app-tips 450 slow", "app-db 1500"],
+      "calls": [{ "at": "app", "t": { "en": "a corner for tips", "es": "sitios para trucos" }, "c": "ok" }, { "at": "tips", "t": { "en": "3 s slower", "es": "3 s más lento" }, "c": "warn" }]
+    }
+  }
+}

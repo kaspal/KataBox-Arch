@@ -1,0 +1,37 @@
+{
+  "about": "A supermarket sells 60 things a second at all its tills. Three services want to know about each sale: stock (40 ms), points (60 ms) and the sales report (300 ms). Reading the stream, the points service has 4 hands and needs 50 ms for a sale.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "calls": {"peak_rps":60,"duration_s":60,"externals":[{"name":"stock","median_ms":40,"p99_ms":120},{"name":"points","median_ms":60,"p99_ms":200},{"name":"report","median_ms":300,"p99_ms":900}],"request_types":[{"id":"sale","share":1,"route":["compute","external:stock","external:points","external:report"]}]},
+    "sales": {"peak_rps":60,"duration_s":60,"request_types":[{"id":"sale","share":1,"route":["compute","broker","worker"]}]},
+    "points": {"peak_rps":60,"duration_s":60,"request_types":[{"id":"sale","share":1,"route":["compute","broker","worker"],"measure":"completion"}]}
+  },
+  "runs": {
+    "each": {
+      "design": {"parts":{"client":"client:web","till":"app:go instances=1"},"wires":["client>till:http"]},
+      "traffic": "calls",
+      "result": {"p50":425.4,"p95":786,"p99":996.8,"errors":0,"rps":60.35,"cost":70,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"till":{"busy":0.4274,"queue":0,"drops":0,"rps":60.35,"cost":70}}}
+    },
+    "topic": {
+      "design": {"parts":{"client":"client:web","till":"app:go instances=1","hub":"pubsub:google_pubsub","stock":"worker:celery instances=2 service_ms=40","points":"worker:celery instances=2 service_ms=60","report":"worker:celery instances=6 service_ms=300"},"wires":["client>till:http","till>hub:publish","hub>stock:consume","hub>points:consume","hub>report:consume"]},
+      "traffic": "sales",
+      "result": {"p50":13.84,"p95":21.82,"p99":28.79,"errors":0,"rps":60.35,"cost":793.5,"done":{"p50":303.8,"p95":786,"p99":1168},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"till":{"busy":0.00558,"queue":0,"drops":0,"rps":60.35,"cost":70},"hub":{"busy":0,"queue":0,"drops":0,"rps":60.35,"cost":23.49},"stock":{"busy":0.1799,"queue":0,"drops":0,"rps":60.35,"cost":140},"points":{"busy":0.2657,"queue":0,"drops":0,"rps":60.35,"cost":140},"report":{"busy":0.4387,"queue":0,"drops":0,"rps":60.35,"cost":420}}}
+    },
+    "away": {
+      "design": {"parts":{"client":"client:web","till":"app:go instances=1","hub":"stream:kafka partitions=4","points":"worker:celery instances=1 concurrency=4 service_ms=50"},"wires":["client>till:http","till>hub:publish","hub>points:consume"]},
+      "window": [20,50],
+      "traffic": {"use":"sales","duration_s":120,"chaos":[{"kill":{"id":"points","at":20,"for":30}}]},
+      "result": {"p50":11.81,"p95":20.16,"p99":26.59,"errors":0,"rps":60.58,"cost":293,"retried":3,"done":{"p50":36630,"p95":41250,"p99":41250},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"till":{"busy":0.005653,"queue":0,"drops":0,"rps":60.58,"cost":70},"hub":{"busy":0,"queue":2519,"drops":0,"rps":60.58,"cost":153},"points":{"busy":0.6314,"queue":0,"drops":0,"rps":58.52,"cost":70}},"window":{"errors":0,"p95":34.4,"rps":61.6,"parts":{"client":{"busy":0,"queue":0,"drops":0},"till":{"busy":0.005804,"queue":0,"drops":0},"hub":{"busy":0,"queue":1848,"drops":0},"points":{"busy":0.001057,"queue":0,"drops":0}}}}
+    },
+    "two": {
+      "design": {"parts":{"client":"client:web","till":"app:go instances=1","hub":"stream:kafka partitions=2","points":"worker:celery instances=1 concurrency=4 service_ms=50"},"wires":["client>till:http","till>hub:publish","hub>points:consume"]},
+      "traffic": "points",
+      "result": {"p50":23230,"p95":38110,"p99":39650,"errors":0,"rps":60.35,"cost":293,"done":{"p50":23230,"p95":38110,"p99":39650},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"till":{"busy":0.00558,"queue":0,"drops":0,"rps":60.35,"cost":70},"hub":{"busy":0,"queue":1595,"drops":0,"rps":60.35,"cost":153},"points":{"busy":0.4998,"queue":0,"drops":0,"rps":50.52,"cost":70}}}
+    },
+    "all": {
+      "design": {"parts":{"client":"client:web","till":"app:go instances=1","hub":"stream:kafka partitions=4","points":"worker:celery instances=1 concurrency=4 service_ms=50"},"wires":["client>till:http","till>hub:publish","hub>points:consume"]},
+      "traffic": "points",
+      "result": {"p50":127.1,"p95":342.1,"p99":417.1,"errors":0,"rps":60.35,"cost":293,"done":{"p50":127.1,"p95":342.1,"p99":417.1},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"till":{"busy":0.00558,"queue":0,"drops":0,"rps":60.35,"cost":70},"hub":{"busy":0,"queue":29,"drops":0,"rps":60.35,"cost":153},"points":{"busy":0.9019,"queue":0,"drops":0,"rps":60.35,"cost":70}}}
+    }
+  }
+}

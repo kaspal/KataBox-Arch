@@ -1,0 +1,31 @@
+{
+  "about": "5 million phones hold a line open during a final. On a normal minute 100,000 messages a second go out. After a late goal it is ten times as many, 1 million a second for 10 s. Three gateways push 200,000 messages a second each, 600,000 in all. Later there are four, with 400,000 each. When a gateway dies, its phones wait 0 to 20 s before they call again, or they do not wait at all.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "calm": {
+      "design": "samples/live-scores-for-millions/naive",
+      "traffic": "problems/live-scores#normal",
+      "result": {"p50":0.9935,"p95":0.9935,"p99":8.433,"errors":0,"rps":2001,"cost":851.1,"connected_min":1,"types":{"fans":{"p50":0.9935,"p95":0.9935,"p99":0.9935,"errors":0,"requests":0},"page":{"p50":8.602,"p95":20.56,"p99":29.36,"errors":0,"requests":120000}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":25},"ws-1":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":140},"ws-2":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":140},"ws-3":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":140},"app":{"busy":0.1366,"queue":0,"drops":0,"rps":2001,"cost":140},"cache":{"busy":0.02139,"queue":2,"drops":0,"rps":2001,"cost":6.1},"db":{"busy":0.02604,"queue":0,"drops":0,"rps":403.4,"cost":260}}}
+    },
+    "goal": {
+      "design": "samples/live-scores-for-millions/naive",
+      "traffic": "problems/live-scores#late-goal",
+      "result": {"p50":1994,"p95":6164,"p99":6541,"errors":0.1071,"rps":4508,"cost":851.1,"connected_min":1,"types":{"fans":{"p50":2074,"p95":6164,"p99":6541,"errors":0,"requests":0},"page":{"p50":66.13,"p95":75.96,"p99":83.87,"errors":0.1071,"requests":302900}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":25},"ws-1":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":140},"ws-2":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":140},"ws-3":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":140},"app":{"busy":0.2819,"queue":1024,"drops":32430,"rps":4508,"cost":140},"cache":{"busy":0.04811,"queue":5,"drops":0,"rps":4508,"cost":6.1},"db":{"busy":0.03158,"queue":0,"drops":0,"rps":485.1,"cost":260}}}
+    },
+    "room": {
+      "design": "samples/live-scores-for-millions/reference",
+      "traffic": "problems/live-scores#late-goal",
+      "result": {"p50":0.9935,"p95":0.9935,"p99":7.947,"errors":0,"rps":5048,"cost":1131,"connected_min":1,"types":{"fans":{"p50":0.9935,"p95":0.9935,"p99":0.9935,"errors":0,"requests":0},"page":{"p50":7.947,"p95":18.62,"p99":26.59,"errors":0,"requests":302900}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":25},"ws-1":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":140},"ws-2":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":140},"ws-3":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":140},"ws-4":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":140},"app":{"busy":0.1563,"queue":0,"drops":0,"rps":5048,"cost":280},"cache":{"busy":0.0539,"queue":5,"drops":0,"rps":5048,"cost":6.1},"db":{"busy":0.03198,"queue":0,"drops":0,"rps":491.3,"cost":260}}}
+    },
+    "storm": {
+      "design": "samples/live-scores-for-millions/no-jitter",
+      "traffic": "problems/live-scores#gateway-lost",
+      "result": {"p50":0.9935,"p95":0.9935,"p99":9.128,"errors":0.978,"rps":12100,"cost":1131,"conn_drops":64440000,"connected_min":0.7524,"types":{"fans":{"p50":0.9935,"p95":0.9935,"p99":0.9935,"errors":0.9815,"requests":65650000},"page":{"p50":8.602,"p95":20.56,"p99":29.36,"errors":0,"requests":239600}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":25},"ws-1":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":140},"ws-2":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":140},"ws-3":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":140},"ws-4":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":140},"app":{"busy":0.06805,"queue":0,"drops":0,"rps":1996,"cost":280},"cache":{"busy":0.02133,"queue":2,"drops":0,"rps":1996,"cost":6.1},"db":{"busy":0.02589,"queue":0,"drops":0,"rps":402.7,"cost":260}}}
+    },
+    "spread": {
+      "design": "samples/live-scores-for-millions/reference",
+      "traffic": "problems/live-scores#gateway-lost",
+      "result": {"p50":0.9935,"p95":0.9935,"p99":8.602,"errors":0,"rps":12410,"cost":1131,"connected_min":0.7512,"types":{"fans":{"p50":0.9935,"p95":0.9935,"p99":0.9935,"errors":0,"requests":1250000},"page":{"p50":8.602,"p95":20.56,"p99":29.36,"errors":0,"requests":239600}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":25},"ws-1":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":140},"ws-2":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":140},"ws-3":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":140},"ws-4":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":140},"app":{"busy":0.06805,"queue":0,"drops":0,"rps":1996,"cost":280},"cache":{"busy":0.02133,"queue":2,"drops":0,"rps":1996,"cost":6.1},"db":{"busy":0.02589,"queue":0,"drops":0,"rps":402.7,"cost":260}}}
+    }
+  }
+}

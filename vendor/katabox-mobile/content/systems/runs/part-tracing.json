@@ -1,0 +1,25 @@
+{
+  "about": "An optician sells glasses online, 50 orders a second. The shop asks the order service, and that asks the health insurer, which normally needs 80 ms. Today it needs 2,500 ms more: 2.5 s. One request in ten is recorded.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "glasses": {"peak_rps":50,"duration_s":60,"externals":[{"name":"insurer","median_ms":80,"p99_ms":300}],"request_types":[{"id":"order","share":1,"route":["compute","service","external:insurer"]}]}
+  },
+  "runs": {
+    "normal": {
+      "design": {"parts":{"users":"client:web","shop":"app:go instances=2","order":"micro:generic instances=2","ins":"external:generic binding=insurer"},"wires":["users>shop:http","shop>order:http","order>ins:http"]},
+      "traffic": "glasses",
+      "result": {"p50":102.2,"p95":221.3,"p99":316.1,"errors":0,"rps":49.42,"cost":280,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"shop":{"busy":0.04339,"queue":0,"drops":0,"rps":49.42,"cost":140},"order":{"busy":0.004657,"queue":0,"drops":0,"rps":49.42,"cost":140},"ins":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0}}}
+    },
+    "slow": {
+      "design": {"parts":{"users":"client:web","shop":"app:go instances=2","order":"micro:generic instances=2","ins":"external:generic binding=insurer","trace":"tracing:jaeger"},"wires":["users>shop:http","shop>order:http","order>ins:http","shop>trace:http"]},
+      "window": [12,50],
+      "traffic": {"use":"glasses","chaos":[{"external":{"name":"insurer","at":10,"for":45,"add_ms":2500}}]},
+      "result": {"p50":2847,"p95":3540,"p99":3683,"errors":0,"rps":49.42,"cost":360,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"shop":{"busy":0.7589,"queue":57,"drops":0,"rps":49.42,"cost":140},"order":{"busy":0.004657,"queue":0,"drops":0,"rps":49.42,"cost":140},"ins":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"trace":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":80}},"window":{"errors":0,"p95":3540,"rps":49.74,"parts":{"users":{"busy":0,"queue":0,"drops":0},"shop":{"busy":0.9935,"queue":57,"drops":0},"order":{"busy":0.00458,"queue":0,"drops":0},"ins":{"busy":0,"queue":0,"drops":0},"trace":{"busy":0,"queue":0,"drops":0}}}}
+    },
+    "traced": {
+      "design": {"parts":{"users":"client:web","shop":"app:go instances=2","order":"micro:generic instances=2","ins":"external:generic binding=insurer","trace":"tracing:jaeger"},"wires":["users>shop:http","shop>order:http","order>ins:http","shop>trace:http"]},
+      "traffic": "glasses",
+      "result": {"p50":102.2,"p95":221.3,"p99":316.1,"errors":0,"rps":49.42,"cost":360,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"shop":{"busy":0.04339,"queue":0,"drops":0,"rps":49.42,"cost":140},"order":{"busy":0.004657,"queue":0,"drops":0,"rps":49.42,"cost":140},"ins":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"trace":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":80}}}
+    }
+  }
+}

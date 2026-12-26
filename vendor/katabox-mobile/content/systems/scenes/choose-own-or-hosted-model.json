@@ -1,0 +1,258 @@
+{
+ "parts": {
+  "town": {
+   "kind": "client",
+   "at": [
+    0,
+    3.6
+   ],
+   "gl": "mail",
+   "name": {
+    "en": "Letters",
+    "es": "Cartas"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.8,
+    3.6
+   ],
+   "name": {
+    "en": "Town hall",
+    "es": "Oficina"
+   }
+  },
+  "model": {
+   "kind": "infer",
+   "at": [
+    7.6,
+    3.6
+   ],
+   "name": {
+    "en": "Model",
+    "es": "Modelo"
+   }
+  },
+  "line": {
+   "kind": "queue",
+   "at": [
+    3.8,
+    7.2
+   ],
+   "name": {
+    "en": "Old letters",
+    "es": "Cartas viejas"
+   }
+  },
+  "later": {
+   "kind": "infer",
+   "at": [
+    7.6,
+    7.2
+   ],
+   "name": {
+    "en": "Rented",
+    "es": "Alquilado"
+   }
+  },
+  "clerk": {
+   "kind": "client",
+   "at": [
+    7.6,
+    3.6
+   ],
+   "people": 1,
+   "name": {
+    "en": "Clerk",
+    "es": "Funcionaria"
+   }
+  },
+  "files": {
+   "kind": "sql",
+   "at": [
+    3.8,
+    0
+   ],
+   "name": {
+    "en": "Answers",
+    "es": "Respuestas"
+   }
+  }
+ },
+ "wires": {
+  "town-app": [],
+  "app-model": [],
+  "app-line": [],
+  "line-later": [],
+  "app-clerk": [],
+  "app-files": []
+ },
+ "states": {
+  "open": {
+   "show": [
+    "town",
+    "app",
+    "model"
+   ],
+   "flows": [
+    "town-app 60",
+    "app-model 60"
+   ],
+   "parts": {
+    "model": {
+     "kind": "slot",
+     "name": {
+      "en": "Model",
+      "es": "Modelo"
+     }
+    }
+   },
+   "calls": [
+    {
+     "at": "model",
+     "t": {
+      "en": "whose am I?",
+      "es": "¿de quién soy?"
+     },
+     "c": "note"
+    }
+   ]
+  },
+  "rule": {
+   "show": [
+    "town",
+    "app",
+    "files"
+   ],
+   "flows": [
+    "town-app 200",
+    "app-files 200 copy"
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "bill, complaint",
+      "es": "factura, queja"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "hosted": {
+   "show": [
+    "town",
+    "app",
+    "model",
+    "files"
+   ],
+   "flows": [
+    "town-app 60",
+    "app-model 60",
+    "app-files 60 copy"
+   ],
+   "parts": {
+    "model": {
+     "name": {
+      "en": "Rented",
+      "es": "Alquilado"
+     }
+    }
+   },
+   "calls": [
+    {
+     "at": "model",
+     "t": {
+      "en": "pay by the word",
+      "es": "pago por palabra"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "batch": {
+   "show": [
+    "app",
+    "line",
+    "later",
+    "files"
+   ],
+   "flows": [
+    "app-line 300 copy",
+    "line-later 100 copy",
+    "app-files 30 copy"
+   ],
+   "parts": {
+    "line": {
+     "items": 8
+    }
+   },
+   "calls": [
+    {
+     "at": "later",
+     "t": {
+      "en": "done tomorrow",
+      "es": "listo mañana"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "own": {
+   "show": [
+    "town",
+    "app",
+    "model",
+    "files"
+   ],
+   "flows": [
+    "town-app 300",
+    "app-model 300",
+    "app-files 300 copy"
+   ],
+   "parts": {
+    "model": {
+     "mood": "new",
+     "name": {
+      "en": "Own machine",
+      "es": "Máquina propia"
+     }
+    }
+   },
+   "calls": [
+    {
+     "at": "model",
+     "t": {
+      "en": "I live here",
+      "es": "vivo aquí"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "person": {
+   "show": [
+    "town",
+    "app",
+    "clerk",
+    "files"
+   ],
+   "flows": [
+    "town-app 30",
+    "app-clerk 30",
+    "app-files 30 copy"
+   ],
+   "calls": [
+    {
+     "at": "clerk",
+     "t": {
+      "en": "I read it",
+      "es": "yo"
+     },
+     "c": "ok"
+    }
+   ]
+  }
+ }
+}

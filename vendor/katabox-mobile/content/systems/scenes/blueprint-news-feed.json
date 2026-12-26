@@ -1,0 +1,20 @@
+{
+ "parts": {
+  "users": {"kind":"client","at":[0,3.6],"name":{"en":"Birdwatchers","es":"Observadores"}},
+  "lb": {"kind":"lb","at":[3.6,3.6]},
+  "b": {"kind":"app","at":[7.2,3.6],"name":{"en":"App server","es":"Servidor"}},
+  "db": {"kind":"sql","at":[7.2,0],"name":{"en":"Posts","es":"Notas"}},
+  "copy": {"kind":"sql","at":[10.8,0],"name":{"en":"Copy","es":"Copia"}},
+  "shelf": {"kind":"cache","at":[10.8,3.6],"name":{"en":"Shelves","es":"Estantes"}},
+  "queue": {"kind":"queue","at":[7.2,7.2],"name":{"en":"New posts","es":"Notas nuevas"}},
+  "copier": {"kind":"worker","at":[10.8,7.2],"name":{"en":"Copier","es":"Copiador"}}
+ },
+ "wires": {"users-b":[],"users-lb":[],"lb-b":[],"b-db":[],"db-copy":[],"b-shelf":[],"b-queue":[],"queue-copier":[],"copier-shelf":[]},
+ "states": {
+  "one": {"show":["users","b"],"parts":{"users":{"people":2},"b":{"name":{"en":"One machine","es":"Una máquina"}}},"wires":["users-b"],"flows":["users-b 1"]},
+  "two": {"show":["users","b","db"],"parts":{"users":{"people":3}},"wires":["users-b","b-db"],"flows":["users-b 10","b-db 10"]},
+  "shelves": {"show":["users","lb","b","db","shelf","queue","copier"],"parts":{"users":{"people":5},"b":{"name":{"en":"2 servers","es":"2 servidores"}}},"wires":["users-lb","lb-b","b-db","b-shelf","b-queue","queue-copier","copier-shelf"],"flows":["users-lb 1000","lb-b 1000","b-shelf 970","b-db 90","b-queue 30 copy","queue-copier 30 copy","copier-shelf 1500 copy"]},
+  "copiers": {"show":["users","lb","b","db","copy","shelf","queue","copier"],"parts":{"users":{"people":7},"b":{"name":{"en":"6 servers","es":"6 servidores"}},"copier":{"name":{"en":"6 copiers","es":"6 copiadores"}}},"wires":["users-lb","lb-b","b-db","db-copy","b-shelf","b-queue","queue-copier","copier-shelf"],"flows":["users-lb 10000","lb-b 10000","b-shelf 9700","b-db 310","db-copy 300 copy","b-queue 300 copy","queue-copier 300 copy","copier-shelf 15000 copy"]},
+  "pieces": {"show":["users","lb","b","db","copy","shelf","queue","copier"],"parts":{"users":{"people":9},"b":{"name":{"en":"42 servers","es":"42 servidores"}},"copier":{"name":{"en":"60 copiers","es":"60 copiadores"}},"db":{"name":{"en":"Posts ×4","es":"Notas ×4"}},"copy":{"name":{"en":"Copies","es":"Copias"}},"shelf":{"name":{"en":"Shelves ×4","es":"Estantes ×4"}}},"wires":["users-lb","lb-b","b-db","db-copy","b-shelf","b-queue","queue-copier","copier-shelf"],"flows":["users-lb 100000","lb-b 100000","b-shelf 97000","b-db 3000","db-copy 3000 copy","b-queue 3000 copy","queue-copier 3000 copy","copier-shelf 150000 copy"]}
+ }
+}

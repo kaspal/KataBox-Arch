@@ -1,0 +1,69 @@
+{
+  "about": "A pizza chain on a Friday night, 400 orders a second. The Orders service calls a Kitchen service. One kitchen server group works, a second one waits. Orders asks a register where the kitchen is and keeps the answer for 5, 30 or 300 s. In one test the working kitchen dies at second 20 for good, in the other the register is away for 20 s. The numbers of the first look at the 30 s after the death, those of the second at the 20 s without a register.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "friday": {"peak_rps":400,"duration_s":60,"request_types":[{"id":"order","share":1,"route":["edge","compute","datastore"]}]},
+    "dies": {"peak_rps":400,"duration_s":120,"request_types":[{"id":"order","share":1,"route":["edge","compute","datastore"]}],"chaos":[{"kill":{"id":"a","at":20}}]},
+    "dark": {"peak_rps":400,"duration_s":120,"request_types":[{"id":"order","share":1,"route":["edge","compute","datastore"]}],"chaos":[{"dns_outage":{"at":20,"for":20}}]}
+  },
+  "runs": {
+    "day": {
+      "design": {"parts":{"client":"client:web","reg":"dns:route53 ttl_s=30 routing=failover","a":"app:go","b":"app:go","db":"sql:postgresql"},"wires":["client>reg:http","reg>a:http","reg>b:http","a>db:query","b>db:query"]},
+      "traffic": "friday",
+      "result": {"p50":15.28,"p95":28.79,"p99":38.74,"errors":0,"rps":404.1,"cost":544.3,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"reg":{"busy":0.000008991,"queue":0,"drops":0,"rps":404.1,"cost":4.25},"a":{"busy":0.04304,"queue":0,"drops":0,"rps":404.1,"cost":140},"b":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":140},"db":{"busy":0.02601,"queue":0,"drops":0,"rps":404.1,"cost":260}}}
+    },
+    "gone": {
+      "design": {"parts":{"client":"client:web","reg":"dns:route53 ttl_s=30 routing=failover","a":"app:go","db":"sql:postgresql"},"wires":["client>reg:http","reg>a:http","a>db:query"]},
+      "traffic": "dies",
+      "window": [21,119],
+      "result": {"p50":15.28,"p95":28.22,"p99":38.74,"errors":0.8319,"rps":67.81,"cost":404.2,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"reg":{"busy":0.000009018,"queue":0,"drops":0,"rps":403.5,"cost":4.24},"a":{"busy":0.007244,"queue":0,"drops":0,"rps":67.85,"cost":140},"db":{"busy":0.00436,"queue":0,"drops":0,"rps":67.84,"cost":260}},"window":{"errors":1,"p95":0,"rps":402.9,"parts":{"client":{"busy":0,"queue":0,"drops":0},"reg":{"busy":0.000009011,"queue":0,"drops":0},"a":{"busy":0,"queue":0,"drops":0},"db":{"busy":0,"queue":0,"drops":0}}}}
+    },
+    "late30": {
+      "design": {"parts":{"client":"client:web","reg":"dns:route53 ttl_s=30 routing=failover","a":"app:go","b":"app:go","db":"sql:postgresql"},"wires":["client>reg:http","reg>a:http","reg>b:http","a>db:query","b>db:query"]},
+      "traffic": "dies",
+      "window": [20,50],
+      "result": {"p50":15.28,"p95":28.22,"p99":37.98,"errors":0.1402,"rps":346.9,"cost":544.2,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"reg":{"busy":0.000009018,"queue":0,"drops":0,"rps":403.5,"cost":4.24},"a":{"busy":0.007244,"queue":0,"drops":0,"rps":67.85,"cost":140},"b":{"busy":0.02965,"queue":0,"drops":0,"rps":279.1,"cost":140},"db":{"busy":0.02238,"queue":0,"drops":0,"rps":346.9,"cost":260}},"window":{"errors":0.5603,"p95":33.07,"rps":402.3,"parts":{"client":{"busy":0,"queue":0,"drops":0},"reg":{"busy":0.000008935,"queue":0,"drops":0},"a":{"busy":0.000004583,"queue":0,"drops":0},"b":{"busy":0.01887,"queue":0,"drops":0},"db":{"busy":0.01144,"queue":0,"drops":0}}}}
+    },
+    "late300": {
+      "design": {"parts":{"client":"client:web","reg":"dns:route53 ttl_s=300 routing=failover","a":"app:go","b":"app:go","db":"sql:postgresql"},"wires":["client>reg:http","reg>a:http","reg>b:http","a>db:query","b>db:query"]},
+      "traffic": "dies",
+      "window": [20,50],
+      "result": {"p50":15.28,"p95":28.22,"p99":38.74,"errors":0.6998,"rps":121.1,"cost":544.2,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"reg":{"busy":0.000009018,"queue":0,"drops":0,"rps":403.5,"cost":4.24},"a":{"busy":0.007244,"queue":0,"drops":0,"rps":67.85,"cost":140},"b":{"busy":0.005662,"queue":0,"drops":0,"rps":53.3,"cost":140},"db":{"busy":0.007768,"queue":0,"drops":0,"rps":121.1,"cost":260}},"window":{"errors":0.9587,"p95":61.09,"rps":402.3,"parts":{"client":{"busy":0,"queue":0,"drops":0},"reg":{"busy":0.000008935,"queue":0,"drops":0},"a":{"busy":0.000004583,"queue":0,"drops":0},"b":{"busy":0.001795,"queue":0,"drops":0},"db":{"busy":0.0011,"queue":0,"drops":0}}}}
+    },
+    "late5": {
+      "design": {"parts":{"client":"client:web","reg":"dns:route53 ttl_s=5 routing=failover","a":"app:go","b":"app:go","db":"sql:postgresql"},"wires":["client>reg:http","reg>a:http","reg>b:http","a>db:query","b>db:query"]},
+      "traffic": "dies",
+      "window": [20,50],
+      "result": {"p50":15.28,"p95":28.79,"p99":37.98,"errors":0.03809,"rps":388.1,"cost":544.2,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"reg":{"busy":0.000009018,"queue":0,"drops":0,"rps":403.5,"cost":4.24},"a":{"busy":0.007244,"queue":0,"drops":0,"rps":67.85,"cost":140},"b":{"busy":0.03405,"queue":0,"drops":0,"rps":320.3,"cost":140},"db":{"busy":0.02501,"queue":0,"drops":0,"rps":388.1,"cost":260}},"window":{"errors":0.1528,"p95":31.78,"rps":402.3,"parts":{"client":{"busy":0,"queue":0,"drops":0},"reg":{"busy":0.000008935,"queue":0,"drops":0},"a":{"busy":0.000004583,"queue":0,"drops":0},"b":{"busy":0.03613,"queue":0,"drops":0},"db":{"busy":0.02178,"queue":0,"drops":0}}}}
+    },
+    "dark5": {
+      "design": {"parts":{"client":"client:web","reg":"dns:route53 ttl_s=5 routing=failover","a":"app:go","b":"app:go","db":"sql:postgresql"},"wires":["client>reg:http","reg>a:http","reg>b:http","a>db:query","b>db:query"]},
+      "traffic": "dark",
+      "window": [20,40],
+      "result": {"p50":15.28,"p95":28.79,"p99":38.74,"errors":0.1446,"rps":345.1,"cost":544.2,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"reg":{"busy":0.000009018,"queue":0,"drops":0,"rps":403.5,"cost":4.24},"a":{"busy":0.03679,"queue":0,"drops":0,"rps":345.1,"cost":140},"b":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":140},"db":{"busy":0.02227,"queue":0,"drops":0,"rps":345.1,"cost":260}},"window":{"errors":0.8711,"p95":37.24,"rps":401.6,"parts":{"client":{"busy":0,"queue":0,"drops":0},"reg":{"busy":0.000008926,"queue":0,"drops":0},"a":{"busy":0.005648,"queue":0,"drops":0},"b":{"busy":0,"queue":0,"drops":0},"db":{"busy":0.003446,"queue":0,"drops":0}}}}
+    },
+    "dark30": {
+      "design": {"parts":{"client":"client:web","reg":"dns:route53 ttl_s=30 routing=failover","a":"app:go","b":"app:go","db":"sql:postgresql"},"wires":["client>reg:http","reg>a:http","reg>b:http","a>db:query","b>db:query"]},
+      "traffic": "dark",
+      "window": [20,40],
+      "result": {"p50":15.28,"p95":28.79,"p99":38.74,"errors":0.05428,"rps":381.6,"cost":544.2,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"reg":{"busy":0.000009018,"queue":0,"drops":0,"rps":403.5,"cost":4.24},"a":{"busy":0.04065,"queue":0,"drops":0,"rps":381.6,"cost":140},"b":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":140},"db":{"busy":0.0246,"queue":0,"drops":0,"rps":381.6,"cost":260}},"window":{"errors":0.3271,"p95":31.78,"rps":401.6,"parts":{"client":{"busy":0,"queue":0,"drops":0},"reg":{"busy":0.000008926,"queue":0,"drops":0},"a":{"busy":0.02875,"queue":0,"drops":0},"b":{"busy":0,"queue":0,"drops":0},"db":{"busy":0.01747,"queue":0,"drops":0}}}}
+    },
+    "dark300": {
+      "design": {"parts":{"client":"client:web","reg":"dns:route53 ttl_s=300 routing=failover","a":"app:go","b":"app:go","db":"sql:postgresql"},"wires":["client>reg:http","reg>a:http","reg>b:http","a>db:query","b>db:query"]},
+      "traffic": "dark",
+      "window": [20,40],
+      "result": {"p50":15.28,"p95":28.79,"p99":38.74,"errors":0.005928,"rps":401.1,"cost":544.2,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"reg":{"busy":0.000009018,"queue":0,"drops":0,"rps":403.5,"cost":4.24},"a":{"busy":0.04272,"queue":0,"drops":0,"rps":401.1,"cost":140},"b":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":140},"db":{"busy":0.02585,"queue":0,"drops":0,"rps":401.1,"cost":260}},"window":{"errors":0.03573,"p95":31.16,"rps":401.6,"parts":{"client":{"busy":0,"queue":0,"drops":0},"reg":{"busy":0.000008926,"queue":0,"drops":0},"a":{"busy":0.04101,"queue":0,"drops":0},"b":{"busy":0,"queue":0,"drops":0},"db":{"busy":0.02478,"queue":0,"drops":0}}}}
+    },
+    "door": {
+      "design": {"parts":{"client":"client:web","lb":"lb:nginx","a":"app:go","b":"app:go","db":"sql:postgresql"},"wires":["client>lb:http","lb>a:http","lb>b:http","a>db:query","b>db:query"]},
+      "traffic": "friday",
+      "result": {"p50":15.58,"p95":28.79,"p99":38.74,"errors":0,"rps":404.1,"cost":565,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00002238,"queue":0,"drops":0,"rps":404.1,"cost":25},"a":{"busy":0.02161,"queue":0,"drops":0,"rps":202,"cost":140},"b":{"busy":0.02142,"queue":0,"drops":0,"rps":202.1,"cost":140},"db":{"busy":0.02601,"queue":0,"drops":0,"rps":404.1,"cost":260}}}
+    },
+    "doordie": {
+      "design": {"parts":{"client":"client:web","lb":"lb:nginx","a":"app:go","b":"app:go","db":"sql:postgresql"},"wires":["client>lb:http","lb>a:http","lb>b:http","a>db:query","b>db:query"]},
+      "traffic": "dies",
+      "window": [20,50],
+      "result": {"p50":15.58,"p95":28.79,"p99":38.74,"errors":0.008427,"rps":400.1,"cost":565,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00002252,"queue":0,"drops":0,"rps":403.5,"cost":25},"a":{"busy":0.003621,"queue":0,"drops":0,"rps":33.92,"cost":140},"b":{"busy":0.03892,"queue":0,"drops":0,"rps":366.1,"cost":140},"db":{"busy":0.02577,"queue":0,"drops":0,"rps":400.1,"cost":260}},"window":{"errors":0.03382,"p95":31.16,"rps":402.3,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.00002224,"queue":0,"drops":0},"a":{"busy":6.419e-7,"queue":0,"drops":0},"b":{"busy":0.04114,"queue":0,"drops":0},"db":{"busy":0.02494,"queue":0,"drops":0}}}}
+    }
+  }
+}

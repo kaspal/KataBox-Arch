@@ -1,0 +1,25 @@
+{
+  "about": "A game brings out a patch. 9,000 requests a second: 95% fetch one of 3,000 pieces of the patch, 5% are sign-ins. 2 servers send 40 pieces each at a time, 40 ms a piece. After the rush, 1,200 requests a second load saved games, each different. The times leave out the distance to the servers.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "patch": {"peak_rps":9000,"duration_s":40,"request_types":[{"id":"piece","share":0.95,"route":["edge?","compute"],"key_space":3000,"key_skew":{"zipf":1},"cacheable":true},{"id":"login","share":0.05,"route":["edge?","compute"]}]},
+    "saves": {"peak_rps":1200,"duration_s":40,"request_types":[{"id":"save","share":1,"route":["edge?","compute"]}]}
+  },
+  "runs": {
+    "without": {
+      "design": {"parts":{"users":"client:web","origin":"app:go instances=2 concurrency=40 service_ms=40"},"wires":["users>origin:http"]},
+      "traffic": "patch",
+      "result": {"p50":425.4,"p95":488.7,"p99":539.5,"errors":0.8132,"rps":1696,"cost":140,"types":{"piece":{"p50":425.4,"p95":488.7,"p99":539.5,"errors":0.8134,"requests":344600},"login":{"p50":425.4,"p95":488.7,"p99":550.3,"errors":0.8088,"requests":18430}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"origin":{"busy":0.9998,"queue":640.8,"drops":295200,"rps":1696,"cost":140}}}
+    },
+    "with": {
+      "design": {"parts":{"users":"client:web","cdn":"cdn:cloudfront ttl_s=86400","origin":"app:go instances=2 concurrency=40 service_ms=40"},"wires":["users>cdn:http","cdn>origin:http"]},
+      "traffic": "patch",
+      "result": {"p50":3.459,"p95":16.21,"p99":70.18,"errors":0,"rps":9076,"cost":25940,"types":{"piece":{"p50":3.391,"p95":6.782,"p99":9.311,"errors":0,"requests":344600},"login":{"p50":44.5,"p95":110.7,"p99":164.4,"errors":0,"requests":18430}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"cdn":{"busy":0.0002167,"queue":0,"drops":0,"rps":9076,"cost":25800},"origin":{"busy":0.2726,"queue":0,"drops":0,"rps":460.7,"cost":140}}}
+    },
+    "saves": {
+      "design": {"parts":{"users":"client:web","cdn":"cdn:cloudfront ttl_s=86400","origin":"app:go instances=2 concurrency=40 service_ms=40"},"wires":["users>cdn:http","cdn>origin:http"]},
+      "traffic": "saves",
+      "result": {"p50":45.39,"p95":110.7,"p99":164.4,"errors":0,"rps":1208,"cost":3575,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"cdn":{"busy":0.00002885,"queue":0,"drops":0,"rps":1208,"cost":3435},"origin":{"busy":0.7198,"queue":2,"drops":0,"rps":1208,"cost":140}}}
+    }
+  }
+}

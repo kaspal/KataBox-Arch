@@ -1,0 +1,37 @@
+{
+  "parts": {
+    "till": { "kind": "client", "gl": "device", "at": [0, 0], "name": { "en": "Tills", "es": "Cajas" } },
+    "hub": { "kind": "stream", "at": [3.9, 0] },
+    "stock": { "kind": "micro", "gl": "box", "at": [0, 4], "name": { "en": "Stock", "es": "Almacén" } },
+    "points": { "kind": "micro", "gl": "card", "at": [3.9, 4], "name": { "en": "Points", "es": "Puntos" } },
+    "report": { "kind": "micro", "gl": "columns", "at": [8, 4], "name": { "en": "Sales report", "es": "Informe" } },
+    "order": { "kind": "micro", "gl": "clock", "at": [8, 0], "name": { "en": "Weekly order", "es": "Pedido semanal" } }
+  },
+  "wires": { "till-stock": [], "till-points": [[3.9, 0]], "till-report": [[8, 0]], "till-hub": [], "hub-stock": [[3.9, 2], [0, 2]], "hub-points": [], "hub-report": [[3.9, 2], [8, 2]], "hub-order": [] },
+  "states": {
+    "each": { "show": ["till", "stock", "points", "report"],
+      "flows": [{ "trip": ["till", "stock", "till", "points", "till", "report", "till"], "stay": { "till": 0.1, "stock": 0.2, "points": 0.3, "report": 1 }, "rest": 0.3, "oneway": true }],
+      "calls": [{ "at": "till", "t": { "en": "please wait", "es": "un momento" }, "c": "warn" }, { "at": "report", "t": { "en": "the slowest", "es": "lo más lento" }, "c": "note" }] },
+    "queue": { "show": ["till", "hub", "stock", "points", "report"], "parts": { "hub": { "kind": "queue", "items": 3 } }, "wires": ["till-hub", "hub-stock", "hub-points", "hub-report"],
+      "flows": ["till-hub 60 copy", "hub-stock 12 copy", "hub-points 12 copy", "hub-report 12 copy"],
+      "calls": [{ "at": "stock", "t": { "en": "only milk", "es": "solo leche" }, "c": "bad" }, { "at": "points", "t": { "en": "only bread", "es": "solo pan" }, "c": "bad" }, { "at": "report", "t": { "en": "only soap", "es": "solo jabón" }, "c": "bad" }] },
+    "topic": { "show": ["till", "hub", "stock", "points", "report"], "parts": { "hub": { "kind": "pubsub" } }, "wires": ["till-hub", "hub-stock", "hub-points", "hub-report"],
+      "flows": ["till-hub 60 copy", "hub-stock 60 copy", "hub-points 60 copy", "hub-report 60 copy"],
+      "calls": [{ "at": "hub", "t": { "en": "a copy for each", "es": "copia para todos" }, "c": "ok" }] },
+    "gone": { "show": ["till", "hub", "stock", "points", "report"], "parts": { "hub": { "kind": "pubsub" }, "points": "down" }, "wires": ["till-hub", "hub-stock", "hub-points", "hub-report"],
+      "flows": ["till-hub 60 copy", "hub-stock 60 copy", "hub-points 60 fail", "hub-report 60 copy"],
+      "calls": [{ "at": "points", "t": { "en": "restarting", "es": "reiniciando" }, "c": "warn" }] },
+    "away": { "show": ["till", "hub", "stock", "points", "report"], "parts": { "hub": { "items": 8 }, "points": "down" }, "wires": ["till-hub", "hub-stock", "hub-points dim", "hub-report"],
+      "flows": ["till-hub 60 copy", "hub-stock 60 copy", "hub-report 60 copy"],
+      "calls": [{ "at": "points", "t": { "en": "read up to 41", "es": "leyó hasta la 41" }, "c": "note" }] },
+    "back": { "show": ["till", "hub", "stock", "points", "report"], "parts": { "hub": { "items": 8 } }, "wires": ["till-hub", "hub-stock", "hub-points", "hub-report"],
+      "flows": ["till-hub 60 copy", "hub-stock 60 copy", "hub-points 66 copy", "hub-report 60 copy"],
+      "calls": [{ "at": "points", "t": { "en": "goes on at 42", "es": "sigue en la 42" }, "c": "ok" }] },
+    "newcomer": { "parts": { "hub": { "items": 8 }, "order": "new" }, "wires": ["till-hub", "hub-stock", "hub-points", "hub-report", "hub-order"],
+      "flows": ["till-hub 60 copy", "hub-stock 60 copy", "hub-points 60 copy", "hub-report 60 copy", "hub-order 180 copy fast"],
+      "calls": [{ "at": "order", "t": { "en": "starts at 1", "es": "empieza en la 1" }, "c": "ok" }] },
+    "lanes": { "parts": { "hub": { "items": 14 }, "stock": "faint", "report": "faint", "order": "faint", "points": "hot" }, "wires": ["till-hub", "hub-stock dim", "hub-points", "hub-report dim", "hub-order dim"],
+      "flows": ["till-hub 60 copy", "hub-points 50 copy slow"],
+      "calls": [{ "at": "hub", "t": { "en": "2 lanes", "es": "2 carriles" }, "c": "warn" }, { "at": "points", "t": { "en": "2 of 4 hands idle", "es": "2 de 4 sin nada" }, "c": "bad" }] }
+  }
+}

@@ -1,0 +1,112 @@
+{
+ "version": 1,
+ "kind": "weak",
+ "module": "services-that-talk",
+ "title": {
+  "en": "Paid, or not?",
+  "es": "¿Pagado o no?"
+ },
+ "line": {
+  "en": "Checkout fails, but the database is fine",
+  "es": "El pago falla, pero la base va bien"
+ },
+ "given": {
+  "20": "servers in the run servers"
+ },
+ "ask": {
+  "scene": "look",
+  "body": {
+   "en": "Yesterday the email provider was slow for half a minute. In that time people could not pay any more. Which part turns slow emails into lost orders?",
+   "es": "Ayer el proveedor de correo fue lento medio minuto. En ese rato la gente no podía pagar. ¿Qué parte convierte correos lentos en pedidos perdidos?"
+  }
+ },
+ "part": "app",
+ "wrong": {
+  "users": {
+   "en": "They only wanted to pay. They did nothing different from the day before.",
+   "es": "Solo querían pagar. No hicieron nada distinto del día anterior."
+  },
+  "db": {
+   "en": "It was only {slow.db.busy} busy and saved every order that reached it.",
+   "es": "Solo estaba ocupada al {slow.db.busy} y guardó cada pedido que le llegó."
+  },
+  "mail": {
+   "en": "It was slow, yes. But somebody else's bad day should not stop your shop.",
+   "es": "Fue lento, sí. Pero el mal día de otro no debería parar tu tienda."
+  }
+ },
+ "found": {
+  "scene": "found",
+  "body": {
+   "en": "Checkout sends the email itself and waits for it. Soon every place in the program is taken by an order that is already saved.",
+   "es": "Pagos envía el correo y se queda esperando. Pronto cada hueco del programa lo ocupa un pedido que ya está guardado."
+  },
+  "metrics": [
+   "slow.p50 warn",
+   "slow.errors bad",
+   "slow.cost note"
+  ]
+ },
+ "options": [
+  {
+   "t": {
+    "en": "20 servers instead of 2",
+    "es": "20 servidores en vez de 2"
+   },
+   "scene": "servers",
+   "verdict": "costs",
+   "metrics": [
+    "servers.p50 bad",
+    "servers.errors ok",
+    "servers.cost bad"
+   ],
+   "after": {
+    "en": "Now there is room for everybody to wait. No order is lost, but people stand there for {servers.p50}, and you pay for it all month.",
+    "es": "Ahora caben todos esperando. No se pierde ningún pedido, pero la gente espera {servers.p50}, y tú lo pagas todo el mes."
+   }
+  },
+  {
+   "t": {
+    "en": "A copy of the database",
+    "es": "Una copia de la base de datos"
+   },
+   "scene": "replica",
+   "verdict": "same",
+   "metrics": [
+    "replica.p50 warn",
+    "replica.errors bad",
+    "replica.cost bad"
+   ],
+   "after": {
+    "en": "The database had nothing to do anyway. A second one has just as little, and checkout waits for the same email.",
+    "es": "La base ya no tenía nada que hacer. Una segunda tiene igual de poco, y Pagos espera el mismo correo."
+   }
+  },
+  {
+   "t": {
+    "en": "Leave the email in a queue",
+    "es": "Dejar el correo en una cola"
+   },
+   "scene": "queue",
+   "verdict": "fixed",
+   "metrics": [
+    "queue.p50 ok",
+    "queue.errors ok",
+    "queue.cost note"
+   ],
+   "after": {
+    "en": "The order is saved and the buyer goes on. Workers send the emails from the queue. In the bad half minute they arrive later, but they do arrive.",
+    "es": "El pedido se guarda y el comprador sigue. Unos trabajadores mandan los correos de la cola. En el mal rato llegan más tarde, pero llegan."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "queues"
+  ],
+  "parts": [
+   "queue",
+   "worker"
+  ]
+ }
+}

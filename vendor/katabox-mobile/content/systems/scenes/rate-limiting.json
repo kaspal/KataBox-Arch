@@ -1,0 +1,22 @@
+{
+  "parts": {
+    "apps": { "kind": "client", "at": [0, 0], "name": { "en": "50 beach apps", "es": "50 apps de playa" } },
+    "surf": { "kind": "client", "gl": "phone", "at": [0, 7], "name": { "en": "Surf app", "es": "App de surf" } },
+    "ta": { "kind": "queue", "f": "yellow", "at": [3.9, 0], "name": { "en": "Beach tokens", "es": "Fichas de playa" } },
+    "ts": { "kind": "queue", "f": "yellow", "at": [3.9, 7], "name": { "en": "Surf tokens", "es": "Fichas de surf" } },
+    "door": { "kind": "ratelimit", "at": [3.9, 3.5] },
+    "app": { "kind": "app", "at": [7.6, 3.5], "name": { "en": "Tide service", "es": "Mareas" } }
+  },
+  "wires": { "apps-door": [[3.9, 0]], "surf-door": [[3.9, 7]], "apps-ta": [], "surf-ts": [], "ta-door": [], "ts-door": [], "door-app": [] },
+  "states": {
+    "calm": { "show": ["apps", "surf", "door", "app"], "wires": ["apps-door", "surf-door", "door-app"], "parts": { "door": { "kind": "lb", "name": { "en": "Front door", "es": "Entrada" } } }, "flows": ["apps-door 2970", "surf-door 30", "door-app 3000"] },
+    "flood": { "show": ["apps", "surf", "door", "app"], "wires": ["apps-door", "surf-door", "door-app"], "parts": { "door": { "kind": "lb", "name": { "en": "Front door", "es": "Entrada" } }, "app": "hot", "apps": { "people": 9 } }, "flows": ["apps-door 2970", "surf-door 9000 ask fast", "door-app 9400"], "queues": { "app": 9 }, "calls": [{ "at": "surf", "t": { "en": "{loop|n} a second", "es": "{loop|n} por segundo" }, "c": "bad" }, { "at": "app", "t": { "en": "{flood.app.busy} busy", "es": "{flood.app.busy} ocupado" }, "c": "bad" }] },
+    "bucket": { "wires": ["apps-ta dim", "surf-ts", "ta-door dim", "ts-door", "door-app"], "parts": { "ts": { "mood": "new", "items": 4 }, "ta": { "mood": "new", "items": 4 }, "apps": "faint" }, "flows": [{ "trip": ["surf", "ts", "door", "app", "door", "ts", "surf"], "stay": { "ts": 0.9 } }], "calls": [{ "at": "ts", "t": { "en": "take one token", "es": "toma una ficha" }, "c": "note" }] },
+    "ask": { "wires": ["apps-ta", "surf-ts", "ta-door", "ts-door", "door-app"], "parts": { "ts": { "items": 4 }, "ta": { "items": 4 } }, "flows": ["surf-ts 9000 ask fast"], "calls": [{ "at": "surf", "t": { "en": "{loop|n}/s", "es": "{loop|n}/s" }, "c": "bad" }] },
+    "only": { "wires": ["apps-ta", "surf-ts", "ta-door", "ts-door", "door-app"], "parts": { "ts": { "items": 0 }, "ta": { "items": 4 } }, "flows": ["apps-ta 2970", "ta-door 2970", "surf-ts 9000 fail fast", "ts-door 200", "door-app 3180"], "calls": [{ "at": "ts", "t": { "en": "bucket empty", "es": "cubo vacío" }, "c": "bad" }] },
+    "later": { "wires": ["apps-ta dim", "surf-ts", "ta-door dim", "ts-door dim", "door-app dim"], "parts": { "ts": { "items": 0 }, "ta": { "items": 4 }, "apps": "faint" }, "flows": [{ "trip": ["surf", "ts", "surf"], "stay": { "ts": 0.7 }, "rest": 1 }], "calls": [{ "at": "ts", "t": { "en": "429: in 1 s", "es": "429: en 1 s" }, "c": "warn" }] },
+    "tight": { "show": ["apps", "ta", "door", "app"], "wires": ["apps-ta", "ta-door", "door-app"], "parts": { "apps": { "people": 9 }, "ta": { "items": 1 } }, "flows": ["apps-ta 5940", "apps-ta 2200 fail", "ta-door 3740", "door-app 3740"], "calls": [{ "at": "ta", "t": { "en": "room for 1", "es": "sitio para 1" }, "c": "bad" }] },
+    "room": { "show": ["apps", "ta", "door", "app"], "wires": ["apps-ta", "ta-door", "door-app"], "parts": { "apps": { "people": 9 }, "ta": { "items": 7 } }, "flows": ["apps-ta 5940", "ta-door 5940", "door-app 5940"], "calls": [{ "at": "ta", "t": { "en": "room for 400", "es": "sitio para 400" }, "c": "ok" }] },
+    "broken": { "show": ["apps", "surf", "door", "app"], "wires": ["apps-door", "surf-door", "door-app"], "parts": { "door": "down" }, "flows": ["apps-door 2970", "surf-door 30", "door-app 3000"], "calls": [{ "at": "door", "t": { "en": "gone: let all in", "es": "caído: pasan todos" }, "c": "warn" }] }
+  }
+}

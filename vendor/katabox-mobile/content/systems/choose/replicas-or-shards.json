@@ -1,0 +1,304 @@
+{
+ "version": 1,
+ "title": {
+  "en": "Copies or pieces?",
+  "es": "¿Copias o trozos?"
+ },
+ "line": {
+  "en": "The database cannot keep up. What now?",
+  "es": "La base de datos no da abasto. ¿Y ahora?"
+ },
+ "notes": "New guide, not in Arch's decide/. Setting: a book of mountain walks. Facts from concepts sql and nosql and the patterns read-replicas and sharding.",
+ "open": "open",
+ "start": "cause",
+ "questions": {
+  "cause": {
+   "q": {
+    "en": "What is your database short of?",
+    "es": "¿Qué le falta a tu base de datos?"
+   },
+   "hint": {
+    "en": "Look at it on a busy day before you choose.",
+    "es": "Míralo en un día de mucho trabajo antes de elegir."
+   },
+   "options": [
+    {
+     "t": {
+      "en": "It answers too many questions",
+      "es": "Responde a demasiadas preguntas"
+     },
+     "to": "same"
+    },
+    {
+     "t": {
+      "en": "It writes down too many changes",
+      "es": "Anota demasiados cambios"
+     },
+     "to": "burst"
+    },
+    {
+     "t": {
+      "en": "The data no longer fits on its disk",
+      "es": "Los datos ya no caben en su disco"
+     },
+     "to": "old"
+    }
+   ]
+  },
+  "same": {
+   "q": {
+    "en": "What do people ask for?",
+    "es": "¿Qué pide la gente?"
+   },
+   "options": [
+    {
+     "t": {
+      "en": "The same few things again and again",
+      "es": "Lo mismo una y otra vez"
+     },
+     "to": "cache"
+    },
+    {
+     "t": {
+      "en": "Something different each time",
+      "es": "Cada vez algo distinto"
+     },
+     "to": "index"
+    }
+   ]
+  },
+  "index": {
+   "q": {
+    "en": "Does each search know where to look?",
+    "es": "¿Sabe cada búsqueda dónde mirar?"
+   },
+   "options": [
+    {
+     "t": {
+      "en": "No, some read the whole table",
+      "es": "No, algunas leen la tabla entera"
+     },
+     "to": "repair"
+    },
+    {
+     "t": {
+      "en": "Yes, there are simply very many",
+      "es": "Sí, es que son muchísimas"
+     },
+     "to": "copies"
+    }
+   ]
+  },
+  "burst": {
+   "q": {
+    "en": "Do they come all day, or in short rushes?",
+    "es": "¿Llegan todo el día o a ráfagas?"
+   },
+   "options": [
+    {
+     "t": {
+      "en": "In rushes, and they may wait a little",
+      "es": "A ráfagas, y pueden esperar un poco"
+     },
+     "to": "queue"
+    },
+    {
+     "t": {
+      "en": "All day long, more every month",
+      "es": "Todo el día, y cada mes más"
+     },
+     "to": "shards"
+    }
+   ]
+  },
+  "old": {
+   "q": {
+    "en": "Is old data still read?",
+    "es": "¿Se leen aún los datos viejos?"
+   },
+   "options": [
+    {
+     "t": {
+      "en": "Hardly ever",
+      "es": "Casi nunca"
+     },
+     "to": "archive"
+    },
+    {
+     "t": {
+      "en": "Yes, all of it",
+      "es": "Sí, todos"
+     },
+     "to": "shards"
+    }
+   ]
+  }
+ },
+ "ends": {
+  "cache": {
+   "title": {
+    "en": "Neither: a cache in front",
+    "es": "Ni una cosa ni otra: una caché"
+   },
+   "scene": "cache",
+   "parts": [
+    "cache"
+   ],
+   "because": [
+    {
+     "en": "The favourite walks are read from memory, and the database hears of them once in a while.",
+     "es": "Las rutas favoritas se leen de la memoria, y la base solo las ve de vez en cuando."
+    },
+    {
+     "en": "It is far less work than looking after more databases.",
+     "es": "Da mucho menos trabajo que cuidar más bases de datos."
+    }
+   ],
+   "price": {
+    "en": "People may see something a little old. After a restart it is empty, and everything reaches the database.",
+    "es": "Se puede ver algo un poco viejo. Tras un reinicio está vacía, y todo llega a la base."
+   }
+  },
+  "repair": {
+   "title": {
+    "en": "Neither: add an index",
+    "es": "Ni una cosa ni otra: un índice"
+   },
+   "scene": "repair",
+   "parts": [
+    "sql"
+   ],
+   "because": [
+    {
+     "en": "One search that reads everything keeps the database busier than a crowd of small ones.",
+     "es": "Una búsqueda que lo lee todo ocupa más a la base que muchísimas pequeñas."
+    },
+    {
+     "en": "An index is added in an afternoon and can be taken away again.",
+     "es": "Un índice se añade en una tarde y se puede quitar."
+    }
+   ],
+   "price": {
+    "en": "Each index makes every change a little slower and takes room on the disk.",
+    "es": "Cada índice frena un poco cada cambio y ocupa sitio en el disco."
+   }
+  },
+  "copies": {
+   "title": {
+    "en": "Copies that answer",
+    "es": "Copias que responden"
+   },
+   "scene": "copies",
+   "parts": [
+    "sql"
+   ],
+   "because": [
+    {
+     "en": "Questions spread over the copies, and you add another when there are more people.",
+     "es": "Las preguntas se reparten entre copias, y añades otra cuando llega más gente."
+    },
+    {
+     "en": "If the main one dies, a copy can take its place.",
+     "es": "Si cae la principal, una copia puede ocupar su lugar."
+    }
+   ],
+   "price": {
+    "en": "Copies are a moment behind, so somebody may not see their own walk at once. For changes they do not help.",
+    "es": "Van un momento por detrás: quizá no veas enseguida tu propia ruta. Con los cambios no ayudan."
+   }
+  },
+  "queue": {
+   "title": {
+    "en": "Neither yet: a queue first",
+    "es": "Aún no: primero una cola"
+   },
+   "scene": "queue",
+   "parts": [
+    "queue",
+    "worker"
+   ],
+   "because": [
+    {
+     "en": "On Sunday evening everybody uploads a walk. The queue takes them all and hands them on calmly.",
+     "es": "El domingo por la tarde todos suben su ruta. La cola las toma y las pasa con calma."
+    },
+    {
+     "en": "You keep one database, with all its joins and transactions.",
+     "es": "Conservas una sola base, con sus uniones y transacciones."
+    }
+   ],
+   "price": {
+    "en": "A walk shows up a little later. And if the rush never ends, the line never gets shorter.",
+    "es": "La ruta aparece algo más tarde. Y si la ráfaga no acaba, la cola no baja nunca."
+   }
+  },
+  "shards": {
+   "title": {
+    "en": "Pieces, each with its own walkers",
+    "es": "Trozos, cada uno con su gente"
+   },
+   "scene": "shards",
+   "parts": [
+    "nosql",
+    "sql"
+   ],
+   "because": [
+    {
+     "en": "Every piece takes only a part of the changes and a part of the disk.",
+     "es": "Cada trozo recibe solo una parte de los cambios y del disco."
+    },
+    {
+     "en": "Cut by the walker, all walks of a person lie together.",
+     "es": "Si cortas por persona, todas sus rutas están juntas."
+    }
+   ],
+   "price": {
+    "en": "Questions about everybody ask every piece, a bad key fills one, and going back is hard. If one larger machine still does it, take that first.",
+    "es": "Lo que afecta a todos pregunta a cada trozo, una mala clave llena uno y volver atrás es difícil. Si basta una máquina mayor, empieza por ahí."
+   }
+  },
+  "archive": {
+   "title": {
+    "en": "Neither: move the old away",
+    "es": "Ni una cosa ni otra: archiva"
+   },
+   "scene": "archive",
+   "parts": [
+    "object"
+   ],
+   "because": [
+    {
+     "en": "Walks from years ago go to cheap storage, and the database is small again.",
+     "es": "Las rutas de hace años van a un almacén barato, y la base vuelve a ser pequeña."
+    },
+    {
+     "en": "Smaller tables also make every search and every backup quicker.",
+     "es": "Con tablas pequeñas, buscar y hacer copias de seguridad es más rápido."
+    }
+   ],
+   "price": {
+    "en": "Whoever wants an old walk waits longer for it. And somebody must decide what counts as old.",
+    "es": "Quien quiera una ruta antigua espera más. Y alguien tiene que decidir qué es antiguo."
+   }
+  }
+ },
+ "links": {
+  "lessons": [
+   "replicas",
+   "sharding",
+   "indexes"
+  ],
+  "practice": [
+   "hot-partition",
+   "replica-reads"
+  ],
+  "parts": [
+   "sql",
+   "nosql"
+  ],
+  "guides": [
+   "sql-or-nosql",
+   "cache-or-cdn"
+  ]
+ }
+}

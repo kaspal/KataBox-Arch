@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "minutes": 5,
+  "chip": "Multi-region",
+  "title": { "en": "Three cities instead of one", "es": "Tres ciudades en vez de una" },
+  "line": { "en": "Copies near everybody, and what distance costs a booking", "es": "Copias cerca de todos, y lo que la distancia le cuesta a una reserva" },
+  "facts": { "work": { "sum": "fast.p50 - 140", "as": "ms" } },
+  "given": { "140": "70 ms each way, from the runs" },
+  "notes": "Each run has all pupils in one city, so that its wait can be read alone. The simulator uses the same 70 ms each way between any two regions; the real ways are longer or shorter. The costs are the simulator's list prices for servers and databases.",
+  "steps": [
+    {
+      "id": "far",
+      "scene": "far",
+      "title": { "en": "The whole school lives in Dublin", "es": "Toda la escuela está en Dublín" },
+      "body": { "en": "Finn learns Japanese in Dublin and opens the timetable in {near.p50}. Emi is a pupil of the same school in Osaka, and waits {far.p50}. Every tap has to travel to Dublin and back.", "es": "Finn estudia japonés en Dublín y abre su horario en {near.p50}. Emi va a la misma escuela en Osaka, y espera {far.p50}. Cada toque tiene que viajar a Dublín y volver." },
+      "short": { "en": "two schools", "es": "dos escuelas" },
+      "metrics": [{ "label": { "en": "Seen from Dublin", "es": "Desde Dublín" }, "from": "near.p50", "tone": "ok" }, { "label": { "en": "Seen from Osaka", "es": "Desde Osaka" }, "from": "far.p50", "tone": "bad" }]
+    },
+    {
+      "id": "fast",
+      "scene": "fast",
+      "ask": "buy",
+      "title": { "en": "Would a faster machine help Emi?", "es": "¿Le sirve a Emi otra máquina?" },
+      "body": { "en": "The school rents a server and a database that work twice as fast. How long does Emi wait now?", "es": "La escuela alquila un servidor y una base de datos el doble de rápidos. ¿Cuánto espera Emi ahora?" },
+      "short": { "en": "a faster machine", "es": "una máquina mejor" },
+      "metrics": [{ "label": { "en": "Before", "es": "Antes" }, "from": "far.p50", "tone": "bad" }, { "label": { "en": "Twice as fast", "es": "El doble de rápida" }, "from": "fast.p50", "tone": "bad" }],
+      "predict": {
+        "options": [{ "en": "About half as long", "es": "Más o menos la mitad" }, { "en": "Almost as long as before", "es": "Casi lo mismo que antes" }, { "en": "No longer than Finn in Dublin", "es": "No más que Finn en Dublín" }],
+        "answer": 1,
+        "after": { "en": "Still {fast.p50}. The machines now need only {work}. The other 140 ms are the road, there and back, and nobody can rent a shorter one.", "es": "Siguen siendo {fast.p50}. Las máquinas ya solo necesitan {work}. Los otros 140 ms son el camino, ida y vuelta, y nadie alquila uno más corto." }
+      }
+    },
+    {
+      "id": "three",
+      "scene": "three",
+      "title": { "en": "A copy at the start of the road", "es": "Una copia al principio del camino" },
+      "body": { "en": "So the data moves closer. Osaka and Recife get servers and a copy of the database. Emi's timetable now comes from Osaka, in {copies.look.p50}. Dublin keeps the original and sends every change to the copies.", "es": "Entonces se acercan los datos. Osaka y Recife reciben servidores y una copia de la base. El horario de Emi sale ahora de Osaka, en {copies.look.p50}. Dublín guarda el original y envía cada cambio." },
+      "tip": { "en": "A group of data centres in one part of the world is called a region.", "es": "Un grupo de centros de datos en una misma zona del mundo se llama región." },
+      "short": { "en": "copies in three cities", "es": "copias en más ciudades" },
+      "metrics": [{ "label": { "en": "One region", "es": "Una región" }, "from": "far.p50", "tone": "bad" }, { "label": { "en": "Three regions", "es": "Tres regiones" }, "from": "copies.look.p50", "tone": "ok" }]
+    },
+    {
+      "id": "write",
+      "scene": "write",
+      "title": { "en": "Booking still crosses the world", "es": "Reservar aún cruza el mundo" },
+      "body": { "en": "Emi books a lesson with Mara. A copy may show things, but only the original may change them. So the booking goes to Dublin after all, and takes {copies.book.p50}.", "es": "Emi reserva una clase con Mara. Una copia puede enseñar cosas, pero solo el original puede cambiarlas. Así que la reserva va hasta Dublín, y tarda {copies.book.p50}." },
+      "tip": { "en": "The copy in Osaka hears of it a moment later. Until then, show Emi the booking from Dublin.", "es": "La copia de Osaka se entera un momento después. Hasta entonces, enseña la reserva desde Dublín." },
+      "short": { "en": "book a lesson", "es": "reservar una clase" },
+      "metrics": [{ "label": { "en": "Look", "es": "Mirar" }, "from": "copies.look.p50", "tone": "ok" }, { "label": { "en": "Book", "es": "Reservar" }, "from": "copies.book.p50", "tone": "warn" }]
+    },
+    {
+      "id": "clash",
+      "scene": "clash",
+      "title": { "en": "What if every city could say yes?", "es": "¿Y si cada ciudad dijera que sí?" },
+      "body": { "en": "Then nobody would wait. But Mara has one free hour on Friday. Emi books it in Osaka, and in the same moment Rui books it in Recife. Both cities say yes: one hour, two pupils.", "es": "Nadie tendría que esperar. Pero a Mara le queda una hora el viernes. Emi la reserva en Osaka, y en el mismo momento Rui la reserva en Recife. Las dos ciudades dicen que sí." },
+      "tip": { "en": "Several places that all accept changes need a rule for such clashes.", "es": "Si varios sitios aceptan cambios, hace falta una regla para estos choques." },
+      "short": { "en": "let everyone decide", "es": "que decidan todas" }
+    },
+    {
+      "id": "homes",
+      "scene": "homes",
+      "title": { "en": "Every calendar has one home", "es": "Cada agenda tiene una sola casa" },
+      "body": { "en": "Most pupils book teachers of their own city. So Ken's calendar lives in Osaka, Mara's in Recife, Sean's in Dublin. Booking Ken takes Emi {home.book.p50}. Only a teacher far away still costs {copies.book.p50}.", "es": "Casi todos reservan con profes de su ciudad. Por eso la agenda de Ken vive en Osaka, la de Mara en Recife y la de Sean en Dublín. Reservar a Ken tarda {home.book.p50}. Solo alguien lejano cuesta {copies.book.p50}." },
+      "short": { "en": "a home for each", "es": "una casa para cada una" },
+      "metrics": [{ "label": { "en": "Teacher nearby", "es": "Profe de aquí" }, "from": "home.book.p50", "tone": "ok" }, { "label": { "en": "Teacher far away", "es": "Profe de lejos" }, "from": "copies.book.p50", "tone": "warn" }]
+    },
+    {
+      "id": "safe",
+      "scene": "safe",
+      "title": { "en": "Safe in two cities, slow in all", "es": "Segura en dos, lenta en todas" },
+      "body": { "en": "Sean's calendar would be lost if Dublin burned down a second after its yes. So a booking may count only once a second city has it. Now even Finn in Dublin waits {safehome.book.p50} instead of {home.book.p50}.", "es": "Si Dublín ardiera un segundo después del sí, la reserva se perdería. Por eso puede exigirse que otra ciudad la tenga antes. Entonces, hasta Finn en Dublín espera {safehome.book.p50} en vez de {home.book.p50}." },
+      "tip": { "en": "Choose this for what must never vanish, such as payments. A timetable can live without it.", "es": "Elígelo para lo que nunca debe perderse, como un pago. Un horario puede vivir sin ello." },
+      "short": { "en": "survive a fire", "es": "sobrevivir a un fuego" },
+      "metrics": [{ "label": { "en": "One city has it", "es": "Lo tiene una" }, "from": "home.book.p50", "tone": "ok" }, { "label": { "en": "Two cities have it", "es": "Lo tienen dos" }, "from": "safehome.book.p50", "tone": "bad" }]
+    },
+    {
+      "id": "files",
+      "scene": "files",
+      "title": { "en": "Try the small step first", "es": "Prueba antes el paso pequeño" },
+      "body": { "en": "Three regions cost {copies.cost} a month here, one costs {far.cost}, and somebody must look after them all. Often it is enough to keep the heavy files in every city, and the database in one.", "es": "Tres regiones cuestan aquí {copies.cost} al mes, una cuesta {far.cost}, y alguien tiene que cuidarlas todas. Muchas veces basta con tener los archivos pesados en cada ciudad y la base en una sola." },
+      "short": { "en": "what it costs", "es": "lo que cuesta" },
+      "metrics": [{ "label": { "en": "One region", "es": "Una región" }, "from": "far.cost", "tone": "ok" }, { "label": { "en": "Three regions", "es": "Tres regiones" }, "from": "copies.cost", "tone": "warn" }]
+    }
+  ],
+  "sheet": {
+    "scene": "three",
+    "idea": { "en": "Put copies near people to make reading fast. Each piece of data still needs one place that decides.", "es": "Acerca copias a la gente para leer rápido. Cada dato necesita aún un solo lugar que decida." },
+    "ideaStep": "write",
+    "numbers": [
+      { "n": "far.p50", "t": { "en": "A page from a far region, in this simulation", "es": "Una página de una región lejana, en esta simulación" }, "step": "far" },
+      { "n": "copies.look.p50", "t": { "en": "The same page from a copy nearby", "es": "La misma página desde una copia cercana" }, "step": "three" },
+      { "n": "safehome.book.p50", "t": { "en": "A booking that two cities must have", "es": "Una reserva que deben tener dos ciudades" }, "step": "safe" },
+      { "n": "copies.cost", "t": { "en": "Three regions for a month, here", "es": "Tres regiones durante un mes, aquí" }, "step": "files" }
+    ],
+    "good": [
+      { "en": "People on several continents who read a lot", "es": "Gente en varios continentes que lee mucho" },
+      { "en": "Data that belongs to one place, such as a calendar", "es": "Datos que son de un lugar, como una agenda" },
+      { "en": "A service that must outlive a whole region", "es": "Un servicio que debe sobrevivir a una región" }
+    ],
+    "bad": [
+      { "en": "Users who all live in one country", "es": "Usuarios que viven todos en un país" },
+      { "en": "Pages that are slow because of their own work", "es": "Páginas lentas por su propio trabajo" },
+      { "en": "Large files alone: copies of files are enough", "es": "Solo archivos grandes: bastan copias de ellos" }
+    ],
+    "watch": [
+      { "t": { "en": "Two cities that both accept a change to the same thing.", "es": "Dos ciudades que aceptan a la vez un cambio en lo mismo." }, "step": "clash" },
+      { "t": { "en": "Requests that cross the ocean several times, one after the other. Each trip adds up.", "es": "Peticiones que cruzan el océano varias veces seguidas. Cada viaje se suma." }, "step": "fast" },
+      { "t": { "en": "A safe yes from two cities makes everybody wait, even next door.", "es": "Un sí seguro de dos ciudades hace esperar a todo el mundo, incluso al lado." }, "step": "safe" }
+    ],
+    "parts": ["sql", "cdn", "dns"],
+    "lessons": ["closer-to-people", "replicas", "losing-a-region"],
+    "topics": []
+  },
+  "quiz": [
+    {
+      "q": { "en": "A page asks a far region three times, each time after the last answer. What helps most?", "es": "Una página pregunta tres veces a una región lejana, cada vez tras la respuesta anterior. ¿Qué ayuda más?" },
+      "o": [
+        { "en": "Put the three questions into one", "es": "Juntar las tres preguntas en una" },
+        { "en": "A database with more memory over there", "es": "Una base de datos con más memoria allí" },
+        { "en": "A second server in the far region", "es": "Un segundo servidor en la región lejana" }
+      ],
+      "a": 0,
+      "why": { "en": "The time is spent on the road, and one question needs only one trip.", "es": "El tiempo se va en el camino, y una sola pregunta necesita un solo viaje." }
+    },
+    {
+      "q": { "en": "A shop adds a copy of its database in Sydney. What stays as slow as before for people there?", "es": "Una tienda pone una copia de su base en Sídney. ¿Qué sigue igual de lento para la gente de allí?" },
+      "o": [
+        { "en": "Looking at a product", "es": "Mirar un producto" },
+        { "en": "Searching the list of products", "es": "Buscar en la lista de productos" },
+        { "en": "Paying for an order", "es": "Pagar un pedido" },
+        { "en": "Reading old orders", "es": "Leer pedidos antiguos" }
+      ],
+      "a": 2,
+      "why": { "en": "An order changes the data, so it has to reach the original.", "es": "Un pedido cambia los datos, así que tiene que llegar al original." }
+    },
+    {
+      "q": { "en": "Every region may now accept changes to a customer's address. What must the team decide?", "es": "Ahora cada región puede aceptar cambios en la dirección de un cliente. ¿Qué debe decidir el equipo?" },
+      "o": [
+        { "en": "Which region gets the fastest machine", "es": "Qué región recibe la máquina más rápida" },
+        { "en": "Which change wins if two arrive at once", "es": "Qué cambio gana si llegan dos a la vez" },
+        { "en": "How many customers each region may have", "es": "Cuántos clientes puede tener cada región" }
+      ],
+      "a": 1,
+      "why": { "en": "Two regions can say yes to different addresses. Without a rule, the copies disagree.", "es": "Dos regiones pueden aceptar direcciones distintas. Sin una regla, las copias no coinciden." }
+    },
+    {
+      "q": { "en": "A bakery sells only in its own town. Its site is slow. Should it use three regions?", "es": "Una panadería vende solo en su pueblo. Su página va lenta. ¿Le convienen tres regiones?" },
+      "o": [
+        { "en": "Yes, three regions are three times as fast", "es": "Sí, tres regiones son tres veces más rápidas" },
+        { "en": "Yes, but only for its photos and its prices", "es": "Sí, pero solo para sus fotos y sus precios" },
+        { "en": "No, the road is short; look for the slow part", "es": "No, el camino es corto; busca la parte lenta" },
+        { "en": "No, more copies would make reading slower", "es": "No, más copias harían más lenta la lectura" }
+      ],
+      "a": 2,
+      "why": { "en": "Regions shorten the road. Here the time must be lost somewhere else.", "es": "Las regiones acortan el camino. Aquí el tiempo se pierde en otra parte." }
+    }
+  ]
+}

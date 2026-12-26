@@ -1,0 +1,26 @@
+{
+  "version": 1, "kind": "fix", "module": "more-people",
+  "title": { "en": "Healthy servers, sent away", "es": "Servidores sanos, expulsados" },
+  "line": { "en": "The last day for taxes, and the balancer panics", "es": "Último día de impuestos, y el balanceador se asusta" },
+  "given": { "4": "a third of the 12 servers, drawn as one block", "6": "a third of the 18 servers", "5": "the slowest 5%" },
+  "ask": {
+    "scene": "spiral",
+    "body": { "en": "Last day for taxes, twice the crowd. If a page waits 200 ms at a server, the balancer calls that server dead. The others get its work and fail too. What do you change?", "es": "Último día de impuestos, el doble de gente. Si una página espera 200 ms, el balanceador da por muerto al servidor. Su trabajo pasa a otros, que caen igual. ¿Qué cambias?" },
+    "metrics": [{ "label": { "en": "Errors", "es": "Errores" }, "from": "before.window.errors", "tone": "bad" }, "before.p95 bad", "before.cost note"]
+  },
+  "options": [
+    { "t": { "en": "18 servers instead of 12", "es": "18 servidores en vez de 12" }, "scene": "more", "verdict": "costs",
+      "metrics": [{ "label": { "en": "Errors", "es": "Errores" }, "from": "more.window.errors", "tone": "ok" }, "more.p95 ok", "more.cost bad"],
+      "after": { "en": "Today it is enough: no line gets long, so nobody is sent away. The trap is still set, though. With three times the usual crowd, {morecrowd.window.errors} of the pages fail in the same way.", "es": "Hoy basta: ninguna fila se alarga y no se expulsa a nadie. Pero la trampa sigue puesta. Con el triple de gente que un día normal, falla igual el {morecrowd.window.errors} de las páginas." } },
+    { "t": { "en": "Switch the health test off", "es": "Apagar la prueba de salud" }, "scene": "off", "verdict": "helps",
+      "metrics": [{ "label": { "en": "Errors", "es": "Errores" }, "from": "off.window.errors", "tone": "ok" }, "off.p95 bad", "off.cost note"],
+      "after": { "en": "All servers work, and the spiral is gone. The lines are long, so people wait. And on the day a server really breaks, the balancer will go on sending it pages.", "es": "Trabajan todos y la espiral desaparece. Las filas son largas y la gente espera. Y el día que un servidor se rompa de verdad, el balanceador le seguirá mandando páginas." } },
+    { "t": { "en": "Never send away more than a third", "es": "No expulsar nunca a más de un tercio" }, "scene": "keep", "verdict": "helps",
+      "metrics": [{ "label": { "en": "Errors", "es": "Errores" }, "from": "keep.window.errors", "tone": "bad" }, "keep.p95 bad", "keep.cost note"],
+      "after": { "en": "The fall has a floor now: at least 8 of the 12 servers stay. But 8 cannot carry a crowd that needs nearly all of them, so many pages still find no place.", "es": "Ahora la caída tiene un suelo: quedan al menos 8 de los 12 servidores. Pero 8 no pueden con tanta gente, que necesita casi todos, y muchas páginas no caben." } },
+    { "t": { "en": "Refuse new pages once 28 are waiting", "es": "Decir que no cuando ya esperan 28" }, "scene": "refuse", "verdict": "fixed",
+      "metrics": [{ "label": { "en": "Errors", "es": "Errores" }, "from": "refuse.window.errors", "tone": "warn" }, "refuse.p95 ok", "refuse.cost note"],
+      "after": { "en": "With a short line, a busy server never looks dead, so all of them stay. {refuse.window.errors} of the pages get a quick no, the others come sooner, and a broken server is still found.", "es": "Con una fila corta, un servidor ocupado no parece muerto, y siguen todos. El {refuse.window.errors} recibe un no rápido, el resto espera menos, y un servidor roto aún se detecta." } }
+  ],
+  "links": { "lessons": ["load-balancing", "backpressure", "busy-servers"], "parts": ["lb", "app"] }
+}

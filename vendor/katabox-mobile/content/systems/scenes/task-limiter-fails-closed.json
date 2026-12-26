@@ -1,0 +1,231 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    0
+   ],
+   "people": 8,
+   "name": {
+    "en": "Book apps",
+    "es": "Apps"
+   }
+  },
+  "robot": {
+   "kind": "client",
+   "at": [
+    3.7,
+    -3.7
+   ],
+   "gl": "device",
+   "name": {
+    "en": "Greedy robot",
+    "es": "Robot ansioso"
+   }
+  },
+  "limit": {
+   "kind": "ratelimit",
+   "at": [
+    3.7,
+    0
+   ],
+   "name": {
+    "en": "Doorman",
+    "es": "Portero"
+   }
+  },
+  "note": {
+   "kind": "cache",
+   "at": [
+    7.4,
+    0
+   ],
+   "name": {
+    "en": "Notebook",
+    "es": "Libreta"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.7,
+    3.7
+   ],
+   "name": {
+    "en": "Library",
+    "es": "Biblioteca"
+   }
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    7.4,
+    3.7
+   ],
+   "name": {
+    "en": "Catalogue",
+    "es": "Catálogo"
+   }
+  }
+ },
+ "wires": {
+  "users-limit": [],
+  "robot-limit": [],
+  "limit-note": [],
+  "limit-app": [],
+  "app-db": [],
+  "users-app": [
+   [
+    0,
+    3.7
+   ]
+  ],
+  "robot-app": []
+ },
+ "states": {
+  "trouble": {
+   "show": [
+    "users",
+    "robot",
+    "limit",
+    "note",
+    "app",
+    "db"
+   ],
+   "parts": {
+    "note": "down",
+    "limit": "hot"
+   },
+   "wires": [
+    "users-limit",
+    "robot-limit",
+    "limit-note dim",
+    "limit-app",
+    "app-db"
+   ],
+   "flows": [
+    "users-limit 1960 fail",
+    "robot-limit 40 fail"
+   ],
+   "calls": [
+    {
+     "at": "limit",
+     "t": {
+      "en": "I cannot count",
+      "es": "no puedo contar"
+     },
+     "c": "bad"
+    },
+    {
+     "at": "db",
+     "t": {
+      "en": "so quiet",
+      "es": "qué silencio"
+     },
+     "c": "note"
+    }
+   ]
+  },
+  "limit": {
+   "show": [
+    "users",
+    "robot",
+    "limit",
+    "note",
+    "app",
+    "db"
+   ],
+   "parts": {
+    "note": "down",
+    "limit": "hot"
+   },
+   "wires": [
+    "users-limit",
+    "robot-limit",
+    "limit-note dim",
+    "limit-app",
+    "app-db"
+   ],
+   "flows": [
+    "users-limit 1960 fail",
+    "robot-limit 40 fail"
+   ],
+   "calls": [
+    {
+     "at": "limit",
+     "t": {
+      "en": "200, but of what?",
+      "es": "¿200? ¿de qué?"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "none": {
+   "show": [
+    "users",
+    "robot",
+    "app",
+    "db"
+   ],
+   "wires": [
+    "users-app",
+    "robot-app",
+    "app-db"
+   ],
+   "flows": [
+    "users-app 1960",
+    "robot-app 40",
+    "app-db 2000"
+   ],
+   "calls": [
+    {
+     "at": "robot",
+     "t": {
+      "en": "all for me",
+      "es": "todo para mí"
+     },
+     "c": "warn"
+    }
+   ]
+  },
+  "open": {
+   "show": [
+    "users",
+    "robot",
+    "limit",
+    "note",
+    "app",
+    "db"
+   ],
+   "parts": {
+    "note": "down",
+    "limit": "new"
+   },
+   "wires": [
+    "users-limit",
+    "robot-limit",
+    "limit-note dim",
+    "limit-app",
+    "app-db"
+   ],
+   "flows": [
+    "users-limit 1960",
+    "robot-limit 40",
+    "limit-app 2000",
+    "app-db 2000"
+   ],
+   "calls": [
+    {
+     "at": "limit",
+     "t": {
+      "en": "come in, all",
+      "es": "pasen todos"
+     },
+     "c": "ok"
+    }
+   ]
+  }
+ }
+}

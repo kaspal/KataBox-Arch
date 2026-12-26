@@ -1,0 +1,41 @@
+{
+  "parts": {
+    "riders": { "kind": "client", "at": [0, 0], "name": { "en": "Riders", "es": "Pasajeros" } },
+    "lb": { "kind": "lb", "at": [3.7, 0], "name": { "en": "Balancer", "es": "Balanceador" } },
+    "new": { "kind": "app", "at": [7.4, 0], "name": { "en": "New version", "es": "Versión nueva" } },
+    "old": { "kind": "app", "at": [3.7, 3.7], "name": { "en": "Old version", "es": "Versión vieja" } },
+    "watch": { "kind": "metrics", "at": [7.4, 3.7], "name": { "en": "Watcher", "es": "Vigilante" } }
+  },
+  "wires": { "riders-lb": [], "lb-new": [], "lb-old": [], "watch-new": [] },
+  "states": {
+    "all": {
+      "show": ["riders", "lb", "new"],
+      "parts": { "riders": { "people": 9 }, "new": { "mood": "hot", "name": { "en": "6 new servers", "es": "6 nuevos" } } },
+      "flows": ["riders-lb 1500", "lb-new 1050", "lb-new 450 fail"],
+      "calls": [{ "at": "new", "t": { "en": "30% fail", "es": "falla el 30%" }, "c": "bad" }]
+    },
+    "servers": {
+      "show": ["riders", "lb", "new"],
+      "parts": { "riders": { "people": 9 }, "new": { "mood": "hot", "name": { "en": "12 new servers", "es": "12 nuevos" } } },
+      "flows": ["riders-lb 1500", "lb-new 1050", "lb-new 450 fail"],
+      "calls": [{ "at": "new", "t": { "en": "all with the bug", "es": "todos con el error" }, "c": "bad" }]
+    },
+    "night": {
+      "show": ["riders", "lb", "new"],
+      "parts": { "riders": { "people": 1 }, "new": { "mood": "hot", "name": { "en": "6 new servers", "es": "6 nuevos" } } },
+      "flows": ["riders-lb 150", "lb-new 105", "lb-new 45 fail"],
+      "calls": [{ "at": "riders", "t": { "en": "few are awake", "es": "casi nadie" }, "c": "note" }, { "at": "new", "t": { "en": "30% fail", "es": "falla el 30%" }, "c": "bad" }]
+    },
+    "stages": {
+      "show": ["riders", "lb", "new", "old"],
+      "parts": { "riders": { "people": 9 }, "new": "hot" },
+      "flows": ["riders-lb 1500", "lb-old 1350", "lb-new 105", "lb-new 45 fail"],
+      "calls": [{ "at": "new", "t": { "en": "10% of the riders", "es": "10% de la gente" }, "c": "warn" }]
+    },
+    "watched": {
+      "parts": { "riders": { "people": 9 }, "new": "down", "watch": "new" },
+      "flows": ["riders-lb 1500", "lb-old 1500"],
+      "calls": [{ "at": "watch", "t": { "en": "took it back", "es": "la retiró" }, "c": "ok" }]
+    }
+  }
+}

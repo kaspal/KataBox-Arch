@@ -1,0 +1,67 @@
+{
+ "version": 1,
+ "kind": "finish",
+ "module": "splitting-the-work",
+ "title": {
+  "en": "Who feeds the cat?",
+  "es": "¿Quién da de comer al gato?"
+ },
+ "line": {
+  "en": "Two timers, one bowl",
+  "es": "Dos relojes y un solo cuenco"
+ },
+ "given": {
+  "7": "the time in the story"
+ },
+ "notes": "Idea of Arch's guide page on coordination: one holder of a lock. Nothing is measured, so there are no cards.",
+ "ask": {
+  "scene": "ask",
+  "body": {
+   "en": "Two servers run the cat feeder, in case one dies. At 7 in the morning both say “dinner”, and the cat eats twice. What goes between them?",
+   "es": "Dos servidores llevan el comedero, por si uno falla. A las 7 de la mañana los dos dicen «a comer», y el gato come dos veces. ¿Qué pones entre ellos?"
+  }
+ },
+ "options": [
+  {
+   "part": "queue",
+   "scene": "queue",
+   "verdict": "same",
+   "after": {
+    "en": "Now both put the order in the line. It is patient and loses nothing, so the cat gets two bowls, one after the other.",
+    "es": "Ahora los dos dejan su orden en la cola. Es paciente y no pierde nada: el gato recibe dos raciones, una tras otra."
+   }
+  },
+  {
+   "part": "cache",
+   "scene": "cache",
+   "verdict": "helps",
+   "after": {
+    "en": "The first one leaves a note: “fed”. That often works. But if both look at the same moment, neither sees a note yet.",
+    "es": "El primero deja una nota: «ya comió». Muchas veces basta. Pero si los dos miran a la vez, ninguno ve todavía la nota."
+   }
+  },
+  {
+   "part": "coord",
+   "scene": "coord",
+   "verdict": "fits",
+   "after": {
+    "en": "It lends one key, to one server at a time. Only the one with the key feeds. If that server dies, the key comes back and the other takes it.",
+    "es": "Presta una sola llave, a un servidor cada vez, y solo da de comer quien la tiene. Si ese falla, la llave vuelve y la toma el otro."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "agreeing",
+   "scheduled-jobs"
+  ],
+  "practice": [
+   "split-brain"
+  ],
+  "parts": [
+   "coord",
+   "queue",
+   "cache"
+  ]
+ }
+}

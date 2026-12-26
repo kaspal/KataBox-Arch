@@ -1,0 +1,183 @@
+{
+ "version": 1,
+ "kind": "fix",
+ "module": "copies-and-pieces",
+ "title": {
+  "en": "The bakery that waits for a nod",
+  "es": "La panadería que espera un sí"
+ },
+ "line": {
+  "en": "Nothing is broken except one cable",
+  "es": "No hay nada roto, salvo un cable"
+ },
+ "notes": "Arch's outage sync-replication-stall. ",
+ "given": {
+  "12": "servers in the option"
+ },
+ "ask": {
+  "scene": "trouble",
+  "body": {
+   "en": "Each bread order counts only once the copy in town B has it. Then the cable to B is cut for 30 s. Both databases are alive, but nobody can order bread. What do you do?",
+   "es": "Un pedido de pan cuenta cuando también lo tiene la copia de la ciudad B. Se corta el cable a B 30 s. Las dos bases viven, pero nadie puede pedir pan. ¿Qué haces?"
+  },
+  "metrics": [
+   {
+    "label": {
+     "en": "Those 30 s",
+     "es": "Esos 30 s"
+    },
+    "from": "before.window.errors",
+    "tone": "bad"
+   },
+   {
+    "label": {
+     "en": "Orders failed",
+     "es": "Pedidos fallidos"
+    },
+    "from": "before.write.errors",
+    "tone": "bad"
+   },
+   {
+    "label": {
+     "en": "Cost a month",
+     "es": "Coste al mes"
+    },
+    "from": "before.cost",
+    "tone": "note"
+   }
+  ]
+ },
+ "options": [
+  {
+   "t": {
+    "en": "Do not wait for the copy any more",
+    "es": "No esperar más a la copia"
+   },
+   "scene": "async",
+   "verdict": "costs",
+   "metrics": [
+    {
+     "label": {
+      "en": "Those 30 s",
+      "es": "Esos 30 s"
+     },
+     "from": "async.window.errors",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Orders failed",
+      "es": "Pedidos fallidos"
+     },
+     "from": "async.write.errors",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "async.cost",
+     "tone": "note"
+    }
+   ],
+   "after": {
+    "en": "Orders go through with the cable cut. But if the order book dies now, all it has not yet copied is gone, although customers got a yes.",
+    "es": "Los pedidos pasan aunque falte el cable. Pero si ahora muere el libro, se pierde lo que no estaba copiado, y ya se había dicho que sí."
+   }
+  },
+  {
+   "t": {
+    "en": "Three times as many bakery servers",
+    "es": "Triplicar los servidores de la tienda"
+   },
+   "scene": "servers",
+   "verdict": "helps",
+   "metrics": [
+    {
+     "label": {
+      "en": "Those 30 s",
+      "es": "Esos 30 s"
+     },
+     "from": "servers.window.errors",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Orders failed",
+      "es": "Pedidos fallidos"
+     },
+     "from": "servers.write.errors",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "servers.cost",
+     "tone": "bad"
+    }
+   ],
+   "after": {
+    "en": "People can look at the bread quickly again. But every order still waits for a yes that cannot come through the cut cable.",
+    "es": "Mirar el pan vuelve a ir rápido. Pero cada pedido sigue esperando un sí que no puede llegar por el cable cortado."
+   }
+  },
+  {
+   "t": {
+    "en": "Add a copy in town C, wait for either",
+    "es": "Otra copia en C y esperar a una"
+   },
+   "scene": "quorum",
+   "verdict": "fixed",
+   "metrics": [
+    {
+     "label": {
+      "en": "Those 30 s",
+      "es": "Esos 30 s"
+     },
+     "from": "quorum.window.errors",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Orders failed",
+      "es": "Pedidos fallidos"
+     },
+     "from": "quorum.write.errors",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "quorum.cost",
+     "tone": "warn"
+    }
+   ],
+   "after": {
+    "en": "One yes out of two is enough. B is cut off, C answers, and each order still lies in two places. The third database costs extra.",
+    "es": "Basta un sí de los dos. B está aislada, contesta C, y cada pedido sigue estando en dos sitios. La tercera base se paga aparte."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "replicas",
+   "fresh-or-available",
+   "agreeing"
+  ],
+  "practice": [
+   "failover-data-loss",
+   "split-brain"
+  ],
+  "parts": [
+   "sql"
+  ],
+  "guides": [
+   "strong-or-eventual"
+  ]
+ }
+}

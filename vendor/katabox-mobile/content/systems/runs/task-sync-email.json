@@ -1,0 +1,35 @@
+{
+  "about": "A shop: 300 orders a second at the peak, 2 app servers. The provider that sends the emails becomes 3 seconds slower for 30 seconds.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "calm": {
+      "design": "flaws/sync-email/broken",
+      "traffic": "flaws/sync-email#normal",
+      "result": {"p50":217,"p95":550.3,"p99":850.8,"errors":0,"rps":300.5,"cost":400,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.5958,"queue":0,"drops":0,"rps":300.5,"cost":140},"db":{"busy":0.01942,"queue":0,"drops":0,"rps":300.5,"cost":260}}}
+    },
+    "slow": {
+      "design": "flaws/sync-email/broken",
+      "traffic": "flaws/sync-email#slow-email",
+      "result": {"p50":269.8,"p95":3909,"p99":4580,"errors":0.4465,"rps":164.5,"cost":400,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.8246,"queue":1024,"drops":2071,"rps":262.7,"cost":140},"db":{"busy":0.01708,"queue":0,"drops":0,"rps":262.7,"cost":260}}}
+    },
+    "servers": {
+      "design": "flaws/sync-email/broken",
+      "change": {"app":{"instances":20}},
+      "traffic": "flaws/sync-email#slow-email",
+      "result": {"p50":3082,"p95":3471,"p99":3683,"errors":0.00005608,"rps":297.2,"cost":1660,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.4088,"queue":0,"drops":0,"rps":297.2,"cost":1400},"db":{"busy":0.01928,"queue":0,"drops":0,"rps":297.2,"cost":260}}}
+    },
+    "replica": {
+      "design": "flaws/sync-email/broken",
+      "change": {"copy":"sql:postgresql"},
+      "wire": ["db>copy:replicate"],
+      "traffic": "flaws/sync-email#slow-email",
+      "result": {"p50":269.8,"p95":3909,"p99":4580,"errors":0.4465,"rps":164.5,"cost":660,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.8246,"queue":1024,"drops":2071,"rps":262.7,"cost":140},"db":{"busy":0.01708,"queue":0,"drops":0,"rps":262.7,"cost":260},"copy":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":260}}}
+    },
+    "queue": {
+      "design": "flaws/sync-email/fixed",
+      "change": {"queue":"queue:rabbitmq"},
+      "traffic": "flaws/sync-email#slow-email",
+      "result": {"p50":17.9,"p95":31.78,"p99":42.78,"errors":0,"rps":297.2,"cost":1310,"done":{"p50":31260,"p95":33840,"p99":33840},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.03175,"queue":0,"drops":0,"rps":297.2,"cost":140},"db":{"busy":0.01928,"queue":0,"drops":0,"rps":297.2,"cost":260},"queue":{"busy":0,"queue":9134,"drops":0,"rps":297.2,"cost":70},"mailer":{"busy":0.9974,"queue":0,"drops":0,"rps":279.1,"cost":840}}}
+    }
+  }
+}

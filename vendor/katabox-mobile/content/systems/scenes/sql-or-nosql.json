@@ -1,0 +1,35 @@
+{
+  "parts": {
+    "app": { "kind": "app", "at": [0, 3.6], "name": { "en": "Bakery site", "es": "Web de tartas" } },
+    "customers": { "kind": "sql", "at": [3.6, 0], "size": 0.85, "name": { "en": "Customers", "es": "Clientes" } },
+    "orders": { "kind": "sql", "at": [3.6, 3.6], "size": 0.85, "name": { "en": "Orders", "es": "Pedidos" } },
+    "cakes": { "kind": "sql", "at": [3.6, 7.2], "size": 0.85, "name": { "en": "Cakes", "es": "Tartas" } },
+    "d1": { "kind": "nosql", "gl": "notes", "at": [3.6, 0], "size": 0.85, "name": { "en": "Order 52", "es": "Pedido 52" } },
+    "d2": { "kind": "nosql", "gl": "notes", "at": [3.6, 3.6], "size": 0.85, "name": { "en": "Order 71", "es": "Pedido 71" } },
+    "d3": { "kind": "nosql", "gl": "notes", "at": [3.6, 7.2], "size": 0.85, "name": { "en": "Order 64", "es": "Pedido 64" } },
+    "db": { "kind": "sql", "at": [3.6, 3.6], "name": { "en": "All the tables", "es": "Todas las tablas" } }
+  },
+  "wires": { "app-orders": [], "app-customers": [[0, 0]], "orders-customers": [], "orders-cakes": [], "app-d1": [[0, 0]], "app-d2": [], "app-d3": [[0, 7.2]], "app-db": [] },
+  "states": {
+    "join": { "show": ["app", "customers", "orders", "cakes"], "wires": ["app-orders", "orders-customers", "orders-cakes"],
+      "flows": [{ "trip": ["app", "orders", "customers", "orders", "cakes", "orders", "app"], "stay": { "customers": 0.7, "cakes": 0.7, "orders": 0.25 } }],
+      "calls": [{ "at": "customers", "t": { "en": "Ana, 5 Mill Road", "es": "Ana, calle Sol 5" }, "c": "note" }, { "at": "cakes", "t": { "en": "2 lemon, 1 apple", "es": "2 limón, 1 nata" }, "c": "note" }] },
+    "document": { "show": ["app", "d2"],
+      "flows": [{ "trip": ["app", "d2", "app"], "stay": { "d2": 0.8 }, "rest": 0.4 }],
+      "calls": [{ "at": "d2", "t": { "en": "Ana + road + cakes", "es": "Ana, calle, tartas" }, "c": "ok" }] },
+    "moverow": { "show": ["app", "customers", "orders", "cakes"], "parts": { "orders": "faint", "cakes": "faint" }, "wires": ["app-customers", "orders-customers dim", "orders-cakes dim"],
+      "flows": ["app-customers 300 copy"],
+      "calls": [{ "at": "customers", "t": { "en": "9 Lake Street", "es": "calle Mar 9" }, "c": "ok" }] },
+    "three": { "show": ["app", "d1", "d2", "d3"], "flows": [{ "trip": ["app", "d2"], "stay": { "app": 0.6, "d2": 0.6 }, "oneway": true }] },
+    "movedocs": { "show": ["app", "d1", "d2", "d3"], "flows": ["app-d1 300 copy", "app-d2 300 copy"], "parts": { "d3": "hot" },
+      "calls": [{ "at": "d1", "t": { "en": "9 Lake Street", "es": "calle Mar 9" }, "c": "ok" }, { "at": "d2", "t": { "en": "9 Lake Street", "es": "calle Mar 9" }, "c": "ok" }, { "at": "d3", "t": { "en": "still Mill Road", "es": "aún calle Sol" }, "c": "bad" }] },
+    "count": { "show": ["app", "d1", "d2", "d3"],
+      "flows": [{ "trip": ["app", "d1", "app", "d2", "app", "d3", "app"], "stay": { "d1": 0.6, "d2": 0.6, "d3": 0.6, "app": 0.2 } }],
+      "calls": [{ "at": "d1", "t": { "en": "1 lemon", "es": "1 de limón" }, "c": "note" }, { "at": "d2", "t": { "en": "2 lemon", "es": "2 de limón" }, "c": "note" }, { "at": "d3", "t": { "en": "no lemon", "es": "sin limón" }, "c": "note" }] },
+    "rush": { "show": ["app", "db"], "parts": { "db": "hot" }, "flows": ["app-db 8000 ask", "app-db 2500 fail"], "queues": { "db": 12 },
+      "calls": [{ "at": "db", "t": { "en": "{one.db.busy} busy", "es": "{one.db.busy} ocupada" }, "c": "bad" }] },
+    "spread": { "show": ["app", "d1", "d2", "d3"], "parts": { "d1": { "gl": "key", "name": { "en": "Machine 1", "es": "Máquina 1" } }, "d2": { "gl": "key", "name": { "en": "Machine 2", "es": "Máquina 2" } }, "d3": { "gl": "key", "name": { "en": "Machine 3", "es": "Máquina 3" } } },
+      "flows": ["app-d1 2667", "app-d2 2667", "app-d3 2667"],
+      "calls": [{ "at": "d2", "t": { "en": "{three.db.busy} busy", "es": "{three.db.busy} ocupada" }, "c": "ok" }] }
+  }
+}

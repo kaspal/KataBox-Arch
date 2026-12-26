@@ -1,0 +1,265 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    0
+   ],
+   "people": 8,
+   "name": {
+    "en": "Readers",
+    "es": "Lectores"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.7,
+    0
+   ],
+   "name": {
+    "en": "6 servers",
+    "es": "6 servidores"
+   }
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    7.4,
+    0
+   ],
+   "name": {
+    "en": "Old pages",
+    "es": "Páginas"
+   }
+  },
+  "gap": {
+   "kind": "slot",
+   "at": [
+    3.7,
+    3.7
+   ],
+   "tap": false,
+   "name": {
+    "en": "Empty place",
+    "es": "Hueco"
+   }
+  },
+  "cache": {
+   "kind": "cache",
+   "at": [
+    3.7,
+    3.7
+   ]
+  },
+  "more": {
+   "kind": "app",
+   "at": [
+    3.7,
+    3.7
+   ],
+   "name": {
+    "en": "6 more",
+    "es": "6 más"
+   }
+  },
+  "copy": {
+   "kind": "sql",
+   "at": [
+    3.7,
+    3.7
+   ],
+   "name": {
+    "en": "Copy",
+    "es": "Copia"
+   }
+  }
+ },
+ "wires": {
+  "users-app": [],
+  "app-db": [],
+  "app-gap": [],
+  "app-cache": [],
+  "users-more": [
+   [
+    0,
+    3.7
+   ]
+  ],
+  "more-db": [
+   [
+    7.4,
+    3.7
+   ]
+  ],
+  "app-copy": [],
+  "db-copy": [
+   [
+    7.4,
+    3.7
+   ]
+  ]
+ },
+ "states": {
+  "ask": {
+   "show": [
+    "users",
+    "app",
+    "db",
+    "gap"
+   ],
+   "wires": [
+    "users-app",
+    "app-db",
+    "app-gap dash"
+   ],
+   "parts": {
+    "db": "hot"
+   },
+   "flows": [
+    "users-app 860 slow",
+    "users-app 440 fail",
+    "app-db 860 ask slow"
+   ],
+   "queues": {
+    "db": 7
+   },
+   "calls": [
+    {
+     "at": "db",
+     "t": {
+      "en": "I cannot keep up",
+      "es": "no doy para más"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "cache": {
+   "show": [
+    "users",
+    "app",
+    "db",
+    "cache"
+   ],
+   "wires": [
+    "users-app",
+    "app-db",
+    "app-cache"
+   ],
+   "parts": {
+    "cache": "new",
+    "db": "hot"
+   },
+   "flows": [
+    "users-app 880 slow",
+    "users-app 420 fail",
+    "app-cache 880 ask",
+    "app-db 860 ask slow"
+   ],
+   "queues": {
+    "db": 7
+   },
+   "calls": [
+    {
+     "at": "cache",
+     "t": {
+      "en": "never seen it",
+      "es": "esa no la tengo"
+     },
+     "c": "warn"
+    },
+    {
+     "at": "db",
+     "t": {
+      "en": "still full",
+      "es": "sigue llena"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "more": {
+   "show": [
+    "users",
+    "app",
+    "db",
+    "more"
+   ],
+   "wires": [
+    "users-app",
+    "app-db",
+    "users-more",
+    "more-db"
+   ],
+   "parts": {
+    "more": "new",
+    "db": "hot"
+   },
+   "flows": [
+    "users-app 400",
+    "users-app 260 fail",
+    "users-more 400",
+    "users-more 260 fail",
+    "app-db 400 ask slow",
+    "more-db 400 ask slow"
+   ],
+   "queues": {
+    "db<app": 5,
+    "db<more": 5
+   },
+   "calls": [
+    {
+     "at": "db",
+     "t": {
+      "en": "still just one",
+      "es": "sigo siendo una"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "copy": {
+   "show": [
+    "users",
+    "app",
+    "db",
+    "copy"
+   ],
+   "wires": [
+    "users-app",
+    "app-db",
+    "app-copy",
+    "db-copy dash"
+   ],
+   "parts": {
+    "copy": "new"
+   },
+   "flows": [
+    "users-app 1300",
+    "app-db 660",
+    "app-copy 640",
+    "db-copy 26 copy"
+   ],
+   "calls": [
+    {
+     "at": "copy",
+     "t": {
+      "en": "I have them all",
+      "es": "las tengo todas"
+     },
+     "c": "ok"
+    },
+    {
+     "at": "db",
+     "t": {
+      "en": "only half left",
+      "es": "solo la mitad"
+     },
+     "c": "ok"
+    }
+   ]
+  }
+ }
+}

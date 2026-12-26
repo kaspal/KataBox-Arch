@@ -1,0 +1,23 @@
+{
+  "about": "25,000 beehives stand on scales with a small sender. Each reports 10 values, among them weight, warmth and sound: 250,000 series, and 2,500 points a second. A machine can index 1,000,000 series. In the other runs a new label makes ten times as many series, from second 20 to 40, on 1 or on 3 machines.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "calm": {
+      "design": "concepts/tsdb/one-node",
+      "traffic": "problems/de-iot-telemetry#normal",
+      "result": {"p50":24.57,"p95":52.14,"p99":73.01,"errors":0,"rps":2503,"cost":464,"connected_min":1,"done":{"p50":24.57,"p95":52.14,"p99":73.01},"types":{"devices":{"p50":0,"p95":0,"p99":0,"errors":0,"requests":0},"points":{"p50":24.57,"p95":52.14,"p99":73.01,"errors":0,"requests":150200}},"parts":{"devices":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"broker":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":140},"ingest":{"busy":0.5135,"queue":0,"drops":0,"rps":2503,"cost":140},"tsdb":{"busy":0.7465,"queue":15,"drops":0,"rps":2503,"cost":184}}}
+    },
+    "label": {
+      "design": "concepts/tsdb/one-node",
+      "window": [20,40],
+      "traffic": "problems/de-iot-telemetry#cardinality",
+      "result": {"p50":25.56,"p95":73.01,"p99":528.9,"errors":0.3267,"rps":1681,"cost":464,"connected_min":1,"done":{"p50":25.56,"p95":73.01,"p99":528.9},"types":{"devices":{"p50":0,"p95":0,"p99":0,"errors":0,"requests":0},"points":{"p50":25.56,"p95":73.01,"p99":528.9,"errors":0.3267,"requests":149800}},"parts":{"devices":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"broker":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":140},"ingest":{"busy":0.6865,"queue":1024,"drops":32230,"rps":1959,"cost":140},"tsdb":{"busy":0.8369,"queue":64,"drops":0,"rps":1959,"cost":184}},"window":{"errors":1,"p95":0,"rps":2497,"parts":{"devices":{"busy":0,"queue":0,"drops":0},"broker":{"busy":0,"queue":0,"drops":0},"ingest":{"busy":0.9992,"queue":1024,"drops":32160},"tsdb":{"busy":0.9998,"queue":64,"drops":0}}}}
+    },
+    "three": {
+      "design": "concepts/tsdb/three-nodes",
+      "window": [20,40],
+      "traffic": "problems/de-iot-telemetry#cardinality",
+      "result": {"p50":25.06,"p95":52.14,"p99":74.47,"errors":0,"rps":2496,"cost":832,"connected_min":1,"done":{"p50":25.06,"p95":52.14,"p99":74.47},"types":{"devices":{"p50":0,"p95":0,"p99":0,"errors":0,"requests":0},"points":{"p50":25.06,"p95":52.14,"p99":74.47,"errors":0,"requests":149800}},"parts":{"devices":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"broker":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":140},"ingest":{"busy":0.5137,"queue":0,"drops":0,"rps":2496,"cost":140},"tsdb":{"busy":0.249,"queue":0,"drops":0,"rps":2496,"cost":552}},"window":{"errors":0,"p95":54.25,"rps":2497,"parts":{"devices":{"busy":0,"queue":0,"drops":0},"broker":{"busy":0,"queue":0,"drops":0},"ingest":{"busy":0.5134,"queue":0,"drops":0},"tsdb":{"busy":0.2492,"queue":0,"drops":0}}}}
+    }
+  }
+}

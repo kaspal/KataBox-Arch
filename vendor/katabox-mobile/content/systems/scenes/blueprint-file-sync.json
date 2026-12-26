@@ -1,0 +1,355 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    3.6
+   ],
+   "name": {
+    "en": "Devices",
+    "es": "Aparatos"
+   }
+  },
+  "lb": {
+   "kind": "lb",
+   "at": [
+    3.6,
+    3.6
+   ]
+  },
+  "a": {
+   "kind": "app",
+   "at": [
+    7.2,
+    3.6
+   ],
+   "name": {
+    "en": "Server",
+    "es": "Servidor"
+   }
+  },
+  "store": {
+   "kind": "object",
+   "at": [
+    10.8,
+    3.6
+   ],
+   "name": {
+    "en": "Pieces",
+    "es": "Trozos"
+   }
+  },
+  "cold": {
+   "kind": "object",
+   "at": [
+    14.4,
+    3.6
+   ],
+   "name": {
+    "en": "Cheap shelf",
+    "es": "Estante barato"
+   }
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    7.2,
+    0
+   ],
+   "name": {
+    "en": "File list",
+    "es": "Archivos"
+   }
+  },
+  "copy": {
+   "kind": "sql",
+   "at": [
+    10.8,
+    0
+   ],
+   "name": {
+    "en": "Copy",
+    "es": "Copia"
+   }
+  },
+  "known": {
+   "kind": "cache",
+   "at": [
+    10.8,
+    7.2
+   ],
+   "name": {
+    "en": "Known pieces",
+    "es": "Ya conocidos"
+   }
+  },
+  "queue": {
+   "kind": "queue",
+   "at": [
+    7.2,
+    7.2
+   ],
+   "name": {
+    "en": "Notices",
+    "es": "Avisos"
+   }
+  },
+  "worker": {
+   "kind": "worker",
+   "at": [
+    3.9,
+    7.2
+   ],
+   "name": {
+    "en": "Worker",
+    "es": "Worker"
+   }
+  },
+  "lines": {
+   "kind": "ws",
+   "at": [
+    0,
+    7.2
+   ],
+   "name": {
+    "en": "Lines",
+    "es": "Líneas"
+   }
+  }
+ },
+ "wires": {
+  "users-a": [],
+  "users-lb": [],
+  "lb-a": [],
+  "a-store": [],
+  "store-cold": [],
+  "a-db": [],
+  "db-copy": [],
+  "a-known": [
+   [
+    9,
+    3.6
+   ],
+   [
+    9,
+    7.2
+   ]
+  ],
+  "a-queue": [],
+  "queue-worker": [],
+  "worker-lines": [],
+  "lines-users": []
+ },
+ "states": {
+  "one": {
+   "show": [
+    "users",
+    "a"
+   ],
+   "parts": {
+    "users": {
+     "people": 2,
+     "at": [
+      3.6,
+      3.6
+     ]
+    }
+   },
+   "wires": [
+    "users-a"
+   ],
+   "flows": [
+    "users-a 20"
+   ]
+  },
+  "stored": {
+   "show": [
+    "users",
+    "a",
+    "store",
+    "db",
+    "copy"
+   ],
+   "parts": {
+    "users": {
+     "people": 3,
+     "at": [
+      3.6,
+      3.6
+     ]
+    }
+   },
+   "wires": [
+    "users-a",
+    "a-store",
+    "a-db",
+    "db-copy"
+   ],
+   "flows": [
+    "users-a 2010",
+    "a-store 7 copy",
+    "a-db 2000",
+    "db-copy 2 copy"
+   ]
+  },
+  "told": {
+   "show": [
+    "users",
+    "lb",
+    "a",
+    "store",
+    "db",
+    "copy",
+    "queue",
+    "worker",
+    "lines"
+   ],
+   "parts": {
+    "users": {
+     "people": 5
+    },
+    "a": {
+     "name": {
+      "en": "App ×2",
+      "es": "App ×2"
+     }
+    },
+    "lines": {
+     "name": {
+      "en": "Lines ×2",
+      "es": "Líneas ×2"
+     }
+    }
+   },
+   "wires": [
+    "users-lb",
+    "lb-a",
+    "a-store",
+    "a-db",
+    "db-copy",
+    "a-queue",
+    "queue-worker",
+    "worker-lines",
+    "lines-users"
+   ],
+   "flows": [
+    "users-lb 104",
+    "lb-a 104",
+    "a-store 69 copy",
+    "a-db 35",
+    "db-copy 17 copy",
+    "a-queue 17 copy",
+    "queue-worker 17 copy",
+    "worker-lines 17 copy",
+    "lines-users 17 copy"
+   ]
+  },
+  "known": {
+   "show": [
+    "users",
+    "lb",
+    "a",
+    "store",
+    "db",
+    "copy",
+    "known",
+    "queue",
+    "worker",
+    "lines"
+   ],
+   "parts": {
+    "users": {
+     "people": 7
+    },
+    "a": {
+     "name": {
+      "en": "App ×2",
+      "es": "App ×2"
+     }
+    },
+    "lines": {
+     "name": {
+      "en": "Lines ×12",
+      "es": "Líneas ×12"
+     }
+    }
+   },
+   "wires": [
+    "users-lb",
+    "lb-a",
+    "a-store",
+    "a-db",
+    "db-copy",
+    "a-known",
+    "a-queue",
+    "queue-worker",
+    "worker-lines",
+    "lines-users"
+   ],
+   "flows": [
+    "users-lb 1040",
+    "lb-a 1040",
+    "a-known 695",
+    "a-store 36 copy",
+    "a-db 350",
+    "db-copy 175 copy",
+    "a-queue 175 copy",
+    "queue-worker 175 copy",
+    "worker-lines 175 copy",
+    "lines-users 175 copy"
+   ]
+  },
+  "shelves": {
+   "parts": {
+    "users": {
+     "people": 9
+    },
+    "a": {
+     "name": {
+      "en": "App ×4",
+      "es": "App ×4"
+     }
+    },
+    "worker": {
+     "name": {
+      "en": "Worker ×2",
+      "es": "Worker ×2"
+     }
+    },
+    "lines": {
+     "name": {
+      "en": "Lines ×120",
+      "es": "Líneas ×120"
+     }
+    }
+   },
+   "wires": [
+    "users-lb",
+    "lb-a",
+    "a-store",
+    "store-cold",
+    "a-db",
+    "db-copy",
+    "a-known",
+    "a-queue",
+    "queue-worker",
+    "worker-lines",
+    "lines-users"
+   ],
+   "flows": [
+    "users-lb 10400",
+    "lb-a 10400",
+    "a-known 6950",
+    "a-store 360 copy",
+    "store-cold 200 copy",
+    "a-db 3500",
+    "db-copy 1750 copy",
+    "a-queue 1750 copy",
+    "queue-worker 1750 copy",
+    "worker-lines 1750 copy",
+    "lines-users 1750 copy"
+   ]
+  }
+ }
+}

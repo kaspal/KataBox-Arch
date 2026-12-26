@@ -1,0 +1,24 @@
+{
+  "parts": {
+    "vera": { "kind": "client", "gl": "phone", "at": [0, 0], "name": { "en": "Vera's phone", "es": "Teléfono de Vera" } },
+    "wifi": { "kind": "external", "gl": "mast", "at": [3.5, 0], "name": { "en": "Café Wi-Fi", "es": "Wifi" } },
+    "fake": { "kind": "app", "gl": "ask", "at": [7, 0], "name": { "en": "False clinic", "es": "Clínica falsa" } },
+    "keys": { "kind": "coord", "gl": "key", "at": [0, 3.8], "name": { "en": "Key keeper", "es": "Guardallaves" } },
+    "app": { "kind": "app", "at": [3.5, 3.8], "name": { "en": "Clinic", "es": "Clínica" } },
+    "db": { "kind": "sql", "at": [7, 3.8], "name": { "en": "Results", "es": "Resultados" } },
+    "disk": { "kind": "object", "at": [3.5, 7.6], "name": { "en": "Backup disk", "es": "Disco de copia" } },
+    "finder": { "kind": "client", "at": [7, 7.6], "name": { "en": "A stranger", "es": "Un extraño" } }
+  },
+  "wires": { "vera-wifi": [], "wifi-app": [], "wifi-fake": [], "app-db": [], "app-disk": [], "disk-finder": [], "app-keys": [] },
+  "states": {
+    "open": { "show": ["vera", "wifi", "app"], "parts": { "wifi": "hot" }, "flows": ["vera-wifi 30 copy yellow", "wifi-app 30 copy yellow"], "calls": [{ "at": "wifi", "t": { "en": "reads: Eva, blood", "es": "lee: Eva, sangre" }, "c": "bad" }] },
+    "sealed": { "show": ["vera", "wifi", "app"], "flows": ["vera-wifi 30 copy", "wifi-app 30 copy"], "calls": [{ "at": "wifi", "t": { "en": "sees: qX#fz&kW", "es": "ve: qX#fz&kW" }, "c": "ok" }, { "at": "app", "t": { "en": "opens it", "es": "lo abre" }, "c": "note" }] },
+    "fake": { "show": ["vera", "wifi", "app", "fake"], "parts": { "app": "faint", "fake": "hot" }, "wires": ["vera-wifi", "wifi-fake", "wifi-app dim"], "flows": ["vera-wifi 30 ask", "wifi-fake 30 ask", "wifi-fake 30 fail back"], "calls": [{ "at": "vera", "t": { "en": "hangs up", "es": "cuelga" }, "c": "ok" }, { "at": "fake", "t": { "en": "no proof", "es": "sin prueba" }, "c": "bad" }] },
+    "lost": { "show": ["app", "db", "disk"], "parts": { "app": "faint", "db": "faint" }, "wires": ["app-db dim"], "calls": [{ "at": "disk", "t": { "en": "on a train", "es": "en un tren" }, "c": "warn" }] },
+    "plain": { "show": ["disk", "finder"], "parts": { "finder": { "people": 1 } }, "flows": ["disk-finder 60 copy yellow"], "calls": [{ "at": "disk", "t": { "en": "on a train", "es": "en un tren" }, "c": "warn" }, { "at": "finder", "t": { "en": "reads it all", "es": "lo lee todo" }, "c": "bad" }] },
+    "rest": { "show": ["disk", "finder"], "parts": { "disk": { "gl": "lock" }, "finder": { "people": 1 } }, "flows": ["disk-finder 60 copy"], "calls": [{ "at": "disk", "t": { "en": "locked", "es": "cifrado" }, "c": "ok" }, { "at": "finder", "t": { "en": "sees: pV%m?&t", "es": "ve: pV%m?&t" }, "c": "ok" }] },
+    "beside": { "show": ["disk", "finder"], "parts": { "disk": { "gl": "key", "mood": "hot" }, "finder": { "people": 1 } }, "flows": ["disk-finder 60 copy yellow"], "calls": [{ "at": "disk", "t": { "en": "key inside", "es": "llave dentro" }, "c": "bad" }, { "at": "finder", "t": { "en": "opens it", "es": "lo abre" }, "c": "bad" }] },
+    "apart": { "show": ["app", "db", "disk", "finder", "keys"], "parts": { "disk": { "gl": "lock" }, "finder": { "people": 1, "mood": "faint" } }, "wires": ["app-db", "app-disk", "app-keys", "disk-finder dim"], "flows": ["app-keys 30", "app-db 60", "app-disk 30 copy"], "calls": [{ "at": "keys", "t": { "en": "notes each use", "es": "apunta cada uso" }, "c": "ok" }] },
+    "inside": { "show": ["vera", "wifi", "app", "db", "keys"], "parts": { "vera": "hot" }, "flows": ["vera-wifi 30", "wifi-app 30", "app-db 30", "app-keys 30"], "calls": [{ "at": "vera", "t": { "en": "stolen, signed in", "es": "robado, con sesión" }, "c": "bad" }, { "at": "app", "t": { "en": "opens for Vera", "es": "abre para Vera" }, "c": "warn" }] }
+  }
+}

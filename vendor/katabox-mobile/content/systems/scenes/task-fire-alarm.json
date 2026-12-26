@@ -1,0 +1,308 @@
+{
+ "parts": {
+  "smoke": {
+   "kind": "client",
+   "at": [
+    0,
+    3.8
+   ],
+   "gl": "device",
+   "name": {
+    "en": "Smoke detector",
+    "es": "Detector"
+   }
+  },
+  "gap": {
+   "kind": "slot",
+   "at": [
+    3.8,
+    3.8
+   ],
+   "tap": false,
+   "name": {
+    "en": "Empty place",
+    "es": "Hueco"
+   }
+  },
+  "siren": {
+   "kind": "app",
+   "at": [
+    7.6,
+    0
+   ],
+   "name": {
+    "en": "Siren",
+    "es": "Sirena"
+   }
+  },
+  "doors": {
+   "kind": "app",
+   "at": [
+    7.6,
+    3.8
+   ],
+   "name": {
+    "en": "Doors",
+    "es": "Puertas"
+   }
+  },
+  "fire": {
+   "kind": "app",
+   "at": [
+    7.6,
+    7.6
+   ],
+   "name": {
+    "en": "Fire brigade",
+    "es": "Bomberos"
+   }
+  },
+  "pubsub": {
+   "kind": "pubsub",
+   "at": [
+    3.8,
+    3.8
+   ]
+  },
+  "queue": {
+   "kind": "queue",
+   "at": [
+    3.8,
+    3.8
+   ]
+  },
+  "cache": {
+   "kind": "cache",
+   "at": [
+    3.8,
+    3.8
+   ]
+  }
+ },
+ "wires": {
+  "smoke-gap": [],
+  "smoke-pubsub": [],
+  "smoke-queue": [],
+  "smoke-cache": [],
+  "gap-siren": [
+   [
+    3.8,
+    0
+   ]
+  ],
+  "gap-doors": [],
+  "gap-fire": [
+   [
+    3.8,
+    7.6
+   ]
+  ],
+  "pubsub-siren": [
+   [
+    3.8,
+    0
+   ]
+  ],
+  "pubsub-doors": [],
+  "pubsub-fire": [
+   [
+    3.8,
+    7.6
+   ]
+  ],
+  "queue-siren": [
+   [
+    3.8,
+    0
+   ]
+  ],
+  "queue-doors": [],
+  "queue-fire": [
+   [
+    3.8,
+    7.6
+   ]
+  ],
+  "cache-siren": [
+   [
+    3.8,
+    0
+   ]
+  ],
+  "cache-doors": [],
+  "cache-fire": [
+   [
+    3.8,
+    7.6
+   ]
+  ]
+ },
+ "states": {
+  "ask": {
+   "show": [
+    "smoke",
+    "gap",
+    "siren",
+    "doors",
+    "fire"
+   ],
+   "wires": [
+    "smoke-gap",
+    "gap-siren dash",
+    "gap-doors dash",
+    "gap-fire dash"
+   ],
+   "parts": {
+    "smoke": "hot"
+   },
+   "flows": [
+    "smoke-gap 40 copy"
+   ],
+   "calls": [
+    {
+     "at": "smoke",
+     "t": {
+      "en": "smoke",
+      "es": "humo"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "pubsub": {
+   "show": [
+    "smoke",
+    "pubsub",
+    "siren",
+    "doors",
+    "fire"
+   ],
+   "wires": [
+    "smoke-pubsub",
+    "pubsub-siren",
+    "pubsub-doors",
+    "pubsub-fire"
+   ],
+   "parts": {
+    "pubsub": "new"
+   },
+   "flows": [
+    "smoke-pubsub 40 copy",
+    "pubsub-siren 40 copy",
+    "pubsub-doors 40 copy",
+    "pubsub-fire 40 copy"
+   ],
+   "calls": [
+    {
+     "at": "siren",
+     "t": {
+      "en": "wailing",
+      "es": "suena"
+     },
+     "c": "ok"
+    },
+    {
+     "at": "doors",
+     "t": {
+      "en": "open",
+      "es": "abiertas"
+     },
+     "c": "ok"
+    },
+    {
+     "at": "fire",
+     "t": {
+      "en": "on our way",
+      "es": "vamos"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "queue": {
+   "show": [
+    "smoke",
+    "queue",
+    "siren",
+    "doors",
+    "fire"
+   ],
+   "wires": [
+    "smoke-queue",
+    "queue-siren",
+    "queue-doors",
+    "queue-fire"
+   ],
+   "parts": {
+    "queue": {
+     "mood": "new",
+     "items": 0
+    },
+    "doors": "faint",
+    "fire": "faint"
+   },
+   "flows": [
+    "smoke-queue 40 copy",
+    "queue-siren 40 copy"
+   ],
+   "calls": [
+    {
+     "at": "siren",
+     "t": {
+      "en": "I got it",
+      "es": "lo tengo yo"
+     },
+     "c": "warn"
+    },
+    {
+     "at": "fire",
+     "t": {
+      "en": "heard nothing",
+      "es": "sin noticias"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "cache": {
+   "show": [
+    "smoke",
+    "cache",
+    "siren",
+    "doors",
+    "fire"
+   ],
+   "wires": [
+    "smoke-cache",
+    "cache-siren dash",
+    "cache-doors dash",
+    "cache-fire dash"
+   ],
+   "parts": {
+    "cache": "new"
+   },
+   "flows": [
+    "smoke-cache 40 copy",
+    "cache-doors 20 back ask"
+   ],
+   "calls": [
+    {
+     "at": "cache",
+     "t": {
+      "en": "it is written here",
+      "es": "aquí lo pone"
+     },
+     "c": "warn"
+    },
+    {
+     "at": "fire",
+     "t": {
+      "en": "asleep",
+      "es": "durmiendo"
+     },
+     "c": "bad"
+    }
+   ]
+  }
+ }
+}

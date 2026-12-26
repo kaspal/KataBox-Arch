@@ -1,0 +1,20 @@
+{
+  "parts": {
+    "north": {"kind": "client", "at": [0, 0], "name": {"en": "North gate", "es": "Puerta norte"}},
+    "east": {"kind": "client", "at": [7.8, 0], "name": {"en": "South gate", "es": "Puerta sur"}},
+    "app": {"kind": "app", "at": [3.9, 0], "name": {"en": "Ticket check", "es": "Control"}},
+    "lb": {"kind": "lb", "at": [3.9, 0]},
+    "app2": {"kind": "app", "at": [3.9, -3.8], "name": {"en": "Second check", "es": "Segundo control"}}
+  },
+  "wires": {"north-app": [], "east-app": [], "north-lb": [], "east-lb": [], "lb-app": [], "lb-app2": []},
+  "states": {
+    "half": {"show": ["north", "east", "app"], "parts": {"north": {"people": 3}, "east": {"people": 2}}, "flows": ["north-app 4.2", "east-app 4.2"], "calls": [{"at": "app", "t": {"en": "{half.app.busy} busy", "es": "{half.app.busy} ocupado"}, "c": "ok"}]},
+    "most": {"show": ["north", "east", "app"], "parts": {"north": {"people": 6}, "east": {"people": 5}}, "flows": ["north-app 6.7", "east-app 6.7"], "queues": {"app<north": 3}, "calls": [{"at": "app", "t": {"en": "{most.app.busy} busy", "es": "{most.app.busy} ocupado"}, "c": "note"}]},
+    "more": {"show": ["north", "east", "app"], "parts": {"north": {"people": 8}, "east": {"people": 7}}, "flows": ["north-app 7.9", "east-app 7.9"]},
+    "full": {"show": ["north", "east", "app"], "parts": {"north": {"people": 8}, "east": {"people": 7}, "app": "hot"}, "flows": ["north-app 7.9", "east-app 7.9"], "queues": {"app<north": 8}, "calls": [{"at": "app", "t": {"en": "{full.app.busy} busy", "es": "{full.app.busy} ocupado"}, "c": "bad"}]},
+    "bunch": {"show": ["north", "east", "app"], "parts": {"north": {"people": 9}, "east": {"people": 1}}, "flows": ["north-app 7.9 ask"], "queues": {"app<north": 6}, "calls": [{"at": "north", "t": {"en": "a train arrived", "es": "llegó un tren"}, "c": "warn"}, {"at": "east", "t": {"en": "hardly anybody", "es": "casi nadie"}, "c": "note"}]},
+    "over": {"show": ["north", "east", "app"], "parts": {"north": {"people": 9}, "east": {"people": 9}, "app": "hot"}, "flows": ["north-app 8.4", "east-app 8.4", "north-app 1.6 fail", "east-app 1.6 fail"], "queues": {"app<north": 10}, "calls": [{"at": "app", "t": {"en": "the line is full", "es": "la fila está llena"}, "c": "bad"}]},
+    "two": {"show": ["north", "east", "lb", "app", "app2"], "parts": {"north": {"people": 8}, "east": {"people": 7}, "app": {"at": [3.9, 3.8]}, "app2": "new"}, "wires": ["north-lb", "east-lb", "lb-app", "lb-app2"], "flows": ["north-lb 7.9", "east-lb 7.9", "lb-app 7.9", "lb-app2 7.9"], "calls": [{"at": "app", "t": {"en": "{two.app.busy} busy", "es": "{two.app.busy} ocupado"}, "c": "ok"}, {"at": "app2", "t": {"en": "{two.app2.busy} busy", "es": "{two.app2.busy} ocupado"}, "c": "ok"}]},
+    "lost": {"show": ["north", "east", "lb", "app", "app2"], "parts": {"north": {"people": 8}, "east": {"people": 7}, "app": {"at": [3.9, 3.8], "mood": "down"}, "app2": "hot"}, "wires": ["north-lb", "east-lb", "lb-app dim", "lb-app2"], "flows": ["north-lb 7.9", "east-lb 7.9", "lb-app2 15.8"], "queues": {"app2": 8}, "calls": [{"at": "app", "t": {"en": "stopped", "es": "parado"}, "c": "note"}, {"at": "app2", "t": {"en": "{lost.window.app2.busy} busy", "es": "{lost.window.app2.busy} ocupado"}, "c": "bad"}]}
+  }
+}

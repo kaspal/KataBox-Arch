@@ -1,0 +1,280 @@
+{
+ "version": 1,
+ "title": {
+  "en": "Your own model, or a rented one?",
+  "es": "¿Modelo propio o alquilado?"
+ },
+ "line": {
+  "en": "Where the language model runs",
+  "es": "Dónde corre el modelo de lenguaje"
+ },
+ "notes": "New guide, not in Arch's decide/. Setting: letters to a town hall. Facts from guide/infer (limits a minute, cheaper batch mode, a fixed price for an own GPU node) and the sample running-your-own-model.",
+ "open": "open",
+ "start": "need",
+ "questions": {
+  "need": {
+   "q": {
+    "en": "What should the model do?",
+    "es": "¿Qué debe hacer el modelo?"
+   },
+   "options": [
+    {
+     "t": {
+      "en": "Read free text that no rule can cover",
+      "es": "Leer texto libre que ninguna regla abarca"
+     },
+     "to": "leave"
+    },
+    {
+     "t": {
+      "en": "Sort letters into a few fixed groups",
+      "es": "Clasificar cartas en unos pocos grupos"
+     },
+     "to": "rule"
+    }
+   ]
+  },
+  "leave": {
+   "q": {
+    "en": "May the text leave your building?",
+    "es": "¿Puede salir el texto de tu edificio?"
+   },
+   "options": [
+    {
+     "t": {
+      "en": "Yes, there is a contract for that",
+      "es": "Sí, hay un contrato para eso"
+     },
+     "to": "much"
+    },
+    {
+     "t": {
+      "en": "No, never",
+      "es": "No, nunca"
+     },
+     "to": "fit"
+    }
+   ]
+  },
+  "fit": {
+   "q": {
+    "en": "Is a small, open model good enough? Did you test it?",
+    "es": "¿Basta un modelo abierto y pequeño? ¿Lo has probado?"
+   },
+   "options": [
+    {
+     "t": {
+      "en": "Yes, on our own letters",
+      "es": "Sí, con nuestras propias cartas"
+     },
+     "to": "own"
+    },
+    {
+     "t": {
+      "en": "No, it makes too many mistakes",
+      "es": "No, se equivoca demasiado"
+     },
+     "to": "person"
+    }
+   ]
+  },
+  "much": {
+   "q": {
+    "en": "How much is there to read?",
+    "es": "¿Cuánto hay que leer?"
+   },
+   "options": [
+    {
+     "t": {
+      "en": "Little, or it goes up and down",
+      "es": "Poco, o a rachas"
+     },
+     "to": "hosted"
+    },
+    {
+     "t": {
+      "en": "A mountain, but nobody waits for it",
+      "es": "Una montaña, pero nadie espera"
+     },
+     "to": "batch"
+    },
+    {
+     "t": {
+      "en": "Very much, day and night",
+      "es": "Muchísimo, día y noche"
+     },
+     "to": "team"
+    }
+   ]
+  },
+  "team": {
+   "q": {
+    "en": "Is there somebody who can run machines with GPUs?",
+    "es": "¿Hay quien sepa llevar máquinas con GPU?"
+   },
+   "hint": {
+    "en": "GPUs are the chips such models run on.",
+    "es": "Las GPU son los chips en que corren estos modelos."
+   },
+   "options": [
+    {
+     "t": {
+      "en": "Yes, and an open model passed our test",
+      "es": "Sí, y un modelo abierto pasó nuestra prueba"
+     },
+     "to": "own"
+    },
+    {
+     "t": {
+      "en": "No, or no open model was good enough",
+      "es": "No, o ningún modelo abierto fue lo bastante bueno"
+     },
+     "to": "hosted"
+    }
+   ]
+  }
+ },
+ "ends": {
+  "rule": {
+   "title": {
+    "en": "Neither: a rule or a tiny model",
+    "es": "Ni una cosa ni otra: una regla"
+   },
+   "scene": "rule",
+   "parts": [
+    "app"
+   ],
+   "because": [
+    {
+     "en": "“Bill”, “complaint”, “thanks”: a few rules sort most letters in no time.",
+     "es": "«Factura», «queja», «gracias»: unas pocas reglas clasifican casi todo al instante."
+    },
+    {
+     "en": "You can say why each letter went where it did.",
+     "es": "Puedes explicar por qué cada carta fue a su sitio."
+    }
+   ],
+   "price": {
+    "en": "Rules miss odd letters. Give those to a person, and look now and then at what they were.",
+    "es": "A las reglas se les escapan cartas raras. Dáselas a una persona y mira de vez en cuando cuáles eran."
+   }
+  },
+  "hosted": {
+   "title": {
+    "en": "Rent it by the word",
+    "es": "Alquilarlo por palabra"
+   },
+   "scene": "hosted",
+   "parts": [
+    "infer"
+   ],
+   "because": [
+    {
+     "en": "You start today, and you pay only for what is read and written.",
+     "es": "Empiezas hoy y pagas solo por lo que se lee y se escribe."
+    },
+    {
+     "en": "Most of the largest models are only to be had this way.",
+     "es": "La mayoría de los modelos más grandes solo se consigue así."
+    }
+   ],
+   "price": {
+    "en": "There is a limit a minute, prices change, and now and then it is down. Keep a second one in mind.",
+    "es": "Hay un límite por minuto, los precios cambian y a veces se cae. Ten pensado un segundo."
+   }
+  },
+  "batch": {
+   "title": {
+    "en": "Rent it, and let it take its time",
+    "es": "Alquilarlo sin prisa"
+   },
+   "scene": "batch",
+   "parts": [
+    "infer",
+    "queue"
+   ],
+   "because": [
+    {
+     "en": "Forty years of letters may be read by tomorrow. Many providers ask less for work without hurry.",
+     "es": "Cuarenta años de cartas pueden esperar a mañana. Muchos proveedores cobran menos sin prisa."
+    },
+    {
+     "en": "The queue remembers what is done if something breaks.",
+     "es": "La cola recuerda qué está hecho si algo se rompe."
+    }
+   ],
+   "price": {
+    "en": "The answers come back hours later, and not in order. Check a sample before you trust the rest.",
+    "es": "Las respuestas vuelven horas después y sin orden. Revisa una muestra antes de fiarte del resto."
+   }
+  },
+  "own": {
+   "title": {
+    "en": "Run your own",
+    "es": "Tener el tuyo"
+   },
+   "scene": "own",
+   "parts": [
+    "infer",
+    "queue"
+   ],
+   "because": [
+    {
+     "en": "The text stays in the house, and nobody else changes the model overnight.",
+     "es": "El texto se queda en casa, y nadie te cambia el modelo de un día para otro."
+    },
+    {
+     "en": "A machine that is busy day and night can cost less than paying for each word.",
+     "es": "Una máquina ocupada día y noche puede costar menos que pagar por palabra."
+    }
+   ],
+   "price": {
+    "en": "You pay for it at night too, and it is yours to repair. Half empty, it is the dearer way.",
+    "es": "La pagas también de noche, y arreglarla te toca a ti. Medio vacía, es la opción cara."
+   }
+  },
+  "person": {
+   "title": {
+    "en": "Neither yet: a person reads",
+    "es": "Aún ninguno: lee una persona"
+   },
+   "scene": "person",
+   "parts": [
+    "app"
+   ],
+   "because": [
+    {
+     "en": "A wrong answer about a pension is worse than a slow one.",
+     "es": "Una respuesta falsa sobre una pensión es peor que una lenta."
+    },
+    {
+     "en": "What people answer now is what you can test a model with later.",
+     "es": "Lo que contesten ahora servirá para probar un modelo más tarde."
+    }
+   ],
+   "price": {
+    "en": "It takes days instead of seconds. Look again in half a year, since the small models get better.",
+    "es": "Tarda días en vez de segundos. Vuelve a mirarlo en medio año: los modelos pequeños mejoran."
+   }
+  }
+ },
+ "links": {
+  "lessons": [
+   "run-your-own-model",
+   "when-the-model-is-down",
+   "token-budgets"
+  ],
+  "practice": [
+   "tokens-a-day"
+  ],
+  "parts": [
+   "infer"
+  ],
+  "blueprints": [
+   "support-assistant"
+  ],
+  "guides": [
+   "servers-or-functions"
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+{
+  "about": "A site where thousands of bakeries take orders, on the morning before Christmas: 8,000 new orders a second. Saving one takes 15 ms in both stores, our assumption. One relational database works on 100 at a time; each of the three machines of the document store on 96.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "rush": {"peak_rps":8000,"duration_s":40,"request_types":[{"id":"order","share":1,"route":["compute","datastore:write"],"key_space":1000000}]}
+  },
+  "runs": {
+    "one": {
+      "design": {"parts":{"client":"client:web","app":"app:go instances=8","db":"sql:postgresql service_ms=15"},"wires":["client>app:http","app>db:query"]},
+      "traffic": "rush",
+      "result": {"p50":885.2,"p95":920.9,"p99":958.1,"errors":0.3382,"rps":5309,"cost":820,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.9982,"queue":4096,"drops":108500,"rps":5309,"cost":560},"db":{"busy":0.9996,"queue":400,"drops":0,"rps":5309,"cost":260}}}
+    },
+    "three": {
+      "design": {"parts":{"client":"client:web","app":"app:go instances=8","db":"nosql:scylladb service_ms=15 partitions=3"},"wires":["client>app:http","app>db:query"]},
+      "traffic": "rush",
+      "result": {"p50":24.09,"p95":50.12,"p99":70.18,"errors":0,"rps":8022,"cost":1310,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.3963,"queue":0,"drops":0,"rps":8022,"cost":560},"db":{"busy":0.5048,"queue":0,"drops":0,"rps":8022,"cost":750}}}
+    }
+  }
+}

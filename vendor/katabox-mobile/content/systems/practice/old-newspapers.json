@@ -1,0 +1,99 @@
+{
+ "version": 1,
+ "kind": "finish",
+ "module": "copies-and-pieces",
+ "title": {
+  "en": "The day you were born",
+  "es": "El día en que naciste"
+ },
+ "line": {
+  "en": "Five million old pages, each for one reader",
+  "es": "Cinco millones de páginas, cada una para uno"
+ },
+ "given": {
+  "6": "servers in the runs' input"
+ },
+ "notes": "Like Arch's problem read-heavy-wiki, but with pages that nobody asks for twice, so that the copy wins over the cache.",
+ "ask": {
+  "scene": "ask",
+  "body": {
+   "en": "A newspaper opens its archive. Everybody looks up the day they were born, each another page. The database cannot keep up. Which part takes work off it?",
+   "es": "Un periódico abre su archivo. Cada cual busca el día en que nació, siempre otra página. La base de datos no da más. ¿Qué pieza le quita trabajo?"
+  },
+  "metrics": [
+   "ask.errors bad",
+   "ask.p50 bad",
+   "ask.cost note"
+  ]
+ },
+ "options": [
+  {
+   "part": "cache",
+   "scene": "cache",
+   "verdict": "same",
+   "metrics": [
+    "cache.errors bad",
+    "cache.p50 bad",
+    "cache.cost note"
+   ],
+   "after": {
+    "en": "The cache is quick with pages that many people open. Here each reader wants another one, so it nearly always has to say no.",
+    "es": "La caché va rápida con las páginas que abren muchos. Aquí cada lector quiere otra, y casi siempre tiene que decir que no."
+   }
+  },
+  {
+   "part": "app",
+   "t": {
+    "en": "More servers",
+    "es": "Más servidores"
+   },
+   "scene": "more",
+   "verdict": "worse",
+   "metrics": [
+    "more.errors bad",
+    "more.p50 warn",
+    "more.cost note"
+   ],
+   "after": {
+    "en": "Twice the servers now stand at the same full database. They hear “no” sooner, and more pages fail than before.",
+    "es": "El doble de servidores esperan ante la misma base llena. Oyen antes el «no», y fallan más páginas que antes."
+   }
+  },
+  {
+   "part": "sql",
+   "t": {
+    "en": "Copy of the database",
+    "es": "Copia de la base"
+   },
+   "scene": "copy",
+   "verdict": "fits",
+   "metrics": [
+    "copy.errors ok",
+    "copy.p50 ok",
+    "copy.cost note"
+   ],
+   "after": {
+    "en": "The copy has all the pages too, so the readers split in two. Notes still go to the first database, but there are few.",
+    "es": "La copia también tiene todas las páginas, y los lectores se dividen en dos. Las notas van a la primera base, pero son pocas."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "replicas",
+   "caching",
+   "bigger-or-more"
+  ],
+  "practice": [
+   "replica-reads"
+  ],
+  "parts": [
+   "sql",
+   "cache",
+   "app"
+  ],
+  "guides": [
+   "replicas-or-shards"
+  ]
+ }
+}

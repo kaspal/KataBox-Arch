@@ -1,0 +1,255 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    3.7
+   ],
+   "people": 7,
+   "name": {
+    "en": "Donors",
+    "es": "Donantes"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.7,
+    3.7
+   ],
+   "name": {
+    "en": "Charity run",
+    "es": "Carrera"
+   }
+  },
+  "a": {
+   "kind": "sql",
+   "at": [
+    7.4,
+    3.7
+   ],
+   "name": {
+    "en": "Main book",
+    "es": "Libro"
+   }
+  },
+  "b": {
+   "kind": "sql",
+   "at": [
+    7.4,
+    0
+   ],
+   "name": {
+    "en": "Copy 1",
+    "es": "Copia 1"
+   }
+  },
+  "c": {
+   "kind": "sql",
+   "at": [
+    7.4,
+    7.4
+   ],
+   "name": {
+    "en": "Copy 2",
+    "es": "Copia 2"
+   }
+  },
+  "d": {
+   "kind": "sql",
+   "at": [
+    3.7,
+    7.4
+   ],
+   "name": {
+    "en": "Copy 3",
+    "es": "Copia 3"
+   }
+  }
+ },
+ "wires": {
+  "users-app": [],
+  "app-a": [],
+  "app-b": [
+   [
+    3.7,
+    0
+   ]
+  ],
+  "a-b": [],
+  "a-c": [],
+  "c-d": []
+ },
+ "states": {
+  "trouble": {
+   "show": [
+    "users",
+    "app",
+    "a",
+    "b",
+    "c"
+   ],
+   "parts": {
+    "a": "down"
+   },
+   "wires": [
+    "users-app",
+    "app-a dim",
+    "app-b",
+    "a-b dim",
+    "a-c dim"
+   ],
+   "flows": [
+    "users-app 240",
+    "app-b 240"
+   ],
+   "calls": [
+    {
+     "at": "a",
+     "t": {
+      "en": "had them alone",
+      "es": "solo los tenía él"
+     },
+     "c": "bad"
+    },
+    {
+     "at": "b",
+     "t": {
+      "en": "I take over",
+      "es": "tomo el relevo"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "quick": {
+   "show": [
+    "users",
+    "app",
+    "a",
+    "b",
+    "c"
+   ],
+   "parts": {
+    "a": "down",
+    "b": "new"
+   },
+   "wires": [
+    "users-app",
+    "app-a dim",
+    "app-b",
+    "a-b dim",
+    "a-c dim"
+   ],
+   "flows": [
+    "users-app 240 fast",
+    "app-b 240 fast"
+   ],
+   "calls": [
+    {
+     "at": "b",
+     "t": {
+      "en": "here in 3 s",
+      "es": "aquí en 3 s"
+     },
+     "c": "ok"
+    },
+    {
+     "at": "a",
+     "t": {
+      "en": "still missing",
+      "es": "siguen faltando"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "quorum": {
+   "show": [
+    "users",
+    "app",
+    "a",
+    "b",
+    "c"
+   ],
+   "parts": {
+    "b": "new"
+   },
+   "wires": [
+    "users-app",
+    "app-a",
+    "a-b",
+    "a-c"
+   ],
+   "flows": [
+    "users-app 240",
+    "app-a 240",
+    "a-b 240 copy",
+    "a-c 240 copy"
+   ],
+   "calls": [
+    {
+     "at": "b",
+     "t": {
+      "en": "got it",
+      "es": "lo tengo"
+     },
+     "c": "ok"
+    },
+    {
+     "at": "app",
+     "t": {
+      "en": "now: thank you",
+      "es": "ahora sí: gracias"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "fourth": {
+   "show": [
+    "users",
+    "app",
+    "a",
+    "b",
+    "c",
+    "d"
+   ],
+   "parts": {
+    "a": "down",
+    "d": "new"
+   },
+   "wires": [
+    "users-app",
+    "app-a dim",
+    "app-b",
+    "a-b dim",
+    "a-c dim",
+    "c-d dim"
+   ],
+   "flows": [
+    "users-app 240",
+    "app-b 240"
+   ],
+   "calls": [
+    {
+     "at": "d",
+     "t": {
+      "en": "no idea",
+      "es": "ni idea"
+     },
+     "c": "warn"
+    },
+    {
+     "at": "a",
+     "t": {
+      "en": "still missing",
+      "es": "siguen faltando"
+     },
+     "c": "bad"
+    }
+   ]
+  }
+ }
+}

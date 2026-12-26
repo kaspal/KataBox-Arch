@@ -1,0 +1,21 @@
+{
+  "about": "The cash machines of a small bank in two cities, 40 requests a second, half of them payments. The main books are in Quito, and Cuenca has a copy. At second 20 the cable between the cities is cut for a minute. In one run Cuenca refuses payments; in the other its copy takes over and accepts them, without knowing what Quito does. The windows look at the seconds 30 to 80.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "minute": {"peak_rps":40,"duration_s":80,"chaos":[{"split":{"zone":"cuenca","at":20,"for":60}}],"request_types":[{"id":"look","share":0.5,"route":["compute","datastore"],"key_space":100000},{"id":"draw","share":0.5,"route":["compute","datastore:write"],"key_space":100000}]}
+  },
+  "runs": {
+    "refuse": {
+      "design": {"parts":{"lucia":"client:web","teo":"client:web","qm":"app:go instances=2","cm":"app:go instances=2","da":"sql:postgresql failover_s=5 split_failover=manual","dc":"sql:postgresql failover_s=5 split_failover=manual"},"wires":["lucia>qm:http","teo>cm:http","qm>da:query","cm>da:query","da>dc:replicate"],"groups":[{"id":"quito","kind":"az","label":"quito","position":{"x":0,"y":0},"size":{"w":900,"h":100},"parent_id":null,"parts":["lucia","qm","da"]},{"id":"cuenca","kind":"az","label":"cuenca","position":{"x":0,"y":200},"size":{"w":900,"h":100},"parent_id":null,"parts":["teo","cm","dc"]}]},
+      "window": [30,80],
+      "traffic": "minute",
+      "result": {"p50":14.11,"p95":28.22,"p99":41.11,"errors":0.189,"rps":31.32,"cost":800,"stale_rate":0.000654,"types":{"look":{"p50":13.84,"p95":28.79,"p99":41.94,"errors":0.009073,"requests":1543},"draw":{"p50":14.39,"p95":28.22,"p99":37.98,"errors":0.3685,"requests":1547}},"parts":{"lucia":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"teo":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"qm":{"busy":0.002087,"queue":0,"drops":0,"rps":19.15,"cost":140},"cm":{"busy":0.001851,"queue":0,"drops":0,"rps":19.48,"cost":140},"da":{"busy":0.001407,"queue":0,"drops":0,"rps":21.74,"cost":260},"dc":{"busy":0.000639,"queue":0,"drops":0,"rps":9.588,"cost":260}},"window":{"errors":0.2537,"p95":41.94,"rps":37.82,"parts":{"lucia":{"busy":0,"queue":0,"drops":0},"teo":{"busy":0,"queue":0,"drops":0},"qm":{"busy":0.002013,"queue":0,"drops":0},"cm":{"busy":0.001622,"queue":0,"drops":0},"da":{"busy":0.001202,"queue":0,"drops":0},"dc":{"busy":0.0006532,"queue":0,"drops":0}}}}
+    },
+    "pay": {
+      "design": {"parts":{"lucia":"client:web","teo":"client:web","qm":"app:go instances=2","cm":"app:go instances=2","da":"sql:postgresql failover_s=5 split_failover=auto","dc":"sql:postgresql failover_s=5 split_failover=auto"},"wires":["lucia>qm:http","teo>cm:http","qm>da:query","cm>da:query","da>dc:replicate"],"groups":[{"id":"quito","kind":"az","label":"quito","position":{"x":0,"y":0},"size":{"w":900,"h":100},"parent_id":null,"parts":["lucia","qm","da"]},{"id":"cuenca","kind":"az","label":"cuenca","position":{"x":0,"y":200},"size":{"w":900,"h":100},"parent_id":null,"parts":["teo","cm","dc"]}]},
+      "window": [30,80],
+      "traffic": "minute",
+      "result": {"p50":14.11,"p95":28.22,"p99":41.11,"errors":0.03139,"rps":37.41,"cost":800,"stale_rate":0.001308,"conflicts":487,"types":{"look":{"p50":13.84,"p95":28.22,"p99":41.94,"errors":0.009073,"requests":1543},"draw":{"p50":14.11,"p95":27.67,"p99":37.98,"errors":0.05365,"requests":1547}},"parts":{"lucia":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"teo":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"qm":{"busy":0.002087,"queue":0,"drops":0,"rps":19.15,"cost":140},"cm":{"busy":0.002131,"queue":0,"drops":0,"rps":19.48,"cost":140},"da":{"busy":0.001407,"queue":0,"drops":0,"rps":21.74,"cost":260},"dc":{"busy":0.00104,"queue":0,"drops":0,"rps":15.68,"cost":260}},"window":{"errors":0,"p95":41.94,"rps":37.82,"parts":{"lucia":{"busy":0,"queue":0,"drops":0},"teo":{"busy":0,"queue":0,"drops":0},"qm":{"busy":0.002013,"queue":0,"drops":0},"cm":{"busy":0.002065,"queue":0,"drops":0},"da":{"busy":0.001202,"queue":0,"drops":0},"dc":{"busy":0.001288,"queue":0,"drops":0}}}}
+    }
+  }
+}

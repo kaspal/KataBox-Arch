@@ -1,0 +1,19 @@
+{
+  "about": "Machines in supermarkets take back empty bottles: 200 bottles a second in the whole country. A program adds each one to the balance of the person who brought it. It writes down every 10 s how far it has read. At second 50 of 120 it stops and starts again 10 s later. The balance either adds everything it is told, or it remembers the number of each bottle.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "bottles": {"peak_rps":200,"duration_s":120,"request_types":[{"id":"bottle","share":1,"route":["compute","broker","worker:streamproc","datastore:write:sql"],"key_space":2000000,"measure":"completion"}],"chaos":[{"kill":{"kind":"streamproc","at":50,"for":10}}]}
+  },
+  "runs": {
+    "add": {
+      "design": {"parts":{"machines":"client:iot_device","app":"app:go instances=2","log":"stream:kafka partitions=48 session_timeout_s=10","sum":"streamproc:flink instances=12 checkpoint_s=10","balance":"sql:postgresql"},"wires":["machines>app:http","app>log:publish","log>sum:consume","sum>balance:query"]},
+      "traffic": "bottles",
+      "result": {"p50":15.89,"p95":4316,"p99":8803,"errors":0,"rps":199.4,"cost":1393,"retried":2,"duplicates":1945,"done":{"p50":15.89,"p95":4316,"p99":8803},"parts":{"machines":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.009255,"queue":0,"drops":0,"rps":199.4,"cost":140},"log":{"busy":0,"queue":2034,"drops":0,"rps":199.4,"cost":153},"sum":{"busy":0.037,"queue":0,"drops":0,"rps":199.4,"cost":840},"balance":{"busy":0.01286,"queue":0,"drops":0,"rps":199.4,"cost":260}}}
+    },
+    "tick": {
+      "design": {"parts":{"machines":"client:iot_device","app":"app:go instances=2","log":"stream:kafka partitions=48 session_timeout_s=10","sum":"streamproc:flink instances=12 checkpoint_s=10","balance":"sql:postgresql dedup=true"},"wires":["machines>app:http","app>log:publish","log>sum:consume","sum>balance:query"]},
+      "traffic": "bottles",
+      "result": {"p50":15.89,"p95":4316,"p99":8803,"errors":0,"rps":199.4,"cost":1393,"retried":2,"done":{"p50":15.89,"p95":4316,"p99":8803},"parts":{"machines":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.009255,"queue":0,"drops":0,"rps":199.4,"cost":140},"log":{"busy":0,"queue":2034,"drops":0,"rps":199.4,"cost":153},"sum":{"busy":0.037,"queue":0,"drops":0,"rps":199.4,"cost":840},"balance":{"busy":0.01286,"queue":0,"drops":0,"rps":199.4,"cost":260}}}
+    }
+  }
+}

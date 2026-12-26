@@ -1,0 +1,181 @@
+{
+ "version": 1,
+ "kind": "fix",
+ "module": "splitting-the-work",
+ "title": {
+  "en": "The receipt behind the tulips",
+  "es": "El recibo detrás de los tulipanes"
+ },
+ "line": {
+  "en": "Storage is well again, and everybody still waits",
+  "es": "El almacén ya va bien, y todos siguen esperando"
+ },
+ "notes": "Arch's outage backlog-recovery. ",
+ "given": {
+  "6": "2 servers and 4 more",
+  "2": "workers in the run"
+ },
+ "ask": {
+  "scene": "trouble",
+  "body": {
+   "en": "Receipts and thousands of tulip photos share one line. Storage was slow for 20 s. It is fine again, but new receipts are still very late. What do you do?",
+   "es": "Los recibos y miles de fotos de tulipanes comparten cola. El almacén fue lento 20 s. Ya va bien, pero los recibos siguen llegando muy tarde. ¿Qué haces?"
+  },
+  "metrics": [
+   {
+    "label": {
+     "en": "Slow receipts",
+     "es": "Recibos lentos"
+    },
+    "from": "before.confirm.p95",
+    "tone": "bad"
+   },
+   {
+    "label": {
+     "en": "Later on",
+     "es": "Después"
+    },
+    "from": "before.window.p95",
+    "tone": "bad"
+   },
+   {
+    "label": {
+     "en": "Cost a month",
+     "es": "Coste al mes"
+    },
+    "from": "before.cost",
+    "tone": "note"
+   }
+  ]
+ },
+ "options": [
+  {
+   "t": {
+    "en": "Take on a third worker",
+    "es": "Poner un tercer trabajador"
+   },
+   "scene": "worker",
+   "verdict": "helps",
+   "metrics": [
+    {
+     "label": {
+      "en": "Slow receipts",
+      "es": "Recibos lentos"
+     },
+     "from": "worker.confirm.p95",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Later on",
+      "es": "Después"
+     },
+     "from": "worker.window.p95",
+     "tone": "warn"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "worker.cost",
+     "tone": "note"
+    }
+   ],
+   "after": {
+    "en": "The pile shrinks faster, so it is over sooner. But as long as there is a pile, each receipt waits behind all the tulips in it.",
+    "es": "El montón baja más rápido y todo acaba antes. Pero mientras haya montón, cada recibo espera detrás de todos los tulipanes."
+   }
+  },
+  {
+   "t": {
+    "en": "Add four more shop servers",
+    "es": "Añadir cuatro servidores a la tienda"
+   },
+   "scene": "servers",
+   "verdict": "same",
+   "metrics": [
+    {
+     "label": {
+      "en": "Slow receipts",
+      "es": "Recibos lentos"
+     },
+     "from": "servers.confirm.p95",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Later on",
+      "es": "Después"
+     },
+     "from": "servers.window.p95",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "servers.cost",
+     "tone": "bad"
+    }
+   ],
+   "after": {
+    "en": "They put work in the line, they do not take it out. The line is as long as before, and the month costs more.",
+    "es": "Los servidores meten trabajo en la cola, no lo sacan. La cola es igual de larga, y el mes cuesta más."
+   }
+  },
+  {
+   "t": {
+    "en": "Let receipts go first",
+    "es": "Dejar pasar antes los recibos"
+   },
+   "scene": "first",
+   "verdict": "fixed",
+   "metrics": [
+    {
+     "label": {
+      "en": "Slow receipts",
+      "es": "Recibos lentos"
+     },
+     "from": "first.confirm.p95",
+     "tone": "warn"
+    },
+    {
+     "label": {
+      "en": "Later on",
+      "es": "Después"
+     },
+     "from": "first.window.p95",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "first.cost",
+     "tone": "note"
+    }
+   ],
+   "after": {
+    "en": "Receipts overtake the photos. While storage was slow they were late too, but now each one is done at once. For the tulips nobody is waiting.",
+    "es": "Los recibos adelantan a las fotos. Con el almacén lento también tardaban, pero ahora salen enseguida. A los tulipanes no los espera nadie."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "queues",
+   "backpressure"
+  ],
+  "practice": [
+   "unbounded-queue",
+   "catching-up"
+  ],
+  "parts": [
+   "queue",
+   "worker"
+  ]
+ }
+}

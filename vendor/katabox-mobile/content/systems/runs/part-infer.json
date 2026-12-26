@@ -1,0 +1,23 @@
+{
+  "about": "The app of a garden centre: describe your sick plant and get an answer. 5 questions a second; a question has about 800 tokens, an answer about 300. In the other runs the provider cuts the limit to 50,000 tokens a minute, from second 20 to 60. Alone, or with a second provider and new tries.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "calm": {
+      "design": "concepts/infer/one-provider",
+      "traffic": "problems/ai-chatbot#normal",
+      "result": {"p50":4148,"p95":7513,"p99":9159,"errors":0,"rps":4.7,"cost":62550,"first_token":{"p50":1264,"p95":1452,"p99":1541},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":2.608e-7,"queue":0,"drops":0,"rps":4.7,"cost":25},"app":{"busy":0.1567,"queue":0,"drops":0,"rps":4.7,"cost":140},"claude":{"busy":0.002002,"queue":0,"drops":0,"rps":4.7,"cost":62390}}}
+    },
+    "cut": {
+      "design": "concepts/infer/one-provider",
+      "window": [20,60],
+      "traffic": "problems/ai-chatbot#rate-cut",
+      "result": {"p50":4316,"p95":7366,"p99":8631,"errors":0.2826,"rps":3.611,"cost":47860,"rate_limited":128,"first_token":{"p50":1264,"p95":1424,"p99":1481},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":2.771e-7,"queue":0,"drops":0,"rps":5.033,"cost":25},"app":{"busy":0.1222,"queue":0,"drops":0,"rps":5.033,"cost":140},"claude":{"busy":0.001554,"queue":0,"drops":0,"rps":3.611,"cost":47690}},"window":{"errors":0.574,"p95":9342,"rps":5.075,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":2.751e-7,"queue":0,"drops":0},"app":{"busy":0.07699,"queue":0,"drops":0},"claude":{"busy":0.0009662,"queue":0,"drops":0}}}}
+    },
+    "second": {
+      "design": "concepts/infer/two-providers",
+      "window": [20,60],
+      "traffic": "problems/ai-chatbot#rate-cut",
+      "result": {"p50":4316,"p95":7366,"p99":8631,"errors":0.006623,"rps":5,"cost":66620,"retried":53,"rate_limited":56,"first_token":{"p50":1264,"p95":1481,"p99":1842},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":3.07e-7,"queue":0,"drops":0,"rps":5.622,"cost":25},"app":{"busy":0.1724,"queue":0,"drops":0,"rps":5.622,"cost":140},"claude":{"busy":0.00097,"queue":0,"drops":0,"rps":2.189,"cost":29130},"bedrock":{"busy":0.00123,"queue":0,"drops":0,"rps":2.811,"cost":37320}},"window":{"errors":0.01508,"p95":9342,"rps":5.075,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":3.431e-7,"queue":0,"drops":0},"app":{"busy":0.18,"queue":0,"drops":0},"claude":{"busy":0.0008827,"queue":0,"drops":0},"bedrock":{"busy":0.00141,"queue":0,"drops":0}}}}
+    }
+  }
+}

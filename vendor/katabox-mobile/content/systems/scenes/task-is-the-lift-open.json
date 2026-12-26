@@ -1,0 +1,218 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    0
+   ],
+   "people": 9,
+   "name": {
+    "en": "Skiers",
+    "es": "Esquiadores"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.7,
+    3.7
+   ],
+   "name": {
+    "en": "2 servers",
+    "es": "2 servidores"
+   }
+  },
+  "gap": {
+   "kind": "slot",
+   "at": [
+    3.7,
+    0
+   ],
+   "tap": false,
+   "name": {
+    "en": "Empty place",
+    "es": "Hueco"
+   }
+  },
+  "ws": {
+   "kind": "ws",
+   "at": [
+    3.7,
+    0
+   ]
+  },
+  "lb": {
+   "kind": "lb",
+   "at": [
+    3.7,
+    0
+   ]
+  },
+  "more": {
+   "kind": "app",
+   "at": [
+    3.7,
+    0
+   ],
+   "name": {
+    "en": "2 more",
+    "es": "2 más"
+   }
+  }
+ },
+ "wires": {
+  "users-gap": [],
+  "gap-app": [],
+  "users-ws": [],
+  "ws-app": [],
+  "users-lb": [],
+  "lb-app": [],
+  "users-more": [],
+  "users-app": [
+   [
+    0,
+    3.7
+   ]
+  ]
+ },
+ "states": {
+  "ask": {
+   "show": [
+    "users",
+    "gap",
+    "app"
+   ],
+   "wires": [
+    "users-gap",
+    "gap-app"
+   ],
+   "parts": {
+    "app": "hot"
+   },
+   "flows": [
+    "users-gap 20000 ask",
+    "gap-app 10800",
+    "gap-app 9200 fail"
+   ],
+   "queues": {
+    "app": 7
+   },
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "no. no. no. no.",
+      "es": "no. no. no. no."
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "ws": {
+   "show": [
+    "users",
+    "ws",
+    "app"
+   ],
+   "wires": [
+    "users-ws",
+    "ws-app"
+   ],
+   "parts": {
+    "ws": "new"
+   },
+   "flows": [
+    "users-ws 4000 copy back",
+    "ws-app 20 back copy"
+   ],
+   "calls": [
+    {
+     "at": "ws",
+     "t": {
+      "en": "the lift stopped",
+      "es": "ha parado uno"
+     },
+     "c": "ok"
+    },
+    {
+     "at": "app",
+     "t": {
+      "en": "quiet",
+      "es": "tranquilo"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "lb": {
+   "show": [
+    "users",
+    "lb",
+    "app"
+   ],
+   "wires": [
+    "users-lb",
+    "lb-app"
+   ],
+   "parts": {
+    "lb": "new",
+    "app": "hot"
+   },
+   "flows": [
+    "users-lb 20000 ask",
+    "lb-app 10800",
+    "lb-app 9200 fail"
+   ],
+   "queues": {
+    "app": 7
+   },
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "still full",
+      "es": "sigue lleno"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "more": {
+   "show": [
+    "users",
+    "more",
+    "app"
+   ],
+   "wires": [
+    "users-more",
+    "users-app"
+   ],
+   "parts": {
+    "more": "new"
+   },
+   "flows": [
+    "users-more 10000",
+    "users-app 10000"
+   ],
+   "calls": [
+    {
+     "at": "more",
+     "t": {
+      "en": "no change",
+      "es": "sin cambios"
+     },
+     "c": "warn"
+    },
+    {
+     "at": "app",
+     "t": {
+      "en": "no change",
+      "es": "sin cambios"
+     },
+     "c": "warn"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+  "about": "A chat app. 60,000 phones keep a line open, 30,000 on each of two servers. Each server can send 50,000 messages a second down its lines. People write 1,000 messages a second, and each is saved before the writer gets a tick. Then all 60,000 are in one club chat: with 4 messages a second every phone gets 4 a second, or 1 bundle a second.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "evening": {"peak_rps":1000,"duration_s":60,"request_types":[{"id":"phones","share":0,"kind":"connection","route":["edge"],"connected":60000,"push_rps":0.02},{"id":"message","share":1,"route":["edge:ws","compute","datastore:write"],"key_space":1000000}]}
+  },
+  "runs": {
+    "evening": {
+      "design": {"parts":{"client":"client:mobile","lb":"lb:aws_nlb","a":"ws:socket_io instances=1 msgs_per_s=50000","b":"ws:socket_io instances=1 msgs_per_s=50000","chat":"app:go instances=2","db":"sql:postgresql"},"wires":["client>lb:ws","lb>a:ws","lb>b:ws","a>chat:http","b>chat:http","chat>db:query"]},
+      "traffic": "evening",
+      "result": {"p50":0.9935,"p95":25.56,"p99":35.09,"errors":0,"rps":995.6,"cost":565,"connected_min":1,"types":{"phones":{"p50":0.9935,"p95":0.9935,"p99":0.9935,"errors":0,"requests":0},"message":{"p50":16.53,"p95":29.95,"p99":39.52,"errors":0,"requests":59740}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00002221,"queue":0,"drops":0,"rps":995.6,"cost":25},"a":{"busy":0.00002796,"queue":0,"drops":0,"rps":497.8,"cost":70},"b":{"busy":0.00002777,"queue":0,"drops":0,"rps":497.8,"cost":70},"chat":{"busy":0.1062,"queue":0,"drops":0,"rps":995.6,"cost":140},"db":{"busy":0.06434,"queue":0,"drops":0,"rps":995.6,"cost":260}}}
+    },
+    "club": {
+      "design": {"parts":{"client":"client:mobile","lb":"lb:aws_nlb","a":"ws:socket_io instances=1 msgs_per_s=50000","b":"ws:socket_io instances=1 msgs_per_s=50000","chat":"app:go instances=2","db":"sql:postgresql"},"wires":["client>lb:ws","lb>a:ws","lb>b:ws","a>chat:http","b>chat:http","chat>db:query"]},
+      "traffic": {"use":"evening","request_types":[{"id":"phones","share":0,"kind":"connection","route":["edge"],"connected":60000,"push_rps":4},{"id":"message","share":1,"route":["edge:ws","compute","datastore:write"],"key_space":1000000}]},
+      "result": {"p50":42080,"p95":79300,"p99":82500,"errors":0,"rps":995.6,"cost":565,"connected_min":1,"types":{"phones":{"p50":42080,"p95":79300,"p99":82500,"errors":0,"requests":0},"message":{"p50":16.53,"p95":29.95,"p99":39.52,"errors":0,"requests":59740}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00002221,"queue":0,"drops":0,"rps":995.6,"cost":25},"a":{"busy":0.00002796,"queue":0,"drops":0,"rps":497.8,"cost":70},"b":{"busy":0.00002777,"queue":0,"drops":0,"rps":497.8,"cost":70},"chat":{"busy":0.1062,"queue":0,"drops":0,"rps":995.6,"cost":140},"db":{"busy":0.06434,"queue":0,"drops":0,"rps":995.6,"cost":260}}}
+    },
+    "bundle": {
+      "design": {"parts":{"client":"client:mobile","lb":"lb:aws_nlb","a":"ws:socket_io instances=1 msgs_per_s=50000","b":"ws:socket_io instances=1 msgs_per_s=50000","chat":"app:go instances=2","db":"sql:postgresql"},"wires":["client>lb:ws","lb>a:ws","lb>b:ws","a>chat:http","b>chat:http","chat>db:query"]},
+      "traffic": {"use":"evening","request_types":[{"id":"phones","share":0,"kind":"connection","route":["edge"],"connected":60000,"push_rps":1},{"id":"message","share":1,"route":["edge:ws","compute","datastore:write"],"key_space":1000000}]},
+      "result": {"p50":0.9935,"p95":0.9935,"p99":14.98,"errors":0,"rps":995.6,"cost":565,"connected_min":1,"types":{"phones":{"p50":0.9935,"p95":0.9935,"p99":0.9935,"errors":0,"requests":0},"message":{"p50":16.53,"p95":29.95,"p99":39.52,"errors":0,"requests":59740}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00002221,"queue":0,"drops":0,"rps":995.6,"cost":25},"a":{"busy":0.00002796,"queue":0,"drops":0,"rps":497.8,"cost":70},"b":{"busy":0.00002777,"queue":0,"drops":0,"rps":497.8,"cost":70},"chat":{"busy":0.1062,"queue":0,"drops":0,"rps":995.6,"cost":140},"db":{"busy":0.06434,"queue":0,"drops":0,"rps":995.6,"cost":260}}}
+    }
+  }
+}

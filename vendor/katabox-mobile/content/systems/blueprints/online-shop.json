@@ -1,0 +1,305 @@
+{
+ "version": 1,
+ "title": {
+  "en": "An online shop",
+  "es": "Una tienda en línea"
+ },
+ "line": {
+  "en": "Board games before Christmas, paid by card",
+  "es": "Juegos de mesa en Navidad, pagados con tarjeta"
+ },
+ "facts": {
+  "wanted": {
+   "sum": "30 * 64",
+   "as": "exact"
+  },
+  "fits": {
+   "arch": "content/problems/shopping-cart/statement.md",
+   "quote": "PostgreSQL accepts at most 1,700 connections",
+   "v": 1700,
+   "as": "exact"
+  }
+ },
+ "given": {
+  "4": "databases in the run s5 (shards)",
+  "6": "balancer, 2 servers, database, queue, payment worker",
+  "62": "balancer, 30 servers, cache, pool, 4 databases, 4 copies, queue, 20 payment workers",
+  "400": "connections of the pool in the run s5 (pool_size)"
+ },
+ "notes": "The bank is not counted as a machine. Costs take the busiest hour's traffic for the whole month, as in the other blueprints.",
+ "sizes": [
+  {
+   "at": "100",
+   "scene": "one",
+   "title": {
+    "en": "One machine sells everything",
+    "es": "Una máquina lo vende todo"
+   },
+   "body": {
+    "en": "A hundred people browse Vera's board games, and a few buy one. Pages, stock and orders live on one machine. Only the bank is somewhere else.",
+    "es": "Cien personas miran los juegos de mesa de Vera, y alguna compra. Páginas, existencias y pedidos viven en una sola máquina. Solo el banco está en otra parte."
+   },
+   "tip": {
+    "en": "Leave card numbers to the bank. What you do not store, nobody can steal from you.",
+    "es": "Deja los números de tarjeta al banco. Lo que no guardas, nadie te lo puede robar."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "14 / min",
+      "es": "14 / min"
+     },
+     "source": "sum: 100 people x 20 pages x 10 / 1440 minutes"
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "1",
+      "es": "1"
+     },
+     "source": "counted in the design: one server"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s1.cost",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "at": "10K",
+   "scene": "two",
+   "title": {
+    "en": "The orders move to a database",
+    "es": "Los pedidos van a una base de datos"
+   },
+   "body": {
+    "en": "The machine is hardly busy. But an order takes a game off the stock and writes down who bought it: both or neither. A database promises that.",
+    "es": "La máquina apenas trabaja. Pero un pedido resta un juego de las existencias y anota quién lo compró: las dos cosas o ninguna. Eso lo garantiza una base de datos."
+   },
+   "tip": {
+    "en": "What can wait: a cache, a queue and more servers. The database is {s2.db.busy} busy.",
+    "es": "Lo que puede esperar: caché, cola y más servidores. La base está ocupada al {s2.db.busy}."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s2.rps} / s",
+      "es": "{s2.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "2",
+      "es": "2"
+     },
+     "source": "counted in the design: server, database"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s2.cost",
+     "tone": "note"
+    }
+   ],
+   "why": "One machine is only 3% busy at this size. The reason is that an order must be written completely or not at all."
+  },
+  {
+   "at": "100K",
+   "scene": "line",
+   "title": {
+    "en": "The bank has a bad day",
+    "es": "El banco tiene un mal día"
+   },
+   "body": {
+    "en": "All is well until the bank takes 3 s longer. Then the server only waits, and {slow3.window.errors} of requests fail. Now payments wait in a queue for a worker, and the shop goes on selling.",
+    "es": "Todo va bien hasta que el banco tarda 3 s más. El servidor solo espera y falla el {slow3.window.errors} de las peticiones. Ahora los pagos esperan en una cola a un worker, y la tienda sigue vendiendo."
+   },
+   "tip": {
+    "en": "Tell the buyer “order received”, not “paid”. The bank can still say no.",
+    "es": "Di «pedido recibido», no «pagado». El banco todavía puede decir que no."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s3.rps} / s",
+      "es": "{s3.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "6",
+      "es": "6"
+     },
+     "source": "counted in the design: balancer, 2 servers, database, queue, payment worker"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s3.cost",
+     "tone": "note"
+    }
+   ],
+   "why": "On a normal day the old design holds. It fails when the bank is slow (run slow3); the new one does not (kept3)."
+  },
+  {
+   "at": "1M",
+   "scene": "cached",
+   "title": {
+    "en": "The same games, over and over",
+    "es": "Los mismos juegos, una y otra vez"
+   },
+   "body": {
+    "en": "The database is full, and {old4.errors} of requests fail. Most of them ask for the same few games. A cache answers those, and the database drops to {s4.db.busy}. A copy of it stands ready.",
+    "es": "La base de datos está llena y falla el {old4.errors} de las peticiones. Casi todas piden los mismos juegos. Una caché los responde y la base baja al {s4.db.busy}. Tiene una copia preparada."
+   },
+   "tip": {
+    "en": "A page may offer a game that has just sold out. So the order checks the real stock again.",
+    "es": "Una página puede ofrecer un juego recién agotado. Por eso el pedido mira otra vez las existencias."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s4.rps} / s",
+      "es": "{s4.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "10",
+      "es": "10"
+     },
+     "source": "counted in the design: balancer, 3 servers, cache, 2 databases, queue, 2 payment workers"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s4.cost",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "at": "10M",
+   "scene": "pooled",
+   "title": {
+    "en": "Many servers, one narrow door",
+    "es": "Una puerta demasiado estrecha"
+   },
+   "body": {
+    "en": "Three servers lose {old5.errors} of requests. Thirty are enough, but want {wanted} connections where a database takes {fits}. A pool lets them share 400. Orders are split over 4 databases.",
+    "es": "Con tres servidores falla el {old5.errors}. Treinta bastan, pero piden {wanted} conexiones y una base acepta {fits}. Con un pool comparten 400. Los pedidos se reparten en 4 bases."
+   },
+   "tip": {
+    "en": "More servers alone are a trap: without the pool, {nopool5.order.errors} of the orders fail.",
+    "es": "Poner solo más servidores es una trampa: sin el pool falla el {nopool5.order.errors} de los pedidos."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s5.rps} / s",
+      "es": "{s5.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "62",
+      "es": "62"
+     },
+     "source": "counted in the design: balancer, 30 servers, cache, pool, 4 databases and their 4 copies, queue, 20 payment workers"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s5.cost",
+     "tone": "note"
+    }
+   ]
+  }
+ ],
+ "links": {
+  "lessons": [
+   "transactions",
+   "queues",
+   "caching",
+   "connection-pools"
+  ],
+  "practice": [
+   "pool-exhaustion",
+   "sync-email",
+   "cache-no-ttl"
+  ],
+  "parts": [
+   "queue",
+   "dbproxy",
+   "cache",
+   "external"
+  ],
+  "guides": [
+   "cache-or-cdn"
+  ],
+  "topics": [
+   "queue-ring-buffer"
+  ]
+ }
+}

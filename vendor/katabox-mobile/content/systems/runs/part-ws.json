@@ -1,0 +1,26 @@
+{
+  "about": "An auction on the phone with 40,000 bidders. Asking every 2 s makes 20,000 requests a second for 4 servers. With open lines, two gateways hold 20,000 each. At second 20 one of them dies, and each phone waits a random time of up to 20 s before it calls again.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "ask": {"peak_rps":20000,"duration_s":30,"request_types":[{"id":"ask","share":1,"route":["compute","cache?","datastore"],"key_space":300,"key_skew":{"zipf":1}}]},
+    "lines": {"peak_rps":200,"duration_s":60,"request_types":[{"id":"bidders","share":0,"kind":"connection","route":["edge"],"connected":40000,"push_rps":0.1},{"id":"bid","share":1,"route":["edge?","compute"]}]}
+  },
+  "runs": {
+    "ask": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=4","cache":"cache:redis ttl_s=2","db":"sql:postgresql"},"wires":["users>app:http","app>cache:query","app>db:query"]},
+      "traffic": "ask",
+      "result": {"p50":7.791,"p95":16.86,"p99":24.09,"errors":0,"rps":20030,"cost":564.4,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.5828,"queue":8,"drops":0,"rps":20030,"cost":280},"cache":{"busy":0.2215,"queue":20,"drops":0,"rps":20030,"cost":24.4},"db":{"busy":0.03967,"queue":0,"drops":0,"rps":615.3,"cost":260}}}
+    },
+    "open": {
+      "design": {"parts":{"users":"client:mobile reconnect_jitter_s=20","lb":"lb:nginx","a":"ws:socket_io instances=1","b":"ws:socket_io instances=1","app":"app:go instances=1"},"wires":["users>lb:ws","lb>a:ws","lb>b:ws","users>app:http"]},
+      "traffic": "lines",
+      "result": {"p50":0.9935,"p95":0.9935,"p99":9.497,"errors":0,"rps":199.2,"cost":235,"connected_min":1,"types":{"bidders":{"p50":0.9935,"p95":0.9935,"p99":0.9935,"errors":0,"requests":0},"bid":{"p50":6.391,"p95":14.98,"p99":21.82,"errors":0,"requests":11950}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":25},"a":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":70},"b":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":70},"app":{"busy":0.01863,"queue":0,"drops":0,"rps":199.2,"cost":70}}}
+    },
+    "dies": {
+      "design": {"parts":{"users":"client:mobile reconnect_jitter_s=20","lb":"lb:nginx","a":"ws:socket_io instances=1","b":"ws:socket_io instances=1","app":"app:go instances=1"},"wires":["users>lb:ws","lb>a:ws","lb>b:ws","users>app:http"]},
+      "window": [45,60],
+      "traffic": {"use":"lines","chaos":[{"kill":{"id":"a","at":20}}]},
+      "result": {"p50":0.9935,"p95":3.011,"p99":9.687,"errors":0,"rps":532.6,"cost":235,"connected_min":0.5025,"types":{"bidders":{"p50":0.9935,"p95":0.9935,"p99":0.9935,"errors":0,"requests":20000},"bid":{"p50":6.391,"p95":14.98,"p99":21.82,"errors":0,"requests":11950}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":25},"a":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":70},"b":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":70},"app":{"busy":0.01863,"queue":0,"drops":0,"rps":199.2,"cost":70}},"window":{"errors":0,"p95":0.9935,"rps":197.1,"parts":{"users":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0,"queue":0,"drops":0},"a":{"busy":0,"queue":0,"drops":0},"b":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.01853,"queue":0,"drops":0}}}}
+    }
+  }
+}

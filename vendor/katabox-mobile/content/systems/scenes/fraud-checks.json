@@ -1,0 +1,43 @@
+{
+  "parts": {
+    "till": { "kind": "client", "at": [0, 1.7], "name": { "en": "Shoe shop", "es": "Zapatería" } },
+    "selma": { "kind": "client", "at": [0, 5.7], "name": { "en": "Selma's phone", "es": "Móvil de Selma" } },
+    "app": { "kind": "app", "at": [3.9, 3.7], "name": { "en": "Card check", "es": "Control" } },
+    "model": { "kind": "infer", "at": [3.9, 0], "name": { "en": "Model", "es": "Modelo" } },
+    "rules": { "kind": "config", "at": [7.7, 0], "name": { "en": "Simple rules", "es": "Reglas simples" } },
+    "next": { "kind": "infer", "at": [7.7, 0], "name": { "en": "New model", "es": "Modelo nuevo" } },
+    "habits": { "kind": "cache", "gl": "notes", "at": [7.7, 3.7], "name": { "en": "Habits", "es": "Hábitos" } },
+    "adder": { "kind": "streamproc", "at": [7.7, 7.4], "name": { "en": "Counts along", "es": "Va contando" } },
+    "events": { "kind": "stream", "at": [3.9, 7.4], "name": { "en": "Purchases", "es": "Compras" } }
+  },
+  "wires": { "till-app": [[1.95, 1.7], [1.95, 3.7]], "selma-app": [[1.95, 5.7], [1.95, 3.7]], "app-model": [], "app-rules": [[5.8, 3.7], [5.8, 0]], "app-next": [[5.8, 3.7], [5.8, 0]], "app-habits": [], "app-events": [], "events-adder": [], "adder-habits": [] },
+  "states": {
+    "till": { "show": ["till", "app"], "wires": ["till-app"], "parts": { "till": { "gl": "card", "people": 1 } },
+      "flows": ["till-app 60 ask"],
+      "calls": [{ "at": "app", "t": { "en": "yes or no?", "es": "¿sí o no?" }, "c": "note" }, { "at": "till", "t": { "en": "shoes, 80", "es": "zapatos, 80" }, "c": "note" }] },
+    "habits": { "show": ["till", "app", "model", "habits"], "wires": ["till-app", "app-model", "app-habits"], "parts": { "till": { "gl": "card", "people": 1 }, "model": "new", "habits": "new" },
+      "flows": [{ "trip": ["till", "app", "habits", "app", "model", "app", "till"], "stay": { "habits": 0.5, "model": 0.9, "app": 0.15 } }],
+      "calls": [{ "at": "habits", "t": { "en": "never this far", "es": "nunca tan lejos" }, "c": "note" }, { "at": "model", "t": { "en": "62 of 100", "es": "62 de 100" }, "c": "warn" }] },
+    "ask": { "show": ["till", "app", "model", "habits"], "wires": ["till-app", "app-model", "app-habits"], "parts": { "till": { "people": 9, "name": { "en": "100,000 payments", "es": "100 000 pagos" } } },
+      "flows": ["till-app 3000", "app-model 1800", "app-habits 1800"],
+      "calls": [{ "at": "till", "t": { "en": "100 are thieves", "es": "100 son robos" }, "c": "note" }, { "at": "model", "t": { "en": "finds 90 of them", "es": "halla 90" }, "c": "note" }] },
+    "stopped": { "show": ["till", "app", "model", "habits"], "wires": ["till-app", "app-model", "app-habits"], "parts": { "till": { "people": 9, "name": { "en": "All the stopped", "es": "Todo lo parado" } } },
+      "flows": ["till-app 60", "till-app 1000 fail", "app-model 1800", "app-habits 1800"],
+      "calls": [{ "at": "till", "t": { "en": "{honest} are honest", "es": "{honest} honrados" }, "c": "bad" }, { "at": "model", "t": { "en": "90 real thieves", "es": "90 robos de verdad" }, "c": "ok" }] },
+    "phone": { "show": ["till", "selma", "app", "model", "habits"], "wires": ["till-app", "selma-app", "app-model", "app-habits"], "parts": { "till": { "gl": "card", "people": 1 }, "selma": { "mood": "new", "gl": "phone", "people": 1 }, "model": "faint", "habits": "faint" },
+      "flows": [{ "trip": ["till", "app", "selma", "app", "till"], "stay": { "app": 0.3, "selma": 1.2 } }],
+      "calls": [{ "at": "selma", "t": { "en": "yes, that is me", "es": "sí, soy yo" }, "c": "ok" }] },
+    "loop": { "show": ["till", "app", "model", "habits", "events", "adder"], "wires": ["till-app", "app-model", "app-habits", "app-events", "events-adder", "adder-habits"], "parts": { "till": { "people": 2, "name": { "en": "Two shops", "es": "Dos tiendas" } }, "events": "new", "adder": "new" },
+      "flows": ["till-app 60", "app-habits 60", "app-model 60", "app-events 400 copy yellow", "events-adder 400 copy yellow", "adder-habits 400 copy yellow"],
+      "calls": [{ "at": "habits", "t": { "en": "6 in a minute", "es": "6 en un minuto" }, "c": "bad" }] },
+    "late": { "show": ["till", "app", "model", "habits", "events", "adder"], "wires": ["till-app", "app-model", "app-habits", "app-events", "events-adder", "adder-habits"], "parts": { "till": { "people": 9, "name": { "en": "Shops", "es": "Tiendas" } }, "app": "hot", "model": "hot" },
+      "flows": ["till-app 2400", "till-app 600 fail", "app-model 1600 slow", "app-habits 1600"], "queues": { "app": 6, "model": 5 },
+      "calls": [{ "at": "model", "t": { "en": "80 ms later", "es": "80 ms más tarde" }, "c": "bad" }] },
+    "limit": { "show": ["till", "app", "model", "rules", "habits", "events", "adder"], "wires": ["till-app", "app-model", "app-rules", "app-habits", "app-events", "events-adder", "adder-habits"], "parts": { "till": { "people": 9, "name": { "en": "Shops", "es": "Tiendas" } }, "model": "hot", "rules": "new" },
+      "flows": ["till-app 3000", "app-model 1500 slow", "app-rules 1500", "app-habits 1800"],
+      "calls": [{ "at": "app", "t": { "en": "I wait 40 ms", "es": "espero 40 ms" }, "c": "ok" }, { "at": "model", "t": { "en": "too late", "es": "llega tarde" }, "c": "bad" }] },
+    "learn": { "show": ["till", "app", "model", "next", "habits", "events", "adder"], "wires": ["till-app", "app-model", "app-next dash", "app-habits", "app-events", "events-adder", "adder-habits"], "parts": { "till": { "people": 9, "name": { "en": "Shops", "es": "Tiendas" } }, "next": "new" },
+      "flows": ["till-app 3000", "app-model 1800", "app-next 1800 copy", "app-habits 1800"],
+      "calls": [{ "at": "model", "t": { "en": "I decide", "es": "decido yo" }, "c": "ok" }, { "at": "next", "t": { "en": "I only watch", "es": "yo solo miro" }, "c": "note" }] }
+  }
+}

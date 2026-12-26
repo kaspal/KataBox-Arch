@@ -1,0 +1,25 @@
+{
+  "about": "Sensors along the motorways notice every car: 5,000 a second. A program counts the cars per stretch in windows of 30 s or 10 s, and waits 5 s more for late reports. It has 12 hands. On the first day of the holidays 15,000 cars a second pass for 40 s.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "cars": {"peak_rps":5000,"duration_s":90,"request_types":[{"id":"car","share":1,"route":["edge?","compute","broker","worker:streamproc"],"key_space":20000,"measure":"completion","event_delay":{"median_ms":300,"p99_ms":3000}}]}
+  },
+  "runs": {
+    "thirty": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=4","log":"stream:kafka partitions=12","flink":"streamproc:flink instances=3 concurrency=4 window=tumbling window_s=30 watermark_s=5","out":"tsdb:timescaledb"},"wires":["users>app:http","app>log:publish","log>flink:consume","flink>out:query"]},
+      "traffic": "cars",
+      "result": {"p50":19830,"p95":33180,"p99":34520,"errors":0,"rps":5002,"cost":827,"late_rate":0.00009107,"done":{"p50":19830,"p95":33180,"p99":34520},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.1167,"queue":0,"drops":0,"rps":5002,"cost":280},"log":{"busy":0,"queue":9,"drops":0,"rps":5002,"cost":153},"flink":{"busy":0.5233,"queue":0,"drops":0,"rps":5002,"cost":210},"out":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":184}}}
+    },
+    "ten": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=4","log":"stream:kafka partitions=12","flink":"streamproc:flink instances=3 concurrency=4 window=tumbling window_s=10 watermark_s=5","out":"tsdb:timescaledb"},"wires":["users>app:http","app>log:publish","log>flink:consume","flink>out:query"]},
+      "traffic": "cars",
+      "result": {"p50":9529,"p95":14160,"p99":14730,"errors":0,"rps":5002,"cost":827,"late_rate":0.0003643,"done":{"p50":9529,"p95":14160,"p99":14730},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.1167,"queue":0,"drops":0,"rps":5002,"cost":280},"log":{"busy":0,"queue":9,"drops":0,"rps":5002,"cost":153},"flink":{"busy":0.5233,"queue":0,"drops":0,"rps":5002,"cost":210},"out":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":184}}}
+    },
+    "rush": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=4","log":"stream:kafka partitions=12","flink":"streamproc:flink instances=3 concurrency=4 window=tumbling window_s=10 watermark_s=5","out":"tsdb:timescaledb"},"wires":["users>app:http","app>log:publish","log>flink:consume","flink>out:query"]},
+      "window": [20,60],
+      "traffic": {"use":"cars","traffic":{"spike":{"at":20,"x":3,"for":40}}},
+      "result": {"p50":10950,"p95":14440,"p99":14730,"errors":0.1422,"rps":8153,"cost":827,"late_rate":0.2628,"done":{"p50":10950,"p95":14440,"p99":14730},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.2217,"queue":0,"drops":0,"rps":9505,"cost":280},"log":{"busy":0,"queue":100000,"drops":121700,"rps":8153,"cost":153},"flink":{"busy":0.8529,"queue":0,"drops":0,"rps":8153,"cost":210},"out":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":184}},"window":{"errors":0.2014,"p95":14440,"rps":15100,"parts":{"users":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.3524,"queue":0,"drops":0},"log":{"busy":0,"queue":100000,"drops":121600},"flink":{"busy":0.9999,"queue":0,"drops":0},"out":{"busy":0,"queue":0,"drops":0}}}}
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    0
+   ]
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    4.2,
+    0
+   ],
+   "name": {
+    "en": "The app",
+    "es": "La aplicación"
+   }
+  }
+ },
+ "wires": {
+  "users-app": []
+ },
+ "states": {
+  "day": {
+   "parts": {
+    "users": {
+     "people": 6
+    }
+   },
+   "flows": [
+    "users-app 60"
+   ]
+  },
+  "average": {
+   "parts": {
+    "users": {
+     "people": 6
+    }
+   },
+   "flows": [
+    "users-app 300"
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "{$= users*taps/86400 |n} average",
+      "es": "{$= users*taps/86400 |n} de media"
+     },
+     "c": "note"
+    }
+   ]
+  },
+  "peak": {
+   "parts": {
+    "users": {
+     "people": 9
+    }
+   },
+   "flows": [
+    "users-app 3000"
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "{$answer} at peak",
+      "es": "{$answer} en pico"
+     },
+     "c": "warn"
+    }
+   ]
+  }
+ }
+}

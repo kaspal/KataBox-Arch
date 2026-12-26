@@ -1,0 +1,21 @@
+{
+  "parts": {
+    "people": { "kind": "client", "at": [0, 3.7], "name": { "en": "People", "es": "Gente" } },
+    "app": { "kind": "app", "at": [3.7, 3.7], "name": { "en": "Pizza server", "es": "Servidor" } },
+    "db": { "kind": "sql", "at": [3.7, 0], "name": { "en": "Order book", "es": "Pedidos" } },
+    "ana": { "kind": "client", "gl": "phone", "at": [0, 3.7], "name": { "en": "Ana's phone", "es": "Móvil de Ana" } },
+    "oven": { "kind": "micro", "gl": "cells", "at": [7.4, 3.7], "name": { "en": "Kitchen", "es": "Cocina" } }
+  },
+  "wires": { "people-app": [], "ana-app": [], "app-db": [], "app-oven": [] },
+  "states": {
+    "calm": { "show": ["people", "app", "db"], "flows": ["people-app 1500", "app-db 1500"] },
+    "slow": { "show": ["people", "app", "db"], "parts": { "db": "hot", "people": { "people": 9 } }, "flows": ["people-app 1500", "app-db 700 slow"], "queues": { "db": 9 }, "calls": [{ "at": "db", "t": { "en": "slow disk", "es": "disco lento" }, "c": "bad" }] },
+    "limit": { "show": ["people", "app", "db"], "parts": { "db": "hot", "people": { "people": 9 } }, "flows": ["people-app 1500 ask", "people-app 1500 answer back red", "app-db 700 slow"], "queues": { "db": 4 }, "calls": [{ "at": "people", "t": { "en": "500 ms, then stop", "es": "500 ms y basta" }, "c": "warn" }] },
+    "hasty": { "show": ["people", "app", "db"], "parts": { "db": "hot", "people": { "people": 9 } }, "flows": ["people-app 6000 ask fast", "people-app 1500 answer back red", "app-db 6000 ask"], "queues": { "db": 12 }, "calls": [{ "at": "people", "t": { "en": "1 try and 3 more", "es": "1 intento y 3 más" }, "c": "warn" }] },
+    "fixed": { "show": ["people", "app", "db"], "parts": { "people": { "people": 9 } }, "flows": ["people-app 6000 ask fast", "app-db 6000 ask"], "queues": { "db": 12 }, "calls": [{ "at": "db", "t": { "en": "disk is fine", "es": "el disco va bien" }, "c": "ok" }] },
+    "storm": { "show": ["people", "app", "db"], "parts": { "app": "hot", "db": "hot", "people": { "people": 9 } }, "flows": ["people-app 6000 fail fast", "app-db 6000 ask"], "queues": { "db": 12 }, "calls": [{ "at": "db", "t": { "en": "disk is fine", "es": "el disco va bien" }, "c": "ok" }, { "at": "people", "t": { "en": "{times} the calls", "es": "{times} llamadas" }, "c": "bad" }] },
+    "spread": { "show": ["people", "app", "db"], "parts": { "app": "hot", "db": "hot", "people": { "people": 9 } }, "flows": ["people-app 6000 ask slow", "people-app 1500 answer back red", "app-db 6000 ask slow"], "queues": { "db": 8 }, "calls": [{ "at": "people", "t": { "en": "200, 400, 800 ms", "es": "200, 400, 800 ms" }, "c": "note" }] },
+    "budget": { "show": ["people", "app", "db"], "flows": ["people-app 1500", "app-db 1500"], "calls": [{ "at": "people", "t": { "en": "10% extra, no more", "es": "10% extra, no más" }, "c": "ok" }, { "at": "db", "t": { "en": "well again", "es": "otra vez bien" }, "c": "ok" }] },
+    "twice": { "show": ["ana", "app", "db", "oven"], "wires": ["ana-app", "app-oven", "app-db dim"], "parts": { "db": "faint" }, "flows": ["ana-app 400 ask", "app-oven 400 copy"], "calls": [{ "at": "ana", "t": { "en": "no answer, again", "es": "sin respuesta" }, "c": "warn" }, { "at": "oven", "t": { "en": "2 pizzas", "es": "2 pizzas" }, "c": "bad" }] }
+  }
+}

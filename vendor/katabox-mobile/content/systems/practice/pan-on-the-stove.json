@@ -1,0 +1,62 @@
+{
+ "version": 1,
+ "kind": "finish",
+ "module": "data-at-work",
+ "title": {
+  "en": "The pan on the stove",
+  "es": "La olla en el fuego"
+ },
+ "line": {
+  "en": "A warning that is only worth something now",
+  "es": "Un aviso que solo vale si llega ahora"
+ },
+ "notes": "From Arch's guide pages on stream processing. Nothing measured.",
+ "ask": {
+  "scene": "ask",
+  "body": {
+   "en": "Stoves report their heat every second. If one stays hot and nobody is home, its owner should hear of it at once. Who watches the reports?",
+   "es": "Las cocinas mandan su calor cada segundo. Si una sigue encendida y no hay nadie en casa, hay que avisar ya. ¿Quién vigila esos datos?"
+  }
+ },
+ "options": [
+  {
+   "part": "streamproc",
+   "scene": "proc",
+   "verdict": "fits",
+   "after": {
+    "en": "It watches while the reports come in and remembers for each stove how long it has been hot. The warning leaves while the soup can still be saved.",
+    "es": "Mira los datos según llegan y recuerda cuánto lleva encendida cada cocina. El aviso sale cuando la sopa aún se puede salvar."
+   }
+  },
+  {
+   "part": "batch",
+   "scene": "batch",
+   "verdict": "helps",
+   "after": {
+    "en": "It goes through all the reports of the day at night. It finds the pan without fail, some hours after the smoke.",
+    "es": "De noche repasa todos los datos del día. Encuentra la olla sin falta, unas horas después del humo."
+   }
+  },
+  {
+   "part": "warehouse",
+   "scene": "wh",
+   "verdict": "same",
+   "after": {
+    "en": "All reports are safe there, and it could answer in no time. But it waits for a question, and nobody asks about a stove they forgot.",
+    "es": "Ahí están todos los datos, y respondería enseguida. Pero espera una pregunta, y nadie pregunta por una olla que ha olvidado."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "batch-or-stream",
+   "late-events"
+  ],
+  "parts": [
+   "streamproc",
+   "batch",
+   "warehouse",
+   "stream"
+  ]
+ }
+}

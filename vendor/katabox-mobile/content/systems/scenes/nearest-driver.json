@@ -1,0 +1,148 @@
+{
+  "notes": "Each plate is one square of the map, and each figure on it a van. That is why the plates have no name and open no card. Omar's square is the yellow one.",
+  "parts": {
+    "a1": { "kind": "client", "at": [0, 0], "name": "", "tap": false },
+    "a2": { "kind": "client", "at": [1.9, 0], "name": "", "tap": false },
+    "a3": { "kind": "client", "at": [3.8, 0], "name": "", "tap": false },
+    "b1": { "kind": "client", "at": [0, 1.9], "name": "", "tap": false },
+    "b2": { "kind": "client", "at": [1.9, 1.9], "name": "", "tap": false },
+    "b3": { "kind": "client", "at": [3.8, 1.9], "name": "", "tap": false },
+    "c1": { "kind": "client", "at": [0, 3.8], "name": "", "tap": false },
+    "c2": { "kind": "client", "at": [1.9, 3.8], "name": "", "tap": false },
+    "c3": { "kind": "client", "at": [3.8, 3.8], "name": "", "tap": false },
+    "q1": { "kind": "client", "at": [-0.47, -0.47], "name": "", "size": 0.45, "tap": false },
+    "q2": { "kind": "client", "at": [0.47, -0.47], "name": "", "size": 0.45, "tap": false },
+    "q3": { "kind": "client", "at": [-0.47, 0.47], "name": "", "size": 0.45, "tap": false },
+    "q4": { "kind": "client", "at": [0.47, 0.47], "name": "", "size": 0.45, "tap": false },
+    "stuck": { "kind": "client", "at": [0, 7], "name": { "en": "Stuck drivers", "es": "Conductores" } },
+    "app": { "kind": "app", "at": [3.8, 7], "name": { "en": "Roadside help", "es": "Asistencia" } },
+    "db": { "kind": "sql", "at": [7.6, 7], "name": { "en": "All vans", "es": "Todas las grúas" } }
+  },
+  "wires": { "stuck-app": [], "app-db": [] },
+  "states": {
+    "all": {
+      "show": ["a1", "a2", "a3", "b1", "b2", "b3", "c1", "c2", "c3"],
+      "parts": {
+        "a1": { "people": 1, "f": "yellow" },
+        "a2": { "people": 3 },
+        "a3": { "people": 2 },
+        "b1": { "people": 2 },
+        "b2": { "people": 3 },
+        "b3": { "people": 1 },
+        "c1": { "people": 3 },
+        "c2": { "people": 1 },
+        "c3": { "people": 2 }
+      },
+      "wires": [],
+      "calls": [{ "at": "a1", "t": { "en": "Omar's area", "es": "zona de Omar" }, "c": "warn" }]
+    },
+    "snow": {
+      "show": ["stuck", "app", "db"],
+      "parts": { "stuck": { "people": 9 }, "db": "hot" },
+      "flows": ["stuck-app 4000", "app-db 2000 slow"],
+      "queues": { "db": 7 },
+      "calls": [{ "at": "db", "t": { "en": "{all.db.busy} busy", "es": "{all.db.busy} ocupada" }, "c": "bad" }]
+    },
+    "cell": {
+      "show": ["a1", "a2", "a3", "b1", "b2", "b3", "c1", "c2", "c3"],
+      "parts": {
+        "a1": { "people": 1, "f": "yellow" },
+        "a2": { "people": 3, "mood": "faint" },
+        "a3": { "people": 2, "mood": "faint" },
+        "b1": { "people": 2, "mood": "faint" },
+        "b2": { "people": 3, "mood": "faint" },
+        "b3": { "people": 1, "mood": "faint" },
+        "c1": { "people": 3, "mood": "faint" },
+        "c2": { "people": 1, "mood": "faint" },
+        "c3": { "people": 2, "mood": "faint" }
+      },
+      "wires": [],
+      "calls": [{ "at": "a1", "t": { "en": "only here", "es": "solo aquí" }, "c": "ok" }]
+    },
+    "edge": {
+      "show": ["a1", "a2", "a3", "b1", "b2", "b3", "c1", "c2", "c3"],
+      "parts": {
+        "a1": { "people": 1, "f": "yellow" },
+        "a2": { "people": 0 },
+        "a3": { "people": 2 },
+        "b1": { "people": 2 },
+        "b2": { "people": 0 },
+        "b3": { "people": 1 },
+        "c1": { "people": 3 },
+        "c2": { "people": 1 },
+        "c3": { "people": 2 }
+      },
+      "wires": [],
+      "calls": [{ "at": "a1", "t": { "en": "one van, far away", "es": "una grúa, lejos" }, "c": "note" }]
+    },
+    "ring": {
+      "show": ["a1", "a2", "a3", "b1", "b2", "b3", "c1", "c2", "c3"],
+      "parts": {
+        "a1": { "people": 1, "f": "yellow" },
+        "a2": { "people": 0 },
+        "a3": { "people": 2, "mood": "faint" },
+        "b1": { "people": 2, "mood": "new" },
+        "b2": { "people": 0 },
+        "b3": { "people": 1, "mood": "faint" },
+        "c1": { "people": 3, "mood": "faint" },
+        "c2": { "people": 1, "mood": "faint" },
+        "c3": { "people": 2, "mood": "faint" }
+      },
+      "wires": [],
+      "calls": [{ "at": "a1", "t": { "en": "and 3 around it", "es": "y 3 alrededor" }, "c": "ok" }]
+    },
+    "finer": {
+      "show": ["a2", "a3", "b1", "b2", "b3", "c1", "c2", "c3", "q1", "q2", "q3", "q4"],
+      "parts": {
+        "a2": { "people": 1 },
+        "a3": { "people": 0 },
+        "b1": { "people": 1 },
+        "b2": { "people": 0 },
+        "b3": { "people": 0 },
+        "c1": { "people": 0 },
+        "c2": { "people": 1 },
+        "c3": { "people": 0 },
+        "q1": { "people": 2, "mood": "new" },
+        "q2": { "people": 2, "mood": "new" },
+        "q3": { "people": 2, "mood": "new" },
+        "q4": { "people": 2, "mood": "new" }
+      },
+      "wires": [],
+      "calls": [{ "at": "a3", "t": { "en": "forest: nobody", "es": "bosque: nadie" }, "c": "warn" }]
+    },
+    "moving": {
+      "show": ["a1", "a2", "a3", "b1", "b2", "b3", "c1", "c2", "c3"],
+      "parts": {
+        "a1": { "people": 2, "f": "yellow" },
+        "a2": { "people": 1 },
+        "a3": { "people": 2 },
+        "b1": { "people": 1 },
+        "b2": { "people": 1 },
+        "b3": { "people": 1 },
+        "c1": { "people": 3 },
+        "c2": { "people": 1 },
+        "c3": { "people": 2 }
+      },
+      "wires": [],
+      "calls": [{ "at": "a1", "t": { "en": "van 7", "es": "grúa 7" }, "c": "ok" }, { "at": "a3", "t": { "en": "silent for 1 min", "es": "calla 1 min" }, "c": "warn" }]
+    },
+    "claim": {
+      "show": ["stuck", "app", "db"],
+      "parts": { "stuck": { "people": 2, "name": { "en": "Omar and Lea", "es": "Omar y Lea" } } },
+      "flows": [{ "trip": ["stuck", "app", "db", "app", "stuck"], "stay": { "app": 0.2, "db": 0.5 }, "rest": 0.4 }],
+      "calls": [{ "at": "db", "t": { "en": "van 7: for Omar", "es": "grúa 7: para Omar" }, "c": "ok" }, { "at": "app", "t": { "en": "Lea gets van 12", "es": "Lea: la grúa 12" }, "c": "note" }]
+    },
+    "river": {
+      "show": ["b1", "b2", "b3", "a2", "c2"],
+      "parts": {
+        "b1": { "people": 1, "f": "yellow", "name": { "en": "Omar", "es": "Omar" } },
+        "b3": { "people": 1, "name": { "en": "Van 7", "es": "Grúa 7" } },
+        "b2": { "people": 0, "f": "blue" },
+        "a2": { "people": 0, "f": "blue" },
+        "c2": { "people": 0, "f": "blue", "name": { "en": "River", "es": "Río" } }
+      },
+      "wires": [],
+      "calls": [{ "at": "b3", "t": { "en": "9 min", "es": "9 min" }, "c": "warn" }]
+    }
+  }
+}

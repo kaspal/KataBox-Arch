@@ -1,0 +1,21 @@
+{
+  "about": "A service for dog walks, 1,000 requests a second, 3 of 10 write. The database does 32 things at once. A job copies one column in 600 portions, with 8 machines or with 2.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "day": {"peak_rps":1000,"duration_s":240,"request_types":[{"id":"walks","share":0.7,"route":["edge?","compute","datastore"],"key_space":1000000},{"id":"book","share":0.3,"route":["edge?","compute","datastore:write"],"key_space":1000000},{"id":"copy","kind":"job","share":0,"route":["datastore:write:sql"],"payload_kb":25600,"job":{"work_units":30,"tasks":600,"skew":0,"starts":[0]}}]}
+  },
+  "runs": {
+    "fast": {
+      "design": {"parts":{"client":"client:web","lb":"lb:aws_alb","app":"app:go","db":"sql:postgresql concurrency=32","copy":"batch:spark_emr instances=8"},"wires":["client>lb:http","lb>app:http","app>db:query","copy>db:query"]},
+      "window": [5,20],
+      "traffic": "day",
+      "result": {"p50":17.2,"p95":1701,"p99":1879,"errors":0.06143,"rps":938.7,"cost":1825,"done":{"p50":28880,"p95":52320,"p99":55520},"jobs":[58.31],"types":{"walks":{"p50":17.2,"p95":1701,"p99":1879,"errors":0.0613,"requests":167800},"book":{"p50":17.2,"p95":1701,"p99":1879,"errors":0.06173,"requests":72210},"copy":{"p50":0,"p95":0,"p99":0,"errors":0,"requests":600}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00005584,"queue":0,"drops":0,"rps":1000,"cost":25},"app":{"busy":0.3057,"queue":1024,"drops":14750,"rps":938.7,"cost":140},"db":{"busy":0.382,"queue":128,"drops":0,"rps":941.2,"cost":260},"copy":{"busy":0.2246,"queue":568,"drops":0,"rps":2.5,"cost":1400}},"window":{"errors":0.322,"p95":1954,"rps":995.5,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.00005562,"queue":0,"drops":0},"app":{"busy":1,"queue":1024,"drops":4766},"db":{"busy":1,"queue":128,"drops":0},"copy":{"busy":1,"queue":519,"drops":0}}}}
+    },
+    "gentle": {
+      "design": {"parts":{"client":"client:web","lb":"lb:aws_alb","app":"app:go","db":"sql:postgresql concurrency=32","copy":"batch:spark_emr instances=2"},"wires":["client>lb:http","lb>app:http","app>db:query","copy>db:query"]},
+      "window": [5,20],
+      "traffic": "day",
+      "result": {"p50":15.58,"p95":28.79,"p99":38.74,"errors":0,"rps":1000,"cost":775,"done":{"p50":100600,"p95":197200,"p99":205100},"jobs":[208.9],"types":{"walks":{"p50":15.58,"p95":28.79,"p99":38.74,"errors":0,"requests":167800},"book":{"p50":15.58,"p95":28.79,"p99":38.74,"errors":0,"requests":72210},"copy":{"p50":0,"p95":0,"p99":0,"errors":0,"requests":600}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00005584,"queue":0,"drops":0,"rps":1000,"cost":25},"app":{"busy":0.1063,"queue":0,"drops":0,"rps":1000,"cost":140},"db":{"busy":0.3969,"queue":0,"drops":0,"rps":1003,"cost":260},"copy":{"busy":0.8621,"queue":592,"drops":0,"rps":2.5,"cost":350}},"window":{"errors":0,"p95":32.42,"rps":995.5,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.00005562,"queue":0,"drops":0},"app":{"busy":0.1064,"queue":0,"drops":0},"db":{"busy":0.4274,"queue":0,"drops":0},"copy":{"busy":1,"queue":579,"drops":0}}}}
+    }
+  }
+}

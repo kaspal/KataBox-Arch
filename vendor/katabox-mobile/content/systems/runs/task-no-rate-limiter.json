@@ -1,0 +1,34 @@
+{
+  "about": "A service that finds the street for a postcode. 50 web shops ask it 3,000 times a second in all, with 2 app servers and one database. Then the script of one shop loops and asks 9,000 times a second on its own. Later: a limiter with 200 requests a second for each shop and room for 400, 8 app servers, a copy of the database.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "calm": {
+      "design": "flaws/no-rate-limiter/broken",
+      "traffic": "flaws/no-rate-limiter#normal",
+      "result": {"p50":15.58,"p95":28.79,"p99":38.74,"errors":0,"rps":2996,"cost":425,"types":{"api":{"p50":15.58,"p95":28.79,"p99":38.74,"errors":0,"requests":177900},"abuse":{"p50":15.28,"p95":29.36,"p99":40.31,"errors":0,"requests":1852}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001674,"queue":0,"drops":0,"rps":2996,"cost":25},"app":{"busy":0.3187,"queue":0,"drops":0,"rps":2996,"cost":140},"db":{"busy":0.1931,"queue":0,"drops":0,"rps":2996,"cost":260}}}
+    },
+    "loop": {
+      "design": "flaws/no-rate-limiter/broken",
+      "traffic": "flaws/no-rate-limiter#abuse",
+      "result": {"p50":124.6,"p95":137.6,"p99":148.9,"errors":0.2155,"rps":9416,"cost":425,"types":{"api":{"p50":124.6,"p95":137.6,"p99":148.9,"errors":0.2151,"requests":178500},"abuse":{"p50":124.6,"p95":137.6,"p99":148.9,"errors":0.2157,"requests":541600}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0006699,"queue":0,"drops":0,"rps":12000,"cost":25},"app":{"busy":0.9999,"queue":1024,"drops":155200,"rps":9416,"cost":140},"db":{"busy":0.606,"queue":0,"drops":0,"rps":9416,"cost":260}}}
+    },
+    "limit": {
+      "design": "flaws/no-rate-limiter/fixed",
+      "traffic": "flaws/no-rate-limiter#abuse",
+      "result": {"p50":15.28,"p95":28.79,"p99":38.74,"errors":0,"rps":3182,"cost":430,"shed":529200,"types":{"api":{"p50":15.28,"p95":28.79,"p99":38.74,"errors":0,"requests":178500},"abuse":{"p50":15.58,"p95":28.79,"p99":39.52,"errors":0,"requests":541600}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"limiter":{"busy":0.0004021,"queue":0,"drops":0,"rps":12000,"cost":30},"app":{"busy":0.3384,"queue":72,"drops":0,"rps":3182,"cost":140},"db":{"busy":0.2051,"queue":0,"drops":0,"rps":3182,"cost":260}}}
+    },
+    "servers": {
+      "design": "flaws/no-rate-limiter/broken",
+      "change": {"app":{"instances":8}},
+      "traffic": "flaws/no-rate-limiter#abuse",
+      "result": {"p50":15.58,"p95":28.79,"p99":38.74,"errors":0,"rps":12000,"cost":845,"types":{"api":{"p50":15.58,"p95":28.79,"p99":39.52,"errors":0,"requests":178500},"abuse":{"p50":15.58,"p95":28.79,"p99":38.74,"errors":0,"requests":541600}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0006699,"queue":0,"drops":0,"rps":12000,"cost":25},"app":{"busy":0.3194,"queue":0,"drops":0,"rps":12000,"cost":560},"db":{"busy":0.7743,"queue":19,"drops":0,"rps":12000,"cost":260}}}
+    },
+    "copy": {
+      "design": "flaws/no-rate-limiter/broken",
+      "change": {"r":"sql:postgresql"},
+      "wire": ["db>r:replicate"],
+      "traffic": "flaws/no-rate-limiter#abuse",
+      "result": {"p50":124.6,"p95":137.6,"p99":148.9,"errors":0.2157,"rps":9413,"cost":685,"types":{"api":{"p50":124.6,"p95":137.6,"p99":148.9,"errors":0.216,"requests":178500},"abuse":{"p50":124.6,"p95":137.6,"p99":148.9,"errors":0.2157,"requests":541600}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0006699,"queue":0,"drops":0,"rps":12000,"cost":25},"app":{"busy":0.9999,"queue":1024,"drops":155400,"rps":9413,"cost":140},"db":{"busy":0.3028,"queue":0,"drops":0,"rps":4707,"cost":260},"r":{"busy":0.3034,"queue":0,"drops":0,"rps":4707,"cost":260}}}
+    }
+  }
+}

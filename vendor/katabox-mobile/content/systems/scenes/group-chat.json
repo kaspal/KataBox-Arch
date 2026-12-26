@@ -1,0 +1,42 @@
+{
+  "parts": {
+    "rita": { "kind": "client", "gl": "phone", "at": [0, 0], "name": { "en": "Rita", "es": "Rita" } },
+    "sam": { "kind": "client", "gl": "phone", "at": [0, 7.4], "name": { "en": "Sam", "es": "Sam" } },
+    "a": { "kind": "ws", "at": [3.7, 0], "name": { "en": "Server A", "es": "Servidor A" } },
+    "b": { "kind": "ws", "at": [3.7, 7.4], "name": { "en": "Server B", "es": "Servidor B" } },
+    "chat": { "kind": "app", "at": [3.7, 3.7], "name": { "en": "Chats", "es": "Chats" } },
+    "db": { "kind": "sql", "at": [7.4, 3.7], "name": { "en": "Saved", "es": "Guardado" } },
+    "push": { "kind": "external", "gl": "waves", "at": [0, 3.7], "name": { "en": "Phone maker", "es": "Fabricante" } },
+    "fans": { "kind": "client", "at": [7.4, 7.4], "name": { "en": "Club chat", "es": "Chat del club" } }
+  },
+  "wires": { "rita-a": [], "sam-a": [[3.7, 7.4]], "a-chat": [], "b-chat": [], "sam-b": [], "chat-db": [], "chat-push": [], "push-sam": [], "fans-b": [] },
+  "states": {
+    "line": { "show": ["rita", "sam", "a"], "wires": ["rita-a", "sam-a"],
+      "flows": [{ "trip": ["rita", "a", "sam"], "stay": { "a": 0.4, "sam": 1.2 }, "oneway": true }],
+      "calls": [{ "at": "sam", "t": { "en": "“at nine”", "es": "«a las nueve»" }, "c": "ok" }] },
+    "two": { "show": ["rita", "sam", "a", "b", "chat"], "wires": ["rita-a", "a-chat", "b-chat", "sam-b"], "parts": { "b": "new", "chat": "new" },
+      "flows": [{ "trip": ["rita", "a", "chat", "b", "sam"], "stay": { "chat": 0.8, "sam": 1 }, "oneway": true }],
+      "calls": [{ "at": "chat", "t": { "en": "Sam is on B", "es": "Sam está en B" }, "c": "ok" }] },
+    "metro": { "show": ["rita", "sam", "a", "b", "chat"], "wires": ["rita-a", "a-chat", "b-chat", "sam-b dash"], "parts": { "sam": "down" },
+      "flows": [{ "trip": ["rita", "a", "chat", "b"], "stay": { "b": 1.4 }, "oneway": true }],
+      "calls": [{ "at": "sam", "t": { "en": "in the metro", "es": "en el metro" }, "c": "warn" }] },
+    "saved": { "show": ["rita", "sam", "a", "b", "chat", "db"], "wires": ["rita-a", "a-chat", "b-chat dim", "sam-b dash", "chat-db"], "parts": { "sam": "down", "db": "new" },
+      "flows": [{ "trip": ["rita", "a", "chat", "db", "chat", "a", "rita"], "stay": { "db": 0.8, "rita": 0.8 } }],
+      "calls": [{ "at": "db", "t": { "en": "72: blue shirts", "es": "72: camisetas" }, "c": "ok" }, { "at": "rita", "t": { "en": "one tick", "es": "un tic" }, "c": "ok" }] },
+    "back": { "show": ["rita", "sam", "a", "b", "chat", "db"], "wires": ["rita-a", "a-chat dim", "b-chat", "sam-b", "chat-db"],
+      "flows": [{ "trip": ["sam", "b", "chat", "db", "chat", "b", "sam"], "stay": { "db": 0.6, "sam": 1 } }],
+      "calls": [{ "at": "sam", "t": { "en": "I have up to 71", "es": "tengo hasta el 71" }, "c": "note" }, { "at": "db", "t": { "en": "72, 73", "es": "72, 73" }, "c": "ok" }] },
+    "order": { "show": ["rita", "sam", "a", "b", "chat", "db"], "wires": ["rita-a", "a-chat", "b-chat", "sam-b", "chat-db"],
+      "flows": ["rita-a 12000 ask yellow", "a-chat 12000 ask yellow", "sam-b 12000 ask green", "b-chat 12000 ask green", "chat-db 12000 copy"],
+      "calls": [{ "at": "sam", "t": { "en": "clock is fast", "es": "reloj adelantado" }, "c": "warn" }, { "at": "chat", "t": { "en": "74, then 75", "es": "74, luego 75" }, "c": "ok" }] },
+    "wake": { "show": ["rita", "sam", "a", "b", "chat", "db", "push"], "wires": ["rita-a", "a-chat", "b-chat", "sam-b dash", "chat-db", "chat-push", "push-sam"], "parts": { "sam": { "mood": "faint" }, "push": "new" },
+      "flows": [{ "trip": ["chat", "push", "sam"], "stay": { "chat": 0.4, "push": 0.6, "sam": 1.2 }, "oneway": true }],
+      "calls": [{ "at": "sam", "t": { "en": "in a pocket", "es": "en el bolsillo" }, "c": "note" }] },
+    "club": { "wires": ["rita-a", "a-chat", "b-chat", "sam-b", "chat-db", "chat-push dim", "push-sam dim", "fans-b"], "parts": { "push": "faint", "fans": { "people": 9 }, "b": "hot" },
+      "flows": ["a-chat 4 ask", "chat-db 4 copy", "b-chat 4 ask back", "fans-b 50000 copy back slow"], "queues": { "b<fans": 9 },
+      "calls": [{ "at": "b", "t": { "en": "{club.phones.p50} late", "es": "{club.phones.p50} tarde" }, "c": "bad" }] },
+    "bundle": { "wires": ["rita-a", "a-chat", "b-chat", "sam-b", "chat-db", "chat-push dim", "push-sam dim", "fans-b"], "parts": { "push": "faint", "fans": { "people": 9 } },
+      "flows": ["a-chat 4 ask", "chat-db 4 copy", "b-chat 1 copy back big", "fans-b 2000 copy back big"],
+      "calls": [{ "at": "b", "t": { "en": "1 bundle a second", "es": "1 paquete por s" }, "c": "ok" }] }
+  }
+}

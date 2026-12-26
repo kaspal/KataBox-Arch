@@ -1,0 +1,73 @@
+{
+  "parts": {
+    "h": { "kind": "client", "at": [3.8, 3.8], "name": { "en": "Hikers", "es": "Senderistas" } },
+    "dns": { "kind": "dns", "at": [0, 3.8], "name": { "en": "DNS", "es": "DNS" } },
+    "na": { "kind": "app", "at": [3.8, 0], "name": { "en": "North", "es": "Norte" } },
+    "nd": { "kind": "sql", "at": [7.6, 0], "name": { "en": "North's bookings", "es": "Reservas, Norte" } },
+    "sa": { "kind": "app", "at": [3.8, 7.6], "name": { "en": "South", "es": "Sur" } },
+    "sd": { "kind": "sql", "at": [7.6, 7.6], "name": { "en": "South's copy", "es": "Copia del Sur" } },
+    "td": { "kind": "sql", "at": [11.4, 3.8], "name": { "en": "West's copy", "es": "Copia del Oeste" } }
+  },
+  "wires": { "h-dns": [], "h-na": [], "h-sa": [], "na-nd": [], "sa-sd": [], "nd-sd": [], "nd-td": [[11.4, 0]], "sa-nd": [], "sd-td": [[11.4, 7.6]] },
+  "states": {
+    "alone": {
+      "show": ["h", "na", "nd"],
+      "flows": ["h-na 400", "na-nd 400"],
+      "calls": [{ "at": "na", "t": { "en": "3 servers", "es": "3 servidores" }, "c": "ok" }, { "at": "nd", "t": { "en": "2 databases", "es": "2 bases de datos" }, "c": "ok" }]
+    },
+    "dark": {
+      "show": ["h", "na", "nd"],
+      "parts": { "na": "down", "nd": "down", "h": { "people": 9 } },
+      "flows": ["h-na 400 fail"],
+      "calls": [{ "at": "na", "t": { "en": "no power", "es": "sin luz" }, "c": "bad" }, { "at": "nd", "t": { "en": "no power", "es": "sin luz" }, "c": "bad" }]
+    },
+    "two": {
+      "show": ["h", "dns", "na", "nd", "sa", "sd"],
+      "parts": { "sa": "new", "sd": "new", "dns": "new" },
+      "wires": ["h-dns", "h-na", "h-sa", "na-nd", "sa-sd", "nd-sd"],
+      "flows": ["h-na 200", "h-sa 200", "na-nd 200", "sa-sd 100", "nd-sd 200 copy"],
+      "calls": [{ "at": "nd", "t": { "en": "sends every change", "es": "envía cada cambio" }, "c": "note" }]
+    },
+    "yes": {
+      "show": ["h", "dns", "na", "nd", "sa", "sd"],
+      "wires": ["h-dns dim", "h-na", "h-sa dim", "na-nd", "sa-sd dim", "nd-sd"],
+      "flows": [{ "trip": ["h", "na", "nd", "na", "h"], "stay": { "nd": 0.5 }, "rest": 0.5 }],
+      "calls": [{ "at": "h", "t": { "en": "Kim: “bed booked”", "es": "Kim: «reservada»" }, "c": "ok" }]
+    },
+    "lost": {
+      "show": ["h", "dns", "na", "nd", "sa", "sd"],
+      "parts": { "na": "down", "nd": "down" },
+      "wires": ["h-dns dim", "h-na dim", "h-sa", "na-nd dim", "sa-sd", "nd-sd"],
+      "flows": ["nd-sd 60 fail", { "trip": ["h", "sa", "sd", "sa", "h"], "stay": { "sd": 0.6 }, "rest": 0.4 }],
+      "calls": [{ "at": "sa", "t": { "en": "who is Kim?", "es": "¿quién es Kim?" }, "c": "bad" }, { "at": "nd", "t": { "en": "Kim's bed", "es": "cama de Kim" }, "c": "note" }]
+    },
+    "gap": {
+      "show": ["h", "dns", "na", "nd", "sa", "sd"],
+      "parts": { "na": "down", "nd": "down", "h": { "people": 9 } },
+      "wires": ["h-dns", "h-na dim", "h-sa", "na-nd dim", "sa-sd", "nd-sd dim"],
+      "flows": ["h-dns 8", "h-sa 200", "h-sa 200 fail"],
+      "calls": [{ "at": "dns", "t": { "en": "“go to South”", "es": "«ve a Sur»" }, "c": "ok" }, { "at": "sa", "t": { "en": "is North dead?", "es": "¿murió Norte?" }, "c": "warn" }]
+    },
+    "room": {
+      "show": ["h", "dns", "na", "nd", "sa", "sd"],
+      "parts": { "na": "down", "nd": "down", "h": { "people": 9 }, "sa": "hot", "dns": "faint" },
+      "wires": ["h-dns dim", "h-na dim", "h-sa", "na-nd dim", "sa-sd", "nd-sd dim"],
+      "flows": ["h-sa 4000", "sa-sd 3500"],
+      "queues": { "sa<h": 7 },
+      "calls": [{ "at": "sa", "t": { "en": "{full.window.sapp.busy} busy", "es": "{full.window.sapp.busy} ocupada" }, "c": "bad" }]
+    },
+    "three": {
+      "parts": { "td": "new" },
+      "wires": ["h-dns", "h-na", "h-sa", "na-nd", "sa-sd", "nd-sd", "nd-td"],
+      "flows": [{ "trip": ["h", "na", "nd", "sd", "nd", "na", "h"], "stay": { "nd": 0.2, "sd": 0.3 }, "rest": 0.2 }, "nd-td 60 copy"],
+      "calls": [{ "at": "nd", "t": { "en": "2 of 3 have it", "es": "la tienen 2 de 3" }, "c": "ok" }]
+    },
+    "back": {
+      "show": ["h", "dns", "na", "nd", "sa", "sd"],
+      "parts": { "sd": { "name": { "en": "Main database", "es": "Base principal" } }, "nd": { "mood": "faint", "name": { "en": "North's old list", "es": "Lista vieja, Norte" } } },
+      "wires": ["h-dns", "h-na dim", "h-sa", "na-nd dim", "sa-sd", "nd-sd"],
+      "flows": ["h-sa 300", "sa-sd 300", "nd-sd 8 copy orange"],
+      "calls": [{ "at": "nd", "t": { "en": "{gap.lost} only here", "es": "{gap.lost} solo aquí" }, "c": "warn" }, { "at": "sa", "t": { "en": "in charge", "es": "al mando" }, "c": "ok" }]
+    }
+  }
+}

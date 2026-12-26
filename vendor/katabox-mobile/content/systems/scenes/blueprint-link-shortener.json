@@ -1,0 +1,362 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    3.6
+   ],
+   "name": {
+    "en": "People",
+    "es": "Gente"
+   }
+  },
+  "lb": {
+   "kind": "lb",
+   "at": [
+    3.6,
+    3.6
+   ]
+  },
+  "a": {
+   "kind": "app",
+   "at": [
+    7.2,
+    0
+   ],
+   "name": ""
+  },
+  "b": {
+   "kind": "app",
+   "at": [
+    7.2,
+    3.6
+   ],
+   "name": ""
+  },
+  "c": {
+   "kind": "app",
+   "at": [
+    7.2,
+    7.2
+   ],
+   "name": {
+    "en": "App servers",
+    "es": "Servidores"
+   }
+  },
+  "cache": {
+   "kind": "cache",
+   "at": [
+    11,
+    1.8
+   ]
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    11,
+    5.4
+   ],
+   "name": {
+    "en": "Links",
+    "es": "Enlaces"
+   }
+  },
+  "copy": {
+   "kind": "sql",
+   "at": [
+    11,
+    9
+   ],
+   "name": {
+    "en": "Copy",
+    "es": "Copia"
+   }
+  }
+ },
+ "wires": {
+  "users-lb": [],
+  "users-b": [],
+  "lb-a": [
+   [
+    3.6,
+    0
+   ]
+  ],
+  "lb-b": [],
+  "lb-c": [
+   [
+    3.6,
+    7.2
+   ]
+  ],
+  "a-cache": [
+   [
+    8.7,
+    0
+   ],
+   [
+    8.7,
+    1.8
+   ]
+  ],
+  "b-cache": [
+   [
+    7.2,
+    1.8
+   ]
+  ],
+  "c-cache": [
+   [
+    8.7,
+    7.2
+   ],
+   [
+    8.7,
+    1.8
+   ]
+  ],
+  "a-db": [
+   [
+    9.4,
+    0
+   ],
+   [
+    9.4,
+    5.4
+   ]
+  ],
+  "b-db": [
+   [
+    7.2,
+    5.4
+   ]
+  ],
+  "c-db": [
+   [
+    9.4,
+    7.2
+   ],
+   [
+    9.4,
+    5.4
+   ]
+  ],
+  "db-copy": []
+ },
+ "states": {
+  "one": {
+   "show": [
+    "users",
+    "b"
+   ],
+   "parts": {
+    "users": {
+     "people": 2,
+     "at": [
+      3.6,
+      3.6
+     ]
+    },
+    "b": {
+     "name": {
+      "en": "One server",
+      "es": "Un servidor"
+     }
+    }
+   },
+   "wires": [
+    "users-b"
+   ],
+   "flows": [
+    "users-b 1"
+   ]
+  },
+  "apart": {
+   "show": [
+    "users",
+    "b",
+    "db"
+   ],
+   "parts": {
+    "users": {
+     "people": 3,
+     "at": [
+      3.6,
+      3.6
+     ]
+    },
+    "b": {
+     "name": {
+      "en": "App server",
+      "es": "Servidor"
+     }
+    }
+   },
+   "wires": [
+    "users-b",
+    "b-db"
+   ],
+   "flows": [
+    "users-b 4",
+    "b-db 4"
+   ]
+  },
+  "two": {
+   "show": [
+    "users",
+    "lb",
+    "a",
+    "c",
+    "db",
+    "copy"
+   ],
+   "parts": {
+    "users": {
+     "people": 5
+    }
+   },
+   "wires": [
+    "users-lb",
+    "lb-a",
+    "lb-c",
+    "a-db",
+    "c-db",
+    "db-copy"
+   ],
+   "flows": [
+    "users-lb 350",
+    "lb-a 175",
+    "lb-c 175",
+    "a-db 175",
+    "c-db 175",
+    "db-copy 18 copy"
+   ]
+  },
+  "cached": {
+   "show": [
+    "users",
+    "lb",
+    "a",
+    "b",
+    "c",
+    "db",
+    "copy",
+    "cache"
+   ],
+   "parts": {
+    "users": {
+     "people": 7
+    }
+   },
+   "flows": [
+    "users-lb 3500",
+    "lb-a 1160",
+    "lb-b 1160",
+    "lb-c 1160",
+    "a-cache 1100",
+    "b-cache 1100",
+    "c-cache 1100",
+    "db-copy 175 copy",
+    "a-db 155",
+    "b-db 155",
+    "c-db 155"
+   ],
+   "calls": [
+    {
+     "at": "db",
+     "t": {
+      "en": "{s4.db.busy} busy",
+      "es": "{s4.db.busy} ocupada"
+     },
+     "c": "ok"
+    }
+   ],
+   "wires": [
+    "users-lb",
+    "lb-a",
+    "lb-b",
+    "lb-c",
+    "a-cache",
+    "b-cache",
+    "c-cache",
+    "a-db",
+    "b-db",
+    "c-db",
+    "db-copy"
+   ]
+  },
+  "many": {
+   "show": [
+    "users",
+    "lb",
+    "a",
+    "b",
+    "c",
+    "db",
+    "copy",
+    "cache"
+   ],
+   "parts": {
+    "users": {
+     "people": 9
+    },
+    "a": {
+     "name": {
+      "en": "4 servers",
+      "es": "4 servidores"
+     }
+    },
+    "b": {
+     "name": {
+      "en": "4 servers",
+      "es": "4 servidores"
+     }
+    },
+    "c": {
+     "name": {
+      "en": "4 servers",
+      "es": "4 servidores"
+     }
+    }
+   },
+   "flows": [
+    "users-lb 35000",
+    "lb-a 11600",
+    "lb-b 11600",
+    "lb-c 11600",
+    "a-cache 11000",
+    "b-cache 11000",
+    "c-cache 11000",
+    "db-copy 1750 copy",
+    "a-db 1080",
+    "b-db 1080",
+    "c-db 1080"
+   ],
+   "calls": [
+    {
+     "at": "db",
+     "t": {
+      "en": "{s5.db.busy} busy",
+      "es": "{s5.db.busy} ocupada"
+     },
+     "c": "ok"
+    }
+   ],
+   "wires": [
+    "users-lb",
+    "lb-a",
+    "lb-b",
+    "lb-c",
+    "a-cache",
+    "b-cache",
+    "c-cache",
+    "a-db",
+    "b-db",
+    "c-db",
+    "db-copy"
+   ]
+  }
+ }
+}

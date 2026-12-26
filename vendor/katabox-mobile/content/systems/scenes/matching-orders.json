@@ -1,0 +1,41 @@
+{
+  "parts": {
+    "buyers": { "kind": "client", "at": [0, 0], "name": { "en": "Flower shops", "es": "Floristerías" } },
+    "sellers": { "kind": "client", "at": [0, 7.8], "name": { "en": "Growers", "es": "Productores" } },
+    "gate": { "kind": "app", "at": [0, 3.9], "name": { "en": "Counter", "es": "Mostrador" } },
+    "log": { "kind": "stream", "at": [3.9, 3.9], "name": { "en": "Order list", "es": "Lista" } },
+    "one": { "kind": "worker", "gl": "split", "at": [3.9, 0], "name": { "en": "Matchers A", "es": "Grupo A" } },
+    "two": { "kind": "worker", "gl": "split", "at": [3.9, 7.8], "name": { "en": "Matchers B", "es": "Grupo B" } },
+    "book": { "kind": "cache", "gl": "columns", "at": [7.8, 3.9], "name": { "en": "Open orders", "es": "Órdenes abiertas" } }
+  },
+  "wires": { "buyers-gate": [], "sellers-gate": [], "gate-log": [], "gate-book": [], "log-one": [], "log-two": [], "one-book": [[7.8, 0]], "two-book": [[7.8, 7.8]] },
+  "states": {
+    "crate": { "show": ["buyers", "sellers", "gate"], "wires": ["buyers-gate", "sellers-gate"], "parts": { "buyers": { "people": 2, "name": { "en": "Two florists", "es": "Dos floristas" } }, "sellers": { "people": 1, "name": { "en": "Grower", "es": "Productora" } } },
+      "flows": ["buyers-gate 200 ask", "sellers-gate 20 ask"],
+      "calls": [{ "at": "sellers", "t": { "en": "one crate, 30", "es": "una caja, 30" }, "c": "note" }, { "at": "buyers", "t": { "en": "me, me", "es": "para mí, para mí" }, "c": "warn" }] },
+    "rule": { "show": ["buyers", "sellers", "gate", "book"], "wires": ["buyers-gate", "sellers-gate", "gate-book"], "parts": { "buyers": { "people": 2, "name": { "en": "Two florists", "es": "Dos floristas" } }, "sellers": { "people": 1, "name": { "en": "Grower", "es": "Productora" } }, "book": { "mood": "new", "at": [3.9, 3.9] } },
+      "flows": [{ "trip": ["buyers", "gate", "book", "gate", "buyers"], "stay": { "gate": 0.2, "book": 1 } }],
+      "calls": [{ "at": "book", "t": { "en": "best price, first", "es": "manda el precio" }, "c": "ok" }] },
+    "list": { "show": ["buyers", "sellers", "gate", "log", "one", "book"], "wires": ["buyers-gate", "sellers-gate", "gate-log", "log-one", "one-book"], "parts": { "buyers": { "people": 6 }, "sellers": { "people": 6 }, "log": "new", "one": { "mood": "new", "name": { "en": "Matcher", "es": "Emparejador" } } },
+      "flows": ["buyers-gate 5000", "sellers-gate 5000", "gate-log 10000 copy", "log-one 10000 copy", "one-book 10000"],
+      "calls": [{ "at": "log", "t": { "en": "41, 42, 43…", "es": "41, 42, 43…" }, "c": "ok" }] },
+    "ask": { "show": ["buyers", "sellers", "gate", "log", "one", "two", "book"], "wires": ["buyers-gate", "sellers-gate", "gate-log", "log-one", "log-two", "one-book", "two-book"], "parts": { "buyers": { "people": 6 }, "sellers": { "people": 6 }, "one": { "name": { "en": "The first", "es": "El primero" } }, "two": { "mood": "new", "name": { "en": "The second", "es": "El segundo" } } },
+      "flows": ["gate-log 200 copy", "log-one 200 copy", "log-two 200 copy", "one-book 200", "two-book 200"],
+      "calls": [{ "at": "book", "t": { "en": "one crate left", "es": "queda una caja" }, "c": "note" }] },
+    "kinds": { "show": ["buyers", "sellers", "gate", "log", "one", "two", "book"], "wires": ["buyers-gate", "sellers-gate", "gate-log", "log-one", "log-two", "one-book", "two-book"], "parts": { "buyers": { "people": 6 }, "sellers": { "people": 6 }, "one": { "name": { "en": "The first", "es": "El primero" } }, "two": { "name": { "en": "The second", "es": "El segundo" } } },
+      "flows": ["buyers-gate 5000", "sellers-gate 5000", "gate-log 10000 copy", "log-one 5000 copy red", "log-two 5000 copy yellow", "one-book 5000 red", "two-book 5000 yellow"],
+      "calls": [{ "at": "one", "t": { "en": "only red", "es": "solo rojos" }, "c": "ok" }, { "at": "two", "t": { "en": "only yellow", "es": "solo amarillos" }, "c": "ok" }] },
+    "dead": { "show": ["buyers", "sellers", "gate", "log", "one", "book"], "wires": ["buyers-gate", "sellers-gate", "gate-log", "log-one", "one-book"], "parts": { "buyers": { "people": 6 }, "sellers": { "people": 6 }, "one": { "mood": "down", "name": { "en": "All the matchers", "es": "Emparejadores" } } },
+      "flows": ["buyers-gate 5000", "sellers-gate 5000", "gate-log 10000 copy"], "queues": { "one": 6 },
+      "calls": [{ "at": "one", "t": { "en": "no power", "es": "sin luz" }, "c": "bad" }, { "at": "log", "t": { "en": "I keep them all", "es": "yo las guardo" }, "c": "ok" }] },
+    "second": { "show": ["buyers", "sellers", "gate", "log", "one", "two", "book"], "wires": ["buyers-gate", "sellers-gate", "gate-log", "log-one dim", "log-two", "one-book dim", "two-book"], "parts": { "buyers": { "people": 6 }, "sellers": { "people": 6 }, "one": "down", "two": "new" },
+      "flows": ["buyers-gate 5000", "sellers-gate 5000", "gate-log 10000 copy", "log-two 10000 copy", "two-book 10000"],
+      "calls": [{ "at": "two", "t": { "en": "on from 43", "es": "sigo en la 43" }, "c": "ok" }] },
+    "rush": { "show": ["buyers", "sellers", "gate", "log", "one", "two", "book"], "wires": ["buyers-gate", "sellers-gate", "gate-log", "log-one", "log-two", "one-book", "two-book"], "parts": { "book": { "name": { "en": "Open orders", "es": "Abiertas" } }, "buyers": { "people": 9 }, "sellers": { "people": 9 }, "log": "hot", "gate": { "mood": "hot", "name": { "en": "3 counters", "es": "3 mostradores" } } },
+      "flows": ["buyers-gate 20000", "sellers-gate 20000", "buyers-gate 4000 fail", "sellers-gate 4000 fail", "gate-log 20000 copy", "log-one 3000 copy slow", "log-two 3000 copy slow", "one-book 3000", "two-book 3000"], "queues": { "log": 6 },
+      "calls": [{ "at": "log", "t": { "en": "48 lanes", "es": "48 carriles" }, "c": "bad" }] },
+    "lanes": { "show": ["buyers", "sellers", "gate", "log", "one", "two", "book"], "wires": ["buyers-gate", "sellers-gate", "gate-log", "log-one", "log-two", "one-book", "two-book"], "parts": { "book": { "name": { "en": "Open orders", "es": "Abiertas" } }, "buyers": { "people": 9 }, "sellers": { "people": 9 }, "log": { "size": 1.3 }, "gate": { "name": { "en": "6 counters", "es": "6 mostradores" } } },
+      "flows": ["buyers-gate 20000", "sellers-gate 20000", "gate-log 40000 copy", "log-one 20000 copy", "log-two 20000 copy", "one-book 20000", "two-book 20000"],
+      "calls": [{ "at": "log", "t": { "en": "128 lanes", "es": "128 carriles" }, "c": "ok" }] }
+  }
+}

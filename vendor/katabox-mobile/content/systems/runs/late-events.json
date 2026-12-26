@@ -1,0 +1,24 @@
+{
+  "about": "A treasure hunt across a whole country: 2,000 finds a second. A program counts them for each minute, by the time of the find. 9 of 10 phones have a signal and send at once, typically after 0.3 s. 1 of 10 is in a cellar, a wood or a tunnel: typically 20 s late, and 1 in 100 of those 180 s late or more. The program waits 5 s or 60 s after the end of a minute, or it waits 5 s and still corrects a minute for 600 s.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "finds": {"peak_rps":2000,"duration_s":420,"request_types":[{"id":"signal","share":0.9,"route":["compute","broker","worker:streamproc"],"key_space":20000,"measure":"completion","event_delay":{"median_ms":300,"p99_ms":3000}},{"id":"cellar","share":0.1,"route":["compute","broker","worker:streamproc"],"key_space":20000,"measure":"completion","event_delay":{"median_ms":20000,"p99_ms":180000}}]}
+  },
+  "runs": {
+    "short": {
+      "design": {"parts":{"phones":"client:mobile","app":"app:go instances=3","log":"stream:kafka partitions=12","sum":"streamproc:flink instances=3 window=tumbling window_s=60 watermark_s=5"},"wires":["phones>app:http","app>log:publish","log>sum:consume"]},
+      "traffic": "finds",
+      "result": {"p50":33840,"p95":61300,"p99":63780,"errors":0,"rps":1999,"cost":573,"late_rate":0.03056,"done":{"p50":33840,"p95":61300,"p99":63780},"types":{"signal":{"p50":34520,"p95":61300,"p99":63780,"errors":0,"requests":755500},"cellar":{"p50":25140,"p95":55520,"p99":62530,"errors":0,"requests":84130}},"parts":{"phones":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.06215,"queue":0,"drops":0,"rps":1999,"cost":210},"log":{"busy":0,"queue":2,"drops":0,"rps":1999,"cost":153},"sum":{"busy":0.2091,"queue":0,"drops":0,"rps":1999,"cost":210}}}
+    },
+    "long": {
+      "design": {"parts":{"phones":"client:mobile","app":"app:go instances=3","log":"stream:kafka partitions=12","sum":"streamproc:flink instances=3 window=tumbling window_s=60 watermark_s=60"},"wires":["phones>app:http","app>log:publish","log>sum:consume"]},
+      "traffic": "finds",
+      "result": {"p50":84150,"p95":115500,"p99":117800,"errors":0,"rps":1999,"cost":573,"late_rate":0.004356,"done":{"p50":84150,"p95":115500,"p99":117800},"types":{"signal":{"p50":85830,"p95":115500,"p99":117800,"errors":0,"requests":755500},"cellar":{"p50":66350,"p95":106700,"p99":115500,"errors":0,"requests":84130}},"parts":{"phones":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.06215,"queue":0,"drops":0,"rps":1999,"cost":210},"log":{"busy":0,"queue":2,"drops":0,"rps":1999,"cost":153},"sum":{"busy":0.2091,"queue":0,"drops":0,"rps":1999,"cost":210}}}
+    },
+    "mend": {
+      "design": {"parts":{"phones":"client:mobile","app":"app:go instances=3","log":"stream:kafka partitions=12","sum":"streamproc:flink instances=3 window=tumbling window_s=60 watermark_s=5 allowed_lateness_s=600"},"wires":["phones>app:http","app>log:publish","log>sum:consume"]},
+      "traffic": "finds",
+      "result": {"p50":33180,"p95":61300,"p99":63780,"errors":0,"rps":1999,"cost":573,"done":{"p50":33180,"p95":61300,"p99":63780},"types":{"signal":{"p50":34520,"p95":61300,"p99":63780,"errors":0,"requests":755500},"cellar":{"p50":13880,"p95":52320,"p99":61300,"errors":0,"requests":84130}},"parts":{"phones":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.06215,"queue":0,"drops":0,"rps":1999,"cost":210},"log":{"busy":0,"queue":2,"drops":0,"rps":1999,"cost":153},"sum":{"busy":0.2091,"queue":0,"drops":0,"rps":1999,"cost":210}}}
+    }
+  }
+}

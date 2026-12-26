@@ -1,0 +1,244 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    0
+   ],
+   "people": 7,
+   "name": {
+    "en": "Hungry people",
+    "es": "Gente con hambre"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.7,
+    0
+   ],
+   "name": {
+    "en": "Recipe app",
+    "es": "App de recetas"
+   }
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    7.4,
+    0
+   ],
+   "name": {
+    "en": "Recipes",
+    "es": "Recetas"
+   }
+  },
+  "gap": {
+   "kind": "slot",
+   "at": [
+    3.7,
+    3.7
+   ],
+   "tap": false,
+   "name": {
+    "en": "Empty place",
+    "es": "Hueco"
+   }
+  },
+  "search": {
+   "kind": "search",
+   "at": [
+    3.7,
+    3.7
+   ]
+  },
+  "cache": {
+   "kind": "cache",
+   "at": [
+    3.7,
+    3.7
+   ]
+  },
+  "copy": {
+   "kind": "sql",
+   "at": [
+    3.7,
+    3.7
+   ],
+   "name": {
+    "en": "Copy",
+    "es": "Copia"
+   }
+  }
+ },
+ "wires": {
+  "users-app": [],
+  "app-db": [],
+  "app-gap": [],
+  "app-search": [],
+  "db-search": [
+   [
+    7.4,
+    3.7
+   ]
+  ],
+  "app-cache": [],
+  "app-copy": [],
+  "db-copy": [
+   [
+    7.4,
+    3.7
+   ]
+  ]
+ },
+ "states": {
+  "ask": {
+   "show": [
+    "users",
+    "app",
+    "db",
+    "gap"
+   ],
+   "wires": [
+    "users-app",
+    "app-db",
+    "app-gap dash"
+   ],
+   "parts": {
+    "db": "hot"
+   },
+   "flows": [
+    "users-app 32 slow",
+    "users-app 568 fail",
+    "app-db 200 ask slow"
+   ],
+   "queues": {
+    "db": 7
+   },
+   "calls": [
+    {
+     "at": "db",
+     "t": {
+      "en": "reading them all",
+      "es": "las leo todas"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "search": {
+   "show": [
+    "users",
+    "app",
+    "db",
+    "search"
+   ],
+   "wires": [
+    "users-app",
+    "app-search",
+    "app-db dim",
+    "db-search dash"
+   ],
+   "parts": {
+    "search": "new"
+   },
+   "flows": [
+    "users-app 600",
+    "app-search 600"
+   ],
+   "calls": [
+    {
+     "at": "search",
+     "t": {
+      "en": "leek? these here",
+      "es": "¿puerro? estas"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "cache": {
+   "show": [
+    "users",
+    "app",
+    "db",
+    "cache"
+   ],
+   "wires": [
+    "users-app",
+    "app-db",
+    "app-cache"
+   ],
+   "parts": {
+    "cache": "new",
+    "db": "hot"
+   },
+   "flows": [
+    "users-app 98 slow",
+    "users-app 502 fail",
+    "app-cache 600 ask",
+    "app-db 200 ask slow"
+   ],
+   "queues": {
+    "db": 7
+   },
+   "calls": [
+    {
+     "at": "cache",
+     "t": {
+      "en": "leek and cheese?",
+      "es": "¿puerro y queso?"
+     },
+     "c": "warn"
+    },
+    {
+     "at": "db",
+     "t": {
+      "en": "still full",
+      "es": "sigue llena"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "copy": {
+   "show": [
+    "users",
+    "app",
+    "db",
+    "copy"
+   ],
+   "wires": [
+    "users-app",
+    "app-db",
+    "app-copy",
+    "db-copy dash"
+   ],
+   "parts": {
+    "copy": "hot",
+    "db": "hot"
+   },
+   "flows": [
+    "users-app 124 slow",
+    "users-app 476 fail",
+    "app-db 200 ask slow",
+    "app-copy 200 ask slow"
+   ],
+   "queues": {
+    "db": 5,
+    "copy": 5
+   },
+   "calls": [
+    {
+     "at": "copy",
+     "t": {
+      "en": "I read them all",
+      "es": "también leo todas"
+     },
+     "c": "bad"
+    }
+   ]
+  }
+ }
+}

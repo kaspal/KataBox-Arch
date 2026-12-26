@@ -1,0 +1,188 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    3.6
+   ],
+   "people": 3,
+   "name": {
+    "en": "Patients",
+    "es": "Pacientes"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.6,
+    3.6
+   ],
+   "name": {
+    "en": "Dentist's app",
+    "es": "App del dentista"
+   }
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    7.2,
+    3.6
+   ],
+   "name": {
+    "en": "Records",
+    "es": "Historiales"
+   }
+  },
+  "copy": {
+   "kind": "object",
+   "at": [
+    7.2,
+    0
+   ],
+   "name": {
+    "en": "Nightly copy",
+    "es": "Copia nocturna"
+   }
+  },
+  "key": {
+   "kind": "config",
+   "at": [
+    3.6,
+    0
+   ],
+   "name": {
+    "en": "Key service",
+    "es": "Llavero"
+   }
+  }
+ },
+ "wires": {
+  "users-app": [],
+  "app-db": [],
+  "db-copy": [],
+  "app-key": []
+ },
+ "states": {
+  "look": {
+   "show": [
+    "users",
+    "app",
+    "db",
+    "copy"
+   ],
+   "flows": [
+    "users-app 30",
+    "app-db 30",
+    "db-copy 20 copy"
+   ]
+  },
+  "found": {
+   "show": [
+    "users",
+    "app",
+    "db",
+    "copy"
+   ],
+   "parts": {
+    "copy": "hot"
+   },
+   "flows": [
+    "users-app 30",
+    "app-db 30",
+    "db-copy 20 copy"
+   ],
+   "calls": [
+    {
+     "at": "copy",
+     "t": {
+      "en": "the key is inside",
+      "es": "la llave va dentro"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "longer": {
+   "show": [
+    "users",
+    "app",
+    "db",
+    "copy"
+   ],
+   "parts": {
+    "copy": "hot"
+   },
+   "flows": [
+    "users-app 30",
+    "app-db 30",
+    "db-copy 20 copy"
+   ],
+   "calls": [
+    {
+     "at": "copy",
+     "t": {
+      "en": "a long key inside",
+      "es": "una larga, dentro"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "twice": {
+   "show": [
+    "users",
+    "app",
+    "db",
+    "copy"
+   ],
+   "parts": {
+    "copy": "hot"
+   },
+   "flows": [
+    "users-app 30",
+    "app-db 30",
+    "db-copy 20 copy"
+   ],
+   "calls": [
+    {
+     "at": "copy",
+     "t": {
+      "en": "two keys inside",
+      "es": "dos llaves dentro"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "away": {
+   "parts": {
+    "key": "new"
+   },
+   "flows": [
+    "users-app 30",
+    "app-db 30",
+    "db-copy 20 copy",
+    "app-key 5"
+   ],
+   "calls": [
+    {
+     "at": "copy",
+     "t": {
+      "en": "no key in here",
+      "es": "aquí no hay llave"
+     },
+     "c": "ok"
+    },
+    {
+     "at": "key",
+     "t": {
+      "en": "key is here",
+      "es": "la llave está aquí"
+     },
+     "c": "note"
+    }
+   ]
+  }
+ }
+}

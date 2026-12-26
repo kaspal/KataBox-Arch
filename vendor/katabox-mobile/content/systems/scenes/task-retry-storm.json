@@ -1,0 +1,28 @@
+{
+  "parts": {
+    "readers": { "kind": "client", "at": [0, 0], "name": { "en": "Readers", "es": "Lectores" } },
+    "app": { "kind": "app", "at": [3.7, 0], "name": { "en": "Library app", "es": "App biblioteca" } },
+    "db": { "kind": "sql", "at": [3.7, 3.7], "name": { "en": "Loans", "es": "Préstamos" } }
+  },
+  "wires": { "readers-app": [], "app-db": [] },
+  "states": {
+    "storm": {
+      "parts": { "readers": { "people": 9 }, "db": "hot" },
+      "flows": ["readers-app 6000 fail fast", "app-db 6000 ask"], "queues": { "db": 9 },
+      "calls": [{ "at": "readers", "t": { "en": "each asks 4 times", "es": "cada uno, 4 veces" }, "c": "bad" }, { "at": "db", "t": { "en": "fixed, still full", "es": "reparada y llena" }, "c": "bad" }]
+    },
+    "pause": {
+      "parts": { "readers": { "people": 9 }, "db": "hot" },
+      "flows": ["readers-app 6000 ask slow", "readers-app 1500 answer back red", "app-db 6000 ask slow"], "queues": { "db": 9 },
+      "calls": [{ "at": "readers", "t": { "en": "pause, then again", "es": "pausa y otra vez" }, "c": "warn" }, { "at": "db", "t": { "en": "still full", "es": "sigue llena" }, "c": "bad" }]
+    },
+    "never": {
+      "flows": ["readers-app 1500", "app-db 1500"],
+      "calls": [{ "at": "readers", "t": { "en": "one try, no more", "es": "un intento y ya" }, "c": "warn" }]
+    },
+    "budget": {
+      "flows": ["readers-app 1500", "app-db 1500"],
+      "calls": [{ "at": "readers", "t": { "en": "few extra tries", "es": "pocos reintentos" }, "c": "ok" }, { "at": "db", "t": { "en": "room again", "es": "otra vez con sitio" }, "c": "ok" }]
+    }
+  }
+}

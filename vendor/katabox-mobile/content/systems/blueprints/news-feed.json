@@ -1,0 +1,286 @@
+{
+ "version": 1,
+ "title": {
+  "en": "A feed of bird sightings",
+  "es": "Un muro de aves vistas"
+ },
+ "line": {
+  "en": "Who saw which bird, the newest first",
+  "es": "Quién vio qué ave, lo más nuevo primero"
+ },
+ "given": {
+  "7": "balancer, 2 servers, database, shelves, queue, copier",
+  "17": "balancer, 6 servers, 2 databases, shelves, queue, 6 copiers",
+  "42": "servers in the run s5",
+  "116": "balancer, 42 servers, 4 databases, 4 copies, 4 caches, queue, 60 copiers",
+  "1000000": "an example of a star's followers"
+ },
+ "sizes": [
+  {
+   "at": "100",
+   "scene": "one",
+   "title": {
+    "en": "One machine, one notebook",
+    "es": "Una máquina, un cuaderno"
+   },
+   "body": {
+    "en": "A hundred birdwatchers note what they saw. For each visit the machine gathers the notes of everybody you follow and sorts them. It takes {s1.open.p50}, and nobody minds.",
+    "es": "Cien aficionados a las aves apuntan lo que ven. En cada visita, la máquina junta las notas de quienes sigues y las ordena. Tarda {s1.open.p50}, y a nadie le molesta."
+   },
+   "tip": {
+    "en": "Save time and author with every note from the first day. The rest can be changed later.",
+    "es": "Guarda hora y autor en cada nota desde el primer día. Lo demás se puede cambiar luego."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Visits, peak",
+      "es": "Visitas, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "6 / min",
+      "es": "6 / min"
+     },
+     "source": "sum: 100 people x 30 visits x 3 / 1440 minutes"
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "1",
+      "es": "1"
+     },
+     "source": "counted in the design: one server"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s1.cost",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "at": "10K",
+   "scene": "two",
+   "title": {
+    "en": "An eagle owl in the city park",
+    "es": "Un búho real en el parque"
+   },
+   "body": {
+    "en": "Normally one machine is enough. Then a rare owl brings 8 times the visits, and {rare2.window.errors} of them fail. A database that gathers many feeds at once takes the rush.",
+    "es": "Lo normal cabe en una máquina. Pero un búho raro multiplica las visitas por 8 y falla el {rare2.window.errors}. Una base de datos, que prepara muchos muros a la vez, aguanta."
+   },
+   "tip": {
+    "en": "Plan for the day of the owl, not for the average day. Rare birds do not call ahead.",
+    "es": "Prepárate para el día del búho, no para el día medio. Las aves raras no avisan."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Visits, peak",
+      "es": "Visitas, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s2.rps} / s",
+      "es": "{s2.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "2",
+      "es": "2"
+     },
+     "source": "counted in the design: server, database"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s2.cost",
+     "tone": "note"
+    }
+   ],
+   "why": "On a normal day one machine is 24% busy. It fails in the rush of a rare bird (run rare2); the new design does not (kept2)."
+  },
+  {
+   "at": "1M",
+   "scene": "shelves",
+   "title": {
+    "en": "A shelf for each reader",
+    "es": "Un estante para cada lector"
+   },
+   "body": {
+    "en": "Gathering a feed for each visit is too much work now: {old3.errors} fail. So a copier puts every new post on the shelves of its 50 followers. To open a feed is one look, {s3.open.p50}.",
+    "es": "Juntar un muro en cada visita ya es demasiado: falla el {old3.errors}. Un copiador pone cada nota nueva en el estante de sus 50 seguidores. Abrir el muro es un vistazo: {s3.open.p50}."
+   },
+   "tip": {
+    "en": "Keep shelves short. Hardly anybody scrolls back to last year's sparrows.",
+    "es": "Que los estantes sean cortos. Casi nadie baja hasta los gorriones del año pasado."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Visits, peak",
+      "es": "Visitas, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s3.rps} / s",
+      "es": "{s3.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "7",
+      "es": "7"
+     },
+     "source": "counted in the design: balancer, 2 servers, database, shelves, queue, copier"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s3.cost",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "at": "10M",
+   "scene": "copiers",
+   "title": {
+    "en": "Quick to open, late with the news",
+    "es": "Abre rápido, pero llega tarde"
+   },
+   "body": {
+    "en": "No visit fails, and yet something is wrong: a post needs {old4.post.p50} to reach every shelf, and more each minute. Six copiers instead of one bring that down to {s4.post.p50}. The posts now have a copy.",
+    "es": "No falla ninguna visita, pero algo va mal: una nota tarda {old4.post.p50} en llegar a todos los estantes, y cada minuto más. Con seis copiadores en vez de uno, tarda {s4.post.p50}. Las notas ya tienen copia."
+   },
+   "tip": {
+    "en": "Errors would never have shown this. Measure how long the oldest job has been waiting.",
+    "es": "Contando errores no se nota. Mide cuánto lleva esperando la tarea más vieja."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Visits, peak",
+      "es": "Visitas, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s4.rps} / s",
+      "es": "{s4.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "17",
+      "es": "17"
+     },
+     "source": "counted in the design: balancer, 6 servers, 2 databases, shelves, queue, 6 copiers"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s4.cost",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "at": "100M",
+   "scene": "pieces",
+   "title": {
+    "en": "Everything in four pieces",
+    "es": "Todo en cuatro partes"
+   },
+   "body": {
+    "en": "Six servers lose {old5.errors} of the visits, so there are 42. Shelves and posts no longer fit one machine well: both are split over 4, and each reader's shelf has a fixed place.",
+    "es": "Con seis servidores falla el {old5.errors} de las visitas; ahora hay 42. Los estantes y las notas se reparten en 4 máquinas cada uno, y el estante de cada lector tiene un sitio fijo."
+   },
+   "tip": {
+    "en": "Do not copy a star's post to 1,000,000 shelves. Add it when a fan opens the feed.",
+    "es": "No copies lo de un famoso en 1 000 000 de estantes. Añádelo cuando un fan abra el muro."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Visits, peak",
+      "es": "Visitas, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s5.rps} / s",
+      "es": "{s5.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "116",
+      "es": "116"
+     },
+     "source": "counted in the design: balancer, 42 servers, 4 databases and their 4 copies, 4 caches with shelves, queue, 60 copiers"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s5.cost",
+     "tone": "note"
+    }
+   ]
+  }
+ ],
+ "links": {
+  "lessons": [
+   "news-feed",
+   "push-or-pull",
+   "sharding"
+  ],
+  "practice": [
+   "hot-partition",
+   "unbounded-queue"
+  ],
+  "parts": [
+   "cache",
+   "queue",
+   "worker"
+  ],
+  "topics": [
+   "merge-sort"
+  ]
+ }
+}

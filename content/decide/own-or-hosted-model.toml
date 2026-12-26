@@ -1,0 +1,60 @@
+id = "own-or-hosted-model"
+number = 12
+title = "Your own model or a hosted one?"
+title_es = "¿Modelo propio o alojado?"
+title_pt = "Modelo próprio ou hospedado?"
+intro = "A hosted model is paid by the token, and you can start today. Your own model runs on machines with GPUs that you pay for, busy or not. What the text is, how much there is, and who can run it decide."
+intro_es = "Un modelo alojado se paga por token, y puedes empezar hoy. El tuyo corre en máquinas con GPU que pagas, trabajen o no. Lo deciden qué texto es, cuánto hay y quién sabe llevarlo."
+intro_pt = "Um modelo hospedado é pago por token, e você pode começar hoje. O seu roda em máquinas com GPU que você paga, trabalhando ou não. O que decide é qual é o texto, quanto há e quem sabe operar."
+start = "need"
+
+[[question]]
+id = "need"
+text = "What should the model do?"
+text_es = "¿Qué debe hacer el modelo?"
+text_pt = "O que o modelo deve fazer?"
+options = [
+  { label = "Read free text that no rule can cover", label_es = "Leer texto libre que ninguna regla abarca", label_pt = "Ler texto livre que nenhuma regra cobre", next = "leave", why = "That is what large language models are for.", why_es = "Para eso están los grandes modelos de lenguaje.", why_pt = "É para isso que servem os grandes modelos de linguagem." },
+  { label = "Sort messages into a few fixed groups", label_es = "Clasificar mensajes en unos pocos grupos fijos", label_pt = "Separar mensagens em poucos grupos fixos", result = "app", why = "Neither: a few rules, or a very small model, run in your app, cost almost nothing and can be explained. Give the odd ones to a person.", why_es = "Ninguno de los dos: unas pocas reglas, o un modelo muy pequeño, corren en tu aplicación, casi no cuestan y se pueden explicar. Los casos raros, a una persona.", why_pt = "Nenhum dos dois: algumas regras, ou um modelo bem pequeno, rodam na sua aplicação, quase não custam e podem ser explicadas. Os casos estranhos vão para uma pessoa." },
+]
+
+[[question]]
+id = "leave"
+text = "May the text leave your own systems?"
+text_es = "¿Puede salir el texto de tus propios sistemas?"
+text_pt = "O texto pode sair dos seus próprios sistemas?"
+options = [
+  { label = "Yes, there is a contract for that", label_es = "Sí, hay un contrato para eso", label_pt = "Sim, há um contrato para isso", next = "much", why = "Then the amount of text decides.", why_es = "Entonces decide la cantidad de texto.", why_pt = "Então quem decide é a quantidade de texto." },
+  { label = "No, never", label_es = "No, nunca", label_pt = "Não, nunca", next = "fit", why = "Then it must be a model you can run yourself.", why_es = "Entonces tiene que ser un modelo que puedas llevar tú.", why_pt = "Então precisa ser um modelo que você mesmo possa operar." },
+]
+
+[[question]]
+id = "fit"
+text = "Is an open model good enough, tested on your own data?"
+text_es = "¿Basta un modelo abierto, probado con tus propios datos?"
+text_pt = "Um modelo aberto é bom o bastante, testado com os seus dados?"
+options = [
+  { label = "Yes", label_es = "Sí", label_pt = "Sim", result = "infer", why = "Your own: the text stays with you, and nobody changes the model overnight. You pay for the machine at night too, and repairing it is your job.", why_es = "El tuyo: el texto se queda contigo, y nadie te cambia el modelo de un día para otro. Pagas la máquina también de noche, y arreglarla te toca a ti.", why_pt = "O seu: o texto fica com você, e ninguém troca o modelo de um dia para o outro. Você paga a máquina também à noite, e consertá-la é tarefa sua." },
+  { label = "No, it makes too many mistakes", label_es = "No, se equivoca demasiado", label_pt = "Não, ele erra demais", result = "app", why = "Neither yet: let people do it. It is slower, but a wrong answer can cost more. What they answer is what you can test the next model with.", why_es = "Aún ninguno: que lo hagan personas. Es más lento, pero una respuesta falsa puede costar más. Con lo que contesten podrás probar el siguiente modelo.", why_pt = "Nenhum ainda: deixe com pessoas. É mais lento, mas uma resposta errada pode custar mais. Com o que elas responderem você poderá testar o próximo modelo." },
+]
+
+[[question]]
+id = "much"
+text = "How much text is there?"
+text_es = "¿Cuánto texto hay?"
+text_pt = "Quanto texto há?"
+options = [
+  { label = "Little, or it goes up and down", label_es = "Poco, o a rachas", label_pt = "Pouco, ou com altos e baixos", result = "external", why = "Hosted: you pay only for what is read and written. There is a limit per minute and prices change, so have a second provider in mind.", why_es = "Alojado: pagas solo por lo que se lee y se escribe. Hay un límite por minuto y los precios cambian, así que ten pensado un segundo proveedor.", why_pt = "Hospedado: você paga só pelo que é lido e escrito. Há um limite por minuto e os preços mudam, então tenha em mente um segundo provedor." },
+  { label = "A lot, but nobody waits for it", label_es = "Mucho, pero nadie lo espera", label_pt = "Muito, mas ninguém está esperando", result = "queue", why = "Hosted, in batches: many providers ask less for work without hurry. A queue remembers what is done if something breaks. Check a sample before you trust the rest.", why_es = "Alojado, por lotes: muchos proveedores cobran menos por el trabajo sin prisa. Una cola recuerda qué está hecho si algo se rompe. Revisa una muestra antes de fiarte del resto.", why_pt = "Hospedado, em lotes: muitos provedores cobram menos por trabalho sem pressa. Uma fila lembra o que já foi feito se algo quebrar. Confira uma amostra antes de confiar no resto." },
+  { label = "Very much, day and night", label_es = "Muchísimo, día y noche", label_pt = "Muitíssimo, dia e noite", next = "team", why = "A machine that is always busy can cost less than paying for each token.", why_es = "Una máquina siempre ocupada puede costar menos que pagar por cada token.", why_pt = "Uma máquina sempre ocupada pode custar menos do que pagar por cada token." },
+]
+
+[[question]]
+id = "team"
+text = "Can somebody run machines with GPUs?"
+text_es = "¿Hay quien sepa llevar máquinas con GPU?"
+text_pt = "Alguém sabe operar máquinas com GPU?"
+options = [
+  { label = "Yes, and an open model passed our test", label_es = "Sí, y un modelo abierto pasó nuestra prueba", label_pt = "Sim, e um modelo aberto passou no nosso teste", result = "infer", why = "Your own: kept busy, it is the cheaper way. Half empty, it is the dearer one.", why_es = "El tuyo: bien ocupado, es la opción barata. Medio vacío, es la cara.", why_pt = "O seu: bem ocupado, é a opção barata. Meio vazio, é a cara." },
+  { label = "No, or no open model was good enough", label_es = "No, o ningún modelo abierto fue lo bastante bueno", label_pt = "Não, ou nenhum modelo aberto foi bom o bastante", result = "external", why = "Hosted: agree on a price for the volume, and look again when the open models get better.", why_es = "Alojado: acuerda un precio por volumen, y vuelve a mirarlo cuando mejoren los modelos abiertos.", why_pt = "Hospedado: combine um preço pelo volume, e olhe de novo quando os modelos abertos melhorarem." },
+]

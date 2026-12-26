@@ -1,0 +1,42 @@
+{
+  "parts": {
+    "fans": { "kind": "client", "at": [0, 3.7], "name": { "en": "Eclipse fans", "es": "Curiosos" } },
+    "page": { "kind": "cdn", "at": [0, 0], "name": { "en": "Page copies", "es": "Copias" } },
+    "door": { "kind": "ratelimit", "gl": "door", "at": [3.7, 3.7], "name": { "en": "Door", "es": "Puerta" } },
+    "app": { "kind": "app", "at": [7.4, 3.7], "name": { "en": "Servers", "es": "Servidores" } },
+    "db": { "kind": "sql", "at": [7.4, 0], "name": { "en": "Places", "es": "Plazas" } },
+    "line": { "kind": "queue", "at": [7.4, 7.4], "name": { "en": "To pay", "es": "Por pagar" } },
+    "pay": { "kind": "worker", "at": [3.7, 7.4], "name": { "en": "Cashiers", "es": "Cajeros" } },
+    "bank": { "kind": "external", "gl": "card", "at": [0, 7.4], "name": { "en": "Bank", "es": "Banco" } }
+  },
+  "wires": { "fans-page": [], "fans-app": [], "fans-door": [], "door-app": [], "app-db": [], "app-line": [], "line-pay": [], "pay-bank": [] },
+  "states": {
+    "noon": { "show": ["fans", "app", "db"], "wires": ["fans-app", "app-db"], "parts": { "fans": { "people": 9 }, "app": { "mood": "hot", "at": [3.7, 3.7], "name": { "en": "4 servers", "es": "4 servidores" } }, "db": { "mood": "hot", "at": [7.4, 3.7] } },
+      "flows": ["fans-app 15400", "fans-app 34600 fail", "app-db 15400 slow"], "queues": { "db": 5 },
+      "calls": [{ "at": "fans", "t": { "en": "any places left?", "es": "¿quedan plazas?" }, "c": "bad" }] },
+    "more": { "show": ["fans", "app", "db"], "wires": ["fans-app", "app-db"], "parts": { "fans": { "people": 9 }, "app": { "at": [3.7, 3.7], "size": 1.3, "name": { "en": "12 servers", "es": "12 servidores" } }, "db": { "mood": "hot", "at": [7.4, 3.7] } },
+      "flows": ["fans-app 15500", "fans-app 34500 fail", "app-db 15500 slow"], "queues": { "db": 8 },
+      "calls": [{ "at": "db", "t": { "en": "still only me", "es": "sigo yo sola" }, "c": "bad" }] },
+    "copy": { "show": ["fans", "page", "app", "db"], "wires": ["fans-page", "fans-app", "app-db"], "parts": { "fans": { "people": 9 }, "page": "new", "app": { "at": [3.7, 3.7], "name": { "en": "4 servers", "es": "4 servidores" } }, "db": { "mood": "hot", "at": [7.4, 3.7] } },
+      "flows": ["fans-page 33500", "fans-app 14600", "fans-app 1900 fail", "app-db 15400 slow"], "queues": { "db": 4 },
+      "calls": [{ "at": "page", "t": { "en": "just looking", "es": "solo mirar" }, "c": "ok" }, { "at": "db", "t": { "en": "all the bookings", "es": "todas las reservas" }, "c": "bad" }] },
+    "ask": { "show": ["fans", "page", "app", "db"], "wires": ["fans-page", "fans-app dash", "app-db"], "parts": { "fans": { "people": 9 }, "app": { "name": { "en": "4 servers", "es": "4 servidores" } } },
+      "flows": ["fans-page 33500"],
+      "calls": [{ "at": "fans", "t": { "en": "1 million", "es": "1 millón" }, "c": "note" }, { "at": "db", "t": { "en": "1,000 places", "es": "1000 plazas" }, "c": "note" }] },
+    "door": { "show": ["fans", "page", "door", "app", "db"], "wires": ["fans-page", "fans-door", "door-app", "app-db"], "parts": { "fans": { "people": 9 }, "door": "new", "app": { "name": { "en": "4 servers", "es": "4 servidores" } } },
+      "flows": ["fans-page 33500", "door-app 20", "app-db 20"], "queues": { "door": 8 },
+      "calls": [{ "at": "door", "t": { "en": "10 a second", "es": "10 por segundo" }, "c": "ok" }] },
+    "draw": { "show": ["fans", "page", "door", "app", "db"], "wires": ["fans-page", "fans-door dash", "door-app", "app-db"], "parts": { "fans": { "people": 1, "name": { "en": "Marta", "es": "Marta" } }, "app": "faint", "db": "faint" },
+      "flows": [{ "trip": ["fans", "page", "fans"], "stay": { "page": 0.8 }, "rest": 0.8 }],
+      "calls": [{ "at": "fans", "t": { "en": "number 412", "es": "número 412" }, "c": "note" }, { "at": "page", "t": { "en": "now: 160", "es": "ahora: 160" }, "c": "ok" }] },
+    "hold": { "show": ["fans", "page", "door", "app", "db"], "wires": ["fans-page dim", "fans-door", "door-app", "app-db"], "parts": { "fans": { "people": 1, "name": { "en": "Marta", "es": "Marta" } }, "page": "faint" },
+      "flows": [{ "trip": ["fans", "door", "app", "db", "app", "door", "fans"], "stay": { "door": 0.2, "db": 0.8 } }],
+      "calls": [{ "at": "db", "t": { "en": "Marta, 10 minutes", "es": "Marta, 10 minutos" }, "c": "ok" }] },
+    "bank": { "wires": ["fans-page", "fans-door", "door-app", "app-db", "app-line", "line-pay", "pay-bank"], "parts": { "fans": { "people": 9 }, "line": { "mood": "new", "items": 7 }, "pay": "new", "bank": "hot" },
+      "flows": ["door-app 20", "app-db 10", "app-line 10 copy", "line-pay 6 copy", "pay-bank 6 slow"], "queues": { "door": 5 },
+      "calls": [{ "at": "bank", "t": { "en": "10 s slower", "es": "10 s más lento" }, "c": "bad" }, { "at": "db", "t": { "en": "places are held", "es": "plazas guardadas" }, "c": "ok" }] },
+    "full": { "wires": ["fans-page", "fans-door dim", "door-app", "app-db", "app-line", "line-pay", "pay-bank"], "parts": { "fans": { "people": 9 }, "door": "faint", "line": { "items": 1 } },
+      "flows": ["fans-page 50000", "line-pay 2 copy", "pay-bank 2"],
+      "calls": [{ "at": "page", "t": { "en": "the ship is full", "es": "barco completo" }, "c": "ok" }, { "at": "db", "t": { "en": "1,000 taken", "es": "1000 ocupadas" }, "c": "note" }] }
+  }
+}

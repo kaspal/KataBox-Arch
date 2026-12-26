@@ -1,0 +1,79 @@
+{
+ "parts": {
+  "tram": {
+   "kind": "client",
+   "at": [
+    0,
+    0
+   ],
+   "people": 6,
+   "name": {
+    "en": "Tram riders",
+    "es": "En el tranvía"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.7,
+    0
+   ],
+   "name": {
+    "en": "Ticket server",
+    "es": "Billetes"
+   }
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    3.7,
+    3.7
+   ],
+   "name": {
+    "en": "Rides",
+    "es": "Viajes"
+   }
+  }
+ },
+ "wires": {
+  "tram-app": [],
+  "app-db": []
+ },
+ "states": {
+  "count": {
+   "flows": [
+    "tram-app 50",
+    "app-db 50"
+   ],
+   "calls": [
+    {
+     "at": "db",
+     "t": {
+      "en": "32 bits",
+      "es": "32 bits"
+     },
+     "c": "note"
+    }
+   ]
+  },
+  "out": {
+   "flows": [
+    "tram-app 50 ask",
+    "app-db 50 fail"
+   ],
+   "parts": {
+    "db": "hot"
+   },
+   "calls": [
+    {
+     "at": "db",
+     "t": {
+      "en": "no number left",
+      "es": "sin números"
+     },
+     "c": "bad"
+    }
+   ]
+  }
+ }
+}

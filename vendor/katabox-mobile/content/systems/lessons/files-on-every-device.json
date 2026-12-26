@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "minutes": 5,
+  "chip": "File sync",
+  "title": { "en": "The same plan on every device", "es": "El mismo plano en cada aparato" },
+  "line": { "en": "Only the changed piece travels, and what happens if two change it", "es": "Solo viaja el trozo que cambió, y qué pasa si lo cambian dos" },
+  "facts": { "whole": { "sum": "96 * 8 / 5", "as": "s" }, "piece": { "sum": "1 * 8 / 5", "as": "s" } },
+  "given": {
+    "5": "the connection on the site, in Mbit a second",
+    "7": "a version number in the story",
+    "8": "a version number in the story",
+    "30": "days that old versions are kept, in the example",
+    "96": "the size of the plan in the example, and its pieces of 1 MB"
+  },
+  "notes": "The rows of small blocks are the pieces of the plan as each device has them: 96 in the text, four drawn. The times are 96 MB and 1 MB over 5 Mbit/s, without anything else. The costs are Arch's case file-sync with its 128 KB pieces and are named as another, larger service.",
+  "steps": [
+    {
+      "id": "whole",
+      "scene": "whole",
+      "title": { "en": "One door, and everything travels", "es": "Una puerta, y viaja todo" },
+      "body": { "en": "Ines moves one door in the plan of a new school. The file has 96 MB. On the building site the tablet gets 5 Mbit a second, so Aisha waits {whole} for the new plan. Then another door moves.", "es": "Inés mueve una puerta en el plano de una escuela. El archivo ocupa 96 MB. En la obra, la tableta recibe 5 Mbit por segundo: Aisha espera {whole} por el plano nuevo. Y luego cambia otra puerta." },
+      "short": { "en": "one door moves", "es": "se mueve una puerta" },
+      "metrics": [{ "label": { "en": "Whole file", "es": "Archivo entero" }, "from": "whole", "tone": "bad" }]
+    },
+    {
+      "id": "pieces",
+      "scene": "pieces",
+      "title": { "en": "Only the changed piece travels", "es": "Solo viaja el trozo que cambió" },
+      "body": { "en": "Now the laptop cuts the plan into pieces of 1 MB; four are drawn here. Each gets a fingerprint, a short code made from its content. One fingerprint is new, so only that piece travels: {piece}.", "es": "Ahora el portátil corta el plano en trozos de 1 MB; aquí se ven cuatro. Cada uno recibe una huella, un código corto que sale de su contenido. Solo una es nueva, y viaja solo ese trozo: {piece}." },
+      "short": { "en": "cut it into pieces", "es": "cortarlo en trozos" },
+      "metrics": [{ "label": { "en": "Whole file", "es": "Archivo entero" }, "from": "whole", "tone": "bad" }, { "label": { "en": "One piece", "es": "Un trozo" }, "from": "piece", "tone": "ok" }]
+    },
+    {
+      "id": "slide",
+      "scene": "slide",
+      "ask": "cover",
+      "title": { "en": "One new page at the front", "es": "Una página nueva delante" },
+      "body": { "en": "Ines adds a cover page at the very beginning. Nothing else changes. The laptop cuts again, every 1 MB from the start. How many pieces look new?", "es": "Inés añade una portada al principio de todo. No cambia nada más. El portátil vuelve a cortar cada 1 MB desde el inicio. ¿Cuántos trozos parecen nuevos?" },
+      "tip": { "en": "This is called content-defined chunking.", "es": "En inglés se llama content-defined chunking: el contenido decide los cortes." },
+      "short": { "en": "a cover page", "es": "una portada" },
+      "predict": {
+        "options": [{ "en": "Only the first", "es": "Solo el primero" }, { "en": "The first two", "es": "Los dos primeros" }, { "en": "All of them", "es": "Todos" }],
+        "answer": 2,
+        "after": { "en": "The cover pushes everything along, so each cut falls in another place. Better: cut where the content shows a certain pattern. Then the cuts move with it, and only the start is new.", "es": "La portada empuja todo, y cada corte cae en otro sitio. Mejor: cortar donde el contenido muestra cierto patrón. Así los cortes se mueven con él, y solo cambia el principio." }
+      }
+    },
+    {
+      "id": "known",
+      "scene": "known",
+      "title": { "en": "“I have that one already”", "es": "«Ese ya lo tengo»" },
+      "body": { "en": "The same drawings lie on hundreds of laptops. So the laptop first sends the fingerprint. If it is known, the piece stays at home. In a large service this cuts the bill from {again.cost} to {known.cost} a month.", "es": "Los mismos dibujos están en cientos de portátiles. Por eso se envía antes la huella. Si está en la lista, el trozo no viaja. En un servicio grande, la factura baja de {again.cost} a {known.cost} al mes." },
+      "tip": { "en": "Check that the sender really owns the piece. A fingerprint alone must not open it.", "es": "Comprueba que quien envía tiene el trozo de verdad. Una huella sola no debe abrirlo." },
+      "short": { "en": "ask before sending", "es": "preguntar antes" },
+      "metrics": [{ "label": { "en": "Store every time", "es": "Guardar siempre" }, "from": "again.cost", "tone": "bad" }, { "label": { "en": "Ask first", "es": "Preguntar antes" }, "from": "known.cost", "tone": "ok" }]
+    },
+    {
+      "id": "hole",
+      "scene": "hole",
+      "title": { "en": "The list goes last", "es": "La lista va al final" },
+      "body": { "en": "A plan is a list: these pieces, in this order. Here the new list came before one of its pieces, and Aisha sees a wall with a hole. So pieces go first. The list follows when all of them are there.", "es": "Un plano es una lista: estos trozos, en este orden. Aquí la lista nueva llegó antes que uno de ellos, y Aisha ve una pared con un hueco. Por eso van primero los trozos, y la lista cuando están todos." },
+      "tip": { "en": "Until then the tablet keeps showing the old plan, which is whole.", "es": "Hasta entonces, la tableta sigue enseñando el plano viejo, que está completo." },
+      "short": { "en": "the right order", "es": "el orden correcto" }
+    },
+    {
+      "id": "clash",
+      "scene": "clash",
+      "title": { "en": "Two doors, both in version 8", "es": "Dos puertas, ambas en la versión 8" },
+      "body": { "en": "The site has no signal. Aisha moves the door to the right, Ines to the left. Both began with version 7. Storage sees two different versions 8. It keeps one, puts the other beside it, and tells both.", "es": "En la obra no hay señal. Aisha pasa la puerta a la derecha, Inés a la izquierda. Las dos partían de la versión 7. El almacén ve dos versiones 8. Guarda una, deja la otra al lado y avisa a las dos." },
+      "tip": { "en": "Text can often be merged. For a drawing, a person has to choose.", "es": "Un texto muchas veces se puede juntar. En un dibujo tiene que elegir una persona." },
+      "short": { "en": "two changes at once", "es": "dos cambios a la vez" }
+    },
+    {
+      "id": "gone",
+      "scene": "gone",
+      "title": { "en": "A delete reaches every device too", "es": "Un borrado también llega a todos" },
+      "body": { "en": "Somebody clears the wrong folder. Seconds later the plan is gone from every device. The same plan everywhere is no backup. So storage keeps old versions for 30 days.", "es": "Alguien vacía la carpeta equivocada. Segundos después, el plano desaparece de todos los aparatos. Tenerlo en todas partes no es una copia de seguridad. Por eso el almacén guarda lo viejo 30 días." },
+      "short": { "en": "the wrong folder", "es": "la carpeta equivocada" }
+    }
+  ],
+  "sheet": {
+    "scene": "pieces",
+    "idea": { "en": "Cut files into pieces with fingerprints. Send only what is new, and the list of pieces last.", "es": "Corta los archivos en trozos con huella. Envía solo lo nuevo, y la lista de trozos al final." },
+    "ideaStep": "pieces",
+    "numbers": [
+      { "n": "whole", "t": { "en": "96 MB at 5 Mbit a second", "es": "96 MB a 5 Mbit por segundo" }, "step": "whole" },
+      { "n": "piece", "t": { "en": "One piece of 1 MB on the same line", "es": "Un trozo de 1 MB por la misma línea" }, "step": "pieces" },
+      { "n": "known.cost", "t": { "en": "A large service that asks first, a month", "es": "Un servicio grande que pregunta antes, al mes" }, "step": "known" }
+    ],
+    "good": [
+      { "en": "Large files with small changes", "es": "Archivos grandes con cambios pequeños" },
+      { "en": "Backups that run every night", "es": "Copias de seguridad de cada noche" },
+      { "en": "Slow or expensive connections", "es": "Conexiones lentas o caras" }
+    ],
+    "bad": [{ "en": "Files that change completely, like videos", "es": "Archivos que cambian enteros, como vídeos" }, { "en": "Several people typing in one text", "es": "Varias personas escribiendo en un texto" }],
+    "watch": [
+      { "t": { "en": "Cuts at fixed distances. One new letter in front changes every piece.", "es": "Cortes a distancia fija. Una letra nueva delante cambia todos los trozos." }, "step": "slide" },
+      { "t": { "en": "Two devices that were both without a connection. Never drop one side in silence.", "es": "Dos aparatos sin conexión a la vez. Nunca descartes un lado sin avisar." }, "step": "clash" },
+      { "t": { "en": "Sync copies mistakes as fast as good work.", "es": "La sincronización copia los errores tan rápido como lo bueno." }, "step": "gone" }
+    ],
+    "parts": ["object", "cache", "client"],
+    "lessons": ["files-and-objects", "editing-together", "caching"],
+    "topics": ["rolling-hash"],
+    "blueprints": ["file-sync"]
+  },
+  "quiz": [
+    {
+      "q": { "en": "A service cuts a book into pieces of equal size. You fix one letter near the end, without adding any. What travels?", "es": "Un servicio corta un libro en trozos iguales. Cambias una letra casi al final, sin añadir ninguna. ¿Qué viaja?" },
+      "o": [{ "en": "One piece near the end", "es": "Un trozo cerca del final" }, { "en": "Every piece after that letter", "es": "Todos los trozos tras esa letra" }, { "en": "The whole book", "es": "El libro entero" }],
+      "a": 0,
+      "why": { "en": "No cut has moved. Only the piece with that letter has another fingerprint.", "es": "Ningún corte se ha movido. Solo el trozo con esa letra tiene otra huella." }
+    },
+    {
+      "q": { "en": "Two people changed the same photo while both were offline. Which answer loses nothing?", "es": "Dos personas cambiaron la misma foto sin conexión. ¿Qué respuesta no pierde nada?" },
+      "o": [
+        { "en": "Keep the one that was saved last", "es": "Quedarse con la última guardada" },
+        { "en": "Keep the larger file of the two", "es": "Quedarse con el archivo más grande" },
+        { "en": "Mix the two photos into one", "es": "Mezclar las dos fotos en una" },
+        { "en": "Keep both, and let them choose", "es": "Guardar las dos y que elijan" }
+      ],
+      "a": 3,
+      "why": { "en": "Clocks and sizes do not say which work matters. The two people know.", "es": "Ni el reloj ni el tamaño dicen qué trabajo importa. Esas dos personas sí lo saben." }
+    },
+    {
+      "q": { "en": "A device gets the new list of pieces, but its connection breaks before the last piece. What should it show?", "es": "Un aparato recibe la lista nueva, pero se corta antes del último trozo. ¿Qué debe enseñar?" },
+      "o": [
+        { "en": "The new file, with a gap", "es": "El archivo nuevo, con un hueco" },
+        { "en": "The old file, until all pieces are there", "es": "El archivo viejo, hasta tenerlo todo" },
+        { "en": "Nothing, until the connection is back", "es": "Nada, hasta que vuelva la conexión" }
+      ],
+      "a": 1,
+      "why": { "en": "The old file is complete and useful. The new one is not a file yet.", "es": "El viejo está completo y sirve. El nuevo todavía no es un archivo." }
+    },
+    {
+      "q": { "en": "Somebody says: “We need no backup, the files are on five laptops.” What is missing in that thought?", "es": "Alguien dice: «No hace falta copia de seguridad, está todo en cinco portátiles». ¿Qué olvida?" },
+      "o": [
+        { "en": "Five laptops are too few, ten would do", "es": "Cinco son pocos, con diez bastaría" },
+        { "en": "Laptops cannot hold large files", "es": "Un portátil no puede con archivos grandes" },
+        { "en": "A wrong delete reaches all five as well", "es": "Un borrado por error llega a los cinco" }
+      ],
+      "a": 2,
+      "why": { "en": "All copies follow the latest change, whether it was wise or not.", "es": "Todas las copias siguen el último cambio, haya sido bueno o no." }
+    }
+  ]
+}

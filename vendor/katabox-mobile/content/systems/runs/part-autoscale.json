@@ -1,0 +1,27 @@
+{
+  "about": "Voice messages become text: 40 a second, and up to 240 a second while a radio show asks for them. Each takes a machine's hand 2 s. A fixed pool has 12 machines. An autoscaler starts with 12, may go up to 80, and a new machine needs 10 s. The run called big keeps 72 machines all the time. Costs are for a month like the one shown.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "fixed": {
+      "design": "concepts/autoscale/fixed",
+      "traffic": "problems/online-judge#contest",
+      "result": {"p50":37360,"p95":53360,"p99":54430,"errors":0,"rps":140.8,"cost":1709,"done":{"p50":37360,"p95":53360,"p99":54430},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.000007891,"queue":0,"drops":0,"rps":140.8,"cost":25},"api":{"busy":0.006499,"queue":0,"drops":0,"rps":140.8,"cost":140},"queue":{"busy":0,"queue":6058,"drops":0,"rps":140.8,"cost":444.4},"judges":{"busy":0.9773,"queue":0,"drops":0,"rps":58.43,"cost":840},"db":{"busy":0.002414,"queue":0,"drops":0,"rps":58.43,"cost":260}}}
+    },
+    "grow": {
+      "design": "concepts/autoscale/scaling",
+      "traffic": "problems/online-judge#contest",
+      "result": {"p50":16920,"p95":20630,"p99":23230,"errors":0,"rps":140.8,"cost":3599,"done":{"p50":16920,"p95":20630,"p99":23230},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.000007891,"queue":0,"drops":0,"rps":140.8,"cost":25},"api":{"busy":0.006499,"queue":0,"drops":0,"rps":140.8,"cost":140},"queue":{"busy":0,"queue":3586,"drops":0,"rps":140.8,"cost":444.4},"judges":{"busy":0.9771,"queue":0,"drops":0,"rps":140.8,"cost":2730},"db":{"busy":0.004772,"queue":0,"drops":0,"rps":140.8,"cost":260}}}
+    },
+    "quiet": {
+      "design": "concepts/autoscale/scaling",
+      "traffic": "problems/online-judge#normal",
+      "result": {"p50":2158,"p95":5694,"p99":8295,"errors":0,"rps":40.58,"cost":1918,"done":{"p50":2158,"p95":5694,"p99":8295},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.000002331,"queue":0,"drops":0,"rps":40.58,"cost":25},"api":{"busy":0.00184,"queue":0,"drops":0,"rps":40.58,"cost":140},"queue":{"busy":0,"queue":41,"drops":0,"rps":40.58,"cost":128.1},"judges":{"busy":0.7367,"queue":0,"drops":0,"rps":40.58,"cost":1365},"db":{"busy":0.002594,"queue":0,"drops":0,"rps":40.58,"cost":260}}}
+    },
+    "big": {
+      "design": "concepts/autoscale/fixed",
+      "change": {"judges":{"instances":72}},
+      "traffic": "problems/online-judge#normal",
+      "result": {"p50":2033,"p95":5473,"p99":8295,"errors":0,"rps":40.58,"cost":5593,"done":{"p50":2033,"p95":5473,"p99":8295},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.000002331,"queue":0,"drops":0,"rps":40.58,"cost":25},"api":{"busy":0.00184,"queue":0,"drops":0,"rps":40.58,"cost":140},"queue":{"busy":0,"queue":1,"drops":0,"rps":40.58,"cost":128.1},"judges":{"busy":0.1647,"queue":0,"drops":0,"rps":40.58,"cost":5040},"db":{"busy":0.002594,"queue":0,"drops":0,"rps":40.58,"cost":260}}}
+    }
+  }
+}

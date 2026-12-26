@@ -1,0 +1,41 @@
+{
+  "parts": {
+    "dana": { "kind": "client", "at": [0, 3.7], "name": { "en": "Dana", "es": "Dana" } },
+    "app": { "kind": "app", "at": [3.7, 3.7], "name": { "en": "Servers", "es": "Servidores" } },
+    "index": { "kind": "search", "at": [3.7, 7.4], "name": { "en": "All names", "es": "Los nombres" } },
+    "lists": { "kind": "cache", "gl": "table", "at": [3.7, 0], "name": { "en": "Ready lists", "es": "Listas hechas" } },
+    "typed": { "kind": "stream", "at": [7.4, 3.7], "name": { "en": "Chosen names", "es": "Los elegidos" } },
+    "night": { "kind": "batch", "gl": "clock", "at": [7.4, 0], "name": { "en": "Night count", "es": "Recuento" } }
+  },
+  "wires": { "dana-app": [], "app-index": [], "app-lists": [], "app-typed": [], "typed-night": [], "night-lists": [] },
+  "states": {
+    "letters": { "show": ["dana", "app", "index"], "parts": { "dana": { "gl": "phone", "people": 1 } },
+      "flows": ["dana-app 300", "app-index 300"],
+      "calls": [{ "at": "dana", "t": { "en": "m, ma, mar", "es": "m, ma, mar" }, "c": "note" }, { "at": "index", "t": { "en": "María, Martín…", "es": "María, Martín…" }, "c": "ok" }] },
+    "crowd": { "show": ["dana", "app", "index"], "parts": { "dana": { "people": 9, "name": { "en": "Parents", "es": "Padres" } }, "app": "hot", "index": "hot" },
+      "flows": ["dana-app 3480", "dana-app 2520 fail", "app-index 3480 slow"], "queues": { "index": 6, "app": 4 },
+      "calls": [{ "at": "index", "t": { "en": "“ma” is one piece", "es": "«ma» es un trozo" }, "c": "bad" }] },
+    "pause": { "show": ["dana", "app", "index"], "parts": { "dana": { "people": 9, "name": { "en": "Parents", "es": "Padres" } } },
+      "flows": ["dana-app 2000", "app-index 2000"],
+      "calls": [{ "at": "dana", "t": { "en": "mar… (pause)", "es": "mar… (pausa)" }, "c": "ok" }] },
+    "ask": { "show": ["dana", "app", "index", "lists"], "wires": ["dana-app", "app-index", "app-lists dash"], "parts": { "dana": { "gl": "phone", "people": 1 }, "lists": { "mood": "empty", "name": { "en": "Something ready", "es": "Algo ya hecho" } } },
+      "flows": ["dana-app 300", "app-index 300"],
+      "calls": [{ "at": "lists", "t": { "en": "what goes here?", "es": "¿qué va aquí?" }, "c": "note" }] },
+    "lists": { "show": ["dana", "app", "index", "lists"], "parts": { "dana": { "people": 9, "name": { "en": "Parents", "es": "Padres" } }, "lists": "new" },
+      "flows": ["dana-app 6000", "app-lists 6000", "app-index 9"],
+      "calls": [{ "at": "lists", "t": { "en": "ten names", "es": "diez nombres" }, "c": "ok" }, { "at": "index", "t": { "en": "hardly asked", "es": "casi sin trabajo" }, "c": "ok" }] },
+    "series": { "show": ["dana", "app", "index", "lists"], "parts": { "dana": { "people": 9, "size": 1.25, "name": { "en": "Series fans", "es": "Fans de la serie" } } },
+      "flows": ["dana-app 18000 yellow", "app-lists 18000 yellow", "app-index 40"],
+      "calls": [{ "at": "dana", "t": { "en": "l, lu, luz", "es": "l, lu, luz" }, "c": "note" }, { "at": "lists", "t": { "en": "the same three", "es": "las mismas tres" }, "c": "ok" }] },
+    "late": { "show": ["dana", "app", "index", "lists"], "parts": { "dana": { "gl": "phone", "people": 1 } },
+      "flows": [{ "trip": ["index", "app", "dana"], "stay": { "app": 0.2, "dana": 1 }, "rest": 0.5, "oneway": true }],
+      "calls": [{ "at": "dana", "t": { "en": "I typed “mar”", "es": "escribí «mar»" }, "c": "note" }, { "at": "index", "t": { "en": "late: “ma”", "es": "tarde: «ma»" }, "c": "warn" }] },
+    "night": { "parts": { "dana": { "gl": "phone", "people": 1 }, "typed": "new", "night": "new" },
+      "flows": ["dana-app 20", "app-typed 60 copy", "typed-night 60 copy", "night-lists 60 copy yellow"],
+      "calls": [{ "at": "night", "t": { "en": "Mateo moves up", "es": "sube Mateo" }, "c": "ok" }] },
+    "cold": { "parts": { "dana": { "people": 9, "name": { "en": "Parents", "es": "Padres" } }, "lists": "empty", "index": "hot", "typed": "faint", "night": "faint" },
+      "wires": ["dana-app", "app-index", "app-lists", "app-typed dim", "typed-night dim", "night-lists dim"],
+      "flows": ["dana-app 6000", "app-lists 3000", "app-index 4000 slow"], "queues": { "index": 6 },
+      "calls": [{ "at": "index", "t": { "en": "everybody asks me", "es": "me preguntan todos" }, "c": "bad" }, { "at": "lists", "t": { "en": "filling up", "es": "se va llenando" }, "c": "note" }] }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "parts": {
+    "ida": { "kind": "client", "gl": "phone", "at": [0, 0], "name": { "en": "Ida", "es": "Ida" } },
+    "tom": { "kind": "client", "gl": "phone", "at": [0, 3.7], "name": { "en": "Tom", "es": "Tom" } },
+    "town": { "kind": "client", "at": [0, 3.7], "name": { "en": "The town", "es": "El pueblo" } },
+    "nora": { "kind": "client", "gl": "phone", "at": [0, 7.4], "name": { "en": "Nora, east bank", "es": "Nora, orilla este" } },
+    "app": { "kind": "app", "at": [3.8, 3.7], "name": { "en": "Town desk", "es": "Ventanilla" } },
+    "memory": { "kind": "cache", "at": [7.6, 1.5], "name": { "en": "Memory", "es": "Memoria" } },
+    "model": { "kind": "infer", "at": [7.6, 5.9], "name": { "en": "Model", "es": "Modelo" } }
+  },
+  "wires": { "ida-app": [[3.8, 0]], "tom-app": [], "town-app": [], "nora-app": [[3.8, 7.4]], "app-memory": [[5.7, 3.7], [5.7, 1.5]], "app-model": [[5.7, 3.7], [5.7, 5.9]] },
+  "states": {
+    "burst": { "show": ["town", "app", "model"], "parts": { "town": { "people": 9 } }, "flows": ["town-app 36", "app-model 20 fail", "app-model 17"], "calls": [{ "at": "model", "t": { "en": "over your limit", "es": "límite superado" }, "c": "bad" }] },
+    "exact": { "show": ["ida", "tom", "app", "memory", "model"], "parts": { "memory": "new" }, "flows": [{ "trip": ["tom", "app", "memory", "app", "model", "app", "tom"], "stay": { "memory": 0.7, "model": 0.9 } }], "calls": [{ "at": "ida", "t": { "en": "is it safe?", "es": "¿es segura?" }, "c": "note" }, { "at": "tom", "t": { "en": "can we drink it?", "es": "¿se puede beber?" }, "c": "note" }, { "at": "memory", "t": { "en": "never seen", "es": "no me suena" }, "c": "warn" }] },
+    "near": { "show": ["ida", "tom", "app", "memory", "model"], "wires": ["ida-app", "tom-app", "app-memory", "app-model dim"], "parts": { "model": "faint" }, "flows": [{ "trip": ["tom", "app", "memory", "app", "tom"], "stay": { "memory": 0.7 } }], "calls": [{ "at": "memory", "t": { "en": "Ida asked that", "es": "lo preguntó Ida" }, "c": "ok" }] },
+    "calm": { "show": ["town", "app", "memory", "model"], "parts": { "town": { "people": 9 } }, "flows": ["town-app 36", "app-memory 36", "app-model 3.4"], "calls": [{ "at": "memory", "t": { "en": "{hits} stop here", "es": "{hits} acaba aquí" }, "c": "ok" }] },
+    "across": { "show": ["town", "nora", "app", "memory", "model"], "flows": [{ "trip": ["nora", "app", "memory"], "oneway": true, "rest": 0.8 }], "calls": [{ "at": "nora", "t": { "en": "is it safe here?", "es": "¿es segura aquí?" }, "c": "note" }] },
+    "wrong": { "show": ["town", "nora", "app", "memory", "model"], "wires": ["town-app", "nora-app", "app-memory", "app-model dim"], "parts": { "model": "faint", "nora": "hot" }, "flows": [{ "trip": ["nora", "app", "memory", "app", "nora"], "stay": { "memory": 0.6 } }], "calls": [{ "at": "memory", "t": { "en": "yes, safe", "es": "sí, es segura" }, "c": "bad" }, { "at": "nora", "t": { "en": "dirty water", "es": "agua sucia" }, "c": "bad" }] },
+    "strict": { "show": ["town", "nora", "app", "memory", "model"], "parts": { "town": { "people": 9 } }, "flows": ["town-app 34", "nora-app 2", "app-memory 36", "app-model 10"], "calls": [{ "at": "memory", "t": { "en": "which bank?", "es": "¿qué orilla?" }, "c": "ok" }] },
+    "old": { "show": ["town", "app", "memory", "model"], "wires": ["town-app", "app-memory", "app-model dim"], "parts": { "town": { "people": 9 } }, "flows": ["town-app 36 ask", "town-app 36 answer back yellow", "app-memory 36 ask", "app-memory 36 answer back yellow"], "calls": [{ "at": "memory", "t": { "en": "yes, safe", "es": "sí, es segura" }, "c": "bad" }, { "at": "model", "t": { "en": "not any more", "es": "ya no" }, "c": "note" }] }
+  }
+}

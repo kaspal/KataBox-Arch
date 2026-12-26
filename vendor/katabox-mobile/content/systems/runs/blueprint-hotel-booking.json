@@ -1,0 +1,91 @@
+{
+  "about": "A site for a night in a castle. People open 15 pages a day each, and the busiest hour runs at 3 times the average: 100 people give 3 requests a minute, 10,000 people 5.2 a second, 100,000 52, 1 million 520, 10 million 5,200. 98% search for some dates, 2% book, and 1 booking in 5 is for one of 10 rooms that everybody wants. As long as the database also searches, reading through all rooms takes 400 ms, and so does each of its other queries (our assumption); with a search index a search takes 20 ms and a query 5 ms. The first size is one machine that does 4 searches at a time and is measured at 1 request a second. race2 and safe2: 10 minutes of a holiday weekend with 3 times the traffic and 8 times the bookings, without and with the condition \"only if still free\". Runs with holiday or kept: 3 times the traffic for 30 s; the window measures from 18 s to 45 s. A cached result is at most 60 s old. That a booking also changes the index is drawn but not simulated. Costs are for machines, with the busiest hour's traffic all month.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "alone": {"peak_rps":1,"duration_s":60,"request_types":[{"id":"search","share":0.98,"route":["compute"]},{"id":"book","share":0.02,"route":["compute"]}]},
+    "table": {"peak_rps":5.2,"duration_s":60,"request_types":[{"id":"search","share":0.98,"route":["edge?","compute","datastore:sql"],"key_space":200000,"key_skew":{"zipf":1}},{"id":"book","share":0.02,"route":["edge?","compute","datastore:sql","datastore:write:sql"],"key_space":500000,"contended":{"keys":10,"share":0.2}}]},
+    "lanes": {"peak_rps":5200,"duration_s":60,"request_types":[{"id":"search","share":0.98,"route":["edge?","compute:app","cache?","datastore:search"],"key_space":200000,"key_skew":{"zipf":1}},{"id":"book","share":0.02,"route":["edge?","compute:micro","datastore:sql","datastore:write:sql"],"key_space":500000,"contended":{"keys":10,"share":0.2}}]},
+    "index": {"peak_rps":52,"duration_s":60,"request_types":[{"id":"search","share":0.98,"route":["edge?","compute","cache?","datastore:search"],"key_space":200000,"key_skew":{"zipf":1}},{"id":"book","share":0.02,"route":["edge?","compute","datastore:sql","datastore:write:sql"],"key_space":500000,"contended":{"keys":10,"share":0.2}}]}
+  },
+  "runs": {
+    "s1": {
+      "design": {"parts":{"users":"client:web","b":"app:go instances=1 concurrency=4 service_ms=400"},"wires":["users>b:http"]},
+      "traffic": "alone",
+      "result": {"p50":417.1,"p95":1079,"p99":1315,"errors":0,"rps":1.017,"cost":70,"types":{"search":{"p50":408.9,"p95":1079,"p99":1315,"errors":0,"requests":60},"book":{"p50":488.7,"p95":488.7,"p99":488.7,"errors":0,"requests":1}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"b":{"busy":0.1188,"queue":0,"drops":0,"rps":1.017,"cost":70}}}
+    },
+    "old2": {
+      "design": {"parts":{"users":"client:web","b":"app:go instances=1 concurrency=4 service_ms=400"},"wires":["users>b:http"]},
+      "traffic": {"use":"alone","peak_rps":5.2},
+      "result": {"p50":451.5,"p95":1101,"p99":1735,"errors":0,"rps":5.083,"cost":70,"types":{"search":{"p50":442.6,"p95":1101,"p99":1735,"errors":0,"requests":298},"book":{"p50":528.9,"p95":1168,"p99":1168,"errors":0,"requests":7}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"b":{"busy":0.6116,"queue":4,"drops":0,"rps":5.083,"cost":70}}}
+    },
+    "race2": {
+      "design": {"parts":{"users":"client:web","b":"app:go instances=1","db":"sql:postgresql service_ms=400 conditional_writes=false"},"wires":["users>b:http","b>db:query"]},
+      "traffic": {"use":"table","type_multipliers":{"book":8},"peak_rps":15.6,"duration_s":600},
+      "result": {"p50":469.7,"p95":1511,"p99":2201,"errors":0.0001877,"rps":17.75,"cost":330,"conflicts":17,"types":{"search":{"p50":417.1,"p95":1264,"p99":1994,"errors":0.000109,"requests":9176},"book":{"p50":902.9,"p95":2033,"p99":2962,"errors":0.0006766,"requests":1478}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"b":{"busy":0.1652,"queue":0,"drops":0,"rps":17.76,"cost":70},"db":{"busy":0.1045,"queue":0,"drops":0,"rps":20.22,"cost":260}}}
+    },
+    "s2": {
+      "design": {"parts":{"users":"client:web","b":"app:go instances=1","db":"sql:postgresql service_ms=400 conditional_writes=true"},"wires":["users>b:http","b>db:query"]},
+      "traffic": "table",
+      "result": {"p50":408.9,"p95":1290,"p99":1842,"errors":0,"rps":5.083,"cost":330,"types":{"search":{"p50":400.9,"p95":1290,"p99":1994,"errors":0,"requests":298},"book":{"p50":488.7,"p95":1191,"p99":1191,"errors":0,"requests":7}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"b":{"busy":0.04271,"queue":0,"drops":0,"rps":5.083,"cost":70},"db":{"busy":0.02697,"queue":0,"drops":0,"rps":5.2,"cost":260}}}
+    },
+    "safe2": {
+      "design": {"parts":{"users":"client:web","b":"app:go instances=1","db":"sql:postgresql service_ms=400 conditional_writes=true"},"wires":["users>b:http","b>db:query"]},
+      "traffic": {"use":"table","type_multipliers":{"book":8},"peak_rps":15.6,"duration_s":600},
+      "result": {"p50":469.7,"p95":1511,"p99":2201,"errors":0.0001877,"rps":17.75,"cost":330,"types":{"search":{"p50":417.1,"p95":1264,"p99":1994,"errors":0.000109,"requests":9176},"book":{"p50":902.9,"p95":2033,"p99":2962,"errors":0.0006766,"requests":1478}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"b":{"busy":0.1652,"queue":0,"drops":0,"rps":17.76,"cost":70},"db":{"busy":0.1045,"queue":0,"drops":0,"rps":20.22,"cost":260}}}
+    },
+    "old3": {
+      "design": {"parts":{"users":"client:web","b":"app:go instances=1","db":"sql:postgresql service_ms=400 conditional_writes=true"},"wires":["users>b:http","b>db:query"]},
+      "traffic": {"use":"table","peak_rps":52},
+      "result": {"p50":425.4,"p95":1315,"p99":1994,"errors":0.0003187,"rps":52.28,"cost":330,"types":{"search":{"p50":425.4,"p95":1290,"p99":1879,"errors":0.0003258,"requests":3069},"book":{"p50":867.8,"p95":2201,"p99":2791,"errors":0,"requests":69}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"b":{"busy":0.4362,"queue":0,"drops":0,"rps":52.3,"cost":70},"db":{"busy":0.2754,"queue":0,"drops":0,"rps":53.45,"cost":260}}}
+    },
+    "holiday3": {
+      "design": {"parts":{"users":"client:web","b":"app:go instances=1","db":"sql:postgresql service_ms=400 conditional_writes=true"},"wires":["users>b:http","b>db:query"]},
+      "traffic": {"use":"table","peak_rps":52,"traffic":{"spike":{"at":15,"x":3,"for":30}}},
+      "window": [18,45],
+      "result": {"p50":3271,"p95":4671,"p99":4957,"errors":0.1145,"rps":92.57,"cost":330,"types":{"search":{"p50":3336,"p95":4671,"p99":4957,"errors":0.1112,"requests":6134},"book":{"p50":2630,"p95":4860,"p99":4957,"errors":0.2609,"requests":138}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"b":{"busy":0.7733,"queue":512,"drops":488,"rps":96.4,"cost":70},"db":{"busy":0.504,"queue":0,"drops":0,"rps":98.35,"cost":260}},"window":{"errors":0.1758,"p95":4957,"rps":154.5,"parts":{"users":{"busy":0,"queue":0,"drops":0},"b":{"busy":1,"queue":512,"drops":488},"db":{"busy":0.6578,"queue":0,"drops":0}}}}
+    },
+    "s3": {
+      "design": {"parts":{"users":"client:web","b":"app:go instances=1","db":"sql:postgresql conditional_writes=true","index":"search:elasticsearch shards=1 replicas=0"},"wires":["users>b:http","b>db:query","b>index:query"]},
+      "traffic": "index",
+      "result": {"p50":28.79,"p95":62.32,"p99":87.26,"errors":0,"rps":52.3,"cost":455,"types":{"search":{"p50":28.79,"p95":63.56,"p99":87.26,"errors":0,"requests":3069},"book":{"p50":20.97,"p95":35.09,"p99":37.98,"errors":0,"requests":69}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"b":{"busy":0.02539,"queue":0,"drops":0,"rps":52.3,"cost":70},"db":{"busy":0.0001515,"queue":0,"drops":0,"rps":2.3,"cost":260},"index":{"busy":0.09474,"queue":0,"drops":0,"rps":51.15,"cost":125}}}
+    },
+    "kept3": {
+      "design": {"parts":{"users":"client:web","b":"app:go instances=1","db":"sql:postgresql conditional_writes=true","index":"search:elasticsearch shards=1 replicas=0"},"wires":["users>b:http","b>db:query","b>index:query"]},
+      "traffic": {"use":"index","traffic":{"spike":{"at":15,"x":3,"for":30}}},
+      "window": [18,45],
+      "result": {"p50":28.79,"p95":62.32,"p99":89,"errors":0,"rps":104.5,"cost":455,"types":{"search":{"p50":28.79,"p95":62.32,"p99":90.78,"errors":0,"requests":6134},"book":{"p50":21.39,"p95":37.24,"p99":41.11,"errors":0,"requests":138}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"b":{"busy":0.05059,"queue":0,"drops":0,"rps":104.5,"cost":70},"db":{"busy":0.0002987,"queue":0,"drops":0,"rps":4.6,"cost":260},"index":{"busy":0.1891,"queue":0,"drops":0,"rps":102.2,"cost":125}},"window":{"errors":0,"p95":73.01,"rps":154.5,"parts":{"users":{"busy":0,"queue":0,"drops":0},"b":{"busy":0.07505,"queue":0,"drops":0},"db":{"busy":0.0004018,"queue":0,"drops":0},"index":{"busy":0.2812,"queue":0,"drops":0}}}}
+    },
+    "old4": {
+      "design": {"parts":{"users":"client:web","b":"app:go instances=1","db":"sql:postgresql conditional_writes=true","index":"search:elasticsearch shards=1 replicas=0"},"wires":["users>b:http","b>db:query","b>index:query"]},
+      "traffic": {"use":"index","peak_rps":520},
+      "result": {"p50":41.11,"p95":100.2,"p99":132.3,"errors":0,"rps":519.3,"cost":455,"types":{"search":{"p50":41.11,"p95":100.2,"p99":134.9,"errors":0,"requests":30540},"book":{"p50":20.97,"p95":37.24,"p99":52.14,"errors":0,"requests":616}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"b":{"busy":0.3679,"queue":13,"drops":0,"rps":519.3,"cost":70},"db":{"busy":0.001291,"queue":0,"drops":0,"rps":20.53,"cost":260},"index":{"busy":0.9326,"queue":51,"drops":0,"rps":509.1,"cost":125}}}
+    },
+    "s4": {
+      "design": {"parts":{"users":"client:web","lb":"lb:nginx","b":"app:go instances=2","db":"sql:postgresql conditional_writes=true","copy":"sql:postgresql conditional_writes=true","index":"search:elasticsearch shards=2 replicas=0","cache":"cache:redis memory_gb=4 ttl_s=60"},"wires":["users>lb:http","lb>b:http","b>db:query","b>index:query","b>cache:query","db>copy:replicate"]},
+      "traffic": {"use":"index","peak_rps":520},
+      "result": {"p50":12.78,"p95":50.12,"p99":74.47,"errors":0,"rps":519.3,"cost":983.8,"stale_rate":0.183,"types":{"search":{"p50":12.53,"p95":51.12,"p99":74.47,"errors":0,"requests":30540},"book":{"p50":22.7,"p95":39.52,"p99":46.3,"errors":0,"requests":616}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0000291,"queue":0,"drops":0,"rps":519.3,"cost":25},"b":{"busy":0.0665,"queue":0,"drops":0,"rps":519.3,"cost":140},"db":{"busy":0.0009601,"queue":0,"drops":0,"rps":15.4,"cost":260},"copy":{"busy":0.0003229,"queue":0,"drops":0,"rps":5.133,"cost":260},"index":{"busy":0.1703,"queue":0,"drops":0,"rps":185,"cost":250},"cache":{"busy":0.005412,"queue":2,"drops":0,"rps":509.1,"cost":48.8}}}
+    },
+    "old5": {
+      "design": {"parts":{"users":"client:web","lb":"lb:nginx","b":"app:go instances=2","db":"sql:postgresql conditional_writes=true","copy":"sql:postgresql conditional_writes=true","index":"search:elasticsearch shards=2 replicas=0","cache":"cache:redis memory_gb=4 ttl_s=60"},"wires":["users>lb:http","lb>b:http","b>db:query","b>index:query","b>cache:query","db>copy:replicate"]},
+      "traffic": {"use":"index","peak_rps":5200},
+      "result": {"p50":10.69,"p95":50.12,"p99":79.03,"errors":0,"rps":5212,"cost":983.8,"stale_rate":0.2206,"types":{"search":{"p50":10.49,"p95":50.12,"p99":79.03,"errors":0,"requests":306500},"book":{"p50":23.15,"p95":39.52,"p99":51.12,"errors":0,"requests":6232}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0002915,"queue":0,"drops":0,"rps":5212,"cost":25},"b":{"busy":0.5434,"queue":5.2,"drops":0,"rps":5212,"cost":140},"db":{"busy":0.01002,"queue":0,"drops":0,"rps":155.8,"cost":260},"copy":{"busy":0.003327,"queue":0,"drops":0,"rps":51.93,"cost":260},"index":{"busy":0.8738,"queue":53.04,"drops":0,"rps":953.7,"cost":250},"cache":{"busy":0.05459,"queue":3.12,"drops":0,"rps":5108,"cost":48.8}}}
+    },
+    "oldholiday5": {
+      "design": {"parts":{"users":"client:web","lb":"lb:nginx","b":"app:go instances=2","db":"sql:postgresql conditional_writes=true","copy":"sql:postgresql conditional_writes=true","index":"search:elasticsearch shards=2 replicas=0","cache":"cache:redis memory_gb=4 ttl_s=60"},"wires":["users>lb:http","lb>b:http","b>db:query","b>index:query","b>cache:query","db>copy:replicate"]},
+      "traffic": {"use":"index","peak_rps":5200,"traffic":{"spike":{"at":15,"x":3,"for":30}}},
+      "window": [18,45],
+      "result": {"p50":164.4,"p95":254.2,"p99":322.4,"errors":0.4644,"rps":5604,"cost":983.8,"stale_rate":0.223,"types":{"search":{"p50":161.2,"p95":254.2,"p99":322.4,"errors":0.4645,"requests":615200},"book":{"p50":174.5,"p95":221.3,"p99":230.3,"errors":0.4593,"requests":12550}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0005846,"queue":0,"drops":0,"rps":10460,"cost":25},"b":{"busy":0.773,"queue":1024,"drops":291500,"rps":5604,"cost":140},"db":{"busy":0.01095,"queue":0,"drops":0,"rps":169.6,"cost":260},"copy":{"busy":0.003608,"queue":0,"drops":0,"rps":56.52,"cost":260},"index":{"busy":0.9224,"queue":74.88,"drops":0,"rps":1007,"cost":250},"cache":{"busy":0.05866,"queue":3.12,"drops":0,"rps":5491,"cost":48.8}},"window":{"errors":0.6224,"p95":342.1,"rps":15690,"parts":{"users":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.000877,"queue":0,"drops":0},"b":{"busy":1,"queue":1024,"drops":263600},"db":{"busy":0.01149,"queue":0,"drops":0},"copy":{"busy":0.003901,"queue":0,"drops":0},"index":{"busy":0.9776,"queue":74.88,"drops":0},"cache":{"busy":0.06203,"queue":3.12,"drops":0}}}}
+    },
+    "s5": {
+      "design": {"parts":{"users":"client:web","lb":"lb:nginx","b":"app:go instances=4","db":"sql:postgresql conditional_writes=true","copy":"sql:postgresql conditional_writes=true","index":"search:elasticsearch shards=8 replicas=0","cache":"cache:redis memory_gb=4 ttl_s=60","desk":"micro:generic instances=2"},"wires":["users>lb:http","lb>b:http","b>index:query","b>cache:query","db>copy:replicate","lb>desk:http","desk>db:query"]},
+      "traffic": "lanes",
+      "result": {"p50":10.69,"p95":42.78,"p99":66.13,"errors":0,"rps":5212,"cost":2014,"stale_rate":0.2206,"types":{"search":{"p50":10.49,"p95":42.78,"p99":66.13,"errors":0,"requests":306500},"book":{"p50":28.79,"p95":50.12,"p99":64.83,"errors":0,"requests":6232}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0002915,"queue":0,"drops":0,"rps":5212,"cost":25},"b":{"busy":0.2402,"queue":0,"drops":0,"rps":5108,"cost":280},"db":{"busy":0.01002,"queue":0,"drops":0,"rps":155.8,"cost":260},"copy":{"busy":0.003327,"queue":0,"drops":0,"rps":51.93,"cost":260},"index":{"busy":0.2184,"queue":0,"drops":0,"rps":953.4,"cost":1000},"cache":{"busy":0.05459,"queue":3.12,"drops":0,"rps":5108,"cost":48.8},"desk":{"busy":0.02204,"queue":0,"drops":0,"rps":103.9,"cost":140}}}
+    },
+    "kept5": {
+      "design": {"parts":{"users":"client:web","lb":"lb:nginx","b":"app:go instances=4","db":"sql:postgresql conditional_writes=true","copy":"sql:postgresql conditional_writes=true","index":"search:elasticsearch shards=8 replicas=0","cache":"cache:redis memory_gb=4 ttl_s=60","desk":"micro:generic instances=2"},"wires":["users>lb:http","lb>b:http","b>index:query","b>cache:query","db>copy:replicate","lb>desk:http","desk>db:query"]},
+      "traffic": {"use":"lanes","traffic":{"spike":{"at":15,"x":3,"for":30}}},
+      "window": [18,45],
+      "result": {"p50":10.28,"p95":39.52,"p99":62.32,"errors":0,"rps":10460,"cost":2014,"stale_rate":0.2284,"types":{"search":{"p50":10.28,"p95":38.74,"p99":62.32,"errors":0,"requests":615200},"book":{"p50":28.79,"p95":50.12,"p99":63.56,"errors":0,"requests":12550}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0005846,"queue":0,"drops":0,"rps":10460,"cost":25},"b":{"busy":0.4406,"queue":0,"drops":0,"rps":10250,"cost":280},"db":{"busy":0.02009,"queue":0,"drops":0,"rps":313.6,"cost":260},"copy":{"busy":0.006779,"queue":0,"drops":0,"rps":104.6,"cost":260},"index":{"busy":0.3441,"queue":11.44,"drops":0,"rps":1501,"cost":1000},"cache":{"busy":0.1096,"queue":7.28,"drops":0,"rps":10250,"cost":48.8},"desk":{"busy":0.04444,"queue":0,"drops":0,"rps":209.1,"cost":140}},"window":{"errors":0,"p95":41.94,"rps":15690,"parts":{"users":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.000877,"queue":0,"drops":0},"b":{"busy":0.6486,"queue":0,"drops":0},"db":{"busy":0.03032,"queue":0,"drops":0},"copy":{"busy":0.01023,"queue":0,"drops":0},"index":{"busy":0.4892,"queue":11.44,"drops":0},"cache":{"busy":0.1644,"queue":7.28,"drops":0},"desk":{"busy":0.06709,"queue":0,"drops":0}}}}
+    }
+  }
+}

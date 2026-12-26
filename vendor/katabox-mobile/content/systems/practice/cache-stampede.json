@@ -1,0 +1,20 @@
+{
+  "version": 1, "kind": "fix", "module": "more-people",
+  "title": { "en": "The cache is empty at rush hour", "es": "La caché vacía en hora punta" },
+  "line": { "en": "Everyone asks the database for the same page", "es": "Todos piden la misma página a la base" },
+  "given": { "1": "one hour, the new time to live of the third option (3,600 s in the run)" },
+  "ask": {
+    "scene": "trouble",
+    "body": { "en": "Someone emptied the shop's cache. Now hundreds of page views send the same slow query for each product. When copies expire together, it starts again. What do you do?", "es": "Alguien vació la caché de la tienda. Cientos de visitas lanzan la misma consulta lenta por cada producto. Cuando las copias caducan juntas, se repite. ¿Qué haces?" },
+    "metrics": ["before.errors bad", { "label": { "en": "Errors later on", "es": "Errores después" }, "from": "before.window.errors", "tone": "bad" }, "before.cost note"]
+  },
+  "options": [
+    { "t": { "en": "Add another 20 app servers", "es": "Añadir otros 20 servidores" }, "scene": "servers", "verdict": "same", "metrics": ["servers.errors bad", { "label": { "en": "Errors later on", "es": "Errores después" }, "from": "servers.window.errors", "tone": "bad" }, "servers.cost bad"],
+      "after": { "en": "The servers were never the narrow place. They send the same queries to the same database, and the bill grows to {servers.cost}.", "es": "Los servidores nunca fueron el punto estrecho. Mandan las mismas consultas a la misma base, y la factura sube a {servers.cost}." } },
+    { "t": { "en": "Send one query, the rest wait", "es": "Mandar una consulta y que esperen" }, "scene": "guard", "verdict": "fixed", "metrics": ["guard.errors ok", { "label": { "en": "Errors later on", "es": "Errores después" }, "from": "guard.window.errors", "tone": "ok" }, "guard.cost note"],
+      "after": { "en": "One query per product instead of hundreds. Refilling still hurts for a few seconds, but it ends quickly, and expiring copies no longer cause a second rush.", "es": "Una consulta por producto en vez de cientos. Rellenarla duele unos segundos, pero acaba pronto, y las copias que caducan ya no causan otra avalancha." } },
+    { "t": { "en": "Keep each copy for a whole hour", "es": "Guardar cada copia una hora entera" }, "scene": "ttl", "verdict": "helps", "metrics": ["ttl.errors warn", { "label": { "en": "Errors later on", "es": "Errores después" }, "from": "ttl.window.errors", "tone": "ok" }, "ttl.cost note"],
+      "after": { "en": "No second rush, because nothing expires soon. But the first one is as bad as before, and a new price may now take an hour to show.", "es": "No hay segunda avalancha, porque nada caduca pronto. Pero la primera es igual de mala, y un precio nuevo puede tardar una hora en verse." } }
+  ],
+  "links": { "lessons": ["caching"], "parts": ["cache"] }
+}

@@ -1,0 +1,36 @@
+{
+  "parts": {
+    "guests": { "kind": "client", "at": [0, 3.7], "name": { "en": "Guests", "es": "Clientes" } },
+    "orders": { "kind": "app", "at": [3.7, 3.7], "name": { "en": "Orders", "es": "Pedidos" } },
+    "reg": { "kind": "coord", "gl": "signs", "at": [3.7, 0], "name": { "en": "Register", "es": "Registro" } },
+    "a": { "kind": "micro", "at": [7.4, 3.7], "name": { "en": "Kitchen A", "es": "Cocina A" } },
+    "b": { "kind": "micro", "at": [3.7, 7.9], "name": { "en": "Kitchen B", "es": "Cocina B" } },
+    "door": { "kind": "lb", "at": [3.7, 3.7], "name": { "en": "Kitchen door", "es": "Puerta" } }
+  },
+  "wires": { "guests-orders": [], "orders-a": [], "orders-b": [], "orders-reg": [], "b-reg": [[7.4, 7.9], [7.4, 0]], "orders-door": [], "door-a": [], "door-b": [], "door-reg": [] },
+  "states": {
+    "note": { "show": ["guests", "orders", "a"],
+      "flows": ["guests-orders 400", "orders-a 400"],
+      "calls": [{ "at": "orders", "t": { "en": "call 10.0.0.4", "es": "llama a 10.0.0.4" }, "c": "note" }, { "at": "a", "t": { "en": "10.0.0.4", "es": "10.0.0.4" }, "c": "note" }] },
+    "moved": { "show": ["guests", "orders", "a", "b"], "parts": { "guests": { "people": 9 }, "a": "down", "b": "new" }, "wires": ["guests-orders", "orders-a"],
+      "flows": ["guests-orders 400 fail", "orders-a 400 fail"],
+      "calls": [{ "at": "a", "t": { "en": "nobody here", "es": "aquí no hay nadie" }, "c": "bad" }, { "at": "b", "t": { "en": "10.0.0.9", "es": "10.0.0.9" }, "c": "note" }] },
+    "ask": { "show": ["guests", "orders", "reg", "b"], "wires": ["guests-orders", "orders-reg", "orders-b"],
+      "flows": [{ "trip": ["guests", "orders", "reg", "orders", "b", "orders", "guests"], "stay": { "orders": 0.15, "reg": 0.8, "b": 0.7 } }],
+      "calls": [{ "at": "reg", "t": { "en": "it is at 10.0.0.9", "es": "está en 10.0.0.9" }, "c": "ok" }] },
+    "alive": { "show": ["orders", "reg", "b"], "parts": { "orders": "faint" }, "wires": ["b-reg", "orders-reg dim", "orders-b dim"],
+      "flows": ["b-reg 60 copy"],
+      "calls": [{ "at": "b", "t": { "en": "signing in", "es": "me apunto" }, "c": "ok" }] },
+    "silent": { "show": ["orders", "reg", "b"], "parts": { "orders": "faint", "b": "down" }, "wires": ["b-reg dash", "orders-reg dim", "orders-b dim"],
+      "calls": [{ "at": "reg", "t": { "en": "no sign: gone", "es": "sin señal: tachada" }, "c": "warn" }] },
+    "old": { "show": ["guests", "orders", "reg", "a", "b"], "parts": { "guests": { "people": 9 }, "b": "down" }, "wires": ["guests-orders", "orders-reg dash", "orders-a", "orders-b"],
+      "flows": ["guests-orders 400", "orders-a 170", "orders-b 230 fail"],
+      "calls": [{ "at": "reg", "t": { "en": "now it is A", "es": "ahora es A" }, "c": "ok" }, { "at": "b", "t": { "en": "still called", "es": "aún llaman" }, "c": "bad" }] },
+    "dark": { "show": ["guests", "orders", "reg", "a", "b"], "parts": { "guests": { "people": 9 }, "reg": "down", "b": "faint" }, "wires": ["guests-orders", "orders-reg dash", "orders-a", "orders-b dim"],
+      "flows": ["guests-orders 400", "orders-reg 60 fail", "orders-a 265"],
+      "calls": [{ "at": "reg", "t": { "en": "away for 20 s", "es": "ausente 20 s" }, "c": "bad" }, { "at": "orders", "t": { "en": "I still know: A", "es": "aún lo sé: A" }, "c": "ok" }] },
+    "door": { "show": ["orders", "reg", "a", "b", "door"], "parts": { "orders": { "at": [0, 3.7] } }, "wires": ["orders-door", "door-a", "door-b", "door-reg"],
+      "flows": ["orders-door 400", "door-a 200", "door-b 200", "door-reg 12"],
+      "calls": [{ "at": "door", "t": { "en": "one fixed address", "es": "dirección fija" }, "c": "ok" }] }
+  }
+}

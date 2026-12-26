@@ -1,0 +1,21 @@
+{
+  "about": "Who knows a good carpenter? Everybody knows 30 people. The search walks 2, 3 or 4 steps from friend to friend, 10 searches a second.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "two": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=1","people":"graph:neo4j"},"wires":["users>app:http","app>people:query"]},
+      "traffic": {"peak_rps":10,"duration_s":60,"request_types":[{"id":"walk","share":1,"route":["compute","datastore:graph"],"key_space":100000,"traversal":{"hops":2,"fanout":30}}]},
+      "result": {"p50":10.91,"p95":20.16,"p99":25.06,"errors":0,"rps":9.433,"cost":254,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.00153,"queue":0,"drops":0,"rps":9.433,"cost":70},"people":{"busy":0.001071,"queue":0,"drops":0,"rps":9.433,"cost":184}}}
+    },
+    "three": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=1","people":"graph:neo4j"},"wires":["users>app:http","app>people:query"]},
+      "traffic": {"peak_rps":10,"duration_s":60,"request_types":[{"id":"walk","share":1,"route":["compute","datastore:graph"],"key_space":100000,"traversal":{"hops":3,"fanout":30}}]},
+      "result": {"p50":61.09,"p95":181.6,"p99":275.2,"errors":0,"rps":9.433,"cost":254,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.01163,"queue":0,"drops":0,"rps":9.433,"cost":70},"people":{"busy":0.02128,"queue":0,"drops":0,"rps":9.433,"cost":184}}}
+    },
+    "four": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=1","people":"graph:neo4j"},"wires":["users>app:http","app>people:query"]},
+      "traffic": {"peak_rps":10,"duration_s":60,"request_types":[{"id":"walk","share":1,"route":["compute","datastore:graph"],"key_space":100000,"traversal":{"hops":4,"fanout":30}}]},
+      "result": {"p50":1541,"p95":3987,"p99":4765,"errors":0.05124,"rps":8.95,"cost":254,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.2987,"queue":0,"drops":0,"rps":9.433,"cost":70},"people":{"busy":0.6183,"queue":4,"drops":0,"rps":9.433,"cost":184}}}
+    }
+  }
+}

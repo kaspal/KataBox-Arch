@@ -1,0 +1,29 @@
+{
+  "about": "Arch's incident: 800 requests a second, 240 of them payments. One main database and two copies that are 100 ms behind. The main one dies at second 20, and a copy takes over after 10 s. In options: after 3 s, a third copy, or a payment that counts only once a copy has it (a quorum of three).",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "before": {
+      "design": "outages/failover-data-loss/as_it_was",
+      "traffic": "outages/failover-data-loss#incident",
+      "result": {"p50":16.21,"p95":29.36,"p99":39.52,"errors":0.01889,"rps":787.3,"cost":1060,"lost":28,"types":{"status":{"p50":16.21,"p95":29.36,"p99":39.52,"errors":0.003638,"requests":101200},"pay":{"p50":15.89,"p95":29.36,"p99":39.52,"errors":0.05454,"requests":43290}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.04988,"queue":0,"drops":0,"rps":802.4,"cost":280},"db-a":{"busy":0.003095,"queue":0,"drops":0,"rps":47.87,"cost":260},"db-b":{"busy":0.0304,"queue":0,"drops":0,"rps":469.9,"cost":260},"db-c":{"busy":0.01746,"queue":0,"drops":0,"rps":269.5,"cost":260}}}
+    },
+    "quorum": {
+      "design": "outages/failover-data-loss/fixed",
+      "traffic": "outages/failover-data-loss#incident",
+      "result": {"p50":17.2,"p95":30.55,"p99":40.31,"errors":0.0189,"rps":787.3,"cost":1060,"types":{"status":{"p50":16.21,"p95":29.36,"p99":39.52,"errors":0.003638,"requests":101200},"pay":{"p50":18.99,"p95":32.42,"p99":42.78,"errors":0.05457,"requests":43290}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.0527,"queue":0,"drops":0,"rps":802.4,"cost":280},"db-a":{"busy":0.003094,"queue":0,"drops":0,"rps":47.86,"cost":260},"db-b":{"busy":0.0304,"queue":0,"drops":0,"rps":469.9,"cost":260},"db-c":{"busy":0.01746,"queue":0,"drops":0,"rps":269.5,"cost":260}}}
+    },
+    "quick": {
+      "design": "outages/failover-data-loss/as_it_was",
+      "traffic": "outages/failover-data-loss#incident",
+      "change": {"db-a":{"failover_s":3},"db-b":{"failover_s":3},"db-c":{"failover_s":3}},
+      "result": {"p50":16.21,"p95":29.36,"p99":39.52,"errors":0.007526,"rps":796.4,"cost":1060,"lost":28,"types":{"status":{"p50":16.21,"p95":29.36,"p99":39.52,"errors":0.003638,"requests":101200},"pay":{"p50":15.89,"p95":29.36,"p99":39.52,"errors":0.01661,"requests":43290}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.05023,"queue":0,"drops":0,"rps":802.4,"cost":280},"db-a":{"busy":0.003095,"queue":0,"drops":0,"rps":47.87,"cost":260},"db-b":{"busy":0.03098,"queue":0,"drops":0,"rps":479.1,"cost":260},"db-c":{"busy":0.01746,"queue":0,"drops":0,"rps":269.5,"cost":260}}}
+    },
+    "fourth": {
+      "design": "outages/failover-data-loss/as_it_was",
+      "traffic": "outages/failover-data-loss#incident",
+      "change": {"db-d":"sql:postgresql failover_s=10 replication_lag_ms=100"},
+      "wire": ["db-a>db-d:replicate"],
+      "result": {"p50":15.58,"p95":28.79,"p99":38.74,"errors":0.01825,"rps":787.8,"cost":1320,"lost":28,"stale_rate":0.000009913,"types":{"status":{"p50":15.28,"p95":28.79,"p99":38.74,"errors":0.002729,"requests":101200},"pay":{"p50":15.89,"p95":29.36,"p99":39.52,"errors":0.05452,"requests":43290}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.04809,"queue":0,"drops":0,"rps":802.4,"cost":280},"db-a":{"busy":0.002766,"queue":0,"drops":0,"rps":42.63,"cost":260},"db-b":{"busy":0.02475,"queue":0,"drops":0,"rps":382,"cost":260},"db-c":{"busy":0.01177,"queue":0,"drops":0,"rps":181.6,"cost":260},"db-d":{"busy":0.01165,"queue":0,"drops":0,"rps":181.6,"cost":260}}}
+    }
+  }
+}

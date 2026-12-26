@@ -1,0 +1,41 @@
+{
+  "parts": {
+    "desk": { "kind": "client", "gl": "office", "at": [0, 0], "size": 0.8, "name": { "en": "Front desk", "es": "Recepción" } },
+    "p1": { "kind": "sql", "at": [0, 4.6], "size": 0.72, "name": { "en": "Page 1", "es": "Página 1" } },
+    "p2": { "kind": "sql", "at": [2.6, 4.6], "size": 0.72, "name": { "en": "Page 2", "es": "Página 2" } },
+    "p3": { "kind": "sql", "at": [5.2, 4.6], "size": 0.72, "name": { "en": "Page 3", "es": "Página 3" } },
+    "p4": { "kind": "sql", "at": [7.8, 4.6], "size": 0.72, "name": { "en": "…and on", "es": "…y más" } },
+    "root": { "kind": "sql", "gl": "signs", "f": "slate", "at": [2.6, 0], "size": 0.75, "name": { "en": "0 to 9", "es": "0 a 9" } },
+    "mid": { "kind": "sql", "gl": "signs", "f": "slate", "at": [5.2, 0], "size": 0.75, "name": { "en": "55…", "es": "55…" } },
+    "leaf": { "kind": "sql", "gl": "signs", "f": "slate", "at": [5.2, 2.3], "size": 0.75, "name": { "en": "555 01…", "es": "555 01…" } },
+    "table": { "kind": "sql", "at": [3.4, 6.8], "name": { "en": "Patients", "es": "Pacientes" } },
+    "phone": { "kind": "sql", "gl": "signs", "f": "slate", "at": [3.4, 0], "size": 0.85, "name": { "en": "By phone", "es": "Por teléfono" } },
+    "name": { "kind": "sql", "gl": "signs", "f": "slate", "at": [6.8, 3.4], "size": 0.85, "name": { "en": "By name", "es": "Por nombre" } },
+    "fax": { "kind": "sql", "gl": "signs", "f": "slate", "at": [0, 3.4], "size": 0.85, "name": { "en": "By fax", "es": "Por fax" } }
+  },
+  "wires": { "desk-p1": [], "p1-p2": [], "p2-p3": [], "p3-p4": [], "desk-root": [], "root-mid": [], "mid-leaf": [], "leaf-p3": [], "desk-table": [], "desk-phone": [], "desk-name": [], "desk-fax": [] },
+  "states": {
+    "scan": { "show": ["desk", "p1", "p2", "p3", "p4"],
+      "flows": [{ "trip": ["desk", "p1", "p2", "p3", "p4"], "stay": { "p1": 0.35, "p2": 0.35, "p3": 0.35, "p4": 0.8 }, "oneway": true }],
+      "calls": [{ "at": "p2", "t": { "en": "not here", "es": "aquí no" }, "c": "note" }, { "at": "p3", "t": { "en": "not here", "es": "aquí no" }, "c": "note" }] },
+    "line": { "show": ["desk", "p1", "p2", "p3", "p4"], "parts": { "p1": "hot", "p2": "hot", "p3": "hot", "p4": "hot" },
+      "flows": ["desk-p1 12 slow", "p1-p2 12 slow", "p2-p3 12 slow", "p3-p4 12 slow"], "queues": { "p1": 9 },
+      "calls": [{ "at": "p2", "t": { "en": "disk {scan.db.busy} busy", "es": "disco al {scan.db.busy}" }, "c": "bad" }] },
+    "tree": { "show": ["desk", "root", "mid", "leaf", "p1", "p2", "p3", "p4"], "parts": { "root": "new", "mid": "new", "leaf": "new" }, "wires": ["desk-root", "root-mid", "mid-leaf", "leaf-p3", "p1-p2 dim", "p2-p3 dim", "p3-p4 dim"] },
+    "jump": { "show": ["desk", "root", "mid", "leaf", "p1", "p2", "p3", "p4"], "parts": { "p1": "faint", "p2": "faint", "p4": "faint" }, "wires": ["desk-root", "root-mid", "mid-leaf", "leaf-p3", "p1-p2 dim", "p2-p3 dim", "p3-p4 dim"],
+      "flows": [{ "trip": ["desk", "root", "mid", "leaf", "p3", "leaf", "mid", "root", "desk"], "stay": { "root": 0.5, "mid": 0.5, "leaf": 0.5, "p3": 0.9 } }],
+      "calls": [{ "at": "p3", "t": { "en": "found", "es": "aquí está" }, "c": "ok" }] },
+    "calm": { "show": ["desk", "root", "mid", "leaf", "p3", "p4"], "parts": { "p4": "faint" }, "wires": ["desk-root", "root-mid", "mid-leaf", "leaf-p3", "p3-p4 dim"],
+      "flows": ["desk-root 12", "root-mid 12", "mid-leaf 12", "leaf-p3 12"],
+      "calls": [{ "at": "p3", "t": { "en": "disk {index.db.busy} busy", "es": "disco al {index.db.busy}" }, "c": "ok" }] },
+    "write": { "show": ["desk", "table", "phone", "name", "fax"], "parts": { "desk": { "at": [3.4, 3.4] } },
+      "flows": ["desk-table 6 copy", "desk-phone 6 copy", "desk-name 6 copy", "desk-fax 6 copy"],
+      "calls": [{ "at": "table", "t": { "en": "1 new row", "es": "1 fila nueva" }, "c": "note" }, { "at": "phone", "t": { "en": "1 new entry", "es": "1 entrada nueva" }, "c": "warn" }] },
+    "unused": { "show": ["desk", "table", "phone", "name", "fax"], "parts": { "desk": { "at": [3.4, 3.4] }, "fax": "faint" },
+      "flows": ["desk-phone 9", "desk-name 5", "desk-fax 3 copy"],
+      "calls": [{ "at": "fax", "t": { "en": "never read", "es": "nadie lo lee" }, "c": "bad" }] },
+    "wrong": { "show": ["desk", "root", "mid", "leaf", "p1", "p2", "p3", "p4"], "parts": { "root": "faint", "mid": "faint", "leaf": "faint" }, "wires": ["desk-p1", "p1-p2", "p2-p3", "p3-p4", "desk-root dim", "root-mid dim", "mid-leaf dim"],
+      "flows": [{ "trip": ["desk", "p1", "p2", "p3", "p4"], "stay": { "p1": 0.35, "p2": 0.35, "p3": 0.35, "p4": 0.8 }, "oneway": true }],
+      "calls": [{ "at": "desk", "t": { "en": "ends in 42?", "es": "¿acaba en 42?" }, "c": "bad" }] }
+  }
+}

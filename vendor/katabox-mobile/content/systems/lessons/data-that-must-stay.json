@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "minutes": 5,
+  "chip": "Data residency",
+  "title": { "en": "Data that must stay at home", "es": "Datos que no pueden salir" },
+  "line": { "en": "A country says where files may live, and the design has to obey", "es": "Un país dice dónde viven las fichas, y el diseño debe obedecer" },
+  "facts": { "both": { "sum": "shared.cost + spare.cost", "as": "usd" } },
+  "given": { "412": "an example of a count", "530": "an example of a count" },
+  "notes": "Norland and Sudland are invented, and so is the rule: no real law is described or cited. The count of files abroad comes from the simulator (residency_violations). The cost of two systems is the shared one, which goes on serving Sudland, plus Norland's own with a spare; the traffic of the shared one gets smaller, but its machines cost the same.",
+  "steps": [
+    {
+      "id": "both",
+      "scene": "both",
+      "title": { "en": "One database for two countries", "es": "Una base para dos países" },
+      "body": { "en": "A chain of eye clinics works in Norland and in Sudland, two invented countries. All patient files lie in one database in Sudland. A file is saved in {shared.p50}, and nobody complains.", "es": "Una cadena de clínicas de ojos trabaja en Norlandia y Surlandia, dos países inventados. Todas las fichas están en una base en Surlandia. Guardar una tarda {shared.p50}, y nadie se queja." },
+      "short": { "en": "the eye clinics", "es": "las clínicas de ojos" },
+      "metrics": ["shared.p50 ok", { "label": { "en": "Cost a month", "es": "Coste al mes" }, "from": "shared.cost", "tone": "note" }]
+    },
+    {
+      "id": "rule",
+      "scene": "rule",
+      "title": { "en": "Nothing broke, and yet it is wrong", "es": "No falla nada, y aun así está mal" },
+      "body": { "en": "Norland passes a law: files of its patients must be stored in Norland. No alarm goes off. But in a single minute, {shared.residency_violations} files are saved in the wrong country.", "es": "Norlandia aprueba una ley: las fichas de sus pacientes deben guardarse en Norlandia. No suena ninguna alarma. Pero en un solo minuto se guardan {shared.residency_violations} fichas en el país equivocado." },
+      "tip": { "en": "Rules about the place of data are called data residency. Ask a lawyer what yours say.", "es": "Las reglas sobre el lugar de los datos se llaman residencia de datos. Consulta las tuyas con un abogado." },
+      "short": { "en": "a new law", "es": "una ley nueva" },
+      "metrics": [{ "label": { "en": "Errors", "es": "Errores" }, "from": "shared.errors", "tone": "ok" }, { "label": { "en": "Files abroad", "es": "Fichas fuera" }, "from": "shared.residency_violations", "tone": "bad" }]
+    },
+    {
+      "id": "split",
+      "scene": "split",
+      "title": { "en": "Every file knows its country", "es": "Cada ficha sabe su país" },
+      "body": { "en": "Norland gets a database of its own. Each file now carries one more word: the patient's country. Reception reads it first, and then knows where the file belongs. No file is saved abroad any more.", "es": "Norlandia recibe su propia base. Cada ficha lleva ahora un dato más: el país del paciente. Recepción lo lee primero y así sabe adónde va. Ya no se guarda ninguna fuera." },
+      "tip": { "en": "May files even pass through abroad? If not, Norland needs its own reception too.", "es": "¿Pueden al menos pasar por fuera? Si no, Norlandia necesita también su propia recepción." },
+      "short": { "en": "one base for each", "es": "una base para cada uno" },
+      "metrics": [{ "label": { "en": "Files abroad", "es": "Fichas fuera" }, "text": { "en": "0", "es": "0" }, "source": "the run home counts no residency_violations", "tone": "ok" }]
+    },
+    {
+      "id": "leak",
+      "scene": "leak",
+      "ask": "night",
+      "title": { "en": "What still leaves at night?", "es": "¿Qué sigue saliendo de noche?" },
+      "body": { "en": "Every night, one backup of both databases is made. It lies in Sudland. Does Norland's law care about that?", "es": "Cada noche se hace una copia de seguridad de las dos bases. Está en Surlandia. ¿Le importa eso a la ley de Norlandia?" },
+      "tip": { "en": "Make a list: where does a name end up after it is typed in?", "es": "Haz una lista: ¿en qué sitios acaba un nombre después de escribirlo?" },
+      "short": { "en": "the night backup", "es": "la copia nocturna" },
+      "predict": {
+        "options": [
+          { "en": "No, nobody works with a backup", "es": "No, nadie trabaja con esa copia" },
+          { "en": "No, the original is still in Norland", "es": "No, el original sigue en Norlandia" },
+          { "en": "Yes, a copy is a file as well", "es": "Sí, una copia también es una ficha" }
+        ],
+        "answer": 2,
+        "after": { "en": "The backup holds every name, so the files are abroad again. The same happens with log lines, caches and search indexes. Data has more homes than its database.", "es": "La copia contiene todos los nombres: las fichas están fuera otra vez. Pasa igual con los registros, las cachés y los índices de búsqueda. Los datos viven en más sitios que su base." }
+      }
+    },
+    {
+      "id": "spare",
+      "scene": "spare",
+      "title": { "en": "The spare must stay as well", "es": "El repuesto tampoco puede salir" },
+      "body": { "en": "Norland's database could die. A copy in Sudland would be easy, but it is not allowed. So the spare stands in another city of Norland. Two full systems cost {both} a month, one cost {shared.cost}.", "es": "La base de Norlandia podría morir. Una copia en Surlandia sería fácil, pero no está permitida. El repuesto está en otra ciudad de Norlandia. Dos sistemas completos cuestan {both} al mes; uno, {shared.cost}." },
+      "tip": { "en": "If all of Norland goes dark, its clinics wait. That is the price of the law, so say it early.", "es": "Si toda Norlandia se apaga, sus clínicas esperan. Es el precio de la ley, así que dilo pronto." },
+      "short": { "en": "a spare at home", "es": "un repuesto en casa" },
+      "metrics": [{ "label": { "en": "One system", "es": "Un sistema" }, "from": "shared.cost", "tone": "ok" }, { "label": { "en": "One per country", "es": "Uno por país" }, "from": "both", "tone": "warn" }]
+    },
+    {
+      "id": "report",
+      "scene": "report",
+      "title": { "en": "Send the count, not the names", "es": "Envía la suma, no los nombres" },
+      "body": { "en": "The owners want to know how many people came. Nobody has to collect files for that. Each country counts at home and sends one number: 412 from Norland, 530 from Sudland.", "es": "La dirección quiere saber cuánta gente vino. Para eso no hace falta juntar fichas. Cada país cuenta en casa y envía un número: 412 de Norlandia y 530 de Surlandia." },
+      "tip": { "en": "Beware of small counts. “One visit in a village” can point at a person.", "es": "Cuidado con las sumas pequeñas. «Una visita en una aldea» puede señalar a alguien." },
+      "short": { "en": "a common report", "es": "un informe común" }
+    },
+    {
+      "id": "travel",
+      "scene": "travel",
+      "title": { "en": "New glasses for Noor, abroad", "es": "A Noor se le rompen las gafas" },
+      "body": { "en": "Noor lives in Norland and needs new glasses on holiday in Sudland. The clinic asks Norland, which takes {away.p50}, and shows the file without keeping it. Is that allowed? The law decides, not the code.", "es": "Noor vive en Norlandia y necesita gafas nuevas en Surlandia. La clínica pregunta a Norlandia, tarda {away.p50}, y enseña la ficha sin guardarla. ¿Se puede enseñar? Eso lo decide la ley, no el código." },
+      "short": { "en": "a patient on holiday", "es": "un paciente de viaje" },
+      "metrics": [{ "label": { "en": "File at home", "es": "Ficha en casa" }, "from": "home.p50", "tone": "ok" }, { "label": { "en": "File from abroad", "es": "Ficha de fuera" }, "from": "away.p50", "tone": "warn" }]
+    }
+  ],
+  "sheet": {
+    "scene": "split",
+    "idea": { "en": "Write the country into each piece of data, and let it decide where the data and all its copies live.", "es": "Apunta el país en cada dato, y que decida dónde viven el dato y todas sus copias." },
+    "ideaStep": "split",
+    "numbers": [
+      { "n": "shared.residency_violations", "t": { "en": "Files saved in the wrong country in one minute, here", "es": "Fichas mal guardadas en un minuto, en este ejemplo" }, "step": "rule" },
+      { "n": "both", "t": { "en": "Two full systems for a month", "es": "Dos sistemas completos durante un mes" }, "step": "spare" },
+      { "n": "away.p50", "t": { "en": "A file that is read from the other country", "es": "Una ficha que se lee desde el otro país" }, "step": "travel" }
+    ],
+    "goodTitle": { "en": "Look here for data", "es": "Aquí hay datos" },
+    "badTitle": { "en": "May often travel", "es": "Suele poder viajar" },
+    "good": [
+      { "en": "Backups and spare databases", "es": "Copias de seguridad y bases de repuesto" },
+      { "en": "Logs, caches and search indexes", "es": "Registros, cachés e índices de búsqueda" },
+      { "en": "Outside services that you send names to", "es": "Servicios externos a los que envías nombres" },
+      { "en": "Files on the laptop of a colleague", "es": "Archivos en el portátil de alguien del equipo" }
+    ],
+    "bad": [{ "en": "Counts of many people together", "es": "Sumas de mucha gente junta" }, { "en": "Programs, prices and opening hours", "es": "Programas, precios y horarios" }],
+    "watch": [
+      { "t": { "en": "A backup in the wrong country breaks the rule as much as a database does.", "es": "Una copia de seguridad en el país equivocado incumple la regla igual que una base." }, "step": "leak" },
+      { "t": { "en": "The spare must obey too, so a country needs two places of its own.", "es": "El repuesto también debe obedecer: cada país necesita dos sitios propios." }, "step": "spare" },
+      { "t": { "en": "Technology cannot tell you what a law means. Ask before you draw.", "es": "La técnica no te dice qué significa una ley. Pregunta antes de dibujar." }, "step": "travel" }
+    ],
+    "parts": ["sql", "gateway", "object"],
+    "lessons": ["sharding", "many-regions", "forgetting-a-user"],
+    "topics": []
+  },
+  "quiz": [
+    {
+      "q": { "en": "A database moved to the right country. What should the team check next?", "es": "Una base se mudó al país correcto. ¿Qué debe revisar ahora el equipo?" },
+      "o": [
+        { "en": "Whether the new machine is faster", "es": "Si la máquina nueva es más rápida" },
+        { "en": "Where logs and backups are written", "es": "Dónde se escriben registros y copias" },
+        { "en": "Whether the old country has a holiday", "es": "Si en el país anterior es festivo" }
+      ],
+      "a": 1,
+      "why": { "en": "Copies of the same data are often made without anybody thinking of them.", "es": "Muchas veces se hacen copias de los mismos datos sin que nadie piense en ellas." }
+    },
+    {
+      "q": { "en": "An office abroad wants the average age of all patients. What is the careful way?", "es": "Una oficina en otro país quiere la edad media de los pacientes. ¿Cuál es la forma prudente?" },
+      "o": [
+        { "en": "Send all files, but without the names", "es": "Enviar todas las fichas, sin los nombres" },
+        { "en": "Send all files and delete them after a day", "es": "Enviar todas las fichas y borrarlas en un día" },
+        { "en": "Count at home and send only the result", "es": "Contar en casa y enviar solo el resultado" },
+        { "en": "Give the office a login to the database", "es": "Dar a la oficina una clave de la base" }
+      ],
+      "a": 2,
+      "why": { "en": "A result over many people is enough. Files without names can still point at somebody.", "es": "Basta un resultado de mucha gente. Una ficha sin nombre aún puede señalar a alguien." }
+    },
+    {
+      "q": { "en": "Files must stay in one country, and they must survive a fire. What does the design need?", "es": "Las fichas deben quedarse en un país y sobrevivir a un incendio. ¿Qué necesita el diseño?" },
+      "o": [
+        { "en": "Two places inside that country", "es": "Dos sitios dentro de ese país" },
+        { "en": "A copy abroad that nobody opens", "es": "Una copia fuera que nadie abra" },
+        { "en": "One very strong building in the country", "es": "Un edificio muy resistente en el país" }
+      ],
+      "a": 0,
+      "why": { "en": "A copy abroad breaks the rule, and one building is still only one.", "es": "Una copia fuera incumple la regla, y un solo edificio sigue siendo uno solo." }
+    },
+    {
+      "q": { "en": "A patient moves from Sudland to Norland for good. What happens to the file?", "es": "Un paciente se muda para siempre de Surlandia a Norlandia. ¿Qué pasa con su ficha?" },
+      "o": [
+        { "en": "It stays, since it was made in Sudland", "es": "Se queda, porque se hizo en Surlandia" },
+        { "en": "It is kept in both countries from now on", "es": "Se guarda desde ahora en los dos países" },
+        { "en": "It is copied over, checked, and removed there", "es": "Se copia, se comprueba y se borra allí" }
+      ],
+      "a": 2,
+      "why": { "en": "The country in the file changes, so its home changes too. The check comes before the delete.", "es": "Cambia el país de la ficha, y con él su casa. Primero se comprueba y luego se borra." }
+    }
+  ]
+}

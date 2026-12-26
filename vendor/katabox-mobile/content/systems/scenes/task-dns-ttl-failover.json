@@ -1,0 +1,31 @@
+{
+  "parts": {
+    "dns": { "kind": "dns", "at": [0, 0], "name": { "en": "Address book: DNS", "es": "Direcciones: DNS" } },
+    "people": { "kind": "client", "at": [3.7, 0], "name": { "en": "People", "es": "Gente" } },
+    "main": { "kind": "app", "at": [7.4, 0], "name": { "en": "Main site", "es": "Sede principal" } },
+    "spare": { "kind": "app", "at": [3.7, 3.7], "name": { "en": "Spare: 1 server", "es": "Reserva: 1 serv." } }
+  },
+  "wires": { "people-dns": [], "people-main": [], "people-spare": [] },
+  "states": {
+    "lost": {
+      "parts": { "people": { "people": 9 }, "main": "down" },
+      "flows": ["people-dns 20", "people-main 6000 fail"],
+      "calls": [{ "at": "dns", "t": { "en": "“keep for 1 day”", "es": "«vale 1 día»" }, "c": "warn" }, { "at": "spare", "t": { "en": "nobody comes", "es": "nadie viene" }, "c": "bad" }]
+    },
+    "both": {
+      "parts": { "people": { "people": 9 }, "main": "down", "spare": { "mood": "new", "name": { "en": "Spare: 3 servers", "es": "Reserva: 3 serv." } } },
+      "flows": ["people-dns 60", "people-spare 6000"],
+      "calls": [{ "at": "dns", "t": { "en": "“keep for 30 s”", "es": "«vale 30 s»" }, "c": "ok" }, { "at": "spare", "t": { "en": "room for all", "es": "caben todos" }, "c": "ok" }]
+    },
+    "bigger": {
+      "parts": { "people": { "people": 9 }, "main": "down", "spare": { "mood": "new", "name": { "en": "Spare: 3 servers", "es": "Reserva: 3 serv." } } },
+      "flows": ["people-dns 20", "people-main 6000 fail"],
+      "calls": [{ "at": "dns", "t": { "en": "“keep for 1 day”", "es": "«vale 1 día»" }, "c": "warn" }, { "at": "spare", "t": { "en": "still nobody", "es": "aún nadie" }, "c": "bad" }]
+    },
+    "short": {
+      "parts": { "people": { "people": 9 }, "main": "down", "spare": "hot" },
+      "flows": ["people-dns 60", "people-spare 4700", "people-spare 1300 fail"], "queues": { "spare": 6 },
+      "calls": [{ "at": "dns", "t": { "en": "“keep for 30 s”", "es": "«vale 30 s»" }, "c": "ok" }, { "at": "spare", "t": { "en": "too many", "es": "demasiados" }, "c": "bad" }]
+    }
+  }
+}

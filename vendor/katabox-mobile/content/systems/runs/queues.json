@@ -1,0 +1,47 @@
+{
+  "about": "A flower shop takes 300 orders a second on Mother's Day, on 2 servers. Each order ends with an email. The mail service needs 200 ms for a typical email; on the bad day it needs 3 s more for half a minute. Behind the line, 12 helpers send 8 emails each at a time.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "day": {"peak_rps":300,"duration_s":60,"externals":[{"name":"email","median_ms":200,"p99_ms":800}],"request_types":[{"id":"order","share":1,"route":["compute","datastore:write","broker?","worker","external:email"]}]},
+    "email": {"peak_rps":300,"duration_s":180,"externals":[{"name":"email","median_ms":200,"p99_ms":800}],"request_types":[{"id":"order","share":1,"route":["compute","datastore:write","broker?","worker","external:email"],"measure":"completion"}]}
+  },
+  "runs": {
+    "direct": {
+      "design": "flaws/sync-email/broken",
+      "traffic": "day",
+      "result": {"p50":212.7,"p95":539.5,"p99":817.7,"errors":0,"rps":301.6,"cost":400,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.59,"queue":0,"drops":0,"rps":301.6,"cost":140},"db":{"busy":0.01956,"queue":0,"drops":0,"rps":301.6,"cost":260}}}
+    },
+    "stuck": {
+      "design": "flaws/sync-email/broken",
+      "window": [20,45],
+      "traffic": {"use":"day","chaos":[{"external":{"name":"email","at":15,"for":30,"add_ms":3000}}]},
+      "result": {"p50":275.2,"p95":3987,"p99":4671,"errors":0.4491,"rps":166.2,"cost":400,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.828,"queue":1024,"drops":2230,"rps":264.4,"cost":140},"db":{"busy":0.01714,"queue":0,"drops":0,"rps":264.4,"cost":260}},"window":{"errors":1,"p95":0,"rps":304.6,"parts":{"client":{"busy":0,"queue":0,"drops":0},"app":{"busy":1,"queue":1024,"drops":1856},"db":{"busy":0.015,"queue":0,"drops":0}}}}
+    },
+    "line": {
+      "design": "flaws/sync-email/fixed",
+      "change": {"queue":"queue:rabbitmq","mailer":{"instances":12,"service_ms":5}},
+      "traffic": "day",
+      "result": {"p50":17.9,"p95":31.16,"p99":41.11,"errors":0,"rps":301.6,"cost":1310,"done":{"p50":221.3,"p95":550.3,"p99":817.7},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.03212,"queue":0,"drops":0,"rps":301.6,"cost":140},"db":{"busy":0.01956,"queue":0,"drops":0,"rps":301.6,"cost":260},"queue":{"busy":0,"queue":10,"drops":0,"rps":301.6,"cost":70},"mailer":{"busy":0.7662,"queue":0,"drops":0,"rps":301.6,"cost":840}}}
+    },
+    "held": {
+      "design": "flaws/sync-email/fixed",
+      "change": {"queue":"queue:rabbitmq","mailer":{"instances":12,"service_ms":5}},
+      "window": [20,45],
+      "traffic": {"use":"day","chaos":[{"external":{"name":"email","at":15,"for":30,"add_ms":3000}}]},
+      "result": {"p50":17.9,"p95":31.16,"p99":41.11,"errors":0,"rps":301.6,"cost":1310,"done":{"p50":22770,"p95":28320,"p99":28880},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.03212,"queue":0,"drops":0,"rps":301.6,"cost":140},"db":{"busy":0.01956,"queue":0,"drops":0,"rps":301.6,"cost":260},"queue":{"busy":0,"queue":8772,"drops":0,"rps":301.6,"cost":70},"mailer":{"busy":0.939,"queue":0,"drops":0,"rps":301.6,"cost":840}},"window":{"errors":0,"p95":33.73,"rps":304.6,"parts":{"client":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.03251,"queue":0,"drops":0},"db":{"busy":0.01978,"queue":0,"drops":0},"queue":{"busy":0,"queue":8163,"drops":0},"mailer":{"busy":1,"queue":0,"drops":0}}}}
+    },
+    "sent": {
+      "design": "flaws/sync-email/fixed",
+      "change": {"queue":"queue:rabbitmq","mailer":{"instances":12,"service_ms":5}},
+      "traffic": "email",
+      "result": {"p50":221.3,"p95":550.3,"p99":817.7,"errors":0,"rps":301.6,"cost":1310,"done":{"p50":221.3,"p95":550.3,"p99":817.7},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.03212,"queue":0,"drops":0,"rps":301.6,"cost":140},"db":{"busy":0.01953,"queue":0,"drops":0,"rps":301.6,"cost":260},"queue":{"busy":0,"queue":10,"drops":0,"rps":301.6,"cost":70},"mailer":{"busy":0.7702,"queue":0,"drops":0,"rps":301.6,"cost":840}}}
+    },
+    "late": {
+      "design": "flaws/sync-email/fixed",
+      "change": {"queue":"queue:rabbitmq","mailer":{"instances":12,"service_ms":5}},
+      "window": [145,175],
+      "traffic": {"use":"email","chaos":[{"external":{"name":"email","at":15,"for":30,"add_ms":3000}}]},
+      "result": {"p50":9159,"p95":27220,"p99":28880,"errors":0,"rps":301.6,"cost":1310,"done":{"p50":9159,"p95":27220,"p99":28880},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.03212,"queue":0,"drops":0,"rps":301.6,"cost":140},"db":{"busy":0.01953,"queue":0,"drops":0,"rps":301.6,"cost":260},"queue":{"busy":0,"queue":8772,"drops":0,"rps":301.6,"cost":70},"mailer":{"busy":0.9353,"queue":0,"drops":0,"rps":301.6,"cost":840}},"window":{"errors":0,"p95":786,"rps":298.9,"parts":{"client":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.03178,"queue":0,"drops":0},"db":{"busy":0.01927,"queue":0,"drops":0},"queue":{"busy":0,"queue":69,"drops":0},"mailer":{"busy":0.7685,"queue":0,"drops":0}}}}
+    }
+  }
+}

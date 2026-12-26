@@ -1,0 +1,37 @@
+{
+  "about": "A football club's app. 300 people a second read the news; when a final goes on sale, 1,000 a second buy tickets, and each purchase waits 300 ms for the payment company. One app with 4 servers, or 9, or a news service with 1 server and a ticket service with 8. In the last run payments are off from second 20 on.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "club": {"peak_rps":1300,"duration_s":60,"externals":[{"name":"pay","median_ms":300,"p99_ms":900}],"request_types":[{"id":"news","share":0.23077,"route":["compute"]},{"id":"ticket","share":0.76923,"route":["compute","external:pay"]}]},
+    "tickets": {"peak_rps":1000,"duration_s":60,"externals":[{"name":"pay","median_ms":300,"p99_ms":900}],"request_types":[{"id":"ticket","share":1,"route":["compute","external:pay"]}]},
+    "news": {"peak_rps":300,"duration_s":60,"request_types":[{"id":"news","share":1,"route":["compute"]}]}
+  },
+  "runs": {
+    "one": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=4"},"wires":["users>app:http"]},
+      "traffic": "club",
+      "result": {"p50":2336,"p95":2737,"p99":2962,"errors":0.231,"rps":1002,"cost":280,"types":{"news":{"p50":2116,"p95":2201,"p99":2201,"errors":0.2315,"requests":17940},"ticket":{"p50":2382,"p95":2737,"p99":3022,"errors":0.2308,"requests":60250}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.9977,"queue":2048,"drops":18060,"rps":1002,"cost":280}}}
+    },
+    "nine": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=9"},"wires":["users>app:http"]},
+      "traffic": "club",
+      "result": {"p50":259.3,"p95":619.7,"p99":850.8,"errors":0,"rps":1303,"cost":630,"types":{"news":{"p50":6.391,"p95":14.98,"p99":21.39,"errors":0,"requests":17940},"ticket":{"p50":309.9,"p95":657.7,"p99":902.9,"errors":0,"requests":60250}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.5961,"queue":0,"drops":0,"rps":1303,"cost":630}}}
+    },
+    "tickets": {
+      "design": {"parts":{"users":"client:mobile","tickets":"micro:generic instances=8"},"wires":["users>tickets:http"]},
+      "traffic": "tickets",
+      "result": {"p50":316.1,"p95":657.7,"p99":902.9,"errors":0,"rps":1001,"cost":560,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"tickets":{"busy":0.6763,"queue":0,"drops":0,"rps":1001,"cost":560}}}
+    },
+    "news": {
+      "design": {"parts":{"users":"client:mobile","news":"micro:generic instances=1"},"wires":["users>news:http"]},
+      "traffic": "news",
+      "result": {"p50":11.35,"p95":28.22,"p99":41.11,"errors":0,"rps":298.9,"cost":70,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"news":{"busy":0.05553,"queue":0,"drops":0,"rps":298.9,"cost":70}}}
+    },
+    "off": {
+      "design": {"parts":{"users":"client:mobile","tickets":"micro:generic instances=8"},"wires":["users>tickets:http"]},
+      "window": [22,58],
+      "traffic": {"use":"tickets","chaos":[{"external":{"name":"pay","at":20,"for":40,"down":true}}]},
+      "result": {"p50":356,"p95":4316,"p99":4765,"errors":0.6008,"rps":399.4,"cost":560,"lost":28560,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"tickets":{"busy":0.8878,"queue":4096,"drops":2957,"rps":951.4,"cost":560}},"window":{"errors":1,"p95":0,"rps":1005,"parts":{"users":{"busy":0,"queue":0,"drops":0},"tickets":{"busy":1,"queue":4096,"drops":2749}}}}
+    }
+  }
+}

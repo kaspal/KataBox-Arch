@@ -1,0 +1,39 @@
+{
+  "parts": {
+    "people": { "kind": "client", "at": [0, 0], "name": { "en": "Taxpayers", "es": "Contribuyentes" } },
+    "lb": { "kind": "lb", "at": [3.7, 0], "name": { "en": "Balancer", "es": "Balanceador" } },
+    "a": { "kind": "app", "at": [7.4, 0], "name": { "en": "4 servers", "es": "4 servidores" } },
+    "b": { "kind": "app", "at": [7.4, 3.7], "name": { "en": "4 servers", "es": "4 servidores" } },
+    "c": { "kind": "app", "at": [3.7, 3.7], "name": { "en": "4 servers", "es": "4 servidores" } }
+  },
+  "wires": { "people-lb": [], "lb-a": [], "lb-b": [[5.5, 0], [5.5, 3.7]], "lb-c": [] },
+  "states": {
+    "spiral": {
+      "wires": ["people-lb", "lb-a", "lb-b dim", "lb-c dim"],
+      "parts": { "people": { "people": 9 }, "a": "hot", "b": "faint", "c": "faint" },
+      "flows": ["people-lb 800", "lb-a 500", "lb-a 300 fail"], "queues": { "a": 8 },
+      "calls": [{ "at": "a", "t": { "en": "gets it all", "es": "le toca todo" }, "c": "bad" }, { "at": "c", "t": { "en": "well, but sent out", "es": "sano, pero fuera" }, "c": "warn" }]
+    },
+    "more": {
+      "parts": { "people": { "people": 9 }, "a": { "mood": "new", "name": { "en": "6 servers", "es": "6 servidores" } }, "b": { "mood": "new", "name": { "en": "6 servers", "es": "6 servidores" } }, "c": { "mood": "new", "name": { "en": "6 servers", "es": "6 servidores" } } },
+      "flows": ["people-lb 800", "lb-a 267", "lb-b 267", "lb-c 267"],
+      "calls": [{ "at": "c", "t": { "en": "18 instead of 12", "es": "18 en vez de 12" }, "c": "warn" }]
+    },
+    "off": {
+      "parts": { "people": { "people": 9 } },
+      "flows": ["people-lb 800 slow", "lb-a 267 slow", "lb-b 267 slow", "lb-c 267 slow"], "queues": { "a": 5, "c": 5 },
+      "calls": [{ "at": "lb", "t": { "en": "asks nobody", "es": "no pregunta" }, "c": "warn" }]
+    },
+    "keep": {
+      "wires": ["people-lb", "lb-a", "lb-b", "lb-c dim"],
+      "parts": { "people": { "people": 9 }, "a": "hot", "b": "hot", "c": "faint" },
+      "flows": ["people-lb 800", "lb-a 320", "lb-b 320", "lb-a 80 fail", "lb-b 80 fail"], "queues": { "a": 6 },
+      "calls": [{ "at": "a", "t": { "en": "stay, but too full", "es": "siguen, muy llenos" }, "c": "bad" }]
+    },
+    "refuse": {
+      "parts": { "people": { "people": 9 } },
+      "flows": ["people-lb 790", "people-lb 10 fail", "lb-a 264", "lb-b 264", "lb-c 264"], "queues": { "a": 2, "c": 2 },
+      "calls": [{ "at": "c", "t": { "en": "28 wait, then no", "es": "28 en fila, no más" }, "c": "ok" }]
+    }
+  }
+}

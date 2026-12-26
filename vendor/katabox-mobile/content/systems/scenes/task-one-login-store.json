@@ -1,0 +1,182 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    3.6
+   ],
+   "people": 6,
+   "name": {
+    "en": "Chess players",
+    "es": "Ajedrecistas"
+   }
+  },
+  "lb": {
+   "kind": "lb",
+   "at": [
+    3.6,
+    3.6
+   ]
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.6,
+    0
+   ],
+   "name": {
+    "en": "4 servers",
+    "es": "4 servidores"
+   }
+  },
+  "store": {
+   "kind": "cache",
+   "at": [
+    7.2,
+    0
+   ],
+   "name": {
+    "en": "Sessions",
+    "es": "Sesiones"
+   }
+  },
+  "copy": {
+   "kind": "cache",
+   "at": [
+    7.2,
+    3.6
+   ],
+   "name": {
+    "en": "Copy",
+    "es": "Copia"
+   }
+  }
+ },
+ "wires": {
+  "users-lb": [],
+  "lb-app": [],
+  "app-store": [],
+  "store-copy": []
+ },
+ "states": {
+  "look": {
+   "show": [
+    "users",
+    "lb",
+    "app",
+    "store"
+   ],
+   "flows": [
+    "users-lb 3000",
+    "lb-app 3000",
+    "app-store 3000"
+   ]
+  },
+  "found": {
+   "show": [
+    "users",
+    "lb",
+    "app",
+    "store"
+   ],
+   "parts": {
+    "store": "down"
+   },
+   "flows": [
+    "users-lb 3000 fail",
+    "lb-app 3000",
+    "app-store 3000 fail"
+   ],
+   "calls": [
+    {
+     "at": "store",
+     "t": {
+      "en": "all or nothing",
+      "es": "todo o nada"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "servers": {
+   "show": [
+    "users",
+    "lb",
+    "app",
+    "store"
+   ],
+   "parts": {
+    "store": "down",
+    "app": {
+     "mood": "new",
+     "name": {
+      "en": "8 servers",
+      "es": "8 servidores"
+     }
+    }
+   },
+   "flows": [
+    "users-lb 3000 fail",
+    "lb-app 3000",
+    "app-store 3000 fail"
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "who are you?",
+      "es": "¿quién eres?"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "memory": {
+   "show": [
+    "users",
+    "lb",
+    "app",
+    "store"
+   ],
+   "parts": {
+    "store": "down"
+   },
+   "flows": [
+    "users-lb 3000 fail",
+    "lb-app 3000",
+    "app-store 3000 fail"
+   ],
+   "calls": [
+    {
+     "at": "store",
+     "t": {
+      "en": "larger, and alone",
+      "es": "más grande y sola"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "copy": {
+   "parts": {
+    "store": "down",
+    "copy": "new"
+   },
+   "flows": [
+    "users-lb 3000",
+    "lb-app 3000"
+   ],
+   "calls": [
+    {
+     "at": "copy",
+     "t": {
+      "en": "knows everybody",
+      "es": "conoce a todos"
+     },
+     "c": "ok"
+    }
+   ]
+  }
+ }
+}

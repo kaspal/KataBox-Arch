@@ -1,0 +1,234 @@
+{
+ "parts": {
+  "stoves": {
+   "kind": "client",
+   "at": [
+    -0.4,
+    0
+   ],
+   "gl": "device",
+   "name": {
+    "en": "Stoves",
+    "es": "Cocinas"
+   }
+  },
+  "stream": {
+   "kind": "stream",
+   "at": [
+    3.8,
+    0
+   ],
+   "name": {
+    "en": "Heat reports",
+    "es": "Datos de calor"
+   }
+  },
+  "gap": {
+   "kind": "slot",
+   "at": [
+    3.8,
+    3.8
+   ],
+   "tap": false,
+   "name": {
+    "en": "Empty place",
+    "es": "Hueco"
+   }
+  },
+  "owner": {
+   "kind": "client",
+   "at": [
+    -0.4,
+    3.8
+   ],
+   "gl": "phone",
+   "name": {
+    "en": "Owner",
+    "es": "Dueña"
+   }
+  },
+  "proc": {
+   "kind": "streamproc",
+   "at": [
+    3.8,
+    3.8
+   ]
+  },
+  "batch": {
+   "kind": "batch",
+   "name": { "en": "Batch job", "es": "Por lotes" },
+   "at": [
+    3.8,
+    3.8
+   ]
+  },
+  "wh": {
+   "kind": "warehouse",
+   "at": [
+    3.8,
+    3.8
+   ],
+   "name": {
+    "en": "Warehouse",
+    "es": "Almacén"
+   }
+  }
+ },
+ "wires": {
+  "stoves-stream": [],
+  "stream-gap": [],
+  "stream-proc": [],
+  "stream-batch": [],
+  "stream-wh": [],
+  "gap-owner": [],
+  "proc-owner": [],
+  "batch-owner": [],
+  "wh-owner": []
+ },
+ "states": {
+  "ask": {
+   "show": [
+    "stoves",
+    "stream",
+    "gap",
+    "owner"
+   ],
+   "wires": [
+    "stoves-stream",
+    "stream-gap dash",
+    "gap-owner dash"
+   ],
+   "parts": {
+    "stoves": "hot"
+   },
+   "flows": [
+    "stoves-stream 80 copy"
+   ],
+   "calls": [
+    {
+     "at": "stoves",
+     "t": {
+      "en": "still on",
+      "es": "sigue encendida"
+     },
+     "c": "bad"
+    },
+    {
+     "at": "owner",
+     "t": {
+      "en": "at the cinema",
+      "es": "en el cine"
+     },
+     "c": "note"
+    }
+   ]
+  },
+  "proc": {
+   "show": [
+    "stoves",
+    "stream",
+    "proc",
+    "owner"
+   ],
+   "wires": [
+    "stoves-stream",
+    "stream-proc",
+    "proc-owner"
+   ],
+   "parts": {
+    "proc": "new"
+   },
+   "flows": [
+    "stoves-stream 80 copy",
+    "stream-proc 80 copy",
+    "proc-owner 20 copy"
+   ],
+   "calls": [
+    {
+     "at": "owner",
+     "t": {
+      "en": "your stove is on",
+      "es": "la cocina, ahora"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "batch": {
+   "show": [
+    "stoves",
+    "stream",
+    "batch",
+    "owner"
+   ],
+   "wires": [
+    "stoves-stream",
+    "stream-batch dash",
+    "batch-owner"
+   ],
+   "parts": {
+    "batch": "new"
+   },
+   "flows": [
+    "stoves-stream 80 copy",
+    "batch-owner 10 copy slow"
+   ],
+   "calls": [
+    {
+     "at": "batch",
+     "t": {
+      "en": "only at night",
+      "es": "solo de noche"
+     },
+     "c": "warn"
+    },
+    {
+     "at": "owner",
+     "t": {
+      "en": "too late",
+      "es": "demasiado tarde"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "wh": {
+   "show": [
+    "stoves",
+    "stream",
+    "wh",
+    "owner"
+   ],
+   "wires": [
+    "stoves-stream",
+    "stream-wh",
+    "wh-owner dash"
+   ],
+   "parts": {
+    "wh": "new"
+   },
+   "flows": [
+    "stoves-stream 80 copy",
+    "stream-wh 80 copy"
+   ],
+   "calls": [
+    {
+     "at": "wh",
+     "t": {
+      "en": "nobody asked",
+      "es": "nadie pregunta"
+     },
+     "c": "warn"
+    },
+    {
+     "at": "owner",
+     "t": {
+      "en": "hears nothing",
+      "es": "sin aviso"
+     },
+     "c": "bad"
+    }
+   ]
+  }
+ }
+}

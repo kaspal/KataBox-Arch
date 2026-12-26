@@ -1,0 +1,25 @@
+{
+  "version": 1, "kind": "fix", "module": "more-people",
+  "title": { "en": "Ten seconds after the presenter", "es": "Diez segundos después del aviso" },
+  "line": { "en": "A quiz show sends a crowd faster than servers start", "es": "Un concurso trae gente más rápido de lo que arrancan servidores" },
+  "ask": {
+    "scene": "rush",
+    "body": { "en": "A TV quiz invites everybody to play along. In 10 s the crowd grows more than fivefold. The autoscaler reacts, but a new server needs 60 s to start. What about next week?", "es": "Un concurso de la tele invita a jugar desde casa. En 10 s hay más de cinco veces más gente. El autoescalador reacciona, pero un servidor tarda 60 s. ¿Y la próxima semana?" },
+    "metrics": [{ "label": { "en": "Errors", "es": "Errores" }, "from": "before.window.errors", "tone": "bad" }, "before.p95 bad", "calmbefore.cost note"]
+  },
+  "options": [
+    { "t": { "en": "Let it start up to 96 servers, not 48", "es": "Permitirle hasta 96 servidores, no 48" }, "scene": "max", "verdict": "same",
+      "metrics": [{ "label": { "en": "Errors", "es": "Errores" }, "from": "max.window.errors", "tone": "bad" }, "max.p95 bad", "calmmax.cost note"],
+      "after": { "en": "The limit was never reached. What was missing is time: however many servers are ordered, the first one arrives after a minute, and by then the rush is nearly over.", "es": "Nunca se llegó al límite. Lo que faltaba era tiempo: por muchos servidores que pida, el primero llega al cabo de un minuto, y para entonces la avalancha casi ha pasado." } },
+    { "t": { "en": "Keep all 48 servers on all month", "es": "Dejar los 48 encendidos todo el mes" }, "scene": "all", "verdict": "costs",
+      "metrics": [{ "label": { "en": "Errors", "es": "Errores" }, "from": "all.window.errors", "tone": "ok" }, "all.p95 ok", "calmall.cost bad"],
+      "after": { "en": "Everyone can play, even in the first second. You pay {calmall.cost} instead of {calmbefore.cost} every month for one busy minute a week, and the rest of the time most of them do nothing.", "es": "Juegan todos, hasta en el primer segundo. Pagas {calmall.cost} en vez de {calmbefore.cost} cada mes por un minuto a la semana, y el resto del tiempo casi todos sobran." } },
+    { "t": { "en": "18 on for the show, and new ones in 5 s", "es": "18 listos, y los nuevos en 5 s" }, "scene": "ready", "verdict": "fixed",
+      "metrics": [{ "label": { "en": "Errors", "es": "Errores" }, "from": "ready.window.errors", "tone": "ok" }, "ready.p95 ok", "calmready.cost note"],
+      "after": { "en": "The show is in the calendar, so 18 stand ready and take the first seconds. The others are half awake and join fast. {calmready.cost} is for 18 all month; off after the show, they cost less.", "es": "El programa está en el calendario: 18 aguantan los primeros segundos. Los demás están medio arrancados y se suman deprisa. {calmready.cost} es con 18 todo el mes; si los apagas al terminar, es menos." } },
+    { "t": { "en": "Only make new servers start in 5 s", "es": "Solo hacer que arranquen en 5 s" }, "scene": "quick", "verdict": "helps",
+      "metrics": [{ "label": { "en": "Errors", "es": "Errores" }, "from": "quick.window.errors", "tone": "bad" }, "quick.p95 warn", "calmquick.cost note"],
+      "after": { "en": "Help comes much sooner, and most people get to play. But the autoscaler only orders after it has seen the crowd, and until then ten servers face all of it.", "es": "La ayuda llega mucho antes y juega la mayoría. Pero el autoescalador solo pide cuando ya ha visto a la multitud, y hasta entonces diez servidores cargan con todo." } }
+  ],
+  "links": { "lessons": ["autoscaling", "what-it-costs"], "parts": ["autoscale", "app"] }
+}

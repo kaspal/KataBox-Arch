@@ -1,0 +1,38 @@
+{
+  "about": "The ranking of a crossword: 12,000 requests a second for a minute. 4 of 5 read the top of one of 50 tables, 32 KB, and most want the same few tables; 1 of 5 writes a new score. 5 servers and one PostgreSQL. In options: 10 servers, two copies that also answer reads, or the tables in a Redis with 1 GB and a copy instead of the database.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "sunday": {"peak_rps":12000,"duration_s":60,"request_types":[{"id":"top","share":0.8,"route":["compute","cache|datastore"],"key_space":50,"key_skew":{"zipf":1.2},"payload_kb":32},{"id":"score","share":0.2,"route":["compute","cache:write|datastore:write"],"key_space":1000000}]}
+  },
+  "runs": {
+    "disk": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=5","db":"sql:postgresql"},"wires":["client>app:http","app>db:query"]},
+      "traffic": "sunday",
+      "result": {"p50":254.2,"p95":275.2,"p99":286.3,"errors":0.0613,"rps":11260,"cost":610,"types":{"top":{"p50":254.2,"p95":275.2,"p99":286.3,"errors":0.06173,"requests":575800},"score":{"p50":254.2,"p95":269.8,"p99":280.7,"errors":0.05958,"requests":144000}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.9994,"queue":2561,"drops":44130,"rps":11260,"cost":350},"db":{"busy":0.9997,"queue":189.6,"drops":0,"rps":11260,"cost":260}}}
+    },
+    "servers": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=5","db":"sql:postgresql"},"wires":["client>app:http","app>db:query"]},
+      "traffic": "sunday",
+      "change": {"app":{"instances":10}},
+      "result": {"p50":49.14,"p95":66.13,"p99":80.61,"errors":0.06451,"rps":11220,"cost":960,"types":{"top":{"p50":50.12,"p95":67.45,"p99":82.22,"errors":0.06471,"requests":575800},"score":{"p50":47.23,"p95":61.09,"p99":71.58,"errors":0.06371,"requests":144000}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.8698,"queue":4.8,"drops":0,"rps":12000,"cost":700},"db":{"busy":0.9997,"queue":400.8,"drops":46440,"rps":11220,"cost":260}}}
+    },
+    "big": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=5","db":"sql:postgresql"},"wires":["client>app:http","app>db:query"]},
+      "traffic": "sunday",
+      "change": {"db":{"concurrency":200}},
+      "result": {"p50":15.58,"p95":32.42,"p99":46.3,"errors":0,"rps":12000,"cost":870,"types":{"top":{"p50":16.21,"p95":33.73,"p99":47.23,"errors":0,"requests":575800},"score":{"p50":13.56,"p95":27.13,"p99":37.24,"errors":0,"requests":144000}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.6024,"queue":0,"drops":0,"rps":12000,"cost":350},"db":{"busy":0.5343,"queue":0,"drops":0,"rps":12000,"cost":520}}}
+    },
+    "copy": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=5","db":"sql:postgresql"},"wires":["client>app:http","app>db:query"]},
+      "traffic": "sunday",
+      "change": {"c1":"sql:postgresql","c2":"sql:postgresql"},
+      "wire": ["db>c1:replicate","db>c2:replicate","app>c1:query","app>c2:query"],
+      "result": {"p50":15.58,"p95":33.07,"p99":46.3,"errors":0,"rps":12000,"cost":1130,"stale_rate":0.0001084,"types":{"top":{"p50":16.21,"p95":33.73,"p99":48.17,"errors":0,"requests":575800},"score":{"p50":13.56,"p95":27.13,"p99":37.24,"errors":0,"requests":144000}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.6068,"queue":0,"drops":0,"rps":12000,"cost":350},"db":{"busy":0.4604,"queue":0,"drops":0,"rps":5600,"cost":260},"c1":{"busy":0.3052,"queue":0,"drops":0,"rps":3199,"cost":260},"c2":{"busy":0.3043,"queue":0,"drops":0,"rps":3199,"cost":260}}}
+    },
+    "mem": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=5","mem":"cache:redis memory_gb=1 ttl_s=0","spare":"cache:redis memory_gb=1 ttl_s=0"},"wires":["client>app:http","app>mem:query","mem>spare:replicate"]},
+      "traffic": "sunday",
+      "result": {"p50":7.638,"p95":15.89,"p99":22.7,"errors":0,"rps":12000,"cost":374.4,"types":{"top":{"p50":7.638,"p95":15.89,"p99":22.7,"errors":0,"requests":575800},"score":{"p50":7.638,"p95":15.89,"p99":22.7,"errors":0,"requests":144000}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.27,"queue":0,"drops":0,"rps":12000,"cost":350},"mem":{"busy":0.07903,"queue":7.2,"drops":0,"rps":7199,"cost":12.2},"spare":{"busy":0.05263,"queue":4.8,"drops":0,"rps":4799,"cost":12.2}}}
+    }
+  }
+}

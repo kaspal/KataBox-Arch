@@ -1,0 +1,29 @@
+{
+  "about": "An app that invents bedtime stories. A wish has about 300 tokens, a story about 600. The model runs on 4 GPUs of our own, or on 6. Each GPU writes up to 64 stories at once, 80 tokens a second for one alone. In the afternoon 10 stories a second are asked for, at bedtime 20. Two servers keep the lines to the tablets open, 512 each, or only 64 each. The app waits up to 60 s.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "day": {"peak_rps":10,"duration_s":120,"request_types":[{"id":"story","share":1,"route":["edge?","compute","model:chat"],"tokens_in":{"mean":300,"p95":500},"tokens_out":{"mean":600,"p95":900},"key_space":1000000}]}
+  },
+  "runs": {
+    "day": {
+      "design": {"parts":{"client":"client:mobile timeout_ms=60000","app":"app:go instances=2 concurrency=512","model":"infer:vllm instances=4 batch_slots=64"},"wires":["client>app:http","app>model:http"]},
+      "traffic": "day",
+      "result": {"p50":9529,"p95":13880,"p99":16590,"errors":0,"rps":9.808,"cost":3076,"first_token":{"p50":269.8,"p95":303.8,"p99":328.9},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.08883,"queue":0,"drops":0,"rps":9.808,"cost":140},"model":{"busy":0.355,"queue":0,"drops":0,"rps":9.808,"cost":2936}}}
+    },
+    "bed": {
+      "design": {"parts":{"client":"client:mobile timeout_ms=60000","app":"app:go instances=2 concurrency=512","model":"infer:vllm instances=4 batch_slots=64"},"wires":["client>app:http","app>model:http"]},
+      "traffic": {"use":"day","peak_rps":20},
+      "result": {"p50":20630,"p95":31890,"p99":35910,"errors":0,"rps":19.09,"cost":3076,"first_token":{"p50":5808,"p95":15330,"p99":15630},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.3262,"queue":0,"drops":0,"rps":19.36,"cost":140},"model":{"busy":0.9161,"queue":260,"drops":0,"rps":19.09,"cost":2936}}}
+    },
+    "more": {
+      "design": {"parts":{"client":"client:mobile timeout_ms=60000","app":"app:go instances=2 concurrency=512","model":"infer:vllm instances=6 batch_slots=64"},"wires":["client>app:http","app>model:http"]},
+      "traffic": {"use":"day","peak_rps":20},
+      "result": {"p50":10310,"p95":15330,"p99":17610,"errors":0,"rps":19.36,"cost":4544,"first_token":{"p50":269.8,"p95":303.8,"p99":328.9},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.1918,"queue":0,"drops":0,"rps":19.36,"cost":140},"model":{"busy":0.5111,"queue":0,"drops":0,"rps":19.36,"cost":4404}}}
+    },
+    "lines": {
+      "design": {"parts":{"client":"client:mobile timeout_ms=60000","app":"app:go instances=2 concurrency=64","model":"infer:vllm instances=6 batch_slots=64"},"wires":["client>app:http","app>model:http"]},
+      "traffic": {"use":"day","peak_rps":20},
+      "result": {"p50":29460,"p95":48330,"p99":51290,"errors":0,"rps":16.01,"cost":4544,"first_token":{"p50":19830,"p95":39650,"p99":41250},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.9737,"queue":673,"drops":0,"rps":17.07,"cost":140},"model":{"busy":0.3243,"queue":0,"drops":0,"rps":16.01,"cost":4404}}}
+    }
+  }
+}

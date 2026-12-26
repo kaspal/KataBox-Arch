@@ -1,0 +1,66 @@
+{
+  "notes": "The two rows of small blocks are the pieces of the plan as each device has them. A real plan has 96; four are drawn.",
+  "parts": {
+    "lap": { "kind": "client", "at": [-0.7, 3.8], "name": { "en": "Office laptop", "es": "Portátil, oficina" }, "gl": "browser" },
+    "store": { "kind": "object", "at": [3.4, 3.8], "name": { "en": "Storage", "es": "Almacén" } },
+    "tab": { "kind": "client", "at": [7.2, 3.8], "name": { "en": "Tablet on site", "es": "Tableta, en obra" }, "gl": "phone" },
+    "p1": { "kind": "object", "at": [0, 0.8], "name": "", "size": 0.68, "gl": "dots", "tap": false },
+    "p2": { "kind": "object", "at": [1.5, 0.8], "name": "", "size": 0.68, "gl": "dots", "tap": false },
+    "p3": { "kind": "object", "at": [3, 0.8], "name": "", "size": 0.68, "gl": "dots", "tap": false },
+    "p4": { "kind": "object", "at": [4.5, 0.8], "name": "", "size": 0.68, "gl": "dots", "tap": false },
+    "t1": { "kind": "object", "at": [2.7, 7], "name": "", "size": 0.68, "gl": "dots", "tap": false },
+    "t2": { "kind": "object", "at": [4.2, 7], "name": "", "size": 0.68, "gl": "dots", "tap": false },
+    "t3": { "kind": "object", "at": [5.7, 7], "name": "", "size": 0.68, "gl": "dots", "tap": false },
+    "t4": { "kind": "object", "at": [7.2, 7], "name": "", "size": 0.68, "gl": "dots", "tap": false },
+    "idx": { "kind": "cache", "at": [3.4, 0.4], "name": { "en": "Fingerprints", "es": "Huellas" } }
+  },
+  "wires": { "lap-store": [], "store-tab": [], "lap-idx": [[-0.7, 0.4]], "idx-store": [] },
+  "states": {
+    "whole": {
+      "show": ["lap", "store", "tab"],
+      "flows": ["lap-store 20 copy big slow", "store-tab 20 copy big slow"],
+      "calls": [{ "at": "lap", "t": { "en": "one door moved", "es": "una puerta movida" }, "c": "note" }, { "at": "tab", "t": { "en": "96 MB to come", "es": "faltan 96 MB" }, "c": "bad" }]
+    },
+    "pieces": {
+      "show": ["lap", "store", "tab", "p1", "p2", "p3", "p4"],
+      "parts": { "p3": { "mood": "new", "f": "orange" } },
+      "flows": [{ "trip": ["lap", "store", "tab"], "stay": { "store": 0.4, "tab": 0.5 }, "oneway": true, "rest": 0.4, "f": "orange" }],
+      "calls": [{ "at": "p3", "t": { "en": "only this is new", "es": "solo este cambió" }, "c": "ok" }]
+    },
+    "cover": { "show": ["lap", "store", "tab", "p1", "p2", "p3", "p4"], "parts": { "p1": { "mood": "new", "f": "orange" } }, "calls": [{ "at": "p1", "t": { "en": "a new first page", "es": "portada nueva" }, "c": "note" }] },
+    "slide": {
+      "show": ["lap", "store", "tab", "p1", "p2", "p3", "p4"],
+      "parts": { "p1": { "f": "orange" }, "p2": { "f": "orange" }, "p3": { "f": "orange" }, "p4": { "f": "orange" } },
+      "flows": ["lap-store 12 copy orange", "store-tab 12 copy orange"],
+      "calls": [{ "at": "p3", "t": { "en": "all look new", "es": "todo parece nuevo" }, "c": "bad" }]
+    },
+    "known": {
+      "show": ["lap", "store", "tab", "idx"],
+      "parts": { "idx": "new" },
+      "wires": ["lap-idx", "idx-store dash", "store-tab"],
+      "flows": ["lap-idx 1700", "idx-store 60 copy"],
+      "calls": [{ "at": "idx", "t": { "en": "I know that one", "es": "ese ya lo tengo" }, "c": "ok" }]
+    },
+    "hole": {
+      "show": ["lap", "store", "tab", "t1", "t2", "t3", "t4"],
+      "parts": { "t3": "empty", "tab": "hot" },
+      "wires": ["lap-store", "store-tab"],
+      "flows": ["store-tab 6 copy slow"],
+      "calls": [{ "at": "t3", "t": { "en": "not here yet", "es": "aún no ha llegado" }, "c": "bad" }, { "at": "tab", "t": { "en": "a hole in a wall", "es": "pared con hueco" }, "c": "bad" }]
+    },
+    "clash": {
+      "show": ["lap", "store", "tab", "p1", "p2", "p3", "p4", "t1", "t2", "t3", "t4"],
+      "parts": { "p3": { "f": "orange" }, "t3": { "f": "blue" }, "store": { "name": { "en": "Storage: both", "es": "Almacén: las dos" } } },
+      "wires": ["lap-store", "store-tab"],
+      "flows": ["lap-store 6 copy orange", { "trip": ["tab", "store"], "oneway": true, "rest": 0.4, "f": "blue" }],
+      "calls": [{ "at": "p3", "t": { "en": "door: left", "es": "puerta: izq." }, "c": "note" }, { "at": "t3", "t": { "en": "door: right", "es": "puerta: der." }, "c": "note" }]
+    },
+    "gone": {
+      "show": ["lap", "store", "tab", "p1", "p2", "p3", "p4", "t1", "t2", "t3", "t4"],
+      "parts": { "p1": "empty", "p2": "empty", "p3": "empty", "p4": "empty", "t1": "empty", "t2": "empty", "t3": "empty", "t4": "empty" },
+      "wires": ["lap-store", "store-tab"],
+      "flows": ["lap-store 6 fail", "store-tab 6 fail"],
+      "calls": [{ "at": "store", "t": { "en": "old: 30 days more", "es": "30 días más" }, "c": "ok" }, { "at": "lap", "t": { "en": "deleted", "es": "borrado" }, "c": "bad" }]
+    }
+  }
+}

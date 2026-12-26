@@ -1,0 +1,197 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    3.6
+   ],
+   "people": 8,
+   "name": {
+    "en": "Puzzle fans",
+    "es": "Aficionados"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.6,
+    3.6
+   ],
+   "name": {
+    "en": "5 servers",
+    "es": "5 servidores"
+   }
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    7.2,
+    3.6
+   ],
+   "name": {
+    "en": "Ranking",
+    "es": "Clasificación"
+   }
+  },
+  "mem": {
+   "kind": "cache",
+   "at": [
+    3.6,
+    0
+   ],
+   "name": {
+    "en": "In memory",
+    "es": "En memoria"
+   }
+  },
+  "spare": {
+   "kind": "cache",
+   "at": [
+    7.2,
+    0
+   ],
+   "name": {
+    "en": "Copy",
+    "es": "Copia"
+   }
+  }
+ },
+ "wires": {
+  "users-app": [],
+  "app-db": [],
+  "app-mem": [],
+  "mem-spare": []
+ },
+ "states": {
+  "look": {
+   "show": [
+    "users",
+    "app",
+    "db"
+   ],
+   "flows": [
+    "users-app 12000 slow",
+    "app-db 12000 slow"
+   ]
+  },
+  "found": {
+   "show": [
+    "users",
+    "app",
+    "db"
+   ],
+   "parts": {
+    "db": "hot"
+   },
+   "flows": [
+    "users-app 12000 slow",
+    "app-db 12000 slow"
+   ],
+   "queues": {
+    "db": 8
+   },
+   "calls": [
+    {
+     "at": "db",
+     "t": {
+      "en": "who is in front?",
+      "es": "¿quién va delante?"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "servers": {
+   "show": [
+    "users",
+    "app",
+    "db"
+   ],
+   "parts": {
+    "db": "hot",
+    "app": {
+     "mood": "new",
+     "name": {
+      "en": "10 servers",
+      "es": "10 servidores"
+     }
+    }
+   },
+   "flows": [
+    "users-app 12000 slow",
+    "app-db 12000 slow"
+   ],
+   "queues": {
+    "db": 8
+   },
+   "calls": [
+    {
+     "at": "db",
+     "t": {
+      "en": "still full",
+      "es": "sigue llena"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "copy": {
+   "show": [
+    "users",
+    "app",
+    "db"
+   ],
+   "parts": {
+    "db": {
+     "mood": "new",
+     "name": {
+      "en": "3 databases",
+      "es": "3 bases"
+     }
+    }
+   },
+   "flows": [
+    "users-app 12000",
+    "app-db 12000"
+   ],
+   "calls": [
+    {
+     "at": "db",
+     "t": {
+      "en": "all for one table",
+      "es": "todo por una tabla"
+     },
+     "c": "warn"
+    }
+   ]
+  },
+  "mem": {
+   "show": [
+    "users",
+    "app",
+    "mem",
+    "spare"
+   ],
+   "parts": {
+    "mem": "new",
+    "spare": "new"
+   },
+   "flows": [
+    "users-app 12000",
+    "app-mem 12000",
+    "mem-spare 2000 copy"
+   ],
+   "calls": [
+    {
+     "at": "mem",
+     "t": {
+      "en": "already sorted",
+      "es": "ya ordenada"
+     },
+     "c": "ok"
+    }
+   ]
+  }
+ }
+}

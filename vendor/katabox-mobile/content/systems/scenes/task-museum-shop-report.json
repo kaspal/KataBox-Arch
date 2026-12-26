@@ -1,0 +1,257 @@
+{
+ "parts": {
+  "tills": {
+   "kind": "client",
+   "at": [
+    0,
+    0
+   ],
+   "people": 4,
+   "name": {
+    "en": "Tills",
+    "es": "Cajas"
+   }
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    3.8,
+    0
+   ],
+   "name": {
+    "en": "Sales",
+    "es": "Ventas"
+   }
+  },
+  "gap": {
+   "kind": "slot",
+   "at": [
+    7.6,
+    0
+   ],
+   "tap": false,
+   "name": {
+    "en": "Empty place",
+    "es": "Hueco"
+   }
+  },
+  "boss": {
+   "kind": "client",
+   "at": [
+    0,
+    3.8
+   ],
+   "gl": "office",
+   "name": {
+    "en": "Director",
+    "es": "Dirección"
+   }
+  },
+  "wh": {
+   "kind": "warehouse",
+   "at": [
+    3.8,
+    3.8
+   ],
+   "name": {
+    "en": "Reports",
+    "es": "Informes"
+   }
+  },
+  "connector": {
+   "kind": "connector",
+   "at": [
+    7.6,
+    0
+   ]
+  },
+  "batch": {
+   "kind": "batch",
+   "at": [
+    7.6,
+    0
+   ]
+  },
+  "cache": {
+   "kind": "cache",
+   "at": [
+    7.6,
+    0
+   ]
+  }
+ },
+ "wires": {
+  "tills-db": [],
+  "boss-wh": [],
+  "db-gap": [],
+  "db-connector": [],
+  "db-batch": [],
+  "db-cache": [],
+  "gap-wh": [
+   [
+    7.6,
+    3.8
+   ]
+  ],
+  "connector-wh": [
+   [
+    7.6,
+    3.8
+   ]
+  ],
+  "batch-wh": [
+   [
+    7.6,
+    3.8
+   ]
+  ],
+  "cache-wh": [
+   [
+    7.6,
+    3.8
+   ]
+  ]
+ },
+ "states": {
+  "ask": {
+   "show": [
+    "tills",
+    "db",
+    "gap",
+    "boss",
+    "wh"
+   ],
+   "wires": [
+    "tills-db",
+    "boss-wh",
+    "db-gap dash",
+    "gap-wh dash"
+   ],
+   "parts": {
+    "wh": "empty"
+   },
+   "flows": [
+    "tills-db 60",
+    "boss-wh 20 ask"
+   ],
+   "calls": [
+    {
+     "at": "wh",
+     "t": {
+      "en": "nothing here",
+      "es": "aquí no hay nada"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "connector": {
+   "show": [
+    "tills",
+    "db",
+    "connector",
+    "boss",
+    "wh"
+   ],
+   "wires": [
+    "tills-db",
+    "boss-wh",
+    "db-connector",
+    "connector-wh"
+   ],
+   "parts": {
+    "connector": "new"
+   },
+   "flows": [
+    "tills-db 60",
+    "db-connector 60 copy",
+    "connector-wh 60 copy",
+    "boss-wh 20"
+   ],
+   "calls": [
+    {
+     "at": "wh",
+     "t": {
+      "en": "mugs up to now",
+      "es": "tazas hasta ahora"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "batch": {
+   "show": [
+    "tills",
+    "db",
+    "batch",
+    "boss",
+    "wh"
+   ],
+   "wires": [
+    "tills-db",
+    "boss-wh",
+    "db-batch",
+    "batch-wh"
+   ],
+   "parts": {
+    "batch": "new"
+   },
+   "flows": [
+    "tills-db 60",
+    "db-batch 60 copy big slow",
+    "batch-wh 60 copy big slow",
+    "boss-wh 20"
+   ],
+   "calls": [
+    {
+     "at": "wh",
+     "t": {
+      "en": "up to last night",
+      "es": "hasta anoche"
+     },
+     "c": "warn"
+    }
+   ]
+  },
+  "cache": {
+   "show": [
+    "tills",
+    "db",
+    "cache",
+    "boss",
+    "wh"
+   ],
+   "wires": [
+    "tills-db",
+    "boss-wh",
+    "db-cache dash"
+   ],
+   "parts": {
+    "cache": "new",
+    "wh": "empty"
+   },
+   "flows": [
+    "tills-db 60",
+    "boss-wh 20 ask"
+   ],
+   "calls": [
+    {
+     "at": "cache",
+     "t": {
+      "en": "nobody asked me",
+      "es": "nadie me preguntó"
+     },
+     "c": "warn"
+    },
+    {
+     "at": "wh",
+     "t": {
+      "en": "still nothing",
+      "es": "sigue sin nada"
+     },
+     "c": "bad"
+    }
+   ]
+  }
+ }
+}

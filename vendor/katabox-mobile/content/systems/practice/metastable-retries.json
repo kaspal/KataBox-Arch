@@ -1,0 +1,177 @@
+{
+ "version": 1,
+ "kind": "fix",
+ "module": "when-things-break",
+ "title": {
+  "en": "The rush that stayed",
+  "es": "La avalancha que se quedó"
+ },
+ "line": {
+  "en": "The crowd has gone home, the servers are still drowning",
+  "es": "La gente ya se fue, y los servidores siguen ahogados"
+ },
+ "notes": "Arch's outage metastable-retries. ",
+ "ask": {
+  "scene": "trouble",
+  "body": {
+   "en": "A message to the whole club brought three times the traffic for 10 s. That is long over, yet profiles are still swamped with repeated calls. What do you do?",
+   "es": "Un aviso a todo el club triplicó el tráfico durante 10 s. Hace rato que pasó, pero los perfiles siguen inundados de llamadas repetidas. ¿Qué haces?"
+  },
+  "metrics": [
+   {
+    "label": {
+     "en": "Errors, later",
+     "es": "Errores, después"
+    },
+    "from": "before.window.errors",
+    "tone": "bad"
+   },
+   {
+    "label": {
+     "en": "Slowest 5%",
+     "es": "5% más lento"
+    },
+    "from": "before.window.p95",
+    "tone": "bad"
+   },
+   {
+    "label": {
+     "en": "Cost a month",
+     "es": "Coste al mes"
+    },
+    "from": "before.cost",
+    "tone": "note"
+   }
+  ]
+ },
+ "options": [
+  {
+   "t": {
+    "en": "Let the phones try more often",
+    "es": "Que los móviles insistan más"
+   },
+   "scene": "patient",
+   "verdict": "worse",
+   "metrics": [
+    {
+     "label": {
+      "en": "Errors, later",
+      "es": "Errores, después"
+     },
+     "from": "patient.window.errors",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Slowest 5%",
+      "es": "5% más lento"
+     },
+     "from": "patient.window.p95",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "patient.cost",
+     "tone": "note"
+    }
+   ],
+   "after": {
+    "en": "Each failed page now comes back up to five times. The profiles work for people who have long given up, and even fewer pages load.",
+    "es": "Cada página fallida vuelve hasta cinco veces. Los perfiles trabajan para gente que ya se cansó, y cargan aún menos páginas."
+   }
+  },
+  {
+   "t": {
+    "en": "Only let 8 calls wait, refuse the rest",
+    "es": "Que esperen 8 llamadas, no más"
+   },
+   "scene": "shed",
+   "verdict": "fixed",
+   "metrics": [
+    {
+     "label": {
+      "en": "Errors, later",
+      "es": "Errores, después"
+     },
+     "from": "shed.window.errors",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Slowest 5%",
+      "es": "5% más lento"
+     },
+     "from": "shed.window.p95",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "shed.cost",
+     "tone": "note"
+    }
+   ],
+   "after": {
+    "en": "What gets in is answered in time, so nobody asks again. A refused call costs next to nothing. When the crowd goes, the trouble goes too.",
+    "es": "Lo que entra se contesta a tiempo y nadie insiste. Rechazar una llamada no cuesta casi nada. Cuando se va la gente, se va el problema."
+   }
+  },
+  {
+   "t": {
+    "en": "Twice as many profile servers",
+    "es": "El doble de servidores de perfiles"
+   },
+   "scene": "double",
+   "verdict": "costs",
+   "metrics": [
+    {
+     "label": {
+      "en": "Errors, later",
+      "es": "Errores, después"
+     },
+     "from": "double.window.errors",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Slowest 5%",
+      "es": "5% más lento"
+     },
+     "from": "double.window.p95",
+     "tone": "ok"
+    },
+    {
+     "label": {
+      "en": "Cost a month",
+      "es": "Coste al mes"
+     },
+     "from": "double.cost",
+     "tone": "warn"
+    }
+   ],
+   "after": {
+    "en": "Enough room for this rush, so nothing starts to repeat. You pay for it all year, and a larger rush would get stuck in the same way.",
+    "es": "Hay sitio para esta avalancha y nada se repite. Lo pagas todo el año, y con una mayor se atascaría igual."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "timeouts-and-retries",
+   "backpressure",
+   "circuit-breakers"
+  ],
+  "practice": [
+   "retry-storm",
+   "unbounded-queue"
+  ],
+  "parts": [
+   "micro"
+  ]
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "parts": {
+  "cooks": {
+   "kind": "client",
+   "at": [
+    0,
+    0
+   ],
+   "name": {
+    "en": "Cooks",
+    "es": "Cocina"
+   }
+  },
+  "line": {
+   "kind": "queue",
+   "at": [
+    3.7,
+    0
+   ],
+   "name": {
+    "en": "To convert",
+    "es": "Por convertir"
+   }
+  },
+  "work": {
+   "kind": "worker",
+   "at": [
+    3.7,
+    3.7
+   ],
+   "name": {
+    "en": "Machines",
+    "es": "Máquinas"
+   }
+  },
+  "films": {
+   "kind": "object",
+   "at": [
+    7.4,
+    3.7
+   ],
+   "name": {
+    "en": "Films",
+    "es": "Vídeos"
+   }
+  }
+ },
+ "wires": {
+  "cooks-line": [],
+  "line-work": [],
+  "work-films": []
+ },
+ "states": {
+  "upload": {
+   "flows": [
+    "cooks-line 30 copy"
+   ]
+  },
+  "sizes": {
+   "flows": [
+    "cooks-line 30 copy",
+    "line-work 100 copy"
+   ],
+   "parts": {
+    "line": {
+     "items": 8
+    }
+   },
+   "calls": [
+    {
+     "at": "line",
+     "t": {
+      "en": "× 6 sizes",
+      "es": "× 6 tamaños"
+     },
+     "c": "note"
+    }
+   ]
+  },
+  "machines": {
+   "flows": [
+    "cooks-line 30 copy",
+    "line-work 100 copy",
+    "work-films 100 copy"
+   ],
+   "calls": [
+    {
+     "at": "work",
+     "t": {
+      "en": "{$answer} machines",
+      "es": "{$answer} máquinas"
+     },
+     "c": "warn"
+    }
+   ]
+  }
+ }
+}

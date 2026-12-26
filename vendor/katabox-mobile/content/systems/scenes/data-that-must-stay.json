@@ -1,0 +1,69 @@
+{
+  "parts": {
+    "app": { "kind": "gateway", "at": [3.8, 0], "name": { "en": "Reception", "es": "Recepción" } },
+    "pn": { "kind": "client", "at": [0, 0], "name": { "en": "Norland", "es": "Norlandia" } },
+    "ps": { "kind": "client", "at": [7.6, 0], "name": { "en": "Sudland", "es": "Surlandia" } },
+    "dn": { "kind": "sql", "at": [0, 4.3], "name": { "en": "Norland's files", "es": "Fichas, Norlandia" } },
+    "ds": { "kind": "sql", "at": [7.6, 4.3], "name": { "en": "Sudland's files", "es": "Fichas, Surlandia" } },
+    "dn2": { "kind": "sql", "at": [0, 8.3], "name": { "en": "Spare, in Norland", "es": "Repuesto en casa" } },
+    "bk": { "kind": "object", "at": [7.6, 8.3], "name": { "en": "Night backup", "es": "Copia nocturna" } },
+    "rep": { "kind": "warehouse", "at": [3.8, 8.3], "name": { "en": "Health report", "es": "Informe de salud" } }
+  },
+  "wires": { "pn-app": [], "ps-app": [], "app-ds": [[3.8, 4.3]], "app-dn": [[3.8, 4.3]], "dn-bk": [[3.8, 4.3], [3.8, 8.3]], "ds-bk": [], "dn-dn2": [], "dn-rep": [[3.8, 4.3]], "ds-rep": [[7.6, 8.3]] },
+  "states": {
+    "both": {
+      "show": ["app", "pn", "ps", "ds"],
+      "parts": { "ds": { "name": { "en": "All files", "es": "Todas las fichas" } } },
+      "wires": ["pn-app", "ps-app", "app-ds"],
+      "flows": ["pn-app 100", "ps-app 100", "app-ds 200"],
+      "calls": [{ "at": "ds", "t": { "en": "{shared.p50}", "es": "{shared.p50}" }, "c": "ok" }]
+    },
+    "rule": {
+      "show": ["app", "pn", "ps", "ds"],
+      "parts": { "ds": { "mood": "hot", "name": { "en": "All files", "es": "Todas las fichas" } }, "ps": "faint" },
+      "wires": ["pn-app", "ps-app dim", "app-ds"],
+      "flows": ["pn-app 100 copy orange", "app-ds 100 copy orange"],
+      "calls": [{ "at": "pn", "t": { "en": "“keep them here”", "es": "«que no salgan»" }, "c": "note" }, { "at": "ds", "t": { "en": "not allowed here", "es": "aquí no pueden" }, "c": "bad" }]
+    },
+    "split": {
+      "show": ["app", "pn", "ps", "dn", "ds"],
+      "parts": { "dn": "new" },
+      "flows": ["pn-app 100", "ps-app 100", "app-ds 100", "app-dn 100"],
+      "calls": [{ "at": "app", "t": { "en": "patient of…?", "es": "¿paciente de…?" }, "c": "note" }]
+    },
+    "night": {
+      "show": ["app", "pn", "ps", "dn", "ds", "bk"],
+      "parts": { "pn": "faint", "ps": "faint", "app": "faint", "bk": "new" },
+      "wires": ["pn-app dim", "ps-app dim", "app-ds dim", "app-dn dim", "ds-bk", "dn-bk"],
+      "calls": [{ "at": "bk", "t": { "en": "every night a copy", "es": "copia cada noche" }, "c": "note" }]
+    },
+    "leak": {
+      "show": ["app", "pn", "ps", "dn", "ds", "bk"],
+      "parts": { "pn": "faint", "ps": "faint", "app": "faint", "bk": "hot" },
+      "wires": ["pn-app dim", "ps-app dim", "app-ds dim", "app-dn dim", "ds-bk", "dn-bk"],
+      "flows": ["ds-bk 60 copy", "dn-bk 60 copy orange"],
+      "calls": [{ "at": "bk", "t": { "en": "files left Norland", "es": "salen fichas" }, "c": "bad" }]
+    },
+    "spare": {
+      "show": ["app", "pn", "ps", "dn", "ds", "dn2"],
+      "parts": { "dn2": "new" },
+      "wires": ["pn-app", "ps-app", "app-ds", "app-dn", "dn-dn2"],
+      "flows": ["pn-app 100", "app-dn 100", "dn-dn2 100 copy"],
+      "calls": [{ "at": "dn2", "t": { "en": "another city", "es": "otra ciudad" }, "c": "ok" }, { "at": "ds", "t": { "en": "may not help", "es": "no puede ayudar" }, "c": "note" }]
+    },
+    "report": {
+      "show": ["app", "pn", "ps", "dn", "ds", "rep"],
+      "parts": { "pn": "faint", "ps": "faint", "app": "faint", "rep": "new" },
+      "wires": ["pn-app dim", "ps-app dim", "app-ds dim", "app-dn dim", "ds-rep", "dn-rep"],
+      "flows": ["ds-rep 6 copy", "dn-rep 6 copy"],
+      "calls": [{ "at": "dn", "t": { "en": "“412 visits”", "es": "«412 visitas»" }, "c": "ok" }, { "at": "ds", "t": { "en": "“530 visits”", "es": "«530 visitas»" }, "c": "ok" }]
+    },
+    "travel": {
+      "show": ["app", "pn", "ps", "dn", "ds"],
+      "parts": { "ps": { "people": 1, "name": { "en": "Noor", "es": "Noor" } }, "pn": "faint", "ds": "faint" },
+      "wires": ["ps-app", "app-dn", "pn-app dim", "app-ds dim"],
+      "flows": [{ "trip": ["ps", "app", "dn", "app", "ps"], "stay": { "app": 0.2, "dn": 0.4, "ps": 0.5 }, "rest": 0.3 }],
+      "calls": [{ "at": "ps", "t": { "en": "look, do not keep", "es": "sin guardarla" }, "c": "ok" }, { "at": "dn", "t": { "en": "{away.p50}", "es": "{away.p50}" }, "c": "warn" }]
+    }
+  }
+}

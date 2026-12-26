@@ -1,0 +1,24 @@
+{
+ "parts": {
+  "mira": {"kind":"client","gl":"phone","at":[0,3.6],"name":{"en":"Mira","es":"Mira"}},
+  "pupil": {"kind":"client","gl":"phone","at":[10.8,3.6],"name":{"en":"Pupil","es":"Alumno"}},
+  "mw": {"kind":"media","at":[3.6,3.6],"name":{"en":"Relay","es":"Repetidor"}},
+  "me": {"kind":"media","at":[7.2,3.6],"name":{"en":"60 east","es":"60 este"}},
+  "bw": {"kind":"app","at":[3.6,0],"name":{"en":"Server","es":"Servidor"}},
+  "be": {"kind":"app","at":[7.2,0],"name":{"en":"2 servers","es":"2 servidores"}},
+  "dw": {"kind":"sql","at":[3.6,-3.6],"name":{"en":"Classes","es":"Clases"}},
+  "de": {"kind":"sql","at":[7.2,-3.6],"name":{"en":"Copy","es":"Copia"}},
+  "north": {"kind":"client","gl":"phone","at":[0,7.2],"name":{"en":"North","es":"Norte"}},
+  "south": {"kind":"client","gl":"phone","at":[10.8,7.2],"name":{"en":"South","es":"Sur"}},
+  "mn": {"kind":"media","at":[3.6,7.2],"name":{"en":"180","es":"180"}},
+  "ms": {"kind":"media","at":[7.2,7.2],"name":{"en":"180","es":"180"}}
+ },
+ "wires": {"mira-pupil":[],"mira-bw":[[0,0]],"pupil-bw":[[10.8,0]],"pupil-be":[[10.8,0]],"mira-mw":[],"pupil-mw":[],"pupil-me":[],"mw-me":[],"bw-dw":[],"be-de":[],"dw-de":[],"north-mn":[],"south-ms":[],"mn-ms":[],"mw-mn":[],"me-ms":[]},
+ "states": {
+  "direct": {"show":["mira","pupil","bw"],"parts":{"mira":{"people":1},"pupil":{"people":1}},"wires":["mira-pupil","mira-bw","pupil-bw"],"flows":["mira-pupil 60 big","mira-bw 0.3","pupil-bw 0.3"]},
+  "relay": {"show":["mira","pupil","bw","mw"],"parts":{"mira":{"people":1},"pupil":{"people":5,"name":{"en":"Pupils","es":"Alumnos"}}},"wires":["mira-mw","pupil-mw","mira-bw","pupil-bw"],"flows":["mira-mw 60","pupil-mw 300","mira-bw 0.3","pupil-bw 0.6"]},
+  "rooms": {"show":["mira","pupil","bw","mw","dw","de"],"parts":{"mira":{"people":3,"name":{"en":"Teachers","es":"Profes"}},"pupil":{"people":6,"name":{"en":"Pupils","es":"Alumnos"}},"mw":{"name":{"en":"8 relays","es":"8 repetidores"}},"bw":{"name":{"en":"2 servers","es":"2 servidores"}}},"wires":["mira-mw","pupil-mw","mira-bw","pupil-bw","bw-dw","dw-de"],"flows":["mira-mw 450","pupil-mw 2230","mira-bw 2","pupil-bw 8","bw-dw 10","dw-de 10 copy"]},
+  "regions": {"show":["mira","pupil","bw","be","mw","me","dw","de"],"parts":{"mira":{"people":6,"name":{"en":"West","es":"Oeste"}},"pupil":{"people":6,"name":{"en":"East","es":"Este"}},"mw":{"name":{"en":"60 relays","es":"60"}},"me":{"name":{"en":"60 relays","es":"60"}},"bw":{"name":{"en":"2 servers","es":"2 servidores"}}},"wires":["mira-mw","pupil-me","mw-me","mira-bw","pupil-be","bw-dw","be-de","dw-de"],"flows":["mira-mw 13400","pupil-me 13400","mw-me 2000","mira-bw 50","pupil-be 50","bw-dw 50","be-de 50","dw-de 50 copy"]},
+  "four": {"show":["mira","pupil","north","south","bw","be","mw","me","mn","ms","dw","de"],"parts":{"mira":{"people":7,"name":{"en":"West","es":"Oeste"}},"pupil":{"people":7,"name":{"en":"East","es":"Este"}},"north":{"people":7},"south":{"people":7},"mw":{"name":{"en":"180","es":"180"}},"me":{"name":{"en":"180","es":"180"}},"bw":{"name":{"en":"2 servers","es":"2 servidores"}}},"wires":["mira-mw","pupil-me","north-mn","south-ms","mw-me","mn-ms","mw-mn","me-ms","mira-bw","pupil-be","bw-dw","be-de","dw-de"],"flows":["mira-mw 67000","pupil-me 67000","north-mn 67000","south-ms 67000","mw-me 9000","mn-ms 9000","mw-mn 9000","me-ms 9000","mira-bw 500","pupil-be 500","bw-dw 500","be-de 500","dw-de 500 copy"]}
+ }
+}

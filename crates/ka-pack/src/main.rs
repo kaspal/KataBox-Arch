@@ -27,6 +27,7 @@ const USAGE: &str = "usage:
   ka-pack challenge [--problems a,b] [--write] [--evals N]   search half-cost proofs (M8.5)
   ka-pack seeds [--problems a,b] [--verbose] [n=20]   reference and naive on n seeds per test (H8); --verbose prints failing seeds
   ka-pack coverage [--content DIR]   Brazilian Portuguese texts the briefs, twists, game days and story lack (ADR 0026)
+  ka-pack lessons [--check-runs]   lessons, practice and blueprints: structure and links; every stored run measured again (ADR 0040)
   ka-pack story   story mode: every chapter's reference on 20 seeds, and each change breaks the previous design (N8)
   ka-pack gameday [--problems a,b]   game-day drills: broken without action, fixed by the solution on 20 seeds (N7)
   ka-pack gameday --problems <id> try <mitigation>@<s after onset> …   one drill on seed 0, second by second
@@ -68,6 +69,7 @@ fn parse(mut it: impl Iterator<Item = String>) -> Result<Args, String> {
             "--kind" => a.kind = Some(value("--kind")?),
             "--out" => a.out = Some(PathBuf::from(value("--out")?)),
             // `challenge --write` (as the usage says) is the same as the bare `write`.
+            "--check-runs" => a.rest.push("check-runs".into()),
             "--write" => a.rest.push("write".into()),
             s if s.starts_with("--") => return Err(format!("unknown option {s}")),
             _ => a.rest.push(arg),
@@ -654,6 +656,35 @@ fn main() -> ExitCode {
             }
             Err(issues) => report(&issues),
         },
+        "lessons" => {
+            let all = match ka_pack::lessons::load_lessons(&args.content) {
+                Ok(l) => l,
+                Err(issues) => return report(&issues),
+            };
+            let known = match ka_pack::lessons::known(&args.content) {
+                Ok(k) => k,
+                Err(issues) => return report(&issues),
+            };
+            let issues = ka_pack::lessons::validate_lessons(&all, &known);
+            if !issues.is_empty() {
+                return report(&issues);
+            }
+            println!(
+                "{} lessons in {} modules, {} tasks, {} blueprints: valid",
+                all.lessons.len(),
+                all.modules.len(),
+                all.tasks.len(),
+                all.blueprints.len()
+            );
+            if args.rest.iter().any(|a| a == "check-runs") {
+                let (same, issues) = ka_pack::lessons::check_runs(&all, &registry);
+                println!("{same} of {} runs repeat", same + issues.len());
+                if !issues.is_empty() {
+                    return report(&issues);
+                }
+            }
+            ExitCode::SUCCESS
+        }
         "story" => {
             // N8: check the story's chapters (references on 20 seeds; each change bites).
             let practice = match ka_pack::practice::load_practice(&args.content, &registry) {

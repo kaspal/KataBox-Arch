@@ -1,0 +1,22 @@
+{
+ "parts": {
+  "users": {"kind":"client","at":[0,3.6],"name":{"en":"Shoppers","es":"Clientes"}},
+  "stalls": {"kind":"client","gl":"phone","at":[7.2,0],"name":{"en":"Stalls","es":"Puestos"}},
+  "lb": {"kind":"lb","at":[3.6,3.6]},
+  "b": {"kind":"app","at":[7.2,3.6],"name":{"en":"Server","es":"Servidor"}},
+  "db": {"kind":"sql","at":[10.8,3.6],"name":{"en":"Lines","es":"Líneas"}},
+  "copy": {"kind":"sql","at":[10.8,0],"name":""},
+  "copy2": {"kind":"sql","at":[14.4,3.6],"name":""},
+  "changes": {"kind":"stream","at":[10.8,7.7],"name":{"en":"New lines","es":"Líneas nuevas"}},
+  "adder": {"kind":"worker","at":[10.8,10.8],"name":{"en":"Adder","es":"Sumador"}},
+  "sums": {"kind":"nosql","at":[7.2,10.8],"name":{"en":"Totals","es":"Totales"}}
+ },
+ "wires": {"users-b":[],"users-lb":[],"lb-b":[],"stalls-b":[],"b-db":[],"db-copy":[],"db-copy2":[],"db-changes":[],"changes-adder":[],"adder-sums":[],"b-sums":[]},
+ "states": {
+  "one": {"show":["users","b","stalls"],"parts":{"users":{"people":2},"stalls":{"people":1},"b":{"name":{"en":"One machine","es":"Una máquina"}}},"wires":["users-b","stalls-b"],"flows":["users-b 1","stalls-b 1"]},
+  "two": {"show":["users","b","stalls","db"],"parts":{"users":{"people":3},"stalls":{"people":1}},"wires":["users-b","stalls-b","b-db"],"flows":["users-b 2.3","stalls-b 2.3","b-db 4.6"]},
+  "three": {"show":["users","lb","b","stalls","db","copy","copy2"],"parts":{"users":{"people":5},"stalls":{"people":2},"b":{"name":{"en":"2 servers","es":"2 servidores"}}},"wires":["users-lb","lb-b","stalls-b","b-db","db-copy","db-copy2"],"flows":["users-lb 23","lb-b 23","stalls-b 23","b-db 46","db-copy 23 copy","db-copy2 23 copy"]},
+  "sums": {"show":["users","lb","b","stalls","db","copy","copy2","changes","adder","sums"],"parts":{"users":{"people":7},"stalls":{"people":3},"b":{"name":{"en":"2 servers","es":"2 servidores"}}},"wires":["users-lb","lb-b","stalls-b","b-db","db-copy","db-copy2","db-changes","changes-adder","adder-sums","b-sums"],"flows":["users-lb 230","lb-b 230","stalls-b 230","b-db 230","db-copy 230 copy","db-copy2 230 copy","db-changes 230 copy","changes-adder 230 copy","adder-sums 230 copy","b-sums 230"]},
+  "parts": {"show":["users","lb","b","stalls","db","copy","copy2","changes","adder","sums"],"parts":{"users":{"people":9},"stalls":{"people":4},"b":{"name":{"en":"4 servers","es":"4 servidores"}},"db":{"name":{"en":"Lines ×3","es":"Líneas ×3"}},"adder":{"name":{"en":"12 adders","es":"12 sumadores"}}},"wires":["users-lb","lb-b","stalls-b","b-db","db-copy","db-copy2","db-changes","changes-adder","adder-sums","b-sums"],"flows":["users-lb 2300","lb-b 2300","stalls-b 2300","b-db 2300","db-copy 2300 copy","db-copy2 2300 copy","db-changes 2300 copy","changes-adder 2300 copy","adder-sums 2300 copy","b-sums 2300"]}
+ }
+}

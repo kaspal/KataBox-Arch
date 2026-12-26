@@ -1,0 +1,24 @@
+{
+  "parts": {
+    "guests": { "kind": "client", "at": [0, 3.7], "name": { "en": "Just looking", "es": "Solo miran" } },
+    "nora": { "kind": "client", "gl": "phone", "at": [3.7, 7.4], "name": { "en": "Nora, booking", "es": "Nora, reserva" } },
+    "app": { "kind": "app", "at": [3.7, 3.7], "name": { "en": "16 servers", "es": "16 servidores" } },
+    "card": { "kind": "external", "gl": "card", "at": [7.4, 3.7], "name": { "en": "Card service", "es": "Tarjetas" } },
+    "db": { "kind": "sql", "at": [0, 3.7], "name": { "en": "Rooms", "es": "Habitaciones" } },
+    "num": { "kind": "metrics", "at": [3.7, 0] },
+    "logs": { "kind": "logs", "at": [3.7, 0], "name": { "en": "All logs", "es": "Todos los logs" } },
+    "trace": { "kind": "tracing", "at": [3.7, 0], "name": { "en": "Traces", "es": "Trazas" } },
+    "sam": { "kind": "client", "gl": "phone", "at": [7.4, 0], "name": { "en": "Sam's pager", "es": "Aviso a Sam" } }
+  },
+  "wires": { "guests-app": [], "nora-app": [], "app-card": [], "app-db": [], "app-num": [], "app-logs": [], "app-trace": [], "num-sam": [] },
+  "states": {
+    "hurt": { "show": ["guests", "nora", "app", "card"], "flows": ["guests-app 1600", "nora-app 400", "app-card 400"], "calls": [{ "at": "nora", "t": { "en": "so slow today", "es": "hoy va lento" }, "c": "bad" }] },
+    "typical": { "show": ["guests", "nora", "app", "card", "num"], "parts": { "num": "new" }, "flows": ["guests-app 1600", "nora-app 400", "app-card 400", "app-num 300 copy"], "calls": [{ "at": "num", "t": { "en": "typical {slow.p50}", "es": "lo típico {slow.p50}" }, "c": "ok" }] },
+    "split": { "show": ["guests", "nora", "app", "card", "num"], "flows": ["guests-app 1600", "nora-app 400 slow", "app-card 400 slow", "app-num 300 copy"], "calls": [{ "at": "guests", "t": { "en": "wait {slow.look.p50}", "es": "espera {slow.look.p50}" }, "c": "ok" }, { "at": "nora", "t": { "en": "waits {slow.book.p50}", "es": "espera {slow.book.p50}" }, "c": "bad" }] },
+    "lines": { "show": ["guests", "nora", "app", "card", "logs"], "parts": { "logs": "new", "guests": "faint" }, "flows": ["guests-app 1600 ask", "nora-app 400 ask", "app-logs 2000 copy"] },
+    "tag": { "show": ["guests", "nora", "app", "card", "logs"], "wires": ["guests-app dim", "nora-app", "app-card", "app-logs"], "parts": { "guests": "faint" }, "flows": [{ "trip": ["nora", "app", "card", "app", "nora"], "stay": { "card": 1.2 } }, "app-logs 40 copy orange"], "calls": [{ "at": "nora", "t": { "en": "request 7C2", "es": "petición 7C2" }, "c": "note" }, { "at": "logs", "t": { "en": "3 lines with 7C2", "es": "3 líneas con 7C2" }, "c": "ok" }] },
+    "path": { "show": ["nora", "app", "card", "db", "trace"], "parts": { "trace": "new" }, "flows": [{ "trip": ["nora", "app", "db", "app", "card", "app", "nora"], "stay": { "db": 0.2, "app": 0.1, "card": 2 } }], "calls": [{ "at": "card", "t": { "en": "here {card}", "es": "aquí {card}" }, "c": "bad" }, { "at": "db", "t": { "en": "here 5 ms", "es": "aquí 5 ms" }, "c": "ok" }] },
+    "alarm": { "show": ["nora", "app", "card", "num", "sam"], "flows": ["nora-app 400 slow", "app-card 400 slow", "app-num 300 copy", "num-sam 100 ask red"], "calls": [{ "at": "sam", "t": { "en": "bookings are slow", "es": "reservas lentas" }, "c": "warn" }] },
+    "price": { "show": ["app", "num", "logs", "trace"], "parts": { "num": { "at": [0, 3.7] }, "trace": { "at": [7.4, 3.7] } }, "flows": ["app-num 300 copy", "app-logs 2000 copy", "app-trace 200 copy"], "calls": [{ "at": "trace", "t": { "en": "keeps 1 in 10", "es": "guarda 1 de 10" }, "c": "warn" }] }
+  }
+}

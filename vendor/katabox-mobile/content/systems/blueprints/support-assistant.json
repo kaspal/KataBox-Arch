@@ -1,0 +1,314 @@
+{
+ "version": 1,
+ "title": {
+  "en": "Help for rented bikes",
+  "es": "Ayuda para bicis de alquiler"
+ },
+ "line": {
+  "en": "A model answers, and a person is always one tap away",
+  "es": "Responde un modelo, y siempre hay una persona a un toque"
+ },
+ "facts": {
+  "asked1": {
+   "sum": "100 / 5",
+   "as": "n"
+  },
+  "asked2": {
+   "sum": "10000 / 5",
+   "as": "n"
+  },
+  "asked3": {
+   "sum": "100000 / 5",
+   "as": "n"
+  },
+  "handed5": {
+   "sum": "10000000 / 5 / 4",
+   "as": "n"
+  },
+  "team5": {
+   "sum": "handed5 / (40 * 20)",
+   "as": "n"
+  }
+ },
+ "given": {
+  "4": "server, pages, queue, worker",
+  "6": "balancer, 2 servers, pages, queue, worker",
+  "40": "questions one person answers in a day (our assumption), on 20 working days a month"
+ },
+ "notes": "The simulator does not judge answers. That the model invents a rule is a story, not a measurement. The cost is that of the average day all month (day2 to day5), without the wages of the people and without the ticket program. The button does not ask the model for a summary, so that it works when the models are silent; Arch lets the model write one.",
+ "sizes": [
+  {
+   "at": "100",
+   "scene": "one",
+   "title": {
+    "en": "Carla answers in person",
+    "es": "Contesta Carla en persona"
+   },
+   "body": {
+    "en": "“My lock will not open.” About {asked1} questions like this arrive in a month. The server passes them on to Carla, and she writes back. Nobody needs a language model here.",
+    "es": "«Mi candado no se abre.» Llegan unas {asked1} preguntas así al mes. El servidor se las pasa a Carla, y ella contesta. Aquí nadie necesita un modelo de lenguaje."
+   },
+   "tip": {
+    "en": "Keep the questions and the answers. Later they show what a model would have to know.",
+    "es": "Guarda las preguntas y las respuestas. Luego dirán qué tendría que saber un modelo."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Questions",
+      "es": "Preguntas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{asked1} / month",
+      "es": "{asked1} / mes"
+     },
+     "source": "sum: 100 riders, 1 question for every 5 of them"
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "1",
+      "es": "1"
+     },
+     "source": "counted in the design: one server"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s1.cost",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "at": "10K",
+   "scene": "model",
+   "title": {
+    "en": "The model takes the easy ones",
+    "es": "El modelo se queda con lo fácil"
+   },
+   "body": {
+    "en": "{asked2} questions a month are too many for Carla. A rented language model answers first. But every chat has a button, “talk to a person”, and it opens a ticket for her team.",
+    "es": "{asked2} preguntas al mes son demasiadas para Carla. Primero contesta un modelo de lenguaje alquilado. Pero cada chat tiene un botón, «hablar con una persona», que abre un tique para su equipo."
+   },
+   "tip": {
+    "en": "Send the whole chat with the ticket. Nobody wants to tell the story twice.",
+    "es": "Envía el chat entero con el tique. Nadie quiere contar su historia dos veces."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Messages, peak",
+      "es": "Mensajes, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "42 / hour",
+      "es": "42 / hora"
+     },
+     "source": "sum: 2,000 questions x 5 messages x 3 / 720 hours"
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "1",
+      "es": "1"
+     },
+     "source": "counted in the design: one server; model and ticket program are rented"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "day2.cost",
+     "tone": "note"
+    }
+   ],
+   "why": "The server would pass on all questions with ease. The reason is Carla: 2,000 questions a month are 100 on each working day, and she manages 40."
+  },
+  {
+   "at": "100K",
+   "scene": "pages",
+   "title": {
+    "en": "It made up a rule",
+    "es": "Se inventó una regla"
+   },
+   "body": {
+    "en": "“You may leave the bike anywhere.” It sounds right and is wrong: the model does not know our rules. Now the server finds the fitting pages first and sends them along with the question.",
+    "es": "«Puedes dejar la bici donde quieras.» Suena bien y es falso: el modelo no conoce nuestras reglas. Ahora el servidor busca antes las páginas que tratan de eso y las envía con la pregunta."
+   },
+   "tip": {
+    "en": "If no page fits, the right answer is “I will get you a person”, not a guess.",
+    "es": "Si ninguna página encaja, la buena respuesta es «te paso con una persona», no adivinar."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Messages, peak",
+      "es": "Mensajes, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "7 / min",
+      "es": "7 / min"
+     },
+     "source": "sum: 20,000 questions x 5 messages x 3 / 43,200 minutes"
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "2",
+      "es": "2"
+     },
+     "source": "counted in the design: server, pages; model and ticket program are rented"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "day3.cost",
+     "tone": "note"
+    }
+   ],
+   "why": "The old design carries this traffic. The reason is wrong answers, which the simulator cannot see."
+  },
+  {
+   "at": "1M",
+   "scene": "queue",
+   "title": {
+    "en": "The button must not get stuck",
+    "es": "El botón no puede atascarse"
+   },
+   "body": {
+    "en": "Today the ticket program takes 20 s longer. In the old design the server waits for it, and {slow4.person.errors} of the calls for a person fail. Now they wait in a queue, and a worker delivers every one.",
+    "es": "Hoy el programa de tiques tarda 20 s más. En el diseño anterior el servidor lo espera, y falla el {slow4.person.errors} de los avisos a una persona. Ahora esperan en una cola y un worker los entrega todos."
+   },
+   "tip": {
+    "en": "Promise only what is true: “somebody will write to you today”, not “one moment, please”.",
+    "es": "Promete solo lo cierto: «hoy te escribirá alguien», y no «un momento, por favor»."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Messages, peak",
+      "es": "Mensajes, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s4.rps} / s",
+      "es": "{s4.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "4",
+      "es": "4"
+     },
+     "source": "counted in the design: server, pages, queue, worker; model and ticket program are rented"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "day4.cost",
+     "tone": "note"
+    }
+   ],
+   "why": "On a normal day the old design holds. When the ticket program is slow, nobody reaches a person (run slow4); with the queue everybody does (kept4)."
+  },
+  {
+   "at": "10M",
+   "scene": "two",
+   "title": {
+    "en": "The model says: too much",
+    "es": "El modelo dice: demasiado"
+   },
+   "body": {
+    "en": "It reads 400,000 tokens, bits of words, a minute. So {old5.chat.errors} of the messages get no answer. We rent a higher limit and a second model. If both fall silent, the button still works.",
+    "es": "Lee 400 000 tokens, trocitos de palabras, por minuto. Así, el {old5.chat.errors} de los mensajes queda sin respuesta. Alquilamos más límite y otro modelo. Si callan los dos, el botón aún funciona."
+   },
+   "tip": {
+    "en": "Count the people too. {handed5} tickets a month, 40 for each on a working day: that is a team of {team5}.",
+    "es": "Cuenta también a las personas. {handed5} tiques al mes, a 40 por día laborable cada una: un equipo de {team5}."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Messages, peak",
+      "es": "Mensajes, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s5.rps} / s",
+      "es": "{s5.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "6",
+      "es": "6"
+     },
+     "source": "counted in the design: balancer, 2 servers, pages, queue, worker; models and ticket program are rented"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "day5.cost",
+     "tone": "note"
+    }
+   ]
+  }
+ ],
+ "links": {
+  "lessons": [
+   "ask-your-documents",
+   "when-the-model-is-down",
+   "queues",
+   "token-budgets"
+  ],
+  "practice": [
+   "sync-email",
+   "waits-in-a-chain"
+  ],
+  "parts": [
+   "infer",
+   "vector",
+   "queue",
+   "external"
+  ],
+  "guides": [
+   "own-or-hosted-model",
+   "sync-or-async"
+  ]
+ }
+}

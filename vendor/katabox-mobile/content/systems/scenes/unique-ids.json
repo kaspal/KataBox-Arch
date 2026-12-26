@@ -1,0 +1,37 @@
+{
+  "parts": {
+    "count": { "kind": "sql", "gl": "sliders", "at": [0, 0], "name": { "en": "Counter", "es": "Contador" } },
+    "lima": { "kind": "app", "gl": "office", "at": [4.8, 0], "name": { "en": "Lima", "es": "Lima" } },
+    "quito": { "kind": "app", "gl": "office", "at": [0, 3], "name": { "en": "Quito", "es": "Quito" } },
+    "hub": { "kind": "sql", "at": [4.8, 3], "name": { "en": "Parcels", "es": "Envíos" } }
+  },
+  "wires": { "lima-count": [], "quito-count": [], "lima-hub": [], "quito-hub": [] },
+  "states": {
+    "same": { "show": ["lima", "quito", "hub"], "parts": { "hub": "hot" },
+      "flows": ["lima-hub 10 copy orange", "quito-hub 10 copy orange"],
+      "calls": [{ "at": "lima", "t": { "en": "no. 1042", "es": "n.º 1042" }, "c": "warn" }, { "at": "quito", "t": { "en": "no. 1042", "es": "n.º 1042" }, "c": "warn" }, { "at": "hub", "t": { "en": "which one?", "es": "¿cuál de los dos?" }, "c": "bad" }] },
+    "one": { "parts": { "count": { "mood": "new", "name": { "en": "Counter: 1043", "es": "Contador: 1043" } } },
+      "flows": [{ "trip": ["lima", "count", "lima"], "stay": { "count": 0.5 }, "rest": 0.4 }, { "trip": ["quito", "count", "quito"], "stay": { "count": 0.5 }, "rest": 0.4, "from": 1.6 }, "lima-hub 6 copy", "quito-hub 6 copy"] },
+    "away": { "parts": { "count": "down" }, "wires": ["lima-count", "quito-count", "lima-hub dim", "quito-hub dim"],
+      "flows": ["lima-count 10 fail", "quito-count 10 fail"],
+      "calls": [{ "at": "count", "t": { "en": "no answer", "es": "no contesta" }, "c": "bad" }, { "at": "lima", "t": { "en": "no labels", "es": "sin etiquetas" }, "c": "warn" }, { "at": "quito", "t": { "en": "no labels", "es": "sin etiquetas" }, "c": "warn" }] },
+    "blocks": { "wires": ["lima-count dash", "quito-count dash", "lima-hub", "quito-hub"],
+      "flows": ["lima-hub 10 copy", "quito-hub 10 copy"],
+      "calls": [{ "at": "lima", "t": { "en": "1001 to 2000", "es": "1001 a 2000" }, "c": "ok" }, { "at": "quito", "t": { "en": "2001 to 3000", "es": "2001 a 3000" }, "c": "ok" }] },
+    "stop": { "parts": { "lima": "down" }, "wires": ["lima-count dim", "quito-count dash", "lima-hub dim", "quito-hub"],
+      "flows": ["quito-hub 10 copy"],
+      "calls": [{ "at": "lima", "t": { "en": "stopped at 1400", "es": "paró en el 1400" }, "c": "bad" }] },
+    "gap": { "wires": ["lima-count", "quito-count dash", "lima-hub", "quito-hub"],
+      "flows": ["lima-count 4 answer back", "lima-hub 10 copy", "quito-hub 10 copy"],
+      "calls": [{ "at": "lima", "t": { "en": "3001 to 4000", "es": "3001 a 4000" }, "c": "ok" }, { "at": "hub", "t": { "en": "a gap after 1400", "es": "hueco tras el 1400" }, "c": "note" }] },
+    "random": { "show": ["lima", "quito", "hub"],
+      "flows": ["lima-hub 10 copy yellow", "quito-hub 10 copy green"],
+      "calls": [{ "at": "lima", "t": { "en": "f3b7…dc", "es": "f3b7…dc" }, "c": "ok" }, { "at": "quito", "t": { "en": "ea42…b1", "es": "ea42…b1" }, "c": "ok" }] },
+    "stamp": { "show": ["lima", "quito", "hub"], "parts": { "lima": { "gl": "clock" }, "quito": { "gl": "clock" } },
+      "flows": ["lima-hub 10 copy yellow", "quito-hub 10 copy green"],
+      "calls": [{ "at": "lima", "t": { "en": "10:31, L, 7", "es": "10:31, L, 7" }, "c": "ok" }, { "at": "quito", "t": { "en": "10:31, Q, 7", "es": "10:31, Q, 7" }, "c": "ok" }, { "at": "hub", "t": { "en": "sorted by time", "es": "en orden de hora" }, "c": "note" }] },
+    "clock": { "show": ["lima", "quito", "hub"], "parts": { "lima": { "gl": "clock", "mood": "hot" }, "quito": { "gl": "clock" } },
+      "flows": ["lima-hub 10 fail", "quito-hub 10 copy green"],
+      "calls": [{ "at": "lima", "t": { "en": "10:31 again", "es": "otra vez 10:31" }, "c": "bad" }, { "at": "hub", "t": { "en": "seen that one", "es": "ese ya lo tengo" }, "c": "warn" }] }
+  }
+}

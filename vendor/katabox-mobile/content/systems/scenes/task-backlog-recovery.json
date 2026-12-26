@@ -1,0 +1,197 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    0
+   ],
+   "people": 5,
+   "name": {
+    "en": "Garden shop",
+    "es": "Vivero"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.7,
+    0
+   ],
+   "name": {
+    "en": "Shop",
+    "es": "Tienda"
+   }
+  },
+  "queue": {
+   "kind": "queue",
+   "at": [
+    7.4,
+    0
+   ],
+   "name": {
+    "en": "One line for all",
+    "es": "Una cola para todo"
+   }
+  },
+  "workers": {
+   "kind": "worker",
+   "at": [
+    7.4,
+    3.7
+   ],
+   "name": {
+    "en": "2 workers",
+    "es": "2 trabajadores"
+   }
+  },
+  "store": {
+   "kind": "object",
+   "at": [
+    3.7,
+    3.7
+   ],
+   "name": {
+    "en": "Storage",
+    "es": "Almacén"
+   }
+  }
+ },
+ "wires": {
+  "users-app": [],
+  "app-queue": [],
+  "queue-workers": [],
+  "workers-store": []
+ },
+ "states": {
+  "trouble": {
+   "parts": {
+    "queue": {
+     "mood": "hot",
+     "items": 8
+    }
+   },
+   "flows": [
+    "users-app 110",
+    "app-queue 110 copy",
+    "queue-workers 120 copy",
+    "workers-store 120 copy"
+   ],
+   "calls": [
+    {
+     "at": "queue",
+     "t": {
+      "en": "receipt at the end",
+      "es": "recibo, el último"
+     },
+     "c": "bad"
+    },
+    {
+     "at": "store",
+     "t": {
+      "en": "fine again",
+      "es": "ya va bien"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "worker": {
+   "parts": {
+    "queue": {
+     "items": 5
+    },
+    "workers": {
+     "mood": "new",
+     "name": {
+      "en": "3 workers",
+      "es": "3 trabajadores"
+     }
+    }
+   },
+   "flows": [
+    "users-app 110",
+    "app-queue 110 copy",
+    "queue-workers 180 copy",
+    "workers-store 180 copy"
+   ],
+   "calls": [
+    {
+     "at": "queue",
+     "t": {
+      "en": "shrinks faster",
+      "es": "baja más rápido"
+     },
+     "c": "warn"
+    }
+   ]
+  },
+  "servers": {
+   "parts": {
+    "queue": {
+     "mood": "hot",
+     "items": 8
+    },
+    "app": {
+     "mood": "new",
+     "name": {
+      "en": "6 servers",
+      "es": "6 servidores"
+     }
+    }
+   },
+   "flows": [
+    "users-app 110",
+    "app-queue 110 copy",
+    "queue-workers 120 copy",
+    "workers-store 120 copy"
+   ],
+   "calls": [
+    {
+     "at": "queue",
+     "t": {
+      "en": "just as long",
+      "es": "igual de larga"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "first": {
+   "parts": {
+    "queue": {
+     "mood": "new",
+     "items": 7,
+     "name": {
+      "en": "Receipts first",
+      "es": "Primero, recibos"
+     }
+    }
+   },
+   "flows": [
+    "users-app 110",
+    "app-queue 110 copy",
+    "queue-workers 120 copy",
+    "workers-store 120 copy"
+   ],
+   "calls": [
+    {
+     "at": "users",
+     "t": {
+      "en": "there it is",
+      "es": "ya está aquí"
+     },
+     "c": "ok"
+    },
+    {
+     "at": "queue",
+     "t": {
+      "en": "tulips can wait",
+      "es": "tulipanes, después"
+     },
+     "c": "note"
+    }
+   ]
+  }
+ }
+}

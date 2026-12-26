@@ -1,0 +1,305 @@
+{
+ "version": 1,
+ "title": {
+  "en": "Servers or functions?",
+  "es": "¿Servidores o funciones?"
+ },
+ "line": {
+  "en": "Rent machines, or only the moments you need",
+  "es": "Alquilar máquinas o solo los momentos"
+ },
+ "notes": "New guide, not in Arch's decide/. Setting: a shop that prints photos. Facts from the concepts serverless, batch and autoscale. That functions are stopped after some minutes: AWS Lambda ends a normal one after 30 minutes at most (docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html, read 2026-12-26).",
+ "open": "open",
+ "start": "when",
+ "questions": {
+  "when": {
+   "q": {
+    "en": "When is there work?",
+    "es": "¿Cuándo hay trabajo?"
+   },
+   "options": [
+    {
+     "t": {
+      "en": "Now and then, with long quiet times",
+      "es": "De vez en cuando, con largos ratos de calma"
+     },
+     "to": "first"
+    },
+    {
+     "t": {
+      "en": "All day, fairly even",
+      "es": "Todo el día, bastante parejo"
+     },
+     "to": "who"
+    },
+    {
+     "t": {
+      "en": "Quiet, and then a sudden rush",
+      "es": "Calma, y de pronto una avalancha"
+     },
+     "to": "behind"
+    }
+   ]
+  },
+  "first": {
+   "q": {
+    "en": "May the first one wait a second or two?",
+    "es": "¿Puede el primero esperar uno o dos segundos?"
+   },
+   "options": [
+    {
+     "t": {
+      "en": "Yes",
+      "es": "Sí"
+     },
+     "to": "long"
+    },
+    {
+     "t": {
+      "en": "No, somebody stands there",
+      "es": "No, hay alguien delante"
+     },
+     "to": "warm"
+    }
+   ]
+  },
+  "long": {
+   "q": {
+    "en": "How long does one piece of work take?",
+    "es": "¿Cuánto dura cada trabajo?"
+   },
+   "hint": {
+    "en": "Functions are stopped after some minutes.",
+    "es": "Las funciones se paran tras unos minutos."
+   },
+   "options": [
+    {
+     "t": {
+      "en": "Seconds",
+      "es": "Segundos"
+     },
+     "to": "function"
+    },
+    {
+     "t": {
+      "en": "Hours",
+      "es": "Horas"
+     },
+     "to": "batch"
+    }
+   ]
+  },
+  "who": {
+   "q": {
+    "en": "Is there somebody who looks after machines?",
+    "es": "¿Hay quien cuide las máquinas?"
+   },
+   "options": [
+    {
+     "t": {
+      "en": "Yes",
+      "es": "Sí"
+     },
+     "to": "servers"
+    },
+    {
+     "t": {
+      "en": "No, we only want to write the program",
+      "es": "No, solo queremos escribir el programa"
+     },
+     "to": "managed"
+    }
+   ]
+  },
+  "behind": {
+   "q": {
+    "en": "Can what stands behind it take the rush?",
+    "es": "¿Aguanta la avalancha lo que hay detrás?"
+   },
+   "options": [
+    {
+     "t": {
+      "en": "Yes, it grows as well",
+      "es": "Sí, también crece"
+     },
+     "to": "function"
+    },
+    {
+     "t": {
+      "en": "No, one database with few lines",
+      "es": "No, una base con pocas líneas"
+     },
+     "to": "queue"
+    }
+   ]
+  }
+ },
+ "ends": {
+  "function": {
+   "title": {
+    "en": "Functions",
+    "es": "Funciones"
+   },
+   "scene": "function",
+   "parts": [
+    "serverless"
+   ],
+   "because": [
+    {
+     "en": "The machine for a photo exists only while there is a photo. In the quiet hours you pay nothing.",
+     "es": "La máquina para una foto existe solo mientras hay foto. En las horas de calma no pagas nada."
+    },
+    {
+     "en": "Before the school photo day nobody has to order more of them.",
+     "es": "Antes del día de las fotos del colegio nadie tiene que pedir más."
+    }
+   ],
+   "price": {
+    "en": "The first one after a pause has to wait until it starts. With steady work, servers are cheaper.",
+    "es": "El primero tras una pausa espera a que arranque. Con trabajo constante salen más baratos los servidores."
+   }
+  },
+  "warm": {
+   "title": {
+    "en": "One small server",
+    "es": "Un servidor pequeño"
+   },
+   "scene": "warm",
+   "parts": [
+    "app"
+   ],
+   "because": [
+    {
+     "en": "It is awake when the customer stands at the counter.",
+     "es": "Está despierto cuando la clienta llega al mostrador."
+    },
+    {
+     "en": "One small machine costs little, even if it is bored most of the day.",
+     "es": "Una máquina pequeña cuesta poco, aunque se aburra casi todo el día."
+    }
+   ],
+   "price": {
+    "en": "You keep it up to date yourself, and when it stops, the counter stands still.",
+    "es": "La mantienes al día tú, y si se para, se para el mostrador."
+   }
+  },
+  "batch": {
+   "title": {
+    "en": "Neither: a job that ends",
+    "es": "Ni una cosa ni otra: un trabajo"
+   },
+   "scene": "batch",
+   "parts": [
+    "batch",
+    "scheduler"
+   ],
+   "because": [
+    {
+     "en": "A photo book takes hours. A machine is rented for that and given back afterwards.",
+     "es": "Un álbum tarda horas. Se alquila una máquina para eso y luego se devuelve."
+    },
+    {
+     "en": "Nobody waits in front of it, so it may run at night, when machines are cheap.",
+     "es": "Nadie espera delante, así que puede ir de noche, cuando es más barato."
+    }
+   ],
+   "price": {
+    "en": "Something has to start it, notice when it fails, and try again.",
+    "es": "Algo tiene que arrancarlo, notar si falla e intentarlo otra vez."
+   }
+  },
+  "servers": {
+   "title": {
+    "en": "Servers, two at least",
+    "es": "Servidores, dos como mínimo"
+   },
+   "scene": "servers",
+   "parts": [
+    "app",
+    "lb"
+   ],
+   "because": [
+    {
+     "en": "When there is always work, a rented machine costs less than paying for each photo.",
+     "es": "Si siempre hay trabajo, una máquina alquilada cuesta menos que pagar por foto."
+    },
+    {
+     "en": "They are always awake, and they keep their lines to the database open.",
+     "es": "Están siempre despiertos y mantienen abiertas sus líneas a la base."
+    }
+   ],
+   "price": {
+    "en": "You choose how many, update them and pay for the nights as well.",
+    "es": "Tú decides cuántos, los actualizas y pagas también las noches."
+   }
+  },
+  "managed": {
+   "title": {
+    "en": "Servers that somebody else runs",
+    "es": "Servidores que lleva otro"
+   },
+   "scene": "managed",
+   "parts": [
+    "app",
+    "autoscale"
+   ],
+   "because": [
+    {
+     "en": "You hand over the program, and the provider looks after the machines and adds more.",
+     "es": "Entregas el programa, y el proveedor cuida las máquinas y añade más."
+    },
+    {
+     "en": "A few always stay awake, so nobody waits for a start.",
+     "es": "Unas pocas siguen siempre despiertas: nadie espera un arranque."
+    }
+   ],
+   "price": {
+    "en": "It costs more than bare machines, and you live with the rules of the provider.",
+    "es": "Cuesta más que las máquinas solas, y vives con las reglas del proveedor."
+   }
+  },
+  "queue": {
+   "title": {
+    "en": "A queue, then a few workers",
+    "es": "Una cola y unos pocos workers"
+   },
+   "scene": "queue",
+   "parts": [
+    "queue",
+    "worker"
+   ],
+   "because": [
+    {
+     "en": "A thousand functions at once would take every line of the database. The queue lets a few through.",
+     "es": "Mil funciones a la vez ocuparían todas las líneas de la base. La cola deja pasar unas pocas."
+    },
+    {
+     "en": "The photos are safe while they wait.",
+     "es": "Las fotos están a salvo mientras esperan."
+    }
+   ],
+   "price": {
+    "en": "In the rush, people wait longer for their pictures. Tell them so.",
+    "es": "En la avalancha se espera más por las fotos. Díselo a la gente."
+   }
+  }
+ },
+ "links": {
+  "lessons": [
+   "functions-on-demand",
+   "autoscaling",
+   "what-it-costs"
+  ],
+  "practice": [
+   "cold-autoscale"
+  ],
+  "parts": [
+   "serverless",
+   "app",
+   "batch"
+  ],
+  "guides": [
+   "monolith-or-services"
+  ]
+ }
+}

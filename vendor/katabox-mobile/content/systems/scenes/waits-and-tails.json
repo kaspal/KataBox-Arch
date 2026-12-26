@@ -1,0 +1,46 @@
+{
+  "parts": {
+    "a": {"kind":"client","at":[0,-0.85],"name":"","size":0.56},
+    "b": {"kind":"client","at":[0,0.85],"name":"","size":0.56},
+    "c": {"kind":"client","at":[1.2,-0.85],"name":"","size":0.56},
+    "d": {"kind":"client","at":[1.2,0.85],"name":"","size":0.56},
+    "e": {"kind":"client","at":[2.4,-0.85],"name":"","size":0.56},
+    "f": {"kind":"client","at":[3.6,-0.85],"name":"","size":0.56},
+    "g": {"kind":"client","at":[3.6,0.85],"name":"","size":0.56},
+    "h": {"kind":"client","at":[4.8,-0.85],"name":"","size":0.56},
+    "i": {"kind":"client","at":[4.8,0.85],"name":"","size":0.56},
+    "slow": {"kind":"client","at":[2.4,0.85],"name":"","size":0.56},
+    "app": {"kind":"app","at":[7.4,0],"name":{"en":"Library app","es":"Biblioteca"}},
+    "db": {"kind":"sql","at":[3.8,-3.4],"name":{"en":"Our loans","es":"Préstamos"}},
+    "far": {"kind":"external","at":[7.6,0],"name":{"en":"Other library","es":"Otra"}},
+    "phone": {"kind":"client","gl":"phone","at":[0,0],"name":{"en":"Home screen","es":"Inicio"}},
+    "crowd": {"kind":"client","at":[0,0],"name":{"en":"95 readers","es":"95 personas"}}
+  },
+  "wires": {
+    "a-app": [[0,0]],
+    "b-app": [[0,0]],
+    "c-app": [[1.2,0]],
+    "d-app": [[1.2,0]],
+    "e-app": [[2.4,0]],
+    "f-app": [[3.6,0]],
+    "g-app": [[3.6,0]],
+    "h-app": [[4.8,0]],
+    "i-app": [[4.8,0]],
+    "slow-app": [[2.4,0]],
+    "app-db": [],
+    "app-far": [],
+    "phone-app": [],
+    "crowd-app": [],
+    "far-db": [[7.6,-3.4]]
+  },
+  "states": {
+    "ten": {"show":["a","b","c","d","e","f","g","h","i","slow","app"],"parts":{"a":{"people":1},"b":{"people":1},"c":{"people":1},"d":{"people":1},"e":{"people":1},"f":{"people":1},"g":{"people":1},"h":{"people":1},"i":{"people":1},"slow":{"people":1}},"flows":["a-app 20","b-app 20","c-app 20","d-app 20","e-app 20","f-app 20","g-app 20","h-app 20","i-app 20","slow-app 20 ask slow"],"calls":[{"at":"slow","t":{"en":"still waiting","es":"sigue esperando"},"c":"bad"}]},
+    "mean": {"show":["a","b","c","d","e","f","g","h","i","slow"],"parts":{"a":{"people":1},"b":{"people":1},"c":{"people":1},"d":{"people":1},"e":{"people":1},"f":{"people":1},"g":{"people":1},"h":{"people":1},"i":{"people":1},"slow":{"people":1}},"wires":[],"calls":[{"at":"h","t":{"en":"{before.own.p50}","es":"{before.own.p50}"},"c":"ok"},{"at":"slow","t":{"en":"{before.away.p50}","es":"{before.away.p50}"},"c":"bad"}]},
+    "line": {"show":["a","b","c","d","e","f","g","h","i","slow"],"parts":{"a":{"people":1,"at":[8.8,0]},"b":{"people":1,"at":[7.700000000000001,0]},"c":{"people":1,"at":[6.6000000000000005,0]},"d":{"people":1,"at":[5.5,0]},"e":{"people":1,"at":[4.4,0]},"f":{"people":1,"at":[3.3000000000000007,0]},"g":{"people":1,"at":[2.2,0]},"h":{"people":1,"at":[1.0999999999999996,0]},"i":{"people":1,"at":[0,0]},"slow":{"people":1,"at":[-1.9,0]}},"wires":[],"calls":[{"at":"a","t":{"en":"fastest","es":"más rápida"},"c":"note"},{"at":"slow","t":{"en":"slowest","es":"más lenta"},"c":"note"}]},
+    "middle": {"show":["a","b","c","d","e","f","g","h","i","slow"],"parts":{"a":{"people":1,"at":[8.8,0]},"b":{"people":1,"at":[7.700000000000001,0]},"c":{"people":1,"at":[6.6000000000000005,0]},"d":{"people":1,"at":[5.5,0]},"e":{"people":1,"at":[4.4,0]},"f":{"people":1,"at":[3.3000000000000007,0]},"g":{"people":1,"at":[2.2,0]},"h":{"people":1,"at":[1.0999999999999996,0]},"i":{"people":1,"at":[0,0]},"slow":{"people":1,"at":[-1.9,0]}},"wires":[],"calls":[{"at":"e","t":{"en":"p50: {before.p50}","es":"p50: {before.p50}"},"c":"ok"}]},
+    "hundred": {"show":["crowd","f","g","h","i","slow","app"],"parts":{"crowd":{"people":9,"at":[7.4,3.9]},"f":{"people":1},"g":{"people":1},"h":{"people":1},"i":{"people":1},"slow":{"people":1,"at":[0.9,0],"size":0.8}},"wires":["crowd-app","slow-app","f-app","g-app","h-app","i-app"],"flows":["crowd-app 190","f-app 4 slow","i-app 4 slow","slow-app 2 ask slow"],"calls":[{"at":"crowd","t":{"en":"p95: {before.p95}","es":"p95: {before.p95}"},"c":"warn"},{"at":"h","t":{"en":"p99: {before.p99}","es":"p99: {before.p99}"},"c":"bad"},{"at":"slow","t":{"en":"even longer","es":"todavía más"},"c":"bad"}]},
+    "reason": {"show":["slow","app","db","far"],"parts":{"app":{"at":[3.8,0]},"slow":{"people":1,"at":[0,0],"size":1,"name":{"en":"One in 10","es":"Una de cada 10"}}},"wires":["slow-app","app-db","app-far"],"flows":[{"trip":["slow","app","db","app","far","app","slow"],"stay":{"db":0.3,"far":1.8}}],"calls":[{"at":"far","t":{"en":"answers slowly","es":"va lento"},"c":"bad"},{"at":"db","t":{"en":"quick","es":"rápida"},"c":"ok"}]},
+    "screen": {"show":["phone","app","db","far"],"parts":{"app":{"at":[3.8,0]},"phone":{"at":[3.8,3.8]}},"wires":["phone-app","app-db","app-far"],"flows":["phone-app 200 ask","app-db 180","app-far 20 slow","phone-app 90 answer back"],"calls":[{"at":"phone","t":{"en":"asks 10 things","es":"pide 10 cosas"},"c":"note"},{"at":"far","t":{"en":"comes last","es":"llega la última"},"c":"warn"}]},
+    "copy": {"show":["crowd","app","db","far"],"parts":{"app":{"at":[3.8,0]},"crowd":{"people":9,"name":{"en":"All readers","es":"Todo el mundo"}}},"wires":["crowd-app","app-db","far-db dash"],"flows":["crowd-app 200","app-db 200","far-db 5 copy slow"],"calls":[{"at":"far","t":{"en":"copied at night","es":"copia de noche"},"c":"note"},{"at":"db","t":{"en":"knows every loan","es":"sabe todo"},"c":"ok"}]}
+  }
+}

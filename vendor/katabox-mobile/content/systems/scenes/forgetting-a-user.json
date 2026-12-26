@@ -1,0 +1,148 @@
+{
+  "parts": {
+    "ruth": {"kind":"client","gl":"phone","at":[0,0],"size":0.8,"name":{"en":"Ruth","es":"Ruth"}},
+    "helper": {"kind":"worker","at":[4.050000000000001,4.050000000000001],"name":{"en":"Helper","es":"Ayudante"}},
+    "profile": {"kind":"sql","gl":"card","size":0.8,"at":[2.7,0],"name":{"en":"Members","es":"Socios"}},
+    "copy": {"kind":"sql","gl":"table","size":0.8,"at":[5.4,0],"name":{"en":"Copy","es":"Copia"}},
+    "cache": {"kind":"cache","gl":"bolt","size":0.8,"at":[8.100000000000001,0],"name":{"en":"Cache","es":"Caché"}},
+    "search": {"kind":"search","gl":"lens","size":0.8,"at":[8.100000000000001,2.7],"name":{"en":"Search","es":"Buscador"}},
+    "photos": {"kind":"object","gl":"box","size":0.8,"at":[8.100000000000001,5.4],"name":{"en":"Photos","es":"Fotos"}},
+    "log": {"kind":"pubsub","gl":"lanes","size":0.8,"at":[8.100000000000001,8.100000000000001],"name":{"en":"Events","es":"Eventos"}},
+    "wh": {"kind":"warehouse","gl":"columns","size":0.8,"at":[5.4,8.100000000000001],"name":{"en":"Reports","es":"Informes"}},
+    "lake": {"kind":"lakehouse","gl":"waves","size":0.8,"at":[2.7,8.100000000000001],"name":{"en":"Archive","es":"Archivo"}},
+    "logs": {"kind":"logs","gl":"notes","size":0.8,"at":[0,8.100000000000001],"name":{"en":"Logs","es":"Logs"}},
+    "mail": {"kind":"external","gl":"mail","size":0.8,"at":[0,2.7],"name":{"en":"Mail firm","es":"Correo"}},
+    "backup": {"kind":"object","gl":"lock","size":0.8,"at":[0,5.4],"name":{"en":"Backup","es":"Respaldo"}},
+    "key": {"kind":"idp","gl":"key","tap":false,"at":[8.5,4.050000000000001],"name":{"en":"Ruth's key","es":"Clave de Ruth"}},
+    "left": {"kind":"object","gl":"notes","tap":false,"at":[8.5,4.050000000000001],"name":{"en":"Who has left","es":"Quién se fue"}}
+  },
+  "wires": {
+    "ruth-helper": [[0,1.35],[4.050000000000001,1.35]],
+    "ruth-profile": [],
+    "helper-profile": [[4.050000000000001,1.35],[2.7,1.35]],
+    "helper-copy": [[4.050000000000001,1.35],[5.4,1.35]],
+    "helper-cache": [[4.050000000000001,1.35],[8.100000000000001,1.35]],
+    "helper-search": [[6.750000000000002,4.050000000000001],[6.750000000000002,2.7]],
+    "helper-photos": [[6.750000000000002,4.050000000000001],[6.750000000000002,5.4]],
+    "helper-log": [[4.050000000000001,6.750000000000002],[8.100000000000001,6.750000000000002]],
+    "helper-wh": [[4.050000000000001,6.750000000000002],[5.4,6.750000000000002]],
+    "helper-lake": [[4.050000000000001,6.750000000000002],[2.7,6.750000000000002]],
+    "helper-logs": [[4.050000000000001,6.750000000000002],[0,6.750000000000002]],
+    "helper-mail": [[1.35,4.050000000000001],[1.35,2.7]],
+    "helper-backup": [[1.35,4.050000000000001],[1.35,5.4]],
+    "helper-key": [],
+    "helper-left": []
+  },
+  "states": {
+    "tap": {
+      "show": ["ruth","profile"],
+      "parts": {"ruth":{"at":[0,1.8],"size":1},"profile":{"at":[3.8,1.8],"size":1,"mood":"empty"}},
+      "flows": ["ruth-profile 30"],
+      "calls": [{"at":"ruth","t":{"en":"forget me","es":"bórrame"},"c":"note"},{"at":"profile","t":{"en":"Ruth: deleted","es":"Ruth: borrada"},"c":"ok"}]
+    },
+    "eleven": {
+      "show": ["ruth","profile","copy","cache","search","photos","log","wh","lake","logs","mail","backup"],
+      "parts": {"profile":"empty"},
+      "wires": [],
+      "flows": [],
+      "calls": [{"at":"mail","t":{"en":"dear Ruth","es":"querida Ruth"},"c":"bad"}]
+    },
+    "list": {
+      "show": ["ruth","helper","profile","copy","cache","search","photos","log","wh","lake","logs","mail","backup"],
+      "parts": {
+        "ruth": {"name":""},
+        "helper": {"mood":"new","name":""},
+        "profile": {"name":""},
+        "copy": {"name":""},
+        "cache": {"name":""},
+        "search": {"name":""},
+        "photos": {"name":""},
+        "log": {"name":""},
+        "wh": {"name":""},
+        "lake": {"name":""},
+        "logs": {"name":""},
+        "mail": {"name":""},
+        "backup": {"name":""}
+      },
+      "wires": ["ruth-helper","helper-profile","helper-copy","helper-cache","helper-search","helper-photos","helper-log","helper-wh","helper-lake","helper-logs","helper-mail","helper-backup"],
+      "flows": [
+        "ruth-helper 30",
+        "helper-profile 30 copy",
+        "helper-copy 30 copy",
+        "helper-cache 30 copy",
+        "helper-search 30 copy",
+        "helper-photos 30 copy",
+        "helper-log 30 copy",
+        "helper-wh 30 copy",
+        "helper-lake 30 copy",
+        "helper-logs 30 copy",
+        "helper-mail 30 copy",
+        "helper-backup 30 copy"
+      ]
+    },
+    "silent": {
+      "show": ["ruth","helper","profile","copy","cache","search","photos","log","wh","lake","logs","mail","backup"],
+      "parts": {
+        "ruth": {"name":""},
+        "helper": {"name":""},
+        "profile": {"mood":"empty","name":""},
+        "copy": {"mood":"empty","name":""},
+        "cache": {"mood":"empty","name":""},
+        "search": {"mood":"empty","name":""},
+        "photos": {"mood":"empty","name":""},
+        "log": {"mood":"empty","name":""},
+        "wh": {"mood":"empty","name":""},
+        "lake": {"mood":"empty","name":""},
+        "logs": {"mood":"empty","name":""},
+        "mail": "down",
+        "backup": {"mood":"empty","name":""}
+      },
+      "wires": ["ruth-helper dim","helper-profile dim","helper-copy dim","helper-cache dim","helper-search dim","helper-photos dim","helper-log dim","helper-wh dim","helper-lake dim","helper-logs dim","helper-mail","helper-backup dim"],
+      "flows": ["helper-mail 60 fail"],
+      "calls": [{"at":"mail","t":{"en":"no answer","es":"no responde"},"c":"bad"}]
+    },
+    "retry": {
+      "show": ["ruth","helper","profile","copy","cache","search","photos","log","wh","lake","logs","mail","backup"],
+      "parts": {
+        "ruth": {"name":""},
+        "helper": {"name":""},
+        "profile": {"mood":"empty","name":""},
+        "copy": {"mood":"empty","name":""},
+        "cache": {"mood":"empty","name":""},
+        "search": {"mood":"empty","name":""},
+        "photos": {"mood":"empty","name":""},
+        "log": {"mood":"empty","name":""},
+        "wh": {"mood":"empty","name":""},
+        "lake": {"mood":"empty","name":""},
+        "logs": {"mood":"empty","name":""},
+        "mail": "ok",
+        "backup": {"mood":"empty","name":""}
+      },
+      "wires": ["ruth-helper","helper-profile dim","helper-copy dim","helper-cache dim","helper-search dim","helper-photos dim","helper-log dim","helper-wh dim","helper-lake dim","helper-logs dim","helper-mail","helper-backup dim"],
+      "flows": ["helper-mail 60 copy yellow","ruth-helper 10"],
+      "calls": [{"at":"mail","t":{"en":"now I am here","es":"ya estoy aquí"},"c":"ok"}]
+    },
+    "lake": {
+      "show": ["ruth","helper","lake"],
+      "parts": {"ruth":{"people":9,"name":{"en":"Leaving","es":"Se van"},"size":1},"lake":{"mood":"hot","size":1}},
+      "wires": ["ruth-helper","helper-lake"],
+      "flows": ["ruth-helper 200 copy","helper-lake 60 copy slow big"],
+      "queues": {"helper<ruth":6},
+      "calls": [{"at":"lake","t":{"en":"a new file again","es":"otro archivo más"},"c":"bad"}]
+    },
+    "key": {
+      "show": ["helper","backup","key"],
+      "parts": {"backup":{"size":1},"key":"down"},
+      "wires": ["helper-backup dim","helper-key"],
+      "flows": ["helper-key 30 copy"],
+      "calls": [{"at":"backup","t":{"en":"unreadable","es":"ilegible"},"c":"ok"},{"at":"key","t":{"en":"destroyed","es":"destruida"},"c":"ok"}]
+    },
+    "back": {
+      "show": ["helper","backup","profile","left"],
+      "parts": {"profile":{"mood":"hot","size":1},"backup":{"size":1},"left":"new"},
+      "wires": ["helper-backup","helper-profile","helper-left"],
+      "flows": [{"trip":["backup","helper","profile"],"stay":{"helper":0.3},"rest":0.5,"oneway":true},"helper-left 30"],
+      "calls": [{"at":"profile","t":{"en":"Ruth is back","es":"Ruth ha vuelto"},"c":"bad"},{"at":"left","t":{"en":"Ruth: delete","es":"Ruth: borrar"},"c":"ok"}]
+    }
+  }
+}

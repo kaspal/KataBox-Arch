@@ -1,0 +1,36 @@
+{
+  "about": "A newspaper in Madrid, read in Lima and in Tokyo. Its photos: 20,000 files, today's front page far more often than the rest. One machine in Madrid sends 40 files at a time, 40 ms each. A normal hour has 500 photo requests a second, the evening of an election 4,000. A copy near the readers lives 600 s. In one run all copies are thrown away at second 20.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "photos": {"peak_rps":500,"duration_s":60,"request_types":[{"id":"photo","share":1,"route":["edge?","compute"],"key_space":20000,"key_skew":{"zipf":1.1},"cacheable":true}]}
+  },
+  "runs": {
+    "far": {
+      "design": {"parts":{"client":"client:web","paper":"app:go instances=1 concurrency=40 service_ms=40"},"wires":["client>paper:http"]},
+      "traffic": "photos",
+      "result": {"p50":41.11,"p95":108.5,"p99":161.2,"errors":0,"rps":504.7,"cost":70,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"paper":{"busy":0.6013,"queue":9,"drops":0,"rps":504.7,"cost":70}}}
+    },
+    "near": {
+      "design": {"parts":{"client":"client:web","edge":"cdn:cloudfront ttl_s=600","paper":"app:go instances=1 concurrency=40 service_ms=40"},"wires":["client>edge:http","edge>paper:http"]},
+      "traffic": "photos",
+      "result": {"p50":3.459,"p95":7.488,"p99":48.17,"errors":0,"rps":504.7,"cost":1505,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"edge":{"busy":0.00001211,"queue":0,"drops":0,"rps":504.7,"cost":1435},"paper":{"busy":0.01287,"queue":0,"drops":0,"rps":10.43,"cost":70}}}
+    },
+    "crowd": {
+      "design": {"parts":{"client":"client:web","paper":"app:go instances=1 concurrency=40 service_ms=40"},"wires":["client>paper:http"]},
+      "traffic": {"use":"photos","peak_rps":4000},
+      "result": {"p50":425.4,"p95":488.7,"p99":539.5,"errors":0.7899,"rps":844.9,"cost":70,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"paper":{"busy":0.9999,"queue":320,"drops":190500,"rps":844.9,"cost":70}}}
+    },
+    "election": {
+      "design": {"parts":{"client":"client:web","edge":"cdn:cloudfront ttl_s=600","paper":"app:go instances=1 concurrency=40 service_ms=40"},"wires":["client>edge:http","edge>paper:http"]},
+      "window": [20,22],
+      "traffic": {"use":"photos","peak_rps":4000},
+      "result": {"p50":3.391,"p95":6.918,"p99":10.28,"errors":0,"rps":4021,"cost":11500,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"edge":{"busy":0.00009607,"queue":0,"drops":0,"rps":4021,"cost":11430},"paper":{"busy":0.0202,"queue":0,"drops":0,"rps":16.82,"cost":70}},"window":{"errors":0,"p95":7.056,"rps":3999,"parts":{"client":{"busy":0,"queue":0,"drops":0},"edge":{"busy":0.00009603,"queue":0,"drops":0},"paper":{"busy":0.02644,"queue":0,"drops":0}}}}
+    },
+    "purge": {
+      "design": {"parts":{"client":"client:web","edge":"cdn:cloudfront ttl_s=600","paper":"app:go instances=1 concurrency=40 service_ms=40"},"wires":["client>edge:http","edge>paper:http"]},
+      "window": [20,22],
+      "traffic": {"use":"photos","peak_rps":4000,"chaos":[{"flush":{"kind":"cdn","all":true,"at":20}}]},
+      "result": {"p50":3.528,"p95":27.67,"p99":400.9,"errors":0.004365,"rps":4003,"cost":11500,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"edge":{"busy":0.00009607,"queue":0,"drops":0,"rps":4021,"cost":11430},"paper":{"busy":0.2696,"queue":320,"drops":1053,"rps":226.8,"cost":70}},"window":{"errors":0.1295,"p95":451.5,"rps":3999,"parts":{"client":{"busy":0,"queue":0,"drops":0},"edge":{"busy":0.00009603,"queue":0,"drops":0},"paper":{"busy":0.9974,"queue":320,"drops":990}}}}
+    }
+  }
+}

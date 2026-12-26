@@ -1,0 +1,33 @@
+{
+  "about": "Arch's incident: 2,000 requests a second from 200 customers and one robot. A limiter allows each 20 requests a second and keeps its counts in a store that is gone from second 15 to 45 of 90 s. The window is those 30 s. In options: 200 requests a second for each, or no limiter.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "before": {
+      "design": "outages/limiter-fails-closed/as_it_was",
+      "traffic": "outages/limiter-fails-closed#incident",
+      "window": [15,45],
+      "result": {"p50":17.2,"p95":30.55,"p99":40.31,"errors":0.3337,"rps":1320,"cost":595,"shed":1075,"types":{"api":{"p50":17.2,"p95":30.55,"p99":40.31,"errors":0.3339,"requests":176400},"scraper":{"p50":17.55,"p95":30.55,"p99":38.74,"errors":0.3252,"requests":3484}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001118,"queue":0,"drops":0,"rps":1999,"cost":25},"limiter":{"busy":0.00004461,"queue":0,"drops":0,"rps":1332,"cost":30},"app":{"busy":0.07034,"queue":0,"drops":0,"rps":1320,"cost":280},"db":{"busy":0.08531,"queue":0,"drops":0,"rps":1320,"cost":260}},"window":{"errors":0.9995,"p95":34.4,"rps":2001,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0001122,"queue":0,"drops":0},"limiter":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.00003841,"queue":0,"drops":0},"db":{"busy":0.000067,"queue":0,"drops":0}}}}
+    },
+    "open": {
+      "design": "outages/limiter-fails-closed/fixed",
+      "traffic": "outages/limiter-fails-closed#incident",
+      "window": [15,45],
+      "result": {"p50":17.2,"p95":30.55,"p99":40.31,"errors":0,"rps":1981,"cost":595,"shed":1645,"types":{"api":{"p50":17.2,"p95":30.55,"p99":40.31,"errors":0,"requests":176400},"scraper":{"p50":17.2,"p95":31.16,"p99":37.98,"errors":0,"requests":3484}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001118,"queue":0,"drops":0,"rps":1999,"cost":25},"limiter":{"busy":0.00004461,"queue":0,"drops":0,"rps":1332,"cost":30},"app":{"busy":0.1055,"queue":0,"drops":0,"rps":1981,"cost":280},"db":{"busy":0.1278,"queue":0,"drops":0,"rps":1981,"cost":260}},"window":{"errors":0,"p95":31.78,"rps":2001,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0001122,"queue":0,"drops":0},"limiter":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.1056,"queue":0,"drops":0},"db":{"busy":0.1281,"queue":0,"drops":0}}}}
+    },
+    "limit": {
+      "design": "outages/limiter-fails-closed/as_it_was",
+      "traffic": "outages/limiter-fails-closed#incident",
+      "window": [15,45],
+      "change": {"limiter":{"limit_rps":200}},
+      "result": {"p50":17.2,"p95":30.55,"p99":40.31,"errors":0.3337,"rps":1332,"cost":595,"types":{"api":{"p50":17.2,"p95":30.55,"p99":41.11,"errors":0.3339,"requests":176400},"scraper":{"p50":17.55,"p95":31.16,"p99":40.31,"errors":0.3252,"requests":3484}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001118,"queue":0,"drops":0,"rps":1999,"cost":25},"limiter":{"busy":0.00004461,"queue":0,"drops":0,"rps":1332,"cost":30},"app":{"busy":0.07098,"queue":0,"drops":0,"rps":1332,"cost":280},"db":{"busy":0.08608,"queue":0,"drops":0,"rps":1332,"cost":260}},"window":{"errors":0.9994,"p95":36.51,"rps":2001,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0001122,"queue":0,"drops":0},"limiter":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.00004344,"queue":0,"drops":0},"db":{"busy":0.00007334,"queue":0,"drops":0}}}}
+    },
+    "none": {
+      "design": "outages/limiter-fails-closed/as_it_was",
+      "traffic": "outages/limiter-fails-closed#incident",
+      "window": [15,45],
+      "change": {"limiter":null},
+      "wire": ["lb>app:http"],
+      "result": {"p50":15.58,"p95":28.79,"p99":38.74,"errors":0,"rps":1999,"cost":565,"types":{"api":{"p50":15.58,"p95":28.79,"p99":38.74,"errors":0,"requests":176400},"scraper":{"p50":15.58,"p95":29.36,"p99":37.98,"errors":0,"requests":3484}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001118,"queue":0,"drops":0,"rps":1999,"cost":25},"app":{"busy":0.1065,"queue":0,"drops":0,"rps":1999,"cost":280},"db":{"busy":0.129,"queue":0,"drops":0,"rps":1999,"cost":260}},"window":{"errors":0,"p95":29.95,"rps":2001,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0001122,"queue":0,"drops":0},"app":{"busy":0.1066,"queue":0,"drops":0},"db":{"busy":0.1294,"queue":0,"drops":0}}}}
+    }
+  }
+}

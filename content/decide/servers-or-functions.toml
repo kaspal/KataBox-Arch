@@ -1,0 +1,60 @@
+id = "servers-or-functions"
+number = 11
+title = "Servers or functions?"
+title_es = "¿Servidores o funciones?"
+title_pt = "Servidores ou funções?"
+intro = "A server is rented by the hour, busy or not. A function runs only when there is work, and you pay for that time. When the work arrives, and how long it takes, decide between them."
+intro_es = "Un servidor se alquila por horas, trabaje o no. Una función solo se ejecuta cuando hay trabajo, y pagas ese tiempo. Cuándo llega el trabajo, y cuánto dura, decide entre las dos."
+intro_pt = "Um servidor é alugado por hora, trabalhando ou não. Uma função só roda quando há trabalho, e você paga por esse tempo. Quando o trabalho chega, e quanto dura, decide entre os dois."
+start = "when"
+
+[[question]]
+id = "when"
+text = "When is there work?"
+text_es = "¿Cuándo hay trabajo?"
+text_pt = "Quando há trabalho?"
+options = [
+  { label = "Now and then, with long quiet times", label_es = "De vez en cuando, con largos ratos de calma", label_pt = "De vez em quando, com longos períodos de calma", next = "first", why = "A server would be paid for doing nothing most of the day.", why_es = "Pagarías un servidor que casi todo el día no hace nada.", why_pt = "Você pagaria um servidor que quase o dia todo não faz nada." },
+  { label = "All day, fairly even", label_es = "Todo el día, bastante parejo", label_pt = "O dia todo, bem constante", next = "who", why = "With steady work a rented machine costs less than paying for each request.", why_es = "Con trabajo constante, una máquina alquilada cuesta menos que pagar por cada petición.", why_pt = "Com trabalho constante, uma máquina alugada custa menos do que pagar por cada requisição." },
+  { label = "Quiet, and then a sudden rush", label_es = "Calma, y de pronto una avalancha", label_pt = "Calma, e de repente uma avalanche", next = "behind", why = "Functions start by the hundred within seconds. What stands behind them may not.", why_es = "Las funciones arrancan a cientos en segundos. Lo que hay detrás quizá no.", why_pt = "Funções iniciam às centenas em segundos. O que está atrás delas talvez não." },
+]
+
+[[question]]
+id = "first"
+text = "May the first request wait a second or two?"
+text_es = "¿Puede la primera petición esperar uno o dos segundos?"
+text_pt = "A primeira requisição pode esperar um ou dois segundos?"
+options = [
+  { label = "Yes", label_es = "Sí", label_pt = "Sim", next = "long", why = "Then the start after a pause (a cold start) is no problem.", why_es = "Entonces el arranque tras una pausa (arranque en frío) no importa.", why_pt = "Então o início depois de uma pausa (partida a frio) não é problema." },
+  { label = "No, somebody is waiting", label_es = "No, hay alguien esperando", label_pt = "Não, alguém está esperando", result = "app", why = "A small server: it is always awake and costs little, even if it is idle most of the day. You keep it up to date, and one machine alone is a single point of failure.", why_es = "Un servidor pequeño: siempre está despierto y cuesta poco, aunque casi todo el día no haga nada. Lo mantienes tú al día, y una sola máquina es un punto único de fallo.", why_pt = "Um servidor pequeno: está sempre acordado e custa pouco, mesmo parado quase o dia todo. Você o mantém atualizado, e uma máquina sozinha é um ponto único de falha." },
+]
+
+[[question]]
+id = "long"
+text = "How long does one piece of work take?"
+text_es = "¿Cuánto dura cada trabajo?"
+text_pt = "Quanto tempo leva cada trabalho?"
+options = [
+  { label = "Seconds", label_es = "Segundos", label_pt = "Segundos", result = "serverless", why = "Functions: a machine exists only while there is work, and nobody has to order more of them.", why_es = "Funciones: la máquina existe solo mientras hay trabajo, y nadie tiene que pedir más.", why_pt = "Funções: a máquina existe só enquanto há trabalho, e ninguém precisa pedir mais." },
+  { label = "Hours", label_es = "Horas", label_pt = "Horas", result = "batch", why = "Neither: a batch job. Functions are stopped after some minutes. A job rents a machine, finishes and gives it back. Something must start it and notice when it fails.", why_es = "Ninguna de las dos: un trabajo por lotes. Las funciones se detienen a los pocos minutos. Un trabajo alquila una máquina, termina y la devuelve. Algo tiene que arrancarlo y notar si falla.", why_pt = "Nenhuma das duas: um trabalho em lote. Funções são interrompidas depois de alguns minutos. Um trabalho aluga uma máquina, termina e a devolve. Algo precisa iniciá-lo e perceber quando falha." },
+]
+
+[[question]]
+id = "who"
+text = "Is there somebody to look after machines?"
+text_es = "¿Hay alguien que cuide las máquinas?"
+text_pt = "Há alguém para cuidar das máquinas?"
+options = [
+  { label = "Yes", label_es = "Sí", label_pt = "Sim", result = "app", why = "Servers, two at least, behind a load balancer. They are always awake and keep their database connections open. You choose how many, and pay for the nights too.", why_es = "Servidores, dos como mínimo, detrás de un balanceador. Siempre están despiertos y mantienen abiertas sus conexiones a la base de datos. Tú decides cuántos, y pagas también las noches.", why_pt = "Servidores, pelo menos dois, atrás de um balanceador. Estão sempre acordados e mantêm abertas as conexões com o banco de dados. Você decide quantos, e paga também pelas noites." },
+  { label = "No, we only want to write the program", label_es = "No, solo queremos escribir el programa", label_pt = "Não, só queremos escrever o programa", result = "autoscale", why = "Servers that a provider runs: you hand over the program, and it adds machines when there is more work. It costs more than bare machines, and you live with its rules.", why_es = "Servidores que lleva un proveedor: entregas el programa, y él añade máquinas cuando hay más trabajo. Cuesta más que las máquinas solas, y vives con sus reglas.", why_pt = "Servidores que um provedor administra: você entrega o programa, e ele acrescenta máquinas quando há mais trabalho. Custa mais do que as máquinas puras, e você vive com as regras dele." },
+]
+
+[[question]]
+id = "behind"
+text = "Can what stands behind it take the rush?"
+text_es = "¿Aguanta la avalancha lo que hay detrás?"
+text_pt = "O que está atrás aguenta a avalanche?"
+options = [
+  { label = "Yes, it grows as well", label_es = "Sí, también crece", label_pt = "Sim, também cresce", result = "serverless", why = "Functions: they grow with the rush and disappear after it. The first ones after a pause start slowly.", why_es = "Funciones: crecen con la avalancha y desaparecen después. Las primeras tras una pausa arrancan despacio.", why_pt = "Funções: crescem com a avalanche e desaparecem depois. As primeiras depois de uma pausa começam devagar." },
+  { label = "No, one database with few connections", label_es = "No, una base de datos con pocas conexiones", label_pt = "Não, um banco de dados com poucas conexões", result = "queue", why = "A queue and a few workers: a thousand functions at once would take every connection. The work is safe while it waits, but it waits longer, so tell people.", why_es = "Una cola y unos pocos workers: mil funciones a la vez ocuparían todas las conexiones. El trabajo está a salvo mientras espera, pero espera más, así que avisa a la gente.", why_pt = "Uma fila e alguns workers: mil funções ao mesmo tempo ocupariam todas as conexões. O trabalho está seguro enquanto espera, mas espera mais, então avise as pessoas." },
+]

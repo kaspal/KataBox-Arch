@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "minutes": 5,
+  "chip": "Disaster recovery",
+  "title": { "en": "When a whole region goes dark", "es": "Cuando se apaga una región" },
+  "line": { "en": "Who takes over, and which bookings never arrived", "es": "Quién toma el relevo, y qué reservas nunca llegaron" },
+  "facts": { "lag": { "v": 100, "as": "ms", "why": "replication_lag_ms of the runs" } },
+  "given": { "5": "the slowest 5%, as on the card", "70": "the example of the quiz", "140": "70 + 70" },
+  "notes": "The windows look at the gap (seconds 22 to 48) and at the time after it (60 to 180). The simulator sends hikers to South within about a second; with real DNS some phones keep the old address longer, which the tip says without a number. 'Slowest 5%' is used because bookings from the two regions wait very different times.",
+  "steps": [
+    {
+      "id": "alone",
+      "scene": "alone",
+      "title": { "en": "Everything double, in one region", "es": "Todo doble, en una región" },
+      "body": { "en": "Hikers book beds in mountain huts. The system runs in North, a region: a few data centres close to each other. It has 3 servers and 2 databases. If one machine breaks, another goes on.", "es": "La gente reserva cama en refugios de montaña. El sistema está en Norte, una región: varios centros de datos cercanos. Tiene 3 servidores y 2 bases. Si una máquina falla, otra sigue." },
+      "short": { "en": "beds in the mountains", "es": "camas en la montaña" },
+      "metrics": ["alone.errors ok", "alone.cost note"]
+    },
+    {
+      "id": "dark",
+      "scene": "dark",
+      "title": { "en": "The spare goes dark as well", "es": "El repuesto también se apaga" },
+      "body": { "en": "A flood cuts the power in the whole region. The spare servers and the second database stand there too. {dark.window.errors} of the requests fail, and nobody can say for how long.", "es": "Una inundación deja sin luz a toda la región. Los servidores de repuesto y la segunda base también están allí. Falla el {dark.window.errors} de las peticiones, y nadie sabe hasta cuándo." },
+      "short": { "en": "a flood", "es": "una inundación" },
+      "metrics": ["dark.window.errors bad"]
+    },
+    {
+      "id": "two",
+      "scene": "two",
+      "title": { "en": "A second region, far away", "es": "Una segunda región, lejos" },
+      "body": { "en": "Next season there is South too. Both answer hikers. New bookings are written in North, and South gets each one {lag} later. DNS, the address book of the internet, tells phones where to go.", "es": "La temporada siguiente también hay Sur. Las dos atienden. Las reservas nuevas se apuntan en Norte, y Sur recibe cada una {lag} después. El DNS, la agenda de direcciones de internet, dice adónde ir." },
+      "short": { "en": "add a region", "es": "añadir una región" },
+      "metrics": [{ "label": { "en": "One region", "es": "Una región" }, "from": "alone.cost", "tone": "note" }, { "label": { "en": "Two regions", "es": "Dos regiones" }, "from": "two.cost", "tone": "warn" }]
+    },
+    {
+      "id": "lost",
+      "scene": "lost",
+      "ask": "yes",
+      "title": { "en": "Where is Kim's booking?", "es": "¿Dónde está la reserva de Kim?" },
+      "body": { "en": "Kim books a bed, and North answers “booked”. A blink later, before the next copy leaves, the region goes dark. Where is the booking now?", "es": "Kim reserva una cama y Norte responde «reservada». Un parpadeo después, antes de que salga la copia, la región se apaga. ¿Dónde está ahora la reserva?" },
+      "tip": { "en": "How much you may lose has a name: RPO. How long you may be down is the RTO.", "es": "Cuánto puedes perder tiene nombre: RPO. Cuánto tiempo puedes estar parado es el RTO." },
+      "short": { "en": "the lights go out", "es": "se va la luz" },
+      "metrics": [{ "label": { "en": "Bookings lost", "es": "Reservas perdidas" }, "from": "gap.lost", "tone": "bad" }],
+      "predict": {
+        "options": [
+          { "en": "Safe in South, like all the others", "es": "A salvo en Sur, como las demás" },
+          { "en": "On the phone, which will send it again", "es": "En el móvil, que la volverá a enviar" },
+          { "en": "Only in the dark region", "es": "Solo en la región apagada" }
+        ],
+        "answer": 2,
+        "after": { "en": "South never heard of it, and the phone believes that all is well. In this run {gap.lost} bookings are lost that way. Those hikers will reach a hut that expects nobody.", "es": "Sur nunca supo de ella, y el móvil cree que todo va bien. En esta prueba se pierden así {gap.lost} reservas. Esa gente llegará a un refugio donde nadie la espera." }
+      }
+    },
+    {
+      "id": "gap",
+      "scene": "gap",
+      "title": { "en": "First be sure, then take over", "es": "Primero asegurarse, luego relevar" },
+      "body": { "en": "DNS now sends everybody to South, which can show huts at once. But it may not write yet: North might only be silent. For 30 s all new bookings fail, {gap.window.errors} of the traffic. Then South is in charge.", "es": "El DNS manda ahora a todos a Sur, que ya puede enseñar los refugios. Pero aún no puede apuntar: quizá Norte solo calla. Durante 30 s falla toda reserva, el {gap.window.errors} del tráfico. Luego manda Sur." },
+      "tip": { "en": "Some phones remember the old address for a while. Keep that time short in DNS.", "es": "Algunos móviles recuerdan un rato la dirección vieja. Haz que ese tiempo sea corto en el DNS." },
+      "short": { "en": "South takes over", "es": "Sur toma el relevo" },
+      "metrics": [{ "label": { "en": "Errors for 30 s", "es": "Errores, 30 s" }, "from": "gap.window.errors", "tone": "bad" }, { "label": { "en": "Errors after that", "es": "Errores después" }, "from": "after.window.errors", "tone": "ok" }]
+    },
+    {
+      "id": "room",
+      "scene": "room",
+      "title": { "en": "Half the machines, all the people", "es": "Media capacidad, toda la gente" },
+      "body": { "en": "The same flood on the opening day, with ten times the traffic. South was {open.sapp.busy} busy, which looked fine. Now it gets North's hikers too. It is full, and {full.window.errors} are turned away.", "es": "La misma inundación el día de apertura, con diez veces más tráfico. Sur estaba al {open.sapp.busy}, y parecía bien. Ahora recibe también a la gente de Norte. Se llena, y rechaza el {full.window.errors}." },
+      "tip": { "en": "With two regions, each must have room for everybody. Half of all you pay for stands idle.", "es": "Con dos regiones, en cada una debe caber todo el mundo. La mitad de lo que pagas espera." },
+      "short": { "en": "on the opening day", "es": "el día de apertura" },
+      "metrics": [
+        { "label": { "en": "South before", "es": "Sur, antes" }, "from": "open.sapp.busy", "tone": "ok" },
+        { "label": { "en": "South alone", "es": "Sur, sola" }, "from": "full.window.sapp.busy", "tone": "bad" },
+        { "label": { "en": "Turned away", "es": "Rechazadas" }, "from": "full.window.errors", "tone": "bad" }
+      ]
+    },
+    {
+      "id": "three",
+      "scene": "three",
+      "title": { "en": "Nothing confirmed gets lost", "es": "Nada confirmado se pierde" },
+      "body": { "en": "A third copy stands in West. North says “booked” only once another region has it too. In the same flood no such booking is lost. The price: the slowest 5% now wait {three.p95}, not {two.p95}.", "es": "Hay una tercera copia en Oeste. Norte solo dice «reservada» cuando otra región también la tiene. En la misma inundación no se pierde ninguna. El precio: el 5% más lento espera {three.p95}, no {two.p95}." },
+      "tip": { "en": "Why three? With two, the one that is left would wait forever for the dark one.", "es": "¿Por qué tres? Con dos, la que queda esperaría siempre a la que está apagada." },
+      "short": { "en": "a third copy", "es": "una tercera copia" },
+      "metrics": ["three.p95 warn", "three.cost warn"]
+    },
+    {
+      "id": "back",
+      "scene": "back",
+      "title": { "en": "North wakes up with an old list", "es": "Norte vuelve con una lista vieja" },
+      "body": { "en": "With two regions, North returns and still believes it is in charge. It holds {gap.lost} bookings that South never saw. Keep it quiet, compare both lists, call those hikers, and only then let it copy.", "es": "Con dos regiones, Norte vuelve y aún cree que manda. Tiene {gap.lost} reservas que Sur nunca vio. No la dejes atender: compara las listas, llama a esa gente, y solo entonces deja que copie." },
+      "tip": { "en": "Practise all this on a calm Tuesday. A takeover nobody has tried is only a hope.", "es": "Practica todo esto un martes tranquilo. Un relevo que nadie ha probado es solo una esperanza." },
+      "short": { "en": "the light comes back", "es": "vuelve la luz" }
+    }
+  ],
+  "sheet": {
+    "scene": "gap",
+    "idea": { "en": "A second region helps if it has the data, room for everybody, and a takeover you have practised.", "es": "Otra región sirve si tiene los datos, sitio para todo el mundo y un relevo ya ensayado." },
+    "ideaStep": "gap",
+    "numbers": [
+      { "n": "gap.lost", "t": { "en": "Confirmed bookings lost, with copies a moment behind", "es": "Reservas confirmadas perdidas, con copias algo atrasadas" }, "step": "lost" },
+      { "n": "gap.window.errors", "t": { "en": "Requests that fail until South takes over", "es": "Peticiones que fallan hasta que Sur manda" }, "step": "gap" },
+      { "n": "full.window.sapp.busy", "t": { "en": "South, when it carries everybody", "es": "Sur, cuando atiende a todo el mundo" }, "step": "room" },
+      { "n": "three.p95", "t": { "en": "Slowest 5% when two regions must have it", "es": "5% más lento si deben tenerla dos regiones" }, "step": "three" }
+    ],
+    "good": [
+      { "en": "Services people depend on every hour", "es": "Servicios de los que se depende a cada hora" },
+      { "en": "Data that nobody could type in again", "es": "Datos que nadie podría volver a escribir" },
+      { "en": "Teams that can practise a takeover", "es": "Equipos que pueden ensayar un relevo" }
+    ],
+    "bad": [{ "en": "A site that may be closed for a day", "es": "Una página que puede cerrar un día" }, { "en": "Mistakes: a wrong delete is copied too", "es": "Errores: un borrado también se copia" }],
+    "watch": [
+      { "t": { "en": "Copies that are a moment behind. The last changes die with the region.", "es": "Copias que van un poco atrasadas. Los últimos cambios mueren con la región." }, "step": "lost" },
+      { "t": { "en": "Two half-full regions. One of them cannot carry both halves.", "es": "Dos regiones a medio llenar. Una sola no puede con las dos mitades." }, "step": "room" },
+      { "t": { "en": "An old main database that wakes up and accepts bookings again.", "es": "Una base principal vieja que despierta y vuelve a aceptar reservas." }, "step": "back" }
+    ],
+    "parts": ["dns", "sql", "app"],
+    "lessons": ["spare-parts", "agreeing", "many-regions"],
+    "topics": [],
+    "practice": ["dns-ttl-failover", "split-brain"]
+  },
+  "quiz": [
+    {
+      "q": { "en": "A company keeps its spare database in the same region as the main one. What does that protect it from?", "es": "Una empresa tiene la base de repuesto en la misma región que la principal. ¿De qué la protege?" },
+      "o": [
+        { "en": "From a flood that hits the whole region", "es": "De una inundación en toda la región" },
+        { "en": "From one machine that breaks", "es": "De una máquina que se rompe" },
+        { "en": "From somebody deleting the wrong table", "es": "De que alguien borre la tabla equivocada" }
+      ],
+      "a": 1,
+      "why": { "en": "The spare shares the region's fate, and it copies every mistake as well.", "es": "El repuesto comparte la suerte de la región, y también copia cada error." }
+    },
+    {
+      "q": { "en": "Two regions share the work, each 70% busy. One is lost. What happens?", "es": "Dos regiones se reparten el trabajo, cada una al 70%. Se pierde una. ¿Qué pasa?" },
+      "o": [
+        { "en": "The other one gets more than it can do", "es": "La otra recibe más de lo que puede hacer" },
+        { "en": "The other one has 30% left, so it is fine", "es": "A la otra le queda un 30%, así que basta" },
+        { "en": "Nothing, since the copies share the load", "es": "Nada, porque las copias se reparten la carga" }
+      ],
+      "a": 0,
+      "why": { "en": "70% and 70% are 140% of one region. The rest is turned away.", "es": "70% y 70% son el 140% de una región. Lo que sobra se rechaza." }
+    },
+    {
+      "q": { "en": "Why does the second region wait half a minute before it takes over?", "es": "¿Por qué la segunda región espera medio minuto antes de tomar el relevo?" },
+      "o": [
+        { "en": "Its servers have to be bought first", "es": "Antes hay que comprar sus servidores" },
+        { "en": "The phones ask it to be patient", "es": "Los móviles le piden paciencia" },
+        { "en": "It copies the missing data from the dark region", "es": "Copia los datos que faltan de la región apagada" },
+        { "en": "Two regions in charge would be worse than a pause", "es": "Dos regiones al mando serían peor que una pausa" }
+      ],
+      "a": 3,
+      "why": { "en": "If the first is only silent, both would accept bookings, and nobody could join them later.", "es": "Si la primera solo calla, las dos aceptarían reservas, y luego costaría mucho juntarlas." }
+    },
+    {
+      "q": { "en": "A shop may lose no confirmed order, even if a region burns. What must it accept?", "es": "Una tienda no puede perder ningún pedido confirmado, aunque arda una región. ¿Qué debe aceptar?" },
+      "o": [
+        { "en": "Orders that arrive twice", "es": "Pedidos que llegan dos veces" },
+        { "en": "Product pages that are often old", "es": "Páginas de productos a menudo viejas" },
+        { "en": "A longer wait for every order", "es": "Una espera mayor en cada pedido" }
+      ],
+      "a": 2,
+      "why": { "en": "The yes has to wait until another region has the order. That trip takes time.", "es": "El sí espera a que otra región tenga el pedido. Ese viaje lleva tiempo." }
+    }
+  ]
+}

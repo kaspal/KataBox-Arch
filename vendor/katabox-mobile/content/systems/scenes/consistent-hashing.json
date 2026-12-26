@@ -1,0 +1,700 @@
+{
+ "parts": {
+  "singers": {
+   "kind": "client",
+   "at": [
+    0.6,
+    0
+   ],
+   "name": {
+    "en": "Singers",
+    "es": "Cantantes"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.8,
+    3.8
+   ],
+   "name": {
+    "en": "App",
+    "es": "App"
+   }
+  },
+  "n": {
+   "kind": "cache",
+   "at": [
+    3.8,
+    0
+   ],
+   "size": 0.95,
+   "name": {
+    "en": "Cache 0",
+    "es": "Caché 0"
+   }
+  },
+  "e": {
+   "kind": "cache",
+   "at": [
+    7.6,
+    3.8
+   ],
+   "size": 0.95,
+   "name": {
+    "en": "Cache 1",
+    "es": "Caché 1"
+   }
+  },
+  "s": {
+   "kind": "cache",
+   "at": [
+    3.8,
+    8
+   ],
+   "size": 0.95,
+   "name": {
+    "en": "Cache 2",
+    "es": "Caché 2"
+   }
+  },
+  "w": {
+   "kind": "cache",
+   "at": [
+    0.6,
+    3.8
+   ],
+   "size": 0.95,
+   "name": {
+    "en": "Cache 3",
+    "es": "Caché 3"
+   }
+  },
+  "f": {
+   "kind": "cache",
+   "at": [
+    7.6,
+    0
+   ],
+   "size": 0.95,
+   "name": {
+    "en": "Cache 4",
+    "es": "Caché 4"
+   }
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    7.6,
+    8
+   ],
+   "name": {
+    "en": "Lyrics",
+    "es": "Letras"
+   }
+  },
+  "nw": {
+   "kind": "client",
+   "gl": "notes",
+   "at": [
+    0.6,
+    0
+   ],
+   "size": 0.62,
+   "name": {
+    "en": "Song 6",
+    "es": "Canción 6"
+   }
+  },
+  "ne": {
+   "kind": "client",
+   "gl": "notes",
+   "at": [
+    7.6,
+    0
+   ],
+   "size": 0.62,
+   "name": {
+    "en": "Song 7",
+    "es": "Canción 7"
+   }
+  },
+  "se": {
+   "kind": "client",
+   "gl": "notes",
+   "at": [
+    7.6,
+    8
+   ],
+   "size": 0.62,
+   "name": {
+    "en": "Song 8",
+    "es": "Canción 8"
+   }
+  },
+  "sw": {
+   "kind": "client",
+   "gl": "notes",
+   "at": [
+    0.6,
+    8
+   ],
+   "size": 0.62,
+   "name": {
+    "en": "Song 9",
+    "es": "Canción 9"
+   }
+  }
+ },
+ "wires": {
+  "singers-app": [
+   [
+    1.9,
+    0
+   ],
+   [
+    1.9,
+    3.8
+   ]
+  ],
+  "app-n": [],
+  "app-e": [],
+  "app-s": [],
+  "app-w": [],
+  "app-f": [
+   [
+    5.7,
+    3.8
+   ],
+   [
+    5.7,
+    0
+   ]
+  ],
+  "app-db": [
+   [
+    5.7,
+    3.8
+   ],
+   [
+    5.7,
+    8
+   ]
+  ],
+  "nw-n": [],
+  "n-ne": [],
+  "ne-e": [],
+  "ne-f": [],
+  "f-e": [],
+  "e-se": [],
+  "se-s": [],
+  "s-sw": [],
+  "sw-w": [],
+  "w-nw": []
+ },
+ "states": {
+  "night": {
+   "show": [
+    "singers",
+    "app",
+    "n",
+    "e",
+    "s",
+    "w",
+    "db"
+   ],
+   "parts": {
+    "singers": {
+     "people": 9
+    }
+   },
+   "flows": [
+    "singers-app 9000",
+    "app-n 2250",
+    "app-e 2250",
+    "app-s 2250",
+    "app-w 2250",
+    "app-db 30"
+   ],
+   "calls": [
+    {
+     "at": "db",
+     "t": {
+      "en": "{calm.window.db.busy} busy",
+      "es": "{calm.window.db.busy} ocupada"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "rule": {
+   "show": [
+    "singers",
+    "app",
+    "n",
+    "e",
+    "s",
+    "w"
+   ],
+   "parts": {
+    "singers": {
+     "people": 1
+    },
+    "n": {
+     "name": {
+      "en": "0: 4 8 12",
+      "es": "0: 4 8 12"
+     }
+    },
+    "e": {
+     "name": {
+      "en": "1: 1 5 9",
+      "es": "1: 1 5 9"
+     }
+    },
+    "s": {
+     "name": {
+      "en": "2: 2 6 10",
+      "es": "2: 2 6 10"
+     }
+    },
+    "w": {
+     "name": {
+      "en": "3: 3 7 11",
+      "es": "3: 3 7 11"
+     }
+    }
+   },
+   "flows": [
+    {
+     "trip": [
+      "singers",
+      "app",
+      "s",
+      "app",
+      "singers"
+     ],
+     "stay": {
+      "app": 0.9,
+      "s": 0.6
+     }
+    }
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "6 ÷ 4 leaves 2",
+      "es": "6 ÷ 4: resto 2"
+     },
+     "c": "note"
+    },
+    {
+     "at": "s",
+     "t": {
+      "en": "6 is here",
+      "es": "la 6 está aquí"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "joins": {
+   "show": [
+    "singers",
+    "app",
+    "n",
+    "e",
+    "s",
+    "w",
+    "f"
+   ],
+   "parts": {
+    "singers": {
+     "people": 9
+    },
+    "f": {
+     "mood": "new",
+     "name": {
+      "en": "4: nothing yet",
+      "es": "4: nada aún"
+     }
+    },
+    "n": {
+     "name": {
+      "en": "0: 4 8 12",
+      "es": "0: 4 8 12"
+     }
+    },
+    "e": {
+     "name": {
+      "en": "1: 1 5 9",
+      "es": "1: 1 5 9"
+     }
+    },
+    "s": {
+     "name": {
+      "en": "2: 2 6 10",
+      "es": "2: 2 6 10"
+     }
+    },
+    "w": {
+     "name": {
+      "en": "3: 3 7 11",
+      "es": "3: 3 7 11"
+     }
+    }
+   },
+   "flows": [
+    "singers-app 9000 ask"
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "now ÷ 5",
+      "es": "ahora ÷ 5"
+     },
+     "c": "note"
+    }
+   ],
+   "wires": [
+    "singers-app",
+    "app-n",
+    "app-e",
+    "app-s",
+    "app-w",
+    "app-f"
+   ]
+  },
+  "moved": {
+   "show": [
+    "singers",
+    "app",
+    "n",
+    "e",
+    "s",
+    "w",
+    "f"
+   ],
+   "parts": {
+    "singers": {
+     "people": 1
+    },
+    "f": {
+     "name": {
+      "en": "4: nothing yet",
+      "es": "4: nada aún"
+     }
+    },
+    "n": {
+     "name": {
+      "en": "0: 4 8 12",
+      "es": "0: 4 8 12"
+     }
+    },
+    "e": {
+     "name": {
+      "en": "1: 1 5 9",
+      "es": "1: 1 5 9"
+     }
+    },
+    "s": {
+     "name": {
+      "en": "2: 2 6 10",
+      "es": "2: 2 6 10"
+     }
+    },
+    "w": {
+     "name": {
+      "en": "3: 3 7 11",
+      "es": "3: 3 7 11"
+     }
+    }
+   },
+   "flows": [
+    {
+     "trip": [
+      "singers",
+      "app",
+      "e",
+      "app"
+     ],
+     "stay": {
+      "app": 0.7,
+      "e": 1.2
+     },
+     "oneway": true
+    }
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "6 ÷ 5 leaves 1",
+      "es": "6 ÷ 5: resto 1"
+     },
+     "c": "note"
+    },
+    {
+     "at": "e",
+     "t": {
+      "en": "6? Not here",
+      "es": "¿6? No la tengo"
+     },
+     "c": "bad"
+    }
+   ],
+   "wires": [
+    "singers-app",
+    "app-n",
+    "app-e",
+    "app-s",
+    "app-w",
+    "app-f"
+   ]
+  },
+  "storm": {
+   "show": [
+    "singers",
+    "app",
+    "n",
+    "e",
+    "s",
+    "w",
+    "f",
+    "db"
+   ],
+   "parts": {
+    "singers": {
+     "people": 9
+    },
+    "db": "hot"
+   },
+   "flows": [
+    "singers-app 9000",
+    "app-db 5000 slow",
+    "app-n 1800 ask",
+    "app-e 1800 ask",
+    "app-s 1800 ask",
+    "app-w 1800 ask",
+    "app-f 1800 ask"
+   ],
+   "queues": {
+    "db": 8
+   },
+   "calls": [
+    {
+     "at": "db",
+     "t": {
+      "en": "{divided.window.db.busy} busy",
+      "es": "{divided.window.db.busy} ocupada"
+     },
+     "c": "bad"
+    }
+   ],
+   "wires": [
+    "singers-app",
+    "app-n",
+    "app-e",
+    "app-s",
+    "app-w",
+    "app-f",
+    "app-db"
+   ]
+  },
+  "ring": {
+   "show": [
+    "n",
+    "e",
+    "s",
+    "w",
+    "nw",
+    "ne",
+    "se",
+    "sw"
+   ],
+   "flows": [
+    "nw-n 2500 copy",
+    "ne-e 2500 copy",
+    "se-s 2500 copy",
+    "sw-w 2500 copy"
+   ],
+   "calls": [
+    {
+     "at": "ne",
+     "t": {
+      "en": "goes to cache 1",
+      "es": "va a la caché 1"
+     },
+     "c": "note"
+    }
+   ],
+   "wires": [
+    "nw-n",
+    "n-ne",
+    "ne-e",
+    "e-se",
+    "se-s",
+    "s-sw",
+    "sw-w",
+    "w-nw"
+   ]
+  },
+  "join": {
+   "show": [
+    "n",
+    "e",
+    "s",
+    "w",
+    "nw",
+    "ne",
+    "se",
+    "sw",
+    "f"
+   ],
+   "parts": {
+    "ne": {
+     "name": {
+      "en": "Song 7",
+      "es": "La 7"
+     }
+    },
+    "f": {
+     "mood": "new",
+     "at": [
+      7.6,
+      1.9
+     ]
+    }
+   },
+   "wires": [
+    "nw-n",
+    "n-ne",
+    "ne-f",
+    "f-e",
+    "e-se",
+    "se-s",
+    "s-sw",
+    "sw-w",
+    "w-nw"
+   ],
+   "flows": [
+    "ne-f 2500 copy big"
+   ],
+   "calls": [
+    {
+     "at": "ne",
+     "t": {
+      "en": "only 7 moves",
+      "es": "solo cambia la 7"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "calm": {
+   "show": [
+    "singers",
+    "app",
+    "n",
+    "e",
+    "s",
+    "w",
+    "f",
+    "db"
+   ],
+   "parts": {
+    "singers": {
+     "people": 9
+    }
+   },
+   "flows": [
+    "singers-app 9000",
+    "app-n 1800",
+    "app-e 1800",
+    "app-s 1800",
+    "app-w 1800",
+    "app-f 1800",
+    "app-db 1100"
+   ],
+   "calls": [
+    {
+     "at": "db",
+     "t": {
+      "en": "{ring.window.db.busy} busy",
+      "es": "{ring.window.db.busy} ocupada"
+     },
+     "c": "ok"
+    },
+    {
+     "at": "f",
+     "t": {
+      "en": "still filling",
+      "es": "se va llenando"
+     },
+     "c": "note"
+    }
+   ],
+   "wires": [
+    "singers-app",
+    "app-n",
+    "app-e",
+    "app-s",
+    "app-w",
+    "app-f",
+    "app-db"
+   ]
+  },
+  "dead": {
+   "show": [
+    "n",
+    "e",
+    "s",
+    "w",
+    "nw",
+    "ne",
+    "se",
+    "sw"
+   ],
+   "parts": {
+    "w": "down"
+   },
+   "flows": [
+    "nw-n 2500 copy",
+    "sw-w 2500 copy",
+    "w-nw 2500 copy",
+    "ne-e 2500 copy",
+    "se-s 2500 copy"
+   ],
+   "calls": [
+    {
+     "at": "w",
+     "t": {
+      "en": "dead",
+      "es": "muerta"
+     },
+     "c": "bad"
+    },
+    {
+     "at": "n",
+     "t": {
+      "en": "two songs now",
+      "es": "ahora con dos"
+     },
+     "c": "warn"
+    }
+   ],
+   "wires": [
+    "nw-n",
+    "n-ne",
+    "ne-e",
+    "e-se",
+    "se-s",
+    "s-sw",
+    "sw-w",
+    "w-nw"
+   ]
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+  "about": "A ski area. 40,000 phones want to know if a lift is open. They ask every 2 s, or keep a line open. The state of a lift changes once in 10 s. A server does 6,400 answers a second at most.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "poll": {"peak_rps":20000,"duration_s":30,"request_types":[{"id":"ask","share":1,"route":["edge?","compute"],"api_keys":40000}]},
+    "lines": {"peak_rps":20,"duration_s":60,"request_types":[{"id":"skiers","share":0,"route":["edge"],"kind":"connection","connected":40000,"push_rps":0.1},{"id":"open","share":1,"route":["edge?","compute"]}]}
+  },
+  "runs": {
+    "ask": {
+      "design": {"parts":{"users":"client:mobile","app":"app:nodejs instances=2"},"wires":["users>app:http"]},
+      "traffic": "poll",
+      "result": {"p50":106.4,"p95":124.6,"p99":137.6,"errors":0.4661,"rps":10740,"cost":140,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.9999,"queue":1024,"drops":281400,"rps":10740,"cost":140}}}
+    },
+    "lb": {
+      "design": {"parts":{"users":"client:mobile","lb":"lb:nginx","app":"app:nodejs instances=2"},"wires":["users>lb:http","lb>app:http"]},
+      "traffic": "poll",
+      "result": {"p50":108.5,"p95":127.1,"p99":140.3,"errors":0.4661,"rps":10740,"cost":165,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.001123,"queue":0,"drops":0,"rps":20120,"cost":25},"app":{"busy":0.9998,"queue":1024,"drops":281400,"rps":10740,"cost":140}}}
+    },
+    "more": {
+      "design": {"parts":{"users":"client:mobile","app":"app:nodejs instances=4"},"wires":["users>app:http"]},
+      "traffic": "poll",
+      "result": {"p50":12.53,"p95":29.95,"p99":42.78,"errors":0,"rps":20120,"cost":280,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.9399,"queue":528,"drops":0,"rps":20120,"cost":280}}}
+    },
+    "ws": {
+      "design": {"parts":{"users":"client:mobile reconnect_jitter_s=20","ws":"ws:socket_io instances=1","app":"app:nodejs instances=2"},"wires":["users>ws:ws","ws>app:http"]},
+      "traffic": "lines",
+      "result": {"p50":0.9935,"p95":0.9935,"p99":0.9935,"errors":0,"rps":20.85,"cost":210,"connected_min":1,"types":{"skiers":{"p50":0.9935,"p95":0.9935,"p99":0.9935,"errors":0,"requests":0},"open":{"p50":12.78,"p95":26.59,"p99":42.78,"errors":0,"requests":1251}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"ws":{"busy":0.000001171,"queue":0,"drops":0,"rps":20.85,"cost":70},"app":{"busy":0.001872,"queue":0,"drops":0,"rps":20.85,"cost":140}}}
+    }
+  }
+}

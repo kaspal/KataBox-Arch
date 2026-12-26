@@ -1,0 +1,41 @@
+{
+  "about": "A site of baby names. Each letter somebody types is a request, 6,000 a second on a busy evening and 300 at night. There are 200,000 beginnings of names, and a few of them are typed far more often than the rest. The search index is cut into 12 pieces and needs 20 ms for a search. Ready lists are kept for 1 hour, and with them 4 pieces are enough.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "night": {
+      "design": "samples/suggestions-in-50-ms/naive",
+      "traffic": "problems/typeahead#normal",
+      "scenario": {"peak_rps":300},
+      "result": {"p50":31.16,"p95":64.83,"p99":90.78,"errors":0,"rps":299.1,"cost":1735,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0000168,"queue":0,"drops":0,"rps":299.1,"cost":25},"app":{"busy":0.04853,"queue":0,"drops":0,"rps":299.1,"cost":210},"index":{"busy":0.04591,"queue":0,"drops":0,"rps":299.1,"cost":1500}}}
+    },
+    "crowd": {
+      "design": "samples/suggestions-in-50-ms/naive",
+      "traffic": "problems/typeahead#normal",
+      "result": {"p50":460.5,"p95":619.7,"p99":644.8,"errors":0.4199,"rps":3484,"cost":1735,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0003356,"queue":0,"drops":0,"rps":6007,"cost":25},"app":{"busy":0.9997,"queue":1536,"drops":142300,"rps":3635,"cost":210},"index":{"busy":0.5288,"queue":100.8,"drops":9014,"rps":3484,"cost":1500}}}
+    },
+    "pause": {
+      "design": "samples/suggestions-in-50-ms/naive",
+      "traffic": "problems/typeahead#normal",
+      "scenario": {"peak_rps":2000},
+      "result": {"p50":31.16,"p95":64.83,"p99":90.78,"errors":0,"rps":1998,"cost":1735,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001118,"queue":0,"drops":0,"rps":1998,"cost":25},"app":{"busy":0.3245,"queue":0,"drops":0,"rps":1998,"cost":210},"index":{"busy":0.3054,"queue":15,"drops":0,"rps":1998,"cost":1500}}}
+    },
+    "ready": {
+      "design": "samples/suggestions-in-50-ms/reference",
+      "traffic": "problems/typeahead#normal",
+      "result": {"p50":9.497,"p95":17.9,"p99":25.06,"errors":0,"rps":6007,"cost":759.4,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0003356,"queue":0,"drops":0,"rps":6007,"cost":25},"app":{"busy":0.2261,"queue":0,"drops":0,"rps":6007,"cost":210},"prefixes":{"busy":0.06462,"queue":4.8,"drops":0,"rps":6007,"cost":24.4},"index":{"busy":0.004221,"queue":0,"drops":0,"rps":8.64,"cost":500}}}
+    },
+    "series": {
+      "design": "samples/suggestions-in-50-ms/reference",
+      "traffic": "problems/typeahead#trending",
+      "window": [24,38],
+      "result": {"p50":9.497,"p95":17.9,"p99":25.56,"errors":0,"rps":10090,"cost":759.4,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0005631,"queue":0,"drops":0,"rps":10090,"cost":25},"app":{"busy":0.38,"queue":0,"drops":0,"rps":10090,"cost":210},"prefixes":{"busy":0.1085,"queue":6,"drops":0,"rps":10090,"cost":24.4},"index":{"busy":0.009615,"queue":0,"drops":0,"rps":21.54,"cost":500}},"window":{"errors":0,"p95":18.62,"rps":18180,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.001014,"queue":0,"drops":0},"app":{"busy":0.6849,"queue":0,"drops":0},"prefixes":{"busy":0.1956,"queue":6,"drops":0},"index":{"busy":0.01836,"queue":0,"drops":0}}}}
+    },
+    "cold": {
+      "design": "samples/suggestions-in-50-ms/reference",
+      "traffic": "problems/typeahead#normal",
+      "scenario": {"cold_caches":true,"duration_s":10},
+      "window": [0,2],
+      "result": {"p50":12.53,"p95":132.3,"p99":239.6,"errors":0,"rps":6008,"cost":759.4,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0003369,"queue":0,"drops":0,"rps":6008,"cost":25},"app":{"busy":0.5115,"queue":745.2,"drops":0,"rps":6008,"cost":210},"prefixes":{"busy":0.06446,"queue":3.6,"drops":0,"rps":6008,"cost":24.4},"index":{"busy":0.6495,"queue":118.8,"drops":0,"rps":1417,"cost":500}},"window":{"errors":0,"p95":244.3,"rps":5975,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0003348,"queue":0,"drops":0},"app":{"busy":0.97,"queue":745.2,"drops":0},"prefixes":{"busy":0.06404,"queue":3.6,"drops":0},"index":{"busy":0.9446,"queue":118.8,"drops":0}}}}
+    }
+  }
+}

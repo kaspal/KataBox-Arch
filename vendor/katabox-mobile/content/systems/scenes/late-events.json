@@ -1,0 +1,70 @@
+{
+  "parts": {
+    "phones": {"kind":"client","at":[0,1.5],"name":{"en":"Players","es":"Jugadores"}},
+    "tomas": {"kind":"client","gl":"phone","at":[0,6.1],"name":{"en":"Tomás","es":"Tomás"}},
+    "sum": {"kind":"streamproc","at":[4,3.8],"name":{"en":"Counter","es":"Contador"}},
+    "a": {"kind":"queue","at":[8.2,0],"size":0.9,"tap":false,"name":{"en":"10:04","es":"10:04"}},
+    "b": {"kind":"queue","at":[8.2,3.8],"size":0.9,"tap":false,"name":{"en":"10:05","es":"10:05"}},
+    "c": {"kind":"queue","at":[8.2,7.6],"size":0.9,"tap":false,"name":{"en":"10:06","es":"10:06"}},
+    "aside": {"kind":"object","gl":"notes","at":[4,7.6],"name":{"en":"Late list","es":"Tardíos"}}
+  },
+  "wires": {"phones-sum":[[2,1.5],[2,3.8]],"tomas-sum":[[2,6.1],[2,3.8]],"sum-a":[[5.9,3.8],[5.9,0]],"sum-b":[],"sum-c":[[5.9,3.8],[5.9,7.6]],"sum-aside":[]},
+  "states": {
+    "minute": {
+      "show": ["phones","sum","a","b","c"],
+      "parts": {"phones":{"people":9},"a":{"items":3},"b":{"items":0,"mood":"faint"},"c":{"items":0,"mood":"faint"}},
+      "wires": ["phones-sum","sum-a","sum-b dim","sum-c dim"],
+      "flows": ["phones-sum 2000 copy","sum-a 2000 copy"],
+      "calls": [{"at":"a","t":{"en":"open now","es":"abierta ahora"},"c":"ok"}]
+    },
+    "cellar": {
+      "show": ["phones","tomas","sum","a","b","c"],
+      "parts": {"phones":{"people":9},"a":{"items":6,"mood":"empty"},"b":{"items":2},"c":{"items":0,"mood":"faint"}},
+      "wires": ["phones-sum","tomas-sum dim","sum-a dim","sum-b","sum-c dim"],
+      "flows": ["phones-sum 2000 copy","sum-b 2000 copy"],
+      "calls": [{"at":"tomas","t":{"en":"no signal","es":"sin cobertura"},"c":"warn"},{"at":"a","t":{"en":"closed: 42","es":"cerrada: 42"},"c":"note"}]
+    },
+    "signal": {
+      "show": ["phones","tomas","sum","a","b","c"],
+      "parts": {"phones":{"people":9},"a":{"items":6,"mood":"empty"},"b":{"items":6,"mood":"empty"},"c":{"items":1}},
+      "wires": ["phones-sum","tomas-sum","sum-a dim","sum-b dim","sum-c"],
+      "flows": ["phones-sum 2000 copy","tomas-sum 200 copy yellow slow","sum-c 2000 copy"],
+      "calls": [{"at":"tomas","t":{"en":"found at 10:04","es":"eran las 10:04"},"c":"note"}]
+    },
+    "late": {
+      "show": ["phones","tomas","sum","a","b","c"],
+      "parts": {"phones":{"people":9},"a":{"items":6,"mood":"empty"},"b":{"items":6,"mood":"empty"},"c":{"items":2}},
+      "wires": ["phones-sum","tomas-sum","sum-a","sum-b dim","sum-c"],
+      "flows": ["phones-sum 2000 copy","tomas-sum 200 copy yellow slow","sum-c 2000 copy","sum-a 60 fail"],
+      "calls": [{"at":"a","t":{"en":"closed: still 42","es":"cerrada: sigue 42"},"c":"bad"}]
+    },
+    "wait": {
+      "show": ["phones","tomas","sum","a","b","c"],
+      "parts": {"phones":{"people":9},"a":{"items":6,"mood":"empty"},"b":{"items":6},"c":{"items":2}},
+      "wires": ["phones-sum","tomas-sum","sum-a","sum-b","sum-c"],
+      "flows": ["phones-sum 2000 copy","tomas-sum 200 copy yellow slow","sum-c 2000 copy","sum-a 60 fail"],
+      "calls": [{"at":"a","t":{"en":"closed: still 42","es":"cerrada: sigue 42"},"c":"bad"},{"at":"b","t":{"en":"not yet closed","es":"aún sin cerrar"},"c":"ok"}]
+    },
+    "mend": {
+      "show": ["phones","tomas","sum","a","b","c"],
+      "parts": {"phones":{"people":9},"a":{"items":7,"mood":"new"},"b":{"items":6,"mood":"empty"},"c":{"items":2}},
+      "wires": ["phones-sum","tomas-sum","sum-a","sum-b dim","sum-c"],
+      "flows": ["phones-sum 2000 copy","tomas-sum 200 copy yellow slow","sum-c 2000 copy","sum-a 200 copy yellow"],
+      "calls": [{"at":"a","t":{"en":"42, no: 43","es":"42, no: 43"},"c":"ok"}]
+    },
+    "clock": {
+      "show": ["phones","tomas","sum","a","b","c"],
+      "parts": {"phones":{"people":9},"tomas":{"mood":"hot","name":{"en":"Wrong clock","es":"Reloj malo"}},"a":{"items":6,"mood":"down"},"b":{"items":6,"mood":"down"},"c":{"items":2,"mood":"down"}},
+      "wires": ["phones-sum","tomas-sum","sum-a dim","sum-b dim","sum-c"],
+      "flows": ["phones-sum 2000 copy","tomas-sum 200 copy red","sum-c 1000 fail"],
+      "calls": [{"at":"tomas","t":{"en":"it is 10:40","es":"son las 10:40"},"c":"bad"},{"at":"c","t":{"en":"closed too early","es":"cerrada antes"},"c":"bad"}]
+    },
+    "aside": {
+      "show": ["phones","tomas","sum","a","b","c","aside"],
+      "parts": {"phones":{"people":9},"tomas":{"name":{"en":"Drawer phone","es":"Móvil del cajón"}},"a":{"items":7,"mood":"empty"},"b":{"items":6,"mood":"empty"},"c":{"items":3},"aside":"new"},
+      "wires": ["phones-sum","tomas-sum","sum-aside","sum-a dim","sum-b dim","sum-c"],
+      "flows": ["phones-sum 2000 copy","tomas-sum 200 copy yellow slow","sum-c 2000 copy","sum-aside 200 copy yellow slow"],
+      "calls": [{"at":"tomas","t":{"en":"a day late","es":"un día tarde"},"c":"note"},{"at":"aside","t":{"en":"for tonight","es":"para la noche"},"c":"ok"}]
+    }
+  }
+}

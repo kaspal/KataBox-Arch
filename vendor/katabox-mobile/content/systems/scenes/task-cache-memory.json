@@ -1,0 +1,103 @@
+{
+ "parts": {
+  "fans": {
+   "kind": "client",
+   "at": [
+    0,
+    3.8
+   ],
+   "name": {
+    "en": "Collectors",
+    "es": "Coleccionistas"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.8,
+    3.8
+   ],
+   "name": {
+    "en": "The site",
+    "es": "La web"
+   }
+  },
+  "cache": {
+   "kind": "cache",
+   "at": [
+    3.8,
+    0
+   ]
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    7.6,
+    3.8
+   ],
+   "name": {
+    "en": "All stamps",
+    "es": "Todos los sellos"
+   }
+  }
+ },
+ "wires": {
+  "fans-app": [],
+  "app-cache": [],
+  "app-db": []
+ },
+ "states": {
+  "all": {
+   "show": [
+    "fans",
+    "app",
+    "db"
+   ],
+   "flows": [
+    "fans-app 900",
+    "app-db 900"
+   ]
+  },
+  "full": {
+   "show": [
+    "fans",
+    "app",
+    "db"
+   ],
+   "flows": [
+    "fans-app 900",
+    "app-db 900"
+   ],
+   "calls": [
+    {
+     "at": "db",
+     "t": {
+      "en": "{$= stamps*size |bytes} in all",
+      "es": "{$= stamps*size |bytes} en total"
+     },
+     "c": "note"
+    }
+   ]
+  },
+  "hot": {
+   "parts": {
+    "cache": "new"
+   },
+   "flows": [
+    "fans-app 900",
+    "app-cache 900",
+    "app-db 60"
+   ],
+   "calls": [
+    {
+     "at": "cache",
+     "t": {
+      "en": "{$answer} is enough",
+      "es": "{$answer} bastan"
+     },
+     "c": "ok"
+    }
+   ]
+  }
+ }
+}

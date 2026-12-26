@@ -1,0 +1,115 @@
+{
+ "version": 1,
+ "kind": "finish",
+ "module": "more-people",
+ "title": {
+  "en": "The map of the parade",
+  "es": "El mapa del desfile"
+ },
+ "line": {
+  "en": "Everybody on the street wants the same picture",
+  "es": "En la calle todos quieren la misma imagen"
+ },
+ "notes": "Idea of Arch's problem game-asset-downloads: what never changes belongs at the edge. Reports of lost children go through every part unchanged.",
+ "ask": {
+  "scene": "ask",
+  "body": {
+   "en": "Carnival. Everybody opens the same map of the parade, and most reports of a lost child get stuck. What goes in the empty place?",
+   "es": "Carnaval. Todos abren el mismo mapa del desfile, y casi ningún aviso de un niño perdido pasa. ¿Qué pones en el hueco?"
+  },
+  "metrics": [
+   "ask.errors bad",
+   {
+    "label": {
+     "en": "Reports lost",
+     "es": "Avisos perdidos"
+    },
+    "from": "ask.report.errors",
+    "tone": "bad"
+   },
+   "ask.p50 bad"
+  ]
+ },
+ "options": [
+  {
+   "part": "lb",
+   "scene": "lb",
+   "verdict": "same",
+   "metrics": [
+    "lb.errors bad",
+    {
+     "label": {
+      "en": "Reports lost",
+      "es": "Avisos perdidos"
+     },
+     "from": "lb.report.errors",
+     "tone": "bad"
+    },
+    "lb.p50 bad"
+   ],
+   "after": {
+    "en": "It deals fairly, but it deals out every single request. Two full servers stay full, whoever comes first.",
+    "es": "Reparte con justicia, pero lo reparte todo. Dos servidores llenos siguen llenos, llegue quien llegue antes."
+   }
+  },
+  {
+   "part": "cdn",
+   "scene": "cdn",
+   "verdict": "fits",
+   "metrics": [
+    "cdn.errors ok",
+    {
+     "label": {
+      "en": "Reports lost",
+      "es": "Avisos perdidos"
+     },
+     "from": "cdn.report.errors",
+     "tone": "ok"
+    },
+    "cdn.p50 ok"
+   ],
+   "after": {
+    "en": "The map is the same for all, so copies near the people hand it out. The servers only see the reports, and each one gets through.",
+    "es": "El mapa es igual para todos, así que lo entregan copias cercanas. A los servidores solo llegan los avisos, y pasan todos."
+   }
+  },
+  {
+   "part": "ratelimit",
+   "scene": "limit",
+   "verdict": "helps",
+   "metrics": [
+    "limit.errors bad",
+    {
+     "label": {
+      "en": "Reports lost",
+      "es": "Avisos perdidos"
+     },
+     "from": "limit.report.errors",
+     "tone": "warn"
+    },
+    "limit.p50 bad"
+   ],
+   "after": {
+    "en": "It turns many of the map requests away at the door, so more reports get in. But most people on the street still have no map.",
+    "es": "Rechaza en la puerta muchas peticiones del mapa, y entran más avisos. Pero casi toda la calle sigue sin mapa."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "closer-to-people",
+   "caching"
+  ],
+  "practice": [
+   "cdn-on-api"
+  ],
+  "parts": [
+   "cdn",
+   "lb",
+   "ratelimit"
+  ],
+  "guides": [
+   "cache-or-cdn"
+  ]
+ }
+}

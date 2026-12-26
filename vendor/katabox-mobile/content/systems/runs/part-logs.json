@@ -1,0 +1,19 @@
+{
+  "about": "Parcel lockers open with an app, 1,200 requests a second on 3 servers. Each writes down what it does, on its own disk, or in one place for all.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "lockers": {"peak_rps":1200,"duration_s":40,"request_types":[{"id":"page","share":1,"route":["compute","datastore"]}]}
+  },
+  "runs": {
+    "apart": {
+      "design": {"parts":{"users":"client:mobile","a":"app:go instances=3","db":"sql:postgresql"},"wires":["users>a:http","a>db:query"]},
+      "traffic": "lockers",
+      "result": {"p50":13.56,"p95":27.13,"p99":37.24,"errors":0,"rps":1198,"cost":470,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"a":{"busy":0.08508,"queue":0,"drops":0,"rps":1198,"cost":210},"db":{"busy":0.07756,"queue":0,"drops":0,"rps":1198,"cost":260}}}
+    },
+    "together": {
+      "design": {"parts":{"users":"client:mobile","a":"app:go instances=3","db":"sql:postgresql","book":"logs:elk"},"wires":["users>a:http","a>db:query","a>book:http"]},
+      "traffic": "lockers",
+      "result": {"p50":13.56,"p95":27.13,"p99":37.24,"errors":0,"rps":1198,"cost":620,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"a":{"busy":0.08508,"queue":0,"drops":0,"rps":1198,"cost":210},"db":{"busy":0.07756,"queue":0,"drops":0,"rps":1198,"cost":260},"book":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":150}}}
+    }
+  }
+}

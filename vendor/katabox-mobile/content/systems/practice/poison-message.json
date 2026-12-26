@@ -1,0 +1,27 @@
+{
+  "version": 1, "kind": "fix", "module": "services-that-talk",
+  "title": { "en": "The parcel that always comes back", "es": "El paquete que siempre vuelve" },
+  "line": { "en": "A few unreadable addresses hold up all the others", "es": "Unas direcciones ilegibles frenan a todas las demás" },
+  "given": { "5": "the slowest 5% of the good parcels", "21": "one try and up to 20 more" },
+  "facts": { "none": { "v": 0, "why": "counted by the run: it reports no message of this kind" } },
+  "ask": {
+    "scene": "loop",
+    "body": { "en": "A new scanner sends one parcel in ten without a readable address. No label can be printed, so it goes back in line, up to 20 times. Good parcels wait. What do you do?", "es": "Un escáner nuevo manda uno de cada diez paquetes sin dirección legible. No hay etiqueta posible y vuelve a la fila, hasta 20 veces. Los buenos esperan. ¿Qué haces?" },
+    "metrics": [{ "label": { "en": "Good: slowest 5%", "es": "Buenos: 5% lento" }, "from": "before.order.p95", "tone": "bad" }, { "label": { "en": "Gone, no trace", "es": "Sin rastro" }, "from": "before.lost", "tone": "bad" }, { "label": { "en": "Kept to look at", "es": "Para revisar" }, "from": "none", "tone": "note" }]
+  },
+  "options": [
+    { "t": { "en": "Add 2 more label printers", "es": "Añadir 2 impresoras más" }, "scene": "workers", "verdict": "helps",
+      "metrics": [{ "label": { "en": "Good: slowest 5%", "es": "Buenos: 5% lento" }, "from": "workers.order.p95", "tone": "ok" }, { "label": { "en": "Gone, no trace", "es": "Sin rastro" }, "from": "workers.lost", "tone": "bad" }, { "label": { "en": "Kept to look at", "es": "Para revisar" }, "from": "none", "tone": "note" }],
+      "after": { "en": "Good parcels move again. You now pay {workers.cost} a month instead of {before.cost}, so that machines can fail 21 times at the same address. Then the parcel vanishes.", "es": "Los buenos avanzan otra vez. Ahora pagas {workers.cost} al mes en vez de {before.cost} para fallar 21 veces con la misma dirección. Después el paquete desaparece." } },
+    { "t": { "en": "3 more tries, then onto a side shelf", "es": "3 intentos más y a un estante aparte" }, "scene": "shelf", "verdict": "fixed",
+      "metrics": [{ "label": { "en": "Good: slowest 5%", "es": "Buenos: 5% lento" }, "from": "shelf.order.p95", "tone": "ok" }, { "label": { "en": "Gone, no trace", "es": "Sin rastro" }, "from": "none", "tone": "ok" }, { "label": { "en": "Kept to look at", "es": "Para revisar" }, "from": "shelf.dead_lettered", "tone": "ok" }],
+      "after": { "en": "Three more tries are enough for a short hiccup. What still fails lies on the shelf, in a dead-letter queue. There somebody sees that all of it comes from one scanner.", "es": "Tres intentos más bastan para un tropiezo breve. Lo que aún falla queda en el estante, una cola de mensajes muertos. Allí se ve que todo viene de un escáner." } },
+    { "t": { "en": "A side shelf after all 20 tries", "es": "Un estante aparte tras los 20 intentos" }, "scene": "late", "verdict": "helps",
+      "metrics": [{ "label": { "en": "Good: slowest 5%", "es": "Buenos: 5% lento" }, "from": "late.order.p95", "tone": "bad" }, { "label": { "en": "Gone, no trace", "es": "Sin rastro" }, "from": "none", "tone": "ok" }, { "label": { "en": "Kept to look at", "es": "Para revisar" }, "from": "late.dead_lettered", "tone": "note" }],
+      "after": { "en": "Nothing vanishes any more, but the shelf fills only after all the tries. Until then every bad parcel goes round and round, and the good ones wait as long as before.", "es": "Ya no desaparece nada, pero el estante solo se llena tras todos los intentos. Hasta entonces cada paquete malo da vueltas, y los buenos esperan igual que antes." } },
+    { "t": { "en": "3 more tries, then throw it away", "es": "3 intentos más y tirarlo" }, "scene": "three", "verdict": "helps",
+      "metrics": [{ "label": { "en": "Good: slowest 5%", "es": "Buenos: 5% lento" }, "from": "three.order.p95", "tone": "ok" }, { "label": { "en": "Gone, no trace", "es": "Sin rastro" }, "from": "three.lost", "tone": "bad" }, { "label": { "en": "Kept to look at", "es": "Para revisar" }, "from": "none", "tone": "bad" }],
+      "after": { "en": "The printers have time for good parcels again. But {three.lost} parcels are gone in ten minutes, and nobody can say whose they were or which scanner is broken.", "es": "Las impresoras vuelven a tener tiempo para los buenos. Pero en diez minutos se pierden {three.lost} paquetes, y nadie sabe de quién eran ni qué escáner falla." } }
+  ],
+  "links": { "lessons": ["queues"], "parts": ["queue", "dlq", "worker"] }
+}

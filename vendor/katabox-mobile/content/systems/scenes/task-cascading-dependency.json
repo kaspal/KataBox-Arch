@@ -1,0 +1,173 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    0
+   ],
+   "people": 8,
+   "name": {
+    "en": "Shoppers",
+    "es": "Clientes"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.7,
+    0
+   ],
+   "name": {
+    "en": "Checkout",
+    "es": "Caja"
+   }
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    7.4,
+    0
+   ],
+   "name": {
+    "en": "Orders",
+    "es": "Pedidos"
+   }
+  },
+  "recs": {
+   "kind": "micro",
+   "at": [
+    3.7,
+    3.7
+   ],
+   "name": {
+    "en": "Matching socks",
+    "es": "Calcetines"
+   }
+  }
+ },
+ "wires": {
+  "users-app": [],
+  "app-db": [],
+  "app-recs": []
+ },
+ "states": {
+  "trouble": {
+   "parts": {
+    "app": "hot",
+    "recs": "hot"
+   },
+   "flows": [
+    "users-app 1500 fail",
+    "app-recs 300 ask slow"
+   ],
+   "queues": {
+    "app": 8
+   },
+   "calls": [
+    {
+     "at": "recs",
+     "t": {
+      "en": "not a word",
+      "es": "callado"
+     },
+     "c": "bad"
+    },
+    {
+     "at": "app",
+     "t": {
+      "en": "all are waiting",
+      "es": "todos esperan"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "recs": {
+   "parts": {
+    "app": "hot",
+    "recs": {
+     "mood": "hot",
+     "name": {
+      "en": "Many more socks",
+      "es": "Más calcetines"
+     }
+    }
+   },
+   "flows": [
+    "users-app 1500 fail",
+    "app-recs 300 ask slow"
+   ],
+   "queues": {
+    "app": 8
+   },
+   "calls": [
+    {
+     "at": "recs",
+     "t": {
+      "en": "still not a word",
+      "es": "siguen mudos"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "timeout": {
+   "parts": {
+    "recs": "faint",
+    "app": "new"
+   },
+   "wires": [
+    "users-app",
+    "app-db",
+    "app-recs dash"
+   ],
+   "flows": [
+    "users-app 1500",
+    "app-db 1500"
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "then without socks",
+      "es": "sin calcetines"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "servers": {
+   "parts": {
+    "app": {
+     "mood": "hot",
+     "name": {
+      "en": "8 servers",
+      "es": "8 servidores"
+     }
+    },
+    "recs": "hot"
+   },
+   "flows": [
+    "users-app 870 slow",
+    "users-app 630 fail",
+    "app-db 870",
+    "app-recs 300 ask slow",
+    "app-recs 800 fail"
+   ],
+   "queues": {
+    "app": 6
+   },
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "more who wait",
+      "es": "esperan más"
+     },
+     "c": "warn"
+    }
+   ]
+  }
+ }
+}

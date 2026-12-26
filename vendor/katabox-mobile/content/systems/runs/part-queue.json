@@ -1,0 +1,34 @@
+{
+  "about": "20,000 polling stations send their result within 10 s of closing time, 2,000 a second. Checking one takes 100 ms, and 64 can be checked at once. Without a queue the service that checks also answers the call. With one, the result is noted and 8 machines with 8 hands each take them from the line. It has room for 100,000, or in the last run for 5,000.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "direct": {"peak_rps":20,"duration_s":90,"traffic":{"spike":{"at":20,"x":100,"for":10}},"request_types":[{"id":"result","share":1,"route":["compute"]}]},
+    "line": {"peak_rps":20,"duration_s":90,"traffic":{"spike":{"at":20,"x":100,"for":10}},"request_types":[{"id":"result","share":1,"route":["compute","broker","worker"]}]},
+    "done": {"peak_rps":20,"duration_s":90,"traffic":{"spike":{"at":20,"x":100,"for":10}},"request_types":[{"id":"result","share":1,"route":["compute","broker","worker"],"measure":"completion"}]}
+  },
+  "runs": {
+    "direct": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=1 concurrency=64 service_ms=100"},"wires":["users>app:http"]},
+      "window": [20,30],
+      "traffic": "direct",
+      "result": {"p50":1037,"p95":1215,"p99":1315,"errors":0.6503,"rps":82.53,"cost":70,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.1552,"queue":512,"drops":13820,"rps":82.53,"cost":70}},"window":{"errors":0.7231,"p95":1264,"rps":1968,"parts":{"users":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.9985,"queue":512,"drops":13810}}}}
+    },
+    "answer": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=2","line":"queue:rabbitmq max_depth=100000","count":"worker:celery instances=8 concurrency=8 service_ms=100"},"wires":["users>app:http","app>line:publish","line>count:consume"]},
+      "window": [20,30],
+      "traffic": "line",
+      "result": {"p50":10.91,"p95":19.37,"p99":25.56,"errors":0,"rps":236,"cost":770,"done":{"p50":13080,"p95":25650,"p99":26680},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.01104,"queue":0,"drops":0,"rps":236,"cost":140},"line":{"busy":0,"queue":14320,"drops":0,"rps":236,"cost":70},"count":{"busy":0.4458,"queue":0,"drops":0,"rps":236,"cost":560}},"window":{"errors":0,"p95":19.76,"rps":1968,"parts":{"users":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.09202,"queue":0,"drops":0},"line":{"busy":0,"queue":14320,"drops":0},"count":{"busy":0.9978,"queue":0,"drops":0}}}}
+    },
+    "done": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=2","line":"queue:rabbitmq max_depth=100000","count":"worker:celery instances=8 concurrency=8 service_ms=100"},"wires":["users>app:http","app>line:publish","line>count:consume"]},
+      "traffic": "done",
+      "result": {"p50":13080,"p95":25650,"p99":26680,"errors":0,"rps":236,"cost":770,"done":{"p50":13080,"p95":25650,"p99":26680},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.01104,"queue":0,"drops":0,"rps":236,"cost":140},"line":{"busy":0,"queue":14320,"drops":0,"rps":236,"cost":70},"count":{"busy":0.4458,"queue":0,"drops":0,"rps":236,"cost":560}}}
+    },
+    "full": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=2","line":"queue:rabbitmq max_depth=5000","count":"worker:celery instances=8 concurrency=8 service_ms=100"},"wires":["users>app:http","app>line:publish","line>count:consume"]},
+      "window": [20,30],
+      "traffic": "done",
+      "result": {"p50":6164,"p95":9719,"p99":9719,"errors":0.4388,"rps":132.5,"cost":770,"done":{"p50":6164,"p95":9719,"p99":9719},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.01104,"queue":0,"drops":0,"rps":236,"cost":140},"line":{"busy":0,"queue":5000,"drops":9322,"rps":132.5,"cost":70},"count":{"busy":0.25,"queue":0,"drops":0,"rps":132.5,"cost":560}},"window":{"errors":0.4738,"p95":7366,"rps":1968,"parts":{"users":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.09202,"queue":0,"drops":0},"line":{"busy":0,"queue":5000,"drops":9315},"count":{"busy":0.9978,"queue":0,"drops":0}}}}
+    }
+  }
+}

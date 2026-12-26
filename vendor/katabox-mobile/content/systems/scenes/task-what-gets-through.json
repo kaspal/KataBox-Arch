@@ -1,0 +1,105 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    0
+   ],
+   "people": 6,
+   "name": {
+    "en": "Readers",
+    "es": "Lectores"
+   }
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.7,
+    0
+   ],
+   "name": {
+    "en": "Dictionary",
+    "es": "Diccionario"
+   }
+  },
+  "cache": {
+   "kind": "cache",
+   "at": [
+    7.4,
+    0
+   ]
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    3.7,
+    3.7
+   ],
+   "name": {
+    "en": "Words",
+    "es": "Palabras"
+   }
+  }
+ },
+ "wires": {
+  "users-app": [],
+  "app-cache": [],
+  "app-db": []
+ },
+ "states": {
+  "calm": {
+   "flows": [
+    "users-app 1000",
+    "app-cache 1000",
+    "app-db 40"
+   ]
+  },
+  "through": {
+   "flows": [
+    "users-app 1000",
+    "app-cache 1000",
+    "app-db 40"
+   ],
+   "calls": [
+    {
+     "at": "db",
+     "t": {
+      "en": "{$answer} a second",
+      "es": "{$answer} por s"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "empty": {
+   "flows": [
+    "users-app 1000",
+    "app-cache 1000 ask",
+    "app-db 1000"
+   ],
+   "parts": {
+    "cache": "empty",
+    "db": "hot"
+   },
+   "calls": [
+    {
+     "at": "cache",
+     "t": {
+      "en": "empty",
+      "es": "vacía"
+     },
+     "c": "note"
+    },
+    {
+     "at": "db",
+     "t": {
+      "en": "{$rps} a second",
+      "es": "{$rps} por s"
+     },
+     "c": "bad"
+    }
+   ]
+  }
+ }
+}

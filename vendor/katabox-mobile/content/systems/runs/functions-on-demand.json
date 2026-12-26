@@ -1,0 +1,50 @@
+{
+  "about": "A town's page that says if school is open. A quiet day has 1 visit a second. On a snowy morning 800 a second come from one second to the next, in a storm over the whole region 3,000. The page works 40 ms on an answer. It runs on 2 servers, or as a function: a copy needs 800 ms to start, helps one visitor at a time, and at most 1,000 copies may work at once. The busy page has 1,000 visits a second, day and night.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "quiet": {"peak_rps":1,"duration_s":60,"request_types":[{"id":"page","share":1,"route":["compute","datastore"]}]},
+    "snow": {"peak_rps":10,"duration_s":60,"traffic":{"steps":[[0,1],[20,80]]},"request_types":[{"id":"page","share":1,"route":["compute","datastore"]}]},
+    "storm": {"peak_rps":10,"duration_s":60,"traffic":{"steps":[[0,1],[20,300]]},"request_types":[{"id":"page","share":1,"route":["compute","datastore"]}]},
+    "busy": {"peak_rps":1000,"duration_s":60,"request_types":[{"id":"page","share":1,"route":["compute","datastore"]}]}
+  },
+  "runs": {
+    "server": {
+      "design": {"parts":{"parents":"client:web","fn":"app:nodejs instances=2 service_ms=40","db":"nosql:dynamodb"},"wires":["parents>fn:http","fn>db:query"]},
+      "traffic": "quiet",
+      "result": {"p50":50.12,"p95":122.2,"p99":208.5,"errors":0,"rps":1.05,"cost":140.3,"parts":{"parents":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"fn":{"busy":0.0004724,"queue":0,"drops":0,"rps":1.05,"cost":140},"db":{"busy":0.0001163,"queue":0,"drops":0,"rps":1.05,"cost":0.35}}}
+    },
+    "quiet": {
+      "design": {"parts":{"parents":"client:web","fn":"serverless:aws_lambda service_ms=40 cold_start_ms=800","db":"nosql:dynamodb"},"wires":["parents>fn:http","fn>db:query"]},
+      "traffic": "quiet",
+      "result": {"p50":51.12,"p95":817.7,"p99":850.8,"errors":0,"rps":1.05,"cost":1.37,"parts":{"parents":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"fn":{"busy":0.0001138,"queue":0,"drops":0,"rps":1.05,"cost":1.02},"db":{"busy":0.0001163,"queue":0,"drops":0,"rps":1.05,"cost":0.35}}}
+    },
+    "snow": {
+      "design": {"parts":{"parents":"client:web","fn":"serverless:aws_lambda service_ms=40 cold_start_ms=800","db":"nosql:dynamodb"},"wires":["parents>fn:http","fn>db:query"]},
+      "traffic": "snow",
+      "window": [20,21],
+      "result": {"p50":47.23,"p95":124.6,"p99":834.1,"errors":0,"rps":535.4,"cost":696.9,"parts":{"parents":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"fn":{"busy":0.03582,"queue":0,"drops":0,"rps":535.4,"cost":520.9},"db":{"busy":0.06081,"queue":1,"drops":0,"rps":535.4,"cost":176}},"window":{"errors":0,"p95":867.8,"rps":855,"parts":{"parents":{"busy":0,"queue":0,"drops":0},"fn":{"busy":0.3293,"queue":0,"drops":0},"db":{"busy":0.03849,"queue":0,"drops":0}}}}
+    },
+    "snowlater": {
+      "design": {"parts":{"parents":"client:web","fn":"serverless:aws_lambda service_ms=40 cold_start_ms=800","db":"nosql:dynamodb"},"wires":["parents>fn:http","fn>db:query"]},
+      "traffic": "snow",
+      "window": [23,40],
+      "result": {"p50":47.23,"p95":124.6,"p99":834.1,"errors":0,"rps":535.4,"cost":696.9,"parts":{"parents":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"fn":{"busy":0.03582,"queue":0,"drops":0,"rps":535.4,"cost":520.9},"db":{"busy":0.06081,"queue":1,"drops":0,"rps":535.4,"cost":176}},"window":{"errors":0,"p95":122.2,"rps":785.6,"parts":{"parents":{"busy":0,"queue":0,"drops":0},"fn":{"busy":0.04145,"queue":0,"drops":0},"db":{"busy":0.0892,"queue":0,"drops":0}}}}
+    },
+    "storm": {
+      "design": {"parts":{"parents":"client:web","fn":"serverless:aws_lambda service_ms=40 cold_start_ms=800","db":"nosql:dynamodb"},"wires":["parents>fn:http","fn>db:query"]},
+      "traffic": "storm",
+      "window": [20,22],
+      "result": {"p50":46.3,"p95":117.4,"p99":239.6,"errors":0.01132,"rps":1981,"cost":2578,"parts":{"parents":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"fn":{"busy":0.1175,"queue":16,"drops":1361,"rps":1981,"cost":1927},"db":{"busy":0.2252,"queue":11,"drops":0,"rps":1981,"cost":651}},"window":{"errors":0.2312,"p95":867.8,"rps":3022,"parts":{"parents":{"busy":0,"queue":0,"drops":0},"fn":{"busy":0.5147,"queue":16,"drops":1361},"db":{"busy":0.2542,"queue":11,"drops":0}}}}
+    },
+    "busy": {
+      "design": {"parts":{"parents":"client:web","fn":"serverless:aws_lambda service_ms=40 cold_start_ms=800","db":"nosql:dynamodb"},"wires":["parents>fn:http","fn>db:query"]},
+      "traffic": "busy",
+      "result": {"p50":47.23,"p95":122.2,"p99":834.1,"errors":0,"rps":996.3,"cost":1297,"parts":{"parents":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"fn":{"busy":0.0643,"queue":0,"drops":0,"rps":996.3,"cost":969.4},"db":{"busy":0.1133,"queue":1,"drops":0,"rps":996.3,"cost":327.5}}}
+    },
+    "busyserver": {
+      "design": {"parts":{"parents":"client:web","fn":"app:nodejs instances=2 service_ms=40","db":"nosql:dynamodb"},"wires":["parents>fn:http","fn>db:query"]},
+      "traffic": "busy",
+      "result": {"p50":46.3,"p95":112.9,"p99":164.4,"errors":0,"rps":996.3,"cost":467.5,"parts":{"parents":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"fn":{"busy":0.4097,"queue":0,"drops":0,"rps":996.3,"cost":140},"db":{"busy":0.1133,"queue":0,"drops":0,"rps":996.3,"cost":327.5}}}
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "parts": {
+    "others": { "kind": "client", "at": [0, 0], "name": { "en": "Nine teams", "es": "Nueve equipos" } },
+    "rome": { "kind": "client", "gl": "browser", "at": [0, 3.8], "name": { "en": "Team Rome", "es": "Equipo Roma" } },
+    "door": { "kind": "gateway", "at": [3.8, 0], "name": { "en": "Shared door", "es": "Puerta común" } },
+    "jar": { "kind": "queue", "f": "yellow", "at": [7.6, 0], "name": { "en": "This minute", "es": "Este minuto" }, "tap": false },
+    "model": { "kind": "infer", "at": [3.8, 4.6], "name": { "en": "Provider", "es": "Proveedor" } },
+    "night": { "kind": "queue", "at": [0, 8.2], "name": { "en": "For tonight", "es": "De noche" } }
+  },
+  "wires": { "others-door": [], "rome-door": [[1.9, 3.8], [1.9, 0]], "door-jar": [], "door-model": [], "rome-night": [], "night-model": [[3.8, 8.2]] },
+  "states": {
+    "calm": { "show": ["others", "rome", "door", "jar", "model"], "parts": { "jar": { "items": 4 } }, "flows": ["others-door 7.4", "rome-door 0.6", "door-model 8"], "calls": [{ "at": "jar", "t": { "en": "{calmused} used", "es": "{calmused} usado" }, "c": "ok" }] },
+    "flood": { "show": ["others", "rome", "door", "jar", "model"], "parts": { "jar": { "items": 0 }, "rome": "hot" }, "flows": ["others-door 7.4 ask", "others-door 3 fail back", "rome-door 32 ask fast", "door-model 17 fail", "door-model 22"], "calls": [{ "at": "rome", "t": { "en": "gone wild", "es": "sin freno" }, "c": "bad" }, { "at": "jar", "t": { "en": "nothing left", "es": "no queda nada" }, "c": "bad" }] },
+    "count": { "show": ["others", "rome", "door", "jar", "model"], "parts": { "jar": { "items": 1 } }, "flows": ["others-door 7.4", "rome-door 0.6 ask big", "door-model 7.4", "door-model 0.6 copy big"], "calls": [{ "at": "rome", "t": { "en": "1 whole book", "es": "1 tomo entero" }, "c": "warn" }] },
+    "again": { "show": ["others", "rome", "door", "jar", "model"], "parts": { "jar": { "items": 1, "name": { "en": "Rome's share", "es": "Parte de Roma" } } }, "flows": ["rome-door 32 ask fast"], "calls": [{ "at": "jar", "t": { "en": "650 a second", "es": "650 por segundo" }, "c": "note" }] },
+    "share": { "show": ["others", "rome", "door", "jar", "model"], "parts": { "jar": { "items": 0, "name": { "en": "Rome's share", "es": "Parte de Roma" } } }, "flows": ["others-door 7.4", "rome-door 30 fail fast", "door-model 10"], "calls": [{ "at": "jar", "t": { "en": "empty for Rome", "es": "vacía para Roma" }, "c": "warn" }] },
+    "august": { "show": ["others", "rome", "door", "jar", "model"], "parts": { "jar": { "items": 0, "name": { "en": "Rome's share", "es": "Parte de Roma" } }, "others": { "people": 1 } }, "flows": ["others-door 1.6", "rome-door 30 fail fast", "door-model 4"], "calls": [{ "at": "model", "t": { "en": "{augustused} used", "es": "{augustused} usado" }, "c": "warn" }] },
+    "night": { "show": ["others", "rome", "door", "model", "night"], "wires": ["others-door", "rome-door dim", "door-model", "rome-night", "night-model"], "parts": { "night": { "mood": "new", "items": 6 } }, "flows": ["others-door 7.4", "door-model 7.4", "rome-night 30 copy", "night-model 8 copy slow"], "calls": [{ "at": "night", "t": { "en": "half price", "es": "a mitad de precio" }, "c": "ok" }] },
+    "month": { "show": ["others", "rome", "door", "jar", "model"], "parts": { "jar": { "items": 4, "name": { "en": "Rome's month", "es": "El mes de Roma" } } }, "flows": ["others-door 7.4", "rome-door 1.4", "door-model 8.8"], "calls": [{ "at": "jar", "t": { "en": "half gone: tell us", "es": "va la mitad: aviso" }, "c": "note" }] }
+  }
+}

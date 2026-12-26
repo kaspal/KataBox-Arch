@@ -1,0 +1,24 @@
+{
+  "parts": {
+    "players": { "kind": "client", "at": [0, 3.7], "name": { "en": "Players", "es": "Jugadores" } },
+    "app": { "kind": "app", "at": [3.7, 3.7], "name": { "en": "Rules app", "es": "App de reglas" } },
+    "chat": { "kind": "infer", "at": [3.7, 7.4], "name": { "en": "Model", "es": "Modelo" } },
+    "books": { "kind": "object", "gl": "notes", "at": [0, 0], "name": { "en": "Rulebooks", "es": "Reglamentos" } },
+    "embed": { "kind": "infer", "gl": "sliders", "at": [3.7, 0], "name": { "en": "Text to numbers", "es": "A números" } },
+    "vec": { "kind": "vector", "at": [7.4, 3.7], "name": { "en": "Passages", "es": "Trozos" } },
+    "v1": { "kind": "vector", "at": [7.4, 2.1], "name": { "en": "One half", "es": "Una mitad" } },
+    "v2": { "kind": "vector", "at": [7.4, 5.3], "name": { "en": "Other half", "es": "Otra mitad" } }
+  },
+  "wires": { "players-app": [], "app-chat": [], "books-app": [[3.7, 0]], "books-embed": [], "embed-vec": [[7.4, 0]], "app-embed": [], "app-vec": [], "app-v1": [[5.4, 3.7], [5.4, 2.1]], "app-v2": [[5.4, 3.7], [5.4, 5.3]] },
+  "states": {
+    "guess": { "show": ["players", "app", "chat"], "flows": [{ "trip": ["players", "app", "chat", "app", "players"], "stay": { "chat": 1.1 } }], "calls": [{ "at": "players", "t": { "en": "sheep for wood?", "es": "¿oveja por leña?" }, "c": "note" }, { "at": "chat", "t": { "en": "sounds certain", "es": "suena segura" }, "c": "warn" }] },
+    "book": { "show": ["players", "app", "chat", "books"], "wires": ["players-app", "app-chat", "books-app"], "parts": { "chat": "hot" }, "flows": ["players-app 150", "books-app 150 copy big", "app-chat 150 copy big slow"], "queues": { "chat": 6 }, "calls": [{ "at": "chat", "t": { "en": "reading, reading", "es": "leyendo, leyendo" }, "c": "bad" }] },
+    "cut": { "show": ["players", "app", "chat", "books", "embed", "vec"], "wires": ["players-app dim", "app-chat dim", "books-embed", "embed-vec"], "parts": { "players": "faint", "app": "faint", "chat": "faint", "embed": "new", "vec": "new" }, "flows": ["books-embed 100 copy", "embed-vec 100 copy violet"], "calls": [{ "at": "books", "t": { "en": "cut in passages", "es": "en fragmentos" }, "c": "note" }] },
+    "ask": { "show": ["players", "app", "chat", "embed", "vec"], "wires": ["players-app", "app-chat dim", "app-embed", "app-vec"], "parts": { "chat": "faint" }, "flows": [{ "trip": ["players", "app", "embed", "app"], "stay": { "embed": 0.8 }, "oneway": true }], "calls": [{ "at": "players", "t": { "en": "sheep for wood?", "es": "¿oveja por leña?" }, "c": "note" }] },
+    "near": { "show": ["players", "app", "chat", "embed", "vec"], "wires": ["players-app", "app-chat dim", "app-embed dim", "app-vec"], "parts": { "chat": "faint", "embed": "faint" }, "flows": [{ "trip": ["app", "vec", "app"], "stay": { "vec": 0.9 }, "rest": 0.7 }], "calls": [{ "at": "vec", "t": { "en": "“swap animals”", "es": "«canjear animales»" }, "c": "ok" }] },
+    "answer": { "show": ["players", "app", "chat", "embed", "vec"], "wires": ["players-app", "app-chat", "app-embed", "app-vec"], "flows": [{ "trip": ["players", "app", "embed", "app", "vec", "app", "chat", "app", "players"], "stay": { "embed": 0.3, "vec": 0.3, "chat": 1.6 } }], "calls": [{ "at": "chat", "t": { "en": "“see page 9”", "es": "«ver página 9»" }, "c": "ok" }] },
+    "night": { "show": ["players", "app", "chat", "embed", "vec"], "wires": ["players-app", "app-chat", "app-embed", "app-vec"], "parts": { "players": { "people": 9 }, "vec": "hot" }, "flows": ["players-app 300", "app-embed 300", "app-vec 110 fail", "app-vec 190", "app-chat 190"], "queues": { "vec": 8 }, "calls": [{ "at": "vec", "t": { "en": "16 at a time", "es": "16 a la vez" }, "c": "bad" }] },
+    "halves": { "show": ["players", "app", "chat", "embed", "v1", "v2"], "wires": ["players-app", "app-chat", "app-embed", "app-v1", "app-v2"], "parts": { "players": { "people": 9 } }, "flows": ["players-app 300", "app-embed 300", "app-v1 300", "app-v2 300", "app-chat 300"] },
+    "wrong": { "show": ["players", "app", "chat", "embed", "vec"], "wires": ["players-app", "app-chat", "app-embed dim", "app-vec"], "parts": { "embed": "faint" }, "flows": [{ "trip": ["players", "app", "vec", "app", "chat", "app", "players"], "stay": { "vec": 0.5, "chat": 0.9 } }], "calls": [{ "at": "vec", "t": { "en": "an old edition", "es": "edición antigua" }, "c": "bad" }, { "at": "chat", "t": { "en": "sounds certain", "es": "suena segura" }, "c": "warn" }] }
+  }
+}

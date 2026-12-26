@@ -1,0 +1,25 @@
+{
+  "about": "A city marathon with 20,000 runners. A phone photo has 3 MB; the phones send 10 megabits a second (our assumption), so one photo keeps a server's slot for 2.4 s. Two servers with 64 slots each, 128 together. Quiet: 40 photos and 60 questions for a finishing time a second. Rush: 52 photos and 78 questions a second. In the simulation the slow phone is a call that takes 2.4 s. With a pass the server is asked twice for each photo, once for the pass and once when the photo has arrived; the photo itself never touches it.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "finish": {"peak_rps":130,"duration_s":60,"request_types":[{"id":"photo","share":0.4,"route":["compute","service","datastore:write"],"key_space":100000},{"id":"time","share":0.6,"route":["compute","datastore"],"key_space":100000}]},
+    "passes": {"peak_rps":182,"duration_s":60,"request_types":[{"id":"pass","share":0.5714,"route":["compute","datastore:write"],"key_space":100000},{"id":"time","share":0.4286,"route":["compute","datastore"],"key_space":100000}]}
+  },
+  "runs": {
+    "quiet": {
+      "design": {"parts":{"client":"client:web","app":"app:go instances=2","road":"micro:generic service_ms=2400 concurrency=4096 instances=4","db":"sql:postgresql"},"wires":["client>app:http","app>road:http","app>db:query"]},
+      "traffic": {"use":"finish","peak_rps":100},
+      "result": {"p50":18.62,"p95":3757,"p99":4671,"errors":0.04578,"rps":94.13,"cost":680,"types":{"photo":{"p50":2245,"p95":4402,"p99":4860,"errors":0.1161,"requests":2334},"time":{"p50":13.84,"p95":26.07,"p99":35.09,"errors":0,"requests":3585}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.806,"queue":2,"drops":0,"rps":98.65,"cost":140},"road":{"busy":0.006692,"queue":0,"drops":0,"rps":38.9,"cost":280},"db":{"busy":0.006059,"queue":0,"drops":0,"rps":94.18,"cost":260}}}
+    },
+    "rush": {
+      "design": {"parts":{"client":"client:web","app":"app:go instances=2","road":"micro:generic service_ms=2400 concurrency=4096 instances=4","db":"sql:postgresql"},"wires":["client>app:http","app>road:http","app>db:query"]},
+      "traffic": "finish",
+      "result": {"p50":1315,"p95":4231,"p99":4860,"errors":0.07807,"rps":118.7,"cost":680,"types":{"photo":{"p50":3082,"p95":4765,"p99":4957,"errors":0.1965,"requests":3068},"time":{"p50":1101,"p95":1511,"p99":1635,"errors":0,"requests":4656}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.9747,"queue":213,"drops":0,"rps":128.7,"cost":140},"road":{"busy":0.008478,"queue":0,"drops":0,"rps":51.13,"cost":280},"db":{"busy":0.007514,"queue":0,"drops":0,"rps":118.7,"cost":260}}}
+    },
+    "direct": {
+      "design": {"parts":{"client":"client:web","app":"app:go instances=2","db":"sql:postgresql"},"wires":["client>app:http","app>db:query"]},
+      "traffic": "passes",
+      "result": {"p50":13.56,"p95":27.13,"p99":36.51,"errors":0,"rps":179.6,"cost":400,"types":{"pass":{"p50":13.56,"p95":27.13,"p99":35.79,"errors":0,"requests":6119},"time":{"p50":13.84,"p95":27.13,"p99":37.98,"errors":0,"requests":4657}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.01913,"queue":0,"drops":0,"rps":179.6,"cost":140},"db":{"busy":0.01169,"queue":0,"drops":0,"rps":179.6,"cost":260}}}
+    }
+  }
+}

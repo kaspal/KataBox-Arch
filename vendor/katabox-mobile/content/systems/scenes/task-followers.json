@@ -1,0 +1,99 @@
+{
+ "parts": {
+  "club": {
+   "kind": "client",
+   "at": [
+    0,
+    0
+   ],
+   "people": 1,
+   "name": {
+    "en": "The club",
+    "es": "El club"
+   }
+  },
+  "copy": {
+   "kind": "worker",
+   "at": [
+    3.7,
+    0
+   ],
+   "name": {
+    "en": "Copier",
+    "es": "Copiador"
+   }
+  },
+  "box": {
+   "kind": "nosql",
+   "at": [
+    7.4,
+    0
+   ],
+   "name": {
+    "en": "Inboxes",
+    "es": "Buzones"
+   }
+  },
+  "fans": {
+   "kind": "client",
+   "at": [
+    7.4,
+    3.7
+   ],
+   "people": 9,
+   "name": {
+    "en": "Followers",
+    "es": "Seguidores"
+   }
+  }
+ },
+ "wires": {
+  "club-copy": [],
+  "copy-box": [],
+  "box-fans": []
+ },
+ "states": {
+  "post": {
+   "flows": [
+    {
+     "trip": [
+      "club",
+      "copy"
+     ],
+     "oneway": true
+    }
+   ]
+  },
+  "copies": {
+   "flows": [
+    "copy-box 100 copy"
+   ],
+   "calls": [
+    {
+     "at": "copy",
+     "t": {
+      "en": "{$fans} copies",
+      "es": "{$fans} copias"
+     },
+     "c": "note"
+    }
+   ]
+  },
+  "last": {
+   "flows": [
+    "copy-box 100 copy",
+    "box-fans 60 copy"
+   ],
+   "calls": [
+    {
+     "at": "box",
+     "t": {
+      "en": "after {$answer}",
+      "es": "tras {$answer}"
+     },
+     "c": "warn"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "parts": {
+  "users": {"kind":"client","at":[0,3.6],"name":{"en":"Viewers","es":"Público"}},
+  "lb": {"kind":"lb","at":[3.6,3.6]},
+  "b": {"kind":"app","at":[7.2,3.6],"name":{"en":"Server","es":"Servidor"}},
+  "db": {"kind":"sql","at":[7.2,0],"name":{"en":"List","es":"Lista"}},
+  "copy": {"kind":"sql","at":[10.8,0],"name":{"en":"Copy","es":"Copia"}},
+  "queue": {"kind":"queue","at":[10.8,3.6],"name":{"en":"Jobs","es":"Tareas"}},
+  "make": {"kind":"worker","at":[10.8,7.2],"name":{"en":"Worker","es":"Worker"}},
+  "films": {"kind":"object","at":[7.2,7.2],"name":{"en":"Films","es":"Vídeos"}},
+  "cdn": {"kind":"cdn","at":[3.6,7.2]}
+ },
+ "wires": {"users-b":[],"users-lb":[],"lb-b":[],"b-db":[],"db-copy":[],"b-queue":[],"queue-make":[],"make-films":[],"users-films":[[0,7.2]],"users-cdn":[[0,7.2]],"cdn-films":[]},
+ "states": {
+  "one": {"show":["users","b"],"parts":{"users":{"people":2},"b":{"name":{"en":"One machine","es":"Una máquina"}}},"wires":["users-b"],"flows":["users-b 1"]},
+  "stored": {"show":["users","b","db","films"],"parts":{"users":{"people":3}},"wires":["users-b","b-db","users-films"],"flows":["users-b 0.4","b-db 0.4","users-films 17"]},
+  "sizes": {"show":["users","b","db","films","queue","make"],"parts":{"users":{"people":5}},"wires":["users-b","b-db","users-films","b-queue","queue-make","make-films"],"flows":["users-b 3.5","b-db 3.5","users-films 174","b-queue 0.12 copy","queue-make 0.12 copy","make-films 0.12 copy"]},
+  "near": {"show":["users","b","db","films","queue","make","cdn"],"parts":{"users":{"people":7},"make":{"name":{"en":"4 workers","es":"4 workers"}}},"wires":["users-b","b-db","users-cdn","cdn-films","b-queue","queue-make","make-films"],"flows":["users-b 35","b-db 35","users-cdn 1740","cdn-films 29","b-queue 1.2 copy","queue-make 1.2 copy","make-films 1.2 copy"]},
+  "many": {"show":["users","lb","b","db","copy","films","queue","make","cdn"],"parts":{"users":{"people":9},"b":{"name":{"en":"App ×2","es":"App ×2"}},"make":{"name":{"en":"24 workers","es":"24 workers"}}},"wires":["users-lb","lb-b","b-db","db-copy","users-cdn","cdn-films","b-queue","queue-make","make-films"],"flows":["users-lb 370","lb-b 370","b-db 370","db-copy 12 copy","users-cdn 17400","cdn-films 14","b-queue 12 copy","queue-make 12 copy","make-films 12 copy"]}
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "kind": "finish",
+ "module": "services-that-talk",
+ "title": {
+  "en": "Is the lift open?",
+  "es": "¿Está abierto el telesilla?"
+ },
+ "line": {
+  "en": "{=40000|exact} phones ask the same thing all day",
+  "es": "{=40000|exact} móviles preguntan lo mismo todo el día"
+ },
+ "given": {
+  "40000": "in the runs' input"
+ },
+ "notes": "Cards: the two servers and the line server at list prices.",
+ "ask": {
+  "scene": "ask",
+  "body": {
+   "en": "{=40000|exact} skiers have the app open. Each phone asks every 2 s if a lift has changed. Nearly always the answer is no. What do you put there instead?",
+   "es": "{=40000|exact} esquiadores tienen la app abierta. Cada móvil pregunta cada 2 s si algo ha cambiado, y casi siempre es que no. ¿Qué pones ahí?"
+  },
+  "metrics": [
+   "ask.errors bad",
+   "ask.p50 warn",
+   "ask.cost note"
+  ]
+ },
+ "options": [
+  {
+   "part": "ws",
+   "scene": "ws",
+   "verdict": "fits",
+   "metrics": [
+    "ws.errors ok",
+    "ws.p50 ok",
+    "ws.cost note"
+   ],
+   "after": {
+    "en": "Each phone keeps one line open and says nothing. When a lift stops, the news goes out to all of them at once.",
+    "es": "Cada móvil deja una línea abierta y no dice nada. Cuando un telesilla para, la noticia sale para todos a la vez."
+   }
+  },
+  {
+   "part": "lb",
+   "scene": "lb",
+   "verdict": "same",
+   "metrics": [
+    "lb.errors bad",
+    "lb.p50 warn",
+    "lb.cost note"
+   ],
+   "after": {
+    "en": "It deals the questions out fairly, but there are as many as before, and the same two servers have to answer.",
+    "es": "Reparte bien las preguntas, pero son las mismas de antes, y responden los mismos dos servidores."
+   }
+  },
+  {
+   "part": "app",
+   "t": {
+    "en": "Two more servers",
+    "es": "Dos servidores más"
+   },
+   "scene": "more",
+   "verdict": "costs",
+   "metrics": [
+    "more.errors ok",
+    "more.p50 ok",
+    "more.cost warn"
+   ],
+   "after": {
+    "en": "With twice the servers every question gets its answer. You pay to say “no change” {=20000|exact} times a second.",
+    "es": "Con el doble de servidores, cada pregunta tiene respuesta. Pagas por decir «sin cambios» {=20000|exact} veces por segundo."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "live-updates",
+   "load-balancing"
+  ],
+  "practice": [
+   "open-lines",
+   "reconnect-storm"
+  ],
+  "parts": [
+   "ws",
+   "lb",
+   "app"
+  ],
+  "guides": [
+   "polling-or-open-line"
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+  "about": "A water company turns a year of meter readings into bills. 9,600 s of work for one hand, cut into 400 pieces; a machine has 4 hands. 1 machine or 6. In the last run the pieces are uneven: one housing company owns whole streets. How long the job ran stands under jobs, in seconds.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "even": {"peak_rps":1,"duration_s":3600,"request_types":[{"id":"home","share":1,"route":["compute"]},{"id":"bill","share":0,"kind":"job","route":["datastore:object","datastore:write:warehouse"],"job":{"work_units":9600,"tasks":400,"skew":0,"starts":[0]}}]},
+    "uneven": {"peak_rps":1,"duration_s":3600,"request_types":[{"id":"home","share":1,"route":["compute"]},{"id":"bill","share":0,"kind":"job","route":["datastore:object","datastore:write:warehouse"],"job":{"work_units":9600,"tasks":400,"skew":1,"starts":[0]}}]}
+  },
+  "runs": {
+    "one": {
+      "design": {"parts":{"client":"client:web","app":"app:go instances=1","night":"batch:spark_emr instances=1","files":"object:s3","bills":"warehouse:snowflake"},"wires":["client>app:http","night>files:query","night>bills:query"]},
+      "traffic": "even",
+      "result": {"p50":6.391,"p95":14.98,"p99":21.39,"errors":0,"rps":1.008,"cost":1269,"done":{"p50":1244000,"p95":2344000,"p99":2438000},"jobs":[2484],"types":{"home":{"p50":6.391,"p95":14.98,"p99":21.39,"errors":0,"requests":3628},"bill":{"p50":0,"p95":0,"p99":0,"errors":0,"requests":400}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.00009432,"queue":0,"drops":0,"rps":1.008,"cost":70},"night":{"busy":0.6878,"queue":396,"drops":0,"rps":0.1111,"cost":175},"files":{"busy":0.00000639,"queue":0,"drops":0,"rps":0.1111,"cost":0.12},"bills":{"busy":0.004592,"queue":0,"drops":0,"rps":0.1111,"cost":1024}}}
+    },
+    "six": {
+      "design": {"parts":{"client":"client:web","app":"app:go instances=1","night":"batch:spark_emr instances=6","files":"object:s3","bills":"warehouse:snowflake"},"wires":["client>app:http","night>files:query","night>bills:query"]},
+      "traffic": "even",
+      "result": {"p50":6.391,"p95":14.98,"p99":21.39,"errors":0,"rps":1.008,"cost":1312,"done":{"p50":217700,"p95":402200,"p99":418500},"jobs":[426.1],"types":{"home":{"p50":6.391,"p95":14.98,"p99":21.39,"errors":0,"requests":3628},"bill":{"p50":0,"p95":0,"p99":0,"errors":0,"requests":400}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.00009432,"queue":0,"drops":0,"rps":1.008,"cost":70},"night":{"busy":0.1146,"queue":376,"drops":0,"rps":0.1111,"cost":1050},"files":{"busy":0.00000639,"queue":0,"drops":0,"rps":0.1111,"cost":0.12},"bills":{"busy":0.004592,"queue":0,"drops":0,"rps":0.1111,"cost":191.8}}}
+    },
+    "giant": {
+      "design": {"parts":{"client":"client:web","app":"app:go instances=1","night":"batch:spark_emr instances=6","files":"object:s3","bills":"warehouse:snowflake"},"wires":["client>app:http","night>files:query","night>bills:query"]},
+      "traffic": "uneven",
+      "result": {"p50":6.391,"p95":14.98,"p99":21.39,"errors":0,"rps":1.008,"cost":1423,"done":{"p50":132700,"p95":270700,"p99":471300},"jobs":[1456],"types":{"home":{"p50":6.391,"p95":14.98,"p99":21.39,"errors":0,"requests":3628},"bill":{"p50":0,"p95":0,"p99":0,"errors":0,"requests":400}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.00009432,"queue":0,"drops":0,"rps":1.008,"cost":70},"night":{"busy":0.1135,"queue":376,"drops":0,"rps":0.1111,"cost":1050},"files":{"busy":0.00000639,"queue":0,"drops":0,"rps":0.1111,"cost":0.12},"bills":{"busy":0.004592,"queue":0,"drops":0,"rps":0.1111,"cost":302.5}}}
+    }
+  }
+}

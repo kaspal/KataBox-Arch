@@ -94,6 +94,27 @@ export function useDecideFlows() {
   return useQuery({ queryKey: ["decide"], queryFn: api.decideFlows, staleTime: Infinity });
 }
 
+/** Lessons and practice are content: once read, they stay. */
+export function useLessonIndex() {
+  return useQuery({ queryKey: ["lesson-index"], queryFn: api.lessonIndex, staleTime: Infinity });
+}
+
+export function useLessonCovers(list: string) {
+  return useQuery({ queryKey: ["lesson-covers", list], queryFn: () => api.lessonCovers(list), staleTime: Infinity });
+}
+
+export function useLesson(id: string) {
+  return useQuery({ queryKey: ["lesson", id], queryFn: () => api.lesson(id), staleTime: Infinity });
+}
+
+export function useLessonTask(id: string) {
+  return useQuery({ queryKey: ["lesson-task", id], queryFn: () => api.lessonTask(id), staleTime: Infinity });
+}
+
+export function useBlueprint(id: string) {
+  return useQuery({ queryKey: ["blueprint", id], queryFn: () => api.blueprint(id), staleTime: Infinity });
+}
+
 export function useGlossary() {
   return useQuery({ queryKey: ["glossary"], queryFn: api.glossary, staleTime: Infinity });
 }

@@ -1,0 +1,375 @@
+{
+ "version": 1,
+ "title": {
+  "en": "A library of paper folding",
+  "es": "Una videoteca de papiroflexia"
+ },
+ "line": {
+  "en": "Short films: how to fold a crane, a boat, a frog",
+  "es": "Vídeos cortos: cómo doblar una grulla, un barco, una rana"
+ },
+ "facts": {
+  "piece": {
+   "arch": "content/estimation/video-streaming.toml",
+   "quote": "segment_mb = 2 }",
+   "v": 2000000,
+   "as": "bytes"
+  },
+  "out": {
+   "arch": "docs/calibration.md",
+   "quote": "| `object.cost.meter.gb_out` | 0.09 |",
+   "v": 0.09,
+   "as": "usd"
+  },
+  "near": {
+   "arch": "docs/calibration.md",
+   "quote": "| `cdn.cost.meter.gb_out` | 0.085 |",
+   "v": 0.085,
+   "as": "usd"
+  },
+  "send1": {
+   "sum": "100 * 50 * num.seconds-per-month / num.seconds-per-day * piece / 1000000000 * out",
+   "as": "usd"
+  },
+  "send2": {
+   "sum": "10000 * 50 * num.seconds-per-month / num.seconds-per-day * piece / 1000000000 * out",
+   "as": "usd"
+  },
+  "send3": {
+   "sum": "100000 * 50 * num.seconds-per-month / num.seconds-per-day * piece / 1000000000 * out",
+   "as": "usd"
+  },
+  "send4": {
+   "sum": "1000000 * 50 * num.seconds-per-month / num.seconds-per-day * piece / 1000000000 * near",
+   "as": "usd"
+  },
+  "send5": {
+   "sum": "10000000 * 50 * num.seconds-per-month / num.seconds-per-day * piece / 1000000000 * near",
+   "as": "usd"
+  },
+  "all1": {
+   "sum": "s1.cost + send1",
+   "as": "usd"
+  },
+  "all2": {
+   "sum": "s2.cost + send2",
+   "as": "usd"
+  },
+  "all3": {
+   "sum": "s3.cost + send3",
+   "as": "usd"
+  },
+  "all4": {
+   "sum": "s4.cost + send4",
+   "as": "usd"
+  },
+  "all5": {
+   "sum": "s5.cost + send5",
+   "as": "usd"
+  },
+  "films": {
+   "sum": "10000 / 500",
+   "as": "n"
+  },
+  "disk": {
+   "sum": "films * 5 * 10 * piece * 365",
+   "as": "bytes"
+  },
+  "steady": {
+   "sum": "piece * 8 / 6 / 1000000",
+   "as": "n"
+  },
+  "jobs": {
+   "sum": "3 * 6",
+   "as": "n"
+  },
+  "share": {
+   "sum": "send5 / all5",
+   "as": "pct"
+  },
+  "third": {
+   "sum": "send5 / 3",
+   "as": "usd"
+  }
+ },
+ "given": {
+  "4": "workers in the run s4; machines of size 3: server, database, queue, worker",
+  "7": "server, database, queue, 4 workers",
+  "24": "workers in the run s5",
+  "30": "balancer, 2 servers, 2 databases, queue, 24 workers"
+ },
+ "notes": "Cost a month = the run's cost (machines, requests to the storage and the CDN, with the busiest hour's traffic all month) + the films sent on average days at Arch's price for a GB. These are list prices for the first 10 TB; large customers pay less. The simulator itself does not know how large a piece is.",
+ "sizes": [
+  {
+   "at": "100",
+   "scene": "one",
+   "title": {
+    "en": "The films live on one disk",
+    "es": "Los vídeos viven en un disco"
+   },
+   "body": {
+    "en": "A hundred people learn to fold paper cranes. One machine keeps the films and sends them in pieces of 6 s, {piece} each. It has time to spare.",
+    "es": "Cien personas aprenden a doblar grullas de papel. Una máquina guarda los vídeos y los envía en trozos de 6 s, de {piece} cada uno. Le sobra tiempo."
+   },
+   "tip": {
+    "en": "Look at the bill already: {send1} of the {all1} are for sending. That part will grow.",
+    "es": "Mira ya la factura: {send1} de los {all1} son por enviar. Esa parte crecerá."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Pieces, peak",
+      "es": "Trozos, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "10 / min",
+      "es": "10 / min"
+     },
+     "source": "sum: 100 people x 50 pieces x 3 / 1440 minutes"
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "1",
+      "es": "1"
+     },
+     "source": "counted in the design: one server"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "all1",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "at": "10K",
+   "scene": "stored",
+   "title": {
+    "en": "The disk fills up",
+    "es": "El disco se llena"
+   },
+   "body": {
+    "en": "One machine could still send it all. But {films} new films a day are {disk} in a year. So films go to a storage that has room, and phones fetch them there. The server keeps the list.",
+    "es": "Una máquina aún podría enviarlo todo. Pero {films} vídeos nuevos al día son {disk} al año. Van a un almacén con sitio, y los móviles los piden allí. El servidor lleva la lista."
+   },
+   "tip": {
+    "en": "Do not let films pass through your server. At 100,000 people it would lose {onebox3.errors} of the pieces.",
+    "es": "Que los vídeos no pasen por tu servidor. Con 100 000 personas perdería el {onebox3.errors} de los trozos."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Pieces, peak",
+      "es": "Trozos, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s2.films.rps} / s",
+      "es": "{s2.films.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "2",
+      "es": "2"
+     },
+     "source": "counted in the design: server, database; storage is rented"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "all2",
+     "tone": "note"
+    }
+   ],
+   "why": "The old machine is a third busy with sending. The reason is its disk, which fills up."
+  },
+  {
+   "at": "100K",
+   "scene": "sizes",
+   "title": {
+    "en": "The frog that stops at every fold",
+    "es": "La rana que se para en cada pliegue"
+   },
+   "body": {
+    "en": "The storage keeps up easily. But a film as uploaded needs {steady} Mbit a second, and some phones get less. So a worker makes smaller sizes: {jobs} jobs for each film.",
+    "es": "El almacén puede de sobra. Pero un vídeo tal como se sube pide {steady} Mbit por segundo, y algunos móviles reciben menos. Un worker hace tamaños menores: {jobs} tareas por vídeo."
+   },
+   "tip": {
+    "en": "What can wait: copies near the viewers. A piece comes in {s3.piece.p50}, and players load ahead.",
+    "es": "Lo que puede esperar: copias cerca del público. Un trozo llega en {s3.piece.p50}."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Pieces, peak",
+      "es": "Trozos, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s3.films.rps} / s",
+      "es": "{s3.films.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "4",
+      "es": "4"
+     },
+     "source": "counted in the design: server, database, queue, worker; storage is rented"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "all3",
+     "tone": "note"
+    }
+   ],
+   "why": "The storage carries this traffic. The reason is that one large size does not reach phones with a thin connection."
+  },
+  {
+   "at": "1M",
+   "scene": "near",
+   "title": {
+    "en": "One worker cannot keep up",
+    "es": "Un solo worker no da abasto"
+   },
+   "body": {
+    "en": "The worker is {old4.make.busy} busy, and new films wait longer and longer. Now there are four. And a CDN keeps the pieces near the viewers: {s4.piece.p50} instead of {old4.piece.p50}.",
+    "es": "El worker está ocupado al {old4.make.busy} y los vídeos nuevos esperan cada vez más. Ahora hay cuatro. Y una CDN tiene los trozos cerca del público: {s4.piece.p50} en vez de {old4.piece.p50}."
+   },
+   "tip": {
+    "en": "The storage hardly notices the viewers now: it sends {s4.films.rps} pieces a second, not {s4.cdn.rps}.",
+    "es": "El almacén casi no nota al público: envía {s4.films.rps} trozos por segundo, no {s4.cdn.rps}."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Pieces, peak",
+      "es": "Trozos, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s4.cdn.rps} / s",
+      "es": "{s4.cdn.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "7",
+      "es": "7"
+     },
+     "source": "counted in the design: server, database, queue, 4 workers; storage and CDN are rented"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "all4",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "at": "10M",
+   "scene": "many",
+   "title": {
+    "en": "The bill is for sending",
+    "es": "La factura es por enviar"
+   },
+   "body": {
+    "en": "New films were stuck again, so 24 workers make the sizes. A second server and a copy of the list stand by. But at list prices {share} of the bill is for sending the films.",
+    "es": "Los vídeos nuevos se atascaban otra vez: ahora hay 24 workers. Hay otro servidor y una copia de la lista. Pero, a precio de lista, el {share} de la factura es por enviar vídeos."
+   },
+   "tip": {
+    "en": "Saving on machines hardly helps. Films one third smaller save {third} a month.",
+    "es": "Ahorrar en máquinas apenas ayuda. Con vídeos un tercio más pequeños ahorras {third} al mes."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Pieces, peak",
+      "es": "Trozos, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s5.cdn.rps} / s",
+      "es": "{s5.cdn.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "30",
+      "es": "30"
+     },
+     "source": "counted in the design: balancer, 2 servers, 2 databases, queue, 24 workers; storage and CDN are rented"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "all5",
+     "tone": "note"
+    }
+   ]
+  }
+ ],
+ "links": {
+  "lessons": [
+   "video-library",
+   "files-and-objects",
+   "closer-to-people"
+  ],
+  "practice": [
+   "cdn-on-api",
+   "bandwidth-at-peak",
+   "storage-a-year"
+  ],
+  "parts": [
+   "cdn",
+   "object",
+   "worker"
+  ],
+  "guides": [
+   "cache-or-cdn"
+  ],
+  "topics": [
+   "huffman-coding"
+  ]
+ }
+}

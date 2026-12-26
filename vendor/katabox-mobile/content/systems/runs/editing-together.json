@@ -1,0 +1,23 @@
+{
+  "about": "Arch's case of an editor for shared texts at a school: 6000 messages a second, 9 of 10 are edits, the rest saves the text. At second 20 of a minute a server dies: in one design the only one, in the other one of two.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "day": {
+      "design": "samples/editing-together/reference",
+      "traffic": "problems/collab-docs#normal",
+      "result": {"p50":16.21,"p95":28.79,"p99":37.24,"errors":0,"rps":6005,"cost":1001,"done":{"p50":16.53,"p95":28.22,"p99":36.51},"types":{"op":{"p50":16.53,"p95":28.22,"p99":36.51,"errors":0,"requests":324300},"snapshot":{"p50":15.58,"p95":31.16,"p99":42.78,"errors":0,"requests":35940}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001339,"queue":0,"drops":0,"rps":6005,"cost":25},"sync_a":{"busy":0.2759,"queue":0,"drops":0,"rps":8408,"cost":210},"sync_b":{"busy":0.2759,"queue":0,"drops":0,"rps":8408,"cost":210},"bus":{"busy":0,"queue":0,"drops":0,"rps":5406,"cost":36},"db":{"busy":0.04748,"queue":0,"drops":0,"rps":599,"cost":260},"db_r":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":260}}}
+    },
+    "one": {
+      "design": "samples/editing-together/naive",
+      "window": [25,60],
+      "traffic": "problems/collab-docs#sync-dies",
+      "result": {"p50":14.68,"p95":26.59,"p99":35.09,"errors":0.6663,"rps":2006,"cost":531,"retried":48,"done":{"p50":14.39,"p95":26.07,"p99":34.4},"types":{"op":{"p50":14.39,"p95":26.07,"p99":34.4,"errors":0.667,"requests":324700},"snapshot":{"p50":15.58,"p95":30.55,"p99":42.78,"errors":0.6604,"requests":35940}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001341,"queue":0,"drops":0,"rps":6011,"cost":25},"sync":{"busy":0.1281,"queue":0,"drops":0,"rps":3809,"cost":210},"bus":{"busy":0,"queue":48,"drops":0,"rps":1802,"cost":36},"db":{"busy":0.01618,"queue":0,"drops":0,"rps":203.4,"cost":260}},"window":{"errors":1,"p95":0,"rps":6003,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0001339,"queue":0,"drops":0},"sync":{"busy":0,"queue":0,"drops":0},"bus":{"busy":0,"queue":0,"drops":0},"db":{"busy":0,"queue":0,"drops":0}}}}
+    },
+    "two": {
+      "design": "samples/editing-together/reference",
+      "window": [25,60],
+      "traffic": "problems/collab-docs#sync-dies",
+      "result": {"p50":1017,"p95":1017,"p99":1037,"errors":0.01711,"rps":5908,"cost":1001,"retried":211000,"done":{"p50":1017,"p95":1017,"p99":1037},"types":{"op":{"p50":1017,"p95":1017,"p99":1037,"errors":0.01713,"requests":324700},"snapshot":{"p50":15.89,"p95":30.55,"p99":42.78,"errors":0.01686,"requests":35940}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0001341,"queue":0,"drops":0,"rps":6011,"cost":25},"sync_a":{"busy":0.09188,"queue":0,"drops":0,"rps":2805,"cost":210},"sync_b":{"busy":0.4691,"queue":0,"drops":0,"rps":13740,"cost":210},"bus":{"busy":0,"queue":1.2,"drops":0,"rps":5319,"cost":36},"db":{"busy":0.04693,"queue":0,"drops":0,"rps":588.9,"cost":260},"db_r":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":260}},"window":{"errors":0,"p95":1037,"rps":6003,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.0001339,"queue":0,"drops":0},"sync_a":{"busy":0,"queue":0,"drops":0},"sync_b":{"busy":0.5851,"queue":0,"drops":0},"bus":{"busy":0,"queue":1.2,"drops":0},"db":{"busy":0.04753,"queue":0,"drops":0},"db_r":{"busy":0,"queue":0,"drops":0}}}}
+    }
+  }
+}

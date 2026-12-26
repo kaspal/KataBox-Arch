@@ -522,6 +522,44 @@ async fn decide_flows(state: State<'_, AppState>) -> Res<Vec<ka_core::decide::De
     state.app()?.decide_flows().await
 }
 
+/// Every lesson, practice task and blueprint by name (ADR 0040).
+#[tauri::command]
+#[specta::specta]
+async fn lesson_index(state: State<'_, AppState>) -> Res<ka_core::lessons::LessonIndex> {
+    state.app()?.lesson_index().await
+}
+
+/// The small pictures of a module's lessons, of all `modules`, or of `fix`, `weak`, `finish`, `grow`.
+#[tauri::command]
+#[specta::specta]
+async fn lesson_covers(
+    state: State<'_, AppState>,
+    list: String,
+) -> Res<Vec<ka_core::lessons::Cover>> {
+    state.app()?.lesson_covers(&list).await
+}
+
+/// One lesson with its scene, quiz and cheat sheet.
+#[tauri::command]
+#[specta::specta]
+async fn lesson(state: State<'_, AppState>, id: String) -> Res<ka_core::lessons::Lesson> {
+    state.app()?.lesson(&id).await
+}
+
+/// One practice task.
+#[tauri::command]
+#[specta::specta]
+async fn lesson_task(state: State<'_, AppState>, id: String) -> Res<ka_core::lessons::Task> {
+    state.app()?.lesson_task(&id).await
+}
+
+/// One system at five sizes.
+#[tauri::command]
+#[specta::specta]
+async fn blueprint(state: State<'_, AppState>, id: String) -> Res<ka_core::lessons::Blueprint> {
+    state.app()?.blueprint(&id).await
+}
+
 /// The glossary.
 #[tauri::command]
 #[specta::specta]
@@ -2011,6 +2049,11 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         lesson_verify,
         lesson_load,
         decide_flows,
+        lesson_index,
+        lesson_covers,
+        lesson,
+        lesson_task,
+        blueprint,
         glossary,
         numbers,
         drills,

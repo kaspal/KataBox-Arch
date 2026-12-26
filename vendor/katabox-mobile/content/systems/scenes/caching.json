@@ -1,0 +1,19 @@
+{
+  "parts": {
+    "users": {"kind": "client", "at": [0, 3.2]},
+    "app": {"kind": "app", "at": [3.8, 3.2], "name": {"en": "App servers", "es": "Servidores"}},
+    "cache": {"kind": "cache", "at": [3.8, 0]},
+    "db": {"kind": "sql", "at": [7.6, 3.2], "name": { "en": "Database", "es": "Datos" }}
+  },
+  "wires": {"users-app": [], "app-cache": [], "app-db": []},
+  "states": {
+    "pages": {"show": ["users", "app", "db"], "parts": {"db": "hot", "users": {"people": 9}}, "flows": ["users-app 1950", "app-db 1947 slow"], "queues": {"db": 6}, "calls": [{"at": "db", "t": {"en": "every page", "es": "cada página"}, "c": "warn"}]},
+    "line": {"show": ["users", "app", "db"], "parts": {"db": "hot", "users": {"people": 9}}, "flows": ["users-app 1950", "app-db 1947 slow"], "queues": {"db": 11}, "calls": [{"at": "db", "t": {"en": "{before.db.busy} busy", "es": "al {before.db.busy}"}, "c": "bad"}]},
+    "cold": {"parts": {"cache": "empty"}, "flows": ["users-app 1950 ask"]},
+    "miss": {"parts": {"cache": "empty"}, "flows": [{"trip": ["users", "app", "cache", "app", "db", "app", "users"], "stay": {"app": 0.15, "cache": 0.7, "db": 1.1}}], "calls": [{"at": "cache", "t": {"en": "empty: a miss", "es": "vacía: fallo"}, "c": "warn"}]},
+    "hits": {"parts": {"users": {"people": 9}}, "flows": ["users-app 1950", "app-cache 1908", "app-db 82"], "calls": [{"at": "cache", "t": {"en": "{hits} stop here", "es": "{hits} acaba aquí"}, "c": "ok"}, {"at": "db", "t": {"en": "{full.db.busy} busy", "es": "al {full.db.busy}"}, "c": "ok"}]},
+    "old": {"parts": {"users": {"people": 9}}, "flows": ["users-app 1950 ask", "users-app 1950 answer back yellow", "app-cache 1908 ask", "app-cache 1908 answer back yellow", "app-db 39 copy"], "calls": [{"at": "cache", "t": {"en": "price 20", "es": "precio 20"}, "c": "warn"}, {"at": "db", "t": {"en": "price 25", "es": "vale 25"}, "c": "note"}]},
+    "short": {"parts": {"users": {"people": 9}}, "flows": ["users-app 1950", "app-cache 1908", "app-db 623"], "calls": [{"at": "cache", "t": {"en": "10 s, then gone", "es": "10 s y fuera"}, "c": "note"}, {"at": "db", "t": {"en": "{short.db.busy} busy", "es": "al {short.db.busy}"}, "c": "note"}]},
+    "rush": {"parts": {"cache": "empty", "db": "hot", "users": {"people": 9}}, "flows": ["users-app 6000", "app-cache 5890 ask", "app-db 5890 slow"], "queues": {"db": 12}, "calls": [{"at": "cache", "t": {"en": "restarted, empty", "es": "reiniciada, vacía"}, "c": "warn"}, {"at": "db", "t": {"en": "{flushed.window.db.busy} busy", "es": "al {flushed.window.db.busy}"}, "c": "bad"}]}
+  }
+}

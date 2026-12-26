@@ -1,0 +1,25 @@
+{
+  "about": "Mountain huts take bookings on one site, 2,500 requests a second on 3 servers. At second 20 an update makes the database 40 ms slower for 30 s.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "huts": {"peak_rps":2500,"duration_s":60,"request_types":[{"id":"page","share":1,"route":["compute","datastore"]}]}
+  },
+  "runs": {
+    "blind": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=3","db":"sql:postgresql"},"wires":["users>app:http","app>db:query"]},
+      "traffic": "huts",
+      "result": {"p50":13.56,"p95":27.13,"p99":37.24,"errors":0,"rps":2498,"cost":470,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.1771,"queue":0,"drops":0,"rps":2498,"cost":210},"db":{"busy":0.1613,"queue":0,"drops":0,"rps":2498,"cost":260}}}
+    },
+    "seen": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=3","db":"sql:postgresql","watch":"metrics:prometheus_grafana"},"wires":["users>app:http","app>db:query","app>watch:http"]},
+      "traffic": "huts",
+      "result": {"p50":13.56,"p95":27.13,"p99":37.24,"errors":0,"rps":2498,"cost":570,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.1771,"queue":0,"drops":0,"rps":2498,"cost":210},"db":{"busy":0.1613,"queue":0,"drops":0,"rps":2498,"cost":260},"watch":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":100}}}
+    },
+    "slow": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=3","db":"sql:postgresql","watch":"metrics:prometheus_grafana"},"wires":["users>app:http","app>db:query","app>watch:http"]},
+      "window": [22,50],
+      "traffic": {"use":"huts","chaos":[{"latency":{"id":"db","at":20,"for":30,"add_ms":40}}]},
+      "result": {"p50":26.59,"p95":801.7,"p99":817.7,"errors":0.0593,"rps":2350,"cost":570,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.5896,"queue":1536,"drops":8889,"rps":2350,"cost":210},"db":{"busy":0.5823,"queue":90,"drops":0,"rps":2350,"cost":260},"watch":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":100}},"window":{"errors":0.1285,"p95":817.7,"rps":2509,"parts":{"users":{"busy":0,"queue":0,"drops":0},"app":{"busy":1,"queue":1536,"drops":8889},"db":{"busy":1,"queue":90,"drops":0},"watch":{"busy":0,"queue":0,"drops":0}}}}
+    }
+  }
+}

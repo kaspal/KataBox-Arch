@@ -1,0 +1,293 @@
+{
+ "version": 1,
+ "title": {
+  "en": "Paying at the market",
+  "es": "Pagar en el mercado"
+ },
+ "line": {
+  "en": "Your phone pays for the cheese, and no payment gets lost",
+  "es": "Pagas el queso con el móvil, y ningún pago se pierde"
+ },
+ "given": {
+  "4": "servers in the run s5",
+  "6": "balancer, 2 servers, 3 databases",
+  "8": "balancer, 2 servers, 3 databases, stream, adder",
+  "12": "adders in the run s5",
+  "20": "times the looks when the market closes, as in the run close4; also million payments a day at the last size, 10 million people x 2",
+  "27": "balancer, 4 servers, 3 databases for each of 3 parts, stream, 12 adders"
+ },
+ "notes": "The simulator did not report a lost payment without the second confirmation (the gap is a blink), so the text gives the reason for it in words and no number.",
+ "sizes": [
+  {
+   "at": "100",
+   "scene": "one",
+   "title": {
+    "en": "One line for each payment",
+    "es": "Una línea por cada pago"
+   },
+   "body": {
+    "en": "Lena buys cheese with her phone. The machine writes one line: from Lena, to the cheese stall, 6 coins. The stall's phone shows its total. One machine is enough; speed can wait.",
+    "es": "Lena compra queso con el móvil. La máquina apunta una línea: de Lena, al puesto de quesos, 6 monedas. El móvil del puesto muestra su total. Basta una máquina; la velocidad puede esperar."
+   },
+   "tip": {
+    "en": "Never change an old line. If something was wrong, add a new line that puts it right.",
+    "es": "No cambies nunca una línea vieja. Si algo estaba mal, añade otra que lo corrija."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "3 / min",
+      "es": "3 / min"
+     },
+     "source": "sum: 100 people x 2 payments x 10 / 1440 minutes, and as many looks"
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "1",
+      "es": "1"
+     },
+     "source": "counted in the design: one server"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s1.cost",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "at": "10K",
+   "scene": "two",
+   "title": {
+    "en": "Did it work? Better press again",
+    "es": "¿Ha ido bien? Pulso otra vez"
+   },
+   "body": {
+    "en": "The machine is almost idle. But Lena's phone lost the signal, she pressed Pay again, and paid twice. A database now takes each payment number only once, however often it arrives.",
+    "es": "La máquina casi no trabaja. Pero Lena perdió la señal, pulsó Pagar otra vez y pagó doble. Ahora una base de datos acepta cada número de pago una sola vez."
+   },
+   "tip": {
+    "en": "The phone must make the number before it sends. A new number for each try helps nobody.",
+    "es": "El número lo pone el móvil antes de enviar. Con otro número en cada intento no sirve de nada."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s2.rps} / s",
+      "es": "{s2.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "2",
+      "es": "2"
+     },
+     "source": "counted in the design: server, database"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s2.cost",
+     "tone": "note"
+    }
+   ],
+   "why": "One machine is under 1% busy. The reason is that a payment sent twice must count once, which a database with unique payment numbers makes sure of."
+  },
+  {
+   "at": "100K",
+   "scene": "three",
+   "title": {
+    "en": "“Paid” must survive a broken disk",
+    "es": "«Pagado» debe durar"
+   },
+   "body": {
+    "en": "When the only database dies, {dead3.window.errors} of requests fail, and its lines are gone. Now there are three. The phone says “paid” only when two of them have the line. If one dies, others know it.",
+    "es": "Si muere la única base, falla el {dead3.window.errors} y sus líneas se pierden. Ahora hay tres. El móvil dice «pagado» solo cuando dos tienen la línea. Si muere una, otra la sabe."
+   },
+   "tip": {
+    "en": "With only two, one broken database would stop all payments: nobody is left to confirm.",
+    "es": "Con solo dos, una base rota pararía todos los pagos: no queda quien confirme."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s3.rps} / s",
+      "es": "{s3.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "6",
+      "es": "6"
+     },
+     "source": "counted in the design: balancer, 2 servers, 3 databases"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s3.cost",
+     "tone": "note"
+    }
+   ],
+   "why": "The old design holds the traffic. It fails for good when its database dies (run dead3); with three the payments go on (kept3)."
+  },
+  {
+   "at": "1M",
+   "scene": "sums",
+   "title": {
+    "en": "Closing time: how much did I earn?",
+    "es": "Hora de cerrar: ¿cuánto he ganado?"
+   },
+   "body": {
+    "en": "At two o'clock all stalls look 20 times as often, and {close4.errors} of requests fail: each look adds up the lines again. Now an adder follows the lines and keeps a total for each stall.",
+    "es": "A las dos todos los puestos miran 20 veces más, y falla el {close4.errors}: cada mirada vuelve a sumar las líneas. Ahora un sumador sigue las líneas y lleva un total por puesto."
+   },
+   "tip": {
+    "en": "The lines are the truth, the totals only a summary. If they differ, add up the lines again.",
+    "es": "La verdad son las líneas; el total es un resumen. Si no cuadran, vuelve a sumar las líneas."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s4.rps} / s",
+      "es": "{s4.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "8",
+      "es": "8"
+     },
+     "source": "counted in the design: balancer, 2 servers, 3 databases, stream, adder; the list of totals is rented"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s4.cost",
+     "tone": "note"
+    }
+   ],
+   "why": "In the morning the old design holds. It fails when the market closes and all stalls look at their totals (run close4); the new one does not (kept4)."
+  },
+  {
+   "at": "10M",
+   "scene": "parts",
+   "title": {
+    "en": "The cheese is paid, the total is old",
+    "es": "El queso está pagado, el total no"
+   },
+   "body": {
+    "en": "Paying works, but one adder cannot follow: a payment shows up in the total after {old5.pay.p50}, and later each minute. Twelve adders need {s5.pay.p50}. The lines, 20 million more a day, are split into 3 parts.",
+    "es": "Pagar funciona, pero un sumador no da abasto: un pago tarda {old5.pay.p50} en verse en el total, y cada minuto más. Doce tardan {s5.pay.p50}. Las líneas, 20 millones más al día, van en 3 partes."
+   },
+   "tip": {
+    "en": "Each night, compare the totals with the lines. A mistake of one coin is still a mistake.",
+    "es": "Compara cada noche los totales con las líneas. Una moneda de diferencia también es un error."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s5.rps} / s",
+      "es": "{s5.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "27",
+      "es": "27"
+     },
+     "source": "counted in the design: balancer, 4 servers, 3 databases for each of 3 parts, stream, 12 adders; the list of totals is rented"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s5.cost",
+     "tone": "note"
+    }
+   ]
+  }
+ ],
+ "links": {
+  "lessons": [
+   "moving-money",
+   "agreeing",
+   "streams-and-topics"
+  ],
+  "practice": [
+   "split-brain",
+   "single-primary"
+  ],
+  "parts": [
+   "sql",
+   "stream",
+   "nosql"
+  ],
+  "guides": [
+   "strong-or-eventual"
+  ],
+  "topics": [
+   "prefix-sums"
+  ]
+ }
+}

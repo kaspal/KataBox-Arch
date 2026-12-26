@@ -1,0 +1,19 @@
+{
+  "about": "The gates of a metro report every passenger: 800 a second. A program counts how full each station is, 10 ms for each. 12 copies of it run. The log has 4 lanes, or 12.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "gates": {"peak_rps":800,"duration_s":60,"request_types":[{"id":"gate","share":1,"route":["compute","broker","worker"],"key_space":3000,"measure":"completion"}]}
+  },
+  "runs": {
+    "four": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=1","log":"stream:kafka partitions=4","read":"worker:celery instances=12 concurrency=1 service_ms=10"},"wires":["users>app:http","app>log:publish","log>read:consume"]},
+      "traffic": "gates",
+      "result": {"p50":37360,"p95":54430,"p99":55520,"errors":0,"rps":800.4,"cost":1063,"done":{"p50":37360,"p95":54430,"p99":55520},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.07452,"queue":0,"drops":0,"rps":800.4,"cost":70},"log":{"busy":0,"queue":29870,"drops":0,"rps":800.4,"cost":153},"read":{"busy":0.3333,"queue":0,"drops":0,"rps":455.5,"cost":840}}}
+    },
+    "twelve": {
+      "design": {"parts":{"users":"client:web","app":"app:go instances=1","log":"stream:kafka partitions=12","read":"worker:celery instances=12 concurrency=1 service_ms=10"},"wires":["users>app:http","app>log:publish","log>read:consume"]},
+      "traffic": "gates",
+      "result": {"p50":22.7,"p95":46.3,"p99":64.83,"errors":0,"rps":800.4,"cost":1063,"done":{"p50":22.7,"p95":46.3,"p99":64.83},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.07452,"queue":0,"drops":0,"rps":800.4,"cost":70},"log":{"busy":0,"queue":50,"drops":0,"rps":800.4,"cost":153},"read":{"busy":0.8765,"queue":0,"drops":0,"rps":800.4,"cost":840}}}
+    }
+  }
+}

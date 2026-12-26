@@ -1,0 +1,35 @@
+{
+  "about": "20,000 pages a second offer an empty place, and in the evening 40,000. The bidders answer in about 30 ms, the slowest 1% in 90 ms. One day a bidder needs 80 ms more for half a minute. A server holds 256 auctions at once: 4 servers hold 1,024 and 8 hold 2,048. With a limit, an auction closes after 70 ms.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "calm": {
+      "design": "samples/bidding-in-100-ms/naive",
+      "traffic": "problems/rtb#normal",
+      "result": {"p50":41.11,"p95":75.96,"p99":102.2,"errors":0,"rps":20010,"cost":500.2,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.001118,"queue":0,"drops":0,"rps":20010,"cost":25},"app":{"busy":0.7966,"queue":16,"drops":0,"rps":20010,"cost":280},"profiles":{"busy":0.2213,"queue":28,"drops":0,"rps":20010,"cost":195.2}}}
+    },
+    "slow": {
+      "design": "samples/bidding-in-100-ms/naive",
+      "traffic": "problems/rtb#slow-bidder",
+      "window": [25,45],
+      "result": {"p50":53.19,"p95":1101,"p99":1123,"errors":0.2826,"rps":14400,"cost":500.2,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00112,"queue":0,"drops":0,"rps":20070,"cost":25},"app":{"busy":0.9048,"queue":8192,"drops":340400,"rps":14400,"cost":280},"profiles":{"busy":0.1591,"queue":24,"drops":0,"rps":14400,"cost":195.2}},"window":{"errors":0.5771,"p95":1123,"rps":20040,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.001116,"queue":0,"drops":0},"app":{"busy":1,"queue":8192,"drops":231300},"profiles":{"busy":0.09343,"queue":12,"drops":0}}}}
+    },
+    "twice": {
+      "design": "samples/bidding-in-100-ms/servers",
+      "traffic": "problems/rtb#slow-bidder",
+      "window": [25,45],
+      "result": {"p50":77.48,"p95":1101,"p99":1123,"errors":0.06434,"rps":18780,"cost":780.2,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00112,"queue":0,"drops":0,"rps":20070,"cost":25},"app":{"busy":0.705,"queue":16380,"drops":77480,"rps":18780,"cost":560},"profiles":{"busy":0.2075,"queue":36,"drops":0,"rps":18780,"cost":195.2}},"window":{"errors":0.1535,"p95":1123,"rps":20040,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.001116,"queue":0,"drops":0},"app":{"busy":1,"queue":16380,"drops":61450},"profiles":{"busy":0.1869,"queue":20,"drops":0}}}}
+    },
+    "limit": {
+      "design": "samples/bidding-in-100-ms/reference",
+      "traffic": "problems/rtb#slow-bidder",
+      "window": [25,45],
+      "result": {"p50":75.96,"p95":85.55,"p99":92.6,"errors":0,"rps":20070,"cost":780.2,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00112,"queue":0,"drops":0,"rps":20070,"cost":25},"app":{"busy":0.5751,"queue":0,"drops":0,"rps":20070,"cost":560},"profiles":{"busy":0.2218,"queue":24,"drops":0,"rps":20070,"cost":195.2}},"window":{"errors":0,"p95":89,"rps":20040,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.001116,"queue":0,"drops":0},"app":{"busy":0.7556,"queue":0,"drops":0},"profiles":{"busy":0.2208,"queue":20,"drops":0}}}}
+    },
+    "evening": {
+      "design": "samples/bidding-in-100-ms/reference",
+      "traffic": "problems/rtb#prime-time",
+      "window": [20,40],
+      "result": {"p50":41.11,"p95":75.96,"p99":82.22,"errors":0,"rps":30090,"cost":780.2,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.001681,"queue":0,"drops":0,"rps":30090,"cost":25},"app":{"busy":0.5904,"queue":0,"drops":0,"rps":30090,"cost":560},"profiles":{"busy":0.3328,"queue":40,"drops":0,"rps":30090,"cost":195.2}},"window":{"errors":0,"p95":77.48,"rps":40120,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.002242,"queue":0,"drops":0},"app":{"busy":0.7876,"queue":0,"drops":0},"profiles":{"busy":0.4443,"queue":40,"drops":0}}}}
+    }
+  }
+}

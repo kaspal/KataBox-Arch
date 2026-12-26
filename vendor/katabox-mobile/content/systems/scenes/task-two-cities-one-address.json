@@ -1,0 +1,345 @@
+{
+ "parts": {
+  "lima": {
+   "kind": "client",
+   "at": [
+    0,
+    0
+   ],
+   "people": 5,
+   "name": {
+    "en": "In Lima",
+    "es": "En Lima"
+   }
+  },
+  "madrid": {
+   "kind": "client",
+   "at": [
+    0,
+    7.6
+   ],
+   "people": 5,
+   "name": {
+    "en": "In Madrid",
+    "es": "En Madrid"
+   }
+  },
+  "sl": {
+   "kind": "app",
+   "at": [
+    7.6,
+    0
+   ],
+   "name": {
+    "en": "Lima shop",
+    "es": "Tienda de Lima"
+   }
+  },
+  "sm": {
+   "kind": "app",
+   "at": [
+    7.6,
+    7.6
+   ],
+   "name": {
+    "en": "Madrid shop",
+    "es": "Tienda de Madrid"
+   }
+  },
+  "gap": {
+   "kind": "slot",
+   "at": [
+    3.8,
+    3.8
+   ],
+   "tap": false,
+   "name": {
+    "en": "Empty place",
+    "es": "Hueco"
+   }
+  },
+  "dns": {
+   "kind": "dns",
+   "at": [
+    3.8,
+    3.8
+   ]
+  },
+  "lb": {
+   "kind": "lb",
+   "at": [
+    3.8,
+    3.8
+   ],
+   "name": {
+    "en": "Balancer",
+    "es": "Reparto"
+   }
+  },
+  "cdn": {
+   "kind": "cdn",
+   "at": [
+    3.8,
+    3.8
+   ]
+  }
+ },
+ "wires": {
+  "lima-sl": [],
+  "madrid-sm": [],
+  "lima-gap": [
+   [
+    0,
+    3.8
+   ]
+  ],
+  "madrid-gap": [
+   [
+    0,
+    3.8
+   ]
+  ],
+  "gap-sl": [
+   [
+    7.6,
+    3.8
+   ]
+  ],
+  "gap-sm": [
+   [
+    7.6,
+    3.8
+   ]
+  ],
+  "lima-dns": [
+   [
+    0,
+    3.8
+   ]
+  ],
+  "madrid-dns": [
+   [
+    0,
+    3.8
+   ]
+  ],
+  "dns-sl": [
+   [
+    7.6,
+    3.8
+   ]
+  ],
+  "dns-sm": [
+   [
+    7.6,
+    3.8
+   ]
+  ],
+  "lima-lb": [
+   [
+    0,
+    3.8
+   ]
+  ],
+  "madrid-lb": [
+   [
+    0,
+    3.8
+   ]
+  ],
+  "lb-sl": [
+   [
+    7.6,
+    3.8
+   ]
+  ],
+  "lb-sm": [
+   [
+    7.6,
+    3.8
+   ]
+  ],
+  "lima-cdn": [
+   [
+    0,
+    3.8
+   ]
+  ],
+  "madrid-cdn": [
+   [
+    0,
+    3.8
+   ]
+  ],
+  "cdn-sl": [
+   [
+    7.6,
+    3.8
+   ]
+  ],
+  "cdn-sm": [
+   [
+    7.6,
+    3.8
+   ]
+  ]
+ },
+ "states": {
+  "ask": {
+   "show": [
+    "lima",
+    "madrid",
+    "sl",
+    "sm",
+    "gap"
+   ],
+   "wires": [
+    "lima-gap",
+    "madrid-gap",
+    "gap-sm"
+   ],
+   "flows": [
+    "lima-gap 100 slow",
+    "madrid-gap 100",
+    "gap-sm 200"
+   ],
+   "parts": {
+    "sl": "faint"
+   },
+   "calls": [
+    {
+     "at": "sl",
+     "t": {
+      "en": "nobody comes",
+      "es": "no viene nadie"
+     },
+     "c": "bad"
+    },
+    {
+     "at": "lima",
+     "t": {
+      "en": "so slow",
+      "es": "qué lento"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "dns": {
+   "show": [
+    "lima",
+    "madrid",
+    "sl",
+    "sm",
+    "dns"
+   ],
+   "wires": [
+    "lima-sl",
+    "madrid-sm",
+    "lima-dns dash",
+    "madrid-dns dash"
+   ],
+   "parts": {
+    "dns": "new"
+   },
+   "flows": [
+    "lima-sl 100",
+    "madrid-sm 100",
+    "lima-dns 5",
+    "madrid-dns 5"
+   ],
+   "calls": [
+    {
+     "at": "dns",
+     "t": {
+      "en": "go to the nearest",
+      "es": "ve al más cercano"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "lb": {
+   "show": [
+    "lima",
+    "madrid",
+    "sl",
+    "sm",
+    "lb"
+   ],
+   "wires": [
+    "lima-lb",
+    "madrid-lb",
+    "lb-sm"
+   ],
+   "parts": {
+    "lb": "new",
+    "sl": "faint"
+   },
+   "flows": [
+    "lima-lb 100 slow",
+    "madrid-lb 100",
+    "lb-sm 200"
+   ],
+   "calls": [
+    {
+     "at": "lb",
+     "t": {
+      "en": "I am in Madrid",
+      "es": "estoy en Madrid"
+     },
+     "c": "warn"
+    },
+    {
+     "at": "lima",
+     "t": {
+      "en": "so slow",
+      "es": "qué lento"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "cdn": {
+   "show": [
+    "lima",
+    "madrid",
+    "sl",
+    "sm",
+    "cdn"
+   ],
+   "wires": [
+    "lima-cdn",
+    "madrid-cdn",
+    "cdn-sm"
+   ],
+   "parts": {
+    "cdn": "new",
+    "sl": "faint"
+   },
+   "flows": [
+    "lima-cdn 100",
+    "madrid-cdn 100",
+    "cdn-sm 80 slow"
+   ],
+   "calls": [
+    {
+     "at": "cdn",
+     "t": {
+      "en": "I have the covers",
+      "es": "tengo las portadas"
+     },
+     "c": "ok"
+    },
+    {
+     "at": "sl",
+     "t": {
+      "en": "still nobody",
+      "es": "sigue sin nadie"
+     },
+     "c": "warn"
+    }
+   ]
+  }
+ }
+}

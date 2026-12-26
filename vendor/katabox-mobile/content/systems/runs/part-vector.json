@@ -1,0 +1,24 @@
+{
+  "about": "A shop with 5 million wallpaper patterns. Take a photo of your grandmother's wall and find the 50 most alike. 600 searches a second, on a holiday 1,800. The patterns lie on one machine, or on two with half each. How the photo becomes numbers is not measured.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "like": {"peak_rps":600,"duration_s":40,"request_types":[{"id":"like","share":1,"route":["compute","datastore:vector"],"key_space":5000000,"top_k":50}]}
+  },
+  "runs": {
+    "one": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=4","items":"vector:qdrant shards=1 vectors_m=5"},"wires":["users>app:http","app>items:query"]},
+      "traffic": "like",
+      "result": {"p50":23.61,"p95":50.12,"p99":68.8,"errors":0,"rps":589.5,"cost":540,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.0578,"queue":0,"drops":0,"rps":589.5,"cost":280},"items":{"busy":0.6538,"queue":14,"drops":0,"rps":589.5,"cost":260}}}
+    },
+    "rush": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=4","items":"vector:qdrant shards=1 vectors_m=5"},"wires":["users>app:http","app>items:query"]},
+      "traffic": {"use":"like","peak_rps":1800},
+      "result": {"p50":164.4,"p95":192.7,"p99":212.7,"errors":0.4983,"rps":901.3,"cost":540,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.6061,"queue":0,"drops":0,"rps":1796,"cost":280},"items":{"busy":0.9997,"queue":128,"drops":35800,"rps":901.3,"cost":260}}}
+    },
+    "two": {
+      "design": {"parts":{"users":"client:mobile","app":"app:go instances=4","items":"vector:qdrant shards=2 vectors_m=5"},"wires":["users>app:http","app>items:query"]},
+      "traffic": {"use":"like","peak_rps":1800},
+      "result": {"p50":20.97,"p95":41.11,"p99":56.44,"errors":0,"rps":1796,"cost":800,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.1512,"queue":0,"drops":0,"rps":1796,"cost":280},"items":{"busy":0.7678,"queue":28,"drops":0,"rps":1796,"cost":520}}}
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "parts": {
+    "desk": { "kind": "app", "gl": "notes", "at": [0, 4.2], "name": { "en": "Score desk", "es": "Mesa del partido" } },
+    "g1": { "kind": "ws", "at": [3.9, 0], "name": { "en": "Gateway 1", "es": "Pasarela 1" } },
+    "g2": { "kind": "ws", "at": [3.9, 2.8], "name": { "en": "Gateway 2", "es": "Pasarela 2" } },
+    "g3": { "kind": "ws", "at": [3.9, 5.6], "name": { "en": "Gateway 3", "es": "Pasarela 3" } },
+    "g4": { "kind": "ws", "at": [3.9, 8.4], "name": { "en": "Gateway 4", "es": "Pasarela 4" } },
+    "fans": { "kind": "client", "at": [7.8, 4.2], "name": { "en": "Fans", "es": "Aficionados" } },
+    "page": { "kind": "cache", "gl": "table", "at": [7.8, 8.4], "name": { "en": "Score", "es": "Marcador" } }
+  },
+  "wires": { "fans-desk": [], "desk-g1": [[1.95, 4.2], [1.95, 0]], "desk-g2": [[1.95, 4.2], [1.95, 2.8]], "desk-g3": [[1.95, 4.2], [1.95, 5.6]], "desk-g4": [[1.95, 4.2], [1.95, 8.4]], "fans-g1": [[5.85, 4.2], [5.85, 0]], "fans-g2": [[5.85, 4.2], [5.85, 2.8]], "fans-g3": [[5.85, 4.2], [5.85, 5.6]], "fans-g4": [[5.85, 4.2], [5.85, 8.4]], "fans-page": [] },
+  "states": {
+    "shout": { "show": ["desk", "fans"], "wires": ["fans-desk"], "parts": { "desk": { "at": [3.9, 4.2] }, "fans": { "gl": "phone", "people": 1, "name": { "en": "Edda's phone", "es": "Móvil de Edda" } } },
+      "flows": [{ "trip": ["fans", "desk", "fans"], "stay": { "desk": 0.3 }, "rest": 2.5 }],
+      "calls": [{ "at": "fans", "t": { "en": "still 0 : 0", "es": "sigue 0 : 0" }, "c": "bad" }, { "at": "desk", "t": { "en": "1 : 0", "es": "1 : 0" }, "c": "ok" }] },
+    "lines": { "show": ["desk", "g1", "g2", "g3", "fans"], "wires": ["desk-g1", "desk-g2", "desk-g3", "fans-g1", "fans-g2", "fans-g3"], "parts": { "fans": { "people": 9 }, "g1": "new", "g2": "new", "g3": "new" },
+      "flows": ["fans-g1 60 back copy", "fans-g2 60 back copy", "fans-g3 60 back copy"],
+      "calls": [{ "at": "fans", "t": { "en": "5 million lines", "es": "5 millones" }, "c": "note" }] },
+    "ask": { "show": ["desk", "g1", "g2", "g3", "fans"], "wires": ["desk-g1", "desk-g2", "desk-g3", "fans-g1", "fans-g2", "fans-g3"], "parts": { "fans": { "people": 9 } },
+      "calls": [{ "at": "desk", "t": { "en": "1 : 0, how often?", "es": "1 : 0, ¿cuántos?" }, "c": "note" }] },
+    "three": { "show": ["desk", "g1", "g2", "g3", "fans"], "wires": ["desk-g1", "desk-g2", "desk-g3", "fans-g1", "fans-g2", "fans-g3"], "parts": { "fans": { "people": 9 } },
+      "flows": ["desk-g1 3 copy yellow", "desk-g2 3 copy yellow", "desk-g3 3 copy yellow", "fans-g1 3000 back copy yellow", "fans-g2 3000 back copy yellow", "fans-g3 3000 back copy yellow"],
+      "calls": [{ "at": "desk", "t": { "en": "I send 3", "es": "yo envío 3" }, "c": "ok" }, { "at": "fans", "t": { "en": "5 million arrive", "es": "llegan 5 millones" }, "c": "note" }] },
+    "goal": { "show": ["desk", "g1", "g2", "g3", "fans"], "wires": ["desk-g1", "desk-g2", "desk-g3", "fans-g1", "fans-g2", "fans-g3"], "parts": { "fans": { "people": 9 }, "g1": "hot", "g2": "hot", "g3": "hot" },
+      "flows": ["desk-g1 60 copy", "desk-g2 60 copy", "desk-g3 60 copy", "fans-g1 20000 back copy slow", "fans-g2 20000 back copy slow", "fans-g3 20000 back copy slow"], "queues": { "g1<desk": 5, "g2<desk": 5, "g3<desk": 5 },
+      "calls": [{ "at": "g1", "t": { "en": "too many to push", "es": "no doy abasto" }, "c": "bad" }, { "at": "fans", "t": { "en": "what happened?", "es": "¿qué ha pasado?" }, "c": "warn" }] },
+    "room": { "show": ["desk", "g1", "g2", "g3", "g4", "fans"], "wires": ["desk-g1", "desk-g2", "desk-g3", "desk-g4", "fans-g1", "fans-g2", "fans-g3", "fans-g4"], "parts": { "fans": { "people": 9 }, "g4": "new" },
+      "flows": ["desk-g1 60 copy", "desk-g2 60 copy", "desk-g3 60 copy", "desk-g4 60 copy", "fans-g1 20000 back copy", "fans-g2 20000 back copy", "fans-g3 20000 back copy", "fans-g4 20000 back copy"],
+      "calls": [{ "at": "fans", "t": { "en": "goal", "es": "gol" }, "c": "ok" }] },
+    "gap": { "show": ["desk", "g2", "fans", "page"], "wires": ["desk-g2", "fans-g2", "fans-page"], "parts": { "fans": { "gl": "phone", "people": 1, "name": { "en": "Edda's phone", "es": "Móvil de Edda" } }, "page": "new" },
+      "flows": [{ "trip": ["fans", "page", "fans"], "stay": { "page": 0.8 }, "rest": 0.6 }],
+      "calls": [{ "at": "fans", "t": { "en": "17, 19… and 18?", "es": "17, 19… ¿y el 18?" }, "c": "warn" }, { "at": "page", "t": { "en": "up to 19", "es": "hasta el 19" }, "c": "ok" }] },
+    "storm": { "wires": ["desk-g1 dim", "desk-g2", "desk-g3", "desk-g4", "fans-g1", "fans-g2", "fans-g3", "fans-g4", "fans-page"], "parts": { "fans": { "people": 9 }, "g1": "down", "g2": "hot", "g3": "hot", "g4": "hot" },
+      "flows": ["fans-g2 20000 fail", "fans-g3 20000 fail", "fans-g4 20000 fail", "fans-page 2000"],
+      "calls": [{ "at": "g1", "t": { "en": "gone", "es": "caída" }, "c": "bad" }, { "at": "fans", "t": { "en": "all at once", "es": "todos a la vez" }, "c": "bad" }] },
+    "spread": { "wires": ["desk-g1 dim", "desk-g2", "desk-g3", "desk-g4", "fans-g1 dim", "fans-g2", "fans-g3", "fans-g4", "fans-page"], "parts": { "fans": { "people": 9 }, "g1": "down" },
+      "flows": ["fans-g2 200 ask", "fans-g3 200 ask", "fans-g4 200 ask", "fans-page 2000"],
+      "calls": [{ "at": "fans", "t": { "en": "one after another", "es": "poco a poco" }, "c": "ok" }] }
+  }
+}

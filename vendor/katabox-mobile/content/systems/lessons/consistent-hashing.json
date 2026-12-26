@@ -1,0 +1,477 @@
+{
+ "version": 1,
+ "minutes": 6,
+ "chip": "consistent hashing",
+ "title": {
+  "en": "A place on the circle",
+  "es": "Un lugar en el círculo"
+ },
+ "line": {
+  "en": "Add a server without moving everything",
+  "es": "Añade un servidor sin mudarlo todo"
+ },
+ "facts": {
+  "divmove": {
+   "sum": "1 - 1/5",
+   "as": "pct"
+  },
+  "ringmove": {
+   "sum": "1/5",
+   "as": "pct"
+  }
+ },
+ "given": {
+  "4": "four caches; the songs in the example are numbered",
+  "5": "five caches",
+  "6": "a song in the example",
+  "7": "a song in the example",
+  "8": "a song in the example",
+  "9": "a song in the example, and the nine that move",
+  "10": "a song in the example",
+  "11": "a song in the example",
+  "12": "twelve songs in the example"
+ },
+ "steps": [
+  {
+   "id": "night",
+   "scene": "night",
+   "title": {
+    "en": "Everybody sings on Saturday",
+    "es": "El sábado canta todo el mundo"
+   },
+   "body": {
+    "en": "A karaoke app shows the words of {=200000|exact} songs. Four caches share them, a quarter each. They answer 9,000 requests a second, and the database hardly works.",
+    "es": "Una app de karaoke muestra la letra de {=200000|exact} canciones. Cuatro cachés se las reparten, un cuarto cada una. Responden a 9000 peticiones por segundo, y la base casi no trabaja."
+   },
+   "short": {
+    "en": "karaoke night",
+    "es": "noche de karaoke"
+   },
+   "metrics": [
+    "calm.p50 ok",
+    {
+     "label": {
+      "en": "Database",
+      "es": "Base de datos"
+     },
+     "from": "calm.window.db.busy",
+     "tone": "ok"
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "scene": "rule",
+   "title": {
+    "en": "Divide and keep the remainder",
+    "es": "Divide y quédate con el resto"
+   },
+   "body": {
+    "en": "How does the app know which cache has a song? It divides the song's number by the caches. Song 6 divided by 4 leaves 2, so it lives in cache 2.",
+    "es": "¿Cómo sabe la app qué caché tiene una canción? Divide su número entre las cachés. La 6 entre 4 deja un resto de 2: vive en la caché 2."
+   },
+   "tip": {
+    "en": "A title becomes a number with a hash, a sum that always gives the same result.",
+    "es": "Un título se vuelve número con un hash, una cuenta que siempre da lo mismo."
+   },
+   "short": {
+    "en": "find a song",
+    "es": "buscar una canción"
+   }
+  },
+  {
+   "id": "moved",
+   "scene": "moved",
+   "ask": "joins",
+   "title": {
+    "en": "A fifth cache wants to help",
+    "es": "Llega una quinta caché"
+   },
+   "body": {
+    "en": "More people come, so a cache is added. Now the app divides by 5. Beside each cache you see the songs it holds. How many of the 12 are still found?",
+    "es": "Viene más gente y se añade una caché. Ahora la app divide entre 5. Junto a cada caché ves las canciones que guarda. ¿Cuántas de las 12 se encuentran aún?"
+   },
+   "short": {
+    "en": "add a cache",
+    "es": "añadir una caché"
+   },
+   "predict": {
+    "options": [
+     {
+      "en": "Only 3",
+      "es": "Solo 3"
+     },
+     {
+      "en": "About half",
+      "es": "Más o menos la mitad"
+     },
+     {
+      "en": "9 of them",
+      "es": "9 de ellas"
+     }
+    ],
+    "answer": 0,
+    "after": {
+     "en": "Songs 1, 2 and 3 stay. The app looks for the other 9 in a new place, where nobody has them. With many songs, {divmove} change their cache.",
+     "es": "Las canciones 1, 2 y 3 se quedan. Las otras 9 se buscan en un sitio nuevo, donde nadie las tiene. Con muchas canciones, el {divmove} cambia de caché."
+    }
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Found again",
+      "es": "Se encuentran"
+     },
+     "text": {
+      "en": "3 of 12",
+      "es": "3 de 12"
+     },
+     "source": "counted on screen",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Move, in general",
+      "es": "Cambian, en general"
+     },
+     "from": "divmove",
+     "tone": "warn"
+    }
+   ]
+  },
+  {
+   "id": "storm",
+   "scene": "storm",
+   "title": {
+    "en": "Help arrives, and the app breaks",
+    "es": "Llega la ayuda y la app se rompe"
+   },
+   "body": {
+    "en": "The caches are full of songs that nobody looks for there. The questions pour into the database. In the next 10 s, {divided.window.errors} of the singers get no words.",
+    "es": "Las cachés están llenas de canciones que nadie busca ahí. Las preguntas caen sobre la base de datos. En los 10 s siguientes, el {divided.window.errors} se queda sin letra."
+   },
+   "short": {
+    "en": "the bad 10 s",
+    "es": "los 10 s malos"
+   },
+   "metrics": [
+    "divided.window.p95 bad",
+    "divided.window.errors bad",
+    {
+     "label": {
+      "en": "Database",
+      "es": "Base de datos"
+     },
+     "from": "divided.window.db.busy",
+     "tone": "bad"
+    }
+   ]
+  },
+  {
+   "id": "ring",
+   "scene": "ring",
+   "title": {
+    "en": "Put them all on a circle",
+    "es": "Todo en un círculo"
+   },
+   "body": {
+    "en": "Forget the division. Every cache and every song gets a fixed place on a circle. A song walks clockwise and lives in the first cache it meets.",
+    "es": "Olvida la división. Cada caché y cada canción tiene un lugar fijo en un círculo. La canción avanza como el reloj y vive en la primera caché que encuentra."
+   },
+   "tip": {
+    "en": "The place comes from the same hash, so every server draws the same circle.",
+    "es": "El lugar sale del mismo hash, así que todos los servidores ven el mismo círculo."
+   },
+   "short": {
+    "en": "draw a circle",
+    "es": "dibujar un círculo"
+   }
+  },
+  {
+   "id": "join",
+   "scene": "join",
+   "title": {
+    "en": "One neighbour gives something up",
+    "es": "Solo cede una vecina"
+   },
+   "body": {
+    "en": "The fifth cache takes a place between song 7 and cache 1. Song 7 now meets it first. All the other songs walk to the same cache as before.",
+    "es": "La quinta caché se pone entre la canción 7 y la caché 1. Ahora la 7 la encuentra primero. Las demás canciones llegan a la misma caché que antes."
+   },
+   "short": {
+    "en": "join the circle",
+    "es": "entrar en el círculo"
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Move, by dividing",
+      "es": "Cambian al dividir"
+     },
+     "from": "divmove",
+     "tone": "bad"
+    },
+    {
+     "label": {
+      "en": "Move, on a circle",
+      "es": "En el círculo"
+     },
+     "from": "ringmove",
+     "tone": "ok"
+    }
+   ]
+  },
+  {
+   "id": "calm",
+   "scene": "calm",
+   "title": {
+    "en": "The same night, without the fall",
+    "es": "La misma noche, sin caída"
+   },
+   "body": {
+    "en": "A fifth cache joins at the same busy hour. Only its own share has to be read again. The database feels it, at {ring.window.db.busy}, and nobody loses the words.",
+    "es": "Entra una quinta caché a la misma hora punta. Solo hay que volver a leer su parte. La base lo nota, al {ring.window.db.busy}, y nadie se queda sin letra."
+   },
+   "short": {
+    "en": "try Saturday again",
+    "es": "repetir el sábado"
+   },
+   "metrics": [
+    "ring.window.p95 ok",
+    "ring.window.errors ok",
+    {
+     "label": {
+      "en": "Database",
+      "es": "Base de datos"
+     },
+     "from": "ring.window.db.busy",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "id": "dead",
+   "scene": "dead",
+   "title": {
+    "en": "When a cache dies",
+    "es": "Cuando muere una caché"
+   },
+   "body": {
+    "en": "Cache 3 is gone. Its songs walk on to the next one, cache 0, which now carries double. Everything else stays where it was.",
+    "es": "La caché 3 ya no está. Sus canciones siguen hasta la siguiente, la caché 0, que ahora carga el doble. Lo demás se queda donde estaba."
+   },
+   "tip": {
+    "en": "Real circles give each cache many places, so its songs spread over all the rest.",
+    "es": "En la práctica cada caché ocupa muchos lugares, y sus canciones se reparten entre todas."
+   },
+   "short": {
+    "en": "lose a cache",
+    "es": "perder una caché"
+   },
+   "metrics": [
+    "dead.window.errors ok",
+    {
+     "label": {
+      "en": "Database",
+      "es": "Base de datos"
+     },
+     "from": "dead.window.db.busy",
+     "tone": "warn"
+    }
+   ]
+  }
+ ],
+ "sheet": {
+  "scene": "ring",
+  "idea": {
+   "en": "Keys and servers share a circle. A key belongs to the next server, so a change moves only its neighbours.",
+   "es": "Claves y servidores comparten un círculo. Cada clave es del siguiente servidor: un cambio solo toca a sus vecinas."
+  },
+  "ideaStep": "ring",
+  "numbers": [
+   {
+    "n": "divmove",
+    "t": {
+     "en": "Keys that move from 4 to 5, by dividing",
+     "es": "Claves que cambian de 4 a 5, al dividir"
+    },
+    "step": "moved"
+   },
+   {
+    "n": "ringmove",
+    "t": {
+     "en": "The same on a circle, on average",
+     "es": "Lo mismo en el círculo, de media"
+    },
+    "step": "join"
+   },
+   {
+    "n": "divided.window.errors",
+    "t": {
+     "en": "Failures here after adding a cache",
+     "es": "Fallos aquí al añadir una caché"
+    },
+    "step": "storm"
+   }
+  ],
+  "good": [
+   {
+    "en": "Groups of caches that grow and shrink",
+    "es": "Grupos de cachés que crecen y encogen"
+   },
+   {
+    "en": "Data cut into pieces over many machines",
+    "es": "Datos a trozos en muchas máquinas"
+   },
+   {
+    "en": "Sending a user to the same server again",
+    "es": "Mandar a alguien siempre al mismo servidor"
+   }
+  ],
+  "bad": [
+   {
+    "en": "A fixed number of servers that never changes",
+    "es": "Un número de servidores que nunca cambia"
+   },
+   {
+    "en": "One famous key: it still has a single home",
+    "es": "Una clave famosa: sigue teniendo una sola casa"
+   }
+  ],
+  "watch": [
+   {
+    "t": {
+     "en": "Few places on the circle make unequal shares. Give each server many.",
+     "es": "Pocos lugares en el círculo dan partes desiguales. Dale muchos a cada servidor."
+    },
+    "step": "dead"
+   },
+   {
+    "t": {
+     "en": "The new server starts empty. Add it before the busy hour.",
+     "es": "El servidor nuevo empieza vacío. Añádelo antes de la hora punta."
+    },
+    "step": "calm"
+   }
+  ],
+  "parts": [
+   "cache",
+   "nosql",
+   "sql"
+  ],
+  "lessons": [
+   "sharding",
+   "caching",
+   "stateless-servers"
+  ],
+  "topics": [
+   "separate-chaining"
+  ]
+ },
+ "quiz": [
+  {
+   "q": {
+    "en": "Keys are placed by dividing by the number of servers. One server is added. What is the damage?",
+    "es": "Las claves se reparten dividiendo entre los servidores. Se añade uno. ¿Qué daño hace?"
+   },
+   "o": [
+    {
+     "en": "Only the new server's keys are missing",
+     "es": "Solo faltan las claves del servidor nuevo"
+    },
+    {
+     "en": "Most keys are looked for in the wrong place",
+     "es": "Casi todas las claves se buscan donde no están"
+    },
+    {
+     "en": "All keys are deleted from the old servers",
+     "es": "Se borran todas las claves de los servidores viejos"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "The data is still there. The rule has changed, so the app looks elsewhere.",
+    "es": "Los datos siguen ahí. Ha cambiado la regla, y la app mira en otro sitio."
+   }
+  },
+  {
+   "q": {
+    "en": "A server joins the circle and takes one place on it. Who has to give up keys?",
+    "es": "Un servidor entra en el círculo y ocupa un solo lugar. ¿Quién tiene que ceder claves?"
+   },
+   "o": [
+    {
+     "en": "All of them, a little each",
+     "es": "Todos, un poco cada uno"
+    },
+    {
+     "en": "The one that comes right after it",
+     "es": "El que viene justo después"
+    },
+    {
+     "en": "None, it only gets new keys",
+     "es": "Ninguno, solo recibe claves nuevas"
+    },
+    {
+     "en": "The one with the most keys",
+     "es": "El que más claves tiene"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Keys between the newcomer and the server before it now meet the newcomer first.",
+    "es": "Las claves entre el nuevo y el servidor anterior encuentran ahora primero al nuevo."
+   }
+  },
+  {
+   "q": {
+    "en": "Why does a server get many places on the circle instead of one?",
+    "es": "¿Por qué un servidor ocupa muchos lugares del círculo y no uno?"
+   },
+   "o": [
+    {
+     "en": "So that every key is stored more than once",
+     "es": "Para guardar cada clave más de una vez"
+    },
+    {
+     "en": "So that keys find it with fewer steps",
+     "es": "Para que las claves lleguen con menos pasos"
+    },
+    {
+     "en": "So that its keys spread if it dies",
+     "es": "Para que sus claves se repartan si muere"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "With one place, a single neighbour inherits everything. With many, all the others take a little.",
+    "es": "Con un solo lugar, una vecina lo hereda todo. Con muchos, cada una se lleva un poco."
+   }
+  },
+  {
+   "q": {
+    "en": "One song is asked for more than all the others together. Does the circle help?",
+    "es": "Una canción se pide más que todas las demás juntas. ¿Ayuda el círculo?"
+   },
+   "o": [
+    {
+     "en": "No, it still lives in one cache",
+     "es": "No, sigue viviendo en una sola caché"
+    },
+    {
+     "en": "Yes, the circle gives it several homes",
+     "es": "Sí, el círculo le da varias casas"
+    },
+    {
+     "en": "Yes, it walks to the least busy cache",
+     "es": "Sí, avanza hasta la caché menos ocupada"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "The circle spreads songs, not fans. A song that famous needs copies.",
+    "es": "El círculo reparte canciones, no fans. Una canción tan famosa necesita copias."
+   }
+  }
+ ]
+}

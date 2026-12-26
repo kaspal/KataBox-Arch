@@ -1,0 +1,172 @@
+{
+ "parts": {
+  "users": {
+   "kind": "client",
+   "at": [
+    0,
+    0
+   ],
+   "name": {
+    "en": "Laundry day",
+    "es": "Día de colada"
+   }
+  },
+  "cdn": {
+   "kind": "cdn",
+   "at": [
+    3.6,
+    0
+   ]
+  },
+  "app": {
+   "kind": "app",
+   "at": [
+    3.6,
+    3.6
+   ],
+   "name": {
+    "en": "2 servers",
+    "es": "2 servidores"
+   }
+  },
+  "counts": {
+   "kind": "cache",
+   "at": [
+    7.2,
+    3.6
+   ],
+   "name": {
+    "en": "Machines now",
+    "es": "Lavadoras ahora"
+   }
+  }
+ },
+ "wires": {
+  "users-cdn": [],
+  "cdn-app": [],
+  "app-counts": [],
+  "users-app": [
+   [
+    0,
+    3.6
+   ]
+  ]
+ },
+ "states": {
+  "look": {
+   "wires": [
+    "users-cdn",
+    "cdn-app",
+    "app-counts"
+   ],
+   "flows": [
+    "users-cdn 2000",
+    "cdn-app 2000",
+    "app-counts 2000"
+   ]
+  },
+  "found": {
+   "wires": [
+    "users-cdn",
+    "cdn-app",
+    "app-counts"
+   ],
+   "parts": {
+    "cdn": "hot"
+   },
+   "flows": [
+    "users-cdn 2000",
+    "cdn-app 2000",
+    "app-counts 2000"
+   ],
+   "calls": [
+    {
+     "at": "cdn",
+     "t": {
+      "en": "keeps nothing",
+      "es": "no guarda nada"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "day": {
+   "wires": [
+    "users-cdn",
+    "cdn-app",
+    "app-counts"
+   ],
+   "parts": {
+    "cdn": "hot"
+   },
+   "flows": [
+    "users-cdn 2000",
+    "cdn-app 2000",
+    "app-counts 2000"
+   ],
+   "calls": [
+    {
+     "at": "cdn",
+     "t": {
+      "en": "may not keep it",
+      "es": "no puede guardar"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "one": {
+   "wires": [
+    "users-cdn",
+    "cdn-app",
+    "app-counts"
+   ],
+   "parts": {
+    "cdn": "hot",
+    "app": {
+     "mood": "new",
+     "name": {
+      "en": "1 server",
+      "es": "1 servidor"
+     }
+    }
+   },
+   "flows": [
+    "users-cdn 2000",
+    "cdn-app 2000",
+    "app-counts 2000"
+   ],
+   "calls": [
+    {
+     "at": "cdn",
+     "t": {
+      "en": "still the dear one",
+      "es": "sigue siendo cara"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "direct": {
+   "show": [
+    "users",
+    "app",
+    "counts"
+   ],
+   "flows": [
+    "users-app 2000",
+    "app-counts 2000"
+   ],
+   "calls": [
+    {
+     "at": "app",
+     "t": {
+      "en": "one stop less",
+      "es": "una parada menos"
+     },
+     "c": "ok"
+    }
+   ]
+  }
+ }
+}

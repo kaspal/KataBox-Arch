@@ -1,0 +1,67 @@
+{
+ "version": 1,
+ "kind": "finish",
+ "module": "more-designs",
+ "title": {
+  "en": "Thirty faces on a small phone",
+  "es": "Treinta caras en un móvil"
+ },
+ "line": {
+  "en": "A video lesson that chokes on its own pictures",
+  "es": "Una videoclase que se ahoga en sus imágenes"
+ },
+ "given": {
+  "30": "the class in the story",
+  "29": "30 - 1"
+ },
+ "notes": "From Arch's problem video-calls-sfu. The counts are plain arithmetic: 30 people, each sends to the 29 others.",
+ "ask": {
+  "scene": "ask",
+  "body": {
+   "en": "30 people in a video lesson. Every phone sends its picture to the 29 others, and all of them stutter. What goes in the middle?",
+   "es": "30 personas en una videoclase. Cada móvil manda su imagen a los otros 29, y todos van a tirones. ¿Qué pones en el centro?"
+  }
+ },
+ "options": [
+  {
+   "part": "cdn",
+   "scene": "cdn",
+   "verdict": "helps",
+   "after": {
+    "en": "It hands out one film to very many people. The teacher is seen by all, but seconds late, and nobody can answer her.",
+    "es": "Reparte una misma película a muchísima gente. Todos ven a la profesora, pero segundos tarde, y nadie puede responderle."
+   }
+  },
+  {
+   "part": "ws",
+   "scene": "ws",
+   "verdict": "helps",
+   "after": {
+    "en": "Each phone now sends once. But these lines are made for short messages. When one piece gets lost, all that follow wait for it.",
+    "es": "Cada móvil manda una sola vez. Pero estas líneas son para mensajes cortos. Si se pierde un trozo, todos los que vienen detrás lo esperan."
+   }
+  },
+  {
+   "part": "media",
+   "scene": "media",
+   "verdict": "fits",
+   "after": {
+    "en": "Each phone sends its picture once, and the media server passes it on. A lost piece is skipped, so the voices go on.",
+    "es": "Cada móvil manda su imagen una vez y el servidor de vídeo la reparte. Si se pierde un trozo, se lo salta, y las voces siguen."
+   }
+  }
+ ],
+ "links": {
+  "lessons": [
+   "live-updates"
+  ],
+  "blueprints": [
+   "video-calls"
+  ],
+  "parts": [
+   "media",
+   "ws",
+   "cdn"
+  ]
+ }
+}

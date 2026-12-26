@@ -1,0 +1,36 @@
+{
+  "about": "A music service counts how often each song is played: 1,500 plays a second. The night job reads the whole day on 4 machines with 4 hands each; reading and adding it all is 9,600 s of work for one hand. The live counter runs on 2 machines all the time. It counts in windows of 60 s or 10 s and waits 5 s more for plays that come late. In the last two runs old plays are counted again while new ones arrive: once through the same live counter, once through a second one.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "plays": {"peak_rps":1500,"duration_s":240,"request_types":[{"id":"play","share":1,"route":["compute","broker","worker"],"measure":"completion"}]},
+    "both": {"peak_rps":3000,"duration_s":60,"request_types":[{"id":"play","share":0.5,"route":["compute","broker","worker","datastore:write"],"measure":"completion"},{"id":"old","share":0.5,"route":["broker","worker","datastore:write"],"source":"scheduler","measure":"completion"}],"type_multipliers":{"old":1.3}},
+    "night": {"peak_rps":1,"duration_s":3600,"request_types":[{"id":"home","share":1,"route":["compute"]},{"id":"count","share":0,"kind":"job","route":["datastore:object","datastore:write:warehouse"],"job":{"work_units":9600,"tasks":400,"skew":0,"starts":[0]}}]}
+  },
+  "runs": {
+    "night": {
+      "design": {"parts":{"client":"client:web","app":"app:go instances=1","night":"batch:spark_emr instances=4","files":"object:s3","chart":"warehouse:snowflake"},"wires":["client>app:http","night>files:query","night>chart:query"]},
+      "traffic": "night",
+      "result": {"p50":6.391,"p95":14.68,"p99":20.97,"errors":0,"rps":0.9656,"cost":1041,"done":{"p50":317200,"p95":597700,"p99":621800},"jobs":[622.7],"types":{"home":{"p50":6.391,"p95":14.68,"p99":20.97,"errors":0,"requests":3476},"count":{"p50":0,"p95":0,"p99":0,"errors":0,"requests":400}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.00009004,"queue":0,"drops":0,"rps":0.9656,"cost":70},"night":{"busy":0.1707,"queue":384,"drops":0,"rps":0.1111,"cost":700},"files":{"busy":0.000006746,"queue":0,"drops":0,"rps":0.1111,"cost":0.12},"chart":{"busy":0.004488,"queue":0,"drops":0,"rps":0.1111,"cost":270.9}}}
+    },
+    "minute": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=3","log":"stream:kafka partitions=8","live":"streamproc:flink instances=2 window=tumbling window_s=60 watermark_s=5 "},"wires":["client>app:http","app>log:publish","log>live:consume"]},
+      "traffic": "plays",
+      "result": {"p50":35210,"p95":62530,"p99":63780,"errors":0,"rps":1503,"cost":503,"done":{"p50":35210,"p95":62530,"p99":63780},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.04671,"queue":0,"drops":0,"rps":1503,"cost":210},"log":{"busy":0,"queue":4,"drops":0,"rps":1503,"cost":153},"live":{"busy":0.2358,"queue":0,"drops":0,"rps":1503,"cost":140}}}
+    },
+    "ten": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=3","log":"stream:kafka partitions=8","live":"streamproc:flink instances=2 window=tumbling window_s=10 watermark_s=5 "},"wires":["client>app:http","app>log:publish","log>live:consume"]},
+      "traffic": "plays",
+      "result": {"p50":9914,"p95":14440,"p99":15030,"errors":0,"rps":1503,"cost":503,"done":{"p50":9914,"p95":14440,"p99":15030},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.04671,"queue":0,"drops":0,"rps":1503,"cost":210},"log":{"busy":0,"queue":4,"drops":0,"rps":1503,"cost":153},"live":{"busy":0.2358,"queue":0,"drops":0,"rps":1503,"cost":140}}}
+    },
+    "shared": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=3","log":"stream:kafka partitions=8","live":"streamproc:flink instances=2  records_per_s=600","chart":"tsdb:timescaledb","replay":"scheduler:cron"},"wires":["client>app:http","app>log:publish","log>live:consume","live>chart:query","replay>log:publish"]},
+      "traffic": "both",
+      "result": {"p50":28880,"p95":42920,"p99":44650,"errors":0.006656,"rps":2970,"cost":707,"lost":1532,"done":{"p50":28880,"p95":42920,"p99":44650},"types":{"play":{"p50":28880,"p95":42920,"p99":44650,"errors":0.0132,"requests":90490},"old":{"p50":28880,"p95":42920,"p99":44650,"errors":0,"requests":117400}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.04683,"queue":0,"drops":0,"rps":1508,"cost":210},"log":{"busy":0,"queue":100000,"drops":2726,"rps":3419,"cost":153},"live":{"busy":1,"queue":0,"drops":0,"rps":2626,"cost":140},"chart":{"busy":0.008365,"queue":0,"drops":0,"rps":2626,"cost":184},"replay":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":20}}}
+    },
+    "own": {
+      "design": {"parts":{"client":"client:mobile","app":"app:go instances=3","log":"stream:kafka partitions=8","live":"streamproc:flink instances=2  records_per_s=600","chart":"tsdb:timescaledb","replay":"scheduler:cron","log2":"stream:kafka partitions=8","live2":"streamproc:flink instances=2 records_per_s=600"},"wires":["client>app:http","app>log:publish","log>live:consume","live>chart:query","replay>log2:publish","log2>live2:consume","live2>chart:query"]},
+      "traffic": "both",
+      "result": {"p50":755.5,"p95":6287,"p99":6805,"errors":0,"rps":3465,"cost":1000,"done":{"p50":755.5,"p95":6287,"p99":6805},"types":{"play":{"p50":12.78,"p95":21.82,"p99":28.79,"errors":0,"requests":90490},"old":{"p50":3471,"p95":6541,"p99":6941,"errors":0,"requests":117400}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"app":{"busy":0.04683,"queue":0,"drops":0,"rps":1508,"cost":210},"log":{"busy":0,"queue":31,"drops":0,"rps":1508,"cost":153},"live":{"busy":0.8608,"queue":0,"drops":0,"rps":1508,"cost":140},"chart":{"busy":0.01555,"queue":0,"drops":0,"rps":3465,"cost":184},"replay":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":20},"log2":{"busy":0,"queue":12230,"drops":0,"rps":1957,"cost":153},"live2":{"busy":0.9999,"queue":0,"drops":0,"rps":1957,"cost":140}}}
+    }
+  }
+}

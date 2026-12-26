@@ -1,0 +1,33 @@
+{
+  "about": "An app about the sky, 5,000 pages a second, 2 app servers. A database in 3 pieces holds the pages, each page in one piece. A new comet is in the news: more than half of all requests want its page. Then: 6 pieces, 6 app servers, a cache that keeps a page for 60 s.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "comet": {"peak_rps":5000,"duration_s":60,"request_types":[{"id":"page","share":1,"route":["compute","cache?","datastore:nosql"],"key_space":1000000,"key_skew":{"zipf":2}}]}
+  },
+  "runs": {
+    "three": {
+      "design": {"parts":{"client":"client:mobile","api":"app:go instances=2","store":"nosql:dynamodb partitions=3"},"wires":["client>api:http","api>store:query"]},
+      "traffic": "comet",
+      "result": {"p50":14.68,"p95":24.57,"p99":31.16,"errors":0.3821,"rps":3097,"cost":1158,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"api":{"busy":0.4378,"queue":0,"drops":0,"rps":5013,"cost":140},"store":{"busy":0.4696,"queue":15,"drops":114900,"rps":3097,"cost":1018}}}
+    },
+    "six": {
+      "design": {"parts":{"client":"client:mobile","api":"app:go instances=2","store":"nosql:dynamodb partitions=3"},"wires":["client>api:http","api>store:query"]},
+      "change": {"store":{"partitions":6}},
+      "traffic": "comet",
+      "result": {"p50":12.04,"p95":21.82,"p99":28.79,"errors":0.1849,"rps":4086,"cost":1483,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"api":{"busy":0.4186,"queue":0,"drops":0,"rps":5013,"cost":140},"store":{"busy":0.31,"queue":10,"drops":55600,"rps":4086,"cost":1343}}}
+    },
+    "servers": {
+      "design": {"parts":{"client":"client:mobile","api":"app:go instances=2","store":"nosql:dynamodb partitions=3"},"wires":["client>api:http","api>store:query"]},
+      "change": {"api":{"instances":6}},
+      "traffic": "comet",
+      "result": {"p50":14.68,"p95":24.57,"p99":31.16,"errors":0.3821,"rps":3097,"cost":1438,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"api":{"busy":0.1459,"queue":0,"drops":0,"rps":5013,"cost":420},"store":{"busy":0.4696,"queue":15,"drops":114900,"rps":3097,"cost":1018}}}
+    },
+    "cache": {
+      "design": {"parts":{"client":"client:mobile","api":"app:go instances=2","store":"nosql:dynamodb partitions=3"},"wires":["client>api:http","api>store:query"]},
+      "change": {"cache":"cache:redis ttl_s=60"},
+      "wire": ["api>cache:query"],
+      "traffic": "comet",
+      "result": {"p50":7.638,"p95":15.89,"p99":22.7,"errors":0,"rps":5013,"cost":168.2,"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"api":{"busy":0.2814,"queue":0,"drops":0,"rps":5013,"cost":140},"store":{"busy":0.001684,"queue":5,"drops":0,"rps":11.45,"cost":3.76},"cache":{"busy":0.05349,"queue":3,"drops":0,"rps":5013,"cost":24.4}}}
+    }
+  }
+}

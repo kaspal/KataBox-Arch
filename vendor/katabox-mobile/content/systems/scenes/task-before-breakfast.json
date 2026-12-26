@@ -1,0 +1,116 @@
+{
+ "parts": {
+  "clock": {
+   "kind": "scheduler",
+   "at": [
+    0,
+    0
+   ],
+   "name": {
+    "en": "Midnight",
+    "es": "Medianoche"
+   }
+  },
+  "job": {
+   "kind": "batch",
+   "at": [
+    3.7,
+    0
+   ],
+   "name": {
+    "en": "{$hands} machines",
+    "es": "{$hands} máquinas"
+   }
+  },
+  "till": {
+   "kind": "object",
+   "at": [
+    3.7,
+    3.7
+   ],
+   "name": {
+    "en": "Receipts",
+    "es": "Tiques"
+   }
+  },
+  "sum": {
+   "kind": "warehouse",
+   "at": [
+    7.4,
+    0
+   ],
+   "name": {
+    "en": "Sums",
+    "es": "Sumas"
+   }
+  }
+ },
+ "wires": {
+  "clock-job": [],
+  "till-job": [],
+  "job-sum": []
+ },
+ "states": {
+  "night": {
+   "flows": [
+    "clock-job 5 ask"
+   ]
+  },
+  "work": {
+   "flows": [
+    "till-job 100 copy"
+   ],
+   "calls": [
+    {
+     "at": "job",
+     "t": {
+      "en": "{$= hands*each |n} a s",
+      "es": "{$= hands*each |n} por s"
+     },
+     "c": "note"
+    }
+   ]
+  },
+  "done": {
+   "flows": [
+    "till-job 100 copy",
+    "job-sum 20 copy"
+   ],
+   "calls": [
+    {
+     "at": "sum",
+     "t": {
+      "en": "{$answer}",
+      "es": "{$answer}"
+     },
+     "c": "warn"
+    }
+   ]
+  },
+  "twice": {
+   "flows": [
+    "till-job 100 copy fast",
+    "job-sum 40 copy"
+   ],
+   "parts": {
+    "job": {
+     "mood": "new",
+     "name": {
+      "en": "{$= 2*hands |n} machines",
+      "es": "{$= 2*hands |n} máquinas"
+     }
+    }
+   },
+   "calls": [
+    {
+     "at": "sum",
+     "t": {
+      "en": "{$= answer/2 |s}",
+      "es": "{$= answer/2 |s}"
+     },
+     "c": "ok"
+    }
+   ]
+  }
+ }
+}

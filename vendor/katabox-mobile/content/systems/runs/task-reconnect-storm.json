@@ -1,0 +1,32 @@
+{
+  "about": "Arch's incident as a chess final: 400,000 people watch the board live over open connections, on 4 gateways that hold 110,000 each. At 20 s of 120 one gateway dies, and its 100,000 people call again in the same moment, then once a second. The spread runs let each phone wait a random time of up to 10 s. The room runs let a gateway hold 135,000. The window starts at 38 s.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "runs": {
+    "before": {
+      "design": "outages/reconnect-storm/as_it_was",
+      "traffic": "outages/reconnect-storm#incident",
+      "window": [38,120],
+      "result": {"p50":0.9935,"p95":7.341,"p99":13.04,"errors":0.9794,"rps":1250,"cost":445,"conn_drops":7130000,"connected_min":0.765,"types":{"fans":{"p50":0.9935,"p95":0.9935,"p99":0.9935,"errors":0.9958,"requests":7160000},"page":{"p50":6.391,"p95":14.68,"p99":21.39,"errors":0,"requests":120000}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":25},"ws-1":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":70},"ws-2":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":70},"ws-3":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":70},"ws-4":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":70},"app":{"busy":0.04668,"queue":0,"drops":0,"rps":999.9,"cost":140}},"window":{"errors":0.9861,"p95":7.791,"rps":71850,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0,"queue":0,"drops":0},"ws-1":{"busy":0,"queue":0,"drops":0},"ws-2":{"busy":0,"queue":0,"drops":0},"ws-3":{"busy":0,"queue":0,"drops":0},"ws-4":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.04678,"queue":0,"drops":0}}}}
+    },
+    "spread": {
+      "design": "outages/reconnect-storm/as_it_was",
+      "change": {"client":{"reconnect_jitter_s":10}},
+      "traffic": "outages/reconnect-storm#incident",
+      "window": [38,120],
+      "result": {"p50":0.9935,"p95":7.341,"p99":13.04,"errors":0.8841,"rps":1250,"cost":445,"conn_drops":1144000,"connected_min":0.7525,"types":{"fans":{"p50":0.9935,"p95":0.9935,"p99":0.9935,"errors":0.9745,"requests":1174000},"page":{"p50":6.391,"p95":14.68,"p99":21.39,"errors":0,"requests":120000}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":25},"ws-1":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":70},"ws-2":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":70},"ws-3":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":70},"ws-4":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":70},"app":{"busy":0.04668,"queue":0,"drops":0,"rps":999.9,"cost":140}},"window":{"errors":0.9217,"p95":7.791,"rps":12780,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0,"queue":0,"drops":0},"ws-1":{"busy":0,"queue":0,"drops":0},"ws-2":{"busy":0,"queue":0,"drops":0},"ws-3":{"busy":0,"queue":0,"drops":0},"ws-4":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.04678,"queue":0,"drops":0}}}}
+    },
+    "room": {
+      "design": "outages/reconnect-storm/as_it_was",
+      "change": {"ws-1":{"max_connections":135000},"ws-2":{"max_connections":135000},"ws-3":{"max_connections":135000},"ws-4":{"max_connections":135000}},
+      "traffic": "outages/reconnect-storm#incident",
+      "window": [38,120],
+      "result": {"p50":0.9935,"p95":6.918,"p99":12.53,"errors":0.7809,"rps":1833,"cost":445,"conn_drops":784000,"connected_min":0.765,"types":{"fans":{"p50":0.9935,"p95":0.9935,"p99":0.9935,"errors":0.8869,"requests":884000},"page":{"p50":6.391,"p95":14.68,"p99":21.39,"errors":0,"requests":120000}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":25},"ws-1":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":70},"ws-2":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":70},"ws-3":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":70},"ws-4":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":70},"app":{"busy":0.04668,"queue":0,"drops":0,"rps":999.9,"cost":140}},"window":{"errors":0,"p95":7.197,"rps":1000,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0,"queue":0,"drops":0},"ws-1":{"busy":0,"queue":0,"drops":0},"ws-2":{"busy":0,"queue":0,"drops":0},"ws-3":{"busy":0,"queue":0,"drops":0},"ws-4":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.04678,"queue":0,"drops":0}}}}
+    },
+    "both": {
+      "design": "outages/reconnect-storm/fixed",
+      "traffic": "outages/reconnect-storm#incident",
+      "window": [38,120],
+      "result": {"p50":0.9935,"p95":6.782,"p99":12.53,"errors":0,"rps":1833,"cost":445,"connected_min":0.7525,"types":{"fans":{"p50":0.9935,"p95":0.9935,"p99":0.9935,"errors":0,"requests":100000},"page":{"p50":6.391,"p95":14.68,"p99":21.39,"errors":0,"requests":120000}},"parts":{"client":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":25},"ws-1":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":70},"ws-2":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":70},"ws-3":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":70},"ws-4":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":70},"app":{"busy":0.04668,"queue":0,"drops":0,"rps":999.9,"cost":140}},"window":{"errors":0,"p95":7.197,"rps":1000,"parts":{"client":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0,"queue":0,"drops":0},"ws-1":{"busy":0,"queue":0,"drops":0},"ws-2":{"busy":0,"queue":0,"drops":0},"ws-3":{"busy":0,"queue":0,"drops":0},"ws-4":{"busy":0,"queue":0,"drops":0},"app":{"busy":0.04678,"queue":0,"drops":0}}}}
+    }
+  }
+}

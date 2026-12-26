@@ -105,6 +105,11 @@ import {
   TransferCounts,
   QuietCheck,
   QuietLoad,
+  Blueprint,
+  Cover,
+  Lesson,
+  LessonIndex,
+  Task,
 } from "@/bindings";
 
 /** What an export saves (`ka_app::ExportFormat`). */
@@ -242,6 +247,13 @@ export const api = {
   setGuideRead: (kind: ComponentKind, read: boolean): Promise<null> => call(commands.setGuideRead(kind, read)),
   /** The "Which one do I need?" decision guides, in order. */
   decideFlows: (): Promise<DecideFlow[]> => call(commands.decideFlows()),
+  // Lessons and practice (ADR 0040).
+  lessonIndex: (): Promise<LessonIndex> => call(commands.lessonIndex()),
+  /** The small pictures of a module's lessons, of `modules`, `fix`, `weak`, `finish` or `grow`. */
+  lessonCovers: (list: string): Promise<Cover[]> => call(commands.lessonCovers(list)),
+  lesson: (id: string): Promise<Lesson> => call(commands.lesson(id)),
+  lessonTask: (id: string): Promise<Task> => call(commands.lessonTask(id)),
+  blueprint: (id: string): Promise<Blueprint> => call(commands.blueprint(id)),
   glossary: (): Promise<GlossaryTerm[]> => call(commands.glossary()),
   /** The numbers cheat sheet, in sheet order. */
   numbers: (): Promise<NumberFigure[]> => call(commands.numbers()),

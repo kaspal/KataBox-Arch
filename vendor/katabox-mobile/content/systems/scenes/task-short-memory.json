@@ -1,0 +1,161 @@
+{
+ "parts": {
+  "users": {
+   "kind": "app",
+   "at": [
+    0,
+    3.6
+   ],
+   "name": {
+    "en": "Library desks",
+    "es": "Mostradores"
+   }
+  },
+  "reg": {
+   "kind": "dns",
+   "at": [
+    3.6,
+    3.6
+   ],
+   "name": {
+    "en": "Address book",
+    "es": "Agenda"
+   }
+  },
+  "a": {
+   "kind": "app",
+   "at": [
+    7.2,
+    3.6
+   ],
+   "name": {
+    "en": "Loans",
+    "es": "Préstamos"
+   }
+  },
+  "b": {
+   "kind": "app",
+   "at": [
+    3.6,
+    7.2
+   ],
+   "name": {
+    "en": "Loans, spare",
+    "es": "Préstamos, reserva"
+   }
+  },
+  "db": {
+   "kind": "sql",
+   "at": [
+    7.2,
+    0
+   ],
+   "name": {
+    "en": "Books",
+    "es": "Libros"
+   }
+  }
+ },
+ "wires": {
+  "users-reg": [],
+  "reg-a": [],
+  "reg-b": [],
+  "a-db": []
+ },
+ "states": {
+  "look": {
+   "flows": [
+    "users-reg 250",
+    "reg-a 250",
+    "a-db 250"
+   ]
+  },
+  "found": {
+   "parts": {
+    "reg": "hot"
+   },
+   "flows": [
+    "users-reg 250 fail",
+    "reg-a 35",
+    "a-db 35"
+   ],
+   "calls": [
+    {
+     "at": "reg",
+     "t": {
+      "en": "forget after 5 s",
+      "es": "olvidar a los 5 s"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "servers": {
+   "parts": {
+    "reg": "hot",
+    "a": {
+     "mood": "new",
+     "name": {
+      "en": "6 servers",
+      "es": "6 servidores"
+     }
+    }
+   },
+   "flows": [
+    "users-reg 250 fail",
+    "reg-a 35",
+    "a-db 35"
+   ],
+   "calls": [
+    {
+     "at": "a",
+     "t": {
+      "en": "nobody comes",
+      "es": "no viene nadie"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "minute": {
+   "parts": {
+    "reg": "new"
+   },
+   "flows": [
+    "users-reg 250",
+    "reg-a 250",
+    "a-db 250"
+   ],
+   "calls": [
+    {
+     "at": "users",
+     "t": {
+      "en": "still know it",
+      "es": "aún se acuerdan"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "hour": {
+   "parts": {
+    "reg": "new",
+    "a": "down"
+   },
+   "flows": [
+    "users-reg 250",
+    "reg-a 250 fail"
+   ],
+   "calls": [
+    {
+     "at": "a",
+     "t": {
+      "en": "an old address",
+      "es": "dirección vieja"
+     },
+     "c": "warn"
+    }
+   ]
+  }
+ }
+}

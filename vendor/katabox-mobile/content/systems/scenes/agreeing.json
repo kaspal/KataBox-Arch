@@ -1,0 +1,492 @@
+{
+ "parts": {
+  "a": {
+   "kind": "coord",
+   "at": [
+    0,
+    1.9
+   ],
+   "size": 0.95,
+   "name": {
+    "en": "Server A",
+    "es": "Serv. A"
+   }
+  },
+  "b": {
+   "kind": "coord",
+   "at": [
+    0,
+    5.7
+   ],
+   "size": 0.95,
+   "name": {
+    "en": "Server B",
+    "es": "Serv. B"
+   }
+  },
+  "c": {
+   "kind": "coord",
+   "at": [
+    3.8,
+    0.2
+   ],
+   "size": 0.95,
+   "name": {
+    "en": "Server C",
+    "es": "Serv. C"
+   }
+  },
+  "d": {
+   "kind": "coord",
+   "at": [
+    3.8,
+    3.8
+   ],
+   "size": 0.95,
+   "name": {
+    "en": "Server D",
+    "es": "Serv. D"
+   }
+  },
+  "e": {
+   "kind": "coord",
+   "at": [
+    3.8,
+    7.4
+   ],
+   "size": 0.95,
+   "name": {
+    "en": "Server E",
+    "es": "Serv. E"
+   }
+  },
+  "dr": {
+   "kind": "client",
+   "at": [
+    8.2,
+    3.8
+   ],
+   "name": {
+    "en": "Train drivers",
+    "es": "Maquinistas"
+   }
+  }
+ },
+ "wires": {
+  "dr-a": [
+   [
+    5.9,
+    3.8
+   ],
+   [
+    5.9,
+    1.9
+   ]
+  ],
+  "dr-b": [
+   [
+    5.9,
+    3.8
+   ],
+   [
+    5.9,
+    5.7
+   ]
+  ],
+  "dr-d": [],
+  "a-b": [],
+  "a-c": [
+   [
+    2,
+    1.9
+   ],
+   [
+    2,
+    0.2
+   ]
+  ],
+  "a-d": [
+   [
+    2,
+    1.9
+   ],
+   [
+    2,
+    3.8
+   ]
+  ],
+  "a-e": [
+   [
+    2,
+    1.9
+   ],
+   [
+    2,
+    7.4
+   ]
+  ],
+  "d-c": [],
+  "d-e": []
+ },
+ "states": {
+  "both": {
+   "show": [
+    "a",
+    "b",
+    "dr"
+   ],
+   "parts": {
+    "dr": {
+     "people": 2
+    }
+   },
+   "wires": [
+    "dr-a",
+    "dr-b",
+    "a-b dim"
+   ],
+   "flows": [
+    "dr-a 20 answer back",
+    "dr-b 20 answer back",
+    "a-b 20 fail"
+   ],
+   "calls": [
+    {
+     "at": "a",
+     "t": {
+      "en": "green for you",
+      "es": "verde para ti"
+     },
+     "c": "bad"
+    },
+    {
+     "at": "b",
+     "t": {
+      "en": "green for you",
+      "es": "verde para ti"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "vote": {
+   "parts": {
+    "dr": {
+     "people": 2
+    }
+   },
+   "wires": [
+    "dr-a dim",
+    "a-b",
+    "a-c",
+    "a-d",
+    "a-e"
+   ],
+   "flows": [
+    "a-c 20 answer back",
+    "a-d 20 answer back"
+   ],
+   "calls": [
+    {
+     "at": "a",
+     "t": {
+      "en": "3 votes: I lead",
+      "es": "3 votos: yo dirijo"
+     },
+     "c": "ok"
+    },
+    {
+     "at": "c",
+     "t": {
+      "en": "for A",
+      "es": "por A"
+     },
+     "c": "note"
+    },
+    {
+     "at": "d",
+     "t": {
+      "en": "for A",
+      "es": "por A"
+     },
+     "c": "note"
+    }
+   ]
+  },
+  "write": {
+   "parts": {
+    "dr": {
+     "people": 1
+    }
+   },
+   "wires": [
+    "dr-a",
+    "a-b",
+    "a-c",
+    "a-d",
+    "a-e"
+   ],
+   "flows": [
+    "a-b 20 copy",
+    "a-c 20 copy",
+    "a-d 20 copy",
+    "a-e 20 copy slow",
+    "dr-a 20 answer back"
+   ],
+   "calls": [
+    {
+     "at": "a",
+     "t": {
+      "en": "3 of 5: green",
+      "es": "3 de 5: verde"
+     },
+     "c": "ok"
+    },
+    {
+     "at": "e",
+     "t": {
+      "en": "still writing",
+      "es": "aún escribe"
+     },
+     "c": "note"
+    }
+   ]
+  },
+  "gone": {
+   "parts": {
+    "dr": {
+     "people": 2
+    },
+    "a": "down",
+    "b": "down"
+   },
+   "wires": [
+    "dr-d",
+    "dr-a dim",
+    "d-c",
+    "d-e"
+   ],
+   "flows": [
+    "dr-d 20",
+    "d-c 20 copy",
+    "d-e 20 copy"
+   ],
+   "calls": [
+    {
+     "at": "a",
+     "t": {
+      "en": "dead",
+      "es": "caído"
+     },
+     "c": "bad"
+    },
+    {
+     "at": "b",
+     "t": {
+      "en": "dead",
+      "es": "caído"
+     },
+     "c": "bad"
+    },
+    {
+     "at": "d",
+     "t": {
+      "en": "3 votes: I lead",
+      "es": "3 votos: yo dirijo"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "third": {
+   "parts": {
+    "dr": {
+     "people": 2
+    },
+    "a": "down",
+    "b": "down",
+    "c": "down"
+   },
+   "wires": [
+    "dr-d",
+    "d-c dim",
+    "d-e"
+   ],
+   "flows": [
+    "dr-d 20 ask"
+   ],
+   "calls": [
+    {
+     "at": "c",
+     "t": {
+      "en": "dead too",
+      "es": "caído también"
+     },
+     "c": "bad"
+    },
+    {
+     "at": "d",
+     "t": {
+      "en": "green?",
+      "es": "¿verde?"
+     },
+     "c": "note"
+    }
+   ]
+  },
+  "stop": {
+   "parts": {
+    "dr": {
+     "people": 2
+    },
+    "a": "down",
+    "b": "down",
+    "c": "down"
+   },
+   "wires": [
+    "dr-d",
+    "d-c dim",
+    "d-e"
+   ],
+   "flows": [
+    "dr-d 20 fail",
+    "d-e 20"
+   ],
+   "calls": [
+    {
+     "at": "d",
+     "t": {
+      "en": "2 of 5: red",
+      "es": "2 de 5: rojo"
+     },
+     "c": "bad"
+    }
+   ]
+  },
+  "split": {
+   "parts": {
+    "dr": {
+     "people": 2
+    }
+   },
+   "wires": [
+    "dr-a",
+    "dr-d",
+    "a-b",
+    "d-c",
+    "d-e"
+   ],
+   "flows": [
+    "dr-a 20 fail",
+    "dr-d 20",
+    "d-c 20 copy",
+    "d-e 20 copy"
+   ],
+   "calls": [
+    {
+     "at": "a",
+     "t": {
+      "en": "2 of 5: red",
+      "es": "2 de 5: rojo"
+     },
+     "c": "warn"
+    },
+    {
+     "at": "d",
+     "t": {
+      "en": "3 of 5: green",
+      "es": "3 de 5: verde"
+     },
+     "c": "ok"
+    }
+   ]
+  },
+  "old": {
+   "parts": {
+    "dr": "faint"
+   },
+   "wires": [
+    "a-b",
+    "a-c",
+    "a-e",
+    "d-c",
+    "d-e"
+   ],
+   "flows": [
+    "a-c 20 fail",
+    "a-e 20 fail",
+    "d-c 20 copy",
+    "d-e 20 copy"
+   ],
+   "calls": [
+    {
+     "at": "a",
+     "t": {
+      "en": "leader 1, awake",
+      "es": "jefe 1, despierta"
+     },
+     "c": "warn"
+    },
+    {
+     "at": "d",
+     "t": {
+      "en": "leader 2",
+      "es": "jefe 2"
+     },
+     "c": "ok"
+    },
+    {
+     "at": "c",
+     "t": {
+      "en": "1 is too old",
+      "es": "el 1 ya no vale"
+     },
+     "c": "note"
+    }
+   ]
+  },
+  "four": {
+   "show": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "dr"
+   ],
+   "parts": {
+    "dr": {
+     "people": 2
+    }
+   },
+   "wires": [
+    "dr-a",
+    "dr-d",
+    "a-b",
+    "d-c"
+   ],
+   "flows": [
+    "dr-a 20 fail",
+    "dr-d 20 fail"
+   ],
+   "calls": [
+    {
+     "at": "a",
+     "t": {
+      "en": "2 of 4: red",
+      "es": "2 de 4: rojo"
+     },
+     "c": "bad"
+    },
+    {
+     "at": "d",
+     "t": {
+      "en": "2 of 4: red",
+      "es": "2 de 4: rojo"
+     },
+     "c": "bad"
+    }
+   ]
+  }
+ },
+ "full": 60
+}

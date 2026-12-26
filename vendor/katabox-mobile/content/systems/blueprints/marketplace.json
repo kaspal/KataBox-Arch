@@ -1,0 +1,306 @@
+{
+ "version": 1,
+ "title": {
+  "en": "The green armchair",
+  "es": "El sillón verde"
+ },
+ "line": {
+  "en": "Used furniture that is easy to find and sold only once",
+  "es": "Muebles usados, fáciles de encontrar y vendidos una sola vez"
+ },
+ "facts": {
+  "spared": {
+   "sum": "1 - (s4.index.rps - s4.worker.rps) / (s4.cache.rps)",
+   "as": "pct"
+  }
+ },
+ "given": {
+  "2": "server, database",
+  "4": "servers in the run s4",
+  "8": "balancer, 2 servers, index, 2 databases, list of changes, worker",
+  "13": "balancer, 4 servers, cache, 2 machines for the index, 2 databases, list of changes, 2 workers",
+  "16": "machines for the index in the run s5",
+  "24": "lanes in the run narrow5",
+  "30": "seconds an answer stays in the cache, as in the runs",
+  "71": "balancer, 30 servers, cache, 16 machines for the index, 2 databases, list of changes, 20 workers",
+  "192": "lanes in the run s5",
+  "300": "ms: 500,000 offers of 2 KB are 1 GB, at 0.3 ms a megabyte",
+  "1750": "changes a second: 36,500 requests, 1 in 21",
+  "5000": "offers of 10,000 people, 1 for every 2"
+ },
+ "notes": "A machine of the index holds 2 of its pieces (Arch bills 250 dollars for 2). narrow5 runs for 30 s; with more time the wait would go on growing.",
+ "sizes": [
+  {
+   "at": "100",
+   "scene": "one",
+   "title": {
+    "en": "Fifty offers, read one by one",
+    "es": "Cincuenta anuncios, uno a uno"
+   },
+   "body": {
+    "en": "Petra looks for a green armchair. The village has about fifty offers. The server keeps them in a list and reads the whole list for every search. That is quick enough.",
+    "es": "Petra busca un sillón verde. En el pueblo hay unos cincuenta anuncios. El servidor los tiene en una lista y la lee entera en cada búsqueda. Así va bastante rápido."
+   },
+   "tip": {
+    "en": "What can wait: a clever search. Nobody gets lost in fifty offers.",
+    "es": "Lo que puede esperar: un buscador listo. Entre cincuenta anuncios nadie se pierde."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "2 / min",
+      "es": "2 / min"
+     },
+     "source": "sum: 100 people x 10.5 requests x 3 / 1440 minutes"
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "1",
+      "es": "1"
+     },
+     "source": "counted in the design: one server"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s1.cost",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "at": "10K",
+   "scene": "saved",
+   "title": {
+    "en": "One armchair, two buyers",
+    "es": "Un sillón y dos compradores"
+   },
+   "body": {
+    "en": "Reading 5,000 offers is still quick. But Petra and somebody else pressed “buy” in the same second. A database sells the armchair to one of them, and tells the other that it is gone.",
+    "es": "Leer 5000 anuncios aún es rápido. Pero Petra y otra persona pulsaron «comprar» en el mismo segundo. Una base de datos se lo vende a una sola, y a la otra le dice que ya no está."
+   },
+   "tip": {
+    "en": "Make “sold” one tap. Otherwise the list fills with furniture that is long gone.",
+    "es": "Que «vendido» sea un solo toque. Si no, la lista se llena de muebles que ya no están."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s2.rps} / s",
+      "es": "{s2.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "2",
+      "es": "2"
+     },
+     "source": "counted in the design: server, database"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s2.cost",
+     "tone": "note"
+    }
+   ],
+   "why": "The old server is almost idle. The reason is that two buyers could get the same thing."
+  },
+  {
+   "at": "1M",
+   "scene": "index",
+   "title": {
+    "en": "Half a million offers to read",
+    "es": "Medio millón de anuncios"
+   },
+   "body": {
+    "en": "Reading them all takes 300 ms, and {old3.errors} of requests fail. A search index knows which offers say “green” and “armchair”. A list of changes carries every new price to it.",
+    "es": "Leerlos todos tarda 300 ms, y falla el {old3.errors} de las peticiones. Un índice de búsqueda sabe qué anuncios dicen «sillón» y «verde». Una lista de cambios le lleva cada precio nuevo."
+   },
+   "tip": {
+    "en": "The offers now have a copy too. If their database dies, the copy takes its place.",
+    "es": "Los anuncios ya tienen copia. Si su base de datos cae, la copia ocupa su lugar."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s3.rps} / s",
+      "es": "{s3.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "8",
+      "es": "8"
+     },
+     "source": "counted in the design: balancer, 2 servers, index, 2 databases, list of changes, worker"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s3.cost",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "at": "10M",
+   "scene": "cached",
+   "title": {
+    "en": "Everybody types the same words",
+    "es": "Todos escriben lo mismo"
+   },
+   "body": {
+    "en": "The index is full, and {old4.errors} of requests fail. But many people look for the same things. A cache keeps each answer for 30 s and spares the index {spared} of the searches.",
+    "es": "El índice está lleno y falla el {old4.errors} de las peticiones. Pero mucha gente busca lo mismo. Una caché guarda cada respuesta 30 s y le ahorra al índice el {spared} de las búsquedas."
+   },
+   "tip": {
+    "en": "For “near me”, ask for the town, not the exact spot. Or no two searches are ever the same.",
+    "es": "Para «cerca de mí» usa el pueblo, no el punto exacto. Si no, no habrá dos búsquedas iguales."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s4.rps} / s",
+      "es": "{s4.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "13",
+      "es": "13"
+     },
+     "source": "counted in the design: balancer, 4 servers, cache, 2 machines for the index, 2 databases, list of changes, 2 workers"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s4.cost",
+     "tone": "note"
+    }
+   ]
+  },
+  {
+   "at": "100M",
+   "scene": "many",
+   "title": {
+    "en": "The old price in the search",
+    "es": "El precio viejo en el buscador"
+   },
+   "body": {
+    "en": "Now 1,750 offers change every second. If the list of changes has 24 lanes, they queue up, and some reach the search after {narrow5.change.p95}. With 192 lanes it takes {s5.change.p95}.",
+    "es": "Ahora cambian 1750 anuncios por segundo. Si la lista de cambios tiene 24 carriles, hacen fila, y algunos llegan al buscador a los {narrow5.change.p95}. Con 192 carriles tardan {s5.change.p95}."
+   },
+   "tip": {
+    "en": "New rules for the search need a new index. Build it beside the old one, then switch.",
+    "es": "Reglas nuevas piden un índice nuevo. Constrúyelo junto al viejo y luego cambia."
+   },
+   "metrics": [
+    {
+     "label": {
+      "en": "Requests, peak",
+      "es": "Peticiones, pico"
+     },
+     "tone": "note",
+     "text": {
+      "en": "{s5.rps} / s",
+      "es": "{s5.rps} / s"
+     }
+    },
+    {
+     "label": {
+      "en": "Machines",
+      "es": "Máquinas"
+     },
+     "tone": "note",
+     "text": {
+      "en": "71",
+      "es": "71"
+     },
+     "source": "counted in the design: balancer, 30 servers, cache, 16 machines for the index, 2 databases, list of changes, 20 workers"
+    },
+    {
+     "label": {
+      "en": "Per month",
+      "es": "Al mes"
+     },
+     "from": "s5.cost",
+     "tone": "note"
+    }
+   ]
+  }
+ ],
+ "links": {
+  "lessons": [
+   "search",
+   "caching",
+   "streams-and-topics"
+  ],
+  "practice": [
+   "two-leeks",
+   "cache-no-ttl",
+   "is-the-lift-open"
+  ],
+  "parts": [
+   "search",
+   "stream",
+   "cache"
+  ],
+  "guides": [
+   "queue-stream-pubsub",
+   "cache-or-cdn"
+  ],
+  "topics": [
+   "trie",
+   "group-by"
+  ]
+ }
+}

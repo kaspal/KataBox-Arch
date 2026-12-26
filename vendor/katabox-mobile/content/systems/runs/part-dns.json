@@ -1,0 +1,27 @@
+{
+  "about": "A radio station's app, 500 requests a second. Server A dies at second 20, server B is ready. Either every phone has the address of A built in, or it asks DNS and keeps the answer for 60 s. One window looks at the first 60 s after the accident, the other at the time after that.",
+  "commit": "5f937e08d11bfca5c0c0a24131b0024cf4ffba1f",
+  "traffic": {
+    "radio": {"peak_rps":500,"duration_s":140,"request_types":[{"id":"page","share":1,"route":["edge?","compute"]}],"chaos":[{"kill":{"id":"a","at":20}}]}
+  },
+  "runs": {
+    "fixed": {
+      "design": {"parts":{"users":"client:mobile","a":"app:go"},"wires":["users>a:http"]},
+      "window": [21,140],
+      "traffic": "radio",
+      "result": {"p50":6.391,"p95":14.98,"p99":21.82,"errors":0.857,"rps":71.76,"cost":140,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"a":{"busy":0.003334,"queue":0,"drops":0,"rps":71.79,"cost":140}},"window":{"errors":1,"p95":0,"rps":501.5,"parts":{"users":{"busy":0,"queue":0,"drops":0},"a":{"busy":0,"queue":0,"drops":0}}}}
+    },
+    "first": {
+      "design": {"parts":{"users":"client:mobile","dns":"dns:route53 ttl_s=60 routing=failover","a":"app:go","b":"app:go"},"wires":["users>dns:http","dns>a:http","dns>b:http"]},
+      "window": [20,80],
+      "traffic": "radio",
+      "result": {"p50":7.947,"p95":16.21,"p99":23.15,"errors":0.2295,"rps":386.6,"cost":285.3,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"dns":{"busy":0.00001119,"queue":0,"drops":0,"rps":501.8,"cost":5.28},"a":{"busy":0.003334,"queue":0,"drops":0,"rps":71.78,"cost":140},"b":{"busy":0.01469,"queue":0,"drops":0,"rps":314.9,"cost":140}},"window":{"errors":0.5367,"p95":29.95,"rps":500.2,"parts":{"users":{"busy":0,"queue":0,"drops":0},"dns":{"busy":0.00001115,"queue":0,"drops":0},"a":{"busy":0.000001609,"queue":0,"drops":0},"b":{"busy":0.01074,"queue":0,"drops":0}}}}
+    },
+    "later": {
+      "design": {"parts":{"users":"client:mobile","dns":"dns:route53 ttl_s=60 routing=failover","a":"app:go","b":"app:go"},"wires":["users>dns:http","dns>a:http","dns>b:http"]},
+      "window": [85,140],
+      "traffic": "radio",
+      "result": {"p50":7.947,"p95":16.21,"p99":23.15,"errors":0.2295,"rps":386.6,"cost":285.3,"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"dns":{"busy":0.00001119,"queue":0,"drops":0,"rps":501.8,"cost":5.28},"a":{"busy":0.003334,"queue":0,"drops":0,"rps":71.78,"cost":140},"b":{"busy":0.01469,"queue":0,"drops":0,"rps":314.9,"cost":140}},"window":{"errors":0,"p95":17.55,"rps":502.7,"parts":{"users":{"busy":0,"queue":0,"drops":0},"dns":{"busy":0.00001123,"queue":0,"drops":0},"a":{"busy":0,"queue":0,"drops":0},"b":{"busy":0.02353,"queue":0,"drops":0}}}}
+    }
+  }
+}
