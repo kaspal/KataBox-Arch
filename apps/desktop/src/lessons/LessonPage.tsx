@@ -77,7 +77,11 @@ function Reader({ lesson, index, mark }: { lesson: Lesson; index: LessonIndex; m
     >
       <header className="shrink-0 px-6 pt-4 min-[1200px]:px-8 min-[1200px]:pt-5">
         <div className="flex items-center justify-between gap-3 text-[13px]">
-          <span className="min-w-0 leading-snug text-balance text-muted-foreground">{place && t("lesson.place", { module: say(place.module.title), n: place.n + 1, total: place.module.lessons.length })}</span>
+          <span className="min-w-0 leading-snug text-balance text-muted-foreground">{place && (
+              <Link to="/learn/module/$id" params={{ id: place.module.id }} className="hover:underline">
+                {t("lesson.place", { module: say(place.module.title), n: place.n + 1, total: place.module.lessons.length })}
+              </Link>
+            )}</span>
           <Link to="/learn" hash="learn-lessons" className="flex h-9 shrink-0 items-center font-semibold text-primary hover:underline">
             {t("lesson.all")}
           </Link>

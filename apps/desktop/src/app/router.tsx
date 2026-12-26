@@ -33,6 +33,11 @@ const routeTree = rootRoute.addChildren([
     path: "/learn/$id",
     component: lazyRouteComponent(() => import("@/lessons/LessonPage"), "LessonPage"),
   }),
+  createRoute({
+    getParentRoute: () => rootRoute,
+    path: "/learn/module/$id",
+    component: lazyRouteComponent(() => import("@/lessons/ModulePage"), "ModulePage"),
+  }),
   // Practice of the lessons: `?kind=fix|weak|finish|check`, and one task.
   createRoute({
     getParentRoute: () => rootRoute,

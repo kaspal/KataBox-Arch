@@ -328,7 +328,8 @@
     },
     "search": "Buscar qualquer coisa",
     "watchRun": "Ver uma execução",
-    "open": "Abrir"
+    "open": "Abrir",
+    "lessonStep": "passo {{n}}"
   },
   "settings": {
     "appearance": "Aparência",
@@ -1162,15 +1163,15 @@
     "noneBody": "O app foi compilado sem os exemplos.",
     "copyName": "{{title}} (minha cópia)",
     "check": "Teste seus conhecimentos",
-    "checkTitle": "Revisão da lição",
-    "checkIntro": "Duas perguntas sobre esta lição. Uma que você errar volta para revisão amanhã, e depois cada vez com menos frequência.",
+    "checkTitle": "Revisão do exemplo",
+    "checkIntro": "Duas perguntas sobre este exemplo. Uma que você errar volta para revisão amanhã, e depois cada vez com menos frequência.",
     "watched": "Assistido",
-    "search": "Buscar lições…",
+    "search": "Buscar exemplos…",
     "notWatched": "Não assistidos",
     "watchedCount": "{{done}} de {{total}} assistidos",
     "paths": "Filtrar por trilha",
     "all": "Todos",
-    "noMatch": "Nenhuma lição corresponde a esses filtros.",
+    "noMatch": "Nenhum exemplo corresponde a esses filtros.",
     "path": {
       "foundations": "Fundamentos",
       "async-systems": "Sistemas assíncronos",
@@ -1251,7 +1252,8 @@
     "canSet": "O que você pode ajustar",
     "startHereAlt": "As pessoas chegam à CDN, ao balanceador e ao servidor de aplicação, que usa um cache, um banco de dados SQL e uma fila.",
     "readFirst": "Leia a primeira",
-    "readNext": "Leia a próxima"
+    "readNext": "Leia a próxima",
+    "lessons": "Lições sobre isto"
   },
   "patterns": {
     "title": "Padrões",
@@ -1295,7 +1297,7 @@
     "next": "Próxima pergunta",
     "finish": "Concluir",
     "nothingDue": "Nada para revisar hoje",
-    "nothingDueBody": "As perguntas que você errar nos quizzes do Guia e dos padrões e nas verificações das lições voltam aqui quando chegar a hora.",
+    "nothingDueBody": "As perguntas que você errar no Guia, nos padrões, nos exemplos e nas lições voltam aqui quando chegar a hora.",
     "sessionDone": "Revisão concluída",
     "sessionDoneBody_one": "Você passou por {{count}} pergunta.",
     "sessionDoneBody_other": "Você passou por {{count}} perguntas."
@@ -1318,7 +1320,7 @@
       "flaw": "Encontre a falha: {{name}}",
       "replay": "Replay de incidente: {{name}}",
       "quiz": "Quiz: {{name}}",
-      "sample": "Lição: {{name}}"
+      "sample": "Exemplo: {{name}}"
     }
   },
   "flaws": {
@@ -1559,10 +1561,11 @@
       "runs": "Envios recentes",
       "runsEmpty": "Envie um design para um problema e ele aparece aqui.",
       "score": "Pontuação {{score}}",
-      "lessons": "Lições",
-      "lessonsEmpty": "Assista a uma lição até o último passo e ela aparece aqui.",
+      "lessons": "Exemplos",
+      "lessonsEmpty": "Assista a um exemplo até o último passo e ele aparece aqui.",
       "interviews": "Entrevistas",
-      "interviewsEmpty": "Termine uma entrevista e ela aparece aqui."
+      "interviewsEmpty": "Termine uma entrevista e ela aparece aqui.",
+      "readEmpty": "Termine uma lição e ela aparece aqui."
     },
     "title": "Seu progresso",
     "sets": "Grupos de problemas",
@@ -1792,7 +1795,7 @@
     "group": {
       "challenges": "Desafios de custo",
       "replays": "Replays de incidentes",
-      "lessons": "Lições",
+      "lessons": "Exemplos",
       "estimation": "Estimativa",
       "interviews": "Entrevistas",
       "twists": "Reviravoltas “e se…?”"
@@ -1809,7 +1812,7 @@
   },
   "web": {
     "viewer": "visualizador",
-    "gallery": "Lições",
+    "gallery": "Exemplos",
     "download": "Baixar .kbarch",
     "light": "Tema claro",
     "dark": "Tema escuro",
@@ -1871,7 +1874,7 @@
       "hints": "Dicas abertas",
       "runs": "Execuções",
       "days": "Dias ativos",
-      "reads": "Páginas, lições e entrevistas feitas",
+      "reads": "Páginas, exemplos e entrevistas feitas",
       "estimates": "Estimativas",
       "quiz": "Respostas de perguntas",
       "reviews": "Cartões de revisão",
@@ -1902,7 +1905,7 @@
   },
   "about": {
     "content": "Conteúdo",
-    "contentValue": "{{problems}} problemas, {{lessons}} lições, {{replays}} replays de incidentes",
+    "contentValue": "{{problems}} problemas, {{lessons}} lições, {{samples}} exemplos, {{replays}} replays de incidentes",
     "dataFolder": "Pasta de dados",
     "licence": "Licença",
     "licenceValue": "Software livre sob MIT OR Apache-2.0",
@@ -2273,8 +2276,8 @@
       "problems_other": "Problemas ({{count}} escolhidos)",
       "search": "Procure um problema ou uma reviravolta",
       "unpick": "Remover {{name}}",
-      "lessons_one": "Lições para assistir antes ({{count}} escolhida)",
-      "lessons_other": "Lições para assistir antes ({{count}} escolhidas)",
+      "lessons_one": "Exemplos para assistir antes ({{count}} escolhido)",
+      "lessons_other": "Exemplos para assistir antes ({{count}} escolhidos)",
       "create": "Criar tarefa",
       "save": "Salvar arquivo da tarefa…",
       "saved": "Salvo {{path}}. Envie para sua turma.",
@@ -2618,8 +2621,7 @@
   },
   "learn": {
     "title": "Aprenda design de sistemas",
-    "intro": "Veja os sistemas funcionando, quebre e conserte. Seu progresso vem do que você já fez.",
-    "steps": "{{done}} de {{total}} passos feitos",
+    "intro": "80 lições curtas e prática para acompanhar. Veja um sistema funcionar, quebre e depois conserte.",
     "continue": "Continuar",
     "onPath": "{{name}}, passo {{n}} de {{total}}",
     "onStory": "{{name}}, capítulo {{n}} de {{total}}",
@@ -2639,7 +2641,23 @@
     "atWorkNote": "Pequenos desenhos de como as peças se comportam",
     "patternsNote": "Formas que resolvem problemas comuns",
     "numbersNote": "Velocidades e tamanhos para lembrar",
-    "glossaryNote": "Cada termo em palavras simples"
+    "glossaryNote": "Cada termo em palavras simples",
+    "lessons": "Lições",
+    "lessonsDone": "{{done}} de {{total}} lições feitas",
+    "continueAt": "Continuar no passo {{n}}",
+    "start": "Começar a lição",
+    "minutes_one": "{{count}} minuto",
+    "minutes_other": "{{count}} minutos",
+    "checkNote": "Oito perguntas sobre este módulo",
+    "moduleOf": "módulo {{n}} de {{total}}",
+    "nextModule": "Próximo módulo: {{name}}",
+    "growNote": "Designs completos em cinco tamanhos",
+    "taskNote": {
+      "fix": "Sistemas com problemas",
+      "weak": "Tudo parece saudável, menos uma peça",
+      "finish": "Designs com um espaço vazio",
+      "check": "Oito perguntas sobre um módulo"
+    }
   },
   "lost": {
     "title": "Não há nenhuma página aqui",

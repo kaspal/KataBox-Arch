@@ -117,7 +117,7 @@ describe("Settings → About (U3)", () => {
     const { user } = renderApp("/settings?section=about");
     const about = await screen.findByTestId("settings-about");
     expect(await within(about).findByTestId("about-version")).toHaveTextContent("0.2.1");
-    expect(within(about).getByTestId("about-content")).toHaveTextContent("85 problems, 37 lessons, 20 outage replays");
+    expect(within(about).getByTestId("about-content")).toHaveTextContent("85 problems, 3 lessons, 37 samples, 20 outage replays");
     expect(within(about).getByTestId("about-data-folder")).toHaveTextContent("C:/Users/me/AppData/Roaming/katabox-arch");
     expect(within(about).getByTestId("about-docs")).toHaveTextContent("docs/user-guide.md");
     expect(within(about).getByTestId("about-changelog")).toHaveTextContent("CHANGELOG.md");

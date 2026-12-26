@@ -2,9 +2,10 @@
 // canvas, switch theme or language. Found by the label as shown, with or without accents
 // and punctuation (`paletteFilter`).
 import { useEffect, useState } from "react";
-import { useNavigate } from "@tanstack/react-router";
+import { useNavigate, type LinkProps } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { BookOpen, Bug, Calculator, CalendarCheck, FileInput, FilePlus2, History, Route as RouteIcon, Ruler, FileText, FolderOpen, Gauge, GraduationCap, Languages, Monitor, Moon, PencilLine, Save, SaveAll, Siren, Sun, Timer } from "lucide-react";
+import { BookOpen, Bug, Calculator, CalendarCheck, FileInput, FilePlus2, History, Route as RouteIcon, Ruler, FileText, FolderOpen, Gauge, GraduationCap, Languages, Monitor, Moon, PencilLine, Save, SaveAll, Shapes, Siren, Sun, Timer, TrendingUp } from "lucide-react";
+import type { Words } from "@/bindings";
 import {
   CommandDialog,
   CommandEmpty,
@@ -14,10 +15,11 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { NAV, SETTINGS_NAV } from "@/app/nav";
-import { paletteFilter } from "@/app/paletteFilter";
+import { normalizeForSearch, paletteFilter } from "@/app/paletteFilter";
 import { UI_LANGS } from "@/i18n";
+import { useLessonText } from "@/lessons/learning";
 import { THEMES, usePrefs, type ThemePref } from "@/lib/prefs";
-import { usePatterns, useRecentFiles, useRegistry } from "@/lib/queries";
+import { useLessonIndex, usePatterns, useRecentFiles, useRegistry } from "@/lib/queries";
 import { requestAdd } from "@/solve/bridge";
 import { useFileActions } from "@/solve/files";
 import { Glyph } from "@/solve/icons";
@@ -79,6 +81,14 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
           <CommandItem value={`page ${t("numbers.title")}`} onSelect={() => run(() => void navigate({ to: "/numbers" }))}>
             <Calculator aria-hidden />
             {t("numbers.title")}
+          </CommandItem>
+          <CommandItem value={`page ${t("practice.title")}`} onSelect={() => run(() => void navigate({ to: "/practice" }))}>
+            <Shapes aria-hidden />
+            {t("practice.title")}
+          </CommandItem>
+          <CommandItem value={`page ${t("lesson.kind.grow")}`} onSelect={() => run(() => void navigate({ to: "/grow" }))}>
+            <TrendingUp aria-hidden />
+            {t("lesson.kind.grow")}
           </CommandItem>
           <CommandItem value={`page ${t("story.title")}`} onSelect={() => run(() => void navigate({ to: "/story" }))}>
             <BookOpen aria-hidden />
@@ -154,6 +164,7 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
               </CommandItem>
             ))}
         </CommandGroup>
+        <LessonItems search={search} onGo={(to) => run(() => void navigate(to))} />
         <CommandGroup heading={t("palette.guide")}>
           {(registry.data?.kinds ?? []).map((k) => (
             <CommandItem
@@ -243,4 +254,38 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
       </CommandList>
     </CommandDialog>
   );
+}
+
+type Go = Pick<LinkProps, "to" | "params">;
+const MOST = 8;
+
+/** Lessons, practice and growing systems, once something is typed: there are many, so only those
+ * whose words begin with the typed ones, the best few. Their ids are the plain names of what
+ * they teach ("replicas"), in every language. */
+function LessonItems({ search, onGo }: { search: string; onGo: (to: Go) => void }) {
+  const { t } = useTranslation();
+  const { say } = useLessonText(), index = useLessonIndex().data, typed = normalizeForSearch(search).split(" ").filter(Boolean);
+  if (!index || !typed.length) return null;
+  const found = <T extends { id: string; title: Words; line: Words }>(list: readonly T[], what: (x: T) => string, to: (id: string) => Go, icon: React.ReactNode) =>
+    list
+      .flatMap((x) => {
+        const name = normalizeForSearch(`${say(x.title)} ${x.id}`).split(" "), all = [...name, ...normalizeForSearch(`${what(x)} ${say(x.line)}`).split(" ")];
+        const begins = (words: string[]) => typed.every((q) => words.some((w) => w.startsWith(q)));
+        return begins(name) ? [{ x, rank: 0 }] : begins(all) ? [{ x, rank: 1 }] : [];
+      })
+      .sort((a, b) => a.rank - b.rank)
+      .slice(0, MOST)
+      .map(({ x }) => (
+        <CommandItem key={x.id} value={`${what(x)}: ${say(x.title)}`} keywords={[x.id, say(x.line)]} onSelect={() => onGo(to(x.id))}>
+          {icon}
+          {what(x)}: {say(x.title)}
+        </CommandItem>
+      ));
+  const items = [
+    ...found(index.lessons, () => t("lesson.kind.lesson"), (id) => ({ to: "/learn/$id", params: { id } }), <GraduationCap aria-hidden />),
+    ...found(index.tasks, (x) => t(`lesson.kind.${x.kind}`), (id) => ({ to: "/practice/$id", params: { id } }), <Shapes aria-hidden />),
+    ...found(index.blueprints, () => t("lesson.kind.grow"), (id) => ({ to: "/grow/$id", params: { id } }), <TrendingUp aria-hidden />),
+  ];
+  if (!items.length) return null;
+  return <CommandGroup heading={t("data.kinds.learning")}>{items}</CommandGroup>;
 }

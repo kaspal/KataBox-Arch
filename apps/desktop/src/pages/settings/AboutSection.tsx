@@ -11,6 +11,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
 import { describeError } from "@/lib/errors";
+import { useLessonIndex } from "@/lib/queries";
 
 export const DOCS_URL = "https://github.com/kaspal/KataBox-Arch/blob/main/docs/user-guide.md";
 export const CHANGELOG_URL = "https://github.com/kaspal/KataBox-Arch/blob/main/CHANGELOG.md";
@@ -175,7 +176,7 @@ function Line({ label, children }: { label: string; children: React.ReactNode })
 export function AboutBody() {
   const { t } = useTranslation();
   const about = useQuery({ queryKey: ["about"], queryFn: api.aboutInfo, staleTime: Infinity });
-  const a = about.data;
+  const a = about.data, index = useLessonIndex();
   return (
     <div className="space-y-5">
       <dl className="space-y-3">
@@ -187,7 +188,7 @@ export function AboutBody() {
         </Line>
         <Line label={t("about.content")}>
           <span className="block pt-1" data-testid="about-content">
-            {a ? t("about.contentValue", { problems: a.problems, lessons: a.lessons, replays: a.replays }) : "…"}
+            {a && !index.isPending ? t("about.contentValue", { problems: a.problems, lessons: index.data?.lessons.length ?? 0, samples: a.lessons, replays: a.replays }) : "…"}
           </span>
         </Line>
         <Line label={t("about.dataFolder")}>{a ? <Copyable text={a.data_folder} label={t("about.dataFolder")} testId="about-data-folder" /> : "…"}</Line>

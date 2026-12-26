@@ -23,9 +23,11 @@ import { simLabel, simValue } from "@/guide/values";
 import { api } from "@/lib/api";
 import { describeError } from "@/lib/errors";
 import { contentLang, pick } from "@/lib/lang";
-import { queryKeys, useConcept, useGuidePage, useProblems, useRegistry } from "@/lib/queries";
+import { queryKeys, useConcept, useGuidePage, useLessonIndex, useProblems, useRegistry } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 import { DifficultyBadge, useLocalized } from "@/pages/Problems";
+import { useLessonText } from "@/lessons/learning";
+import { Rows } from "@/lessons/Related";
 import { QuizBlock } from "@/practice/QuizBlock";
 import { PrintMenu } from "@/print/PrintMenu";
 import { categoryName, flavourName, kindName, kindSpec } from "@/solve/registry";
@@ -408,6 +410,7 @@ function Entry({ page, registry }: { page: GuidePage; registry: Registry }) {
           <QuizBlock page={`guide:${kind}`} />
         </div>
         <aside className="space-y-5 xl:col-start-2 xl:row-span-2 xl:row-start-1 min-[2200px]:col-start-3 min-[2200px]:row-span-1">
+          <LessonsAbout kind={kind as ComponentKind} />
           {(e.practice ?? []).length > 0 && (
             <Card title={t("guide.practice")} id="practice">
               <ul className="divide-y">
@@ -482,4 +485,18 @@ export function GuideEntryPage() {
   }
   if (!page.data || !registry.data) return <Skeleton className="m-8 h-96" />;
   return <Entry key={kind} page={page.data} registry={registry.data} />;
+}
+
+/** The lessons that are about this part. */
+function LessonsAbout({ kind }: { kind: ComponentKind }) {
+  const { t } = useTranslation();
+  const { say } = useLessonText(), index = useLessonIndex().data;
+  const lessons = index?.lessons.filter((l) => l.parts.includes(kind)) ?? [];
+  if (!lessons.length) return null;
+  const module = (id: string) => index!.modules.find((m) => m.id === id);
+  return (
+    <Card title={t("guide.lessons")} id="lessons">
+      <Rows testId="guide-lessons" rows={lessons.map((l) => ({ key: l.id, what: say(module(l.module)?.title), title: say(l.title), to: "/learn/$id", params: { id: l.id } }))} />
+    </Card>
+  );
 }

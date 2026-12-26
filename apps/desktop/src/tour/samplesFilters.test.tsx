@@ -67,7 +67,7 @@ describe("Samples filters (U5)", () => {
     threeLessons();
     const { user } = renderApp("/samples");
     await user.type(await screen.findByTestId("samples-search"), "zzzz");
-    expect(await screen.findByTestId("samples-empty")).toHaveTextContent("No lesson matches these filters.");
+    expect(await screen.findByTestId("samples-empty")).toHaveTextContent("No sample matches these filters.");
   });
 
   it("the route's search is validated", () => {

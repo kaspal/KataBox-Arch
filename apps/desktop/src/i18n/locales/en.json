@@ -328,7 +328,8 @@
     },
     "search": "Search anything",
     "watchRun": "Watch a run",
-    "open": "Open"
+    "open": "Open",
+    "lessonStep": "step {{n}}"
   },
   "settings": {
     "appearance": "Appearance",
@@ -1162,15 +1163,15 @@
     "noneBody": "The app was built without its samples.",
     "copyName": "{{title}} (my copy)",
     "check": "Check yourself",
-    "checkTitle": "Lesson check",
-    "checkIntro": "Two questions on this lesson. A missed one comes back for review tomorrow, then less and less often.",
+    "checkTitle": "Sample check",
+    "checkIntro": "Two questions on this sample. A missed one comes back for review tomorrow, then less and less often.",
     "watched": "Watched",
-    "search": "Search lessons…",
+    "search": "Search samples…",
     "notWatched": "Not watched",
     "watchedCount": "{{done}} of {{total}} watched",
     "paths": "Filter by learning path",
     "all": "All",
-    "noMatch": "No lesson matches these filters.",
+    "noMatch": "No sample matches these filters.",
     "path": {
       "foundations": "Foundations",
       "async-systems": "Async systems",
@@ -1251,7 +1252,8 @@
     "canSet": "What you can set",
     "startHereAlt": "People reach the CDN, the load balancer and the app server, which uses a cache, a SQL database and a queue.",
     "readFirst": "Read the first one",
-    "readNext": "Read the next one"
+    "readNext": "Read the next one",
+    "lessons": "Lessons about it"
   },
   "patterns": {
     "title": "Patterns",
@@ -1295,7 +1297,7 @@
     "next": "Next question",
     "finish": "Finish",
     "nothingDue": "Nothing to review today",
-    "nothingDueBody": "Questions you miss in the Guide and pattern quizzes and in lesson checks come back here when they're due.",
+    "nothingDueBody": "Questions you miss in the Guide, patterns, samples and lessons come back here when they're due.",
     "sessionDone": "Review done",
     "sessionDoneBody_one": "You went through {{count}} question.",
     "sessionDoneBody_other": "You went through {{count}} questions."
@@ -1318,7 +1320,7 @@
       "flaw": "Find the flaw: {{name}}",
       "replay": "Outage replay: {{name}}",
       "quiz": "Quiz: {{name}}",
-      "sample": "Lesson: {{name}}"
+      "sample": "Sample: {{name}}"
     }
   },
   "flaws": {
@@ -1559,10 +1561,11 @@
       "runs": "Recent runs",
       "runsEmpty": "Submit a design to a problem and it shows up here.",
       "score": "Score {{score}}",
-      "lessons": "Lessons",
-      "lessonsEmpty": "Play a lesson to its last step and it shows up here.",
+      "lessons": "Samples",
+      "lessonsEmpty": "Play a sample to its last step and it shows up here.",
       "interviews": "Interviews",
-      "interviewsEmpty": "Finish an interview and it shows up here."
+      "interviewsEmpty": "Finish an interview and it shows up here.",
+      "readEmpty": "Finish a lesson and it shows up here."
     },
     "title": "Your progress",
     "sets": "Problem sets",
@@ -1792,7 +1795,7 @@
     "group": {
       "challenges": "Cost challenges",
       "replays": "Outage replays",
-      "lessons": "Lessons",
+      "lessons": "Samples",
       "estimation": "Estimation",
       "interviews": "Interviews",
       "twists": "What-if twists"
@@ -1809,7 +1812,7 @@
   },
   "web": {
     "viewer": "viewer",
-    "gallery": "Lessons",
+    "gallery": "Samples",
     "download": "Download .kbarch",
     "light": "Light theme",
     "dark": "Dark theme",
@@ -1871,7 +1874,7 @@
       "hints": "Hints opened",
       "runs": "Runs",
       "days": "Active days",
-      "reads": "Pages, lessons and interviews done",
+      "reads": "Pages, samples and interviews done",
       "estimates": "Estimates",
       "quiz": "Quiz answers",
       "reviews": "Review cards",
@@ -1902,7 +1905,7 @@
   },
   "about": {
     "content": "Content",
-    "contentValue": "{{problems}} problems, {{lessons}} lessons, {{replays}} outage replays",
+    "contentValue": "{{problems}} problems, {{lessons}} lessons, {{samples}} samples, {{replays}} outage replays",
     "dataFolder": "Data folder",
     "licence": "Licence",
     "licenceValue": "Free software under MIT OR Apache-2.0",
@@ -2273,8 +2276,8 @@
       "problems_other": "Problems ({{count}} picked)",
       "search": "Find a problem or twist",
       "unpick": "Remove {{name}}",
-      "lessons_one": "Lessons to watch first ({{count}} picked)",
-      "lessons_other": "Lessons to watch first ({{count}} picked)",
+      "lessons_one": "Samples to watch first ({{count}} picked)",
+      "lessons_other": "Samples to watch first ({{count}} picked)",
       "create": "Create assignment",
       "save": "Save assignment file…",
       "saved": "Saved {{path}}. Send it to your class.",
@@ -2618,8 +2621,7 @@
   },
   "learn": {
     "title": "Learn system design",
-    "intro": "Watch systems work, break them and fix them. Your progress comes from what you have already done.",
-    "steps": "{{done}} of {{total}} steps done",
+    "intro": "80 short lessons, and practice to go with them. Watch a system work, break it, then fix it.",
     "continue": "Continue",
     "onPath": "{{name}}, step {{n}} of {{total}}",
     "onStory": "{{name}}, chapter {{n}} of {{total}}",
@@ -2639,7 +2641,23 @@
     "atWorkNote": "Small pictures of how parts behave",
     "patternsNote": "Shapes that solve common problems",
     "numbersNote": "Speeds and sizes to remember",
-    "glossaryNote": "Every term in plain words"
+    "glossaryNote": "Every term in plain words",
+    "lessons": "Lessons",
+    "lessonsDone": "{{done}} of {{total}} lessons done",
+    "continueAt": "Continue at step {{n}}",
+    "start": "Start the lesson",
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "checkNote": "Eight questions about this module",
+    "moduleOf": "module {{n}} of {{total}}",
+    "nextModule": "Next module: {{name}}",
+    "growNote": "Whole designs at five sizes",
+    "taskNote": {
+      "fix": "Systems in trouble",
+      "weak": "All looks healthy, one part is not",
+      "finish": "Designs with one empty place",
+      "check": "Eight questions about a module"
+    }
   },
   "lost": {
     "title": "There is no page here",

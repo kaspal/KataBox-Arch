@@ -5,7 +5,7 @@ import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Calculator, CalendarCheck, FilePlus2, FileText, Flame, FolderOpen, ListChecks, Play, PlayCircle, RotateCcw, Search, Trash2, X } from "lucide-react";
+import { Calculator, CalendarCheck, FilePlus2, FileText, Flame, FolderOpen, GraduationCap, ListChecks, Play, PlayCircle, RotateCcw, Search, Trash2, X } from "lucide-react";
 import type { ProblemSummary } from "@/bindings";
 import { usePalette } from "@/app/paletteStore";
 import { chip } from "@/components/chip";
@@ -16,8 +16,10 @@ import { UNIT } from "@/flow/camera";
 import type { Pad } from "@/flow/flow";
 import { FlowView } from "@/flow/FlowView";
 import type { Diagram } from "@/flow/types";
+import { useNextLesson } from "@/learn/ContinueLesson";
 import { Entry, Mark } from "@/learn/Entry";
 import { ItemPicture, ProblemPicture } from "@/learn/pictures";
+import { useLessonText } from "@/lessons/learning";
 import { api } from "@/lib/api";
 import { useReducedMotion } from "@/lib/motion";
 import { useDailyKata, useDrills, useEstimateStatuses, usePaths, useProblems, useProgress, useRecentFiles, useReviewsDue, useSamples } from "@/lib/queries";
@@ -202,6 +204,7 @@ function NextWords({ over, title, note }: { over: string; title: string; note: s
 function Practice() {
   const { t, i18n } = useTranslation();
   const es = i18n.language.startsWith("es"), loc = useLocalized(), label = useItemLabel();
+  const lesson = useNextLesson(), { say } = useLessonText();
   const problems = useProblems(), progress = useProgress(), active = useActivePath(), paths = usePaths();
   const kata = useDailyKata().data, due = useReviewsDue().data?.length ?? 0, drills = useDrills().data, statuses = useEstimateStatuses().data;
   const find = (id: string | null | undefined) => problems.data?.find((p) => p.id === id);
@@ -231,6 +234,7 @@ function Practice() {
         next && problem(next, t("home.recommended"), "home-recommended")
       )}
       <div className="panel flex flex-col px-2 py-2">
+        {lesson && <Entry to="/learn/$id" params={{ id: lesson.lesson.id }} icon={GraduationCap} tone="green" title={say(lesson.lesson.title)} note={lesson.mark ? `${lesson.over}, ${t("home.lessonStep", { n: lesson.mark.step + 1 })}` : lesson.over} testId="home-lesson" />}
         {cont && item && (
           <ItemLink item={item} className="flex items-center gap-3.5 rounded-2xl px-4 py-3 hover:bg-control" testId="home-path-next">
             <Mark icon={ListChecks} tone="violet" />

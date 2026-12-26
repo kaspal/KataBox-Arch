@@ -78,7 +78,7 @@ impl App {
             "KataBox Arch {version}{dev}\n\
              OS: {os} {arch}\n\
              user.db schema: {schema}\n\
-             Content: {problems} problems, {lessons} lessons, {replays} replays\n\
+             Content: {problems} problems, {lessons} samples, {replays} replays\n\
              Content database: {content}\n\
              Packs installed: {packs}\n\
              Automatic backups: {backups}\n",
