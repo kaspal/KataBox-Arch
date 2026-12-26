@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FIT_MIN_ZOOM, frameFlat } from "@/solve/canvas/shared";
+import { cameraAgain, FIT_MIN_ZOOM, frameFlat, roomFor } from "@/solve/canvas/shared";
 import { CARD_H, CARD_W } from "@/solve/store";
 
 const parts = (...at: [number, number][]) => ({ nodes: at.map(([x, y], i) => ({ id: `n${i}`, position: { x, y } })), groups: [], notes: [] }) as unknown as Parameters<typeof frameFlat>[0];
@@ -24,5 +24,33 @@ describe("frameFlat", () => {
     const vp = frameFlat(parts([0, 0], [0, 3000]), 800, 600)!;
     expect(vp.zoom).toBe(FIT_MIN_ZOOM);
     expect(vp.y).toBe(84);
+  });
+});
+
+describe("cameraAgain", () => {
+  const doc = parts([0, 0], [0, 300]), viewport = { x: 10, y: 20, zoom: 0.7 }, left = { viewport, w: 800, h: 600, whole: true };
+  it("frames a whole design again when the window changed while another page was open", () => {
+    expect(cameraAgain(left, viewport, doc, 2600, 1240)).toEqual(frameFlat(doc, 2600, 1240));
+  });
+  it("keeps the middle of a view the user chose", () => {
+    expect(cameraAgain({ ...left, whole: false }, viewport, doc, 1000, 700)).toEqual({ x: 110, y: 70, zoom: 0.7 });
+  });
+  it("leaves the camera alone at the same size, and for another design", () => {
+    expect(cameraAgain(left, viewport, doc, 800, 600)).toBeNull();
+    expect(cameraAgain(left, { ...viewport }, doc, 1000, 700)).toBeNull();
+    expect(cameraAgain(null, viewport, doc, 1000, 700)).toBeNull();
+  });
+});
+
+describe("roomFor", () => {
+  it("leaves the rows above and below free, and the tip's place too until a run starts", () => {
+    const rest = roomFor(700, 40, 44, 0, false), tip = roomFor(700, 40, 44, 90, false), run = roomFor(700, 40, 44, 0, true);
+    expect(rest.top).toBeGreaterThan(40);
+    expect(rest.bottom).toBeGreaterThan(44);
+    expect(tip.bottom).toBeGreaterThan(rest.bottom);
+    expect(run.bottom).toBeLessThan(rest.bottom);
+  });
+  it("lets the design use the height beside the zoom in a low canvas", () => {
+    expect(roomFor(300, 40, 44, 0, true)).toEqual({ top: 64, bottom: 16 });
   });
 });

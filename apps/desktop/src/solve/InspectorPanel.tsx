@@ -613,6 +613,7 @@ function DesignSummary({ registry }: { registry: Registry }) {
   const { t } = useTranslation();
   const doc = useEditor((s) => s.doc);
   const path = useEditor((s) => s.path);
+  const problem = useProblemMode();
   const rename = useEditor((s) => s.rename);
   return (
     <div className="space-y-4" data-testid="inspector-design">
@@ -627,7 +628,7 @@ function DesignSummary({ registry }: { registry: Registry }) {
         <dt className="text-muted-foreground">{t("inspector.count.notes")}</dt>
         <dd className="text-right font-mono">{doc.notes.length}</dd>
       </dl>
-      <p className="break-all text-xs text-muted-foreground">{path ?? t("inspector.notSaved")}</p>
+      {(path || !problem) && <p className="break-all text-xs text-muted-foreground">{path ?? t("inspector.notSaved")}</p>}
       <p className="text-xs text-muted-foreground">{t("inspector.nothingSelected")}</p>
     </div>
   );

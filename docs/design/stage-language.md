@@ -66,7 +66,7 @@ always outlined in ink (`--ol`, at least 3:1), so a shape never depends on its f
 | Square | violet | a copy of data |
 
 The shape alone tells them apart. `flow/Legend.tsx` names the ones a design has; every large picture shows it. Balls run in the
-direction of the call and rings run back on the same wire. With a run, each ball is a request of the simulator. Without one, a few
+direction of the call and rings run back on the same wire; behind a failing part the share of requests that fail comes back as crosses instead of rings. With a run, each ball is a request of the simulator. Without one, a few
 balls show the way and nothing else: no load, no numbers.
 
 ## States of a part

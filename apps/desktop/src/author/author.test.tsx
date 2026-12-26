@@ -47,7 +47,7 @@ describe("problem editor (N5)", () => {
     expect(within(rows[1]!).getByLabelText("Hidden")).toBeChecked();
     expect(within(rows[1]!).getByLabelText("Traffic ×")).toHaveValue(3);
     // Designs come from the canvas (empty here, so that button waits) or a saved file (Rust's Open dialog).
-    expect(screen.getByRole("button", { name: "Naive design: Use the canvas (0 cards)" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Naive design: Use the canvas (0 parts)" })).toBeDisabled();
     await userEvent.click(screen.getByRole("button", { name: "Pick Reference design…" }));
     expect(fake.api.authorImportDesign).toHaveBeenCalledWith("my-cache", false);
     await userEvent.click(screen.getByRole("button", { name: "Verify" }));

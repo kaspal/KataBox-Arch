@@ -35,7 +35,7 @@ export const partOf = (t: TFunction, n: Node, x: DiagramExtras = {}): FlowPart =
     x: n.position.x + CARD_W / 2,
     y: n.position.y + CARD_H / 2,
     name,
-    sub: named && product === name ? kindName(t, n.kind) : product,
+    sub: n.flavour === "generic" ? undefined : named && product === name ? kindName(t, n.kind) : product,
     copies: copiesOf(n),
     dim: !!x.focus?.length && !x.focus.includes(n.id),
     ring: x.rings?.[n.id],

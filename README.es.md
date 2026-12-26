@@ -17,13 +17,14 @@
 - **12 días de juego:** simulacros de incidentes en vivo. Algo falla en un momento que no conoces; vigila las alertas, sigue el runbook y mitiga mientras corre el reloj. Se puntúa el tiempo hasta actuar y recuperarse, las peticiones fallidas y el coste, con una línea de tiempo y repeticiones exactas.
 - **20 repeticiones de caídas:** observa paso a paso cómo se desarrolla un tipo de incidente real (una tormenta de reintentos, una estampida de caché, un split brain, un cambio de configuración erróneo), luego arréglalo y envía tu solución. Cada una enlaza a informes públicos de incidentes reales (39 en total).
 - **10 ejercicios «Encuentra el fallo»:** diseños que parecen correctos y aguantan un día normal, pero tienen un fallo que una prueba deja al descubierto.
-- **El simulador:** determinista, con cada petición dibujada como un paquete en movimiento y cada tarjeta mostrando su carga. Inyecta fallos mientras se ejecuta (tumbar una tarjeta, ralentizarla, vaciar una caché, triplicar el tráfico). Modela la conmutación por error, el retraso de replicación y las lecturas obsoletas, los reintentos y timeouts de los clientes, los circuit breakers, el descarte de carga y el autoescalado. **Buscar el punto de ruptura** averigua cuánto tráfico aguanta un diseño, y los costes salen de precios de lista citados.
-- **El juez:** pruebas ocultas con picos, nodos caídos y claves calientes; una puntuación sobre 100 por corrección, coste y margen de latencia; **Repetir desde el fallo** salta al momento en que falló una prueba, también las ocultas; una vez resuelto, **Comparar con la referencia**; y un gráfico de coste frente a latencia de cada ejecución que envías, junto a los diseños de referencia e ingenuo.
-- **«El mismo SLO por la mitad de coste»:** 73 problemas tienen un reto de coste que se abre al resolverlos: vuelve a pasar todas las pruebas con la mitad del presupuesto de la referencia (o entre un 20 y un 45 % menos, donde la mitad no es posible).
+- **El simulador:** determinista, con las peticiones dibujadas mientras viajan y la carga a la vista en cada pieza. Pregunta **¿Y si…?** mientras se ejecuta: una pieza se cae, va lenta o se vacía, o el tráfico se triplica. Modela la conmutación por error, el retraso de replicación y las lecturas obsoletas, los reintentos y timeouts de los clientes, los circuit breakers, el descarte de carga y el autoescalado. **Buscar el punto de ruptura** averigua cuánto tráfico aguanta un diseño, y los costes salen de precios de lista citados.
+- **El juez:** pruebas ocultas con picos, nodos caídos y claves calientes; una puntuación sobre 100 por corrección, coste y margen de latencia; pulsa cualquier prueba en los resultados para verla en tu diseño, y una fallida se ve desde justo antes de romperse, también las ocultas; una vez resuelto, **Comparar con la referencia**; y un gráfico de coste frente a latencia de cada ejecución que envías, junto a los diseños de referencia e ingenuo.
+- **«El mismo SLO por la mitad de coste»:** 75 problemas tienen un reto de coste que se abre al resolverlos: vuelve a pasar todas las pruebas con la mitad del presupuesto de la referencia (o entre un 20 y un 45 % menos, donde la mitad no es posible).
 - **Lecciones:** 37 lecciones animadas que construyen un diseño paso a paso con tráfico en vivo, señalan la cifra que cambió, explican los términos mientras lees y terminan con una comprobación de dos preguntas.
-- **Aprender:** la Guía de componentes (42 entradas, todas con una tarjeta de concepto animada), 10 patrones, 8 guías de decisión, un glosario de 62 términos y una chuleta de números con 43 cifras.
+- **Aprender:** una página con tu siguiente paso y todo lo que enseña; la Guía de componentes (42 entradas, todas abren con una tarjeta de concepto animada), **Las piezas en acción** (cómo se comportan doce piezas, en pequeñas imágenes en movimiento), 10 patrones, 8 guías de decisión, un glosario de 62 términos y una chuleta de números con 43 cifras.
 - **Practicar:** 8 itinerarios, 156 preguntas de repaso con repetición espaciada de las que fallas, 416 ejercicios de estimación a ojo de buen cubero con un entrenador que muestra cuánto te desviaste y la solución paso a paso, tarjetas de cifras en un mazo diario, un modo entrevista con temporizador y balance final, e insignias.
-- **Míralo funcionar:** Editar · 2D u Ver · Iso, una escena isométrica de la ejecución con desplazamiento y zoom; temas Papel y Tinta; tras un envío, **Por qué este veredicto** y una comparación con tu ejecución anterior.
+- **Una sola imagen viva:** todos los diseños de la app son el mismo diagrama en movimiento, visto de lado (Iso) o desde arriba (2D), y se puede editar en los dos. Una bola es una petición, un anillo su respuesta y una cruz un fallo. Temas Papel, Tinta y Plano; una **vista de secuencia** del camino de una petición, con el tiempo de cada paso.
+- **Comprobación mientras editas:** tras cada cambio la app prueba un día normal, muestra lo ocupada que está cada pieza y dice qué se rompe primero. En entrevistas, retos de coste y tareas de clase no dice nada.
 - **Escribe tus propios problemas** en la app y compruébalos como los incluidos; luego compártelos como paquetes. **Paquetes de problemas:** comparte colecciones de problemas como archivos `.kbpack`. Un paquete solo contiene texto y diseños, y cada importación se comprueba primero (sumas de verificación, tamaños, marcado) y se califica antes de instalar nada.
 - **Modo aula:** tareas y entregas como archivos; la app del docente vuelve a juzgar cada diseño entregado. Sin servidor y sin cuentas.
 - **Exportar:** un documento de diseño (diagramas, requisitos, cifras medidas, costes, riesgos) en Markdown o PDF, imágenes PNG y SVG, un vídeo WebM de una ejecución, diagramas Mermaid, la Guía impresa en PDF o en HTML listo para imprimir, y un enlace para compartir que un visor web de solo lectura reproduce en el navegador.
@@ -35,32 +36,32 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-ink.png">
-  <img src="docs/images/home-paper.png" alt="Inicio en el tema Papel: una escena isométrica de un diseño bajo carga, tarjetas de práctica (un repaso, el problema que continuar, el siguiente paso de un itinerario, ejercicios de estimación) y la racha">
+  <img src="docs/images/home-paper.png" alt="Inicio: un pequeño sistema en marcha con peticiones y respuestas en sus conexiones, el problema que continuar y qué hacer después">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/solve-ink.png">
-  <img src="docs/images/solve-paper.png" alt="Resolviendo un problema en Editar · 2D: la biblioteca de componentes, un diseño en el lienzo durante una ejecución en vivo con la carga de cada tarjeta, comprobaciones y coste en vivo, y el panel de métricas">
+  <img src="docs/images/solve-paper.png" alt="Resolviendo un problema en 2D durante una ejecución: la biblioteca, el diseño con la carga de cada pieza, el panel con la línea de latencia y los objetivos">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/watch-iso-ink.png">
-  <img src="docs/images/watch-iso-paper.png" alt="Ver · Iso: una ejecución en vivo de la referencia de News Feed dibujada como una escena isométrica, con las peticiones moviéndose entre las tarjetas y la tarjeta más ocupada señalada">
+  <img src="docs/images/watch-iso-paper.png" alt="La misma ejecución en Iso: piezas sólidas, peticiones como bolas, respuestas como anillos y mensajes como cápsulas">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/lesson-ink.png">
-  <img src="docs/images/lesson-paper.png" alt="Una lección: el paso 3 de Flash Sale, con un texto, la tasa de errores antes y después del cambio y la tarjeta más ocupada mientras pasa el tráfico">
+  <img src="docs/images/lesson-paper.png" alt="Una lección: el sistema en el centro, las cifras de este paso arriba y el texto con el paso siguiente abajo">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/guide-ink.png">
-  <img src="docs/images/guide-paper.png" alt="Una entrada de la Guía de componentes: cifras clave como etiquetas, qué hace, cuándo usarlo o evitarlo, una tarjeta de concepto y los productos comparados">
+  <img src="docs/images/guide-paper.png" alt="Una entrada de la Guía de componentes: la pieza en acción, cuándo usarla o evitarla y qué se puede ajustar">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/results-ink.png">
-  <img src="docs/images/results-paper.png" alt="Resultados tras un envío: la puntuación, Por qué este veredicto con el límite superado y la tarjeta que cedió, y la comparación con la ejecución anterior">
+  <img src="docs/images/results-paper.png" alt="Resultados tras un envío, junto al diseño: las pruebas con lo que se rompió, qué probar y la puntuación">
 </picture>
 
 

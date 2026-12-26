@@ -86,14 +86,14 @@ function SubmitButton() {
 function DesignState() {
   const { t, i18n } = useTranslation();
   const name = useEditor((s) => s.doc.name), path = useEditor((s) => s.path), parts = useEditor((s) => s.doc.nodes.length);
-  const dirty = useDirty();
+  const dirty = useDirty(), onProblem = useProblemMode() !== null;
   const quiet = useQuiet((s) => s.check?.cost_month), live = useRun((s) => (isActive(s.status) || s.status === "finished" ? s.frame?.costMonth : undefined));
   const cost = live ?? quiet;
   return (
     <p className="flex min-w-0 items-center gap-1.5 text-[13px] leading-none text-muted-foreground">
       <span className="truncate" data-testid="file-name">
-        {path ? displayName(path, name) : t("files.notSaved")}
-        {dirty && (
+        {path ? displayName(path, name) : t(onProblem ? "files.draftKept" : "files.notSaved")}
+        {dirty && (path || !onProblem) && (
           <span className="ml-1 text-terracotta-ink" role="img" aria-label={t("files.unsavedChanges")} title={t("files.unsavedChanges")}>
             ●
           </span>

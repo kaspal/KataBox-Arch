@@ -143,10 +143,14 @@ export function Player({
                 {t("player.try")}
               </Button>
             )}
-            <Button className="max-w-72 gap-1.5" disabled={!next} onClick={() => go(index + 1)}>
-              <span className="truncate">{next ? t("player.nextTo", { title: title(next) }) : t("player.end")}</span>
-              {next && <ChevronRight aria-hidden className="size-4 shrink-0" />}
-            </Button>
+            {next ? (
+              <Button className="max-w-72 gap-1.5" onClick={() => go(index + 1)}>
+                <span className="truncate">{t("player.nextTo", { title: title(next) })}</span>
+                <ChevronRight aria-hidden className="size-4 shrink-0" />
+              </Button>
+            ) : (
+              <span className="px-2 text-sm font-semibold text-muted-foreground" data-testid="player-end">{t("player.end")}</span>
+            )}
           </div>
         </section>
       </div>

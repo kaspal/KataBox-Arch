@@ -10,6 +10,7 @@ import { UNIT } from "@/flow/camera";
 import { GRID, isTyping, snapTo, type Hands } from "@/solve/canvas/shared";
 import { statOf } from "@/solve/canvas/StatText";
 import { useLoads } from "@/solve/canvas/loads";
+import { useProblemMode } from "@/solve/problem/context";
 import { useEditor } from "@/solve/store";
 
 export type Connect = { from: string; target: string | null };
@@ -45,7 +46,9 @@ export function IsoHands({ flow, snapping, names, connect, blocked, setConnect, 
 
   // The part whose port shows: the one being wired, pointed at, or the only one selected.
   const only = selection.length === 1 && doc.nodes.some((n) => n.id === selection[0]) ? selection[0]! : null;
-  const portOf = connect?.from ?? (over?.type === "part" ? over.id : (near ?? only));
+  // Nobody wires during a replay.
+  const replaying = !!useProblemMode()?.results;
+  const portOf = replaying ? null : connect?.from ?? (over?.type === "part" ? over.id : (near ?? only));
 
   /** Whatever stands beside a part follows the picture. */
   const follow = useCallback(() => {
@@ -84,6 +87,7 @@ export function IsoHands({ flow, snapping, names, connect, blocked, setConnect, 
       },
       zoomBy: (f) => flow?.zoomBy(f),
       fit: (ids, animate = true) => flow?.fit(animate, ids),
+      refit: () => flow?.refit(),
     });
     return () => onReady(null);
   }, [flow, local, onReady]);

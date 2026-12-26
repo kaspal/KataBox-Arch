@@ -1,7 +1,7 @@
 // What the two pairs of hands on one design share: where a point on screen is in the design, how
 // to move the camera, and the ways the wires take (drawn by the diagram, touched in the 2D view).
 import { createContext, useContext, useRef, useSyncExternalStore } from "react";
-import type { Design, Node, Point } from "@/bindings";
+import type { Design, Node, Point, Viewport } from "@/bindings";
 import type { Flow } from "@/flow/flow";
 import { along, toSvg, track } from "@/flow/route";
 import { CARD_H, CARD_W } from "@/solve/store";
@@ -14,22 +14,39 @@ export const FIT_MIN_ZOOM = 0.55;
 export const FIT_MAX_ZOOM = 1.6;
 /** A view this big (px) shows a design at its real size at most; a larger one lets it grow. */
 const REAL = { w: 1400, h: 800 };
-/** Room kept free for what floats over the canvas: the hint and the views above, the zoom and what the
- * quiet check says below (less in a low view, where that leaves nothing for the design). */
-const ROOM = { top: 84, bottom: 132, low: 78, side: 48 };
+/** Room kept free for what floats over the canvas. */
+export type Room = { top: number; bottom: number };
+const ROOM: Room = { top: 84, bottom: 132 }, SIDE = 48;
+/** A canvas lower than this has no room to spare. */
+const LOW = 480;
+/** The room to keep above and below, from what stands there now: `top` the row above, `zoom` the row
+ * with the zoom, `tip` what the quiet check says (0: nothing). A high canvas keeps the tip's place
+ * free until it comes. In a low one the zoom stands in its corner, beside the design. */
+export function roomFor(h: number, top: number, zoom: number, tip: number, running: boolean): Room {
+  const low = h < LOW, above = 16 + top + (low ? 8 : 18), under = tip ? tip + 12 : 0;
+  return { top: above, bottom: low ? 16 + (tip ? tip + 4 : 0) : 16 + zoom + 16 + (running ? 0 : Math.max(under, 60)) };
+}
 type Box = { x: number; y: number; w: number; h: number };
 /** The 2D viewport that shows a whole design never below the readable zoom; it grows past
  * its real size only when the view is large.  */
-export function frameFlat(doc: Pick<Design, "nodes" | "groups" | "notes">, w: number, h: number) {
+export function frameFlat(doc: Pick<Design, "nodes" | "groups" | "notes">, w: number, h: number, room: Room = ROOM) {
   const boxes: Box[] = [...doc.nodes.map((n) => ({ ...n.position, w: CARD_W, h: CARD_H })), ...[...doc.groups, ...doc.notes].map((g) => ({ ...g.position, ...g.size }))];
   if (!boxes.length || !w || !h) return null;
   const x0 = Math.min(...boxes.map((b) => b.x)), y0 = Math.min(...boxes.map((b) => b.y)), x1 = Math.max(...boxes.map((b) => b.x + b.w)), y1 = Math.max(...boxes.map((b) => b.y + b.h));
-  const bottom = h < 480 ? ROOM.low : ROOM.bottom, wide = Math.max(1, w - 2 * ROOM.side), high = Math.max(1, h - ROOM.top - bottom);
+  const wide = Math.max(1, w - 2 * SIDE), high = Math.max(1, h - room.top - room.bottom);
   const most = Math.min(FIT_MAX_ZOOM, Math.max(1, Math.min(w / REAL.w, h / REAL.h)));
   const zoom = Math.min(most, Math.max(FIT_MIN_ZOOM, Math.min(wide / (x1 - x0), high / (y1 - y0))));
   // What does not fit at that zoom starts where it can be read from: its top.
-  const y = (y1 - y0) * zoom > high ? ROOM.top - y0 * zoom : ROOM.top + high / 2 - ((y0 + y1) / 2) * zoom;
+  const y = (y1 - y0) * zoom > high ? room.top - y0 * zoom : room.top + high / 2 - ((y0 + y1) / 2) * zoom;
   return { zoom, x: w / 2 - ((x0 + x1) / 2) * zoom, y };
+}
+/** Where the 2D camera was when its canvas closed. */
+export type Left = { viewport: Viewport; w: number; h: number; whole: boolean };
+/** The camera for a canvas that opens again: as it was, unless the window has another size now.
+ * Then a design that was shown whole is framed again, and any other view keeps its middle. */
+export function cameraAgain(left: Left | null, now: Viewport, doc: Parameters<typeof frameFlat>[0], w: number, h: number, room?: Room): Viewport | null {
+  if (!left || left.viewport !== now || !w || !h || !left.w || (left.w === w && left.h === h)) return null;
+  return left.whole ? frameFlat(doc, w, h, room) : { ...now, x: now.x + (w - left.w) / 2, y: now.y + (h - left.h) / 2 };
 }
 /** The parts as they were, while only their places change: names and words need no new look then. */
 export function useUnmoved(nodes: readonly Node[]): readonly Node[] {
@@ -60,6 +77,8 @@ export type Hands = {
   toClient: (design: Point) => Point;
   zoomBy: (factor: number) => void;
   fit: (ids?: readonly string[], animate?: boolean) => void;
+  /** Frame the design again if it was shown whole and has not changed since. */
+  refit: () => void;
 };
 
 export type Way = { d: string; mid: Point };

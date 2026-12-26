@@ -305,7 +305,7 @@ export function ProblemsPage() {
         <>
           <div className="relative">
             <Search aria-hidden className="absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("problems.searchN", { count: all.length })} aria-label={t("problems.search")} className="w-60 pl-10 max-[1100px]:w-48" />
+            <Input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("problems.searchN", { count: all.length })} aria-label={t("problems.search")} className="w-60 pl-10 max-[1100px]:w-52 max-[1100px]:pr-2" />
           </div>
           <Button variant="secondary" className="gap-2" disabled={unsolved.length === 0} onClick={() => open(unsolved[Math.floor(Math.random() * unsolved.length)]!)}>
             <Shuffle aria-hidden className="size-4" />

@@ -23,7 +23,7 @@ import { toDesign, useEditor } from "@/solve/store";
 const TONE = { ok: "text-foreground", warn: "text-amber-ink", bad: "text-destructive" } as const;
 
 export function RunDeck() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const report = useReportError();
   const status = useRun((s) => s.status), tMs = useRun((s) => s.frame?.tMs ?? 0), info = useRun((s) => s.info), speed = useRun((s) => s.speed), series = useRun((s) => s.series);
   const edges = useEditor((s) => s.doc.edges), mode = useProblemMode(), told = useStory();
@@ -44,12 +44,12 @@ export function RunDeck() {
     setDrag(null);
   };
   const again = () => void run.start(toDesign(useEditor.getState())).catch(report);
-  const big = "size-13 shrink-0 rounded-2xl [&_svg]:size-5";
+  const big = "size-13 shrink-0 rounded-2xl [&_svg]:size-5 [@media(max-height:700px)]:size-10";
   const chartLabel = `${percentileLabel(t, "p95", mode?.brief.judged_on ?? "response")}. ${told?.line ?? ""}`;
   return (
-    <section aria-label={t("run.timeline")} className="m-3 mt-0 rounded-2xl border border-card-line bg-card px-5 pt-3 pb-3.5 shadow-card" data-testid="timeline">
-      <div className="mb-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-        <Legend show={travels} />
+    <section aria-label={t("run.timeline")} className="m-3 mt-0 rounded-2xl border border-card-line bg-card px-5 pt-3 pb-3.5 shadow-card [@media(max-height:700px)]:px-4 [@media(max-height:700px)]:pt-2 [@media(max-height:700px)]:pb-2" data-testid="timeline">
+      <div className="mb-2 flex flex-wrap [@media(max-height:700px)]:mb-0.5 items-center justify-between gap-x-4 gap-y-1">
+        <Legend show={travels} className="[@media(max-height:700px)]:hidden" />
         <p className={cn("text-sm font-bold", told && TONE[told.story.tone])} data-testid="run-line" data-tone={told?.story.tone}>
           {status === "starting" || !told ? t("run.starting") : told.line}
         </p>
@@ -100,7 +100,7 @@ export function RunDeck() {
         </div>
         <div className="flex shrink-0 flex-col items-end gap-1">
           <span className="font-mono text-sm font-bold whitespace-nowrap tabular-nums" data-testid="run-clock">
-            {status === "starting" ? t("run.starting") : t("run.clock", { t: now.toFixed(1), total: duration })}
+            {status === "starting" ? t("run.starting") : t("run.clock", { t: new Intl.NumberFormat(i18n.language, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(now), total: duration })}
           </span>
           <Select value={String(speed)} onValueChange={(v) => run.setSpeed(Number(v))}>
             <SelectTrigger size="sm" className="h-7 w-20" aria-label={t("run.speed")}>

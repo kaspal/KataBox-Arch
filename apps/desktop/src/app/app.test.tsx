@@ -338,7 +338,7 @@ describe("settings (A4, screen 20)", () => {
     const { user } = renderApp("/settings?section=canvas");
     await user.click(await screen.findByRole("radio", { name: "Never" }));
     await waitFor(() => expect(document.documentElement.dataset.edgeLabels).toBe("never"));
-    await user.click(screen.getByRole("switch", { name: "Load on cards" }));
+    await user.click(screen.getByRole("switch", { name: "Load on parts" }));
     await waitFor(() => expect(document.documentElement.dataset.cardLoad).toBe("off"));
     await user.click(screen.getByRole("radio", { name: "Few" }));
     await waitFor(() => expect(document.documentElement.dataset.packets).toBe("few"));

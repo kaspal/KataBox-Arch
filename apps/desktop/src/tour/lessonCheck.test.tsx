@@ -38,10 +38,10 @@ describe("moving between lessons", () => {
   it("starts the next lesson at its first step (no stale step index)", async () => {
     const { user, history } = renderApp("/samples/hello-traffic");
     await user.click(await screen.findByRole("button", { name: /^Next/ }));
-    expect(screen.getByTestId("step-counter")).toHaveTextContent("step 2 of 2");
+    expect(screen.getByTestId("step-counter")).toHaveTextContent("Step 2 of 2");
     act(() => void history.push("/samples/hello-short"));
     expect(await screen.findByRole("heading", { level: 1, name: "Hello, short" })).toBeInTheDocument();
-    expect(screen.getByTestId("step-counter")).toHaveTextContent("step 1 of 1");
+    expect(screen.getByTestId("step-counter")).toHaveTextContent("Step 1 of 1");
   });
 });
 

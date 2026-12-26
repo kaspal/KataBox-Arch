@@ -18,7 +18,7 @@ import { registerCanvasAdd, type AddRequest } from "@/solve/bridge";
 import { FlatHands } from "@/solve/canvas/FlatHands";
 import { IsoHands, type Connect } from "@/solve/canvas/IsoHands";
 import { useLoads } from "@/solve/canvas/loads";
-import { FIT_MIN_ZOOM, GRID, frameFlat, isTyping, snapTo, useUnmoved, Ways, WaysContext, type Hands } from "@/solve/canvas/shared";
+import { FIT_MIN_ZOOM, GRID, frameFlat, isTyping, roomFor, snapTo, useUnmoved, Ways, WaysContext, type Hands } from "@/solve/canvas/shared";
 import { CanvasContext, useCanvas } from "@/solve/context";
 import { copiesOf, diagramOf, flowWords } from "@/solve/diagram";
 import { EmptyCanvas } from "@/solve/EmptyCanvas";
@@ -41,7 +41,6 @@ export { FIT_MIN_ZOOM, GRID };
 export const KIND_MIME = "application/x-katabox-arch-item";
 const SPACING: Record<PacketDensity, number> = { few: 2.5, normal: 1, many: 0.5 };
 /** Room for what stands on the canvas: the hint and the switch above, the tip below. */
-const PAD = [84, 40, 140, 40] as const;
 const SLIDE_MS = 260;
 
 type Picker =
@@ -216,6 +215,26 @@ function CanvasInner({ ways }: { ways: Ways }) {
     return () => ways.attach(null);
   }, [ways, flow]);
 
+  // What floats over the canvas, measured: the design is framed clear of it, and again when it
+  // gets higher or lower (a run starts, a replay says which test it is, a tip arrives).
+  const above = useRef<HTMLDivElement>(null), zoomRow = useRef<HTMLDivElement>(null), tipRow = useRef<HTMLDivElement>(null);
+  const room = useCallback(() => roomFor(wrapper.current?.clientHeight ?? 0, above.current?.offsetHeight || 48, zoomRow.current?.offsetHeight || 44, tipRow.current?.offsetHeight ?? 0, isActive(useRun.getState().status)), []);
+  const pad = useCallback((): [number, number, number, number] => {
+    const r = room();
+    return [r.top, 40, r.bottom, 40];
+  }, [room]);
+  useEffect(() => {
+    if (!hands || typeof ResizeObserver === "undefined") return;
+    let was = "";
+    const ro = new ResizeObserver(() => {
+      const r = room(), now = `${r.top},${r.bottom}`;
+      if (was && was !== now) hands.refit();
+      was = now;
+    });
+    for (const el of [above.current, tipRow.current]) if (el) ro.observe(el);
+    return () => ro.disconnect();
+  }, [hands, room]);
+
   // --- Two views, one camera -------------------------------------------------------------
   // The hands of a view come on when its camera has arrived.
   const [arrived, setArrived] = useState(view);
@@ -229,14 +248,14 @@ function CanvasInner({ ways }: { ways: Ways }) {
     return () => clearInterval(wait);
   }, [arrived, view, flow]);
   // A design that changed since a view last showed it is framed again when that view comes back.
-  const seen = useRef({ edit: doc, watch: null as typeof doc | null, was: view });
+  const seen = useRef({ edit: view === "edit" ? doc : null, watch: null as typeof doc | null, was: view });
   useLayoutEffect(() => {
     const s = seen.current;
     if (!flow) return;
     if (s.was !== view) {
       if (view === "watch" && s.watch !== doc) flow.fit(false);
       if (view === "edit" && s.edit !== doc) {
-        const box = wrapper.current, vp = frameFlat(doc, box?.clientWidth ?? 0, box?.clientHeight ?? 0);
+        const box = wrapper.current, vp = frameFlat(doc, box?.clientWidth ?? 0, box?.clientHeight ?? 0, room());
         if (vp) store().setViewport(vp);
       }
       if (view === "edit") {
@@ -246,7 +265,7 @@ function CanvasInner({ ways }: { ways: Ways }) {
       s.was = view;
     }
     s[view] = doc;
-  }, [flow, view, doc, store]);
+  }, [flow, view, doc, store, room]);
   const docId = useRef(doc.id);
   useLayoutEffect(() => {
     if (!flow || docId.current === doc.id) return;
@@ -434,7 +453,7 @@ function CanvasInner({ ways }: { ways: Ways }) {
         ms={dragging ? 0 : SLIDE_MS}
         words={words}
         label={empty ? "" : t("canvas.alt", { count: doc.nodes.length })}
-        pad={PAD}
+        pad={pad}
         exact
         loads={cardLoad}
         notes={!(flat && arrived === "edit")}
@@ -443,7 +462,7 @@ function CanvasInner({ ways }: { ways: Ways }) {
         onFlow={setFlow}
       />
       {flat ? (
-        <FlatHands key={doc.id} flow={flow} snapping={snapping} shown={arrived === "edit"} names={names} onReady={setHands} onZoom={onZoom} onWire={wire} />
+        <FlatHands key={doc.id} flow={flow} snapping={snapping} shown={arrived === "edit"} names={names} room={room} onReady={setHands} onZoom={onZoom} onWire={wire} />
       ) : (
         <IsoHands flow={flow} snapping={snapping} names={names} connect={connect} blocked={check && !check.ok ? t(`wiring.reason.${check.reason}`) : null} setConnect={setConnect} onReady={setHands} onZoom={onZoom} onWire={wire} />
       )}
@@ -453,17 +472,19 @@ function CanvasInner({ ways }: { ways: Ways }) {
         store().requestFit();
       }} />}
 
-      <div className="pointer-events-none absolute inset-x-4 top-4 z-10 flex items-start justify-between gap-3">
+      <div ref={above} className="pointer-events-none absolute inset-x-4 top-4 z-10 flex items-start justify-between gap-3">
         {connect ? null : problem?.results ? <ReplayCard results={problem.results} /> : <WhatIf registry={registry} />}
         {(connect || (!running && !problem?.results && !empty)) && <p className={cn("rounded-xl bg-card px-4 py-2.5 text-sm font-semibold shadow-card", !connect && "hidden @xl:block")} data-testid="canvas-hint">{hint}</p>}
         <ViewToggle view={view} />
       </div>
-      <div className="pointer-events-none absolute inset-x-4 bottom-4 z-10 flex flex-col gap-3">
-        <div className="flex items-end justify-between gap-3">
-          <ZoomControls zoom={zoom} hands={hands} />
+      <div className="pointer-events-none absolute inset-x-4 bottom-4 z-10 flex flex-col">
+        <div ref={zoomRow} className="flex items-end justify-between gap-3">
+          {empty ? <span /> : <ZoomControls zoom={zoom} hands={hands} />}
           {!empty && !running && status !== "finished" && <Legend show={travelsIn(diagram, live)} className={cn("hidden rounded-xl bg-card px-3 py-2 shadow-card", flat ? "@3xl:mr-44 @3xl:flex" : "@xl:flex")} />}
         </div>
-        <TipBar />
+        <div ref={tipRow} className="[&>section]:mt-3">
+          <TipBar />
+        </div>
       </div>
 
       {picker?.type === "flavour" && (

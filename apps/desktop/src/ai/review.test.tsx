@@ -167,7 +167,7 @@ describe("Review my design (A9.2)", () => {
     // A card removed since the answer keeps a disabled chip, named without its raw id.
     const gone = useEditor.getState().doc.nodes[0]!.id;
     act(() => useEditor.getState().removeItems([gone]));
-    const chip = await within(within(result).getAllByTestId("ai-issue")[0]!).findByRole("button", { name: "Show Removed card on the canvas" });
+    const chip = await within(within(result).getAllByTestId("ai-issue")[0]!).findByRole("button", { name: "Show Removed part on the canvas" });
     expect(chip).toBeDisabled();
     expect(result).not.toHaveTextContent(gone);
     const thread = within(result).getAllByTestId("ai-followup")[0]!;

@@ -4,12 +4,12 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ConnectionMode, MiniMap, ReactFlow, ReactFlowProvider, useReactFlow, type Connection, type Edge as RFEdge, type EdgeChange, type EdgeTypes, type NodeChange, type NodeTypes } from "@xyflow/react";
 import { useTranslation } from "react-i18next";
-import type { Edge, Group, Node, Note, Point } from "@/bindings";
+import type { Design, Edge, Group, Node, Note, Point } from "@/bindings";
 import type { Flow } from "@/flow/flow";
 import { reducedMotion } from "@/lib/motion";
 import { useCanvas } from "@/solve/context";
 import { PartNode, type PartFlowNode } from "@/solve/canvas/PartNode";
-import { FIT_MIN_ZOOM, GRID, frameFlat, keeper, type Hands } from "@/solve/canvas/shared";
+import { cameraAgain, FIT_MIN_ZOOM, GRID, frameFlat, keeper, type Hands, type Left, type Room } from "@/solve/canvas/shared";
 import { WireEdge, type WireFlowEdge } from "@/solve/canvas/WireEdge";
 import { ConnectionLine } from "@/solve/edges/ConnectionLine";
 import { NoteNode, type NoteFlowNode } from "@/solve/nodes/NoteNode";
@@ -29,6 +29,8 @@ type Props = {
   /** The camera has arrived: until then the diagram is still turning. */
   shown: boolean;
   names: { part: (id: string) => string; wire: (id: string) => string };
+  /** What must stay clear above and below the design. */
+  room: () => Room;
   onReady: (hands: Hands | null) => void;
   onZoom: (zoom: number) => void;
   onWire: (from: string, to: string) => void;
@@ -42,7 +44,13 @@ export function FlatHands(props: Props) {
   );
 }
 
-function Inner({ flow, snapping, shown, names, onReady, onZoom, onWire }: Props) {
+/** The camera outlives the canvas: another page may be on screen while the window changes. */
+let left: Left | null = null;
+type Drawn = Pick<Design, "nodes" | "groups" | "notes">;
+/** Only what is drawn counts: the design also keeps where the camera is. */
+const same = (a: Drawn | null, b: Drawn) => !!a && a.nodes === b.nodes && a.groups === b.groups && a.notes === b.notes;
+
+function Inner({ flow, snapping, shown, names, room, onReady, onZoom, onWire }: Props) {
   const { t } = useTranslation();
   const { registry, wiring } = useCanvas();
   const doc = useEditor((s) => s.doc), selection = useEditor((s) => s.selection), store = useEditor.getState;
@@ -72,17 +80,18 @@ function Inner({ flow, snapping, shown, names, onReady, onZoom, onWire }: Props)
   // A design that was just framed is framed again at a new size (the panels settle while a page
   // opens). After that, what was in the middle stays in the middle, as in the Iso view.
   const framed = useRef<typeof doc | null>(null);
-  // Only what is drawn counts: the design also keeps where the camera is.
-  const same = (a: typeof doc | null, b: typeof doc) => !!a && a.nodes === b.nodes && a.groups === b.groups && a.notes === b.notes;
   const frame = useCallback((duration = 0) => {
-    const { doc: d } = store(), el = host.current, vp = el && frameFlat(d, el.clientWidth, el.clientHeight);
+    const { doc: d } = store(), el = host.current, vp = el && frameFlat(d, el.clientWidth, el.clientHeight, room());
     framed.current = d;
     if (vp) void rf.setViewport(vp, { duration });
-  }, [rf, store]);
+  }, [rf, store, room]);
   useEffect(() => {
     const el = host.current;
     if (!ready || !el) return;
     let was = [el.clientWidth, el.clientHeight];
+    const again = cameraAgain(left, store().viewport, store().doc, was[0]!, was[1]!, room());
+    if (left?.whole && left.viewport === store().viewport) framed.current = store().doc;
+    if (again) void rf.setViewport(again);
     const ro = new ResizeObserver(() => {
       const now = [el.clientWidth, el.clientHeight], vp = rf.getViewport();
       if (was[0] && now[0] && (was[0] !== now[0] || was[1] !== now[1])) {
@@ -92,8 +101,11 @@ function Inner({ flow, snapping, shown, names, onReady, onZoom, onWire }: Props)
       was = now;
     });
     ro.observe(el);
-    return () => ro.disconnect();
-  }, [ready, rf, frame, store]);
+    return () => {
+      ro.disconnect();
+      left = { viewport: store().viewport, w: was[0]!, h: was[1]!, whole: same(framed.current, store().doc) };
+    };
+  }, [ready, rf, frame, store, room]);
 
   useEffect(() => {
     if (!ready) return;
@@ -106,9 +118,12 @@ function Inner({ flow, snapping, shown, names, onReady, onZoom, onWire }: Props)
         ids?.length
           ? void rf.fitView({ nodes: ids.map((id) => ({ id })), padding: 0.4, maxZoom: 1, minZoom: FIT_MIN_ZOOM, duration: still() || !animate ? 0 : 300 })
           : frame(still() || !animate ? 0 : 200),
+      refit: () => {
+        if (same(framed.current, store().doc)) frame(still() ? 0 : 200);
+      },
     });
     return () => onReady(null);
-  }, [ready, rf, onReady, frame]);
+  }, [ready, rf, onReady, frame, store]);
 
   const selected = useMemo(() => new Set(selection), [selection]);
   // A part that is dragged changes; its neighbours keep their elements and are not drawn again.

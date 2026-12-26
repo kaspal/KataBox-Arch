@@ -23,7 +23,7 @@ describe("the sample gallery and the player", () => {
 
     const player = await screen.findByTestId("player");
     expect(within(player).getByRole("heading", { name: "Hello, Traffic" })).toBeInTheDocument();
-    expect(screen.getByTestId("step-counter")).toHaveTextContent("step 1 of 2");
+    expect(screen.getByTestId("step-counter")).toHaveTextContent("Step 1 of 2");
     expect(screen.getByTestId("caption")).toHaveTextContent("One server");
     expect(screen.getByTestId("caption")).toHaveTextContent("Requests leave the client and reach the server.");
     expect(screen.getByTestId("callout")).toHaveTextContent("p95 latency");
@@ -42,22 +42,22 @@ describe("the sample gallery and the player", () => {
     expect(lit()).toEqual(["false", "true"]);
 
     await user.click(screen.getByRole("button", { name: "Next: Share the load" }));
-    expect(screen.getByTestId("step-counter")).toHaveTextContent("step 2 of 2");
+    expect(screen.getByTestId("step-counter")).toHaveTextContent("Step 2 of 2");
     expect(screen.getByTestId("callout")).toHaveTextContent("18 ms");
     expect(within(screen.getByTestId("callout")).getByLabelText("Before: 420 ms")).toBeInTheDocument();
     await waitFor(() => expect(fake().runs).toBe(2));
     const [design2, opts2] = vi.mocked(fake().api.startRun).mock.calls[1];
     expect(design2.id).toBe("hello-two");
     expect(opts2).toMatchObject({ problem: { problem_id: "url-shortener", test_id: "normal" }, startS: 0, speed: 2 });
-    expect(screen.getByRole("button", { name: "The end" })).toBeDisabled();
+    expect(screen.getByTestId("player-end")).toHaveTextContent("The end");
     // Reaching the last step marks the lesson played (learning paths, progress).
     await waitFor(() => expect(fake().api.setSamplePlayed).toHaveBeenCalledWith("hello-traffic"));
 
     // Back with the dots or the keyboard; Replay starts the step's run again.
     await user.click(screen.getByRole("button", { name: "Step 1: One server" }));
-    expect(screen.getByTestId("step-counter")).toHaveTextContent("step 1 of 2");
+    expect(screen.getByTestId("step-counter")).toHaveTextContent("Step 1 of 2");
     await user.keyboard("{ArrowRight}");
-    expect(screen.getByTestId("step-counter")).toHaveTextContent("step 2 of 2");
+    expect(screen.getByTestId("step-counter")).toHaveTextContent("Step 2 of 2");
     const before = fake().runs;
     await user.click(screen.getByRole("button", { name: "Replay step" }));
     await waitFor(() => expect(fake().runs).toBe(before + 1));

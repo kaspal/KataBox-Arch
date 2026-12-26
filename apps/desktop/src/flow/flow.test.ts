@@ -180,6 +180,25 @@ describe("traffic", () => {
     expect(all.some((m) => m.kind === FAILED)).toBe(true);
     expect(all.some((m) => m.kind === ANSWER)).toBe(false);
   });
+  it("brings errors back, not answers, past a part that depends on a failing one", () => {
+    // users -> app -> database, and app -> cache; every request dies at the database.
+    const kinds = (errorRate: number) => {
+      const t = new LiveTraffic(), seen = [new Set<number>(), new Set<number>(), new Set<number>()];
+      t.setWires([260, 260, 260], ["request", "request", "request"], [["users", "app"], ["app", "db"], ["app", "cache"]]);
+      for (let i = 0; i < 90; i++) {
+        t.push({ ...frame([32, 0, 0]), packetEdge: [1, 0, 2], errorRate });
+        t.clock += 33;
+        t.each((w, _, kind) => seen[w]!.add(kind));
+      }
+      return seen;
+    };
+    const all = kinds(1);
+    expect([...all[0]!].sort()).toEqual([REQUEST, FAILED]);
+    expect([...all[1]!]).toEqual([FAILED]);
+    expect(all[2]!.has(ANSWER)).toBe(true);
+    // When only some fail, some answers still arrive.
+    expect(kinds(0.3)[0]!.has(ANSWER)).toBe(true);
+  });
   it("lets a hop against its wire travel backwards, and a message get no answer", () => {
     const t = live("message");
     t.push(frame([64 | 8]));
@@ -331,6 +350,23 @@ describe("the engine", () => {
     f.draw();
     expect(said).toHaveBeenCalledWith(72, false);
     f.destroy();
+  });
+  it("makes room for the loads in the editor, unless the user moved the camera or the design", () => {
+    const loads = Object.fromEntries(d.parts.map((p) => [p.id, { util: 72, queue: 0, down: false, overloaded: false }]));
+    const again = (touch: (f: ReturnType<typeof fakeFlow>) => void) => {
+      const f = fakeFlow({ exact: true });
+      f.show(d);
+      f.size(1200, 800, 1);
+      f.fit(false);
+      touch(f);
+      const fit = vi.spyOn(f, "fit");
+      f.setLoads(loads);
+      f.destroy();
+      return fit.mock.calls.length;
+    };
+    expect(again(() => {})).toBe(1);
+    expect(again((f) => f.panBy(30, 0))).toBe(0);
+    expect(again((f) => f.show({ ...d, parts: d.parts.map((p) => ({ ...p, x: p.x + 40 })) }))).toBe(0);
   });
   it("runs one loop, also when a frame asks for the next one itself", () => {
     const asked: FrameRequestCallback[] = [];
