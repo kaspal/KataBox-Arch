@@ -7,19 +7,22 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams, useSearch } from "@tanstack/react-router";
 import { BookA, ChevronRight, RotateCcw, Search, Signpost } from "lucide-react";
-import type { DecideFlow, DecideOption, Registry } from "@/bindings";
+import type { ComponentKind, DecideFlow, DecideOption, Protocol } from "@/bindings";
 import { EmptyState, Page } from "@/components/Page";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { describeError } from "@/lib/errors";
 import { useDecideFlows, useGlossary, useRegistry } from "@/lib/queries";
-import { GlyphTile } from "@/solve/icons";
-import { SceneView } from "@/scenes/SceneView";
-import { chainScene, kindGlyph } from "@/scenes/scenes";
-import { kindName, kindSpec } from "@/solve/registry";
+import { PartPicture } from "@/flow/PartPicture";
+import { UNIT } from "@/flow/camera";
+import { FlowView } from "@/flow/FlowView";
+import type { Diagram } from "@/flow/types";
+import { wireKind } from "@/guide/atWork";
+import { makeWiring } from "@/solve/wiring";
+import { kindName } from "@/solve/registry";
 
-function Flow({ flow, registry }: { flow: DecideFlow; registry: Registry }) {
+function Flow({ flow }: { flow: DecideFlow }) {
   const { t, i18n } = useTranslation();
   const lang = contentLang(i18n.language);
   const L = (en: string, esv: string, pt?: string | null) => pick(lang, en, esv, pt);
@@ -29,76 +32,93 @@ function Flow({ flow, registry }: { flow: DecideFlow; registry: Registry }) {
   const current = last?.next ?? (last ? null : flow.start);
   const question = flow.questions.find((q) => q.id === current);
   const result = last?.result ?? null;
+  // What the answers can lead to, each once.
+  const ends = [...new Set(flow.questions.flatMap((q) => q.options.map((o) => o.result)).filter((k) => k != null))];
   return (
-    <div className="mx-auto max-w-3xl space-y-6 px-8 py-8" data-testid="decide">
-      <nav aria-label={t("guide.breadcrumb")} className="text-sm">
-        <Link to="/guide" className="underline underline-offset-4">
-          {t("guide.title")}
-        </Link>
-        <span aria-hidden className="mx-2 text-muted-foreground">
-          /
-        </span>
-        <span>{L(flow.title, flow.title_es, flow.title_pt)}</span>
-      </nav>
-      <header className="space-y-1">
-        <h1 className="font-display text-4xl font-semibold">{L(flow.title, flow.title_es, flow.title_pt)}</h1>
-        <p className="text-muted-foreground">{L(flow.intro, flow.intro_es, flow.intro_pt)}</p>
-      </header>
-      {/* Screen 18: the questions and the answer side by side. */}
-      <div className="grid items-start gap-6 lg:grid-cols-2">
-      <div className="space-y-4">
-      {path.length > 0 && (
-        <ol className="space-y-1 text-sm" aria-label={t("decide.answers")}>
-          {path.map(({ q, o }) => {
-            const qq = flow.questions.find((x) => x.id === q);
-            return (
-              <li key={q} className="flex flex-wrap gap-x-2 text-muted-foreground">
-                <span>{qq ? L(qq.text, qq.text_es, qq.text_pt) : q}</span>
-                <span className="font-semibold text-foreground">{L(o.label, o.label_es, o.label_pt)}</span>
-              </li>
-            );
-          })}
-        </ol>
-      )}
-      {question && (
-        <section className="panel space-y-3 p-5" aria-labelledby="decide-q" data-testid="decide-question">
-          <h2 id="decide-q" className="text-xl font-semibold">
-            {L(question.text, question.text_es, question.text_pt)}
-          </h2>
-          <div className="flex flex-col gap-2">
-            {question.options.map((o) => (
-              <Button key={o.label} variant="outline" className="h-auto justify-between py-3 text-left whitespace-normal" onClick={() => setPath((p) => [...p, { q: question.id, o }])}>
-                {L(o.label, o.label_es, o.label_pt)}
-                <ChevronRight aria-hidden className="size-4 shrink-0" />
-              </Button>
-            ))}
-          </div>
-        </section>
-      )}
+    <Page
+      testId="decide"
+      crumbs={[{ to: "/guide", label: t("guide.title") }]}
+      title={L(flow.title, flow.title_es, flow.title_pt)}
+      intro={L(flow.intro, flow.intro_es, flow.intro_pt)}
+      actions={
+        path.length > 0 && (
+          <Button variant="secondary" className="gap-2" onClick={() => setPath([])}>
+            <RotateCcw aria-hidden className="size-4" />
+            {t("decide.restart")}
+          </Button>
+        )
+      }
+    >
+      <div className="grid items-start gap-5 lg:grid-cols-2">
+        <div className="space-y-4">
+          {path.length > 0 && (
+            <ol className="panel space-y-3 px-[26px] py-[22px] text-sm" aria-label={t("decide.answers")}>
+              {path.map(({ q, o }, i) => {
+                const qq = flow.questions.find((x) => x.id === q);
+                return (
+                  <li key={q} className="flex items-start justify-between gap-4">
+                    <span>
+                      <span className="block text-muted-foreground">{qq ? L(qq.text, qq.text_es, qq.text_pt) : q}</span>
+                      <span className="font-semibold">{L(o.label, o.label_es, o.label_pt)}</span>
+                    </span>
+                    <Button variant="ghost" size="sm" onClick={() => setPath((p) => p.slice(0, i))}>
+                      {t("decide.change")}
+                    </Button>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
+          {question && (
+            <section className="panel space-y-4 px-[26px] py-[22px]" aria-labelledby="decide-q" data-testid="decide-question">
+              <h2 id="decide-q" className="text-xl font-bold">
+                {L(question.text, question.text_es, question.text_pt)}
+              </h2>
+              <div className="flex flex-col gap-2.5">
+                {question.options.map((o) => (
+                  <Button key={o.label} variant="secondary" size="lg" className="h-auto min-h-[52px] justify-between py-3 text-left whitespace-normal" onClick={() => setPath((p) => [...p, { q: question.id, o }])}>
+                    {L(o.label, o.label_es, o.label_pt)}
+                    <ChevronRight aria-hidden className="size-4 shrink-0" />
+                  </Button>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+        {result && last ? (
+          <section className="panel overflow-hidden" aria-labelledby="decide-r" data-testid="decide-result">
+            <AnswerScene kind={result} />
+            <div className="space-y-4 px-[26px] py-[22px]">
+              <div>
+                <h2 id="decide-r" className="text-sm font-semibold text-muted-foreground">
+                  {t("decide.result")}
+                </h2>
+                <Link to="/guide/$kind" params={{ kind: result }} className="inline-flex items-center gap-2 text-2xl font-[750] hover:underline">
+                  {kindName(t, result)}
+                  <ChevronRight aria-hidden className="size-5" />
+                </Link>
+              </div>
+              <p className="text-[15px] leading-relaxed">{L(last.why, last.why_es, last.why_pt)}</p>
+              <ProblemsUsing kind={result} />
+            </div>
+          </section>
+        ) : (
+          <section className="panel space-y-4 px-[26px] py-[22px]" aria-labelledby="decide-ends">
+            <h2 id="decide-ends" className="text-sm font-semibold text-muted-foreground">
+              {t("decide.between")}
+            </h2>
+            <ul className="flex flex-wrap gap-4">
+              {ends.map((k) => (
+                <li key={k} className="well flex w-32 flex-col items-center gap-1 rounded-2xl px-2 py-4 text-center text-sm font-semibold">
+                  <PartPicture kind={k} />
+                  {kindName(t, k)}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
-      {result && last && (
-        <section className="panel space-y-3 p-5" aria-labelledby="decide-r" data-testid="decide-result">
-          <AnswerScene kind={result} />
-          <h2 id="decide-r" className="text-xs font-semibold tracking-wide uppercase">
-            {t("decide.result")}
-          </h2>
-          <Link to="/guide/$kind" params={{ kind: result }} className="flex items-center gap-3 rounded-lg border bg-background p-3 hover:border-primary">
-            <GlyphTile icon={kindSpec(registry, result).icon} category={kindSpec(registry, result).category} className="size-10 [&_svg]:size-5" />
-            <span className="font-display text-2xl font-semibold">{kindName(t, result)}</span>
-            <ChevronRight aria-hidden className="ml-auto size-5" />
-          </Link>
-          <p>{L(last.why, last.why_es, last.why_pt)}</p>
-          <ProblemsUsing kind={result} />
-        </section>
-      )}
-      </div>
-      {path.length > 0 && (
-        <Button variant="ghost" className="gap-2" onClick={() => setPath([])}>
-          <RotateCcw aria-hidden className="size-4" />
-          {t("decide.restart")}
-        </Button>
-      )}
-    </div>
+    </Page>
   );
 }
 
@@ -110,11 +130,6 @@ export function chipKind(pieces: readonly string[], answer: string): string {
   return pieces.find((k) => k !== answer && k !== "client") ?? answer;
 }
 
-function ChipGlyph({ kind }: { kind: string }) {
-  const scene = useMemo(() => kindGlyph(kind), [kind]);
-  return <SceneView scene={scene} className="h-11 w-11 shrink-0" pad={4} testId="decide-chip-glyph" />;
-}
-
 /** Screen 18: problems whose reference design relies on the answer (its key pieces). */
 function ProblemsUsing({ kind }: { kind: string }) {
   const { t } = useTranslation();
@@ -124,12 +139,12 @@ function ProblemsUsing({ kind }: { kind: string }) {
   if (list.length === 0) return null;
   return (
     <div className="space-y-1" data-testid="decide-problems">
-      <h3 className="text-xs font-semibold tracking-wide uppercase text-muted-foreground">{t("decide.problemsUsing")}</h3>
+      <h3 className="text-sm font-semibold text-muted-foreground">{t("decide.problemsUsing")}</h3>
       <ul className="flex flex-wrap gap-2">
         {list.map((p) => (
           <li key={p.id}>
-            <Link to="/problems/$id" params={{ id: p.id }} className="well inline-flex items-center gap-2 py-1 pr-3 pl-1 text-sm hover:border-primary">
-              <ChipGlyph kind={chipKind(p.pieces, kind)} />
+            <Link to="/problems/$id" params={{ id: p.id }} className="well inline-flex items-center gap-2 rounded-xl py-1 pr-3.5 pl-1.5 text-sm font-semibold hover:bg-control">
+              <PartPicture kind={chipKind(p.pieces, kind)} w={44} h={36} />
               {loc.title(p)}
             </Link>
           </li>
@@ -139,17 +154,27 @@ function ProblemsUsing({ kind }: { kind: string }) {
   );
 }
 
-/** The answer on the stage: traffic reaching the chosen kind (decorative; the card names it). */
-function AnswerScene({ kind }: { kind: string }) {
-  const scene = useMemo(() => chainScene(["client", "app", kind], "", { flow: true, size: 0.9 }), [kind]);
-  return <SceneView scene={scene} className="h-36 rounded-lg bg-muted" pad={10} testId="decide-answer-scene" />;
+/** The answer at work: requests reaching the chosen part, on wires the editor allows. */
+function AnswerScene({ kind }: { kind: ComponentKind }) {
+  const { t } = useTranslation();
+  const registry = useRegistry().data;
+  const diagram = useMemo<Diagram | null>(() => {
+    if (!registry) return null;
+    const chain: ComponentKind[] = ["client", ...(kind === "app" || kind === "client" ? [] : (["app"] as const)), kind], wiring = makeWiring(registry);
+    const links = chain.slice(1).flatMap((to, i) => {
+      const from = chain[i]!, there = wiring.allowed(from, to)[0], back = wiring.allowed(to, from)[0];
+      const [a, b, p]: [string, string, Protocol | undefined] = there ? [from, to, there] : [to, from, back];
+      return p ? [{ id: `${a}-${b}`, from: a, to: b, kind: wireKind(p), labelShown: false }] : [];
+    });
+    return { parts: chain.map((k, i) => ({ id: k, kind: k, x: i * 3.8 * UNIT, y: 0, name: kindName(t, k) })), wires: links };
+  }, [registry, kind, t]);
+  return diagram && <FlowView diagram={diagram} label="" pad={[28, 30, 20, 30]} kmax={48} className="h-64 bg-canvas" testId="decide-answer-scene" />;
 }
 
 export function DecidePage() {
   const { t, i18n } = useTranslation();
   const { id } = useParams({ from: "/decide/$id" });
   const flows = useDecideFlows();
-  const registry = useRegistry();
   if (flows.error) {
     return (
       <Page title={t("decide.title")}>
@@ -157,7 +182,7 @@ export function DecidePage() {
       </Page>
     );
   }
-  if (!flows.data || !registry.data) return <Skeleton className="m-8 h-80" />;
+  if (!flows.data) return <Skeleton className="m-8 h-80" />;
   const flow = flows.data.find((f) => f.id === id);
   if (!flow) {
     return (
@@ -166,7 +191,7 @@ export function DecidePage() {
       </Page>
     );
   }
-  return <Flow key={flow.id} flow={flow} registry={registry.data} />;
+  return <Flow key={flow.id} flow={flow} />;
 }
 
 export function GlossaryPage() {
@@ -202,27 +227,28 @@ export function GlossaryPage() {
     .sort((a, b) => a.term.localeCompare(b.term, i18n.language));
   return (
     <Page
+      crumbs={[{ to: "/guide", label: t("guide.title") }]}
       title={t("glossary.title")}
       actions={
         <label className="relative block w-72">
-          <Search aria-hidden className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("glossary.search")} aria-label={t("glossary.search")} className="bg-card pl-9" />
+          <Search aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("glossary.search")} aria-label={t("glossary.search")} className="pl-10" />
         </label>
       }
     >
       {terms.length === 0 ? (
         <p className="text-muted-foreground">{t("guide.noMatch")}</p>
       ) : (
-        <dl className="panel divide-y" data-testid="glossary">
+        <dl className="grid grid-cols-[repeat(auto-fill,minmax(24rem,1fr))] gap-3" data-testid="glossary">
           {terms.map(({ g, term, def }) => (
             <div
               key={g.id}
               id={g.id}
               tabIndex={g.id === target ? -1 : undefined}
               data-current={g.id === target ? "true" : undefined}
-              className="grid scroll-mt-4 gap-1 px-5 py-3 outline-none data-[current=true]:bg-accent/40 sm:grid-cols-[14rem_1fr] sm:gap-6"
+              className="panel scroll-mt-4 space-y-1 rounded-[18px] px-5 py-4 outline-none data-[current=true]:bg-nav-on"
             >
-              <dt className="font-semibold">{term}</dt>
+              <dt className="font-bold">{term}</dt>
               <dd className="text-sm">
                 {def}
                 {g.see && (

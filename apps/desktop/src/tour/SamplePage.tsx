@@ -5,13 +5,13 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate, useParams } from "@tanstack/react-router";
-import { ChevronLeft, PlayCircle } from "lucide-react";
+import { PlayCircle } from "lucide-react";
 import type { Design } from "@/bindings";
 import { EmptyState, Page } from "@/components/Page";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
 import { describeError } from "@/lib/errors";
-import { queryKeys, useRegistry, useSample } from "@/lib/queries";
+import { queryKeys, useSample } from "@/lib/queries";
 import { useEditor } from "@/solve/store";
 import { forkDesign } from "@/tour/fork";
 import { LessonCheck } from "@/tour/LessonCheck";
@@ -27,7 +27,6 @@ export function SamplePage() {
 function Lesson({ id }: { id: string }) {
   const { t, i18n } = useTranslation();
   const sample = useSample(id);
-  const registry = useRegistry();
   const navigate = useNavigate();
   const qc = useQueryClient();
   const [ended, setEnded] = useState(false);
@@ -39,7 +38,7 @@ function Lesson({ id }: { id: string }) {
       </Page>
     );
   }
-  if (!sample.data || !registry.data) {
+  if (!sample.data) {
     return <Skeleton className="m-4 h-[calc(100%-2rem)]" />;
   }
   const def = sample.data.def;
@@ -52,7 +51,6 @@ function Lesson({ id }: { id: string }) {
     <div className="flex h-full min-h-0 flex-col">
       <Player
         story={{ title, problemId: def.problem ?? null, steps: def.steps, snapshots: sample.data.snapshots }}
-        registry={registry.data}
         onTry={tryIt}
         onLastStep={() => {
           // Played to the end: the lesson counts as done (learning paths, progress), and the
@@ -65,17 +63,13 @@ function Lesson({ id }: { id: string }) {
         }}
         header={
           <>
-            <Link to="/samples" className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-              <ChevronLeft aria-hidden className="size-4" />
-              {t("nav.samples")}
-            </Link>
-            <span aria-hidden className="text-muted-foreground">
-              /
-            </span>
-            <h1 className="truncate font-display text-2xl font-semibold">{title}</h1>
-            <span className="ml-2">
-              <LessonCheck id={id} highlight={ended} />
-            </span>
+            <div className="min-w-0">
+              <Link to="/samples" className="text-[13px] font-semibold text-primary hover:underline">
+                {t("nav.samples")}
+              </Link>
+              <h1 className="truncate text-xl font-[750]">{title}</h1>
+            </div>
+            <LessonCheck id={id} highlight={ended} />
           </>
         }
       />

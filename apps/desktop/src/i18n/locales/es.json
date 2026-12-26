@@ -1191,11 +1191,11 @@
   },
   "guide": {
     "title": "Guía de componentes",
-    "subtitle": "Qué es cada componente, qué hace y cuándo usarlo. {{read}} de {{total}} leídos.",
+    "subtitle": "Qué hace cada parte y cuándo usarla. {{read}} de {{total}} leídas.",
     "search": "Buscar: caché, fan-out, replicación",
     "searchLabel": "Buscar en la guía",
-    "startHere": "Empieza aquí",
-    "startHereBody": "Las seis piezas que casi todo diseño usa",
+    "startHere": "Empieza por estas seis",
+    "startHereBody": "Casi todos los diseños las usan. Sigue una petición a través de todas.",
     "read": "Leído",
     "noMatch": "Ninguna entrada coincide.",
     "unavailable": "La guía no está disponible",
@@ -1250,10 +1250,17 @@
       "messages_m": "{{v}} por millón de mensajes"
     },
     "conceptCard": "Tarjeta de concepto",
-    "playConcept_one": "Ver la tarjeta de concepto ({{count}} paso)",
-    "playConcept_other": "Ver la tarjeta de concepto ({{count}} pasos)",
     "notSimulated": "Lo que no se simula",
-    "allFlavours": "Todos los productos"
+    "allFlavours": "Todos los productos",
+    "states": "Estados",
+    "whichProduct": "¿Qué producto?",
+    "sideBySide": "Uno junto a otro",
+    "canSet": "Qué puedes ajustar",
+    "startHereAlt": "La gente llega a la CDN, al balanceador y al servidor de aplicación, que usa una caché, una base de datos SQL y una cola.",
+    "readFirst": "Lee la primera",
+    "readNext": "Lee la siguiente",
+    "playConcept_one": "Ver la tarjeta de concepto ({{count}} paso)",
+    "playConcept_other": "Ver la tarjeta de concepto ({{count}} pasos)"
   },
   "patterns": {
     "title": "Patrones",
@@ -1273,7 +1280,9 @@
     "restart": "Empezar de nuevo",
     "notFound": "No existe esa guía",
     "notFoundBody": "Esta guía de decisión no existe.",
-    "problemsUsing": "Problemas que lo usan"
+    "problemsUsing": "Problemas que lo usan",
+    "change": "Cambiar",
+    "between": "La respuesta es una de estas"
   },
   "glossary": {
     "title": "Glosario",
@@ -2520,6 +2529,82 @@
       "add_cache": "Añadir una caché",
       "add_queue": "Añadir una cola",
       "add_replica": "Añadir una réplica"
+    }
+  },
+  "atWork": {
+    "title": "Las partes en acción",
+    "intro": "Cómo se comportan doce partes. Las imágenes se turnan; apunta a una para que siga en movimiento.",
+    "alt": "{{title}} en acción. {{body}}",
+    "lb": {
+      "title": "Balanceador de carga",
+      "body": "Reparte las peticiones por turnos y rodea un servidor caído."
+    },
+    "cache": {
+      "title": "Caché",
+      "body": "Responde desde la memoria. Solo lo que le falta va a la base de datos."
+    },
+    "queue": {
+      "title": "Cola y workers",
+      "body": "El trabajo espera en fila. Con mucha demanda la fila crece y no se pierde nada."
+    },
+    "db": {
+      "title": "Base de datos y réplica",
+      "body": "Cada escritura se copia. Si la primera cae, la copia toma su lugar."
+    },
+    "autoscale": {
+      "title": "Autoescalado",
+      "body": "Añade servidores cuando se llenan y luego los quita."
+    },
+    "ratelimit": {
+      "title": "Limitador de tasa",
+      "body": "Cada cliente tiene una pila de fichas. Sin ficha, no pasa."
+    },
+    "pubsub": {
+      "title": "Pub/Sub",
+      "body": "Entra un mensaje y sale una copia para cada suscriptor."
+    },
+    "stream": {
+      "title": "Stream",
+      "body": "Los eventos siguen en orden y cada lector lleva su propia posición."
+    },
+    "dlq": {
+      "title": "Cola de mensajes fallidos",
+      "body": "El trabajo que falla una y otra vez se aparta para revisarlo después."
+    },
+    "cdn": {
+      "title": "CDN",
+      "body": "Copias cerca de la gente. El origen apenas lo nota."
+    },
+    "infer": {
+      "title": "Inferencia de modelos",
+      "body": "Las palabras salen una a una, así que la respuesta empieza pronto."
+    },
+    "scheduler": {
+      "title": "Planificador",
+      "body": "Inicia los trabajos a su hora, una sola vez."
+    },
+    "state": {
+      "calm": "Normal",
+      "dies": "Cae un servidor",
+      "hits": "Llena",
+      "emptied": "Recién vaciada",
+      "rush": "Mucha demanda",
+      "primaryDies": "Cae la primera",
+      "quiet": "Tranquilo",
+      "crowd": "Mucha gente",
+      "added": "Más servidores"
+    },
+    "tag": {
+      "down": "caído",
+      "empty": "vacía",
+      "hit": "responde de memoria",
+      "rush": "la fila crece",
+      "primary": "recibe las escrituras",
+      "newPrimary": "toma el relevo",
+      "tooBusy": "saturado",
+      "copies": "4 copias",
+      "failing": "sigue fallando",
+      "setAside": "apartado"
     }
   }
 }

@@ -16,7 +16,7 @@ export function RelatedInKatabox({ target }: { target: string }) {
   const [error, setError] = useState<string | null>(null);
   if (!links.data || links.data.length === 0) return null;
   return (
-    <section aria-labelledby={`katabox-${target}`} className="space-y-2 rounded-lg border bg-card p-4" data-testid="katabox-links">
+    <section aria-labelledby={`katabox-${target}`} className="space-y-2 well p-4" data-testid="katabox-links">
       <h2 id={`katabox-${target}`} className="text-sm font-semibold">
         {t("katabox.title")}
       </h2>

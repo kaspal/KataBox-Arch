@@ -27,6 +27,8 @@ export type DesignFlowProps = {
   focus?: readonly string[] | null;
   rings?: Readonly<Record<string, RingState>>;
   tags?: readonly FlowTag[];
+  /** Requests a second on each wire, written on it (a still picture of a run). */
+  rates?: Readonly<Record<string, number>> | null;
   pad?: readonly [number, number, number, number];
   /** Slide to a new design over this many ms. */
   ms?: number;
@@ -50,12 +52,17 @@ export type DesignFlowProps = {
 const wheelZoom = (e: WheelEvent) => Math.pow(2, -e.deltaY * (e.deltaMode === 1 ? 0.05 : e.ctrlKey ? 0.02 : 0.002));
 
 export function DesignFlow(props: DesignFlowProps) {
-  const { design, label, view = "iso", measured = null, source = "calm", edges, playing, focus, rings, tags, pad, ms = 0, hands = true, zoom = false, viewport, onViewport, bare, notes, className, testId, onFlow, children } = props;
+  const { design, label, view = "iso", measured = null, source = "calm", edges, playing, focus, rings, tags, rates, pad, ms = 0, hands = true, zoom = false, viewport, onViewport, bare, notes, className, testId, onFlow, children } = props;
   const { t, i18n } = useTranslation();
   const [flow, setFlow] = useState<Flow | null>(null), [scale, setScale] = useState(1);
   const box = useRef<HTMLDivElement>(null), at = useRef<{ x: number; y: number; id: number } | null>(null), vp = useRef(viewport);
   vp.current = viewport;
-  const diagram = useMemo(() => diagramOf(t, design, { focus, rings, tags }), [t, design, focus, rings, tags]);
+  const rateTexts = useMemo(() => {
+    if (!rates) return null;
+    const n = new Intl.NumberFormat(i18n.language, { notation: "compact", maximumFractionDigits: 1 });
+    return Object.fromEntries(Object.entries(rates).map(([id, r]) => [id, t("canvas.rate", { rate: n.format(r) })]));
+  }, [rates, t, i18n.language]);
+  const diagram = useMemo(() => diagramOf(t, design, { focus, rings, tags, rateTexts }), [t, design, focus, rings, tags, rateTexts]);
   const words = useMemo(() => flowWords(t, i18n.language), [t, i18n.language]);
   const ready = useCallback(
     (f: Flow | null) => {

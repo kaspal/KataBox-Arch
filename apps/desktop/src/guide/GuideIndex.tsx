@@ -1,51 +1,83 @@
-// /guide: the Component Guide index (guide-index mockup). Entries grouped by category, a
-// search over names and one-liners, the "Start here" six, and a read mark on each entry.
-import { PrintMenu } from "@/print/PrintMenu";
-import { memo, useMemo, useState } from "react";
+// /guide: every part, drawn, by category; the six to start with as one small system that works;
+// the decision guides, and the way to Parts at work, the patterns, the numbers and the glossary.
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import { BookOpen, Check, Search } from "lucide-react";
-import type { ComponentKind, GuideSummary, Registry } from "@/bindings";
+import type { ComponentKind, GuideSummary } from "@/bindings";
 import { EmptyState, Page } from "@/components/Page";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
+import { UNIT } from "@/flow/camera";
+import { FlowView } from "@/flow/FlowView";
+import { PartPicture } from "@/flow/PartPicture";
+import type { Diagram } from "@/flow/types";
+import { wireKind } from "@/guide/atWork";
 import { describeError } from "@/lib/errors";
 import { useDecideFlows, useGuide, useRegistry } from "@/lib/queries";
-import { GlyphTile } from "@/solve/icons";
-import { SceneView } from "@/scenes/SceneView";
-import { chainScene, kindGlyph } from "@/scenes/scenes";
-import { cn } from "@/lib/utils";
+import { PrintMenu } from "@/print/PrintMenu";
 import { categoryName, kindName, kindSpec } from "@/solve/registry";
 
-/** The six pieces almost every design uses (plan M3.4). */
-export const START_HERE: ComponentKind[] = ["lb", "app", "cache", "sql", "queue", "cdn"];
-const startHereScene = chainScene(["client", "cdn", "lb", "app", "cache", "sql"], "", { flow: true, size: 0.8 });
+/** The six pieces almost every design uses, in the order a request meets them. */
+export const START_HERE: ComponentKind[] = ["cdn", "lb", "app", "cache", "sql", "queue"];
 
-/** A kind's own shape (screen 12), decorative next to its name. */
-export const KindShape = memo(function KindShape({ kind, className = "size-11" }: { kind: string; className?: string }) {
-  const scene = useMemo(() => kindGlyph(kind), [kind]);
-  return <SceneView scene={scene} className={cn("shrink-0", className)} pad={4} />;
-});
+const SPOTS = [["client", 0, 0], ["cdn", 3.7, 0], ["lb", 7.4, 0], ["app", 11.1, 0], ["queue", 11.1, -3.4], ["cache", 14.8, -1.8], ["sql", 14.8, 1.8]] as const;
+const WIRES = [["client", "cdn", "http"], ["cdn", "lb", "http"], ["lb", "app", "http"], ["app", "cache", "query"], ["app", "sql", "query"], ["app", "queue", "publish"]] as const;
 
-function Tile({ g }: { g: GuideSummary; registry: Registry }) {
+function StartHere({ guide }: { guide: GuideSummary[] }) {
+  const { t } = useTranslation();
+  const diagram = useMemo<Diagram>(
+    () => ({
+      parts: SPOTS.map(([kind, x, y]) => ({ id: kind, kind, x: x * UNIT, y: y * UNIT, name: kindName(t, kind) })),
+      wires: WIRES.map(([from, to, protocol]) => ({ id: `${from}-${to}`, from, to, kind: wireKind(protocol), labelShown: false, rate: protocol === "publish" ? 0.6 : 1 })),
+    }),
+    [t],
+  );
+  const read = (k: ComponentKind) => guide.find((g) => g.kind === k)?.read;
+  const next = START_HERE.find((k) => !read(k));
+  return (
+    <section className="panel grid overflow-hidden lg:grid-cols-[21rem_minmax(0,1fr)]" aria-labelledby="start-here" data-testid="start-here">
+      <div className="flex flex-col gap-3 px-[30px] py-[26px]">
+        <h2 id="start-here" className="text-xl font-bold">
+          {t("guide.startHere")}
+        </h2>
+        <p className="text-sm leading-relaxed text-muted-foreground">{t("guide.startHereBody")}</p>
+        <ul className="flex flex-wrap gap-x-3 gap-y-1 text-sm font-semibold">
+          {START_HERE.map((k) => (
+            <li key={k}>
+              <Link to="/guide/$kind" params={{ kind: k }} className="inline-flex items-center gap-1 text-primary hover:underline">
+                {kindName(t, k)}
+                {read(k) && <Check aria-label={t("guide.read")} className="size-3.5 text-green" />}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        {next && (
+          <Button size="lg" className="mt-1 self-start" asChild>
+            <Link to="/guide/$kind" params={{ kind: next }}>
+              {t(next === START_HERE[0] ? "guide.readFirst" : "guide.readNext")}
+            </Link>
+          </Button>
+        )}
+      </div>
+      <FlowView diagram={diagram} label={t("guide.startHereAlt")} pad={[26, 30, 18, 30]} kmax={40} className="h-64 bg-canvas lg:h-auto lg:min-h-[17rem] min-[2200px]:min-h-[22rem]" testId="start-here-scene" />
+    </section>
+  );
+}
+
+function Tile({ g }: { g: GuideSummary }) {
   const { t, i18n } = useTranslation();
-  const name = kindName(t, g.kind);
+  const line = i18n.language.startsWith("es") ? g.one_liner_es : g.one_liner;
   return (
     <li>
-      <Link
-        to="/guide/$kind"
-        params={{ kind: g.kind }}
-        className="panel flex items-center gap-3 p-3 transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-ring"
-        data-testid="guide-tile"
-      >
-        <KindShape kind={g.kind} />
-        <span className="min-w-0 flex-1">
-          <span className="block font-semibold leading-tight">{name}</span>
-          <span className="block text-xs text-muted-foreground">{i18n.language.startsWith("es") ? g.one_liner_es : g.one_liner}</span>
-        </span>
+      <Link to="/guide/$kind" params={{ kind: g.kind }} title={line} className="panel relative flex h-full min-h-32 flex-col items-center gap-1 rounded-[18px] px-2 pt-4 pb-3 text-center hover:bg-control" data-testid="guide-tile">
+        <PartPicture kind={g.kind} />
+        <span className="text-[13px] leading-tight font-semibold">{kindName(t, g.kind)}</span>
+        <span className="sr-only">{line}</span>
         {g.read && (
-          <span className="shrink-0 text-green" title={t("guide.read")}>
-            <Check aria-hidden className="size-4" />
+          <span className="absolute top-2.5 right-2.5 grid size-5 place-items-center rounded-full bg-green/20 text-green" title={t("guide.read")}>
+            <Check aria-hidden className="size-3.5" strokeWidth={3} />
             <span className="sr-only">{t("guide.read")}</span>
           </span>
         )}
@@ -79,68 +111,40 @@ export function GuideIndex() {
   const reg = registry.data;
   const all = guide.data;
   const needle = q.trim().toLowerCase();
-  const shown = needle
-    ? all.filter((g) => `${kindName(t, g.kind)} ${es ? g.one_liner_es : g.one_liner} ${g.kind}`.toLowerCase().includes(needle))
-    : all;
-  const read = all.filter((g) => g.read).length;
+  const shown = needle ? all.filter((g) => `${kindName(t, g.kind)} ${es ? g.one_liner_es : g.one_liner} ${g.kind}`.toLowerCase().includes(needle)) : all;
+  const to = (path: "/guide/parts-at-work" | "/patterns" | "/numbers" | "/glossary", label: string) => (
+    <Button variant="secondary" asChild>
+      <Link to={path}>{label}</Link>
+    </Button>
+  );
   return (
     <Page
       title={t("guide.title")}
+      intro={<span data-testid="guide-progress">{t("guide.subtitle", { read: all.filter((g) => g.read).length, total: all.length })}</span>}
       actions={
-        <div className="flex items-center gap-4">
-        <Link to="/patterns" className="text-sm font-semibold whitespace-nowrap text-primary underline underline-offset-4">
-          {t("patterns.title")}
-        </Link>
-        <Link to="/glossary" className="text-sm font-semibold whitespace-nowrap text-primary underline underline-offset-4">
-          {t("glossary.title")}
-        </Link>
-        <PrintMenu what="guide" name={t("guide.title")} label={t("print.wholeGuide")} />
-        <label className="relative block w-72">
-          <Search aria-hidden className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("guide.search")} aria-label={t("guide.searchLabel")} className="bg-card pl-9" />
-        </label>
-        </div>
+        <>
+          <label className="relative block w-60">
+            <Search aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
+            <Input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("guide.search")} aria-label={t("guide.searchLabel")} className="pl-10" />
+          </label>
+          {to("/guide/parts-at-work", t("atWork.title"))}
+          {to("/patterns", t("patterns.title"))}
+          {to("/numbers", t("numbers.title"))}
+          {to("/glossary", t("glossary.title"))}
+          <PrintMenu what="guide" name={t("guide.title")} label={t("print.wholeGuide")} />
+        </>
       }
     >
-      <p className="-mt-4 text-muted-foreground" data-testid="guide-progress">
-        {t("guide.subtitle", { read, total: all.length })}
-      </p>
-      {!needle && (
-        <section className="panel grid items-center gap-x-6 gap-y-3 p-4 lg:grid-cols-[1fr_1.1fr]" aria-labelledby="start-here" data-testid="start-here">
-          <div className="space-y-3">
-            <h2 id="start-here" className="font-display text-xl">
-              {t("guide.startHere")}
-            </h2>
-            <p className="text-sm font-semibold">{t("guide.startHereBody")}</p>
-          </div>
-          <ul className="flex flex-wrap gap-2 lg:col-start-1">
-            {START_HERE.map((k) => {
-              const spec = kindSpec(reg, k);
-              const g = all.find((x) => x.kind === k);
-              return (
-                <li key={k}>
-                  <Link to="/guide/$kind" params={{ kind: k }} className="flex items-center gap-2 rounded-full border bg-background py-1 pr-3 pl-1 text-sm font-medium hover:border-primary">
-                    <GlyphTile icon={spec.icon} category={spec.category} className="size-7 rounded-full [&_svg]:size-4" />
-                    {kindName(t, k)}
-                    {g?.read && <Check aria-label={t("guide.read")} className="size-3.5 text-green" />}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-          {/* Screen 12: the six pieces wired as one system, on the stage. */}
-          <SceneView scene={startHereScene} className="h-40 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-48" pad={12} testId="start-here-scene" />
-        </section>
-      )}
+      {!needle && <StartHere guide={all} />}
       {!needle && (flows.data ?? []).length > 0 && (
-        <section aria-labelledby="decide-h" className="space-y-2" data-testid="decide-list">
-          <h2 id="decide-h" className="font-display text-xl">
+        <section aria-labelledby="decide-h" className="space-y-2.5" data-testid="decide-list">
+          <h2 id="decide-h" className="text-base font-bold">
             {t("decide.title")}
           </h2>
           <ul className="flex flex-wrap gap-2">
             {(flows.data ?? []).map((f) => (
               <li key={f.id}>
-                <Link to="/decide/$id" params={{ id: f.id }} className="block rounded-full border bg-card px-4 py-1.5 text-sm font-medium hover:border-primary">
+                <Link to="/decide/$id" params={{ id: f.id }} className="block rounded-[13px] bg-card px-4 py-2.5 text-sm font-semibold shadow-card hover:bg-control">
                   {es ? f.title_es : f.title}
                 </Link>
               </li>
@@ -148,29 +152,24 @@ export function GuideIndex() {
           </ul>
         </section>
       )}
-      {shown.length === 0 ? (
-        <p className="text-muted-foreground">{t("guide.noMatch")}</p>
-      ) : (
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-5">
-          {reg.categories.map((c) => {
-            const items = shown.filter((g) => kindSpec(reg, g.kind).category === c);
-            if (items.length === 0) return null;
-            return (
-              <section key={c} aria-labelledby={`cat-${c}`} className="space-y-2">
-                <h2 id={`cat-${c}`} className="flex items-center gap-2 text-xs font-semibold tracking-wide uppercase">
-                  <span aria-hidden className="size-2 rounded-sm" style={{ background: `var(--cat-${c})` }} />
-                  {categoryName(t, c)}
-                </h2>
-                <ul className="space-y-2">
-                  {items.map((g) => (
-                    <Tile key={g.kind} g={g} registry={reg} />
-                  ))}
-                </ul>
-              </section>
-            );
-          })}
-        </div>
-      )}
+      {shown.length === 0 && <p className="text-muted-foreground">{t("guide.noMatch")}</p>}
+      {reg.categories.map((c) => {
+        const items = shown.filter((g) => kindSpec(reg, g.kind).category === c);
+        if (items.length === 0) return null;
+        return (
+          <section key={c} aria-labelledby={`cat-${c}`} className="space-y-2.5">
+            <h2 id={`cat-${c}`} className="flex items-center gap-2.5 text-base font-bold">
+              <span aria-hidden className="size-3 rounded-[3px]" style={{ background: `var(--cat-${c})` }} />
+              {categoryName(t, c)}
+            </h2>
+            <ul className="grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-2.5 min-[2200px]:grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))]">
+              {items.map((g) => (
+                <Tile key={g.kind} g={g} />
+              ))}
+            </ul>
+          </section>
+        );
+      })}
     </Page>
   );
 }

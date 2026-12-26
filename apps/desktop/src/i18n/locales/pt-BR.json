@@ -1191,11 +1191,11 @@
   },
   "guide": {
     "title": "Guia de componentes",
-    "subtitle": "O que é cada componente, o que ele faz e quando usá-lo. {{read}} de {{total}} lidos.",
+    "subtitle": "O que cada parte faz e quando usá-la. {{read}} de {{total}} lidas.",
     "search": "Buscar: cache, fan-out, replicação",
     "searchLabel": "Buscar no Guia",
-    "startHere": "Comece aqui",
-    "startHereBody": "As seis peças que quase todo design usa",
+    "startHere": "Comece por estas seis",
+    "startHereBody": "Quase todo design as usa. Siga uma requisição por todas elas.",
     "read": "Lido",
     "noMatch": "Nenhuma entrada corresponde.",
     "unavailable": "O Guia não está disponível",
@@ -1250,10 +1250,17 @@
       "messages_m": "{{v}} por milhão de mensagens"
     },
     "conceptCard": "Cartão de conceito",
-    "playConcept_one": "Reproduzir o cartão de conceito ({{count}} passo)",
-    "playConcept_other": "Reproduzir o cartão de conceito ({{count}} passos)",
     "notSimulated": "O que não é simulado",
-    "allFlavours": "Todos os produtos"
+    "allFlavours": "Todos os produtos",
+    "states": "Estados",
+    "whichProduct": "Qual produto?",
+    "sideBySide": "Lado a lado",
+    "canSet": "O que você pode ajustar",
+    "startHereAlt": "As pessoas chegam à CDN, ao balanceador e ao servidor de aplicação, que usa um cache, um banco de dados SQL e uma fila.",
+    "readFirst": "Leia a primeira",
+    "readNext": "Leia a próxima",
+    "playConcept_one": "Reproduzir o cartão de conceito ({{count}} passo)",
+    "playConcept_other": "Reproduzir o cartão de conceito ({{count}} passos)"
   },
   "patterns": {
     "title": "Padrões",
@@ -1273,7 +1280,9 @@
     "restart": "Recomeçar",
     "notFound": "Guia não encontrado",
     "notFoundBody": "Este guia de decisão não existe.",
-    "problemsUsing": "Problemas que o usam"
+    "problemsUsing": "Problemas que o usam",
+    "change": "Mudar",
+    "between": "A resposta é uma destas"
   },
   "glossary": {
     "title": "Glossário",
@@ -2520,6 +2529,82 @@
       "add_cache": "Adicionar um cache",
       "add_queue": "Adicionar uma fila",
       "add_replica": "Adicionar uma réplica"
+    }
+  },
+  "atWork": {
+    "title": "As partes em ação",
+    "intro": "Como doze partes se comportam. As imagens se revezam; aponte para uma para mantê-la em movimento.",
+    "alt": "{{title}} em ação. {{body}}",
+    "lb": {
+      "title": "Balanceador de carga",
+      "body": "Distribui as requisições em turnos e contorna um servidor caído."
+    },
+    "cache": {
+      "title": "Cache",
+      "body": "Responde da memória. Só o que falta vai para o banco de dados."
+    },
+    "queue": {
+      "title": "Fila e workers",
+      "body": "O trabalho espera na fila. Com muita demanda a fila cresce e nada se perde."
+    },
+    "db": {
+      "title": "Banco de dados e réplica",
+      "body": "Cada escrita é copiada. Se o primeiro cair, a cópia assume."
+    },
+    "autoscale": {
+      "title": "Autoscaling",
+      "body": "Adiciona servidores quando enchem e depois os retira."
+    },
+    "ratelimit": {
+      "title": "Limitador de taxa",
+      "body": "Cada cliente tem uma pilha de fichas. Sem ficha, não entra."
+    },
+    "pubsub": {
+      "title": "Pub/Sub",
+      "body": "Entra uma mensagem e sai uma cópia para cada assinante."
+    },
+    "stream": {
+      "title": "Stream",
+      "body": "Os eventos ficam em ordem e cada leitor guarda a sua posição."
+    },
+    "dlq": {
+      "title": "Fila de mensagens com falha",
+      "body": "O trabalho que falha várias vezes é separado para ser visto depois."
+    },
+    "cdn": {
+      "title": "CDN",
+      "body": "Cópias perto das pessoas. A origem quase não percebe."
+    },
+    "infer": {
+      "title": "Inferência de modelos",
+      "body": "As palavras saem uma a uma, então a resposta começa cedo."
+    },
+    "scheduler": {
+      "title": "Agendador",
+      "body": "Inicia os trabalhos na hora certa, uma única vez."
+    },
+    "state": {
+      "calm": "Normal",
+      "dies": "Um servidor cai",
+      "hits": "Cheio",
+      "emptied": "Recém-esvaziado",
+      "rush": "Muita demanda",
+      "primaryDies": "O primeiro cai",
+      "quiet": "Tranquilo",
+      "crowd": "Muita gente",
+      "added": "Mais servidores"
+    },
+    "tag": {
+      "down": "caído",
+      "empty": "vazio",
+      "hit": "responde da memória",
+      "rush": "a fila cresce",
+      "primary": "recebe as escritas",
+      "newPrimary": "assume o lugar",
+      "tooBusy": "sobrecarregado",
+      "copies": "4 cópias",
+      "failing": "continua falhando",
+      "setAside": "separado"
     }
   }
 }

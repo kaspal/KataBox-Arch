@@ -13,11 +13,12 @@ import { ANSWER, CalmTraffic, COPY, FAILED, HIT, LiveTraffic, MESSAGE, REQUEST, 
 import { EMPTY, WORDS, type Diagram, type FlowNote, type FlowPart, type FlowTag, type FlowWire, type FlowZone, type PartLoad, type PartState, type TagTone, type Words } from "./types";
 
 export type ViewName = "iso" | "2d";
+export type Pad = readonly [number, number, number, number];
 export type FlowOptions = {
   glyph: (kind: string) => Path2D | null;
-  /** Room kept free at the edges: top, right, bottom, left. */
-  pad?: readonly [number, number, number, number];
-  /** The largest scale a small design is shown at (px per unit). */
+  /** Room kept free at the edges: top, right, bottom, left; or what it is at a size. */
+  pad?: Pad | ((w: number, h: number) => Pad);
+  /** The largest scale a small design is shown at (px per unit); more on a very large picture. */
   kmax?: number;
   names?: boolean;
   loads?: boolean;
@@ -322,7 +323,7 @@ export class Flow {
     this.live.setWires(this.wireOrder.map(len), this.wireOrder.map((id) => this.wires.get(id)?.w.kind ?? "request"));
     const fan = new Map<string, number>();
     for (const w of this.d.wires) fan.set(w.from, (fan.get(w.from) ?? 0) + 1);
-    this.calm.wires = this.d.wires.map((w) => ({ len: len(w.id), kind: w.kind, rate: w.dim ? 0 : w.rate ?? 1, fan: fan.get(w.from)! }));
+    this.calm.wires = this.d.wires.map((w) => ({ len: len(w.id), kind: w.kind, rate: w.dim ? 0 : w.rate ?? 1, fan: fan.get(w.from)!, refused: w.refused }));
     const dead = new Set(this.d.parts.filter((p) => this.stateOf(p) === "dead").map((p) => p.id));
     this.calm.wires.forEach((c, i) => {
       if (dead.has(this.d.wires[i]!.from)) c.rate = 0;
@@ -444,6 +445,14 @@ export class Flow {
   private ringOf(p: FlowPart) {
     return p.ring ?? (this.over?.id === p.id ? "hover" : undefined);
   }
+  /** Where a 2D camera move ends, while one is on its way. */
+  get frameTo(): Readonly<Frame2> | null {
+    return this.frameMove?.to[1] ?? null;
+  }
+  /** Is the whole design framed (and not only some of its parts, or a view of the user's)? */
+  get wholeInView() {
+    return this.framed !== null;
+  }
   get flatFrame() {
     return { ...this.flat };
   }
@@ -475,7 +484,8 @@ export class Flow {
   private frameFor(parts: readonly FlowPart[], v: 0 | 1, loosen = 0): Frame2 {
     const cam = new Camera();
     cam.set(v, this.spread, { k: 1, ox: 0, oy: 0 }, { k: 1, ox: 0, oy: 0 }, [0, 0]);
-    const names = this.o.names, items: Extent[] = parts.map((p) => {
+    const o = this.o, pad = typeof o.pad === "function" ? o.pad(this.W, this.H) : o.pad, kmax = o.kmax * clamp(Math.min(this.W / 1250, this.H / 720), 1, 1.7);
+    const names = o.names, items: Extent[] = parts.map((p) => {
       const s = sizeOf(p.kind), [X, Y] = cam.at(p.x, p.y), sn = Math.abs(cam.s), copies = drawnCopies(p.copies) - 1;
       const hw = (s.w * cam.c + s.d * sn) / 2, hd = ((s.w * sn + s.d * cam.c) / 2) * cam.sp, up = hd + s.h * cam.cp + copies * 0.45 + (p.kind === "client" ? 0.55 * cam.cp : 0);
       const b = names ? this.blocksOf(p)[0] : undefined, half = b ? Math.min(b.w / 2, 72) : 0;
@@ -494,7 +504,7 @@ export class Flow {
           const [X, Y] = cam.at(x, y);
           items.push({ X, Y, u: [0, 0, 0, 0], px: [12, 0, 0, 0] });
         }
-    let frame = fitFrame(items, this.W, this.H, this.o.pad, 4, this.o.kmax);
+    let frame = fitFrame(items, this.W, this.H, pad, 4, kmax);
     if (!names || !this.parts.size) return frame;
     // The names are laid out at that scale, and the frame is chosen again with room for each.
     const was = this.v;
@@ -513,7 +523,7 @@ export class Flow {
         this.v = was;
         return this.frameFor(parts, v, loosen + 1);
       }
-      const next = fitFrame(more, this.W, this.H, this.o.pad, 4, this.o.kmax), still = Math.abs(next.k / frame.k - 1) < 0.004;
+      const next = fitFrame(more, this.W, this.H, pad, 4, kmax), still = Math.abs(next.k / frame.k - 1) < 0.004;
       frame = next;
       if (still) break;
     }
@@ -995,7 +1005,7 @@ export class Flow {
     } else this.paint.part(x, y, look(l.state), l.a, l.lift);
     decorate(
       this.paint,
-      { kind: l.p.kind, x, y: y - l.lift * this.cam.cp * this.cam.k, state: l.state, alpha: l.a, dim, load: load ? l.load : null, queue: load ? load.queue : null, empty, seed: l.seed },
+      { kind: l.p.kind, x, y: y - l.lift * this.cam.cp * this.cam.k, state: l.state, alpha: l.a, dim, load: load ? l.load : null, queue: load ? load.queue : l.p.waiting ?? null, empty, seed: l.seed },
       this.now,
       this.reduced || this.source === "none" || (this.source === "live" && !this.playing && !this.loads),
     );

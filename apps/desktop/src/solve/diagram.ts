@@ -23,6 +23,8 @@ export type DiagramExtras = {
   tags?: readonly FlowTag[];
   wireRings?: Readonly<Record<string, FlowWire["ring"]>>;
   rate?: number;
+  /** Words on a wire of a still picture: what it measured. */
+  rateTexts?: Readonly<Record<string, string>> | null;
 };
 
 export const partOf = (t: TFunction, n: Node, x: DiagramExtras = {}): FlowPart => {
@@ -49,6 +51,7 @@ export const wireOf = (t: TFunction, e: Edge, x: DiagramExtras = {}): FlowWire =
   dim: !!x.focus?.length && !(x.focus.includes(e.from) && x.focus.includes(e.to)),
   ring: x.wireRings?.[e.id],
   rate: x.rate,
+  rateText: x.rateTexts?.[e.id],
 });
 
 export type DesignLike = Pick<Design, "nodes" | "edges"> & { groups?: readonly Group[]; notes?: Design["notes"] };
