@@ -32,13 +32,19 @@ pub const QUIZ_LEN: usize = 3;
 /// Questions at the end of a lesson (a sample; I1).
 pub const LESSON_QUIZ_LEN: usize = 2;
 
-/// How many questions a page of this kind has (`guide`, `pattern`, `sample`).
+/// Questions of a lesson (ADR 0040), and of a module's quick check.
+pub const LESSON_LEN: usize = 4;
+pub const CHECK_LEN: usize = 8;
+
+/// How many questions a page of this kind has (`guide`, `pattern`, `sample`, `lesson`, `check`).
 pub fn quiz_len(kind: &str) -> Option<usize> {
     match kind {
         "guide" | "pattern" => Some(QUIZ_LEN),
         "sample" => Some(LESSON_QUIZ_LEN),
         // N2: a numbers flashcard is one question per cheat-sheet figure.
         "number" => Some(1),
+        "lesson" => Some(LESSON_LEN),
+        "check" => Some(CHECK_LEN),
         _ => None,
     }
 }

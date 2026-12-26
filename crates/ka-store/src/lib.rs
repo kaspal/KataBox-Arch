@@ -12,6 +12,7 @@ pub mod classroom;
 pub mod content;
 pub mod daily;
 pub mod gameday;
+pub mod learning;
 #[cfg(test)]
 mod migration_tests;
 pub mod packs;
@@ -28,6 +29,7 @@ pub use content::{
     CONTENT_SCHEMA, ConceptRow, ContentData, ContentDb, DocRow, GuideRow, JsonRow, PatternRow,
     ProblemRow, SampleRow, write_content,
 };
+pub use learning::{LearnKind, LearnMark};
 pub use packs::PackRow;
 pub use practice::{EstimateStatus, ReviewCardRow};
 pub use progress::{NewSubmission, ProblemStatus, Submission, SubmissionSummary, day_number};

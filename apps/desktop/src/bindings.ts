@@ -1041,6 +1041,28 @@ async blueprint(id: string) : Promise<Result<Blueprint, AppError>> {
 }
 },
 /**
+ * How far every opened lesson, practice task and system is, the last one first.
+ */
+async learning() : Promise<Result<LearnMark[], AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("learning") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Remember where a lesson, task or system is, and whether it was finished.
+ */
+async markLearning(kind: LearnKind, id: string, step: number, done: boolean, right: number | null) : Promise<Result<LearnMark, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("mark_learning", { kind, id, step, done, right }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * The glossary.
  */
 async glossary() : Promise<Result<GlossaryTerm[], AppError>> {
@@ -2999,6 +3021,30 @@ placement: Placement }
  * type's completion (async work done), or a mix.
  */
 export type LatencyMeasure = "response" | "completion" | "mixed"
+/**
+ * What a mark is about.
+ */
+export type LearnKind = "lesson" | "task" | "blueprint"
+/**
+ * One page's record; also a record of an export (v3).
+ */
+export type LearnMark = { kind: LearnKind; id: string; 
+/**
+ * Where to go on: a lesson's step, a system's size (from 0).
+ */
+step: number; 
+/**
+ * The furthest one.
+ */
+reached: number; 
+/**
+ * First finished, UTC milliseconds.
+ */
+done_at: number | null; 
+/**
+ * The most right answers in its questions.
+ */
+best: number | null; updated_at: number }
 export type Lesson = { id: string; module: string; title: Words; line: Words; 
 /**
  * A product or a term everybody knows it by.
@@ -4072,6 +4118,10 @@ export type SequenceSource =
  */
 { type: "sandbox"; design: Design; preset: SandboxPreset } | 
 /**
+ * A design under the traffic a lesson measured it with (`caching/full`).
+ */
+{ type: "lesson"; design: Design; run: string } | 
+/**
  * A design under one of a problem's tests.
  */
 { type: "test"; design: Design; problem_id: string; test_id: string }
@@ -4167,7 +4217,11 @@ export type StartRun = { design: Design; preset: SandboxPreset;
 /**
  * Run a problem's test instead of the Sandbox preset.
  */
-problem: ProblemTest | null; speed: number; 
+problem: ProblemTest | null; 
+/**
+ * The traffic a lesson measured this design with (`caching/full`), instead of the preset.
+ */
+lesson: string | null; speed: number; 
 /**
  * Chaos the user injected (each at the moment it was injected).
  */
@@ -4364,7 +4418,11 @@ points: ProblemPoints | null }
 /**
  * How many records of each kind a file holds.
  */
-export type TransferCounts = { submissions: number; problems: number; drafts: number; hints: number; runs: number; days: number; reads: number; estimates: number; quiz: number; reviews: number; challenges: number; ai_reviews: number; ai_interviews: number; settings: number }
+export type TransferCounts = { submissions: number; problems: number; drafts: number; hints: number; runs: number; days: number; reads: number; estimates: number; quiz: number; reviews: number; challenges: number; ai_reviews: number; ai_interviews: number; 
+/**
+ * Lessons, practice and growing systems.
+ */
+learning: number; settings: number }
 /**
  * What travels on a wire.
  */

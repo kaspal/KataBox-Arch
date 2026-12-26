@@ -542,6 +542,11 @@ fn scenario_of(
     }
 }
 
+fn seed_of(run: &LessonRun) -> u64 {
+    let key = run.key.as_ref();
+    key.map_or(SANDBOX_SEED, |k| ka_core::rng::fnv64(k.as_bytes()))
+}
+
 fn sampling(run: &LessonRun) -> SimOptions {
     match run.sample_cap {
         None => SimOptions::default(),
@@ -579,7 +584,11 @@ pub fn lesson_docs(
             out.push(row(
                 "lesson_run",
                 &format!("{key}/{}", r.id),
-                &json!({ "preset": r.preset, "scenario": r.scenario, "key": r.key, "sample_cap": r.sample_cap }),
+                &LessonTraffic {
+                    scenario: scenario_of(r, &design, registry)
+                        .map_err(|e| format!("runs/{key} {}: {e}", r.id))?,
+                    seed: seed_of(r),
+                },
             )?);
             found.push(Measured {
                 id: r.id.clone(),
@@ -903,10 +912,7 @@ fn differs(at: &str, was: &Value, now: &Value) -> Option<String> {
 pub fn measure(run: &LessonRun, registry: &Registry) -> Result<Value, String> {
     let design = design_of(run, registry)?;
     let scenario = scenario_of(run, &design, registry)?;
-    let seed = run
-        .key
-        .as_ref()
-        .map_or(SANDBOX_SEED, |k| ka_core::rng::fnv64(k.as_bytes()));
+    let seed = seed_of(run);
     let result = if let Some(l) = run.limit {
         let limits = ka_sim::Limits {
             p95_ms: l.p95_ms,

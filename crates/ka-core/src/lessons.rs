@@ -544,6 +544,14 @@ pub struct RunLimit {
     pub error_rate: f64,
 }
 
+/// The traffic a design was measured with, kept beside it so the Sandbox can play it again.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct LessonTraffic {
+    pub scenario: Scenario,
+    pub seed: u64,
+}
+
 /// Everything Learn lists, without the pages themselves.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]

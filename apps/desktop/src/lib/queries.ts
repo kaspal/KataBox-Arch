@@ -7,6 +7,7 @@ import { localDay } from "@/lib/dates";
 export const queryKeys = {
   appInfo: ["app-info"] as const,
   registry: ["registry"] as const,
+  learning: ["learning"] as const,
   recentFiles: ["recent-files"] as const,
   problems: ["problems"] as const,
   brief: (id: string) => ["problem-brief", id] as const,
@@ -113,6 +114,10 @@ export function useLessonTask(id: string) {
 
 export function useBlueprint(id: string) {
   return useQuery({ queryKey: ["blueprint", id], queryFn: () => api.blueprint(id), staleTime: Infinity });
+}
+
+export function useLearning() {
+  return useQuery({ queryKey: queryKeys.learning, queryFn: api.learning });
 }
 
 export function useGlossary() {

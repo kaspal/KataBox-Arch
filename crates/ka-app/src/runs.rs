@@ -39,6 +39,8 @@ pub struct RunRequest {
     /// A problem's test instead of the Sandbox preset (hidden tests too: their definition is
     /// loaded here and never sent back).
     pub problem: Option<ProblemTest>,
+    /// The traffic a lesson measured this design with (`caching/full`), instead of the preset.
+    pub lesson: Option<String>,
     pub speed: f64,
     pub chaos: Vec<ka_core::scenario::ChaosEvent>,
     pub start_s: f64,
@@ -114,6 +116,7 @@ impl App {
         let RunRequest {
             preset,
             problem,
+            lesson,
             speed,
             chaos,
             start_s,
@@ -141,8 +144,13 @@ impl App {
             ));
         }
         // The scenario, its seed, and the chaos the timeline may show.
-        let (mut scenario, seed, mut shown, opts) = match &problem {
-            None => {
+        let (mut scenario, seed, mut shown, opts) = match (&problem, &lesson) {
+            (None, Some(run)) => {
+                let t = self.lesson_traffic(run).await?;
+                let shown = t.scenario.chaos.clone();
+                (t.scenario, t.seed, shown, SimOptions::default())
+            }
+            (None, None) => {
                 let mut s = sandbox_scenario(design, &self.registry, preset).map_err(sim_error)?;
                 if let Some(d) = duration_s {
                     s.duration_s = d;
@@ -150,7 +158,7 @@ impl App {
                 let shown = s.chaos.clone();
                 (s, SANDBOX_SEED, shown, SimOptions::default())
             }
-            Some(pt) => {
+            (Some(pt), _) => {
                 let def = self.problem_def(&pt.problem_id).await?;
                 let test = def.test(&pt.test_id).ok_or_else(|| {
                     AppError::new(AppErrorCode::NotFound, format!("test {}", pt.test_id))
@@ -265,6 +273,7 @@ mod tests {
         RunRequest {
             preset,
             problem: None,
+            lesson: None,
             speed,
             chaos: Vec::new(),
             start_s: 0.0,
@@ -381,6 +390,7 @@ mod tests {
                 RunRequest {
                     preset: SandboxPreset::Normal,
                     problem: None,
+                    lesson: None,
                     speed: 1.0,
                     chaos: vec![kill.clone()],
                     start_s: 12.0,

@@ -7,7 +7,7 @@ use ka_core::numbers::NumberFigure;
 use ka_core::paths::{PathDef, PathItem, PathItemKind, PathView, parse_item};
 use ka_core::quiz::{QuizItem, QuizQuestion, QuizResult, question_id, split_question_id};
 use ka_core::review::{Card, Day, Outcome};
-use ka_store::EstimateStatus;
+use ka_store::{EstimateStatus, LearnKind};
 
 use crate::{App, AppError, AppErrorCode, Result};
 
@@ -77,6 +77,15 @@ impl App {
         &self,
         target: &str,
     ) -> Result<Vec<ka_core::crosslinks::KataboxLink>> {
+        // A lesson, a task or a system carries its own.
+        if let Some((kind, id)) = target.split_once(':') {
+            match kind {
+                "lesson" => return Ok(self.lesson(id).await?.links.katabox),
+                "task" => return Ok(self.lesson_task(id).await?.links.katabox),
+                "blueprint" => return Ok(self.blueprint(id).await?.links.katabox),
+                _ => {}
+            }
+        }
         match self
             .content()?
             .doc("crosslinks", target)
@@ -223,7 +232,8 @@ impl App {
     }
 
     /// A page's quiz questions with their answers (stays in Rust). `page` is
-    /// `guide:<kind>`, `pattern:<id>` or `sample:<id>` (a lesson check).
+    /// `guide:<kind>`, `pattern:<id>`, `sample:<id>`, `lesson:<id>` or `check:<id>` (a quick
+    /// check).
     async fn quiz_questions(&self, page: &str) -> Result<Vec<QuizQuestion>> {
         let not_found = || AppError::new(AppErrorCode::NotFound, format!("quiz {page}"));
         let content = self.content()?;
@@ -270,6 +280,8 @@ impl App {
                     serde_json::from_str(&row.def).map_err(bad_content)?;
                 Ok(def.quiz)
             }
+            Some(("lesson", id)) => self.lesson_questions(LearnKind::Lesson, id).await,
+            Some(("check", id)) => self.lesson_questions(LearnKind::Task, id).await,
             _ => Err(not_found()),
         }
     }

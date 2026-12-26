@@ -98,6 +98,12 @@ fn seeds(version: i64) -> Vec<String> {
             "INSERT INTO ai_interview_turns VALUES (1, 1, 'ai', 'requirements', '{\"say\":\"Hi\"}', '[]', NULL, NULL, 1700000033000), (1, 2, 'user', 'requirements', 'Readers 10:1 — ✓', '[]', 'h3', NULL, 1700000034000)".into(),
             "INSERT INTO ai_usage VALUES ('anthropic', 'claude-sonnet-5-5', 3, 4100, 900)".into(),
         ],
+        13 => vec![
+            "INSERT INTO learning VALUES ('lesson', 'caching', 4, 7, 1700000035000, 2, 1700000036000),
+                 ('task', 'cache-stampede', 0, 0, NULL, NULL, 1700000037000),
+                 ('blueprint', 'link-shortener', 2, 3, NULL, NULL, 1700000038000)"
+                .into(),
+        ],
         _ => vec![],
     }
 }
@@ -239,7 +245,7 @@ async fn upgrade_from_0_6_0_keeps_everything_and_adds_empty_ai_tables() {
     let path = dir.join("user.db");
     real_shaped_db(&path, V_0_6_0).await;
     let db = UserDb::open(&path).await.unwrap();
-    assert_eq!(db.schema_version().await.unwrap(), 12);
+    assert_eq!(db.schema_version().await.unwrap(), MIGRATIONS.len() as i64);
     let name = path.file_name().unwrap().to_string_lossy().to_string();
     let backups = std::fs::read_dir(&dir)
         .unwrap()
@@ -266,5 +272,22 @@ async fn upgrade_from_0_6_0_keeps_everything_and_adds_empty_ai_tables() {
         assert_eq!(n, 0, "{t}");
     }
     assert!(db.ai_interviews().await.unwrap().is_empty());
+    db.close().await;
+}
+
+/// The lessons (1.0.0): a user.db as 0.7.0 leaves it (v12, every table seeded, AI history too)
+/// upgrades to v13 with every row kept, a backup taken first, and nothing marked as read.
+#[tokio::test]
+async fn upgrade_from_0_7_0_keeps_everything_and_starts_with_no_lessons() {
+    const V_0_7_0: usize = 12;
+    assert_upgrade_keeps("upgrade-0.7.0", V_0_7_0).await;
+    let dir = temp_dir("upgrade-0.7.0-learning");
+    let path = dir.join("user.db");
+    real_shaped_db(&path, V_0_7_0).await;
+    let db = UserDb::open(&path).await.unwrap();
+    assert_eq!(db.schema_version().await.unwrap(), 13);
+    assert!(db.backup_path().is_some_and(|b| b.exists()));
+    assert!(db.learning().await.unwrap().is_empty());
+    assert_eq!(db.ai_interviews().await.unwrap().len(), 1);
     db.close().await;
 }

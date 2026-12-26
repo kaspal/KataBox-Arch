@@ -10,16 +10,25 @@ import { EmptyState, Page } from "@/components/Page";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { describeError } from "@/lib/errors";
-import { useReviewsDue } from "@/lib/queries";
+import { contentLang, pick } from "@/lib/lang";
+import { useLessonIndex, useNumbers, usePatterns, useReviewsDue, useSamples } from "@/lib/queries";
+import { useLessonText } from "@/lessons/learning";
 import { QuizQuestionCard } from "@/practice/QuizBlock";
 import { kindName } from "@/solve/registry";
 
-/** Where a question comes from, for the review card: "Cache" or a pattern's id. */
+/** Where a question comes from, for the review card: "Cache" or a page by its title. */
 export function useQuestionSource() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const { say } = useLessonText(), index = useLessonIndex().data, patterns = usePatterns().data, samples = useSamples().data, numbers = useNumbers().data, lang = contentLang(i18n.language);
   return (id: string) => {
     const [kind, target] = id.split(":");
-    return kind === "guide" ? kindName(t, target as never) : t("quiz.fromPattern", { id: target });
+    const lesson = kind === "lesson" ? index?.lessons.find((l) => l.id === target) : kind === "check" ? index?.tasks.find((x) => x.id === target) : undefined;
+    if (kind === "guide") return kindName(t, target as never);
+    if (lesson) return `${t(kind === "check" ? "lesson.kind.check" : "lesson.kind.lesson")}: ${say(lesson.title)}`;
+    const p = kind === "sample" ? samples?.find((x) => x.id === target) : kind === "pattern" ? patterns?.find((x) => x.id === target) : undefined, title = p ? pick(lang, p.title, p.title_es) : target;
+    if (kind === "sample") return t("quiz.fromSample", { title });
+    if (kind === "number") return numbers ? t("numbers.title") : "";
+    return t("quiz.fromPattern", { id: title });
   };
 }
 

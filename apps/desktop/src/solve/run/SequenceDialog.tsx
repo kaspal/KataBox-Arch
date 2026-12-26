@@ -75,6 +75,8 @@ export function SequenceDialog() {
   const lang = contentLang(i18n.language);
   const typeName = (id: string) => {
     if (request?.type === "sandbox") return t(id === "write" ? "sequence.sandboxWrite" : "sequence.sandboxRead");
+    // A lesson's traffic names its requests in English, in one word.
+    if (request?.type === "lesson") return id;
     const rt = brief.data?.request_types.find((x) => x.id === id);
     return (rt && pick(lang, rt.name ?? "", rt.name_es ?? "", rt.name_pt)) || id;
   };
@@ -82,6 +84,8 @@ export function SequenceDialog() {
     ? ""
     : request.type === "sandbox"
       ? t(`run.presets.${request.preset}`)
+      : request.type === "lesson"
+        ? t("lesson.traffic")
       : (() => {
           const test = brief.data?.tests.find((x) => x.id === request.test_id);
           return test ? pick(lang, test.name, test.name_es, test.name_pt) : request.test_id;

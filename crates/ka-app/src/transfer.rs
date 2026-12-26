@@ -1,5 +1,6 @@
 //! Settings → Data (U3, ADR 0015): export progress to one `.kbarch.json` file and import one
-//! back. Format `katabox-arch-export/v2` (v2 adds AI history, A9; v1 files still import). Import is strict — a size cap, the exact format, no
+//! back. Format `katabox-arch-export/v3` (v2 added AI history, v3 lessons; v1 and v2 files still
+//! import). Import is strict — a size cap, the exact format, no
 //! unknown fields, every value checked, every design parsed like an opened file — and merges by
 //! key, the newer record winning, without ever losing progress. Only allow-listed settings
 //! travel; nothing in a file is ever run.
@@ -12,10 +13,14 @@ use serde::{Deserialize, Serialize};
 
 use crate::{App, AppError, AppErrorCode, Result};
 
-/// The format every export writes. v2 (0.7.0) adds the AI history sections.
-pub const EXPORT_FORMAT: &str = "katabox-arch-export/v2";
-/// Formats Import reads: v1 files simply have no AI history.
-pub const IMPORT_FORMATS: [&str; 2] = ["katabox-arch-export/v1", EXPORT_FORMAT];
+/// The format every export writes. v2 (0.7.0) added the AI history sections, v3 (1.0.0) lessons.
+pub const EXPORT_FORMAT: &str = "katabox-arch-export/v3";
+/// Formats Import reads: older files simply have no AI history or no lessons.
+pub const IMPORT_FORMATS: [&str; 3] = [
+    "katabox-arch-export/v1",
+    "katabox-arch-export/v2",
+    EXPORT_FORMAT,
+];
 /// The prefix any version of the format starts with (a newer one is refused by name).
 const FORMAT_PREFIX: &str = "katabox-arch-export/";
 /// The largest file Import reads.
@@ -60,6 +65,8 @@ pub struct TransferCounts {
     pub challenges: u32,
     pub ai_reviews: u32,
     pub ai_interviews: u32,
+    /// Lessons, practice and growing systems.
+    pub learning: u32,
     pub settings: u32,
 }
 
@@ -79,6 +86,7 @@ fn counts(d: &ExportData) -> TransferCounts {
         challenges: n(d.challenges.len()),
         ai_reviews: n(d.ai_responses.len()),
         ai_interviews: n(d.ai_interviews.len()),
+        learning: n(d.learning.len()),
         settings: n(d.settings.len()),
     }
 }
@@ -176,7 +184,8 @@ fn validate(f: &ExportFile, registry: &ka_core::Registry) -> Result<()> {
         + d.review_cards.len()
         + d.challenges.len()
         + d.ai_responses.len()
-        + d.ai_interviews.len();
+        + d.ai_interviews.len()
+        + d.learning.len();
     if rows > MAX_ROWS {
         return Err(invalid(format!("more than {MAX_ROWS} records")));
     }
@@ -297,6 +306,20 @@ fn validate(f: &ExportFile, registry: &ka_core::Registry) -> Result<()> {
     }
     for s in &d.ai_interviews {
         check_ai_interview(s)?;
+    }
+    for s in &d.learning {
+        check_id("lesson", &s.id)?;
+        check_time("lesson", s.updated_at)?;
+        if let Some(t) = s.done_at {
+            check_time("lesson", t)?;
+        }
+        let small = 0..=1000;
+        if !small.contains(&s.step)
+            || !small.contains(&s.reached)
+            || s.best.is_some_and(|b| !small.contains(&b))
+        {
+            return Err(invalid("lesson: step or answers"));
+        }
     }
     Ok(())
 }
@@ -643,6 +666,28 @@ mod tests {
         assert_eq!((r2.added, r2.updated), (0, 0));
     }
 
+    #[tokio::test]
+    async fn older_exports_still_import() {
+        let dir = temp_dir("xfer-older");
+        let a = app(&dir).await;
+        for format in &IMPORT_FORMATS[..2] {
+            let mut v = file_with(
+                json!({"reads": [{"kind": "guide", "id": "cache", "at": 1_790_000_000_000_i64}]}),
+            );
+            v["format"] = json!(format);
+            let p = dir.join("older.kbarch.json");
+            std::fs::write(&p, serde_json::to_vec(&v).unwrap()).unwrap();
+            let seen = a.import_preview_from(&p).await.unwrap();
+            assert_eq!(
+                (seen.counts.reads, seen.counts.learning),
+                (1, 0),
+                "{format}"
+            );
+            a.import_apply(seen.id).await.unwrap();
+        }
+        assert_eq!(a.user.reads("guide").await.unwrap(), ["cache"]);
+    }
+
     fn ai_response_json(provider: &str, lang: &str, output: &str) -> Value {
         json!({
             "cache_key": "a".repeat(64), "feature": "review", "problem_id": "url-shortener",
@@ -664,8 +709,22 @@ mod tests {
             ),
             (
                 "newer",
-                json!({"format": "katabox-arch-export/v3", "exported_at": 1, "app_version": "9", "data": {}}),
+                json!({"format": "katabox-arch-export/v4", "exported_at": 1, "app_version": "9", "data": {}}),
                 AppErrorCode::ImportNewerFormat,
+            ),
+            (
+                "lesson step",
+                file_with(
+                    json!({"learning": [{"kind": "lesson", "id": "caching", "step": -1, "reached": 0, "done_at": null, "best": null, "updated_at": 1}]}),
+                ),
+                AppErrorCode::ImportInvalid,
+            ),
+            (
+                "lesson kind",
+                file_with(
+                    json!({"learning": [{"kind": "sum", "id": "caching", "step": 0, "reached": 0, "done_at": null, "best": null, "updated_at": 1}]}),
+                ),
+                AppErrorCode::ImportInvalid,
             ),
             (
                 "ai provider",

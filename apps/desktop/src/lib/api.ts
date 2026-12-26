@@ -108,6 +108,8 @@ import {
   Blueprint,
   Cover,
   Lesson,
+  LearnKind,
+  LearnMark,
   LessonIndex,
   Task,
 } from "@/bindings";
@@ -141,6 +143,8 @@ function toArrayBuffer(data: unknown): ArrayBuffer {
 export type RunOptions = {
   preset: SandboxPreset;
   problem: ProblemTest | null;
+  /** The traffic a lesson measured this design with (`caching/full`), instead of the preset. */
+  lesson?: string | null;
   speed: number;
   chaos: ChaosEvent[];
   startS: number;
@@ -184,6 +188,7 @@ export const api = {
         design,
         preset: opts.preset,
         problem: opts.problem,
+        lesson: opts.lesson ?? null,
         speed: opts.speed,
         chaos: opts.chaos,
         start_s: opts.startS,
@@ -254,6 +259,10 @@ export const api = {
   lesson: (id: string): Promise<Lesson> => call(commands.lesson(id)),
   lessonTask: (id: string): Promise<Task> => call(commands.lessonTask(id)),
   blueprint: (id: string): Promise<Blueprint> => call(commands.blueprint(id)),
+  /** How far every opened lesson, task and system is, the last one first. */
+  learning: (): Promise<LearnMark[]> => call(commands.learning()),
+  /** Remember its step (or size), whether it was finished, and the right answers of its questions. */
+  markLearning: (kind: LearnKind, id: string, step: number, done: boolean, right: number | null = null): Promise<LearnMark> => call(commands.markLearning(kind, id, step, done, right)),
   glossary: (): Promise<GlossaryTerm[]> => call(commands.glossary()),
   /** The numbers cheat sheet, in sheet order. */
   numbers: (): Promise<NumberFigure[]> => call(commands.numbers()),

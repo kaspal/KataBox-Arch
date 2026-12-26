@@ -408,6 +408,8 @@ struct StartRun {
     preset: SandboxPreset,
     /// Run a problem's test instead of the Sandbox preset.
     problem: Option<ProblemTest>,
+    /// The traffic a lesson measured this design with (`caching/full`), instead of the preset.
+    lesson: Option<String>,
     speed: f64,
     /// Chaos the user injected (each at the moment it was injected).
     chaos: Vec<ka_core::scenario::ChaosEvent>,
@@ -446,6 +448,7 @@ async fn start_run(
         RunRequest {
             preset: request.preset,
             problem: request.problem,
+            lesson: request.lesson,
             speed: request.speed,
             chaos: request.chaos,
             start_s: request.start_s,
@@ -558,6 +561,28 @@ async fn lesson_task(state: State<'_, AppState>, id: String) -> Res<ka_core::les
 #[specta::specta]
 async fn blueprint(state: State<'_, AppState>, id: String) -> Res<ka_core::lessons::Blueprint> {
     state.app()?.blueprint(&id).await
+}
+
+/// How far every opened lesson, practice task and system is, the last one first.
+#[tauri::command]
+#[specta::specta]
+async fn learning(state: State<'_, AppState>) -> Res<Vec<ka_store::LearnMark>> {
+    state.app()?.learning().await
+}
+
+/// Remember where a lesson, task or system is, and whether it was finished.
+#[tauri::command]
+#[specta::specta]
+async fn mark_learning(
+    state: State<'_, AppState>,
+    kind: ka_store::LearnKind,
+    id: String,
+    step: u32,
+    done: bool,
+    right: Option<u32>,
+) -> Res<ka_store::LearnMark> {
+    let app = state.app()?;
+    app.mark_learning(kind, &id, step, done, right).await
 }
 
 /// The glossary.
@@ -2054,6 +2079,8 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         lesson,
         lesson_task,
         blueprint,
+        learning,
+        mark_learning,
         glossary,
         numbers,
         drills,
