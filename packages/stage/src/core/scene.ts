@@ -10,6 +10,7 @@ import { floor, type FloorSpec } from "./floor";
 import { prism, type PrismSpec } from "./prism";
 import { depthSort } from "./depth";
 import { isoWire, type WireOpts, type Wire } from "./wires";
+import { floorEdge, type EdgeOpts } from "./edges";
 import { SHAPES } from "./outline";
 import { FONT_MONO } from "./faces";
 
@@ -90,6 +91,7 @@ export class Scene {
   readonly theme: Theme;
   private floors: VNode[] = [];
   private wireNodes: VNode[] = [];
+  private edgeNodes: VNode[] = [];
   private items: PrismSpec[] = [];
   private overlays: VNode[] = [];
 
@@ -109,6 +111,13 @@ export class Scene {
     const w: Wire = cachedStatic(`w|${t.id}|${a[0]},${a[1]}|${b[0]},${b[1]}|${JSON.stringify(o)}`, () => isoWire(t, a, b, o));
     this.wireNodes.push(...w.nodes);
     return w.path;
+  }
+
+  /** A straight floor edge between ground points (node-link scenes), drawn under the bodies
+   * and before the grid wires. */
+  edge(a: Pt, b: Pt, o: EdgeOpts = {}): this {
+    this.edgeNodes.push(...floorEdge(this.theme, a, b, o));
+    return this;
   }
 
   /** Add a prism; returns the screen position of its top centre. */
@@ -163,7 +172,9 @@ export class Scene {
     return {
       defs: defs(this.theme),
       floor: g({ class: "stg-floors" }, this.floors),
-      wires: g({ class: "stg-wires" }, this.wireNodes),
+      // Straight edges first (under the grid wires); no group when there are none, so scenes
+      // without edges draw exactly as before.
+      wires: g({ class: "stg-wires" }, this.edgeNodes.length ? [g({ class: "stg-edges" }, this.edgeNodes), ...this.wireNodes] : this.wireNodes),
       bodies: g({ class: "stg-bodies" }, sorted.map((o) => cachedPrism(this.theme, o))),
       top: g({ class: "stg-top" }, this.overlays),
     };

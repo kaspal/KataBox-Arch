@@ -1,7 +1,7 @@
 // The flat (2D) vocabulary: round nodes, cards and cells with a family fill, a hard drop of
 // the side colour below (the "solid" look) and an ink outline. Same theme, same families.
 
-import { h, g, type VNode } from "./vnode";
+import { h, g, num, type VNode } from "./vnode";
 import { gradId, loadColour, type Family, type Theme } from "./theme";
 import { badge } from "./prism";
 import { ICONS } from "../icons";
@@ -116,4 +116,55 @@ export function card2(t: Theme, [x, y]: readonly [number, number], o: Card2Spec)
   if (o.id) attrs["data-id"] = o.id;
   if (o.dim) attrs.opacity = 0.35;
   return g(attrs, kids);
+}
+
+export interface Tile2Spec {
+  fam: Family;
+  w: number;
+  h: number;
+  /** Corner radius; min(12, shorter side / 4) by default. */
+  rx?: number;
+  /** The face in the family's base (default) or lighter top shade. */
+  shade?: "top" | "base";
+  /** Dashed outline (an item being compared). */
+  dash?: string;
+  /** Faded (ruled out). */
+  dim?: boolean;
+  /** A heavier outline (the active item). */
+  strong?: boolean;
+}
+
+/** The drop under a tile: about a tenth of its size, 2–5 px. */
+export const tileDrop = (size: number) => Math.max(2, Math.min(5, size * 0.1));
+
+/**
+ * A rounded tile of any size at (x, y) (Learn scenes' array cells, bars, frames, nodes): a
+ * hard drop in the side shade (a path, so the face stays the tile's only rect), then the face
+ * with the ink outline. The `cell2` look with free width, height and radius.
+ */
+export function tile2(t: Theme, x: number, y: number, o: Tile2Spec): VNode {
+  const f = t.fam[o.fam];
+  const { w, h: ht } = o;
+  const r = o.rx ?? Math.min(12, Math.min(w, ht) / 4);
+  const d = tileDrop(Math.min(w, ht));
+  const face: Record<string, string | number> = {
+    x,
+    y,
+    width: w,
+    height: ht,
+    rx: r,
+    fill: o.shade === "top" ? f[0] : f[1],
+    stroke: t.ink,
+    "stroke-width": o.strong ? 2.6 : 1.8,
+  };
+  if (o.dash) face["stroke-dasharray"] = o.dash;
+  const v = ht - 2 * r + d;
+  return g({ opacity: o.dim ? 0.45 : 1, "data-tile": o.fam }, [
+    h("path", {
+      d: `M${num(x)} ${num(y + r)} v${num(v)} a${num(r)} ${num(r)} 0 0 0 ${num(r)} ${num(r)} h${num(w - 2 * r)} a${num(r)} ${num(r)} 0 0 0 ${num(r)} ${num(-r)} v${num(-v)} z`,
+      fill: f[2],
+      "aria-hidden": "true",
+    }),
+    h("rect", face),
+  ]);
 }
