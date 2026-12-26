@@ -96,8 +96,6 @@ pub struct ProblemPreview {
     pub design: Option<Design>,
     /// It is the user's own work.
     pub own: bool,
-    /// Measured on the problem's own normal day.
-    pub loads: Vec<crate::quiet::QuietLoad>,
 }
 
 /// M8.5: a problem's challenge: its budget (a share of the reference's cost, and dollars),
@@ -729,6 +727,28 @@ impl App {
     /// first one (never the reference), with the loads of a normal day. A design that cannot
     /// run yet is shown without loads.
     pub async fn problem_preview(&self, id: &str) -> Result<ProblemPreview> {
+        let (design, own) = self.preview_design(id).await?;
+        Ok(ProblemPreview { design, own })
+    }
+
+    /// How busy each part of that design is on the problem's own normal day. It needs a run of the
+    /// simulator, so it comes after the picture, never with it.
+    pub async fn problem_loads(&self, id: &str) -> Result<Vec<crate::quiet::QuietLoad>> {
+        let (design, _) = self.preview_design(id).await?;
+        // A drill's loads would give away what is wrong with it.
+        let drill = id.starts_with("flaw--") || id.starts_with("outage--");
+        match design {
+            Some(d) if !drill => Ok(self
+                .quiet_check(d, Some(id), || false)
+                .await?
+                .map(|c| c.loads)
+                .unwrap_or_default()),
+            _ => Ok(Vec::new()),
+        }
+    }
+
+    /// The user's own draft of a problem, else its obvious first design; is it their own?
+    async fn preview_design(&self, id: &str) -> Result<(Option<Design>, bool)> {
         self.problem_row(id).await?;
         let parse = |json: &str| crate::kbarch::parse(json.as_bytes(), &self.registry).ok();
         let mine = self.user.draft(id).await.map_err(store)?;
@@ -745,17 +765,7 @@ impl App {
                 }
             },
         };
-        // A drill's loads would give away what is wrong with it.
-        let drill = id.starts_with("flaw--") || id.starts_with("outage--");
-        let loads = match &design {
-            Some(d) if !drill => self
-                .quiet_check(d.clone(), Some(id), || false)
-                .await?
-                .map(|c| c.loads)
-                .unwrap_or_default(),
-            _ => Vec::new(),
-        };
-        Ok(ProblemPreview { design, own, loads })
+        Ok((design, own))
     }
 
     /// N1: the cost vs latency chart of a problem.
@@ -1377,13 +1387,16 @@ error_rate = 0.001
         let app = app().await;
         // No first design in this catalogue (as in a pack): nothing to show, and no error.
         let p = app.problem_preview("demo").await.unwrap();
-        assert_eq!((p.design, p.own, p.loads.len()), (None, false, 0));
+        assert_eq!((p.design, p.own), (None, false));
+        assert!(app.problem_loads("demo").await.unwrap().is_empty());
         app.save_draft("demo", &design()).await.unwrap();
         let p = app.problem_preview("demo").await.unwrap();
-        assert!(p.own && !p.loads.is_empty());
+        let loads = app.problem_loads("demo").await.unwrap();
+        assert!(p.own && !loads.is_empty());
         // Every part has a load but the client: people are not a part that can be busy.
-        assert_eq!(p.design.unwrap().nodes.len() - 1, p.loads.len());
+        assert_eq!(p.design.unwrap().nodes.len() - 1, loads.len());
         assert!(app.problem_preview("nope").await.is_err());
+        assert!(app.problem_loads("nope").await.is_err());
     }
 
     struct Collect(std::sync::mpsc::Sender<Vec<u8>>);

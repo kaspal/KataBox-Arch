@@ -133,7 +133,8 @@ async fn turns_send_the_design_and_its_changes_and_keep_the_transcript() {
         ]
     );
     assert_eq!(i.turns[2].highlight, ["db"]);
-    assert_eq!(i.turns[2].phase, Phase::Design);
+    // The model said "design", but the clock leads: its turn is filed under the clock's phase.
+    assert_eq!(i.turns[2].phase, Phase::Requirements);
     let second = last_user_text(&s);
     assert!(second.contains("Design (JSON):"));
     assert!(second.contains("Design changes since your last turn"));
@@ -208,6 +209,60 @@ async fn pauses_stop_the_clock_and_block_turns() {
     let r = app.ai_interview_pause(i.id, false).await.unwrap();
     assert!(!r.paused);
     assert!(r.pauses[0].to.is_some());
+}
+
+#[tokio::test]
+async fn move_on_starts_the_next_phase_and_the_interviewer_hears_it() {
+    let s = stub(vec![
+        (
+            200,
+            chat(&turn_json("Who uses it?", "requirements", &[], false)),
+            0,
+        ),
+        (
+            200,
+            chat(&turn_json("How many?", "requirements", &[], false)),
+            0,
+        ),
+    ]);
+    let app = app_with_keys().await;
+    use_stub(&app, &s).await;
+    let m = 60_000;
+    let i = app
+        .ai_interview_start("demo".into(), "en".into())
+        .await
+        .unwrap();
+    app.ai_interview_turn(i.id, String::new(), design(), 1)
+        .await
+        .unwrap();
+    // A pause before and one after: the jump is kept beside them.
+    app.ai_interview_pause(i.id, true).await.unwrap();
+    assert_eq!(
+        code(app.ai_interview_move_on(i.id).await),
+        AppErrorCode::InvalidInput
+    );
+    app.ai_interview_pause(i.id, false).await.unwrap();
+    let on = app.ai_interview_move_on(i.id).await.unwrap();
+    assert_eq!(on.phase, Phase::Estimates);
+    assert!(on.phase_left_ms > 4 * m && on.total_left_ms <= 40 * m);
+    app.ai_interview_pause(i.id, true).await.unwrap();
+    let on = app.ai_interview_pause(i.id, false).await.unwrap();
+    assert_eq!((on.phase, on.pauses.len()), (Phase::Estimates, 2));
+    // Nothing was sent for it; the next turn says it, and is filed under the new phase.
+    assert_eq!(s.hits.load(Ordering::SeqCst), 1);
+    let on = app
+        .ai_interview_turn(i.id, "Shoppers.".into(), design(), 2)
+        .await
+        .unwrap();
+    assert!(last_user_text(&s).contains("Phase: estimates. It has just begun"));
+    assert_eq!(on.turns[2].phase, Phase::Estimates);
+    for next in [Phase::Design, Phase::DeepDive, Phase::WrapUp] {
+        assert_eq!(app.ai_interview_move_on(i.id).await.unwrap().phase, next);
+    }
+    assert_eq!(
+        code(app.ai_interview_move_on(i.id).await),
+        AppErrorCode::InvalidInput
+    );
 }
 
 #[tokio::test]

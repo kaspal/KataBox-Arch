@@ -315,7 +315,7 @@ export function createFakeApi(opts: FakeOptions = {}) {
     // N8: story mode (opts.story, else none).
     story: vi.fn(async (): Promise<StoryView | null> => opts.story ?? null),
     // N7: one drill. Its run: errors of 30% from 20 s, stopping 5 s after a rollback.
-    gameDays: vi.fn(async () => [{ id: "bad-deploy", number: 1, title: "Something just shipped", title_es: "Algo se acaba de desplegar", title_pt: null, outage: "bad-deploy", plays: drillPlays.length, best: drillPlays.length ? Math.max(...drillPlays.map((r) => r.points)) : null }]),
+    gameDays: vi.fn(async () => [{ id: "bad-deploy", number: 1, title: "Something just shipped", title_es: "Algo se acaba de desplegar", title_pt: null, outage: "bad-deploy", plays: drillPlays.length, best: drillPlays.length ? Math.max(...drillPlays.map((r) => r.points)) : null, design: FAKE_DRILL.design }]),
     gameDay: vi.fn(async (id: string): Promise<DrillBriefing> => {
       if (id !== "bad-deploy") throw err("not_found", id);
       return { ...FAKE_DRILL, next_seed: drillPlays.length + 1 };
@@ -413,7 +413,8 @@ export function createFakeApi(opts: FakeOptions = {}) {
       ],
     ),
     // N1: the cost vs latency chart; the designs' points once solved.
-    problemPreview: vi.fn(async (): Promise<ProblemPreview> => ({ design: ONE, own: false, loads: [{ id: "app", util: 64, overloaded: false }] })),
+    problemPreview: vi.fn(async (): Promise<ProblemPreview> => ({ design: ONE, own: false })),
+    problemLoads: vi.fn(async () => [{ id: "app", util: 64, overloaded: false }]),
     tradeOff: vi.fn(async (id: string): Promise<TradeOff> => ({
       problem_id: id,
       title: FAKE_BRIEF.summary.title_en,

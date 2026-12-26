@@ -18,7 +18,7 @@ import { registerCanvasAdd, type AddRequest } from "@/solve/bridge";
 import { FlatHands } from "@/solve/canvas/FlatHands";
 import { IsoHands, type Connect } from "@/solve/canvas/IsoHands";
 import { useLoads } from "@/solve/canvas/loads";
-import { FIT_MIN_ZOOM, GRID, frameFlat, isTyping, roomFor, snapTo, useUnmoved, Ways, WaysContext, type Hands } from "@/solve/canvas/shared";
+import { between, FIT_MIN_ZOOM, GRID, frameFlat, isTyping, roomFor, snapTo, useUnmoved, Ways, WaysContext, type Hands } from "@/solve/canvas/shared";
 import { CanvasContext, useCanvas } from "@/solve/context";
 import { copiesOf, diagramOf, flowWords } from "@/solve/diagram";
 import { EmptyCanvas } from "@/solve/EmptyCanvas";
@@ -234,6 +234,17 @@ function CanvasInner({ ways }: { ways: Ways }) {
     for (const el of [above.current, tipRow.current]) if (el) ro.observe(el);
     return () => ro.disconnect();
   }, [hands, room]);
+
+  // In a low canvas a tall design stands beside the list of what could go wrong, not under it.
+  const [size, setSize] = useState([0, 0]);
+  useEffect(() => {
+    const el = wrapper.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => setSize([el.clientWidth, el.clientHeight]));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const beside = view === "edit" && between(doc, size[0]!, size[1]!) !== null;
 
   // --- Two views, one camera -------------------------------------------------------------
   // The hands of a view come on when its camera has arrived.
@@ -473,7 +484,7 @@ function CanvasInner({ ways }: { ways: Ways }) {
       }} />}
 
       <div ref={above} className="pointer-events-none absolute inset-x-4 top-4 z-10 flex items-start justify-between gap-3">
-        {connect ? null : problem?.results ? <ReplayCard results={problem.results} /> : <WhatIf registry={registry} />}
+        {connect ? null : problem?.results ? <ReplayCard results={problem.results} /> : <WhatIf registry={registry} column={beside} />}
         {(connect || (!running && !problem?.results && !empty)) && <p className={cn("rounded-xl bg-card px-4 py-2.5 text-sm font-semibold shadow-card", !connect && "hidden @xl:block")} data-testid="canvas-hint">{hint}</p>}
         <ViewToggle view={view} />
       </div>

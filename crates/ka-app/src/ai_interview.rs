@@ -3,8 +3,9 @@
 //!
 //! - **The clock is the app's.** Phases follow the elapsed time (requirements 5, estimates 5,
 //!   design 20, deep dive 10, wrap-up 5 minutes), less the paused time; pauses are logged and go
-//!   into the debrief. The model hears the phase and the time left; its own `phase` is kept on
-//!   its turn for the transcript.
+//!   into the debrief. "Move on" jumps to the start of the next phase, and the interview gets
+//!   shorter by what was left. The model hears the phase with every turn, and its turn is filed
+//!   under that phase whatever it answers: the clock leads.
 //! - **Each turn** sends the transcript so far, the full design (plus what changed since the
 //!   design the model last saw, when anything did) and the clock. The model may
 //!   only highlight cards of the current design. At most 40 questions.
@@ -27,7 +28,7 @@ pub struct AiInterviewTurn {
     pub n: i64,
     /// The interviewer (true) or the candidate.
     pub ai: bool,
-    /// The phase the turn belongs to: the model's own for its turns, the clock's for the user's.
+    /// The clock's phase when the turn was sent.
     pub phase: Phase,
     pub text: String,
     /// Cards the interviewer pointed at.
@@ -43,6 +44,21 @@ pub struct AiInterviewTurn {
 pub struct AiPause {
     pub from: i64,
     pub to: Option<i64>,
+}
+
+/// The time a "Move on" jumped over, kept in the same list as the pauses.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+struct Jump {
+    at: i64,
+    skip_ms: i64,
+}
+
+/// What the `pauses` column of an interview holds.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+enum ClockEvent {
+    Pause(AiPause),
+    Jump(Jump),
 }
 
 /// An interview as the page shows it, with its clock worked out at `now`.
@@ -110,18 +126,50 @@ pub fn total_ms() -> i64 {
         .sum()
 }
 
-fn pauses_of(row: &ka_store::AiInterviewRow) -> Vec<AiPause> {
+fn events_of(row: &ka_store::AiInterviewRow) -> Vec<ClockEvent> {
     serde_json::from_str(&row.pauses).unwrap_or_default()
 }
+fn pauses_of(row: &ka_store::AiInterviewRow) -> Vec<AiPause> {
+    events_of(row)
+        .into_iter()
+        .filter_map(|e| match e {
+            ClockEvent::Pause(p) => Some(p),
+            ClockEvent::Jump(_) => None,
+        })
+        .collect()
+}
+fn jumped_ms(row: &ka_store::AiInterviewRow) -> i64 {
+    events_of(row)
+        .iter()
+        .map(|e| match e {
+            ClockEvent::Jump(j) => j.skip_ms.max(0),
+            ClockEvent::Pause(_) => 0,
+        })
+        .sum()
+}
+/// The column again, with these pauses in place of the old ones.
+fn events_json(row: &ka_store::AiInterviewRow, pauses: &[AiPause]) -> Result<String> {
+    let jumps = events_of(row)
+        .into_iter()
+        .filter(|e| matches!(e, ClockEvent::Jump(_)));
+    let all: Vec<ClockEvent> = pauses
+        .iter()
+        .copied()
+        .map(ClockEvent::Pause)
+        .chain(jumps)
+        .collect();
+    serde_json::to_string(&all).map_err(|e| AppError::new(AppErrorCode::Internal, e.to_string()))
+}
 
-/// Interview time at `now`: wall time since the start, less every pause (an open one up to now).
+/// Interview time at `now`: wall time since the start, less every pause (an open one up to now),
+/// plus what "Move on" jumped over.
 fn elapsed_at(row: &ka_store::AiInterviewRow, pauses: &[AiPause], now: i64) -> i64 {
     let end = row.ended_at.unwrap_or(now).min(now);
     let open = pauses
         .last()
         .filter(|p| p.to.is_none())
         .map_or(0, |p| (end - p.from).max(0));
-    (end - row.started_at - row.paused_ms - open).max(0)
+    (end - row.started_at - row.paused_ms - open).max(0) + jumped_ms(row)
 }
 
 fn tokens(n: u64) -> i64 {
@@ -151,8 +199,10 @@ impl App {
             .map(|t| {
                 let ai = t.role == "ai";
                 let (text, phase, said_done) = if ai {
+                    // Turns of before the clock led are filed under the phase the model named.
+                    let filed = t.phase.as_deref().and_then(Phase::parse);
                     match serde_json::from_str::<InterviewTurnOut>(&t.text) {
-                        Ok(o) => (o.say, o.phase, o.done),
+                        Ok(o) => (o.say, filed.unwrap_or(o.phase), o.done),
                         Err(_) => (String::new(), Phase::WrapUp, false),
                     }
                 } else {
@@ -295,14 +345,48 @@ impl App {
             // Already in that state.
             _ => return self.interview_now(id).await,
         }
-        let pauses_json = serde_json::to_string(&pauses)
-            .map_err(|e| AppError::new(AppErrorCode::Internal, e.to_string()))?;
+        let pauses_json = events_json(&row, &pauses)?;
         self.user
             .update_ai_interview(
                 id,
                 &ka_store::AiInterviewUpdate {
                     pauses: Some(&pauses_json),
                     paused_ms: Some(paused_ms),
+                    ..Default::default()
+                },
+            )
+            .await?;
+        self.interview_now(id).await
+    }
+
+    /// Go on to the next phase before its time. The interview gets shorter by what was left of
+    /// this one. The interviewer hears of it with the next turn: nothing is sent here.
+    pub async fn ai_interview_move_on(&self, id: i64) -> Result<AiInterview> {
+        let row = self.interview_row(id).await?;
+        let stored = self.user.ai_interview_turns(id).await?;
+        let now = crate::now_ms();
+        let view = Self::interview_view(&row, &stored, now);
+        if view.finished || row.submission_id.is_some() {
+            return Err(invalid("the interview has finished"));
+        }
+        if view.paused {
+            return Err(invalid("the interview is paused"));
+        }
+        if view.phase == Phase::WrapUp {
+            return Err(invalid("this is the last phase"));
+        }
+        let mut events = events_of(&row);
+        events.push(ClockEvent::Jump(Jump {
+            at: now,
+            skip_ms: view.phase_left_ms,
+        }));
+        let json = serde_json::to_string(&events)
+            .map_err(|e| AppError::new(AppErrorCode::Internal, e.to_string()))?;
+        self.user
+            .update_ai_interview(
+                id,
+                &ka_store::AiInterviewUpdate {
+                    pauses: Some(&json),
                     ..Default::default()
                 },
             )
@@ -368,6 +452,12 @@ impl App {
         prepared.input.thread = thread;
         prepared.input.interview = Some(InterviewState {
             phase: view.phase,
+            moved: view
+                .turns
+                .iter()
+                .rev()
+                .find(|t| t.ai)
+                .is_some_and(|t| t.phase != view.phase),
             phase_left_s: view.phase_left_ms / 1000,
             total_left_s: view.total_left_ms / 1000,
             turns_used: view.questions as usize,
@@ -399,7 +489,7 @@ impl App {
             .push_ai_interview_turn(
                 id,
                 "ai",
-                out.phase.id(),
+                view.phase.id(),
                 &out_json,
                 &highlight,
                 Some(&built.design_hash),
@@ -459,8 +549,7 @@ impl App {
                 p.to = Some(now);
                 paused_ms += (now - p.from).max(0);
             }
-            let pauses_json = serde_json::to_string(&pauses)
-                .map_err(|e| AppError::new(AppErrorCode::Internal, e.to_string()))?;
+            let pauses_json = events_json(&row, &pauses)?;
             self.user
                 .update_ai_interview(
                     id,

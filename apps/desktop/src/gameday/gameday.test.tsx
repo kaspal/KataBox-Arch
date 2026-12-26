@@ -42,6 +42,8 @@ describe("game days (N7)", () => {
       const card = await screen.findByTestId("drill-card");
       expect(card).toHaveTextContent("Something just shipped");
       expect(card).toHaveTextContent("Not played yet");
+      // The picture is the healthy system, in words for a screen reader.
+      expect(within(card).getByTestId("drill-picture")).toBeInTheDocument();
       await user.click(card);
       await user.click(await screen.findByRole("button", { name: "Start the shift" }));
       expect(fake.api.gameDayRun).toHaveBeenCalledWith("bad-deploy", 1, []);

@@ -104,6 +104,7 @@ import {
   ImportResult,
   TransferCounts,
   QuietCheck,
+  QuietLoad,
 } from "@/bindings";
 
 /** What an export saves (`ka_app::ExportFormat`). */
@@ -202,6 +203,7 @@ export const api = {
   /** M8.5: a "same SLO, half the cost" try; opens once the problem is solved. */
   submitChallenge: (id: string, design: Design): Promise<Judgement> => call(commands.submitChallenge(id, design)),
   submissions: (id: string): Promise<SubmissionSummary[]> => call(commands.submissions(id)),
+  problemLoads: (id: string): Promise<QuietLoad[]> => call(commands.problemLoads(id)),
   problemPreview: (id: string): Promise<ProblemPreview> => call(commands.problemPreview(id)),
   tradeOff: (id: string): Promise<TradeOff> => call(commands.tradeOff(id)),
   numbersDeck: (today: string): Promise<NumberCard[]> => call(commands.numbersDeck(today)),
@@ -373,6 +375,7 @@ export const api = {
   aiInterview: (id: number): Promise<AiInterview> => call(commands.aiInterview(id)),
   aiInterviews: (): Promise<AiInterviewSummary[]> => call(commands.aiInterviews()),
   aiInterviewPause: (id: number, paused: boolean): Promise<AiInterview> => call(commands.aiInterviewPause(id, paused)),
+  aiInterviewMoveOn: (id: number): Promise<AiInterview> => call(commands.aiInterviewMoveOn(id)),
   aiInterviewTurn: (id: number, answer: string, design: Design, requestId: number): Promise<AiInterview> =>
     call(commands.aiInterviewTurn(id, answer, design, requestId)),
   aiInterviewDebrief: (id: number, submissionId: number, requestId: number): Promise<AiInterview> =>

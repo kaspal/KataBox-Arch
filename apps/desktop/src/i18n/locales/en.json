@@ -352,7 +352,7 @@
     "about": "About",
     "version": "Version",
     "privacy": "KataBox Arch works offline. It sends no telemetry, ever.",
-    "trademarks": "Product names shown as component flavours belong to their owners; KataBox Arch is not affiliated with them.",
+    "trademarks": "Product names shown as flavours of a part belong to their owners; KataBox Arch is not affiliated with them.",
     "sections": "Settings sections",
     "search": "Search settings…",
     "view": "Systems open in",
@@ -1735,6 +1735,8 @@
         "wrap_up": "Wrap-up"
       },
       "clockLabel": "{{phase}} left in this phase, {{total}} in all",
+      "moveOn": "Move on",
+      "moveOnTo": "Go to the next phase now: {{phase}}",
       "questions": "Question {{n}} of {{max}}",
       "paused": "Paused",
       "pause": "Pause",

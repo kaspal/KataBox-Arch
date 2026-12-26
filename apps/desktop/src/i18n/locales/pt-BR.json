@@ -1735,6 +1735,8 @@
         "wrap_up": "Encerramento"
       },
       "clockLabel": "Faltam {{phase}} nesta fase, {{total}} no total",
+      "moveOn": "Avançar",
+      "moveOnTo": "Ir já para a próxima fase: {{phase}}",
       "questions": "Pergunta {{n}} de {{max}}",
       "paused": "Pausada",
       "pause": "Pausar",

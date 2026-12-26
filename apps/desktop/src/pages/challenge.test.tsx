@@ -111,6 +111,17 @@ describe("the problem list and the picture beside it", () => {
     await waitFor(() => expect(screen.queryByTestId("problem-list")).not.toBeInTheDocument());
   });
 
+  it("shows the picture at once and the loads when they are measured", async () => {
+    vi.mocked(fake().api.listProblems).mockResolvedValue(summaries());
+    let measured: (l: { id: string; util: number; overloaded: boolean }[]) => void = () => {};
+    vi.mocked(fake().api.problemLoads).mockReturnValue(new Promise((r) => (measured = r)));
+    renderApp("/problems");
+    expect(await screen.findByTestId("preview-picture")).toBeInTheDocument();
+    expect(screen.getByText("A first draft")).toBeInTheDocument();
+    measured([{ id: "app", util: 64, overloaded: false }]);
+    expect(await screen.findByText("A first draft, on a normal day")).toBeInTheDocument();
+  });
+
   it("says when the picture is your own work", async () => {
     vi.mocked(fake().api.listProblems).mockResolvedValue(summaries());
     const p = await fake().api.problemPreview("x");

@@ -70,6 +70,15 @@ export function createFakeInterview(ready: () => boolean, doneAfter = 3) {
       iv.paused = paused;
       return view(iv);
     }),
+    aiInterviewMoveOn: vi.fn(async (id: number) => {
+      const iv = get(id);
+      if (iv.phase !== "requirements") throw err("invalid_input");
+      iv.phase = "estimates";
+      iv.elapsed_ms = 300_000;
+      iv.phase_left_ms = 300_000;
+      iv.total_left_ms = 2_400_000;
+      return view(iv);
+    }),
     aiInterviewTurn: vi.fn(async (id: number, answer: string, design: Design): Promise<AiInterview> => {
       const iv = get(id);
       if (iv.finished) throw err("invalid_input");

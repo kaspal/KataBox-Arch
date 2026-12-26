@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cameraAgain, FIT_MIN_ZOOM, frameFlat, roomFor } from "@/solve/canvas/shared";
+import { between, cameraAgain, FIT_MIN_ZOOM, frameFlat, roomFor } from "@/solve/canvas/shared";
 import { CARD_H, CARD_W } from "@/solve/store";
 
 const parts = (...at: [number, number][]) => ({ nodes: at.map(([x, y], i) => ({ id: `n${i}`, position: { x, y } })), groups: [], notes: [] }) as unknown as Parameters<typeof frameFlat>[0];
@@ -29,9 +29,20 @@ describe("frameFlat", () => {
 
 describe("frameFlat in a low canvas", () => {
   it("shows a design smaller rather than cutting it", () => {
-    const doc = parts([0, 0], [0, 600]), zoom = (h: number) => frameFlat(doc, 600, h)!.zoom;
+    const doc = parts([0, 0], [560, 600]), zoom = (h: number) => frameFlat(doc, 600, h)!.zoom;
     expect(zoom(460)).toBeLessThan(FIT_MIN_ZOOM);
     expect(zoom(300)).toBeGreaterThan(0.35);
+  });
+  it("stands a tall row of parts between the upper corners, clear of the panel under it", () => {
+    const doc = parts([0, 0], [0, 170], [0, 340], [0, 510]), vp = between(doc, 468, 324)!;
+    expect(frameFlat(doc, 468, 324)).toEqual(vp);
+    expect(vp.y + (510 + CARD_H) * vp.zoom).toBeLessThanOrEqual(324 - 58);
+    expect(vp.zoom).toBeGreaterThan(0.4);
+    expect(vp.x + (CARD_W / 2) * vp.zoom).toBeGreaterThan(196);
+  });
+  it("leaves a wide design, and a high canvas, as they were", () => {
+    expect(between(parts([0, 0], [400, 0]), 468, 324)).toBeNull();
+    expect(between(parts([0, 0], [0, 500]), 468, 700)).toBeNull();
   });
 });
 
@@ -59,6 +70,6 @@ describe("roomFor", () => {
     expect(run.bottom).toBeLessThan(rest.bottom);
   });
   it("lets the design use the height beside the zoom in a low canvas", () => {
-    expect(roomFor(300, 40, 44, 0, true)).toEqual({ top: 64, bottom: 40 });
+    expect(roomFor(300, 40, 44, 0, true)).toEqual({ top: 64, bottom: 58 });
   });
 });

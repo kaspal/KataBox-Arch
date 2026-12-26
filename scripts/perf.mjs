@@ -10,7 +10,9 @@ import fs from "node:fs";
 
 const arg = (k, d) => (process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : d);
 const port = arg("--port", "9377"), sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const page = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page");
+const page = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page" && t.url.startsWith("http://localhost:1420/"));
+// Another program may have the port: never drive a window that does not show this build.
+if (!page) throw new Error(`no page of http://localhost:1420 on port ${port}`);
 const ws = new WebSocket(page.webSocketDebuggerUrl);
 await new Promise((ok, no) => ((ws.onopen = ok), (ws.onerror = no)));
 let id = 0;

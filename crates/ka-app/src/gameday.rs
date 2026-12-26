@@ -26,6 +26,8 @@ pub struct DrillSummary {
     pub outage: String,
     pub plays: u32,
     pub best: Option<u32>,
+    /// The system on call, healthy and unmeasured: what will go wrong is not in it.
+    pub design: Design,
 }
 
 /// What the player sees before and during a drill: never the incidents themselves.
@@ -96,6 +98,7 @@ impl App {
                 outage: doc.def.outage.clone(),
                 plays: u32::try_from(mine.len()).unwrap_or(u32::MAX),
                 best: mine.iter().map(|r| r.points).max(),
+                design: doc.design,
             });
         }
         out.sort_by_key(|d| d.number);

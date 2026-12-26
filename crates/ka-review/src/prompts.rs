@@ -8,7 +8,7 @@ use crate::provider::Feature;
 const REVIEW: &str = include_str!("../../../content/review/review.v1.md");
 const FOLLOWUP: &str = include_str!("../../../content/review/followup.v1.md");
 const EXPLAIN: &str = include_str!("../../../content/review/explain.v1.md");
-const INTERVIEW: &str = include_str!("../../../content/review/interview.v1.md");
+const INTERVIEW: &str = include_str!("../../../content/review/interview.v2.md");
 const DEBRIEF: &str = include_str!("../../../content/review/debrief.v1.md");
 
 /// The placeholders a prompt may use.
@@ -20,7 +20,7 @@ pub fn expected() -> [(&'static str, Feature, u32); 5] {
         ("review.v1.md", Feature::Review, 1),
         ("followup.v1.md", Feature::Followup, 1),
         ("explain.v1.md", Feature::Explain, 1),
-        ("interview.v1.md", Feature::InterviewTurn, 1),
+        ("interview.v2.md", Feature::InterviewTurn, 2),
         ("debrief.v1.md", Feature::Debrief, 1),
     ]
 }

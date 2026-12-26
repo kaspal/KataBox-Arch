@@ -19,21 +19,39 @@ export type Room = { top: number; bottom: number };
 const ROOM: Room = { top: 84, bottom: 132 }, SIDE = 48;
 /** A canvas lower than this has no room to spare. */
 const LOW = 480;
+/** There the lowest part keeps this much free under it: its name, product and load may stand there. */
+const LOW_UNDER = 58;
 /** The room to keep above and below, from what stands there now: `top` the row above, `zoom` the row
  * with the zoom, `tip` what the quiet check says (0: nothing). A high canvas keeps the tip's place
  * free until it comes. In a low one the zoom stands in its corner, beside the design. */
 export function roomFor(h: number, top: number, zoom: number, tip: number, running: boolean): Room {
   const low = h < LOW, above = 16 + top + (low ? 8 : 18), under = tip ? tip + 12 : 0;
-  return { top: above, bottom: low ? 40 + (tip ? tip : 0) : 16 + zoom + 16 + (running ? 0 : Math.max(under, 60)) };
+  return { top: above, bottom: low ? LOW_UNDER + (tip ? tip : 0) : 16 + zoom + 16 + (running ? 0 : Math.max(under, 60)) };
 }
 type Box = { x: number; y: number; w: number; h: number };
+type Drawn = Pick<Design, "nodes" | "groups" | "notes">;
+/** What stands at the top of a canvas, at both sides: the list of what could go wrong, and the view switch. */
+const TOP_LEFT = 196, TOP_RIGHT = 142;
+/** Beside it a name takes this much, and a part is drawn this wide (its card is wider). */
+const NAME = 86, BODY = 64;
+/** In a low canvas a design that is one tall row of parts stands between what floats in the two upper
+ * corners, not under it. This is its camera, or null when it is too wide for that. */
+export function between(doc: Drawn, w: number, h: number): Viewport | null {
+  if (!w || h >= LOW || !doc.nodes.length || doc.groups.length || doc.notes.length) return null;
+  const xs = doc.nodes.map((n) => n.position.x), ys = doc.nodes.map((n) => n.position.y), x0 = Math.min(...xs), y0 = Math.min(...ys), wide = Math.max(...xs) - x0, high = Math.max(...ys) - y0 + CARD_H;
+  const top = 20, zoom = Math.min(1, (h - top - LOW_UNDER) / high), room = w - TOP_LEFT - TOP_RIGHT, need = (wide + BODY) * zoom + NAME;
+  if (high < wide || zoom < LOW_MIN_ZOOM || need > room) return null;
+  return { zoom, x: TOP_LEFT + (room - need) / 2 + (BODY / 2) * zoom - (x0 + CARD_W / 2) * zoom, y: top - y0 * zoom };
+}
 /** In a low canvas a design may be shown smaller: seeing all of it matters more there. */
 const LOW_MIN_ZOOM = 0.36;
 /** The 2D viewport that shows a whole design never below the readable zoom; it grows past
  * its real size only when the view is large.  */
-export function frameFlat(doc: Pick<Design, "nodes" | "groups" | "notes">, w: number, h: number, room: Room = ROOM) {
+export function frameFlat(doc: Drawn, w: number, h: number, room: Room = ROOM) {
   const boxes: Box[] = [...doc.nodes.map((n) => ({ ...n.position, w: CARD_W, h: CARD_H })), ...[...doc.groups, ...doc.notes].map((g) => ({ ...g.position, ...g.size }))];
   if (!boxes.length || !w || !h) return null;
+  const free = between(doc, w, h);
+  if (free) return free;
   const x0 = Math.min(...boxes.map((b) => b.x)), y0 = Math.min(...boxes.map((b) => b.y)), x1 = Math.max(...boxes.map((b) => b.x + b.w)), y1 = Math.max(...boxes.map((b) => b.y + b.h));
   const wide = Math.max(1, w - 2 * SIDE), high = Math.max(1, h - room.top - room.bottom);
   const most = Math.min(FIT_MAX_ZOOM, Math.max(1, Math.min(w / REAL.w, h / REAL.h)));

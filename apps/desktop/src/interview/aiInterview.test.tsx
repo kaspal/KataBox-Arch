@@ -24,6 +24,22 @@ afterEach(() => {
 });
 
 describe("the AI interviewer (A9.4)", () => {
+  it("moves on to the next phase before its time is over", async () => {
+    setFakeApi({ ai: { configured: "anthropic" } });
+    const { user } = renderApp("/interview/url-shortener/ai");
+    await user.click(await screen.findByTestId("ai-interview-go"));
+    const bar = await screen.findByTestId("ai-interview-bar");
+    // Nothing to move on from before the first question.
+    expect(within(bar).queryByTestId("ai-move-on")).toBeNull();
+    await user.click(await screen.findByTestId("ai-begin-button"));
+    const on = await within(bar).findByTestId("ai-move-on");
+    expect(on).toHaveAttribute("title", expect.stringContaining("Go to the next phase now"));
+    await user.click(on);
+    expect(fake().api.aiInterviewMoveOn).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(within(bar).getByRole("listitem", { current: "step" })).not.toHaveTextContent("Requirements"));
+    expect(within(bar).getByRole("timer")).toHaveTextContent("40:00");
+  });
+
   it("with AI set up, the interview page offers Classic (first) or the AI interviewer", async () => {
     setFakeApi({ ai: { configured: "anthropic" } });
     const { user } = renderApp("/interview/url-shortener");

@@ -970,7 +970,8 @@ error_rate = 0.01
         assert_eq!((list[0].id.as_str(), list[0].solved), ("tiny", false));
         // Its picture is the design to fix, without loads that would give the flaw away.
         let preview = app.problem_preview("flaw--tiny").await.unwrap();
-        assert!(preview.design.is_some() && !preview.own && preview.loads.is_empty());
+        assert!(preview.design.is_some() && !preview.own);
+        assert!(app.problem_loads("flaw--tiny").await.unwrap().is_empty());
         let brief = app.problem_brief("flaw--tiny").await.unwrap();
         assert!(
             brief.statement_en.contains("One app.") && brief.statement_en.contains("It breaks.")
