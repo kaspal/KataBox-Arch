@@ -72,7 +72,7 @@ export function FollowupThread({
           {turns.length > 0 && (
             <ol className="space-y-2" data-testid="ai-thread">
               {turns.map((turn, i) => (
-                <li key={i} className={turn.ai ? "space-y-1 rounded-md bg-muted/50 p-2 text-sm" : "text-sm font-medium"} data-role={turn.ai ? "ai" : "user"}>
+                <li key={i} className={turn.ai ? "space-y-1 rounded-xl bg-control px-3.5 py-2.5 text-sm" : "text-sm font-medium"} data-role={turn.ai ? "ai" : "user"}>
                   <span className="sr-only">{turn.ai ? t("ai.followup.ai") : t("ai.followup.you")}</span>
                   {turn.ai ? <AiMarkdown>{turn.text}</AiMarkdown> : <p className="whitespace-pre-wrap">{turn.text}</p>}
                   {turn.ai && <NodeChips ids={turn.nodes} />}

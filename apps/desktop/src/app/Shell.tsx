@@ -1,6 +1,7 @@
 // The app frame: a slim rail with an icon and a word for each place, and the page in full
 // width beside it, plus the global pieces: the
 // Ctrl+K palette, file shortcuts, the window title, and the unsaved-changes close guard.
+import { BrandMark } from "@/app/BrandMark";
 import { useEffect } from "react";
 import { Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
@@ -82,18 +83,6 @@ function NavLink({ item }: { item: NavItem }) {
   );
 }
 
-/** The brand: one lit block. */
-export function BrandMark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 48 48" aria-hidden className={cn("size-[38px]", className)}>
-      <rect width="48" height="48" rx="13" fill="#2a1d14" />
-      <path d="M24 9 37 16.5 24 24 11 16.5Z" fill="#ffcfab" />
-      <path d="M11 16.5 24 24V39L11 31.5Z" fill="#f3965b" />
-      <path d="M37 16.5 24 24V39L37 31.5Z" fill="#b9602b" />
-    </svg>
-  );
-}
-
 /** Settings → Canvas onto <html> (A4): cards, connections and packets read the attributes. */
 function useCanvasPrefsOnRoot() {
   const [labels] = useEdgeLabels();
@@ -169,7 +158,7 @@ export function Shell() {
       <a
         href="#main"
         data-testid="skip-link"
-        className="sr-only z-50 rounded-md bg-primary text-primary-foreground focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:px-3 focus:py-2 focus:text-sm focus:font-medium"
+        className="sr-only z-50 rounded-xl bg-primary text-primary-foreground focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:px-3 focus:py-2 focus:text-sm focus:font-medium"
         onClick={(e) => {
           // The router uses the hash: move focus instead of navigating.
           e.preventDefault();

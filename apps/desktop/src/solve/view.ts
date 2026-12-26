@@ -2,6 +2,7 @@
 // comes from Settings → "Systems open in": 2D ("edit"), Iso ("watch"), or the last one used,
 // remembered here per screen in localStorage.
 import { create } from "zustand";
+import type { ViewName } from "@/flow/flow";
 
 export type CanvasView = "edit" | "watch";
 
@@ -35,3 +36,6 @@ export const useCanvasView = create<{ view: CanvasView; screen: string; open: (s
     },
   }),
 );
+
+/** The view on screen, as the diagram names it: what a saved picture or video shows. */
+export const shownView = (): ViewName => (useCanvasView.getState().view === "edit" ? "2d" : "iso");

@@ -137,7 +137,7 @@ export function ChallengeBadge({ p }: { p: ProblemSummary }) {
     <span
       className={cn(
         "inline-flex items-center gap-1 rounded-full border-[1.5px] px-2 py-px font-mono text-[11px]",
-        c.solved ? "border-green text-green" : "border-ol text-foreground",
+        c.solved ? "border-green text-green" : "border-muted-foreground text-foreground",
       )}
       data-testid="challenge-badge"
     >
@@ -195,7 +195,7 @@ function TopicsPicker({ tags, counts, selected, onToggle, onClear }: { tags: str
           {groups.length === 0 && <p className="py-4 text-center text-sm text-muted-foreground">{t("problems.topicsNone")}</p>}
           {groups.map((g) => (
             <fieldset key={g.family} className="py-1.5" data-testid={`topics-family-${g.family}`}>
-              <legend className="pb-1 font-display text-xs font-bold uppercase tracking-wide text-muted-foreground">{t(`problems.family.${g.family}`)}</legend>
+              <legend className="pb-1 text-[13px] font-semibold text-muted-foreground">{t(`problems.family.${g.family}`)}</legend>
               <div className="flex flex-wrap gap-x-3 gap-y-1">
                 {g.tags.map((tag) => (
                   <label key={tag} className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-xs">

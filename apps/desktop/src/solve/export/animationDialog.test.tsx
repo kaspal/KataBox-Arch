@@ -7,23 +7,19 @@ import { useRun } from "@/solve/run/runStore";
 
 vi.mock("@/lib/api", async () => (await import("@/test/mockApi")).apiModule);
 // jsdom has no 2D canvas or MediaRecorder: stand in for the recorder, keep the unpacking.
-const recorded = vi.hoisted(() => ({ frames: 0 }));
+const recorded = vi.hoisted(() => ({ frames: 0, done: 0 }));
 vi.mock("@/solve/export/animation", async (orig) => {
   const real = await orig<typeof import("@/solve/export/animation")>();
   return {
     ...real,
     webmType: () => "video/webm",
-    renderer: () => ({ canvas: {} as HTMLCanvasElement, paint: () => {} }),
+    renderer: () => ({ canvas: {} as HTMLCanvasElement, paint: () => {}, done: () => void (recorded.done += 1) }),
     recordWebm: async (_r: unknown, n: number) => {
       recorded.frames = n;
       return new Uint8Array([26, 69, 223, 163]);
     },
   };
 });
-vi.mock("@/solve/export/scene", async (orig) => ({
-  ...(await orig<typeof import("@/solve/export/scene")>()),
-  svgImage: async () => ({}) as HTMLImageElement,
-}));
 
 const fake = useFakeApi();
 
@@ -44,6 +40,7 @@ describe("saving an animation (M7b.2)", () => {
     const [req] = vi.mocked(fake().api.runFrames).mock.calls[0]!;
     expect(req).toMatchObject({ source: { type: "sandbox", preset: "spike" }, from_s: 0, seconds: 5, fps: 30 });
     expect(recorded.frames).toBe(150);
+    expect(recorded.done).toBe(1);
     const [format, bytes, name] = vi.mocked(fake().api.saveExport).mock.calls[0]!;
     expect(format).toBe("webm");
     expect(Array.from(bytes)).toEqual([26, 69, 223, 163]);

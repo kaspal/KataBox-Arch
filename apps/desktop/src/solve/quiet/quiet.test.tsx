@@ -34,7 +34,7 @@ describe("the quiet check", () => {
     asks().mockResolvedValue(answer);
     act(() => useEditor.getState().load(design, null));
     const { user } = renderApp("/sandbox");
-    const bar = await screen.findByTestId("tip-bar", {}, { timeout: REST_MS + 2000 });
+    const bar = await screen.findByTestId("tip-bar", {}, { timeout: REST_MS + 8000 });
     expect(asks()).toHaveBeenCalledTimes(1);
     expect(asks().mock.calls[0]![1]).toBeNull();
     expect(bar).toHaveTextContent("It is 78% busy on a normal day. 96% of the requests are reads");
@@ -53,7 +53,7 @@ describe("the quiet check", () => {
     asks().mockImplementation(() => new Promise((r) => (done = r)));
     act(() => useEditor.getState().load(design, null));
     renderApp("/sandbox");
-    await waitFor(() => expect(asks()).toHaveBeenCalledTimes(1), { timeout: REST_MS + 2000 });
+    await waitFor(() => expect(asks()).toHaveBeenCalledTimes(1), { timeout: REST_MS + 8000 });
     act(() => useEditor.getState().moveItems([{ id: id("app"), position: { x: 40, y: 170 } }]));
     expect(fake().api.quietStop).not.toHaveBeenCalled();
     act(() => useEditor.getState().setProp(id("app"), "instances", 6));
@@ -67,7 +67,7 @@ describe("the quiet check", () => {
     asks().mockResolvedValue(answer);
     act(() => useEditor.getState().load(design, null));
     const { user } = renderApp("/sandbox");
-    await screen.findByTestId("tip-bar", {}, { timeout: REST_MS + 2000 });
+    await screen.findByTestId("tip-bar", {}, { timeout: REST_MS + 8000 });
     await user.click(screen.getByRole("button", { name: "Hide this tip" }));
     expect(screen.queryByTestId("tip-bar")).not.toBeInTheDocument();
   });

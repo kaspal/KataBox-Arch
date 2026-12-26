@@ -15,7 +15,7 @@ import { useGlossary } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 
 const base: Components = {
-  h1: ({ children }) => <h2 className="font-display text-2xl font-semibold">{children}</h2>,
+  h1: ({ children }) => <h2 className="text-2xl font-[750]">{children}</h2>,
   h2: ({ children }) => <h3 className="pt-2 text-base font-semibold">{children}</h3>,
   h3: ({ children }) => <h4 className="text-sm font-semibold">{children}</h4>,
   p: ({ children }) => <p className="leading-relaxed">{children}</p>,

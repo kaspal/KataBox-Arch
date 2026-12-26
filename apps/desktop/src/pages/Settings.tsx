@@ -58,8 +58,8 @@ function Section({ id, title, labels, children }: { id: SectionId; title: string
   const q = useContext(QueryContext);
   if (!matches(q, title, ...labels)) return null;
   return (
-    <section id={`settings-${id}`} aria-labelledby={`settings-${id}-h`} className="panel space-y-5 p-6" data-testid={`settings-${id}`}>
-      <h2 id={`settings-${id}-h`} className="font-display text-xl font-bold">
+    <section id={`settings-${id}`} aria-labelledby={`settings-${id}-h`} className="panel space-y-5 px-7 py-6" data-testid={`settings-${id}`}>
+      <h2 id={`settings-${id}-h`} className="text-xl font-bold">
         {title}
       </h2>
       <SectionMatch.Provider value={matches(q, title)}>{children}</SectionMatch.Provider>
@@ -106,11 +106,11 @@ function Switch({ label, checked, onChange }: { label: string; checked: boolean;
       aria-label={label}
       onClick={() => onChange(!checked)}
       className={cn(
-        "relative inline-flex h-6 w-10 shrink-0 items-center rounded-full border-[1.5px] border-ol transition-colors",
-        checked ? "bg-green" : "bg-chip",
+        "relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border transition-colors",
+        checked ? "border-green bg-green" : "border-muted-foreground bg-control",
       )}
     >
-      <span className={cn("block size-4 rounded-full border-[1.5px] border-ol bg-chip transition-transform", checked ? "translate-x-[18px]" : "translate-x-[2px]")} />
+      <span className={cn("block size-5 rounded-full transition-transform", checked ? "translate-x-[23px] bg-card" : "translate-x-[3px] bg-muted-foreground")} />
     </button>
   );
 }
@@ -118,10 +118,15 @@ function Switch({ label, checked, onChange }: { label: string; checked: boolean;
 /** A small picture of a theme: the page, a panel and a primary button in that theme's tokens. */
 function ThemePreview({ theme, selected, label, onSelect }: { theme: ThemePref; selected: boolean; label: string; onSelect: () => void }) {
   const tile = (t: Exclude<ThemePref, "system">, className?: string) => (
-    <div data-theme={t} className={cn(t !== "paper" && "dark", "flex flex-col gap-2 bg-background p-3", className)} aria-hidden>
-      <div className="h-1.5 w-14 rounded-full bg-foreground" />
-      <div className="flex h-9 items-center rounded-[13px] border border-card-line bg-muted px-2">
-        <div className="h-3 w-8 rounded-full border border-ol bg-primary" />
+    <div data-theme={t} className={cn(t !== "paper" && "dark", "flex h-24 gap-2 bg-background p-2.5", className)} aria-hidden>
+      <div className="flex min-w-0 flex-1 flex-col gap-2">
+        <div className="h-1.5 w-10 max-w-full rounded-full bg-foreground" />
+        <div className="flex flex-1 items-center justify-center gap-1.5 overflow-hidden rounded-lg border border-card-line bg-canvas">
+          <span className="size-3.5 shrink-0 rounded-[4px] bg-fam-orange" />
+          <span className="size-3.5 shrink-0 rounded-[4px] bg-fam-blue" />
+          <span className="size-3.5 shrink-0 rounded-[4px] bg-fam-violet" />
+        </div>
+        <div className="h-3 w-9 max-w-full rounded-[5px] bg-primary" />
       </div>
     </div>
   );
@@ -133,7 +138,7 @@ function ThemePreview({ theme, selected, label, onSelect }: { theme: ThemePref; 
       className="group flex flex-col items-center gap-1.5"
       data-testid={`theme-${theme}`}
     >
-      <span className={cn("block w-36 overflow-hidden rounded-xl border-[1.5px]", selected ? "border-primary ring-2 ring-primary/40" : "border-line group-hover:border-ol")}>
+      <span className={cn("block w-40 overflow-hidden rounded-2xl border-[1.5px]", selected ? "border-primary ring-2 ring-primary/40" : "border-line group-hover:border-muted-foreground")}>
         {theme === "system" ? (
           <span className="grid grid-cols-2">
             {tile("paper", "rounded-none")}
@@ -143,7 +148,7 @@ function ThemePreview({ theme, selected, label, onSelect }: { theme: ThemePref; 
           tile(theme)
         )}
       </span>
-      <span className={cn("text-sm", selected ? "font-semibold" : "text-muted-foreground")}>{label}</span>
+      <span className={cn("text-sm font-medium", selected ? "font-bold" : "text-muted-foreground")}>{label}</span>
     </button>
   );
 }
@@ -190,9 +195,9 @@ export function Settings() {
   return (
     <Page title={t("nav.settings")}>
       <QueryContext.Provider value={q}>
-        <div className="grid grid-cols-[13rem_1fr] items-start gap-8">
+        <div className="grid grid-cols-[13rem_minmax(0,1fr)] items-start gap-6">
           <nav aria-label={t("settings.sections")} className="sticky top-0 flex flex-col gap-3">
-            <label className="flex items-center gap-2 rounded-[10px] border border-line bg-chip px-3 py-1.5">
+            <label className="flex items-center gap-2 h-11 rounded-xl border border-card-line bg-control px-3.5">
               <Search aria-hidden className="size-4 text-muted-foreground" />
               <input
                 type="search"
@@ -211,7 +216,7 @@ export function Settings() {
                     onClick={() => open(s)}
                     aria-current={!q && s === current ? "page" : undefined}
                     data-testid={`settings-nav-${s}`}
-                    className="block w-full rounded-lg border border-transparent px-3 py-1.5 text-left text-[15px] text-muted-foreground hover:bg-accent hover:text-foreground aria-[current=page]:border-line aria-[current=page]:bg-accent aria-[current=page]:font-semibold aria-[current=page]:text-foreground"
+                    className="block w-full rounded-xl px-3.5 py-2 text-left text-[15px] font-medium text-muted-foreground hover:bg-control hover:text-foreground aria-[current=page]:bg-nav-on aria-[current=page]:font-semibold aria-[current=page]:text-nav-on-ink"
                   >
                     {title(s)}
                   </button>
@@ -280,7 +285,7 @@ export function Settings() {
                     if (!isActive(useRun.getState().status)) useRun.getState().setPreset(v as (typeof PRESETS)[number]);
                   }}
                 >
-                  <SelectTrigger className="w-56 bg-chip" aria-label={t("settings.defaultTraffic")}>
+                  <SelectTrigger className="w-56" aria-label={t("settings.defaultTraffic")}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -305,8 +310,8 @@ export function Settings() {
                 />
               </Row>
               <Row label={t("settings.prices")}>
-                <span className="rounded-full border border-ol px-2.5 py-0.5 font-mono text-xs">{t("settings.pricesValue")}</span>
-                <span className="rounded-full border border-line px-2.5 py-0.5 font-mono text-xs">{t("settings.pricesCited")}</span>
+                <span className="rounded-lg bg-control px-2.5 py-1 font-mono text-xs">{t("settings.pricesValue")}</span>
+                <span className="rounded-lg bg-control px-2.5 py-1 font-mono text-xs">{t("settings.pricesCited")}</span>
               </Row>
               <Row label={t("settings.seed")}>
                 <span className="text-sm text-muted-foreground">{t("settings.seedValue")}</span>

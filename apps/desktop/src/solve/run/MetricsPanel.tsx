@@ -51,7 +51,7 @@ export function MetricsPanel() {
     return (
       <div className="space-y-6">
         <p className="text-sm text-muted-foreground">{t("metrics.empty")}</p>
-        <BreakingPoint />
+        {guide && <BreakingPoint />}
       </div>
     );
   }
@@ -130,9 +130,11 @@ export function MetricsPanel() {
           )}
         </section>
       )}
-      <section>
-        <BreakingPoint />
-      </section>
+      {guide && (
+        <section>
+          <BreakingPoint />
+        </section>
+      )}
       <section className="space-y-2 text-xs text-muted-foreground">
         <p>{t("metrics.lastSecond")}</p>
         {playingTest && <p data-testid="cost-test">{t("metrics.costTest", { name: pick(contentLang(i18n.language), playingTest.name, playingTest.name_es, playingTest.name_pt) })}</p>}

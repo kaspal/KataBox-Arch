@@ -131,7 +131,7 @@ export function NodeChips({ ids }: { ids: string[] }) {
             type="button"
             onClick={() => focus([id])}
             disabled={!n}
-            className="inline-flex items-center gap-1 rounded-full border border-ol bg-chip px-2 py-0.5 text-xs hover:bg-accent disabled:opacity-50"
+            className="inline-flex items-center gap-1 rounded-lg border border-card-line bg-control px-2.5 py-1 text-xs font-medium hover:bg-control-hover disabled:opacity-50"
             aria-label={t("ai.showCard", { name })}
           >
             <Crosshair aria-hidden className="size-3" />

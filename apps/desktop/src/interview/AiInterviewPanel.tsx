@@ -2,7 +2,7 @@
 // question count, and a chat panel docked on the right. The interviewer asks one question at a
 // time and sees the design at each answer; it can only point at cards. Each turn is sent only
 // when the user presses Begin or Send. At the end: the judge's Submit, then the AI debrief.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -30,7 +30,7 @@ function PhaseTimer({ iv, elapsed }: { iv: AiInterview; elapsed: number }) {
   const totalLeft = Math.max(0, TOTAL_MS - elapsed);
   return (
     <div className="flex flex-wrap items-center gap-3" data-testid="ai-phase-timer">
-      <ol className="flex items-center gap-1" aria-label={t("interview.ai.phases")}>
+      <ol className="flex items-center gap-1.5" aria-label={t("interview.ai.phases")}>
         {PHASES.map((p) => {
           const current = p.id === phase;
           const past = PHASES.findIndex((x) => x.id === p.id) < PHASES.findIndex((x) => x.id === phase);
@@ -39,10 +39,10 @@ function PhaseTimer({ iv, elapsed }: { iv: AiInterview; elapsed: number }) {
               key={p.id}
               aria-current={current ? "step" : undefined}
               className={cn(
-                "rounded-full px-2.5 py-1 text-xs",
+                "rounded-lg px-2.5 py-1 text-[13px]",
                 current ? "bg-foreground font-semibold text-background" : past ? "text-muted-foreground line-through" : "bg-control",
                 // Narrower windows show only the current phase; the others stay for screen readers.
-                !current && "sr-only min-[1600px]:not-sr-only",
+                !current && "max-[1599px]:sr-only",
               )}
             >
               {t(`interview.ai.phase.${p.id}`)} · {p.minutes}′
@@ -50,10 +50,10 @@ function PhaseTimer({ iv, elapsed }: { iv: AiInterview; elapsed: number }) {
           );
         })}
       </ol>
-      <span className="font-mono text-xs tabular-nums" role="timer" aria-label={t("interview.ai.clockLabel", { phase: clock(leftMs / 1000), total: clock(totalLeft / 1000) })} data-testid="ai-clock">
+      <span className="font-mono text-sm tabular-nums" role="timer" aria-label={t("interview.ai.clockLabel", { phase: clock(leftMs / 1000), total: clock(totalLeft / 1000) })} data-testid="ai-clock">
         {clock(leftMs / 1000)} / {clock(totalLeft / 1000)}
       </span>
-      <span className="text-xs text-muted-foreground" data-testid="ai-questions">
+      <span className="text-[13px] text-muted-foreground" data-testid="ai-questions">
         {t("interview.ai.questions", { n: iv.questions, max: iv.max_questions })}
       </span>
       {iv.paused && (
@@ -81,6 +81,17 @@ export function AiInterviewPanel({ problemId }: { problemId: string }) {
   const [open, setOpen] = useState(true);
   const [ending, setEnding] = useState<string | null>(null);
   const endRef = useRef<HTMLLIElement>(null);
+  // The chat stands under the bar, over the panel on the right; the bar may take two rows.
+  const [bar, setBar] = useState<HTMLDivElement | null>(null), [top, setTop] = useState(160);
+  useLayoutEffect(() => {
+    if (!bar) return;
+    const read = () => setTop(Math.round(bar.getBoundingClientRect().bottom) + 16);
+    read();
+    const o = new ResizeObserver(read);
+    o.observe(bar);
+    o.observe(document.body);
+    return () => o.disconnect();
+  }, [bar]);
   const lastAi = iv?.turns.filter((x) => x.ai).at(-1);
 
   // The interviewer's latest pointer marks its cards.
@@ -139,7 +150,7 @@ export function AiInterviewPanel({ problemId }: { problemId: string }) {
 
   return (
     <>
-      <div className="panel mx-6 mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 text-sm" role="region" aria-label={t("interview.ai.title")} data-testid="ai-interview-bar">
+      <div ref={setBar} className="panel mx-6 mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 text-sm" role="region" aria-label={t("interview.ai.title")} data-testid="ai-interview-bar">
         <Sparkles aria-hidden className="size-4 text-primary" />
         <span className="font-semibold">{t("interview.ai.title")}</span>
         <PhaseTimer iv={iv} elapsed={elapsed} />
@@ -165,7 +176,7 @@ export function AiInterviewPanel({ problemId }: { problemId: string }) {
         </div>
       </div>
       {open && (
-        <aside className="fixed right-4 bottom-4 top-32 z-40 flex w-[min(26rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-card-line bg-card shadow-float" aria-label={t("interview.ai.chat")} data-testid="ai-chat">
+        <aside className="fixed right-6 bottom-6 z-40 flex w-78 max-w-[calc(100vw-3rem)] max-[1099px]:w-64 flex-col overflow-hidden rounded-3xl border border-card-line bg-card shadow-float" style={{ top }} aria-label={t("interview.ai.chat")} data-testid="ai-chat">
           <header className="flex items-center justify-between border-b border-card-line px-5 py-3">
             <h2 className="flex items-center gap-2 text-[15px] font-bold">
               <Sparkles aria-hidden className="size-4" />

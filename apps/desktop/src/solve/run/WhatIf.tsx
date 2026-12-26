@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import type { ChaosEvent, Node, Registry } from "@/bindings";
 import { useReportError } from "@/app/dialogs";
 import { cn } from "@/lib/utils";
+import { useGuideLinks } from "@/solve/guideLinks";
 import { kindSpec, sceneName } from "@/solve/registry";
 import { chaos } from "@/solve/run/chaos";
 import { isActive, useRun } from "@/solve/run/runStore";
@@ -14,10 +15,10 @@ const isCache = (n: Node) => n.kind === "cache" || n.kind === "cdn";
 
 export function WhatIf({ registry, className }: { registry: Registry; className?: string }) {
   const { t } = useTranslation();
-  const report = useReportError();
+  const report = useReportError(), here = useGuideLinks();
   const status = useRun((s) => s.status), byId = useTelemetry((s) => s.byId);
   const nodes = useEditor((s) => s.doc.nodes), chosen = useEditor((s) => (s.selection.length === 1 ? s.selection[0] : undefined));
-  if (!isActive(status)) return null;
+  if (!here || !isActive(status)) return null;
   const picked = nodes.find((n) => n.id === chosen && n.kind !== "client"), first = (ok: (n: Node) => boolean) => nodes.find((n) => n.kind !== "client" && ok(n));
   const part = picked ?? first((n) => !isCache(n) && kindSpec(registry, n.kind).category === "data") ?? first((n) => !isCache(n)), cache = picked && isCache(picked) ? picked : first(isCache);
   const inject = (event: ChaosEvent) => void useRun.getState().inject(toDesign(useEditor.getState()), event).catch(report);

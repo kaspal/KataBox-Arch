@@ -32,6 +32,8 @@ export type FlowOptions = {
   notes?: boolean;
   /** Frames per second at most (small pictures). */
   fps?: number;
+  /** Nothing moves by itself: the caller moves it on with `advance` (a picture or a video to save). */
+  manual?: boolean;
 };
 export type Source = "calm" | "live" | "none";
 /** What a point is on. `grip`: on the name of a zone, which is where it is taken hold of. */
@@ -137,7 +139,7 @@ export class Flow {
     const g = cv.getContext("2d");
     if (!g) throw new Error("no 2D canvas");
     this.g = g;
-    this.o = { pad: [28, 28, 28, 28], kmax: 54, names: true, loads: true, tags: true, grid: true, bare: false, exact: false, notes: true, fps: 0, ...o };
+    this.o = { pad: [28, 28, 28, 28], kmax: 54, names: true, loads: true, tags: true, grid: true, bare: false, exact: false, notes: true, fps: 0, manual: false, ...o };
     this.paint = new Painter(g, o.glyph);
   }
 
@@ -188,8 +190,8 @@ export class Flow {
     const was = [this.W, this.H];
     this.W = w;
     this.H = h;
-    this.q = Math.min(dpr, Math.sqrt(MAX_PIXELS / (w * h))) * this.degrade;
-    if (w * h < 260_000 && dpr < 2) this.q = Math.max(this.q, 2 * this.degrade);
+    this.q = Math.min(dpr, Math.sqrt((this.o.manual ? 3 : 1) * MAX_PIXELS / (w * h))) * this.degrade;
+    if (!this.o.manual && w * h < 260_000 && dpr < 2) this.q = Math.max(this.q, 2 * this.degrade);
     const cw = Math.round(w * this.q), ch = Math.round(h * this.q);
     if (this.cv.width !== cw || this.cv.height !== ch) {
       this.cv.width = cw;
@@ -629,7 +631,7 @@ export class Flow {
     this.kick();
   }
   kick() {
-    if (!this.raf && !this.dead && typeof requestAnimationFrame !== "undefined") {
+    if (!this.raf && !this.dead && !this.o.manual && typeof requestAnimationFrame !== "undefined") {
       this.last = 0;
       this.raf = requestAnimationFrame(this.tick);
     }
@@ -717,6 +719,18 @@ export class Flow {
     }
     return busy;
   }
+  /** Move on by `ms` and draw it: how a video is made, one frame at a time. */
+  advance(ms: number) {
+    this.clocks(ms);
+    this.step(ms);
+    this.draw();
+  }
+  private clocks(ms: number) {
+    if (!this.alive) return;
+    this.now += ms / 1000;
+    if (this.source === "live") this.live.clock += ms;
+    else this.calm.clock += ms / 1000;
+  }
   private tick = (t: number) => {
     this.raf = 0;
     if (this.dead) return;
@@ -728,11 +742,7 @@ export class Flow {
     }
     this.last = t;
     this.lastDraw = t;
-    if (this.alive) {
-      this.now += dt / 1000;
-      if (this.source === "live") this.live.clock += dt;
-      else this.calm.clock += dt / 1000;
-    }
+    this.clocks(dt);
     this.onFrame?.();
     const busy = this.step(dt);
     const t0 = performance.now();
@@ -1266,6 +1276,25 @@ export class Flow {
 
   // For the layout check and the tests ------------------------------------------------------------
 
+  /** The box round everything drawn, after a draw: parts, names, tags, wires, zones and notes. */
+  extent(): Rect | null {
+    const r = this.report(), box = [Infinity, Infinity, -Infinity, -Infinity];
+    const add = (x: number, y: number) => {
+      box[0] = Math.min(box[0]!, x);
+      box[1] = Math.min(box[1]!, y);
+      box[2] = Math.max(box[2]!, x);
+      box[3] = Math.max(box[3]!, y);
+    };
+    for (const { x, y, w, h } of [...r.bodies.map((b) => b.rect), ...r.names.filter((n) => n.shown).map((n) => n.rect), ...r.tags]) {
+      add(x, y);
+      add(x + w, y + h);
+    }
+    const floor = (x: number, y: number) => add(...this.screenOf(x, y));
+    for (const w of r.wires) for (const [x, y] of w.path) floor(x, y);
+    for (const z of [...(this.d.zones ?? []), ...(this.o.notes ? (this.d.notes ?? []) : [])])
+      for (const [x, y] of [[z.x, z.y], [z.x + z.w, z.y], [z.x, z.y + z.h], [z.x + z.w, z.y + z.h]] as const) floor(x, y);
+    return box[0]! > box[2]! ? null : { x: box[0]!, y: box[1]!, w: box[2]! - box[0]!, h: box[3]! - box[1]! };
+  }
   /** Everything with a place on screen, after a draw. */
   report() {
     this.aim();

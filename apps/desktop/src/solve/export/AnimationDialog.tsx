@@ -10,9 +10,8 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { api } from "@/lib/api";
-import { useRegistry } from "@/lib/queries";
-import { flavourName, kindName } from "@/solve/registry";
-import { designSvg, readPalette, svgImage, type FrameWords, type SceneNames } from "@/solve/export/scene";
+import type { Frame } from "@/solve/run/frames";
+import { shownView } from "@/solve/view";
 import { WEBM_MAX_S, recordWebm, renderer, unpackFrames, webmType } from "@/solve/export/animation";
 import { resetAnimation, useAnimation } from "@/solve/export/animationStore";
 
@@ -23,7 +22,6 @@ type Phase = { kind: "idle" } | { kind: "preparing" } | { kind: "recording"; don
 export function AnimationDialog() {
   const { t, i18n } = useTranslation();
   const request = useAnimation((s) => s.request);
-  const registry = useRegistry();
   const report = useReportError();
   const [start, setStart] = useState(0);
   const [length, setLength] = useState(10);
@@ -59,7 +57,7 @@ export function AnimationDialog() {
   };
 
   const run = async () => {
-    if (!request || !registry.data) return;
+    if (!request) return;
     const type = webmType();
     if (!type) return;
     stopRef.current = false;
@@ -69,38 +67,20 @@ export function AnimationDialog() {
       const seconds = Math.max(1, Math.min(length, maxLength));
       const buf = await api.runFrames({ source: request.source, from_s: start, seconds, fps: FPS });
       const { info, frames } = unpackFrames(buf);
-      const sceneNames: SceneNames = {
-        kind: (k) => kindName(t, k as never),
-        flavour: (f) => flavourName(t, f as never),
-        protocol: (p) => t(`protocol.${p}` as "protocol.http"),
-        zone: (z) => t(`canvas.zone.${z}` as "canvas.zone.region"),
-      };
       // Webfonts first (review A7), so text measures the same as on screen.
       await document.fonts?.ready;
-      const palette = readPalette();
-      const background = await svgImage(designSvg(info.design, registry.data, sceneNames, palette));
       const n0 = new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 0 });
       const n1 = new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 1 });
       const pct = new Intl.NumberFormat(i18n.language, { style: "percent", maximumFractionDigits: 1 });
-      const words: FrameWords = {
-        stat: (util, queue) => (queue > 0 ? t("canvas.statShortQueued", { util, queue }) : t("canvas.statShortBusy", { util })),
-        down: t("canvas.statDown"),
-        hud: (f) =>
-          t("animation.hud", {
-            label: request.label,
-            t: n1.format(f.tMs / 1000),
-            p95: n1.format(f.p95Ms),
-            rps: n0.format(f.rps),
-            errors: pct.format(f.errorRate),
-          }),
-      };
-      const r = renderer(frames, info, background, palette, words);
+      const caption = (f: Frame) =>
+        t("animation.hud", { label: request.label, t: n1.format(f.tMs / 1000), p95: n1.format(f.p95Ms), rps: n0.format(f.rps), errors: pct.format(f.errorRate) });
+      const r = renderer(frames, info, caption, t, { lang: i18n.language, view: shownView() });
       setPhase({ kind: "recording", done: 0, total: frames.length });
       const bytes = await recordWebm(r, frames.length, FPS, {
         type,
         stop: () => stopRef.current,
         onProgress: (done, total) => setPhase({ kind: "recording", done, total }),
-      });
+      }).finally(r.done);
       if (!bytes) {
         setOutcome(document.hidden ? t("animation.hidden") : t("animation.cancelled"));
         setPhase({ kind: "idle" });
@@ -186,7 +166,7 @@ export function AnimationDialog() {
                   <Button variant="ghost" onClick={close}>
                     {t("common.close")}
                   </Button>
-                  <Button onClick={() => void run()} disabled={!registry.data}>
+                  <Button onClick={() => void run()}>
                     {t("animation.record")}
                   </Button>
                 </>

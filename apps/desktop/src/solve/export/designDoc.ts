@@ -4,10 +4,8 @@
 // the pictures and the N1 chart drawn in place.
 import type { TFunction } from "i18next";
 import { create } from "zustand";
-import { PAPER, toSvgString } from "@katabox/stage";
-import type { Design, DesignDoc, DocRisk } from "@/bindings";
-import { isoScene } from "@/solve/IsoView";
-import { flavourName, kindName, sceneName } from "@/solve/registry";
+import type { DesignDoc, DocRisk } from "@/bindings";
+import { flavourName, kindName } from "@/solve/registry";
 
 /** Table cells can't hold a raw `|` or a line break. */
 const cell = (s: string) => s.replace(/\|/g, "\\|").replace(/\s*\n\s*/g, " ");
@@ -100,28 +98,6 @@ function riskText(r: DocRisk, t: TFunction, es: boolean, busy: Intl.NumberFormat
     case "single_point":
       return t("designDoc.risk.single", { card: r.card });
   }
-}
-
-/** The design as an isometric scene (Paper theme), as SVG markup sized to its drawing. */
-export function isoSvg(design: Design, t: TFunction): string {
-  const scene = isoScene(design.nodes, design.edges, {}, false, (n) => sceneName(t, n));
-  const body = scene({ theme: PAPER } as never).layers.map(toSvgString).join("");
-  // Measure the drawing in a hidden element to size the picture.
-  const ns = "http://www.w3.org/2000/svg";
-  const probe = document.createElementNS(ns, "svg");
-  probe.setAttribute("style", "position:absolute;left:-10000px;top:0;visibility:hidden");
-  probe.innerHTML = `<g>${body}</g>`;
-  document.body.appendChild(probe);
-  let box = { x: 0, y: 0, width: 800, height: 500 };
-  try {
-    const b = (probe.firstChild as SVGGraphicsElement).getBBox?.();
-    if (b && b.width > 0 && b.height > 0) box = { x: b.x, y: b.y, width: b.width, height: b.height };
-  } finally {
-    probe.remove();
-  }
-  const pad = 24;
-  const vb = `${box.x - pad} ${box.y - pad} ${box.width + 2 * pad} ${box.height + 2 * pad}`;
-  return `<svg xmlns="${ns}" viewBox="${vb}" width="${Math.round(box.width + 2 * pad)}" height="${Math.round(box.height + 2 * pad)}"><rect x="${box.x - pad}" y="${box.y - pad}" width="${box.width + 2 * pad}" height="${box.height + 2 * pad}" fill="#fbf8f1"/>${body}</svg>`;
 }
 
 /** N3: the design document the print page shows (set just before printing to PDF). */

@@ -207,11 +207,11 @@ export function AboutBody() {
 
       <div className="space-y-2 border-t border-line pt-4">
         <h3 className="font-semibold">{t("about.shortcuts")}</h3>
-        <dl className="grid grid-cols-[minmax(8rem,auto)_1fr] gap-x-6 gap-y-1.5 text-sm" data-testid="about-shortcuts">
+        <dl className="grid grid-cols-[minmax(8rem,auto)_1fr] gap-x-6 gap-y-2 text-sm min-[1400px]:grid-cols-[auto_1fr_auto_1fr]" data-testid="about-shortcuts">
           {SHORTCUTS.map(([keys, id]) => (
             <div key={id} className="contents">
               <dt>
-                <kbd className="rounded border bg-muted px-1.5 py-0.5 font-mono text-xs">{keys}</kbd>
+                <kbd className="rounded-md bg-control px-2 py-1 font-mono text-xs font-semibold">{keys}</kbd>
               </dt>
               <dd className="text-muted-foreground">{t(`about.shortcut.${id}`)}</dd>
             </div>
