@@ -3,14 +3,26 @@
 // provide nothing.
 import { createContext, useContext } from "react";
 import { useTranslation } from "react-i18next";
-import type { ProblemBrief } from "@/bindings";
+import type { ProblemBrief, SubmitResult, TestResult } from "@/bindings";
 import { contentLang, pick } from "@/lib/lang";
+
+/** The last submission, while its results are on screen. */
+export type Results = {
+  result: SubmitResult;
+  /** The test the canvas is replaying. */
+  playing: string | null;
+  replay: (test: TestResult) => void;
+  close: () => void;
+};
 
 export type ProblemMode = {
   id: string;
   brief: ProblemBrief;
   submitting: boolean;
   submit: () => void;
+  results: Results | null;
+  /** Bring the last results back, when there are some for the design as it is. */
+  reopen: (() => void) | null;
 };
 
 export const ProblemContext = createContext<ProblemMode | null>(null);

@@ -133,6 +133,9 @@ describe("solving a problem", () => {
     expect(within(results).getByTestId("score")).toHaveTextContent("35 / 70");
     const rows = within(results).getAllByTestId("test-result");
     expect(rows).toHaveLength(2);
+    // The first test that failed replays at once, from just before its bottleneck.
+    await waitFor(() => expect(fake().runs).toBe(1));
+    expect(screen.getByTestId("replay-card")).toHaveTextContent("Link goes viral");
     expect(rows[1]).toHaveTextContent("Link goes viral");
     // A p99 cell only where the test has a p99 limit.
     expect(within(rows[0]).queryByTestId("p99")).toBeNull();
@@ -149,19 +152,24 @@ describe("solving a problem", () => {
     expect(within(rows[1]).getByTestId("bottleneck")).toHaveTextContent("SQL Database saturated from 22 s.");
     // A9.2: AI is off by default: the review offers its setup.
     expect(await within(results).findByTestId("ai-setup")).toBeInTheDocument();
-    await user.click(within(rows[1]).getByRole("button", { name: "Replay at failure" }));
-    await waitFor(() => expect(fake().runs).toBe(1));
-    const [, options] = vi.mocked(fake().api.startRun).mock.calls[0];
+    await user.click(within(rows[1]).getByTestId("replay"));
+    await waitFor(() => expect(fake().runs).toBe(2));
+    const [, options] = vi.mocked(fake().api.startRun).mock.calls[1];
     expect(options.problem).toEqual({ problem_id: "url-shortener", test_id: "viral" });
     expect(options.startS).toBe(20);
-    expect(screen.queryByTestId("results")).not.toBeInTheDocument();
-    // The run keeps going once the dialog has closed and the card is selected, and the
-    // toolbar names the hidden test it replays.
+    // The run keeps going once the part is selected.
     await waitFor(() => expect(useEditor.getState().selection).toEqual(["db"]));
     await act(() => new Promise((r) => setTimeout(r, 50)));
     expect(isActive(useRun.getState().status)).toBe(true);
-    expect(screen.getByRole("button", { name: "Stop" })).toBeInTheDocument();
-    act(() => useRun.getState().stop());
+    // Any other test replays too, from its start.
+    await user.click(within(rows[0]).getByRole("button", { name: /^Watch the test/ }));
+    await waitFor(() => expect(fake().runs).toBe(3));
+    expect(vi.mocked(fake().api.startRun).mock.calls[2][1]).toMatchObject({ startS: 0, problem: { test_id: "normal" } });
+    await user.click(within(rows[1]).getByRole("button", { name: /^Watch the test/ }));
+    // Back to the design: the replay stops and the toolbar names the hidden test it replayed.
+    await user.click(screen.getByRole("button", { name: "Back to the design" }));
+    expect(screen.queryByTestId("results")).not.toBeInTheDocument();
+    expect(useRun.getState().status).toBe("idle");
     expect(screen.getByRole("combobox", { name: "Test to run" })).toHaveTextContent("Link goes viral");
   });
 
@@ -172,7 +180,7 @@ describe("solving a problem", () => {
     const results = await screen.findByTestId("results");
     expect(results).toHaveTextContent("Solved! The editorial is now in the Brief tab.");
     expect(within(results).getByTestId("score")).toHaveTextContent("95");
-    await user.click(within(results).getAllByRole("button", { name: "Close" }).at(-1)!);
+    await user.click(screen.getByRole("button", { name: "Back to the design" }));
     expect((await screen.findAllByRole("heading", { name: "Editorial" })).length).toBeGreaterThan(0);
   });
 
@@ -314,16 +322,14 @@ describe("opening a draft (H6)", () => {
     await screen.findByTestId("brief");
     await user.click(screen.getByRole("button", { name: "Submit" }));
     const results = await screen.findByTestId("results");
-    const why = within(results).getByTestId("why-verdict");
-    const items = within(why).getAllByTestId("why-item");
+    const items = await within(results).findAllByTestId("test-detail");
     expect(items).toHaveLength(1);
-    expect(items[0]).toHaveTextContent("Link goes viral");
+    expect(within(results).getAllByTestId("test-result")[1]).toContainElement(items[0]!);
     expect(items[0]).toHaveTextContent("p99 900 ms, over the 120 ms limit");
     expect(items[0]).toHaveTextContent("3.4% of requests failed, over the 0.1% limit");
-    expect(items[0]).toHaveTextContent("SQL Database gave way from 22 s.");
-    await user.click(within(items[0]!).getByTestId("why-show"));
-    // The dialog closes, the run starts at the moment, and the card pulses.
-    await waitFor(() => expect(screen.queryByTestId("results")).toBeNull());
+    expect(items[0]).toHaveTextContent("SQL Database saturated from 22 s.");
+    await user.click(within(items[0]!).getByTestId("replay"));
+    // The run starts at the moment, and the part pulses.
     expect(usePulse.getState().id).toBe("db");
     expect(vi.mocked(fake().api.startRun).mock.calls.at(-1)![1]).toMatchObject({ startS: 20, problem: { test_id: "viral" } });
   });
@@ -349,7 +355,7 @@ describe("opening a draft (H6)", () => {
     } as Design;
     act(() => useEditor.getState().load(two, null));
     await user.click(screen.getByRole("button", { name: "Submit" }));
-    await user.click(within(await screen.findByTestId("results")).getAllByRole("button", { name: "Close" }).at(-1)!);
+    await screen.findByTestId("results");
     // Change the design: five instances of the API.
     act(() => useEditor.getState().setProp("a", "instances", 5));
     await user.click(screen.getByRole("button", { name: "Submit" }));

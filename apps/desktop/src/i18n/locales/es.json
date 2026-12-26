@@ -1069,7 +1069,6 @@
     "best": "Tu mejor puntuación en este problema: {{score}}",
     "summary": "{{passed}} de {{total}} pruebas superadas; el diseño cuesta {{cost}} al mes.",
     "firstSolve": "¡Resuelto! La solución comentada ya está en la pestaña Enunciado.",
-    "replay": "Repetir desde el fallo",
     "verdict": {
       "accepted": "Aceptado",
       "dropped_requests": "Solicitudes perdidas",
@@ -1082,12 +1081,28 @@
       "queue_overflow": "{{name}} desbordó su cola desde los {{at}} s.",
       "down": "{{name}} estuvo caído desde los {{at}} s."
     },
-    "stuck": "¿Te has atascado?",
+    "stuck": "Qué probar",
     "retried_one": "{{n}} intento falló y se reintentó: no es un error, porque el mensaje se entregó o se guardó igualmente.",
     "retried_other": "{{n}} intentos fallaron y se reintentaron: no son errores, porque los mensajes se entregaron o se guardaron igualmente.",
     "costNote": "Coste mensual con la carga de «{{test}}», a precios de lista: sin niveles gratuitos, descuentos ni transferencia de datos.",
     "lost": "{{n}} mensajes perdidos (límite {{limit}})",
-    "exportReplay": "Exportar repetición"
+    "exportReplay": "Exportar repetición",
+    "passed": "{{passed}} de {{total}} pruebas superadas",
+    "head": {
+      "all": "Todas las pruebas superadas",
+      "some": "{{passed}} de {{total}} pruebas superadas",
+      "invalid": "Este diseño todavía no puede ejecutarse"
+    },
+    "back": "Volver al diseño",
+    "next": "Siguiente problema",
+    "tests": "Pruebas",
+    "watch": "Ver la prueba «{{name}}»",
+    "wasHidden": "Estaba oculta",
+    "wasSeen": "Esta la podías ver",
+    "failShare": "{{pct}} falla",
+    "replayOf": "Repetición de una prueba",
+    "kept": "Superada: se mantuvo dentro de todos los límites.",
+    "numbers": "Todos sus números"
   },
   "compare": {
     "open": "Comparar con la referencia",
@@ -1779,20 +1794,15 @@
     "link": "Enlace para compartir"
   },
   "why": {
-    "title": "Por qué este veredicto",
-    "failed": "Falló",
     "p95": "p95 de {{got}}, por encima del límite de {{limit}}",
     "p99": "p99 de {{got}}, por encima del límite de {{limit}}",
     "errors": "fallaron el {{got}} de las peticiones, por encima del límite de {{limit}}",
     "availability": "disponible el {{got}} del tiempo, por debajo de {{limit}}",
     "lost": "{{got}} mensajes perdidos",
-    "card": "{{name}} cedió a partir de los {{at}} s.",
     "show": "Ver el momento ({{at}} s)",
     "compareTitle": "Comparado con tu ejecución anterior",
-    "test": "Prueba",
     "before": "Ejecución anterior",
     "after": "Esta ejecución",
-    "to": "después",
     "cardDiff": "Qué cambió",
     "noChange": "El mismo diseño.",
     "change": {
@@ -1800,7 +1810,8 @@
       "removed": "Quitada",
       "changed": "Cambiada"
     },
-    "costWaterfall": "Dónde se movió el coste (al mes)"
+    "costWaterfall": "Dónde se movió el coste (al mes)",
+    "notRun": "sin ejecutar"
   },
   "data": {
     "title": "Datos",

@@ -104,6 +104,8 @@ export class Flow {
   private external = false;
   /** The user has panned or zoomed: a new size keeps their view. */
   private handled = false;
+  /** The whole design was just framed and nobody moved the camera or a part since. */
+  private framed: Diagram["parts"] | null = null;
   private placed = new Map<string, Placed>();
   private blocks = new Map<string, TextBlock[]>();
   private labelKey = "";
@@ -191,7 +193,7 @@ export class Flow {
       this.cv.height = ch;
     }
     if (was[0] !== w || was[1] !== h) {
-      if (!this.handled) this.fit(false);
+      if (!this.handled || this.framed === this.d.parts) this.fit(false);
       else if (was[0]) {
         // Keep what was in the middle in the middle.
         for (const f of [this.iso, this.flat]) {
@@ -449,6 +451,7 @@ export class Flow {
     if (!this.W) return;
     // In the editor only the user (or a new design) moves the camera: a change never does.
     this.handled = this.o.exact && this.W > 0;
+    this.framed = ids?.length ? null : this.d.parts;
     const all = this.d.parts, some = ids?.length ? all.filter((p) => ids.includes(p.id)) : all, use = some.length ? some : all;
     const was: [Frame2, Frame2] = [{ ...this.iso }, { ...this.flat }], before = this.spread;
     this.spread = spreadOf(all);
@@ -520,6 +523,7 @@ export class Flow {
     f.ox += dx;
     f.oy += dy;
     this.handled = true;
+    this.framed = null;
     this.dirty();
   }
   zoomBy(factor: number, x = this.W / 2, y = this.H / 2) {
@@ -529,6 +533,7 @@ export class Flow {
     f.ox = x - (x - f.ox) * r;
     f.oy = y - (y - f.oy) * r;
     this.handled = true;
+    this.framed = null;
     this.dirty();
   }
 

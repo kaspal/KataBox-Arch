@@ -1069,7 +1069,6 @@
     "best": "Your best on this problem: {{score}}",
     "summary": "{{passed}} of {{total}} tests passed; the design costs {{cost}} a month.",
     "firstSolve": "Solved! The editorial is now in the Brief tab.",
-    "replay": "Replay at failure",
     "verdict": {
       "accepted": "Accepted",
       "dropped_requests": "Dropped requests",
@@ -1082,12 +1081,28 @@
       "queue_overflow": "{{name}} overflowed its queue from {{at}} s.",
       "down": "{{name}} was down from {{at}} s."
     },
-    "stuck": "Stuck?",
+    "stuck": "What to try",
     "retried_one": "{{n}} attempt failed and was retried: not an error, since the message was still delivered or kept.",
     "retried_other": "{{n}} attempts failed and were retried: not errors, since the messages were still delivered or kept.",
     "costNote": "Monthly cost at the load of “{{test}}”, at list prices: no free tiers, discounts or data transfer.",
     "lost": "{{n}} messages lost (limit {{limit}})",
-    "exportReplay": "Export replay"
+    "exportReplay": "Export replay",
+    "passed": "{{passed}} of {{total}} tests passed",
+    "head": {
+      "all": "Every test passed",
+      "some": "{{passed}} of {{total}} tests passed",
+      "invalid": "This design cannot run yet"
+    },
+    "back": "Back to the design",
+    "next": "Next problem",
+    "tests": "Tests",
+    "watch": "Watch the test “{{name}}”",
+    "wasHidden": "Was hidden",
+    "wasSeen": "You could see this one",
+    "failShare": "{{pct}} fail",
+    "replayOf": "Replay of a test",
+    "kept": "Passed: it stayed within every limit.",
+    "numbers": "All its numbers"
   },
   "compare": {
     "open": "Compare with reference",
@@ -1779,20 +1794,15 @@
     "link": "Share link"
   },
   "why": {
-    "title": "Why this verdict",
-    "failed": "Failed",
     "p95": "p95 {{got}}, over the {{limit}} limit",
     "p99": "p99 {{got}}, over the {{limit}} limit",
     "errors": "{{got}} of requests failed, over the {{limit}} limit",
     "availability": "available {{got}} of the time, under {{limit}}",
     "lost": "{{got}} messages lost",
-    "card": "{{name}} gave way from {{at}} s.",
     "show": "Show the moment ({{at}} s)",
     "compareTitle": "Compared with your previous run",
-    "test": "Test",
     "before": "Previous run",
     "after": "This run",
-    "to": "then",
     "cardDiff": "What changed",
     "noChange": "The same design.",
     "change": {
@@ -1800,7 +1810,8 @@
       "removed": "Removed",
       "changed": "Changed"
     },
-    "costWaterfall": "Where the cost moved (per month)"
+    "costWaterfall": "Where the cost moved (per month)",
+    "notRun": "not run"
   },
   "data": {
     "title": "Data",

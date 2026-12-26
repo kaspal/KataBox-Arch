@@ -35,6 +35,9 @@ export function RunDeck() {
     if (status === "idle") setDrag(null);
   }, [status]);
   if (!(isActive(status) || status === "finished") || !info) return null;
+  // A replayed test has its own limit; a run while editing is held against the problem's.
+  const judged = mode?.results?.result.judgement.tests.find((x) => x.id === mode.results?.playing);
+  const limitMs = judged ? (judged.limits.p95_ms ?? null) : (mode?.brief.nfr.p95_ms ?? null);
   const duration = info.duration_s, now = drag ?? tMs / 1000;
   const commit = () => {
     if (drag !== null) run.seek(drag);
@@ -66,7 +69,7 @@ export function RunDeck() {
           </Button>
         )}
         <div className="min-w-0 flex-1">
-          <RunChart series={series} duration={duration} now={now} limitMs={mode?.brief.nfr.p95_ms ?? null} label={chartLabel} />
+          <RunChart series={series} duration={duration} now={now} limitMs={limitMs} label={chartLabel} />
           <div className="relative">
             <input
               type="range"
