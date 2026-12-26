@@ -373,7 +373,8 @@ describe("live runs", () => {
     expect(screen.getByRole("tab", { name: "Metrics" })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByText("Run the design to see live metrics.")).toBeInTheDocument();
     act(() => fake().pushFrame(frame()));
-    expect(await screen.findByTestId("metric-rps")).toHaveTextContent(/req\/s/);
+    expect(await screen.findByTestId("metric-rps")).toHaveTextContent(/^[\d,]+$/);
+    expect(screen.getByRole("region", { name: "Right now" })).toHaveTextContent("Requests a second");
     expect(screen.getByTestId("metric-p95")).toHaveTextContent(/ms$/);
     expect(screen.getByTestId("run-clock")).toHaveTextContent("3.0 s of 60 s");
     await user.click(screen.getByRole("button", { name: "Pause" }));
@@ -431,21 +432,20 @@ describe("live runs", () => {
     expect(within(picture).getByRole("img")).toHaveAccessibleName(`The design as a picture: ${design.nodes.length} parts.`);
   });
 
-  it("Inject kills the selected card at the current moment and the run continues from there", async () => {
+  it("What if: the selected part dies at the current moment and the run continues from there", async () => {
     act(() => useEditor.getState().load(design, null));
     const { user } = renderApp("/sandbox");
     await user.click(await screen.findByRole("button", { name: "Run" }));
     await waitFor(() => expect(fake().runs).toBe(1));
     act(() => fake().pushFrame(frame()));
     act(() => useEditor.getState().setSelection(["a1"]));
-    await user.click(screen.getByRole("button", { name: "Inject" }));
-    await user.click(await screen.findByRole("menuitem", { name: "Kill it" }));
+    await user.click(within(screen.getByRole("group", { name: "What if" })).getByRole("button", { name: /dies$/ }));
     await waitFor(() => expect(fake().runs).toBe(2));
     const { chaos, startS } = vi.mocked(fake().api.startRun).mock.calls[1][1];
     expect(chaos).toEqual([{ kill: { id: "a1", at: 2.999 } }]);
     expect(startS).toBe(2.999);
     // The timeline marks it.
-    expect(await screen.findByTestId("chaos-marker")).toHaveAttribute("aria-label", "A card dies at 3.0 s");
+    expect(await screen.findByTestId("chaos-marker")).toHaveAttribute("aria-label", "A part dies at 3.0 s");
     act(() => useRun.getState().stop());
   });
 

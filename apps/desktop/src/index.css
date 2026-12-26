@@ -298,6 +298,27 @@
   }
 }
 
+/* The scrubber of a run: the part already played is filled. */
+.kb-scrub {
+  appearance: none;
+  height: 20px;
+  background: linear-gradient(to right, var(--primary) var(--at), var(--muted) var(--at)) center / 100% 6px no-repeat;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.kb-scrub::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 2px solid var(--card);
+}
+.kb-scrub:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
 /* High contrast: the selected toggle or tab gets a ring, not only a lighter fill. */
 .hc [data-state="on"],
 .hc [role="tab"][data-state="active"],

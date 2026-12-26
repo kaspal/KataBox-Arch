@@ -42,9 +42,9 @@ export function BreakingPoint() {
 
   return (
     <section className="space-y-2" data-testid="breaking-point">
-      <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("breaking.title")}</h3>
+      <h3 className="text-[15px] font-bold">{t("breaking.title")}</h3>
       {r && (
-        <div className="space-y-1 rounded-md border bg-card p-3 text-sm" data-testid="breaking-result">
+        <div className="space-y-1 well rounded-xl p-3 text-sm" data-testid="breaking-result">
           <p className="font-medium">
             {r.beyond_ceiling
               ? t("breaking.holdsBeyond", { rps: n0.format(r.limit_rps) })
@@ -65,7 +65,7 @@ export function BreakingPoint() {
           {found && found.key !== currentKey && <p className="text-xs text-muted-foreground">{t("breaking.stale")}</p>}
         </div>
       )}
-      <Button variant="outline" size="sm" className="gap-2" onClick={() => void find()} disabled={busy}>
+      <Button variant="secondary" className="gap-2" onClick={() => void find()} disabled={busy}>
         {busy ? <Loader2 aria-hidden className="size-4 animate-spin motion-reduce:animate-none" /> : <Gauge aria-hidden className="size-4" />}
         {busy ? t("breaking.finding") : t("breaking.find")}
       </Button>

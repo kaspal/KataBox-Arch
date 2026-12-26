@@ -26,7 +26,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useRegistry } from "@/lib/queries";
 import { parseLayout, useCanvasViewPref, useLessonRecorder, useRunLength, useSetting, useSnap, type SandboxLayout } from "@/lib/settings";
-import { LiveStrip } from "@/solve/run/LiveStrip";
 import { useCanvasView } from "@/solve/view";
 import { Canvas } from "@/solve/Canvas";
 import { isTyping } from "@/solve/canvas/shared";
@@ -37,7 +36,7 @@ import { LibraryPanel, LibraryStrip } from "@/solve/LibraryPanel";
 import { useProblemMode } from "@/solve/problem/context";
 import { useQuiet, useQuietCheck } from "@/solve/quiet/quietStore";
 import { RunControls } from "@/solve/run/RunControls";
-import { Timeline } from "@/solve/run/Timeline";
+import { RunDeck } from "@/solve/run/RunDeck";
 import { isActive, simKey, useRun } from "@/solve/run/runStore";
 import { startTelemetry } from "@/solve/run/telemetry";
 import { redo, toDesign, undo, useDirty, useEditor } from "@/solve/store";
@@ -286,12 +285,11 @@ function Workspace({ registry }: { registry: Registry }) {
           </>
         )}
         <ResizablePanel id="canvas" minSize="30">
-          <section aria-label={t("canvas.label")} className="flex h-full flex-col overflow-hidden rounded-3xl bg-canvas [.hc_&]:border [.hc_&]:border-card-line">
+          <section aria-label={t("canvas.label")} className="flex h-full flex-col overflow-hidden rounded-3xl bg-background [.hc_&]:border [.hc_&]:border-card-line">
             <div className="min-h-0 flex-1">
               <Canvas registry={registry} />
             </div>
-            <LiveStrip />
-            <Timeline />
+            <RunDeck />
           </section>
         </ResizablePanel>
         <ResizableHandle className={GAP} onPointerDown={pull} onKeyDown={pull} />

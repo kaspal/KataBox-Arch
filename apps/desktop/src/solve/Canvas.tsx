@@ -30,7 +30,8 @@ import { cycle, nearestInDirection, type Direction, type Placed } from "@/solve/
 import { usePulse } from "@/solve/problem/runHistory";
 import { TipBar } from "@/solve/quiet/TipBar";
 import { defaultProps, flavourName, kindName, kindSpec } from "@/solve/registry";
-import { onFrame, useRun } from "@/solve/run/runStore";
+import { isActive, onFrame, useRun } from "@/solve/run/runStore";
+import { WhatIf } from "@/solve/run/WhatIf";
 import { useTelemetry } from "@/solve/run/telemetry";
 import { CARD_H, CARD_W, NOTE_SIZE, ZONE_SIZE, useEditor } from "@/solve/store";
 import { useCanvasView, type CanvasView } from "@/solve/view";
@@ -144,7 +145,10 @@ function CanvasInner({ ways }: { ways: Ways }) {
   const density = useRootSetting("packets", "normal", PACKET_DENSITIES), reduced = useReducedMotion();
   const status = useRun((s) => s.status), info = useRun((s) => s.info), live = status !== "idle" && info !== null;
   const rates = useTelemetry((s) => (reduced ? s.edgeRates : null));
-  const loads = useLoads();
+  const running = isActive(status);
+  const all = useLoads();
+  // The people using the system are not a part that can be busy.
+  const loads = useMemo(() => all && Object.fromEntries(Object.entries(all).filter(([id]) => doc.nodes.some((n) => n.id === id && n.kind !== "client"))), [all, doc.nodes]);
   const rings = useMemo(() => {
     const r: Record<string, RingState> = {};
     for (const id of marked) r[id] = "mark";
@@ -438,13 +442,14 @@ function CanvasInner({ ways }: { ways: Ways }) {
       }} />}
 
       <div className="pointer-events-none absolute inset-x-4 top-4 z-10 flex items-start justify-between gap-3">
-        {(!empty || connect) && <p className="hidden rounded-xl bg-card px-4 py-2.5 text-sm font-semibold shadow-card @lg:block" data-testid="canvas-hint">{hint}</p>}
+        <WhatIf registry={registry} />
+        {!running && (!empty || connect) && <p className="hidden rounded-xl bg-card px-4 py-2.5 text-sm font-semibold shadow-card @lg:block" data-testid="canvas-hint">{hint}</p>}
         <ViewToggle view={view} />
       </div>
       <div className="pointer-events-none absolute inset-x-4 bottom-4 z-10 flex flex-col gap-3">
         <div className="flex items-end justify-between gap-3">
           <ZoomControls zoom={zoom} hands={hands} />
-          {!empty && <Legend show={travelsIn(diagram, live)} className={cn("hidden rounded-xl bg-card px-3 py-2 shadow-card", flat ? "@3xl:mr-44 @3xl:flex" : "@xl:flex")} />}
+          {!empty && !running && status !== "finished" && <Legend show={travelsIn(diagram, live)} className={cn("hidden rounded-xl bg-card px-3 py-2 shadow-card", flat ? "@3xl:mr-44 @3xl:flex" : "@xl:flex")} />}
         </div>
         <TipBar />
       </div>

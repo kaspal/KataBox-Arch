@@ -1,23 +1,13 @@
-// The Run controls in the Sandbox toolbar: the traffic preset and Run when idle; Inject (chaos
-// at the current moment) and Stop while a run is on. Play/pause, the clock, the scrubber and
-// the speed live in the timeline under the canvas.
+// The Run controls in the toolbar: the traffic (or the problem's test) and Run; Stop while a run
+// is on. "What if" lies over the canvas (WhatIf.tsx); play, pause, the clock, the scrubber and
+// the speed are in the run's panel under it (RunDeck.tsx).
 import { useTranslation } from "react-i18next";
-import { ListOrdered, Play, RotateCcw, Square, Zap } from "lucide-react";
-import type { ChaosEvent, SandboxPreset } from "@/bindings";
+import { ListOrdered, Play, RotateCcw, Square } from "lucide-react";
+import type { SandboxPreset } from "@/bindings";
 import { useReportError } from "@/app/dialogs";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { flavourName } from "@/solve/registry";
-import { chaos } from "@/solve/run/chaos";
 import { useProblemMode } from "@/solve/problem/context";
 import { isActive, useRun } from "@/solve/run/runStore";
 import { openSequence } from "@/solve/run/SequenceDialog";
@@ -25,42 +15,6 @@ import { toDesign, useEditor } from "@/solve/store";
 import { contentLang, pick } from "@/lib/lang";
 
 export const PRESETS: SandboxPreset[] = ["normal", "spike", "kill_node"];
-
-function InjectMenu() {
-  const { t } = useTranslation();
-  const report = useReportError();
-  const status = useRun((s) => s.status);
-  const selected = useEditor((s) => (s.selection.length === 1 ? s.doc.nodes.find((n) => n.id === s.selection[0]) : undefined));
-  const name = selected ? selected.label.trim() || flavourName(t, selected.flavour) : "";
-  const inject = (event: ChaosEvent) => {
-    useRun.getState().inject(toDesign(useEditor.getState()), event).catch(report);
-  };
-  const cache = selected?.kind === "cache" || selected?.kind === "cdn";
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="secondary" disabled={status === "starting"}>
-          <Zap aria-hidden className="size-4" />
-          {t("run.inject")}
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-64">
-        <DropdownMenuLabel>{selected ? t("run.injectOn", { name }) : t("run.injectSelect")}</DropdownMenuLabel>
-        <DropdownMenuItem disabled={!selected} onSelect={() => selected && inject(chaos.kill(selected.id))}>
-          {t("run.injectKill")}
-        </DropdownMenuItem>
-        <DropdownMenuItem disabled={!selected} onSelect={() => selected && inject(chaos.latency(selected.id, 200, 10))}>
-          {t("run.injectSlow")}
-        </DropdownMenuItem>
-        <DropdownMenuItem disabled={!cache} onSelect={() => selected && inject(chaos.flush(selected.id))}>
-          {t("run.injectFlush")}
-        </DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem onSelect={() => inject(chaos.traffic(3, 10))}>{t("run.injectTraffic")}</DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
-  );
-}
 
 /** Announces the run's state to screen readers (M7.1); silent while idle. */
 function RunAnnouncer() {
@@ -104,23 +58,18 @@ function RunControlsInner() {
     run.start(toDesign(useEditor.getState())).catch(report);
   };
 
-  if (isActive(status)) {
-    return (
-      <div className="flex items-center gap-2" role="group" aria-label={t("run.controls")}>
-        <InjectMenu />
-        <Button variant="secondary" onClick={run.stop}>
-          <Square aria-hidden className="size-4" />
-          {t("run.stop")}
-        </Button>
-      </div>
-    );
-  }
+  const active = isActive(status);
+  // Another test or another traffic during a run: that one starts from the beginning.
+  const restart = () => active && run.start(toDesign(useEditor.getState())).catch(report);
   return (
     <div className="flex items-center gap-2" role="group" aria-label={t("run.controls")}>
       {problem ? (
         <Select
           value={testId ?? ""}
-          onValueChange={(v) => run.setProblemTest({ problem_id: problem.id, test_id: v })}
+          onValueChange={(v) => {
+            run.setProblemTest({ problem_id: problem.id, test_id: v });
+            void restart();
+          }}
         >
           <SelectTrigger className="w-44" aria-label={t("run.test")}>
             <SelectValue />
@@ -136,7 +85,10 @@ function RunControlsInner() {
           </SelectContent>
         </Select>
       ) : (
-        <Select value={preset} onValueChange={(v) => run.setPreset(v as SandboxPreset)}>
+        <Select value={preset} onValueChange={(v) => {
+            run.setPreset(v as SandboxPreset);
+            void restart();
+          }}>
           <SelectTrigger className="w-40" aria-label={t("run.preset")}>
             <SelectValue />
           </SelectTrigger>
@@ -167,10 +119,17 @@ function RunControlsInner() {
         <TooltipContent>{t("run.sequenceLabel")}</TooltipContent>
       </Tooltip>
       {/* In the Sandbox, Run is the main button; on a problem that is Submit. */}
-      <Button variant={problem ? "secondary" : "default"} size={problem ? "default" : "lg"} onClick={start}>
-        {status === "finished" ? <RotateCcw aria-hidden className="size-4" /> : <Play aria-hidden className="size-4" />}
-        {status === "finished" ? t("run.runAgain") : t("sandbox.run")}
-      </Button>
+      {active ? (
+        <Button variant="secondary" size={problem ? "default" : "lg"} onClick={run.stop}>
+          <Square aria-hidden className="size-4" />
+          {t("run.stop")}
+        </Button>
+      ) : (
+        <Button variant={problem ? "secondary" : "default"} size={problem ? "default" : "lg"} onClick={start}>
+          {status === "finished" ? <RotateCcw aria-hidden className="size-4" /> : <Play aria-hidden className="size-4" />}
+          {status === "finished" ? t("run.runAgain") : t("sandbox.run")}
+        </Button>
+      )}
     </div>
   );
 }
