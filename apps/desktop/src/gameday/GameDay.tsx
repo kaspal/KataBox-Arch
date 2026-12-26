@@ -3,15 +3,20 @@
 // clock's second. Rust re-runs the drill with the actions so far (deterministic: everything
 // before the action stays the same) and the clock keeps going. At the end the drill is
 // scored and kept, and its timeline shows what happened; a past play replays exactly.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { AlarmClock, AlertTriangle, ArrowLeft, BellRing, CheckCircle2, CircleDot, Flame, History, Pause, Play, RotateCcw, Siren, Wrench } from "lucide-react";
-import type { DrillAction, DrillBriefing, DrillResultRow, DrillRun } from "@/bindings";
+import { AlarmClock, AlertTriangle, BellRing, CheckCircle2, CircleDot, Flame, History, Pause, Play, RotateCcw, Siren, Wrench } from "lucide-react";
+import type { Design, DrillAction, DrillBriefing, DrillResultRow, DrillRun } from "@/bindings";
 import { Markdown } from "@/components/Markdown";
 import { EmptyState, Page } from "@/components/Page";
 import { Button } from "@/components/ui/button";
+import { ViewSwitch } from "@/components/ViewSwitch";
+import type { ViewName } from "@/flow/flow";
+import { PartPicture } from "@/flow/PartPicture";
+import type { PartLoad } from "@/flow/types";
+import { DesignFlow } from "@/solve/DesignFlow";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
 import { describeError } from "@/lib/errors";
@@ -26,22 +31,26 @@ export function GameDaysPage() {
   const list = useGameDays();
   const lang = contentLang(i18n.language);
   return (
-    <Page eyebrow={t("gameday.eyebrow")} title={t("gameday.title")}>
-      <p className="max-w-3xl text-muted-foreground">{t("gameday.intro")}</p>
+    <Page title={t("gameday.title")} intro={t("gameday.intro")}>
       {list.error ? (
         <EmptyState icon={Siren} title={t("guide.unavailable")} body={describeError(i18n, list.error).summary} />
       ) : !list.data ? (
         <Skeleton className="h-60 w-full" />
       ) : (
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-[repeat(auto-fill,minmax(18rem,1fr))] gap-4">
           {list.data.map((d) => (
             <li key={d.id}>
-              <Link to="/gameday/$id" params={{ id: d.id }} className="panel flex h-full flex-col gap-2 p-4 hover:border-ol" data-testid="drill-card">
-                <span className="font-mono text-xs text-muted-foreground">{t("gameday.number", { n: d.number })}</span>
-                <span className="font-display text-lg font-semibold">{pick(lang, d.title, d.title_es, d.title_pt)}</span>
-                <span className="mt-auto flex items-center gap-1 text-sm text-muted-foreground">
-                  {d.best != null ? <CheckCircle2 aria-hidden className="size-4 text-ok" /> : <CircleDot aria-hidden className="size-4" />}
-                  {d.best != null ? t("gameday.best", { points: d.best, count: d.plays }) : t("gameday.notPlayed")}
+              <Link to="/gameday/$id" params={{ id: d.id }} className="panel flex h-full items-center gap-4 px-5 py-4 hover:bg-control" data-testid="drill-card">
+                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-control font-mono text-lg font-semibold">
+                  <span className="sr-only">{t("gameday.number", { n: d.number })}</span>
+                  <span aria-hidden>{d.number}</span>
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-base font-bold">{pick(lang, d.title, d.title_es, d.title_pt)}</span>
+                  <span className="mt-0.5 flex items-center gap-1.5 text-sm text-muted-foreground">
+                    {d.best != null ? <CheckCircle2 aria-hidden className="size-4 text-ok" /> : <CircleDot aria-hidden className="size-4" />}
+                    {d.best != null ? t("gameday.best", { points: d.best, count: d.plays }) : t("gameday.notPlayed")}
+                  </span>
                 </span>
               </Link>
             </li>
@@ -52,6 +61,34 @@ export function GameDaysPage() {
   );
 }
 
+/** What the drill measured this second, by part. The run says the busiest of each kind, so a kind
+ * with several parts gets no number of its own here; the list beside the charts has it. */
+export function loadsNow(design: Design, now: DrillRun["series"][number] | undefined): Record<string, PartLoad> | null {
+  if (!now) return null;
+  const out: Record<string, PartLoad> = {}, busy = new Map(now.busy);
+  for (const n of design.nodes) {
+    if (n.kind === "client" || design.nodes.filter((x) => x.kind === n.kind).length > 1) continue;
+    const b = busy.get(n.kind), down = now.down.includes(n.kind);
+    if (b === undefined && !down) continue;
+    out[n.id] = { util: Math.round(Math.min(1, b ?? 0) * 100), queue: 0, down, overloaded: (b ?? 0) >= 0.98 };
+  }
+  return Object.keys(out).length ? out : null;
+}
+
+/** The system on call: its parts at work, and once the drill runs, their load and what is down. */
+function System({ b, run, t, playing = true, className }: { b: DrillBriefing; run: DrillRun | null; t: number; playing?: boolean; className?: string }) {
+  const { t: tr } = useTranslation();
+  const [view, setView] = useState<ViewName>("iso");
+  const now = run?.series[Math.min(Math.floor(t), run.series.length - 1)];
+  const measured = useMemo(() => loadsNow(b.design, now), [b.design, now]);
+  return (
+    <section className={cn("panel relative min-h-80 overflow-hidden bg-canvas", className)} aria-label={tr("gameday.system")}>
+      <DesignFlow design={b.design} label={tr("gameday.system")} view={view} measured={measured} playing={playing} pad={[60, 36, 28, 36]} className="absolute inset-0" testId="gd-system" />
+      <ViewSwitch view={view} onChange={setView} className="absolute top-4 right-4 z-10" />
+    </section>
+  );
+}
+
 function Chart({ run, t, value, max, label, limit }: { run: DrillRun; t: number; value: (s: DrillRun["series"][number]) => number; max: number; label: string; limit?: number }) {
   const W = 480;
   const H = 80;
@@ -59,7 +96,7 @@ function Chart({ run, t, value, max, label, limit }: { run: DrillRun; t: number;
   return (
     <figure className="flex flex-col gap-1">
       <figcaption className="text-xs text-muted-foreground">{label}</figcaption>
-      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-20 w-full well overflow-hidden" role="img" aria-label={label}>
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="well h-20 w-full overflow-hidden rounded-xl" role="img" aria-label={label}>
         {limit != null && limit <= max && <line x1={0} x2={W} y1={H - (limit / max) * H} y2={H - (limit / max) * H} className="stroke-muted-foreground" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />}
         <polyline points={polyline(shown, value, run.duration_s, max, W, H)} fill="none" className="stroke-foreground" strokeWidth={2} vectorEffect="non-scaling-stroke" />
         <line x1={(t / run.duration_s) * W} x2={(t / run.duration_s) * W} y1={0} y2={H} className="stroke-terracotta-ink" strokeWidth={1} vectorEffect="non-scaling-stroke" />
@@ -68,34 +105,29 @@ function Chart({ run, t, value, max, label, limit }: { run: DrillRun; t: number;
   );
 }
 
-function Dashboard({ b, run, t }: { b: DrillBriefing; run: DrillRun; t: number }) {
+function Dashboard({ run, t }: { run: DrillRun; t: number }) {
   const { t: tr, i18n } = useTranslation();
-  const lang = contentLang(i18n.language);
   const now = run.series[Math.min(Math.floor(t), run.series.length - 1)];
   const peakP95 = Math.max(200, ...run.series.map((s) => s.p95_ms));
   const peakReq = Math.max(1, ...run.series.map((s) => s.requests));
-  const fired = firedBy(run, t);
   const fmt = new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 1 });
   return (
-    <div className="grid gap-4 lg:grid-cols-[2fr_1fr]">
-      <section aria-labelledby="gd-metrics" className="panel flex flex-col gap-3 p-4">
-        <h2 id="gd-metrics" className="sr-only">
-          {tr("gameday.metrics")}
-        </h2>
-        <dl className="grid grid-cols-3 gap-3 text-sm" data-testid="gd-now">
-          <div>
-            <dt className="text-muted-foreground">{tr("gameday.errors")}</dt>
-            <dd className="font-mono text-xl">{fmt.format(errorRate(now) * 100)}%</dd>
+    <section aria-labelledby="gd-metrics" className="panel flex flex-col gap-4 px-6 py-5">
+      <h2 id="gd-metrics" className="text-[17px] font-bold">
+        {tr("gameday.metrics")}
+      </h2>
+      <dl className="grid grid-cols-3 gap-3" data-testid="gd-now">
+        {[
+          [tr("gameday.errors"), `${fmt.format(errorRate(now) * 100)}%`],
+          ["p95", `${fmt.format(now?.p95_ms ?? 0)} ms`],
+          [tr("gameday.requests"), `${fmt.format(now?.requests ?? 0)}/s`],
+        ].map(([label, value]) => (
+          <div key={label} className="well rounded-xl px-4 py-2.5">
+            <dt className="text-[13px] text-muted-foreground">{label}</dt>
+            <dd className="font-mono text-xl font-semibold tabular-nums">{value}</dd>
           </div>
-          <div>
-            <dt className="text-muted-foreground">p95</dt>
-            <dd className="font-mono text-xl">{fmt.format(now?.p95_ms ?? 0)} ms</dd>
-          </div>
-          <div>
-            <dt className="text-muted-foreground">{tr("gameday.requests")}</dt>
-            <dd className="font-mono text-xl">{fmt.format(now?.requests ?? 0)}/s</dd>
-          </div>
-        </dl>
+        ))}
+      </dl>
         <Chart run={run} t={t} value={(s) => errorRate(s) * 100} max={100} label={tr("gameday.errorsChart")} />
         <Chart run={run} t={t} value={(s) => s.p95_ms} max={peakP95} label={tr("gameday.p95Chart")} />
         <Chart run={run} t={t} value={(s) => s.requests} max={peakReq} label={tr("gameday.requestsChart")} />
@@ -104,6 +136,7 @@ function Dashboard({ b, run, t }: { b: DrillBriefing; run: DrillRun; t: number }
             const down = now?.down.includes(kind);
             return (
               <li key={kind} className="flex items-center gap-2 text-sm">
+                <PartPicture kind={kind} w={32} h={26} />
                 <span className="w-28 truncate">{kindName(tr, kind)}</span>
                 <span className="relative h-2 flex-1 overflow-hidden rounded bg-muted" aria-hidden>
                   <span className={cn("absolute inset-y-0 left-0", busy > 0.85 ? "bg-destructive" : "bg-foreground/60")} style={{ width: `${Math.min(100, busy * 100)}%` }} />
@@ -122,30 +155,37 @@ function Dashboard({ b, run, t }: { b: DrillBriefing; run: DrillRun; t: number }
             );
           })}
         </ul>
-      </section>
-      <section aria-labelledby="gd-alerts" className="panel flex flex-col gap-2 p-4">
-        <h2 id="gd-alerts" className="flex items-center gap-2 font-semibold">
-          <BellRing aria-hidden className="size-4" />
-          {tr("gameday.alerts")}
-        </h2>
-        {fired.length === 0 ? (
-          <p className="text-sm text-muted-foreground">{tr("gameday.quiet")}</p>
-        ) : (
-          <ul className="flex flex-col gap-1 text-sm" role="log" aria-live="polite" data-testid="gd-alerts">
-            {fired.map((a) => {
-              const rule = b.alerts.find((r) => r.id === a.id);
-              return (
-                <li key={`${a.id}-${a.at_s}`} className="flex items-center gap-2 text-destructive">
-                  <Siren aria-hidden className="size-4" />
-                  <span className="font-mono text-xs">{clock(a.at_s)}</span>
-                  {rule ? pick(lang, rule.name, rule.name_es, rule.name_pt) : a.id}
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </section>
-    </div>
+    </section>
+  );
+}
+
+function Alerts({ b, run, t }: { b: DrillBriefing; run: DrillRun; t: number }) {
+  const { t: tr, i18n } = useTranslation();
+  const lang = contentLang(i18n.language);
+  const fired = firedBy(run, t);
+  return (
+    <section aria-labelledby="gd-alerts" className="panel flex flex-col gap-2 px-6 py-5">
+      <h2 id="gd-alerts" className="flex items-center gap-2 text-[17px] font-bold">
+        <BellRing aria-hidden className="size-4" />
+        {tr("gameday.alerts")}
+      </h2>
+      {fired.length === 0 ? (
+        <p className="text-sm text-muted-foreground">{tr("gameday.quiet")}</p>
+      ) : (
+        <ul className="flex flex-col gap-1.5 text-sm font-semibold" role="log" aria-live="polite" data-testid="gd-alerts">
+          {fired.map((a) => {
+            const rule = b.alerts.find((r) => r.id === a.id);
+            return (
+              <li key={`${a.id}-${a.at_s}`} className="flex items-center gap-2 text-destructive">
+                <Siren aria-hidden className="size-4" />
+                <span className="font-mono text-xs">{clock(a.at_s)}</span>
+                {rule ? pick(lang, rule.name, rule.name_es, rule.name_pt) : a.id}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
   );
 }
 
@@ -250,29 +290,25 @@ export function DrillPlayer() {
     }
   }
 
-  const back = (
-    <Button variant="outline" asChild>
-      <Link to="/gameday">
-        <ArrowLeft aria-hidden />
-        {t("gameday.back")}
-      </Link>
-    </Button>
-  );
+  const crumbs = [{ to: "/gameday" as const, label: t("gameday.title") }, { label: t("gameday.number", { n: b.number }) }];
 
   if (phase.kind === "brief") {
     return (
-      <Page eyebrow={t("gameday.number", { n: b.number })} title={title} actions={back}>
-        <p className="max-w-3xl">{pick(lang, b.brief, b.brief_es, b.brief_pt)}</p>
-        <div className="flex flex-wrap items-center gap-3">
-          <Button onClick={() => void start(b.next_seed)} disabled={busy}>
-            <Play aria-hidden />
-            {t("gameday.start")}
-          </Button>
-          <span className="text-sm text-muted-foreground">{t("gameday.howTo", { minutes: Math.round(b.duration_s / 60) })}</span>
+      <Page crumbs={crumbs} title={title}>
+        <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_28rem]">
+          <System b={b} run={null} t={0} className="min-h-[24rem] min-[2200px]:min-h-[40rem]" />
+          <section className="panel flex flex-col items-start gap-5 px-[30px] py-[26px]">
+            <p className="text-[15px] leading-relaxed">{pick(lang, b.brief, b.brief_es, b.brief_pt)}</p>
+            <p className="text-sm text-muted-foreground">{t("gameday.howTo", { minutes: Math.round(b.duration_s / 60) })}</p>
+            <Button size="lg" onClick={() => void start(b.next_seed)} disabled={busy}>
+              <Play aria-hidden />
+              {t("gameday.start")}
+            </Button>
+          </section>
         </div>
         {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-        <section aria-labelledby="gd-past" className="flex flex-col gap-2">
-          <h2 id="gd-past" className="flex items-center gap-2 font-semibold">
+        <section aria-labelledby="gd-past" className="panel flex flex-col gap-3 px-6 py-5">
+          <h2 id="gd-past" className="flex items-center gap-2 text-[17px] font-bold">
             <History aria-hidden className="size-4" />
             {t("gameday.past")}
           </h2>
@@ -303,12 +339,21 @@ export function DrillPlayer() {
     const fmt = new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 1 });
     const money = new Intl.NumberFormat(i18n.language, { style: "currency", currency: "USD", maximumFractionDigits: 0 });
     return (
-      <Page eyebrow={t("gameday.number", { n: b.number })} title={title} actions={back}>
-        <section aria-labelledby="gd-score" className="panel flex flex-col gap-3 p-4" data-testid="gd-score">
-          <h2 id="gd-score" className="font-display text-2xl font-semibold">
+      <Page
+        crumbs={crumbs}
+        title={title}
+        actions={
+          <Button size="lg" onClick={() => setPhase({ kind: "brief" })}>
+            <RotateCcw aria-hidden />
+            {t("gameday.again")}
+          </Button>
+        }
+      >
+        <section aria-labelledby="gd-score" className="panel flex flex-col gap-4 px-6 py-5" data-testid="gd-score">
+          <h2 id="gd-score" className="text-2xl font-[750]">
             {phase.replay ? t("gameday.replayScore", { points: s.points }) : t("gameday.score", { points: s.points })}
           </h2>
-          <dl className="grid gap-3 text-sm sm:grid-cols-4">
+          <dl className="grid gap-3 text-sm sm:grid-cols-4 [&>div]:well [&>div]:rounded-xl [&>div]:px-4 [&>div]:py-2.5 [&_dd]:mt-0.5 [&_dd]:font-mono [&_dd]:text-lg [&_dd]:font-semibold">
             <div>
               <dt className="text-muted-foreground">{t("gameday.notice")}</dt>
               <dd>{s.notice_s != null ? t("gameday.seconds", { n: fmt.format(s.notice_s) }) : t("gameday.never")}</dd>
@@ -328,8 +373,8 @@ export function DrillPlayer() {
           </dl>
           <Chart run={r} t={r.duration_s} value={(x) => errorRate(x) * 100} max={100} label={t("gameday.errorsChart")} />
         </section>
-        <section aria-labelledby="gd-timeline" className="panel flex flex-col gap-2 p-4">
-          <h2 id="gd-timeline" className="font-semibold">
+        <section aria-labelledby="gd-timeline" className="panel flex flex-col gap-3 px-6 py-5">
+          <h2 id="gd-timeline" className="text-[17px] font-bold">
             {t("gameday.timeline")}
           </h2>
           <ol className="flex flex-col gap-1 text-sm" data-testid="gd-timeline">
@@ -364,12 +409,6 @@ export function DrillPlayer() {
             ))}
           </ol>
         </section>
-        <div className="flex gap-2">
-          <Button onClick={() => { setPhase({ kind: "brief" }); }}>
-            <RotateCcw aria-hidden />
-            {t("gameday.again")}
-          </Button>
-        </div>
       </Page>
     );
   }
@@ -377,49 +416,60 @@ export function DrillPlayer() {
   // Live.
   const replay = phase.replay;
   return (
-    <Page eyebrow={replay ? t("gameday.replaying") : t("gameday.number", { n: b.number })} title={title}>
-      <div className="flex flex-wrap items-center gap-3" data-testid="gd-controls">
-        <span className="flex items-center gap-2 font-mono text-2xl" aria-label={t("gameday.clockLabel", { time: clock(clockS), total: clock(b.duration_s) })}>
-          <AlarmClock aria-hidden className="size-5" />
-          {clock(clockS)} / {clock(b.duration_s)}
-        </span>
-        <Button variant="outline" size="sm" onClick={() => setPaused((p) => !p)}>
-          {paused ? <Play aria-hidden /> : <Pause aria-hidden />}
-          {paused ? t("gameday.resume") : t("gameday.pause")}
-        </Button>
-        <div className="flex gap-1" role="group" aria-label={t("gameday.speed")}>
-          {SPEEDS.map((s) => (
-            <Button key={s} size="xs" variant={speed === s ? "default" : "outline"} aria-pressed={speed === s} onClick={() => setSpeed(s)}>
-              {s}×
-            </Button>
-          ))}
+    <Page
+      crumbs={replay ? [...crumbs, { label: t("gameday.replaying") }] : crumbs}
+      title={title}
+      actions={
+        <div className="flex flex-wrap items-center gap-3" data-testid="gd-controls">
+          {busy && <span className="text-sm text-muted-foreground">{t("gameday.applying")}</span>}
+          <span className="flex items-center gap-2 font-mono text-2xl font-semibold tabular-nums" aria-label={t("gameday.clockLabel", { time: clock(clockS), total: clock(b.duration_s) })}>
+            <AlarmClock aria-hidden className="size-5" />
+            {clock(clockS)} / {clock(b.duration_s)}
+          </span>
+          <Button variant="secondary" onClick={() => setPaused((p) => !p)}>
+            {paused ? <Play aria-hidden /> : <Pause aria-hidden />}
+            {paused ? t("gameday.resume") : t("gameday.pause")}
+          </Button>
+          <div className="flex gap-1" role="group" aria-label={t("gameday.speed")}>
+            {SPEEDS.map((s) => (
+              <Button key={s} size="sm" variant={speed === s ? "default" : "secondary"} aria-pressed={speed === s} onClick={() => setSpeed(s)}>
+                {s}×
+              </Button>
+            ))}
+          </div>
         </div>
-        {busy && <span className="text-sm text-muted-foreground">{t("gameday.applying")}</span>}
-      </div>
+      }
+    >
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-      {run && <Dashboard b={b} run={run} t={clockS} />}
-      <div className="grid gap-4 lg:grid-cols-[2fr_1fr]">
-        <section aria-labelledby="gd-runbook" className="panel p-4">
-          <h2 id="gd-runbook" className="mb-2 font-semibold">
-            {t("gameday.runbook")}
-          </h2>
-          <Markdown>{pick(lang, b.runbook, b.runbook_es, b.runbook_pt)}</Markdown>
-        </section>
-        <section aria-labelledby="gd-actions" className="panel flex flex-col gap-2 p-4">
-          <h2 id="gd-actions" className="flex items-center gap-2 font-semibold">
-            <Wrench aria-hidden className="size-4" />
-            {t("gameday.mitigations")}
-          </h2>
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_22rem] min-[2200px]:grid-cols-[minmax(0,1fr)_28rem]">
+        <System b={b} run={run} t={clockS} playing={!paused && clockS < b.duration_s} className="h-[26rem] [@media(max-height:760px)]:h-80 min-[2200px]:h-[36rem]" />
+        <div className="flex flex-col gap-5">
+          {run && <Alerts b={b} run={run} t={clockS} />}
+          <section aria-labelledby="gd-actions" className="panel flex flex-1 flex-col gap-2 px-6 py-5">
+            <h2 id="gd-actions" className="flex items-center gap-2 text-[17px] font-bold">
+              <Wrench aria-hidden className="size-4" />
+              {t("gameday.mitigations")}
+            </h2>
           {b.mitigations.map((m) => {
             const done = actions.filter((a) => a.mitigation === m.id);
             return (
-              <Button key={m.id} variant="outline" className="justify-start" disabled={busy || !!replay || clockS >= b.duration_s} onClick={() => void mitigate(m.id)}>
+              <Button key={m.id} variant="secondary" className="h-auto min-h-10 justify-start py-2 text-left whitespace-normal" disabled={busy || !!replay || clockS >= b.duration_s} onClick={() => void mitigate(m.id)}>
                 {pick(lang, m.name, m.name_es, m.name_pt)}
                 {done.length > 0 && <span className="ml-auto font-mono text-xs">{done.map((a) => clock(a.at_s)).join(", ")}</span>}
               </Button>
             );
           })}
           {replay && <p className="text-xs text-muted-foreground">{t("gameday.replayNote")}</p>}
+          </section>
+        </div>
+      </div>
+      <div className="grid items-start gap-5 lg:grid-cols-2">
+        {run && <Dashboard run={run} t={clockS} />}
+        <section aria-labelledby="gd-runbook" className="panel px-6 py-5">
+          <h2 id="gd-runbook" className="mb-2 text-[17px] font-bold">
+            {t("gameday.runbook")}
+          </h2>
+          <Markdown>{pick(lang, b.runbook, b.runbook_es, b.runbook_pt)}</Markdown>
         </section>
       </div>
     </Page>

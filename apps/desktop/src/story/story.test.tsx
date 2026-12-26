@@ -1,15 +1,20 @@
-// N8: story mode. The chapter map on Home and the chapter list say each chapter's state in
+// N8: story mode. The chapter map on Home and the Story page say each chapter's state in
 // words; a solved chapter offers its game day, a locked one says how it opens.
+import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
-import { screen, within } from "@testing-library/react";
-import type { ChapterView, StoryView } from "@/bindings";
+import { fireEvent, screen, within } from "@testing-library/react";
+import type { ChapterView, Registry, StoryView } from "@/bindings";
+import { makeWiring } from "@/solve/wiring";
+import { CHAPTER_ART, chapterDrawing } from "@/story/art";
+import { FAKE_BRIEF } from "@/test/fakeProblems";
+import fixture from "@/test/fixtures/registry.json";
 import { setFakeApi, useFakeApi } from "@/test/mockApi";
 import { renderApp } from "@/test/renderApp";
 import { unnamed } from "@/test/a11y";
 import { nextChapter } from "./Story";
 
 vi.mock("@/lib/api", async () => (await import("@/test/mockApi")).apiModule);
-useFakeApi();
+const fake = useFakeApi();
 
 const chapter = (n: number, status: string): ChapterView => ({
   id: `ch${n}`,
@@ -53,7 +58,7 @@ describe("story mode (N8)", () => {
     renderApp("/");
     const map = await screen.findByTestId("story-map");
     expect(within(map).getByText("1 of 3 chapters solved")).toBeInTheDocument();
-    expect(within(map).getByRole("link", { name: "Chapter 1: Chapter title 1 (Solved)" })).toBeInTheDocument();
+    expect(within(map).getByRole("link", { name: "Chapter 1: Chapter title 1 (Solved)" })).toHaveAttribute("href", "/story#chapter-ch1");
     expect(within(map).getByRole("link", { name: "Chapter 3: Chapter title 3 (Locked)" })).toBeInTheDocument();
     expect(within(map).getByRole("link", { name: "Continue: chapter 2, Chapter title 2" })).toHaveAttribute("href", "/problems/story--ch2");
   });
@@ -65,24 +70,71 @@ describe("story mode (N8)", () => {
     expect(screen.queryByTestId("story-map")).not.toBeInTheDocument();
   });
 
-  it("lists the chapters with their lesson, state and game day", async () => {
+  it("shows a chapter at a time with its lesson, state and game day", async () => {
     setFakeApi({ story: STORY });
-    renderApp("/story");
-    const chapters = await screen.findAllByTestId("story-chapter");
-    expect(chapters).toHaveLength(3);
-    // Q3: the larger map with progress, and each chapter's art.
+    const { user } = renderApp("/story");
+    // It opens at the chapter to continue with.
+    const card = await screen.findByTestId("story-chapter");
+    expect(card).toHaveTextContent("Chapter title 2");
+    expect(card).toHaveTextContent("Brief 2.");
+    expect(within(card).getByRole("link", { name: "Before you start: Hello, traffic" })).toHaveAttribute("href", "/samples/hello-traffic");
+    expect(card).toHaveTextContent("A game day opens after you solve this chapter.");
+    expect(screen.getByRole("link", { name: "Start from your chapter 1 design" })).toHaveAttribute("href", "/problems/story--ch2");
+
     const map = screen.getByTestId("story-map-page");
     expect(within(map).getByRole("progressbar", { name: "1 of 3 chapters solved" })).toHaveAttribute("aria-valuenow", "1");
-    expect(within(map).getByRole("link", { name: "Chapter 2: Chapter title 2 (Open)" })).toHaveAttribute("href", "/story#chapter-ch2");
+    expect(within(map).getByRole("button", { name: "Chapter 2: Chapter title 2 (Open)" })).toHaveAttribute("aria-current", "step");
     expect(within(map).getByText("Chapter title 3")).toBeInTheDocument();
-    expect(screen.getAllByTestId("story-chapter-art")).toHaveLength(3);
-    expect(chapters[0]).toHaveTextContent("Solved · best 80");
-    expect(within(chapters[0]!).getByRole("link", { name: "Game day played: Something just shipped" })).toBeInTheDocument();
-    expect(within(chapters[1]!).getByRole("link", { name: "Before you start: Hello, traffic" })).toBeInTheDocument();
-    expect(within(chapters[1]!).getByRole("link", { name: "Start from your chapter 1 design" })).toHaveAttribute("href", "/problems/story--ch2");
-    expect(chapters[1]).toHaveTextContent("A game day opens after you solve this chapter.");
-    expect(chapters[2]).toHaveTextContent("Opens when you solve the chapter before.");
-    expect(within(chapters[2]!).queryByRole("link", { name: /Start|Begin/ })).not.toBeInTheDocument();
     expect(unnamed(document.body)).toEqual([]);
+
+    await user.click(within(map).getByRole("button", { name: "Chapter 1: Chapter title 1 (Solved)" }));
+    expect(screen.getByTestId("story-chapter")).toHaveTextContent("Chapter title 1");
+    expect(screen.getByTestId("story-chapter")).toHaveTextContent("Solved · best 80");
+    expect(screen.getByRole("link", { name: "Game day played: Something just shipped" })).toHaveAttribute("href", "/gameday/bad-deploy");
+    expect(screen.getByRole("link", { name: "Open again" })).toHaveAttribute("href", "/problems/story--ch1");
+  });
+
+  it("grows with the slider: a locked chapter is a drawing, says how it opens and tells nothing more", async () => {
+    setFakeApi({ story: STORY });
+    const { user } = renderApp("/story");
+    const slider = await screen.findByRole("slider", { name: "Drag to grow it" });
+    expect(slider).toHaveValue("1");
+    expect(slider).toHaveAttribute("aria-valuetext", "Chapter 2: Chapter title 2 (Open)");
+    fireEvent.change(slider, { target: { value: "2" } });
+    const card = screen.getByTestId("story-chapter");
+    expect(card).toHaveTextContent("Chapter title 3");
+    expect(card).toHaveTextContent("Opens when you solve the chapter before.");
+    expect(card).not.toHaveTextContent("Brief 3.");
+    expect(screen.getByRole("list", { name: "A drawing of its size, not a solution" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /Start|Begin/ })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Go to chapter 2" }));
+    expect(screen.getByTestId("story-chapter")).toHaveTextContent("Chapter title 2");
+  });
+
+  it("opens at the chapter the address names, with your own design and its loads", async () => {
+    const own = { ...chapterDrawing("read-heavy").design, problem_id: "story--ch2" };
+    setFakeApi({ story: STORY });
+    vi.mocked(fake().api.problemBrief).mockImplementation(async (id) => ({ ...FAKE_BRIEF, summary: { ...FAKE_BRIEF.summary, id }, draft: own }));
+    vi.mocked(fake().api.quietCheck).mockResolvedValue({ loads: [{ id: "app-0", util: 91, overloaded: false }], cost_month: 10, busiest: null, tip: null });
+    renderApp("/story#chapter-ch2");
+    const picture = await screen.findByRole("list", { name: "Your design on a normal day" });
+    expect(await within(picture).findByText(/App Server.*91%/)).toBeInTheDocument();
+    expect(fake().api.quietCheck).toHaveBeenCalledWith(own, "story--ch2");
+    expect(screen.getByTestId("story-peak")).toBeInTheDocument();
+  });
+
+  it("every chapter has a drawing whose wires the editor allows, and a dark Region is down", () => {
+    const story = readFileSync("../../content/story/story.toml", "utf8");
+    const ids = [...story.matchAll(/\[chapter\.change\]\s*\nid = "([^"]+)"/g)].map((m) => m[1]!);
+    expect(ids.length).toBeGreaterThanOrEqual(8);
+    for (const id of ids) expect(CHAPTER_ART[id], id).toBeDefined();
+    expect(Object.values(chapterDrawing("two-regions").loads ?? {}).some((l) => l.down)).toBe(true);
+    expect(chapterDrawing("launch").loads).toBeNull();
+    const { allowed } = makeWiring(fixture.registry as unknown as Registry);
+    for (const id of Object.keys(CHAPTER_ART)) {
+      const { design } = chapterDrawing(id);
+      const kind = (x: string) => design.nodes.find((n) => n.id === x)!.kind;
+      for (const e of design.edges) expect(allowed(kind(e.from), kind(e.to)), `${id} ${e.id}`).toContain(e.protocol);
+    }
   });
 });
