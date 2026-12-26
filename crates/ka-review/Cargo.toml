@@ -30,6 +30,8 @@ tokio = { workspace = true, features = ["rt", "rt-multi-thread", "macros", "time
 
 [features]
 specta = ["dep:specta", "ka-core/specta"]
+# KataBox Arch Preview, a private test build: its own keychain entry.
+preview = []
 
 [lints]
 workspace = true

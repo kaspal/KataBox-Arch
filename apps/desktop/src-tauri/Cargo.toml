@@ -55,6 +55,8 @@ windows = { version = "=0.62.2", features = ["Win32_UI_Shell", "Win32_UI_Windows
 
 [features]
 updater = ["dep:tauri-plugin-updater"]
+# KataBox Arch Preview (scripts/preview-build.mjs): its own keychain entry.
+preview = ["ka-review/preview"]
 # The bindings generator is a development tool: behind a feature so `tauri build` never
 # compiles or bundles it next to the app.
 bindings = []
