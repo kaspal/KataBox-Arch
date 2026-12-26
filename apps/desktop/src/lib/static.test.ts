@@ -243,7 +243,6 @@ const BLUEPRINT = { ...PAPER, ...block('[data-theme="blueprint"]') };
 const PAPER_HC = { ...PAPER, ...block(".hc") };
 const INK_HC = { ...INK, ...block(".dark.hc") };
 const BLUEPRINT_HC = { ...BLUEPRINT, ...block(".dark.hc") };
-const FAMILIES = ["blue", "orange", "yellow", "green", "violet", "sand", "red"];
 
 describe.each([
   ["Paper", PAPER],
@@ -278,28 +277,17 @@ describe.each([
     expect(contrast(t[`cat-${c}-glyph`], tile)).toBeGreaterThanOrEqual(3);
   });
 
-  it("the focus ring, edges and zone frames stand out (≥ 3:1)", () => {
+  it("the focus ring and zone frames stand out (≥ 3:1)", () => {
     for (const bg of ["background", "card"]) {
       expect(contrast(t.ring, t[bg]), `ring on ${bg}`).toBeGreaterThanOrEqual(3);
-    }
-    expect(contrast(t["edge-line"], t.canvas), "edge-line on canvas").toBeGreaterThanOrEqual(3);
-    for (let i = 1; i <= 6; i++) {
-      expect(contrast(t[`req-${i}`], t.canvas), `req-${i} on canvas`).toBeGreaterThanOrEqual(3);
-      expect(contrast(t[`req-${i}`], t.card), `req-${i} on cards`).toBeGreaterThanOrEqual(3);
     }
     expect(contrast(t["zone-line"], t.canvas), "zone-line on canvas").toBeGreaterThanOrEqual(3);
   });
 
-  it("a glyph on a family tile stands out on its top and base shades (>= 3:1)", () => {
-    for (const f of FAMILIES)
-      for (const shade of ["top", "base"]) expect(contrast(t["on-fam"], t[`fam-${f}-${shade}`]), `${f} ${shade}`).toBeGreaterThanOrEqual(3);
-  });
-
-  it("outlines and every family's mark shade stand out on the page and panels (>= 3:1); fills are outlined", () => {
-    for (const bg of ["bg", "panel", "background", "card"]) {
-      expect(contrast(t.ol, t[bg]), `ol on ${bg}`).toBeGreaterThanOrEqual(3);
-      for (const f of FAMILIES) expect(contrast(t[`fam-${f}-mark`], t[bg]), `${f} mark on ${bg}`).toBeGreaterThanOrEqual(3);
-    }
+  it("every family's mark shade stands out on the page and panels (>= 3:1)", () => {
+    const marks = Object.keys(PAPER).filter((k) => /^fam-\w+-mark$/.test(k));
+    expect(marks.length).toBeGreaterThan(0);
+    for (const bg of ["background", "card"]) for (const m of marks) expect(contrast(t[m], t[bg]), `${m} on ${bg}`).toBeGreaterThanOrEqual(3);
   });
 
   if (hc) {
@@ -311,12 +299,8 @@ describe.each([
         }
       },
     );
-    it("borders and inputs are ≥ 3:1", () => {
-      for (const line of ["border", "input"]) {
-        for (const bg of ["background", "card"]) {
-          expect(contrast(t[line], t[bg]), `${line} on ${bg}`).toBeGreaterThanOrEqual(3);
-        }
-      }
+    it("borders are ≥ 3:1", () => {
+      for (const bg of ["background", "card"]) expect(contrast(t.border, t[bg]), `border on ${bg}`).toBeGreaterThanOrEqual(3);
     });
   }
 });

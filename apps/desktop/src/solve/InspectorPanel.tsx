@@ -97,7 +97,7 @@ function TextField({
           rows={5}
           onChange={(e) => setDraft(e.target.value)}
           onBlur={commit}
-          className="w-full rounded-xl border border-card-line bg-control px-3.5 py-2.5 font-hand text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="w-full rounded-xl border border-card-line bg-control px-3.5 py-2.5 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
         />
       ) : (
         <Input

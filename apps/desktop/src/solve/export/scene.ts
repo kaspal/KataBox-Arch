@@ -4,7 +4,6 @@
 import type { Design, Registry } from "@/bindings";
 import { assignSlots } from "@/solve/geometry/slots";
 import { routeEdge, toPath, bezierPoint, type Rect } from "@/solve/geometry/routeEdge";
-import { chipFits } from "@/solve/edges/CurvedEdge";
 import { GLYPHS } from "@/solve/glyphs";
 import { kindSpec } from "@/solve/registry";
 import { CARD_H, CARD_W } from "@/solve/store";
@@ -62,6 +61,12 @@ export type SceneNames = {
 
 const PAD = 40;
 const FONT = "Inter, 'Segoe UI', system-ui, sans-serif";
+
+/** A chip's width in px, from its text (11 px mono, 8 px padding each side). */
+export const chipWidth = (text: string): number => text.length * 6.7 + 16;
+/** Review F5: a connection shorter than its chip plus 8 px on each side goes without, so the chip
+ * never sits over cards. `gap` is the straight distance between the curve's ends. */
+export const chipFits = (gap: number, text: string): boolean => gap >= chipWidth(text) + 16;
 
 /** The design's bounds with the export margin, in flow coordinates (whole pixels). */
 export function sceneBounds(design: Design): { x: number; y: number; w: number; h: number } {

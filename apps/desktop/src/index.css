@@ -9,14 +9,10 @@
 
 /* Tailwind utilities read the tokens. */
 @theme inline {
-  /* Inter for headings and text; JetBrains Mono for numbers, code and the brand (brand). */
-  --font-brand: "JetBrains Mono Variable", ui-monospace, "Cascadia Code", monospace;
+  /* Inter for headings and text; JetBrains Mono for numbers and code. */
   --font-sans: "Inter Variable", system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, "Cascadia Code", monospace;
-  --font-display: "Inter Variable", system-ui, sans-serif;
-  --font-hand: "Inter Variable", system-ui, sans-serif;
 
-  --color-desk: var(--desk);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -36,7 +32,6 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
-  --color-input: var(--input);
   --color-ring: var(--ring);
   --color-terracotta: var(--terracotta);
   --color-terracotta-ink: var(--terracotta-ink);
@@ -48,22 +43,13 @@
   --color-dev-badge: var(--dev-badge);
   --color-dev-badge-foreground: var(--dev-badge-foreground);
   /* Stage tokens (ADR 0012). */
-  --color-panel: var(--panel);
-  --color-panel2: var(--panel2);
   --color-line: var(--line);
   --color-chip: var(--chip);
-  --color-ol: var(--ol);
-  --color-accent-soft: var(--accent-soft);
   --color-ok: var(--ok);
-  --color-warn: var(--warn);
-  --color-bad: var(--bad);
   --color-fam-blue: var(--fam-blue-base);
   --color-fam-orange: var(--fam-orange-base);
   --color-fam-yellow: var(--fam-yellow-base);
-  --color-fam-green: var(--fam-green-base);
   --color-fam-violet: var(--fam-violet-base);
-  --color-fam-sand: var(--fam-sand-base);
-  --color-fam-red: var(--fam-red-base);
 
   --color-rail: var(--rail);
   --color-nav-on: var(--nav-on);
@@ -83,7 +69,6 @@
   --shadow-float: var(--float-shadow);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-stroke: cubic-bezier(0.37, 0, 0.63, 1);
 }
 
 /* A panel on the page, and a quiet box inside a panel. */
@@ -147,61 +132,6 @@
   padding: 0;
   box-shadow: none;
 }
-.kb-card {
-  transition:
-    transform 160ms var(--ease-out),
-    box-shadow 160ms var(--ease-out);
-}
-/* A card being dragged lifts. */
-.react-flow__node.dragging .kb-card {
-  transform: scale(1.03);
-  box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--foreground) 30%, transparent);
-}
-.reduce-motion .react-flow__node.dragging .kb-card {
-  transform: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .react-flow__node.dragging .kb-card {
-    transform: none;
-  }
-}
-/* An overloaded card shakes slightly during a live run (never with reduced motion). */
-@keyframes kb-shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-1.5px); }
-  75% { transform: translateX(1.5px); }
-}
-.kb-overloaded {
-  animation: kb-shake 0.25s ease-in-out infinite;
-}
-.reduce-motion .kb-overloaded {
-  animation: none;
-}
-/* A8.3: the card "Why this verdict" points at: three beats of a red ring; a steady ring with
-   reduced motion. */
-.kb-pulse {
-  box-shadow: 0 0 0 3px var(--destructive) !important;
-  animation: kb-pulse 0.8s ease-in-out 3;
-}
-@keyframes kb-pulse {
-  50% {
-    box-shadow: 0 0 0 9px color-mix(in oklab, var(--destructive) 25%, transparent);
-  }
-}
-.reduce-motion .kb-pulse {
-  animation: none;
-}
-/* A9: a card an AI answer points at: a solid accent outline (plus a sparkle badge on the card). */
-.kb-ai-mark {
-  outline: 2.5px solid var(--stage-accent);
-  outline-offset: 5px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .kb-overloaded,
-  .kb-pulse {
-    animation: none;
-  }
-}
 .kb-canvas .react-flow__handle {
   width: 10px;
   height: 10px;
@@ -216,25 +146,6 @@
 .kb-canvas .react-flow__node.selected .react-flow__handle,
 .kb-canvas.connecting .react-flow__handle {
   opacity: 1;
-}
-/* A read-only view (Compare, the player): nothing reacts to the pointer except the pane,
-   so dragging anywhere pans and nothing can be edited or selected. */
-.kb-readonly .react-flow__node,
-.kb-readonly .react-flow__edge,
-.kb-readonly .react-flow__edgelabel-renderer * {
-  pointer-events: none !important;
-}
-.kb-readonly .react-flow__handle {
-  display: none;
-}
-/* The player's spotlight: what isn't in focus fades back. */
-.kb-readonly .kb-dim {
-  opacity: 0.28;
-  transition: opacity 300ms var(--ease-out);
-}
-.kb-readonly .react-flow__node,
-.kb-readonly .react-flow__edge {
-  transition: opacity 300ms var(--ease-out);
 }
 .kb-canvas .react-flow__minimap {
   background: var(--card);
@@ -365,26 +276,5 @@
   .print-doc figure,
   .print-doc dl > div {
     break-inside: avoid;
-  }
-}
-
-/* A5: flow dashes along a connection while a run plays; still in reduced motion. */
-.kb-flow {
-  stroke-dasharray: 6 9;
-  animation: kb-flow 0.9s linear infinite;
-}
-@keyframes kb-flow {
-  to {
-    stroke-dashoffset: -15;
-  }
-}
-.reduce-motion .kb-flow {
-  animation: none;
-  display: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .kb-flow {
-    animation: none;
-    display: none;
   }
 }

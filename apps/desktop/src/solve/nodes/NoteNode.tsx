@@ -43,7 +43,7 @@ export const NoteNode = memo(function NoteNode({ data, selected }: NodeProps<Not
       />
       <div
         className={cn(
-          "kb-note h-full w-full rounded-lg border-2 bg-note p-3 font-hand text-sm leading-snug text-note-foreground shadow-card",
+          "kb-note h-full w-full rounded-lg border-2 bg-note p-3 text-sm leading-snug text-note-foreground shadow-card",
           selected ? "border-primary" : "border-transparent",
         )}
         onDoubleClick={() => setEditing(true)}
@@ -58,7 +58,7 @@ export const NoteNode = memo(function NoteNode({ data, selected }: NodeProps<Not
         {editing ? (
           <textarea
             ref={area}
-            className="nodrag nowheel h-full w-full resize-none bg-transparent font-hand text-base outline-none"
+            className="nodrag nowheel h-full w-full resize-none bg-transparent text-base outline-none"
             value={draft}
             maxLength={maxLength}
             aria-label={t("canvas.noteText")}

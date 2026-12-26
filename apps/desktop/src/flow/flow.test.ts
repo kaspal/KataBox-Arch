@@ -15,7 +15,7 @@ import { blocksOf, KINDS, lookOf, sizeOf } from "./kinds";
 import { placeLabels, wrap, type LabelItem } from "./labels";
 import { meet } from "./math";
 import { along, routeWires, track } from "./route";
-import { ANSWER, CalmTraffic, FAILED, LiveTraffic, MESSAGE, REQUEST } from "./traffic";
+import { ANSWER, CalmTraffic, FAILED, HIT, LiveTraffic, MESSAGE, REQUEST } from "./traffic";
 import type { Diagram, FlowPart, FlowWire } from "./types";
 
 const root = path.resolve(import.meta.dirname, "../../../../content");
@@ -200,6 +200,31 @@ describe("traffic", () => {
     // Between a third and two thirds of the way they run at full speed.
     const mid = at.filter((x) => x > 85 && x < 175);
     for (let i = 1; i < mid.length; i++) expect(mid[i]! - mid[i - 1]!).toBeGreaterThan(20);
+  });
+  it("keeps only a few hit and drop marks per frame, and says nothing for a paused one", () => {
+    const t = live();
+    t.push(frame([...Array(40).fill(16), ...Array(40).fill(32)]));
+    t.clock = 1;
+    const marks: number[] = [];
+    t.each((_, __, kind) => marks.push(kind));
+    expect(marks.filter((k) => k === HIT)).toHaveLength(2);
+    expect(marks.filter((k) => k === FAILED)).toHaveLength(5);
+    const paused = live();
+    paused.push({ ...frame([0, 0]), windowMs: 0 });
+    expect(paused.busy).toBe(false);
+  });
+  it("leaves wider gaps for Few and narrower ones for Many (Settings → Canvas)", () => {
+    const count = (spacing: number) => {
+      const t = live();
+      t.spacing = spacing;
+      for (let i = 0; i < 60; i++) {
+        t.push(frame([0, 0, 0, 0]));
+        t.clock += 33;
+      }
+      return t.count();
+    };
+    expect(count(2.5)).toBeLessThan(count(1));
+    expect(count(0.5)).toBeGreaterThan(count(1));
   });
   it("shows a dead part answering nobody, even in a calm picture", () => {
     const c = new CalmTraffic(), kinds = new Set<number>();

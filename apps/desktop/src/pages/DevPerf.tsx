@@ -11,7 +11,6 @@ import type { Frame } from "@/solve/run/frames";
 import { emitFrame, useRun } from "@/solve/run/runStore";
 import { startTelemetry } from "@/solve/run/telemetry";
 import { useEditor } from "@/solve/store";
-import { StageBench } from "@/pages/StageBench";
 
 import largest from "../../../../content/problems/ai-gpu-job-scheduler/twist-ten-x.kbarch?raw";
 
@@ -149,7 +148,5 @@ function Bench({ registry, big }: { registry: Registry; big: boolean }) {
 
 export function DevPerf() {
   const registry = useRegistry();
-  // /dev/perf?stage: the shared stage package's G1 benchmark (A3) instead of the editor's packets.
-  const stage = typeof window !== "undefined" && window.location.hash.includes("stage");
-  return <main className="h-full">{stage ? <StageBench /> : registry.data ? <Bench registry={registry.data} big={typeof window !== "undefined" && window.location.hash.includes("design=largest")} /> : null}</main>;
+  return <main className="h-full">{registry.data ? <Bench registry={registry.data} big={typeof window !== "undefined" && window.location.hash.includes("design=largest")} /> : null}</main>;
 }
