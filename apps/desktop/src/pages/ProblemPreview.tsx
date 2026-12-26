@@ -1,7 +1,7 @@
 // The chosen problem beside the list: a living picture of a design with the loads of a normal day
 // (your own work, else the obvious first design, never the reference), what it asks for, and the
 // way in.
-import { useMemo } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import { Mic, Play } from "lucide-react";
@@ -13,6 +13,7 @@ import type { PartLoad } from "@/flow/types";
 import { PartPicture } from "@/flow/PartPicture";
 import { formatMs, percentileLabel } from "@/lib/format";
 import { pick } from "@/lib/lang";
+import { cn } from "@/lib/utils";
 import { useProblemBrief, useProblemPreview } from "@/lib/queries";
 import { ChallengeBadge, DifficultyBadge, useLocalized } from "@/pages/Problems";
 import { DesignFlow } from "@/solve/DesignFlow";
@@ -30,9 +31,17 @@ export function Fact({ label, value }: { label: string; value: string }) {
   );
 }
 
-const PAD = [58, 36, 26, 36] as const;
+const PAD = [58, 36, 26, 36] as const, LOW_PAD = [10, 24, 10, 24] as const;
+/** On a low window the picture is a strip: no names fit beside the parts, and the caption stands over it. */
+const LOW = "(max-height: 700px)";
+const media = () => (typeof window.matchMedia === "function" ? window.matchMedia(LOW) : null);
+const watchLow = (on: () => void) => {
+  const m = media();
+  m?.addEventListener?.("change", on);
+  return () => m?.removeEventListener?.("change", on);
+};
 export function ProblemPreview({ p }: { p: ProblemSummary }) {
-  const { t, i18n } = useTranslation();
+  const { t, i18n } = useTranslation(), low = useSyncExternalStore(watchLow, () => media()?.matches ?? false);
   const loc = useLocalized();
   const brief = useProblemBrief(p.id).data, preview = useProblemPreview(p.id), pic = preview.data;
   const loads = useMemo(() => {
@@ -46,8 +55,8 @@ export function ProblemPreview({ p }: { p: ProblemSummary }) {
     <section className="panel @container flex min-h-0 flex-col overflow-hidden" aria-label={loc.title(p)} data-testid="problem-preview">
       <div className="relative min-h-48 flex-1 bg-canvas [@media(max-height:700px)]:min-h-32">
         {!pic && !preview.error && <Skeleton className="absolute inset-0 rounded-none" />}
-        {pic?.design && <DesignFlow design={pic.design} label={label} measured={loads} hands={false} notes={false} pad={PAD} className="absolute inset-0" testId="preview-picture" />}
-        {pic?.design && <p className="absolute top-4 left-4 rounded-xl bg-card/90 px-3.5 py-2 text-sm font-semibold text-muted-foreground shadow-card">{t(loads ? (pic.own ? "problems.preview.ownLoads" : "problems.preview.firstLoads") : pic.own ? "problems.preview.own" : "problems.preview.first")}</p>}
+        {pic?.design && <DesignFlow design={pic.design} label={label} measured={loads} hands={false} notes={false} names={!low} pad={low ? LOW_PAD : PAD} className={low ? "absolute inset-x-0 top-9 bottom-0" : "absolute inset-0"} testId="preview-picture" />}
+        {pic?.design && <p className={cn("absolute text-sm font-semibold text-muted-foreground", low ? "top-3 left-5" : "top-4 left-4 rounded-xl bg-card/90 px-3.5 py-2 shadow-card")}>{t(loads ? (pic.own ? "problems.preview.ownLoads" : "problems.preview.firstLoads") : pic.own ? "problems.preview.own" : "problems.preview.first")}</p>}
         {pic && !pic.design && (
           <div className="grid size-full place-content-center justify-items-center gap-3 p-6">
             <div className="flex gap-3">{p.pieces.map((k) => <PartPicture key={k} kind={k} />)}</div>

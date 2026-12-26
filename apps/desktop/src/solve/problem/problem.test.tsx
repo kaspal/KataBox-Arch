@@ -163,6 +163,8 @@ describe("solving a problem", () => {
     expect(isActive(useRun.getState().status)).toBe(true);
     // Any other test replays too, from its start.
     await user.click(within(rows[0]).getByRole("button", { name: /^Watch the test/ }));
+    // A failed test says what broke even while another one is being watched.
+    await waitFor(() => expect(within(rows[1]).getByTestId("broke")).toHaveTextContent(/over the .* limit/));
     await waitFor(() => expect(fake().runs).toBe(3));
     expect(vi.mocked(fake().api.startRun).mock.calls[2][1]).toMatchObject({ startS: 0, problem: { test_id: "normal" } });
     await user.click(within(rows[1]).getByRole("button", { name: /^Watch the test/ }));

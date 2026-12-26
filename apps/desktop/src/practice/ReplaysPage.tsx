@@ -4,6 +4,7 @@
 // normal day and an aftershock.
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "@tanstack/react-router";
+import { useState } from "react";
 import { CheckCircle2, Circle, History, Siren, Wrench } from "lucide-react";
 import { Crumbs, EmptyState, Page } from "@/components/Page";
 import { Button } from "@/components/ui/button";
@@ -94,6 +95,7 @@ export function ReplayPage() {
   const story = useOutageStory(id);
   const registry = useRegistry();
   const es = i18n.language.startsWith("es");
+  const [whole, setWhole] = useState(false);
   if (story.error) {
     return (
       <Page title={t("replays.title")}>
@@ -114,10 +116,14 @@ export function ReplayPage() {
           <Crumbs crumbs={[{ to: "/replays", label: t("replays.title") }]} />
           <h1 className="text-2xl leading-tight font-[750]">{title}</h1>
           <section aria-label={t("replays.whatHappened")} data-testid="replay-story" className="mt-1.5 max-w-[78rem] text-[15px] leading-relaxed">
-            <p>
+            <p className={cn(!whole && "[@media(max-height:760px)]:line-clamp-2")}>
               <span className="font-semibold">{t("replays.whatHappened")}: </span>
               <span className="text-muted-foreground">{es ? s.story_es : s.story}</span>
             </p>
+            {/* A low window keeps the room for the picture. */}
+            <button type="button" aria-expanded={whole} onClick={() => setWhole(!whole)} className="hidden text-sm font-semibold text-primary underline-offset-4 hover:underline [@media(max-height:760px)]:inline">
+              {t(whole ? "replays.less" : "replays.all")}
+            </button>
             {s.summary.solved && (
               <p className="mt-1" data-testid="replay-lesson">
                 <span className="font-semibold">{t("replays.lesson")} </span>

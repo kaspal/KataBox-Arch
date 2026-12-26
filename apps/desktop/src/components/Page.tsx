@@ -42,7 +42,7 @@ export function Page({
   crumbs?: readonly Crumb[];
   /** Beside the title: the part the page is about. */
   lead?: React.ReactNode;
-  /** One line under the title. */
+  /** One line under the title; an empty line starts a new paragraph. */
   intro?: React.ReactNode;
   /** Omitted when the page draws its own header (Home's hero). */
   title?: string;
@@ -60,7 +60,11 @@ export function Page({
           {crumbs && <Crumbs crumbs={crumbs} />}
           {eyebrow && <p className="text-sm font-medium text-muted-foreground">{eyebrow}</p>}
           <h1 className="text-[28px] font-[750] leading-tight text-foreground">{title}</h1>
-          {intro && <p className="mt-1 max-w-[56rem] text-[15px] text-muted-foreground">{intro}</p>}
+          {(typeof intro === "string" ? intro.trim().split(/\n\s*\n/).filter(Boolean) : intro ? [intro] : []).map((x, i) => (
+            <p key={i} className={cn("max-w-[56rem] text-[15px] text-muted-foreground", i ? "mt-2" : "mt-1")}>
+              {x}
+            </p>
+          ))}
         </div>
         </div>
         {actions && <div className="flex flex-wrap items-center gap-2.5">{actions}</div>}

@@ -142,7 +142,7 @@ export function SequenceDialog() {
                 );
               })}
             </ol>
-            <p className="text-xs text-muted-foreground">{t("sequence.legend")}</p>
+            <p className="text-xs text-muted-foreground">{t("sequence.legend")}{current.hops.some((h) => h.is_async) && ` ${t("sequence.legendAsync")}`}</p>
           </>
         )}
       </DialogContent>

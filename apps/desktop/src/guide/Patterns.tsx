@@ -127,6 +127,7 @@ function Pattern({ page }: { page: PatternPageData }) {
         <ViewSwitch view={view} onChange={setView} className="absolute top-5 right-5 z-10" />
         <Legend show={travelsIn(diagramOf(t, page.template))} className="pointer-events-none absolute right-5 bottom-5 z-10" />
       </section>
+      <p className="text-sm text-muted-foreground">{t("patterns.templateHint")}</p>
       <div className="grid gap-5 md:grid-cols-3">
         <Card title={t("guide.useWhen")} tone="good">
           <Reasons items={L(e.use_when, e.use_when_es)} good />

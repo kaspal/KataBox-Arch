@@ -86,14 +86,14 @@ function SubmitButton() {
 function DesignState() {
   const { t, i18n } = useTranslation();
   const name = useEditor((s) => s.doc.name), path = useEditor((s) => s.path), parts = useEditor((s) => s.doc.nodes.length);
-  const dirty = useDirty();
+  const dirty = useDirty(), onProblem = useProblemMode() !== null;
   const quiet = useQuiet((s) => s.check?.cost_month), live = useRun((s) => (isActive(s.status) || s.status === "finished" ? s.frame?.costMonth : undefined));
   const cost = live ?? quiet;
   return (
     <p className="flex min-w-0 items-center gap-1.5 text-[13px] leading-none text-muted-foreground">
       <span className="truncate" data-testid="file-name">
-        {path ? displayName(path, name) : t("files.notSaved")}
-        {dirty && (
+        {path ? displayName(path, name) : t(onProblem ? "files.draftKept" : "files.notSaved")}
+        {dirty && (path || !onProblem) && (
           <span className="ml-1 text-terracotta-ink" role="img" aria-label={t("files.unsavedChanges")} title={t("files.unsavedChanges")}>
             ●
           </span>
@@ -279,13 +279,13 @@ function Workspace({ registry }: { registry: Registry }) {
     useCanvasView.getState().open(problemMode ? "problem" : "sandbox", viewPref);
   }, [problemMode, viewPref]);
   // A narrow window gives the room to the design: with one open the library folds to a strip of
-  // tiles. It opens (and folds) on request, and by itself on an empty canvas.
+  // tiles. It opens (and folds) on request, and by itself on an empty canvas that has the room.
   const hasCards = useEditor((s) => s.doc.nodes.length > 0);
   const [wanted, setWanted] = useState<boolean | null>(null);
   const roomy = useRoomy();
   // Beside results there is nothing to add: the canvas and the results have the window.
   const results = problemMode?.results ?? null;
-  const folded = !!results || (hasCards && !(wanted ?? roomy));
+  const folded = !!results || !(wanted ?? (hasCards ? roomy : window.innerWidth >= SMALL));
   // The canvas has another size with and without them: show the whole design again.
   const showing = !!results;
   useEffect(() => {
@@ -298,7 +298,7 @@ function Workspace({ registry }: { registry: Registry }) {
         {!folded && (
           <>
             <ResizablePanel id="library" style={OPEN} defaultSize={wide("library", 268)} minSize={190} maxSize="35" groupResizeBehavior="preserve-pixel-size">
-              <LibraryPanel registry={registry} onFold={hasCards ? () => setWanted(false) : undefined} />
+              <LibraryPanel registry={registry} onFold={() => setWanted(false)} />
             </ResizablePanel>
             <ResizableHandle className={GAP} onPointerDown={pull} onKeyDown={pull} />
           </>
@@ -336,6 +336,8 @@ function useRoomy(): boolean {
 }
 /** From this width on, the open library and a design fit side by side. */
 const ROOMY = 1280;
+/** Below this, even an empty canvas needs the room more. */
+const SMALL = 1000;
 /** The gap between two panels is what resizes them; a line shows under the pointer. */
 /** The width the saved shares are of, in hundreds of pixels (the setting holds shares up to 100). */
 const OF = "of";

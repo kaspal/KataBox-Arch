@@ -3,10 +3,10 @@
  * .dark). Colours are 6-digit hex only, so `lib/static.test.ts` can check WCAG contrast for
  * every pair in every theme. Text roles: foreground, muted-foreground, primary(-ink),
  * terracotta-ink, green, amber-ink, destructive. Fill-only (never text): terracotta, amber and
- * the family top/base/side shades. Family fills are always outlined in --ol; their mark shade
- * is the one for glyphs and small graphics (>= 3:1). Values from the approved mockups; Paper's text
- * shades are darkened where the reference fell under 4.5:1. The 1.0 look (V2):
- * panels have no line but a soft shadow; `card-line` gives them one in high contrast. */
+ * the family base shades; a family's mark shade is the one for small graphics (>= 3:1). Values
+ * from the approved mockups; Paper's text shades are darkened where the reference fell under
+ * 4.5:1. The 1.0 look (V2): panels have no line but a soft shadow; `card-line` gives them one in
+ * high contrast. The living diagram's own colours come from the stage package's themes. */
 
 :root,
 [data-theme="paper"] {
@@ -16,18 +16,11 @@
   --font-size-ui: 0.875rem;
 
   /* Stage surfaces and roles (the approved mockups). */
-  --bg: #f5efe3;
-  --panel: #fffdf8;
-  --panel2: #f3ebdc;
   --line: #e9dfcc;
   --chip: #ffffff;
-  --ol: #26231f;
-  --accent-soft: #dbe9fb;
   --ok: #2f9e5a;
-  --warn: #d98a0b;
   --bad: #e5533d;
   --stage-accent: #3b7ddd;
-  --stage-accent-ink: #ffffff;
 
   /* App roles (shadcn names), mapped onto the stage palette. */
   --desk: #f5efe3;
@@ -35,7 +28,6 @@
   --card: #fffdf8;
   --popover: #fffdf8;
   --canvas: #fffaf1;
-  --canvas-dot: #e0d5bf;
   --muted: #f3ebdc;
   --accent: #efe5d3;
   --foreground: #26231f;
@@ -46,7 +38,6 @@
   --secondary-foreground: #26231f;
   --muted-foreground: #625c50;
   --border: #e6dbc6;
-  --input: #e2d6bf;
   --ring: #2a64bd;
   --primary: #2a64bd;
   --primary-foreground: #ffffff;
@@ -55,43 +46,19 @@
   --terracotta-ink: #96400f;
   --green: #1c693a;
   --amber: #d98a0b;
-  --amber-base: #c98535;
   --amber-ink: #7f5200;
   --destructive: #b23a2a;
   --destructive-foreground: #ffffff;
 
-  /* Families (D3): top, base, side for fills (always outlined in --ol); mark for glyphs (>= 3:1). */
-  --fam-blue-top: #d7ebff;
+  /* Families (D3): base for fills, mark for small graphics (>= 3:1). */
   --fam-blue-base: #9ccaf7;
-  --fam-blue-side: #5d97d6;
-  --fam-blue-mark: #3b72bd;
-  --fam-orange-top: #ffe0c7;
   --fam-orange-base: #ffb37d;
-  --fam-orange-side: #e07f44;
   --fam-orange-mark: #bd5a1f;
-  --fam-yellow-top: #fff0b8;
   --fam-yellow-base: #ffd66b;
-  --fam-yellow-side: #e0a92c;
-  --fam-yellow-mark: #9c700a;
-  --fam-green-top: #d6f5dc;
-  --fam-green-base: #97dfa6;
-  --fam-green-side: #4fb367;
   --fam-green-mark: #2b8045;
-  --fam-violet-top: #ebe3ff;
   --fam-violet-base: #c4b1ff;
   --fam-violet-side: #8a6fe0;
-  --fam-violet-mark: #6f52d0;
-  --fam-sand-top: #fbf6ec;
-  --fam-sand-base: #e9dfcc;
-  --fam-sand-side: #b8ab92;
-  --fam-sand-mark: #7d7259;
-  --fam-red-top: #ffd9d3;
-  --fam-red-base: #ff9b8c;
-  --fam-red-side: #d9553f;
   --fam-red-mark: #c23f2b;
-
-  /* Glyphs on a family tile (A5): >= 3:1 on every family's top and base. */
-  --on-fam: #26231f;
 
   /* Component categories: the tile is the colour at 14% on the card; the glyph >= 3:1 on it. */
   --cat-edge: #ffb37d;
@@ -106,24 +73,10 @@
   --cat-ops-glyph: #7d7259;
 
   /* Canvas and stage. */
-  --edge-line: #6e675b;
   --zone-line: #8c8471;
   --note: #fff0b8;
   --note-foreground: #26231f;
   --note-border: #e0a92c;
-  --stage-floor: #ece3d2;
-  --stage-grid: #e0d5bf;
-  --pkt-req: #ff9a52;
-  --pkt-res: #3fbf6a;
-  --pkt-trace: #8a6fe0;
-  --pkt-bad: #e5533d;
-  --pkt-info: #3b7ddd;
-  --req-1: #2f6fb5;
-  --req-2: #b2541a;
-  --req-3: #7a4fb0;
-  --req-4: #1f7a72;
-  --req-5: #b0306f;
-  --req-6: #6b6b12;
   --dev-badge: #a8481c;
   --dev-badge-foreground: #ffffff;
   --rail: #fffaf1;
@@ -138,21 +91,13 @@
 
 [data-theme="ink"] {
   color-scheme: dark;
-  --on-fam: #16171a;
 
   /* Stage surfaces and roles (the approved mockups). */
-  --bg: #121317;
-  --panel: #1c1e23;
-  --panel2: #24272d;
   --line: #2e3138;
   --chip: #232529;
-  --ol: #efe9dc;
-  --accent-soft: #1d3150;
   --ok: #4fe08a;
-  --warn: #ffb547;
   --bad: #ff6b5e;
   --stage-accent: #6aa8ff;
-  --stage-accent-ink: #0b0d10;
 
   /* App roles (shadcn names), mapped onto the stage palette. */
   --desk: #121317;
@@ -160,7 +105,6 @@
   --card: #1c1e23;
   --popover: #1f2127;
   --canvas: #17181c;
-  --canvas-dot: #2a2d34;
   --muted: #24272d;
   --accent: #2b2e36;
   --foreground: #f3eee4;
@@ -171,7 +115,6 @@
   --secondary-foreground: #f3eee4;
   --muted-foreground: #b0a99c;
   --border: #30333b;
-  --input: #3a3e47;
   --ring: #6aa8ff;
   --primary: #6aa8ff;
   --primary-foreground: #0b0d10;
@@ -180,39 +123,18 @@
   --terracotta-ink: #ffa25c;
   --green: #4fe08a;
   --amber: #ffb547;
-  --amber-base: #ffb547;
   --amber-ink: #ffb547;
   --destructive: #ff6b5e;
   --destructive-foreground: #0b0d10;
 
-  /* Families (D3): top, base, side for fills (always outlined in --ol); mark for glyphs (>= 3:1). */
-  --fam-blue-top: #a9cbff;
+  /* Families (D3): base for fills, mark for small graphics (>= 3:1). */
   --fam-blue-base: #5d97f0;
-  --fam-blue-side: #2f5fb0;
-  --fam-blue-mark: #a9cbff;
-  --fam-orange-top: #ffc49a;
   --fam-orange-base: #f08a4b;
-  --fam-orange-side: #a8521f;
   --fam-orange-mark: #ffc49a;
-  --fam-yellow-top: #ffe58f;
   --fam-yellow-base: #f0c43a;
-  --fam-yellow-side: #a2800f;
-  --fam-yellow-mark: #ffe58f;
-  --fam-green-top: #9dedb8;
-  --fam-green-base: #3fc27a;
-  --fam-green-side: #1f7f4a;
   --fam-green-mark: #9dedb8;
-  --fam-violet-top: #d6c8ff;
   --fam-violet-base: #9a7ff5;
   --fam-violet-side: #5d42b8;
-  --fam-violet-mark: #d6c8ff;
-  --fam-sand-top: #ece5d6;
-  --fam-sand-base: #c3bba9;
-  --fam-sand-side: #7f7868;
-  --fam-sand-mark: #ece5d6;
-  --fam-red-top: #ffb0a6;
-  --fam-red-base: #f0624c;
-  --fam-red-side: #a8301f;
   --fam-red-mark: #ffb0a6;
 
   /* Component categories: the tile is the colour at 14% on the card; the glyph >= 3:1 on it. */
@@ -228,24 +150,10 @@
   --cat-ops-glyph: #ece5d6;
 
   /* Canvas and stage. */
-  --edge-line: #aaa396;
   --zone-line: #8a8478;
   --note: #3a3626;
   --note-foreground: #f3eee4;
   --note-border: #5e5638;
-  --stage-floor: #1d1f23;
-  --stage-grid: #2c2f35;
-  --pkt-req: #ffa25c;
-  --pkt-res: #4fe08a;
-  --pkt-trace: #b59cff;
-  --pkt-bad: #ff6b5e;
-  --pkt-info: #6aa8ff;
-  --req-1: #7fb2ec;
-  --req-2: #f0a06a;
-  --req-3: #c3a3f0;
-  --req-4: #6fd0c4;
-  --req-5: #f08bbf;
-  --req-6: #cfcf6a;
   --dev-badge: #ffa25c;
   --dev-badge-foreground: #0b0d10;
   --rail: #17181c;
@@ -260,21 +168,13 @@
 
 [data-theme="blueprint"] {
   color-scheme: dark;
-  --on-fam: #eaf3ff;
 
   /* Stage surfaces and roles (the approved mockups). */
-  --bg: #0b1730;
-  --panel: #0f1f3d;
-  --panel2: #13264a;
   --line: #203a66;
   --chip: #13264a;
-  --ol: #8fd3ff;
-  --accent-soft: #123a5c;
   --ok: #3ee6a0;
-  --warn: #ffc24b;
   --bad: #ff6b7a;
   --stage-accent: #4cc9ff;
-  --stage-accent-ink: #04121f;
 
   /* App roles (shadcn names), mapped onto the stage palette. */
   --desk: #0b1730;
@@ -282,7 +182,6 @@
   --card: #0f1f3d;
   --popover: #0f1f3d;
   --canvas: #0d1b36;
-  --canvas-dot: #18315c;
   --muted: #13264a;
   --accent: #19305a;
   --foreground: #e4eeff;
@@ -293,7 +192,6 @@
   --secondary-foreground: #e4eeff;
   --muted-foreground: #a0b5d8;
   --border: #203a66;
-  --input: #203a66;
   --ring: #4cc9ff;
   --primary: #4cc9ff;
   --primary-foreground: #04121f;
@@ -302,39 +200,18 @@
   --terracotta-ink: #ffb15c;
   --green: #3ee6a0;
   --amber: #ffc24b;
-  --amber-base: #ffc24b;
   --amber-ink: #ffc24b;
   --destructive: #ff6b7a;
   --destructive-foreground: #04121f;
 
-  /* Families (D3): top, base, side for fills (always outlined in --ol); mark for glyphs (>= 3:1). */
-  --fam-blue-top: #2a5fae;
+  /* Families (D3): base for fills, mark for small graphics (>= 3:1). */
   --fam-blue-base: #1c437f;
-  --fam-blue-side: #112b55;
-  --fam-blue-mark: #7fb0f0;
-  --fam-orange-top: #a8562e;
   --fam-orange-base: #7a3c20;
-  --fam-orange-side: #4f2614;
   --fam-orange-mark: #f2a06a;
-  --fam-yellow-top: #866819;
   --fam-yellow-base: #715812;
-  --fam-yellow-side: #4a390b;
-  --fam-yellow-mark: #e6bf4d;
-  --fam-green-top: #1f7a57;
-  --fam-green-base: #155a40;
-  --fam-green-side: #0d3a29;
   --fam-green-mark: #4fd69a;
-  --fam-violet-top: #5b44b8;
   --fam-violet-base: #41308a;
   --fam-violet-side: #2a1f5c;
-  --fam-violet-mark: #ab97f5;
-  --fam-sand-top: #2b4573;
-  --fam-sand-base: #1e3358;
-  --fam-sand-side: #13223d;
-  --fam-sand-mark: #9fb5d8;
-  --fam-red-top: #a83a45;
-  --fam-red-base: #7c2831;
-  --fam-red-side: #521a20;
   --fam-red-mark: #ff8a95;
 
   /* Component categories: the tile is the colour at 14% on the card; the glyph >= 3:1 on it. */
@@ -350,24 +227,10 @@
   --cat-ops-glyph: #9fb5d8;
 
   /* Canvas and stage. */
-  --edge-line: #8ea6cc;
   --zone-line: #6f8bb8;
   --note: #1f2f52;
   --note-foreground: #e4eeff;
   --note-border: #2c4a7e;
-  --stage-floor: #0d1d3b;
-  --stage-grid: #18315c;
-  --pkt-req: #ffb15c;
-  --pkt-res: #3ee6a0;
-  --pkt-trace: #c2b0ff;
-  --pkt-bad: #ff6b7a;
-  --pkt-info: #4cc9ff;
-  --req-1: #7fb2ec;
-  --req-2: #f0a06a;
-  --req-3: #c3a3f0;
-  --req-4: #6fd0c4;
-  --req-5: #f08bbf;
-  --req-6: #cfcf6a;
   --dev-badge: #ffb15c;
   --dev-badge-foreground: #04121f;
   --rail: #0d1b36;
@@ -387,7 +250,6 @@
   --card: #ffffff;
   --popover: #ffffff;
   --canvas: #ffffff;
-  --canvas-dot: #9a9a9a;
   --muted: #f2f2f2;
   --accent: #eaeaea;
 
@@ -398,7 +260,6 @@
   --secondary-foreground: #000000;
   --muted-foreground: #1f2420;
   --border: #26302b;
-  --input: #26302b;
   --ring: #0b3e6e;
 
   --primary: #0b3e6e;
@@ -416,7 +277,6 @@
   --cat-async-glyph: #6b4210;
   --cat-ops-glyph: #000000;
 
-  --edge-line: #26302b;
   --note-foreground: #000000;
   --note-border: #26302b;
   --zone-line: #26302b;
@@ -437,7 +297,6 @@
   --card: #0e100f;
   --popover: #0e100f;
   --canvas: #000000;
-  --canvas-dot: #5a5f5b;
   --muted: #141614;
   --accent: #1c1f1d;
 
@@ -448,7 +307,6 @@
   --secondary-foreground: #ffffff;
   --muted-foreground: #c8ccc9;
   --border: #a4a9a5;
-  --input: #a4a9a5;
   --ring: #9cc3ee;
 
   --primary: #9cc3ee;
@@ -466,7 +324,6 @@
   --cat-async-glyph: #ffd27f;
   --cat-ops-glyph: #ffffff;
 
-  --edge-line: #c8ccc9;
   --note: #2a2618;
   --note-foreground: #ffffff;
   --note-border: #a4a9a5;

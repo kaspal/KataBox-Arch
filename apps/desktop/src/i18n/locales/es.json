@@ -17,7 +17,7 @@
   },
   "palette": {
     "open": "Buscar",
-    "placeholder": "Escribe un comando, una página o un componente…",
+    "placeholder": "Escribe un comando, una página o una pieza…",
     "empty": "No hay coincidencias.",
     "pages": "Páginas",
     "file": "Archivo",
@@ -46,7 +46,6 @@
   "common": {
     "cancel": "Cancelar",
     "dismiss": "Cerrar",
-    "on": "Sí",
     "off": "No",
     "close": "Cerrar"
   },
@@ -63,7 +62,7 @@
     "setting_not_allowed": "Ese ajuste no se puede cambiar desde aquí.",
     "path_not_allowed": "Usa Guardar como o Abrir para elegir antes un archivo.",
     "internal": "Algo salió mal dentro de la app.",
-    "no_path": "Ninguna solicitud puede atravesar este diseño. Conecta un cliente a un servicio.",
+    "no_path": "Ninguna petición puede atravesar este diseño. Conecta un cliente a un servicio.",
     "content_missing": "Falta el catálogo de problemas en esta instalación. Vuelve a instalar la app.",
     "pack_refused": "Este paquete no ha superado las comprobaciones de seguridad y contenido, así que no se ha instalado nada.",
     "pack_version": "Este paquete no puede sustituir al instalado: es más antiguo, o es la misma versión con otro contenido.",
@@ -120,7 +119,8 @@
     "openShort": "Abrir",
     "save": "Guardar",
     "saveAs": "Guardar como…",
-    "dropHere": "Suelta un archivo .kbarch para abrirlo"
+    "dropHere": "Suelta un archivo .kbarch para abrirlo",
+    "draftKept": "Borrador guardado"
   },
   "edit": {
     "undo": "Deshacer",
@@ -131,8 +131,6 @@
     "run": "Ejecutar",
     "aiReview": "Revisar mi diseño",
     "submit": "Enviar",
-    "later": "Llega en {{milestone}}",
-    "submitProblem": "Abre un problema para enviar un diseño",
     "judging": "Evaluando…",
     "more": "Más: archivos y edición",
     "parts_one": "{{count}} pieza",
@@ -153,15 +151,14 @@
     "noteText": "Texto de la nota",
     "notePlaceholder": "Doble clic para escribir…",
     "noteAria": "Nota: {{text}}",
-    "edgeLabel": "Conexión {{protocol}}",
     "minimap": "Minimapa",
     "zoomIn": "Acercar",
     "zoomOut": "Alejar",
     "fit": "Ajustar el diseño",
-    "pickFlavour": "¿Qué {{kind}}?",
+    "pickFlavour": "¿Qué tipo? {{kind}}",
     "pickProtocol": "Conectar con",
     "snap": "Ajustar a la cuadrícula",
-    "snapHint": "Las tarjetas se ajustan a una cuadrícula de 8 px. Mantén Alt al arrastrar para colocarlas libremente.",
+    "snapHint": "Las piezas se ajustan a una cuadrícula de 8 px. Mantén Alt al arrastrar para colocarlas libremente.",
     "statBusy": "{{util}} % ocupado",
     "statQueued": "{{util}} % ocupado · {{queue}} en cola",
     "statDown": "caído",
@@ -169,8 +166,6 @@
     "instances_one": "{{count}} instancia",
     "instances_other": "{{count}} instancias",
     "edgeAria": "{{protocol}} de {{from}} a {{to}}",
-    "statShortBusy": "{{util}} %",
-    "statShortQueued": "{{util}} % · c{{queue}}",
     "badge": "{{util}} %",
     "badgeHot": "{{util}} % saturado",
     "empty": {
@@ -179,13 +174,9 @@
       "client-server": "Cliente + servidor",
       "web-db": "App web + base de datos",
       "queue-workers": "Cola + workers",
-      "keys": "o pulsa {{slash}} para buscar componentes y {{palette}} para todo lo demás"
+      "keys": "o pulsa {{slash}} para buscar piezas y {{palette}} para todo lo demás"
     },
     "viewToggle": "Vista",
-    "isoAlt": "El diseño en el escenario: {{count}} componentes.",
-    "isoEmpty": "Añade componentes en Editar · 2D para verlos aquí.",
-    "zoomReset": "Restablecer la vista",
-    "isoZoom": "Ampliar el escenario",
     "alt_one": "El diseño como imagen: {{count}} pieza.",
     "alt_other": "El diseño como imagen: {{count}} piezas.",
     "hintFlat": "Arrastra una pieza para moverla. Elige una a la izquierda para añadirla.",
@@ -196,7 +187,7 @@
   },
   "wiring": {
     "reason": {
-      "self_loop": "Un componente no puede conectarse a sí mismo.",
+      "self_loop": "Una pieza no puede conectarse a sí misma.",
       "duplicate_edge": "Estos dos ya están conectados con todos los protocolos que admiten.",
       "into_client": "Los clientes solo inician peticiones; nada llama a un cliente.",
       "client_to_data": "Un cliente no puede llegar directamente a un almacén de datos. Pon un servicio en medio.",
@@ -204,7 +195,7 @@
       "data_calls_out": "Los almacenes de datos responden consultas; no inician llamadas.",
       "consume_needs_compute": "Los mensajes salen de una cola o un stream solo a través de un servicio consumidor.",
       "edge_to_data": "Pon un servicio entre el borde y los datos.",
-      "no_rule": "Estos componentes no se pueden conectar."
+      "no_rule": "Estas piezas no se pueden conectar."
     },
     "added": "Conectado con {{protocol}}.",
     "keyboard": {
@@ -226,10 +217,9 @@
   },
   "library": {
     "title": "Biblioteca",
-    "hint": "arrastra al lienzo",
     "search": "Buscar una pieza",
     "searchLabel": "Buscar en la biblioteca",
-    "noMatch": "Ningún componente coincide.",
+    "noMatch": "Ninguna pieza coincide.",
     "meta": "Zonas y notas",
     "add": "{{name}}: arrástralo al lienzo o pulsa Intro para añadirlo",
     "quickLook": "Acerca de {{name}}",
@@ -237,7 +227,6 @@
     "watchFor": "Atención:",
     "dragHint": "Arrastra el elemento al lienzo para añadirlo",
     "openInGuide": "Abrir en la guía",
-    "open": "» abrir",
     "all": "Todo",
     "groups": "Tipos de piezas",
     "fold": "Plegar la biblioteca",
@@ -256,12 +245,11 @@
     "cited": "citado",
     "citedHint": "Un valor calibrado tomado de una fuente citada.",
     "calibrationNote": "Los valores marcados están calibrados (ver docs/calibration.md). Los demás son decisiones de diseño que tomas tú.",
-    "delete": "Borrar",
-    "zoneHint": "Las tarjetas dentro de una zona se mueven con ella. Las llamadas entre regiones tardan unos 70 ms en cada sentido, y entre zonas de disponibilidad unos 1,5 ms.",
+    "zoneHint": "Las piezas dentro de una zona se mueven con ella. Las llamadas entre regiones tardan unos 70 ms en cada sentido, y entre zonas de disponibilidad unos 1,5 ms.",
     "protocol": "Protocolo",
     "designName": "Nombre del diseño",
     "count": {
-      "nodes": "Componentes",
+      "nodes": "Piezas",
       "edges": "Conexiones",
       "zones": "Zonas",
       "notes": "Notas"
@@ -272,14 +260,13 @@
     "many_other": "{{count}} elementos seleccionados",
     "range": "Escribe un número de {{min}} a {{max}}.",
     "rangeInt": "Escribe un número entero de {{min}} a {{max}}.",
-    "autoscaleHint": "Las tarjetas de cómputo dentro de este marco escalan entre el mínimo y el máximo de instancias, y añaden instancias cuando la utilización se mantiene por encima del objetivo.",
+    "autoscaleHint": "Las piezas de cómputo dentro de este marco escalan entre el mínimo y el máximo de instancias, y añaden instancias cuando la utilización se mantiene por encima del objetivo.",
     "scaling": "Política de escalado",
     "brief": "Enunciado",
-    "learnMore": "Saber más",
     "tabs": "Panel lateral",
     "model": "decisión de modelado",
     "pinned": "lo fija el problema",
-    "pinnedHint": "Este problema fija el límite de tu cuenta con este proveedor; el juez usa este valor, diga lo que diga la tarjeta.",
+    "pinnedHint": "Este problema fija el límite de tu cuenta con este proveedor; el juez usa este valor, diga lo que diga la pieza.",
     "modelHint": "Un parámetro del simulador que ningún proveedor publica; la Guía y docs/calibration.md explican el valor.",
     "ruleOfThumb": "regla práctica",
     "ruleOfThumbHint": "Una regla práctica, no una cifra medida.",
@@ -353,7 +340,7 @@
       "high": "Alto"
     },
     "motion": "Movimiento",
-    "motionHint": "Completo sigue el ajuste de movimiento reducido del sistema. Reducido muestra fotogramas fijos y contadores de paquetes; Desactivado además detiene todas las escenas.",
+    "motionHint": "Completo sigue el ajuste de movimiento reducido del sistema. Con los otros dos, las imágenes se quedan quietas y una ejecución escribe sus peticiones por segundo en las conexiones.",
     "motionValue": {
       "system": "Completo",
       "reduced": "Reducido",
@@ -367,7 +354,7 @@
     "privacy": "KataBox Arch funciona sin conexión. Nunca envía telemetría.",
     "trademarks": "Los nombres de productos que aparecen como variantes pertenecen a sus dueños; KataBox Arch no está afiliada a ellos.",
     "sections": "Secciones de ajustes",
-    "search": "Buscar en ajustes…",
+    "search": "Buscar ajustes…",
     "view": "Los sistemas se abren en",
     "viewHint": "La vista en la que se abre un diseño.",
     "viewValue": {
@@ -381,7 +368,7 @@
       "hover": "Al pasar el ratón",
       "never": "Nunca"
     },
-    "cardLoad": "Carga en las tarjetas",
+    "cardLoad": "Carga en las piezas",
     "cardLoadHint": "Barras y % de ocupación mientras se ejecuta.",
     "packets": "Densidad de paquetes",
     "packetsValue": {
@@ -460,7 +447,7 @@
       "clearConfirm": "¿Borrar las revisiones, explicaciones, hilos y entrevistas con IA guardados? Tu clave y el contador de tokens se conservan.",
       "cleared": "Historial de IA borrado.",
       "privacyTitle": "Qué se envía y a quién",
-      "privacy": "Solo cuando pulsas Enviar: el enunciado, el diseño (tarjetas, ajustes y conexiones; sin posiciones, nombres ni rutas de archivo) y los últimos resultados (una prueba oculta solo por su nombre y veredicto), al proveedor que elijas aquí. No se envía nada en segundo plano. La IA explica y cuestiona; nunca cambia tu puntuación.",
+      "privacy": "Solo cuando pulsas Enviar: el enunciado, el diseño (piezas, ajustes y conexiones; sin posiciones, nombres ni rutas de archivo) y los últimos resultados (una prueba oculta solo por su nombre y veredicto), al proveedor que elijas aquí. No se envía nada en segundo plano. La IA explica y cuestiona; nunca cambia tu puntuación.",
       "billing": "El uso de la API de Anthropic lo factura Anthropic, aparte de cualquier suscripción a Claude.",
       "fake": "Proveedor de IA falso",
       "fakeHint": "Solo desarrollo: respuestas grabadas, sin red"
@@ -924,38 +911,37 @@
       "traffic": "Triple de tráfico",
       "kill": "{{name}} se cae",
       "killHint": "Detén esta pieza ahora. Selecciona otra para probarlo en ella.",
-      "slow": "{{name}} va lento",
+      "slow": "{{name}} va despacio",
       "slowHint": "200 ms más por petición durante 10 s. Selecciona otra pieza para probarlo en ella.",
       "flush": "{{name}} se vacía",
       "flushHint": "Todo lo que guarda se borra de golpe."
     },
     "line": {
-      "downFail": "{{name}} está caído: falla el {{fails}} de las peticiones",
-      "downFine": "{{name}} está caído y las peticiones aún reciben respuesta",
-      "fails": "Falla el {{fails}} de las peticiones",
+      "downFail": "{{name}} no funciona: ahora falla el {{fails}} de las peticiones",
+      "downFine": "{{name}} no funciona y las peticiones aún reciben respuesta",
+      "fails": "Ahora falla el {{fails}} de las peticiones",
       "slow": "Más lento que la meta",
-      "full": "{{name}} está lleno",
+      "full": "{{name}} no da abasto",
       "hot": "{{name}} está cerca de su límite",
       "calm": "Todo va bien",
       "within": "Todo dentro de sus metas"
     },
     "story": {
-      "down": "{{name}} está caído. Las peticiones que lo necesitan fallan, salvo que otra copia tome el relevo.",
+      "down": "{{name}} no funciona. Las peticiones que necesitan esta pieza fallan, salvo que otra copia tome el relevo.",
       "full": "{{name}} no da abasto. En la fila: {{queue}}. Cuando la fila se llena, las peticiones nuevas se rechazan.",
-      "hot": "{{name}} está ocupado al {{util}}%. A partir del 85%, las peticiones empiezan a esperar.",
-      "cache": "{{name}} responde parte de las peticiones por sí solo. Esas no llegan a lo que hay detrás.",
-      "calm": "{{name}} es la pieza más ocupada, al {{util}}%. Queda margen.",
+      "hot": "{{name}} trabaja al {{util}} %. A partir del 85 %, las peticiones empiezan a esperar.",
+      "cache": "{{name}} responde parte de las peticiones. Esas no llegan a las piezas que hay detrás.",
+      "calm": "{{name}} es la pieza más ocupada, al {{util}} %.",
       "idle": "Todavía no ha llegado ninguna petición."
     }
   },
   "metrics": {
     "empty": "Ejecuta el diseño para ver métricas en vivo.",
-    "p99": "Latencia p99",
     "errorRate": "Tasa de errores",
     "lastSecond": "Latencia, rendimiento y errores son del último segundo simulado. El coste es mensual, con la carga media de esta ejecución y precios de lista: sin niveles gratuitos, descuentos ni transferencia de datos.",
     "busiest": "Piezas más ocupadas",
     "down": "caído",
-    "sampled": "Se simula el {{pct}} % de las solicitudes; los recuentos se escalan de vuelta.",
+    "sampled": "Se simula el {{pct}} % de las peticiones; los recuentos se escalan de vuelta.",
     "stale": "Lecturas obsoletas",
     "availability": "Disponibilidad",
     "retried": "Reintentos",
@@ -980,13 +966,13 @@
     "title": "Punto de ruptura",
     "find": "Buscar el punto de ruptura",
     "finding": "Subiendo el tráfico…",
-    "holds": "Aguanta unas {{rps}} solicitudes/s ({{x}}× el tráfico de los clientes).",
-    "holdsBeyond": "Aguanta más de {{rps}} solicitudes/s; la búsqueda se detiene ahí.",
+    "holds": "Aguanta unas {{rps}} peticiones/s ({{x}}× el tráfico de los clientes).",
+    "holdsBeyond": "Aguanta más de {{rps}} peticiones/s; la búsqueda se detiene ahí.",
     "reason": {
       "saturated": "{{name}} cede primero: todos sus servidores ocupados en los primeros {{at}} s de la ejecución que falla.",
       "queue_overflow": "{{name}} cede primero: su cola se desborda en los primeros {{at}} s de la ejecución que falla."
     },
-    "latencyOnly": "La latencia cede primero (p95 de {{p95}} ms) sin que ninguna tarjeta se sature.",
+    "latencyOnly": "La latencia cede primero (p95 de {{p95}} ms) sin que ninguna pieza se sature.",
     "stale": "El diseño ha cambiado desde entonces; vuelve a buscarlo.",
     "limits": "Romper significa p95 por encima de 200 ms o más de un 1 % de errores, en ejecuciones de 20 s con tráfico creciente.",
     "staleReads": "Con esa carga, el {{pct}} de las lecturas están obsoletas."
@@ -1044,7 +1030,7 @@
       "security": "Seguridad y abuso",
       "other": "Otros"
     },
-    "searchN": "Buscar en {{count}} problemas",
+    "searchN": "Buscar {{count}} problemas",
     "more": "Más",
     "preview": {
       "first": "Un primer borrador",
@@ -1052,7 +1038,7 @@
       "own": "Tu diseño",
       "ownLoads": "Tu diseño, en un día normal",
       "none": "Tu diseño aparecerá aquí cuando empieces.",
-      "budget": "Presupuesto al mes",
+      "budget": "Presupuesto",
       "pieces": "Piezas que usa una buena respuesta",
       "start": "Empezar",
       "keep": "Seguir",
@@ -1067,14 +1053,12 @@
     "estimated": "{{done}} de {{total}} estimadas",
     "targets": "Objetivos",
     "peak": "Tráfico pico",
-    "p95": "Latencia p95",
-    "p99": "Latencia p99",
     "availability": "Disponibilidad",
     "budget": "Presupuesto",
     "traffic": "Tráfico",
     "externals": "Proveedores externos",
     "externalLatency": "mediana de {{median}} ms, p99 de {{p99}} ms",
-    "externalLimit": "límite de {{limit}} solicitudes/s",
+    "externalLimit": "límite de {{limit}} peticiones/s",
     "tests": "Pruebas",
     "hidden": "oculta",
     "seconds": "{{s}} s",
@@ -1096,15 +1080,15 @@
     "firstSolve": "¡Resuelto! La solución comentada ya está en la pestaña Enunciado.",
     "verdict": {
       "accepted": "Aceptado",
-      "dropped_requests": "Solicitudes perdidas",
+      "dropped_requests": "Peticiones perdidas",
       "slo_breach": "SLO incumplido",
       "over_budget": "Sobre presupuesto",
       "invalid_design": "Diseño no válido"
     },
     "bottleneck": {
-      "saturated": "{{name}} saturado desde los {{at}} s.",
+      "saturated": "{{name}} no dio abasto desde los {{at}} s.",
       "queue_overflow": "{{name}} desbordó su cola desde los {{at}} s.",
-      "down": "{{name}} estuvo caído desde los {{at}} s."
+      "down": "{{name}} dejó de funcionar a los {{at}} s."
     },
     "stuck": "Qué probar",
     "retried_one": "{{n}} intento falló y se reintentó: no es un error, porque el mensaje se entregó o se guardó igualmente.",
@@ -1143,8 +1127,7 @@
     "referenceFaint": "Referencia: tenue"
   },
   "player": {
-    "stepOf": "paso {{n}} de {{total}}",
-    "stepTitle": "Paso {{n}} · {{title}}",
+    "stepOf": "Paso {{n}} de {{total}}",
     "previous": "Anterior",
     "nextTo": "Siguiente: {{title}}",
     "end": "Fin",
@@ -1166,7 +1149,7 @@
     "view": "Vista",
     "view2d": "2D",
     "viewIso": "Iso",
-    "busiest": "Más ocupado: {{name}}",
+    "busiest": "Con más carga: {{name}}",
     "sequence": "Secuencia",
     "sequenceLabel": "Mostrar la secuencia de peticiones de esta ejecución"
   },
@@ -1202,8 +1185,8 @@
   },
   "guide": {
     "title": "Guía de componentes",
-    "subtitle": "Qué hace cada parte y cuándo usarla. {{read}} de {{total}} leídas.",
-    "search": "Buscar: caché, fan-out, replicación",
+    "subtitle": "Qué hace cada pieza y cuándo usarla. {{read}} de {{total}} leídas.",
+    "search": "Buscar en la Guía",
     "searchLabel": "Buscar en la guía",
     "startHere": "Empieza por estas seis",
     "startHereBody": "Casi todos los diseños las usan. Sigue una petición a través de todas.",
@@ -1218,14 +1201,13 @@
     "skipWhen": "Evítalo cuando",
     "inSimulator": "En el simulador",
     "value": "Valor",
-    "simNote": "Cada número es el valor por defecto del simulador para ese producto; el inspector puede cambiarlo en una tarjeta.",
+    "simNote": "Cada número es el valor por defecto del simulador para ese producto; el inspector puede cambiarlo en una pieza.",
     "pitfalls": "Errores comunes",
     "fix": "Solución:",
     "seenIn": "Se ve en:",
     "tradeoffs": "Compromisos",
     "gains": "Lo que ganas",
     "costs": "Lo que pagas",
-    "flavoursCompared": "Los productos comparados",
     "practice": "Practícalo",
     "worksWith": "Funciona con",
     "interviewTip": "Consejo para la entrevista",
@@ -1279,8 +1261,8 @@
     "problem": "El problema",
     "howItWorks": "Cómo funciona",
     "template": "La plantilla",
-    "templateHint": "Insertar en el Sandbox añade estas tarjetas al diseño que editas, en el centro de la vista; un deshacer las quita.",
-    "builtFrom": "Hecho con"
+    "builtFrom": "Hecho con",
+    "templateHint": "Insertar en el Sandbox añade estas piezas al diseño que editas. Un deshacer las quita."
   },
   "decide": {
     "title": "¿Cuál necesito?",
@@ -1356,6 +1338,8 @@
     "none": "Aún no hay repeticiones",
     "noneBody": "Las repeticiones llegan con el contenido.",
     "whatHappened": "Qué pasó",
+    "all": "Leerlo entero",
+    "less": "Mostrar menos",
     "lesson": "La lección:",
     "fixIt": "Arreglarlo",
     "drill": "Repetición de una caída",
@@ -1494,15 +1478,15 @@
   "compose": {
     "import": "Importar docker-compose…",
     "title": "Importado desde docker-compose",
-    "summary": "{{cards}} tarjetas y {{edges}} conexiones. Revisa las suposiciones de abajo y guarda el diseño.",
+    "summary": "{{cards}} piezas y {{edges}} conexiones. Revisa las suposiciones de abajo y guarda el diseño.",
     "mapped_one": "{{count}} servicio reconocido por su imagen",
     "mapped_other": "{{count}} servicios reconocidos por sus imágenes",
     "guessed_one": "{{count}} servicio dibujado como App Server",
     "guessed_other": "{{count}} servicios dibujados como App Servers",
     "guessedHint": "La importación no conoce sus imágenes, así que se convirtieron en App Servers. Cambia el tipo en el Inspector si alguno es otra cosa.",
     "noImage": "construido desde el código",
-    "clamped_one": "{{count}} servicio tenía más réplicas de las que admite una tarjeta (64)",
-    "clamped_other": "{{count}} servicios tenían más réplicas de las que admite una tarjeta (64)",
+    "clamped_one": "{{count}} servicio tenía más réplicas de las que admite una pieza (64)",
+    "clamped_other": "{{count}} servicios tenían más réplicas de las que admite una pieza (64)",
     "skipped_one": "{{count}} dependencia no dibujada",
     "skipped_other": "{{count}} dependencias no dibujadas",
     "unknownService": "En el archivo no hay ningún servicio con ese nombre.",
@@ -1541,10 +1525,10 @@
   },
   "challenge": {
     "half": "La mitad de coste",
-    "minus": "−{{pct}}% de coste",
+    "minus": "−{{pct}} % de coste",
     "solved": "reto resuelto",
     "filter": "Reto de coste",
-    "banner": "Mismo SLO, {{label}}: supera todas las pruebas con {{target}} al mes ({{pct}}% del coste de la referencia).",
+    "banner": "Mismo SLO, {{label}}: supera todas las pruebas con {{target}} al mes ({{pct}} % del coste de la referencia).",
     "locked": "Resuelve el problema para abrir su reto de coste.",
     "submit": "Enviar como reto de coste",
     "best": "Tu mejor: {{cost}}",
@@ -1587,7 +1571,7 @@
       "of": "de {{total}}",
       "body": "Cada problema que resuelves levanta un edificio. Los más difíciles son más altos. Los naranjas toca repetirlos.",
       "more": "Resolver uno más",
-      "list": "Lo mismo en una lista",
+      "list": "Verlo como lista",
       "built": "resuelto",
       "due": "resuelto, toca repetirlo",
       "empty": "aún sin resolver"
@@ -1614,7 +1598,7 @@
     "captionEs": "Texto (español)",
     "problem": "Problema",
     "stepList": "Pasos grabados",
-    "empty": "Todavía no hay pasos. Prepara el lienzo, selecciona las tarjetas que quieres destacar, elige el tráfico y graba un paso.",
+    "empty": "Todavía no hay pasos. Prepara el lienzo, selecciona las piezas que quieres destacar, elige el tráfico y graba un paso.",
     "untitled": "Paso sin título",
     "record": "Grabar paso",
     "export": "Exportar lección",
@@ -1627,7 +1611,7 @@
     "useMeasured": "Usar lo medido",
     "useBefore": "Antes: usar {{v}}",
     "snapshot": "Archivo de la instantánea",
-    "focus": "Tarjetas destacadas",
+    "focus": "Piezas destacadas",
     "focusNone": "ninguna (nada se atenúa)",
     "useSelection": "Usar la selección",
     "test": "Prueba",
@@ -1736,7 +1720,7 @@
       "random": "Entrevista con IA al azar",
       "classicInstead": "Mejor la entrevista clásica",
       "startTitle": "Una entrevista de práctica de 45 minutos",
-      "startIntro": "El entrevistador te hace una pregunta cada vez en un chat junto al lienzo, ve tu diseño cada vez que respondes y puede señalar tarjetas. Al final envías el diseño para la puntuación del juez, y la IA escribe su valoración al lado.",
+      "startIntro": "El entrevistador te hace una pregunta cada vez en un chat junto al lienzo, ve tu diseño cada vez que respondes y puede señalar piezas. Al final envías el diseño para la puntuación del juez, y la IA escribe su valoración al lado.",
       "startRules": "Hasta 40 preguntas. Puedes pausar cuando quieras; las pausas constan en la valoración.",
       "sentEachTurn": "Cada respuesta envía el enunciado, tu diseño (sin posiciones ni nombres de archivo) y la conversación hasta ahora a {{provider}} ({{model}}), solo cuando pulsas Enviar.",
       "start": "Empezar la entrevista con IA",
@@ -1826,9 +1810,6 @@
     "download": "Descargar .kbarch",
     "light": "Tema claro",
     "dark": "Tema oscuro",
-    "view": "Vista",
-    "cards_one": "{{count}} tarjeta",
-    "cards_other": "{{count}} tarjetas",
     "error": {
       "not_a_link": "Esta dirección no contiene ningún diseño.",
       "bad_version": "Este enlace se creó con una versión más nueva de KataBox Arch; ábrelo allí o pide el archivo .kbarch.",
@@ -1837,7 +1818,7 @@
       "invalid_file": "Este enlace no contiene un diseño válido.",
       "newer_file_schema": "Este diseño se guardó con una versión más nueva de KataBox Arch.",
       "invalid_design": "Este diseño tiene problemas que el simulador no puede ejecutar.",
-      "too_many_nodes": "Este diseño tiene más de 150 tarjetas, más de las que caben en un enlace."
+      "too_many_nodes": "Este diseño tiene más de 150 piezas, más de las que caben en un enlace."
     },
     "shared": "Diseño compartido",
     "edit": "Editar",
@@ -1847,10 +1828,10 @@
   "why": {
     "p95": "p95 de {{got}}, por encima del límite de {{limit}}",
     "p99": "p99 de {{got}}, por encima del límite de {{limit}}",
-    "errors": "fallaron el {{got}} de las peticiones, por encima del límite de {{limit}}",
-    "availability": "disponible el {{got}} del tiempo, por debajo de {{limit}}",
+    "errors": "Falló el {{got}} de las peticiones, por encima del límite de {{limit}}",
+    "availability": "Disponible el {{got}} del tiempo, la meta es {{limit}}",
     "lost": "{{got}} mensajes perdidos",
-    "show": "Ver el momento ({{at}} s)",
+    "show": "Verlo desde los {{at}} s",
     "compareTitle": "Comparado con tu ejecución anterior",
     "before": "Ejecución anterior",
     "after": "Esta ejecución",
@@ -1942,7 +1923,7 @@
       "undo": "Deshacer (en el lienzo)",
       "redo": "Rehacer (también Ctrl Shift Z)",
       "librarySearch": "Buscar en la biblioteca (lienzo vacío)",
-      "connect": "Conectar la tarjeta seleccionada (después flechas o Tab, Enter, Esc)",
+      "connect": "Conectar la pieza seleccionada (después flechas o Tab, Enter, Esc)",
       "delete": "Borrar la selección (también Retroceso)",
       "lessonSteps": "Paso anterior o siguiente de una lección"
     },
@@ -1993,7 +1974,7 @@
     "design": "El diseño",
     "diagram2d": "El diseño (2D)",
     "diagramIso": "El diseño (isométrico)",
-    "cardsIntro": "Cada tarjeta, lo que cuesta al mes y lo ocupada que estuvo en «{{run}}»:",
+    "cardsIntro": "Cada pieza, lo que cuesta al mes y lo ocupada que estuvo en «{{run}}»:",
     "total": "Total: {{cost}} al mes.",
     "results": "Resultados medidos",
     "hidden": "oculta",
@@ -2007,12 +1988,12 @@
     "reference": "El diseño de referencia: {{cost}} al mes, p95 de {{p95}} ms.",
     "naive": "El diseño ingenuo: {{cost}} al mes, p95 de {{p95}} ms.",
     "risks": "Riesgos abiertos",
-    "noRisks": "No se encontró ninguno: todas las pruebas pasan, ninguna tarjeta pasa del 80 % de ocupación y nada está solo.",
+    "noRisks": "No se encontró ninguno: todas las pruebas pasan, ninguna pieza pasa del 80 % de ocupación y nada está solo.",
     "footer": "Cifras medidas por el simulador de KataBox Arch: un modelo para aprender, no un benchmark ni un presupuesto de un proveedor.",
     "col": {
       "goal": "Objetivo",
       "target": "Meta",
-      "card": "Tarjeta",
+      "card": "Pieza",
       "product": "Producto",
       "instances": "Instancias",
       "cost": "Coste al mes",
@@ -2072,7 +2053,8 @@
     "hopAsync": "{{from}} → {{to}} (nadie espera): {{net}} en la red",
     "at": "{{ms}} en {{card}}",
     "none": "Ninguna petición de {{type}} tuvo éxito en esta ejecución, así que no hay camino que mostrar.",
-    "legend": "El naranja va, con el tiempo que pasó en la red. Los puntos azules son la respuesta que vuelve. El verde es un mensaje: nadie lo espera. La barra gruesa es el tiempo que necesitó la propia parte, con la espera incluida.",
+    "legend": "El naranja va, con el tiempo que pasó en la red. Los puntos azules son la respuesta que vuelve. La barra gruesa es el tiempo que necesitó la propia parte, con la espera incluida.",
+    "legendAsync": "El verde es un mensaje: nadie lo espera.",
     "sandboxRead": "Lectura",
     "sandboxWrite": "Escritura",
     "explainStep": "Paso explicado"
@@ -2093,7 +2075,7 @@
     "clockLabel": "Tiempo en el reloj",
     "target": "Objetivo: {{min}} min",
     "over": "Pasado el objetivo de {{min}} minutos",
-    "startClock": "Poner el reloj",
+    "startClock": "Iniciar el cronómetro",
     "stopClock": "Parar el reloj",
     "clockHint": "Cronometra la kata entera: el reloj sigue mientras resuelves, y una kata terminada guarda su tiempo. Objetivo: {{min}} min.",
     "problem": "Problema",
@@ -2105,7 +2087,7 @@
     "eyebrow": "Escribe un problema",
     "title": "Tus problemas",
     "write": "Escribe el tuyo",
-    "intro": "Escribe un problema propio: el enunciado, las cifras, el tráfico y las pruebas, elegidos de opciones que el simulador entiende. Verificar lo comprueba como un problema incluido (la referencia pasa todas las pruebas en 20 semillas y el diseño ingenuo falla una oculta), y Exportar lo empaqueta como un .kbpack que cualquiera puede instalar desde Ajustes → Paquetes de contenido.",
+    "intro": "Escribe un problema propio: el enunciado, las cifras, el tráfico y las pruebas, elegidos de opciones que el simulador entiende. Verificar lo comprueba como un problema incluido (la referencia pasa todas las pruebas en 20 semillas y el diseño ingenuo falla una oculta), y Exportar lo empaqueta como un .kbpack que cualquiera puede instalar desde Ajustes → Paquetes de problemas.",
     "new": {
       "title": "Problema nuevo",
       "name": "Nombre",
@@ -2117,7 +2099,7 @@
     },
     "empty": {
       "title": "Aún no hay problemas",
-      "body": "Ponle nombre a tu primer problema arriba. Se guarda en la carpeta de datos de la app hasta que lo exportes."
+      "body": "Ponle nombre a tu primer problema. Se guarda en la carpeta de datos de la app hasta que lo exportes."
     },
     "drafts": "Borradores",
     "pick": "Elegir {{title}} para el paquete",
@@ -2203,7 +2185,7 @@
       "nameEs": "Prueba (español)",
       "kind": "Tipo",
       "x": "Tráfico ×",
-      "cardKind": "Tipo de tarjeta (p. ej. sql)",
+      "cardKind": "Tipo de pieza (p. ej. sql)",
       "addMs": "Latencia extra (ms)",
       "forS": "Durante (segundos)",
       "hidden": "Oculta",
@@ -2213,8 +2195,8 @@
     "testKind": {
       "normal": "Tráfico normal",
       "spike": "Pico de tráfico",
-      "kill": "Cae una tarjeta",
-      "slow": "Una tarjeta se ralentiza",
+      "kill": "Cae una pieza",
+      "slow": "Una pieza se ralentiza",
       "region_lost": "Se pierde una región"
     },
     "designs": {
@@ -2223,16 +2205,16 @@
       "reference": "Diseño de referencia",
       "naive": "Diseño ingenuo",
       "none": "Aún sin elegir",
-      "cards_one": "{{count}} tarjeta",
-      "cards_other": "{{count}} tarjetas",
+      "cards_one": "{{count}} pieza",
+      "cards_other": "{{count}} piezas",
       "pick": "Elegir {{name}}…",
-      "canvas_one": "Usar el lienzo ({{count}} tarjeta)",
-      "canvas_other": "Usar el lienzo ({{count}} tarjetas)"
+      "canvas_one": "Usar el lienzo ({{count}} pieza)",
+      "canvas_other": "Usar el lienzo ({{count}} piezas)"
     },
     "export": {
       "title_one": "Exportar {{count}} problema como paquete",
       "title_other": "Exportar {{count}} problemas como paquete",
-      "body": "Cada problema se vuelve a comprobar antes de empaquetarlo. Cualquiera puede instalar el .kbpack desde Ajustes → Paquetes de contenido.",
+      "body": "Cada problema se vuelve a comprobar antes de empaquetarlo. Cualquiera puede instalar el .kbpack desde Ajustes → Paquetes de problemas.",
       "id": "Id del paquete",
       "name": "Nombre del paquete",
       "author": "Autor",
@@ -2326,7 +2308,7 @@
     "past": "Partidas anteriores",
     "noPast": "Ninguna todavía.",
     "points": "{{points}} puntos",
-    "replay": "Repetir",
+    "replay": "Ver repetición",
     "replayOf": "Repetir la partida del {{when}}",
     "replaying": "Repetición",
     "replayNote": "Una repetición vuelve a jugar tus acciones; el menú es de solo lectura.",
@@ -2336,7 +2318,7 @@
     "errorsChart": "Tasa de errores (%)",
     "p95Chart": "Latencia p95 (ms)",
     "requestsChart": "Peticiones por segundo",
-    "cards": "La tarjeta más ocupada de cada tipo",
+    "cards": "La pieza más ocupada de cada tipo",
     "busy": "{{pct}} % ocupada",
     "down": "Caída",
     "alerts": "Alertas",
@@ -2408,7 +2390,7 @@
     "strongerModel": "Si se repite, prueba un modelo más potente en Ajustes → IA.",
     "openSettings": "Abrir Ajustes → IA",
     "showCard": "Mostrar {{name}} en el lienzo",
-    "removedCard": "Tarjeta eliminada",
+    "removedCard": "Pieza eliminada",
     "showAll": "Mostrar todos",
     "guideEntry": "Ficha de la Guía de componentes",
     "guidePitfall": "Guía de componentes, error común {{n}}",
@@ -2485,7 +2467,6 @@
       "stale": "El diseño ha cambiado desde la revisión: revisa de nuevo para preguntar sobre el diseño actual."
     },
     "explain": {
-      "button": "Explicar",
       "title": "Explicar mi diseño",
       "label": "Explicación de IA",
       "intro": "Una IA recorre cómo se mueven las peticiones por este diseño, paso a paso, y qué pasa en el pico. Funciona sin ejecución; si hay una, usa sus números. Ves exactamente lo que se envía antes de que salga nada.",
@@ -2530,11 +2511,11 @@
     "region": "Qué falla primero",
     "away": "Ocultar este consejo",
     "applied": "Hecho. Deshacer lo revierte.",
-    "fact": "{{part}} está al {{util}}% en un día normal",
+    "fact": "{{part}} está al {{util}} % en un día normal",
     "factHint": "Es la pieza más ocupada de este diseño.",
     "over_limit": {
       "title": "{{part}} pasa de su límite",
-      "body": "Está al {{util}}% en un día normal. A partir del 85%, las peticiones empiezan a esperar."
+      "body": "Está al {{util}} % en un día normal. A partir del 85 %, las peticiones empiezan a esperar."
     },
     "slow_job": {
       "title": "El usuario espera a {{part}}",
@@ -2542,11 +2523,11 @@
     },
     "no_cache": {
       "title": "{{part}} responde a todas las lecturas",
-      "body": "Está al {{util}}% en un día normal. El {{reads}}% de las peticiones son lecturas, y la mayoría pide las mismas pocas cosas."
+      "body": "Está al {{util}} % en un día normal. El {{reads}} % de las peticiones son lecturas, y la mayoría pide las mismas pocas cosas."
     },
     "single_copy": {
-      "title": "Si {{part}} se cae, nada toma su lugar",
-      "body": "Lo hemos probado: sin ella, falla el {{failed}}% de las peticiones."
+      "title": "Si se cae {{part}}, nada toma su lugar",
+      "body": "Lo hemos probado: así falla el {{failed}} % de las peticiones."
     },
     "fix": {
       "add_copies": "Añadir copias",
@@ -2556,8 +2537,8 @@
     }
   },
   "atWork": {
-    "title": "Las partes en acción",
-    "intro": "Cómo se comportan doce partes. Las imágenes se turnan; apunta a una para que siga en movimiento.",
+    "title": "Las piezas en acción",
+    "intro": "Cómo se comportan doce piezas. Las imágenes se turnan; apunta a una para que siga en movimiento.",
     "alt": "{{title}} en acción. {{body}}",
     "lb": {
       "title": "Balanceador de carga",
@@ -2639,7 +2620,7 @@
     "onPath": "{{name}}, paso {{n}} de {{total}}",
     "onStory": "{{name}}, capítulo {{n}} de {{total}}",
     "today": "Hoy",
-    "dailyNote": "Un problema, una variante y una estimación",
+    "dailyNote": "Un problema, un giro y una estimación",
     "againNote": "Problemas resueltos, otra vez",
     "work": "Ponlo en práctica",
     "story": "Haz crecer un sistema",

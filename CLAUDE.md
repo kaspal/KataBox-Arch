@@ -10,7 +10,8 @@ A free, open-source, offline desktop app (Windows, then Linux) for practising sy
 
 | Path | What it is |
 | --- | --- |
-| `apps/desktop/` | Tauri 2 app. `src/` = React 19 + TypeScript UI: `app/` shell, router, palette, dialogs; `pages/`; `solve/` the canvas editor (store, library, inspector, nodes, edges, `geometry/routeEdge.ts`, `wiring.ts`); `components/ui/` shadcn; `lib/api.ts` is the only door to the generated `bindings.ts`; `i18n/locales/`; `styles/tokens.css`. `src-tauri/` = thin Rust shell (commands, dialogs, window state, close guard; `icons/katabox-arch.svg` is the icon source) |
+| `apps/desktop/` | Tauri 2 app. `src/` = React 19 + TypeScript UI: `app/` shell, router, palette, dialogs; `flow/` the living diagram (below); `pages/`, `learn/`, `guide/`, `samples/`, … one folder per area; `solve/` the editor (store, library, inspector, `canvas/` the hands in 2D and Iso, `run/`, `quiet/`, `problem/`, `export/`, `diagram.ts` design → picture, `wiring.ts`); `components/ui/` shadcn; `lib/api.ts` is the only door to the generated `bindings.ts`; `i18n/locales/`; `styles/tokens.css`. `src-tauri/` = thin Rust shell (commands, dialogs, window state, close guard; `icons/katabox-arch.svg` is the icon source) |
+| `apps/desktop/src/flow/` | The one drawing of a system, on Canvas 2D, in Iso and 2D (ADR 0037). Strict TypeScript without React, stores or app imports; `FlowView.tsx`, `Legend.tsx` and `PartPicture.tsx` are its only React parts |
 | `packages/stage` | The shared stage renderer (github.com/kaspal/katabox-stage), vendored at the commit in `VERSION` by `scripts/sync-stage.mjs`; never edited here (ADR 0012) |
 | `crates/ka-core` | Domain types (Design, Node, Edge, Group, Note), the component registry, the wiring table, design validation. No I/O |
 | `crates/ka-store` | SQLite via sqlx (runtime queries only): `user.db` (WAL, migrations in `migrations/`) |
@@ -29,6 +30,7 @@ cargo deny check                 # advisories, bans, licences, sources (ignores 
 KA_UPDATE_SNAPSHOTS=1 cargo test -p ka-core   # accept a reviewed change to the wiring matrix snapshot
 pnpm install && pnpm build       # UI build (tsc + vite)
 pnpm test                        # UI tests (Vitest + Testing Library; i18n parity, token contrast, routeEdge, wiring parity)
+pnpm flow:check                  # lays out every shipped design in Iso and 2D: names over parts, wires through parts (needs `pnpm dev:web` running)
 pnpm licenses:check              # npm license allow-list (mirrors deny.toml)
 pnpm versions:check              # version equal in Cargo.toml / package.json / tauri.conf.json; MSI version rule
 pnpm dev                         # run the desktop app; debug builds use <identifier>-dev data folders ("DEV DATA" badge)
@@ -45,6 +47,9 @@ node scripts/sync-stage.mjs <commit>   # vendor katabox-stage at a commit; pnpm 
 - Business logic goes in `crates/`, never in `src-tauri` or React components. The canvas store (Zustand + zundo) is editing state only; anything persisted goes through commands, and Rust validates it.
 - The UI never touches the file system; it calls typed Tauri commands through the generated `bindings.ts`, and `lib/api.ts` is the only module that imports them (a test checks it). Commands return `Result<T, AppError>` with a stable error code. File dialogs are opened from Rust (`tauri-plugin-dialog`); the UI may name a path only if it came from a dialog or Recents.
 - The component registry and the wiring rules live once, in `ka-core`, as data. The UI gets them through the `registry` command and never duplicates them; `wiring.ts` is only the evaluator, kept in step with Rust by the parity test against `src/test/fixtures/registry.json`. App code never imports that fixture (a test checks it).
+- **One picture of a system.** Every design on screen is a `FlowView` (or `PartPicture` for one part), never a new drawing. What travels, how a part looks when it is down or overloaded, and the legend live in `flow/` only. Meaning never rests on colour alone. A picture shows only numbers from the simulator, the registry or the user's data; without a run it moves calmly and shows no load.
+- A change to routing, names or kinds in `flow/` must keep `pnpm flow:check` at 0 faults, and drawing under 8 ms in 95% of frames (`docs/development.md`).
+- Pictures are canvases or `data:` images, never `blob:` (the CSP allows no more). Small pictures take turns moving (`flow/moving.ts`); reduced motion shows stills.
 - Every component kind has its own glyph (`solve/glyphs.ts`, a test checks coverage) and, from M3, a Guide entry.
 - The simulation is deterministic: no wall-clock time and no OS randomness in `ka-sim` or `ka-judge` (seeded PRNG from `ka-core` only).
 - AI review never changes a score. The judge stays deterministic; the AI explains and challenges.

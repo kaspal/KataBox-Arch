@@ -15,7 +15,7 @@ import { blocksOf, KINDS, lookOf, sizeOf } from "./kinds";
 import { placeLabels, wrap, type LabelItem } from "./labels";
 import { meet } from "./math";
 import { along, routeWires, track } from "./route";
-import { ANSWER, CalmTraffic, FAILED, LiveTraffic, MESSAGE, REQUEST } from "./traffic";
+import { ANSWER, CalmTraffic, FAILED, HIT, LiveTraffic, MESSAGE, REQUEST } from "./traffic";
 import type { Diagram, FlowPart, FlowWire } from "./types";
 
 const root = path.resolve(import.meta.dirname, "../../../../content");
@@ -180,6 +180,25 @@ describe("traffic", () => {
     expect(all.some((m) => m.kind === FAILED)).toBe(true);
     expect(all.some((m) => m.kind === ANSWER)).toBe(false);
   });
+  it("brings errors back, not answers, past a part that depends on a failing one", () => {
+    // users -> app -> database, and app -> cache; every request dies at the database.
+    const kinds = (errorRate: number) => {
+      const t = new LiveTraffic(), seen = [new Set<number>(), new Set<number>(), new Set<number>()];
+      t.setWires([260, 260, 260], ["request", "request", "request"], [["users", "app"], ["app", "db"], ["app", "cache"]]);
+      for (let i = 0; i < 90; i++) {
+        t.push({ ...frame([32, 0, 0]), packetEdge: [1, 0, 2], errorRate });
+        t.clock += 33;
+        t.each((w, _, kind) => seen[w]!.add(kind));
+      }
+      return seen;
+    };
+    const all = kinds(1);
+    expect([...all[0]!].sort()).toEqual([REQUEST, FAILED]);
+    expect([...all[1]!]).toEqual([FAILED]);
+    expect(all[2]!.has(ANSWER)).toBe(true);
+    // When only some fail, some answers still arrive.
+    expect(kinds(0.3)[0]!.has(ANSWER)).toBe(true);
+  });
   it("lets a hop against its wire travel backwards, and a message get no answer", () => {
     const t = live("message");
     t.push(frame([64 | 8]));
@@ -200,6 +219,31 @@ describe("traffic", () => {
     // Between a third and two thirds of the way they run at full speed.
     const mid = at.filter((x) => x > 85 && x < 175);
     for (let i = 1; i < mid.length; i++) expect(mid[i]! - mid[i - 1]!).toBeGreaterThan(20);
+  });
+  it("keeps only a few hit and drop marks per frame, and says nothing for a paused one", () => {
+    const t = live();
+    t.push(frame([...Array(40).fill(16), ...Array(40).fill(32)]));
+    t.clock = 1;
+    const marks: number[] = [];
+    t.each((_, __, kind) => marks.push(kind));
+    expect(marks.filter((k) => k === HIT)).toHaveLength(2);
+    expect(marks.filter((k) => k === FAILED)).toHaveLength(5);
+    const paused = live();
+    paused.push({ ...frame([0, 0]), windowMs: 0 });
+    expect(paused.busy).toBe(false);
+  });
+  it("leaves wider gaps for Few and narrower ones for Many (Settings → Canvas)", () => {
+    const count = (spacing: number) => {
+      const t = live();
+      t.spacing = spacing;
+      for (let i = 0; i < 60; i++) {
+        t.push(frame([0, 0, 0, 0]));
+        t.clock += 33;
+      }
+      return t.count();
+    };
+    expect(count(2.5)).toBeLessThan(count(1));
+    expect(count(0.5)).toBeGreaterThan(count(1));
   });
   it("shows a dead part answering nobody, even in a calm picture", () => {
     const c = new CalmTraffic(), kinds = new Set<number>();
@@ -305,6 +349,44 @@ describe("the engine", () => {
     f.show(d);
     f.draw();
     expect(said).toHaveBeenCalledWith(72, false);
+    f.destroy();
+  });
+  it("makes room for the loads in the editor, unless the user moved the camera or the design", () => {
+    const loads = Object.fromEntries(d.parts.map((p) => [p.id, { util: 72, queue: 0, down: false, overloaded: false }]));
+    const again = (touch: (f: ReturnType<typeof fakeFlow>) => void) => {
+      const f = fakeFlow({ exact: true });
+      f.show(d);
+      f.size(1200, 800, 1);
+      f.fit(false);
+      touch(f);
+      const fit = vi.spyOn(f, "fit");
+      f.setLoads(loads);
+      f.destroy();
+      return fit.mock.calls.length;
+    };
+    expect(again(() => {})).toBe(1);
+    expect(again((f) => f.panBy(30, 0))).toBe(0);
+    expect(again((f) => f.show({ ...d, parts: d.parts.map((p) => ({ ...p, x: p.x + 40 })) }))).toBe(0);
+  });
+  it("frames the picture again, once, when a part in trouble pushes its name out of the room", () => {
+    const load = (util: number) => Object.fromEntries(d.parts.map((p) => [p.id, { util, queue: 0, down: false, overloaded: util > 99 }]));
+    // The room below shrinks after the first look: what a name does that finds another side.
+    let below = 28;
+    const f = fakeFlow({ pad: () => [28, 28, below, 28] });
+    f.show(d);
+    f.setReduced(true);
+    f.size(1000, 700, 1);
+    f.setLoads(load(20));
+    f.draw();
+    const fit = vi.spyOn(f, "fit");
+    below = 300;
+    f.setLoads(load(100));
+    f.draw();
+    expect(fit).toHaveBeenCalledTimes(1);
+    f.draw();
+    f.draw();
+    expect(fit).toHaveBeenCalledTimes(1);
+    for (const n of f.report().names.filter((x) => x.shown)) expect(n.rect.y + n.rect.h).toBeLessThanOrEqual(700 - below + 12);
     f.destroy();
   });
   it("runs one loop, also when a frame asks for the next one itself", () => {

@@ -127,11 +127,21 @@ function SetProgress({ problems }: { problems: ProblemSummary[] }) {
 
 /** M8.5: the "same SLO, half the cost" challenge's badge: "Half the cost" at 50%, else
  * "−40%" and so on. */
-export function ChallengeBadge({ p }: { p: ProblemSummary }) {
+/** `compact`: a coin with its words in the tooltip, for a list row. */
+export function ChallengeBadge({ p, compact }: { p: ProblemSummary; compact?: boolean }) {
   const { t } = useTranslation();
   const c = p.challenge;
   if (!c) return null;
   const label = c.ratio <= 0.5 ? t("challenge.half") : t("challenge.minus", { pct: Math.round((1 - c.ratio) * 100) });
+  if (compact) {
+    return (
+      <span className={cn("relative inline-flex", c.solved ? "text-green" : "text-muted-foreground")} title={c.solved ? `${label}. ${t("challenge.solved")}` : label} data-testid="challenge-badge">
+        <CircleDollarSign aria-hidden className="size-4.5" />
+        {c.solved && <CheckCircle2 aria-hidden className="absolute -right-1.5 -bottom-1 size-3 rounded-full bg-card" />}
+        <span className="sr-only">{c.solved ? `${label}. ${t("challenge.solved")}` : label}</span>
+      </span>
+    );
+  }
   return (
     // Screen 10: a coin pill (the stage's "cost" mark).
     <span
@@ -295,7 +305,7 @@ export function ProblemsPage() {
         <>
           <div className="relative">
             <Search aria-hidden className="absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("problems.searchN", { count: all.length })} aria-label={t("problems.search")} className="w-60 pl-10 max-[1100px]:w-48" />
+            <Input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("problems.searchN", { count: all.length })} aria-label={t("problems.search")} className="w-60 pl-10 max-[1100px]:w-52 max-[1100px]:pr-2" />
           </div>
           <Button variant="secondary" className="gap-2" disabled={unsolved.length === 0} onClick={() => open(unsolved[Math.floor(Math.random() * unsolved.length)]!)}>
             <Shuffle aria-hidden className="size-4" />
@@ -460,9 +470,7 @@ function Row({ p, on, selected, estimated, onChoose, onOpen }: { p: ProblemSumma
               {estimated}
             </span>
           )}
-          <span className="hidden @4xl:block">
-            <ChallengeBadge p={p} />
-          </span>
+          <ChallengeBadge p={p} compact />
           <span className="flex flex-col items-end">
             <DifficultyBadge d={p.difficulty} />
             {p.best_score !== null && <span className="font-mono text-[11px] text-muted-foreground tabular-nums">{t("problems.best", { score: p.best_score })}</span>}

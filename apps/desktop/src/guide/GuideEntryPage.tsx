@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
-import { Link, useNavigate, useParams, useSearch } from "@tanstack/react-router";
+import { Link, useNavigate, useParams, useRouterState, useSearch } from "@tanstack/react-router";
 import { BookOpen, Check, Circle, Lightbulb, X } from "lucide-react";
 import type { ComponentKind, Flavour, GuidePage, KindSpec, Registry } from "@/bindings";
 import { useReportError } from "@/app/dialogs";
@@ -279,6 +279,11 @@ function Entry({ page, registry }: { page: GuidePage; registry: Registry }) {
   useEffect(() => {
     if (section === "sim") simRef.current?.scrollIntoView({ block: "start" });
   }, [section, kind, concept]);
+  // A9: an answer's link to a pitfall lands on it, also once the picture above has come in.
+  const hash = useRouterState({ select: (s) => s.location.hash });
+  useEffect(() => {
+    if (/^pitfall-\d+$/.test(hash)) document.getElementById(hash)?.scrollIntoView?.({ block: "start" });
+  }, [hash, kind, concept]);
 
   const toggleRead = async () => {
     try {

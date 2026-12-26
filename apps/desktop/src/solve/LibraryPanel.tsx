@@ -109,7 +109,8 @@ export function LibraryPanel({ registry, onFold }: { registry: Registry; onFold?
                         requestAdd({ ...r.req, pick: true });
                       }
                     }}
-                    onClick={() => requestAdd({ ...r.req, pick: true })}
+                    // A double click is one wish, not two parts.
+                    onClick={(e) => e.detail < 2 && requestAdd({ ...r.req, pick: true })}
                     aria-label={t("library.add", { name: r.label })}
                     className="well flex h-full cursor-pointer flex-col items-center justify-start rounded-2xl px-1 pb-2.5 pt-1 text-center outline-none hover:bg-control-hover focus-visible:ring-[3px] focus-visible:ring-ring active:cursor-grabbing"
                     data-testid="library-row"

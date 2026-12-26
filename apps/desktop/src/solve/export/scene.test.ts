@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Design, Registry } from "@/bindings";
 import fixture from "@/test/fixtures/registry.json";
-import { designSvg, mix, type Palette, type SceneNames } from "@/solve/export/scene";
+import { chipFits, chipWidth, designSvg, mix, type Palette, type SceneNames } from "@/solve/export/scene";
 
 const registry = fixture.registry as unknown as Registry;
 const palette: Palette = {
@@ -51,6 +51,15 @@ describe("image export scene", () => {
     expect(designSvg(design, registry, names, palette)).toBe(svg);
     // The canvas covers every box plus a margin.
     expect(svg).toMatch(/viewBox="-80 -40 \d+ \d+"/);
+  });
+
+  it("writes a protocol only where its chip fits with 8 px to spare on each side (F5)", () => {
+    const w = chipWidth("Replicate");
+    expect(chipFits(w + 16, "Replicate")).toBe(true);
+    expect(chipFits(w + 15, "Replicate")).toBe(false);
+    // Primary <-> Replica side by side in flaw #9: about 52 px between the cards.
+    expect(chipFits(52, "Replicate")).toBe(false);
+    expect(chipFits(170, "HTTP")).toBe(true);
   });
 
   it("mixes theme colours for the glyph tiles", () => {

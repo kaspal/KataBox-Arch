@@ -125,6 +125,18 @@ describe("the Iso view's hands", () => {
     expect(useEditor.getState().doc.nodes).toHaveLength(4);
   });
 
+  it("the arrow keys move a part that was picked with the pointer, and Escape lets go", async () => {
+    const user = userEvent.setup();
+    render(<Hands />);
+    const pane = screen.getByTestId("iso-pane"), was = placeOf(id("app"));
+    fireEvent.pointerDown(pane, over(id("app")));
+    fireEvent.pointerUp(pane, over(id("app")));
+    await user.keyboard("{ArrowRight}");
+    expect(placeOf(id("app"))).toEqual({ x: was.x + 8, y: was.y });
+    await user.keyboard("{Escape}");
+    expect(useEditor.getState().selection).toEqual([]);
+  });
+
   it("pans when the empty floor is dragged, and changes nothing in the design", () => {
     render(<Hands />);
     const pane = screen.getByTestId("iso-pane"), before = useEditor.getState().doc, box = flow.boxOf(id("app"))!;

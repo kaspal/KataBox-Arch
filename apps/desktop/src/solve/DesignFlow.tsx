@@ -42,6 +42,8 @@ export type DesignFlowProps = {
   bare?: boolean;
   /** A design's notes. */
   notes?: boolean;
+  /** Names beside the parts (yes, unless the picture is too small for them). */
+  names?: boolean;
   className?: string;
   testId?: string;
   onFlow?: (flow: Flow | null) => void;
@@ -52,7 +54,7 @@ export type DesignFlowProps = {
 const wheelZoom = (e: WheelEvent) => Math.pow(2, -e.deltaY * (e.deltaMode === 1 ? 0.05 : e.ctrlKey ? 0.02 : 0.002));
 
 export function DesignFlow(props: DesignFlowProps) {
-  const { design, label, view = "iso", measured = null, source = "calm", edges, playing, focus, rings, tags, rates, pad, ms = 0, hands = true, zoom = false, viewport, onViewport, bare, notes, className, testId, onFlow, children } = props;
+  const { design, label, view = "iso", measured = null, source = "calm", edges, playing, focus, rings, tags, rates, pad, ms = 0, hands = true, zoom = false, viewport, onViewport, bare, notes, names, className, testId, onFlow, children } = props;
   const { t, i18n } = useTranslation();
   const [flow, setFlow] = useState<Flow | null>(null), [scale, setScale] = useState(1);
   const box = useRef<HTMLDivElement>(null), at = useRef<{ x: number; y: number; id: number } | null>(null), vp = useRef(viewport);
@@ -117,7 +119,7 @@ export function DesignFlow(props: DesignFlowProps) {
   };
   return (
     <div ref={box} className={cn("relative overflow-hidden", className)} data-testid={testId}>
-      <FlowView diagram={diagram} view={view} measured={measured} source={source} edges={edges} playing={playing} words={words} label={label} pad={pad} ms={ms} bare={bare} grid={bare ? false : undefined} notes={notes} className="absolute inset-0" onFlow={ready} />
+      <FlowView diagram={diagram} view={view} measured={measured} source={source} edges={edges} playing={playing} words={words} label={label} pad={pad} ms={ms} bare={bare} grid={bare ? false : undefined} notes={notes} names={names} className="absolute inset-0" onFlow={ready} />
       {hands && (
         <div
           className="absolute inset-0 cursor-grab touch-none active:cursor-grabbing"

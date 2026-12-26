@@ -2,7 +2,8 @@
 // - Live: every ball is a packet of a simulator frame. The frame says when it left and how long
 //   it travelled; a screen cannot show half a millisecond, so travel times are stretched (longer
 //   ones stay longer). The simulator traces the way out; the answer comes back on the same wire
-//   once the request has arrived, unless it was dropped there.
+//   once the request has arrived, unless it was dropped there. Before a wire that drops requests
+//   the share of answers the simulator counts as failed comes back as errors.
 // - Calm: a few balls along the real wires in the real direction. It says how things are
 //   connected and measures nothing.
 import { frac } from "./math";
@@ -13,6 +14,8 @@ export const ANSWER = 1;
 export const MESSAGE = 2;
 export const COPY = 3;
 export const FAILED = 4;
+/** An error on its way back to who asked; it is drawn as FAILED. */
+const BAD_ANSWER = 6;
 /** An answer from memory: a ring that opens at the cache. */
 export const HIT = 5;
 export type MarkKind = 0 | 1 | 2 | 3 | 4 | 5;
@@ -29,14 +32,19 @@ export type PacketFrame = {
   packetType: ArrayLike<number>;
   packetStart: ArrayLike<number>;
   packetTravel: ArrayLike<number>;
+  /** The share of requests that failed in the last simulated second (0 to 1). */
+  errorRate?: number;
 };
 const ASYNC = 8, IS_HIT = 16, DROP = 32, REVERSE = 64;
 
 const RING = 4096;
+const GOLD = 0.61803398875;
 /** Two balls on one wire keep at least this many design px between them. */
 export const SPACING = 26;
 const MAX_HITS = 2;
 const MAX_DROPS = 5;
+/** How long (ms on screen) a wire counts as failing after a request was dropped on it. */
+const FAILING_MS = 1500;
 
 /** Time on screen for a hop: grows with the simulated travel time (0.1 ms units) and with the
  * wire, inside bounds the eye can follow. */
@@ -61,25 +69,56 @@ export class LiveTraffic {
   private owed: Uint16Array = new Uint16Array(0);
   private len: number[] = [];
   private kinds: WireKind[] = [];
+  private ends: readonly (readonly [string, string])[] = [];
+  /** When a wire last dropped a request. */
+  private dropped: Float64Array = new Float64Array(0);
+  /** Wires into a part that needs, sooner or later, a wire that drops requests. */
+  private before: Uint8Array = new Uint8Array(0);
+  private failing = "";
+  private turn = 0;
   /** 1 = normal; larger leaves wider gaps between balls. */
   spacing = 1;
 
-  /** The wires in the frame's own order: length (0 = not in the picture) and kind. */
-  setWires(len: number[], kinds: WireKind[]) {
+  /** The wires in the frame's own order: length (0 = not in the picture), kind, and the parts at both ends. */
+  setWires(len: number[], kinds: WireKind[], ends: readonly (readonly [string, string])[] = []) {
     if (len.length !== this.len.length) {
       this.last = new Float64Array(len.length * 2).fill(-Infinity);
       this.owed = new Uint16Array(len.length);
+      this.dropped = new Float64Array(len.length).fill(-Infinity);
+      this.before = new Uint8Array(len.length);
       this.wire.fill(-1);
     }
     this.len = len;
     this.kinds = kinds;
+    this.ends = ends;
+    this.failing = "";
   }
   clear() {
     this.wire.fill(-1);
     this.last.fill(-Infinity);
     this.owed.fill(0);
+    this.dropped.fill(-Infinity);
   }
-  private add(wire: number, kind: MarkKind, back: number, start: number, dur: number) {
+  /** Walk back from the wires that drop requests to every wire that waits for them. */
+  private findBefore() {
+    const bad: number[] = [];
+    for (let i = 0; i < this.ends.length; i++) if (this.clock - this.dropped[i]! < FAILING_MS) bad.push(i);
+    const key = bad.join();
+    if (key === this.failing) return;
+    this.failing = key;
+    this.before.fill(0);
+    const next = bad.map((i) => this.ends[i]![0]), seen = new Set<string>();
+    for (let at = next.pop(); at !== undefined; at = next.pop()) {
+      if (seen.has(at)) continue;
+      seen.add(at);
+      for (let i = 0; i < this.ends.length; i++)
+        if (this.ends[i]![1] === at && this.kinds[i] === "request") {
+          this.before[i] = 1;
+          next.push(this.ends[i]![0]);
+        }
+    }
+  }
+  private add(wire: number, kind: MarkKind | typeof BAD_ANSWER, back: number, start: number, dur: number) {
     const at = this.head;
     this.wire[at] = wire;
     this.kind[at] = kind;
@@ -97,8 +136,11 @@ export class LiveTraffic {
       const t = f.packetType[i]!, e = f.packetEdge[i]!, len = this.len[e] ?? 0;
       if (!(t & DROP) || len <= 0) continue;
       if (this.owed[e]! < 60) this.owed[e]!++;
+      this.dropped[e] = this.clock;
       if (++drops <= MAX_DROPS) this.add(e, FAILED, t & REVERSE ? 1 : 0, this.clock + (f.packetStart[i]! / f.windowMs) * frameMs, 620);
     }
+    this.findBefore();
+    const failed = f.errorRate ?? 0;
     for (let i = 0; i < f.packetCount; i++) {
       const t = f.packetType[i]!, e = f.packetEdge[i]!, len = this.len[e] ?? 0;
       if (t & DROP || len <= 0) continue;
@@ -116,7 +158,7 @@ export class LiveTraffic {
       else {
         this.add(e, REQUEST, back, start, dur);
         if (this.owed[e]! > 0) this.owed[e]!--;
-        else this.add(e, ANSWER, back ? 0 : 1, start + dur + 60, dur);
+        else this.add(e, this.before[e] && frac(++this.turn * GOLD) < failed ? BAD_ANSWER : ANSWER, back ? 0 : 1, start + dur + 60, dur);
       }
     }
   }
@@ -140,7 +182,7 @@ export class LiveTraffic {
         this.wire[i] = -1;
         continue;
       }
-      const kind = this.kind[i] as MarkKind, back = this.back[i]!;
+      const kind = this.kind[i] as MarkKind | typeof BAD_ANSWER, back = this.back[i]!;
       if (kind === HIT) visit(w, back ? 0 : 1, HIT, 1 - p, p);
       else if (kind === FAILED) {
         // It reaches the part's door, and falls.
@@ -148,13 +190,12 @@ export class LiveTraffic {
         visit(w, back ? 1 - u : u, FAILED, Math.min(1, p * 10) * (1 - fall * fall), fall);
       } else {
         const u = smooth(p);
-        visit(w, back ? 1 - u : u, kind, edge(p), 0);
+        visit(w, back ? 1 - u : u, kind === BAD_ANSWER ? FAILED : kind, edge(p), 0);
       }
     }
   }
 }
 
-const GOLD = 0.61803398875;
 /** px of wire per second a calm ball covers. */
 const PACE = 92;
 

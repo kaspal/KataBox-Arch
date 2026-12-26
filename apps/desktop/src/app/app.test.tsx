@@ -92,7 +92,15 @@ describe("library", () => {
     await user.clear(search);
     await user.type(search, "cola");
     expect(screen.queryAllByTestId("library-row")).toHaveLength(0);
-    expect(screen.getByText("No component matches.")).toBeInTheDocument();
+    expect(screen.getByText("No part matches.")).toBeInTheDocument();
+  });
+
+  it("a double click on a zone adds one zone, not two", async () => {
+    const { user } = renderApp("/sandbox");
+    await screen.findByTestId("library");
+    const zones = useEditor.getState().doc.groups.length;
+    await user.dblClick(screen.getAllByTestId("library-row").find((r) => r.dataset.kind === "region")!);
+    await waitFor(() => expect(useEditor.getState().doc.groups).toHaveLength(zones + 1));
   });
 
   it("shows every part, or one category at a time; a search looks everywhere", async () => {
@@ -280,7 +288,7 @@ describe("command palette", () => {
     const { user } = renderApp("/");
     await screen.findByRole("main");
     fireEvent.keyDown(window, { key: "k", ctrlKey: true });
-    const input = await screen.findByPlaceholderText("Type a command, a page or a component…");
+    const input = await screen.findByPlaceholderText("Type a command, a page or a part…");
     await user.type(input, "theme ink");
     await user.keyboard("{Enter}");
     await waitFor(() => expect(document.documentElement).toHaveClass("dark"));
@@ -330,7 +338,7 @@ describe("settings (A4, screen 20)", () => {
     const { user } = renderApp("/settings?section=canvas");
     await user.click(await screen.findByRole("radio", { name: "Never" }));
     await waitFor(() => expect(document.documentElement.dataset.edgeLabels).toBe("never"));
-    await user.click(screen.getByRole("switch", { name: "Load on cards" }));
+    await user.click(screen.getByRole("switch", { name: "Load on parts" }));
     await waitFor(() => expect(document.documentElement.dataset.cardLoad).toBe("off"));
     await user.click(screen.getByRole("radio", { name: "Few" }));
     await waitFor(() => expect(document.documentElement.dataset.packets).toBe("few"));

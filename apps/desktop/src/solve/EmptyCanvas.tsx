@@ -77,10 +77,14 @@ export function EmptyCanvas({ onStart }: { onStart: (d: Design) => void }) {
       if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
       const el = e.target as HTMLElement | null;
       if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
-      const search = document.querySelector<HTMLInputElement>('[data-testid="library-search"]');
-      if (!search) return;
+      const search = () => document.querySelector<HTMLInputElement>('[data-testid="library-search"]'), strip = document.querySelector<HTMLElement>('[data-testid="library-open"]');
+      if (!search() && !strip) return;
       e.preventDefault();
-      search.focus();
+      if (search()) search()!.focus();
+      else {
+        strip!.click();
+        requestAnimationFrame(() => search()?.focus());
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);

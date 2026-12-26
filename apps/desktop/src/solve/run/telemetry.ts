@@ -20,6 +20,10 @@ export const useTelemetry = create<Telemetry>()(() => ({ byId: {}, edgeRates: {}
 const FLUSH_MS = 100;
 /** Smoothing of per-edge rates per frame (about a third of a second at 30 frames/s). */
 const EMA = 0.1;
+/** A frame's utilisation covers a few hundredths of a second and jumps about. Everyone who shows it
+ * (the picture, the numbers beside it, the sentence) reads this one figure, averaged over about
+ * this long, simulated ms. */
+const CALM_MS = 700;
 /** For how long a cache counts as answering after its last hit, simulated ms. */
 const HIT_MS = 1500;
 
@@ -28,7 +32,7 @@ const same = (a: NodeHealth | undefined, b: NodeHealth) =>
 
 /** Listen to the run's frames; returns a function that stops and clears. */
 export function startTelemetry(): () => void {
-  let rates: number[] = [];
+  let rates: number[] = [], util: number[] = [], at = 0;
   const lastHit = new Map<number, number>();
   let pending: Frame | null = null;
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -42,7 +46,7 @@ export function startTelemetry(): () => void {
     const byId: Record<string, NodeHealth> = {};
     info.nodes.forEach((id, i) => {
       const h: NodeHealth = {
-        util: f.util[i] ?? 0,
+        util: Math.round(util[i] ?? f.util[i] ?? 0),
         queue: f.queue[i] ?? 0,
         down: ((f.nodeFlags[i] ?? 0) & NODE_DOWN) !== 0,
         overloaded: ((f.nodeFlags[i] ?? 0) & NODE_OVERLOADED) !== 0,
@@ -63,6 +67,10 @@ export function startTelemetry(): () => void {
     const info = useRun.getState().info;
     if (!info) return;
     for (let i = 0; i < f.packetCount; i++) if (f.packetType[i]! & PACKET_HIT) lastHit.set(f.packetEdge[i]!, f.tMs);
+    // A jump in time (a seek, a new run) starts again from what is there.
+    const jumped = util.length !== f.util.length || f.tMs < at || f.tMs - at > 1000, part = 1 - Math.exp(-f.windowMs / CALM_MS);
+    util = Array.from(f.util, (u, i) => (jumped ? u : util[i]! + (u - util[i]!) * part));
+    at = f.tMs;
     if (f.windowMs > 0) {
       // Packets are a thinned sample of the simulated hops; scale back to real traffic.
       const scale = f.packetCount > 0 ? f.packetTotal / f.packetCount : 0;
@@ -85,6 +93,7 @@ export function startTelemetry(): () => void {
   const unsub = useRun.subscribe((s, prev) => {
     if (s.status === "idle" && prev.status !== "idle") {
       rates = [];
+      util = [];
       lastHit.clear();
       pending = null;
       useTelemetry.setState({ byId: {}, edgeRates: {}, hits: {} });

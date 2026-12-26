@@ -166,7 +166,7 @@ export function ImportPackButton() {
   const { pick, busy, checking, dialog } = usePackImport();
   return (
     <>
-      <Button variant="outline" className="gap-2 bg-card" onClick={pick} disabled={busy} data-testid="import-pack">
+      <Button variant="secondary" className="gap-2" onClick={pick} disabled={busy} data-testid="import-pack">
         {checking ? <Loader2 aria-hidden className="size-4 animate-spin" /> : <Package aria-hidden className="size-4" />}
         {checking ? t("packs.checking") : t("packs.import")}
       </Button>

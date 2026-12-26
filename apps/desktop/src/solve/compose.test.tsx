@@ -49,7 +49,7 @@ describe("docker-compose import", () => {
     await user.click(await screen.findByRole("menuitem", { name: "Import docker-compose…" }));
     const summary = await screen.findByTestId("compose-summary");
     expect(fake().api.importComposeDialog).toHaveBeenCalled();
-    expect(summary).toHaveTextContent("3 cards and 2 connections");
+    expect(summary).toHaveTextContent("3 parts and 2 connections");
     expect(within(summary).getByTestId("compose-mapped")).toHaveTextContent("2 services recognised by their images");
     expect(within(summary).getByTestId("compose-mapped")).toHaveTextContent("PostgreSQL · SQL Database");
     expect(within(summary).getByTestId("compose-guessed")).toHaveTextContent("1 service drawn as an App Server");

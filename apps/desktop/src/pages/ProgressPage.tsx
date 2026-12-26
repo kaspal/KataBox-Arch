@@ -196,7 +196,7 @@ const LINK = "font-medium underline-offset-4 hover:underline focus-visible:under
 function When({ ms }: { ms: number }) {
   const { i18n } = useTranslation();
   return (
-    <time dateTime={new Date(ms).toISOString()} className="font-mono text-xs text-muted-foreground">
+    <time dateTime={new Date(ms).toISOString()} className="min-w-40 text-right font-mono text-xs text-muted-foreground">
       {when(ms, i18n.language)}
     </time>
   );
@@ -287,8 +287,10 @@ function HistoryTab() {
               {problemTitle(r.problem_id)}
             </Link>
             <span className="flex items-center gap-4">
-              <VerdictChip v={r.verdict as Verdict} />
-              <span className="font-mono text-xs">{t("progress.history.score", { score: r.score })}</span>
+              <span className="min-w-28">
+                <VerdictChip v={r.verdict as Verdict} />
+              </span>
+              <span className="min-w-16 text-right font-mono text-xs">{t("progress.history.score", { score: r.score })}</span>
               <When ms={r.created_at} />
             </span>
           </li>

@@ -97,7 +97,7 @@ function TextField({
           rows={5}
           onChange={(e) => setDraft(e.target.value)}
           onBlur={commit}
-          className="w-full rounded-xl border border-card-line bg-control px-3.5 py-2.5 font-hand text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="w-full rounded-xl border border-card-line bg-control px-3.5 py-2.5 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
         />
       ) : (
         <Input
@@ -613,6 +613,7 @@ function DesignSummary({ registry }: { registry: Registry }) {
   const { t } = useTranslation();
   const doc = useEditor((s) => s.doc);
   const path = useEditor((s) => s.path);
+  const problem = useProblemMode();
   const rename = useEditor((s) => s.rename);
   return (
     <div className="space-y-4" data-testid="inspector-design">
@@ -627,7 +628,7 @@ function DesignSummary({ registry }: { registry: Registry }) {
         <dt className="text-muted-foreground">{t("inspector.count.notes")}</dt>
         <dd className="text-right font-mono">{doc.notes.length}</dd>
       </dl>
-      <p className="break-all text-xs text-muted-foreground">{path ?? t("inspector.notSaved")}</p>
+      {(path || !problem) && <p className="break-all text-xs text-muted-foreground">{path ?? t("inspector.notSaved")}</p>}
       <p className="text-xs text-muted-foreground">{t("inspector.nothingSelected")}</p>
     </div>
   );

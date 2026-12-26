@@ -17,7 +17,7 @@
   },
   "palette": {
     "open": "Search",
-    "placeholder": "Type a command, a page or a component…",
+    "placeholder": "Type a command, a page or a part…",
     "empty": "Nothing matches.",
     "pages": "Pages",
     "file": "File",
@@ -46,7 +46,6 @@
   "common": {
     "cancel": "Cancel",
     "dismiss": "Dismiss",
-    "on": "On",
     "off": "Off",
     "close": "Close"
   },
@@ -120,7 +119,8 @@
     "openShort": "Open",
     "save": "Save",
     "saveAs": "Save as…",
-    "dropHere": "Drop a .kbarch file to open it"
+    "dropHere": "Drop a .kbarch file to open it",
+    "draftKept": "Draft kept"
   },
   "edit": {
     "undo": "Undo",
@@ -131,8 +131,6 @@
     "run": "Run",
     "aiReview": "Review my design",
     "submit": "Submit",
-    "later": "Arrives in {{milestone}}",
-    "submitProblem": "Open a problem to submit a design",
     "judging": "Judging…",
     "more": "More: files and editing",
     "parts_one": "{{count}} part",
@@ -153,7 +151,6 @@
     "noteText": "Note text",
     "notePlaceholder": "Double-click to write…",
     "noteAria": "Note: {{text}}",
-    "edgeLabel": "{{protocol}} connection",
     "minimap": "Minimap",
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
@@ -161,7 +158,7 @@
     "pickFlavour": "Which {{kind}}?",
     "pickProtocol": "Connect with",
     "snap": "Snap to grid",
-    "snapHint": "Cards snap to an 8 px grid. Hold Alt while dragging to place freely.",
+    "snapHint": "Parts snap to an 8 px grid. Hold Alt while dragging to place freely.",
     "statBusy": "{{util}}% busy",
     "statQueued": "{{util}}% busy · {{queue}} queued",
     "statDown": "down",
@@ -169,8 +166,6 @@
     "instances_one": "{{count}} instance",
     "instances_other": "{{count}} instances",
     "edgeAria": "{{protocol}} from {{from}} to {{to}}",
-    "statShortBusy": "{{util}}%",
-    "statShortQueued": "{{util}}% · q{{queue}}",
     "badge": "{{util}}%",
     "badgeHot": "{{util}}% hot",
     "empty": {
@@ -179,24 +174,20 @@
       "client-server": "Client + server",
       "web-db": "Web app + DB",
       "queue-workers": "Queue + workers",
-      "keys": "or press {{slash}} to search components, {{palette}} for anything"
+      "keys": "or press {{slash}} to search parts, {{palette}} for anything"
     },
     "viewToggle": "View",
-    "isoAlt": "The design on the stage: {{count}} components.",
-    "isoEmpty": "Add components in Edit · 2D to watch them here.",
-    "zoomReset": "Reset the view",
-    "isoZoom": "Zoom the stage",
     "alt_one": "The design as a picture: {{count}} part.",
     "alt_other": "The design as a picture: {{count}} parts.",
     "hintFlat": "Drag a part to move it. Pick one on the left to add it.",
-    "hintIso": "The same design from the side. You can still move parts.",
+    "hintIso": "Seen from the side. You can still move parts.",
     "hintFlatOnly": "To resize this or write on the canvas, switch to 2D.",
     "portHint": "Drag to another part to connect them, or click and then pick the part",
     "isoList": "Everything in the design"
   },
   "wiring": {
     "reason": {
-      "self_loop": "A component can't connect to itself.",
+      "self_loop": "A part can't connect to itself.",
       "duplicate_edge": "These two are already connected with every protocol they allow.",
       "into_client": "Clients only start requests; nothing calls into a client.",
       "client_to_data": "A client can't reach a data store directly. Put a service in between.",
@@ -204,7 +195,7 @@
       "data_calls_out": "Data stores answer queries; they don't start calls.",
       "consume_needs_compute": "Messages leave a queue or stream only through a consumer service.",
       "edge_to_data": "Put a service between the edge and the data.",
-      "no_rule": "These components can't be connected."
+      "no_rule": "These parts can't be connected."
     },
     "added": "Connected with {{protocol}}.",
     "keyboard": {
@@ -226,10 +217,9 @@
   },
   "library": {
     "title": "Library",
-    "hint": "drag onto canvas",
     "search": "Find a part",
     "searchLabel": "Search the library",
-    "noMatch": "No component matches.",
+    "noMatch": "No part matches.",
     "meta": "Zones & notes",
     "add": "{{name}}: drag onto the canvas or press Enter to add",
     "quickLook": "About {{name}}",
@@ -237,7 +227,6 @@
     "watchFor": "Watch for:",
     "dragHint": "Drag the item onto the canvas to add it",
     "openInGuide": "Open in Guide",
-    "open": "» open",
     "all": "All",
     "groups": "Kinds of parts",
     "fold": "Fold the library",
@@ -256,12 +245,11 @@
     "cited": "cited",
     "citedHint": "A calibrated default taken from a cited source.",
     "calibrationNote": "Tagged defaults are calibrated figures (see docs/calibration.md). The others are design choices for you to set.",
-    "delete": "Delete",
-    "zoneHint": "Cards inside a zone move with it. Calls between Regions take about 70 ms each way, and between AZs about 1.5 ms.",
+    "zoneHint": "Parts inside a zone move with it. Calls between Regions take about 70 ms each way, and between AZs about 1.5 ms.",
     "protocol": "Protocol",
     "designName": "Design name",
     "count": {
-      "nodes": "Components",
+      "nodes": "Parts",
       "edges": "Connections",
       "zones": "Zones",
       "notes": "Notes"
@@ -272,14 +260,13 @@
     "many_other": "{{count}} items selected",
     "range": "Enter a number from {{min}} to {{max}}.",
     "rangeInt": "Enter a whole number from {{min}} to {{max}}.",
-    "autoscaleHint": "Compute cards inside this frame scale between the minimum and maximum instances, adding instances when utilisation stays above the target.",
+    "autoscaleHint": "Compute parts inside this frame scale between the minimum and maximum instances, adding instances when utilisation stays above the target.",
     "scaling": "Scaling policy",
     "brief": "Brief",
-    "learnMore": "Learn more",
     "tabs": "Side panel",
     "model": "modelling choice",
     "pinned": "set by the problem",
-    "pinnedHint": "This problem fixes your account's limit for this provider; the judge uses this value, whatever the card says.",
+    "pinnedHint": "This problem fixes your account's limit for this provider; the judge uses this value, whatever the part says.",
     "modelHint": "A simulator knob no vendor publishes; the Guide and docs/calibration.md say why this value.",
     "ruleOfThumb": "rule of thumb",
     "ruleOfThumbHint": "A rule of thumb rather than a measured figure.",
@@ -353,7 +340,7 @@
       "high": "High"
     },
     "motion": "Motion",
-    "motionHint": "Full follows your system's reduce-motion. Reduced shows still frames and packet counters; Off also stops every scene.",
+    "motionHint": "Full follows your system's reduce-motion. With the other two, pictures stand still, and a run writes its requests a second on the connections.",
     "motionValue": {
       "system": "Full",
       "reduced": "Reduced",
@@ -381,7 +368,7 @@
       "hover": "On hover",
       "never": "Never"
     },
-    "cardLoad": "Load on cards",
+    "cardLoad": "Load on parts",
     "cardLoadHint": "Bars and busy % while a run plays.",
     "packets": "Packet density",
     "packetsValue": {
@@ -460,7 +447,7 @@
       "clearConfirm": "Delete saved reviews, explanations, follow-up threads and AI interviews? Your key and the token counter stay.",
       "cleared": "AI history cleared.",
       "privacyTitle": "What is sent, and to whom",
-      "privacy": "Only when you press Send: the problem brief, the design (cards, settings and connections; no positions, file names or file paths) and the last results (a hidden test only by name and verdict), to the provider you chose here. Nothing is sent in the background. The AI explains and challenges; it never changes your score.",
+      "privacy": "Only when you press Send: the problem brief, the design (parts, settings and connections; no positions, file names or file paths) and the last results (a hidden test only by name and verdict), to the provider you chose here. Nothing is sent in the background. The AI explains and challenges; it never changes your score.",
       "billing": "Anthropic API use is billed by Anthropic, separately from any Claude subscription.",
       "fake": "Fake AI provider",
       "fakeHint": "Development only: recorded answers, no network"
@@ -930,9 +917,9 @@
       "flushHint": "Everything it holds is thrown away at once."
     },
     "line": {
-      "downFail": "{{name}} is down: {{fails}} of requests fail",
+      "downFail": "{{name}} is down: {{fails}} of requests fail right now",
       "downFine": "{{name}} is down, and requests still get answers",
-      "fails": "{{fails}} of requests fail",
+      "fails": "{{fails}} of requests fail right now",
       "slow": "Slower than the goal",
       "full": "{{name}} is full",
       "hot": "{{name}} is close to its limit",
@@ -944,13 +931,12 @@
       "full": "{{name}} cannot keep up. Waiting in line: {{queue}}. When the line is full, new requests are refused.",
       "hot": "{{name}} is {{util}}% busy. From 85% on, requests start to wait.",
       "cache": "{{name}} answers part of the requests by itself. Those never reach the parts behind it.",
-      "calm": "{{name}} is the busiest part, at {{util}}%. There is room left.",
+      "calm": "{{name}} is the busiest part, at {{util}}%.",
       "idle": "No requests have arrived yet."
     }
   },
   "metrics": {
     "empty": "Run the design to see live metrics.",
-    "p99": "p99 latency",
     "errorRate": "Error rate",
     "lastSecond": "Latency, throughput and errors cover the last simulated second. Cost is per month at this run's average load, at list prices: no free tiers, discounts or data transfer.",
     "busiest": "Busiest parts",
@@ -986,7 +972,7 @@
       "saturated": "{{name}} gives way first: every server busy within {{at}} s of the failing run.",
       "queue_overflow": "{{name}} gives way first: its queue overflows within {{at}} s of the failing run."
     },
-    "latencyOnly": "Latency gives way first (p95 {{p95}} ms) without any card saturating.",
+    "latencyOnly": "Latency gives way first (p95 {{p95}} ms) without any part saturating.",
     "stale": "The design has changed since; find it again.",
     "limits": "Breaking means p95 above 200 ms or more than 1% errors, in 20 s runs of growing traffic.",
     "staleReads": "At that load, {{pct}} of reads are stale."
@@ -1052,7 +1038,7 @@
       "own": "Your design",
       "ownLoads": "Your design, on a normal day",
       "none": "Your design will show here once you start.",
-      "budget": "Budget a month",
+      "budget": "Budget",
       "pieces": "Parts that one good answer uses",
       "start": "Start",
       "keep": "Keep going",
@@ -1067,8 +1053,6 @@
     "estimated": "{{done}} of {{total}} estimated",
     "targets": "Targets",
     "peak": "Peak traffic",
-    "p95": "p95 latency",
-    "p99": "p99 latency",
     "availability": "Availability",
     "budget": "Budget",
     "traffic": "Traffic",
@@ -1143,8 +1127,7 @@
     "referenceFaint": "Reference: faint"
   },
   "player": {
-    "stepOf": "step {{n}} of {{total}}",
-    "stepTitle": "Step {{n}} · {{title}}",
+    "stepOf": "Step {{n}} of {{total}}",
     "previous": "Previous",
     "nextTo": "Next: {{title}}",
     "end": "The end",
@@ -1203,7 +1186,7 @@
   "guide": {
     "title": "Component Guide",
     "subtitle": "What each part does, and when to reach for it. {{read}} of {{total}} read.",
-    "search": "Search: cache, fan-out, replication",
+    "search": "Search the Guide",
     "searchLabel": "Search the Guide",
     "startHere": "Start with these six",
     "startHereBody": "Almost every design uses them. Follow one request through all of them.",
@@ -1218,14 +1201,13 @@
     "skipWhen": "Skip it when",
     "inSimulator": "In the simulator",
     "value": "Value",
-    "simNote": "Every number here is the simulator's own default for that product; the Inspector can change it on a card.",
+    "simNote": "Every number here is the simulator's own default for that product; the Inspector can change it on a part.",
     "pitfalls": "Common pitfalls",
     "fix": "Fix:",
     "seenIn": "Seen in:",
     "tradeoffs": "Trade-offs",
     "gains": "What you gain",
     "costs": "What you pay",
-    "flavoursCompared": "The products compared",
     "practice": "Practice it",
     "worksWith": "Works with",
     "interviewTip": "Interview tip",
@@ -1279,8 +1261,8 @@
     "problem": "The problem",
     "howItWorks": "How it works",
     "template": "The template",
-    "templateHint": "Insert into the Sandbox adds these cards to the design you are editing, in the middle of the view; one undo removes them.",
-    "builtFrom": "Built from"
+    "builtFrom": "Built from",
+    "templateHint": "Insert into the Sandbox adds these parts to the design you are editing. One undo takes them back."
   },
   "decide": {
     "title": "Which one do I need?",
@@ -1356,6 +1338,8 @@
     "none": "No replays yet",
     "noneBody": "Replays arrive with the content.",
     "whatHappened": "What happened",
+    "all": "Read it all",
+    "less": "Show less",
     "lesson": "The lesson:",
     "fixIt": "Fix it",
     "drill": "Outage replay",
@@ -1494,15 +1478,15 @@
   "compose": {
     "import": "Import docker-compose…",
     "title": "Imported from docker-compose",
-    "summary": "{{cards}} cards and {{edges}} connections. Check the guesses below, then save the design.",
+    "summary": "{{cards}} parts and {{edges}} connections. Check the guesses below, then save the design.",
     "mapped_one": "{{count}} service recognised by its image",
     "mapped_other": "{{count}} services recognised by their images",
     "guessed_one": "{{count}} service drawn as an App Server",
     "guessed_other": "{{count}} services drawn as App Servers",
     "guessedHint": "Their images aren't ones the import knows, so they became App Servers. Change the kind in the Inspector if one is something else.",
     "noImage": "built from source",
-    "clamped_one": "{{count}} service had more replicas than a card allows (64)",
-    "clamped_other": "{{count}} services had more replicas than a card allows (64)",
+    "clamped_one": "{{count}} service had more replicas than a part allows (64)",
+    "clamped_other": "{{count}} services had more replicas than a part allows (64)",
     "skipped_one": "{{count}} dependency not drawn",
     "skipped_other": "{{count}} dependencies not drawn",
     "unknownService": "No service with that name is in the file.",
@@ -1587,7 +1571,7 @@
       "of": "of {{total}}",
       "body": "Every problem you solve puts up a building. Harder ones are taller. Orange ones are due again.",
       "more": "Solve one more",
-      "list": "The same as a list",
+      "list": "Show it as a list",
       "built": "solved",
       "due": "solved, due again",
       "empty": "not solved yet"
@@ -1614,7 +1598,7 @@
     "captionEs": "Caption (Spanish)",
     "problem": "Problem",
     "stepList": "Recorded steps",
-    "empty": "No steps yet. Set up the canvas, select the cards to focus, pick the traffic, then record a step.",
+    "empty": "No steps yet. Set up the canvas, select the parts to focus, pick the traffic, then record a step.",
     "untitled": "Untitled step",
     "record": "Record step",
     "export": "Export lesson",
@@ -1627,7 +1611,7 @@
     "useMeasured": "Use measured",
     "useBefore": "Before: use {{v}}",
     "snapshot": "Snapshot file",
-    "focus": "Focus cards",
+    "focus": "Focus parts",
     "focusNone": "none (nothing dims)",
     "useSelection": "Use selection",
     "test": "Test",
@@ -1736,7 +1720,7 @@
       "random": "Random AI interview",
       "classicInstead": "Classic interview instead",
       "startTitle": "A 45-minute mock interview",
-      "startIntro": "The interviewer asks one question at a time in a chat beside the canvas, sees your design each time you answer, and can point at cards. At the end you submit for the judge's score, and the AI writes a debrief next to it.",
+      "startIntro": "The interviewer asks one question at a time in a chat beside the canvas, sees your design each time you answer, and can point at parts. At the end you submit for the judge's score, and the AI writes a debrief next to it.",
       "startRules": "Up to 40 questions. You can pause at any time; pauses are noted in the debrief.",
       "sentEachTurn": "Each answer sends the problem brief, your design (no positions or file names) and the conversation so far to {{provider}} ({{model}}), only when you press Send.",
       "start": "Start the AI interview",
@@ -1826,9 +1810,6 @@
     "download": "Download .kbarch",
     "light": "Light theme",
     "dark": "Dark theme",
-    "view": "View",
-    "cards_one": "{{count}} card",
-    "cards_other": "{{count}} cards",
     "error": {
       "not_a_link": "This address doesn't hold a design.",
       "bad_version": "This link was made by a newer KataBox Arch; open it there, or ask for the .kbarch file.",
@@ -1837,7 +1818,7 @@
       "invalid_file": "This link doesn't hold a valid design.",
       "newer_file_schema": "This design was saved by a newer KataBox Arch.",
       "invalid_design": "This design has problems the simulator can't run.",
-      "too_many_nodes": "This design has more than 150 cards, more than a link may carry."
+      "too_many_nodes": "This design has more than 150 parts, more than a link may carry."
     },
     "shared": "Shared design",
     "edit": "Edit",
@@ -1848,9 +1829,9 @@
     "p95": "p95 {{got}}, over the {{limit}} limit",
     "p99": "p99 {{got}}, over the {{limit}} limit",
     "errors": "{{got}} of requests failed, over the {{limit}} limit",
-    "availability": "available {{got}} of the time, under {{limit}}",
+    "availability": "Available {{got}} of the time, the goal is {{limit}}",
     "lost": "{{got}} messages lost",
-    "show": "Show the moment ({{at}} s)",
+    "show": "Watch it from {{at}} s",
     "compareTitle": "Compared with your previous run",
     "before": "Previous run",
     "after": "This run",
@@ -1942,7 +1923,7 @@
       "undo": "Undo (on the canvas)",
       "redo": "Redo (also Ctrl Shift Z)",
       "librarySearch": "Search the library (empty canvas)",
-      "connect": "Connect the selected card (then arrows or Tab, Enter, Esc)",
+      "connect": "Connect the selected part (then arrows or Tab, Enter, Esc)",
       "delete": "Delete the selection (also Backspace)",
       "lessonSteps": "Previous or next step in a lesson"
     },
@@ -1993,7 +1974,7 @@
     "design": "The design",
     "diagram2d": "The design (2D)",
     "diagramIso": "The design (isometric)",
-    "cardsIntro": "Every card, what it costs a month and how busy it was on “{{run}}”:",
+    "cardsIntro": "Every part, what it costs a month and how busy it was on “{{run}}”:",
     "total": "Total: {{cost}} a month.",
     "results": "Measured results",
     "hidden": "hidden",
@@ -2007,12 +1988,12 @@
     "reference": "The reference design: {{cost}} a month, p95 {{p95}} ms.",
     "naive": "The naive design: {{cost}} a month, p95 {{p95}} ms.",
     "risks": "Open risks",
-    "noRisks": "None found: every test passes, no card is over 80% busy, and nothing stands alone.",
+    "noRisks": "None found: every test passes, no part is over 80% busy, and nothing stands alone.",
     "footer": "Numbers measured by the KataBox Arch simulator: a teaching model, not a benchmark or a vendor quote.",
     "col": {
       "goal": "Goal",
       "target": "Target",
-      "card": "Card",
+      "card": "Part",
       "product": "Product",
       "instances": "Instances",
       "cost": "Cost a month",
@@ -2072,7 +2053,8 @@
     "hopAsync": "{{from}} → {{to}} (no one waits): {{net}} on the network",
     "at": "{{ms}} at {{card}}",
     "none": "No {{type}} request succeeded in this run, so there is no path to show.",
-    "legend": "Orange goes out, with the time it spent on the network. Blue dots are the answer coming back. Green is a message: nobody waits for it. The thick bar is the time the part itself needed, waiting included.",
+    "legend": "Orange goes out, with the time it spent on the network. Blue dots are the answer coming back. The thick bar is the time the part itself needed, waiting included.",
+    "legendAsync": "Green is a message: nobody waits for it.",
     "sandboxRead": "Read",
     "sandboxWrite": "Write",
     "explainStep": "Explain step"
@@ -2105,7 +2087,7 @@
     "eyebrow": "Write a problem",
     "title": "Your problems",
     "write": "Write your own",
-    "intro": "Write a problem of your own: the brief, the numbers, the traffic and the tests, picked from presets the simulator understands. Verify checks it like a built-in problem (the reference passes every test on 20 seeds, the naive design fails a hidden one), and Export packs it as a .kbpack anyone can install from Settings → Content packs.",
+    "intro": "Write a problem of your own: the brief, the numbers, the traffic and the tests, picked from presets the simulator understands. Verify checks it like a built-in problem (the reference passes every test on 20 seeds, the naive design fails a hidden one), and Export packs it as a .kbpack anyone can install from Settings → Problem packs.",
     "new": {
       "title": "New problem",
       "name": "Name",
@@ -2117,7 +2099,7 @@
     },
     "empty": {
       "title": "No problems yet",
-      "body": "Give your first problem a name above. It's kept in the app's data folder until you export it."
+      "body": "Give your first problem a name. It's kept in the app's data folder until you export it."
     },
     "drafts": "Drafts",
     "pick": "Pick {{title}} for the pack",
@@ -2203,7 +2185,7 @@
       "nameEs": "Test (Spanish)",
       "kind": "Kind",
       "x": "Traffic ×",
-      "cardKind": "Card kind (e.g. sql)",
+      "cardKind": "Part kind (e.g. sql)",
       "addMs": "Extra latency (ms)",
       "forS": "For (seconds)",
       "hidden": "Hidden",
@@ -2213,8 +2195,8 @@
     "testKind": {
       "normal": "Normal traffic",
       "spike": "Traffic spike",
-      "kill": "A card dies",
-      "slow": "A card slows down",
+      "kill": "A part dies",
+      "slow": "A part slows down",
       "region_lost": "A region is lost"
     },
     "designs": {
@@ -2223,16 +2205,16 @@
       "reference": "Reference design",
       "naive": "Naive design",
       "none": "Not picked yet",
-      "cards_one": "{{count}} card",
-      "cards_other": "{{count}} cards",
+      "cards_one": "{{count}} part",
+      "cards_other": "{{count}} parts",
       "pick": "Pick {{name}}…",
-      "canvas_one": "Use the canvas ({{count}} card)",
-      "canvas_other": "Use the canvas ({{count}} cards)"
+      "canvas_one": "Use the canvas ({{count}} part)",
+      "canvas_other": "Use the canvas ({{count}} parts)"
     },
     "export": {
       "title_one": "Export {{count}} problem as a pack",
       "title_other": "Export {{count}} problems as a pack",
-      "body": "Each problem is checked again before it's packed. Anyone can install the .kbpack from Settings → Content packs.",
+      "body": "Each problem is checked again before it's packed. Anyone can install the .kbpack from Settings → Problem packs.",
       "id": "Pack id",
       "name": "Pack name",
       "author": "Author",
@@ -2336,7 +2318,7 @@
     "errorsChart": "Error rate (%)",
     "p95Chart": "p95 latency (ms)",
     "requestsChart": "Requests per second",
-    "cards": "Busiest card of each kind",
+    "cards": "Busiest part of each kind",
     "busy": "{{pct}}% busy",
     "down": "Down",
     "alerts": "Alerts",
@@ -2408,7 +2390,7 @@
     "strongerModel": "If it keeps happening, try a stronger model in Settings → AI.",
     "openSettings": "Open Settings → AI",
     "showCard": "Show {{name}} on the canvas",
-    "removedCard": "Removed card",
+    "removedCard": "Removed part",
     "showAll": "Show all",
     "guideEntry": "Component Guide entry",
     "guidePitfall": "Component Guide, pitfall {{n}}",
@@ -2485,7 +2467,6 @@
       "stale": "The design changed since the review: review again to ask about the current design."
     },
     "explain": {
-      "button": "Explain",
       "title": "Explain my design",
       "label": "AI explanation",
       "intro": "An AI walks through how requests move through this design, step by step, and what happens at peak. It works without a run; with one, it uses the run's numbers. You see exactly what is sent before anything goes.",

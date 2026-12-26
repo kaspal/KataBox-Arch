@@ -29,6 +29,16 @@ export function ConceptStage({ story, label, onTry, onSeen }: { story: Story; la
     done.current = true;
     onSeen();
   }, [index, story.steps.length, onSeen]);
+  // Left and right go through the states, as in a lesson.
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key], el = e.target as HTMLElement | null;
+      if (!by || e.ctrlKey || e.metaKey || e.altKey || el?.closest?.("input, textarea, select, [role=dialog], [role=menu], [role=tablist]")) return;
+      setIndex((i) => Math.min(story.steps.length - 1, Math.max(0, i + by)));
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [story.steps.length]);
   return (
     <section className="panel @container relative h-[31.25rem] min-[2200px]:h-[42rem] overflow-hidden bg-canvas [@media(max-height:760px)]:h-[27rem]" aria-label={label} data-testid="concept-player">
       {design && <StepPicture design={design} step={step} label={title(step)} view={view} pad={STAGE_PAD} className="absolute inset-0" />}

@@ -10,6 +10,7 @@ import { UNIT } from "@/flow/camera";
 import { GRID, isTyping, snapTo, type Hands } from "@/solve/canvas/shared";
 import { statOf } from "@/solve/canvas/StatText";
 import { useLoads } from "@/solve/canvas/loads";
+import { useProblemMode } from "@/solve/problem/context";
 import { useEditor } from "@/solve/store";
 
 export type Connect = { from: string; target: string | null };
@@ -45,7 +46,9 @@ export function IsoHands({ flow, snapping, names, connect, blocked, setConnect, 
 
   // The part whose port shows: the one being wired, pointed at, or the only one selected.
   const only = selection.length === 1 && doc.nodes.some((n) => n.id === selection[0]) ? selection[0]! : null;
-  const portOf = connect?.from ?? (over?.type === "part" ? over.id : (near ?? only));
+  // Nobody wires during a replay.
+  const replaying = !!useProblemMode()?.results;
+  const portOf = replaying ? null : connect?.from ?? (over?.type === "part" ? over.id : (near ?? only));
 
   /** Whatever stands beside a part follows the picture. */
   const follow = useCallback(() => {
@@ -84,6 +87,7 @@ export function IsoHands({ flow, snapping, names, connect, blocked, setConnect, 
       },
       zoomBy: (f) => flow?.zoomBy(f),
       fit: (ids, animate = true) => flow?.fit(animate, ids),
+      refit: () => flow?.refit(),
     });
     return () => onReady(null);
   }, [flow, local, onReady]);
@@ -124,7 +128,8 @@ export function IsoHands({ flow, snapping, names, connect, blocked, setConnect, 
   const down = (e: React.PointerEvent) => {
     if ((e.button !== 0 && e.button !== 1) || !flow) return;
     const p = local({ x: e.clientX, y: e.clientY }), hit = flow.hit(p.x, p.y), f = flow.floorAt(p.x, p.y);
-    pane.current?.closest<HTMLElement>("[data-testid=canvas]")?.focus({ preventScroll: true });
+    // The keys (arrows, Escape) are heard here.
+    pane.current?.focus({ preventScroll: true });
     pane.current?.setPointerCapture?.(e.pointerId);
     press.current = { mode: "press", id: e.pointerId, at: p, last: p, hit: e.button === 1 ? null : hit, add: e.shiftKey || e.ctrlKey || e.metaKey, from: { x: f[0], y: f[1] }, items: [] };
   };
@@ -214,7 +219,7 @@ export function IsoHands({ flow, snapping, names, connect, blocked, setConnect, 
       if (!s.selection.length) return;
       e.preventDefault();
       s.removeItems(s.selection);
-      pane.current?.closest<HTMLElement>("[data-testid=canvas]")?.focus({ preventScroll: true });
+      pane.current?.focus({ preventScroll: true });
     };
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
@@ -240,7 +245,7 @@ export function IsoHands({ flow, snapping, names, connect, blocked, setConnect, 
   const cursor = connect ? "crosshair" : over && (over.type !== "zone" || over.grip) ? (over.type === "wire" ? "pointer" : "grab") : "default";
   return (
     <div className="absolute inset-0 overflow-hidden" onKeyDown={onKeyDown} data-testid="iso-hands">
-      <div ref={pane} className="absolute inset-0 touch-none active:cursor-grabbing" style={{ cursor }} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onPointerLeave={(e) => !press.current && !connect && e.relatedTarget !== port.current && point(null)} data-testid="iso-pane" />
+      <div ref={pane} tabIndex={-1} className="absolute inset-0 touch-none outline-none active:cursor-grabbing" style={{ cursor }} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onPointerLeave={(e) => !press.current && !connect && e.relatedTarget !== port.current && point(null)} data-testid="iso-pane" />
       {connect && (
         <svg aria-hidden className="pointer-events-none absolute inset-0 size-full">
           <line ref={line} stroke={blocked ? "var(--destructive)" : "var(--primary)"} strokeWidth={3} strokeLinecap="round" strokeDasharray={blocked ? "3 8" : "10 7"} />

@@ -47,6 +47,9 @@ export function rectAt(body: Rect, b: TextBlock, side: Side, gap: number): Rect 
   }
 }
 
+/** The gap between two boxes, 0 when they touch. */
+const apart = (a: Rect, b: Rect) => Math.hypot(Math.max(0, a.x - b.x - b.w, b.x - a.x - a.w), Math.max(0, a.y - b.y - b.h, b.y - a.y - a.h));
+
 /** `scale` is the text's size on screen: costs are in px of full-size text. */
 export function placeLabels(items: readonly LabelItem[], wires: readonly (readonly Pt[])[], taken: readonly Rect[], scale: number, sides: readonly Side[] = SIDES): Map<string, Placed> {
   const out = new Map<string, Placed>();
@@ -67,6 +70,9 @@ export function placeLabels(items: readonly LabelItem[], wires: readonly (readon
     for (const o of items) if ((o.id !== it.id || diagonal(side)) && meet(r, o.body)) hard += overlap(r, o.body) * area;
     for (const t of taken) if (meet(r, t)) hard += overlap(r, t) * area;
     for (const [id, p] of out) if (id !== it.id && p.shown && meet(r, p.rect, 1.5 * scale)) hard += (overlap(r, p.rect) + 2 * scale) * area;
+    // Closer to another part than to its own, a name reads as the other one's.
+    const own = apart(r, it.body);
+    if (items.some((o) => o.id !== it.id && apart(r, o.body) < own + 2 * scale)) c += 22;
     let wire = 0;
     for (const s of segs) if (s.x1 > r.x && s.x0 < r.x + r.w && s.y1 > r.y && s.y0 < r.y + r.h) wire += lengthInside(s.a, s.b, r);
     c += wire * unit * 1.1;

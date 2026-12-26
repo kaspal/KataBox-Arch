@@ -17,7 +17,7 @@ import { contentLang, pick } from "@/lib/lang";
 export const PRESETS: SandboxPreset[] = ["normal", "spike", "kill_node"];
 
 /** Announces the run's state to screen readers (M7.1); silent while idle. */
-function RunAnnouncer() {
+export function RunAnnouncer() {
   const { t } = useTranslation();
   const status = useRun((s) => s.status);
   return (
@@ -71,7 +71,7 @@ function RunControlsInner() {
             void restart();
           }}
         >
-          <SelectTrigger className="w-44" aria-label={t("run.test")}>
+          <SelectTrigger className="w-fit min-w-36 max-w-60" aria-label={t("run.test")}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -89,7 +89,7 @@ function RunControlsInner() {
             run.setPreset(v as SandboxPreset);
             void restart();
           }}>
-          <SelectTrigger className="w-40" aria-label={t("run.preset")}>
+          <SelectTrigger className="w-fit min-w-36 max-w-60" aria-label={t("run.preset")}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

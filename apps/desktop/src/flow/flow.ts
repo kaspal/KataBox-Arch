@@ -322,7 +322,7 @@ export class Flow {
   /** Tell the traffic about the wires. */
   private feed() {
     const len = (id: string) => this.wires.get(id)?.now.len ?? 0;
-    this.live.setWires(this.wireOrder.map(len), this.wireOrder.map((id) => this.wires.get(id)?.w.kind ?? "request"));
+    this.live.setWires(this.wireOrder.map(len), this.wireOrder.map((id) => this.wires.get(id)?.w.kind ?? "request"), this.wireOrder.map((id) => [this.wires.get(id)?.w.from ?? "", this.wires.get(id)?.w.to ?? ""]));
     const fan = new Map<string, number>();
     for (const w of this.d.wires) fan.set(w.from, (fan.get(w.from) ?? 0) + 1);
     this.calm.wires = this.d.wires.map((w) => ({ len: len(w.id), kind: w.kind, rate: w.dim ? 0 : w.rate ?? 1, fan: fan.get(w.from)!, refused: w.refused }));
@@ -364,9 +364,10 @@ export class Flow {
       this.labelKey = "";
     }
     if (had !== (loads !== null)) {
-      // Names grow by a line for the load: frame the picture again, unless someone moved it.
+      // Names grow by a line for the load: frame the picture again, unless someone moved it or
+      // changed the design since.
       this.blocks.clear();
-      if (!this.handled && !this.external && !this.frozen) this.fit(true);
+      if ((!this.handled || (loads && this.framed === this.d.parts)) && !this.external && !this.frozen) this.fit(true);
     }
     this.kick();
   }
@@ -513,7 +514,7 @@ export class Flow {
     this.v = v;
     for (let round = 0; round < 3; round++) {
       cam.set(v, this.spread, frame, frame, [0, 0]);
-      const placed = this.place(cam, this.textScaleAt(frame.k), new Set()), more = items.map((e, i) => {
+      const placed = this.place(cam, this.textScaleAt(frame.k), this.pinnedNow()), more = items.map((e, i) => {
         const p = i < parts.length ? placed.get(parts[i]!.id) : undefined;
         if (!p?.shown) return e;
         const x = frame.ox + e.X * frame.k, y = frame.oy + e.Y * frame.k, r = p.rect, over = (d: number, u: number) => Math.max(0, d - u * frame.k) + 3;
@@ -531,6 +532,10 @@ export class Flow {
     }
     this.v = was;
     return frame;
+  }
+  /** What floats over the picture changed its height: frame the design again if it was shown whole. */
+  refit() {
+    if (this.framed === this.d.parts && !this.frozen) this.fit(true);
   }
   /** Move the picture under the hand (screen px). */
   panBy(dx: number, dy: number) {
@@ -1019,7 +1024,7 @@ export class Flow {
       this.now,
       this.reduced || this.source === "none" || (this.source === "live" && !this.playing && !this.loads),
     );
-    if ((l.p.copies ?? 1) > 4) {
+    if (this.o.names && (l.p.copies ?? 1) > 4) {
       const b = this.cam.bodyBox(l.x, l.y, l.p.kind, l.state === "dead", copies), s = clamp(this.cam.k * 0.29, 8, 13);
       this.paint.pill(b.x + b.w - s * 0.3, b.y + s * 0.8, `×${l.p.copies}`, s, this.theme.pill, this.theme.ink, l.a, this.theme.muted);
     }
@@ -1091,6 +1096,20 @@ export class Flow {
       const b = this.bodyForText(this.parts.get(id)!);
       this.offsets.set(id, [(p.rect.x - b.x - b.w / 2) / S, (p.rect.y - b.y - b.h / 2) / S, S]);
     }
+    if (steady) this.makeRoom();
+  }
+  private roomFor: { parts: Diagram["parts"]; states: string } | null = null;
+  /** A part in trouble gets more words, and its name may move to another side. When a name then
+   * leaves the picture's room, frame the picture again: once for each such change. */
+  private makeRoom() {
+    if (this.handled || this.external || this.frozen || this.framed !== this.d.parts) return;
+    const parts = this.d.parts, states = [...this.parts.values()].map((l) => l.state).join();
+    if (this.roomFor?.parts === parts && this.roomFor.states === states) return;
+    const pad = typeof this.o.pad === "function" ? this.o.pad(this.W, this.H) : this.o.pad, out = 6;
+    const spills = [...this.placed.values()].some(({ shown, rect: r }) => shown && (r.y < pad[0] - out || r.x + r.w > this.W - pad[1] + out || r.y + r.h > this.H - pad[2] + out || r.x < pad[3] - out));
+    if (!spills) return;
+    this.roomFor = { parts, states };
+    this.fit(true);
   }
   private lookedAt = 0;
   private place(cam: Camera, S: number, pinned: ReadonlySet<string>) {
@@ -1140,11 +1159,11 @@ export class Flow {
         paint.text(waiting || l.p.sub!, x, y - 0.5 * S, 11.5 * S, waiting ? 600 : 500, "sans", waiting ? t.tone.j : t.muted, align, alpha);
         y += 14.5 * S;
       }
-      if (load && this.o.loads && l.state !== "dead") this.loadRow(l.load, x, y, S, align, alpha, b.bar);
+      if (load && this.o.loads && l.state !== "dead") this.loadRow(l.load, load.util, x, y, S, align, alpha, b.bar);
     }
   }
-  private loadRow(load: number, x: number, y: number, S: number, align: "center" | "left" | "right", alpha: number, bar: boolean) {
-    const { g, theme: t } = this, w = bar ? 46 * S : -6 * S, h = 5 * S, percent = Math.round(load * 100), words = this.words.load(percent, percent >= HOT * 100), whole = w + 6 * S + this.paint.width(words, `700 11px ${MONO_FONT}`) * S, left = align === "center" ? x - whole / 2 : align === "right" ? x - whole : x, f = t.fam[load >= HOT ? "red" : load >= BUSY ? "yellow" : "green"];
+  private loadRow(load: number, said: number, x: number, y: number, S: number, align: "center" | "left" | "right", alpha: number, bar: boolean) {
+    const { g, theme: t } = this, w = bar ? 46 * S : -6 * S, h = 5 * S, percent = Math.round(said), words = this.words.load(percent, percent >= HOT * 100), whole = w + 6 * S + this.paint.width(words, `700 11px ${MONO_FONT}`) * S, left = align === "center" ? x - whole / 2 : align === "right" ? x - whole : x, f = t.fam[load >= HOT ? "red" : load >= BUSY ? "yellow" : "green"];
     g.globalAlpha = alpha * 0.8;
     g.fillStyle = css(t.bg);
     g.beginPath();
@@ -1257,14 +1276,18 @@ export class Flow {
     const x = this.external ? b.x + b.w / 2 : clamp(b.x + b.w / 2, w / 2 + 4, Math.max(w / 2 + 4, this.W - w / 2 - 4)), y = b.y - h / 2 - 5 * S;
     return { x, y, size, rect: { x: x - w / 2, y: y - h / 2, w, h } };
   }
+  /** A picture without names has no zone names either. */
+  private zoneNames() {
+    return this.o.names ? (this.d.zones ?? []) : [];
+  }
   private tagRects(cam = this.cam): Rect[] {
-    return this.o.tags ? [...this.allTags().flatMap((t) => this.tagPlace(t, cam)?.rect ?? []), ...(this.d.zones ?? []).map((z) => this.zoneTag(z, cam).rect)] : [];
+    return this.o.tags ? [...this.allTags().flatMap((t) => this.tagPlace(t, cam)?.rect ?? []), ...this.zoneNames().map((z) => this.zoneTag(z, cam).rect)] : [];
   }
   private tagsOn() {
     const { theme: t } = this, tone: Record<TagTone, readonly [RGB, RGB]> = { info: [t.tone.n, t.onTone], note: [t.tone.j, t.onTone], good: [t.dark ? t.fam.green[t.name === "blueprint" ? 3 : 1] : t.fam.green[3], t.onTone], bad: [t.dark ? t.fam.red[t.name === "blueprint" ? 3 : 1] : t.fam.red[3], t.onTone] };
     if (t.hc) for (const k of ["good", "bad"] as const) tone[k] = [t.fam[k === "good" ? "green" : "red"][1], t.label];
     if (this.textScale < 0.42) return;
-    for (const z of this.d.zones ?? []) {
+    for (const z of this.zoneNames()) {
       const p = this.zoneTag(z, this.cam);
       this.paint.pill(p.x, p.y, p.text, p.size, t.pill, t.ink, z.dim ? 0.45 : 1, t.muted);
     }
