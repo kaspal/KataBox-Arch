@@ -23,7 +23,7 @@ pub mod history;
 pub mod interview;
 pub mod kbarch;
 pub mod lessons;
-mod links;
+pub mod links;
 pub mod live;
 pub mod outages;
 pub mod packs;
