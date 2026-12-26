@@ -339,7 +339,7 @@
       "high": "Alto"
     },
     "motion": "Movimiento",
-    "motionHint": "Completo sigue el ajuste de movimiento reducido del sistema. Reducido muestra fotogramas fijos y contadores de paquetes; Desactivado además detiene todas las escenas.",
+    "motionHint": "Completo sigue el ajuste de movimiento reducido del sistema. Con los otros dos, todas las imágenes se quedan quietas.",
     "motionValue": {
       "system": "Completo",
       "reduced": "Reducido",
@@ -2082,7 +2082,7 @@
     "eyebrow": "Escribe un problema",
     "title": "Tus problemas",
     "write": "Escribe el tuyo",
-    "intro": "Escribe un problema propio: el enunciado, las cifras, el tráfico y las pruebas, elegidos de opciones que el simulador entiende. Verificar lo comprueba como un problema incluido (la referencia pasa todas las pruebas en 20 semillas y el diseño ingenuo falla una oculta), y Exportar lo empaqueta como un .kbpack que cualquiera puede instalar desde Ajustes → Paquetes de contenido.",
+    "intro": "Escribe un problema propio: el enunciado, las cifras, el tráfico y las pruebas, elegidos de opciones que el simulador entiende. Verificar lo comprueba como un problema incluido (la referencia pasa todas las pruebas en 20 semillas y el diseño ingenuo falla una oculta), y Exportar lo empaqueta como un .kbpack que cualquiera puede instalar desde Ajustes → Paquetes de problemas.",
     "new": {
       "title": "Problema nuevo",
       "name": "Nombre",
@@ -2094,7 +2094,7 @@
     },
     "empty": {
       "title": "Aún no hay problemas",
-      "body": "Ponle nombre a tu primer problema arriba. Se guarda en la carpeta de datos de la app hasta que lo exportes."
+      "body": "Ponle nombre a tu primer problema. Se guarda en la carpeta de datos de la app hasta que lo exportes."
     },
     "drafts": "Borradores",
     "pick": "Elegir {{title}} para el paquete",
@@ -2209,7 +2209,7 @@
     "export": {
       "title_one": "Exportar {{count}} problema como paquete",
       "title_other": "Exportar {{count}} problemas como paquete",
-      "body": "Cada problema se vuelve a comprobar antes de empaquetarlo. Cualquiera puede instalar el .kbpack desde Ajustes → Paquetes de contenido.",
+      "body": "Cada problema se vuelve a comprobar antes de empaquetarlo. Cualquiera puede instalar el .kbpack desde Ajustes → Paquetes de problemas.",
       "id": "Id del paquete",
       "name": "Nombre del paquete",
       "author": "Autor",

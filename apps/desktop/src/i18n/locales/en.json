@@ -339,7 +339,7 @@
       "high": "High"
     },
     "motion": "Motion",
-    "motionHint": "Full follows your system's reduce-motion. Reduced shows still frames and packet counters; Off also stops every scene.",
+    "motionHint": "Full follows your system's reduce-motion. With the other two, every picture stands still.",
     "motionValue": {
       "system": "Full",
       "reduced": "Reduced",
@@ -2082,7 +2082,7 @@
     "eyebrow": "Write a problem",
     "title": "Your problems",
     "write": "Write your own",
-    "intro": "Write a problem of your own: the brief, the numbers, the traffic and the tests, picked from presets the simulator understands. Verify checks it like a built-in problem (the reference passes every test on 20 seeds, the naive design fails a hidden one), and Export packs it as a .kbpack anyone can install from Settings → Content packs.",
+    "intro": "Write a problem of your own: the brief, the numbers, the traffic and the tests, picked from presets the simulator understands. Verify checks it like a built-in problem (the reference passes every test on 20 seeds, the naive design fails a hidden one), and Export packs it as a .kbpack anyone can install from Settings → Problem packs.",
     "new": {
       "title": "New problem",
       "name": "Name",
@@ -2094,7 +2094,7 @@
     },
     "empty": {
       "title": "No problems yet",
-      "body": "Give your first problem a name above. It's kept in the app's data folder until you export it."
+      "body": "Give your first problem a name. It's kept in the app's data folder until you export it."
     },
     "drafts": "Drafts",
     "pick": "Pick {{title}} for the pack",
@@ -2209,7 +2209,7 @@
     "export": {
       "title_one": "Export {{count}} problem as a pack",
       "title_other": "Export {{count}} problems as a pack",
-      "body": "Each problem is checked again before it's packed. Anyone can install the .kbpack from Settings → Content packs.",
+      "body": "Each problem is checked again before it's packed. Anyone can install the .kbpack from Settings → Problem packs.",
       "id": "Pack id",
       "name": "Pack name",
       "author": "Author",

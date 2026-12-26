@@ -85,6 +85,11 @@ function TestRow({ test, playing, onReplay, onExport }: { test: TestResult; play
         <span className="min-w-0 flex-1">
           <span className="block leading-snug font-semibold">{testName(test)}</span>
           <span className="block text-[13px] leading-snug text-muted-foreground">{t(test.hidden ? "results.wasHidden" : "results.wasSeen")}</span>
+          {!ok && !playing && valid && (
+            <span className="block text-[13px] leading-snug text-destructive" data-testid="broke">
+              {brokenLimits(t, i18n.language, test)[0] ?? t(`results.verdict.${test.verdict}`)}
+            </span>
+          )}
         </span>
         {valid && <span className={cn("shrink-0 font-mono text-sm font-bold whitespace-nowrap", ok ? "text-green" : "text-destructive")}>{failing ? t("results.failShare", { pct: short.format(test.error_rate) }) : formatMs(i18n.language, test.p95_ms)}</span>}
       </button>

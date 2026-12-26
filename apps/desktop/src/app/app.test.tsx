@@ -95,6 +95,14 @@ describe("library", () => {
     expect(screen.getByText("No component matches.")).toBeInTheDocument();
   });
 
+  it("a double click on a zone adds one zone, not two", async () => {
+    const { user } = renderApp("/sandbox");
+    await screen.findByTestId("library");
+    const zones = useEditor.getState().doc.groups.length;
+    await user.dblClick(screen.getAllByTestId("library-row").find((r) => r.dataset.kind === "region")!);
+    await waitFor(() => expect(useEditor.getState().doc.groups).toHaveLength(zones + 1));
+  });
+
   it("shows every part, or one category at a time; a search looks everywhere", async () => {
     const { user } = renderApp("/sandbox");
     const chip = await screen.findByRole("button", { name: "Clients & Edge" });

@@ -339,7 +339,7 @@
       "high": "Alto"
     },
     "motion": "Movimento",
-    "motionHint": "Completo segue a opção de reduzir movimento do seu sistema. Reduzido mostra quadros estáticos e contadores de pacotes; Desligado também para todas as cenas.",
+    "motionHint": "Completo segue a opção de reduzir movimento do seu sistema. Com os outros dois, todas as imagens ficam paradas.",
     "motionValue": {
       "system": "Completo",
       "reduced": "Reduzido",
@@ -2082,7 +2082,7 @@
     "eyebrow": "Escreva um problema",
     "title": "Seus problemas",
     "write": "Escreva o seu",
-    "intro": "Escreva um problema seu: o enunciado, os números, o tráfego e os testes, escolhidos entre opções que o simulador entende. Verificar o confere como um problema incluído (a referência passa em todos os testes em 20 sementes e o design ingênuo falha em um oculto), e Exportar o empacota como um .kbpack que qualquer pessoa pode instalar em Configurações → Pacotes de conteúdo.",
+    "intro": "Escreva um problema seu: o enunciado, os números, o tráfego e os testes, escolhidos entre opções que o simulador entende. Verificar o confere como um problema incluído (a referência passa em todos os testes em 20 sementes e o design ingênuo falha em um oculto), e Exportar o empacota como um .kbpack que qualquer pessoa pode instalar em Configurações → Pacotes de problemas.",
     "new": {
       "title": "Problema novo",
       "name": "Nome",
@@ -2094,7 +2094,7 @@
     },
     "empty": {
       "title": "Nenhum problema ainda",
-      "body": "Dê um nome ao seu primeiro problema acima. Ele fica na pasta de dados do app até você exportá-lo."
+      "body": "Dê um nome ao seu primeiro problema. Ele fica na pasta de dados do app até você exportá-lo."
     },
     "drafts": "Rascunhos",
     "pick": "Escolher {{title}} para o pacote",
@@ -2209,7 +2209,7 @@
     "export": {
       "title_one": "Exportar {{count}} problema como pacote",
       "title_other": "Exportar {{count}} problemas como pacote",
-      "body": "Cada problema é conferido de novo antes de ser empacotado. Qualquer pessoa pode instalar o .kbpack em Configurações → Pacotes de conteúdo.",
+      "body": "Cada problema é conferido de novo antes de ser empacotado. Qualquer pessoa pode instalar o .kbpack em Configurações → Pacotes de problemas.",
       "id": "Id do pacote",
       "name": "Nome do pacote",
       "author": "Autor",
