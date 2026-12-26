@@ -13,9 +13,9 @@ it("shows the PREVIEW badge and its own version in KataBox Arch Preview only", a
   const real = (await screen.findByTestId("about-version")).textContent;
   expect(screen.queryByTestId("preview-badge")).toBeNull();
   unmount();
-  build.PREVIEW = "1.0.0-preview.1";
+  build.PREVIEW = "1.0.0-preview.2";
   renderApp("/settings?section=about");
   expect(await screen.findByTestId("preview-badge")).toHaveTextContent("PREVIEW");
-  expect(await screen.findByTestId("about-version")).toHaveTextContent("1.0.0-preview.1");
+  expect(await screen.findByTestId("about-version")).toHaveTextContent("1.0.0-preview.2");
   expect(real).not.toContain("preview");
 });
