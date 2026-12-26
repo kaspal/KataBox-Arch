@@ -115,8 +115,8 @@ function SetProgress({ problems }: { problems: ProblemSummary[] }) {
   const solved = problems.filter((q) => q.status === "solved").length;
   return (
     <>
-      <span className="text-xs text-muted-foreground">{t("problems.setSolved", { solved, total: problems.length })}</span>
-      <span aria-hidden className="ml-auto flex gap-1">
+      <span className="shrink-0 text-xs text-muted-foreground">{t("problems.setSolved", { solved, total: problems.length })}</span>
+      <span aria-hidden className="ml-auto flex min-w-0 gap-1 overflow-hidden">
         {problems.map((q) => (
           <span key={q.id} className={cn("h-1.5 w-3 rounded-full", q.status === "solved" ? "bg-primary" : "bg-line")} />
         ))}
@@ -295,7 +295,7 @@ export function ProblemsPage() {
         <>
           <div className="relative">
             <Search aria-hidden className="absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("problems.searchN", { count: all.length })} aria-label={t("problems.search")} className="w-60 pl-10" />
+            <Input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("problems.searchN", { count: all.length })} aria-label={t("problems.search")} className="w-60 pl-10 max-[1100px]:w-48" />
           </div>
           <Button variant="secondary" className="gap-2" disabled={unsolved.length === 0} onClick={() => open(unsolved[Math.floor(Math.random() * unsolved.length)]!)}>
             <Shuffle aria-hidden className="size-4" />
@@ -387,7 +387,7 @@ export function ProblemsPage() {
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-5" role="tabpanel" id="track-panel" aria-labelledby={`track-tab-${track}`}>
         <div className="panel flex min-h-0 flex-col overflow-hidden">
           {problems.isLoading && <Skeleton className="m-2.5 h-40" />}
-          <ul ref={list} className="min-h-0 flex-1 overflow-y-auto p-2.5" data-testid="problem-list" onKeyDown={(e) => {
+          <ul ref={list} className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto p-2.5" data-testid="problem-list" onKeyDown={(e) => {
             const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
             if (!step) return;
             e.preventDefault();
@@ -398,7 +398,7 @@ export function ProblemsPage() {
                 {/* H6: Set headings on the Core tab (built-in problems, in set order). */}
                 {track === "core" && p.pack === null && (i === 0 || shown[i - 1]!.set !== p.set || shown[i - 1]!.pack !== null) && (
                   <li className="flex items-center gap-3 px-4 pt-4 pb-2 first:pt-2" data-testid="set-heading">
-                    <h2 className="text-sm font-bold">{t("problems.setHeading", { n: p.set })}</h2>
+                    <h2 className="shrink-0 text-sm font-bold">{t("problems.setHeading", { n: p.set })}</h2>
                     <SetProgress problems={shown.filter((q) => q.pack === null && q.set === p.set)} />
                   </li>
                 )}
@@ -424,7 +424,7 @@ function Row({ p, on, selected, estimated, onChoose, onOpen }: { p: ProblemSumma
         type="button"
         aria-current={on || undefined}
         data-problem={p.id}
-        className={cn("group grid w-full grid-cols-[3.25rem_minmax(0,1fr)_auto] items-center gap-2 rounded-xl px-4 py-2.5 text-left", on ? "bg-nav-on" : "hover:bg-control/60")}
+        className={cn("group grid w-full grid-cols-[3.25rem_minmax(0,1fr)_auto] items-center gap-2 rounded-xl px-4 py-2.5 text-left", on ? "bg-nav-on [.hc_&]:bg-card [.hc_&]:ring-2 [.hc_&]:ring-foreground [.hc_&]:ring-inset" : "hover:bg-control/60")}
         onClick={onChoose}
         onDoubleClick={onOpen}
         onKeyDown={(e) => {

@@ -8,6 +8,7 @@ import { Mic, Play } from "lucide-react";
 import type { ProblemSummary } from "@/bindings";
 import { Markdown } from "@/components/Markdown";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import type { PartLoad } from "@/flow/types";
 import { PartPicture } from "@/flow/PartPicture";
 import { formatMs, percentileLabel } from "@/lib/format";
@@ -22,14 +23,14 @@ export const firstWords = (statement: string) => statement.split(/\n\s*\n/).find
 
 export function Fact({ label, value }: { label: string; value: string }) {
   return (
-    <div className="well min-w-0 rounded-xl px-4 py-2.5">
+    <div className="well min-w-0 rounded-xl px-4 py-2.5 [@media(max-height:900px)]:px-2.5 [@media(max-height:900px)]:py-1.5">
       <dt className="truncate text-[13px] text-muted-foreground" title={label}>{label}</dt>
-      <dd className="mt-0.5 font-mono text-[17px] font-semibold tabular-nums">{value}</dd>
+      <dd className="mt-0.5 truncate font-mono text-[17px] font-semibold tabular-nums @max-2xl:text-[15px]" title={value}>{value}</dd>
     </div>
   );
 }
 
-const PAD = [64, 36, 28, 36] as const;
+const PAD = [58, 36, 26, 36] as const;
 export function ProblemPreview({ p }: { p: ProblemSummary }) {
   const { t, i18n } = useTranslation();
   const loc = useLocalized();
@@ -42,8 +43,9 @@ export function ProblemPreview({ p }: { p: ProblemSummary }) {
   const usd = new Intl.NumberFormat(i18n.language, { style: "currency", currency: "USD", maximumFractionDigits: 0 });
   const label = t(pic?.own ? "problems.preview.own" : "problems.preview.first");
   return (
-    <section className="panel flex min-h-0 flex-col overflow-hidden" aria-label={loc.title(p)} data-testid="problem-preview">
-      <div className="relative min-h-0 flex-1 bg-canvas max-h-[46vh] min-h-40">
+    <section className="panel @container flex min-h-0 flex-col overflow-hidden" aria-label={loc.title(p)} data-testid="problem-preview">
+      <div className="relative min-h-48 flex-1 bg-canvas [@media(max-height:700px)]:min-h-32">
+        {!pic && !preview.error && <Skeleton className="absolute inset-0 rounded-none" />}
         {pic?.design && <DesignFlow design={pic.design} label={label} measured={loads} hands={false} notes={false} pad={PAD} className="absolute inset-0" testId="preview-picture" />}
         {pic?.design && <p className="absolute top-4 left-4 rounded-xl bg-card/90 px-3.5 py-2 text-sm font-semibold text-muted-foreground shadow-card">{t(loads ? (pic.own ? "problems.preview.ownLoads" : "problems.preview.firstLoads") : pic.own ? "problems.preview.own" : "problems.preview.first")}</p>}
         {pic && !pic.design && (
@@ -53,7 +55,7 @@ export function ProblemPreview({ p }: { p: ProblemSummary }) {
           </div>
         )}
       </div>
-      <div className="flex min-h-0 shrink-0 flex-col gap-4 overflow-y-auto px-7 pt-5 pb-6 [@media(max-height:760px)]:gap-3 [@media(max-height:760px)]:px-5 [@media(max-height:760px)]:py-4">
+      <div className="flex min-h-0 shrink-0 flex-col gap-4 overflow-y-auto px-7 pt-5 pb-6 [@media(max-height:900px)]:gap-3 [@media(max-height:900px)]:pt-4 [@media(max-height:900px)]:pb-5 [@media(max-height:700px)]:px-5">
         <header className="flex items-start justify-between gap-4">
           <h2 className="text-2xl leading-tight font-[750]">{loc.title(p)}</h2>
           <span className="flex shrink-0 items-center gap-3 pt-1.5">
@@ -63,10 +65,10 @@ export function ProblemPreview({ p }: { p: ProblemSummary }) {
         </header>
         {brief && (
           <>
-            <div className="line-clamp-4 text-[15px] leading-relaxed text-muted-foreground [@media(max-height:760px)]:line-clamp-2">
+            <div className="line-clamp-4 text-[15px] leading-relaxed text-muted-foreground [@media(max-height:900px)]:line-clamp-2 [@media(max-height:700px)]:hidden!">
               <Markdown trust={p.pack !== null ? "pack" : "app"}>{firstWords(pick(loc.lang, brief.statement_en, brief.statement_es, brief.statement_pt) ?? "")}</Markdown>
             </div>
-            <dl className="grid grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] gap-2.5">
+            <dl className="grid grid-cols-[1.35fr_1fr_1fr_1.1fr] gap-2.5 @max-lg:grid-cols-2 [@media(max-height:900px)]:gap-2">
               <Fact label={t("brief.peak")} value={`${n0.format(brief.nfr.peak_rps)} ${t("units.rps")}`} />
               <Fact label={percentileLabel(t, "p95", brief.judged_on)} value={formatMs(i18n.language, brief.nfr.p95_ms)} />
               <Fact label={t("brief.availability")} value={pct.format(brief.nfr.availability)} />
@@ -75,7 +77,7 @@ export function ProblemPreview({ p }: { p: ProblemSummary }) {
           </>
         )}
         {(p.tags.length > 0 || p.pieces.length > 0) && (
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 [@media(max-height:760px)]:hidden">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 [@media(max-height:900px)]:hidden">
             <ul className="flex flex-wrap gap-1.5" aria-label={t("problems.topics")}>
               {p.tags.map((g) => (
                 <li key={g} className="well rounded-full px-2.5 py-1 font-mono text-xs text-muted-foreground">#{g}</li>

@@ -1374,7 +1374,8 @@ error_rate = 0.001
         app.save_draft("demo", &design()).await.unwrap();
         let p = app.problem_preview("demo").await.unwrap();
         assert!(p.own && !p.loads.is_empty());
-        assert_eq!(p.design.unwrap().nodes.len(), p.loads.len());
+        // Every part has a load but the client: people are not a part that can be busy.
+        assert_eq!(p.design.unwrap().nodes.len() - 1, p.loads.len());
         assert!(app.problem_preview("nope").await.is_err());
     }
 
