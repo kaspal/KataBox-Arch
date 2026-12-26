@@ -14,6 +14,7 @@
     "notices": "node scripts/gen-notices.mjs",
     "tauri": "pnpm --filter @katabox-arch/desktop tauri",
     "release:build": "pnpm notices && pnpm --filter @katabox-arch/desktop tauri build",
+    "preview:build": "node scripts/preview-build.mjs",
     "stage:check": "node scripts/sync-stage.mjs --check",
     "flow:check": "node scripts/flow-check.mjs"
   }
