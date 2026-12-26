@@ -138,7 +138,7 @@ function ThemePreview({ theme, selected, label, onSelect }: { theme: ThemePref; 
       className="group flex flex-col items-center gap-1.5"
       data-testid={`theme-${theme}`}
     >
-      <span className={cn("block w-40 overflow-hidden rounded-2xl border-[1.5px]", selected ? "border-primary ring-2 ring-primary/40" : "border-line group-hover:border-muted-foreground")}>
+      <span className={cn("block w-36 overflow-hidden xl:w-40 rounded-2xl border-[1.5px]", selected ? "border-primary ring-2 ring-primary/40" : "border-line group-hover:border-muted-foreground")}>
         {theme === "system" ? (
           <span className="grid grid-cols-2">
             {tile("paper", "rounded-none")}
@@ -237,7 +237,7 @@ export function Settings() {
               labels={[t("settings.theme"), t("settings.contrast"), t("settings.motion"), t("settings.view")]}
             >
               <Row label={t("settings.theme")}>
-                <div className="flex flex-wrap gap-4" role="group" aria-label={t("settings.theme")}>
+                <div className="flex flex-wrap gap-3 xl:gap-4" role="group" aria-label={t("settings.theme")}>
                   {themeOrder.map((th) => (
                     <ThemePreview key={th} theme={th} selected={prefs.theme === th} label={t(`theme.${th}`)} onSelect={() => prefs.setTheme(th)} />
                   ))}

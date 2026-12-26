@@ -12,6 +12,7 @@ import {
 } from "@tanstack/react-router";
 import { Shell } from "@/app/Shell";
 import { Home } from "@/pages/Home";
+import { Broken, NotFound } from "@/pages/Lost";
 import { Progress, validProgressSearch } from "@/pages/ProgressPage";
 import { ProblemsPage, validProblemsSearch } from "@/pages/Problems";
 import { Settings, validSettingsSearch } from "@/pages/Settings";
@@ -215,7 +216,7 @@ const routeTree = rootRoute.addChildren([
 ]);
 
 export function createAppRouter(history: RouterHistory = createHashHistory()) {
-  return createRouter({ routeTree, history, defaultPreload: "intent" });
+  return createRouter({ routeTree, history, defaultPreload: "intent", defaultNotFoundComponent: NotFound, defaultErrorComponent: Broken });
 }
 
 declare module "@tanstack/react-router" {
