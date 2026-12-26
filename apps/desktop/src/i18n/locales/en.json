@@ -46,7 +46,6 @@
   "common": {
     "cancel": "Cancel",
     "dismiss": "Dismiss",
-    "on": "On",
     "off": "Off",
     "close": "Close"
   },
@@ -131,8 +130,6 @@
     "run": "Run",
     "aiReview": "Review my design",
     "submit": "Submit",
-    "later": "Arrives in {{milestone}}",
-    "submitProblem": "Open a problem to submit a design",
     "judging": "Judging…",
     "more": "More: files and editing",
     "parts_one": "{{count}} part",
@@ -153,7 +150,6 @@
     "noteText": "Note text",
     "notePlaceholder": "Double-click to write…",
     "noteAria": "Note: {{text}}",
-    "edgeLabel": "{{protocol}} connection",
     "minimap": "Minimap",
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
@@ -169,8 +165,6 @@
     "instances_one": "{{count}} instance",
     "instances_other": "{{count}} instances",
     "edgeAria": "{{protocol}} from {{from}} to {{to}}",
-    "statShortBusy": "{{util}}%",
-    "statShortQueued": "{{util}}% · q{{queue}}",
     "badge": "{{util}}%",
     "badgeHot": "{{util}}% hot",
     "empty": {
@@ -182,10 +176,6 @@
       "keys": "or press {{slash}} to search components, {{palette}} for anything"
     },
     "viewToggle": "View",
-    "isoAlt": "The design on the stage: {{count}} components.",
-    "isoEmpty": "Add components in Edit · 2D to watch them here.",
-    "zoomReset": "Reset the view",
-    "isoZoom": "Zoom the stage",
     "alt_one": "The design as a picture: {{count}} part.",
     "alt_other": "The design as a picture: {{count}} parts.",
     "hintFlat": "Drag a part to move it. Pick one on the left to add it.",
@@ -226,7 +216,6 @@
   },
   "library": {
     "title": "Library",
-    "hint": "drag onto canvas",
     "search": "Find a part",
     "searchLabel": "Search the library",
     "noMatch": "No component matches.",
@@ -237,7 +226,6 @@
     "watchFor": "Watch for:",
     "dragHint": "Drag the item onto the canvas to add it",
     "openInGuide": "Open in Guide",
-    "open": "» open",
     "all": "All",
     "groups": "Kinds of parts",
     "fold": "Fold the library",
@@ -256,7 +244,6 @@
     "cited": "cited",
     "citedHint": "A calibrated default taken from a cited source.",
     "calibrationNote": "Tagged defaults are calibrated figures (see docs/calibration.md). The others are design choices for you to set.",
-    "delete": "Delete",
     "zoneHint": "Cards inside a zone move with it. Calls between Regions take about 70 ms each way, and between AZs about 1.5 ms.",
     "protocol": "Protocol",
     "designName": "Design name",
@@ -275,7 +262,6 @@
     "autoscaleHint": "Compute cards inside this frame scale between the minimum and maximum instances, adding instances when utilisation stays above the target.",
     "scaling": "Scaling policy",
     "brief": "Brief",
-    "learnMore": "Learn more",
     "tabs": "Side panel",
     "model": "modelling choice",
     "pinned": "set by the problem",
@@ -950,7 +936,6 @@
   },
   "metrics": {
     "empty": "Run the design to see live metrics.",
-    "p99": "p99 latency",
     "errorRate": "Error rate",
     "lastSecond": "Latency, throughput and errors cover the last simulated second. Cost is per month at this run's average load, at list prices: no free tiers, discounts or data transfer.",
     "busiest": "Busiest parts",
@@ -1067,8 +1052,6 @@
     "estimated": "{{done}} of {{total}} estimated",
     "targets": "Targets",
     "peak": "Peak traffic",
-    "p95": "p95 latency",
-    "p99": "p99 latency",
     "availability": "Availability",
     "budget": "Budget",
     "traffic": "Traffic",
@@ -1144,7 +1127,6 @@
   },
   "player": {
     "stepOf": "step {{n}} of {{total}}",
-    "stepTitle": "Step {{n}} · {{title}}",
     "previous": "Previous",
     "nextTo": "Next: {{title}}",
     "end": "The end",
@@ -1225,7 +1207,6 @@
     "tradeoffs": "Trade-offs",
     "gains": "What you gain",
     "costs": "What you pay",
-    "flavoursCompared": "The products compared",
     "practice": "Practice it",
     "worksWith": "Works with",
     "interviewTip": "Interview tip",
@@ -1279,7 +1260,6 @@
     "problem": "The problem",
     "howItWorks": "How it works",
     "template": "The template",
-    "templateHint": "Insert into the Sandbox adds these cards to the design you are editing, in the middle of the view; one undo removes them.",
     "builtFrom": "Built from"
   },
   "decide": {
@@ -1826,9 +1806,6 @@
     "download": "Download .kbarch",
     "light": "Light theme",
     "dark": "Dark theme",
-    "view": "View",
-    "cards_one": "{{count}} card",
-    "cards_other": "{{count}} cards",
     "error": {
       "not_a_link": "This address doesn't hold a design.",
       "bad_version": "This link was made by a newer KataBox Arch; open it there, or ask for the .kbarch file.",
@@ -2485,7 +2462,6 @@
       "stale": "The design changed since the review: review again to ask about the current design."
     },
     "explain": {
-      "button": "Explain",
       "title": "Explain my design",
       "label": "AI explanation",
       "intro": "An AI walks through how requests move through this design, step by step, and what happens at peak. It works without a run; with one, it uses the run's numbers. You see exactly what is sent before anything goes.",

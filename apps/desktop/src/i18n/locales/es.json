@@ -46,7 +46,6 @@
   "common": {
     "cancel": "Cancelar",
     "dismiss": "Cerrar",
-    "on": "Sí",
     "off": "No",
     "close": "Cerrar"
   },
@@ -131,8 +130,6 @@
     "run": "Ejecutar",
     "aiReview": "Revisar mi diseño",
     "submit": "Enviar",
-    "later": "Llega en {{milestone}}",
-    "submitProblem": "Abre un problema para enviar un diseño",
     "judging": "Evaluando…",
     "more": "Más: archivos y edición",
     "parts_one": "{{count}} pieza",
@@ -153,7 +150,6 @@
     "noteText": "Texto de la nota",
     "notePlaceholder": "Doble clic para escribir…",
     "noteAria": "Nota: {{text}}",
-    "edgeLabel": "Conexión {{protocol}}",
     "minimap": "Minimapa",
     "zoomIn": "Acercar",
     "zoomOut": "Alejar",
@@ -169,8 +165,6 @@
     "instances_one": "{{count}} instancia",
     "instances_other": "{{count}} instancias",
     "edgeAria": "{{protocol}} de {{from}} a {{to}}",
-    "statShortBusy": "{{util}} %",
-    "statShortQueued": "{{util}} % · c{{queue}}",
     "badge": "{{util}} %",
     "badgeHot": "{{util}} % saturado",
     "empty": {
@@ -182,10 +176,6 @@
       "keys": "o pulsa {{slash}} para buscar componentes y {{palette}} para todo lo demás"
     },
     "viewToggle": "Vista",
-    "isoAlt": "El diseño en el escenario: {{count}} componentes.",
-    "isoEmpty": "Añade componentes en Editar · 2D para verlos aquí.",
-    "zoomReset": "Restablecer la vista",
-    "isoZoom": "Ampliar el escenario",
     "alt_one": "El diseño como imagen: {{count}} pieza.",
     "alt_other": "El diseño como imagen: {{count}} piezas.",
     "hintFlat": "Arrastra una pieza para moverla. Elige una a la izquierda para añadirla.",
@@ -226,7 +216,6 @@
   },
   "library": {
     "title": "Biblioteca",
-    "hint": "arrastra al lienzo",
     "search": "Buscar una pieza",
     "searchLabel": "Buscar en la biblioteca",
     "noMatch": "Ningún componente coincide.",
@@ -237,7 +226,6 @@
     "watchFor": "Atención:",
     "dragHint": "Arrastra el elemento al lienzo para añadirlo",
     "openInGuide": "Abrir en la guía",
-    "open": "» abrir",
     "all": "Todo",
     "groups": "Tipos de piezas",
     "fold": "Plegar la biblioteca",
@@ -256,7 +244,6 @@
     "cited": "citado",
     "citedHint": "Un valor calibrado tomado de una fuente citada.",
     "calibrationNote": "Los valores marcados están calibrados (ver docs/calibration.md). Los demás son decisiones de diseño que tomas tú.",
-    "delete": "Borrar",
     "zoneHint": "Las tarjetas dentro de una zona se mueven con ella. Las llamadas entre regiones tardan unos 70 ms en cada sentido, y entre zonas de disponibilidad unos 1,5 ms.",
     "protocol": "Protocolo",
     "designName": "Nombre del diseño",
@@ -275,7 +262,6 @@
     "autoscaleHint": "Las tarjetas de cómputo dentro de este marco escalan entre el mínimo y el máximo de instancias, y añaden instancias cuando la utilización se mantiene por encima del objetivo.",
     "scaling": "Política de escalado",
     "brief": "Enunciado",
-    "learnMore": "Saber más",
     "tabs": "Panel lateral",
     "model": "decisión de modelado",
     "pinned": "lo fija el problema",
@@ -950,7 +936,6 @@
   },
   "metrics": {
     "empty": "Ejecuta el diseño para ver métricas en vivo.",
-    "p99": "Latencia p99",
     "errorRate": "Tasa de errores",
     "lastSecond": "Latencia, rendimiento y errores son del último segundo simulado. El coste es mensual, con la carga media de esta ejecución y precios de lista: sin niveles gratuitos, descuentos ni transferencia de datos.",
     "busiest": "Piezas más ocupadas",
@@ -1067,8 +1052,6 @@
     "estimated": "{{done}} de {{total}} estimadas",
     "targets": "Objetivos",
     "peak": "Tráfico pico",
-    "p95": "Latencia p95",
-    "p99": "Latencia p99",
     "availability": "Disponibilidad",
     "budget": "Presupuesto",
     "traffic": "Tráfico",
@@ -1144,7 +1127,6 @@
   },
   "player": {
     "stepOf": "paso {{n}} de {{total}}",
-    "stepTitle": "Paso {{n}} · {{title}}",
     "previous": "Anterior",
     "nextTo": "Siguiente: {{title}}",
     "end": "Fin",
@@ -1225,7 +1207,6 @@
     "tradeoffs": "Compromisos",
     "gains": "Lo que ganas",
     "costs": "Lo que pagas",
-    "flavoursCompared": "Los productos comparados",
     "practice": "Practícalo",
     "worksWith": "Funciona con",
     "interviewTip": "Consejo para la entrevista",
@@ -1279,7 +1260,6 @@
     "problem": "El problema",
     "howItWorks": "Cómo funciona",
     "template": "La plantilla",
-    "templateHint": "Insertar en el Sandbox añade estas tarjetas al diseño que editas, en el centro de la vista; un deshacer las quita.",
     "builtFrom": "Hecho con"
   },
   "decide": {
@@ -1826,9 +1806,6 @@
     "download": "Descargar .kbarch",
     "light": "Tema claro",
     "dark": "Tema oscuro",
-    "view": "Vista",
-    "cards_one": "{{count}} tarjeta",
-    "cards_other": "{{count}} tarjetas",
     "error": {
       "not_a_link": "Esta dirección no contiene ningún diseño.",
       "bad_version": "Este enlace se creó con una versión más nueva de KataBox Arch; ábrelo allí o pide el archivo .kbarch.",
@@ -2485,7 +2462,6 @@
       "stale": "El diseño ha cambiado desde la revisión: revisa de nuevo para preguntar sobre el diseño actual."
     },
     "explain": {
-      "button": "Explicar",
       "title": "Explicar mi diseño",
       "label": "Explicación de IA",
       "intro": "Una IA recorre cómo se mueven las peticiones por este diseño, paso a paso, y qué pasa en el pico. Funciona sin ejecución; si hay una, usa sus números. Ves exactamente lo que se envía antes de que salga nada.",
