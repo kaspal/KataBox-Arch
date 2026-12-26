@@ -472,6 +472,28 @@ impl App {
         Ok(out)
     }
 
+    /// The design a drill, a chapter or a twist starts from; none for other problems.
+    async fn starting_design(&self, id: &str) -> Result<Option<Design>> {
+        // A Find-the-flaw drill starts from its broken design (an empty canvas is never a
+        // useful place to look for a flaw).
+        if let Some(flaw) = id.strip_prefix("flaw--") {
+            return Ok(Some(self.flaw_broken(flaw).await?));
+        }
+        // A replay's "Fix it" starts from the design as it was.
+        if let Some(outage) = id.strip_prefix("outage--") {
+            return Ok(Some(self.outage_as_it_was(outage).await?));
+        }
+        // N8: a story chapter starts from the player's best design of the chapter before.
+        if let Some(chapter) = ka_core::growth::chapter_of(id) {
+            return self.chapter_start(chapter).await;
+        }
+        // N4: a twist starts from the player's best accepted design of its problem.
+        if let Some((base, _)) = ka_core::twist::split_twist_id(id) {
+            return self.best_design(base).await;
+        }
+        Ok(None)
+    }
+
     pub async fn problem_brief(&self, id: &str) -> Result<ProblemBrief> {
         let row = self.problem_row(id).await?;
         let def: ProblemDef = serde_json::from_str(&row.def).map_err(bad_content)?;
@@ -480,35 +502,15 @@ impl App {
         let solved = status.is_some_and(|s| s.status == "solved");
         let unlocked = self.user.hints_unlocked(id).await.map_err(store)?;
         let take = |h: &[String]| h.iter().take(unlocked as usize).cloned().collect();
-        let mut draft = match self.user.draft(id).await.map_err(store)? {
+        let saved = match self.user.draft(id).await.map_err(store)? {
             Some(json) => crate::kbarch::parse(json.as_bytes(), &self.registry).ok(),
             None => None,
         };
-        // A Find-the-flaw drill starts from its broken design while the user's draft is
-        // missing or empty (an empty canvas is never a useful place to look for a flaw).
-        if let Some(flaw) = id.strip_prefix("flaw--")
-            && draft.as_ref().is_none_or(|d| d.nodes.is_empty())
-        {
-            draft = Some(self.flaw_broken(flaw).await?);
-        }
-        // A replay's "Fix it" starts from the design as it was.
-        if let Some(outage) = id.strip_prefix("outage--")
-            && draft.as_ref().is_none_or(|d| d.nodes.is_empty())
-        {
-            draft = Some(self.outage_as_it_was(outage).await?);
-        }
-        // N8: a story chapter starts from the player's best design of the chapter before.
-        if let Some(chapter) = ka_core::growth::chapter_of(id)
-            && draft.as_ref().is_none_or(|d| d.nodes.is_empty())
-        {
-            draft = self.chapter_start(chapter).await?;
-        }
-        // N4: a twist starts from the player's best accepted design of its problem.
-        if let Some((base, _)) = ka_core::twist::split_twist_id(id)
-            && draft.as_ref().is_none_or(|d| d.nodes.is_empty())
-        {
-            draft = self.best_design(base).await?;
-        }
+        // While the user's draft is missing or empty, some problems start from a design.
+        let draft = match saved {
+            Some(d) if !d.nodes.is_empty() => Some(d),
+            other => self.starting_design(id).await?.or(other),
+        };
         let reference = if solved {
             crate::kbarch::parse(row.reference.as_bytes(), &self.registry).ok()
         } else {
@@ -735,18 +737,23 @@ impl App {
         let own = mine.is_some();
         let design = match mine {
             Some(d) => Some(d),
-            None => {
-                let first = self.content()?.doc("first", id).await.map_err(store)?;
-                first.and_then(|doc| parse(&doc.json))
-            }
+            None => match self.starting_design(id).await? {
+                Some(d) => Some(d),
+                None => {
+                    let first = self.content()?.doc("first", id).await.map_err(store)?;
+                    first.and_then(|doc| parse(&doc.json))
+                }
+            },
         };
+        // A drill's loads would give away what is wrong with it.
+        let drill = id.starts_with("flaw--") || id.starts_with("outage--");
         let loads = match &design {
-            Some(d) => self
+            Some(d) if !drill => self
                 .quiet_check(d.clone(), Some(id), || false)
                 .await?
                 .map(|c| c.loads)
                 .unwrap_or_default(),
-            None => Vec::new(),
+            _ => Vec::new(),
         };
         Ok(ProblemPreview { design, own, loads })
     }
