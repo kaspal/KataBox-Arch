@@ -120,7 +120,7 @@ export function DataBody() {
             disabled={!b}
             onValueChange={(v) => void run(async () => setStatus(await api.setBackupOptions(Number(v), b?.keep ?? 5)))}
           >
-            <SelectTrigger className="w-48 bg-chip" aria-label={t("data.every")}>
+            <SelectTrigger className="w-48" aria-label={t("data.every")}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -137,7 +137,7 @@ export function DataBody() {
             disabled={!b}
             onValueChange={(v) => void run(async () => setStatus(await api.setBackupOptions(b?.every_days ?? 7, Number(v))))}
           >
-            <SelectTrigger className="w-48 bg-chip" aria-label={t("data.keep")}>
+            <SelectTrigger className="w-48" aria-label={t("data.keep")}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

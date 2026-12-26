@@ -6,7 +6,9 @@ import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import { Check, Copy, FileDown, FileImage, FileText, Film, Link2, Share2 } from "lucide-react";
 import { useRouter, useRouterState } from "@tanstack/react-router";
-import { designDocMarkdown, isoSvg, useDesignDocPrint } from "@/solve/export/designDoc";
+import { designDocMarkdown, useDesignDocPrint } from "@/solve/export/designDoc";
+import { designPng, paperSvg } from "@/solve/export/picture";
+import { shownView } from "@/solve/view";
 import { printFileName } from "@/print/printing";
 import type { Registry } from "@/bindings";
 import { useReportError } from "@/app/dialogs";
@@ -18,7 +20,7 @@ import { contentLang, pick } from "@/lib/lang";
 import { SHARE_LINKS_ENABLED, ShareTooLarge, shareLink } from "@/lib/share";
 import { useRegistry } from "@/lib/queries";
 import { flavourName, kindName } from "@/solve/registry";
-import { designSvg, readPalette, svgToPng, type SceneNames } from "@/solve/export/scene";
+import { designSvg, readPalette, type SceneNames } from "@/solve/export/scene";
 import { toDesign, useEditor } from "@/solve/store";
 import { useRun } from "@/solve/run/runStore";
 import { useProblemMode } from "@/solve/problem/context";
@@ -118,8 +120,7 @@ export function ExportMenu() {
       };
       // Webfonts first (review A7), so text measures the same as on screen.
       await document.fonts?.ready;
-      const svg = designSvg(d, registry.data, sceneNames, readPalette());
-      const bytes = format === "svg" ? new TextEncoder().encode(svg) : await svgToPng(svg);
+      const bytes = format === "svg" ? new TextEncoder().encode(designSvg(d, registry.data, sceneNames, readPalette())) : await designPng(d, t, { view: shownView(), lang: i18n.language });
       await api.saveExport(format, bytes, `${d.name || "design"}.${format}`);
     } catch (e) {
       report(e);
@@ -132,20 +133,14 @@ export function ExportMenu() {
   const here = useRouterState({ select: (s) => s.location.href });
   const [docBusy, setDocBusy] = useState(false);
   const designDoc = async (format: "md" | "pdf") => {
-    if (!registry.data || docBusy) return;
+    if (docBusy) return;
     setDocBusy(true);
     try {
       const d = design();
       const doc = await api.designDoc(d, mode?.brief.summary.id ?? null);
-      const sceneNames: SceneNames = {
-        kind: (k) => kindName(t, k as never),
-        flavour: (f) => flavourName(t, f as never),
-        protocol: (p) => t(`protocol.${p}` as "protocol.http"),
-        zone: (z) => t(`canvas.zone.${z}` as "canvas.zone.region"),
-      };
       await document.fonts?.ready;
-      const diagram = designSvg(d, registry.data, sceneNames, readPalette());
-      const iso = isoSvg(d, t);
+      const diagram = paperSvg(d, t, i18n.language, "2d");
+      const iso = paperSvg(d, t, i18n.language, "iso");
       const name = d.name || t("designDoc.untitled");
       if (format === "md") {
         const md = designDocMarkdown(doc, t, i18n.language);

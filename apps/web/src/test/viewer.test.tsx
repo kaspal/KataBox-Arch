@@ -84,8 +84,8 @@ describe("the web viewer", () => {
     expect(screen.getByTestId("web-inspector")).toBeInTheDocument();
     // No Guide in the web: its links are gone.
     expect(within(viewer).queryByText("Learn more")).toBeNull();
-    // Add a card from the library (a double click): the canvas asks for the flavour, then places and selects it.
-    fireEvent.doubleClick(within(library).getByRole("button", { name: /^Cache/ }));
+    // Add a card from the library (a click): the canvas asks for the flavour, then places and selects it.
+    fireEvent.click(within(library).getByRole("button", { name: /^Cache/ }));
     const picker = await screen.findByTestId("floating-picker");
     fireEvent.click(within(picker).getAllByRole("option")[0]!);
     await waitFor(() => expect(useEditor.getState().doc.nodes.length).toBe(before + 1));

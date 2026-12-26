@@ -15,9 +15,9 @@ import { Markdown } from "@/components/Markdown";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
 import { describeError } from "@/lib/errors";
-import { queryKeys, useGlossary, useGuide, usePaths, useRegistry } from "@/lib/queries";
-import { flavourName, kindName } from "@/solve/registry";
-import { designSvg, readPalette, type SceneNames } from "@/solve/export/scene";
+import { queryKeys, useGlossary, useGuide, usePaths } from "@/lib/queries";
+import { kindName } from "@/solve/registry";
+import { paperSvg } from "@/solve/export/picture";
 import { offerHtml, printFileName, printHtml, type PrintWhat } from "@/print/printing";
 
 export type PrintSearch = { what: PrintWhat; pdf?: number; html?: 1; back?: string; name?: string };
@@ -43,7 +43,7 @@ function EntrySection({ page }: { page: GuidePage }) {
   const L = (en: string[], sp: string[]) => (es ? sp : en);
   return (
     <section className="print-section space-y-3" data-testid="print-entry">
-      <h1 className="font-display text-3xl font-semibold">{kindName(t, e.kind)}</h1>
+      <h1 className="text-3xl font-[750]">{kindName(t, e.kind)}</h1>
       <p className="text-base">{es ? e.one_liner_es : e.one_liner}</p>
       <Markdown glossary={false}>{es ? page.md_es : page.md_en}</Markdown>
       <div className="grid grid-cols-2 gap-4">
@@ -67,25 +67,20 @@ function EntrySection({ page }: { page: GuidePage }) {
 function PatternSection({ page }: { page: PatternPage }) {
   const { t, i18n } = useTranslation();
   const es = i18n.language.startsWith("es");
-  const registry = useRegistry();
   const e = page.entry;
-  const svg = useMemo(() => {
-    if (!registry.data) return "";
-    const names: SceneNames = {
-      kind: (k) => kindName(t, k as never),
-      flavour: (f) => flavourName(t, f as never),
-      protocol: (p) => t(`protocol.${p}` as "protocol.http"),
-      zone: (z) => t(`canvas.zone.${z}` as "canvas.zone.region"),
-    };
-    // Our own SVG, every text escaped (scene.ts): the template's picture.
-    return designSvg(page.template, registry.data, names, readPalette());
-  }, [page.template, registry.data, t]);
+  const picture = useMemo(() => {
+    try {
+      return paperSvg(page.template, t, i18n.language, "2d");
+    } catch {
+      return ""; // No canvas: the words still print.
+    }
+  }, [page.template, t, i18n.language]);
   return (
     <section className="print-section space-y-3" data-testid="print-pattern">
-      <h1 className="font-display text-3xl font-semibold">{es ? e.title_es : e.title}</h1>
+      <h1 className="text-3xl font-[750]">{es ? e.title_es : e.title}</h1>
       <p className="text-base">{es ? e.one_liner_es : e.one_liner}</p>
       <Markdown glossary={false}>{es ? page.md_es : page.md_en}</Markdown>
-      {svg && <figure className="print-figure max-w-full [&_svg]:h-auto [&_svg]:max-w-full" dangerouslySetInnerHTML={{ __html: svg }} />}
+      {picture && <figure className="print-figure max-w-full [&_svg]:h-auto [&_svg]:max-w-full" dangerouslySetInnerHTML={{ __html: picture }} />}
       <div className="grid grid-cols-2 gap-4">
         <List title={t("guide.useWhen")} items={es ? e.use_when_es : e.use_when} />
         <List title={t("guide.gains")} items={es ? e.gains_es : e.gains} />
@@ -104,7 +99,7 @@ function PathHeader({ path }: { path: PathView }) {
   const es = i18n.language.startsWith("es");
   return (
     <section className="print-section space-y-3" data-testid="print-path">
-      <h1 className="font-display text-3xl font-semibold">{es ? path.title_es : path.title}</h1>
+      <h1 className="text-3xl font-[750]">{es ? path.title_es : path.title}</h1>
       <p>{es ? path.blurb_es : path.blurb}</p>
       <h2 className="text-base font-semibold">{t("print.pathItems")}</h2>
       <ol className="list-decimal space-y-0.5 pl-5 text-sm">
@@ -273,7 +268,7 @@ export function PrintPage({ search }: { search: PrintSearch }) {
         ))}
         {content.glossary.length > 0 && (
           <section className="print-section space-y-3" data-testid="print-glossary">
-            <h1 className="font-display text-3xl font-semibold">{t("glossary.title")}</h1>
+            <h1 className="text-3xl font-[750]">{t("glossary.title")}</h1>
             <dl className="space-y-2 text-sm">
               {content.glossary.map((g) => (
                 <div key={g.id}>

@@ -34,7 +34,7 @@ export function InterviewBar({ problemId }: { problemId: string }) {
     }
   };
   return (
-    <div className="panel mx-6 mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 text-sm" role="region" aria-label={t("interview.title")} data-testid="interview-bar">
+    <div className="panel mx-6 mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 text-sm" role="region" aria-label={t("interview.title")} data-testid="interview-bar">
       <Mic aria-hidden className="size-4 text-primary" />
       <span className="font-semibold">{t("interview.title")}</span>
       <span className={left < 0 ? "font-mono text-destructive" : "font-mono"} role="timer" aria-label={left < 0 ? t("interview.overTime", { time: clock(-left) }) : t("interview.timeLeft", { time: clock(left) })}>

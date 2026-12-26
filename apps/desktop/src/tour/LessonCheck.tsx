@@ -22,7 +22,7 @@ export function LessonCheck({ id, highlight }: { id: string; highlight: boolean 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-h-[85vh] max-w-2xl overflow-y-auto" data-testid="lesson-check">
           <DialogHeader>
-            <DialogTitle className="font-display text-xl">{t("samples.checkTitle")}</DialogTitle>
+            <DialogTitle >{t("samples.checkTitle")}</DialogTitle>
             <DialogDescription>{t("samples.checkIntro")}</DialogDescription>
           </DialogHeader>
           <div className="space-y-3">

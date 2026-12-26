@@ -143,7 +143,7 @@ export function usePackImport() {
             <DialogDescription>{error?.summary}</DialogDescription>
           </DialogHeader>
           {error?.detail && (
-            <ul className="space-y-1 rounded-md bg-muted/60 p-3 font-mono text-xs" aria-label={t("packs.reasons")}>
+            <ul className="space-y-1 well px-4 py-3 font-mono text-xs" aria-label={t("packs.reasons")}>
               {error.detail.split("\n").map((line, i) => (
                 <li key={i} className="break-words">
                   {line}
@@ -200,7 +200,7 @@ export function PacksSettings() {
   };
   return (
     <section aria-labelledby="settings-packs" className="panel space-y-4 p-6" data-testid="packs-settings">
-      <h2 id="settings-packs" className="font-display text-2xl font-semibold">
+      <h2 id="settings-packs" className="text-xl font-bold">
         {t("packs.title")}
       </h2>
       <p className="max-w-2xl text-sm text-muted-foreground">{t("packs.intro")}</p>
@@ -208,9 +208,9 @@ export function PacksSettings() {
       {installed.length === 0 ? (
         <p className="text-sm text-muted-foreground">{t("packs.none")}</p>
       ) : (
-        <ul className="divide-y rounded-lg border bg-card">
+        <ul className="divide-y divide-line">
           {installed.map((p) => (
-            <li key={p.id} className="flex items-center justify-between gap-3 px-4 py-2 text-sm" data-testid="installed-pack">
+            <li key={p.id} className="flex items-center justify-between gap-3 py-2.5 text-sm" data-testid="installed-pack">
               <span>
                 <span className="font-semibold">{p.name}</span>{" "}
                 <span className="text-muted-foreground">

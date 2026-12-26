@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { screen, waitFor, within } from "@testing-library/react";
 import { setFakeApi, useFakeApi } from "@/test/mockApi";
+import { fakeCanvas, written } from "@/test/fakeCanvas";
 import { renderApp } from "@/test/renderApp";
 import { printHtml } from "@/print/printing";
 
@@ -68,10 +69,16 @@ describe("the printable Guide (M7b.3)", () => {
   });
 
   it("prints a pattern with its template's picture", async () => {
+    fakeCanvas();
+    vi.spyOn(HTMLCanvasElement.prototype, "toDataURL").mockReturnValue("data:image/png;base64,AAAA");
     renderApp("/print?what=pattern:cache-aside");
     const root = await screen.findByTestId("print-root");
     await waitFor(() => expect(root).toHaveAttribute("data-print-ready", "1"));
-    expect(within(root).getByTestId("print-pattern").querySelector("svg")).not.toBeNull();
+    expect(within(root).getByTestId("print-pattern").querySelector("svg image")).toHaveAttribute("href", "data:image/png;base64,AAAA");
+    // The picture names the template's parts.
+    expect(written.some((w) => w.text.length > 3)).toBe(true);
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
   });
 });
 

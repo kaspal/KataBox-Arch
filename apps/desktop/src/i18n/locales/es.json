@@ -2655,5 +2655,13 @@
     "patternsNote": "Formas que resuelven problemas comunes",
     "numbersNote": "Velocidades y tamaños para recordar",
     "glossaryNote": "Cada término en palabras sencillas"
+  },
+  "lost": {
+    "title": "Aquí no hay ninguna página",
+    "body": "La dirección lleva a algo que esta versión de la app no tiene.",
+    "home": "Ir a Inicio",
+    "brokeTitle": "Esta página dejó de funcionar",
+    "brokeBody": "Tu trabajo guardado está a salvo. Prueba la página otra vez o ve a Inicio.",
+    "again": "Probar otra vez"
   }
 }

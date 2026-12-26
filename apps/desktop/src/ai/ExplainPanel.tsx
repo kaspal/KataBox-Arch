@@ -109,7 +109,7 @@ function WalkthroughCard({
             aria-current={i === step ? "step" : undefined}
             disabled={stale}
             onClick={() => onStep(index, i)}
-            className={`size-2.5 rounded-full border border-ol ${i === step ? "bg-foreground" : "bg-transparent"} disabled:opacity-50`}
+            className={`size-2.5 rounded-full ${i === step ? "bg-primary" : "bg-control-hover"} disabled:opacity-50`}
           />
         ))}
         <Button variant="ghost" size="icon" className="size-7" aria-label={t("ai.explain.next")} disabled={step >= total - 1 || stale} onClick={() => onStep(index, step + 1)}>

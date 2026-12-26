@@ -18,6 +18,7 @@ import { uiLang } from "@/ai/lang";
 import { AiError, AiSetupNotice, RubricBars } from "@/ai/parts";
 import { aiReady, newRequestId } from "@/ai/useAiRequest";
 import { PartPicture } from "@/flow/PartPicture";
+import { ProblemPicture } from "@/learn/pictures";
 import { VerdictChip } from "@/solve/problem/VerdictChip";
 import { clock } from "./interviewStore";
 import { PHASES, useAiInterview } from "./aiInterview";
@@ -53,7 +54,8 @@ function StartCard({ id }: { id: string }) {
     }
   };
   return (
-    <section className="panel max-w-4xl space-y-5 p-7" aria-labelledby="ai-start-h" data-testid="ai-interview-start">
+    <div className="grid gap-5 xl:min-h-[min(38rem,70vh)] xl:grid-cols-[minmax(0,44rem)_minmax(0,1fr)]">
+    <section className="panel space-y-5 p-7" aria-labelledby="ai-start-h" data-testid="ai-interview-start">
       <PartPicture kind="infer" w={120} h={96} />
       <h2 id="ai-start-h" className="text-xl font-[750]">
         {t("interview.ai.startTitle")}
@@ -94,6 +96,10 @@ function StartCard({ id }: { id: string }) {
         </Button>
       </div>
     </section>
+    <div className="hidden min-h-64 overflow-hidden rounded-3xl bg-canvas shadow-card xl:block">
+      <ProblemPicture id={id} className="size-full" />
+    </div>
+    </div>
   );
 }
 
@@ -240,7 +246,7 @@ function ResultView({ iv }: { iv: AiInterview }) {
         </summary>
         <ol className="mt-3 space-y-2 text-sm">
           {iv.turns.map((x) => (
-            <li key={x.n} className={x.ai ? "" : "rounded-md bg-muted p-2"}>
+            <li key={x.n} className={x.ai ? "" : "rounded-xl bg-control px-3.5 py-2.5"}>
               <span className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground">
                 {x.ai ? <Sparkles aria-hidden className="size-3" /> : <User aria-hidden className="size-3" />}
                 {x.ai ? t("interview.ai.interviewer") : t("interview.ai.you")} · {t(`interview.ai.phase.${x.phase}`)}

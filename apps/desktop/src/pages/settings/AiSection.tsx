@@ -168,7 +168,7 @@ export function AiBody() {
         {provider === "anthropic" && (
           <Line label={t("settings.ai.model")}>
             <Select value={anthropicPreset} onValueChange={(v) => v !== CUSTOM && void save({ model: v })}>
-              <SelectTrigger className="w-72 bg-chip" aria-label={t("settings.ai.model")}>
+              <SelectTrigger className="w-72" aria-label={t("settings.ai.model")}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -196,7 +196,7 @@ export function AiBody() {
                   if (s) void save({ base_url: s.base_url });
                 }}
               >
-                <SelectTrigger className="w-56 bg-chip" aria-label={t("settings.ai.server")}>
+                <SelectTrigger className="w-56" aria-label={t("settings.ai.server")}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -217,7 +217,7 @@ export function AiBody() {
               <Input className="w-64" value={model} onChange={(e) => setModel(e.target.value)} onBlur={() => model !== c.model && void save({ model })} aria-label={t("settings.ai.model")} />
               {conn && conn.models.length > 0 && (
                 <Select value={conn.models.includes(c.model) ? c.model : undefined} onValueChange={(v) => void save({ model: v })}>
-                  <SelectTrigger className="w-56 bg-chip" aria-label={t("settings.ai.serverModels")}>
+                  <SelectTrigger className="w-56" aria-label={t("settings.ai.serverModels")}>
                     <SelectValue placeholder={t("settings.ai.serverModels")} />
                   </SelectTrigger>
                   <SelectContent>
@@ -411,7 +411,7 @@ export function AiFakeRow() {
             )
           }
         >
-          <SelectTrigger className="w-56 bg-chip" aria-label={t("settings.ai.fake")}>
+          <SelectTrigger className="w-56" aria-label={t("settings.ai.fake")}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

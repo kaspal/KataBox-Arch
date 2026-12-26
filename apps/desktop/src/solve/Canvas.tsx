@@ -41,7 +41,7 @@ export { FIT_MIN_ZOOM, GRID };
 export const KIND_MIME = "application/x-katabox-arch-item";
 const SPACING: Record<PacketDensity, number> = { few: 2.5, normal: 1, many: 0.5 };
 /** Room for what stands on the canvas: the hint and the switch above, the tip below. */
-const PAD = [84, 40, 104, 40] as const;
+const PAD = [84, 40, 132, 40] as const;
 const SLIDE_MS = 260;
 
 type Picker =
@@ -499,7 +499,7 @@ function CanvasInner({ ways }: { ways: Ways }) {
 }
 
 /** Iso and 2D: the same design from two sides, both to edit in. */
-function ViewToggle({ view }: { view: CanvasView }) {
+export function ViewToggle({ view }: { view: CanvasView }) {
   const { t } = useTranslation();
   return (
     <ToggleGroup type="single" variant="outline" size="lg" value={view} onValueChange={(v) => v && useCanvasView.getState().set(v as CanvasView)} aria-label={t("canvas.viewToggle")} className="pointer-events-auto ml-auto border-card-line bg-card shadow-card" data-testid="view-toggle">

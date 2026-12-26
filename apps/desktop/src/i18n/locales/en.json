@@ -2655,5 +2655,13 @@
     "patternsNote": "Shapes that solve common problems",
     "numbersNote": "Speeds and sizes to remember",
     "glossaryNote": "Every term in plain words"
+  },
+  "lost": {
+    "title": "There is no page here",
+    "body": "The address points to something this version of the app does not have.",
+    "home": "Go to Home",
+    "brokeTitle": "This page stopped working",
+    "brokeBody": "Your saved work is safe. Try the page again, or go to Home.",
+    "again": "Try again"
   }
 }

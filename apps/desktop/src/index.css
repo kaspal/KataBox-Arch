@@ -243,6 +243,10 @@
   overflow: hidden;
   box-shadow: var(--card-shadow);
 }
+/* The tip stands across the bottom: the small map goes above it. */
+.kb-canvas:has([data-testid="tip-bar"]) .react-flow__minimap {
+  margin-bottom: 98px;
+}
 @container (max-width: 40rem) {
   .kb-minimap {
     display: none;

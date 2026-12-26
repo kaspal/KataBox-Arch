@@ -1,0 +1,4 @@
+/* The page's colour before the app's styles are read (tokens.css, --background). */
+html { background: #f5efe3; }
+html[data-theme="ink"] { background: #121317; }
+html[data-theme="blueprint"] { background: #0b1730; }

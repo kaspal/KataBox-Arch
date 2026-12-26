@@ -57,7 +57,7 @@ export const ZoneNode = memo(function ZoneNode({ data, selected }: NodeProps<Zon
               <Glyph icon="autoscale" className="size-3.5" />
             </span>
           )}
-          <span className="font-semibold uppercase tracking-wide text-primary-ink">{group.label.trim() || kindLabel}</span>
+          <span className="font-semibold text-primary-ink">{group.label.trim() || kindLabel}</span>
           {group.label.trim() && <span>· {kindLabel}</span>}
           {range && <span>· {range}</span>}
         </div>
