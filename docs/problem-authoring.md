@@ -111,15 +111,16 @@ problem's NFRs, request types and tests), three-tier hints, `broken.kbarch` and 
 proves the drill: the broken design passes Normal (unless the flaw is about Normal) and fails the target test; the
 fixed design passes every test.
 
-## Lessons (samples)
-A lesson is a sample: `content/samples/<id>/sample.toml` and the `.kbarch` snapshots its steps name. Each step shows
+## Samples
+A sample is a played walk-through (called a lesson before 1.0; the 80 lessons come from KataBox Mobile, ADR 0040):
+`content/samples/<id>/sample.toml` and the `.kbarch` snapshots its steps name. Each step shows
 one snapshot, dims everything but its `focus` cards, plays a test of the sample's `problem` (or a Sandbox preset) from
 `start_s`, and may call out one number (`p95_ms`, `error_rate`, `throughput_rps`, `cost_month` or `lost`) with an
 optional `before` (the same run on the previous step's design) and `target`. Captions are short and concrete, and
 every number in them is measured.
 
-Every lesson ends with a **lesson check**: exactly two `[[quiz]]` tables after the last step, in the Guide's quiz
-format (ADR 0013). The questions test the lesson's point and use only numbers the captions state. Concept cards
+Every sample ends with a **sample check**: exactly two `[[quiz]]` tables after the last step, in the Guide's quiz
+format (ADR 0013). The questions test the sample's point and use only numbers the captions state. Concept cards
 (the same format, in `content/concepts/<kind>/`) have no quiz.
 
 **Lesson recorder** (development builds): turn on Settings → Developer → Lesson recorder, and a panel opens on the

@@ -10,12 +10,13 @@ import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { ViewSwitch } from "@/components/ViewSwitch";
-import { baseOf, FlowView, Legend, SLOT, travelsIn, type Diagram, type Flow, type FlowPart, type ViewName } from "@/flow";
+import { baseOf, coloursIn, FlowView, Legend, SLOT, travelsIn, type Diagram, type Flow, type FlowPart, type ViewName } from "@/flow";
 import { STAGE_KMAX, stagePad } from "@/flow/stage";
 import { contentLang, pick } from "@/lib/lang";
 import { useReducedMotion } from "@/lib/motion";
 import { useGuide } from "@/lib/queries";
 import { cn } from "@/lib/utils";
+import { busyWith } from "@/lessons/keys";
 import { useLessonText } from "@/lessons/learning";
 import { partWords, sceneWords, spokenName } from "@/lessons/sceneWords";
 import { flowWords } from "@/solve/diagram";
@@ -70,7 +71,7 @@ export type StageProps = {
 export function SceneStage({ diagram, label, cards = [], onPick, marks, keys = true, className }: StageProps) {
   const { t, i18n } = useTranslation();
   const [view, setView] = useState<ViewName>("iso"), [playing, setPlaying] = useState(true), [flow, setFlow] = useState<Flow | null>(null);
-  const reduced = useReducedMotion(), words = useMemo(() => flowWords(t, i18n.language), [t, i18n.language]), travels = useMemo(() => travelsIn(diagram), [diagram]), told = useMemo(() => sceneWords(diagram, t), [diagram, t]);
+  const reduced = useReducedMotion(), words = useMemo(() => flowWords(t, i18n.language), [t, i18n.language]), travels = useMemo(() => travelsIn(diagram), [diagram]), colours = useMemo(() => coloursIn(diagram), [diagram]), told = useMemo(() => sceneWords(diagram, t), [diagram, t]);
   useEffect(() => {
     if (!keys || reduced) return;
     const onKey = (e: KeyboardEvent) => {
@@ -96,7 +97,7 @@ export function SceneStage({ diagram, label, cards = [], onPick, marks, keys = t
         <ViewSwitch view={view} onChange={setView} className="ml-auto shrink-0" />
       </div>
       <div className="pointer-events-none absolute inset-x-3 bottom-2.5 flex items-center justify-between gap-3 @3xl:inset-x-6 @3xl:bottom-5">
-        <Legend show={travels} />
+        <Legend show={travels} colours={colours} />
         {!reduced && (
           <Button variant="secondary" size="sm" className="pointer-events-auto ml-auto bg-card shadow-card @3xl:h-11 @3xl:px-4" onClick={() => setPlaying(!playing)} title={t("lesson.pauseKey")}>
             {playing ? <Pause aria-hidden /> : <Play aria-hidden />}
@@ -106,16 +107,6 @@ export function SceneStage({ diagram, label, cards = [], onPick, marks, keys = t
       </div>
     </section>
   );
-}
-
-/** The key belongs to something else: a text, a list of choices, an open card. */
-export function busyWith(e: KeyboardEvent): boolean {
-  if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return true;
-  const el = e.target;
-  if (!(el instanceof HTMLElement)) return false;
-  if (["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName) || el.closest('[role="dialog"],[role="radiogroup"],[role="menu"],[role="slider"]')) return true;
-  if (e.key === " " || e.key === "Enter") return el.closest("button,a,summary") !== null;
-  return e.key.startsWith("Arrow") && el.closest('[role="group"],[role="tablist"]') !== null;
 }
 
 /** Buttons over the parts. They follow the picture without React: it may move every frame. */

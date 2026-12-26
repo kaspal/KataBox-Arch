@@ -941,7 +941,7 @@
     "errorRate": "Tasa de errores",
     "lastSecond": "Latencia, rendimiento y errores son del último segundo simulado. El coste es mensual, con la carga media de esta ejecución y precios de lista: sin niveles gratuitos, descuentos ni transferencia de datos.",
     "busiest": "Piezas más ocupadas",
-    "down": "caído",
+    "down": "no funciona",
     "sampled": "Se simula el {{pct}} % de las peticiones; los recuentos se escalan de vuelta.",
     "stale": "Lecturas obsoletas",
     "availability": "Disponibilidad",
@@ -2497,8 +2497,8 @@
     "markedShort": "IA"
   },
   "flow": {
-    "down": "caído",
-    "overloaded": "saturado",
+    "down": "no funciona",
+    "overloaded": "sobrecarga",
     "waiting_one": "{{n}} en espera",
     "waiting_other": "{{n}} en espera",
     "legend": {
@@ -2607,13 +2607,13 @@
       "added": "Más servidores"
     },
     "tag": {
-      "down": "caído",
+      "down": "no funciona",
       "empty": "vacía",
       "hit": "responde de memoria",
       "rush": "la fila crece",
       "primary": "recibe las escrituras",
       "newPrimary": "toma el relevo",
-      "tooBusy": "saturado",
+      "tooBusy": "sobrecarga",
       "copies": "4 copias",
       "failing": "sigue fallando",
       "setAside": "apartado"
@@ -2734,7 +2734,9 @@
       "trip": "Una petición hace estas paradas: {{stops}}.",
       "line_one": "Una petición espera en {{at}}.",
       "line_other": "{{count}} peticiones esperan en {{at}}."
-    }
+    },
+    "empty": "sin nada",
+    "trouble": "en apuros"
   },
   "practice": {
     "title": "Práctica",

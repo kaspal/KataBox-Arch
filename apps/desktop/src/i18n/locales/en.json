@@ -2734,7 +2734,9 @@
       "trip": "One request makes these stops: {{stops}}.",
       "line_one": "One request waits at {{at}}.",
       "line_other": "{{count}} requests wait at {{at}}."
-    }
+    },
+    "empty": "empty",
+    "trouble": "in trouble"
   },
   "practice": {
     "title": "Practice",

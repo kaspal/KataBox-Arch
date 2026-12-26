@@ -20,7 +20,8 @@ import { QuizRun } from "@/lessons/QuizRun";
 import { OpenInSandbox } from "@/lessons/OpenInSandbox";
 import { Related, Rows, useRows, type Row } from "@/lessons/Related";
 import { sceneDiagrams } from "@/lessons/scene";
-import { busyWith, SceneStage } from "@/lessons/SceneStage";
+import { busyWith } from "@/lessons/keys";
+import { SceneStage } from "@/lessons/SceneStage";
 import { useLocalized } from "@/pages/Problems";
 
 export function LessonPage() {

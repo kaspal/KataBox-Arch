@@ -5,8 +5,8 @@ import { css, THEMES, type Family, type RGB, type StageTheme, type ThemeName } f
 import { apart, Camera, fitFrame, spreadOf, UNIT, type Extent, type Frame2, type Spread } from "./camera";
 import { decorate, glyphMoves, waitingShown } from "./deco";
 import { baseOf, drawnCopies, isCrowd, sizeOf } from "./kinds";
-import { StoryTraffic, type StoryMark } from "./story";
-import { alignOf, CALL_COST, placeLabels, SIDES, wrap, type LabelItem, type Placed, type TextBlock } from "./labels";
+import { emptied, speaking, StoryTraffic, type StoryMark } from "./story";
+import { alignOf, CALL_COST, placeLabels, rectAt, SIDES, wrap, type LabelItem, type Placed, type TextBlock } from "./labels";
 import { clamp, distanceToSegment, easeBack, easeInOut, inPolygon, hull, lerp, meet, type Pt, type Rect } from "./math";
 import { Painter, ring, MONO_FONT, SANS_FONT } from "./paint";
 import { along, measure, resample, routeWires, track, type Track } from "./route";
@@ -232,6 +232,8 @@ export class Flow {
       if (parts !== d.parts) d = { ...d, parts };
     }
     this.d = d;
+    this.speaks = speaking(d);
+    this.emptied = emptied(d);
     this.version++;
     this.shown++;
     const same = prev.parts.length === d.parts.length && prev.wires.length === d.wires.length && prev.parts.every((p, i) => p.id === d.parts[i]!.id && p.x === d.parts[i]!.x && p.y === d.parts[i]!.y && p.kind === d.parts[i]!.kind) && prev.wires.every((w, i) => w.id === d.wires[i]!.id && w.from === d.wires[i]!.from && w.to === d.wires[i]!.to && samePath(w.path, d.wires[i]!.path));
@@ -1053,7 +1055,7 @@ export class Flow {
     const { cam, spot } = this, r = Math.max(3, th * 1.15), n = l.now.len > 420 ? 2 : 1;
     for (let i = 0; i < n; i++) {
       along(l.now, n === 1 ? 0.5 : 0.34 + i * 0.34, spot);
-      const [x, y, dx, dy] = spot, A = cam.at(x, y, 0, 0, 0.02), B = cam.at(x + dx * 6, y + dy * 6, 0, 0, 0.02), w = Math.atan2(B[1] - A[1], B[0] - A[0]);
+      const [x, y, dx, dy] = spot, A = cam.at(x, y, 0, 0, 0.02), B = cam.at(x + dx * 6, y + dy * 6, 0, 0, 0.02), w = Math.atan2(B[1] - A[1], B[0] - A[0]) + (l.w.flip ? Math.PI : 0);
       g.beginPath();
       g.moveTo(A[0] - Math.cos(w - 0.7) * r, A[1] - Math.sin(w - 0.7) * r);
       g.lineTo(A[0], A[1]);
@@ -1194,7 +1196,7 @@ export class Flow {
     const fading = l.mix < 1 && l.was && l.was !== l.p;
     for (const [p, state, a] of fading ? ([[l.was!, l.old, l.a * (1 - l.mix)], [l.p, l.state, l.a * l.mix]] as const) : ([[l.p, l.state, l.a]] as const)) decorate(
       this.paint,
-      { kind: p.kind, x, y: y - l.lift * this.cam.cp * this.cam.k, state, alpha: a, dim: !!p.dim, load: load ? l.load : null, queue: load ? load.queue : p.waiting ?? null, empty: !!p.empty, seed: l.seed, people: p.people, exact: scene },
+      { kind: p.kind, x, y: y - l.lift * this.cam.cp * this.cam.k, state, alpha: a, dim: !!p.dim, load: load ? l.load : null, queue: load ? load.queue : p.waiting ?? null, empty: !!p.empty, seed: l.seed, people: p.people, exact: scene, ...(scene ? { speaks: state !== "dead" && this.speaks.has(p.id), still: !this.emptied.has(p.id) } : {}) },
       this.now,
       this.reduced || this.source === "none" || (this.source === "live" && !this.playing && !this.loads),
     );
@@ -1351,7 +1353,7 @@ export class Flow {
       p.rect = { x: box.x + box.w / 2 + o[0] * o[2] * r, y: box.y + box.h / 2 + o[1] * o[2] * r, w: b.w * S, h: b.h * S };
       const R = p.rect;
       if (R.x > this.W || R.y > this.H || R.x + R.w < 0 || R.y + R.h < 0) continue;
-      const align = alignOf(p.side), x = align === "left" ? R.x + 2 * S : align === "right" ? R.x + R.w - 2 * S : R.x + R.w / 2, alpha = l.a * (l.p.dim ? 0.45 : 1);
+      const align = alignOf(p.side), x = align === "left" ? R.x + 2 * S : align === "right" ? R.x + R.w - 2 * S : R.x + R.w / 2, alpha = l.a * (l.p.dim ? 0.62 : 1);
       let y = R.y + 8 * S;
       for (const s of b.lines) {
         paint.text(s, x, y, 13 * S, 600, "sans", t.ink, align, alpha);
@@ -1469,17 +1471,18 @@ export class Flow {
   /** The design's own tags, and the words for a part in trouble. */
   private allTags(): FlowTag[] {
     const out: FlowTag[] = [...(this.d.tags ?? [])], has = new Set(out.map((x) => x.at));
-    for (const l of this.parts.values()) if (!l.gone && l.state !== "ok" && !has.has(l.p.id)) out.push({ at: l.p.id, text: l.state === "dead" ? this.words.down : this.words.overloaded, tone: "bad" });
+    for (const l of this.parts.values()) if (!l.gone && l.state !== "ok" && !l.p.closed && !has.has(l.p.id)) out.push({ at: l.p.id, text: l.state === "dead" ? this.words.down : this.words.overloaded, tone: "bad" });
     return out;
   }
   /** The callouts of a scene, each at the best free side of its part: never over a part. */
   private placeTags(d: Diagram, parts: readonly LivePart[], wires: readonly (readonly Pt[])[], cam: Camera): (Placed & { at: string; size: number })[] {
     if (!this.o.tags) return [];
     const S = clamp(this.textScaleAt(cam.k), 0.72, 1.1), size = 12 * S, by = new Map(parts.map((l) => [l.p.id, l])), has = new Set((d.tags ?? []).map((t) => t.at));
-    const all: FlowTag[] = [...(d.tags ?? []), ...parts.flatMap((l): FlowTag[] => (l.state === "ok" || has.has(l.p.id) ? [] : [{ at: l.p.id, text: l.state === "dead" ? this.words.down : this.words.overloaded, tone: "bad" }]))];
+    const all: FlowTag[] = [...(d.tags ?? []), ...parts.flatMap((l): FlowTag[] => (l.state === "ok" || l.p.closed || has.has(l.p.id) ? [] : [{ at: l.p.id, text: l.state === "dead" ? this.words.down : this.words.overloaded, tone: "bad" }]))];
     const items: LabelItem[] = parts.map((l) => {
       const mine = all.filter((t) => t.at === l.p.id), sizes = mine.map((t) => this.paint.pillSize(t.text, size));
-      return { id: l.p.id, body: this.bodyForText(l, cam), blocks: mine.length ? [{ lines: [], w: Math.max(...sizes.map((s) => s.w)), h: sizes.length * (sizes[0]!.h + 3) - 3, sub: true, wrapped: false, bar: true }] : [], pinned: true };
+      const body = this.bodyForText(l, cam), name = l.p.name ? this.paint.pillSize(l.p.name, 13 * S) : null, home = name ? rectAt(body, { lines: [], w: name.w, h: name.h, sub: true, wrapped: false, bar: true }, "below", 8 * S) : undefined;
+      return { id: l.p.id, body, home, blocks: mine.length ? [{ lines: [], w: Math.max(...sizes.map((s) => s.w)), h: sizes.length * (sizes[0]!.h + 3) - 3, sub: true, wrapped: false, bar: true }] : [], pinned: true };
     });
     const out = placeLabels(items, wires.map((w) => w.map((p) => cam.at(p[0], p[1]))), [], S, SIDES, CALL_COST, [1, 4, 7]);
     return [...out.values()].filter((p) => by.has(p.id)).map((p) => ({ ...p, at: p.id, size }));
@@ -1487,7 +1490,7 @@ export class Flow {
   private tagSpots: { key: string; spots: Map<string, [number, number, number, number]>; size: number } | null = null;
   /** Where the callouts of a scene stand now: chosen once a state, then they follow their part. */
   private sceneTags(cam: Camera) {
-    const live = [...this.parts.values()].filter((l) => !l.gone), key = `${cam.key()},${this.labelledAs}`;
+    const live = [...this.parts.values()].filter((l) => !l.gone), key = `${cam.key()},${this.labelledAs},${this.fonts}`;
     if (this.tagSpots?.key !== key) {
       const placed = this.placeTags(this.d, live.map((l) => ({ ...l, x: l.p.x, y: l.p.y })), [...this.wires.values()].filter((w) => !w.gone).map((w) => w.path), cam);
       const spots = new Map(placed.map((p) => {
@@ -1503,6 +1506,10 @@ export class Flow {
     return `${this.shown},${[...this.parts.values()].map((l) => (l.gone ? "" : l.state[0])).join("")}`;
   }
   private shown = 0;
+  /** The parts of a lesson that give something back now. */
+  private speaks: ReadonlySet<string> = new Set();
+  /** The trays of a lesson that somebody takes letters from now. */
+  private emptied: ReadonlySet<string> = new Set();
   private tagPlace(tag: FlowTag, cam = this.cam): { x: number; y: number; size: number; rect: Rect } | null {
     const l = this.parts.get(tag.at);
     if (!l) return null;
@@ -1523,10 +1530,23 @@ export class Flow {
   private tagRects(cam = this.cam): Rect[] {
     return this.o.tags ? [...this.allTags().flatMap((t) => this.tagPlace(t, cam)?.rect ?? []), ...this.zoneNames().map((z) => this.zoneTag(z, cam).rect)] : [];
   }
+  /** The box of a part for the line of its callout. A long tray lies across its box, mostly beside
+   * it: there it is the box of the piece of tray that is nearest. */
+  private bodyNear(l: LivePart, r: Rect): Rect {
+    const b = this.cam.bodyBox(l.x, l.y, l.p.kind, l.state === "dead", drawnCopies(l.p.copies)), { w, d } = sizeOf(l.p.kind), far = (w - d) / 2;
+    if (far < 0.3) return b;
+    const A = this.cam.at(l.x, l.y, -far, 0), B = this.cam.at(l.x, l.y, far, 0), dx = B[0] - A[0], dy = B[1] - A[1], u = clamp(((r.x + r.w / 2 - A[0]) * dx + (r.y + r.h / 2 - A[1]) * dy) / (dx * dx + dy * dy || 1), 0, 1);
+    const bw = b.w - Math.abs(dx), bh = b.h - Math.abs(dy);
+    return { x: b.x + (dx < 0 ? 1 - u : u) * Math.abs(dx), y: b.y + (dy < 0 ? 1 - u : u) * Math.abs(dy), w: bw, h: bh };
+  }
   /** A callout that had to stand further away keeps a line to its part. */
   private leader(b: Rect, r: Rect, col: RGB, alpha: number) {
-    const x = clamp(b.x + b.w / 2, r.x + 8, r.x + r.w - 8), y = clamp(b.y + b.h / 2, r.y, r.y + r.h), u = clamp(x, b.x + b.w * 0.2, b.x + b.w * 0.8), v = clamp(y, b.y + b.h * 0.12, b.y + b.h * 0.88), g = this.g;
-    if (Math.hypot(u - x, v - y) < 16) return;
+    // The corners of a part's box are empty floor: what counts is the way to the part itself.
+    const cx = b.x + b.w / 2, cy = b.y + b.h / 2, x = clamp(cx, r.x + 8, r.x + r.w - 8), y = clamp(cy, r.y, r.y + r.h), out = Math.hypot((x - cx) / (b.w * 0.42), (y - cy) / (b.h * 0.44)), g = this.g;
+    if (out <= 1) return;
+    const u = cx + (x - cx) / out, v = cy + (y - cy) / out;
+    // Straight above its part it needs no line; beside it, even a short one says whose it is.
+    if (Math.hypot(u - x, v - y) < (Math.abs(x - cx) < 3 ? 13 : 4)) return;
     g.globalAlpha = alpha;
     g.strokeStyle = css(col);
     g.lineWidth = 2;
@@ -1546,7 +1566,7 @@ export class Flow {
     }
     for (const tag of this.allTags()) {
       const p = this.tagPlace(tag), l = this.parts.get(tag.at);
-      if (p && l && this.d.scene) this.leader(this.bodyForText(l), p.rect, tone[tag.tone][0], l.a);
+      if (p && l && this.d.scene) this.leader(this.bodyNear(l, p.rect), p.rect, tone[tag.tone][0], l.a);
       if (p && l) this.paint.pill(p.x, p.y, tag.text, p.size, tone[tag.tone][0], tone[tag.tone][1], l.a);
     }
   }

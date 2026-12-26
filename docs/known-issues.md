@@ -40,10 +40,14 @@ it matters.
 - **Progress exports and backups leave out recent files and installed packs** (they hold paths and files of this
   computer); reinstall packs from their `.kbpack` files.
 
+- **A few practice answers have no design to open:** where the simulator can't play the difference (a rule, a habit, a
+  contract), the answer was not measured, and **Open in the Sandbox** stays away.
+- **`katabox-arch://lesson/<id>` links open samples,** as they always did. Lessons have no link of their own yet.
+
 ## Languages and sharing
 - **Brazilian Portuguese** covers the app, every problem's statement, hints and editorial, the twists, the game days, the
-  story, the lessons and their checks, the concept cards, the decision guides and the glossary. Guide prose, outage
-  replays and Find-the-flaw drills are shown in English when the app is in Portuguese.
+  story, the samples and their checks, the concept cards, the decision guides and the glossary. Guide prose, outage
+  replays and Find-the-flaw drills are shown in English when the app is in Portuguese, and so are the 80 lessons, their practice and the growing systems.
 - **The web viewer** that opens share links is built but goes live only once the project's GitHub Pages site is
   turned on; until then a copied link opens a "not found" page.
 - **The run comparison** in Results looks back one submit on the same problem and is kept only until the app closes.

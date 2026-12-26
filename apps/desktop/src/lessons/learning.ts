@@ -7,7 +7,7 @@ import type { LearnKind, LearnMark, LessonEntry, LessonIndex, LessonModule } fro
 import { useReportError } from "@/app/dialogs";
 import { api } from "@/lib/api";
 import { queryKeys, useLearning } from "@/lib/queries";
-import { lessonLang, say, type LessonLang } from "@/lessons/scene";
+import { lessonLang, say, type LessonLang } from "@/lessons/lang";
 import type { Words } from "@/bindings";
 
 /** The language of the lessons' own texts, and a way to say them. */

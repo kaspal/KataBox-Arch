@@ -16,8 +16,25 @@ const port = Number(arg("--port", 1420)), cdp = Number(arg("--cdp", 9391)), TABS
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const browser = [process.env.FLOW_BROWSER, "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Google/Chrome/Application/chrome.exe", "/usr/bin/microsoft-edge", "/usr/bin/google-chrome", "/usr/bin/chromium"].find((p) => p && fs.existsSync(p));
 if (!browser) throw new Error("no Edge or Chrome found (set FLOW_BROWSER)");
+// A browser that is still there from another run would answer in place of the new one.
+if (await fetch(`http://127.0.0.1:${cdp}/json`).then(() => true, () => false)) throw new Error(`port ${cdp} is taken: close the browser there, or give another with --cdp`);
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), "flow-check-"));
 const child = spawn(browser, ["--headless=new", `--remote-debugging-port=${cdp}`, `--user-data-dir=${profile}`, "--no-first-run", "--disable-renderer-backgrounding", "--disable-background-timer-throttling", "about:blank"], { stdio: "ignore" });
+
+/** Ending the first process does not end the browser on Windows: it is asked to close itself. */
+async function closeBrowser() {
+  try {
+    const { webSocketDebuggerUrl } = await (await fetch(`http://127.0.0.1:${cdp}/json/version`)).json(), ws = new WebSocket(webSocketDebuggerUrl);
+    await new Promise((ok) => {
+      ws.onopen = () => ws.send(JSON.stringify({ id: 1, method: "Browser.close" }));
+      ws.onclose = ws.onerror = ok;
+      setTimeout(ok, 3000);
+    });
+  } catch {
+    // It is gone already.
+  }
+  child.kill();
+}
 
 async function run(i) {
   const url = `http://localhost:${port}/#/dev/flow?${scenes ? "scenes" : "check"}=${i}/${TABS}`;
@@ -62,7 +79,7 @@ try {
   console.log(`${designs} ${scenes ? "states" : "designs"}, ${faults.length} faults`);
   code = faults.length || designs < (scenes ? 1100 : 1000) ? 1 : 0;
 } finally {
-  child.kill();
+  await closeBrowser();
   await sleep(500);
   try {
     fs.rmSync(profile, { recursive: true, force: true });

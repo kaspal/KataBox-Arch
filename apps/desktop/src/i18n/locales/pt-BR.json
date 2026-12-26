@@ -2498,7 +2498,7 @@
   },
   "flow": {
     "down": "fora do ar",
-    "overloaded": "sobrecarregado",
+    "overloaded": "sobrecarga",
     "waiting_one": "{{n}} na fila",
     "waiting_other": "{{n}} na fila",
     "legend": {
@@ -2607,13 +2607,13 @@
       "added": "Mais servidores"
     },
     "tag": {
-      "down": "caído",
+      "down": "fora do ar",
       "empty": "vazio",
       "hit": "responde da memória",
       "rush": "a fila cresce",
       "primary": "recebe as escritas",
       "newPrimary": "assume o lugar",
-      "tooBusy": "sobrecarregado",
+      "tooBusy": "sobrecarga",
       "copies": "4 cópias",
       "failing": "continua falhando",
       "setAside": "separado"
@@ -2734,7 +2734,9 @@
       "trip": "Uma requisição faz estas paradas: {{stops}}.",
       "line_one": "Uma requisição espera em {{at}}.",
       "line_other": "{{count}} requisições esperam em {{at}}."
-    }
+    },
+    "empty": "sem nada",
+    "trouble": "com problemas"
   },
   "practice": {
     "title": "Prática",

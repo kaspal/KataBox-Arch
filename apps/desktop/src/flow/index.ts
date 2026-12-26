@@ -3,4 +3,4 @@ export { FlowView, glyphOf, pageTheme, usePageTheme, type FlowViewProps } from "
 export { baseOf, KINDS, lookOf, SLOT, variant } from "./kinds";
 export { busyOf, type FlowStream, type FlowTrip } from "./story";
 export * from "./types";
-export { Legend, TravelMark, travelsIn, type Travels } from "./Legend";
+export { coloursIn, Legend, TravelMark, travelsIn, type Travels } from "./Legend";

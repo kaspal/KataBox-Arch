@@ -4,6 +4,9 @@
     { "file": "lessons/one-request", "at": "steps.0.body.en", "from": "the blue ball", "to": "the orange ball", "why": "Arch draws a request orange" },
     { "file": "lessons/one-request", "at": "steps.0.body.en", "from": "a green ring", "to": "a blue ring", "why": "Arch draws an answer as a blue ring" },
     { "file": "lessons/one-request", "at": "steps.0.body.es", "from": "la bola azul", "to": "la bola naranja", "why": "Arch draws a request orange" },
-    { "file": "lessons/one-request", "at": "steps.0.body.es", "from": "un anillo verde", "to": "un anillo azul", "why": "Arch draws an answer as a blue ring" }
+    { "file": "lessons/one-request", "at": "steps.0.body.es", "from": "un anillo verde", "to": "un anillo azul", "why": "Arch draws an answer as a blue ring" },
+    { "file": "lessons/agreeing", "at": "scene.states.0.calls.0.tone", "from": "bad", "to": "ok", "why": "the story says the lights are green: the tag has the colour of its light" },
+    { "file": "lessons/agreeing", "at": "scene.states.0.calls.1.tone", "from": "bad", "to": "ok", "why": "the story says the lights are green: the tag has the colour of its light" },
+    { "file": "lessons/agreeing", "at": "scene.states.6.calls.0.tone", "from": "warn", "to": "bad", "why": "the story says the light is red: the tag has the colour of its light" }
   ]
 }

@@ -46,6 +46,10 @@ into a `Diagram`; `flow/story.ts` holds the traffic.
   traveller that stops at each part. They use the same marks as a run, so there is still one legend. No load is shown: a
   story has no measured numbers in its picture.
 - **Moods** are the states a run has (overloaded, down) and three more: faint, new, and an empty place with a question mark.
+- **One vocabulary.** What goes to or from a queue, over an open line, or to a person is a message; what goes between stores is a
+  copy of data. An answer that a lesson paints red is a failure, so it is a cross. A colour that a lesson gives to a ball or a ring
+  stands in the legend beside its shape. An arrow points the way things go, also when all of them come back along the wire.
+- A red part without a callout says "overloaded" when requests wait in front of it, and "in trouble" when they do not.
 - **Callouts**: at most three, never over a part or a name, with a short line to their part when they cannot stand next to it.
 - **Another drawing on a part** (a phone, a letter, a lock) is a *variant* of its kind. These glyphs are a second list,
   `flow/glyphs.ts`; `solve/glyphs.ts` stays the source for the component kinds.
