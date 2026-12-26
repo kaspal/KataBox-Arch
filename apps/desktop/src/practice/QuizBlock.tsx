@@ -43,7 +43,7 @@ export function QuizQuestionCard({ item, number, onAnswered }: { item: QuizItem;
   };
   const head = `${item.id}-q`;
   return (
-    <fieldset className="space-y-2 rounded-lg border bg-card p-4" aria-labelledby={head} data-testid="quiz-question">
+    <fieldset className="space-y-2 well p-4" aria-labelledby={head} data-testid="quiz-question">
       <legend id={head} className="sr-only">
         {pickText(lang, item.q, item.q_es, item.q_pt)}
       </legend>
@@ -63,7 +63,7 @@ export function QuizQuestionCard({ item, number, onAnswered }: { item: QuizItem;
               aria-pressed={picked === i}
               onClick={() => void pick(i)}
               className={cn(
-                "flex items-center gap-2 rounded-md border px-3 py-2 text-left text-sm hover:bg-accent/60 disabled:cursor-default",
+                "flex items-center gap-2 well px-3 py-2 text-left text-sm hover:bg-accent/60 disabled:cursor-default",
                 right && "border-green bg-green/10",
                 wrong && "border-terracotta bg-terracotta/10",
               )}

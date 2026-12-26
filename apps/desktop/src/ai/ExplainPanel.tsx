@@ -81,7 +81,7 @@ function WalkthroughCard({
   const total = walk.steps.length;
   const current = walk.steps[step];
   return (
-    <li className="space-y-2 rounded-md border p-2.5" data-testid="ai-walkthrough" data-type={typeId ?? undefined}>
+    <li className="space-y-2 well p-2.5" data-testid="ai-walkthrough" data-type={typeId ?? undefined}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 text-sm font-semibold">
           <ListOrdered aria-hidden className="size-4" />
@@ -198,7 +198,7 @@ function ExplainView({ out, problemId, stale }: { out: ExplainOut; problemId: st
           <h4 className="text-sm font-semibold">{t("ai.explain.lookAt")}</h4>
           <ul className="space-y-2">
             {lookAt.map((l, i) => (
-              <li key={i} className="space-y-1.5 rounded-md border p-2.5" data-testid="ai-look-at">
+              <li key={i} className="space-y-1.5 well p-2.5" data-testid="ai-look-at">
                 <AiMarkdown className="text-sm">{l.text}</AiMarkdown>
                 {!stale && <NodeChips ids={l.nodes ?? []} />}
               </li>
@@ -269,7 +269,7 @@ export function ExplainPanel({ problemId }: { problemId: string | null }) {
 
   if (config.isPending) return null;
   return (
-    <section className="space-y-3 rounded-md border p-3" data-testid="ai-explain" aria-labelledby="ai-explain-h">
+    <section className="space-y-3 well p-3" data-testid="ai-explain" aria-labelledby="ai-explain-h">
       <h3 id="ai-explain-h" className="flex items-center gap-2 font-semibold">
         <Sparkles aria-hidden className="size-4" />
         {t("ai.explain.title")}

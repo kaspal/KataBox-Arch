@@ -29,7 +29,7 @@ function IssueItem({ issue }: { issue: Issue }) {
   const { icon: Icon } = SEVERITY[issue.severity];
   const g = issue.guide;
   return (
-    <li className="space-y-1.5 rounded-md border p-2.5" data-testid="ai-issue" data-severity={issue.severity}>
+    <li className="space-y-1.5 well p-2.5" data-testid="ai-issue" data-severity={issue.severity}>
       <div className="flex flex-wrap items-center gap-2">
         <span className="inline-flex items-center gap-1 text-xs font-semibold">
           <Icon aria-hidden className="size-3.5" />
@@ -162,7 +162,7 @@ export function ReviewPanel({ problemId, submissionId, sandbox }: { problemId: s
 
   if (config.isPending) return null;
   return (
-    <section className="space-y-3 rounded-md border p-3" data-testid="ai-review" aria-labelledby="ai-review-h">
+    <section className="space-y-3 well p-3" data-testid="ai-review" aria-labelledby="ai-review-h">
       <h3 id="ai-review-h" className="flex items-center gap-2 font-semibold">
         <Sparkles aria-hidden className="size-4" />
         {t("ai.review.title")}

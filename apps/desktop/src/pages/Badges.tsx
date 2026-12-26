@@ -34,7 +34,7 @@ function BadgeTile({ b }: { b: Badge }) {
     ? t("badges.earned", { group, tier })
     : t("badges.locked", { group, tier, done: b.done, needed: b.needed });
   return (
-    <li className={cn("flex items-center gap-3 rounded-xl border p-3", b.earned ? "border-ol bg-card" : "border-line bg-background")} aria-label={label} data-testid="badge" data-earned={b.earned || undefined}>
+    <li className={cn("flex items-center gap-3 well p-3", b.earned ? "border-ol bg-card" : "border-line bg-background")} aria-label={label} data-testid="badge" data-earned={b.earned || undefined}>
       <span
         aria-hidden
         className={cn(

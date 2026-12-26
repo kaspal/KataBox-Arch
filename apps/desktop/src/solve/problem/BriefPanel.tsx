@@ -22,8 +22,8 @@ import { TradeOffChart } from "@/solve/problem/TradeOffChart";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="space-y-2">
-      <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{title}</h3>
+    <section className="space-y-2.5">
+      <h3 className="text-[15px] font-bold">{title}</h3>
       {children}
     </section>
   );
@@ -31,9 +31,9 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-md border bg-card px-3 py-2">
-      <div className="text-xs text-muted-foreground">{label}</div>
-      <div className="font-mono text-sm tabular-nums">{value}</div>
+    <div className="well min-w-0 rounded-xl px-3.5 py-2.5">
+      <div className="text-[13px] leading-tight text-muted-foreground">{label}</div>
+      <div className="mt-0.5 font-mono text-[15px] font-semibold tabular-nums">{value}</div>
     </div>
   );
 }
@@ -83,7 +83,7 @@ export function ChallengeBanner({ brief }: { brief: ProblemBrief }) {
     }
   };
   return (
-    <section className="panel space-y-2 border-dashed p-3" data-testid="challenge-banner" aria-labelledby="challenge-h">
+    <section className="well space-y-2.5 p-3.5" data-testid="challenge-banner" aria-labelledby="challenge-h">
       <h3 id="challenge-h" className="flex items-center gap-1.5 text-sm font-semibold">
         <Wallet aria-hidden className="size-4" />
         {t("challenge.filter")}
@@ -149,7 +149,7 @@ export function BriefPanel({ brief }: { brief: ProblemBrief }) {
           <Stat label={t("brief.availability")} value={`≥ ${pct.format(brief.nfr.availability)}`} />
           <Stat label={t("brief.budget")} value={`${usd.format(brief.nfr.budget_usd)}${t("metrics.perMonth")}`} />
         </div>
-        <Link to="/numbers" className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary underline-offset-4 hover:underline" data-testid="numbers-link">
+        <Link to="/numbers" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 hover:underline" data-testid="numbers-link">
           <Calculator aria-hidden className="size-3.5" />
           {t("brief.numbers")}
         </Link>
@@ -160,7 +160,7 @@ export function BriefPanel({ brief }: { brief: ProblemBrief }) {
         <Link
           to="/interview/$id"
           params={{ id: p.id }}
-          className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-primary hover:underline"
+          className="flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
           data-testid="interview-link"
         >
           <Mic aria-hidden className="size-3.5" />
@@ -215,7 +215,7 @@ export function BriefPanel({ brief }: { brief: ProblemBrief }) {
       <RelatedInKatabox target={`problem:${p.id}`} />
       <Section title={t("brief.hints")}>
         {hints.map((h, i) => (
-          <div key={i} className="rounded-md border bg-card p-3" data-testid="hint">
+          <div key={i} className="well p-3" data-testid="hint">
             <div className="mb-1 text-xs font-semibold text-muted-foreground">{t("brief.hint", { n: i + 1 })}</div>
             <Markdown trust={trust}>{h}</Markdown>
           </div>
@@ -259,7 +259,7 @@ function EstimateFirst({ problemId }: { problemId: string }) {
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
       >
-        <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        <span className="flex items-center gap-1.5 text-[15px] font-bold">
           <Ruler aria-hidden className="size-3.5" />
           {t("brief.estimateFirst")}
         </span>
@@ -290,7 +290,7 @@ function TwistsSection({ brief }: { brief: ProblemBrief }) {
       <p className="text-xs text-muted-foreground">{t(brief.solved ? "twists.intro" : "twists.locked")}</p>
       <ul className="space-y-2" data-testid="twists">
         {brief.twists.map((tw) => (
-          <li key={tw.id} className="rounded-md border bg-card p-3" data-testid="twist">
+          <li key={tw.id} className="well p-3" data-testid="twist">
             <div className="flex items-center justify-between gap-2">
               <span className="flex items-center gap-2 font-semibold">
                 {tw.locked ? <Lock aria-hidden className="size-4 text-muted-foreground" /> : <GitBranch aria-hidden className="size-4 text-primary" />}

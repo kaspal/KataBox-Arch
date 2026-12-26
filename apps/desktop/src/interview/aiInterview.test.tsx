@@ -82,6 +82,8 @@ describe("the AI interviewer (A9.4)", () => {
     expect(within(bar).getByTestId("ai-questions")).toHaveTextContent("Question 3 of 40");
     expect(unnamed(chat)).toEqual([]);
 
+    // One Submit only: the bar's, which also asks for the debrief.
+    expect(screen.queryByRole("button", { name: "Submit" })).toBeNull();
     // Submit: the judge records the submission, then the debrief.
     await user.click(within(bar).getByTestId("ai-submit"));
     await waitFor(() => expect(history.location.pathname).toBe("/interview/url-shortener/ai"));

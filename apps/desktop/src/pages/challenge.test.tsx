@@ -92,3 +92,31 @@ describe("Progress", () => {
     expect(screen.getByTestId("progress-streak")).toHaveTextContent("2-day streak");
   });
 });
+
+describe("the problem list and the picture beside it", () => {
+  it("a click or an arrow shows a problem, Enter opens it", async () => {
+    vi.mocked(fake().api.listProblems).mockResolvedValue(summaries());
+    const { user } = renderApp("/problems");
+    const rows = await screen.findAllByTestId("problem-row");
+    const preview = () => screen.getByTestId("problem-preview");
+    await user.click(rows[1]!);
+    expect(rows[1]).toHaveAttribute("aria-current", "true");
+    const second = preview().getAttribute("aria-label")!;
+    expect(rows[1]).toHaveTextContent(second);
+    await user.keyboard("{ArrowUp}");
+    expect(rows[0]).toHaveFocus();
+    expect(preview().getAttribute("aria-label")).not.toBe(second);
+    expect(await screen.findByText("A first draft, on a normal day")).toBeInTheDocument();
+    await user.keyboard("{Enter}");
+    await waitFor(() => expect(screen.queryByTestId("problem-list")).not.toBeInTheDocument());
+  });
+
+  it("says when the picture is your own work", async () => {
+    vi.mocked(fake().api.listProblems).mockResolvedValue(summaries());
+    const p = await fake().api.problemPreview("x");
+    vi.mocked(fake().api.problemPreview).mockResolvedValue({ ...p, own: true });
+    renderApp("/problems");
+    expect(await screen.findByText("Your design, on a normal day")).toBeInTheDocument();
+    expect(screen.getByTestId("problem-open")).toHaveTextContent("Keep going");
+  });
+});

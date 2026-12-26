@@ -79,6 +79,7 @@ import {
   type DraftSummary,
   type ProblemDraft,
   type VerifyReport,
+  type ProblemPreview,
   type TradeOff,
   type SubmitResult,
   type Design,
@@ -201,6 +202,7 @@ export const api = {
   /** M8.5: a "same SLO, half the cost" try; opens once the problem is solved. */
   submitChallenge: (id: string, design: Design): Promise<Judgement> => call(commands.submitChallenge(id, design)),
   submissions: (id: string): Promise<SubmissionSummary[]> => call(commands.submissions(id)),
+  problemPreview: (id: string): Promise<ProblemPreview> => call(commands.problemPreview(id)),
   tradeOff: (id: string): Promise<TradeOff> => call(commands.tradeOff(id)),
   numbersDeck: (today: string): Promise<NumberCard[]> => call(commands.numbersDeck(today)),
   designDoc: (design: Design, problemId: string | null): Promise<DesignDoc> => call(commands.designDoc(design, problemId)),

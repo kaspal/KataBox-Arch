@@ -59,7 +59,7 @@ export function FollowupThread({
   };
 
   return (
-    <li className="space-y-2 rounded-md border p-2.5" data-testid="ai-followup">
+    <li className="space-y-2 well p-2.5" data-testid="ai-followup">
       <div className="flex items-start justify-between gap-2">
         <p className="text-sm">{text}</p>
         <Button variant="ghost" size="sm" className="shrink-0 gap-1.5" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
@@ -108,7 +108,7 @@ export function FollowupThread({
                 value={draft}
                 onChange={(e) => setDraft(e.target.value.slice(0, MAX_QUESTION))}
                 rows={2}
-                className="min-h-[2.5rem] flex-1 resize-y rounded-md border bg-background px-2 py-1 text-sm"
+                className="min-h-[2.5rem] flex-1 resize-y rounded-[13px] border border-card-line bg-muted px-2 py-1 text-sm"
                 aria-label={t("ai.followup.label")}
                 placeholder={t("ai.followup.placeholder")}
               />

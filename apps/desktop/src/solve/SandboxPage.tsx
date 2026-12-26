@@ -2,6 +2,7 @@
 // explanations, the run controls, Submit on a problem) over three panels: library, canvas,
 // inspector.
 import { InterviewBar } from "@/interview/InterviewBar";
+import { useAiInterview } from "@/interview/aiInterview";
 import { AiInterviewPanel } from "@/interview/AiInterviewPanel";
 import { AiExplainButton } from "@/ai/AiExplainButton";
 import { AiReviewButton } from "@/ai/AiReviewButton";
@@ -59,11 +60,13 @@ function IconAction({ label, shortcut, onClick, disabled, children }: { label: s
   );
 }
 
-/** On a problem, Submit is the main button; the Sandbox has nothing to submit. */
+/** On a problem, Submit is the main button; the Sandbox has nothing to submit, and an AI
+ * interview has its own Submit, which also asks for the debrief. */
 function SubmitButton() {
   const { t } = useTranslation();
   const problem = useProblemMode();
-  if (!problem) return null;
+  const interviewed = useAiInterview((s) => s.session !== null && s.problemId === problem?.id);
+  if (!problem || interviewed) return null;
   return (
     <>
       {problem.reopen && (

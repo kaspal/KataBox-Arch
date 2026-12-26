@@ -15,7 +15,8 @@ describe("problem packs", () => {
     const { user } = renderApp("/problems");
     await screen.findByTestId("problem-row");
     expect(screen.queryByRole("group", { name: "Source" })).not.toBeInTheDocument();
-    await user.click(screen.getByTestId("import-pack"));
+    await user.click(screen.getByTestId("problems-more"));
+    await user.click(await screen.findByTestId("import-pack"));
     const preview = await screen.findByTestId("pack-preview");
     // The unsigned warning names the author as the pack states it; the hash is shown.
     expect(within(preview).getByTestId("pack-unsigned")).toHaveTextContent("Unsigned pack, from Ana (as stated in the pack)");
@@ -41,6 +42,7 @@ describe("problem packs", () => {
   it("cancelling the preview drops the staged pack", async () => {
     setFakeApi({ pack: "ok" });
     const { user } = renderApp("/problems");
+    await user.click(await screen.findByTestId("problems-more"));
     await user.click(await screen.findByTestId("import-pack"));
     await screen.findByTestId("pack-preview");
     await user.click(screen.getByRole("button", { name: "Cancel" }));
@@ -51,6 +53,7 @@ describe("problem packs", () => {
   it("a refused pack says why, as plain text", async () => {
     setFakeApi({ pack: "refused" });
     const { user } = renderApp("/problems");
+    await user.click(await screen.findByTestId("problems-more"));
     await user.click(await screen.findByTestId("import-pack"));
     const box = await screen.findByTestId("pack-error");
     expect(box).toHaveTextContent("This pack failed its safety and content checks");

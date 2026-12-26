@@ -1592,6 +1592,16 @@ async fn numbers_deck(
     state.app()?.numbers_deck(&today, 5).await
 }
 
+/// The picture beside the problem list: a design and its loads on a normal day.
+#[tauri::command]
+#[specta::specta]
+async fn problem_preview(
+    state: State<'_, AppState>,
+    id: String,
+) -> Res<ka_app::problems::ProblemPreview> {
+    state.app()?.problem_preview(&id).await
+}
+
 /// N1: a problem's cost vs latency chart.
 #[tauri::command]
 #[specta::specta]
@@ -1946,6 +1956,7 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         submit_challenge,
         submissions,
         trade_off,
+        problem_preview,
         numbers_deck,
         design_doc,
         quiet_check,

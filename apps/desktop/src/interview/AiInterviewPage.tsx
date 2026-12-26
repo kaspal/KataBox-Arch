@@ -17,6 +17,7 @@ import { queryKeys, useAiConfig, useProblemBrief, useProblems, useSubmissions } 
 import { uiLang } from "@/ai/lang";
 import { AiError, AiSetupNotice, RubricBars } from "@/ai/parts";
 import { aiReady, newRequestId } from "@/ai/useAiRequest";
+import { PartPicture } from "@/flow/PartPicture";
 import { VerdictChip } from "@/solve/problem/VerdictChip";
 import { clock } from "./interviewStore";
 import { PHASES, useAiInterview } from "./aiInterview";
@@ -52,20 +53,21 @@ function StartCard({ id }: { id: string }) {
     }
   };
   return (
-    <section className="max-w-2xl space-y-4" aria-labelledby="ai-start-h" data-testid="ai-interview-start">
-      <h2 id="ai-start-h" className="font-display text-xl font-semibold">
+    <section className="panel max-w-4xl space-y-5 p-7" aria-labelledby="ai-start-h" data-testid="ai-interview-start">
+      <PartPicture kind="infer" w={120} h={96} />
+      <h2 id="ai-start-h" className="text-xl font-[750]">
         {t("interview.ai.startTitle")}
       </h2>
       <p className="text-sm">{t("interview.ai.startIntro")}</p>
       <ol className="flex flex-wrap gap-2 text-sm" aria-label={t("interview.ai.phases")}>
         {PHASES.map((p) => (
-          <li key={p.id} className="rounded-full border border-line px-3 py-1">
+          <li key={p.id} className="well rounded-xl px-3.5 py-2 font-semibold">
             {t(`interview.ai.phase.${p.id}`)} · {t("interview.ai.minutes", { count: p.minutes })}
           </li>
         ))}
       </ol>
       <p className="text-sm text-muted-foreground">{t("interview.ai.startRules")}</p>
-      <p className="rounded-md border p-3 text-sm" data-testid="ai-start-sent">
+      <p className="well p-3 text-sm" data-testid="ai-start-sent">
         {t("interview.ai.sentEachTurn", { provider: config.data?.fake ? "fake" : (config.data?.provider ?? ""), model: config.data?.fake ? "fake" : (config.data?.model ?? "") })}
       </p>
       {error && <AiError code={error.code} message={error.message} />}
@@ -177,9 +179,9 @@ function ResultView({ iv }: { iv: AiInterview }) {
   const pausedMs = iv.pauses.reduce((a, p) => a + Math.max(0, (p.to ?? p.from) - p.from), 0);
   return (
     <div className="space-y-6" data-testid="ai-interview-result">
-      <div className="grid items-start gap-6 lg:grid-cols-2">
-        <section className="panel space-y-3 p-5" aria-labelledby="ai-judge-h" data-testid="ai-judge-column">
-          <h2 id="ai-judge-h" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+      <div className="grid items-start gap-5 lg:grid-cols-2">
+        <section className="panel space-y-4 p-6" aria-labelledby="ai-judge-h" data-testid="ai-judge-column">
+          <h2 id="ai-judge-h" className="text-[15px] font-bold">
             {t("interview.ai.judgeColumn")}
           </h2>
           {iv.submission_id === null ? (
@@ -202,8 +204,8 @@ function ResultView({ iv }: { iv: AiInterview }) {
             </>
           )}
         </section>
-        <section className="space-y-3 rounded-xl border p-5" aria-labelledby="ai-opinion-h" data-testid="ai-opinion-column">
-          <h2 id="ai-opinion-h" className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+        <section className="panel space-y-4 p-6" aria-labelledby="ai-opinion-h" data-testid="ai-opinion-column">
+          <h2 id="ai-opinion-h" className="flex items-center gap-2 text-[15px] font-bold">
             <Sparkles aria-hidden className="size-4" />
             {t("interview.ai.opinionColumn")}
           </h2>
@@ -231,7 +233,7 @@ function ResultView({ iv }: { iv: AiInterview }) {
           </p>
         </section>
       </div>
-      <details className="rounded-lg border p-3" data-testid="ai-transcript-replay">
+      <details className="panel p-5" data-testid="ai-transcript-replay">
         <summary className="cursor-pointer text-sm font-semibold">
           {t("interview.ai.transcript", { count: iv.questions })}
           {iv.pauses.length > 0 && ` · ${t("interview.ai.pausesNote", { count: iv.pauses.length, time: clock(pausedMs / 1000) })}`}
@@ -256,7 +258,7 @@ function ResumeCard({ iv }: { iv: AiInterview }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   return (
-    <section className="max-w-2xl space-y-3" data-testid="ai-interview-resume">
+    <section className="panel max-w-3xl space-y-4 p-7" data-testid="ai-interview-resume">
       <p className="text-sm">{t("interview.ai.underWay", { count: iv.questions })}</p>
       <Button
         className="gap-2"

@@ -195,6 +195,14 @@ fn a_valid_problem_loads_validates_and_builds() {
     assert_eq!(pts.reference.cost_usd, row.ref_cost);
     assert_eq!(pts.reference.p95_ms, row.ref_p95_ms);
     assert!(pts.naive.cost_usd > 0.0 && pts.naive.p99_ms >= pts.naive.p95_ms);
+    // 1.0: the obvious first design, for the picture beside the problem list.
+    let first = data
+        .docs
+        .iter()
+        .find(|d| d.kind == "first" && d.id == row.id)
+        .expect("first row");
+    let first = ka_app::kbarch::parse(first.json.as_bytes(), &r).unwrap();
+    assert_eq!(first, problems[0].naive);
     assert!(
         data.meta
             .iter()

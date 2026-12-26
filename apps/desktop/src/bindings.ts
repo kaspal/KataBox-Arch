@@ -597,6 +597,17 @@ async tradeOff(id: string) : Promise<Result<TradeOff, AppError>> {
 }
 },
 /**
+ * The picture beside the problem list: a design and its loads on a normal day.
+ */
+async problemPreview(id: string) : Promise<Result<ProblemPreview, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("problem_preview", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * N2: today's numbers flashcards (due ones first, then new ones), each with its drills.
  */
 async numbersDeck(today: string) : Promise<Result<NumberCard[], AppError>> {
@@ -3301,6 +3312,22 @@ updated_at?: number }
  * kind `points` (no schema change, so installed packs' databases keep opening).
  */
 export type ProblemPoints = { reference: DesignPoint; naive: DesignPoint }
+/**
+ * What the problem list shows beside the chosen row.
+ */
+export type ProblemPreview = { 
+/**
+ * None for a problem from a pack that you have not started.
+ */
+design: Design | null; 
+/**
+ * It is the user's own work.
+ */
+own: boolean; 
+/**
+ * Measured on the problem's own normal day.
+ */
+loads: QuietLoad[] }
 export type ProblemSummary = { id: string; number: number; set: number; difficulty: Difficulty; title_en: string; title_es: string; 
 /**
  * ADR 0026: Brazilian Portuguese; None when the content has none (show English).

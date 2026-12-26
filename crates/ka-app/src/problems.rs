@@ -88,6 +88,18 @@ pub fn key_pieces(reference: &str) -> Vec<ka_core::ComponentKind> {
     kinds
 }
 
+/// What the problem list shows beside the chosen row.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[cfg_attr(feature = "specta", derive(specta::Type))]
+pub struct ProblemPreview {
+    /// None for a problem from a pack that you have not started.
+    pub design: Option<Design>,
+    /// It is the user's own work.
+    pub own: bool,
+    /// Measured on the problem's own normal day.
+    pub loads: Vec<crate::quiet::QuietLoad>,
+}
+
 /// M8.5: a problem's challenge: its budget (a share of the reference's cost, and dollars),
 /// and the user's best pass and tries.
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -711,6 +723,34 @@ impl App {
         self.user.submissions(id).await.map_err(store)
     }
 
+    /// The picture beside the problem list: your own design when you have one, else the obvious
+    /// first one (never the reference), with the loads of a normal day. A design that cannot
+    /// run yet is shown without loads.
+    pub async fn problem_preview(&self, id: &str) -> Result<ProblemPreview> {
+        self.problem_row(id).await?;
+        let parse = |json: &str| crate::kbarch::parse(json.as_bytes(), &self.registry).ok();
+        let mine = self.user.draft(id).await.map_err(store)?;
+        let mine = mine.and_then(|json| parse(&json));
+        let mine = mine.filter(|d| !d.nodes.is_empty());
+        let own = mine.is_some();
+        let design = match mine {
+            Some(d) => Some(d),
+            None => {
+                let first = self.content()?.doc("first", id).await.map_err(store)?;
+                first.and_then(|doc| parse(&doc.json))
+            }
+        };
+        let loads = match &design {
+            Some(d) => self
+                .quiet_check(d.clone(), Some(id), || false)
+                .await?
+                .map(|c| c.loads)
+                .unwrap_or_default(),
+            None => Vec::new(),
+        };
+        Ok(ProblemPreview { design, own, loads })
+    }
+
     /// N1: the cost vs latency chart of a problem.
     pub async fn trade_off(&self, id: &str) -> Result<TradeOff> {
         let row = self.problem_row(id).await?;
@@ -1323,6 +1363,19 @@ error_rate = 0.001
         assert_eq!(pts.reference.p99_ms, 55.0);
         assert_eq!(pts.naive.error_rate, 0.08);
         assert!(app.trade_off("nope").await.is_err());
+    }
+
+    #[tokio::test]
+    async fn the_preview_shows_your_own_design_else_the_first_one() {
+        let app = app().await;
+        // No first design in this catalogue (as in a pack): nothing to show, and no error.
+        let p = app.problem_preview("demo").await.unwrap();
+        assert_eq!((p.design, p.own, p.loads.len()), (None, false, 0));
+        app.save_draft("demo", &design()).await.unwrap();
+        let p = app.problem_preview("demo").await.unwrap();
+        assert!(p.own && !p.loads.is_empty());
+        assert_eq!(p.design.unwrap().nodes.len(), p.loads.len());
+        assert!(app.problem_preview("nope").await.is_err());
     }
 
     struct Collect(std::sync::mpsc::Sender<Vec<u8>>);

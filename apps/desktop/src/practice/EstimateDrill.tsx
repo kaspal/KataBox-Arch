@@ -155,7 +155,7 @@ export function EstimateDrill({ drill, done, timeLimitS }: { drill: Drill; done?
   );
 
   return (
-    <div className="space-y-3 rounded-lg border bg-card p-4" data-testid="estimate-drill">
+    <div className="space-y-3 well p-4" data-testid="estimate-drill">
       <div className="flex items-start justify-between gap-3">
         <p className="text-sm leading-relaxed">{fillText(es ? drill.prompt_es : drill.prompt, drill.inputs, i18n.language)}</p>
         {left != null && !result && (

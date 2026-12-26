@@ -95,7 +95,7 @@ function NoticesButton() {
               {t("about.noticesDev")}
             </p>
           ) : (
-            <pre className="max-h-[60vh] overflow-auto whitespace-pre-wrap rounded-md border bg-muted p-3 font-mono text-xs" tabIndex={0} data-testid="notices-text">
+            <pre className="max-h-[60vh] overflow-auto whitespace-pre-wrap well p-3 font-mono text-xs" tabIndex={0} data-testid="notices-text">
               {notices.data}
             </pre>
           )}
@@ -147,7 +147,7 @@ function DiagnosticsButton() {
               {describeError(i18n, diag.error).summary}
             </p>
           ) : (
-            <pre className="max-h-[50vh] overflow-auto whitespace-pre-wrap rounded-md border bg-muted p-3 font-mono text-xs" tabIndex={0} data-testid="diagnostics-text">
+            <pre className="max-h-[50vh] overflow-auto whitespace-pre-wrap well p-3 font-mono text-xs" tabIndex={0} data-testid="diagnostics-text">
               {diag.data}
             </pre>
           )}

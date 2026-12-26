@@ -377,7 +377,7 @@ export function AiBody() {
         </div>
       </div>
 
-      <div className="flex items-start gap-3 rounded-md border p-3 text-sm" data-testid="ai-privacy">
+      <div className="flex items-start gap-3 well p-3 text-sm" data-testid="ai-privacy">
         <ShieldCheck aria-hidden className="mt-0.5 size-4 shrink-0" />
         <div className="space-y-1">
           <p className="font-semibold">{t("settings.ai.privacyTitle")}</p>
