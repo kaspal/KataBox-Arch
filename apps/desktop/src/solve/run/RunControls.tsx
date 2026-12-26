@@ -71,7 +71,7 @@ function RunControlsInner() {
             void restart();
           }}
         >
-          <SelectTrigger className="w-44 min-[1200px]:w-52" aria-label={t("run.test")}>
+          <SelectTrigger className="w-fit min-w-36 max-w-60" aria-label={t("run.test")}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -89,7 +89,7 @@ function RunControlsInner() {
             run.setPreset(v as SandboxPreset);
             void restart();
           }}>
-          <SelectTrigger className="w-44 min-[1200px]:w-52" aria-label={t("run.preset")}>
+          <SelectTrigger className="w-fit min-w-36 max-w-60" aria-label={t("run.preset")}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

@@ -17,7 +17,7 @@
   },
   "palette": {
     "open": "Search",
-    "placeholder": "Type a command, a page or a component…",
+    "placeholder": "Type a command, a page or a part…",
     "empty": "Nothing matches.",
     "pages": "Pages",
     "file": "File",
@@ -174,7 +174,7 @@
       "client-server": "Client + server",
       "web-db": "Web app + DB",
       "queue-workers": "Queue + workers",
-      "keys": "or press {{slash}} to search components, {{palette}} for anything"
+      "keys": "or press {{slash}} to search parts, {{palette}} for anything"
     },
     "viewToggle": "View",
     "alt_one": "The design as a picture: {{count}} part.",
@@ -187,7 +187,7 @@
   },
   "wiring": {
     "reason": {
-      "self_loop": "A component can't connect to itself.",
+      "self_loop": "A part can't connect to itself.",
       "duplicate_edge": "These two are already connected with every protocol they allow.",
       "into_client": "Clients only start requests; nothing calls into a client.",
       "client_to_data": "A client can't reach a data store directly. Put a service in between.",
@@ -195,7 +195,7 @@
       "data_calls_out": "Data stores answer queries; they don't start calls.",
       "consume_needs_compute": "Messages leave a queue or stream only through a consumer service.",
       "edge_to_data": "Put a service between the edge and the data.",
-      "no_rule": "These components can't be connected."
+      "no_rule": "These parts can't be connected."
     },
     "added": "Connected with {{protocol}}.",
     "keyboard": {
@@ -219,7 +219,7 @@
     "title": "Library",
     "search": "Find a part",
     "searchLabel": "Search the library",
-    "noMatch": "No component matches.",
+    "noMatch": "No part matches.",
     "meta": "Zones & notes",
     "add": "{{name}}: drag onto the canvas or press Enter to add",
     "quickLook": "About {{name}}",
@@ -249,7 +249,7 @@
     "protocol": "Protocol",
     "designName": "Design name",
     "count": {
-      "nodes": "Components",
+      "nodes": "Parts",
       "edges": "Connections",
       "zones": "Zones",
       "notes": "Notes"
@@ -1338,6 +1338,8 @@
     "none": "No replays yet",
     "noneBody": "Replays arrive with the content.",
     "whatHappened": "What happened",
+    "all": "Read it all",
+    "less": "Show less",
     "lesson": "The lesson:",
     "fixIt": "Fix it",
     "drill": "Outage replay",

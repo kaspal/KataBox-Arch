@@ -17,7 +17,7 @@
   },
   "palette": {
     "open": "Buscar",
-    "placeholder": "Escribe un comando, una página o un componente…",
+    "placeholder": "Escribe un comando, una página o una pieza…",
     "empty": "No hay coincidencias.",
     "pages": "Páginas",
     "file": "Archivo",
@@ -174,7 +174,7 @@
       "client-server": "Cliente + servidor",
       "web-db": "App web + base de datos",
       "queue-workers": "Cola + workers",
-      "keys": "o pulsa {{slash}} para buscar componentes y {{palette}} para todo lo demás"
+      "keys": "o pulsa {{slash}} para buscar piezas y {{palette}} para todo lo demás"
     },
     "viewToggle": "Vista",
     "alt_one": "El diseño como imagen: {{count}} pieza.",
@@ -187,7 +187,7 @@
   },
   "wiring": {
     "reason": {
-      "self_loop": "Un componente no puede conectarse a sí mismo.",
+      "self_loop": "Una pieza no puede conectarse a sí misma.",
       "duplicate_edge": "Estos dos ya están conectados con todos los protocolos que admiten.",
       "into_client": "Los clientes solo inician peticiones; nada llama a un cliente.",
       "client_to_data": "Un cliente no puede llegar directamente a un almacén de datos. Pon un servicio en medio.",
@@ -195,7 +195,7 @@
       "data_calls_out": "Los almacenes de datos responden consultas; no inician llamadas.",
       "consume_needs_compute": "Los mensajes salen de una cola o un stream solo a través de un servicio consumidor.",
       "edge_to_data": "Pon un servicio entre el borde y los datos.",
-      "no_rule": "Estos componentes no se pueden conectar."
+      "no_rule": "Estas piezas no se pueden conectar."
     },
     "added": "Conectado con {{protocol}}.",
     "keyboard": {
@@ -219,7 +219,7 @@
     "title": "Biblioteca",
     "search": "Buscar una pieza",
     "searchLabel": "Buscar en la biblioteca",
-    "noMatch": "Ningún componente coincide.",
+    "noMatch": "Ninguna pieza coincide.",
     "meta": "Zonas y notas",
     "add": "{{name}}: arrástralo al lienzo o pulsa Intro para añadirlo",
     "quickLook": "Acerca de {{name}}",
@@ -249,7 +249,7 @@
     "protocol": "Protocolo",
     "designName": "Nombre del diseño",
     "count": {
-      "nodes": "Componentes",
+      "nodes": "Piezas",
       "edges": "Conexiones",
       "zones": "Zonas",
       "notes": "Notas"
@@ -1338,6 +1338,8 @@
     "none": "Aún no hay repeticiones",
     "noneBody": "Las repeticiones llegan con el contenido.",
     "whatHappened": "Qué pasó",
+    "all": "Leerlo entero",
+    "less": "Mostrar menos",
     "lesson": "La lección:",
     "fixIt": "Arreglarlo",
     "drill": "Repetición de una caída",

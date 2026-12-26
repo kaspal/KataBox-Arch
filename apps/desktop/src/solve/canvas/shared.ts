@@ -24,9 +24,11 @@ const LOW = 480;
  * free until it comes. In a low one the zoom stands in its corner, beside the design. */
 export function roomFor(h: number, top: number, zoom: number, tip: number, running: boolean): Room {
   const low = h < LOW, above = 16 + top + (low ? 8 : 18), under = tip ? tip + 12 : 0;
-  return { top: above, bottom: low ? 16 + (tip ? tip + 4 : 0) : 16 + zoom + 16 + (running ? 0 : Math.max(under, 60)) };
+  return { top: above, bottom: low ? 40 + (tip ? tip : 0) : 16 + zoom + 16 + (running ? 0 : Math.max(under, 60)) };
 }
 type Box = { x: number; y: number; w: number; h: number };
+/** In a low canvas a design may be shown smaller: seeing all of it matters more there. */
+const LOW_MIN_ZOOM = 0.36;
 /** The 2D viewport that shows a whole design never below the readable zoom; it grows past
  * its real size only when the view is large.  */
 export function frameFlat(doc: Pick<Design, "nodes" | "groups" | "notes">, w: number, h: number, room: Room = ROOM) {
@@ -35,7 +37,7 @@ export function frameFlat(doc: Pick<Design, "nodes" | "groups" | "notes">, w: nu
   const x0 = Math.min(...boxes.map((b) => b.x)), y0 = Math.min(...boxes.map((b) => b.y)), x1 = Math.max(...boxes.map((b) => b.x + b.w)), y1 = Math.max(...boxes.map((b) => b.y + b.h));
   const wide = Math.max(1, w - 2 * SIDE), high = Math.max(1, h - room.top - room.bottom);
   const most = Math.min(FIT_MAX_ZOOM, Math.max(1, Math.min(w / REAL.w, h / REAL.h)));
-  const zoom = Math.min(most, Math.max(FIT_MIN_ZOOM, Math.min(wide / (x1 - x0), high / (y1 - y0))));
+  const zoom = Math.min(most, Math.max(h < LOW ? LOW_MIN_ZOOM : FIT_MIN_ZOOM, Math.min(wide / (x1 - x0), high / (y1 - y0))));
   // What does not fit at that zoom starts where it can be read from: its top.
   const y = (y1 - y0) * zoom > high ? room.top - y0 * zoom : room.top + high / 2 - ((y0 + y1) / 2) * zoom;
   return { zoom, x: w / 2 - ((x0 + x1) / 2) * zoom, y };

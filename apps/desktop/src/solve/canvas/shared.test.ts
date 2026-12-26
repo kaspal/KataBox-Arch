@@ -27,6 +27,14 @@ describe("frameFlat", () => {
   });
 });
 
+describe("frameFlat in a low canvas", () => {
+  it("shows a design smaller rather than cutting it", () => {
+    const doc = parts([0, 0], [0, 600]), zoom = (h: number) => frameFlat(doc, 600, h)!.zoom;
+    expect(zoom(460)).toBeLessThan(FIT_MIN_ZOOM);
+    expect(zoom(300)).toBeGreaterThan(0.35);
+  });
+});
+
 describe("cameraAgain", () => {
   const doc = parts([0, 0], [0, 300]), viewport = { x: 10, y: 20, zoom: 0.7 }, left = { viewport, w: 800, h: 600, whole: true };
   it("frames a whole design again when the window changed while another page was open", () => {
@@ -51,6 +59,6 @@ describe("roomFor", () => {
     expect(run.bottom).toBeLessThan(rest.bottom);
   });
   it("lets the design use the height beside the zoom in a low canvas", () => {
-    expect(roomFor(300, 40, 44, 0, true)).toEqual({ top: 64, bottom: 16 });
+    expect(roomFor(300, 40, 44, 0, true)).toEqual({ top: 64, bottom: 40 });
   });
 });

@@ -17,7 +17,7 @@
   },
   "palette": {
     "open": "Buscar",
-    "placeholder": "Digite um comando, uma página ou um componente…",
+    "placeholder": "Digite um comando, uma página ou uma peça…",
     "empty": "Nada corresponde.",
     "pages": "Páginas",
     "file": "Arquivo",
@@ -174,7 +174,7 @@
       "client-server": "Cliente + servidor",
       "web-db": "App web + BD",
       "queue-workers": "Fila + workers",
-      "keys": "ou pressione {{slash}} para buscar componentes, {{palette}} para qualquer coisa"
+      "keys": "ou pressione {{slash}} para buscar peças, {{palette}} para qualquer coisa"
     },
     "viewToggle": "Visualização",
     "alt_one": "O design como imagem: {{count}} peça.",
@@ -187,7 +187,7 @@
   },
   "wiring": {
     "reason": {
-      "self_loop": "Um componente não pode se conectar a si mesmo.",
+      "self_loop": "Uma peça não pode se conectar a si mesma.",
       "duplicate_edge": "Estes dois já estão conectados com todos os protocolos que permitem.",
       "into_client": "Clientes só iniciam requisições; nada chama um cliente.",
       "client_to_data": "Um cliente não pode acessar um armazenamento de dados diretamente. Coloque um serviço no meio.",
@@ -195,7 +195,7 @@
       "data_calls_out": "Armazenamentos de dados respondem a consultas; eles não iniciam chamadas.",
       "consume_needs_compute": "As mensagens só saem de uma fila ou stream por meio de um serviço consumidor.",
       "edge_to_data": "Coloque um serviço entre a borda e os dados.",
-      "no_rule": "Estes componentes não podem ser conectados."
+      "no_rule": "Estas peças não podem ser conectadas."
     },
     "added": "Conectado com {{protocol}}.",
     "keyboard": {
@@ -219,7 +219,7 @@
     "title": "Biblioteca",
     "search": "Buscar uma peça",
     "searchLabel": "Buscar na biblioteca",
-    "noMatch": "Nenhum componente corresponde.",
+    "noMatch": "Nenhuma peça corresponde.",
     "meta": "Zonas e notas",
     "add": "{{name}}: arraste para o canvas ou pressione Enter para adicionar",
     "quickLook": "Sobre {{name}}",
@@ -249,7 +249,7 @@
     "protocol": "Protocolo",
     "designName": "Nome do design",
     "count": {
-      "nodes": "Componentes",
+      "nodes": "Peças",
       "edges": "Conexões",
       "zones": "Zonas",
       "notes": "Notas"
@@ -1338,6 +1338,8 @@
     "none": "Ainda não há replays",
     "noneBody": "Os replays chegam com o conteúdo.",
     "whatHappened": "O que aconteceu",
+    "all": "Ler tudo",
+    "less": "Mostrar menos",
     "lesson": "A lição:",
     "fixIt": "Corrigir",
     "drill": "Replay de incidente",
