@@ -21,6 +21,10 @@ type RunState = {
   /** Completed seconds so far (for the sparkline), in time order. */
   series: SeriesPoint[];
   preset: SandboxPreset;
+  /** The traffic of the lesson a Sandbox design came from (`caching/full`), and whether it is the
+   * one chosen. It belongs to that design only. */
+  lesson: { design: string; run: string; on: boolean } | null;
+  setLesson: (l: RunState["lesson"]) => void;
   /** A8.5: the Sandbox run length (seconds), from Settings. */
   durationS: number;
   setDurationS: (s: number) => void;
@@ -111,6 +115,8 @@ export const useRun = create<RunState>()((set, get) => {
     info: null,
     frame: null,
     series: [],
+    lesson: null,
+    setLesson: (lesson) => set({ lesson }),
     durationS: 60,
     setDurationS: (durationS) => set({ durationS }),
     preset: startPreset(),
@@ -124,7 +130,8 @@ export const useRun = create<RunState>()((set, get) => {
       const injected = opts.keepInjected ? get().injected : [];
       set({ status: "starting", startedKey: simKey(design), injected });
       try {
-        const options = { preset: get().preset, problem: get().problemTest, speed: get().speed, chaos: injected, startS: opts.startS ?? 0, durationS: get().problemTest ? null : get().durationS };
+        const { problemTest: problem, preset, speed, durationS } = get(), lesson = problem ? null : lessonTraffic(get().lesson, design.id);
+        const options = { preset, problem, lesson, speed, chaos: injected, startS: opts.startS ?? 0, durationS: problem || lesson ? null : durationS };
         const info = await api.startRun(design, options, (buf) => {
           if (mine !== token) return;
           let f: Frame;
@@ -177,6 +184,9 @@ export const useRun = create<RunState>()((set, get) => {
     },
   };
 });
+
+/** The lesson's traffic, when this design came from a lesson and it is chosen. */
+export const lessonTraffic = (l: RunState["lesson"], design: string): string | null => (l?.on && l.design === design ? l.run : null);
 
 /** Is a run on (starting, playing or paused)? */
 export const isActive = (s: RunStatus) => s === "starting" || s === "playing" || s === "paused";

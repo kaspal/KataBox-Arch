@@ -19,7 +19,7 @@ export type NavItem = {
 
 export const NAV: NavItem[] = [
   { to: "/", labelKey: "nav.home", icon: House },
-  { to: "/learn", labelKey: "nav.learn", icon: GraduationCap, also: ["/story", "/paths", "/flaws", "/replays", "/gameday", "/estimate", "/daily", "/review"] },
+  { to: "/learn", labelKey: "nav.learn", icon: GraduationCap, also: ["/practice", "/grow", "/story", "/paths", "/flaws", "/replays", "/gameday", "/estimate", "/daily", "/review"] },
   { to: "/problems", labelKey: "nav.problems", icon: List, also: ["/interview", "/author", "/classroom"] },
   { to: "/sandbox", labelKey: "nav.sandbox", icon: LayoutGrid },
   { to: "/guide", labelKey: "nav.guide", icon: BookOpen, also: ["/patterns", "/decide", "/numbers", "/glossary"] },

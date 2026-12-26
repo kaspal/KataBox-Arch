@@ -11,7 +11,8 @@ import { STORY_GLYPHS } from "@/flow/glyphs";
 import { variant } from "@/flow/kinds";
 import { diagramOf, flowWords } from "@/solve/diagram";
 import { kindName } from "@/solve/registry";
-import { checkDesigns, checkScenes, STAGE_KMAX, stagePad, type Fault } from "@/flow/check";
+import { STAGE_KMAX, stagePad } from "@/flow/stage";
+import { checkDesigns, checkScenes, type Fault } from "@/flow/check";
 import { sceneDiagrams, type LessonLang } from "@/lessons/scene";
 
 const FILES = import.meta.glob("../../../../content/**/*.kbarch", { query: "?raw", import: "default" }) as Record<string, () => Promise<string>>;

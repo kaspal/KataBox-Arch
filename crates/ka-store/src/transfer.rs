@@ -9,6 +9,7 @@ use serde::{Deserialize, Serialize};
 use sqlx::Row;
 
 use crate::Result;
+use crate::learning::{LEARNING, LearnMark, PUT_MARK, mark_row};
 use crate::user::UserDb;
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -215,6 +216,9 @@ pub struct ExportData {
     /// AI interviews (export v2).
     #[serde(default)]
     pub ai_interviews: Vec<AiInterviewRec>,
+    /// Lessons, practice and growing systems (export v3).
+    #[serde(default)]
+    pub learning: Vec<LearnMark>,
 }
 
 /// What a merge did, per section: added, updated (the file's record was newer or better) and
@@ -460,6 +464,12 @@ impl UserDb {
                 turns,
             });
         }
+        for r in sqlx::query(&format!("{LEARNING} ORDER BY kind, id"))
+            .fetch_all(p)
+            .await?
+        {
+            d.learning.push(mark_row(&r)?);
+        }
         Ok(d)
     }
 
@@ -518,6 +528,14 @@ impl UserDb {
             .bind(&s.problem_id)
             .fetch_one(p)
             .await?
+                > 0) as u64;
+        }
+        for s in &d.learning {
+            n += (count("SELECT count(*) FROM learning WHERE kind = ? AND id = ?")
+                .bind(s.kind.id())
+                .bind(&s.id)
+                .fetch_one(p)
+                .await?
                 > 0) as u64;
         }
         Ok(n)
@@ -1019,6 +1037,33 @@ impl UserDb {
             st.added += 1;
         }
 
+        let st = out.entry("learning").or_default();
+        for s in &d.learning {
+            let one = || {
+                sqlx::query("SELECT kind, id, step, reached, done_at, best, updated_at FROM learning WHERE kind = ? AND id = ?")
+                    .bind(s.kind.id())
+                    .bind(&s.id)
+            };
+            let have = one().fetch_optional(&mut *tx).await?;
+            let before = have.as_ref().map(mark_row).transpose()?;
+            sqlx::query(PUT_MARK)
+                .bind(s.kind.id())
+                .bind(&s.id)
+                .bind(s.step)
+                .bind(s.reached)
+                .bind(s.done_at)
+                .bind(s.best)
+                .bind(s.updated_at)
+                .execute(&mut *tx)
+                .await?;
+            let after = mark_row(&one().fetch_one(&mut *tx).await?)?;
+            match before {
+                None => st.added += 1,
+                Some(b) if b == after => st.unchanged += 1,
+                Some(_) => st.updated += 1,
+            }
+        }
+
         tx.commit().await?;
         Ok(out)
     }
@@ -1193,6 +1238,40 @@ mod tests {
     fn a_v1_export_without_ai_sections_still_reads() {
         let d: ExportData = serde_json::from_str("{\"settings\":[],\"challenges\":[]}").unwrap();
         assert!(d.ai_responses.is_empty() && d.ai_interviews.is_empty());
+    }
+
+    #[tokio::test]
+    async fn lessons_travel_and_a_merge_keeps_the_best_of_both() {
+        use crate::learning::LearnKind::{Lesson, Task};
+        let a = UserDb::open(&temp_dir("xfer-learn-a").join("user.db"))
+            .await
+            .unwrap();
+        let b = UserDb::open(&temp_dir("xfer-learn-b").join("user.db"))
+            .await
+            .unwrap();
+        a.mark_learning(Lesson, "caching", 7, true, Some(1))
+            .await
+            .unwrap();
+        a.mark_learning(Task, "two-leeks", 0, true, None)
+            .await
+            .unwrap();
+        b.mark_learning(Lesson, "caching", 2, false, Some(2))
+            .await
+            .unwrap();
+        let d = a.export_all(|_| false).await.unwrap();
+        let d: ExportData = serde_json::from_str(&serde_json::to_string(&d).unwrap()).unwrap();
+        assert_eq!(b.import_conflicts(&d).await.unwrap(), 1);
+        let st = b.import_merge(&d).await.unwrap()["learning"];
+        assert_eq!((st.added, st.updated), (1, 1));
+        let m = b.learning().await.unwrap();
+        let c = m.iter().find(|m| m.id == "caching").unwrap();
+        assert!(c.done_at.is_some());
+        assert_eq!((c.reached, c.best), (7, Some(2)));
+        assert_eq!(
+            b.import_merge(&d).await.unwrap()["learning"].unchanged,
+            2,
+            "again: nothing new"
+        );
     }
 
     #[tokio::test]

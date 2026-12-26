@@ -1291,6 +1291,7 @@
     "reviewTitle": "Repaso",
     "position": "Pregunta {{n}} de {{total}}",
     "fromPattern": "Patrón: {{id}}",
+    "fromSample": "Ejemplo: {{title}}",
     "next": "Siguiente pregunta",
     "finish": "Terminar",
     "nothingDue": "Nada que repasar hoy",
@@ -1877,7 +1878,8 @@
       "challenges": "Retos de coste",
       "ai_reviews": "Revisiones y explicaciones de IA",
       "ai_interviews": "Entrevistas con IA",
-      "settings": "Ajustes"
+      "settings": "Ajustes",
+      "learning": "Lecciones y práctica"
     },
     "backups": "Copias automáticas",
     "backupsIntro": "Al abrir o cerrar la app, si toca una copia, escribe el mismo archivo que Exportar en la carpeta que elijas. Allí solo se borran archivos llamados katabox-arch-backup-…kbarch.json, los más antiguos primero, por encima del número que se conservan.",
@@ -2646,5 +2648,74 @@
     "brokeTitle": "Esta página dejó de funcionar",
     "brokeBody": "Tu trabajo guardado está a salvo. Prueba la página otra vez o ve a Inicio.",
     "again": "Probar otra vez"
+  },
+  "lesson": {
+    "unavailable": "Esta lección no está disponible",
+    "picture": "Dibujo vivo",
+    "all": "Todas las lecciones",
+    "place": "{{module}}, lección {{n}} de {{total}}",
+    "tabs": "Partes de la lección",
+    "tab": {
+      "lesson": "Lección",
+      "sheet": "Resumen",
+      "quiz": "Preguntas"
+    },
+    "back": "Atrás",
+    "next": "Sigue: {{what}}",
+    "pickFirst": "Elige una respuesta",
+    "toQuiz": "A las preguntas",
+    "pause": "Pausa",
+    "play": "Seguir",
+    "pauseKey": "Espacio",
+    "parts": "Piezas del dibujo",
+    "pickPart": "Elige la pieza que falla",
+    "openGuide": "Abrir {{name}} en la Guía",
+    "sandbox": "Abrir en el Sandbox",
+    "sandboxNote": "El diseño de estos números, con su tráfico. Cámbialo y ejecútalo otra vez.",
+    "traffic": "Tráfico de la lección",
+    "related": "Relacionado",
+    "nextLesson": "Lección siguiente",
+    "problem": "Un problema que lo usa",
+    "whatNext": "Y ahora",
+    "kind": {
+      "lesson": "Lección",
+      "fix": "Arregla el incidente",
+      "weak": "Encuentra el punto débil",
+      "finish": "Completa el diseño",
+      "check": "Repaso rápido",
+      "grow": "Haz crecer un sistema"
+    },
+    "sheet": {
+      "step": "Paso {{n}}",
+      "numbers": "Números",
+      "good": "Sirve para",
+      "bad": "No sirve para",
+      "watch": "Cuidado"
+    },
+    "quiz": {
+      "all": "Todas bien.",
+      "some_one": "Una no estaba bien. Vuelve mañana en Repaso.",
+      "some_other": "{{count}} no estaban bien. Vuelven mañana en Repaso.",
+      "again": "Pregúntame otra vez",
+      "result": "Ver el resultado"
+    },
+    "words": {
+      "title": "El dibujo en palabras",
+      "parts": "Piezas: {{list}}.",
+      "slot": "Lugar vacío",
+      "fresh": "nueva",
+      "empty": "vacía",
+      "right": "Correcto",
+      "wrong": "Esta no es",
+      "both": "Van peticiones de {{from}} a {{to}} y vuelven respuestas.",
+      "ask": "Van peticiones de {{from}} a {{to}}.",
+      "answer": "Van respuestas de {{from}} a {{to}}.",
+      "fail": "Fallan las peticiones de {{from}} a {{to}}.",
+      "copy": "Van copias de datos de {{from}} a {{to}}.",
+      "message": "Van mensajes de {{from}} a {{to}}.",
+      "trip": "Una petición hace estas paradas: {{stops}}.",
+      "line_one": "Una petición espera en {{at}}.",
+      "line_other": "{{count}} peticiones esperan en {{at}}."
+    }
   }
 }

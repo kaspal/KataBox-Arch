@@ -1,5 +1,6 @@
 // The layout check: lays a design out at the sizes the app shows it and lists what a reader would
 // trip over. It uses the same code as the screen, on a canvas nobody sees.
+import { STAGE_KMAX, stagePad } from "./stage";
 import { Flow } from "./flow";
 import { footprint } from "./route";
 import { lengthInside, meet, overlap, type Rect } from "./math";
@@ -68,10 +69,6 @@ export function checkDesigns(list: readonly { name: string; diagram: Diagram }[]
 /** The stage of a lesson beside its panel in windows 960, 1280, 1600 and 3440 px wide, and the
  * room its cards and buttons keep free there. */
 export const STAGES: readonly { window: number; w: number; h: number }[] = [{ window: 960, w: 536, h: 552 }, { window: 1280, w: 804, h: 752 }, { window: 1600, w: 1088, h: 922 }, { window: 3440, w: 2868, h: 1392 }];
-/** A lesson has few parts and a wide stage: they may stand larger than in a design. */
-export const STAGE_KMAX = 68;
-export const stagePad = (w: number): readonly [number, number, number, number] => (w < 700 ? [76, 14, 50, 14] : [104, 28, 72, 28]);
-
 /** Every state of a scene, in both views, at each size. */
 export function checkScenes(list: readonly { name: string; states: ReadonlyMap<string, Diagram> }[], glyph: (kind: string) => Path2D | null = () => null): Fault[] {
   const out: Fault[] = [], flow = new Flow(document.createElement("canvas"), { glyph, pad: stagePad, kmax: STAGE_KMAX });

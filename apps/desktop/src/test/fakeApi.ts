@@ -1,7 +1,7 @@
 // An in-memory backend with the same shape as `api`, for UI tests. The registry is the
 // fixture Rust exports (`src/test/fixtures/registry.json`), so tests see the real data.
 import { vi } from "vitest";
-import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, History, HistoryItem, AboutInfo, BackupStatus, ImportPreview, ImportResult, TransferCounts, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult, TradeOff, ProblemPreview, NumberCard , DesignDoc, ProblemDraft, VerifyReport, Assignment, AssignmentDraft, AssignmentView, ClassResults, HandInImport, DrillAction, DrillBriefing, DrillResultRow, DrillRun, StoryView, ResolveQueue, RequestSequence, SequenceSource, DailyKata, AppLink, QuietCheck } from "@/bindings";
+import type { FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, History, HistoryItem, AboutInfo, BackupStatus, ImportPreview, ImportResult, TransferCounts, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult, TradeOff, ProblemPreview, NumberCard , DesignDoc, ProblemDraft, VerifyReport, Assignment, AssignmentDraft, AssignmentView, ClassResults, HandInImport, DrillAction, DrillBriefing, DrillResultRow, DrillRun, StoryView, ResolveQueue, RequestSequence, SequenceSource, DailyKata, AppLink, QuietCheck, LearnKind, LearnMark } from "@/bindings";
 import { emptyDraft } from "@/test/fakeAuthor";
 import { FAKE_BRIEF, FAKE_REFERENCE, fakeJudgement } from "@/test/fakeProblems";
 import { fakeFrames } from "@/test/fakeFrames";
@@ -54,6 +54,8 @@ export type FakeOptions = {
   kataboxMissing?: boolean;
   /** U4/U5: lessons played to the end. */
   watched?: string[];
+  /** Lessons, practice and systems opened before. */
+  learning?: LearnMark[];
   /** N2: today's numbers flashcards. */
   numbersDeck?: NumberCard[];
   /** N5: drafts in the problem editor. */
@@ -174,6 +176,7 @@ export function createFakeApi(opts: FakeOptions = {}) {
   let submissionsCount = 0;
   const submitted: SubmissionSummary[] = [];
   const read = new Set<string>();
+  const marks: LearnMark[] = structuredClone(opts.learning ?? []);
   const estimates = new Map<string, { tries: number; done: boolean }>();
   const due = new Set<string>(opts.due ?? []);
   let packs: PackInfo[] = [];
@@ -444,6 +447,13 @@ export function createFakeApi(opts: FakeOptions = {}) {
     lesson: vi.fn(fakeLesson),
     lessonTask: vi.fn(fakeTask),
     blueprint: vi.fn(fakeBlueprint),
+    learning: vi.fn(async (): Promise<LearnMark[]> => structuredClone(marks)),
+    markLearning: vi.fn(async (kind: LearnKind, id: string, step: number, done: boolean, right: number | null = null): Promise<LearnMark> => {
+      const was = marks.find((m) => m.kind === kind && m.id === id), now = Date.now();
+      const m: LearnMark = { kind, id, step, reached: Math.max(step, was?.reached ?? 0), done_at: was?.done_at ?? (done ? now : null), best: right === null ? (was?.best ?? null) : Math.max(right, was?.best ?? 0), updated_at: now };
+      marks.splice(0, marks.length, m, ...marks.filter((x) => x !== was));
+      return structuredClone(m);
+    }),
     decideFlows: vi.fn(async () => [structuredClone(FAKE_FLOW)]),
     glossary: vi.fn(async () => structuredClone(FAKE_TERMS)),
     numbers: vi.fn(async () => structuredClone(FAKE_NUMBERS)),
@@ -494,13 +504,13 @@ export function createFakeApi(opts: FakeOptions = {}) {
     ]),
     // U3: Settings → Data and About.
     exportProgress: vi.fn(async (): Promise<TransferCounts | null> =>
-      opts.dialogCancelled ? null : { submissions: 2, problems: 1, drafts: 0, hints: 0, runs: 3, days: 1, reads: 4, estimates: 0, quiz: 0, reviews: 0, challenges: 0, ai_reviews: 0, ai_interviews: 0, settings: 2 },
+      opts.dialogCancelled ? null : { submissions: 2, problems: 1, drafts: 0, hints: 0, runs: 3, days: 1, reads: 4, estimates: 0, quiz: 0, reviews: 0, challenges: 0, ai_reviews: 0, ai_interviews: 0, learning: 0, settings: 2 },
     ),
     importPreview: vi.fn(async (): Promise<ImportPreview | null> => {
       if (opts.importError) throw err(opts.importError);
       return opts.dialogCancelled
         ? null
-        : { id: 3, counts: { submissions: 2, problems: 1, drafts: 0, hints: 0, runs: 0, days: 1, reads: 0, estimates: 0, quiz: 0, reviews: 0, challenges: 0, ai_reviews: 0, ai_interviews: 0, settings: 1 }, conflicts: 1, exported_at: Date.UTC(2026, 10, 28), app_version: "0.2.1" };
+        : { id: 3, counts: { submissions: 2, problems: 1, drafts: 0, hints: 0, runs: 0, days: 1, reads: 0, estimates: 0, quiz: 0, reviews: 0, challenges: 0, ai_reviews: 0, ai_interviews: 0, learning: 0, settings: 1 }, conflicts: 1, exported_at: Date.UTC(2026, 10, 28), app_version: "0.2.1" };
     }),
     importApply: vi.fn(async (): Promise<ImportResult> => ({ added: 3, updated: 1, unchanged: 1 })),
     importCancel: vi.fn(async () => null),
@@ -552,7 +562,8 @@ export function createFakeApi(opts: FakeOptions = {}) {
       FAKE_QUIZ.map((q, i) => ({ id: `${page}:${i + 1}`, q: q.q, q_es: q.q_es, options: q.options, options_es: q.options_es, q_pt: null, options_pt: [] })),
     ),
     answerQuiz: vi.fn(async (questionId: string, choice: number) => {
-      const q = FAKE_QUIZ[Number(questionId.split(":").pop()) - 1];
+      const [kind, page, n] = questionId.split(":"), own = kind === "lesson" ? (await fakeLesson(page!)).quiz : kind === "check" ? (await fakeTask(page!)).questions : null, l = own?.[Number(n) - 1];
+      const q = l ? { answer: l.answer, why: l.why.en, why_es: l.why.es } : FAKE_QUIZ[Number(n) - 1];
       if (!q) throw err("not_found");
       const correct = choice === q.answer;
       if (!correct) due.add(questionId);

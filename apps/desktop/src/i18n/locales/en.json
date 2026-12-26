@@ -1291,6 +1291,7 @@
     "reviewTitle": "Review",
     "position": "Question {{n}} of {{total}}",
     "fromPattern": "Pattern: {{id}}",
+    "fromSample": "Sample: {{title}}",
     "next": "Next question",
     "finish": "Finish",
     "nothingDue": "Nothing to review today",
@@ -1877,7 +1878,8 @@
       "challenges": "Cost challenges",
       "ai_reviews": "AI reviews and explanations",
       "ai_interviews": "AI interviews",
-      "settings": "Settings"
+      "settings": "Settings",
+      "learning": "Lessons and practice"
     },
     "backups": "Automatic backups",
     "backupsIntro": "When the app starts or closes and a backup is due, it writes the same file as Export to the folder you choose. Only files named katabox-arch-backup-…kbarch.json are ever deleted there, the oldest first beyond the number to keep.",
@@ -2646,5 +2648,74 @@
     "brokeTitle": "This page stopped working",
     "brokeBody": "Your saved work is safe. Try the page again, or go to Home.",
     "again": "Try again"
+  },
+  "lesson": {
+    "unavailable": "This lesson is unavailable",
+    "picture": "Living picture",
+    "all": "All lessons",
+    "place": "{{module}}, lesson {{n}} of {{total}}",
+    "tabs": "Parts of the lesson",
+    "tab": {
+      "lesson": "Lesson",
+      "sheet": "Cheat sheet",
+      "quiz": "Quiz"
+    },
+    "back": "Back",
+    "next": "Next: {{what}}",
+    "pickFirst": "Choose an answer",
+    "toQuiz": "Take the quiz",
+    "pause": "Pause",
+    "play": "Play",
+    "pauseKey": "Space",
+    "parts": "Parts in the picture",
+    "pickPart": "Choose the part at fault",
+    "openGuide": "Open {{name}} in the Guide",
+    "sandbox": "Open in the Sandbox",
+    "sandboxNote": "The design behind these numbers, with its traffic. Change it and run it again.",
+    "traffic": "Traffic of the lesson",
+    "related": "Related",
+    "nextLesson": "Next lesson",
+    "problem": "A problem that uses it",
+    "whatNext": "What next",
+    "kind": {
+      "lesson": "Lesson",
+      "fix": "Fix the incident",
+      "weak": "Find the weak point",
+      "finish": "Finish the design",
+      "check": "Quick check",
+      "grow": "Grow a system"
+    },
+    "sheet": {
+      "step": "Step {{n}}",
+      "numbers": "Numbers",
+      "good": "Good for",
+      "bad": "Not for",
+      "watch": "Watch out"
+    },
+    "quiz": {
+      "all": "All of them right.",
+      "some_one": "One was not right. It comes back in Review tomorrow.",
+      "some_other": "{{count}} were not right. They come back in Review tomorrow.",
+      "again": "Ask me again",
+      "result": "See the result"
+    },
+    "words": {
+      "title": "The picture in words",
+      "parts": "Parts: {{list}}.",
+      "slot": "Empty place",
+      "fresh": "new",
+      "empty": "empty",
+      "right": "Right",
+      "wrong": "Not this one",
+      "both": "Requests go from {{from}} to {{to}}, and answers come back.",
+      "ask": "Requests go from {{from}} to {{to}}.",
+      "answer": "Answers go from {{from}} to {{to}}.",
+      "fail": "Requests from {{from}} to {{to}} fail.",
+      "copy": "Copies of data go from {{from}} to {{to}}.",
+      "message": "Messages go from {{from}} to {{to}}.",
+      "trip": "One request makes these stops: {{stops}}.",
+      "line_one": "One request waits at {{at}}.",
+      "line_other": "{{count}} requests wait at {{at}}."
+    }
   }
 }

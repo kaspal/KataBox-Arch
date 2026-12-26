@@ -42,6 +42,7 @@ function RunControlsInner() {
   const status = useRun((s) => s.status);
   const preset = useRun((s) => s.preset);
   const problemTest = useRun((s) => s.problemTest);
+  const lesson = useRun((s) => s.lesson), docId = useEditor((s) => s.doc.id), fromLesson = lesson?.design === docId ? lesson : null;
   const problem = useProblemMode();
   const { i18n } = useTranslation();
   const run = useRun.getState();
@@ -85,14 +86,16 @@ function RunControlsInner() {
           </SelectContent>
         </Select>
       ) : (
-        <Select value={preset} onValueChange={(v) => {
-            run.setPreset(v as SandboxPreset);
+        <Select value={fromLesson?.on ? "lesson" : preset} onValueChange={(v) => {
+            if (fromLesson) run.setLesson({ ...fromLesson, on: v === "lesson" });
+            if (v !== "lesson") run.setPreset(v as SandboxPreset);
             void restart();
           }}>
           <SelectTrigger className="w-fit min-w-36 max-w-60" aria-label={t("run.preset")}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
+            {fromLesson && <SelectItem value="lesson">{t("lesson.traffic")}</SelectItem>}
             {PRESETS.map((p) => (
               <SelectItem key={p} value={p}>
                 {t(`run.presets.${p}`)}
@@ -110,7 +113,7 @@ function RunControlsInner() {
             disabled={problem ? !testId : false}
             onClick={() => {
               const design = toDesign(useEditor.getState());
-              openSequence(problem && testId ? { type: "test", design, problem_id: problem.id, test_id: testId } : { type: "sandbox", design, preset });
+              openSequence(problem && testId ? { type: "test", design, problem_id: problem.id, test_id: testId } : fromLesson?.on ? { type: "lesson", design, run: fromLesson.run } : { type: "sandbox", design, preset });
             }}
           >
             <ListOrdered aria-hidden className="size-4" />

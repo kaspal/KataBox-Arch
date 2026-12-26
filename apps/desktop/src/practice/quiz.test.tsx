@@ -45,6 +45,13 @@ describe("quizzes", () => {
     await waitFor(() => expect(screen.getByRole("heading", { name: "Review done" })).toBeInTheDocument());
   });
 
+  it("a missed lesson question comes back under the name of its lesson", async () => {
+    setFakeApi({ due: ["lesson:caching:2"] });
+    renderApp("/review");
+    await waitFor(() => expect(screen.getByTestId("review-position")).toHaveTextContent("Question 1 of 1 · Lesson: Caching"));
+    expect(screen.getAllByTestId("quiz-question")).toHaveLength(1);
+  });
+
   it("an empty queue says so", async () => {
     renderApp("/review");
     expect(await screen.findByRole("heading", { name: "Nothing to review today" })).toBeInTheDocument();

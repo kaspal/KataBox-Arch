@@ -38,3 +38,6 @@ settings). A file that crosses machines is untrusted input.
 - A new kind of record in `user.db` must be added to `ExportData` (an optional list, so v1 files still import) and to
   the validator; a breaking change becomes `katabox-arch-export/v2`, and v1 must keep importing.
 - Export files hold the user's designs; they are the user's to keep. Nothing is sent anywhere.
+
+**Update (1.0.0):** `katabox-arch-export/v3` adds `learning` (how far lessons, practice and growing systems are; migration
+0013). v1 and v2 files still import. A merge keeps the newer place, the furthest step, the first finish and the best answers.

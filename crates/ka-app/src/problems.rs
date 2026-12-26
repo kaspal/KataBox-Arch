@@ -1416,6 +1416,7 @@ error_rate = 0.001
                 problem_id: "demo".into(),
                 test_id: test.into(),
             }),
+            lesson: None,
             speed: 1.0,
             chaos: Vec::new(),
             start_s: 3.0,

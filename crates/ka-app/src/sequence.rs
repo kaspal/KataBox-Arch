@@ -28,6 +28,8 @@ pub enum SequenceSource {
         design: Design,
         preset: SandboxPreset,
     },
+    /// A design under the traffic a lesson measured it with (`caching/full`).
+    Lesson { design: Design, run: String },
     /// A design under one of a problem's tests.
     Test {
         design: Design,
@@ -75,6 +77,10 @@ impl App {
             SequenceSource::Sandbox { design, preset } => {
                 let s = sandbox_scenario(&design, &self.registry, preset).map_err(sim_error)?;
                 (design, s, SANDBOX_SEED, SimOptions::default())
+            }
+            SequenceSource::Lesson { design, run } => {
+                let t = self.lesson_traffic(&run).await?;
+                (design, t.scenario, t.seed, SimOptions::default())
             }
             SequenceSource::Test {
                 design,

@@ -12,6 +12,7 @@ import { api } from "@/lib/api";
 import { localDay } from "@/lib/dates";
 import { queryKeys, useQuiz } from "@/lib/queries";
 import { cn } from "@/lib/utils";
+import { useNumberKeys } from "@/lessons/Choices";
 
 /** "Back on 26 Nov" in the reader's language. */
 function dueLabel(due: string, lang: string): string {
@@ -19,8 +20,11 @@ function dueLabel(due: string, lang: string): string {
   return new Intl.DateTimeFormat(lang, { day: "numeric", month: "short" }).format(new Date(y!, m! - 1, d!));
 }
 
+/** In a low window the explanation may be under the fold. */
+const intoView = (el: HTMLElement | null) => el?.scrollIntoView?.({ block: "nearest" });
+
 /** One question: pick an option, see whether it was right and why. */
-export function QuizQuestionCard({ item, number, onAnswered, className = "panel p-5" }: { item: QuizItem; number?: number; onAnswered?: (r: QuizResult) => void; /** Its own surface, or none on a card. */ className?: string }) {
+export function QuizQuestionCard({ item, number, onAnswered, className = "panel p-5", large = false }: { /** Alone on its page: bigger, and the keys 1 to 4 answer it. */ large?: boolean; item: QuizItem; number?: number; onAnswered?: (r: QuizResult) => void; /** Its own surface, or none on a card. */ className?: string }) {
   const { t, i18n } = useTranslation();
   const report = useReportError();
   const qc = useQueryClient();
@@ -41,13 +45,14 @@ export function QuizQuestionCard({ item, number, onAnswered, className = "panel 
       report(e);
     }
   };
+  useNumberKeys(large && !result, options.length, (i) => void pick(i));
   const head = `${item.id}-q`;
   return (
     <fieldset className={cn("min-w-0 space-y-3", className)} aria-labelledby={head} data-testid="quiz-question">
       <legend id={head} className="sr-only">
         {pickText(lang, item.q, item.q_es, item.q_pt)}
       </legend>
-      <p className="text-[15px] leading-snug font-bold" aria-hidden>
+      <p className={cn("leading-snug font-bold", large ? "text-[19px]" : "text-[15px]")} aria-hidden>
         {number !== undefined && <span className="mr-1.5 font-mono text-muted-foreground">{number}.</span>}
         {pickText(lang, item.q, item.q_es, item.q_pt)}
       </p>
@@ -63,20 +68,26 @@ export function QuizQuestionCard({ item, number, onAnswered, className = "panel 
               aria-pressed={picked === i}
               onClick={() => void pick(i)}
               className={cn(
-                "flex min-h-11 items-center gap-2.5 rounded-xl border border-card-line bg-control px-4 py-2 text-left text-sm font-medium enabled:hover:bg-control-hover disabled:cursor-default",
+                "flex min-h-11 items-center gap-2.5 rounded-xl border border-card-line bg-control px-4 py-2 text-left font-medium enabled:hover:bg-control-hover disabled:cursor-default",
+                large ? "min-h-12 text-[15px]" : "text-sm",
                 right && "border-green bg-green/10",
                 wrong && "border-terracotta bg-terracotta/10",
               )}
             >
               {right && <CheckCircle2 aria-label={t("quiz.right")} className="size-4 shrink-0 text-green" />}
               {wrong && <CircleX aria-label={t("quiz.wrong")} className="size-4 shrink-0 text-terracotta-ink" />}
+              {large && !right && !wrong && (
+                <kbd aria-hidden className="grid size-5 shrink-0 place-items-center rounded-md border border-line font-mono text-[11px] text-muted-foreground">
+                  {i + 1}
+                </kbd>
+              )}
               <span>{o}</span>
             </button>
           );
         })}
       </div>
       {result && (
-        <div className="space-y-1 text-sm" role="status" aria-live="polite" data-testid="quiz-feedback">
+        <div ref={large ? intoView : undefined} className="space-y-1 text-sm" role="status" aria-live="polite" data-testid="quiz-feedback">
           <p className={result.correct ? "font-semibold text-green" : "font-semibold text-terracotta-ink"}>{result.correct ? t("quiz.correct") : t("quiz.incorrect")}</p>
           <p className="text-muted-foreground">{pickText(lang, result.why, result.why_es, result.why_pt)}</p>
           {result.due_on && <p className="text-xs text-muted-foreground">{t("quiz.backOn", { date: dueLabel(result.due_on, i18n.language) })}</p>}
