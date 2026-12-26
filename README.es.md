@@ -99,7 +99,7 @@ pnpm test              # pruebas de la interfaz
 pnpm release:build     # generar los instaladores
 ```
 
-Las compilaciones no llevan firma de código, así que Windows SmartScreen puede mostrar «Windows protegió su PC» al ejecutar un instalador que hayas generado. Pulsa **Más información** y luego **Ejecutar de todas formas**.
+Las compilaciones no llevan firma de código, así que Windows SmartScreen puede mostrar «Windows protegió su PC» al ejecutar un instalador. Pulsa **Más información** y luego **Ejecutar de todas formas**.
 
 [docs/development.md](docs/development.md) describe la estructura del proyecto y todas las comprobaciones (en inglés).
 
