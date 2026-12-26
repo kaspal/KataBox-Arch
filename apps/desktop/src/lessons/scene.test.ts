@@ -8,7 +8,8 @@ import type { Scene } from "@/bindings";
 import { baseOf } from "@/flow";
 import { STORY_GLYPHS } from "@/flow/glyphs";
 import { isCrowd, sizeOf, variant, variantOf } from "@/flow/kinds";
-import { travelsIn } from "@/flow/Legend";
+import { coloursIn, travelsIn } from "@/flow/Legend";
+import { emptied, speaking } from "@/flow/story";
 import { fakeFlow } from "@/test/fakeCanvas";
 import "@/i18n";
 import { lessonLang, sceneDiagrams } from "./scene";
@@ -34,12 +35,56 @@ describe("scenes", () => {
         }
       }
   });
-  it("calls what lies in a queue a message, and a copy between databases a copy", () => {
-    const kinds = new Set(all.flatMap(({ id, scene }) => [...sceneDiagrams(id, scene, "en", t).values()].flatMap((d) => d.streams!.flatMap((s) => {
-      const w = d.wires.find((x) => x.id === s.wire)!, broker = [w.from, w.to].some((p) => ["queue", "stream", "pubsub", "dlq", "mqtt"].includes(baseOf(d.parts.find((q) => q.id === p)!.kind)));
-      return s.what === "copy" || s.what === "message" ? [`${broker} ${s.what}`] : [];
-    }))));
-    expect([...kinds].sort()).toEqual(["false copy", "true message"]);
+  it("calls what lies in a queue or is said to a person a message, and what goes between stores a copy", () => {
+    const brokers = ["queue", "stream", "pubsub", "dlq", "mqtt", "ws"], stores = ["sql", "nosql", "object", "cache", "warehouse", "cdn"], has = { broker: new Set<string>(), store: new Set<string>() };
+    for (const { id, scene } of all)
+      for (const d of sceneDiagrams(id, scene, "en", t).values())
+        for (const s of d.streams!) {
+          if (s.what !== "copy" && s.what !== "message") continue;
+          const w = d.wires.find((x) => x.id === s.wire)!, ends = [w.from, w.to].map((p) => baseOf(d.parts.find((q) => q.id === p)!.kind));
+          if (ends.some((k) => brokers.includes(k))) has.broker.add(s.what);
+          else if (ends.some((k) => stores.includes(k))) has.store.add(s.what);
+        }
+    expect([[...has.broker], [...has.store]]).toEqual([["message"], ["copy"]]);
+  });
+  it("points an arrow the way things go when all of them come back along the wire", () => {
+    const d = [...lesson("live-stream").values()].find((x) => x.wires.some((w) => w.flip))!;
+    expect(d.wires.filter((w) => w.flip).map((w) => w.id).sort()).toEqual(["lb-g", "users-lb"]);
+    expect(d.streams!.filter((s) => s.back).map((s) => s.what)).toEqual(["message", "message"]);
+  });
+  it("draws a red answer as a failure, and says of a red part without a callout that it is in trouble", () => {
+    expect(travelsIn(lesson("retry-storm").get("pause")!)).toEqual(["request", "failed"]);
+    expect([...lesson("the-whole-year").values()].flatMap((x) => x.tags!).map((x) => x.text)).toContain("in trouble");
+  });
+  it("lets a dead part send nothing, and does not call a closed box dead", () => {
+    const auto = lesson("safe-releases").get("auto")!, clock = lesson("late-events").get("clock")!;
+    expect(auto.streams!.map((s) => s.wire)).not.toContain("new-watch");
+    expect(clock.parts.filter((p) => p.closed).map((p) => p.name)).toEqual(["10:04", "10:05", "10:06"]);
+  });
+  it("sends questions through a bucket that answers as questions, and a sign of life as a message", () => {
+    expect(lesson("rate-limiting").get("ask")!.streams!.some((s) => s.what === "message")).toBe(false);
+    expect(new Set([...lesson("scheduled-jobs").get("twice")!.streams!].filter((s) => s.wire.startsWith("clock")).map((s) => s.what))).toEqual(new Set(["message"]));
+  });
+  it("keeps what somebody hands to a carrier the same thing behind it", () => {
+    expect(lesson("locked-data").get("sealed")!.streams!.map((s) => s.what)).toEqual(["message", "message"]);
+  });
+  it("says of an empty store that it is empty, so that it does not look broken", () => {
+    expect(lesson("news-feed").get("wiped")!.tags).toContainEqual({ at: "shelf", text: "empty", tone: "info" });
+  });
+  it("gives a light the colour that the story says", () => {
+    for (const d of lesson("agreeing").values()) for (const x of d.tags!) if (/: red$|green( for you)?$/.test(x.text)) expect(x.tone, x.text).toBe(x.text.endsWith("red") ? "bad" : "good");
+  });
+  it("moves the letters on a tray only while somebody takes them", () => {
+    expect([lesson("queues").get("twice")!, lesson("queues").get("late")!].map((d) => emptied(d).has(d.parts.find((p) => p.name === "Queue")!.id))).toEqual([false, true]);
+  });
+  it("lets words rise from a model only while it answers", () => {
+    const d = lesson("when-the-model-is-down");
+    expect(speaking(d.get("hang")!).has("primary")).toBe(false);
+    expect(speaking([...d.values()][0]!).has("primary")).toBe(true);
+  });
+  it("shows a story's colour in the legend beside the shape it belongs to", () => {
+    const colours = [...lesson("caching").values()].map((x) => coloursIn(x).get("answer")).filter(Boolean);
+    expect(colours).toContainEqual(["yellow"]);
   });
   it("ends a wire at the edge of an empty place", () => {
     const ends = all.flatMap(({ id, scene }) => [...sceneDiagrams(id, scene, "en", t).values()].flatMap((d) => d.parts.filter((p) => baseOf(p.kind) === "slot").flatMap((hole) =>

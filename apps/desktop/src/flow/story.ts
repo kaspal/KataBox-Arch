@@ -51,6 +51,19 @@ export type StoryMark = {
   up?: number;
 };
 
+/** Which parts of a lesson give something back now: answers, copies, or a trip that comes by. */
+export function speaking(d: { wires: readonly { id: string; from: string; to: string }[]; streams?: readonly FlowStream[]; trips?: readonly FlowTrip[] }): ReadonlySet<string> {
+  const ends = new Map(d.wires.map((w) => [w.id, w])), out = new Set((d.trips ?? []).flatMap((t) => t.stops.map((s) => s.at)));
+  for (const s of d.streams ?? []) if (s.what !== "ask" && s.what !== "fail") out.add(ends.get(s.wire)?.from ?? "").add(ends.get(s.wire)?.to ?? "");
+  return out;
+}
+
+/** Which parts something leaves now. The letters on any other tray lie still. */
+export function emptied(d: Parameters<typeof speaking>[0]): ReadonlySet<string> {
+  const ends = new Map(d.wires.map((w) => [w.id, w]));
+  return new Set((d.streams ?? []).filter((s) => s.what !== "fail").map((s) => (s.back ? ends.get(s.wire)?.to : ends.get(s.wire)?.from) ?? "").concat((d.trips ?? []).flatMap((t) => t.stops.map((s) => s.at))));
+}
+
 /** px of wire a second. */
 const PACE = 92;
 /** Two marks on a full wire ride this far apart. */

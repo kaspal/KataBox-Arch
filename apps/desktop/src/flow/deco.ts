@@ -24,6 +24,10 @@ export type DecoPart = {
   people?: number | null;
   /** `queue` is the number of letters to draw, not one that was measured. */
   exact?: boolean;
+  /** In a lesson: does it give answers now? What rises from a model then is words. */
+  speaks?: boolean;
+  /** In a lesson: nobody takes a letter from this tray. */
+  still?: boolean;
   /** Something for each part to differ by, so they do not move in step. */
   seed: number;
 };
@@ -32,10 +36,12 @@ const TAU = Math.PI * 2;
 const PERSON = { w: 0.32, d: 0.32, h: 0.34, r: 0.16 }, HEAD = { w: 0.25, d: 0.25, h: 0.2, r: 0.125 };
 const CROWD: readonly (readonly [number, number, Family])[] = [[-0.5, -0.5, "orange"], [0.45, -0.45, "blue"], [0, 0.02, "green"], [-0.45, 0.5, "violet"], [0.52, 0.45, "yellow"]];
 /** Where a counted crowd stands: up to three near each other, or up to nine in rows. */
+/** Somebody alone stands in the middle, under their callout. */
+const ONE = [[0, 0]] as const;
 const FEW = [[-0.35, -0.35], [0.4, -0.05], [-0.15, 0.42]] as const;
 const MANY = [[-0.45, -0.45], [0.05, -0.5], [0.5, -0.4], [-0.5, 0.05], [0, 0], [0.5, 0.1], [-0.4, 0.5], [0.1, 0.5], [0.52, 0.52]] as const;
 const DRESS: readonly Family[] = ["orange", "green", "blue"];
-const crowdOf = (n: number | null | undefined) => (n === null || n === undefined ? CROWD : (n > 3 ? MANY.slice(0, n) : FEW.slice(0, n)).map(([x, y], i) => [x, y, DRESS[i % 3]!] as const));
+const crowdOf = (n: number | null | undefined) => (n === null || n === undefined ? CROWD : (n > 3 ? MANY.slice(0, n) : n === 1 ? ONE : FEW.slice(0, n)).map(([x, y], i) => [x, y, DRESS[i % 3]!] as const));
 const LETTER = { w: 0.27, d: 0.72, h: 0.17, r: 0.07 };
 const RECORD = { w: 0.27, d: 0.5, h: 0.15, r: 0.07 };
 const BOXES = new Set(["app", "micro", "serverless", "batch", "media", "infer", "worker", "streamproc", "connector", "dbproxy"]);
@@ -72,7 +78,7 @@ export function decorate(p: Painter, d: DecoPart, now: number, still: boolean) {
     return;
   }
   if (kind === "queue" || kind === "dlq") {
-    const q = d.queue === null ? 3 : d.exact ? d.queue : waitingShown(d.queue), move = still || dead || q === 0 || q >= 5 ? 0 : frac(time * 0.7), full = !d.exact && (d.queue ?? 0) > 0 && q >= 5, front = last.w / S / 2 - 0.25;
+    const q = d.queue === null ? 3 : d.exact ? d.queue : waitingShown(d.queue), move = still || d.still || dead || q === 0 || q >= 5 ? 0 : frac(time * 0.7), full = !d.exact && (d.queue ?? 0) > 0 && q >= 5, front = last.w / S / 2 - 0.25;
     for (let i = 0; i < q; i++)
       mini(front - (i - move * 0.98) * LETTERS, 0, 0, LETTER, dead ? "slab" : full ? "orange" : "sand", a * (i === 0 && move ? clamp((1 - move) * 3) : 1));
     return;
@@ -114,6 +120,8 @@ export function decorate(p: Painter, d: DecoPart, now: number, still: boolean) {
       break;
     }
     case "ratelimit": {
+      // A lesson says itself how many tokens are left.
+      if (d.exact) break;
       const n = still ? 3 : 1 + Math.floor(frac(time / 2.6) * 4);
       for (let i = 0; i < n; i++) p.mini(d.x, d.y, (cam.s < -0.01 ? -0.75 : 0.95) * S, -0.75 * S, i * 0.13, { w: 0.36, d: 0.36, h: 0.11, r: 0.18 }, "yellow", a);
       break;
@@ -125,7 +133,7 @@ export function decorate(p: Painter, d: DecoPart, now: number, still: boolean) {
       }
       break;
     case "infer":
-      if (!still && cam.cp > 0.3)
+      if (!still && cam.cp > 0.3 && d.speaks !== false)
         for (let i = 0; i < 4; i++) {
           const u = frac(time * 0.6 + i / 4);
           mini(-0.36 + i * 0.24, 0.3, 0.1 + u * 0.8, { w: 0.13, d: 0.13, h: 0.1, r: 0.03 }, "yellow", a * Math.min(1, u * 5, (1 - u) * 2));

@@ -34,6 +34,8 @@ export type FlowPart = {
   waiting?: number;
   /** People on a client (0 to 9); absent: a small crowd. */
   people?: number;
+  /** Dark, but nothing is wrong with it (it is closed): no word says that it is down. */
+  closed?: boolean;
   /** It has just come: a soft ring lies round it. */
   fresh?: boolean;
 };
@@ -52,6 +54,8 @@ export type FlowWire = {
   /** Always, or (absent) while it is pointed at or selected; false: never. */
   labelShown?: boolean;
   dim?: boolean;
+  /** Its arrow points back to `from`: everything on it travels that way. */
+  flip?: boolean;
   ring?: "select" | "hover" | "mark";
   /** How busy a calm loop looks here (1 = a few balls). Never a measurement. */
   rate?: number;

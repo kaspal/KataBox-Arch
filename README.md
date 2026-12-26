@@ -20,18 +20,21 @@
 - **The simulator:** deterministic, with requests drawn as they travel and each part showing its load. Ask **What if** while it runs: a part dies, slows down or is emptied, or the traffic triples. It models failover, replication lag and stale reads, client retries and timeouts, circuit breakers, load shedding and autoscaling. **Find breaking point** finds how much traffic a design holds, and costs come from cited list prices.
 - **The judge:** hidden tests for spikes, dead nodes and hot keys; a score out of 100 for correctness, cost and latency headroom; press any test in the results to watch it on your design, a failed one from just before it broke, hidden ones included; once solved, **Compare with reference**; and a cost vs latency chart of every run you submit, against the reference and naive designs.
 - **"Same SLO, half the cost":** 75 problems have a cost challenge that unlocks once you solve them: pass every test again on half the reference's budget (or 20–45% less, where half can't be done).
-- **Lessons:** 37 played lessons that build a design step by step with live traffic, call out the number that changed, explain terms as you read and end with a two-question check.
-- **Learn:** one page with your next step and everything that teaches; the Component Guide (42 entries, each opening with an animated concept card), **Parts at work** (how twelve parts behave, in small moving pictures), 10 patterns, 12 decision guides, a glossary of 62 terms and a numbers cheat sheet of 43 figures.
-- **Practice:** 8 learning paths, 156 quiz questions with spaced review of the ones you miss, 416 back-of-the-envelope estimation drills with a trainer that shows how far off you were and the worked answer, numbers flashcards in a daily mini-deck, an interview mode with a timer and a debrief, and badges. **Daily kata:** one problem, one twist and one estimation a day, with an optional clock and a streak; timed estimation drills; and **re-solve reminders** that bring solved problems back on a spaced schedule.
+- **80 lessons in 13 modules**, from one request to a system in three regions: a living picture that changes with every step, a question before the answer, a cheat sheet and a short quiz. Every number on them was measured by the simulator, and most open in the Sandbox with their design and traffic.
+- **Practice that plays:** 20 times **Fix the incident**, 20 times **Find the weak point**, 15 times **Finish the design** (every answer shows what it does, wrong ones too), and a quick check for each module.
+- **Grow a system:** 16 whole systems at five sizes on a slider. See what is added, what leaves, and why.
+- **Samples:** 37 played walk-throughs that build a design step by step with live traffic, call out the number that changed, explain terms as you read and end with a two-question check.
+- **Learn:** one page with your next lesson and everything that teaches; the Component Guide (42 entries, each opening with an animated concept card), **Parts at work** (how twelve parts behave, in small moving pictures), 10 patterns, 12 decision guides, a glossary of 62 terms and a numbers cheat sheet of 43 figures.
+- **Practice:** 8 learning paths, 156 quiz questions, and spaced review of every question you miss, 416 back-of-the-envelope estimation drills with a trainer that shows how far off you were and the worked answer, numbers flashcards in a daily mini-deck, an interview mode with a timer and a debrief, and badges. **Daily kata:** one problem, one twist and one estimation a day, with an optional clock and a streak; timed estimation drills; and **re-solve reminders** that bring solved problems back on a spaced schedule.
 - **One living picture:** every design in the app is the same moving diagram, from the side (Iso) or from above (2D), and you can edit it in both. A ball is a request, a ring its answer, a cross a failure. Paper, Ink and Blueprint themes; a **sequence view** of the way one request takes, with the time of each step.
 - **Check while you edit:** after each change the app tries a normal day, shows how busy each part is and says what breaks first. It stays silent in interviews, cost challenges and class assignments.
 - **AI review (optional, off by default):** **Review my design**, **Explain my design** and an **AI interviewer**, with your own Anthropic key or a free model on your computer (Ollama, LM Studio). A preview shows exactly what is sent, only when you press a button, and the AI never changes a score.
 - **Write your own problems** in the app and check them like built-in ones, then share them as packs. **Problem packs:** share problem sets as `.kbpack` files. A pack holds only text and designs, and every import is checked first (checksums, sizes, markup) and judged before anything is installed.
 - **Classroom mode:** assignments and hand-ins as files; the teacher's app judges every handed-in design again. No server, no accounts.
 - **Export:** a design document (diagrams, requirements, measured numbers, costs, risks) as Markdown or PDF, PNG and SVG images, a WebM video of a run, Mermaid diagrams, the Guide printed to PDF or print-ready HTML, and a share link that the web viewer plays and edits in the browser (an edited design goes into a new link).
-- **Import a `docker-compose.yml`** as a starting design, drop a `.kbarch` on the window to open it, or open a problem or lesson from a `katabox-arch://problem/<id>` or `katabox-arch://lesson/<id>` link.
+- **Import a `docker-compose.yml`** as a starting design, drop a `.kbarch` on the window to open it, or open a problem or sample from a `katabox-arch://problem/<id>` or `katabox-arch://lesson/<id>` link.
 - **Accessibility:** keyboard wiring, high contrast, reduced motion, and colours that always come with an icon or a label.
-- **Three interface languages:** English and Spanish, including every problem, hint and Guide entry, and Brazilian Portuguese for the app, every problem, hint, editorial and twist, the game days, the story, the lessons and the decision guides.
+- **Three interface languages:** English and Spanish, including every problem, hint and Guide entry, and Brazilian Portuguese for the app, every problem, hint, editorial and twist, the game days, the story, the samples and the decision guides. The 80 lessons and their practice are in English and Spanish.
 
 ## Screenshots
 
@@ -52,7 +55,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/lesson-ink.png">
-  <img src="docs/images/lesson-paper.png" alt="A lesson: the system in the middle, the numbers of this step at the top, and the text with the next step below">
+  <img src="docs/images/lesson-paper.png" alt="A lesson: the living picture with the numbers of this step, and beside it the text, the steps and the design to open in the Sandbox">
 </picture>
 
 <picture>

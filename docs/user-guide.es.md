@@ -6,8 +6,8 @@ Todo funciona en tu ordenador, sin conexión. Esta guía describe el aspecto de 
 
 ## Primeros pasos
 
-1. **Abre la app.** Llegas a **Inicio**, con un pequeño sistema en marcha. La primera vez, Inicio te ofrece un recorrido: **Empezar el recorrido** reproduce «Hola, tráfico», una lección breve que muestra el lienzo, una ejecución en vivo y las cifras en un minuto y medio, más o menos. **Ahora no** oculta la oferta; el recorrido sigue disponible en **Ejemplos**.
-2. **Mira una lección.** Abre **Ejemplos** en la barra de la izquierda y elige una, por ejemplo «Acortador de URLs a escala». Avanza con el botón de paso siguiente, que dice cuál es el siguiente paso. Cada paso carga un diseño, le aplica tráfico y destaca la cifra que ha cambiado. En cualquier paso, **Pruébalo tú** copia el diseño de ese paso al Sandbox para que puedas modificarlo.
+1. **Abre la app.** Llegas a **Inicio**, con un pequeño sistema en marcha. La primera vez, Inicio te ofrece un recorrido: **Empezar el recorrido** reproduce «Hola, tráfico», un ejemplo breve que muestra el lienzo, una ejecución en vivo y las cifras en un minuto y medio, más o menos. **Ahora no** oculta la oferta; el recorrido sigue disponible en **Ejemplos**.
+2. **Lee una primera lección.** Abre **Aprender** en la barra de la izquierda y pulsa **Empezar la lección**. Avanza con el botón que dice cuál es el siguiente paso, o con las flechas del teclado, y mira cómo cambia el dibujo. Algunos pasos preguntan primero. **Abrir en el Sandbox** te da el diseño de la lección para que lo cambies y lo ejecutes tú.
 3. **Resuelve tu primer problema.** Abre **Problemas**, elige **#1 Acortador de URLs** (Fácil) y pulsa **Empezar**. El lienzo se abre con la pestaña **Enunciado** a la derecha. Lee los objetivos y monta un primer diseño: arrastra un **Cliente**, un **Balanceador de carga**, un **Servidor de aplicaciones** y una **Base de datos SQL** desde la **Biblioteca** al lienzo y conéctalos en ese orden.
 4. **Ejecútalo.** Elige una prueba en el selector de pruebas y pulsa **Ejecutar**. Observa cómo viajan las peticiones: las bolas naranjas van, los anillos azules vuelven y las cruces rojas han fallado. La pestaña **Métricas** tiene las cifras.
 5. **Envíalo.** Pulsa **Enviar**. Los **Resultados** muestran todas las pruebas, incluidas las ocultas, y una puntuación sobre 100. Pulsa una prueba para volver a verla sobre tu diseño: si ha fallado, empieza justo antes de que se torciera. **Qué probar** tiene una pista. Corrige el diseño y vuelve a enviarlo.
@@ -18,7 +18,7 @@ La barra de la izquierda tiene las páginas principales: **Inicio**, **Aprender*
 
 **Cada imagen es un sistema de verdad.** Siempre que la app muestra un diseño, es la misma imagen viva: piezas sólidas, cables y bolitas que viajan como viajan las peticiones. Puedes verla de lado (**Iso**) o desde arriba (**2D**). Consulta [Cómo leer la imagen](#cómo-leer-la-imagen).
 
-**Aprender** reúne todo lo que enseña: **Continuar**, con tu siguiente paso; lo que te espera **Hoy** (la kata diaria, los repasos y los problemas resueltos que toca volver a resolver); **Ponlo en práctica** (la historia, Encuentra el fallo, Repeticiones de caídas, Días de juego y Ejercicios de estimación); los **Itinerarios**; y **Consúltalo** (la Guía, Las piezas en acción, los Patrones, la Chuleta de números y el Glosario).
+**Aprender** reúne todo lo que enseña: la lección con la que seguir; lo que te espera **Hoy** (la kata diaria, los repasos, los problemas resueltos que toca volver a resolver y el siguiente paso del itinerario que sigues); **Ponlo en práctica** (la práctica de las lecciones, Haz crecer un sistema, la historia, Encuentra el fallo, Repeticiones de caídas, Días de juego y Ejercicios de estimación); las **Lecciones** en 13 módulos; los **Itinerarios**; las guías de decisión; y **Consúltalo** (la Guía, Las piezas en acción, los Patrones, la Chuleta de números y el Glosario).
 
 Algunas páginas se abren desde otras:
 
@@ -29,14 +29,15 @@ Algunas páginas se abren desde otras:
 - **Modo entrevista**: **Practicar como entrevista**, junto a un problema en la página Problemas, o desde su Enunciado (ver Modo entrevista).
 - **Insignias**: la pestaña **Insignias** de la página Progreso.
 
-**Búsqueda y comandos.** Pulsa **Ctrl+K** en cualquier sitio, o **Buscar** en la barra. Escribe parte de un nombre para ir a una página, crear, abrir o guardar un diseño, abrir un archivo reciente, abrir una entrada de la Guía o un patrón, añadir un componente al lienzo, o cambiar el tema o el idioma. La búsqueda ignora tildes y signos de puntuación.
+**Búsqueda y comandos.** Pulsa **Ctrl+K** en cualquier sitio, o **Buscar** en la barra. Escribe parte de un nombre para ir a una página, crear, abrir o guardar un diseño, abrir un archivo reciente, abrir una lección, una tarea de práctica, una entrada de la Guía o un patrón, añadir un componente al lienzo, o cambiar el tema o el idioma. La búsqueda ignora tildes y signos de puntuación.
 
 ## Inicio
 
 Inicio tiene, de arriba abajo:
 
-- **Un sistema en marcha.** **Tráfico normal**, **Un servidor cae** y **Autoescalado** cambian lo que le pasa. **Nuevo diseño** empieza un diseño en blanco, **Ver una ejecución** reproduce la primera lección y **Abrir…** abre un archivo `.kbarch`. **Buscar cualquier cosa** es la misma búsqueda que Ctrl+K.
+- **Un sistema en marcha.** **Tráfico normal**, **Un servidor cae** y **Autoescalado** cambian lo que le pasa. **Nuevo diseño** empieza un diseño en blanco, **Ver una ejecución** reproduce el primer ejemplo y **Abrir…** abre un archivo `.kbarch`. **Buscar cualquier cosa** es la misma búsqueda que Ctrl+K.
 - **Qué hacer ahora**, al lado, cuando corresponde:
+  - **Tu lección**: la que dejaste abierta, en su paso, o la siguiente.
   - **Para repasar**: cuántas preguntas de cuestionario falladas tocan hoy (ver Repaso).
   - **Continuar**: el último problema en el que trabajaste, con una imagen de tu diseño.
   - **Siguiente recomendado**: si sigues un itinerario, su siguiente paso pendiente, con tu avance («2 de 9 hechos»). Si no, el siguiente problema que aún no has resuelto.
@@ -44,7 +45,7 @@ Inicio tiene, de arriba abajo:
   - **Toca volver a resolver**: problemas resueltos a los que les toca volver (ver Después de resolverlo).
   - **Racha**: cuántos días seguidos has terminado la kata diaria, con una franja de los últimos siete días.
   - **Cálculo rápido**: abre los **Ejercicios de estimación**, con cuántos has hecho («12 de 416 ejercicios hechos»).
-- **Mira cómo funciona**: hasta cinco lecciones: el recorrido de bienvenida hasta que lo hayas visto, luego las lecciones que aún no has visto y después el resto, en un orden que cambia una vez al día. **Todos los ejemplos** abre la lista completa.
+- **Mira cómo funciona**: hasta cinco ejemplos: el recorrido de bienvenida hasta que lo hayas visto, luego los ejemplos que aún no has visto y después el resto, en un orden que cambia una vez al día. **Todos los ejemplos** abre la lista completa.
 - **Diseños recientes**: los archivos que has abierto o guardado. **Abrir** vuelve a abrir uno; **Olvidar** lo quita de la lista (el archivo no se toca). Un archivo que se ha movido o borrado muestra «Archivo no encontrado».
 
 ## Problemas
@@ -238,7 +239,7 @@ Los botones **Iso** y **2D** del lienzo giran la imagen. Es el mismo diseño y p
 
 - **Una bola naranja** es una petición. **Un anillo azul** es su respuesta. **Una cruz roja** es una petición que ha fallado. **Una cápsula verde** es un mensaje: nadie lo espera. **Un cuadrado violeta** es una copia de datos. La leyenda bajo la imagen nombra los que hay en este diseño.
 - **La barra bajo una pieza** dice lo ocupada que está. A partir del 85 %, las peticiones empiezan a esperar, y la pieza se pone roja cuando está sobrecargada.
-- **Una pieza gris y oscura con la marca «caído»** está muerta: nada pasa por ella.
+- **Una pieza gris y oscura con la marca «no funciona»** está muerta: nada pasa por ella.
 - **Una pila** son varias copias de la misma pieza. A partir de cinco, un número dice cuántas son.
 - El trabajo que espera en una cola hace fila sobre ella.
 
@@ -271,7 +272,7 @@ Una ejecución en vivo anima cada petición a través de tu diseño, en tiempo s
 
 **Buscar el punto de ruptura** sube el tráfico en ejecuciones de 20 segundos hasta que el diseño se rompe, es decir, p95 por encima de 200 ms o más de un 1 % de errores. Indica cuánto aguanta («Aguanta unas 9600 solicitudes/s (2.4× el tráfico de los clientes)») y qué tarjeta cede primero. Si cambias el diseño después, vuelve a buscarlo.
 
-**Vista de secuencia.** **Secuencia** (en los controles de ejecución, y en un paso de lección que reproduce una ejecución) muestra el camino de una petición por el diseño: las piezas una junto a otra, la petición que va en naranja, la respuesta que vuelve como puntos azules, los mensajes en verde y una barra gruesa con el tiempo que necesitó cada pieza. Repite la ejecución elegida (el tráfico del Sandbox o la prueba de un problema) y muestra la primera petición de cada tipo que tuvo éxito, con tiempos medios de toda la ejecución. Elige un **Tipo de petición** cuando hay varios. Los mismos pasos se enumeran en palabras.
+**Vista de secuencia.** **Secuencia** (en los controles de ejecución, y en un paso de ejemplo que reproduce una ejecución) muestra el camino de una petición por el diseño: las piezas una junto a otra, la petición que va en naranja, la respuesta que vuelve como puntos azules, los mensajes en verde y una barra gruesa con el tiempo que necesitó cada pieza. Repite la ejecución elegida (el tráfico del Sandbox o la prueba de un problema) y muestra la primera petición de cada tipo que tuvo éxito, con tiempos medios de toda la ejecución. Elige un **Tipo de petición** cuando hay varios. Los mismos pasos se enumeran en palabras.
 
 ## Archivos y exportación
 
@@ -301,13 +302,13 @@ El menú **Exportar** de la barra de herramientas convierte el diseño en:
 - En **Resultados**, una prueba fallida que estás viendo tiene **Exportar repetición**: el mismo vídeo de la parte que
   reproduce, también en pruebas ocultas (nunca se muestra nada antes de donde empieza la repetición).
 
-**Enlaces para compartir y el visor web.** **Copiar enlace para compartir** copia un enlace al portapapeles. El diseño va comprimido dentro del propio enlace, después del `#`, así que nunca se sube a ningún sitio. Un diseño demasiado grande para un enlace se rechaza con «Este diseño es demasiado grande para un enlace. Comparte el archivo .kbarch.». El enlace se abre en el visor web de KataBox Arch, una página de solo lectura que muestra el diseño en 2D o en Iso y lo ejecuta con los tráficos predefinidos del Sandbox, con el mismo simulador dentro del navegador. También tiene **Descargar .kbarch** y una galería con los diseños de las lecciones. El visor abre diseños de hasta 150 tarjetas. Los enlaces funcionan cuando el sitio del visor está publicado; hasta entonces no llevan a ninguna parte, y la forma de pasar un diseño es compartir el archivo `.kbarch`.
+**Enlaces para compartir y el visor web.** **Copiar enlace para compartir** copia un enlace al portapapeles. El diseño va comprimido dentro del propio enlace, después del `#`, así que nunca se sube a ningún sitio. Un diseño demasiado grande para un enlace se rechaza con «Este diseño es demasiado grande para un enlace. Comparte el archivo .kbarch.». El enlace se abre en el visor web de KataBox Arch, una página de solo lectura que muestra el diseño en 2D o en Iso y lo ejecuta con los tráficos predefinidos del Sandbox, con el mismo simulador dentro del navegador. También tiene **Descargar .kbarch** y una galería con los diseños de los ejemplos. El visor abre diseños de hasta 150 tarjetas. Los enlaces funcionan cuando el sitio del visor está publicado; hasta entonces no llevan a ninguna parte, y la forma de pasar un diseño es compartir el archivo `.kbarch`.
 
 **Editar en el visor web.** La vista **Editar** del visor tiene la biblioteca, el lienzo y el inspector, como el Sandbox, con Deshacer y Rehacer. No se guarda nada: el diseño editado vive en la página hasta que pulsas **Copiar enlace para compartir** (un enlace nuevo, que también aparece en la barra de direcciones) o **Descargar .kbarch**. Ejecutar reproduce el diseño editado.
 
 **Soltar para abrir.** Suelta un archivo `.kbarch` en cualquier parte de la ventana para abrirlo. Se abre como diseño sin guardar (Guardar pregunta dónde) y antes pregunta si el diseño actual tiene cambios sin guardar. Otros archivos se rechazan.
 
-**Enlaces que abren la app.** `katabox-arch://problem/url-shortener` abre ese problema y `katabox-arch://lesson/hello-traffic` esa lección, desde un navegador, un documento o un chat. Los instaladores registran estos enlaces para tu usuario de Windows y los quitan al desinstalar. Si la app ya está abierta, el enlace se abre en ella. Cualquier otro enlace se ignora.
+**Enlaces que abren la app.** `katabox-arch://problem/url-shortener` abre ese problema y `katabox-arch://lesson/hello-traffic` ese ejemplo, desde un navegador, un documento o un chat. Los instaladores registran estos enlaces para tu usuario de Windows y los quitan al desinstalar. Si la app ya está abierta, el enlace se abre en ella. Cualquier otro enlace se ignora.
 
 ## Aprender: la Guía, los patrones y el glosario
 
@@ -321,6 +322,8 @@ Cada entrada se abre con una **tarjeta de concepto**: una lección breve sobre e
 
 Cada entrada termina con una **Comprobación rápida** de tres preguntas. Una pregunta fallada vuelve para repasarla (ver Repaso).
 
+**Lecciones sobre esto** lista las lecciones que usan la pieza.
+
 **Relacionado en KataBox**, en las entradas, los patrones y los problemas, lista temas y problemas de KataBox; pulsa uno para abrirlo en KataBox (ver El enunciado).
 
 También llegas a la Guía desde el lienzo: **Abrir en la guía** en el panel Acerca de de la Biblioteca y **Leer más** en el inspector.
@@ -333,30 +336,53 @@ Los **Patrones** son formas probadas para problemas habituales: Contrapresión, 
 
 ### Guías de decisión
 
-En **¿Cuál necesito?**, en la página de la Guía, hay ocho recorridos breves de preguntas: ¿Caché o CDN?, ¿Balanceador de carga o API Gateway?, ¿Monolito o servicios?, ¿Fan-out al escribir o al leer?, ¿Cola, stream o pub/sub?, ¿SQL o NoSQL?, ¿Consistencia fuerte o eventual? y ¿Síncrono o asíncrono? Respondes una pregunta cada vez y la guía termina en el componente que debes usar (**Usa**), con un enlace a su entrada de la Guía y los **Problemas que lo usan**. **Empezar de nuevo** la reinicia.
+En **¿Cuál necesito?**, en la página de la Guía, hay doce recorridos breves de preguntas: ¿Caché o CDN?, ¿Balanceador de carga o API Gateway?, ¿Monolito o servicios?, ¿Sondeo o conexión abierta?, ¿Fan-out al escribir o al leer?, ¿Cola, stream o pub/sub?, ¿Réplicas o particiones?, ¿Servidores o funciones?, ¿SQL o NoSQL?, ¿Consistencia fuerte o eventual?, ¿Síncrono o asíncrono? y ¿Modelo propio o alojado? Respondes una pregunta cada vez y la guía termina en el componente que debes usar (**Usa**), con un enlace a su entrada de la Guía y los **Problemas que lo usan**. **Empezar de nuevo** la reinicia.
 
 ### Glosario
 
-El **Glosario** define los términos que usa la app, como p95, y se puede buscar. En los enunciados, las pistas, las soluciones comentadas, las entradas de la Guía, los patrones y los textos de las lecciones, el primer uso de cada término del glosario aparece subrayado con puntos: pasa el ratón por encima (o llega a él con el teclado) para ver la definición, o haz clic para abrir el Glosario en ese término.
+El **Glosario** define los términos que usa la app, como p95, y se puede buscar. En los enunciados, las pistas, las soluciones comentadas, las entradas de la Guía, los patrones y los textos de los ejemplos, el primer uso de cada término del glosario aparece subrayado con puntos: pasa el ratón por encima (o llega a él con el teclado) para ver la definición, o haz clic para abrir el Glosario en ese término.
+
+## Lecciones
+
+**Aprender › Lecciones** tiene 80 lecciones cortas en 13 módulos, desde una sola petición hasta un sistema en tres regiones. Abre un módulo para ver sus lecciones como tarjetas, cada una con un pequeño dibujo vivo y hasta dónde llegaste. Léelas en el orden que quieras.
+
+- **El dibujo cambia con cada paso.** Pulsa el botón que dice cuál es el siguiente paso, o usa las flechas **izquierda** y **derecha**. **Espacio** pausa el dibujo. Señala una pieza para ver su nombre y púlsala para leer qué es y abrirla en la Guía. **Iso** y **2D** cambian la vista.
+- **Algunos pasos preguntan primero.** Elige una respuesta (o pulsa **1**, **2** o **3**) y después viene la explicación.
+- **Los números** de arriba los midió el simulador. **Abrir en el Sandbox** abre el diseño del que salen, con su tráfico, como un diseño nuevo sin guardar.
+- **Resumen** tiene la lección entera en una página: cada paso en una línea, los números y para qué sirve. **Preguntas** hace unas pocas preguntas. La que falles vuelve mañana en **Repaso**.
+- **El dibujo en palabras** dice con texto lo que muestra el dibujo.
+
+Una lección recuerda por qué paso ibas. Las lecciones y la práctica nunca cambian una puntuación, una racha ni lo que cuenta como resuelto.
+
+### La práctica de las lecciones
+
+- **Arregla el incidente:** un sistema tiene problemas. Prueba un cambio y el dibujo muestra lo que hace, también cuando no ayuda.
+- **Encuentra el punto débil:** todo parece sano y una pieza no lo está. Señálala en el dibujo y elige qué cambiar.
+- **Completa el diseño:** hay un hueco. Elige la pieza que va ahí.
+- **Repaso rápido:** ocho preguntas sobre un módulo, cada vez en otro orden.
+
+### Haz crecer un sistema
+
+Dieciséis sistemas completos, como un acortador de enlaces, un chat o una web de hoteles, en cinco tamaños. Mueve el control, o pulsa el botón, y las piezas llegan, se mueven o se van. El texto dice por qué, y qué puede esperar. **Abrir en el Sandbox** te da el diseño de ese tamaño.
 
 ## Practicar: ejemplos, ejercicios e itinerarios
 
-### Lecciones (la página Ejemplos)
+### Ejemplos
 
-**Ejemplos** reúne 37 lecciones: historias breves que montan un diseño paso a paso. Tratan cachés, colas, claves muy solicitadas, reintentos, conmutación por error, pagos idempotentes, límites de tasa, búsqueda, fan-out, servir modelos y más. «Hola, tráfico» es el recorrido de bienvenida. Cada tarjeta de la lista muestra el primer diseño de la lección, su número de pasos, un resumen y la marca **Visto** cuando la has reproducido hasta el final.
+**Ejemplos** reúne 37 recorridos animados: historias breves que montan un diseño paso a paso. Tratan cachés, colas, claves muy solicitadas, reintentos, conmutación por error, pagos idempotentes, límites de tasa, búsqueda, fan-out, servir modelos y más. «Hola, tráfico» es el recorrido de bienvenida. Cada tarjeta de la lista muestra el primer diseño del ejemplo, su número de pasos, un resumen y la marca **Visto** cuando lo has reproducido hasta el final.
 
-Para acotar la lista, elige **Todos** o un itinerario (cada chip muestra cuántas lecciones tiene), escribe en **Buscar lecciones…** o marca **Sin ver**. Los filtros se guardan en la dirección de la página, así que al volver a ella se mantienen.
+Para acotar la lista, elige **Todos** o un itinerario (cada chip muestra cuántos ejemplos tiene), escribe en **Buscar ejemplos…** o marca **Sin ver**. Los filtros se guardan en la dirección de la página, así que al volver a ella se mantienen.
 
-En una lección:
+En un ejemplo:
 
 - Cada paso carga un diseño, se centra en las tarjetas que importan, atenúa el resto y puede reproducir tráfico en vivo. Un texto explica el paso; los términos del glosario aparecen subrayados (ver Glosario).
 - Las tarjetas de arriba muestran la cifra de la que trata el paso, como la latencia p95, la tasa de errores o el coste al mes, con el valor antes del cambio y el objetivo, y la pieza más ocupada («Con más carga: PostgreSQL»).
 - **Anterior**, el botón de paso siguiente (dice cuál es el siguiente paso; en el último dice **Fin**), los puntos de los pasos y las flechas **izquierda** y **derecha** del teclado te mueven entre pasos. **Repetir el paso** vuelve a reproducir el paso actual.
 - Los botones **Iso** y **2D** cambian la vista.
 - **Pruébalo tú** copia el diseño del paso actual al Sandbox como «<título> (mi copia)».
-- **Ponte a prueba**, junto al título de la lección, abre **Comprueba lo aprendido**: dos preguntas sobre la lección. El botón se resalta cuando llegas al último paso. Una pregunta fallada vuelve para repasarla (ver Repaso).
+- **Ponte a prueba**, junto al título del ejemplo, abre **Comprueba lo aprendido**: dos preguntas sobre el ejemplo. El botón se resalta cuando llegas al último paso. Una pregunta fallada vuelve para repasarla (ver Repaso).
 
-Una lección cuenta como hecha cuando la has reproducido hasta su último paso. Las lecciones hechas cuentan en los itinerarios y para la insignia de Lecciones.
+Un ejemplo cuenta como hecho cuando lo has reproducido hasta su último paso. Los ejemplos hechos cuentan en los itinerarios y para la insignia de Ejemplos.
 
 ### Chuleta de números
 
@@ -391,14 +417,14 @@ Diez diseños que parecen correctos y aguantan un día normal, pero cada uno tie
 
 ### Itinerarios
 
-Los **Itinerarios** son ocho recorridos ordenados: Fundamentos, Sistemas asíncronos, Datos a escala, Fiabilidad, Tiempo real, Respuesta a incidentes, Sistemas de IA e Ingeniería de datos. Cada uno mezcla lecciones, entradas de la Guía, tarjetas de concepto, patrones, problemas, repeticiones de caídas, ejercicios de estimación y de Encuentra el fallo, y cuestionarios. El progreso sale de lo que ya has hecho en cualquier parte de la app. Pulsa **Seguir este itinerario** y la tarjeta **Siguiente recomendado** de Inicio mostrará su siguiente paso.
+Los **Itinerarios** son ocho recorridos ordenados: Fundamentos, Sistemas asíncronos, Datos a escala, Fiabilidad, Tiempo real, Respuesta a incidentes, Sistemas de IA e Ingeniería de datos. Cada uno mezcla ejemplos, entradas de la Guía, tarjetas de concepto, patrones, problemas, repeticiones de caídas, ejercicios de estimación y de Encuentra el fallo, y cuestionarios. El progreso sale de lo que ya has hecho en cualquier parte de la app. Pulsa **Seguir este itinerario** y Inicio y Aprender mostrarán su siguiente paso.
 
 ## Modo historia
 
 **De 100 usuarios a 100 millones** hace crecer un acortador de enlaces a lo largo de ocho capítulos: un fin de semana de lanzamiento, el primer artículo, los enlaces calientes, un millón de usuarios, una región perdida, clientes europeos, una semana viral y cien millones de usuarios. La página **Historia** (en Aprender) muestra un capítulo cada vez con su sistema; **Arrastra para que crezca** te mueve por los capítulos. Un capítulo al que aún no has llegado muestra un dibujo de su tamaño, con el aviso de que no es una solución.
 
 - Un capítulo se abre cuando resuelves el anterior y empieza desde tu propio diseño de ese capítulo: lo que construiste sigue contigo, puntos débiles incluidos.
-- Antes de cada capítulo hay una lección corta, y después, un día de juego.
+- Antes de cada capítulo hay un ejemplo corto, y después, un día de juego.
 - Cada capítulo prueba su propio cambio (más tráfico, una región perdida, una norma nueva), con su propio presupuesto.
 
 ## Días de juego
@@ -412,7 +438,7 @@ Un día de juego te pone de guardia. Elige un simulacro en la página **Días de
 
 ## Repaso
 
-Cada entrada de la Guía y cada patrón terminan con tres preguntas de cuestionario, y cada lección tiene una comprobación de dos preguntas. Una pregunta que aciertas a la primera no vuelve nunca. Una pregunta que fallas entra en una pequeña cola de repaso:
+Cada entrada de la Guía y cada patrón terminan con tres preguntas de cuestionario, cada ejemplo tiene una comprobación de dos preguntas y cada lección tiene sus propias preguntas. Una pregunta que aciertas a la primera no vuelve nunca. Una pregunta que fallas entra en una pequeña cola de repaso:
 
 - Toca repasarla al día siguiente.
 - Cada vez que la aciertas en un repaso, vuelve más tarde: al cabo de 1, luego 3, luego 7 y luego 21 días. Si la aciertas de nuevo tras los 21 días, sale de la cola.
@@ -430,10 +456,11 @@ La página **Progreso** tiene tres pestañas. La pestaña elegida se guarda en l
 - **Grupos de problemas**: cuántos has resuelto en cada bloque y de cada dificultad.
 - **Retos de coste**: una moneda por cada reto superado, sobre el total; tu racha; y cuántos ejercicios de estimación has hecho («12 de 416 estimaciones hechas»).
 - **Etiquetas más fuertes y más débiles**: los temas en los que has resuelto la mayor y la menor parte de los problemas (solo temas con al menos tres problemas).
+- **Lecciones y práctica**: cuántas lecciones, tareas y sistemas que crecen has terminado. No levantan edificios.
 
 **Insignias**: ver más abajo.
 
-**Historial**: tus envíos más recientes (cada uno con su veredicto, su puntuación y su hora), las lecciones que has reproducido hasta el final y los problemas en los que has hecho una entrevista, de más reciente a más antiguo. Cada uno enlaza con su problema, lección o entrevista.
+**Historial**: tus envíos más recientes (cada uno con su veredicto, su puntuación y su hora), las lecciones que has terminado, los ejemplos que has reproducido hasta el final y los problemas en los que has hecho una entrevista, de más reciente a más antiguo. Cada uno enlaza con su problema, lección, ejemplo o entrevista.
 
 Las demás páginas también llevan su propio recuento: la Guía y los Patrones cuentan las páginas leídas, y los Itinerarios, Encuentra el fallo y las Repeticiones de caídas cuentan lo que has hecho.
 
@@ -446,7 +473,7 @@ Las insignias se calculan en este ordenador a partir de tu progreso cada vez que
 | **Área Básico**, **Área Sistemas de IA**, **Área Ingeniería de datos** | 1 problema resuelto | la mitad del bloque | el bloque entero |
 | **Retos de coste** | 1 reto superado | la mitad | todos |
 | **Repeticiones de incidentes** | 1 repetición arreglada | la mitad | todas |
-| **Lecciones** | 1 lección reproducida hasta el final | la mitad | todas |
+| **Ejemplos** | 1 ejemplo reproducido hasta el final | la mitad | todos |
 | **Estimación** | 10 ejercicios hechos | la mitad | todos |
 | **Entrevistas** | 1 problema entrevistado | 5 problemas | 20 problemas |
 
@@ -534,7 +561,7 @@ La lista de la izquierda abre una sección cada vez: **Apariencia**, **Lienzo**,
 - **Duración de la ejecución**: **60 s**, **120 s** o **300 s**. Solo afecta a las ejecuciones del Sandbox; las pruebas de los problemas mantienen su duración.
 - **Precios** (precios de lista de us-east-1) y **La misma semilla en cada ejecución** se muestran como información.
 
-**Idioma**: **Idioma de la app**: English, Español o Português (Brasil). En inglés y en español está todo el contenido. En portugués de Brasil están traducidos la app, las lecciones, las tarjetas de concepto, las comprobaciones de las lecciones, las guías de decisión y el glosario; el resto del contenido (enunciados, pistas y soluciones comentadas, entradas de la Guía, patrones, cuestionarios de la Guía y de los patrones, ejercicios e itinerarios) se muestra en inglés por ahora.
+**Idioma**: **Idioma de la app**: English, Español o Português (Brasil). En inglés y en español está todo el contenido. En portugués de Brasil están traducidos la app, los problemas con sus pistas, soluciones comentadas y giros, los días de juego, la historia, los ejemplos, las tarjetas de concepto, las guías de decisión y el glosario; el resto (las lecciones y su práctica, las entradas de la Guía, los patrones, los cuestionarios, los ejercicios, las repeticiones de caídas y los itinerarios) aparece en inglés por ahora.
 
 **Paquetes de problemas**: los paquetes instalados con **Desinstalar**, **Importar paquete…** y la casilla **Recomendar en Inicio problemas de los paquetes**.
 
@@ -546,7 +573,7 @@ La lista de la izquierda abre una sección cada vez: **Apariencia**, **Lienzo**,
 - **Importar progreso…** lee un archivo así y muestra lo que contiene y cuántos de sus registros ya tienes, antes de cambiar nada. **Importar** lo combina: en cada registro gana el más reciente y no se pierde nada de lo que has hecho (un problema resuelto sigue resuelto y la mejor puntuación solo sube). Un archivo que no es un archivo de progreso válido de KataBox Arch, o que pasa de 32 MB, se rechaza y no se importa nada.
 - **Copias automáticas**: **Elegir carpeta…** elige una carpeta; después, al abrir o cerrar la app, si toca una copia (**Copia cada** 1 a 30 días), escribe allí el mismo archivo que Exportar, con el nombre `katabox-arch-backup-AAAAMMDD-HHMMSS.kbarch.json` (UTC). **Copias que se conservan** fija cuántas se quedan; las más antiguas se borran, y solo se borran archivos con exactamente ese nombre. La primera copia escribe también un README que lo explica. **Hacer copia ahora** escribe una al momento; **Desactivar** detiene las copias (los archivos se quedan). Si una copia falla, la sección dice por qué.
 
-**Acerca de**: la versión, el contenido (problemas, lecciones y repeticiones de caídas), la carpeta de datos, la licencia y los **Avisos de terceros**, las direcciones de la documentación y de los cambios con botones **Copiar**, los atajos de teclado, **Copiar diagnóstico…** (muestra exactamente lo que copia: versiones y recuentos, sin diseños ni rutas) y la declaración de privacidad.
+**Acerca de**: la versión, el contenido (problemas, lecciones, ejemplos y repeticiones de caídas), la carpeta de datos, la licencia y los **Avisos de terceros**, las direcciones de la documentación y de los cambios con botones **Copiar**, los atajos de teclado, **Copiar diagnóstico…** (muestra exactamente lo que copia: versiones y recuentos, sin diseños ni rutas) y la declaración de privacidad.
 
 ## Escribir tus propios problemas
 
@@ -564,7 +591,7 @@ Pulsa **Escribe el tuyo** en la página de Problemas (o abre **Tus problemas** d
 
 La página **Aula** tiene dos pestañas. Todo viaja como archivos que envías como quieras; no hay servidor ni cuentas.
 
-- **Docente:** escribe una tarea (un título, una nota, una fecha de entrega, problemas o giros y lecciones para ver antes) y pulsa **Guardar archivo de tarea…**. Cuando vuelvan las entregas, **Importar entregas…** (varias a la vez). La app vuelve a juzgar cada diseño entregado, así que la tabla de resultados muestra lo que gana cada diseño; una entrega cuyas declaraciones no coinciden con sus diseños se marca como **Declaraciones distintas**.
+- **Docente:** escribe una tarea (un título, una nota, una fecha de entrega, problemas o giros y ejemplos para ver antes) y pulsa **Guardar archivo de tarea…**. Cuando vuelvan las entregas, **Importar entregas…** (varias a la vez). La app vuelve a juzgar cada diseño entregado, así que la tabla de resultados muestra lo que gana cada diseño; una entrega cuyas declaraciones no coinciden con sus diseños se marca como **Declaraciones distintas**.
 - **Estudiante:** **Importar tarea…**, resuelve sus problemas como siempre, escribe tu nombre y pulsa **Guardar entrega…** para devolverla. Un problema de un paquete que no tienes lo dice; instala antes el paquete.
 
 ## Paquetes de problemas
@@ -613,8 +640,10 @@ La revisión con IA está desactivada hasta que elijas un proveedor en Ajustes �
 | Esc | Cancelar una conexión o cerrar un selector |
 | Alt (al arrastrar) | Colocar una tarjeta libremente, sin ajuste a la cuadrícula |
 | Intro (en un elemento de la Biblioteca) | Añadirlo al lienzo |
+| Espacio (en una lección) | Pausar o seguir el dibujo |
+| 1, 2, 3 (en una lección o en sus preguntas) | Elegir esa respuesta |
 | / (con el lienzo vacío) | Buscar en la Biblioteca |
-| Flechas izquierda y derecha | Paso anterior y siguiente en una lección o una tarjeta de concepto |
+| Flechas izquierda y derecha | Paso anterior y siguiente en una lección, un ejemplo o una tarjeta de concepto |
 
 Al pulsar Tab al principio de una página aparece el enlace **Saltar al contenido**. Ajustes › Acerca de también lista los atajos.
 

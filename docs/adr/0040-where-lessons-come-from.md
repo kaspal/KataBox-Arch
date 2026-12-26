@@ -13,7 +13,7 @@ drift apart within weeks.
 
 - **One source: KataBox Mobile.** A mistake in a text is corrected there and comes over with the next sync.
   `content/lessons-overrides.json` holds the few words that must differ on the desktop, each with its reason (today: the
-  colours of the balls in one step).
+  colours of the balls in one step, and the colours of three tags that name a traffic light).
 - **`scripts/sync-lessons.mjs <commit>`** takes the content at an exact commit with `git archive`, runs Mobile's own compiler,
   and writes
   - `vendor/katabox-mobile/`: the sources and the compiler as they were, with `VERSION` (commit, date, checksums);

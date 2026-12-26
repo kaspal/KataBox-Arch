@@ -15,6 +15,8 @@ export type LabelItem = {
   /** Always shown: pointed at, selected, in trouble. */
   pinned?: boolean;
   prev?: { side: Side; block: number } | undefined;
+  /** Where the name of this part wants to stand: callouts stay out of it. */
+  home?: Rect | undefined;
 };
 export type Placed = { id: string; side: Side; block: number; rect: Rect; shown: boolean };
 
@@ -76,6 +78,7 @@ export function placeLabels(items: readonly LabelItem[], wires: readonly (readon
     // Closer to another part than to its own, a name reads as the other one's.
     const own = apart(r, it.body);
     if (items.some((o) => o.id !== it.id && apart(r, o.body) < own + 2 * scale)) c += 22;
+    if (items.some((o) => o.home && meet(r, o.home, 3 * scale))) c += 9;
     let wire = 0;
     for (const s of segs) if (s.x1 > r.x && s.x0 < r.x + r.w && s.y1 > r.y && s.y0 < r.y + r.h) wire += lengthInside(s.a, s.b, r);
     c += wire * unit * 1.1;

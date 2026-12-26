@@ -10,7 +10,7 @@ export const spokenName = (p: FlowPart, t: TFunction) => (baseOf(p.kind) === SLO
 
 export function partWords(p: FlowPart, d: Diagram, t: TFunction): string {
   const more = [
-    p.state === "dead" ? t("flow.down") : p.state === "hot" ? t("flow.overloaded") : "",
+    p.state === "dead" ? t("flow.down") : "",
     p.fresh ? t("lesson.words.fresh") : "",
     p.empty ? t("lesson.words.empty") : p.waiting ? t("flow.waiting", { count: p.waiting, n: p.waiting }) : "",
     ...(d.tags ?? []).filter((x) => x.at === p.id).map((x) => `“${x.text}”`),

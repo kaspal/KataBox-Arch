@@ -20,8 +20,11 @@
 - **El simulador:** determinista, con las peticiones dibujadas mientras viajan y la carga a la vista en cada pieza. Pregunta **¿Y si…?** mientras se ejecuta: una pieza se cae, va lenta o se vacía, o el tráfico se triplica. Modela la conmutación por error, el retraso de replicación y las lecturas obsoletas, los reintentos y timeouts de los clientes, los circuit breakers, el descarte de carga y el autoescalado. **Buscar el punto de ruptura** averigua cuánto tráfico aguanta un diseño, y los costes salen de precios de lista citados.
 - **El juez:** pruebas ocultas con picos, nodos caídos y claves calientes; una puntuación sobre 100 por corrección, coste y margen de latencia; pulsa cualquier prueba en los resultados para verla en tu diseño, y una fallida se ve desde justo antes de romperse, también las ocultas; una vez resuelto, **Comparar con la referencia**; y un gráfico de coste frente a latencia de cada ejecución que envías, junto a los diseños de referencia e ingenuo.
 - **«El mismo SLO por la mitad de coste»:** 75 problemas tienen un reto de coste que se abre al resolverlos: vuelve a pasar todas las pruebas con la mitad del presupuesto de la referencia (o entre un 20 y un 45 % menos, donde la mitad no es posible).
-- **Lecciones:** 37 lecciones animadas que construyen un diseño paso a paso con tráfico en vivo, señalan la cifra que cambió, explican los términos mientras lees y terminan con una comprobación de dos preguntas.
-- **Aprender:** una página con tu siguiente paso y todo lo que enseña; la Guía de componentes (42 entradas, todas abren con una tarjeta de concepto animada), **Las piezas en acción** (cómo se comportan doce piezas, en pequeñas imágenes en movimiento), 10 patrones, 8 guías de decisión, un glosario de 62 términos y una chuleta de números con 43 cifras.
+- **80 lecciones en 13 módulos**, desde una sola petición hasta un sistema en tres regiones: un dibujo vivo que cambia con cada paso, una pregunta antes de la respuesta, un resumen y unas pocas preguntas al final. El simulador midió todos sus números, y casi todas se abren en el Sandbox con su diseño y su tráfico.
+- **Práctica que se ve:** 20 veces **Arregla el incidente**, 20 veces **Encuentra el punto débil**, 15 veces **Completa el diseño** (cada respuesta muestra lo que hace, también las malas) y un repaso rápido de cada módulo.
+- **Haz crecer un sistema:** 16 sistemas completos en cinco tamaños, con un control deslizante. Mira qué se añade, qué se va y por qué.
+- **Ejemplos:** 37 recorridos animados que construyen un diseño paso a paso con tráfico en vivo, señalan la cifra que cambió, explican los términos mientras lees y terminan con una comprobación de dos preguntas.
+- **Aprender:** una página con tu siguiente lección y todo lo que enseña; la Guía de componentes (42 entradas, todas abren con una tarjeta de concepto animada), **Las piezas en acción** (cómo se comportan doce piezas, en pequeñas imágenes en movimiento), 10 patrones, 12 guías de decisión, un glosario de 62 términos y una chuleta de números con 43 cifras.
 - **Practicar:** 8 itinerarios, 156 preguntas de repaso con repetición espaciada de las que fallas, 416 ejercicios de estimación a ojo de buen cubero con un entrenador que muestra cuánto te desviaste y la solución paso a paso, tarjetas de cifras en un mazo diario, un modo entrevista con temporizador y balance final, e insignias.
 - **Una sola imagen viva:** todos los diseños de la app son el mismo diagrama en movimiento, visto de lado (Iso) o desde arriba (2D), y se puede editar en los dos. Una bola es una petición, un anillo su respuesta y una cruz un fallo. Temas Papel, Tinta y Plano; una **vista de secuencia** del camino de una petición, con el tiempo de cada paso.
 - **Comprobación mientras editas:** tras cada cambio la app prueba un día normal, muestra lo ocupada que está cada pieza y dice qué se rompe primero. En entrevistas, retos de coste y tareas de clase no dice nada.
@@ -30,7 +33,7 @@
 - **Exportar:** un documento de diseño (diagramas, requisitos, cifras medidas, costes, riesgos) en Markdown o PDF, imágenes PNG y SVG, un vídeo WebM de una ejecución, diagramas Mermaid, la Guía impresa en PDF o en HTML listo para imprimir, y un enlace para compartir que un visor web de solo lectura reproduce en el navegador.
 - **Importa un `docker-compose.yml`** como diseño de partida.
 - **Accesibilidad:** conexiones con el teclado, alto contraste, movimiento reducido y colores que siempre van con un icono o una etiqueta.
-- **Tres idiomas de interfaz:** inglés y español, incluidos todos los problemas, pistas y entradas de la Guía, y portugués de Brasil para la app, las lecciones y las guías de decisión.
+- **Tres idiomas de interfaz:** inglés y español, incluidos todos los problemas, pistas y entradas de la Guía, y portugués de Brasil para la app, los problemas, los ejemplos y las guías de decisión. Las 80 lecciones y su práctica están en inglés y español.
 
 ## Capturas de pantalla
 
@@ -51,7 +54,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/lesson-ink.png">
-  <img src="docs/images/lesson-paper.png" alt="Una lección: el sistema en el centro, las cifras de este paso arriba y el texto con el paso siguiente abajo">
+  <img src="docs/images/lesson-paper.png" alt="Una lección: el dibujo vivo con los números de este paso y, al lado, el texto, los pasos y el diseño para abrir en el Sandbox">
 </picture>
 
 <picture>
