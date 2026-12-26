@@ -1,5 +1,8 @@
-// /dev/perf (development builds only): the packet layer's frame rate on a 50-card design with
-// about 2,000 packets on screen, fed synthetic frames at 30 Hz. The number goes in the report.
+// /dev/perf (development builds, or a build with VITE_PERF=1): the editor under full traffic, fed
+// synthetic frames at 30 Hz. By default a 50-card grid with about 2,000 packets on screen;
+// `?design=largest` loads the largest shipped design (42 parts). `window.perf` keeps, for every
+// frame, the time since the last one and the main thread's work in it (scripts, style, layout,
+// paint), so `scripts/perf.mjs` can pan, drag and type and then read the numbers.
 import { useEffect, useRef, useState } from "react";
 import type { Design, Registry } from "@/bindings";
 import { useRegistry } from "@/lib/queries";
@@ -9,6 +12,28 @@ import { emitFrame, useRun } from "@/solve/run/runStore";
 import { startTelemetry } from "@/solve/run/telemetry";
 import { useEditor } from "@/solve/store";
 import { StageBench } from "@/pages/StageBench";
+
+import largest from "../../../../content/problems/ai-gpu-job-scheduler/twist-ten-x.kbarch?raw";
+
+type PerfLog = { gap: number[]; work: number[]; reset: () => void };
+
+/** Work per frame: from the first animation callback to the first task after painting. */
+function record(): () => void {
+  const log: PerfLog = { gap: [], work: [], reset: () => void ((log.gap.length = 0), (log.work.length = 0)) };
+  (window as unknown as { perf: PerfLog }).perf = log;
+  const after = new MessageChannel();
+  let raf = 0, last = 0, start = 0;
+  after.port1.onmessage = () => log.work.push(performance.now() - start);
+  const tick = (t: number) => {
+    raf = requestAnimationFrame(tick);
+    start = performance.now();
+    if (last) log.gap.push(t - last);
+    last = t;
+    after.port2.postMessage(0);
+  };
+  raf = requestAnimationFrame(tick);
+  return () => cancelAnimationFrame(raf);
+}
 
 const COLS = 10;
 const ROWS = 5;
@@ -73,11 +98,12 @@ function synthetic(n: number, edges: number, seq: number): Frame {
   };
 }
 
-function Bench({ registry }: { registry: Registry }) {
+function Bench({ registry, big }: { registry: Registry; big: boolean }) {
   const [fps, setFps] = useState<number | null>(null);
   const frames = useRef<number[]>([]);
   useEffect(() => {
-    const d = perfDesign();
+    const d = big ? ((JSON.parse(largest) as { design?: Design }).design ?? (JSON.parse(largest) as Design)) : perfDesign();
+    const stopLog = record();
     useEditor.getState().load(d, null);
     useRun.setState({
       status: "playing",
@@ -103,18 +129,19 @@ function Bench({ registry }: { registry: Registry }) {
       if (list.length > 1) setFps(Math.round(((list.length - 1) * 1000) / (list[list.length - 1] - list[0])));
     }, 500);
     return () => {
+      stopLog();
       clearInterval(feed);
       clearInterval(report);
       cancelAnimationFrame(raf);
       stopTelemetry();
       useRun.getState().stop();
     };
-  }, []);
+  }, [big]);
   return (
     <div className="relative h-full">
       <Canvas registry={registry} />
       <div className="absolute left-4 top-4 z-10 rounded-md border bg-card px-3 py-2 font-mono text-sm" data-testid="perf-fps">
-        {`${COLS * ROWS} cards · ~2,000 packets · ${fps ?? "…"} fps`}
+        {`${big ? 42 : COLS * ROWS} cards · ~2,000 packets · ${fps ?? "…"} fps`}
       </div>
     </div>
   );
@@ -124,5 +151,5 @@ export function DevPerf() {
   const registry = useRegistry();
   // /dev/perf?stage: the shared stage package's G1 benchmark (A3) instead of the editor's packets.
   const stage = typeof window !== "undefined" && window.location.hash.includes("stage");
-  return <main className="h-full">{stage ? <StageBench /> : registry.data ? <Bench registry={registry.data} /> : null}</main>;
+  return <main className="h-full">{stage ? <StageBench /> : registry.data ? <Bench registry={registry.data} big={typeof window !== "undefined" && window.location.hash.includes("design=largest")} /> : null}</main>;
 }

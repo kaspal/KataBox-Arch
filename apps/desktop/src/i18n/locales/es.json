@@ -2398,5 +2398,19 @@
       "aboutRun": "Cómo se mueven las peticiones por este diseño, con su última ejecución.",
       "aboutDesign": "Cómo se mueven las peticiones por este diseño (aún sin ejecución)."
     }
+  },
+  "flow": {
+    "down": "caído",
+    "overloaded": "saturado",
+    "waiting_one": "{{n}} en espera",
+    "waiting_other": "{{n}} en espera",
+    "legend": {
+      "title": "Qué viaja",
+      "request": "petición",
+      "answer": "respuesta",
+      "failed": "fallo",
+      "message": "mensaje",
+      "copy": "copia de datos"
+    }
   }
 }

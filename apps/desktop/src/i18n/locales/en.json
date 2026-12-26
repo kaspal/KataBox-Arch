@@ -2398,5 +2398,19 @@
       "aboutRun": "How requests move through this design, using its last run.",
       "aboutDesign": "How requests move through this design (no run yet)."
     }
+  },
+  "flow": {
+    "down": "down",
+    "overloaded": "overloaded",
+    "waiting_one": "{{n}} waiting",
+    "waiting_other": "{{n}} waiting",
+    "legend": {
+      "title": "What travels",
+      "request": "request",
+      "answer": "answer",
+      "failed": "failed",
+      "message": "message",
+      "copy": "copy of data"
+    }
   }
 }

@@ -9,6 +9,7 @@ export * from "./core/prism";
 export * from "./core/defs";
 export * from "./core/floor";
 export * from "./core/wires";
+export * from "./core/edges";
 export * from "./core/depth";
 export * from "./core/scene";
 export * from "./core/flat";

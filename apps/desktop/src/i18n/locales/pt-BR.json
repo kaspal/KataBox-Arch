@@ -2398,5 +2398,19 @@
       "aboutRun": "Como as requisições passam por este design, com a última execução.",
       "aboutDesign": "Como as requisições passam por este design (ainda sem execução)."
     }
+  },
+  "flow": {
+    "down": "fora do ar",
+    "overloaded": "sobrecarregado",
+    "waiting_one": "{{n}} na fila",
+    "waiting_other": "{{n}} na fila",
+    "legend": {
+      "title": "O que circula",
+      "request": "requisição",
+      "answer": "resposta",
+      "failed": "falha",
+      "message": "mensagem",
+      "copy": "cópia de dados"
+    }
   }
 }
