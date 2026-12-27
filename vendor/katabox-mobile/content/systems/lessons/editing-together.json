@@ -110,7 +110,6 @@
     ],
     "parts": ["ws", "pubsub", "app"],
     "lessons": ["live-updates", "streams-and-topics", "fresh-or-available"],
-    "topics": [],
     "blueprints": ["shared-documents"]
   },
   "quiz": [

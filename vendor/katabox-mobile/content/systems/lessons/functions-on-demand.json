@@ -63,7 +63,7 @@
     "good": [ { "en": "Rare work, or work that comes in bursts", "es": "Trabajo escaso, o que llega a ráfagas" }, { "en": "Small jobs after an event, like a new photo", "es": "Tareas pequeñas tras un suceso, como una foto nueva" } ],
     "bad": [ { "en": "Heavy traffic all day long", "es": "Mucho tráfico todo el día" }, { "en": "Work that runs for hours", "es": "Trabajo que dura horas" }, { "en": "Answers that may never be late", "es": "Respuestas que nunca pueden tardar" } ],
     "watch": [ { "t": { "en": "Many copies can open more connections than your database allows.", "es": "Muchas copias pueden abrir más conexiones de las que admite tu base de datos." }, "step": "snow" }, { "t": { "en": "Small code starts faster. Load only what the first answer needs.", "es": "El código pequeño arranca antes. Carga solo lo que necesita la primera respuesta." }, "step": "cold" } ],
-    "parts": ["serverless", "app", "nosql"], "lessons": ["autoscaling", "what-it-costs", "connection-pools"], "topics": []
+    "parts": ["serverless", "app", "nosql"], "lessons": ["autoscaling", "what-it-costs", "connection-pools"]
   },
   "quiz": [
     { "q": { "en": "A club sells tickets for one party a year. The rest of the time its site is empty. What fits?", "es": "Un club vende entradas para una fiesta al año. El resto del tiempo su web está vacía. ¿Qué encaja?" },

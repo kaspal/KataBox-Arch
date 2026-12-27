@@ -6,7 +6,7 @@
   "notes": "Conflicts are counted by the simulator: a write on one side of the split that the other side does not know. Refused is the share of all bookings in the 60 s of the run, not only in the 20 s of the split.",
   "ask": {
     "scene": "split",
-    "body": { "en": "For 20 s two hotel offices cannot hear each other. South misses the main book, makes its copy the main one and sells rooms. North does not know. What do you change?", "es": "Durante 20 s dos oficinas de un hotel no se ven. El Sur no encuentra el libro principal, nombra principal su copia y vende. El Norte no se entera. ¿Qué cambias?" },
+    "body": { "en": "Only the office with the room key may sell. For 20 s the link is cut. South has the key, makes its copy the main book and sells. North does not know. What do you change?", "es": "Solo vende la oficina que tiene la llave. Durante 20 s no se ven. El Sur tiene la llave, nombra principal su copia y vende. El Norte no se entera. ¿Qué cambias?" },
     "metrics": [{ "label": { "en": "Unknown sales", "es": "Ventas ocultas" }, "from": "before.conflicts", "tone": "bad" }, { "label": { "en": "Sales refused", "es": "Rechazadas" }, "from": "before.reserve.errors", "tone": "warn" }, "before.cost note"]
   },
   "options": [
@@ -15,7 +15,7 @@
       "after": { "en": "Fewer rooms are sold in secret, because the second book opens later. But it does open. Waiting tells South nothing about whether North is dead or only out of reach.", "es": "Se venden menos habitaciones a escondidas, porque el segundo libro se abre más tarde. Pero se abre. Esperar no le dice al Sur si el Norte murió o solo no contesta." } },
     { "t": { "en": "Sell only with 2 of 3 votes", "es": "Vender solo con 2 de 3 votos" }, "scene": "vote", "verdict": "fixed",
       "metrics": [{ "label": { "en": "Unknown sales", "es": "Ventas ocultas" }, "from": "none", "tone": "ok" }, { "label": { "en": "Sales refused", "es": "Rechazadas" }, "from": "vote.reserve.errors", "tone": "warn" }, "vote.cost note"],
-      "after": { "en": "The third vote lives in a third place, and North can reach it. South has one vote and must not sell. A guest hears “try again” there, which is better than a room sold twice.", "es": "El tercer voto está en un tercer sitio, y el Norte llega a él. El Sur tiene un voto y no vende. Allí el huésped oye «inténtelo luego»: mejor que vender dos veces." } },
+      "after": { "en": "The third vote lives in a third place, and North can reach it. South has one vote and must not sell. A guest hears “try again” there, better than a sale the main book does not know.", "es": "El tercer voto está en un tercer sitio, y el Norte llega a él. El Sur tiene un voto y no vende. Allí el huésped oye «inténtelo luego»: mejor que una venta que el libro principal no conoce." } },
     { "t": { "en": "A person decides who takes over", "es": "Que una persona decida el relevo" }, "scene": "hand", "verdict": "costs",
       "metrics": [{ "label": { "en": "Unknown sales", "es": "Ventas ocultas" }, "from": "none", "tone": "ok" }, { "label": { "en": "Sales refused", "es": "Rechazadas" }, "from": "hand.reserve.errors", "tone": "bad" }, "hand.cost note"],
       "after": { "en": "There is only one book again. But North cannot get the room key and South has no main book, so neither sells. And if North burns down at night, somebody must wake up first.", "es": "Vuelve a haber un solo libro. Pero el Norte no alcanza la llave y el Sur no tiene libro principal: no vende nadie. Si una noche cae el Norte, alguien tiene que despertarse." } }

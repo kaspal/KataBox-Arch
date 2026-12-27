@@ -8,7 +8,7 @@
     "book": { "kind": "sql", "at": [0, 3.7], "name": { "en": "Our database", "es": "Nuestra base" } },
     "relay": { "kind": "worker", "at": [0, 7.6], "name": { "en": "Messenger", "es": "Mensajero" } },
     "line": { "kind": "queue", "at": [3.7, 7.6] },
-    "mail": { "kind": "micro", "gl": "mail", "at": [7.6, 7.6], "name": { "en": "Mail", "es": "Correo" } }
+    "mail": { "kind": "micro", "gl": "mail", "at": [7.9, 7.6], "name": { "en": "Vouchers", "es": "Bonos" } }
   },
   "wires": { "ana-site": [], "site-flight": [], "site-hotel": [], "site-car": [], "site-book": [], "site-line": [], "book-relay": [], "relay-line": [], "line-mail": [] },
   "states": {

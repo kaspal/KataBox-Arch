@@ -27,7 +27,7 @@
       "short": { "en": "a list of the seen", "es": "lista de lo visto" },
       "metrics": [ { "label": { "en": "Time per link", "es": "Tiempo por enlace" }, "from": "asked.p50", "tone": "ok" }, { "label": { "en": "Crawlers", "es": "Rastreadores" }, "from": "asked.crawlers.busy", "tone": "ok" } ] },
     { "id": "polite", "scene": "polite", "ask": "ask",
-      "title": { "en": "A small computer under the stairs", "es": "Un equipo viejo en la escalera" },
+      "title": { "en": "A small computer under the stairs", "es": "Un equipo viejo bajo la escalera" },
       "body": { "en": "The lighthouse museum runs its site on one old computer under the stairs. All its pages stand in our list, one after another. We can make {hands} visits at once. What happens now?", "es": "El museo del faro tiene su web en un equipo viejo, bajo la escalera. Todas sus páginas están seguidas en nuestra lista. Podemos hacer {hands} visitas a la vez. ¿Qué pasa ahora?" },
       "short": { "en": "a fragile site", "es": "un sitio frágil" },
       "predict": { "options": [ { "en": "We are done with it sooner, good for both", "es": "Acabamos antes, y todos contentos" }, { "en": "The museum's site breaks down", "es": "La web del museo se cae" }, { "en": "The list slows the visits down by itself", "es": "La lista frena las visitas ella sola" } ], "answer": 1,
@@ -64,7 +64,7 @@
     "good": [ { "en": "Say who you are and how to reach you", "es": "Decir quién eres y cómo contactarte" }, { "en": "Read /robots.txt first", "es": "Leer primero /robots.txt" }, { "en": "Slow down when a site gets slow", "es": "Frenar cuando un sitio va lento" } ],
     "bad": [ { "en": "One line for all sites", "es": "Una sola cola para todos los sitios" }, { "en": "Trying again at once after an error", "es": "Repetir enseguida tras un error" } ],
     "watch": [ { "t": { "en": "New addresses without end: set a limit for each site.", "es": "Direcciones nuevas sin fin: pon un límite por sitio." }, "step": "trap" }, { "t": { "en": "Without a memory, most visits are wasted.", "es": "Sin memoria, casi todas las visitas sobran." }, "step": "repeat" } ],
-    "parts": ["queue", "worker", "cache", "scheduler"], "lessons": ["queues", "rate-limiting", "scheduled-jobs", "files-and-objects"], "topics": ["bfs", "bloom-filter"], "practice": ["wind-at-the-beach"]
+    "parts": ["queue", "worker", "cache", "scheduler"], "lessons": ["queues", "rate-limiting", "scheduled-jobs", "files-and-objects"], "practice": ["wind-at-the-beach"]
   },
   "quiz": [
     { "q": { "en": "The archive buys 10 more machines. Is the lighthouse site saved sooner?", "es": "El archivo compra 10 máquinas más. ¿Termina antes de guardar la web del faro?" },

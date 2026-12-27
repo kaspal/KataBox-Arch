@@ -39,8 +39,8 @@ pnpm dev:web                     # the UI alone in a browser (no backend: comman
 cargo run -p katabox-arch-desktop --features bindings --bin export-bindings  # regenerate bindings.ts and src/test/fixtures/registry.json
 pnpm notices                     # third-party notices into src-tauri/resources (release builds refuse the placeholder)
 node scripts/sync-stage.mjs <commit>   # vendor katabox-stage at a commit; pnpm stage:check verifies packages/stage
-pnpm lessons:check               # content/lessons and vendor/katabox-mobile were not edited here
-cargo run --release -p ka-pack -- lessons --check-runs   # every number the lessons quote, measured again (906 runs)
+pnpm lessons:check               # content/lessons and vendor/katabox-mobile were not edited here, and hold only what Arch has a place for
+cargo run --release -p ka-pack -- lessons --check-runs   # every number the lessons quote, measured again (905 runs)
 ```
 
 ## Rules

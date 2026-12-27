@@ -65,7 +65,7 @@
     "good": [ { "en": "Many people follow, few create", "es": "Muchos siguen enlaces, pocos los crean" }, { "en": "A code keeps its address for ever", "es": "Un código guarda siempre su dirección" }, { "en": "A row is tiny", "es": "Una fila es diminuta" } ],
     "bad": [ { "en": "Owners may change the address later", "es": "Se puede cambiar la dirección después" }, { "en": "Every click must be counted before the answer", "es": "Hay que contar cada clic antes de responder" } ],
     "watch": [ { "t": { "en": "Codes given out in order can be guessed. Mix the numbers first.", "es": "Los códigos en orden se adivinan. Mezcla los números antes." }, "step": "codes" }, { "t": { "en": "After each repair, look for the next full part.", "es": "Tras cada arreglo, busca la siguiente pieza llena." }, "step": "cache" } ],
-    "parts": ["cache", "app", "stream"], "lessons": ["unique-ids", "caching", "stateless-servers", "streams-and-topics"], "topics": []
+    "parts": ["cache", "app", "stream"], "lessons": ["unique-ids", "caching", "stateless-servers", "streams-and-topics"]
   },
   "quiz": [
     { "q": { "en": "The database was full. A cache fixed that, and yet requests fail. What do you look at?", "es": "La base estaba llena. Una caché lo arregló, pero siguen los fallos. ¿Qué miras?" },

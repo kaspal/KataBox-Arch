@@ -70,6 +70,7 @@
   "9": "balancer, 2 servers, 2 databases, queue, worker, 2 servers for lines",
   "12": "servers for lines in the run s4",
   "20": "balancer, 2 servers, 2 databases, queue, worker, list, 12 servers for lines",
+  "30": "seconds until the copy takes over: failover_s of a SQL database in Arch's registry",
   "120": "servers for lines in the run s5",
   "131": "balancer, 4 servers, 2 databases, queue, 2 workers, list, 120 servers for lines"
  },
@@ -122,7 +123,22 @@
      "from": "s1.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "a",
+    "calm": {
+     "en": "Twenty questions a second, and mostly the answer is “nothing new”. The server is half asleep.",
+     "es": "Veinte preguntas por segundo, y casi siempre la respuesta es «nada nuevo». El servidor dormita."
+    },
+    "rush": {
+     "en": "Before the concert the whole choir corrects at once. No change fails, and nobody waits longer.",
+     "es": "Antes del concierto todo el coro corrige a la vez. Ningún cambio falla y nadie espera más."
+    },
+    "dead": {
+     "en": "Rosa can still write on her laptop. But her changes reach nobody: this was the only server.",
+     "es": "Rosa aún puede escribir en su portátil. Pero sus cambios no llegan a nadie: era el único servidor."
+    }
+   }
   },
   {
    "at": "10K",
@@ -172,7 +188,37 @@
      "tone": "note"
     }
    ],
-   "why": "The old server is about a fifth busy. The reason is its disk: too small, and only one."
+   "why": "The old server is about a fifth busy. The reason is its disk: too small, and only one.",
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "All the asking keeps the server {s2.a.busy} busy. The scores themselves are hardly any work.",
+     "es": "Tanta pregunta ocupa el servidor al {s2.a.busy}. Las partituras casi no le dan trabajo."
+    },
+    "rush": {
+     "en": "The server is full, and {rush2.save.errors} of the saves fail. They drown among all the “anything new?”.",
+     "es": "El servidor se llena y falla el {rush2.save.errors} de los guardados. Se ahogan entre tantos «¿algo nuevo?»."
+    },
+    "dead": {
+     "en": "Scores still open, thanks to the copy. But Rosa cannot save anything for 30 seconds.",
+     "es": "Las partituras aún se abren gracias a la copia. Pero Rosa no puede guardar nada en 30 segundos."
+    },
+    "ways": {
+     "a-copy": [
+      [
+       7.2,
+       1.8
+      ],
+      [
+       10.8,
+       1.8
+      ]
+     ]
+    },
+    "hush": [
+     "users"
+    ]
+   }
   },
   {
    "at": "100K",
@@ -221,7 +267,38 @@
      "from": "all3",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "The lines are open and quiet. Something travels only when a score has really changed.",
+     "es": "Las líneas están abiertas y calladas. Solo viaja algo cuando una partitura cambia de verdad."
+    },
+    "rush": {
+     "en": "Four times the changes, and the notices go out as fast as ever. The servers no longer waste time on questions.",
+     "es": "Cuatro veces más cambios, y los avisos salen igual de rápido. Ya no se pierde tiempo con preguntas."
+    },
+    "dead": {
+     "en": "Pieces reach the storage, but for 30 seconds nobody can add them to the file list. So no notice goes out.",
+     "es": "Los trozos llegan al almacén, pero en 30 segundos nadie puede apuntarlos. Por eso no sale ningún aviso."
+    },
+    "ways": {
+     "a-copy": [
+      [
+       7.2,
+       1.8
+      ],
+      [
+       10.8,
+       1.8
+      ]
+     ]
+    },
+    "hush": [
+     "lb",
+     "users"
+    ]
+   }
   },
   {
    "at": "1M",
@@ -271,7 +348,38 @@
      "tone": "note"
     }
    ],
-   "why": "The old design has lines for 200,000 of the million devices. The list of known pieces is there to save storing and sending."
+   "why": "The old design has lines for 200,000 of the million devices. The list of known pieces is there to save storing and sending.",
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "Most pieces are known and stay at home. Only {s4.store.rps} a second travel to the storage.",
+     "es": "Casi todos los trozos ya se conocen y no viajan. Al almacén solo van {s4.store.rps} por segundo."
+    },
+    "rush": {
+     "en": "All choirs save the same Christmas carol, and no save fails. Its pieces are on the list already.",
+     "es": "Todos los coros guardan el mismo villancico y nada falla. Sus trozos ya están en la lista."
+    },
+    "dead": {
+     "en": "Opening works from the copy. Saving fails for 30 seconds, even if every piece is known already.",
+     "es": "Abrir funciona con la copia. Guardar falla 30 segundos, aunque ya se conozcan todos los trozos."
+    },
+    "ways": {
+     "a-copy": [
+      [
+       7.2,
+       1.8
+      ],
+      [
+       10.8,
+       1.8
+      ]
+     ]
+    },
+    "hush": [
+     "lb",
+     "users"
+    ]
+   }
   },
   {
    "at": "10M",
@@ -320,7 +428,38 @@
      "from": "all5",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "Most machines only hold lines. The work is done by four app servers, and they are {s5.a.busy} busy.",
+     "es": "Casi todas las máquinas solo sostienen líneas. Trabajan cuatro servidores, ocupados al {s5.a.busy}."
+    },
+    "rush": {
+     "en": "The four app servers are full: {rush5.save.errors} of the saves fail. The open lines all hold.",
+     "es": "Los cuatro servidores de la app se llenan: falla el {rush5.save.errors} de los guardados. Las líneas aguantan."
+    },
+    "dead": {
+     "en": "Ten million people can still open their scores. None of them can save for 30 seconds: there is one file list.",
+     "es": "Diez millones aún abren sus partituras. En 30 segundos nadie guarda: solo hay una lista de archivos."
+    },
+    "ways": {
+     "a-copy": [
+      [
+       7.2,
+       1.8
+      ],
+      [
+       10.8,
+       1.8
+      ]
+     ]
+    },
+    "hush": [
+     "lb",
+     "users"
+    ]
+   }
   }
  ],
  "links": {

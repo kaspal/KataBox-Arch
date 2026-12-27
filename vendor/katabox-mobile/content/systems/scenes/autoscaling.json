@@ -7,11 +7,12 @@
     "c": { "kind": "app", "at": [6.4, 3.6], "name": { "en": "2 more", "es": "2 más" } },
     "d": { "kind": "app", "at": [9.6, 3.6], "name": { "en": "3 more", "es": "3 más" } },
     "auto": { "kind": "autoscale", "at": [4.8, 7.2], "name": { "en": "Autoscaler", "es": "Autoescalado" } },
+    "auto2": { "kind": "autoscale", "at": [12.9, 1.6], "name": { "en": "Autoscaler", "es": "Autoescalado" } },
     "db": { "kind": "sql", "at": [4.8, 7.2] }
   },
   "wires": {
     "students-lb": [], "lb-a": [[0, 0]], "lb-b": [[3.2, 0]], "lb-c": [[6.4, 0]], "lb-d": [[9.6, 0]],
-    "auto-a": [[0, 7.2]], "auto-b": [[3.2, 7.2]], "auto-c": [[6.4, 7.2]], "auto-d": [[9.6, 7.2]],
+    "auto-a": [[0, 7.2]], "auto-b": [[3.2, 7.2]], "auto-c": [[6.4, 7.2]], "auto-d": [[9.6, 7.2]], "auto2-d": [[12.9, 3.6]],
     "a-db": [[0, 7.2]], "b-db": [[3.2, 7.2]], "c-db": [[6.4, 7.2]], "d-db": [[9.6, 7.2]]
   },
   "states": {
@@ -28,7 +29,7 @@
     "order": {
       "show": ["students", "lb", "a", "b", "c", "auto"], "parts": { "students": { "people": 9 }, "a": "hot", "b": "hot", "c": "empty" },
       "wires": ["students-lb", "lb-a", "lb-b", "auto-a dash", "auto-b dash", "auto-c dash"],
-      "flows": ["students-lb 2400", "lb-a 600 slow", "lb-b 600 slow", "auto-c 2 copy"], "queues": { "a": 8, "b": 6 },
+      "flows": ["students-lb 2400", "lb-a 600 slow", "lb-b 600 slow", "lb-b 1200 fail", "auto-c 2 copy"], "queues": { "a": 8, "b": 6 },
       "calls": [{ "at": "a", "t": { "en": "full", "es": "llenos" }, "c": "bad" }, { "at": "c", "t": { "en": "ready in 60 s", "es": "listos en 60 s" }, "c": "warn" }]
     },
     "arrive": {
@@ -40,7 +41,7 @@
     "short": {
       "show": ["students", "lb", "a", "b", "c", "d", "auto"], "parts": { "students": { "people": 9 }, "a": "hot", "b": "hot", "c": "hot", "d": "empty" },
       "wires": ["students-lb", "lb-a", "lb-b", "lb-c", "auto-a dash", "auto-b dash", "auto-c dash", "auto-d dash"],
-      "flows": ["students-lb 2400", "lb-a 600 slow", "lb-b 600 slow", "lb-c 600 slow", "auto-d 2 copy"], "queues": { "a": 6, "b": 5, "c": 5 },
+      "flows": ["students-lb 2400", "lb-a 600 slow", "lb-b 600 slow", "lb-c 600 slow", "lb-c 620 fail", "auto-d 2 copy"], "queues": { "a": 6, "b": 5, "c": 5 },
       "calls": [{ "at": "a", "t": { "en": "still full", "es": "aún llenos" }, "c": "bad" }, { "at": "d", "t": { "en": "60 s more", "es": "otros 60 s" }, "c": "warn" }]
     },
     "enough": {
@@ -58,13 +59,14 @@
     "again": {
       "show": ["students", "lb", "a", "b", "c", "d", "auto"], "parts": { "students": { "people": 9 }, "a": "hot", "b": "hot", "c": { "mood": "hot", "name": { "en": "1 more", "es": "1 más" } }, "d": { "mood": "down", "name": { "en": "4 sent home", "es": "4 a casa" } } },
       "wires": ["students-lb", "lb-a", "lb-b", "lb-c", "lb-d dim", "auto-a dash", "auto-b dash", "auto-c dash", "auto-d dash"],
-      "flows": ["students-lb 2400", "lb-a 600 slow", "lb-b 600 slow", "lb-c 300 slow"], "queues": { "a": 6, "b": 5, "c": 5 },
-      "calls": [{ "at": "a", "t": { "en": "full again", "es": "llenos otra vez" }, "c": "bad" }]
+      "flows": ["students-lb 2400", "lb-a 600 slow", "lb-b 600 slow", "lb-c 300 slow", "lb-b 460 fail", "lb-c 460 fail"], "queues": { "a": 6, "b": 5, "c": 5 },
+      "calls": [{ "at": "d", "t": { "en": "switched off", "es": "apagados" }, "c": "note" }, { "at": "a", "t": { "en": "full again", "es": "llenos otra vez" }, "c": "bad" }]
     },
     "database": {
-      "show": ["lb", "a", "b", "c", "d", "db"],
+      "show": ["lb", "a", "b", "c", "d", "auto2", "db"],
+      "wires": ["lb-a", "lb-b", "lb-c", "lb-d", "auto2-d dash", "a-db", "b-db", "c-db", "d-db"],
       "parts": { "db": "hot", "a": { "name": { "en": "Servers", "es": "Servidores" } }, "b": { "name": { "en": "Servers", "es": "Servidores" } }, "c": { "name": { "en": "Servers", "es": "Servidores" } }, "d": { "name": { "en": "Even more", "es": "Aún más" } } },
-      "flows": ["lb-a 600", "lb-b 600", "lb-c 600", "lb-d 600", "a-db 600 slow", "b-db 600 slow", "c-db 600 slow", "d-db 600 slow"], "queues": { "db<c": 8 },
+      "flows": ["lb-a 600", "lb-b 600", "lb-c 600", "lb-d 600", "a-db 320 slow", "b-db 320 slow", "c-db 320 slow", "d-db 320 slow", "a-db 280 fail", "b-db 280 fail", "c-db 280 fail", "d-db 280 fail", "auto2-d 2 copy"], "queues": { "db<c": 8 },
       "calls": [{ "at": "db", "t": { "en": "{database.window.db.busy} busy", "es": "{database.window.db.busy} ocupada" }, "c": "bad" }]
     }
   }

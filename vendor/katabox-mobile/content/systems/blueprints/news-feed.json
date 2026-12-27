@@ -13,7 +13,8 @@
   "17": "balancer, 6 servers, 2 databases, shelves, queue, 6 copiers",
   "42": "servers in the run s5",
   "116": "balancer, 42 servers, 4 databases, 4 copies, 4 caches, queue, 60 copiers",
-  "1000000": "an example of a star's followers"
+  "1000000": "an example of a star's followers",
+  "30": "seconds until the copy takes over: failover_s of a SQL database in Arch's registry"
  },
  "sizes": [
   {
@@ -64,7 +65,22 @@
      "from": "s1.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "b",
+    "calm": {
+     "en": "A visit now and then. The machine has time to gather each feed from scratch.",
+     "es": "Una visita de vez en cuando. A la máquina le da tiempo a juntar cada muro desde cero."
+    },
+    "rush": {
+     "en": "A few more feeds to gather, and no visitor waits longer. The machine works on up to four at a time.",
+     "es": "Unos muros más que juntar, y nadie espera más que antes. La máquina prepara hasta cuatro a la vez."
+    },
+    "dead": {
+     "en": "The notebook was on this machine too. Nobody can read a sighting or write one down.",
+     "es": "El cuaderno también estaba en esta máquina. Nadie puede leer un avistamiento ni apuntar otro."
+    }
+   }
   },
   {
    "at": "10K",
@@ -114,7 +130,22 @@
      "tone": "note"
     }
    ],
-   "why": "On a normal day one machine is 24% busy. It fails in the rush of a rare bird (run rare2); the new design does not (kept2)."
+   "why": "On a normal day one machine is 24% busy. It fails in the rush of a rare bird (run rare2); the new design does not (kept2).",
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "The database gathers every feed anew. With ten visits a second it still has little to do.",
+     "es": "La base de datos junta cada muro de nuevo. Con diez visitas por segundo aún tiene poco que hacer."
+    },
+    "rush": {
+     "en": "A small owl day. Feeds open about as fast as before, because the database gathers many at once.",
+     "es": "Un pequeño día de búho. Los muros abren casi igual de rápido: la base junta muchos a la vez."
+    },
+    "dead": {
+     "en": "No feed opens, and no bird can be reported. All posts are in the database, and there is no copy.",
+     "es": "No abre ningún muro y nadie puede avisar de un ave. Todas las notas están en la base, y no hay copia."
+    }
+   }
   },
   {
    "at": "1M",
@@ -163,7 +194,26 @@
      "from": "s3.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "A visit is one look at a shelf. The copier fills the shelves while nobody is watching.",
+     "es": "Cada visita es un vistazo a un estante. El copiador los va llenando sin que nadie lo vea."
+    },
+    "rush": {
+     "en": "Feeds open as fast as ever. But some new posts show up only after {rush3.post.p95}: one copier cannot keep up.",
+     "es": "Los muros abren igual de rápido. Pero alguna nota tarda {rush3.post.p95} en aparecer: un copiador no da abasto."
+    },
+    "dead": {
+     "en": "Most feeds still open from the shelves; {dead3.open.errors} fail. Nobody can post until the database is back.",
+     "es": "Casi todos los muros abren desde los estantes; falla el {dead3.open.errors}. Sin base de datos, nadie puede publicar."
+    },
+    "hush": [
+     "b",
+     "copier"
+    ]
+   }
   },
   {
    "at": "10M",
@@ -212,7 +262,34 @@
      "from": "s4.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "A post usually takes {s4.post.p50} to reach all its shelves. Of all parts, the six copiers work hardest.",
+     "es": "Una nota suele tardar {s4.post.p50} en llegar a sus estantes. Los que más trabajan son los seis copiadores."
+    },
+    "rush": {
+     "en": "The six servers are full, and {rush4.open.errors} of the visits fail. Some new posts need {rush4.post.p95} to reach the shelves.",
+     "es": "Los seis servidores están llenos: falla el {rush4.open.errors} de las visitas. Alguna nota tarda {rush4.post.p95} en verse."
+    },
+    "dead": {
+     "en": "If you only read, you notice nothing: your shelf is full. Posting fails for 30 seconds.",
+     "es": "Quien solo lee no nota nada: su estante está lleno. Publicar falla durante 30 segundos."
+    },
+    "ways": {
+     "b-copy": [
+      [
+       9,
+       3.6
+      ],
+      [
+       9,
+       0
+      ]
+     ]
+    }
+   }
   },
   {
    "at": "100M",
@@ -261,9 +338,46 @@
      "from": "s5.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "Each reader’s shelf is on one of four machines. None of them has to carry the whole crowd.",
+     "es": "El estante de cada lector está en una de cuatro máquinas. Ninguna carga con todo el mundo."
+    },
+    "rush": {
+     "en": "Posting suffers most: {rush5.post.errors} of the posts fail, and {rush5.open.errors} of the visits. Servers and databases are full.",
+     "es": "Publicar va peor: falla el {rush5.post.errors} de las notas y el {rush5.open.errors} de las visitas. Servidores y bases están llenos."
+    },
+    "dead": {
+     "en": "Every feed opens. But a new bird stays a secret for 30 seconds, until the copies take over.",
+     "es": "Todos los muros abren. Pero un ave nueva es un secreto 30 segundos, hasta que las copias toman el mando."
+    },
+    "ways": {
+     "b-copy": [
+      [
+       9,
+       3.6
+      ],
+      [
+       9,
+       0
+      ]
+     ]
+    },
+    "hush": [
+     "b"
+    ]
+   }
   }
  ],
+ "storm": {
+  "wait": "open",
+  "waitLabel": {
+   "en": "Open the feed",
+   "es": "Abrir el muro"
+  }
+ },
  "links": {
   "lessons": [
    "news-feed",

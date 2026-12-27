@@ -85,8 +85,10 @@
     "db": "hot"
    },
    "flows": [
-    "users-app 12000 slow",
-    "app-db 12000 slow"
+    "users-app 11260 slow",
+    "users-app 740 fail",
+    "app-db 11260 slow",
+    "app-db 740 fail"
    ],
    "queues": {
     "db": 8
@@ -119,8 +121,10 @@
     }
    },
    "flows": [
-    "users-app 12000 slow",
-    "app-db 12000 slow"
+    "users-app 11260 slow",
+    "users-app 740 fail",
+    "app-db 11260 slow",
+    "app-db 740 fail"
    ],
    "queues": {
     "db": 8

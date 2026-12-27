@@ -86,7 +86,7 @@
       "id": "back",
       "scene": "back",
       "title": { "en": "North wakes up with an old list", "es": "Norte vuelve con una lista vieja" },
-      "body": { "en": "With two regions, North returns and still believes it is in charge. It holds {gap.lost} bookings that South never saw. Keep it quiet, compare both lists, call those hikers, and only then let it copy.", "es": "Con dos regiones, Norte vuelve y aún cree que manda. Tiene {gap.lost} reservas que Sur nunca vio. No la dejes atender: compara las listas, llama a esa gente, y solo entonces deja que copie." },
+      "body": { "en": "With two regions, North returns and still believes it is in charge. It holds {gap.lost} bookings that South never saw. Keep it quiet, compare the lists, call those hikers. Only then let it copy from South.", "es": "Con dos regiones, Norte vuelve y aún cree que manda. Tiene {gap.lost} reservas que Sur nunca vio. No la dejes atender: compara las listas, llama a esa gente, y solo entonces deja que copie de Sur." },
       "tip": { "en": "Practise all this on a calm Tuesday. A takeover nobody has tried is only a hope.", "es": "Practica todo esto un martes tranquilo. Un relevo que nadie ha probado es solo una esperanza." },
       "short": { "en": "the light comes back", "es": "vuelve la luz" }
     }
@@ -114,7 +114,6 @@
     ],
     "parts": ["dns", "sql", "app"],
     "lessons": ["spare-parts", "agreeing", "many-regions"],
-    "topics": [],
     "practice": ["dns-ttl-failover", "split-brain"]
   },
   "quiz": [

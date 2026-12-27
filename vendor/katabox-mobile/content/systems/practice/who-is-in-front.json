@@ -106,7 +106,7 @@
     "es": "Dos copias de la base de datos"
    },
    "scene": "copy",
-   "verdict": "helps",
+   "verdict": "costs",
    "metrics": [
     {
      "label": {

@@ -124,8 +124,8 @@
     "cache.cost ok"
    ],
    "after": {
-    "en": "The comet's page is read once a minute and handed out from the cache. The more people want the same page, the better this works.",
-    "es": "La página del cometa se lee una vez por minuto y se reparte desde la caché. Cuanta más gente quiere la misma página, mejor funciona."
+    "en": "The comet's page is read once a minute and handed out from the cache. You pay the databases for each read, and few are left. The more people want the same page, the better.",
+    "es": "La página del cometa se lee una vez por minuto y se reparte desde la caché. Las bases se pagan por lectura, y quedan pocas. Cuanta más gente quiere la misma página, mejor."
    }
   }
  ],

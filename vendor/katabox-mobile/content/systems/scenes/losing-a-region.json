@@ -66,7 +66,7 @@
       "show": ["h", "dns", "na", "nd", "sa", "sd"],
       "parts": { "sd": { "name": { "en": "Main database", "es": "Base principal" } }, "nd": { "mood": "faint", "name": { "en": "North's old list", "es": "Lista vieja, Norte" } } },
       "wires": ["h-dns", "h-na dim", "h-sa", "na-nd dim", "sa-sd", "nd-sd"],
-      "flows": ["h-sa 300", "sa-sd 300", "nd-sd 8 copy orange"],
+      "flows": ["h-sa 300", "sa-sd 300", "nd-sd 60 copy back"],
       "calls": [{ "at": "nd", "t": { "en": "{gap.lost} only here", "es": "{gap.lost} solo aquí" }, "c": "warn" }, { "at": "sa", "t": { "en": "in charge", "es": "al mando" }, "c": "ok" }]
     }
   }

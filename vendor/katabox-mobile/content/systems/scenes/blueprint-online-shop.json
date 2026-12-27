@@ -6,7 +6,7 @@
   "cache": {"kind":"cache","at":[7.2,0]},
   "pool": {"kind":"dbproxy","at":[10.8,3.6],"name":{"en":"Pool","es":"Pool"}},
   "db": {"kind":"sql","at":[10.8,7.2],"name":{"en":"Orders","es":"Pedidos"}},
-  "copy": {"kind":"sql","at":[14.4,7.2],"name":{"en":"Copy","es":"Copia"}},
+  "copy": {"kind":"sql","at":[15,7.2],"name":{"en":"Copy","es":"Copia"}},
   "queue": {"kind":"queue","at":[7.2,7.2],"name":{"en":"To pay","es":"Cobros"}},
   "pay": {"kind":"worker","at":[7.2,10.8],"name":{"en":"Worker","es":"Worker"}},
   "bank": {"kind":"external","gl":"card","at":[3.6,10.8],"name":{"en":"Bank","es":"Banco"}}
@@ -17,6 +17,6 @@
   "two": {"show":["users","b","db","bank"],"parts":{"users":{"people":3}},"wires":["users-b","b-db","b-bank"],"flows":["users-b 23","b-db 23","b-bank 2"]},
   "line": {"show":["users","lb","b","db","queue","pay","bank"],"parts":{"users":{"people":5},"b":{"name":{"en":"2 servers","es":"2 servidores"}}},"wires":["users-lb","lb-b","b-db","b-queue","queue-pay","pay-bank"],"flows":["users-lb 230","lb-b 230","b-db 230","b-queue 23 copy","queue-pay 23 copy","pay-bank 23"]},
   "cached": {"show":["users","lb","b","db","queue","pay","bank","cache","copy"],"parts":{"users":{"people":7},"b":{"name":{"en":"3 servers","es":"3 servidores"}},"pay":{"name":{"en":"2 workers","es":"2 workers"}}},"wires":["users-lb","lb-b","b-db","b-queue","queue-pay","pay-bank","b-cache","db-copy"],"flows":["users-lb 2300","lb-b 2300","b-cache 2060","b-db 350","db-copy 230 copy","b-queue 230 copy","queue-pay 230 copy","pay-bank 230"],"calls":[{"at":"db","t":{"en":"{s4.db.busy} busy","es":"{s4.db.busy} ocupada"},"c":"ok"}]},
-  "pooled": {"show":["users","lb","b","pool","db","queue","pay","bank","cache","copy"],"parts":{"users":{"people":9},"b":{"name":{"en":"30 servers","es":"30 servidores"}},"pay":{"name":{"en":"20 workers","es":"20 workers"}},"db":{"name":{"en":"Orders ×4","es":"Pedidos ×4"}},"copy":{"name":""}},"wires":["users-lb","lb-b","b-pool","pool-db","b-queue","queue-pay","pay-bank","b-cache","db-copy"],"flows":["users-lb 23000","lb-b 23000","b-cache 20700","b-pool 2900","pool-db 2900","db-copy 2300 copy","b-queue 2300 copy","queue-pay 2300 copy","pay-bank 2300"],"calls":[{"at":"db","t":{"en":"{s5.db.busy} busy","es":"{s5.db.busy} ocupadas"},"c":"ok"}]}
+  "pooled": {"show":["users","lb","b","pool","db","queue","pay","bank","cache","copy"],"parts":{"users":{"people":9},"b":{"name":{"en":"30 servers","es":"30 servidores"}},"pay":{"name":{"en":"20 workers","es":"20 workers"}},"db":{"name":{"en":"Orders ×4","es":"Pedidos ×4"}},"copy":{"name":{"en":"Copy ×4","es":"Copia ×4"}}},"wires":["users-lb","lb-b","b-pool","pool-db","b-queue","queue-pay","pay-bank","b-cache","db-copy"],"flows":["users-lb 23000","lb-b 23000","b-cache 20700","b-pool 2900","pool-db 2900","db-copy 2300 copy","b-queue 2300 copy","queue-pay 2300 copy","pay-bank 2300"],"calls":[{"at":"db","t":{"en":"{s5.db.busy} busy","es":"{s5.db.busy} ocupadas"},"c":"ok"}]}
  }
 }

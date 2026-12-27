@@ -67,7 +67,7 @@ pnpm licenses:check              # npm licence allow-list
 pnpm versions:check              # the version matches across Cargo.toml, package.json and tauri.conf.json
 pnpm stage:check                 # packages/stage matches its VERSION (and the stage repo, when it sits next to this one)
 pnpm lessons:check               # content/lessons and vendor/katabox-mobile match their VERSION (never edited here)
-cargo run --release -p ka-pack -- lessons --check-runs   # every number the lessons quote, measured again (906 runs)
+cargo run --release -p ka-pack -- lessons --check-runs   # every number the lessons quote, measured again (905 runs)
 ```
 
 A change to routing, names or kinds in `src/flow/` also needs the layout check, with `pnpm dev:web` running (it starts a

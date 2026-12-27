@@ -59,7 +59,7 @@
     "good": [ { "en": "Apps that are little use without a model", "es": "Apps que sin modelo sirven de poco" }, { "en": "Answers that may differ a bit in style", "es": "Respuestas que pueden variar un poco" } ],
     "bad": [ { "en": "Work that can simply wait an hour", "es": "Trabajos que pueden esperar una hora" }, { "en": "Questions where a weaker answer is dangerous", "es": "Dudas donde una respuesta peor es peligrosa" } ],
     "watch": [ { "t": { "en": "Silence is worse than an error. Without a limit it blocks everything else.", "es": "El silencio es peor que un error. Sin límite, bloquea todo lo demás." }, "step": "hang" }, { "t": { "en": "The spare one gets busy on the same day, because others need it too.", "es": "El de reserva se llena el mismo día, porque otros también lo necesitan." }, "step": "squeeze" }, { "t": { "en": "Another model reads the same words differently. Test it with your own.", "es": "Otro modelo entiende distinto las mismas palabras. Pruébalo con las tuyas." }, "step": "small" } ],
-    "parts": ["infer", "app"], "lessons": ["circuit-breakers", "timeouts-and-retries", "spare-parts"], "topics": [], "blueprints": ["support-assistant"]
+    "parts": ["infer", "app"], "lessons": ["circuit-breakers", "timeouts-and-retries", "spare-parts"], "blueprints": ["support-assistant"]
   },
   "quiz": [
     { "q": { "en": "Which failure is harder for your app?", "es": "¿Qué fallo es más duro para tu app?" },

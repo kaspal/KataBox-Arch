@@ -25,7 +25,7 @@
       "metrics": [ "calm.p50 ok", "calm.agents.busy ok" ] },
     { "id": "stuck", "scene": "stuck", "ask": "slow",
       "title": { "en": "One tool falls asleep", "es": "Una herramienta se duerme" },
-      "body": { "en": "For a minute, the shelf scanner takes 40 s longer for each answer. Model, train list and courier are as quick as ever. Who has to wait?", "es": "Durante un minuto, el escáner de los estantes tarda 40 s más por respuesta. El modelo, la lista de trenes y la mensajería van como siempre. ¿Quién espera?" },
+      "body": { "en": "For a minute, the shelf scanner takes 40 s longer for each answer. Model and train list are as quick as ever. Who has to wait?", "es": "Durante un minuto, el escáner de los estantes tarda 40 s más por respuesta. El modelo y la lista de trenes van como siempre. ¿Quién espera?" },
       "short": { "en": "a slow scanner", "es": "un escáner lento" },
       "predict": { "options": [ { "en": "Only letters that are being scanned now", "es": "Solo las cartas que ya están en el escáner" }, { "en": "Nobody, the model does something else", "es": "Nadie, el modelo hace otra cosa" }, { "en": "All letters, new ones too", "es": "Todas, también las nuevas" } ], "answer": 2,
         "after": { "en": "Soon all 24 places are held by agents that wait for the scanner. New letters cannot even begin. In these two minutes a typical answer takes {stuck.p50}, and nothing counts as an error.", "es": "Pronto las 24 plazas las tienen agentes que esperan al escáner. Las cartas nuevas ni empiezan. En estos dos minutos, una respuesta típica tarda {stuck.p50}, y nada cuenta como error." } },
@@ -64,7 +64,7 @@
     "good": [ { "en": "Tasks whose next step depends on the last one", "es": "Tareas donde cada paso depende del anterior" }, { "en": "Work that may take a few seconds", "es": "Trabajos que pueden tardar unos segundos" } ],
     "bad": [ { "en": "Steps that are always the same: write a program", "es": "Pasos siempre iguales: escribe un programa" }, { "en": "Actions that nobody can undo or check", "es": "Acciones que nadie puede deshacer ni revisar" } ],
     "watch": [ { "t": { "en": "One slow tool fills every place, if nobody stops waiting.", "es": "Una herramienta lenta llena todas las plazas si nadie deja de esperar." }, "step": "stuck" }, { "t": { "en": "Each step sends the whole story to the model again, and is paid again.", "es": "Cada paso manda otra vez toda la historia al modelo, y se paga otra vez." }, "step": "seats40" }, { "t": { "en": "A tool may do no more than the person who asked may do.", "es": "Una herramienta no debe poder más que la persona que pregunta." }, "step": "twice" } ],
-    "parts": ["infer", "worker", "queue", "external"], "lessons": ["timeouts-and-retries", "queues", "what-may-you-do"], "topics": [], "practice": ["waits-in-a-chain"]
+    "parts": ["infer", "worker", "queue", "external"], "lessons": ["timeouts-and-retries", "queues", "what-may-you-do"], "practice": ["waits-in-a-chain"]
   },
   "quiz": [
     { "q": { "en": "A model says: “I have refunded you.” The bank knows nothing of it. How can that be?", "es": "Un modelo dice: «Ya te he devuelto el dinero». El banco no sabe nada. ¿Cómo puede ser?" },

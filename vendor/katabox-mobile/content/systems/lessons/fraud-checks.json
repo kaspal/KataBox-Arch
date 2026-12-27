@@ -61,7 +61,7 @@
     "good": [ { "en": "An answer is needed while somebody waits", "es": "Hace falta responder mientras alguien espera" }, { "en": "A simple answer beats none", "es": "Una respuesta simple es mejor que ninguna" }, { "en": "Doubtful cases can be asked back", "es": "En la duda se puede preguntar" } ],
     "bad": [ { "en": "There is time until tomorrow: check at night", "es": "Hay tiempo hasta mañana: revisa de noche" }, { "en": "A wrong yes can never be undone", "es": "Un sí equivocado no se puede deshacer" } ],
     "watch": [ { "t": { "en": "Rare things: even a good test stops mostly honest people.", "es": "Con lo raro, hasta una buena prueba para sobre todo a gente honrada." }, "step": "stopped" }, { "t": { "en": "Count how often the rules decide. If it is often, the model is ill.", "es": "Cuenta cuántas veces deciden las reglas. Si son muchas, el modelo está enfermo." }, "step": "limit" } ],
-    "parts": ["infer", "cache", "stream", "streamproc"], "lessons": ["timeouts-and-retries", "circuit-breakers", "batch-or-stream", "safe-releases"], "topics": [], "practice": ["pool-exhaustion"]
+    "parts": ["infer", "cache", "stream", "streamproc"], "lessons": ["timeouts-and-retries", "circuit-breakers", "batch-or-stream", "safe-releases"], "practice": ["pool-exhaustion"]
   },
   "quiz": [
     { "q": { "en": "The model improves and now finds 99 of the 100 thefts. Are fewer honest people stopped?", "es": "El modelo mejora y halla 99 de los 100 robos. ¿Se para a menos gente honrada?" },

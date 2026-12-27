@@ -106,7 +106,6 @@
     ],
     "parts": ["cache", "app", "sql"],
     "lessons": ["indexes", "sharding", "transactions"],
-    "topics": [],
     "blueprints": ["ride-hailing"]
   },
   "quiz": [

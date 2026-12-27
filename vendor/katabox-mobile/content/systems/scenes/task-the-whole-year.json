@@ -82,7 +82,13 @@
   "machines": {
    "parts": {
     "log": "hot",
-    "wh": "new"
+    "wh": {
+     "mood": "new",
+     "name": {
+      "en": "2 engines",
+      "es": "2 motores"
+     }
+    }
    },
    "flows": [
     "users-app 20 slow",

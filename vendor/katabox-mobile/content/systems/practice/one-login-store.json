@@ -24,8 +24,8 @@
    "es": "Movieron un alfil. Eso se puede."
   },
   "lb": {
-   "en": "It went on sharing the players out among four healthy servers.",
-   "es": "Siguió repartiendo jugadores entre cuatro servidores sanos."
+   "en": "It is alone too, but it did not break. It went on sharing the players out among four healthy servers.",
+   "es": "También está solo, pero no se rompió. Siguió repartiendo jugadores entre cuatro servidores sanos."
   },
   "app": {
    "en": "There are four, and none keeps a player to itself. If one breaks, three go on.",
@@ -44,7 +44,7 @@
      "en": "Pages that fail",
      "es": "Páginas que fallan"
     },
-    "from": "one.errors",
+    "from": "one.window.errors",
     "tone": "bad"
    },
    {
@@ -71,7 +71,7 @@
       "en": "Pages that fail",
       "es": "Páginas que fallan"
      },
-     "from": "servers.errors",
+     "from": "servers.window.errors",
      "tone": "bad"
     },
     {
@@ -101,7 +101,7 @@
       "en": "Pages that fail",
       "es": "Páginas que fallan"
      },
-     "from": "memory.errors",
+     "from": "memory.window.errors",
      "tone": "bad"
     },
     {
@@ -131,7 +131,7 @@
       "en": "Pages that fail",
       "es": "Páginas que fallan"
      },
-     "from": "copy.errors",
+     "from": "copy.window.errors",
      "tone": "ok"
     },
     {

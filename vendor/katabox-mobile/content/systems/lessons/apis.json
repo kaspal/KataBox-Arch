@@ -56,7 +56,7 @@
     "good": [ { "en": "Read the timetable", "es": "Leer el horario" }, { "en": "Set the phone number to this one", "es": "Poner este número de teléfono" }, { "en": "Delete this message", "es": "Borrar este mensaje" } ],
     "bad": [ { "en": "Pay for a trip", "es": "Pagar una excursión" }, { "en": "Send a message", "es": "Enviar un mensaje" }, { "en": "Add one more seat", "es": "Añadir una plaza más" } ],
     "watch": [ { "t": { "en": "No answer does not mean that nothing happened.", "es": "Que no haya respuesta no significa que no haya pasado nada." }, "step": "lost" }, { "t": { "en": "Old apps stay on phones for years. Add names, do not change them.", "es": "Las apps viejas siguen años en los teléfonos. Añade nombres, no los cambies." }, "step": "names" } ],
-    "parts": ["gateway", "micro"], "lessons": ["one-request", "timeouts-and-retries", "one-app-or-many"], "topics": []
+    "parts": ["gateway", "micro"], "lessons": ["one-request", "timeouts-and-retries", "one-app-or-many"]
   },
   "quiz": [
     { "q": { "en": "A screen needs six things from six services, far away from the phone. What helps most?", "es": "Una pantalla necesita seis cosas de seis servicios, lejos del teléfono. ¿Qué ayuda más?" },

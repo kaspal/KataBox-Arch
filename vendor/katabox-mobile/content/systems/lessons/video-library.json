@@ -66,7 +66,7 @@
     "good": [ { "en": "A finished piece never changes", "es": "Un trozo terminado no cambia nunca" }, { "en": "Most people want the same few films", "es": "Casi todos quieren los mismos vídeos" }, { "en": "Nobody waits while a film is prepared", "es": "Nadie espera mientras se prepara" } ],
     "bad": [ { "en": "Live pictures, which cannot be prepared", "es": "Emisiones en directo, sin tiempo de preparar" }, { "en": "Calls, where a second is too long", "es": "Videollamadas, donde un segundo es mucho" } ],
     "watch": [ { "t": { "en": "Keep film away from your own servers, in both directions.", "es": "Que el vídeo no pase por tus servidores, ni al subir ni al ver." }, "step": "near" }, { "t": { "en": "Six sizes of everything fill the storage. Keep fewer of what nobody watches.", "es": "Seis tamaños de todo llenan el almacén. Guarda menos de lo que nadie ve." }, "step": "rare" } ],
-    "parts": ["cdn", "object", "queue", "worker"], "lessons": ["files-and-objects", "closer-to-people", "queues", "autoscaling"], "topics": []
+    "parts": ["cdn", "object", "queue", "worker"], "lessons": ["files-and-objects", "closer-to-people", "queues", "autoscaling"]
   },
   "quiz": [
     { "q": { "en": "All converters stop for an hour. What do people notice?", "es": "Todos los conversores se paran una hora. ¿Qué nota la gente?" },

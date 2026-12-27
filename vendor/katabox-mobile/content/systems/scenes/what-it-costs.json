@@ -13,8 +13,7 @@
     "large": {
       "parts": { "riders": { "people": 9 }, "app": { "name": { "en": "40 servers", "es": "40 servidores" } }, "cache": { "name": { "en": "Cache, 64 GB", "es": "Caché, 64 GB" } } },
       "wires": ["riders-lb", "lb-app", "app-cache", "app-db", "db-c1", "db-c2"],
-      "flows": ["riders-lb 3000", "lb-app 3000", "app-cache 2850", "app-db 333", "db-c1 150 copy", "db-c2 150 copy"],
-      "calls": [{ "at": "lb", "t": { "en": "{large.cost} a month", "es": "{large.cost} al mes" }, "c": "bad" }]
+      "flows": ["riders-lb 3000", "lb-app 3000", "app-cache 2850", "app-db 333", "db-c1 150 copy", "db-c2 150 copy"]
     },
     "money": {
       "show": ["lb", "app", "cache", "db", "c1", "c2"], "parts": { "app": { "name": { "en": "40 servers", "es": "40 servidores" } }, "cache": { "name": { "en": "Cache, 64 GB", "es": "Caché, 64 GB" } } },
@@ -22,7 +21,7 @@
       "calls": [{ "at": "app", "t": { "en": "{large.app.cost}", "es": "{large.app.cost}" }, "c": "bad" }, { "at": "db", "t": { "en": "5 × {large.db.cost}", "es": "5 × {large.db.cost}" }, "c": "warn" }, { "at": "cache", "t": { "en": "{large.cache.cost}", "es": "{large.cache.cost}" }, "c": "warn" }]
     },
     "idle": {
-      "show": ["lb", "app", "cache", "db", "c1", "c2"], "parts": { "app": { "mood": "faint", "name": { "en": "40 servers", "es": "40 servidores" } }, "cache": { "mood": "faint", "name": { "en": "Cache, 64 GB", "es": "Caché, 64 GB" } }, "c1": "faint", "c2": "faint" },
+      "show": ["lb", "app", "cache", "db", "c1", "c2"], "parts": { "app": { "name": { "en": "40 servers", "es": "40 servidores" } }, "cache": { "mood": "faint", "name": { "en": "Cache, 64 GB", "es": "Caché, 64 GB" } } },
       "wires": ["lb-app", "app-cache", "app-db", "db-c1", "db-c2"],
       "flows": ["lb-app 3000", "app-cache 2850", "app-db 333"],
       "calls": [{ "at": "app", "t": { "en": "{large.app.busy} busy", "es": "{large.app.busy} ocupados" }, "c": "note" }, { "at": "c1", "t": { "en": "{large.c1.busy} busy", "es": "{large.c1.busy} ocupadas" }, "c": "note" }]
@@ -34,7 +33,7 @@
     "small": {
       "show": ["riders", "lb", "app", "cache", "db"], "parts": { "riders": { "people": 9 } }, "wires": ["riders-lb", "lb-app", "app-cache", "app-db"],
       "flows": ["riders-lb 3000", "lb-app 3000", "app-cache 2850", "app-db 333"],
-      "calls": [{ "at": "app", "t": { "en": "{small.app.busy} busy", "es": "{small.app.busy} ocupados" }, "c": "ok" }, { "at": "lb", "t": { "en": "{small.cost} a month", "es": "{small.cost} al mes" }, "c": "ok" }]
+      "calls": [{ "at": "app", "t": { "en": "{small.app.busy} busy", "es": "{small.app.busy} ocupados" }, "c": "ok" }]
     },
     "bare": {
       "show": ["riders", "lb", "app", "db"], "parts": { "riders": { "people": 9 }, "db": "hot" }, "wires": ["riders-lb", "lb-app", "app-db"],

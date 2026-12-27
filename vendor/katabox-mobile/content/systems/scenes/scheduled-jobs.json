@@ -1,7 +1,7 @@
 {
   "parts": {
     "nurses": { "kind": "client", "at": [0, 3.9], "name": { "en": "Nurses", "es": "Enfermería" } },
-    "db": { "kind": "sql", "at": [3.9, 3.9], "name": { "en": "Hospital data", "es": "Datos" } },
+    "db": { "kind": "sql", "at": [3.9, 3.9], "name": { "en": "Database", "es": "Datos" } },
     "backup": { "kind": "worker", "gl": "box", "at": [3.9, 0], "name": { "en": "Backup", "es": "Copia" } },
     "bills": { "kind": "worker", "gl": "card", "at": [7.8, 3.9], "name": { "en": "Bills", "es": "Facturas" } },
     "reports": { "kind": "worker", "gl": "columns", "at": [3.9, 7.8], "name": { "en": "Reports", "es": "Informes" } },

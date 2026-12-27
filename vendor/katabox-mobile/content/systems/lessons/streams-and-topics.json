@@ -53,7 +53,7 @@
     "good": [ { "en": "Several services need the same events", "es": "Varios servicios necesitan los mismos eventos" }, { "en": "Someone may want to read them again", "es": "Alguien puede querer leerlos otra vez" }, { "en": "The order of one customer's events matters", "es": "Importa el orden de los eventos de un cliente" } ],
     "bad": [ { "en": "Each task must be done by one helper", "es": "Cada tarea es para un solo ayudante" }, { "en": "Failed tasks need their own new tries", "es": "Cada tarea fallida necesita sus reintentos" } ],
     "watch": [ { "t": { "en": "A reader that stays away longer than pages are kept loses them.", "es": "Un lector que falta más tiempo del que se guardan las páginas las pierde." }, "step": "newcomer" }, { "t": { "en": "One very busy customer fills one lane, and more lanes do not help.", "es": "Un cliente con muchísimas ventas llena un carril, y añadir otros no ayuda." }, "step": "lanes" } ],
-    "parts": ["stream", "pubsub", "queue"], "lessons": ["queues", "live-updates", "batch-or-stream"], "topics": []
+    "parts": ["stream", "pubsub", "queue"], "lessons": ["queues", "live-updates", "batch-or-stream"]
   },
   "quiz": [
     { "q": { "en": "Every new photo needs one small copy. Ten helpers can make it. What fits?", "es": "Cada foto nueva necesita una miniatura. Hay diez ayudantes que saben hacerla. ¿Qué encaja?" },

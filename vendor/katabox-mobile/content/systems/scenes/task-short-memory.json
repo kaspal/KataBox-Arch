@@ -48,7 +48,7 @@
    "kind": "sql",
    "at": [
     7.2,
-    0
+    7.2
    ],
    "name": {
     "en": "Books",
@@ -60,24 +60,49 @@
   "users-reg": [],
   "reg-a": [],
   "reg-b": [],
-  "a-db": []
+  "a-db": [],
+  "users-a": [
+   [
+    0,
+    1.2
+   ],
+   [
+    7.2,
+    1.2
+   ]
+  ]
  },
  "states": {
   "look": {
+   "wires": [
+    "users-reg",
+    "reg-a",
+    "reg-b",
+    "a-db",
+    "users-a"
+   ],
    "flows": [
     "users-reg 250",
-    "reg-a 250",
+    "users-a 250",
     "a-db 250"
    ]
   },
   "found": {
+   "wires": [
+    "users-reg",
+    "reg-a",
+    "reg-b",
+    "a-db",
+    "users-a"
+   ],
    "parts": {
     "reg": "hot"
    },
    "flows": [
-    "users-reg 250 fail",
-    "reg-a 35",
-    "a-db 35"
+    "users-reg 218 fail",
+    "users-reg 32",
+    "users-a 32",
+    "a-db 32"
    ],
    "calls": [
     {
@@ -91,6 +116,13 @@
    ]
   },
   "servers": {
+   "wires": [
+    "users-reg",
+    "reg-a",
+    "reg-b",
+    "a-db",
+    "users-a"
+   ],
    "parts": {
     "reg": "hot",
     "a": {
@@ -102,16 +134,17 @@
     }
    },
    "flows": [
-    "users-reg 250 fail",
-    "reg-a 35",
-    "a-db 35"
+    "users-reg 218 fail",
+    "users-reg 32",
+    "users-a 32",
+    "a-db 32"
    ],
    "calls": [
     {
      "at": "a",
      "t": {
-      "en": "nobody comes",
-      "es": "no viene nadie"
+      "en": "hardly anybody",
+      "es": "casi nadie viene"
      },
      "c": "bad"
     }
@@ -119,12 +152,12 @@
   },
   "minute": {
    "parts": {
-    "reg": "new"
+    "reg": "down"
    },
    "flows": [
-    "users-reg 250",
-    "reg-a 250",
-    "a-db 250"
+    "users-a 209",
+    "users-reg 41 fail",
+    "a-db 209"
    ],
    "calls": [
     {
@@ -134,6 +167,14 @@
       "es": "aún se acuerdan"
      },
      "c": "ok"
+    },
+    {
+     "at": "reg",
+     "t": {
+      "en": "away for 20 s",
+      "es": "fuera 20 s"
+     },
+     "c": "note"
     }
    ]
   },
@@ -143,8 +184,7 @@
     "a": "down"
    },
    "flows": [
-    "users-reg 250",
-    "reg-a 250 fail"
+    "users-a 250 fail"
    ],
    "calls": [
     {

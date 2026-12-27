@@ -65,7 +65,7 @@
     "good": [ { "en": "Everybody gets the same news", "es": "Todos reciben la misma noticia" }, { "en": "Seconds matter", "es": "Importan los segundos" }, { "en": "The newest state replaces the old one", "es": "Lo nuevo sustituye a lo anterior" } ],
     "bad": [ { "en": "News comes once an hour: let phones ask", "es": "Hay noticias cada hora: que pregunte el móvil" }, { "en": "No message may ever be missed", "es": "No se puede perder ni un mensaje" } ],
     "watch": [ { "t": { "en": "Pushes get lost. Number them, and keep a page with the state so far.", "es": "Los avisos se pierden. Numéralos y ten una página con el estado actual." }, "step": "gap" }, { "t": { "en": "A lost gateway sends its whole crowd to the others.", "es": "Una pasarela caída manda todo su gentío a las demás." }, "step": "storm" } ],
-    "parts": ["ws", "app", "cache"], "lessons": ["live-updates", "group-chat", "push-or-pull", "timeouts-and-retries"], "topics": [], "practice": ["reconnect-storm", "open-lines"]
+    "parts": ["ws", "app", "cache"], "lessons": ["live-updates", "group-chat", "push-or-pull", "timeouts-and-retries"], "practice": ["reconnect-storm", "open-lines"]
   },
   "quiz": [
     { "q": { "en": "Next year twice as many people watch. What has to grow?", "es": "El año que viene mira el doble de gente. ¿Qué tiene que crecer?" },

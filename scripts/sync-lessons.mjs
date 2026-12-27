@@ -12,6 +12,9 @@
 //   places; here every state of a scene is written out in full, and so is every design that was
 //   measured, so `ka-pack lessons --check-runs` can measure it again.
 //
+// Mobile also has things that Arch does not ("Break it", "Follow one request", "Look inside",
+// tapped words). They stay there: `lib/lessons-scope.mjs` says what comes over.
+//
 // What must differ on the desktop stands in `content/lessons-overrides.json`, each with its reason.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -19,6 +22,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { runComesOver, withoutStorms } from "./lib/lessons-scope.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const VENDOR = path.join(ROOT, "vendor", "katabox-mobile");
@@ -27,7 +31,7 @@ const OVERRIDES = path.join(ROOT, "content", "lessons-overrides.json");
 /** Arch has its own Guide, estimation drills and eight of the decision guides: only these come over. */
 const GUIDES = ["replicas-or-shards", "polling-or-open-line", "servers-or-functions", "own-or-hosted-model"];
 /** What the files are made with, kept beside them so that the copy can be read on its own. */
-const TOOLS = ["scripts/lib/systems.mjs", "scripts/lib/runs.mjs", "scripts/sim/src/main.rs", "src/scenes/parts.ts", "src/stage/glyphs.ts", "src/systems/numbers.ts", "src/systems/estimate.ts", "spec/systems-format.md"];
+const TOOLS = ["scripts/lib/systems.mjs", "scripts/lib/runs.mjs", "scripts/lib/storm.mjs", "scripts/sim/src/main.rs", "src/scenes/parts.ts", "src/stage/glyphs.ts", "src/systems/numbers.ts", "src/systems/estimate.ts", "spec/systems-format.md"];
 
 const read = (p) => fs.readFileSync(p, "utf8").replace(/\r\n/g, "\n");
 const json = (p) => JSON.parse(read(p));
@@ -140,14 +144,14 @@ async function compile(stage) {
     files[`blueprints/${id}`] = {
       id, title: b.title, line: b.line,
       sizes: b.sizes.map((z, k) => slim({ at: z.at, scene: z.scene, title: z.title, body: z.body, tip: z.tip, metrics: z.metrics, run: r[`s${k + 1}`] ? `s${k + 1}` : runOf(src.sizes[k], r) })),
-      links: links(id, b.links), scene: sceneOf(`blueprint-${id}`, b.scene),
+      links: links(id, b.links), scene: sceneOf(`blueprint-${id}`, withoutStorms(b.scene, b.sizes)),
     };
   }
   files.modules = raw(".", "modules").map((m) => ({ id: m.id, title: m.title, line: m.line, lessons: m.lessons }));
   // Every run, also those of the cards and guides that stay behind: they prove the simulator.
-  for (const key of systems.idsOf("runs")) {
+  for (const key of systems.idsOf("runs").filter((k) => runComesOver(k))) {
     const f = raw("runs", key), all = runs.shared(f);
-    files[`runs/${key}`] = Object.entries(all).map(([name, r]) => {
+    files[`runs/${key}`] = Object.entries(all).filter(([name]) => runComesOver(key, name)).map(([name, r]) => {
       const { design, ...job } = runs.jobOf(key, name, r);
       return slim({ id: name, design, ...job, window: r.window, result: r.result });
     });
@@ -174,7 +178,7 @@ async function sync(commitish, repo) {
   const commit = git(repo, "rev-parse", "--verify", `${commitish}^{commit}`).toString().trim(), date = git(repo, "show", "-s", "--format=%cI", commit).toString().trim();
   const stage = fs.mkdtempSync(path.join(os.tmpdir(), "katabox-lessons-")), modules = path.join(stage, "node_modules");
   try {
-    execFileSync("tar", ["-xf", "-"], { cwd: stage, input: git(repo, "archive", "--format=tar", commit, "content/systems", "scripts", "src", "spec", "vendor/katabox-arch", "package.json"), maxBuffer: 1 << 29 });
+    execFileSync("tar", ["-xf", "-"], { cwd: stage, input: git(repo, "archive", "--format=tar", commit, "content/systems", "content/algorithms", "scripts", "src", "spec", "vendor/katabox-arch", "package.json"), maxBuffer: 1 << 29 });
     // It looks for its own repository when it loads; an empty one will do.
     git(stage, "init", "-q");
     // The compiler reads TOML with a package that Mobile has installed.
@@ -183,8 +187,8 @@ async function sync(commitish, repo) {
     fs.rmSync(VENDOR, { recursive: true, force: true });
     fs.rmSync(OUT, { recursive: true, force: true });
     const systems = path.join(stage, "content", "systems"), sums = (f) => json(f).kind === "sum";
-    const wanted = (rel, f) => /^(lessons|blueprints|runs)\/|^(modules\.json|LICENSE\.md)$/.test(rel) || (rel.startsWith("practice/") && !sums(f)) || (rel.startsWith("choose/") && GUIDES.includes(path.basename(rel, ".json")))
-      || (rel.startsWith("scenes/") && (!/^scenes\/(part|choose)-/.test(rel) || GUIDES.some((g) => rel === `scenes/choose-${g}.json`)));
+    const wanted = (rel, f) => (rel.startsWith("runs/") && runComesOver(path.basename(rel, ".json"))) || /^(lessons|blueprints)\/|^(modules\.json|LICENSE\.md)$/.test(rel) || (rel.startsWith("practice/") && !sums(f)) || (rel.startsWith("choose/") && GUIDES.includes(path.basename(rel, ".json")))
+      || (rel.startsWith("scenes/") && (!/^scenes\/(part|choose|break|follow)-/.test(rel) || GUIDES.some((g) => rel === `scenes/choose-${g}.json`)));
     for (const f of walk(systems)) {
       const rel = posix(path.relative(systems, f));
       if (wanted(rel, f)) put(path.join(VENDOR, "content", "systems", rel), read(f));

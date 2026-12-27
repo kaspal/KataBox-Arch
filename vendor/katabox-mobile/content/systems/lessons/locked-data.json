@@ -38,9 +38,9 @@
       "body": { "en": "A key keeper holds the keys and never gives them to a backup. The clinic asks it to open something, and it notes who asked. The price: if the keeper loses a key, the data is gone for good.", "es": "Un guardallaves custodia las llaves y nunca las da a una copia. La clínica le pide abrir algo, y él apunta quién lo pidió. El precio: si pierde una llave, los datos se pierden para siempre." },
       "short": { "en": "move the key", "es": "separar la llave" } },
     { "id": "inside", "scene": "inside",
-      "title": { "en": "What no lock can stop", "es": "Lo que ninguna cerradura para" },
+      "title": { "en": "What no lock can stop", "es": "Lo que ninguna cerradura detiene" },
       "body": { "en": "Someone takes Vera's phone while she is signed in. Road and disk are locked, and it does not matter: the clinic opens each result, because Vera may read it. A lock is no guard.", "es": "Alguien se lleva el teléfono de Vera con la sesión abierta. El camino y el disco están cifrados, y da igual: la clínica abre cada resultado, porque Vera puede leerlo. Una cerradura no es un guardia." },
-      "tip": { "en": "Locks stop those outside. Roles, short passes and a notebook help against this one.", "es": "La cerradura para a los de fuera. Contra esto ayudan los roles, los pases cortos y un registro." },
+      "tip": { "en": "Locks stop those outside. Roles, short passes and a notebook help against this one.", "es": "La cerradura detiene a los de fuera. Contra esto ayudan los roles, los pases cortos y un registro." },
       "short": { "en": "an open door", "es": "una puerta abierta" } }
   ],
   "sheet": {
@@ -50,7 +50,7 @@
     "good": [ { "en": "Somebody listens on the network", "es": "Alguien escucha en la red" }, { "en": "A disk or a laptop gets lost", "es": "Se pierde un disco o un portátil" }, { "en": "A backup is copied by a stranger", "es": "Un extraño copia un respaldo" } ],
     "bad": [ { "en": "The key lies next to the data", "es": "La llave está junto a los datos" }, { "en": "Someone is signed in with rights to read", "es": "Alguien entró con permiso para leer" } ],
     "watch": [ { "t": { "en": "The road and the disk are two locks. Having one says nothing about the other.", "es": "El camino y el disco son dos cerraduras. Tener una no dice nada de la otra." }, "step": "lost" }, { "t": { "en": "Keep a safe copy of the key too, far from the data. A lost key loses all.", "es": "Guarda también una copia de la llave, lejos de los datos. Sin ella se pierde todo." }, "step": "apart" } ],
-    "parts": ["app", "sql", "object", "client"], "lessons": ["what-may-you-do", "files-and-objects"], "topics": []
+    "parts": ["app", "sql", "object", "client"], "lessons": ["what-may-you-do", "files-and-objects"]
   },
   "quiz": [
     { "q": { "en": "A site uses https. What does that say about its database?", "es": "Un sitio usa https. ¿Qué dice eso de su base de datos?" },

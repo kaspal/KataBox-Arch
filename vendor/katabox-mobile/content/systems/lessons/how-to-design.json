@@ -65,7 +65,7 @@
     "good": [ { "en": "Say your guesses aloud", "es": "Decir tus suposiciones en voz alta" }, { "en": "Give every part a reason", "es": "Dar un motivo a cada pieza" }, { "en": "Name what you left out", "es": "Nombrar lo que dejas fuera" } ],
     "bad": [ { "en": "Drawing before asking", "es": "Dibujar antes de preguntar" }, { "en": "Adding parts because others have them", "es": "Añadir piezas porque otros las tienen" } ],
     "watch": [ { "t": { "en": "Load is not the only way to break. Look at size, and at parts that stand alone.", "es": "No todo falla por la carga. Mira el tamaño y las piezas que están solas." }, "step": "photos" }, { "t": { "en": "Copies that share the work must also manage when one is gone.", "es": "Si las copias se reparten el trabajo, deben poder con una menos." }, "step": "world" } ],
-    "parts": ["app", "sql", "object"], "lessons": ["napkin-math", "files-and-objects", "spare-parts", "replicas"], "topics": []
+    "parts": ["app", "sql", "object"], "lessons": ["napkin-math", "files-and-objects", "spare-parts", "replicas"]
   },
   "quiz": [
     { "q": { "en": "“Design a system for booking tennis courts.” What do you do first?", "es": "«Diseña un sistema para reservar pistas de tenis». ¿Qué haces primero?" },

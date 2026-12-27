@@ -3,7 +3,6 @@
   "title": { "en": "Run your own model", "es": "Tu propio modelo" },
   "line": { "en": "One machine, many answers at once, and a bill that never sleeps", "es": "Una máquina, muchas respuestas a la vez y una factura que no duerme" },
   "facts": {
-    "slower": { "sum": "full.p50 / alone.p50 - 1", "as": "pct" },
     "third": { "sum": "three.cost - rush.cost", "as": "usd" }
   },
   "steps": [
@@ -15,7 +14,7 @@
       "metrics": [ "rent.p50 ok", "rent.cost bad" ] },
     { "id": "one", "scene": "one",
       "title": { "en": "Two machines, one deed each", "es": "Dos máquinas, de una en una" },
-      "body": { "en": "They rent two machines with a GPU, the chip a model runs on, and use a model that anyone may run. Each writes one deed, then the next. The line is endless, and {one.errors} get no answer.", "es": "Alquilan dos máquinas con GPU, el chip del modelo, y usan uno que cualquiera puede instalar. Cada una escribe una escritura y luego otra. La fila no acaba: el {one.errors} se queda sin nada." },
+      "body": { "en": "They rent two machines with a GPU, the chip a model runs on, and use a model that anyone may run. Each writes one deed, then the next. The line is endless, and {one.errors} get no answer.", "es": "Alquilan dos máquinas con GPU, el chip del modelo, y usan un modelo que cualquiera puede instalar. Cada una escribe una escritura y luego otra. La fila no acaba: el {one.errors} se queda sin nada." },
       "short": { "en": "do it ourselves", "es": "hacerlo en casa" },
       "metrics": [ "one.errors bad", "one.cost ok", "one.a.busy bad" ] },
     { "id": "eight", "scene": "eight",
@@ -28,7 +27,7 @@
       "body": { "en": "The same two machines now take up to 64 deeds each. A new one may get on at any moment, without waiting for the others to finish. What happens to a single deed?", "es": "Las mismas dos máquinas aceptan hasta 64 escrituras cada una. Una nueva sube en cualquier momento, sin esperar a que acaben las otras. ¿Qué le pasa a una sola?" },
       "short": { "en": "fill the machine", "es": "llenar la máquina" },
       "predict": { "options": [ { "en": "It takes a little longer", "es": "Tarda un poco más" }, { "en": "It takes 64 times as long", "es": "Tarda 64 veces más" }, { "en": "It is finished sooner than alone", "es": "Acaba antes que estando sola" } ], "answer": 0,
-        "after": { "en": "{full.p50} instead of the {alone.p50} it needs all alone: {slower} longer. In return everybody gets an answer, and nobody stands in line. It is called continuous batching.", "es": "{full.p50} en vez de los {alone.p50} que tarda estando sola: un {slower} más. A cambio, todas reciben respuesta y nadie hace fila. Se llama continuous batching." } },
+        "after": { "en": "{full.p50} instead of the {alone.p50} it needs all alone: only a little longer. In return everybody gets an answer, and nobody stands in line. It is called continuous batching.", "es": "{full.p50} en vez de los {alone.p50} que tarda estando sola: solo un poco más. A cambio, todas reciben respuesta y nadie hace fila. Se llama continuous batching." } },
       "metrics": [ "full.errors ok", "full.p50 ok", "full.a.busy ok" ] },
     { "id": "rush", "scene": "rush",
       "title": { "en": "The last week of the year", "es": "La última semana del año" },
@@ -60,7 +59,7 @@
     "good": [ { "en": "Steady work, day and night", "es": "Trabajo constante, de día y de noche" }, { "en": "Texts that must not leave the house", "es": "Textos que no deben salir de casa" } ],
     "bad": [ { "en": "A new product with few users", "es": "Un producto nuevo con poca gente" }, { "en": "Tasks that only the largest models can do", "es": "Tareas que solo hacen los modelos más grandes" }, { "en": "A team with nobody to look after machines", "es": "Un equipo sin nadie que cuide máquinas" } ],
     "watch": [ { "t": { "en": "Near the limit it tips over quickly: slower answers hold their places longer.", "es": "Cerca del límite se tuerce rápido: lo lento ocupa su plaza más tiempo." }, "step": "rush" }, { "t": { "en": "Compare the bills at your own traffic, not at someone else's.", "es": "Compara las facturas con tu tráfico, no con el de otros." }, "step": "quiet" } ],
-    "parts": ["infer", "app"], "lessons": ["busy-servers", "word-by-word", "what-it-costs"], "topics": []
+    "parts": ["infer", "app"], "lessons": ["busy-servers", "word-by-word", "what-it-costs"]
   },
   "quiz": [
     { "q": { "en": "A machine now writes 30 answers at a time instead of 10. What do you expect?", "es": "Una máquina escribe ahora 30 respuestas a la vez, no 10. ¿Qué esperas?" },

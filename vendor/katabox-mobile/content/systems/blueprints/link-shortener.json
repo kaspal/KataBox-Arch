@@ -11,7 +11,8 @@
  "given": {
   "7": "balancer, 3 servers, cache, 2 databases",
   "16": "balancer, 12 servers, cache, 2 databases",
-  "4": "times the normal traffic for the popular link, as in the run viral4"
+  "4": "times the normal traffic for the popular link, as in the run viral4",
+  "30": "seconds until the copy takes over: failover_s of a SQL database in Arch's registry"
  },
  "sizes": [
   {
@@ -62,7 +63,22 @@
      "from": "s1.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "b",
+    "calm": {
+     "en": "A click now and then. One machine, and it is bored.",
+     "es": "Un clic de vez en cuando. Una máquina, y se aburre."
+    },
+    "rush": {
+     "en": "Four times a little is still a little. The machine does not even notice.",
+     "es": "Cuatro veces poco sigue siendo poco. La máquina ni se entera."
+    },
+    "dead": {
+     "en": "Nobody is left to answer. Every link is dead until somebody repairs the machine.",
+     "es": "No queda nadie que responda. Ningún enlace abre hasta que alguien repare la máquina."
+    }
+   }
   },
   {
    "at": "10K",
@@ -112,7 +128,22 @@
      "tone": "note"
     }
    ],
-   "why": "not load: replacing the program without touching the data"
+   "why": "not load: replacing the program without touching the data",
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "Four clicks a second. Server and database both have time to spare.",
+     "es": "Cuatro clics por segundo. Al servidor y a la base de datos les sobra tiempo."
+    },
+    "rush": {
+     "en": "Four times the clicks, and both machines are still half asleep.",
+     "es": "Cuatro veces más clics, y las dos máquinas siguen medio dormidas."
+    },
+    "dead": {
+     "en": "The server still runs, but without its list it cannot open a single link.",
+     "es": "El servidor sigue en marcha, pero sin su lista no puede abrir ni un enlace."
+    }
+   }
   },
   {
    "at": "1M",
@@ -162,7 +193,22 @@
      "tone": "note"
     }
    ],
-   "why": "not load: one part may stop"
+   "why": "not load: one part may stop",
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "Two servers share the clicks. Either could do it alone.",
+     "es": "Dos servidores se reparten los clics. Cualquiera podría con todos."
+    },
+    "rush": {
+     "en": "Both servers have room for far more than this. Not one click fails.",
+     "es": "A los dos servidores les cabe mucho más que esto. No falla ni un clic."
+    },
+    "dead": {
+     "en": "The copy opens links at once. A new one cannot be saved for 30 seconds, until the copy takes over.",
+     "es": "La copia abre enlaces al momento. Guardar uno nuevo falla 30 segundos, hasta que ella toma el mando."
+    }
+   }
   },
   {
    "at": "10M",
@@ -212,7 +258,22 @@
      "tone": "note"
     }
    ],
-   "why": "not the normal day: one popular link (runs viral4 and kept4)"
+   "why": "not the normal day: one popular link (runs viral4 and kept4)",
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "Most clicks find their link in the cache. The database has little to do.",
+     "es": "Casi todos los clics hallan su enlace en la caché. La base de datos hace poco."
+    },
+    "rush": {
+     "en": "The link everybody opens is in the cache already. The rush passes, and no click fails.",
+     "es": "El enlace que todos abren ya está en la caché. Pasa la avalancha y no falla ningún clic."
+    },
+    "dead": {
+     "en": "Hardly anybody notices. Links open from cache and copy; only making a new one fails for 30 seconds.",
+     "es": "Casi nadie lo nota. Los enlaces salen de la caché y la copia; solo crear uno falla 30 segundos."
+    }
+   }
   },
   {
    "at": "100M",
@@ -261,7 +322,25 @@
      "from": "s5.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "Twelve servers, each about a third busy. One database is still enough.",
+     "es": "Doce servidores, cada uno a un tercio. Todavía basta una base de datos."
+    },
+    "rush": {
+     "en": "Now the servers are full, and {rush5.errors} of the clicks fail. The database behind them still has room.",
+     "es": "Ahora los servidores están llenos y falla el {rush5.errors} de los clics. A la base de datos aún le queda sitio."
+    },
+    "dead": {
+     "en": "Links open as if nothing had happened. For 30 seconds nobody can make a new one.",
+     "es": "Los enlaces abren como si nada. Durante 30 segundos nadie puede crear uno nuevo."
+    },
+    "hush": [
+     "c"
+    ]
+   }
   }
  ],
  "links": {

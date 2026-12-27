@@ -7,6 +7,7 @@ import { parse } from "smol-toml";
 import { ARCH_VENDOR } from "./arch.mjs";
 import { calc, count, FORMATS } from "../../src/systems/numbers.ts";
 import { estimate, fillAll } from "../../src/systems/estimate.ts";
+import { addPair, addStorms } from "./storm.mjs";
 import { ROOT } from "./vendor.mjs";
 
 export { count, FORMATS };
@@ -21,7 +22,7 @@ export const load = (kind, id) => read(fileOf(kind, id));
 // Numbers ----------------------------------------------------------------------------------
 
 const NB = "\u00a0";
-const FIELD = { p50: "ms", p95: "ms", p99: "ms", ttft_p95: "ms", errors: "pct", busy: "load", stale_rate: "pct", dup: "n", rps: "n", queue: "n", drops: "n", requests: "n", lost: "n", cost: "usd" };
+const FIELD = { net: "ms", at: "ms", p50: "ms", p95: "ms", p99: "ms", ttft_p95: "ms", errors: "pct", busy: "load", stale_rate: "pct", dup: "n", rps: "n", queue: "n", drops: "n", requests: "n", lost: "n", cost: "usd" };
 
 /** "full.db.busy" in the runs of a file: the whole run, one of its request types, one of its
  * parts, or its window. */
@@ -29,6 +30,7 @@ export function valueIn(runs, path) {
   const [name, ...rest] = path.split("."), r = runs?.[name]?.result;
   if (!r) return undefined;
   let at = r, k = 0;
+  if (rest[0] === "hops") { at = r.hops?.[rest[1]]; return at?.[rest[2]]; }
   if (rest[0] === "window") { at = r.window; k = 1; }
   let x = at?.[rest[k]];
   if (x && typeof x === "object") x = x[rest[k + 1]]; // done.p50, first_token.p95
@@ -157,6 +159,12 @@ function leadsTo(id) {
   return back[id] ?? {};
 }
 const MOST_LINKS = { practice: 3, blueprints: 2, guides: 1 };
+let links;
+/** The algorithms a lesson uses, its own first (content/algorithms/links.json). */
+export function linksOf(lesson) {
+  links ??= JSON.parse(readFileSync(join(ROOT, "content", "algorithms", "links.json"), "utf8")).links;
+  return links.filter((l) => l.lesson === lesson || l.also?.includes(lesson)).sort((a, b) => Number(b.lesson === lesson) - Number(a.lesson === lesson)).map((l) => l.topic);
+}
 /** A lesson as the app gets it. */
 export function compileLesson(id, say = () => {}) {
   const l = load("lessons", id), scene = load("scenes", id), runs = existsSync(fileOf("runs", id)) ? load("runs", id).runs : {}, numbers = numbersFor(l, runs, say);
@@ -164,6 +172,9 @@ export function compileLesson(id, say = () => {}) {
   delete drawn.notes;
   for (const [k, s] of filled.steps.entries()) s.metrics = (l.steps[k].metrics ?? []).map((m) => metricOf(m, scene, numbers, (t) => say(`step ${k + 1}: ${t}`)));
   if (filled.sheet.numbers) filled.sheet.numbers = filled.sheet.numbers.map(({ n, ...x }) => ({ ...x, value: Object.fromEntries(LANGS.map((g) => [g, numbers.format(n, g)])) }));
+  // Which algorithms are inside stands in one file for the whole app.
+  const topics = linksOf(id);
+  if (topics.length) filled.sheet.topics = topics;
   const later = leadsTo(id);
   for (const kind of Object.keys(MOST_LINKS)) {
     const list = [...(l.sheet[kind] ?? [])];
@@ -177,7 +188,7 @@ export function compileLesson(id, say = () => {}) {
 
 /** The folder of each kind of item, and what the names of its runs and scenes begin with:
  * practice "cache-stampede" has runs/task-cache-stampede.json. */
-export const PREFIX = { practice: "task", blueprints: "blueprint", parts: "part", choose: "choose" };
+export const PREFIX = { practice: "task", blueprints: "blueprint", parts: "part", choose: "choose", break: "break", follow: "follow" };
 export const partGroups = () => load(".", "groups");
 /** Puts the finished cards wherever a file has a list of "metrics". */
 function cards(raw, done, scene, numbers, say, at = "") {
@@ -196,6 +207,10 @@ export function compileItem(kind, id, say = () => {}) {
   if (scene) {
     out.scene = { id: key, ...fill(scene, numbers) };
     delete out.scene.notes;
+    // The time of each leg is a sum of what the simulator measured and the roads outside.
+    if (kind === "follow") for (const t of out.tours) for (const l of t.legs) for (const f of ["road", "stop"]) l[f] = Number((numbers.sum(l[f]) || 0).toPrecision(4));
+    if (kind === "break") addPair(raw, out, runs, { kindName, format: (v, as, l) => FORMATS[as](v, l) }, say);
+    if (kind === "blueprints") addStorms(raw, out, runs, { kindName, format: (v, as, l) => FORMATS[as](v, l) }, say);
   }
   // An estimate does its sums on the phone: it takes the facts it needs along.
   if (sort === "sum") out.consts = Object.fromEntries(Object.keys(facts ?? {}).map((n) => [n, numbers.get(n)]));
@@ -226,7 +241,9 @@ export function picturesOf(l, lang) {
   const cards = (m = []) => m.map((x) => ({ label: x.label[lang], value: x.value[lang], tone: x.tone }));
   const one = (state, title, body, x = {}) => ({ state, cards: cards(x.metrics), title, body: body?.[lang] ?? body ?? "", tip: x.tip?.[lang] });
   if (l.steps && l.sheet) return l.steps.flatMap((s, k) => [...(s.predict ? [one(s.ask ?? l.steps[k - 1]?.scene, `? ${s.title[lang]}`, `${s.body[lang]}\n${s.predict.options.map((o, i) => `${i === s.predict.answer ? "● " : "○ "}${o[lang]}`).join("\n")}`)] : []), one(s.scene, s.title[lang], s.predict ? s.predict.after : s.body, s)]);
-  if (l.sizes) return l.sizes.map((s) => one(s.scene, `${s.at}: ${s.title[lang]}`, s.body, s));
+  if (l.sizes) return l.sizes.flatMap((s) => [one(s.scene, `${s.at}: ${s.title[lang]}`, s.body, s), ...(s.storm ? [one(s.storm.rush.scene, `${s.at}: rush`, s.storm.rush.text, s.storm.rush), one(s.storm.dead.scene, `${s.at}: ${s.storm.kind} stops`, s.storm.dead.text, s.storm.dead)] : [])]);
+  if (l.tours) return l.tours.map((t) => one(t.scene, t.name?.[lang] ?? l.title[lang], t.legs.map((g) => `${g.title[lang]}: ${g.text[lang]} (${g.road} + ${g.stop} ms)`).join("\n")));
+  if (l.designs) return ["calm", "rush", "dead"].flatMap((w) => l.designs.map((d) => one(d[w].scene, `${d.name[lang]}: ${w}`, l.storm[w], d[w])));
   if (l.states) return l.states.map((s) => one(s.scene, s.t[lang], s.body, s));
   if (l.ends) return [one(l.open, l.title[lang], l.questions[l.start].q), ...Object.values(l.ends).map((e) => one(e.scene, e.title[lang], `${e.because.map((b) => `✓ ${b[lang]}`).join("\n")}\n${e.price[lang]}`))];
   if (l.sort === "sum") return [one(l.ask.scene, l.title[lang], l.ask.body), ...l.steps.filter((s) => s.scene).map((s, k) => one(s.scene, `${k + 1}`, s.t))];

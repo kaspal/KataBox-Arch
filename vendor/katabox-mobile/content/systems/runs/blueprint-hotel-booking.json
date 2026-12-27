@@ -86,6 +86,61 @@
       "traffic": {"use":"lanes","traffic":{"spike":{"at":15,"x":3,"for":30}}},
       "window": [18,45],
       "result": {"p50":10.28,"p95":39.52,"p99":62.32,"errors":0,"rps":10460,"cost":2014,"stale_rate":0.2284,"types":{"search":{"p50":10.28,"p95":38.74,"p99":62.32,"errors":0,"requests":615200},"book":{"p50":28.79,"p95":50.12,"p99":63.56,"errors":0,"requests":12550}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0005846,"queue":0,"drops":0,"rps":10460,"cost":25},"b":{"busy":0.4406,"queue":0,"drops":0,"rps":10250,"cost":280},"db":{"busy":0.02009,"queue":0,"drops":0,"rps":313.6,"cost":260},"copy":{"busy":0.006779,"queue":0,"drops":0,"rps":104.6,"cost":260},"index":{"busy":0.3441,"queue":11.44,"drops":0,"rps":1501,"cost":1000},"cache":{"busy":0.1096,"queue":7.28,"drops":0,"rps":10250,"cost":48.8},"desk":{"busy":0.04444,"queue":0,"drops":0,"rps":209.1,"cost":140}},"window":{"errors":0,"p95":41.94,"rps":15690,"parts":{"users":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.000877,"queue":0,"drops":0},"b":{"busy":0.6486,"queue":0,"drops":0},"db":{"busy":0.03032,"queue":0,"drops":0},"copy":{"busy":0.01023,"queue":0,"drops":0},"index":{"busy":0.4892,"queue":11.44,"drops":0},"cache":{"busy":0.1644,"queue":7.28,"drops":0},"desk":{"busy":0.06709,"queue":0,"drops":0}}}}
+    },
+    "rush1": {
+      "design": {"parts":{"users":"client:web","b":"app:go instances=1 concurrency=4 service_ms=400"},"wires":["users>b:http"]},
+      "traffic": {"use":"alone","duration_s":60,"chaos":[{"traffic":{"x":4,"at":20,"for":15}}]},
+      "window": [20,35],
+      "result": {"p50":417.1,"p95":1101,"p99":1315,"errors":0,"rps":1.917,"cost":70,"types":{"search":{"p50":417.1,"p95":1079,"p99":1315,"errors":0,"requests":111},"book":{"p50":264.5,"p95":1101,"p99":1101,"errors":0,"requests":4}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"b":{"busy":0.2282,"queue":1,"drops":0,"rps":1.917,"cost":70}},"window":{"errors":0,"p95":1315,"rps":4,"parts":{"users":{"busy":0,"queue":0,"drops":0},"b":{"busy":0.5047,"queue":1,"drops":0}}}}
+    },
+    "dead1": {
+      "design": {"parts":{"users":"client:web","b":"app:go instances=1 concurrency=4 service_ms=400"},"wires":["users>b:http"]},
+      "traffic": {"use":"alone","duration_s":60,"chaos":[{"kill":{"id":"b","at":20}}]},
+      "result": {"p50":417.1,"p95":711.9,"p99":711.9,"errors":0.7213,"rps":0.2833,"cost":70,"types":{"search":{"p50":417.1,"p95":711.9,"p99":711.9,"errors":0.7167,"requests":60},"book":{"p50":0,"p95":0,"p99":0,"errors":1,"requests":1}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"b":{"busy":0.02852,"queue":0,"drops":0,"rps":0.2833,"cost":70}}}
+    },
+    "rush2": {
+      "design": {"parts":{"users":"client:web","b":"app:go instances=1","db":"sql:postgresql service_ms=400 conditional_writes=true"},"wires":["users>b:http","b>db:query"]},
+      "traffic": {"use":"table","duration_s":60,"chaos":[{"traffic":{"x":4,"at":20,"for":15}}]},
+      "window": [20,35],
+      "result": {"p50":385.3,"p95":1264,"p99":1806,"errors":0,"rps":9.183,"cost":330,"types":{"search":{"p50":377.8,"p95":1215,"p99":1635,"errors":0,"requests":539},"book":{"p50":920.9,"p95":2579,"p99":2579,"errors":0,"requests":12}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"b":{"busy":0.07308,"queue":0,"drops":0,"rps":9.183,"cost":70},"db":{"busy":0.04612,"queue":0,"drops":0,"rps":9.383,"cost":260}},"window":{"errors":0,"p95":2158,"rps":21.4,"parts":{"users":{"busy":0,"queue":0,"drops":0},"b":{"busy":0.1675,"queue":0,"drops":0},"db":{"busy":0.1057,"queue":0,"drops":0}}}}
+    },
+    "dead2": {
+      "design": {"parts":{"users":"client:web","b":"app:go instances=1","db":"sql:postgresql service_ms=400 conditional_writes=true"},"wires":["users>b:http","b>db:query"]},
+      "traffic": {"use":"table","duration_s":60,"chaos":[{"kill":{"id":"db","at":20}}]},
+      "result": {"p50":400.9,"p95":1191,"p99":1603,"errors":0.6787,"rps":1.633,"cost":330,"types":{"search":{"p50":400.9,"p95":1145,"p99":1603,"errors":0.6779,"requests":298},"book":{"p50":417.1,"p95":1191,"p99":1191,"errors":0.7143,"requests":7}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"b":{"busy":0.01495,"queue":0,"drops":0,"rps":5.083,"cost":70},"db":{"busy":0.009219,"queue":0,"drops":0,"rps":1.75,"cost":260}}}
+    },
+    "rush3": {
+      "design": {"parts":{"users":"client:web","b":"app:go instances=1","db":"sql:postgresql conditional_writes=true","index":"search:elasticsearch shards=1 replicas=0"},"wires":["users>b:http","b>db:query","b>index:query"]},
+      "traffic": {"use":"index","duration_s":60,"chaos":[{"traffic":{"x":4,"at":20,"for":15}}]},
+      "window": [20,35],
+      "result": {"p50":28.79,"p95":62.32,"p99":89,"errors":0,"rps":91.3,"cost":455,"types":{"search":{"p50":28.79,"p95":62.32,"p99":89,"errors":0,"requests":5359},"book":{"p50":21.39,"p95":37.98,"p99":48.17,"errors":0,"requests":119}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"b":{"busy":0.04424,"queue":0,"drops":0,"rps":91.3,"cost":70},"db":{"busy":0.0002595,"queue":0,"drops":0,"rps":3.967,"cost":260},"index":{"busy":0.1653,"queue":1,"drops":0,"rps":89.32,"cost":125}},"window":{"errors":0,"p95":74.47,"rps":204.7,"parts":{"users":{"busy":0,"queue":0,"drops":0},"b":{"busy":0.09938,"queue":0,"drops":0},"db":{"busy":0.0004795,"queue":0,"drops":0},"index":{"busy":0.3728,"queue":1,"drops":0}}}}
+    },
+    "dead3": {
+      "design": {"parts":{"users":"client:web","b":"app:go instances=1","db":"sql:postgresql conditional_writes=true","index":"search:elasticsearch shards=1 replicas=0"},"wires":["users>b:http","b>db:query","b>index:query"]},
+      "traffic": {"use":"index","duration_s":60,"chaos":[{"kill":{"id":"db","at":20}}]},
+      "result": {"p50":28.79,"p95":63.56,"p99":87.26,"errors":0.01466,"rps":51.53,"cost":455,"types":{"search":{"p50":28.79,"p95":63.56,"p99":87.26,"errors":0,"requests":3069},"book":{"p50":20.56,"p95":37.24,"p99":37.98,"errors":0.6667,"requests":69}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"b":{"busy":0.0252,"queue":0,"drops":0,"rps":52.3,"cost":70},"db":{"busy":0.00004586,"queue":0,"drops":0,"rps":0.7667,"cost":260},"index":{"busy":0.09474,"queue":0,"drops":0,"rps":51.15,"cost":125}}}
+    },
+    "rush4": {
+      "design": {"parts":{"users":"client:web","lb":"lb:nginx","b":"app:go instances=2","db":"sql:postgresql conditional_writes=true","copy":"sql:postgresql conditional_writes=true","index":"search:elasticsearch shards=2 replicas=0","cache":"cache:redis memory_gb=4 ttl_s=60"},"wires":["users>lb:http","lb>b:http","b>db:query","b>index:query","b>cache:query","db>copy:replicate"]},
+      "traffic": {"use":"index","peak_rps":520,"duration_s":60,"chaos":[{"traffic":{"x":4,"at":20,"for":15}}]},
+      "window": [20,35],
+      "result": {"p50":12.04,"p95":49.14,"p99":73.01,"errors":0,"rps":915.4,"cost":983.8,"stale_rate":0.2046,"types":{"search":{"p50":11.81,"p95":49.14,"p99":73.01,"errors":0,"requests":53820},"book":{"p50":23.15,"p95":40.31,"p99":52.14,"errors":0,"requests":1111}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.00005129,"queue":0,"drops":0,"rps":915.4,"cost":25},"b":{"busy":0.1106,"queue":0,"drops":0,"rps":915.4,"cost":140},"db":{"busy":0.001805,"queue":0,"drops":0,"rps":27.77,"cost":260},"copy":{"busy":0.0005998,"queue":0,"drops":0,"rps":9.267,"cost":260},"index":{"busy":0.2675,"queue":8,"drops":0,"rps":291.4,"cost":250},"cache":{"busy":0.009549,"queue":2,"drops":0,"rps":896.9,"cost":48.8}},"window":{"errors":0,"p95":52.14,"rps":2094,"parts":{"users":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.000118,"queue":0,"drops":0},"b":{"busy":0.2499,"queue":0,"drops":0},"db":{"busy":0.003813,"queue":0,"drops":0},"copy":{"busy":0.001339,"queue":0,"drops":0},"index":{"busy":0.5954,"queue":8,"drops":0},"cache":{"busy":0.02184,"queue":2,"drops":0}}}}
+    },
+    "dead4": {
+      "design": {"parts":{"users":"client:web","lb":"lb:nginx","b":"app:go instances=2","db":"sql:postgresql conditional_writes=true","copy":"sql:postgresql conditional_writes=true","index":"search:elasticsearch shards=2 replicas=0","cache":"cache:redis memory_gb=4 ttl_s=60"},"wires":["users>lb:http","lb>b:http","b>db:query","b>index:query","b>cache:query","db>copy:replicate"]},
+      "traffic": {"use":"index","peak_rps":520,"duration_s":60,"chaos":[{"kill":{"id":"db","at":20}}]},
+      "result": {"p50":12.53,"p95":51.12,"p99":74.47,"errors":0.009789,"rps":514.2,"cost":983.8,"stale_rate":0.1424,"types":{"search":{"p50":12.53,"p95":51.12,"p99":74.47,"errors":0,"requests":30540},"book":{"p50":22.7,"p95":41.11,"p99":48.17,"errors":0.4951,"requests":616}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0000291,"queue":0,"drops":0,"rps":519.3,"cost":25},"b":{"busy":0.06625,"queue":0,"drops":0,"rps":519.3,"cost":140},"db":{"busy":0.0003515,"queue":0,"drops":0,"rps":5.35,"cost":260},"copy":{"busy":0.0006414,"queue":0,"drops":0,"rps":9.9,"cost":260},"index":{"busy":0.1703,"queue":0,"drops":0,"rps":185,"cost":250},"cache":{"busy":0.005412,"queue":2,"drops":0,"rps":509.1,"cost":48.8}}}
+    },
+    "rush5": {
+      "design": {"parts":{"users":"client:web","lb":"lb:nginx","b":"app:go instances=4","db":"sql:postgresql conditional_writes=true","copy":"sql:postgresql conditional_writes=true","index":"search:elasticsearch shards=8 replicas=0","cache":"cache:redis memory_gb=4 ttl_s=60","desk":"micro:generic instances=2"},"wires":["users>lb:http","lb>b:http","b>index:query","b>cache:query","db>copy:replicate","lb>desk:http","desk>db:query"]},
+      "traffic": {"use":"lanes","duration_s":60,"chaos":[{"traffic":{"x":4,"at":20,"for":15}}]},
+      "window": [20,35],
+      "result": {"p50":10.91,"p95":46.3,"p99":70.18,"errors":0,"rps":9173,"cost":2014,"stale_rate":0.2259,"types":{"search":{"p50":10.69,"p95":46.3,"p99":70.18,"errors":0,"requests":539300},"book":{"p50":28.79,"p95":50.12,"p99":64.83,"errors":0,"requests":11050}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0005129,"queue":0,"drops":0,"rps":9173,"cost":25},"b":{"busy":0.3957,"queue":947.4,"drops":0,"rps":8989,"cost":280},"db":{"busy":0.01779,"queue":0,"drops":0,"rps":276.2,"cost":260},"copy":{"busy":0.005966,"queue":0,"drops":0,"rps":92.06,"cost":260},"index":{"busy":0.3151,"queue":40.56,"drops":0,"rps":1375,"cost":1000},"cache":{"busy":0.09607,"queue":7.28,"drops":0,"rps":8989,"cost":48.8},"desk":{"busy":0.03925,"queue":0,"drops":0,"rps":184.1,"cost":140}},"window":{"errors":0,"p95":77.48,"rps":20940,"parts":{"users":{"busy":0,"queue":0,"drops":0},"lb":{"busy":0.00117,"queue":0,"drops":0},"b":{"busy":0.8981,"queue":947.4,"drops":0},"db":{"busy":0.04068,"queue":0,"drops":0},"copy":{"busy":0.01362,"queue":0,"drops":0},"index":{"busy":0.6925,"queue":40.56,"drops":0},"cache":{"busy":0.2192,"queue":7.28,"drops":0},"desk":{"busy":0.08968,"queue":0,"drops":0}}}}
+    },
+    "dead5": {
+      "design": {"parts":{"users":"client:web","lb":"lb:nginx","b":"app:go instances=4","db":"sql:postgresql conditional_writes=true","copy":"sql:postgresql conditional_writes=true","index":"search:elasticsearch shards=8 replicas=0","cache":"cache:redis memory_gb=4 ttl_s=60","desk":"micro:generic instances=2"},"wires":["users>lb:http","lb>b:http","b>index:query","b>cache:query","db>copy:replicate","lb>desk:http","desk>db:query"]},
+      "traffic": {"use":"lanes","duration_s":60,"chaos":[{"kill":{"id":"db","at":20}}]},
+      "result": {"p50":10.49,"p95":42.78,"p99":66.13,"errors":0.01001,"rps":5160,"cost":2014,"stale_rate":0.1893,"types":{"search":{"p50":10.49,"p95":42.78,"p99":66.13,"errors":0,"requests":306500},"book":{"p50":28.79,"p95":51.12,"p99":64.83,"errors":0.5022,"requests":6232}},"parts":{"users":{"busy":0,"queue":0,"drops":0,"rps":0,"cost":0},"lb":{"busy":0.0002915,"queue":0,"drops":0,"rps":5212,"cost":25},"b":{"busy":0.2402,"queue":0,"drops":0,"rps":5108,"cost":280},"db":{"busy":0.003312,"queue":0,"drops":0,"rps":51.38,"cost":260},"copy":{"busy":0.006656,"queue":0,"drops":0,"rps":102.5,"cost":260},"index":{"busy":0.2184,"queue":0,"drops":0,"rps":953.4,"cost":1000},"cache":{"busy":0.05459,"queue":3.12,"drops":0,"rps":5108,"cost":48.8},"desk":{"busy":0.01914,"queue":0,"drops":0,"rps":103.9,"cost":140}}}
     }
   }
 }

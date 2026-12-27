@@ -13,7 +13,7 @@
       "title": { "en": "One ship and a million people", "es": "Un barco y un millón de personas" },
       "body": { "en": "A ship will sail into the shadow of the moon, with 1,000 places. The sale opens at noon, and a million people come at once. {noon.errors} of the requests fail. Nobody knows if there are places left.", "es": "Un barco navegará hasta la sombra de la luna, con 1000 plazas. La venta abre a mediodía y llega un millón de personas. Falla el {noon.errors} de las peticiones. Nadie sabe si quedan plazas." },
       "short": { "en": "the sale opens", "es": "se abre la venta" },
-      "metrics": ["noon.errors bad", "noon.app.busy bad", "noon.db.busy bad"] },
+      "metrics": ["noon.errors bad", "noon.app.busy bad", { "label": { "en": "Database busy", "es": "Base ocupada" }, "from": "noon.db.busy", "tone": "bad" }] },
     { "id": "more", "scene": "more",
       "title": { "en": "Three times the servers, no gain", "es": "Triple de servidores, nada mejor" },
       "body": { "en": "12 servers instead of 4 let more people in, and all of them turn to the same database. It still finishes about {more.db.rps} requests a second. {more.errors} fail, for twice the money.", "es": "12 servidores en vez de 4 dejan pasar a más gente, y todos van a la misma base de datos. Ella sigue acabando unas {more.db.rps} peticiones por segundo. Falla el {more.errors}, por el doble de dinero." },
@@ -68,7 +68,7 @@
     "good": [ { "en": "Few things, very many people", "es": "Hay pocas cosas y muchísima gente" }, { "en": "The hour of the rush is known", "es": "Se sabe la hora de la avalancha" }, { "en": "Paying takes much longer than choosing", "es": "Pagar tarda mucho más que elegir" } ],
     "bad": [ { "en": "There is enough for everybody: add servers", "es": "Hay para todos: suma servidores" }, { "en": "People only read: copies are enough", "es": "La gente solo lee: bastan las copias" } ],
     "watch": [ { "t": { "en": "Holds without an end keep places empty for ever.", "es": "Una plaza guardada sin límite se queda vacía para siempre." }, "step": "hold" }, { "t": { "en": "The page may say “free” some seconds too long. Only the database decides.", "es": "La página puede decir «libre» unos segundos de más. Solo decide la base." }, "step": "copy" } ],
-    "parts": ["ratelimit", "cdn", "queue", "worker"], "lessons": ["transactions", "rate-limiting", "queues", "closer-to-people"], "topics": ["queue-ring-buffer"], "practice": ["front-row-seats", "unbounded-queue"]
+    "parts": ["ratelimit", "cdn", "queue", "worker"], "lessons": ["transactions", "rate-limiting", "queues", "closer-to-people"], "practice": ["front-row-seats", "unbounded-queue"]
   },
   "quiz": [
     { "q": { "en": "The next ship has 50 places, and again a million people come. What do you change?", "es": "El próximo barco tiene 50 plazas y vuelve a venir un millón de personas. ¿Qué cambias?" },

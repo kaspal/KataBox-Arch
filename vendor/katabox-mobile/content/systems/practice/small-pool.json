@@ -78,8 +78,8 @@
     "threads.cost note"
    ],
    "after": {
-    "en": "Waiting costs a server almost nothing, so many can do it at once. Now the questions reach the database, and it is only {threads.window.db.busy} busy.",
-    "es": "Esperar no le cuesta casi nada a un servidor, así que caben muchos a la vez. Ahora las preguntas llegan a la base, que solo está ocupada al {threads.window.db.busy}."
+    "en": "Waiting costs a server almost nothing, so many can do it at once. Now the questions reach the database, and that is only {threads.window.db.busy} busy as well.",
+    "es": "Esperar no le cuesta casi nada a un servidor, así que caben muchos a la vez. Ahora las preguntas llegan a la base, que también está solo al {threads.window.db.busy}."
    }
   },
   {

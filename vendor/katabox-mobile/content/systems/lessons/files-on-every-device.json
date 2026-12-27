@@ -99,7 +99,6 @@
     ],
     "parts": ["object", "cache", "client"],
     "lessons": ["files-and-objects", "editing-together", "caching"],
-    "topics": ["rolling-hash"],
     "blueprints": ["file-sync"]
   },
   "quiz": [

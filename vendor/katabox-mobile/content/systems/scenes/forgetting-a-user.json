@@ -51,8 +51,8 @@
       "show": ["ruth","helper","profile","copy","cache","search","photos","log","wh","lake","logs","mail","backup"],
       "parts": {
         "ruth": {"name":""},
-        "helper": {"mood":"new","name":""},
-        "profile": {"name":""},
+        "helper": "new",
+        "profile": {"mood":"empty","name":""},
         "copy": {"name":""},
         "cache": {"name":""},
         "search": {"name":""},
@@ -84,7 +84,6 @@
       "show": ["ruth","helper","profile","copy","cache","search","photos","log","wh","lake","logs","mail","backup"],
       "parts": {
         "ruth": {"name":""},
-        "helper": {"name":""},
         "profile": {"mood":"empty","name":""},
         "copy": {"mood":"empty","name":""},
         "cache": {"mood":"empty","name":""},
@@ -105,7 +104,6 @@
       "show": ["ruth","helper","profile","copy","cache","search","photos","log","wh","lake","logs","mail","backup"],
       "parts": {
         "ruth": {"name":""},
-        "helper": {"name":""},
         "profile": {"mood":"empty","name":""},
         "copy": {"mood":"empty","name":""},
         "cache": {"mood":"empty","name":""},

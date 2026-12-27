@@ -20,7 +20,7 @@
     "lb-s4": [[5.4,0],[5.4,4.2]]
   },
   "states": {
-    "guess": {"show":["users","s1","s2","s3","s4","g1","g2","g3","g4"],"parts":{"users":{"at":[3.4,1.05]}},"wires":[],"calls":[{"at":"users","t":{"en":"20 servers?","es":"¿20 servidores?"},"c":"warn"}]},
+    "guess": {"show":["users","s1","s2","s3","s4","g1","g2","g3","g4"],"parts":{"users":{"at":[3.4,1.05]},"g4":{"name":{"en":"…and more","es":"…y más"}}},"wires":[],"calls":[{"at":"users","t":{"en":"20 servers?","es":"¿20 servidores?"},"c":"warn"}]},
     "day": {"show":["users"],"parts":{"users":{"people":9,"size":1.5}},"wires":[],"calls":[{"at":"users","t":{"en":"{day} looks","es":"{day}"},"c":"note"}]},
     "second": {"show":["users","s2"],"parts":{"s2":{"at":[4.2,0],"size":1.1,"name":{"en":"Our app","es":"Nuestra app"},"mood":"faint"}},"wires":["users-s2"],"flows":["users-s2 139 ask"],"calls":[{"at":"s2","t":{"en":"{average} a second","es":"{average} por segundo"},"c":"note"}]},
     "server": {"show":["s2"],"parts":{"s2":{"at":[4.2,0],"size":1.5,"name":{"en":"One server","es":"Un servidor"}}},"wires":[],"calls":[{"at":"s2","t":{"en":"{num.app-django-rps} a second","es":"{num.app-django-rps} por segundo"},"c":"ok"}]},

@@ -57,7 +57,7 @@
       "parts": {"w1":"empty","w2":"empty","w3":"empty","w4":"empty","w5":"empty","w6":"empty","w7":"empty","w8":"empty","w9":"empty","w10":{"mood":"hot","name":{"en":"Alma","es":"Alma"}},"more":"new"},
       "wires": ["pile-w1 dim","pile-w2 dim","pile-w3 dim","pile-w4 dim","pile-w5 dim","pile-w6 dim","pile-w7 dim","pile-w8 dim","pile-w9 dim","pile-w10","pile-more dim"],
       "flows": ["pile-w10 40 copy slow big"],
-      "calls": [{"at":"more","t":{"en":"10 more: help?","es":"10 más: ¿ayudo?"},"c":"note"}]
+      "calls": [{"at":"more","t":{"en":"10 more: help?","es":"10 más: ¿ayudo?"},"c":"note"},{"at":"w10","t":{"en":"still adding","es":"sigo sumando"},"c":"bad"}]
     },
     "twenty": {
       "show": ["pile","w1","w2","w3","w4","w5","w6","w7","w8","w9","w10","more"],

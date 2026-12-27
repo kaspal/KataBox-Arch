@@ -52,7 +52,7 @@
     "good": [ { "en": "Comparing the owner with the one who asks", "es": "Comparar el dueño con quien pregunta" }, { "en": "Roles with few rights", "es": "Roles con pocos permisos" }, { "en": "“No” when there is no rule", "es": "Un «no» cuando falta la regla" } ],
     "bad": [ { "en": "A hidden button", "es": "Un botón escondido" }, { "en": "A number that is hard to guess", "es": "Un número difícil de adivinar" }, { "en": "Being signed in", "es": "Haber iniciado sesión" } ],
     "watch": [ { "t": { "en": "Try it yourself: sign in as one person and ask for something of another.", "es": "Pruébalo: entra como una persona y pide algo que sea de otra." }, "step": "other" }, { "t": { "en": "Programs need roles too. A printer of bills never has to delete one.", "es": "Los programas también necesitan roles. Quien imprime facturas nunca tiene que borrarlas." }, "step": "least" } ],
-    "parts": ["app", "idp", "sql", "logs"], "lessons": ["who-are-you", "locked-data"], "topics": []
+    "parts": ["app", "idp", "sql", "logs"], "lessons": ["who-are-you", "locked-data"]
   },
   "quiz": [
     { "q": { "en": "A signed-in customer asks for order 77. What does being signed in prove?", "es": "Una clienta con la sesión iniciada pide el pedido 77. ¿Qué demuestra su sesión?" },

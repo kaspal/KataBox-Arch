@@ -157,7 +157,7 @@
       "en": "green for you",
       "es": "verde para ti"
      },
-     "c": "bad"
+     "c": "ok"
     },
     {
      "at": "b",
@@ -165,7 +165,7 @@
       "en": "green for you",
       "es": "verde para ti"
      },
-     "c": "bad"
+     "c": "ok"
     }
    ]
   },
@@ -389,7 +389,7 @@
       "en": "2 of 5: red",
       "es": "2 de 5: rojo"
      },
-     "c": "warn"
+     "c": "bad"
     },
     {
      "at": "d",
@@ -403,7 +403,10 @@
   },
   "old": {
    "parts": {
-    "dr": "faint"
+    "dr": {
+     "mood": "faint",
+     "people": 2
+    }
    },
    "wires": [
     "a-b",

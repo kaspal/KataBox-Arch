@@ -39,6 +39,7 @@
       "title": { "en": "How old may an answer be?", "es": "¿Cuánto puede envejecer?" },
       "body": { "en": "With copies that live 10 s, old prices almost disappear. But copies run out more often, so the database works more: {short.db.busy} instead of {full.db.busy}.", "es": "Con copias que viven 10 s casi no quedan precios viejos. Pero caducan más a menudo y la base de datos trabaja más: {short.db.busy} en vez de {full.db.busy}." },
       "short": { "en": "shorter lives", "es": "copias más breves" },
+      "tip": { "en": "Memory is small, so a full cache must forget. It often drops what nobody has asked for the longest.", "es": "Una caché llena tiene que olvidar. A menudo tira lo que nadie pide desde hace más tiempo." },
       "metrics": ["short.p50 ok", "short.db.busy note", "short.stale_rate ok"] },
     { "id": "rush", "scene": "rush",
       "title": { "en": "The day all copies vanish", "es": "El día que se borran las copias" },
@@ -58,7 +59,7 @@
     "good": [ { "en": "The same few things, read again and again", "es": "Pocas cosas, leídas una y otra vez" }, { "en": "Answers that may be a little old", "es": "Respuestas que pueden ser algo viejas" } ],
     "bad": [ { "en": "A bank balance before a payment", "es": "El saldo justo antes de un pago" }, { "en": "Data that is hardly ever read twice", "es": "Datos que casi nunca se leen dos veces" } ],
     "watch": [ { "t": { "en": "Old answers after a change. Choose a TTL you can defend.", "es": "Respuestas viejas tras un cambio. Elige un TTL que puedas defender." }, "step": "old" }, { "t": { "en": "A crowd at the database when copies vanish together.", "es": "Un gentío en la base de datos si las copias se van a la vez." }, "step": "rush" } ],
-    "parts": ["cache", "app", "sql"], "lessons": ["closer-to-people", "replicas"], "topics": ["lru-cache", "separate-chaining"]
+    "parts": ["cache", "app", "sql"], "lessons": ["closer-to-people", "replicas"]
   },
   "quiz": [
     { "q": { "en": "The server asks the cache and finds nothing. What happens next?", "es": "El servidor pregunta a la caché y no hay nada. ¿Qué pasa después?" },

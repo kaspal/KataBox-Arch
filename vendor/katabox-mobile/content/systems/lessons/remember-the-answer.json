@@ -56,7 +56,7 @@
     "good": [ { "en": "Many people with the same few questions", "es": "Mucha gente con las mismas pocas dudas" }, { "en": "Answers that are equal for everybody", "es": "Respuestas iguales para todo el mundo" } ],
     "bad": [ { "en": "Questions about my order, my bill, my health", "es": "Dudas sobre mi pedido, mi factura, mi salud" }, { "en": "Conversations: “and the second one?”", "es": "Conversaciones: «¿y el segundo?»" }, { "en": "Facts that change by the minute", "es": "Datos que cambian cada minuto" } ],
     "watch": [ { "t": { "en": "A wrong reuse looks like a success in every number. Read samples of them.", "es": "Un error de memoria parece un acierto en todos los números. Lee algunos de muestra." }, "step": "wrong" }, { "t": { "en": "Old answers. Give each a short life, and a way to throw it out.", "es": "Respuestas viejas. Dales vida corta y una forma de borrarlas." }, "step": "old" } ],
-    "parts": ["cache", "infer", "vector"], "lessons": ["caching", "ask-your-documents", "token-budgets"], "topics": ["lru-cache"], "practice": ["cache-no-ttl"]
+    "parts": ["cache", "infer", "vector"], "lessons": ["caching", "ask-your-documents", "token-budgets"], "practice": ["cache-no-ttl"]
   },
   "quiz": [
     { "q": { "en": "Which pair is the most dangerous for a memory that compares meaning?", "es": "¿Qué pareja es la más peligrosa para una memoria que compara el sentido?" },

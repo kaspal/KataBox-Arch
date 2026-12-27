@@ -2,20 +2,21 @@
   "version": 1, "kind": "fix", "module": "splitting-the-work",
   "title": { "en": "The spare site stands empty", "es": "La sede de reserva está vacía" },
   "line": { "en": "The main site is down and nobody finds the other", "es": "Cae la sede principal y nadie encuentra la otra" },
+  "given": { "50": "the window begins 50 s after the main site is cut off: 70 - 20" },
   "ask": {
     "scene": "lost",
     "body": { "en": "In a storm the main site of a weather service goes dark. DNS soon names the spare site, but phones keep the old address for 1 day. What should be different next time?", "es": "En plena tormenta se apaga la sede principal del servicio del tiempo. El DNS ya da la de reserva, pero los móviles guardan la dirección vieja 1 día. ¿Qué cambias?" },
-    "metrics": [{ "label": { "en": "Errors", "es": "Errores" }, "from": "before.window.errors", "tone": "bad" }, "before.cost note"]
+    "metrics": [{ "label": { "en": "Errors after 50 s", "es": "Errores tras 50 s" }, "from": "before.window.errors", "tone": "bad" }, "before.cost note"]
   },
   "options": [
     { "t": { "en": "Keep it for 30 s, 3 spare servers", "es": "Que valga 30 s, y 3 servidores" }, "scene": "both", "verdict": "fixed",
-      "metrics": [{ "label": { "en": "Errors", "es": "Errores" }, "from": "both.window.errors", "tone": "ok" }, "both.cost note"],
+      "metrics": [{ "label": { "en": "Errors after 50 s", "es": "Errores tras 50 s" }, "from": "both.window.errors", "tone": "ok" }, "both.cost note"],
       "after": { "en": "After half a minute every phone has asked again and got the new address. And the spare site is big enough for all of them. Until then, there are errors.", "es": "En medio minuto todos los móviles han vuelto a preguntar y tienen la dirección nueva. Y la reserva es bastante grande para todos. Hasta entonces hay errores." } },
     { "t": { "en": "Make the spare site 3 times as big", "es": "Hacer la reserva 3 veces más grande" }, "scene": "bigger", "verdict": "same",
-      "metrics": [{ "label": { "en": "Errors", "es": "Errores" }, "from": "bigger.window.errors", "tone": "bad" }, "bigger.cost bad"],
+      "metrics": [{ "label": { "en": "Errors after 50 s", "es": "Errores tras 50 s" }, "from": "bigger.window.errors", "tone": "bad" }, "bigger.cost bad"],
       "after": { "en": "Three servers wait now instead of one, and they are just as lonely. The phones have an address in their pocket and see no reason to ask for another before tomorrow.", "es": "Ahora esperan tres servidores en vez de uno, igual de solos. Los móviles ya tienen una dirección guardada y no ven motivo para pedir otra hasta mañana." } },
     { "t": { "en": "Let phones keep the address for only 30 s", "es": "Que los móviles la guarden solo 30 s" }, "scene": "short", "verdict": "helps",
-      "metrics": [{ "label": { "en": "Errors", "es": "Errores" }, "from": "short.window.errors", "tone": "bad" }, "short.cost note"],
+      "metrics": [{ "label": { "en": "Errors after 50 s", "es": "Errores tras 50 s" }, "from": "short.window.errors", "tone": "bad" }, "short.cost note"],
       "after": { "en": "Now everybody finds the spare site, and it has one server for a crowd that kept two busy. {short.window.errors} are turned away. A short time to live, TTL, is only half of the plan.", "es": "Ahora todos encuentran la reserva, que tiene un servidor para gente que ocupaba dos. Se rechaza el {short.window.errors}. Un tiempo de vida corto, o TTL, es solo medio plan." } }
   ],
   "links": { "lessons": ["finding-services", "losing-a-region", "spare-parts"], "parts": ["dns"] }

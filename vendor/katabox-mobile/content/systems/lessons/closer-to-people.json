@@ -67,7 +67,7 @@
     "good": [ { "en": "Photos, videos, styles and scripts", "es": "Fotos, vídeos, estilos y scripts" }, { "en": "Pages that look the same to everybody", "es": "Páginas iguales para todo el mundo" }, { "en": "Readers in many countries", "es": "Lectores en muchos países" } ],
     "bad": [ { "en": "Accounts, carts and messages", "es": "Cuentas, carritos y mensajes" }, { "en": "Files that hardly anybody asks for", "es": "Ficheros que casi nadie pide" }, { "en": "Answers that change every second", "es": "Respuestas que cambian cada segundo" } ],
     "watch": [ { "t": { "en": "Copies do not hear about corrections. Give changed files a new name.", "es": "Las copias no se enteran de las correcciones. Da otro nombre a lo que cambie." }, "step": "old" }, { "t": { "en": "A full purge sends the crowd home to your own servers.", "es": "Una purga completa manda a todo el gentío a tus propios servidores." }, "step": "purge" }, { "t": { "en": "One wrong setting shows a private page to strangers.", "es": "Un solo ajuste mal puesto enseña una página privada a desconocidos." }, "step": "personal" } ],
-    "parts": ["cdn", "app", "client"], "lessons": ["one-request", "caching", "files-and-objects"], "topics": ["lru-cache"]
+    "parts": ["cdn", "app", "client"], "lessons": ["one-request", "caching", "files-and-objects"]
   },
   "quiz": [
     { "q": { "en": "A company has all its users in one city, next to its servers. What does a CDN bring them?", "es": "Una empresa tiene a toda su gente en una ciudad, junto a sus servidores. ¿Qué le aporta una CDN?" },

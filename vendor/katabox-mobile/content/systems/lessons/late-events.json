@@ -134,8 +134,7 @@
       {"t":{"en":"Check clocks. One time from the future can close all boxes.","es":"Revisa los relojes. Una sola hora del futuro puede cerrar todas las cajas."},"step":"clock"}
     ],
     "parts": ["streamproc","stream"],
-    "lessons": ["batch-or-stream","counted-once","streams-and-topics"],
-    "topics": ["sliding-window"]
+    "lessons": ["batch-or-stream","counted-once","streams-and-topics"]
   },
   "quiz": [
     {

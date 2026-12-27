@@ -85,7 +85,25 @@
      "from": "s1.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "a",
+    "calm": {
+     "en": "The server has almost nothing to do. An answer takes as long as Carla needs to write it.",
+     "es": "El servidor casi no hace nada. La respuesta tarda lo que Carla tarde en escribirla."
+    },
+    "rush": {
+     "en": "Every question gets through. It is Carla who now has four times as much to write.",
+     "es": "Todas las preguntas pasan. Es Carla quien tiene ahora cuatro veces más que escribir."
+    },
+    "dead": {
+     "en": "Carla sits ready, but no question reaches her. She cannot even see that somebody is asking.",
+     "es": "Carla está lista, pero no le llega ninguna pregunta. Ni siquiera ve que alguien pregunta."
+    },
+    "clients": [
+     "users"
+    ]
+   }
   },
   {
    "at": "10K",
@@ -136,7 +154,25 @@
      "tone": "note"
     }
    ],
-   "why": "The server would pass on all questions with ease. The reason is Carla: 2,000 questions a month are 100 on each working day, and she manages 40."
+   "why": "The server would pass on all questions with ease. The reason is Carla: 2,000 questions a month are 100 on each working day, and she manages 40.",
+   "storm": {
+    "part": "a",
+    "calm": {
+     "en": "The rented model does the writing. Our server only carries the words back and forth.",
+     "es": "El modelo alquilado es quien escribe. Nuestro servidor solo lleva y trae las palabras."
+    },
+    "rush": {
+     "en": "Every rider gets an answer as fast as before. For a rented model this is still a trickle.",
+     "es": "Cada ciclista recibe respuesta igual de rápido. Para un modelo alquilado, esto son cuatro gotas."
+    },
+    "dead": {
+     "en": "The model is fine and the team is there, yet no rider reaches them. The button is dead as well.",
+     "es": "El modelo va bien y el equipo está, pero nadie llega a ellos. Tampoco funciona el botón."
+    },
+    "clients": [
+     "users"
+    ]
+   }
   },
   {
    "at": "100K",
@@ -187,7 +223,28 @@
      "tone": "note"
     }
    ],
-   "why": "The old design carries this traffic. The reason is wrong answers, which the simulator cannot see."
+   "why": "The old design carries this traffic. The reason is wrong answers, which the simulator cannot see.",
+   "storm": {
+    "part": "pages",
+    "calm": {
+     "en": "Before each answer the server looks up our rules. That search is hardly any work.",
+     "es": "Antes de cada respuesta, el servidor busca en las reglas. Esa búsqueda casi no da trabajo."
+    },
+    "rush": {
+     "en": "More riders ask, and each question still gets its pages. Even now the server is nearly idle.",
+     "es": "Preguntan más ciclistas, y cada pregunta lleva sus páginas. Aun así, el servidor casi no trabaja."
+    },
+    "dead": {
+     "en": "The chat goes quiet: no rules, no answer. Whoever taps the button still gets a person.",
+     "es": "El chat se calla: sin reglas no hay respuesta. Quien toca el botón aún llega a una persona."
+    },
+    "clients": [
+     "users"
+    ],
+    "idle": [
+     "a-model"
+    ]
+   }
   },
   {
    "at": "1M",
@@ -237,7 +294,28 @@
      "tone": "note"
     }
    ],
-   "why": "On a normal day the old design holds. When the ticket program is slow, nobody reaches a person (run slow4); with the queue everybody does (kept4)."
+   "why": "On a normal day the old design holds. When the ticket program is slow, nobody reaches a person (run slow4); with the queue everybody does (kept4).",
+   "storm": {
+    "part": "pages",
+    "calm": {
+     "en": "The queue is empty most of the time. It is there for the day the ticket program is slow.",
+     "es": "La cola suele estar vacía. Está ahí para el día en que el programa de tiques vaya lento."
+    },
+    "rush": {
+     "en": "All chats are answered and all tickets go out. At the peak the server is {rush4.window.a.busy} busy.",
+     "es": "Se contestan todos los chats y salen todos los tiques. En el pico, el servidor está al {rush4.window.a.busy}."
+    },
+    "dead": {
+     "en": "Riders wait for an answer that does not come. Only calls for a person get through: they skip the rules.",
+     "es": "La respuesta del chat no llega. Solo pasan los avisos a una persona: esos no necesitan las reglas."
+    },
+    "clients": [
+     "users"
+    ],
+    "idle": [
+     "a-model"
+    ]
+   }
   },
   {
    "at": "10M",
@@ -286,9 +364,42 @@
      "from": "day5.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "pages",
+    "calm": {
+     "en": "Two models share the chats, and neither gets close to saying “too much”.",
+     "es": "Dos modelos se reparten los chats, y ninguno está cerca de decir «demasiado»."
+    },
+    "rush": {
+     "en": "Both models keep answering and no rider is turned away. The two servers are at {rush5.window.a.busy}.",
+     "es": "Los dos modelos siguen contestando y no se rechaza a nadie. Los dos servidores están al {rush5.window.a.busy}."
+    },
+    "dead": {
+     "en": "There are two servers and two models, but only one set of rules. Every chat fails, the button does not.",
+     "es": "Hay dos servidores y dos modelos, pero las reglas están en un solo sitio. Falla el chat, no el botón."
+    },
+    "clients": [
+     "users"
+    ],
+    "hush": [
+     "lb"
+    ],
+    "idle": [
+     "a-model",
+     "a-model2"
+    ]
+   }
   }
  ],
+ "storm": {
+  "map": {
+   "b": "a"
+  },
+  "fails": {
+   "users": "chat"
+  }
+ },
  "links": {
   "lessons": [
    "ask-your-documents",

@@ -66,7 +66,7 @@
     "good": [ { "en": "Seeing whether you need two servers or two hundred", "es": "Ver si hacen falta dos servidores o doscientos" }, { "en": "Finding the guess that matters most", "es": "Encontrar la suposición que más pesa" }, { "en": "Stopping an expensive idea early", "es": "Parar a tiempo una idea cara" } ],
     "bad": [ { "en": "Choosing between three servers and four", "es": "Decidir entre tres servidores y cuatro" }, { "en": "Replacing a test with real traffic", "es": "Sustituir una prueba con tráfico real" } ],
     "watch": [ { "t": { "en": "An average day hides the morning. Always multiply by the peak.", "es": "Un día medio esconde la mañana. Multiplica siempre por el pico." }, "step": "morning" }, { "t": { "en": "Mark every number as known or guessed. Measure the guessed ones first.", "es": "Marca cada número como sabido o supuesto. Mide primero los supuestos." }, "step": "day" } ],
-    "parts": ["app", "lb", "client"], "lessons": ["busy-servers", "bigger-or-more", "how-to-design"], "topics": []
+    "parts": ["app", "lb", "client"], "lessons": ["busy-servers", "bigger-or-more", "how-to-design"]
   },
   "quiz": [
     { "q": { "en": "An app gets 10 million requests a day. About how many a second should it handle in the busiest hour?", "es": "Una aplicación recibe 10 millones de peticiones al día. ¿Cuántas por segundo debe aguantar, más o menos, en la hora más llena?" },

@@ -23,8 +23,7 @@
     "bad": [{"en":"Making up for too few workers every day","es":"Tapar que cada día faltan manos"},{"en":"Work that must not be refused, such as an alarm","es":"Lo que no se puede rechazar, como una alarma"}],
     "watch": [{"t":{"en":"A line that grows with 0 errors. Measure how long its oldest item has waited.","es":"Una fila que crece con 0 errores. Mide cuánto lleva esperando lo más viejo."},"step":"later"},{"t":{"en":"Callers who take a no as an invitation to try again at once.","es":"Clientes que ante un no vuelven a probar al instante."},"step":"door"}],
     "parts": ["queue","worker","app"],
-    "lessons": ["queues","rate-limiting","autoscaling"],
-    "topics": ["queue-ring-buffer"]
+    "lessons": ["queues","rate-limiting","autoscaling"]
   },
   "quiz": [
     {"q":{"en":"The line gets longer every minute, and there are no errors. How is the system doing?","es":"La fila crece cada minuto y no hay errores. ¿Cómo va el sistema?"},"o":[{"en":"Well: nothing is lost and nothing fails","es":"Bien: nada se pierde y nada falla"},{"en":"Badly: every new job waits longer","es":"Mal: cada trabajo nuevo espera más"},{"en":"Nobody can know before an error appears","es":"No se sabe hasta que salga un error"}],"a":1,"why":{"en":"A growing line is a failure that has not been reported yet.","es":"Una fila que crece es un fallo que aún nadie ha anunciado."}},

@@ -7,7 +7,7 @@
     "share2": { "sum": "least.s2.rps / least.rps", "as": "pct" },
     "share3": { "sum": "least.s3.rps / least.rps", "as": "pct" }
   },
-  "given": { "95": "the name p95" },
+  "given": { "5": "the slowest 5 of a hundred" },
   "steps": [
     { "id": "equal", "scene": "equal",
       "title": { "en": "One door, three servers", "es": "Una puerta, tres servidores" },
@@ -25,7 +25,7 @@
       "body": { "en": "The balancer needs another rule. It cannot see the backup. It only knows which requests it handed out and which answers came back. Who should get the next one?", "es": "El balanceador necesita otra regla. No ve la copia de seguridad. Solo sabe qué peticiones repartió y qué respuestas volvieron. ¿A quién le da la siguiente?" },
       "short": { "en": "another rule", "es": "otra regla" },
       "predict": { "options": [ { "en": "A server picked at random", "es": "A un servidor al azar" }, { "en": "The one that got the fewest so far", "es": "Al que menos ha recibido hasta ahora" }, { "en": "The one with the fewest still open", "es": "Al que menos tiene sin responder" } ], "answer": 2,
-        "after": { "en": "Whoever has the fewest open requests is the most free. The line is gone, and p95 falls from {turns.p95} to {least.p95}.", "es": "Quien menos peticiones abiertas tiene es quien está más libre. La fila desaparece, y p95 baja de {turns.p95} a {least.p95}." } },
+        "after": { "en": "Whoever has the fewest open requests is the most free. The line is gone, and the wait of the slowest 5% falls from {turns.p95} to {least.p95}.", "es": "Quien menos peticiones abiertas tiene es quien está más libre. La fila desaparece, y la espera del 5% más lento baja de {turns.p95} a {least.p95}." } },
       "metrics": ["least.p50 ok", "least.p95 ok", "least.errors ok"] },
     { "id": "share", "scene": "share",
       "title": { "en": "The slow one still helps", "es": "El lento también ayuda" },
@@ -54,15 +54,15 @@
     "scene": "least",
     "idea": { "en": "One address in front, many servers behind. Give the next request to the one with the fewest still open.", "es": "Una dirección delante, muchos servidores detrás. La próxima petición, para quien menos tiene sin responder." }, "ideaStep": "least",
     "numbers": [
-      { "n": "turns.p95", "t": { "en": "p95 here, taking turns", "es": "p95 aquí, por turnos" }, "step": "slow" },
-      { "n": "least.p95", "t": { "en": "p95 for the same crowd, least busy first", "es": "p95 con la misma gente, primero el más libre" }, "step": "least" },
+      { "n": "turns.p95", "t": { "en": "Slowest 5% here, taking turns", "es": "El 5% más lento aquí, por turnos" }, "step": "slow" },
+      { "n": "least.p95", "t": { "en": "The same crowd, least busy first", "es": "La misma gente, primero el más libre" }, "step": "least" },
       { "n": "deadleast.window.errors", "t": { "en": "Errors here until a dead server is noticed", "es": "Errores aquí hasta notar un servidor caído" }, "step": "trap" }
     ],
     "goodTitle": { "en": "Least busy when", "es": "Al más libre si" }, "badTitle": { "en": "Turns are enough when", "es": "Bastan turnos si" },
     "good": [ { "en": "Some requests take much longer than others", "es": "Unas peticiones tardan mucho más que otras" }, { "en": "Servers differ, or slow down now and then", "es": "Los servidores son distintos o a ratos van lentos" }, { "en": "Connections stay open for hours", "es": "Las conexiones siguen abiertas horas" } ],
     "bad": [ { "en": "All servers are equal and stay so", "es": "Todos los servidores son iguales y no cambian" }, { "en": "Every request is short and alike", "es": "Todas las peticiones son cortas y parecidas" } ],
     "watch": [ { "t": { "en": "A server that fails fast looks idle and attracts everybody.", "es": "Un servidor que falla rápido parece libre y atrae a todo el mundo." }, "step": "trap" }, { "t": { "en": "A single balancer is one more part that can take everything down.", "es": "Un solo balanceador es otra pieza que puede tumbarlo todo." }, "step": "door" } ],
-    "parts": ["lb", "app", "gateway"], "lessons": ["stateless-servers", "spare-parts"], "topics": []
+    "parts": ["lb", "app", "gateway"], "lessons": ["stateless-servers", "spare-parts"]
   },
   "quiz": [
     { "q": { "en": "Three servers take turns. One becomes much slower. Which patients notice?", "es": "Tres servidores van por turnos. Uno se vuelve mucho más lento. ¿Quién lo nota?" },

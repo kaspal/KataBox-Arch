@@ -26,8 +26,7 @@
     "bad": [{"en":"One number for all kinds of requests","es":"Un solo número para todo tipo de petición"},{"en":"Logs that stay on the machine that just died","es":"Logs que se quedan en la máquina que murió"}],
     "watch": [{"t":{"en":"Secrets in logs. Decide what may be written, not what may not.","es":"Secretos en los logs. Decide qué se puede escribir, no qué no."},"step":"tag"},{"t":{"en":"Averages that hide the one group that suffers.","es":"Promedios que esconden al único grupo que sufre."},"step":"split"}],
     "parts": ["metrics","logs","tracing"],
-    "lessons": ["waits-and-tails","circuit-breakers"],
-    "topics": []
+    "lessons": ["waits-and-tails","circuit-breakers"]
   },
   "quiz": [
     {"q":{"en":"Only people who pay complain. The typical wait of the whole site is as always. What do you do?","es":"Solo se quejan quienes pagan. La espera típica de la web es la de siempre. ¿Qué haces?"},"o":[{"en":"Tell them that the site is fine","es":"Decirles que la web va bien"},{"en":"Add servers for everybody","es":"Poner más servidores para todos"},{"en":"Look at payments on their own","es":"Mirar los pagos por separado"}],"a":2,"why":{"en":"A small group disappears in the number of all. On its own it can be seen.","es":"Un grupo pequeño desaparece en el número de todos. Por separado se ve."}},

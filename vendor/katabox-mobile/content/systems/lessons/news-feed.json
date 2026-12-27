@@ -65,7 +65,7 @@
     "good": [ { "en": "For each post there are many visits", "es": "Hay muchas visitas por cada publicación" }, { "en": "A post may arrive a second later", "es": "Lo publicado puede llegar un segundo después" } ],
     "bad": [ { "en": "Everyone sees the same list: keep one copy", "es": "Todos ven la misma lista: basta una copia" }, { "en": "Most people open it once a month", "es": "Casi todos entran una vez al mes" } ],
     "watch": [ { "t": { "en": "One famous account can delay everybody's posts.", "es": "Una cuenta famosa puede retrasar lo de todos." }, "step": "star" }, { "t": { "en": "Authors look for their own post first.", "es": "Quien publica busca primero lo suyo." }, "step": "own" }, { "t": { "en": "Shelves are copies. Keep the posts somewhere safe.", "es": "Los estantes son copias. Guarda lo publicado en un lugar seguro." }, "step": "wiped" } ],
-    "parts": ["cache", "queue", "worker", "cdn"], "lessons": ["push-or-pull", "caching", "queues", "closer-to-people"], "topics": ["merge-sort"]
+    "parts": ["cache", "queue", "worker", "cdn"], "lessons": ["push-or-pull", "caching", "queues", "closer-to-people"]
   },
   "quiz": [
     { "q": { "en": "Hugo follows 5 stars and 195 quiet people. What happens when he opens the app?", "es": "Hugo sigue a 5 famosos y a 195 personas tranquilas. ¿Qué pasa al abrir la app?" },

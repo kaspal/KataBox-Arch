@@ -60,7 +60,7 @@
         }
       },
       "tip": {"en":"There is a time limit: European law gives about a month.","es":"Hay un plazo: la ley europea da más o menos un mes."},
-      "metrics": [{"label":{"en":"Places emptied","es":"Sitios vaciados"},"text":{"en":"11 of 11","es":"11 de 11"},"source":"counted on screen","tone":"ok"}]
+      "metrics": [{"label":{"en":"Places done","es":"Sitios listos"},"text":{"en":"11 of 11","es":"11 de 11"},"source":"counted on screen","tone":"ok"}]
     },
     {
       "id": "lake",
@@ -79,8 +79,8 @@
       "scene": "key",
       "title": {"en":"Throw away the key","es":"Tirar la clave"},
       "body": {
-        "en": "Nobody edits a backup: it is sealed. But if Ruth's data was locked with a key of her own, it is enough to destroy the key. What remains in the backup cannot be read by anyone.",
-        "es": "Una copia de respaldo no se toca: está sellada. Pero si los datos de Ruth se cerraron con una clave solo suya, basta destruirla. Lo que queda en la copia ya no lo puede leer nadie."
+        "en": "For the backup, the job was different. Nobody edits a backup: it is sealed. But Ruth's data in it was locked with a key of her own. The helper destroyed that key, and nobody can read what remains.",
+        "es": "Con la copia de respaldo, la tarea fue distinta. Una copia no se toca: está sellada. Pero los datos de Ruth iban cerrados con una clave solo suya. El ayudante la destruyó, y ya nadie puede leerlos."
       },
       "tip": {"en":"Without such keys, let backups expire, for example after 30 days.","es":"Sin esas claves, deja que las copias caduquen, por ejemplo a los 30 días."},
       "short": {"en":"the sealed backup","es":"la copia sellada"}
@@ -90,8 +90,8 @@
       "scene": "back",
       "title": {"en":"The day Ruth comes back","es":"El día que Ruth vuelve"},
       "body": {
-        "en": "A disk breaks, and the team brings back the members from last week's backup. Ruth is among them. So a short list of who has left is kept apart, and is worked through after each restore.",
-        "es": "Se rompe un disco, y el equipo recupera a los socios de la copia de hace una semana. Ruth está entre ellos. Por eso se guarda aparte una lista breve de quién se fue, y se repasa cada vez."
+        "en": "A disk breaks, and the members come back from an old backup without such keys. Ruth is among them. So a short list of who has left is kept apart, and is worked through after each restore.",
+        "es": "Se rompe un disco, y el equipo recupera a los socios de una copia antigua, sin esas claves. Ruth está entre ellos. Por eso se guarda aparte una lista breve de quién se fue, y se repasa cada vez."
       },
       "tip": {"en":"That list needs only member numbers, no names.","es":"A esa lista le bastan números de socio, sin nombres."},
       "short": {"en":"a disk breaks","es":"se rompe un disco"}

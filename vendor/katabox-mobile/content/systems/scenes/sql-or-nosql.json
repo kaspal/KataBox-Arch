@@ -26,7 +26,7 @@
     "count": { "show": ["app", "d1", "d2", "d3"],
       "flows": [{ "trip": ["app", "d1", "app", "d2", "app", "d3", "app"], "stay": { "d1": 0.6, "d2": 0.6, "d3": 0.6, "app": 0.2 } }],
       "calls": [{ "at": "d1", "t": { "en": "1 lemon", "es": "1 de limón" }, "c": "note" }, { "at": "d2", "t": { "en": "2 lemon", "es": "2 de limón" }, "c": "note" }, { "at": "d3", "t": { "en": "no lemon", "es": "sin limón" }, "c": "note" }] },
-    "rush": { "show": ["app", "db"], "parts": { "db": "hot" }, "flows": ["app-db 8000 ask", "app-db 2500 fail"], "queues": { "db": 12 },
+    "rush": { "show": ["app", "db"], "parts": { "db": "hot" }, "flows": ["app-db 5310 slow", "app-db 2690 fail"], "queues": { "db": 12 },
       "calls": [{ "at": "db", "t": { "en": "{one.db.busy} busy", "es": "{one.db.busy} ocupada" }, "c": "bad" }] },
     "spread": { "show": ["app", "d1", "d2", "d3"], "parts": { "d1": { "gl": "key", "name": { "en": "Machine 1", "es": "Máquina 1" } }, "d2": { "gl": "key", "name": { "en": "Machine 2", "es": "Máquina 2" } }, "d3": { "gl": "key", "name": { "en": "Machine 3", "es": "Máquina 3" } } },
       "flows": ["app-d1 2667", "app-d2 2667", "app-d3 2667"],

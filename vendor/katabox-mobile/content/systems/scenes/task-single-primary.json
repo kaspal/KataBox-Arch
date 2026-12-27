@@ -193,9 +193,11 @@
     "cache": "new"
    },
    "flows": [
-    "users-lb 2000 fail",
-    "lb-app 2000",
-    "app-db 200 fail",
+    "users-lb 1550",
+    "users-lb 450 fail",
+    "lb-app 1550",
+    "lb-app 450 fail",
+    "app-db 450 fail",
     "app-cache 1550"
    ],
    "calls": [

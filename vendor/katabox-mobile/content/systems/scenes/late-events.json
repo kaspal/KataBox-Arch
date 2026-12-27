@@ -57,7 +57,7 @@
       "parts": {"phones":{"people":9},"tomas":{"mood":"hot","name":{"en":"Wrong clock","es":"Reloj malo"}},"a":{"items":6,"mood":"down"},"b":{"items":6,"mood":"down"},"c":{"items":2,"mood":"down"}},
       "wires": ["phones-sum","tomas-sum","sum-a dim","sum-b dim","sum-c"],
       "flows": ["phones-sum 2000 copy","tomas-sum 200 copy red","sum-c 1000 fail"],
-      "calls": [{"at":"tomas","t":{"en":"it is 10:40","es":"son las 10:40"},"c":"bad"},{"at":"c","t":{"en":"closed too early","es":"cerrada antes"},"c":"bad"}]
+      "calls": [{"at":"tomas","t":{"en":"it is 10:40","es":"son las 10:40"},"c":"bad"},{"at":"c","t":{"en":"closed too early","es":"cerrada muy pronto"},"c":"bad"}]
     },
     "aside": {
       "show": ["phones","tomas","sum","a","b","c","aside"],

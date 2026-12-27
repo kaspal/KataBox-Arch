@@ -68,9 +68,6 @@
    ]
   },
   "found": {
-   "parts": {
-    "app": "hot"
-   },
    "flows": [
     "users-lb 150",
     "lb-app 150",
@@ -84,7 +81,7 @@
       "en": "paid to wait",
       "es": "cobran por esperar"
      },
-     "c": "bad"
+     "c": "warn"
     }
    ]
   },
@@ -122,9 +119,6 @@
     "app",
     "db"
    ],
-   "parts": {
-    "app": "hot"
-   },
    "flows": [
     "users-lb 150",
     "lb-app 150",
@@ -137,7 +131,7 @@
       "en": "still 16",
       "es": "siguen los 16"
      },
-     "c": "bad"
+     "c": "warn"
     },
     {
      "at": "db",

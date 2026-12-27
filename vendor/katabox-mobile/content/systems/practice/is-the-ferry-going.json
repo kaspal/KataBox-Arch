@@ -132,7 +132,7 @@
     "es": "Una copia de la base de la tienda"
    },
    "scene": "copy",
-   "verdict": "helps",
+   "verdict": "same",
    "metrics": [
     {
      "label": {

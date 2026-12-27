@@ -14,7 +14,8 @@
   "8": "balancer, 2 servers, 3 databases, stream, adder",
   "12": "adders in the run s5",
   "20": "times the looks when the market closes, as in the run close4; also million payments a day at the last size, 10 million people x 2",
-  "27": "balancer, 4 servers, 3 databases for each of 3 parts, stream, 12 adders"
+  "27": "balancer, 4 servers, 3 databases for each of 3 parts, stream, 12 adders",
+  "30": "seconds until the copy takes over: failover_s of a SQL database in Arch's registry"
  },
  "notes": "The simulator did not report a lost payment without the second confirmation (the gap is a blink), so the text gives the reason for it in words and no number.",
  "sizes": [
@@ -66,7 +67,22 @@
      "from": "s1.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "b",
+    "calm": {
+     "en": "One payment, one line, one look at the total. Then the machine waits for the next customer.",
+     "es": "Un pago, una línea, un vistazo al total. Luego la máquina espera al siguiente cliente."
+    },
+    "rush": {
+     "en": "There is a queue at the cheese stall, but none in the machine. A few more lines are nothing to it.",
+     "es": "Hay cola en el puesto de quesos, pero no en la máquina. Unas líneas más no son nada para ella."
+    },
+    "dead": {
+     "en": "Lena has the cheese in her hand and cannot pay. All earlier lines are on the dead machine as well.",
+     "es": "Lena tiene el queso en la mano y no puede pagar. Las líneas anteriores también están en esa máquina."
+    }
+   }
   },
   {
    "at": "10K",
@@ -116,7 +132,22 @@
      "tone": "note"
     }
    ],
-   "why": "One machine is under 1% busy. The reason is that a payment sent twice must count once, which a database with unique payment numbers makes sure of."
+   "why": "One machine is under 1% busy. The reason is that a payment sent twice must count once, which a database with unique payment numbers makes sure of.",
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "The database checks each payment number and writes one line. It could take far more of them.",
+     "es": "La base de datos mira cada número de pago y apunta una línea. Podría con muchísimas más."
+    },
+    "rush": {
+     "en": "The market fills up, and every payment goes through. Server and database hardly look up.",
+     "es": "El mercado se llena y pasan todos los pagos. El servidor y la base de datos ni levantan la vista."
+    },
+    "dead": {
+     "en": "No payment goes through, and no stall sees its total. This time pressing again does not help.",
+     "es": "No pasa ningún pago y ningún puesto ve su total. Esta vez, pulsar de nuevo no sirve."
+    }
+   }
   },
   {
    "at": "100K",
@@ -126,8 +157,8 @@
     "es": "«Pagado» debe durar"
    },
    "body": {
-    "en": "When the only database dies, {dead3.window.errors} of requests fail, and its lines are gone. Now there are three. The phone says “paid” only when two of them have the line. If one dies, others know it.",
-    "es": "Si muere la única base, falla el {dead3.window.errors} y sus líneas se pierden. Ahora hay tres. El móvil dice «pagado» solo cuando dos tienen la línea. Si muere una, otra la sabe."
+    "en": "When the only database dies, {broken3.window.errors} of requests fail, and its lines are gone. Now there are three. The phone says “paid” only when two of them have the line. If one dies, another still knows it.",
+    "es": "Si muere la única base, falla el {broken3.window.errors} y sus líneas se pierden. Ahora hay tres. El móvil dice «pagado» solo cuando dos tienen la línea. Si muere una, otra la sabe."
    },
    "tip": {
     "en": "With only two, one broken database would stop all payments: nobody is left to confirm.",
@@ -166,7 +197,34 @@
      "tone": "note"
     }
    ],
-   "why": "The old design holds the traffic. It fails for good when its database dies (run dead3); with three the payments go on (kept3)."
+   "why": "The old design holds the traffic. It fails for good when its database dies (run broken3); with three the payments go on (kept3).",
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "“Paid” appears after about {s3.pay.p50}. By then two databases have the line.",
+     "es": "«Pagado» aparece en unos {s3.pay.p50}. Para entonces, dos bases ya tienen la línea."
+    },
+    "rush": {
+     "en": "Lena pays as fast as on a quiet morning. Waiting for the second database costs no more in a crowd.",
+     "es": "Lena paga tan rápido como una mañana tranquila. Esperar a la segunda base no cuesta más con gente."
+    },
+    "dead": {
+     "en": "The stalls still see their totals, from a copy. Nobody can pay for 30 seconds, until one takes over.",
+     "es": "Los puestos aún ven su total, gracias a una copia. Pagar falla 30 segundos, hasta que una toma el mando."
+    },
+    "ways": {
+     "b-copy": [
+      [
+       9,
+       3.6
+      ],
+      [
+       9,
+       -0.7
+      ]
+     ]
+    }
+   }
   },
   {
    "at": "1M",
@@ -176,8 +234,8 @@
     "es": "Hora de cerrar: ¿cuánto he ganado?"
    },
    "body": {
-    "en": "At two o'clock all stalls look 20 times as often, and {close4.errors} of requests fail: each look adds up the lines again. Now an adder follows the lines and keeps a total for each stall.",
-    "es": "A las dos todos los puestos miran 20 veces más, y falla el {close4.errors}: cada mirada vuelve a sumar las líneas. Ahora un sumador sigue las líneas y lleva un total por puesto."
+    "en": "At two o'clock all stalls look 20 times as often, and {close4.errors} of requests fail: each look adds up the lines again. Now an adder keeps a total for each stall, in a rented database.",
+    "es": "A las dos todos los puestos miran 20 veces más, y falla el {close4.errors}: cada mirada vuelve a sumar las líneas. Ahora un sumador lleva el total de cada puesto en una base alquilada."
    },
    "tip": {
     "en": "The lines are the truth, the totals only a summary. If they differ, add up the lines again.",
@@ -197,8 +255,8 @@
     },
     {
      "label": {
-      "en": "Machines",
-      "es": "Máquinas"
+      "en": "Own machines",
+      "es": "Máquinas propias"
      },
      "tone": "note",
      "text": {
@@ -216,7 +274,37 @@
      "tone": "note"
     }
    ],
-   "why": "In the morning the old design holds. It fails when the market closes and all stalls look at their totals (run close4); the new one does not (kept4)."
+   "why": "In the morning the old design holds. It fails when the market closes and all stalls look at their totals (run close4); the new one does not (kept4).",
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "Lena pays, and about {s4.pay.p50} later it is in the stall’s total. The adder follows with ease.",
+     "es": "Lena paga y, unos {s4.pay.p50} después, ya está en el total del puesto. El sumador va sobrado."
+    },
+    "rush": {
+     "en": "Every payment goes through. But one adder is too slow now: some reach the total after {rush4.pay.p95}.",
+     "es": "Pasan todos los pagos. Pero un solo sumador ya no da abasto: alguno tarda {rush4.pay.p95} en sumarse."
+    },
+    "dead": {
+     "en": "The cheese stall still sees its total, but it stops growing: nobody can pay for 30 seconds.",
+     "es": "El puesto de quesos aún ve su total, pero ya no crece: durante 30 segundos nadie puede pagar."
+    },
+    "ways": {
+     "b-copy": [
+      [
+       9,
+       3.6
+      ],
+      [
+       9,
+       -0.7
+      ]
+     ]
+    },
+    "hush": [
+     "changes"
+    ]
+   }
   },
   {
    "at": "10M",
@@ -247,8 +335,8 @@
     },
     {
      "label": {
-      "en": "Machines",
-      "es": "Máquinas"
+      "en": "Own machines",
+      "es": "Máquinas propias"
      },
      "tone": "note",
      "text": {
@@ -265,9 +353,50 @@
      "from": "s5.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "Twelve adders share the new lines, and none is even half busy. So the totals are fresh.",
+     "es": "Doce sumadores se reparten las líneas nuevas, y a todos les sobra tiempo. Los totales van al día."
+    },
+    "rush": {
+     "en": "Everybody can pay. But {rush5.look.errors} of the looks at a total fail, and some payments are added {rush5.pay.p95} late.",
+     "es": "Todos pueden pagar. Pero falla el {rush5.look.errors} de las consultas del total, y algún pago se suma {rush5.pay.p95} tarde."
+    },
+    "dead": {
+     "en": "Stalls can read their totals, but no coin is added. All three parts need 30 seconds to go on with a copy.",
+     "es": "Los totales se ven, pero no entra ni una moneda. Las tres partes tardan 30 segundos en seguir con una copia."
+    },
+    "ways": {
+     "b-copy": [
+      [
+       9,
+       3.6
+      ],
+      [
+       9,
+       -0.7
+      ]
+     ]
+    },
+    "hush": [
+     "changes"
+    ]
+   }
   }
  ],
+ "storm": {
+  "wait": "pay",
+  "waitLabel": {
+   "en": "Paid and added",
+   "es": "Pagado y sumado"
+  },
+  "fails": {
+   "users": "pay",
+   "stalls": "look"
+  }
+ },
  "links": {
   "lessons": [
    "moving-money",

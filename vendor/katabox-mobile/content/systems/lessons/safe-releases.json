@@ -64,7 +64,7 @@
     "good": [ { "en": "Know how to go back, and try it", "es": "Saber volver atrás, y haberlo probado" }, { "en": "Decide which numbers would stop it", "es": "Decidir qué números la frenarían" }, { "en": "Send settings in steps too", "es": "Enviar también los ajustes por etapas" } ],
     "bad": [ { "en": "Tests that passed", "es": "Unas pruebas superadas" }, { "en": "An average that looks fine", "es": "Un promedio que parece bueno" } ],
     "watch": [ { "t": { "en": "One server with few visitors shows a rare mistake late. Give it time.", "es": "Un servidor con pocas visitas tarda en mostrar un error raro. Dale tiempo." }, "step": "auto" }, { "t": { "en": "Old and new must read each other's data.", "es": "Lo viejo y lo nuevo deben poder leer los datos del otro." }, "step": "both" } ],
-    "parts": ["config", "app", "lb", "metrics"], "lessons": ["changing-a-live-database", "waits-and-tails"], "topics": []
+    "parts": ["config", "app", "lb", "metrics"], "lessons": ["changing-a-live-database", "waits-and-tails"]
   },
   "quiz": [
     { "q": { "en": "The first server has the new version, and the total error rate has hardly moved. Is it fine?", "es": "El primer servidor ya tiene la versión nueva y el total de errores apenas ha cambiado. ¿Va bien?" },

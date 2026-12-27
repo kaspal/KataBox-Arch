@@ -4,7 +4,7 @@
     "app": { "kind": "app", "at": [3.7, 0], "name": { "en": "8 servers", "es": "8 servidores" } },
     "cache": { "kind": "cache", "at": [3.7, 3.7] },
     "hot": { "kind": "nosql", "at": [7.4, 0], "name": { "en": "Piece with “Luna”", "es": "Trozo con «Luna»" } },
-    "rest": { "kind": "nosql", "at": [7.4, 3.7], "name": { "en": "3 other pieces", "es": "Otros 3 trozos" } }
+    "rest": { "kind": "nosql", "at": [7.4, 3.7], "name": { "en": "3 others", "es": "Otros 3" } }
   },
   "wires": { "readers-app": [], "app-cache": [], "app-hot": [], "app-rest": [[5.5, 0], [5.5, 3.7]] },
   "states": {
@@ -21,7 +21,7 @@
     },
     "pieces": {
       "show": ["readers", "app", "hot", "rest"],
-      "parts": { "readers": { "people": 9 }, "hot": "hot", "rest": { "mood": "new", "name": { "en": "7 other pieces", "es": "Otros 7 trozos" } } },
+      "parts": { "readers": { "people": 9 }, "hot": "hot", "rest": { "mood": "new", "name": { "en": "7 others", "es": "Otros 7" } } },
       "flows": ["readers-app 30000", "app-hot 8600", "app-hot 5400 fail", "app-rest 16000"], "queues": { "hot": 9 },
       "calls": [{ "at": "hot", "t": { "en": "“Luna” is whole", "es": "«Luna» va entera" }, "c": "bad" }]
     },

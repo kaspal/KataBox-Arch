@@ -57,7 +57,7 @@
     "good": [ { "en": "More changes than one machine can take", "es": "Más cambios de los que aguanta una máquina" }, { "en": "Questions about one person at a time", "es": "Preguntas sobre una persona cada vez" } ],
     "bad": [ { "en": "A busy database that still lacks an index", "es": "Una base llena a la que le falta un índice" }, { "en": "Reports that join everybody's data", "es": "Informes que cruzan los datos de todos" }, { "en": "One popular item that everyone reads", "es": "Una sola cosa popular que todos leen" } ],
     "watch": [ { "t": { "en": "One piece at its limit behind a calm average.", "es": "Un trozo al límite detrás de una media tranquila." }, "step": "star" }, { "t": { "en": "Adding a piece later: a lot of data has to move house.", "es": "Añadir un trozo después: muchos datos tienen que mudarse." }, "step": "eight" } ],
-    "parts": ["sql", "nosql", "cache"], "lessons": ["consistent-hashing", "replicas", "caching"], "topics": []
+    "parts": ["sql", "nosql", "cache"], "lessons": ["consistent-hashing", "replicas", "caching"]
   },
   "quiz": [
     { "q": { "en": "A diary app keeps each day's entries in its own database. What happens today?", "es": "Una app de diarios guarda cada día en su propia base de datos. ¿Qué pasa hoy?" },

@@ -18,7 +18,7 @@
       "metrics": ["large.cost bad", "large.p50 ok", "large.errors ok"] },
     { "id": "money", "scene": "money",
       "title": { "en": "Put a price on every part", "es": "Pon precio a cada pieza" },
-      "body": { "en": "Start with the largest number. The servers take {share} of the money. Then come the 5 databases, and last a cache with far more memory than bus times can fill.", "es": "Empieza por el número más grande. Los servidores se llevan el {share} del dinero. Después van las 5 bases de datos y, al final, una caché con mucha más memoria de la que llenan los horarios." },
+      "body": { "en": "Start with the largest number. The servers take {share} of the money. Then come the 5 databases, a cache with far more memory than bus times can fill, and {large.lb.cost} for the balancer.", "es": "Empieza por el número más grande. Los servidores se llevan el {share} del dinero. Luego van las 5 bases de datos, una caché con más memoria de la que llenan los horarios, y {large.lb.cost} del balanceador." },
       "tip": { "en": "People's hours are not on this bill. Every part also needs somebody to look after it.", "es": "Las horas de la gente no salen aquí. Cada pieza necesita también a alguien que la cuide." },
       "short": { "en": "read the bill", "es": "leer la factura" } },
     { "id": "idle", "scene": "idle",
@@ -63,7 +63,7 @@
     "good": [ { "en": "A second one of each part you cannot lose", "es": "Un repuesto de cada pieza imprescindible" }, { "en": "Some room above the busiest hour", "es": "Algo de margen sobre la hora punta" }, { "en": "A cache that keeps the database calm", "es": "Una caché que alivia la base de datos" } ],
     "bad": [ { "en": "Machines for a crowd that never came", "es": "Máquinas para un gentío que nunca llegó" }, { "en": "Memory that stays empty", "es": "Memoria que se queda vacía" } ],
     "watch": [ { "t": { "en": "More servers do not make an unhurried answer faster.", "es": "Más servidores no aceleran una respuesta que ya no hace fila." }, "step": "small" }, { "t": { "en": "A cheap part may carry the whole system. Test before you remove it.", "es": "Una pieza barata puede sostener todo el sistema. Prueba antes de quitarla." }, "step": "bare" }, { "t": { "en": "A low bill with no spare is a bet that nothing breaks.", "es": "Una factura baja sin repuesto es apostar a que nada falla." }, "step": "alone" } ],
-    "parts": ["app", "sql", "cache", "lb"], "lessons": ["bigger-or-more", "autoscaling", "spare-parts"], "topics": []
+    "parts": ["app", "sql", "cache", "lb"], "lessons": ["bigger-or-more", "autoscaling", "spare-parts"]
   },
   "quiz": [
     { "q": { "en": "A shop runs 12 servers at 4% busy, and pages take 200 ms. Will 24 servers make them faster?", "es": "Una tienda tiene 12 servidores al 4%, y sus páginas tardan 200 ms. ¿Irán más rápido con 24?" },

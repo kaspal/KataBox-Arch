@@ -120,3 +120,68 @@ The id is the kind. `what` (110, one line), `chip` (a product everybody knows, o
 ### Which one?
 
 `open` (the scene before an answer), `start`, `questions`: `{ id: { q (90), hint? (120), options: [{ t (60), to }] } }` with 2 or 3 options that lead to a question or an end, `ends`: `{ id: { title (38), scene, parts, because: [110, 2 or 3], price (150) } }`. One of the ends may be "neither". No way has more than four questions.
+
+## Break it (blueprints)
+
+Every size of a blueprint has a `storm`:
+
+```json
+"storm": {
+  "part": "db",
+  "calm": { "en": "…", "es": "…" },
+  "rush": { "en": "…", "es": "…" },
+  "dead": { "en": "…", "es": "…" }
+}
+```
+
+- `part`: the part **of the scene** that stops, the same one that `dead<n>` kills in the runs. Runs and scenes sometimes use other ids: `"map": { "<id in the run>": "<id in the scene>" }`.
+- The runs `rush1`…`rush5` (×4 traffic from 20 s for 15 s) and `dead1`…`dead5` (the part stops at 20 s) last 60 s; where fewer than 50 requests would come in a minute they last longer in the same proportions. Do not change them.
+- The pictures, the callouts and the cards follow from the runs (`scripts/lib/storm.mjs`). Optional, only where a picture needs it: `ways` (`"a-copy": [[x, y]]`, the way to the copy that goes on), `clients` (who comes four times as often), `hush` (names left out for want of room), `stops` (own words for the button, 16 characters).
+- Beside `sizes`, a common `"storm": { "wait": "<request type>", "waitLabel": { … }, "map": { … } }`: whose slowest 5% the card shows, when the whole run mixes in something else (open lines, data that is worked on later).
+- `calm`, `rush`, `dead`: at most 110 characters, written by hand. What happens to people first, then why. Numbers only as `{rush3.errors}`.
+- A copy of a SQL or time series database takes over after 30 seconds (Arch's `failover_s`): reading goes on at once, saving fails for those 30 seconds.
+- If a storm disproves the size's own `title`, `body` or `tip`, correct that text and never the run.
+
+
+### Two designs in one storm
+
+`content/systems/break/<id>.json` belongs to the lesson of the same id. Its runs are `a_calm`, `a_rush`, `a_dead` and `b_…`, its scene lies in `scenes/break-<id>.json`.
+
+- `designs`: exactly two, `{ name, scene, watch, map?, states? }`. `watch` is the part whose load the third card shows in both designs. `states: { rush, dead }` names drawn states where the picture from the numbers does not fit.
+- `storm`: `{ part, stops?, note?, full?, clients?, hush?, calm, rush, dead }`, one sentence for both designs together. Both runs get the same traffic and the same accident; the check compares them.
+- `note` says how the runs were made when it is not the usual minute.
+
+Optional in every storm: `fails` (`{ "<client or wire>": "<request type>" }`: whose errors are drawn on this line; `"none"` for a line that keeps working), `idle` (flows that end with the dead part), `steady` (lines that carry no more in the rush, such as one bundle every 2 s), `crowd` (the name of one person who has become many), `full` (own words for "turning away").
+
+## Tap a word
+
+`content/systems/words.json` holds the technical words that our texts use, 100 to 140 of them.
+
+```json
+{ "id": "ttl", "name": { "en": "TTL", "es": "TTL" }, "forms": { "en": [], "es": [] }, "long": { … },
+  "text": { "en": "How long a copy is kept …", "es": "…" }, "see": ["caching", "part:cache"] }
+```
+
+- `text` 130 characters, `name` 30, `long` 75 (in Spanish the English words first where the letters come from them). `see`: lessons by id and cards as `part:<kind>`, the best explanation first; *More* opens the first one that is not the open page.
+- `forms`: every other form to look for, plurals too. A form with an article ("a hit") keeps the verb out; the line goes under the word alone. A form with a capital is found only with it.
+- `basic`: plain words such as "server": at most one a page, and only in lessons. `only` and `not` name items where the word has this sense or another one. `told`: a pattern of sentences that explain it already. `bare`: the name alone is not looked for.
+- The marks are made while the content is built (`scripts/lib/words.mjs`): at most four a page, each word once in a lesson, a card or a size of a blueprint, only where both languages have it in the same text, never where the sentence explains it.
+- A lesson without a mark stands in `unmarked` with the reason. `pnpm systems:check` looks at all of this.
+
+## Follow one request
+
+`content/systems/follow/<id>.json` belongs to the lesson of the same id, its scene is `scenes/follow-<id>.json` with one state and large parts about 4.6 apart.
+
+```json
+"blueprint": "chat",
+"note": { "en": "Where the phone stands", "es": "…" },
+"tours": [{ "name": { … }, "scene": "it", "legs": [
+  { "from": "app", "to": "db", "title": { … }, "text": { … }, "road": "day.hops.app_db.net", "stop": "day.hops.app_db.at", "back": true }
+] }]
+```
+
+- The run has `"hops": true`. Then `<run>.hops.<from>_<to>.net` is the time on the wire and `.at` the time at the part behind it, both on average, in milliseconds. With several request types the name begins with the type: `page_app_db`.
+- `road` and `stop` are sums over such values. A way outside the building is half of a round trip from Arch's figures (`num.rtt-cross-region / 2`), and `note` says which.
+- A leg ends where the next begins. 5 to 9 legs in one way; two ways (found and not found) have at most 11 together. `back` marks an answer: a green ring.
+- Title 26 characters, text 90, name of a way 18, note 130. The clock ends at the sum of the legs; nothing else is counted.
+- See it with `node scripts/systems.mjs show follow-<id>`; the page shows short stops longer than they last and says so.

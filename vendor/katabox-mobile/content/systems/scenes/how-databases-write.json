@@ -7,7 +7,7 @@
     "pb": { "kind": "sql", "at": [7, 3.6], "size": 0.75, "name": { "en": "Levels", "es": "Niveles" } },
     "pc": { "kind": "sql", "at": [7, 6.2], "size": 0.75, "name": { "en": "Ranking", "es": "Clasificación" } },
     "f1": { "kind": "sql", "gl": "notes", "at": [7, 1], "size": 0.75, "name": { "en": "Newest file", "es": "El nuevo" } },
-    "f2": { "kind": "sql", "gl": "notes", "at": [7, 3.6], "size": 0.75, "name": { "en": "Older file", "es": "Uno anterior" } },
+    "f2": { "kind": "sql", "gl": "notes", "at": [7, 3.6], "size": 0.75, "name": { "en": "Older file", "es": "El anterior" } },
     "f3": { "kind": "sql", "gl": "notes", "at": [7, 6.2], "size": 0.75, "name": { "en": "Oldest file", "es": "El más viejo" } },
     "big": { "kind": "sql", "gl": "notes", "at": [7, 3.6], "size": 1.05, "name": { "en": "One sorted file", "es": "Un solo archivo" } }
   },

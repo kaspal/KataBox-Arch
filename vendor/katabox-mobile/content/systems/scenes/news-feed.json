@@ -10,7 +10,7 @@
     "copier": { "kind": "worker", "at": [7.4, 7.4], "name": { "en": "Copiers", "es": "Copiadores" } },
     "shelf": { "kind": "cache", "gl": "cells", "at": [7.4, 3.7], "name": { "en": "Shelves", "es": "Estantes" } }
   },
-  "wires": { "olga-app": [[1.85, 7.4], [1.85, 3.7]], "readers-app": [], "star-app": [[1.85, 0], [1.85, 3.7]], "readers-photos": [], "app-db": [], "app-line": [], "line-copier": [], "copier-shelf": [], "app-shelf": [] },
+  "wires": { "olga-app": [[0, 5.55], [1.85, 5.55], [1.85, 3.7]], "readers-app": [], "star-app": [[1.85, 0], [1.85, 3.7]], "readers-photos": [], "app-db": [], "app-line": [], "line-copier": [], "copier-shelf": [], "app-shelf": [] },
   "states": {
     "winter": { "show": ["olga", "readers", "app", "db"], "wires": ["olga-app dim", "readers-app", "app-db"], "parts": { "olga": { "people": 1, "mood": "faint" }, "readers": { "people": 1, "name": { "en": "Hugo", "es": "Hugo" } }, "app": { "name": { "en": "One server", "es": "Un servidor" } } },
       "flows": [{ "trip": ["readers", "app", "db", "app", "readers"], "stay": { "db": 1.4, "app": 0.15 } }],

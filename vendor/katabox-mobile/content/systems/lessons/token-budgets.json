@@ -67,7 +67,7 @@
     "good": [ { "en": "Many teams or customers on one account", "es": "Muchos equipos o clientes en una cuenta" }, { "en": "Knowing who spent what", "es": "Saber quién gastó qué" } ],
     "bad": [ { "en": "A single app with a single owner", "es": "Una sola app con un solo dueño" }, { "en": "Shares so small that normal work is refused", "es": "Partes tan pequeñas que frenan lo normal" } ],
     "watch": [ { "t": { "en": "Question limits miss the long ones. Count what the bill counts.", "es": "Limitar preguntas no ve las largas. Cuenta lo que cuenta la factura." }, "step": "count" }, { "t": { "en": "Fixed shares refuse work while the account is half empty.", "es": "Las partes fijas rechazan trabajo con la cuenta medio vacía." }, "step": "august" } ],
-    "parts": ["gateway", "ratelimit", "infer", "queue"], "lessons": ["rate-limiting", "what-it-costs", "batch-or-stream"], "topics": [], "practice": ["no-rate-limiter"]
+    "parts": ["gateway", "ratelimit", "infer", "queue"], "lessons": ["rate-limiting", "what-it-costs", "batch-or-stream"], "practice": ["no-rate-limiter"]
   },
   "quiz": [
     { "q": { "en": "Two teams send ten questions each. Why can one cost fifty times as much?", "es": "Dos equipos mandan diez preguntas cada uno. ¿Por qué uno puede costar cincuenta veces más?" },

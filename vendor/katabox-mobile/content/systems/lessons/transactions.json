@@ -6,7 +6,7 @@
   "steps": [
     { "id": "look", "scene": "look",
       "title": { "en": "Both of them see a free seat", "es": "Ana y Leo la ven libre" },
-      "body": { "en": "It is the last good seat in the theatre. Ana and Leo open it at the same moment. The box office reads the row for each of them, and it says: free.", "es": "Es la última butaca buena del teatro. Ana y Leo la abren a la vez. La taquilla lee la fila para cada cual, y en las dos lecturas pone: libre." },
+      "body": { "en": "It is the last good seat in the theatre. Ana and Leo open it at the same moment. The box office reads the row for each of them, and it says: free.", "es": "Es la última butaca buena del teatro. Ana y Leo la abren a la vez. La taquilla lee la fila de la tabla para cada cual, y las dos veces pone: libre." },
       "short": { "en": "one good seat", "es": "una butaca" } },
     { "id": "twice", "scene": "twice",
       "title": { "en": "One seat, sold twice", "es": "Una butaca, vendida dos veces" },
@@ -16,7 +16,7 @@
       "metrics": [{ "label": { "en": "Clashing sales", "es": "Ventas en choque" }, "from": "race.conflicts", "tone": "bad" }, "race.p50 ok", { "label": { "en": "Database", "es": "Base de datos" }, "from": "race.db.busy", "tone": "ok" }] },
     { "id": "waits", "scene": "waits",
       "title": { "en": "Look and buy in one move", "es": "Mirar y comprar de una vez" },
-      "body": { "en": "Now a sale locks the row before it looks. Ana's came first, so Leo's has to wait. When the lock opens, it reads the row afresh: sold.", "es": "Ahora la venta cierra la fila antes de mirar. La de Ana llegó primero, así que la de Leo espera. Cuando se abre, vuelve a leer la fila: vendida." },
+      "body": { "en": "Now a sale locks the row before it looks. Ana's came first, so Leo's has to wait. When the lock opens, it reads the row afresh: sold.", "es": "Ahora la venta cierra la fila de la tabla antes de mirar. La de Ana llegó primero, así que la de Leo espera. Cuando se abre, vuelve a leer la fila: vendida." },
       "tip": { "en": "Or write with a condition: “sell it, if it is still free”. The numbers here come from that way.", "es": "También vale escribir con condición: «véndela si sigue libre». Los números de aquí salen de esa forma." },
       "short": { "en": "lock the row", "es": "cerrar la fila" },
       "metrics": [{ "label": { "en": "Clashing sales", "es": "Ventas en choque" }, "text": { "en": "0", "es": "0" }, "source": "the run safe reports no conflicts", "tone": "ok" }, "safe.p50 ok"] },
@@ -33,12 +33,12 @@
       "tip": { "en": "Finishing is called commit, undoing is called rollback.", "es": "Terminar se llama commit; deshacer, rollback." } },
     { "id": "long", "scene": "long",
       "title": { "en": "A lock makes a line", "es": "Un cierre hace esperar" },
-      "body": { "en": "Every sale also changes one shared row: seats left. Here it stays locked while the bank answers, 300 ms. With only 3 sales a second, people wait {long.p50}.", "es": "Cada venta cambia además una fila común: butacas libres. Aquí sigue cerrada mientras responde el banco, 300 ms. Con solo 3 ventas por segundo la gente espera {long.p50}." },
+      "body": { "en": "Every sale also changes one shared row: seats left. Here it stays locked while the bank answers, 300 ms. With only 3 sales a second, people wait {long.p50}.", "es": "Cada venta cambia además una fila común de la tabla: butacas libres. Aquí sigue cerrada mientras responde el banco, 300 ms. Con solo 3 ventas por segundo la gente espera {long.p50}." },
       "short": { "en": "the shared row", "es": "la fila común" },
       "metrics": ["long.p50 bad", "long.errors bad", { "label": { "en": "Row locked", "es": "Fila cerrada" }, "from": "long.db.busy", "tone": "bad" }] },
     { "id": "brief", "scene": "brief",
       "title": { "en": "Hold it for a moment only", "es": "Cerrar solo un instante" },
-      "body": { "en": "Now the box office asks the bank first, with nothing locked. Then it locks the row, writes and lets go, all in 5 ms. The line at the row is gone.", "es": "Ahora la taquilla pregunta antes al banco, sin cerrar nada. Luego cierra la fila, escribe y la suelta, todo en 5 ms. Ya nadie espera ante esa fila." },
+      "body": { "en": "Now the box office asks the bank first, with nothing locked. Then it locks the row, writes and lets go, all in 5 ms. The line at the row is gone.", "es": "Ahora la taquilla pregunta antes al banco, sin cerrar nada. Luego cierra la fila, escribe y la suelta, todo en 5 ms. Ya nadie espera a que se abra." },
       "tip": { "en": "If the seat is gone by then, the bank must be told to give the money back.", "es": "Si entonces ya no hay butaca, hay que pedir al banco que devuelva el dinero." },
       "short": { "en": "a shorter lock", "es": "cerrar menos rato" },
       "metrics": [{ "label": { "en": "Wait, bank aside", "es": "Sin el banco" }, "from": "brief.p50", "tone": "ok" }, "brief.errors ok", { "label": { "en": "Row locked", "es": "Fila cerrada" }, "from": "brief.db.busy", "tone": "ok" }] },
@@ -59,7 +59,7 @@
     "good": [ { "en": "Seats, stock and money", "es": "Butacas, existencias y dinero" }, { "en": "Several rows that must agree", "es": "Varias filas que deben cuadrar" } ],
     "bad": [ { "en": "Calls to other companies in the middle", "es": "Llamadas a otras empresas en medio" }, { "en": "Counting likes, where one more hardly matters", "es": "Contar «me gusta», donde uno más da igual" } ],
     "watch": [ { "t": { "en": "Reading first and writing later is a gap. Somebody will fit in it.", "es": "Entre leer y escribir hay un hueco. Alguien acabará cabiendo en él." }, "step": "twice" }, { "t": { "en": "A database can undo its own rows, not an email or a bank payment.", "es": "La base de datos deshace sus filas, no un correo ni un pago del banco." }, "step": "brief" }, { "t": { "en": "Be ready to try again when your sale is the one cancelled.", "es": "Prepárate para repetir si la compra cancelada es la tuya." }, "step": "ring" } ],
-    "parts": ["sql", "app", "external"], "lessons": ["how-databases-write", "sagas-and-outbox", "ticket-sale"], "topics": ["cycle-detection"]
+    "parts": ["sql", "app", "external"], "lessons": ["how-databases-write", "sagas-and-outbox", "ticket-sale"]
   },
   "quiz": [
     { "q": { "en": "A shop reads “1 left”, waits for the customer to type an address, and then writes “0 left”. What can go wrong?", "es": "Una tienda lee «queda 1», espera a que alguien escriba su dirección y luego escribe «quedan 0». ¿Qué puede fallar?" },

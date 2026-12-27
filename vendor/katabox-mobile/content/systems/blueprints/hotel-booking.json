@@ -12,7 +12,8 @@
   "3": "server, database, index",
   "4": "search servers in the run s5",
   "8": "parts of the index in the run s5; machines of size 4: balancer, 2 servers, 2 databases, 2 index machines, cache",
-  "18": "balancer, 4 search servers, 2 booking servers, 2 databases, 8 index machines, cache"
+  "18": "balancer, 4 search servers, 2 booking servers, 2 databases, 8 index machines, cache",
+  "30": "seconds until the copy takes over: failover_s of a SQL database in Arch's registry"
  },
  "notes": "race2 counts rooms sold twice in ten simulated minutes. The change that a booking makes in the index is drawn, not simulated.",
  "sizes": [
@@ -64,7 +65,22 @@
      "from": "s1.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "b",
+    "calm": {
+     "en": "Two people hardly ever search at the same moment. So the slow list bothers nobody.",
+     "es": "Casi nunca buscan dos personas a la vez. Por eso la lista lenta no molesta a nadie."
+    },
+    "rush": {
+     "en": "More travellers, and all get an answer. The machine can read the list for four of them at a time.",
+     "es": "Llegan más viajeros y todos reciben respuesta. La máquina puede leer la lista para cuatro a la vez."
+    },
+    "dead": {
+     "en": "No searching, no booking. The guest book is inside this machine, and there is no second one.",
+     "es": "Ni buscar ni reservar. El libro de huéspedes está dentro de esta máquina y no hay otro."
+    }
+   }
   },
   {
    "at": "10K",
@@ -75,7 +91,7 @@
    },
    "body": {
     "en": "Both see “free”, and both book. In 10 busy minutes, {race2.conflicts|exact} rooms were sold twice. Now a database writes a booking only if the night is still free. The second family hears it at once.",
-    "es": "Las dos leen «libre» y las dos reservan. En 10 minutos de puente, {race2.conflicts|exact} cuartos se vendieron dos veces. Ahora una base de datos solo apunta si la noche sigue libre."
+    "es": "Las dos leen «libre» y las dos reservan. En 10 minutos con mucha gente, {race2.conflicts|exact} cuartos se vendieron dos veces. Ahora una base de datos solo apunta si la noche sigue libre."
    },
    "tip": {
     "en": "What can wait: anything for speed. The database is {s2.db.busy} busy.",
@@ -114,14 +130,29 @@
      "tone": "note"
     }
    ],
-   "why": "The old machine is 62% busy and still answers. The reason is that rooms are sold twice when two bookings read 'free' before either writes (run race2); with the condition none is (safe2)."
+   "why": "The old machine is 62% busy and still answers. The reason is that rooms are sold twice when two bookings read 'free' before either writes (run race2); with the condition none is (safe2).",
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "Looking and booking share one database. With five requests a second they never get in each other's way.",
+     "es": "Mirar y reservar comparten una base de datos. Con cinco peticiones por segundo no se estorban."
+    },
+    "rush": {
+     "en": "Sunshine is forecast, and everybody wants a room. The database reads its list more often, but nothing fails.",
+     "es": "Anuncian sol y todos quieren cuarto. La base de datos lee su lista más veces, pero nada falla."
+    },
+    "dead": {
+     "en": "The page loads no rooms and takes no bookings. Both live in the database, and the server knows neither.",
+     "es": "La página no muestra cuartos ni acepta reservas. Las dos cosas están en la base de datos."
+    }
+   }
   },
   {
    "at": "100K",
    "scene": "index",
    "title": {
     "en": "A holiday weekend blocks the door",
-    "es": "Un puente bloquea la entrada"
+    "es": "El festivo bloquea la entrada"
    },
    "body": {
     "en": "With 3 times the visitors, {holiday3.window.errors} of requests fail: each search still reads the whole list. An index, sorted by place and date, finds rooms in {s3.search.p50}. The database only books.",
@@ -164,7 +195,22 @@
      "tone": "note"
     }
    ],
-   "why": "On a normal day the old design holds. It fails on a holiday weekend (run holiday3); the new one does not (kept3)."
+   "why": "On a normal day the old design holds. It fails on a holiday weekend (run holiday3); the new one does not (kept3).",
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "The index does the looking. The database only sells, about one night every second.",
+     "es": "El índice se encarga de buscar. La base de datos solo vende, más o menos una noche por segundo."
+    },
+    "rush": {
+     "en": "The long weekend is here, and the door stays open. At the peak the index is {rush3.window.index.busy} busy.",
+     "es": "Llega el festivo y la entrada sigue libre. En lo peor, el índice está ocupado al {rush3.window.index.busy}."
+    },
+    "dead": {
+     "en": "You can look at every room and book none. The database has no copy, so somebody must repair it first.",
+     "es": "Puedes mirar todos los cuartos y no reservar ninguno. No hay copia: primero hay que reparar la base."
+    }
+   }
   },
   {
    "at": "1M",
@@ -213,7 +259,22 @@
      "from": "s4.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "Many ask for the same lake in the same week. The cache answers them, and the index can rest.",
+     "es": "Muchos piden el mismo lago en la misma semana. Responde la caché, y el índice descansa."
+    },
+    "rush": {
+     "en": "Everybody wants the lake at once, and no search fails. Asking the same thing is what a cache likes best.",
+     "es": "Todos quieren el lago a la vez y no falla nada. Que pidan lo mismo es lo que mejor le va a la caché."
+    },
+    "dead": {
+     "en": "The lake still shows rooms, but nobody can take one for 30 seconds. Then the copy writes the bookings.",
+     "es": "El lago aún muestra cuartos, pero en 30 segundos nadie puede reservar. Luego apunta la copia."
+    }
+   }
   },
   {
    "at": "10M",
@@ -224,7 +285,7 @@
    },
    "body": {
     "en": "On a holiday weekend people who only look fill both servers, and {oldholiday5.book.errors} of the bookings fail. So booking gets servers of its own. The searches get 4, and an index in 8 parts.",
-    "es": "En un puente, quienes solo miran llenan los dos servidores, y falla el {oldholiday5.book.errors} de las reservas. Ahora reservar tiene servidores propios. Buscar tiene 4, y un índice en 8 partes."
+    "es": "En un festivo, quienes solo miran llenan los dos servidores, y falla el {oldholiday5.book.errors} de las reservas. Ahora reservar tiene servidores propios. Buscar tiene 4, y un índice en 8 partes."
    },
    "tip": {
     "en": "Only {s5.desk.rps} of {s5.rps} requests a second are bookings. They pay for all the others.",
@@ -262,7 +323,22 @@
      "from": "s5.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "Those who look do not hold up those who book. The booking servers are only {s5.desk.busy} busy.",
+     "es": "Quien mira no estorba a quien reserva. Los servidores de reservas están solo al {s5.desk.busy}."
+    },
+    "rush": {
+     "en": "The search servers reach {rush5.window.b.busy}. Bookings do not notice: they come in by their own door.",
+     "es": "Los servidores de búsqueda llegan al {rush5.window.b.busy}. Las reservas ni lo notan: tienen su propia puerta."
+    },
+    "dead": {
+     "en": "Their own door does not help now: behind it nobody writes for 30 seconds. Looking goes on as before.",
+     "es": "La puerta propia ahora no ayuda: detrás nadie apunta durante 30 segundos. Mirar funciona como siempre."
+    }
+   }
   }
  ],
  "links": {

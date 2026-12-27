@@ -25,8 +25,7 @@
     "bad": [{"en":"A day when everybody honestly asks more","es":"Un día en que todos piden más de verdad"},{"en":"Attacks from thousands of addresses at once","es":"Ataques desde miles de direcciones a la vez"}],
     "watch": [{"t":{"en":"Limits set by guessing. Look at the busiest honest caller first.","es":"Límites puestos a ojo. Mira antes al cliente honesto más activo."},"step":"tight"},{"t":{"en":"Two limiters that each count alone allow twice as much.","es":"Dos limitadores que cuentan por separado dejan pasar el doble."},"step":"broken"}],
     "parts": ["ratelimit","app","client"],
-    "lessons": ["apis","backpressure","defending-the-door"],
-    "topics": ["queue-ring-buffer","sliding-window"]
+    "lessons": ["apis","backpressure","defending-the-door"]
   },
   "quiz": [
     {"q":{"en":"A limiter counts all callers together: 5,000 a second for everyone. What is wrong with that?","es":"Un limitador cuenta a todos juntos: 5000 por segundo. ¿Qué tiene de malo?"},"o":[{"en":"One greedy caller can use up the share of all","es":"Un cliente ansioso puede gastar la parte de todos"},{"en":"The service can no longer be overloaded","es":"El servicio ya no se puede saturar"},{"en":"Each caller needs a server of its own then","es":"Cada cliente necesita entonces su propio servidor"}],"a":0,"why":{"en":"The service is safe, but the innocent are refused along with the greedy one.","es":"El servicio está a salvo, pero se rechaza a inocentes junto al ansioso."}},

@@ -21,7 +21,7 @@
   "13": "balancer, 4 servers, cache, 2 machines for the index, 2 databases, list of changes, 2 workers",
   "16": "machines for the index in the run s5",
   "24": "lanes in the run narrow5",
-  "30": "seconds an answer stays in the cache, as in the runs",
+  "30": "seconds an answer stays in the cache, as in the runs; seconds until the copy takes over: failover_s of a SQL database in Arch's registry",
   "71": "balancer, 30 servers, cache, 16 machines for the index, 2 databases, list of changes, 20 workers",
   "192": "lanes in the run s5",
   "300": "ms: 500,000 offers of 2 KB are 1 GB, at 0.3 ms a megabyte",
@@ -78,7 +78,26 @@
      "from": "s1.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "app",
+    "calm": {
+     "en": "Fifty offers are quickly read. The server is done before Petra looks up.",
+     "es": "Cincuenta anuncios se leen pronto. El servidor acaba antes de que Petra levante la vista."
+    },
+    "rush": {
+     "en": "Moving day in the village: all search at once. The server answers as quickly as before.",
+     "es": "Día de mudanzas en el pueblo: todos buscan a la vez. El servidor responde igual de rápido."
+    },
+    "dead": {
+     "en": "Petra gets no answer. The list of offers is in this server, and nobody has kept a second one.",
+     "es": "Petra no recibe respuesta. La lista de anuncios está en este servidor y nadie guardó otra."
+    },
+    "crowd": {
+     "en": "Buyers",
+     "es": "Compradores"
+    }
+   }
   },
   {
    "at": "10K",
@@ -128,7 +147,22 @@
      "tone": "note"
     }
    ],
-   "why": "The old server is almost idle. The reason is that two buyers could get the same thing."
+   "why": "The old server is almost idle. The reason is that two buyers could get the same thing.",
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "Some searches, now and then a sale. The database has time to check who pressed “buy” first.",
+     "es": "Algunas búsquedas y, a ratos, una venta. La base de datos mira con calma quién pulsó primero."
+    },
+    "rush": {
+     "en": "Bargain hunters pour in, and none is turned away. Reading 5,000 offers again and again is still easy.",
+     "es": "Llegan cazadores de gangas y nadie se queda fuera. Leer 5000 anuncios una y otra vez aún es fácil."
+    },
+    "dead": {
+     "en": "The armchair is still for sale, but nobody can find it or buy it. Its offer is in the stopped database.",
+     "es": "El sillón sigue en venta, pero nadie puede hallarlo ni comprarlo. Su anuncio está en la base parada."
+    }
+   }
   },
   {
    "at": "1M",
@@ -142,8 +176,8 @@
     "es": "Leerlos todos tarda 300 ms, y falla el {old3.errors} de las peticiones. Un índice de búsqueda sabe qué anuncios dicen «sillón» y «verde». Una lista de cambios le lleva cada precio nuevo."
    },
    "tip": {
-    "en": "The offers now have a copy too. If their database dies, the copy takes its place.",
-    "es": "Los anuncios ya tienen copia. Si su base de datos cae, la copia ocupa su lugar."
+    "en": "The offers now have a copy too. When it takes over, connect the list of changes to it as well.",
+    "es": "Los anuncios ya tienen copia. Cuando tome el mando, conéctale también la lista de cambios."
    },
    "metrics": [
     {
@@ -177,7 +211,41 @@
      "from": "s3.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "The index is the busiest part, at {s3.index.busy}. A new price reaches it after {s3.change.p50}.",
+     "es": "El índice es lo más ocupado: está al {s3.index.busy}. Un precio nuevo le llega en {s3.change.p50}."
+    },
+    "rush": {
+     "en": "The index is full, and the servers wait for it. {rush3.search.errors} of searches fail, others take {rush3.search.p95}.",
+     "es": "El índice se llena y los servidores lo esperan. Falla el {rush3.search.errors} de las búsquedas; otras tardan {rush3.search.p95}."
+    },
+    "dead": {
+     "en": "Petra searches on. Selling stops for 30 seconds. What the copy saves after that never reaches the index.",
+     "es": "Petra sigue buscando. Nadie vende durante 30 segundos. Lo que luego guarda la copia no llega al índice."
+    },
+    "ways": {
+     "app-copy": [
+      [
+       7.2,
+       5.4
+      ],
+      [
+       3.6,
+       5.4
+      ]
+     ]
+    },
+    "hush": [
+     "lb"
+    ],
+    "idle": [
+     "changes-worker",
+     "worker-index"
+    ]
+   }
   },
   {
    "at": "10M",
@@ -226,7 +294,42 @@
      "from": "s4.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "The cache takes most of the searches. The two workers have more to do: they are {s4.worker.busy} busy.",
+     "es": "La caché se queda con casi todas las búsquedas. Los dos workers trabajan más: están al {s4.worker.busy}."
+    },
+    "rush": {
+     "en": "Nearly every search works. But the workers fall behind: some sold sofas stay in the search for {rush4.change.p95}.",
+     "es": "Casi todas las búsquedas van bien. Pero los workers se atrasan: hay sofás vendidos que siguen ahí {rush4.change.p95}."
+    },
+    "dead": {
+     "en": "Buying stops for 30 seconds, searching does not. Cache and index answer without the database.",
+     "es": "Comprar se para 30 segundos; buscar, no. La caché y el índice responden sin la base de datos."
+    },
+    "ways": {
+     "app-copy": [
+      [
+       7.2,
+       5.4
+      ],
+      [
+       3.6,
+       5.4
+      ]
+     ]
+    },
+    "hush": [
+     "lb",
+     "changes"
+    ],
+    "idle": [
+     "changes-worker",
+     "worker-index"
+    ]
+   }
   },
   {
    "at": "100M",
@@ -275,9 +378,51 @@
      "from": "s5.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "Nothing here is even half busy. That is why a new price is in the search after {s5.change.p95}.",
+     "es": "Aquí nada llega ni a la mitad. Por eso un precio nuevo está en el buscador en {s5.change.p95}."
+    },
+    "rush": {
+     "en": "Servers, cache and index are full. {rush5.search.errors} of searches fail, and some new prices take {rush5.change.p95}.",
+     "es": "Servidores, caché e índice se llenan. Falla el {rush5.search.errors} de las búsquedas, y hay precios que tardan {rush5.change.p95}."
+    },
+    "dead": {
+     "en": "Everybody can search, nobody can sell. After 30 seconds selling works, but the search does not hear of it.",
+     "es": "Se puede buscar, pero no vender. A los 30 segundos se vende otra vez, pero el buscador no se entera."
+    },
+    "ways": {
+     "app-copy": [
+      [
+       7.2,
+       5.4
+      ],
+      [
+       3.6,
+       5.4
+      ]
+     ]
+    },
+    "hush": [
+     "lb",
+     "changes"
+    ],
+    "idle": [
+     "changes-worker",
+     "worker-index"
+    ]
+   }
   }
  ],
+ "storm": {
+  "wait": "search",
+  "waitLabel": {
+   "en": "Slow searches",
+   "es": "Búsqueda lenta"
+  }
+ },
  "links": {
   "lessons": [
    "search",

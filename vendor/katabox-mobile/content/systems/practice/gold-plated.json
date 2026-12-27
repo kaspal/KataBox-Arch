@@ -53,8 +53,8 @@
    },
    {
     "label": {
-     "en": "Errors if 1 dies",
-     "es": "Errores si cae 1"
+     "en": "If 1 server dies",
+     "es": "Cae 1 servidor"
     },
     "from": "sixteenb.window.errors",
     "tone": "ok"
@@ -81,8 +81,8 @@
     },
     {
      "label": {
-      "en": "Errors if 1 dies",
-      "es": "Errores si cae 1"
+      "en": "If 1 server dies",
+      "es": "Cae 1 servidor"
      },
      "from": "oneb.window.errors",
      "tone": "bad"
@@ -112,8 +112,8 @@
     },
     {
      "label": {
-      "en": "Errors if 1 dies",
-      "es": "Errores si cae 1"
+      "en": "If 1 server dies",
+      "es": "Cae 1 servidor"
      },
      "from": "nocopyb.window.errors",
      "tone": "ok"
@@ -143,8 +143,8 @@
     },
     {
      "label": {
-      "en": "Errors if 1 dies",
-      "es": "Errores si cae 1"
+      "en": "If 1 server dies",
+      "es": "Cae 1 servidor"
      },
      "from": "twob.window.errors",
      "tone": "ok"

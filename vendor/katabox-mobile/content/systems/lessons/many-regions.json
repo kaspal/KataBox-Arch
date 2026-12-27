@@ -108,8 +108,7 @@
       { "t": { "en": "A safe yes from two cities makes everybody wait, even next door.", "es": "Un sí seguro de dos ciudades hace esperar a todo el mundo, incluso al lado." }, "step": "safe" }
     ],
     "parts": ["sql", "cdn", "dns"],
-    "lessons": ["closer-to-people", "replicas", "losing-a-region"],
-    "topics": []
+    "lessons": ["closer-to-people", "replicas", "losing-a-region"]
   },
   "quiz": [
     {

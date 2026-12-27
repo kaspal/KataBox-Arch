@@ -53,7 +53,7 @@
     "good": [ { "en": "Backups, bills, reports, cleaning up", "es": "Copias, facturas, informes, limpieza" }, { "en": "Work that fits into quiet hours", "es": "Trabajo que cabe en horas tranquilas" } ],
     "bad": [ { "en": "Work that should follow an event at once", "es": "Trabajo que debe seguir a un suceso al momento" }, { "en": "An answer that somebody is waiting for", "es": "Una respuesta que alguien está esperando" } ],
     "watch": [ { "t": { "en": "Silence. A job that never started makes no error.", "es": "El silencio. Una tarea que no arrancó no da ningún error." }, "step": "dead" }, { "t": { "en": "Every job must survive running twice.", "es": "Toda tarea debe aguantar que la ejecuten dos veces." }, "step": "twice" }, { "t": { "en": "How long does each run take, compared with its interval?", "es": "¿Cuánto tarda cada vuelta, comparada con su intervalo?" }, "step": "overlap" } ],
-    "parts": ["scheduler", "worker", "queue"], "lessons": ["queues", "agreeing", "batch-or-stream"], "topics": ["binary-heap", "topological-sort"]
+    "parts": ["scheduler", "worker", "queue"], "lessons": ["queues", "agreeing", "batch-or-stream"]
   },
   "quiz": [
     { "q": { "en": "A school has 500 phones that all ask for news at exactly 08:00. What helps most?", "es": "Una escuela tiene 500 teléfonos que piden noticias a las 08:00 en punto. ¿Qué ayuda más?" },

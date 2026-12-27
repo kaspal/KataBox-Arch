@@ -77,13 +77,16 @@
     "llm": "hot"
    },
    "flows": [
-    "users-app 32 slow",
+    "users-app 8 slow",
+    "users-app 24 fail",
     "app-stt 32",
-    "app-llm 32 slow",
-    "app-tts 32"
+    "app-llm 8 slow",
+    "app-llm 24 fail",
+    "app-tts 8"
    ],
    "queues": {
-    "llm": 8
+    "app": 3,
+    "llm": 5
    },
    "calls": [
     {
@@ -108,13 +111,16 @@
     }
    },
    "flows": [
-    "users-app 32 slow",
+    "users-app 8 slow",
+    "users-app 24 fail",
     "app-stt 32",
-    "app-llm 32 slow",
-    "app-tts 32"
+    "app-llm 8 slow",
+    "app-llm 24 fail",
+    "app-tts 8"
    ],
    "queues": {
-    "llm": 8
+    "app": 3,
+    "llm": 5
    },
    "calls": [
     {
@@ -166,19 +172,21 @@
     }
    },
    "flows": [
-    "users-app 32 slow",
+    "users-app 8 slow",
+    "users-app 24 fail",
     "app-stt 32",
-    "app-llm 32 slow",
-    "app-tts 32"
+    "app-llm 8 slow",
+    "app-llm 24 fail",
+    "app-tts 8"
    ],
    "queues": {
     "llm": 8
    },
    "calls": [
     {
-     "at": "app",
+     "at": "llm",
      "t": {
-      "en": "waiting here now",
+      "en": "all wait here now",
       "es": "ahora esperan aquí"
      },
      "c": "bad"

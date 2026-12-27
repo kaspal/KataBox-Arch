@@ -61,7 +61,7 @@
     "good": [ { "en": "Try for longer than a usual failure lasts", "es": "Insiste más de lo que dura un fallo normal" }, { "en": "Give every receiver its own share", "es": "Da a cada receptor su propia parte" }, { "en": "Number and sign each message", "es": "Numera y firma cada mensaje" } ],
     "bad": [ { "en": "Say thanks at once, work later", "es": "Da las gracias ya y trabaja después" }, { "en": "Check the signature, then the number", "es": "Mira la firma y después el número" } ],
     "watch": [ { "t": { "en": "Messages can arrive in another order than they were sent.", "es": "Los mensajes pueden llegar en otro orden del que salieron." }, "step": "long" }, { "t": { "en": "Offer a way to ask for missed messages. Some failures last for days.", "es": "Ofrece una forma de pedir los mensajes perdidos. Hay fallos que duran días." }, "step": "closed" } ],
-    "parts": ["external", "worker", "queue", "dlq"], "lessons": ["queues", "timeouts-and-retries", "apis"], "topics": []
+    "parts": ["external", "worker", "queue", "dlq"], "lessons": ["queues", "timeouts-and-retries", "apis"]
   },
   "quiz": [
     { "q": { "en": "Mia's system will be off for an hour tonight. What must the sender have?", "es": "El sistema de Mia estará apagado una hora esta noche. ¿Qué necesita quien envía?" },

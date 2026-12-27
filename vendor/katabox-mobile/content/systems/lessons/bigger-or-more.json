@@ -69,7 +69,7 @@
     "good": [ { "en": "It is early, and a short pause hurts nobody", "es": "Es pronto, y una pausa corta no duele" }, { "en": "The work is hard to share, as in a database", "es": "Cuesta repartir el trabajo, como en una base de datos" } ],
     "bad": [ { "en": "It must go on when a machine fails", "es": "Debe seguir cuando falla una máquina" }, { "en": "Traffic rises and falls during the day", "es": "El tráfico sube y baja durante el día" } ],
     "watch": [ { "t": { "en": "One machine, however large, is one thing that can fail.", "es": "Una máquina, por grande que sea, es una sola cosa que puede fallar." }, "step": "gone" }, { "t": { "en": "Points, carts and uploads kept in the memory of one server.", "es": "Puntos, carritos o archivos guardados en la memoria de un servidor." }, "step": "memory" } ],
-    "parts": ["app", "lb", "autoscale"], "lessons": ["load-balancing", "stateless-servers", "autoscaling"], "topics": []
+    "parts": ["app", "lb", "autoscale"], "lessons": ["load-balancing", "stateless-servers", "autoscaling"]
   },
   "quiz": [
     { "q": { "en": "A young shop has few customers and one server that is getting full. What is a sensible first move?", "es": "Una tienda nueva tiene pocos clientes y un servidor que se va llenando. ¿Qué es sensato hacer primero?" },

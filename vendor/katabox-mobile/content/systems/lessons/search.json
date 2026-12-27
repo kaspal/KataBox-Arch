@@ -20,7 +20,7 @@
       "metrics": [{ "label": { "en": "Lists to read", "es": "Listas que leer" }, "text": { "en": "2", "es": "2" }, "source": "counted on screen", "tone": "ok" }] },
     { "id": "rare", "scene": "rare",
       "title": { "en": "The rare word counts more", "es": "La palabra rara pesa más" },
-      "body": { "en": "Which one goes on top? Soup is in thousands of recipes and says little. Pumpkin is rare, so it says a lot. The pie beats the onion soup.", "es": "¿Cuál va arriba? Sopa sale en miles de recetas y dice poco. Calabaza es rara, así que dice mucho. La tarta gana a la sopa de cebolla." },
+      "body": { "en": "Which one goes on top? Soup is in thousands of recipes and says little. Pumpkin is rare, so it says a lot. The pie beats the onion soup.", "es": "¿Cuál va arriba? Sopa sale en miles de recetas y dice poco. Calabaza es rara, así que dice mucho. La tarta de calabaza gana a la sopa de cebolla." },
       "tip": { "en": "A word that appears often in one short text also lifts that text.", "es": "También sube un texto corto que repite la palabra." },
       "short": { "en": "put them in order", "es": "ponerlas en orden" } },
     { "id": "fast", "scene": "fast",
@@ -55,7 +55,7 @@
     "good": [ { "en": "Words inside texts, best matches first", "es": "Palabras dentro de textos, lo mejor primero" }, { "en": "Typing mistakes and other forms of a word", "es": "Erratas y otras formas de una palabra" }, { "en": "Large amounts of text, asked often", "es": "Mucho texto y muchas preguntas" } ],
     "bad": [ { "en": "Opening one recipe by its number", "es": "Abrir una receta por su número" }, { "en": "The only copy of your data", "es": "La única copia de tus datos" } ],
     "watch": [ { "t": { "en": "New things show up a little late. Tell people, or show their own from the database.", "es": "Lo nuevo aparece un poco tarde. Avisa, o enseña lo propio desde la base." }, "step": "late" }, { "t": { "en": "Two separate writes drift apart. Let the index follow the changes.", "es": "Dos escrituras separadas acaban por no coincidir. Que el índice siga los cambios." }, "step": "twice" } ],
-    "parts": ["search", "sql", "stream"], "lessons": ["indexes", "streams-and-topics", "search-suggestions"], "topics": ["trie"]
+    "parts": ["search", "sql", "stream"], "lessons": ["indexes", "streams-and-topics", "search-suggestions"]
   },
   "quiz": [
     { "q": { "en": "A search for “the garlic” shows garlic recipes first, although “the” is in every text. Why?", "es": "Al buscar «el ajo» salen primero recetas con ajo, aunque «el» está en todos los textos. ¿Por qué?" },

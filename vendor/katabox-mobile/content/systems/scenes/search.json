@@ -7,18 +7,18 @@
     "feed": { "kind": "stream", "at": [7.2, 3.6], "size": 0.85, "name": { "en": "Changes", "es": "Cambios" } },
     "wa": { "kind": "search", "at": [3.4, 0], "size": 0.8, "name": { "en": "pumpkin", "es": "calabaza" } },
     "wb": { "kind": "search", "at": [3.4, 6.4], "size": 0.8, "name": { "en": "soup", "es": "sopa" } },
-    "da": { "kind": "object", "gl": "notes", "f": "sand", "at": [7, 0], "size": 0.8, "name": { "en": "Pie", "es": "Tarta" } },
-    "dm": { "kind": "object", "gl": "notes", "f": "sand", "at": [7, 3.2], "size": 0.8, "name": { "en": "Pumpkin soup", "es": "Sopa de calabaza" } },
+    "da": { "kind": "object", "gl": "notes", "f": "sand", "at": [6.4, 0], "size": 0.8, "name": { "en": "Pumpkin pie", "es": "Tarta" } },
+    "dm": { "kind": "object", "gl": "notes", "f": "sand", "at": [6.4, 3.2], "size": 0.8, "name": { "en": "Pumpkin soup", "es": "Sopa de calabaza" } },
     "pa": { "kind": "object", "gl": "notes", "f": "sand", "at": [0, 4], "size": 0.8, "name": { "en": "Lentil stew", "es": "Lentejas" } },
     "pb": { "kind": "object", "gl": "notes", "f": "sand", "at": [3.6, 4], "size": 0.8, "name": { "en": "Apple cake", "es": "Bizcocho" } },
     "pc": { "kind": "object", "gl": "notes", "f": "sand", "at": [7.2, 4], "size": 0.8, "name": { "en": "Pumpkin soup", "es": "Sopa de calabaza" } },
-    "dz": { "kind": "object", "gl": "notes", "f": "sand", "at": [7, 6.4], "size": 0.8, "name": { "en": "Onion", "es": "Cebolla" } }
+    "dz": { "kind": "object", "gl": "notes", "f": "sand", "at": [6.4, 6.4], "size": 0.8, "name": { "en": "Onion soup", "es": "Sopa de cebolla" } }
   },
   "wires": {
     "db-pa": [[7.2, 2.1], [0, 2.1]], "db-pb": [[7.2, 2.1], [3.6, 2.1]], "db-pc": [],
     "cook-app": [], "app-db": [], "app-index": [], "db-feed": [], "feed-index": [],
     "cook-wa": [[0, 0]], "cook-wb": [[0, 6.4]],
-    "wa-da": [], "wa-dm": [[5.1, 0], [5.1, 3.2]], "wb-dm": [[5.1, 6.4], [5.1, 3.2]], "wb-dz": []
+    "wa-da": [], "wa-dm": [[4.9, 0], [4.9, 3.2]], "wb-dm": [[4.9, 6.4], [4.9, 3.2]], "wb-dz": []
   },
   "states": {
     "scan": { "show": ["cook", "app", "db", "pa", "pb", "pc"], "parts": { "db": "hot", "cook": { "people": 7 } },

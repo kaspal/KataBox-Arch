@@ -1,6 +1,6 @@
 # Written by scripts/sync-lessons.mjs: do not edit this folder or content/lessons by hand.
 # A mistake in a text is fixed in KataBox Mobile, then the new commit is taken over.
-commit: 9a6ec61686e5bc531cfbadc13bfcccae7564da12
-date: 2026-12-26T07:44:36-05:00
-sha256: de09b6cec101a1576e39e68c5ef14e2f99e5fc3605ed3c652c136673ea77323b
-lessons-sha256: d6337c8fa8cb2e49e38d31f76a0cf92bfb0aff0aa3aa31525196f43d14a331ac
+commit: 77504b3005317ea4acdb37596b17521e092e805d
+date: 2026-12-27T01:26:52-05:00
+sha256: d673ed480c5756b751656c0c872e89ab8aaecb6efb6a596b5ecb9e457a0b76c8
+lessons-sha256: b55bdded55e081a19c8e89f9a8e3138e81cd07a5537050238259fe8a611e0333

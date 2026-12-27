@@ -1,6 +1,6 @@
 {
   "parts": {
-    "lima": { "kind": "client", "at": [0, 4.4], "name": { "en": "Lima", "es": "Lima" } },
+    "lima": { "kind": "client", "at": [0, 4.4], "name": { "en": "In Lima", "es": "En Lima" } },
     "edge": { "kind": "cdn", "at": [0, 0], "name": { "en": "Lima copies", "es": "Copias en Lima" } },
     "paper": { "kind": "app", "at": [4.4, 0], "name": { "en": "Newspaper, Madrid", "es": "Diario, en Madrid" } },
     "far": { "kind": "cdn", "at": [9, 0], "name": { "en": "Tokyo copies", "es": "Copias en Tokio" } },
@@ -44,7 +44,7 @@
     },
     "purge": {
       "parts": { "lima": { "people": 9 }, "tokyo": { "people": 9 }, "edge": "empty", "far": "empty", "paper": "hot" }, "wires": ["lima-edge", "edge-paper", "tokyo-far", "far-paper"],
-      "flows": ["lima-edge 2000", "tokyo-far 2000", "edge-paper 2000 slow", "far-paper 2000 slow"], "queues": { "paper<edge": 10 },
+      "flows": ["lima-edge 2000", "tokyo-far 2000", "edge-paper 1740 slow", "edge-paper 260 fail", "far-paper 1740 slow", "far-paper 260 fail"], "queues": { "paper<edge": 10 },
       "calls": [{ "at": "paper", "t": { "en": "{purge.window.paper.busy} busy", "es": "{purge.window.paper.busy} ocupado" }, "c": "bad" }]
     },
     "personal": {

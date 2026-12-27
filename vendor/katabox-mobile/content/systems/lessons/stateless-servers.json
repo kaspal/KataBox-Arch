@@ -62,7 +62,7 @@
     "good": [ { "en": "Carts and half-filled forms", "es": "Carritos y formularios a medias" }, { "en": "Who is signed in", "es": "Quién ha iniciado sesión" }, { "en": "Uploads that are not finished", "es": "Subidas que no han terminado" } ],
     "bad": [ { "en": "The program itself and its settings", "es": "El programa y su configuración" }, { "en": "Copies that can be fetched again", "es": "Copias que se pueden volver a pedir" } ],
     "watch": [ { "t": { "en": "Tying people to a server hides the problem until that server restarts.", "es": "Atar a la gente a un servidor esconde el problema hasta que ese servidor se reinicia." }, "step": "lost" }, { "t": { "en": "Every update restarts servers. With memory inside, each update loses forms.", "es": "Cada actualización reinicia servidores. Con la memoria dentro, cada una pierde formularios." }, "step": "lost" }, { "t": { "en": "The store is now needed by everyone. Give it a copy.", "es": "Ahora todos necesitan el almacén. Ponle una copia." }, "step": "copy" } ],
-    "parts": ["app", "lb", "cache"], "lessons": ["load-balancing", "autoscaling", "spare-parts"], "topics": []
+    "parts": ["app", "lb", "cache"], "lessons": ["load-balancing", "autoscaling", "spare-parts"]
   },
   "quiz": [
     { "q": { "en": "A site with two servers logs people out at random, about every second click. What is likely?", "es": "Una web con dos servidores cierra la sesión al azar, más o menos en la mitad de los clics. ¿Qué pasa?" },

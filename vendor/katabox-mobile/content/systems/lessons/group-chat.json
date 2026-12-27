@@ -64,7 +64,7 @@
     "good": [ { "en": "A tick means that it is saved", "es": "Un tic significa que está guardado" }, { "en": "Everyone in a chat sees the same order", "es": "Todos en un chat ven el mismo orden" } ],
     "bad": [ { "en": "That a notice always wakes the phone", "es": "Que un aviso siempre despierta al móvil" }, { "en": "An order between different chats", "es": "Un orden entre chats distintos" } ],
     "watch": [ { "t": { "en": "An open line is not a memory. Save before you deliver.", "es": "Una línea abierta no recuerda. Guarda antes de entregar." }, "step": "saved" }, { "t": { "en": "One huge group can slow down the small ones on the same server.", "es": "Un grupo enorme frena a los pequeños del mismo servidor." }, "step": "club" } ],
-    "parts": ["ws", "sql", "external"], "lessons": ["live-updates", "unique-ids", "sharding", "push-or-pull"], "topics": []
+    "parts": ["ws", "sql", "external"], "lessons": ["live-updates", "unique-ids", "sharding", "push-or-pull"]
   },
   "quiz": [
     { "q": { "en": "Rita sees a tick beside her message. What does she know?", "es": "Rita ve un tic junto a su mensaje. ¿Qué sabe?" },

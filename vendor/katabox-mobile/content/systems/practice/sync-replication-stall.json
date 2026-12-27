@@ -12,21 +12,23 @@
  },
  "notes": "Arch's outage sync-replication-stall. ",
  "given": {
+  "90": "seconds of the run; the cable is cut for 30 of them",
+  "5": "the slowest 5% of those who only look at the bread",
   "12": "servers in the option"
  },
  "ask": {
   "scene": "trouble",
   "body": {
-   "en": "Each bread order counts only once the copy in town B has it. Then the cable to B is cut for 30 s. Both databases are alive, but nobody can order bread. What do you do?",
-   "es": "Un pedido de pan cuenta cuando también lo tiene la copia de la ciudad B. Se corta el cable a B 30 s. Las dos bases viven, pero nadie puede pedir pan. ¿Qué haces?"
+   "en": "Each bread order counts only once the copy in town B has it. For 30 of these 90 s the cable to B is cut. Both databases are alive, but nobody can order. What do you do?",
+   "es": "Un pedido de pan cuenta cuando también lo tiene la copia de la ciudad B. El cable a B falta 30 de estos 90 s. Las dos bases viven, pero nadie puede pedir. ¿Qué haces?"
   },
   "metrics": [
    {
     "label": {
-     "en": "Those 30 s",
-     "es": "Esos 30 s"
+     "en": "View: slowest 5%",
+     "es": "Mirar: 5% lento"
     },
-    "from": "before.window.errors",
+    "from": "before.read.p95",
     "tone": "bad"
    },
    {
@@ -58,10 +60,10 @@
    "metrics": [
     {
      "label": {
-      "en": "Those 30 s",
-      "es": "Esos 30 s"
+      "en": "View: slowest 5%",
+      "es": "Mirar: 5% lento"
      },
-     "from": "async.window.errors",
+     "from": "async.read.p95",
      "tone": "ok"
     },
     {
@@ -96,11 +98,11 @@
    "metrics": [
     {
      "label": {
-      "en": "Those 30 s",
-      "es": "Esos 30 s"
+      "en": "View: slowest 5%",
+      "es": "Mirar: 5% lento"
      },
-     "from": "servers.window.errors",
-     "tone": "bad"
+     "from": "servers.read.p95",
+     "tone": "ok"
     },
     {
      "label": {
@@ -134,10 +136,10 @@
    "metrics": [
     {
      "label": {
-      "en": "Those 30 s",
-      "es": "Esos 30 s"
+      "en": "View: slowest 5%",
+      "es": "Mirar: 5% lento"
      },
-     "from": "quorum.window.errors",
+     "from": "quorum.read.p95",
      "tone": "ok"
     },
     {

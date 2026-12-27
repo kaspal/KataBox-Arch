@@ -60,7 +60,7 @@
     "good": [ { "en": "Use a ready sign-in service", "es": "Usar un servicio de acceso ya hecho" }, { "en": "Passes that end after minutes", "es": "Pases que caducan en minutos" }, { "en": "A second proof for accounts that matter", "es": "Una segunda prueba en cuentas importantes" } ],
     "bad": [ { "en": "Storing passwords that can be read", "es": "Guardar contraseñas que se puedan leer" }, { "en": "Trusting a name that the phone sends", "es": "Fiarse del nombre que envía el teléfono" } ],
     "watch": [ { "t": { "en": "Signing out does not stop a copied pass at once. Its end time does.", "es": "Cerrar la sesión no frena al momento un pase copiado. Lo frena su hora de fin." }, "step": "stolen" }, { "t": { "en": "If each tap needs the sign-in service, its bad day is everybody's bad day.", "es": "Si cada toque necesita el servicio de acceso, su mal día es el de todos." }, "step": "remote" } ],
-    "parts": ["idp", "app", "client"], "lessons": ["what-may-you-do", "stateless-servers"], "topics": []
+    "parts": ["idp", "app", "client"], "lessons": ["what-may-you-do", "stateless-servers"]
   },
   "quiz": [
     { "q": { "en": "The sign-in service is down. Servers read passes by themselves. Who notices?", "es": "El servicio de acceso está caído. Los servidores leen los pases solos. ¿Quién lo nota?" },

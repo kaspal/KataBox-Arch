@@ -55,7 +55,7 @@
     "good": [ { "en": "Many people read, few people write", "es": "Muchos leen y pocos escriben" }, { "en": "Heavy reports, away from the main database", "es": "Informes pesados, lejos de la base principal" }, { "en": "Having someone ready to take over", "es": "Tener a alguien listo para el relevo" } ],
     "bad": [ { "en": "Too many changes for one machine", "es": "Demasiados cambios para una máquina" }, { "en": "Reading a balance just before paying", "es": "Leer un saldo justo antes de pagar" } ],
     "watch": [ { "t": { "en": "People who save and look at once. Let them read from the main database.", "es": "Quien guarda y mira enseguida. Que lea de la base principal." }, "step": "behind" }, { "t": { "en": "The seconds without a main database. Practise the change before you need it.", "es": "Los segundos sin base principal. Ensaya el relevo antes de necesitarlo." }, "step": "falls" } ],
-    "parts": ["sql", "app"], "lessons": ["sharding", "fresh-or-available", "caching"], "topics": []
+    "parts": ["sql", "app"], "lessons": ["sharding", "fresh-or-available", "caching"]
   },
   "quiz": [
     { "q": { "en": "A shop saves so many orders that its database is full. It adds three replicas. What changes?", "es": "Una tienda guarda tantos pedidos que su base de datos no puede más. Añade tres réplicas. ¿Qué cambia?" },

@@ -140,8 +140,7 @@
       {"t":{"en":"Write in large packs. Tiny files make every question slower.","es":"Escribe en paquetes grandes. Los archivos diminutos frenan cada pregunta."},"step":"write"}
     ],
     "parts": ["warehouse","lakehouse","sql"],
-    "lessons": ["from-app-to-reports","indexes","sql-or-nosql"],
-    "topics": ["group-by"]
+    "lessons": ["from-app-to-reports","indexes","sql-or-nosql"]
   },
   "quiz": [
     {

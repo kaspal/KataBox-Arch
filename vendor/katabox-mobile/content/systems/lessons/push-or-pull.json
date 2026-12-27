@@ -59,7 +59,7 @@
     "good": [ { "en": "People read far more than they post", "es": "Se lee mucho más de lo que se publica" }, { "en": "Most have some hundred followers", "es": "Casi todos tienen unos cientos de seguidores" } ],
     "bad": [ { "en": "One account has millions of followers", "es": "Una cuenta tiene millones de seguidores" }, { "en": "The reader comes once a month", "es": "Quien lee viene una vez al mes" } ],
     "watch": [ { "t": { "en": "One star can hold up everybody else's copies.", "es": "Una sola cuenta famosa puede retrasar las copias de todos." }, "step": "star" }, { "t": { "en": "Copies must follow a deletion. Store numbers, not photos.", "es": "Un borrado debe llegar a las copias. Guarda números, no fotos." }, "step": "gone" } ],
-    "parts": ["cache", "worker", "sql"], "lessons": ["news-feed", "caching", "queues"], "topics": []
+    "parts": ["cache", "worker", "sql"], "lessons": ["news-feed", "caching", "queues"]
   },
   "quiz": [
     { "q": { "en": "In an app, people post all day and hardly read. What fits better?", "es": "En una app la gente publica todo el día y apenas lee. ¿Qué encaja mejor?" },

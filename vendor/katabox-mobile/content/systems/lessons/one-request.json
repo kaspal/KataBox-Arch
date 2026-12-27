@@ -7,7 +7,7 @@
     "first": { "sum": "3 * num.rtt-intercontinental + inside.p50", "as": "ms" },
     "second": { "sum": "num.rtt-intercontinental + inside.p50", "as": "ms" },
     "near": { "sum": "3 * num.rtt-cross-region + inside.p50", "as": "ms" },
-    "share": { "sum": "num.rtt-intercontinental / (num.rtt-intercontinental + inside.p50)", "as": "pct" }
+    "share": { "sum": "num.rtt-intercontinental / round(num.rtt-intercontinental + inside.p50)", "as": "pct" }
   },
   "given": { "2": "one round trip to connect (TCP) and one to agree on keys (TLS 1.3, RFC 8446)", "3": "the two of the greeting and the one of the question", "100": "only an example of many", "203.0.113.7": "an address kept for examples, RFC 5737" },
   "steps": [
@@ -64,7 +64,7 @@
     "bad": [ { "en": "Speeding up code that is not the slow part", "es": "Acelerar un código que no es lo lento" }, { "en": "A chain of small requests from the phone", "es": "Una cadena de peticiones pequeñas desde el teléfono" } ],
     "goodTitle": { "en": "It helps to", "es": "Ayuda" }, "badTitle": { "en": "It does not help", "es": "No ayuda" },
     "watch": [ { "t": { "en": "The first tap is always the slowest one. Measure that one too.", "es": "El primer toque siempre es el más lento. Mídelo también." }, "step": "hello" }, { "t": { "en": "A test from your desk hides the road that your users travel.", "es": "Una prueba desde tu mesa esconde el camino que recorren tus usuarios." }, "step": "near" } ],
-    "parts": ["dns", "lb", "app", "sql"], "lessons": ["waits-and-tails", "closer-to-people"], "topics": []
+    "parts": ["dns", "lb", "app", "sql"], "lessons": ["waits-and-tails", "closer-to-people"]
   },
   "quiz": [
     { "q": { "en": "A user in Tokyo opens a page from a server in Paris. What costs most of the wait?", "es": "Alguien en Tokio abre una página de un servidor en París. ¿Qué cuesta casi toda la espera?" },

@@ -26,7 +26,7 @@ fn the_shipped_lessons_are_valid_and_whole() {
         .map(of),
         [20, 20, 15, 13]
     );
-    assert_eq!(all.runs.values().map(Vec::len).sum::<usize>(), 906);
+    assert_eq!(all.runs.values().map(Vec::len).sum::<usize>(), 905);
 }
 
 #[test]
@@ -159,7 +159,7 @@ fn numbers_are_rounded_as_they_were_stored() {
     }
 }
 
-/// A few of the 906; `ka-pack lessons --check-runs` measures them all.
+/// A few of the 905; `ka-pack lessons --check-runs` measures them all.
 #[test]
 fn stored_runs_repeat() {
     let (all, _) = shipped();

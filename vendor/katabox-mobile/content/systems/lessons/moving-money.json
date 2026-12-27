@@ -64,7 +64,7 @@
     "good": [ { "en": "Somebody may ask how a number came about", "es": "Alguien puede preguntar de dónde sale una cifra" }, { "en": "Losing one entry is not acceptable", "es": "No se puede perder ni una entrada" }, { "en": "A balance may be a moment behind", "es": "El saldo puede ir un instante por detrás" } ],
     "bad": [ { "en": "Only the latest value matters, like a like count", "es": "Solo importa el último valor, como en los «me gusta»" }, { "en": "Nobody will ever look at the history", "es": "Nadie va a mirar nunca la historia" } ],
     "watch": [ { "t": { "en": "Before money leaves, check the book, not the ready sum. The sum may be a moment old.", "es": "Antes de sacar dinero, mira el libro y no la suma lista. La suma puede ir por detrás." }, "step": "sums" }, { "t": { "en": "Try the switch to the second book before you need it.", "es": "Prueba el cambio al segundo libro antes de necesitarlo." }, "step": "silent" } ],
-    "parts": ["sql", "stream", "worker", "nosql"], "lessons": ["transactions", "sagas-and-outbox", "apis", "spare-parts"], "topics": ["prefix-sums"], "practice": ["single-primary"]
+    "parts": ["sql", "stream", "worker", "nosql"], "lessons": ["transactions", "sagas-and-outbox", "apis", "spare-parts"], "practice": ["single-primary"]
   },
   "quiz": [
     { "q": { "en": "Kai breaks a second window an hour later and sends 40 again. Does the bank pay?", "es": "Una hora después Kai rompe otro cristal y envía otros 40. ¿Paga el banco?" },

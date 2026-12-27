@@ -54,3 +54,6 @@ export const LOOKS: Record<Kind, Look> = {
   tracing: look("box", "slate", "spans", "Tracing", "Trazas"),
   config: look("box", "slate", "sliders", "Config", "Configuración"),
 };
+
+/** The colour of a part of a scene. */
+export const colourOf = (p: { kind: Kind | "slot"; f?: Family }): Family => p.f ?? (p.kind === "slot" ? "slab" : LOOKS[p.kind].f);

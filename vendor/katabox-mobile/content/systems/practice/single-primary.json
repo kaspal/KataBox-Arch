@@ -35,8 +35,8 @@
  "found": {
   "scene": "found",
   "body": {
-   "en": "Every free pitch and every booking stand in this one database. When it dies, two healthy servers have nobody to ask.",
-   "es": "Cada plaza libre y cada reserva están en esta única base. Cuando muere, dos servidores sanos no tienen a quién preguntar."
+   "en": "Every pitch and booking stands in this one database. The cards count 2 minutes: it died after 20 s, and two healthy servers had nobody to ask.",
+   "es": "Todas las plazas y reservas están en esta única base. Las cifras son de 2 minutos: murió a los 20 s, y dos servidores sanos se quedaron solos."
   },
   "metrics": [
    {

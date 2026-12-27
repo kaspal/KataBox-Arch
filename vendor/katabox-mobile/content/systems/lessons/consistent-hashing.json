@@ -363,9 +363,6 @@
    "sharding",
    "caching",
    "stateless-servers"
-  ],
-  "topics": [
-   "separate-chaining"
   ]
  },
  "quiz": [

@@ -3,15 +3,12 @@
  "kind": "finish",
  "module": "keeping-data",
  "title": {
-  "en": "Ten thousand suns in crayon",
-  "es": "Diez mil soles de cera"
+  "en": "A hundred thousand suns in crayon",
+  "es": "Cien mil soles de cera"
  },
  "line": {
   "en": "Big scans in a database made for small lines",
   "es": "Escaneos grandes en una base para líneas cortas"
- },
- "given": {
-  "10": "the title"
  },
  "notes": "Idea of Arch's flaw blobs-in-db. At this constant peak the store costs more than a second database (requests are paid for); the text says so.",
  "ask": {

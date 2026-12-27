@@ -16,7 +16,7 @@
         "es": "Greta tiene una cadena de peluquerías con una sola app. El sábado por la mañana todo el mundo busca hora. Hoy falla el {report.book.errors} de las peticiones, y nadie ha tocado la app."
       },
       "short": {"en":"a bad Saturday","es":"un sábado malo"},
-      "metrics": ["report.book.errors bad","report.db.busy bad"]
+      "metrics": ["report.book.errors bad",{"label":{"en":"Database busy","es":"Base ocupada"},"from":"report.db.busy","tone":"bad"}]
     },
     {
       "id": "report",
@@ -28,7 +28,7 @@
       },
       "tip": {"en":"Without the report a request takes {calm.p50}, and none fails.","es":"Sin el informe, una petición tarda {calm.p50} y ninguna falla."},
       "short": {"en":"who is it?","es":"¿quién es?"},
-      "metrics": ["report.book.errors bad","report.db.busy bad"]
+      "metrics": ["report.book.errors bad",{"label":{"en":"Database busy","es":"Base ocupada"},"from":"report.db.busy","tone":"bad"}]
     },
     {
       "id": "night",
@@ -39,7 +39,7 @@
         "es": "Una segunda base de datos, el almacén de datos, recibe cada noche una copia de las visitas nuevas. El informe de Greta lee allí cuanto quiera. Quien reserva ya no lo nota."
       },
       "short": {"en":"a second database","es":"otra base de datos"},
-      "metrics": ["calm.p50 ok","calm.errors ok","calm.db.busy ok"]
+      "metrics": ["calm.p50 ok","calm.errors ok",{"label":{"en":"Database busy","es":"Base ocupada"},"from":"calm.db.busy","tone":"ok"}]
     },
     {
       "id": "gone",

@@ -24,7 +24,7 @@
       "body": { "en": "The quickest reader stands at one end, the slowest at the other. Whose wait tells you what a normal visit feels like?", "es": "En una punta, la persona que menos esperó. En la otra, la que más. ¿Qué espera te dice cómo es una visita normal?" },
       "short": { "en": "line them up", "es": "ponerlas en orden" },
       "predict": { "options": [ { "en": "The one in the middle", "es": "La del medio" }, { "en": "The slowest one", "es": "La más lenta" }, { "en": "All ten, averaged", "es": "La media de las diez" } ], "answer": 0,
-        "after": { "en": "Half of the readers wait less than the middle one, half wait more. This wait is called p50. One very slow visit cannot move it.", "es": "La mitad espera menos que la del medio, y la otra mitad, más. Esa espera se llama p50. Una sola visita muy lenta no la mueve." } },
+        "after": { "en": "Half of the readers wait less than the middle one, half wait more. This wait is called p50. The slow visit hardly moves it: from {before.own.p50} to {before.p50}.", "es": "La mitad espera menos que la del medio, y la otra mitad, más. Esa espera se llama p50. La visita lenta casi no la mueve: de {before.own.p50} a {before.p50}." } },
       "metrics": ["before.p50 ok"] },
     { "id": "hundred", "scene": "hundred",
       "title": { "en": "Now line up a hundred", "es": "Ahora, cien en orden" },
@@ -63,7 +63,7 @@
     "good": [ { "en": "Find the people an average hides", "es": "Encontrar a quien la media esconde" }, { "en": "Set a promise, such as p95 under one second", "es": "Fijar una promesa, como p95 por debajo de un segundo" }, { "en": "See whether a repair helped the slow visits", "es": "Ver si un arreglo ayudó a las visitas lentas" } ],
     "bad": [ { "en": "There are only a few visits to line up", "es": "Hay muy pocas visitas que ordenar" }, { "en": "You average the p99 of several servers", "es": "Haces la media del p99 de varios servidores" } ],
     "watch": [ { "t": { "en": "The slowest visits often belong to the same people, again and again.", "es": "Las visitas más lentas suelen ser de las mismas personas, una y otra vez." }, "step": "reason" }, { "t": { "en": "A screen with many questions is as slow as its slowest answer.", "es": "Una pantalla con muchas preguntas tarda lo que tarde la respuesta más lenta." }, "step": "screen" } ],
-    "parts": ["metrics", "external", "app"], "lessons": ["busy-servers", "seeing-inside"], "topics": []
+    "parts": ["metrics", "external", "app"], "lessons": ["busy-servers", "seeing-inside"]
   },
   "quiz": [
     { "q": { "en": "The average wait is good, yet some customers complain every week. What do you look at first?", "es": "La espera media es buena, pero algunos clientes se quejan cada semana. ¿Qué miras primero?" },

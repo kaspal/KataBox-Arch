@@ -25,8 +25,7 @@
     "bad": [{"en":"A service that is already overloaded","es":"Un servicio que ya está saturado"},{"en":"Orders and payments without a number of their own","es":"Pedidos y pagos sin un número propio"}],
     "watch": [{"t":{"en":"Tries that multiply: if every layer of a system tries again, one tap becomes a crowd.","es":"Intentos que se multiplican: si cada capa del sistema insiste, un toque se vuelve un gentío."},"step":"hasty"},{"t":{"en":"A timeout does not tell you whether the work was done.","es":"Un timeout no te dice si el trabajo se hizo."},"step":"twice"}],
     "parts": ["client","app","sql"],
-    "lessons": ["busy-servers","apis","circuit-breakers"],
-    "topics": []
+    "lessons": ["busy-servers","apis","circuit-breakers"]
   },
   "quiz": [
     {"q":{"en":"A slow disk has recovered, yet the service stays down. What do you check?","es":"Un disco lento ya va bien, pero el servicio sigue caído. ¿Qué miras primero?"},"o":[{"en":"How many calls are repeats","es":"Cuántas llamadas son repetidas"},{"en":"Whether the disk is big enough","es":"Si el disco es bastante grande"},{"en":"Whether people have left the app","es":"Si la gente ha dejado la app"}],"a":0,"why":{"en":"Repeats can keep a service full long after the cause has gone.","es":"Las repeticiones pueden mantener lleno un servicio mucho después de la causa."}},

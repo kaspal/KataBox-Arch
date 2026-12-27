@@ -102,8 +102,7 @@
       { "t": { "en": "Technology cannot tell you what a law means. Ask before you draw.", "es": "La técnica no te dice qué significa una ley. Pregunta antes de dibujar." }, "step": "travel" }
     ],
     "parts": ["sql", "gateway", "object"],
-    "lessons": ["sharding", "many-regions", "forgetting-a-user"],
-    "topics": []
+    "lessons": ["sharding", "many-regions", "forgetting-a-user"]
   },
   "quiz": [
     {

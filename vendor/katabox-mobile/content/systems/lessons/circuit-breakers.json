@@ -24,8 +24,7 @@
     "bad": [{"en":"A single failure now and then","es":"Un fallo suelto de vez en cuando"},{"en":"Hiding a service that is always broken","es":"Esconder un servicio que siempre falla"}],
     "watch": [{"t":{"en":"A breaker that opens too easily cuts off a service that mostly works.","es":"Si salta con demasiada facilidad, corta un servicio que casi siempre funciona."},"step":"open"},{"t":{"en":"Nobody notices the cut. Count it and tell somebody.","es":"Nadie nota el corte. Cuéntalo y avisa a alguien."},"step":"kept"}],
     "parts": ["app","micro","cache"],
-    "lessons": ["timeouts-and-retries","backpressure","seeing-inside"],
-    "topics": []
+    "lessons": ["timeouts-and-retries","backpressure","seeing-inside"]
   },
   "quiz": [
     {"q":{"en":"A page shows the weather. The weather service hangs, and the whole page is gone. Why?","es":"Una página muestra el tiempo. Ese servicio se cuelga y cae toda la página. ¿Por qué?"},"o":[{"en":"The servers are all waiting for it","es":"Todos los servidores lo están esperando"},{"en":"The page's own database has lost its data","es":"La base de la página ha perdido sus datos"},{"en":"The weather service blocks the visitors","es":"El servicio del tiempo bloquea a las visitas"}],"a":0,"why":{"en":"Whoever waits cannot serve anyone else. Enough waiting, and nobody is left.","es":"Quien espera no puede atender a nadie más. Con muchas esperas, no queda nadie."}},

@@ -9,7 +9,7 @@
   "steps": [
     { "id": "half", "scene": "half",
       "title": { "en": "Half busy, almost no wait", "es": "Medio ocupado, casi sin esperar" },
-      "body": { "en": "Hours before the match, {half.rps} tickets a second reach the server. It checks 4 at once, each in about 200 ms, and people wait {half.p50}. Nearly all of that is the check itself.", "es": "Horas antes del partido llegan {half.rps} entradas por segundo. Revisa 4 a la vez, cada una en unos 200 ms, y la gente espera {half.p50}. Casi todo eso es la propia revisión." },
+      "body": { "en": "Hours before the match, {half.rps} tickets a second reach the server. It checks 4 at once, each in 200 ms or a bit more, and people wait {half.p50}. Nearly all of that is the check itself.", "es": "Horas antes del partido llegan {half.rps} entradas por segundo. El servidor revisa 4 a la vez, cada una en 200 ms o algo más, y la gente espera {half.p50}. Casi todo eso es la propia revisión." },
       "short": { "en": "an early hour", "es": "una hora tranquila" },
       "metrics": ["half.p50 ok", "half.p99 ok", "half.app.busy ok"] },
     { "id": "most", "scene": "most",
@@ -36,7 +36,7 @@
       "metrics": ["over.p50 bad", "over.errors bad", "over.app.busy bad"] },
     { "id": "two", "scene": "two",
       "title": { "en": "Pay for some empty space", "es": "Paga por un poco de hueco" },
-      "body": { "en": "A balancer deals the same crowd to two servers. Each is {two.app.busy} busy, and the typical wait falls to {two.p50}. The price, balancer included: {two.cost} a month instead of {full.cost}.", "es": "Un balanceador reparte a la misma gente entre dos servidores. Cada uno está al {two.app.busy} y la espera típica baja a {two.p50}. El precio, con balanceador: {two.cost} al mes en vez de {full.cost}." },
+      "body": { "en": "A balancer deals the crowd from just before kickoff to two servers. Each is {two.app.busy} busy, and the typical wait falls to {two.p50}. The price, balancer included: {two.cost} a month instead of {full.cost}.", "es": "Un balanceador reparte a la gente de justo antes del partido entre dos servidores. Cada uno está al {two.app.busy} y la espera típica baja a {two.p50}. El precio, con balanceador: {two.cost} al mes en vez de {full.cost}." },
       "short": { "en": "a second server", "es": "un segundo servidor" },
       "metrics": ["two.p50 ok", "two.p99 ok", "two.cost note"] },
     { "id": "lost", "scene": "lost",
@@ -58,7 +58,7 @@
     "good": [ { "en": "Keep some room free at the busiest hour", "es": "Dejar hueco libre en la hora más ocupada" }, { "en": "Raise the alarm before the line, not after it", "es": "Dar la alarma antes de la fila, no después" }, { "en": "Ask how busy the rest will be if one stops", "es": "Preguntar cómo quedarán los demás si uno se para" } ],
     "bad": [ { "en": "Reading 95% busy as money well spent", "es": "Creer que un 95% ocupado es dinero bien gastado" }, { "en": "Looking only at the average of a whole day", "es": "Mirar solo la media de un día entero" } ],
     "watch": [ { "t": { "en": "The slowest visits feel a busy server long before the typical one does.", "es": "Las visitas más lentas notan un servidor ocupado mucho antes que la típica." }, "step": "most" }, { "t": { "en": "Two servers at half load turn into one full server when the other fails.", "es": "Dos servidores a media carga se vuelven uno lleno cuando el otro falla." }, "step": "lost" } ],
-    "parts": ["app", "lb", "autoscale"], "lessons": ["waits-and-tails", "autoscaling", "backpressure"], "topics": []
+    "parts": ["app", "lb", "autoscale"], "lessons": ["waits-and-tails", "autoscaling", "backpressure"]
   },
   "quiz": [
     { "q": { "en": "A server runs at 95% and nobody complains yet. Tomorrow brings a little more traffic. What is most likely?", "es": "Un servidor va al 95% y todavía nadie se queja. Mañana habrá un poco más de tráfico. ¿Qué es lo más probable?" },

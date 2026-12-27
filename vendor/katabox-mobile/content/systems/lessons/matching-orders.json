@@ -3,9 +3,10 @@
   "title": { "en": "The last crate of tulips", "es": "La última caja de tulipanes" },
   "line": { "en": "Buyers and sellers in strict order, one writer at a time", "es": "Quien compra y quien vende en orden estricto, y escribe uno solo" },
   "facts": {
-    "lane": { "sum": "day.rps / 48", "as": "n" }
+    "lane": { "sum": "day.rps / 48", "as": "n" },
+    "unmatched": { "sum": "1 - alone.m.rps / alone.lb.rps", "as": "pct" }
   },
-  "notes": "Arch's design has several matchers in one group, and each lane is handed to one of them at a time. The run alone loses the only group. The simulator counts every order that is still waiting at the end as an error; Arch says that the list keeps them. One very famous kind of flower cannot be split over lanes: told, not measured.",
+  "notes": "Arch's design has several matchers in one group, and each lane is handed to one of them at a time. The run alone loses the only group. Unmatched is what the matchers never took: 1 less their orders a second over all orders a second. The errors of the run are lower (67%), because it does not count the 100,000 orders at the end of the list as failed; Arch says that the list keeps them all. One very famous kind of flower cannot be split over lanes: told, not measured.",
   "given": { "30": "a price, an example", "31": "a price, an example", "41": "an example of a number in the list", "42": "an example of a number in the list", "43": "an example of a number in the list", "9": "the hour the exchange opens", "48": "lanes of the list in the runs", "128": "lanes in the run lanes", "5": "the slowest 5 of every 100", "4": "the rush: four times the orders", "20": "seconds until the group dies in the run", "90": "seconds of the run", "28": "quiz: a price" },
   "steps": [
     { "id": "crate", "scene": "crate",
@@ -30,9 +31,9 @@
         "after": { "en": "Both saw it free, so both sold it. Better: the list gets lanes, and all orders for one kind of flower stay in one lane. Each lane has one matcher. Red and yellow never touch the same crate.", "es": "Los dos la vieron libre y los dos la vendieron. Mejor: la lista tiene carriles, y las órdenes de una misma flor van siempre por el mismo. Cada carril tiene un emparejador. Rojo y amarillo no chocan." } } },
     { "id": "dead", "scene": "dead",
       "title": { "en": "The matchers go dark", "es": "Se apagan los emparejadores" },
-      "body": { "en": "All matchers stand in one room, and after 20 s of 90 its power fails. The counter still takes orders, and the list writes them down. But nothing is matched any more: {alone.errors} of the orders find no answer.", "es": "Todos los emparejadores están en una sala, y a los 20 s de 90 se va la luz. El mostrador sigue tomando órdenes y la lista las apunta. Pero ya nadie las junta: el {alone.errors} queda sin respuesta." },
+      "body": { "en": "All matchers stand in one room, and after 20 s of 90 its power fails. The counter still takes orders, and the list writes them down. But nothing is matched any more: {unmatched} of the orders find no answer.", "es": "Todos los emparejadores están en una sala, y a los 20 s de 90 se va la luz. El mostrador sigue tomando órdenes y la lista las apunta. Pero ya nadie las junta: el {unmatched} queda sin respuesta." },
       "short": { "en": "a power cut", "es": "un apagón" },
-      "metrics": [ { "label": { "en": "Unanswered", "es": "Sin respuesta" }, "from": "alone.errors", "tone": "bad" } ] },
+      "metrics": [ { "label": { "en": "Unanswered", "es": "Sin respuesta" }, "from": "unmatched", "tone": "bad" } ] },
     { "id": "second", "scene": "second",
       "title": { "en": "Group B reads on", "es": "El grupo B sigue leyendo" },
       "body": { "en": "Now there is a second group in another room. Group A goes dark, and its lanes pass to group B. It reads on where A stopped, so no order is skipped. {backup.errors} fail, and the slowest 5% wait {backup.p95}.", "es": "Ahora hay un segundo grupo en otra sala. El grupo A se apaga y sus carriles pasan al B, que sigue leyendo donde A lo dejó. No se salta ninguna orden. Falla el {backup.errors} y el 5% más lento espera {backup.p95}." },
@@ -57,14 +58,14 @@
     "numbers": [
       { "n": "day.p50", "t": { "en": "From the tap to the open orders, here", "es": "Del toque a las órdenes abiertas, aquí" }, "step": "list" },
       { "n": "lane", "t": { "en": "Orders a second in an average lane of 48", "es": "Órdenes por segundo en un carril medio de 48" }, "step": "kinds" },
-      { "n": "alone.errors", "t": { "en": "Unanswered when the only group dies", "es": "Sin respuesta si muere el único grupo" }, "step": "dead" },
+      { "n": "unmatched", "t": { "en": "Unanswered when the only group dies", "es": "Sin respuesta si muere el único grupo" }, "step": "dead" },
       { "n": "rush.errors", "t": { "en": "Failed at the opening with 48 lanes", "es": "Fallos en la apertura con 48 carriles" }, "step": "rush" }
     ],
     "goodTitle": { "en": "Fits when", "es": "Encaja si" }, "badTitle": { "en": "Does not fit when", "es": "No encaja si" },
     "good": [ { "en": "Who came first decides", "es": "Decide quién llegó antes" }, { "en": "Work falls into kinds that do not touch", "es": "El trabajo se separa en tipos que no se tocan" }, { "en": "You must be able to show later what happened", "es": "Luego hay que poder mostrar qué pasó" } ],
     "bad": [ { "en": "The order does not matter: let all help with all", "es": "El orden da igual: que todos ayuden en todo" }, { "en": "One order needs many kinds at once", "es": "Una orden necesita muchos tipos a la vez" } ],
     "watch": [ { "t": { "en": "One famous kind fills its lane while others are empty.", "es": "Un tipo famoso llena su carril mientras otros están vacíos." }, "step": "lanes" }, { "t": { "en": "Choose enough lanes early. Changing them later moves kinds to other lanes.", "es": "Pon bastantes carriles pronto. Cambiarlos después mueve tipos a otros carriles." }, "step": "rush" } ],
-    "parts": ["stream", "worker", "cache", "app"], "lessons": ["streams-and-topics", "transactions", "sharding", "spare-parts"], "topics": ["binary-heap", "queue-ring-buffer"], "practice": ["hot-partition"]
+    "parts": ["stream", "worker", "cache", "app"], "lessons": ["streams-and-topics", "transactions", "sharding", "spare-parts"], "practice": ["hot-partition"]
   },
   "quiz": [
     { "q": { "en": "Two matchers share the lane for red tulips, to be faster. What goes wrong?", "es": "Dos emparejadores comparten el carril de los tulipanes rojos para ir más rápido. ¿Qué falla?" },

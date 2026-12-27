@@ -35,7 +35,7 @@
     "watched": {
       "parts": { "riders": { "people": 9 }, "new": "down", "watch": "new" },
       "flows": ["riders-lb 1500", "lb-old 1500"],
-      "calls": [{ "at": "watch", "t": { "en": "took it back", "es": "la retiró" }, "c": "ok" }]
+      "calls": [{ "at": "new", "t": { "en": "taken back", "es": "retirada" }, "c": "note" }, { "at": "watch", "t": { "en": "saw the errors", "es": "vio los errores" }, "c": "ok" }]
     }
   }
 }

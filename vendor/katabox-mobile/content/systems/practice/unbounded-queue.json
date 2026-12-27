@@ -5,7 +5,7 @@
   "given": { "4": "two ticket makers of six, two that are always there" },
   "ask": {
     "scene": "burst",
-    "body": { "en": "A famous band goes on sale: for 30 s, 500 orders a second. The queue takes them all, 160 a second become tickets. Minutes later people still wait. What do you do?", "es": "Salen entradas de un grupo famoso: durante 30 s, 500 pedidos por segundo. La cola los acepta; se hacen 160 por segundo. Minutos después aún hay gente en fila. ¿Qué haces?" },
+    "body": { "en": "A famous band goes on sale: for 30 s, 500 orders a second. The queue takes them all, 160 a second become tickets. Over a minute later people still wait. What do you do?", "es": "Salen entradas de un grupo famoso: durante 30 s, 500 pedidos por segundo. La cola los acepta; se hacen 160 por segundo. Tras un minuto aún hay gente en fila. ¿Qué haces?" },
     "metrics": ["before.p95 bad", { "label": { "en": "Refused", "es": "Rechazados" }, "from": "before.errors", "tone": "ok" }, "calmbefore.cost note"]
   },
   "options": [

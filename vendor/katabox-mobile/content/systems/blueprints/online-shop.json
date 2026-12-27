@@ -24,7 +24,8 @@
   "4": "databases in the run s5 (shards)",
   "6": "balancer, 2 servers, database, queue, payment worker",
   "62": "balancer, 30 servers, cache, pool, 4 databases, 4 copies, queue, 20 payment workers",
-  "400": "connections of the pool in the run s5 (pool_size)"
+  "400": "connections of the pool in the run s5 (pool_size)",
+  "30": "seconds until the copy takes over: failover_s of a SQL database in Arch's registry"
  },
  "notes": "The bank is not counted as a machine. Costs take the busiest hour's traffic for the whole month, as in the other blueprints.",
  "sizes": [
@@ -76,7 +77,22 @@
      "from": "s1.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "b",
+    "calm": {
+     "en": "Some browse, a few buy. It is the bank that takes its time, not the machine.",
+     "es": "Unos miran, alguno compra. El que se toma su tiempo es el banco, no la máquina."
+    },
+    "rush": {
+     "en": "A busy Saturday for Vera, and no sale is lost. The machine still dozes between two clicks.",
+     "es": "Un sábado movido para Vera, y no falla ninguna venta. La máquina aún dormita entre clic y clic."
+    },
+    "dead": {
+     "en": "Vera’s shop is shut. Pages, stock and orders are all on this machine, and the bank sells no games.",
+     "es": "La tienda de Vera está cerrada. Páginas, existencias y pedidos están ahí, y el banco no vende juegos."
+    }
+   }
   },
   {
    "at": "10K",
@@ -126,7 +142,22 @@
      "tone": "note"
     }
    ],
-   "why": "One machine is only 3% busy at this size. The reason is that an order must be written completely or not at all."
+   "why": "One machine is only 3% busy at this size. The reason is that an order must be written completely or not at all.",
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "The database writes each order completely or not at all. It has hardly any work with that.",
+     "es": "La base de datos apunta cada pedido entero o no lo apunta. Apenas le da trabajo."
+    },
+    "rush": {
+     "en": "Every order goes through. The slow part is still the bank, and the crowd does not make it slower.",
+     "es": "Salen todos los pedidos. Lo lento sigue siendo el banco, y con más gente no va peor."
+    },
+    "dead": {
+     "en": "People cannot even look at the games. Without the database the server has nothing to show.",
+     "es": "Ni siquiera se pueden mirar los juegos. Sin la base de datos, el servidor no tiene nada que enseñar."
+    }
+   }
   },
   {
    "at": "100K",
@@ -176,7 +207,22 @@
      "tone": "note"
     }
    ],
-   "why": "On a normal day the old design holds. It fails when the bank is slow (run slow3); the new one does not (kept3)."
+   "why": "On a normal day the old design holds. It fails when the bank is slow (run slow3); the new one does not (kept3).",
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "A buyer has an answer in about {s3.order.p50}. The worker talks to the bank afterwards.",
+     "es": "Quien compra tiene respuesta en unos {s3.order.p50}. Con el banco habla después el worker."
+    },
+    "rush": {
+     "en": "Everybody can buy, and the bank gets each payment almost at once. The queue stays short.",
+     "es": "Todo el mundo puede comprar, y cada cobro llega al banco casi enseguida. La cola sigue corta."
+    },
+    "dead": {
+     "en": "Nobody can browse or buy. Payments can wait in the queue, but the orders have no copy.",
+     "es": "No se puede mirar ni comprar. Los cobros pueden esperar en la cola, pero los pedidos no tienen copia."
+    }
+   }
   },
   {
    "at": "1M",
@@ -225,7 +271,30 @@
      "from": "s4.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "Most shoppers want a game the cache knows. The two payment workers have the least time to spare.",
+     "es": "Casi todos miran juegos que la caché conoce. A quienes menos tiempo les sobra es a los dos workers."
+    },
+    "rush": {
+     "en": "The shop sells without an error. Only the payments pile up: some cards are charged {rush4.done.p95} later.",
+     "es": "La tienda vende sin un fallo. Solo se amontonan los cobros: algunos se hacen {rush4.done.p95} después."
+    },
+    "dead": {
+     "en": "Browsing goes on, thanks to cache and copy. Buying does not: no order can be saved for 30 seconds.",
+     "es": "Mirar se puede, gracias a la caché y la copia. Comprar no: en 30 segundos no se guarda ni un pedido."
+    },
+    "ways": {
+     "b-copy": [
+      [
+       15,
+       3.6
+      ]
+     ]
+    }
+   }
   },
   {
    "at": "10M",
@@ -274,9 +343,42 @@
      "from": "s5.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "Thirty servers share the pool, and nobody is turned away. The four databases have room left.",
+     "es": "Treinta servidores comparten el pool y nadie se queda fuera. A las cuatro bases les queda sitio."
+    },
+    "rush": {
+     "en": "The pages open, but {rush5.order.errors} of the orders fail. The databases are full, and a cache cannot save an order.",
+     "es": "Las páginas abren, pero falla el {rush5.order.errors} de los pedidos. Las bases están llenas y una caché no guarda pedidos."
+    },
+    "dead": {
+     "en": "The shop window is lit, the till is closed. After 30 seconds the copies start taking orders.",
+     "es": "El escaparate tiene luz, pero la caja está cerrada. A los 30 segundos, las copias aceptan pedidos."
+    },
+    "ways": {
+     "pool-copy": [
+      [
+       15,
+       3.6
+      ]
+     ]
+    },
+    "hush": [
+     "pool"
+    ]
+   }
   }
  ],
+ "storm": {
+  "wait": "browse",
+  "waitLabel": {
+   "en": "Open a page",
+   "es": "Ver una página"
+  }
+ },
  "links": {
   "lessons": [
    "transactions",

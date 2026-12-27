@@ -23,7 +23,7 @@
     "live": { "show": ["fans", "log", "live", "chart", "mara"], "parts": { "fans": { "people": 9 }, "log": { "items": 2 }, "live": "new" }, "wires": ["fans-log", "log-live", "live-chart", "mara-chart"],
       "flows": ["fans-log 1500 copy", "log-live 1500 copy", "live-chart 60 copy", "mara-chart 20"],
       "calls": [{ "at": "live", "t": { "en": "minute by minute", "es": "minuto a minuto" }, "c": "ok" }, { "at": "chart", "t": { "en": "it moves", "es": "se mueve" }, "c": "ok" }] },
-    "awake": { "show": ["fans", "log", "night", "live", "chart"], "parts": { "log": { "items": 1 } }, "wires": ["fans-log", "log-night dim", "night-chart dim", "log-live", "live-chart"],
+    "awake": { "show": ["fans", "log", "night", "live", "chart"], "parts": { "log": { "items": 1 }, "night": "empty" }, "wires": ["fans-log", "log-night dim", "night-chart dim", "log-live", "live-chart"],
       "flows": ["fans-log 6 copy slow", "log-live 6 copy slow"],
       "calls": [{ "at": "live", "t": { "en": "awake all night", "es": "despierto siempre" }, "c": "warn" }, { "at": "night", "t": { "en": "done, gone home", "es": "acabó y se fue" }, "c": "ok" }] },
     "replay": { "show": ["fans", "log", "live", "again", "chart"], "parts": { "log": { "items": 8 }, "again": "new" }, "wires": ["fans-log", "log-live", "live-chart", "log-again", "again-chart"],

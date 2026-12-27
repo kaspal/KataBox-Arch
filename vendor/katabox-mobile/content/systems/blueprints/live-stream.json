@@ -99,7 +99,7 @@
   "4": "seconds of a piece",
   "6": "encoder, server, database, balancer, 2 gateways",
   "24": "gateways in the run s4",
-  "30": "balancer, encoder, 2 servers, 2 databases, 24 gateways",
+  "30": "balancer, encoder, 2 servers, 2 databases, 24 gateways; seconds until the copy takes over: failover_s of a SQL database in Arch's registry",
   "120": "gateways in the run s5",
   "131": "balancer, 2 encoders, 6 servers, 2 databases, 120 gateways"
  },
@@ -152,7 +152,25 @@
      "from": "all1",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "b",
+    "calm": {
+     "en": "The machine sends one piece after the other. Each viewer has the next one before the last has ended.",
+     "es": "La máquina envía los trozos de uno en uno. Cada persona recibe el siguiente antes de acabar el anterior."
+    },
+    "rush": {
+     "en": "An octopus appears, and the picture freezes. The machine is full, and {rush1.errors} of the pieces never arrive.",
+     "es": "Aparece un pulpo y la imagen se congela. La máquina está llena y falla el {rush1.errors} de los trozos."
+    },
+    "dead": {
+     "en": "The reef goes dark for everybody. The camera still films, but nobody cuts and hands out the pieces.",
+     "es": "El arrecife se apaga para todos. La cámara sigue grabando, pero nadie corta ni reparte los trozos."
+    },
+    "clients": [
+     "users"
+    ]
+   }
   },
   {
    "at": "10K",
@@ -166,8 +184,8 @@
     "es": "Una máquina perdería el {old2.errors} de los trozos. Ahora un codificador los hace, un almacén los guarda y una CDN los reparte. Los móviles preguntan cada 4 s qué hay en el chat."
    },
    "tip": {
-    "en": "What can wait: open lines for the chat. One server can still answer all the questions.",
-    "es": "Lo que puede esperar: líneas abiertas para el chat. Un servidor puede con todas las preguntas."
+    "en": "What can wait: open lines for the chat. On a normal day one server answers all the questions.",
+    "es": "Lo que puede esperar: líneas abiertas para el chat. En un día normal, un servidor puede con todas las preguntas."
    },
    "metrics": [
     {
@@ -201,7 +219,25 @@
      "from": "all2",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "The film goes through the CDN. The server has only the chat, and that keeps it {s2.b.busy} busy.",
+     "es": "El vídeo pasa por la CDN. Al servidor solo le queda el chat, y con eso está al {s2.b.busy}."
+    },
+    "rush": {
+     "en": "The film runs without a stutter. In the chat, {rush2.ask.errors} of the questions fail: one server is not enough.",
+     "es": "El vídeo va sin cortes. En el chat falla el {rush2.ask.errors} de las preguntas: un servidor no basta."
+    },
+    "dead": {
+     "en": "The octopus swims on, and the chat falls silent. Its messages are in the database, and there is no copy.",
+     "es": "El pulpo sigue nadando y el chat enmudece. Los mensajes están en la base de datos, y no hay copia."
+    },
+    "clients": [
+     "users"
+    ]
+   }
   },
   {
    "at": "100K",
@@ -250,7 +286,25 @@
      "from": "all3",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "Nobody has to ask any more, so the chat server is only {s3.b.busy} busy.",
+     "es": "Ya nadie tiene que preguntar, y el servidor del chat está solo al {s3.b.busy}."
+    },
+    "rush": {
+     "en": "The film is live, the chat is not. The open lines cannot carry so much, and some of it comes {rush3.p95} late.",
+     "es": "El vídeo va en directo; el chat, no. Por las líneas no cabe tanto, y hay mensajes que llegan {rush3.p95} tarde."
+    },
+    "dead": {
+     "en": "People watch on, but nobody can write a word. The chat has one database, and it needs repair.",
+     "es": "La gente sigue mirando, pero nadie puede escribir. El chat solo tiene una base, y hay que repararla."
+    },
+    "clients": [
+     "users"
+    ]
+   }
   },
   {
    "at": "1M",
@@ -260,8 +314,8 @@
     "es": "Pasa una ballena"
    },
    "body": {
-    "en": "Ten gateways could hold a million lines. But they also send every message on, so there are 24. Then a whale comes, and all write. Messages arrive {whale4.chat.p50} late. In one bundle a second, they are on time.",
-    "es": "Un millón de líneas caben en diez pasarelas. Pero también reparten cada mensaje: por eso hay 24. Pasa una ballena, todos escriben y los mensajes llegan {whale4.chat.p50} tarde. En un paquete por segundo, a tiempo."
+    "en": "Ten gateways could hold a million lines. But they also send every message on, so there are 24. Then a whale comes, and all write. Messages arrive {whale4.chat.p50} late. In one bundle every 2 s, they keep up.",
+    "es": "Un millón de líneas caben en diez pasarelas. Pero también reparten cada mensaje: por eso hay 24. Pasa una ballena, todos escriben y los mensajes llegan {whale4.chat.p50} tarde. En un paquete cada 2 s, al día."
    },
    "tip": {
     "en": "Nobody can read a thousand lines a second. Show each viewer a few, and nobody will miss the rest.",
@@ -299,7 +353,45 @@
      "from": "all4",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "The gateways hand out the chat, so the servers behind them stay at {s4.b.busy}.",
+     "es": "Las pasarelas reparten el chat, y los servidores de detrás se quedan al {s4.b.busy}."
+    },
+    "rush": {
+     "en": "There is the whale. In bundles, the chat keeps up. A few film pieces are missing: all ask at once.",
+     "es": "Ahí está la ballena. En paquetes, el chat va al día. Faltan unos trozos de vídeo: todos piden a la vez."
+    },
+    "dead": {
+     "en": "The whale stays on screen. For 30 seconds nobody can write about it, until the copy takes over.",
+     "es": "La ballena sigue en pantalla. Durante 30 segundos nadie puede comentarla, hasta que entra la copia."
+    },
+    "clients": [
+     "users"
+    ],
+    "steady": [
+     "lb-g",
+     "users-lb"
+    ],
+    "ways": {
+     "b-copy": [
+      [
+       5.4,
+       3.6
+      ],
+      [
+       5.4,
+       5.4
+      ],
+      [
+       0,
+       5.4
+      ]
+     ]
+    }
+   }
   },
   {
    "at": "10M",
@@ -348,7 +440,45 @@
      "from": "all5",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "The CDN handles the film with ease. It is the chat's database that works: {s5.db.busy} busy.",
+     "es": "La CDN lleva el vídeo sin esfuerzo. La que trabaja es la base de datos del chat, al {s5.db.busy}."
+    },
+    "rush": {
+     "en": "The film holds, and in bundles the chat keeps up. But {rush5.write.errors} of the new messages fail: too many at once.",
+     "es": "El vídeo aguanta y el chat, en paquetes, va al día. Pero falla el {rush5.write.errors} de los mensajes nuevos: no caben."
+    },
+    "dead": {
+     "en": "Millions keep watching and only notice a quiet chat. It takes 30 seconds until somebody can write again.",
+     "es": "Millones siguen mirando y solo notan un chat callado. En 30 segundos se puede volver a escribir."
+    },
+    "clients": [
+     "users"
+    ],
+    "steady": [
+     "lb-g",
+     "users-lb"
+    ],
+    "ways": {
+     "b-copy": [
+      [
+       5.4,
+       3.6
+      ],
+      [
+       5.4,
+       5.4
+      ],
+      [
+       0,
+       5.4
+      ]
+     ]
+    }
+   }
   }
  ],
  "links": {
@@ -373,5 +503,11 @@
   "topics": [
    "sliding-window"
   ]
+ },
+ "storm": {
+  "fails": {
+   "users-cdn": "piece",
+   "users-b": "write"
+  }
  }
 }

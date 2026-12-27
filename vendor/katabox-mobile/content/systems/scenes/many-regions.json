@@ -57,7 +57,7 @@
     },
     "safe": {
       "wires": ["op-o", "rp-r", "dp-d", "d-r", "d-o"],
-      "flows": [{ "trip": ["dp", "d", "r", "d", "dp"], "stay": { "d": 0.2, "r": 0.3 }, "rest": 0.3 }, "d-o 10 copy"],
+      "flows": [{ "trip": ["dp", "d", "r", "d", "dp"], "stay": { "d": 0.2, "r": 0.3 }, "rest": 0.3 }, "d-r 10 copy", "d-o 10 copy"],
       "calls": [
         { "at": "d", "t": { "en": "waits for Recife", "es": "espera a Recife" }, "c": "warn" },
         { "at": "r", "t": { "en": "I have it too", "es": "yo también lo sé" }, "c": "ok" },

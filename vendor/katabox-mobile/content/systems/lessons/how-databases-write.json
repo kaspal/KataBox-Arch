@@ -63,7 +63,7 @@
     "good": [ { "en": "Many reads, some writes", "es": "Muchas lecturas y algunas escrituras" }, { "en": "Reads that must always be quick", "es": "Lecturas que siempre deben ser rápidas" } ],
     "bad": [ { "en": "Writes that never stop: events, readings", "es": "Escrituras sin pausa: eventos, medidas" }, { "en": "Reads that mostly want recent things", "es": "Lecturas que casi siempre piden lo reciente" } ],
     "watch": [ { "t": { "en": "Some settings say “saved” before the line is on disk. Faster, until the power goes.", "es": "Hay ajustes que dicen «guardado» antes de llegar al disco. Más rápido, hasta el apagón." }, "step": "log" }, { "t": { "en": "A log on a broken disk saves nobody. Keep a copy on another machine.", "es": "Un registro en un disco roto no salva a nadie. Ten una copia en otra máquina." }, "step": "replay" } ],
-    "parts": ["sql", "nosql"], "lessons": ["indexes", "transactions", "replicas"], "topics": ["b-tree-insert", "merge-sort", "bloom-filter"]
+    "parts": ["sql", "nosql"], "lessons": ["indexes", "transactions", "replicas"]
   },
   "quiz": [
     { "q": { "en": "The power fails before the line about your purchase has reached the disk. What is true after the restart?", "es": "Se va la luz antes de que la línea de tu compra llegue al disco. ¿Qué pasa al volver?" },

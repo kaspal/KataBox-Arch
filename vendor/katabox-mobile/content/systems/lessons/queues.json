@@ -53,7 +53,7 @@
     "good": [ { "en": "Emails, invoices, small pictures of photos", "es": "Correos, facturas, miniaturas de fotos" }, { "en": "Work that depends on somebody else's service", "es": "Trabajo que depende de un servicio ajeno" }, { "en": "Short rushes with calm hours after them", "es": "Picos cortos con horas tranquilas después" } ],
     "bad": [ { "en": "An answer that the person is waiting for", "es": "Una respuesta que la persona está esperando" }, { "en": "More work every hour than helpers can do", "es": "Más trabajo cada hora del que se puede hacer" } ],
     "watch": [ { "t": { "en": "How old is the oldest note? That tells more than how many there are.", "es": "¿Qué edad tiene la nota más vieja? Dice más que cuántas hay." }, "step": "late" }, { "t": { "en": "The same note can come twice. Check whether the work is already done.", "es": "La misma nota puede llegar dos veces. Mira si el trabajo ya está hecho." }, "step": "twice" }, { "t": { "en": "Notes set aside need a person who looks at them.", "es": "Las notas apartadas necesitan a alguien que las mire." }, "step": "aside" } ],
-    "parts": ["queue", "worker", "dlq"], "lessons": ["streams-and-topics", "backpressure", "apis"], "topics": ["queue-ring-buffer"]
+    "parts": ["queue", "worker", "dlq"], "lessons": ["streams-and-topics", "backpressure", "apis"]
   },
   "quiz": [
     { "q": { "en": "The mail service is down for ten minutes. What do customers of the shop with a line notice?", "es": "El correo se cae diez minutos. ¿Qué notan los clientes de la tienda con cola?" },

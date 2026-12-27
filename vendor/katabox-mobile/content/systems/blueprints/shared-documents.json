@@ -13,6 +13,7 @@
   "9": "balancer, 6 servers, 2 databases",
   "10": "seconds between two saved texts, as in the runs",
   "12": "servers in each of the three groups in the run s5",
+  "30": "seconds until the copy takes over: failover_s of a SQL database in Arch's registry",
   "36": "servers in the run s5, three groups of 12",
   "56": "balancer, 36 servers, log, 16 savers, 2 databases",
   "100": "seconds between two saved texts in the run s5",
@@ -68,7 +69,22 @@
      "from": "s1.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "b",
+    "calm": {
+     "en": "Two writers and a few letters a second. The server mostly waits for them to think.",
+     "es": "Dos autores y unas pocas letras por segundo. El servidor pasa el rato esperando."
+    },
+    "rush": {
+     "en": "More friends join in, and everybody still sees every letter. The server barely wakes up.",
+     "es": "Se suman más amigos y todos ven cada letra. El servidor apenas se despierta."
+    },
+    "dead": {
+     "en": "Ilse types, and Tariq sees nothing. Everything between them ran through this server.",
+     "es": "Ilse teclea y Tariq no ve nada. Todo lo que los unía pasaba por este servidor."
+    }
+   }
   },
   {
    "at": "10K",
@@ -118,7 +134,22 @@
      "tone": "note"
     }
    ],
-   "why": "The old server is almost idle. The reason is that a restart loses the texts."
+   "why": "The old server is almost idle. The reason is that a restart loses the texts.",
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "Letters only pass through the server’s memory. The database gets the saved texts and nothing else.",
+     "es": "Las letras solo pasan por la memoria del servidor. A la base de datos van los textos guardados."
+    },
+    "rush": {
+     "en": "Four times the letters, and at the peak the server is {rush2.window.b.busy} busy. Nobody waits.",
+     "es": "Cuatro veces más letras, y en el pico el servidor está al {rush2.window.b.busy}. Nadie espera."
+    },
+    "dead": {
+     "en": "They write on together, but nothing is saved. If the server restarts now, the new text is gone.",
+     "es": "Siguen escribiendo juntos, pero nada se guarda. Si el servidor se reinicia, se pierde lo nuevo."
+    }
+   }
   },
   {
    "at": "100K",
@@ -168,7 +199,40 @@
      "tone": "note"
     }
    ],
-   "why": "The old design holds this traffic. When its only server dies nobody can write (run lost3); with two everybody goes on (kept3)."
+   "why": "The old design holds this traffic. When its only server dies nobody can write (run lost3); with two everybody goes on (kept3).",
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "Each letter visits both servers, so Ilse and Tariq see the same play. Both are about a third busy.",
+     "es": "Cada letra pasa por los dos servidores: Ilse y Tariq ven la misma obra. Trabajan a un tercio."
+    },
+    "rush": {
+     "en": "Some letters take {rush3.edit.p95} to appear, others never do. Each server has to hear all of them.",
+     "es": "Hay letras que tardan {rush3.edit.p95} en salir, y otras no salen. Cada servidor tiene que oírlas todas."
+    },
+    "dead": {
+     "en": "Everybody keeps typing, letter by letter. Only saving fails, for 30 seconds, until the copy steps in.",
+     "es": "Todos siguen viendo las letras. Solo falla guardar, 30 segundos, hasta que entra la copia."
+    },
+    "ways": {
+     "a-copy": [
+      [
+       3.6,
+       10.2
+      ],
+      [
+       14.4,
+       10.2
+      ]
+     ],
+     "c-copy": [
+      [
+       14.4,
+       6.8
+      ]
+     ]
+    }
+   }
   },
   {
    "at": "1M",
@@ -217,7 +281,50 @@
      "from": "s4.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "No letter takes a detour any more. Each server still has more than half its time free.",
+     "es": "Las letras ya no dan rodeos. A cada servidor le queda libre más de la mitad del tiempo."
+    },
+    "rush": {
+     "en": "{rush4.errors} of the messages are refused. All six servers are full, the database is not.",
+     "es": "Se rechaza el {rush4.errors} de los mensajes. Los seis servidores están llenos; la base, no."
+    },
+    "dead": {
+     "en": "The writers notice nothing: their letters never touch the database. Saving fails for 30 seconds.",
+     "es": "Quien escribe no nota nada: sus letras no pasan por la base de datos. Guardar falla 30 segundos."
+    },
+    "ways": {
+     "a-copy": [
+      [
+       3.6,
+       10.2
+      ],
+      [
+       14.4,
+       10.2
+      ]
+     ],
+     "b-copy": [
+      [
+       7.2,
+       10.2
+      ],
+      [
+       14.4,
+       10.2
+      ]
+     ],
+     "c-copy": [
+      [
+       14.4,
+       6.8
+      ]
+     ]
+    }
+   }
   },
   {
    "at": "10M",
@@ -266,9 +373,46 @@
      "from": "s5.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "The log takes in each change at once. That leaves the database time for the whole texts.",
+     "es": "El registro apunta cada cambio al momento. Así la base de datos tiene tiempo para los textos enteros."
+    },
+    "rush": {
+     "en": "The full servers turn away {rush5.errors} of the messages. The log keeps the rest.",
+     "es": "Los servidores, llenos, rechazan el {rush5.errors} de los mensajes. El resto queda en el registro."
+    },
+    "dead": {
+     "en": "No text is lost. The changes wait in the log, and some whole texts are saved {dead5.save.p95} late.",
+     "es": "No se pierde ningún texto. Los cambios esperan en el registro, y algún texto se guarda {dead5.save.p95} tarde."
+    },
+    "ways": {
+     "saver-copy": [
+      [
+       7.2,
+       15.9
+      ],
+      [
+       14.4,
+       15.9
+      ]
+     ]
+    },
+    "hush": [
+     "lb"
+    ]
+   }
   }
  ],
+ "storm": {
+  "wait": "edit",
+  "waitLabel": {
+   "en": "Slow letters",
+   "es": "Letras lentas"
+  }
+ },
  "links": {
   "lessons": [
    "editing-together",

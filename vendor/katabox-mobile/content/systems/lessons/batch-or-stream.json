@@ -62,7 +62,7 @@
     "good": [ { "en": "Bills, salaries, yearly reports", "es": "Facturas, sueldos, informes anuales" }, { "en": "Sums that must be complete", "es": "Sumas que deben estar completas" } ],
     "bad": [ { "en": "Stopping a stolen card now", "es": "Parar ya una tarjeta robada" }, { "en": "Numbers that somebody watches all day", "es": "Números que alguien mira todo el día" } ],
     "watch": [ { "t": { "en": "Keep the raw list for a while. Without it a mistake cannot be counted again.", "es": "Guarda la lista original un tiempo. Sin ella no puedes volver a contar tras un error." }, "step": "replay" }, { "t": { "en": "A shorter window means fresher numbers, but more results to send and store.", "es": "Una ventana más corta da números más frescos, pero más resultados que enviar y guardar." }, "step": "live" } ],
-    "parts": ["batch", "streamproc", "stream"], "lessons": ["streams-and-topics", "late-events", "scheduled-jobs"], "topics": ["group-by", "sliding-window"]
+    "parts": ["batch", "streamproc", "stream"], "lessons": ["streams-and-topics", "late-events", "scheduled-jobs"]
   },
   "quiz": [
     { "q": { "en": "A shop pays its sellers on the first of each month. How should it add up their sales?", "es": "Una tienda paga a sus vendedores el día uno de cada mes. ¿Cómo debería sumar sus ventas?" },

@@ -2,13 +2,15 @@
 //!
 //! A job is `{ design, preset }` (the Sandbox's traffic: 90% reads, 10% writes, at the
 //! clients' own rate) or `{ design, scenario, key }` (any traffic and trouble; `key` names the
-//! seed as Arch's judge does). `limit` asks how much traffic the design holds instead.
+//! seed as Arch's judge does). `limit` asks how much traffic the design holds instead; `hops`
+//! adds how long each step of a request took, and the way of the first one that succeeded.
 
 use std::io::{BufRead, Write};
+use std::sync::Arc;
 
 use ka_core::scenario::Scenario;
 use ka_sim::sandbox::{SANDBOX_SEED, SandboxPreset, sandbox_scenario};
-use ka_sim::{Limits, SimOptions, find_limit, simulate};
+use ka_sim::{Engine, Limits, SimOptions, compile, find_limit, simulate};
 use serde::Deserialize;
 use serde_json::{Value, json};
 
@@ -27,6 +29,8 @@ struct Job {
     sample_cap: Option<f64>,
     #[serde(default)]
     limit: Option<Limit>,
+    #[serde(default)]
+    hops: bool,
 }
 
 #[derive(Deserialize)]
@@ -64,8 +68,56 @@ fn run(line: &str) -> Result<Value, String> {
         },
         Some(c) => SimOptions { sample_cap: c },
     };
+    if job.hops {
+        return with_hops(&design, &registry, &scenario, seed, &opts);
+    }
     let r = simulate(&design, &registry, &scenario, seed, &opts).map_err(|e| e.to_string())?;
     serde_json::to_value(r).map_err(|e| e.to_string())
+}
+
+/// The same run with the engine's hop recording on, which never changes the run.
+fn with_hops(
+    design: &ka_core::Design,
+    registry: &ka_core::Registry,
+    scenario: &Scenario,
+    seed: u64,
+    opts: &SimOptions,
+) -> Result<Value, String> {
+    let compiled =
+        Arc::new(compile(design, registry, scenario, opts).map_err(|e| e.to_string())?);
+    let mut engine = Engine::new(Arc::clone(&compiled), seed);
+    engine.set_hops(true);
+    engine.run();
+    let name = |i: u32| compiled.nodes.get(i as usize).map(|n| n.id.clone());
+    let ms = |sum: f64, n: f64| if n > 0.0 { sum / n / 1000.0 } else { 0.0 };
+    let hops = engine.hops().ok_or("no hops")?;
+    let stats: Vec<Value> = hops
+        .stats
+        .iter()
+        .map(|(&(ty, a, b), s)| {
+            json!({
+                "type": compiled.types[ty as usize].def.id, "from": name(a), "to": name(b),
+                "sent": s.sent, "net_ms": ms(s.net_us, s.sent),
+                "served": s.served, "at_ms": ms(s.at_us, s.served),
+            })
+        })
+        .collect();
+    let paths: serde_json::Map<String, Value> = compiled
+        .types
+        .iter()
+        .zip(&hops.paths)
+        .filter_map(|(t, p)| {
+            let steps: Vec<Value> = p
+                .as_ref()?
+                .iter()
+                .map(|h| json!([name(h.from), name(h.to), h.is_async]))
+                .collect();
+            Some((t.def.id.clone(), Value::from(steps)))
+        })
+        .collect();
+    let mut out = serde_json::to_value(engine.result()).map_err(|e| e.to_string())?;
+    out["hops"] = json!({ "stats": stats, "paths": paths });
+    Ok(out)
 }
 
 fn main() {

@@ -17,7 +17,7 @@
       "calls": [{ "at": "mail", "t": { "en": "3 s slower", "es": "3 s más lento" }, "c": "warn" }, { "at": "shop", "t": { "en": "waiting for mail", "es": "espera al correo" }, "c": "bad" }] },
     "note": { "show": ["people", "shop", "mail", "line", "helper"], "wires": ["people-shop", "shop-line", "line-helper dim", "helper-mail dim"], "parts": { "line": { "items": 1 }, "helper": "faint", "mail": "faint" },
       "flows": ["shop-line 60 copy"],
-      "calls": [{ "at": "line", "t": { "en": "a note: thank Ivo", "es": "nota: correo a Ivo" }, "c": "note" }] },
+      "calls": [{ "at": "line", "t": { "en": "email for Ivo", "es": "correo para Ivo" }, "c": "note" }] },
     "answer": { "show": ["people", "shop", "mail", "line", "helper"], "wires": ["people-shop", "shop-line", "line-helper", "helper-mail"], "parts": { "line": { "items": 2 } },
       "flows": ["people-shop 300", "shop-line 300 copy", "line-helper 300 copy", "helper-mail 300"],
       "calls": [{ "at": "people", "t": { "en": "“Thank you”", "es": "«Gracias»" }, "c": "ok" }] },
@@ -31,7 +31,7 @@
       "flows": ["line-helper 30 copy back"],
       "calls": [{ "at": "helper", "t": { "en": "crash", "es": "se cae" }, "c": "bad" }, { "at": "line", "t": { "en": "the note is back", "es": "la nota vuelve" }, "c": "warn" }, { "at": "mail", "t": { "en": "sent already", "es": "ya enviado" }, "c": "note" }] },
     "aside": { "show": ["shop", "mail", "line", "helper", "failed"], "wires": ["shop-line", "line-helper", "helper-mail", "line-failed"], "parts": { "line": { "items": 2 } },
-      "flows": ["shop-line 200 copy", "line-helper 200 copy", "helper-mail 200", "line-failed 10 copy red"],
+      "flows": ["shop-line 200 copy", "line-helper 200 copy", "helper-mail 200", "helper-mail 1 fail", "line-failed 1 copy red"],
       "calls": [{ "at": "failed", "t": { "en": "ivo@@mail", "es": "ivo@@mail" }, "c": "bad" }] }
   }
 }

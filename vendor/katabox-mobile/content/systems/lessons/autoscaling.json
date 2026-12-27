@@ -67,7 +67,7 @@
     "good": [ { "en": "Busy days and quiet nights", "es": "Días llenos y noches tranquilas" }, { "en": "Growth over many minutes", "es": "Subidas de muchos minutos" }, { "en": "Replacing a server that died", "es": "Reponer un servidor caído" } ],
     "bad": [ { "en": "A crowd that comes within seconds", "es": "Un gentío que llega en segundos" }, { "en": "A database that is already full", "es": "Una base de datos que ya está llena" } ],
     "watch": [ { "t": { "en": "Known hours: raise the minimum before, lower it after.", "es": "Si sabes la hora, sube el mínimo antes y bájalo después." }, "step": "early" }, { "t": { "en": "Removing servers at the first quiet minute invites the next failure.", "es": "Quitar servidores al primer minuto de calma prepara el siguiente fallo." }, "step": "again" }, { "t": { "en": "Without a maximum, a slow database can nearly double your bill.", "es": "Sin un máximo, una base de datos lenta puede casi doblar tu factura." }, "step": "database" } ],
-    "parts": ["autoscale", "app", "lb", "sql"], "lessons": ["stateless-servers", "busy-servers", "what-it-costs"], "topics": []
+    "parts": ["autoscale", "app", "lb", "sql"], "lessons": ["stateless-servers", "busy-servers", "what-it-costs"]
   },
   "quiz": [
     { "q": { "en": "A radio host names your site, and the crowd is there within five seconds. New servers need two minutes. What carries the first minute?", "es": "En la radio nombran tu web, y el gentío llega en cinco segundos. Un servidor nuevo tarda dos minutos. ¿Qué aguanta el primer minuto?" },

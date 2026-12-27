@@ -21,7 +21,7 @@
       "metrics": [{ "label": { "en": "Pages read", "es": "Páginas leídas" }, "from": "pages", "tone": "bad" }] },
     { "id": "line", "scene": "line",
       "title": { "en": "The desks wait for the disk", "es": "Las recepciones esperan al disco" },
-      "body": { "en": "Reading the whole table takes 60 ms. That sounds quick, but 12 desks ask every second. They stand in line, and an answer takes {scan.p50}.", "es": "Leer la tabla entera tarda 60 ms. Parece poco, pero cada segundo preguntan 12 recepciones. Hacen fila, y una respuesta tarda {scan.p50}." },
+      "body": { "en": "Reading the whole table takes 60 ms, often more. That sounds quick, but 12 desks ask every second. They stand in line, and an answer takes {scan.p50}.", "es": "Leer la tabla entera tarda 60 ms, a menudo más. Parece poco, pero cada segundo preguntan 12 recepciones. Hacen fila, y una respuesta tarda {scan.p50}." },
       "short": { "en": "a busy morning", "es": "una mañana llena" },
       "metrics": ["scan.p50 bad", "scan.p99 bad", { "label": { "en": "Disk busy", "es": "Disco ocupado" }, "from": "scan.db.busy", "tone": "bad" }] },
     { "id": "jump", "scene": "jump", "ask": "tree",
@@ -65,7 +65,7 @@
     "good": [ { "en": "Finding a few rows among many", "es": "Encontrar pocas filas entre muchas" }, { "en": "Ranges: from Monday to Friday", "es": "Rangos: de lunes a viernes" }, { "en": "Columns you search again and again", "es": "Columnas que buscas una y otra vez" } ],
     "bad": [ { "en": "A small table: reading it all is quick", "es": "Una tabla pequeña: leerla toda es rápido" }, { "en": "A column where half the rows match", "es": "Una columna donde coincide la mitad" } ],
     "watch": [ { "t": { "en": "Each index makes every insert write once more.", "es": "Cada índice añade una escritura a cada fila nueva." }, "step": "write" }, { "t": { "en": "The order decides: a list sorted by first digit cannot find the last one.", "es": "Manda el orden: una lista por la primera cifra no encuentra la última." }, "step": "wrong" } ],
-    "parts": ["sql"], "lessons": ["sql-or-nosql", "how-databases-write", "search"], "topics": ["b-tree-insert", "binary-search"]
+    "parts": ["sql"], "lessons": ["sql-or-nosql", "how-databases-write", "search"]
   },
   "quiz": [
     { "q": { "en": "A phone book is sorted by surname, then first name. Which search is slow?", "es": "Una guía está ordenada por apellido y luego por nombre. ¿Qué búsqueda es lenta?" },

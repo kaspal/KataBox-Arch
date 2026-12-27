@@ -245,6 +245,8 @@
     "lb-c 1100",
     "a-topic 990 copy",
     "c-topic 990 copy",
+    "a-topic 1980 copy back",
+    "c-topic 1980 copy back",
     "a-db 110 copy",
     "c-db 110 copy",
     "db-copy 220 copy"

@@ -2,7 +2,7 @@
   "id": "kindergarten-drawings",
   "kind": "finish",
   "module": "keeping-data",
-  "title": {"en":"Ten thousand suns in crayon","es":"Diez mil soles de cera"},
+  "title": {"en":"A hundred thousand suns in crayon","es":"Cien mil soles de cera"},
   "line": {"en":"Big scans in a database made for small lines","es":"Escaneos grandes en una base para líneas cortas"},
   "ask": {"scene":"ask","body":{"en":"Kindergartens scan every drawing: 5 MB each, straight into the database. Opening one now takes ages. What would you add?","es":"Las guarderías escanean cada dibujo: 5 MB que van directos a la base de datos. Abrir uno tarda una eternidad. ¿Qué añades?"},"metrics":[{"label":{"en":"Errors","es":"Errores"},"value":{"en":"66%","es":"66%"},"tone":"bad"},{"label":{"en":"Typical wait","es":"Espera típica"},"value":{"en":"2.7 s","es":"2.7 s"},"tone":"bad"},{"label":{"en":"Database","es":"Base de datos"},"value":{"en":"99%","es":"99%"},"tone":"bad"}],"run":"ask"},
   "options": [

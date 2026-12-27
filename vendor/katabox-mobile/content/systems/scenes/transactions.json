@@ -31,7 +31,7 @@
       "flows": ["office-pay 20 copy back"],
       "calls": [{ "at": "pay", "t": { "en": "40 undone", "es": "40 anulados" }, "c": "ok" }, { "at": "seat", "t": { "en": "free", "es": "libre" }, "c": "ok" }] },
     "long": { "show": ["crowd", "office", "left", "bank"], "parts": { "crowd": { "people": 9 }, "left": "hot" },
-      "flows": ["crowd-office 3 ask", { "trip": ["office", "bank", "office"], "stay": { "bank": 1.6 }, "rest": 0.1 }], "queues": { "left": 10 },
+      "flows": ["crowd-office 2.6 ask", "crowd-office 0.4 fail", { "trip": ["office", "bank", "office"], "stay": { "bank": 1.6 }, "rest": 0.1 }], "queues": { "left": 10 },
       "calls": [{ "at": "left", "t": { "en": "locked 300 ms", "es": "cerrada 300 ms" }, "c": "bad" }, { "at": "bank", "t": { "en": "thinking…", "es": "pensando…" }, "c": "warn" }] },
     "brief": { "show": ["crowd", "office", "left", "bank"], "parts": { "crowd": { "people": 9 } },
       "flows": ["crowd-office 3", "office-bank 3 slow", "office-left 3 fast"],

@@ -44,8 +44,8 @@
   "copy": {
    "kind": "cache",
    "at": [
-    7.2,
-    3.6
+    3.6,
+    -3.6
    ],
    "name": {
     "en": "Copy",
@@ -57,7 +57,13 @@
   "users-lb": [],
   "lb-app": [],
   "app-store": [],
-  "store-copy": []
+  "store-copy": [
+   [
+    7.2,
+    -3.6
+   ]
+  ],
+  "app-copy": []
  },
  "states": {
   "look": {
@@ -85,7 +91,7 @@
    },
    "flows": [
     "users-lb 3000 fail",
-    "lb-app 3000",
+    "lb-app 3000 fail",
     "app-store 3000 fail"
    ],
    "calls": [
@@ -118,7 +124,7 @@
    },
    "flows": [
     "users-lb 3000 fail",
-    "lb-app 3000",
+    "lb-app 3000 fail",
     "app-store 3000 fail"
    ],
    "calls": [
@@ -144,7 +150,7 @@
    },
    "flows": [
     "users-lb 3000 fail",
-    "lb-app 3000",
+    "lb-app 3000 fail",
     "app-store 3000 fail"
    ],
    "calls": [
@@ -165,7 +171,8 @@
    },
    "flows": [
     "users-lb 3000",
-    "lb-app 3000"
+    "lb-app 3000",
+    "app-copy 3000"
    ],
    "calls": [
     {
@@ -176,6 +183,13 @@
      },
      "c": "ok"
     }
+   ],
+   "wires": [
+    "users-lb",
+    "lb-app",
+    "app-store dim",
+    "store-copy dim",
+    "app-copy"
    ]
   }
  }

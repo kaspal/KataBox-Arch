@@ -29,7 +29,7 @@
       "body": { "en": "A search looks at many names, sorts them and shows 10. For “ma” it finds the same 10 all day. What is worth keeping ready in a fast memory?", "es": "Una búsqueda mira muchos nombres, los ordena y enseña 10. Para «ma» salen los mismos 10 todo el día. ¿Qué conviene tener listo en una memoria rápida?" },
       "short": { "en": "prepare something", "es": "preparar algo" },
       "predict": { "options": [ { "en": "All names, in alphabetical order", "es": "Todos los nombres, en orden alfabético" }, { "en": "The last answers for each person", "es": "Las últimas respuestas de cada persona" }, { "en": "The finished list for each beginning", "es": "La lista hecha de cada comienzo" } ], "answer": 2,
-        "after": { "en": "A few letters go in, a finished list comes out, in {ready.p50}. Each list is kept for 1 hour. Of 6,000 questions a second only about {once} still need a search. The slowest 5% wait {ready.p95}.", "es": "Entran unas letras y sale una lista ya hecha, en {ready.p50}. Cada lista se guarda 1 hora. De 6000 preguntas por segundo, solo unas {once} necesitan buscar. El 5% más lento espera {ready.p95}." } },
+        "after": { "en": "A few letters go in, a finished list comes out, in {ready.p50}. The pause can go: of 6,000 questions a second only about {once} still need a search. Each list is kept for 1 hour.", "es": "Entran unas letras y sale una lista ya hecha, en {ready.p50}. La pausa ya sobra: de 6000 preguntas por segundo, solo unas {once} necesitan buscar. Cada lista se guarda 1 hora." } },
       "metrics": [ "ready.p50 ok", "ready.p95 ok", "ready.errors ok" ] },
     { "id": "series", "scene": "series",
       "title": { "en": "A crowd that costs nothing", "es": "Un gentío que no cuesta nada" },
@@ -66,7 +66,7 @@
     "good": [ { "en": "Many people type the same beginnings", "es": "Mucha gente escribe los mismos comienzos" }, { "en": "A list may be an hour old", "es": "Una lista puede tener una hora" }, { "en": "A handful of results is enough", "es": "Bastan unos pocos resultados" } ],
     "bad": [ { "en": "Each person needs another list, such as contacts", "es": "Cada persona necesita otra lista, como sus contactos" }, { "en": "People search in the middle of long texts", "es": "Se busca en medio de textos largos" } ],
     "watch": [ { "t": { "en": "Answers may arrive in another order than the letters.", "es": "Las respuestas pueden llegar en otro orden que las letras." }, "step": "late" }, { "t": { "en": "Average load hides one full piece.", "es": "La carga media esconde un trozo lleno." }, "step": "crowd" } ],
-    "parts": ["cache", "search", "batch"], "lessons": ["search", "caching", "sharding", "batch-or-stream"], "topics": ["trie"], "practice": ["hot-key-melt"]
+    "parts": ["cache", "search", "batch"], "lessons": ["search", "caching", "sharding", "batch-or-stream"], "practice": ["hot-key-melt"]
   },
   "quiz": [
     { "q": { "en": "The index gets 24 pieces instead of 12. Does that help on the evening when all type “ma”?", "es": "El índice pasa de 12 a 24 trozos. ¿Ayuda la tarde en que todos escriben «ma»?" },

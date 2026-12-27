@@ -46,7 +46,7 @@
       "parts": { "t3": "empty", "tab": "hot" },
       "wires": ["lap-store", "store-tab"],
       "flows": ["store-tab 6 copy slow"],
-      "calls": [{ "at": "t3", "t": { "en": "not here yet", "es": "aún no ha llegado" }, "c": "bad" }, { "at": "tab", "t": { "en": "a hole in a wall", "es": "pared con hueco" }, "c": "bad" }]
+      "calls": [{ "at": "t3", "t": { "en": "missing", "es": "falta" }, "c": "bad" }, { "at": "tab", "t": { "en": "wall with hole", "es": "un hueco" }, "c": "bad" }]
     },
     "clash": {
       "show": ["lap", "store", "tab", "p1", "p2", "p3", "p4", "t1", "t2", "t3", "t4"],

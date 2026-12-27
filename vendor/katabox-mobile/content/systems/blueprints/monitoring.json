@@ -29,7 +29,8 @@
   "40": "writers in the run s5",
   "80": "an example of a full disk",
   "93": "balancer, 10 collectors, log, 40 writers, 20 databases and their 20 copies, alarm",
-  "100000": "servers watched at the last size"
+  "100000": "servers watched at the last size",
+  "30": "seconds until the copy takes over: failover_s of a time series database in Arch's registry"
  },
  "notes": "The curves and the alarm read the database directly in the picture; in the simulator through the collector. The simulator does not ring: that a silent watcher rings no alarm follows from the lost reports. Half as many rows need half as many databases, by Arch's limit of 1 million series for each.",
  "sizes": [
@@ -80,7 +81,22 @@
      "from": "s1.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "gate",
+    "calm": {
+     "en": "Ten servers, two reports a second. The watcher is awake and has almost nothing to do.",
+     "es": "Diez servidores, dos informes por segundo. El vigía está despierto y casi no tiene trabajo."
+    },
+    "rush": {
+     "en": "Four times the reports, and the watcher barely moves. Nuria’s phone stays quiet, and rightly so.",
+     "es": "Llegan cuatro veces más informes y el vigía ni se inmuta. El móvil de Nuria calla, y con razón."
+    },
+    "dead": {
+     "en": "Nuria hears nothing and thinks all is well. But nobody is watching the ten servers any more.",
+     "es": "Nuria no oye nada y cree que todo va bien. Pero ya nadie vigila los diez servidores."
+    }
+   }
   },
   {
    "at": "100",
@@ -130,7 +146,22 @@
      "tone": "note"
     }
    ],
-   "why": "The old watcher is almost idle. The reason is that it cannot show how a number got where it is."
+   "why": "The old watcher is almost idle. The reason is that it cannot show how a number got where it is.",
+   "storm": {
+    "part": "tsdb",
+    "calm": {
+     "en": "The collector passes each report on, the database writes it down. Both have time to spare.",
+     "es": "El recolector pasa cada dato y la base lo apunta. A los dos les sobra tiempo."
+    },
+    "rush": {
+     "en": "More points on Nuria’s curve, and no gap in it. The database has hardly begun to work.",
+     "es": "La curva de Nuria tiene más puntos y ningún hueco. La base de datos apenas ha empezado a trabajar."
+    },
+    "dead": {
+     "en": "The curve breaks off, and the alarm has nothing to read. The collector runs on, with nowhere to write.",
+     "es": "La curva se corta y la alarma no tiene qué leer. El recolector sigue, pero no tiene dónde escribir."
+    }
+   }
   },
   {
    "at": "1K",
@@ -180,7 +211,34 @@
      "tone": "note"
     }
    ],
-   "why": "The old design holds the traffic. When its only collector dies every report is lost (run lost3); with two, none after a few seconds (kept3)."
+   "why": "The old design holds the traffic. When its only collector dies every report is lost (run lost3); with two, none after a few seconds (kept3).",
+   "storm": {
+    "part": "tsdb",
+    "calm": {
+     "en": "Two collectors, both almost idle. One is there for the work, the other for Nuria’s sleep.",
+     "es": "Dos recolectores casi parados. Uno bastaría; el otro está para que Nuria duerma tranquila."
+    },
+    "rush": {
+     "en": "Every report arrives in time. The second collector is there for safety, so there is far more room than needed.",
+     "es": "Todos los datos llegan a tiempo. El segundo recolector está por seguridad, así que sobra mucho sitio."
+    },
+    "dead": {
+     "en": "Nuria still sees the old curves in the copy. New reports are lost for 30 seconds: the alarm is blind.",
+     "es": "Nuria aún ve las curvas viejas en la copia. Los datos nuevos se pierden 30 segundos: la alarma está ciega."
+    },
+    "ways": {
+     "gate-copy": [
+      [
+       17,
+       0
+      ],
+      [
+       17,
+       8
+      ]
+     ]
+    }
+   }
   },
   {
    "at": "10K",
@@ -230,7 +288,48 @@
      "tone": "note"
     }
    ],
-   "why": "On a normal day the old design holds. When a new label makes 10 times as many series, its database refuses to write (run boom4); with the log nothing is lost (kept4)."
+   "why": "On a normal day the old design holds. When a new label makes 10 times as many series, its database refuses to write (run boom4); with the log nothing is lost (kept4).",
+   "storm": {
+    "part": "tsdb",
+    "calm": {
+     "en": "Reports pass through the log without stopping. Four writers easily keep up with them.",
+     "es": "Los datos pasan por el registro sin pararse. Cuatro workers los apuntan con calma."
+    },
+    "rush": {
+     "en": "Nothing is lost. But the four writers are full, and some numbers reach Nuria {rush4.push.p95} late.",
+     "es": "No se pierde nada. Pero los cuatro workers no dan más, y algún dato le llega a Nuria {rush4.push.p95} tarde."
+    },
+    "dead": {
+     "en": "The alarm sees only old numbers for a while. The new ones wait in the log, some {dead4.push.p95}, and none is lost.",
+     "es": "La alarma ve un rato solo números viejos. Los nuevos esperan en el registro, algunos {dead4.push.p95}. No falta ni uno."
+    },
+    "ways": {
+     "gate-copy": [
+      [
+       17,
+       0
+      ],
+      [
+       17,
+       8
+      ]
+     ],
+     "writer-copy": [
+      [
+       17,
+       0
+      ],
+      [
+       17,
+       8
+      ]
+     ]
+    },
+    "hush": [
+     "gate",
+     "copy"
+    ]
+   }
   },
   {
    "at": "100K",
@@ -279,9 +378,64 @@
      "from": "s5.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "tsdb",
+    "calm": {
+     "en": "Forty writers empty the log as fast as ten collectors fill it. No report has to wait.",
+     "es": "Cuarenta workers vacían el registro tan rápido como lo llenan diez recolectores. Ningún dato espera."
+    },
+    "rush": {
+     "en": "The curves open as fast as ever, but with small gaps: the log is full and refuses {rush5.push.errors} of the reports.",
+     "es": "Las curvas abren igual de rápido, con pequeños huecos: el registro se llena y rechaza el {rush5.push.errors} de los datos."
+    },
+    "dead": {
+     "en": "Half a minute of reports does not fit in the log. {dead5.push.errors} are lost, others arrive {dead5.push.p95} late.",
+     "es": "Medio minuto de datos no cabe en el registro. Se pierde el {dead5.push.errors}; otros llegan {dead5.push.p95} tarde."
+    },
+    "ways": {
+     "gate-copy": [
+      [
+       17,
+       0
+      ],
+      [
+       17,
+       8
+      ]
+     ],
+     "writer-copy": [
+      [
+       17,
+       0
+      ],
+      [
+       17,
+       8
+      ]
+     ]
+    },
+    "hush": [
+     "gate",
+     "copy"
+    ],
+    "full": {
+     "en": "refuses data",
+     "es": "rechaza datos"
+    }
+   }
   }
  ],
+ "storm": {
+  "wait": "push",
+  "waitLabel": {
+   "en": "Report arrives",
+   "es": "Llega el dato"
+  },
+  "map": {
+   "gate2": "gate"
+  }
+ },
  "links": {
   "lessons": [
    "seeing-inside",

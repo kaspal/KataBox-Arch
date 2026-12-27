@@ -373,8 +373,7 @@
    "fresh-or-available",
    "replicas",
    "scheduled-jobs"
-  ],
-  "topics": []
+  ]
  },
  "quiz": [
   {

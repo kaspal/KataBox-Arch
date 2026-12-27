@@ -34,7 +34,7 @@
       "calls": [{ "at": "ferry", "t": { "en": "no robots in here", "es": "sin robots aquí" }, "c": "note" }] },
     "trap": { "show": ["list", "seen", "crawl", "store", "ferry", "light", "tides"], "wires": ["crawl-list", "crawl-seen", "crawl-store", "crawl-ferry dim", "crawl-light dim", "crawl-tides"], "parts": { "list": { "items": 8, "mood": "hot" }, "ferry": "faint", "light": "faint" },
       "flows": ["crawl-tides 400", "crawl-seen 400", "crawl-list 400 copy yellow"],
-      "calls": [{ "at": "tides", "t": { "en": "next month >", "es": "mes siguiente >" }, "c": "bad" }, { "at": "seen", "t": { "en": "never seen it", "es": "nunca la vi" }, "c": "warn" }] },
+      "calls": [{ "at": "tides", "t": { "en": "next month >", "es": "otro mes >" }, "c": "bad" }, { "at": "seen", "t": { "en": "never seen it", "es": "nunca la vi" }, "c": "warn" }] },
     "gone": { "wires": ["clock-list", "list-crawl", "crawl-seen", "crawl-store", "crawl-ferry", "crawl-light", "crawl-tides"], "parts": { "clock": "new", "list": { "items": 2 }, "light": "down" },
       "flows": ["clock-list 5 copy", "list-crawl 60 ask", "crawl-ferry 60", "crawl-tides 5", "crawl-light 5 fail"],
       "calls": [{ "at": "light", "t": { "en": "gone", "es": "ya no existe" }, "c": "bad" }, { "at": "store", "t": { "en": "still here", "es": "aquí sigue" }, "c": "ok" }] }

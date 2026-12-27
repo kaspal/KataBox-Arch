@@ -49,7 +49,7 @@
     "good": [ { "en": "One order that touches several services", "es": "Un pedido que toca varios servicios" }, { "en": "Steps that can be taken back later", "es": "Pasos que se pueden anular después" } ],
     "bad": [ { "en": "Data in one database: use a transaction", "es": "Datos en una sola base: usa una transacción" }, { "en": "Steps without a way back, unless they come last", "es": "Pasos sin vuelta atrás, salvo al final" } ],
     "watch": [ { "t": { "en": "For a while others see a half-finished trip. Mark it as “in progress”.", "es": "Durante un rato se ve un viaje a medias. Márcalo como «en curso»." }, "step": "full" }, { "t": { "en": "An undo can fail too. Try again until it works, or call a person.", "es": "Anular también puede fallar. Repite hasta lograrlo, o avisa a una persona." }, "step": "crash" }, { "t": { "en": "Messages can come twice. Keep the numbers you have already handled.", "es": "Los avisos pueden llegar dos veces. Guarda los números ya atendidos." }, "step": "twice" } ],
-    "parts": ["micro", "queue", "sql"], "lessons": ["transactions", "queues", "one-app-or-many"], "topics": ["stack"]
+    "parts": ["micro", "queue", "sql"], "lessons": ["transactions", "queues", "one-app-or-many"]
   },
   "quiz": [
     { "q": { "en": "An order charges the card, reserves the parcel van, and then the stock is empty. What comes first?", "es": "Un pedido cobra la tarjeta, reserva la furgoneta y luego no hay existencias. ¿Qué va primero?" },

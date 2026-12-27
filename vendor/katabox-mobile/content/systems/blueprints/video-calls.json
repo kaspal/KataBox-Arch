@@ -87,7 +87,7 @@
  },
  "given": {
   "2": "machines of size 2: server, relay",
-  "5": "copies of her picture for a class of six",
+  "5": "copies of her picture for a class of six; seconds until the copy takes over: failover_s=5 of the databases in the runs",
   "8": "relays in the run s3",
   "10": "million pupils, the last size",
   "12": "2 servers, 2 databases, 8 relays",
@@ -96,7 +96,7 @@
   "180": "relays in each region in the run s5",
   "726": "4 servers, 2 databases, 720 relays"
  },
- "notes": "Cost a month = the run's cost (machines) + the pictures sent on average days: each person receives 0.6 Mbit a second for 90 minutes a week, at Arch's price for a GB. List prices for the first 10 TB; large customers pay less. The prices of size 5 for two and four regions are sums over relays at $70 with 500 places each.",
+ "notes": "Cost a month = the run's cost (machines) + the pictures sent on average days: each person receives 0.6 Mbit a second for 90 minutes a week, at Arch's price for a GB. List prices for the first 10 TB; large customers pay less. The prices of size 5 for two and four regions are sums over relays at $70 with 500 places each. In the run dead2 the relay is left out: the simulator would send half of the taps to it, and the design does not.",
  "sizes": [
   {
    "at": "100",
@@ -146,7 +146,22 @@
      "from": "s1.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "bw",
+    "calm": {
+     "en": "Cello and picture go straight between the phones. The server has only introduced them.",
+     "es": "El chelo y la imagen van de móvil a móvil. El servidor solo los ha presentado."
+    },
+    "rush": {
+     "en": "Each new lesson brings two phones that do the work themselves. The server feels next to nothing.",
+     "es": "Cada clase nueva trae dos móviles que hacen el trabajo. El servidor apenas lo nota."
+    },
+    "dead": {
+     "en": "No new lesson can start: the phones cannot find each other. Sound already flowing does not need the server.",
+     "es": "No empieza ninguna clase nueva: los móviles no se encuentran. El sonido que ya fluye no pasa por aquí."
+    }
+   }
   },
   {
    "at": "10K",
@@ -196,7 +211,32 @@
      "tone": "note"
     }
    ],
-   "why": "The old server is idle. The reason is the phones: in a class of six each would have to send its picture 5 times."
+   "why": "The old server is idle. The reason is the phones: in a class of six each would have to send its picture 5 times.",
+   "storm": {
+    "part": "bw",
+    "calm": {
+     "en": "Mira’s phone sends one picture, and the relay hands out the rest. Her home line can manage that.",
+     "es": "El móvil de Mira envía una sola imagen, y el repetidor hace el resto. Su línea puede con eso."
+    },
+    "rush": {
+     "en": "Four times the taps to join, mute and leave. They are tiny, and the music does not falter.",
+     "es": "Cuatro veces más toques para entrar, callar o salir. Son diminutos, y la música no se corta."
+    },
+    "dead": {
+     "en": "The class plays on, since picture and sound use the relay. But nobody can join it, and no tap gets an answer.",
+     "es": "La clase sigue tocando: imagen y sonido van por el repetidor. Pero nadie puede entrar y ningún toque funciona."
+    },
+    "fails": {
+     "mira-mw": "none",
+     "pupil-mw": "none",
+     "pupil-me": "film",
+     "north-mn": "film",
+     "south-ms": "film",
+     "mira-bw": "tap",
+     "pupil-bw": "tap",
+     "pupil-be": "tap"
+    }
+   }
   },
   {
    "at": "100K",
@@ -245,7 +285,38 @@
      "from": "all3",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "dw",
+    "calm": {
+     "en": "The database knows the relay of each class, so nobody ends up in an empty room.",
+     "es": "La base sabe en qué repetidor está cada clase. Así nadie acaba en una sala vacía."
+    },
+    "rush": {
+     "en": "Pupils still get in at once, nearly all within {rush3.tap.p95}. Finding the right relay is quick work.",
+     "es": "Se entra al momento, casi siempre en {rush3.tap.p95}. Buscar el repetidor correcto cuesta poco."
+    },
+    "dead": {
+     "en": "Lessons under way go on. For 5 seconds nobody can join one, until the copy takes over.",
+     "es": "Las clases en marcha siguen. Durante 5 segundos nadie puede entrar, hasta que la copia toma el mando."
+    },
+    "ways": {
+     "bw-de": [
+      [
+       3.6,
+       -1.8
+      ],
+      [
+       7.2,
+       -1.8
+      ]
+     ]
+    },
+    "clients": [
+     "pupil",
+     "mira"
+    ]
+   }
   },
   {
    "at": "1M",
@@ -294,7 +365,34 @@
      "from": "all4",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "dw",
+    "calm": {
+     "en": "Pictures stay on their own side. Only the list of classes is written in one place, the west.",
+     "es": "Las imágenes se quedan en su lado. Solo la lista de clases se escribe en un único sitio: el oeste."
+    },
+    "rush": {
+     "en": "Every tap works. The slow ones take {rush4.tap.p95}: from the east, the list is a long way off.",
+     "es": "Todos los toques funcionan. Los lentos tardan {rush4.tap.p95}: desde el este, la lista queda lejos."
+    },
+    "dead": {
+     "en": "No lesson breaks off. Taps fail for 5 seconds, then the east keeps the list for both sides.",
+     "es": "No se corta ninguna clase. Los toques fallan 5 segundos; luego el este lleva la lista de los dos."
+    },
+    "ways": {
+     "bw-de": [
+      [
+       3.6,
+       -1.8
+      ],
+      [
+       7.2,
+       -1.8
+      ]
+     ]
+    }
+   }
   },
   {
    "at": "10M",
@@ -343,9 +441,70 @@
      "from": "all5",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "dw",
+    "calm": {
+     "en": "The heavy pictures keep to the relays. That is why four servers are enough for everybody’s taps.",
+     "es": "Las imágenes, que pesan, van por los repetidores. Por eso bastan cuatro servidores para los toques."
+    },
+    "rush": {
+     "en": "The music goes on, but {rush5.tap.errors} of the taps fail. The eastern servers are full, waiting for the west.",
+     "es": "La música sigue, pero falla el {rush5.tap.errors} de los toques. Los servidores del este se llenan esperando al oeste."
+    },
+    "dead": {
+     "en": "Nobody drops out of a lesson. But for 5 seconds no one gets in, and nobody is told who has gone silent.",
+     "es": "Nadie se cae de su clase. Pero durante 5 segundos no entra nadie ni se sabe quién se ha silenciado."
+    },
+    "ways": {
+     "bw-de": [
+      [
+       3.6,
+       -1.8
+      ],
+      [
+       7.2,
+       -1.8
+      ]
+     ]
+    },
+    "hush": [
+     "be"
+    ],
+    "full": {
+     "en": "turning away",
+     "es": "llenos"
+    }
+   }
   }
  ],
+ "storm": {
+  "wait": "tap",
+  "waitLabel": {
+   "en": "Slowest taps",
+   "es": "Toques lentos"
+  },
+  "map": {
+   "b": "bw",
+   "m": "mw",
+   "db": "dw",
+   "copy": "de",
+   "dbw": "dw",
+   "dbe": "de"
+  },
+  "fails": {
+   "mira-mw": "film",
+   "pupil-mw": "film",
+   "pupil-me": "film",
+   "north-mn": "film",
+   "south-ms": "film",
+   "mira-bw": "tap",
+   "pupil-bw": "tap",
+   "pupil-be": "tap",
+   "north-bw": "tap",
+   "south-be": "tap"
+  }
+ },
  "links": {
   "lessons": [
    "losing-a-region",

@@ -57,7 +57,7 @@
     "good": [ { "en": "Several teams that want to release alone", "es": "Varios equipos que quieren publicar por su cuenta" }, { "en": "One job that is much heavier than the rest", "es": "Una tarea mucho más pesada que las demás" } ],
     "bad": [ { "en": "One small team with a young product", "es": "Un equipo pequeño con un producto joven" }, { "en": "Parts that always change together", "es": "Partes que siempre cambian juntas" }, { "en": "Pages that need every part at once", "es": "Páginas que necesitan todas las partes a la vez" } ],
     "watch": [ { "t": { "en": "Services that share one database are not split. A change in one breaks the others.", "es": "Unos servicios que comparten base de datos no están divididos. Un cambio en uno rompe los demás." }, "step": "split" }, { "t": { "en": "Decide for each call what the page shows when no answer comes.", "es": "Decide para cada llamada qué enseña la página si no hay respuesta." }, "step": "down" } ],
-    "parts": ["app", "micro", "gateway"], "lessons": ["apis", "finding-services", "circuit-breakers"], "topics": []
+    "parts": ["app", "micro", "gateway"], "lessons": ["apis", "finding-services", "circuit-breakers"]
   },
   "quiz": [
     { "q": { "en": "Three friends start a new app. How should they begin?", "es": "Tres amigos empiezan una app nueva. ¿Cómo les conviene comenzar?" },

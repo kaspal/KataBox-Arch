@@ -73,7 +73,7 @@ const CASE = ["request_types", "externals", "model_limits", "connections", "repl
 /** One job for the simulator. `traffic` is a preset, "<case>#<test>", or a scenario of ours. */
 export function jobOf(id, name, run) {
   const design = designOf(run), t = run.traffic ?? "normal";
-  const limit = run.limit ? { limit: run.limit } : {};
+  const limit = { ...(run.limit ? { limit: run.limit } : {}), ...(run.hops ? { hops: true } : {}) };
   if (typeof t === "string" && !t.includes("#")) return { design, preset: t, ...limit };
   let scenario, key, cap = run.sample_cap;
   if (typeof t === "string") {
@@ -105,6 +105,12 @@ export function numbersOf(r, window) {
   if (r.jobs?.length) out.jobs = r.jobs.map((j) => (j.completion_s === null ? null : round(j.completion_s)));
   if (r.per_type.length > 1) out.types = Object.fromEntries(r.per_type.map((t) => [t.id, { p50: round(t.latency.p50_ms), p95: round(t.latency.p95_ms), p99: round(t.latency.p99_ms), errors: round(t.requests ? t.errors / t.requests : 0), requests: round(t.requests) }]));
   out.parts = Object.fromEntries(r.nodes.map((n) => [n.id, { busy: round(n.utilisation), queue: round(n.max_queue), drops: round(n.drops), rps: round(n.served / r.duration_s), cost: round(n.cost_month) }]));
+  // How long a request was on each wire and at the part behind it, on average, and which way the first one went.
+  if (r.hops) {
+    const many = new Set(r.hops.stats.map((h) => h.type)).size > 1, key = (h) => `${many ? `${h.type}_` : ""}${h.from ?? "in"}_${h.to}`;
+    out.hops = Object.fromEntries(r.hops.stats.map((h) => [key(h), { net: round(h.net_ms), at: round(h.at_ms), sent: round(h.sent) }]));
+    out.paths = Object.fromEntries(Object.entries(r.hops.paths).map(([t, p]) => [t, p.map(([a, b, late]) => `${a ?? "in"}>${b}${late ? " later" : ""}`)]));
+  }
   if (window) {
     const [a, b] = window, s = r.series.filter((x) => x.t >= a && x.t < b), sum = (k) => s.reduce((v, x) => v + x[k], 0), mean = (l) => (l.length ? l.reduce((v, x) => v + x, 0) / l.length : 0);
     out.window = { errors: round(sum("errors") / Math.max(1, sum("ok") + sum("errors"))), p95: round(Math.max(...s.map((x) => x.p95_ms))), rps: round(sum("requests") / (b - a)) };

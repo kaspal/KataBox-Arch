@@ -41,7 +41,7 @@
       "metrics": ["pooled.errors ok", "pooled.p50 ok", { "label": { "en": "Lines in use", "es": "Líneas en uso" }, "from": "pooled.db.busy", "tone": "ok" }] },
     { "id": "slow", "scene": "slow",
       "title": { "en": "A slow question holds the line", "es": "Una pregunta lenta retiene líneas" },
-      "body": { "en": "An update makes each gift take 12 ms. Now some {slowneed} lines would be needed, and there are 20. The queue moves to the pooler, fills up, and {slow.errors} of the gifts fail.", "es": "Tras un cambio, cada donativo tarda 12 ms. Harían falta unas {slowneed} líneas y hay 20. La fila se forma ante el pooler, se llena, y falla el {slow.errors} de los donativos." },
+      "body": { "en": "An update makes each gift take 12 ms or a bit more. Now some {slowneed} lines would be needed, and there are 20. The queue moves to the pooler, fills up, and {slow.errors} of the gifts fail.", "es": "Tras un cambio, cada donativo tarda 12 ms o algo más. Harían falta unas {slowneed} líneas y hay 20. La fila se forma ante el pooler, se llena, y falla el {slow.errors} de los donativos." },
       "tip": { "en": "First repair the slow question. More lines are the second idea.", "es": "Primero arregla la pregunta lenta. Añadir líneas es la segunda idea." },
       "short": { "en": "a bad update", "es": "un mal cambio" },
       "metrics": ["slow.errors bad", "slow.p50 warn", { "label": { "en": "Lines in use", "es": "Líneas en uso" }, "from": "slow.db.busy", "tone": "bad" }] },
@@ -61,7 +61,7 @@
     "good": [ { "en": "Many servers, or servers that come and go", "es": "Muchos servidores, o que van y vienen" }, { "en": "Functions that each open their own line", "es": "Funciones que abren cada una su línea" } ],
     "bad": [ { "en": "Two or three servers: their own pool is enough", "es": "Dos o tres servidores: basta su propio pool" }, { "en": "Slow questions: they stay slow", "es": "Preguntas lentas: lo siguen siendo" } ],
     "watch": [ { "t": { "en": "Servers times lines each. Do that sum before you add servers.", "es": "Servidores por líneas de cada uno. Haz la cuenta antes de añadir servidores." }, "step": "more" }, { "t": { "en": "Settings on a line are gone with the next one.", "es": "Lo ajustado en una línea se pierde con la siguiente." }, "step": "forget" }, { "t": { "en": "All traffic now passes the pooler. Run two of them.", "es": "Ahora todo pasa por el pooler. Ten dos." }, "step": "lend" } ],
-    "parts": ["dbproxy", "sql", "app"], "lessons": ["autoscaling", "functions-on-demand", "busy-servers"], "topics": ["queue-ring-buffer"]
+    "parts": ["dbproxy", "sql", "app"], "lessons": ["autoscaling", "functions-on-demand", "busy-servers"]
   },
   "quiz": [
     { "q": { "en": "50 servers keep 8 lines each. The database allows 300. What do you expect?", "es": "50 servidores guardan 8 líneas cada uno. La base admite 300. ¿Qué esperas?" },

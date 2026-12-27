@@ -45,7 +45,6 @@ it matters.
 - **`katabox-arch://lesson/<id>` links open samples,** as they always did. Lessons have no link of their own yet.
 
 ## Languages and sharing
-- **Some lesson texts have small mistakes,** such as a rounded number that is one off. They will be corrected in 1.0.1.
 - **Brazilian Portuguese** covers the app, every problem's statement, hints and editorial, the twists, the game days, the
   story, the samples and their checks, the concept cards, the decision guides and the glossary. Guide prose, outage
   replays and Find-the-flaw drills are shown in English when the app is in Portuguese, and so are the 80 lessons, their practice and the growing systems.

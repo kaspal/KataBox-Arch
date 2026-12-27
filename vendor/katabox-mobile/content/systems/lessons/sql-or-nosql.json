@@ -58,7 +58,7 @@
     "good": [ { "en": "New questions come up every week", "es": "Cada semana surgen preguntas nuevas" }, { "en": "Several things must change together", "es": "Varias cosas deben cambiar a la vez" }, { "en": "One machine can take the writes", "es": "Una máquina puede con las escrituras" } ],
     "bad": [ { "en": "You nearly always ask by one key", "es": "Casi siempre preguntas por una clave" }, { "en": "Each record makes sense alone", "es": "Cada registro se entiende solo" }, { "en": "Writes need many machines", "es": "Las escrituras piden muchas máquinas" } ],
     "watch": [ { "t": { "en": "Every copied fact is one more place to forget.", "es": "Cada dato copiado es un sitio más que puedes olvidar." }, "step": "movedocs" }, { "t": { "en": "List your questions before you choose. Not sure yet? Begin with tables.", "es": "Haz la lista de preguntas antes de elegir. Si dudas, empieza con tablas." }, "step": "count" } ],
-    "parts": ["sql", "nosql", "graph"], "lessons": ["indexes", "transactions", "sharding"], "topics": ["join-algorithms", "group-by"]
+    "parts": ["sql", "nosql", "graph"], "lessons": ["indexes", "transactions", "sharding"]
   },
   "quiz": [
     { "q": { "en": "A school keeps each pupil as a document with the teacher's phone number inside. The teacher gets a new number. What now?", "es": "Una escuela guarda a cada estudiante en un documento, con el teléfono de su docente dentro. Ese teléfono cambia. ¿Y ahora?" },

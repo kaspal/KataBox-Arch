@@ -63,7 +63,7 @@
     "good": [ { "en": "Chats, stories, long explanations", "es": "Chats, cuentos, explicaciones largas" }, { "en": "Anything a person reads as it grows", "es": "Todo lo que alguien lee mientras crece" } ],
     "bad": [ { "en": "Answers that another program needs whole", "es": "Respuestas que otro programa necesita enteras" }, { "en": "Texts that must be checked before anyone reads", "es": "Textos que hay que revisar antes de leerse" } ],
     "watch": [ { "t": { "en": "Watch the first word and the last one separately. They have different cures.", "es": "Mide aparte la primera palabra y la última. Se curan de forma distinta." }, "step": "room" }, { "t": { "en": "Every answer holds a line at every server on its way, for seconds.", "es": "Cada respuesta ocupa una línea en cada servidor del camino, durante segundos." }, "step": "lines" } ],
-    "parts": ["infer", "app", "ws"], "lessons": ["live-updates", "busy-servers", "run-your-own-model"], "topics": ["queue-ring-buffer"], "practice": ["requests-in-flight"]
+    "parts": ["infer", "app", "ws"], "lessons": ["live-updates", "busy-servers", "run-your-own-model"], "practice": ["requests-in-flight"]
   },
   "quiz": [
     { "q": { "en": "A chat streams, but the first word takes ten times as long at noon. Where do you look?", "es": "Un chat usa streaming, pero a mediodía la primera palabra tarda diez veces más. ¿Dónde miras?" },

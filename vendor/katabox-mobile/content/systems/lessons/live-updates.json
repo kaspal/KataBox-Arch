@@ -33,7 +33,7 @@
         "after": { "en": "Each line needs about {num.ws-memory-per-conn}, even when it is silent. Together that is {all}. So you count the people who stay, not the requests a second.", "es": "Cada línea ocupa unos {num.ws-memory-per-conn}, aunque calle. En total son {all}. Por eso se cuenta la gente conectada, no las peticiones por segundo." } } },
     { "id": "storm", "scene": "storm",
       "title": { "en": "A gateway dies, everybody knocks", "es": "Cae un gateway y todos llaman" },
-      "body": { "en": "Gateway A dies, and 30,000 lines are cut. Every second, all those phones knock at B in the same instant. B can greet 2,000 a second, but only some 200 in that instant. A minute on, {share} still fail.", "es": "El gateway A cae y se cortan 30 000 líneas. Cada segundo, todos llaman a B a la vez. B puede saludar a 2000 por segundo, pero solo a unos 200 en ese instante. Un minuto después aún falla el {share}." },
+      "body": { "en": "Gateway A dies, and 30,000 lines are cut. Every second, all those phones knock at B at once. B can greet 2,000 a second, but only some 200 in that instant. A minute on, {share} of the knocks still fail.", "es": "El gateway A cae y se cortan 30 000 líneas. Cada segundo, todos llaman a B a la vez. B puede saludar a 2000 por segundo, pero solo a unos 200 de golpe. Al minuto aún falla el {share} de las llamadas." },
       "short": { "en": "lose a gateway", "es": "perder un gateway" },
       "metrics": [ { "label": { "en": "Refused knocks", "es": "Llamadas fallidas" }, "from": "storm.conn_drops", "tone": "bad" }, { "label": { "en": "Failing, after 60 s", "es": "Fallan tras 60 s" }, "from": "storm.window.errors", "tone": "bad" } ] },
     { "id": "spread", "scene": "spread",
@@ -59,7 +59,7 @@
     "good": [ { "en": "Chats, and maps with moving dots", "es": "Chats y mapas con puntos que se mueven" }, { "en": "News that is worth nothing a minute later", "es": "Avisos que un minuto después no sirven" } ],
     "bad": [ { "en": "The weather, or how far a parcel is", "es": "El tiempo, o por dónde va un paquete" }, { "en": "A page people look at for ten seconds", "es": "Una página que se mira diez segundos" } ],
     "watch": [ { "t": { "en": "After a crash all phones return together. Spread them out.", "es": "Tras una caída, todos los teléfonos vuelven a la vez. Repártelos." }, "step": "storm" }, { "t": { "en": "A new version restarts gateways too, and cuts their lines.", "es": "Una versión nueva también reinicia los gateways y corta sus líneas." }, "step": "spread" }, { "t": { "en": "Number the news, so that a phone can ask for what it missed.", "es": "Numera las noticias, para que cada teléfono pida lo que se perdió." }, "step": "missed" } ],
-    "parts": ["ws", "pubsub", "client"], "lessons": ["streams-and-topics", "group-chat", "live-scores"], "topics": []
+    "parts": ["ws", "pubsub", "client"], "lessons": ["streams-and-topics", "group-chat", "live-scores"]
   },
   "quiz": [
     { "q": { "en": "Phones ask every 10 s instead of every second. What do you get?", "es": "Los teléfonos preguntan cada 10 s en vez de cada segundo. ¿Qué consigues?" },

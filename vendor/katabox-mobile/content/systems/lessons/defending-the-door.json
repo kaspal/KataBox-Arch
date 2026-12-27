@@ -39,7 +39,7 @@
       "body": { "en": "A firewall reads the content of each request and looks for known tricks. That is slower, and it is paid per request. Where should it stand while the flood is still coming?", "es": "Un firewall lee el contenido de cada petición y busca trucos conocidos. Es más lento y se paga por petición. ¿Dónde debe estar mientras sigue la avalancha?" },
       "short": { "en": "read the content", "es": "leer el contenido" },
       "predict": { "options": [ { "en": "Before the guard, to see all of it", "es": "Antes del portero, para verlo todo" }, { "en": "Behind the guard", "es": "Detrás del portero" }, { "en": "It makes no difference", "es": "Da lo mismo" } ], "answer": 1,
-        "after": { "en": "Behind the guard it reads 1 request in {few}. In front it would read the whole flood, and a month like this would cost {times} times as much. Let the cheapest check throw away the most.", "es": "Detrás del portero lee 1 petición de cada {few}. Delante leería toda la avalancha, y un mes así costaría {times} veces más. Que lo más barato descarte lo más posible." } },
+        "after": { "en": "Behind the guard it reads 1 request in {few} and stops some. In front it would read the whole flood, and a month like this would cost {times} times as much. Let the cheapest check throw away the most.", "es": "Detrás del portero lee 1 petición de cada {few} y para alguna. Delante leería toda la avalancha, y un mes así costaría {times} veces más. Que lo más barato descarte lo más posible." } },
       "metrics": [ { "label": { "en": "Behind the guard", "es": "Tras el portero" }, "from": "behind.cost", "tone": "ok" }, { "label": { "en": "Before the guard", "es": "Delante de él" }, "from": "before.cost", "tone": "bad" } ] },
     { "id": "wrong", "scene": "wrong",
       "title": { "en": "The firewall stops a buyer", "es": "El firewall rechaza a un cliente" },
@@ -64,7 +64,7 @@
     "goodTitle": { "en": "Guard this first", "es": "Protege primero" }, "badTitle": { "en": "It does not replace", "es": "No sustituye a" },
     "bad": [ { "en": "Code that treats input with care", "es": "Un código que trata bien lo que recibe" }, { "en": "Checking who may do what", "es": "Comprobar quién puede hacer qué" } ],
     "watch": [ { "t": { "en": "Real people get stopped too. Count them and read why.", "es": "También se para a gente de verdad. Cuéntala y mira por qué." }, "step": "wrong" }, { "t": { "en": "A server that answers the whole internet makes the door useless.", "es": "Un servidor que responde a todo internet vuelve inútil la puerta." }, "step": "back" } ],
-    "parts": ["waf", "ratelimit", "app", "cdn"], "lessons": ["rate-limiting", "what-may-you-do"], "topics": []
+    "parts": ["waf", "ratelimit", "app", "cdn"], "lessons": ["rate-limiting", "what-may-you-do"]
   },
   "quiz": [
     { "q": { "en": "A flood arrives, and your servers grow in number by themselves. What is the risk?", "es": "Llega una avalancha y tus servidores se multiplican solos. ¿Cuál es el riesgo?" },

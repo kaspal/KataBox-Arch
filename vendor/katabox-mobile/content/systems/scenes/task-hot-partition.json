@@ -116,7 +116,7 @@
     "iq": "hot"
    },
    "flows": [
-    "users-api 5000 fail",
+    "users-api 3089","users-api 1911 fail",
     "api-ah 650",
     "api-iq 1800 slow",
     "api-rz 650"
@@ -165,7 +165,7 @@
     }
    },
    "flows": [
-    "users-api 5000 fail",
+    "users-api 4075","users-api 925 fail",
     "api-ah 1000",
     "api-iq 2400 slow",
     "api-rz 650"
@@ -203,7 +203,7 @@
     "iq": "hot"
    },
    "flows": [
-    "users-api 5000 fail",
+    "users-api 3089","users-api 1911 fail",
     "api-ah 650",
     "api-iq 1800 slow",
     "api-rz 650"

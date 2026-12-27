@@ -56,7 +56,7 @@
     "good": [ { "en": "Servers that come and go every day", "es": "Servidores que van y vienen cada día" }, { "en": "Many services that call each other", "es": "Muchos servicios que se llaman entre sí" } ],
     "bad": [ { "en": "Two servers that never move", "es": "Dos servidores que nunca se mueven" }, { "en": "A single app that calls only its database", "es": "Una sola app que solo llama a su base de datos" } ],
     "watch": [ { "t": { "en": "How long is an answer kept? Too long calls the dead, too short needs the register all the time.", "es": "¿Cuánto se guarda una respuesta? Mucho: llamas a muertos. Poco: dependes siempre del registro." }, "step": "old" }, { "t": { "en": "Everybody needs the register. Run it on several machines.", "es": "Todos necesitan el registro. Ponlo en varias máquinas." }, "step": "dark" } ],
-    "parts": ["coord", "dns", "lb"], "lessons": ["load-balancing", "agreeing", "one-app-or-many"], "topics": []
+    "parts": ["coord", "dns", "lb"], "lessons": ["load-balancing", "agreeing", "one-app-or-many"]
   },
   "quiz": [
     { "q": { "en": "A server loses its power. For ten seconds the register still gives out its address. Why?", "es": "Un servidor se queda sin luz. Durante diez segundos el registro sigue dando su dirección. ¿Por qué?" },

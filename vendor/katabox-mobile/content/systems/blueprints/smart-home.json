@@ -16,13 +16,13 @@
   "6": "server, broker, database, queue, 2 workers",
   "8": "servers for readings in the run s5",
   "18": "balancer, server for taps, server for readings, 5 brokers, 2 databases, queue, 4 workers, 3 databases for readings",
-  "30": "databases for readings in the run s5; also million devices",
+  "30": "databases for readings in the run s5; also million devices; seconds until the copy takes over: failover_s of a SQL database in Arch's registry",
   "40": "brokers in the run s5",
   "132": "balancer, 4 servers for taps, 8 for readings, 40 brokers, 4 databases and their 4 copies, queue, 40 workers, 30 databases for readings",
   "5000": "readings a second: 3 million devices, one every 10 minutes",
   "19:00": "an hour many people choose for their lamps"
  },
- "notes": "The simulator sends a command to the device as a call to the outside; the picture lets it run through the broker, as it does in truth. The number of databases for readings follows from the number of devices, not from their load.",
+ "notes": "The simulator sends a command to the device as a call to the outside; the picture lets it run through the broker, as it does in truth. From size 4 on the confirmations come back through the server for readings; that is drawn, not simulated. The number of databases for readings follows from the number of devices, not from their load.",
  "sizes": [
   {
    "at": "100",
@@ -72,7 +72,22 @@
      "from": "s1.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "api",
+    "calm": {
+     "en": "One question, one tap, one plug. The server works for a few milliseconds and rests again.",
+     "es": "Una pregunta, un toque, un enchufe. El servidor trabaja unos milisegundos y vuelve a descansar."
+    },
+    "rush": {
+     "en": "All the neighbours check their irons at once, and each has an answer in a blink.",
+     "es": "Todos los vecinos miran su plancha a la vez, y cada uno tiene respuesta en un instante."
+    },
+    "dead": {
+     "en": "Bruno taps and nothing happens. Phone and plug only knew each other through this server.",
+     "es": "Bruno toca y no pasa nada. El móvil y el enchufe solo se hablaban por este servidor."
+    }
+   }
   },
   {
    "at": "10K",
@@ -122,7 +137,26 @@
      "tone": "note"
     }
    ],
-   "why": "The old server would carry the requests. The reason is that nobody knew whether a command had arrived."
+   "why": "The old server would carry the requests. The reason is that nobody knew whether a command had arrived.",
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "Nearly every plug confirms within {s2.command.p95}. That time passes in the home, not on the server.",
+     "es": "Casi todos los enchufes confirman en {s2.command.p95}. Ese tiempo se va en la casa, no en el servidor."
+    },
+    "rush": {
+     "en": "Four times the taps, and “off” comes almost as fast. The server only gets to {rush2.window.api.busy}.",
+     "es": "Cuatro veces más toques, y «apagado» sale casi igual de rápido. El servidor solo llega al {rush2.window.api.busy}."
+    },
+    "dead": {
+     "en": "No tap switches anything, and no reading is kept. The server cannot note down a single command.",
+     "es": "Ningún toque apaga nada y ninguna lectura se guarda. El servidor no puede apuntar ni una orden."
+    },
+    "idle": [
+     "api-broker",
+     "broker-devices"
+    ]
+   }
   },
   {
    "at": "100K",
@@ -133,7 +167,7 @@
    },
    "body": {
     "en": "One evening the home networks take 2 s longer. The server waits for each plug, and {slow3.errors} of requests fail. Now it puts commands in a queue, and workers do the waiting.",
-    "es": "Una noche, las redes de las casas tardan 2 s más. El servidor espera a cada enchufe y falla el {slow3.errors} de las peticiones. Ahora deja las órdenes en una cola, y esperan los trabajadores."
+    "es": "Una noche, las redes de las casas tardan 2 s más. El servidor espera a cada enchufe y falla el {slow3.errors} de las peticiones. Ahora deja las órdenes en una cola, y los que esperan son los workers."
    },
    "tip": {
     "en": "Let old commands expire. Nobody wants the lamp to go on two hours after the tap.",
@@ -172,7 +206,28 @@
      "tone": "note"
     }
    ],
-   "why": "On a normal evening the old design holds. When the home networks are slow it fails (run slow3), the new one does not (kept3)."
+   "why": "On a normal evening the old design holds. When the home networks are slow it fails (run slow3), the new one does not (kept3).",
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "The queue is as good as empty. Workers hand on the commands as they come in.",
+     "es": "La cola está casi vacía. Los workers entregan las órdenes según llegan."
+    },
+    "rush": {
+     "en": "The lamps obey as fast as before. Server at {rush3.window.api.busy}, workers at {rush3.window.worker.busy}: there is room.",
+     "es": "Las lámparas obedecen igual de rápido. Servidor al {rush3.window.api.busy}, workers al {rush3.window.worker.busy}: hay sitio."
+    },
+    "dead": {
+     "en": "No lamp listens to the app. The queue is no help: a command is noted in the database first.",
+     "es": "Ninguna lámpara hace caso a la app. La cola no ayuda: antes hay que apuntar la orden en la base."
+    },
+    "idle": [
+     "api-queue",
+     "queue-worker",
+     "worker-broker",
+     "broker-devices"
+    ]
+   }
   },
   {
    "at": "1M",
@@ -182,8 +237,8 @@
     "es": "Tres millones de aparatos"
    },
    "body": {
-    "en": "One broker holds a million lines, and three million devices call. So there are five. The readings, 5,000 a second, get their own server and 3 databases made for numbers over time.",
-    "es": "Un bróker sostiene un millón de líneas, y llaman tres millones de aparatos. Ahora hay cinco. Las lecturas, 5000 por segundo, tienen servidor propio y 3 bases para números en el tiempo."
+    "en": "One broker holds a million lines, and three million devices call. So there are five. The 5,000 readings a second and each “done” now get their own server. The readings go on to 3 databases.",
+    "es": "Un bróker sostiene un millón de líneas, y llaman tres millones de aparatos. Ahora hay cinco. Las 5000 lecturas por segundo y cada «hecho» tienen servidor propio. Las lecturas van a 3 bases."
    },
    "tip": {
     "en": "The balancer is there for updates: the new server starts, then the old one stops.",
@@ -221,7 +276,34 @@
      "from": "s4.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "Taps go one way and readings another. Neither has to stand in line behind the other.",
+     "es": "Los toques van por un camino y las lecturas por otro. Ninguno hace cola detrás del otro."
+    },
+    "rush": {
+     "en": "Every lamp obeys, some only after {rush4.command.p95}. But {rush4.reading.errors} of the readings are lost at their full server.",
+     "es": "Todas las lámparas obedecen, algunas tras {rush4.command.p95}. Se pierde el {rush4.reading.errors} de las lecturas: su servidor está lleno."
+    },
+    "dead": {
+     "en": "For 30 seconds the app cannot switch a thing. Readings still arrive: they have their own databases.",
+     "es": "Durante 30 segundos la app no enciende nada. Las lecturas siguen llegando: tienen sus propias bases."
+    },
+    "ways": {
+     "api-copy": [
+      [
+       7.2,
+       3.6
+      ]
+     ]
+    },
+    "hush": [
+     "lb",
+     "db"
+    ]
+   }
   },
   {
    "at": "10M",
@@ -270,9 +352,48 @@
      "from": "s5.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "A home always finds its commands in the same database, so the four hardly feel the crowd.",
+     "es": "Cada casa tiene sus órdenes siempre en la misma base. Así las cuatro apenas notan el gentío."
+    },
+    "rush": {
+     "en": "Now {rush5.command.errors} of the taps fail too, and some lamps need {rush5.command.p95}. Servers and workers are full.",
+     "es": "Ahora también falla el {rush5.command.errors} de los toques, y hay lámparas que tardan {rush5.command.p95}. Servidores y workers, llenos."
+    },
+    "dead": {
+     "en": "All four stop at once: no home can switch a light by phone for 30 seconds. Its readings are still kept.",
+     "es": "Se paran las cuatro: en ninguna casa se enciende una luz con el móvil en 30 segundos. Las lecturas siguen."
+    },
+    "ways": {
+     "api-copy": [
+      [
+       7.2,
+       3.6
+      ]
+     ]
+    },
+    "hush": [
+     "lb",
+     "db",
+     "tsdb"
+    ]
+   }
   }
  ],
+ "storm": {
+  "wait": "command",
+  "waitLabel": {
+   "en": "Slowest taps",
+   "es": "Toques lentos"
+  },
+  "fails": {
+   "users": "command",
+   "devices-broker": "reading"
+  }
+ },
  "links": {
   "lessons": [
    "live-updates",

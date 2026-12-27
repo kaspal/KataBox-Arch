@@ -21,10 +21,11 @@
  "given": {
   "6": "chat programs in the run s5",
   "15": "balancer, 4 servers for lines, 2 chat programs, list, 2 databases, queue, 4 workers",
+  "30": "seconds until the copy takes over: failover_s of a SQL database in Arch's registry",
   "32": "workers in the run s5",
   "79": "balancer, 30 servers for lines, 6 chat programs, list, 4 databases, 4 copies, queue, 32 workers"
  },
- "notes": "kept3 and rush3: the errors of phones are failed calls to connect. The trip down the other person's line is not simulated, so no text names how long a message takes.",
+ "notes": "kept3 and reconnect3: the errors of phones are failed calls to connect. The trip down the other person's line is not simulated, so no text names how long a message takes.",
  "sizes": [
   {
    "at": "100",
@@ -74,7 +75,25 @@
      "from": "s1.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "b",
+    "calm": {
+     "en": "A question now and then. The server passes it on and dozes off again.",
+     "es": "Una pregunta de vez en cuando. El servidor la reparte y vuelve a dormitar."
+    },
+    "rush": {
+     "en": "The whole street talks at once, and every message gets through. One server has plenty of room.",
+     "es": "Toda la calle habla a la vez y cada mensaje pasa. A un solo servidor le sobra sitio."
+    },
+    "dead": {
+     "en": "Every chat goes quiet. All lines end in this one server, and there is no other to call.",
+     "es": "Se callan todos los chats. Todas las líneas acaban en ese servidor y no hay otro al que llamar."
+    },
+    "map": {
+     "a": "b"
+    }
+   }
   },
   {
    "at": "10K",
@@ -124,7 +143,25 @@
      "tone": "note"
     }
    ],
-   "why": "One server is almost idle. The reason is that messages for people with a closed app were lost."
+   "why": "One server is almost idle. The reason is that messages for people with a closed app were lost.",
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "Saving a message takes {s2.message.p50}. Nobody notices that it happens first.",
+     "es": "Guardar un mensaje tarda {s2.message.p50}. Nadie nota que se guarda antes de repartirlo."
+    },
+    "rush": {
+     "en": "All write at once, and the chat program barely wakes up. Saving takes no longer than before.",
+     "es": "Todos escriben a la vez y el programa casi ni se entera. Guardar tarda lo mismo que antes."
+    },
+    "dead": {
+     "en": "The phones keep their line, but no message gets through. What cannot be saved is not sent on.",
+     "es": "Los móviles conservan su línea, pero no pasa ni un mensaje. Lo que no se guarda no se reparte."
+    },
+    "map": {
+     "a": "b"
+    }
+   }
   },
   {
    "at": "100K",
@@ -138,8 +175,8 @@
     "es": "Un servidor aún puede con las 25 000 líneas. Pero si se para, callan todos los chats. Ahora se las reparten dos, y una lista dice dónde acaba cada una. Los mensajes tienen copia."
    },
    "tip": {
-    "en": "Let phones wait a random moment before calling again. All at once, {rush3.phones.errors} of the calls fail.",
-    "es": "Que cada móvil espere un rato al azar para volver. Si llaman todos a la vez, falla el {rush3.phones.errors}."
+    "en": "Let phones wait a random moment before calling again. All at once, {reconnect3.phones.errors} of the calls fail.",
+    "es": "Que cada móvil espere un rato al azar para volver. Si llaman todos a la vez, falla el {reconnect3.phones.errors}."
    },
    "metrics": [
     {
@@ -174,7 +211,34 @@
      "tone": "note"
     }
    ],
-   "why": "The old design holds the traffic. When its only server for lines dies, nobody can chat (run lost3); with two and phones that wait a random time everybody is back (kept3)."
+   "why": "The old design holds the traffic. When its only server for lines dies, nobody can chat (run lost3); with two and phones that wait a random time everybody is back (kept3).",
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "Each server holds half of the phones. The list knows on which of them your neighbour is.",
+     "es": "Cada servidor tiene la mitad de los móviles. La lista sabe en cuál está cada vecino."
+    },
+    "rush": {
+     "en": "Four times the chatter, and no message fails. The servers were doubled for safety, so there is room.",
+     "es": "Cuatro veces más charla y no falla ningún mensaje. Los servidores se duplicaron por seguridad: sobra sitio."
+    },
+    "dead": {
+     "en": "All lines are open, yet every message fails for 30 seconds. Then the copy takes over.",
+     "es": "Las líneas siguen abiertas, pero durante 30 segundos falla todo mensaje. Luego la copia toma el mando."
+    },
+    "ways": {
+     "chat-copy": [
+      [
+       12.6,
+       3.6
+      ],
+      [
+       12.6,
+       0
+      ]
+     ]
+    }
+   }
   },
   {
    "at": "1M",
@@ -223,7 +287,38 @@
      "from": "s4.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "Messages go straight through, alerts wait their turn in the queue. The workers are {s4.notify.busy} busy.",
+     "es": "Los mensajes pasan directos; los avisos hacen cola. Los workers están ocupados al {s4.notify.busy}."
+    },
+    "rush": {
+     "en": "Chats run as always. But the alerts pile up in the queue, and some ring {rush4.done.p95} late.",
+     "es": "Los chats van como siempre. Pero los avisos se amontonan en la cola y algunos suenan {rush4.done.p95} tarde."
+    },
+    "dead": {
+     "en": "Nothing can be saved for 30 seconds, so no phone rings either. With the copy, both come back.",
+     "es": "Durante 30 segundos no se guarda nada y tampoco suena ningún aviso. Con la copia vuelven los dos."
+    },
+    "ways": {
+     "chat-copy": [
+      [
+       12.6,
+       3.6
+      ],
+      [
+       12.6,
+       0
+      ]
+     ]
+    },
+    "hush": [
+     "b",
+     "copy"
+    ]
+   }
   },
   {
    "at": "10M",
@@ -272,9 +367,47 @@
      "from": "s5.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "Four databases share the saving. The tight spot is elsewhere: the alert workers are {s5.notify.busy} busy.",
+     "es": "Cuatro bases se reparten el guardado. Donde queda poco sitio es en los workers de avisos: al {s5.notify.busy}."
+    },
+    "rush": {
+     "en": "The six chat programs are full, and {rush5.message.errors} of the messages fail. The databases still have room.",
+     "es": "Los seis programas de chat se llenan y falla el {rush5.message.errors} de los mensajes. A las bases les queda sitio."
+    },
+    "dead": {
+     "en": "Splitting does not help when all four stop. Nobody gets a word out for 30 seconds, until the copies step in.",
+     "es": "Repartir no sirve si se paran las cuatro. Nadie envía nada en 30 segundos, hasta que entran las copias."
+    },
+    "ways": {
+     "chat-copy": [
+      [
+       12.6,
+       3.6
+      ],
+      [
+       12.6,
+       0
+      ]
+     ]
+    },
+    "hush": [
+     "chat",
+     "copy"
+    ]
+   }
   }
  ],
+ "storm": {
+  "wait": "message",
+  "waitLabel": {
+   "en": "Slow messages",
+   "es": "Mensaje lento"
+  }
+ },
  "links": {
   "lessons": [
    "group-chat",

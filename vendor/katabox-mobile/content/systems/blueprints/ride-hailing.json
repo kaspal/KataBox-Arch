@@ -17,7 +17,8 @@
   "32": "machines of the trail in the run s5",
   "40": "servers in each of the two groups in the run s5",
   "80": "servers in the run s5",
-  "119": "balancer, 80 servers, 4 maps, 2 databases, 32 machines for tracks"
+  "119": "balancer, 80 servers, 4 maps, 2 databases, 32 machines for tracks",
+  "30": "seconds until the copy takes over: failover_s of a SQL database in Arch's registry"
  },
  "notes": "Which taxi is offered to whom is not simulated. The map is a cache part that is written, never lost by age. harbour5 changes only how the tracks are sorted.",
  "sizes": [
@@ -69,7 +70,22 @@
      "from": "s1.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "a",
+    "calm": {
+     "en": "The taxi reports, the server remembers. Until the next report it has nothing to do.",
+     "es": "El taxi avisa, el servidor lo recuerda. Hasta el siguiente aviso no tiene nada que hacer."
+    },
+    "rush": {
+     "en": "Even four taxis would be no trouble. The server only has to remember the latest place of each.",
+     "es": "Ni cuatro taxis serían un problema. El servidor solo tiene que recordar el último lugar de cada uno."
+    },
+    "dead": {
+     "en": "The taxi drives on, but the app has lost it. Its latest place was only in this server’s memory.",
+     "es": "El taxi sigue rodando, pero la app lo ha perdido. Su último lugar solo estaba en este servidor."
+    }
+   }
   },
   {
    "at": "10K",
@@ -119,7 +135,22 @@
      "tone": "note"
     }
    ],
-   "why": "The old server is almost idle. The reason is that a restart would lose trips and payments."
+   "why": "The old server is almost idle. The reason is that a restart would lose trips and payments.",
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "The server knows where the taxis are, the database where they have been. Both are almost idle.",
+     "es": "El servidor sabe dónde están los taxis; la base, por dónde han pasado. Los dos casi no trabajan."
+    },
+    "rush": {
+     "en": "It rains, and far more taxis are out. All their places are saved, and neither machine feels it.",
+     "es": "Llueve y salen muchos más taxis. Se guardan todos sus lugares, y ninguna de las dos máquinas lo nota."
+    },
+    "dead": {
+     "en": "You still see the taxis, but you cannot order one. A trip that cannot be saved does not start.",
+     "es": "Aún ves los taxis, pero no puedes pedir ninguno. Un viaje que no se puede guardar no empieza."
+    }
+   }
   },
   {
    "at": "1M",
@@ -169,7 +200,52 @@
      "tone": "note"
     }
    ],
-   "why": "The old design holds this traffic, its server is about half busy. When that server dies nobody gets a taxi (run lost3); with two almost nobody notices (kept3)."
+   "why": "The old design holds this traffic, its server is about half busy. When that server dies nobody gets a taxi (run lost3); with two almost nobody notices (kept3).",
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "Both servers read and write the same map. Each has so much room that one could do it alone.",
+     "es": "Los dos servidores usan el mismo mapa. A cada uno le sobra tanto sitio que bastaría con uno."
+    },
+    "rush": {
+     "en": "{rush3.errors} of the requests fail, because both servers are full. Phones that try again only add to the crowd.",
+     "es": "Falla el {rush3.errors} de las peticiones: los dos servidores están llenos. Los móviles que insisten lo empeoran."
+    },
+    "dead": {
+     "en": "The taxis near you are still on the map. But for 30 seconds no trip and no track can be saved.",
+     "es": "Los taxis cercanos siguen en el mapa. Pero durante 30 segundos no se guarda ningún viaje ni ruta."
+    },
+    "ways": {
+     "a-copy": [
+      [
+       8.7,
+       0
+      ],
+      [
+       8.7,
+       1.8
+      ],
+      [
+       14.4,
+       1.8
+      ]
+     ],
+     "b-copy": [
+      [
+       8.7,
+       7.2
+      ],
+      [
+       8.7,
+       5.4
+      ],
+      [
+       14.4,
+       5.4
+      ]
+     ]
+    }
+   }
   },
   {
    "at": "10M",
@@ -218,7 +294,52 @@
      "from": "s4.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "Places go to the map, tracks to machines of their own. The trips database has almost nothing to do.",
+     "es": "Los lugares van al mapa y las rutas a sus propias máquinas. La base de los viajes casi descansa."
+    },
+    "rush": {
+     "en": "The eight servers are full: {rush4.errors} of the requests fail. Map and tracks behind them are only about half busy.",
+     "es": "Los ocho servidores están llenos: falla el {rush4.errors} de las peticiones. El mapa y las rutas, a media carga."
+    },
+    "dead": {
+     "en": "The taxis keep moving on the map, and their tracks are kept. Only booking stops, for 30 seconds.",
+     "es": "Los taxis se mueven en el mapa y sus rutas se guardan. Solo falla pedir uno, durante 30 segundos."
+    },
+    "ways": {
+     "a-copy": [
+      [
+       8.7,
+       0
+      ],
+      [
+       8.7,
+       1.8
+      ],
+      [
+       14.4,
+       1.8
+      ]
+     ],
+     "b-copy": [
+      [
+       8.7,
+       7.2
+      ],
+      [
+       8.7,
+       5.4
+      ],
+      [
+       14.4,
+       5.4
+      ]
+     ]
+    }
+   }
   },
   {
    "at": "100M",
@@ -233,7 +354,7 @@
    },
    "tip": {
     "en": "Sort tracks by taxi, not by place. When a ferry lands and all cars wait there, {harbour5.errors} would fail.",
-    "es": "Ordena las rutas por taxi, no por lugar. Si todos esperan al ferri, fallaría el {harbour5.errors}."
+    "es": "Ordena las rutas por taxi. Ordenadas por lugar, si todos esperaran al ferri, fallaría el {harbour5.errors}."
    },
    "metrics": [
     {
@@ -267,9 +388,65 @@
      "from": "s5.cost",
      "tone": "note"
     }
-   ]
+   ],
+   "storm": {
+    "part": "db",
+    "calm": {
+     "en": "A million taxis on four maps. At {s5.map1.busy} busy, the maps have the least room left.",
+     "es": "Un millón de taxis en cuatro mapas. Con un {s5.map1.busy} de carga, son los que menos sitio tienen."
+    },
+    "rush": {
+     "en": "You order a taxi and often get no answer: {rush5.ride.errors} of the bookings fail. Servers and maps are full.",
+     "es": "Pides un taxi y a menudo nadie responde: falla el {rush5.ride.errors} de los pedidos. Servidores y mapas están llenos."
+    },
+    "dead": {
+     "en": "All looks well until you order. The map is alive, but no new trip can be saved for 30 seconds.",
+     "es": "Todo parece normal hasta que pides un taxi. El mapa vive, pero en 30 segundos no se guarda ningún viaje."
+    },
+    "ways": {
+     "a-copy": [
+      [
+       8.7,
+       0
+      ],
+      [
+       8.7,
+       1.8
+      ],
+      [
+       14.4,
+       1.8
+      ]
+     ],
+     "b-copy": [
+      [
+       8.7,
+       7.2
+      ],
+      [
+       8.7,
+       5.4
+      ],
+      [
+       14.4,
+       5.4
+      ]
+     ]
+    },
+    "hush": [
+     "a"
+    ]
+   }
   }
  ],
+ "storm": {
+  "map": {
+   "map1": "map",
+   "map2": "map",
+   "map3": "map",
+   "map4": "map"
+  }
+ },
  "links": {
   "lessons": [
    "nearest-driver",
