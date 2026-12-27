@@ -1,0 +1,322 @@
+{
+  "schema_version": 4,
+  "id": "payments-ledger-strict",
+  "name": "Payments Ledger (reference)",
+  "problem_id": "payments-ledger",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Payment apps",
+      "position": {
+        "x": 390,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "aws_alb",
+      "label": "Load balancer",
+      "position": {
+        "x": 390,
+        "y": 170
+      },
+      "props": {
+        "instances": 2
+      },
+      "group_id": null
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Ledger API",
+      "position": {
+        "x": 390,
+        "y": 340
+      },
+      "props": {
+        "instances": 2
+      },
+      "group_id": null
+    },
+    {
+      "id": "ledger",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Ledger",
+      "position": {
+        "x": 260,
+        "y": 510
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "ledger_r",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Ledger replica",
+      "position": {
+        "x": 520,
+        "y": 510
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "changes",
+      "kind": "stream",
+      "flavour": "kafka",
+      "label": "Ledger changes",
+      "position": {
+        "x": 260,
+        "y": 680
+      },
+      "props": {
+        "partitions": 32
+      },
+      "group_id": null
+    },
+    {
+      "id": "projector",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Balance projector",
+      "position": {
+        "x": 260,
+        "y": 850
+      },
+      "props": {
+        "instances": 2,
+        "service_ms": 2
+      },
+      "group_id": null
+    },
+    {
+      "id": "balances",
+      "kind": "nosql",
+      "flavour": "cassandra",
+      "label": "Balances",
+      "position": {
+        "x": 520,
+        "y": 850
+      },
+      "props": {
+        "partitions": 1
+      },
+      "group_id": null
+    },
+    {
+      "id": "ledger-2",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Ledger",
+      "position": {
+        "x": 300,
+        "y": 660
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "ledger-3",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Ledger",
+      "position": {
+        "x": 300,
+        "y": 660
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "ledger-4",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Ledger",
+      "position": {
+        "x": 300,
+        "y": 660
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "ledger-5",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Ledger",
+      "position": {
+        "x": 300,
+        "y": 660
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "ledger-6",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Ledger",
+      "position": {
+        "x": 300,
+        "y": 660
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "client",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "lb",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e2",
+      "from": "api",
+      "to": "ledger",
+      "protocol": "query"
+    },
+    {
+      "id": "e3",
+      "from": "ledger",
+      "to": "ledger_r",
+      "protocol": "replicate"
+    },
+    {
+      "id": "e4",
+      "from": "ledger",
+      "to": "changes",
+      "protocol": "publish"
+    },
+    {
+      "id": "e5",
+      "from": "ledger_r",
+      "to": "changes",
+      "protocol": "publish"
+    },
+    {
+      "id": "e6",
+      "from": "changes",
+      "to": "projector",
+      "protocol": "consume"
+    },
+    {
+      "id": "e7",
+      "from": "projector",
+      "to": "balances",
+      "protocol": "query"
+    },
+    {
+      "id": "e2-8-ledger-2",
+      "from": "api",
+      "to": "ledger-2",
+      "protocol": "query"
+    },
+    {
+      "id": "e3-9-ledger-2",
+      "from": "ledger-2",
+      "to": "ledger_r",
+      "protocol": "replicate"
+    },
+    {
+      "id": "e4-10-ledger-2",
+      "from": "ledger-2",
+      "to": "changes",
+      "protocol": "publish"
+    },
+    {
+      "id": "e2-11-ledger-3",
+      "from": "api",
+      "to": "ledger-3",
+      "protocol": "query"
+    },
+    {
+      "id": "e3-12-ledger-3",
+      "from": "ledger-3",
+      "to": "ledger_r",
+      "protocol": "replicate"
+    },
+    {
+      "id": "e4-13-ledger-3",
+      "from": "ledger-3",
+      "to": "changes",
+      "protocol": "publish"
+    },
+    {
+      "id": "e2-14-ledger-4",
+      "from": "api",
+      "to": "ledger-4",
+      "protocol": "query"
+    },
+    {
+      "id": "e3-15-ledger-4",
+      "from": "ledger-4",
+      "to": "ledger_r",
+      "protocol": "replicate"
+    },
+    {
+      "id": "e4-16-ledger-4",
+      "from": "ledger-4",
+      "to": "changes",
+      "protocol": "publish"
+    },
+    {
+      "id": "e2-17-ledger-5",
+      "from": "api",
+      "to": "ledger-5",
+      "protocol": "query"
+    },
+    {
+      "id": "e3-18-ledger-5",
+      "from": "ledger-5",
+      "to": "ledger_r",
+      "protocol": "replicate"
+    },
+    {
+      "id": "e4-19-ledger-5",
+      "from": "ledger-5",
+      "to": "changes",
+      "protocol": "publish"
+    },
+    {
+      "id": "e2-20-ledger-6",
+      "from": "api",
+      "to": "ledger-6",
+      "protocol": "query"
+    },
+    {
+      "id": "e3-21-ledger-6",
+      "from": "ledger-6",
+      "to": "ledger_r",
+      "protocol": "replicate"
+    },
+    {
+      "id": "e4-22-ledger-6",
+      "from": "ledger-6",
+      "to": "changes",
+      "protocol": "publish"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

@@ -293,3 +293,43 @@ fn who_spreads_the_traffic() {
     let n = ask(&two).unwrap();
     assert_eq!((n.servers, n.copies), (vec!["a".to_owned(), "b".into()], 2));
 }
+
+/// Strict mode loses every part once: a card that exists once dies, a card with several copies
+/// loses one, and a second card of a kind is a part of its own.
+#[test]
+fn strict_mode_tries_every_part_and_the_ordinary_tests() {
+    let (def, r) = (problem(CALM), registry());
+    let go = || false;
+    let s = strict(&def, &site(4.0, false), &r, None, &go)
+        .unwrap()
+        .unwrap();
+    assert!(s.tests_passed && !s.passed, "{s:?}");
+    let of = |id: &str| s.losses.iter().find(|l| l.part == id).unwrap();
+    assert_eq!((of("app").copies, of("app").survives), (4, true));
+    assert_eq!((of("db").copies, of("db").survives), (1, false));
+    assert!(s.skipped.iter().any(|x| x.why == LeftOut::Client));
+    assert_eq!((s.at_s, s.may.share), (20.0, 0.02));
+
+    // With a second balancer and a replica everything survives.
+    let mut d = site(4.0, true);
+    for n in d.nodes.iter_mut().filter(|n| n.kind == K::Lb) {
+        n.props.insert("instances".into(), PropValue::Number(2.0));
+    }
+    let s = strict(&def, &d, &r, None, &go).unwrap().unwrap();
+    assert!(s.passed, "{s:?}");
+    assert_eq!(s.losses.len(), d.nodes.len() - s.skipped.len());
+
+    // The same design over the budget survives, and still doesn't pass.
+    let mut poor = problem(CALM);
+    poor.nfr.budget_usd = 10.0;
+    let s = strict(&poor, &d, &r, None, &go).unwrap().unwrap();
+    assert!(s.losses.iter().all(|l| l.survives) && !s.tests_passed && !s.passed);
+    // A verdict that is known already is taken as it is.
+    let known = Some(Ordinary {
+        passed: true,
+        cost_month: 7.0,
+    });
+    let s = strict(&poor, &d, &r, known, &go).unwrap().unwrap();
+    assert!(s.passed && s.cost_month == 7.0);
+    assert_eq!(strict(&def, &d, &r, None, &|| true), Err(Stopped));
+}

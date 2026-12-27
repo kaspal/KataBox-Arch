@@ -295,6 +295,21 @@ impl App {
         }
     }
 
+    /// The ids of every installed pack's documents of one kind.
+    pub(crate) async fn pack_doc_ids(&self, kind: &str) -> Result<Vec<String>> {
+        let mut out = Vec::new();
+        for db in self.packs.dbs.read().await.values() {
+            out.extend(
+                db.docs(kind)
+                    .await
+                    .map_err(store)?
+                    .into_iter()
+                    .map(|d| d.id),
+            );
+        }
+        Ok(out)
+    }
+
     /// Every installed pack's problems, by pack id.
     pub(crate) async fn pack_problems(&self) -> Result<Vec<(String, ka_store::ProblemRow)>> {
         let dbs = self.packs.dbs.read().await;

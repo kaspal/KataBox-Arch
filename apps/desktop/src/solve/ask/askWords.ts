@@ -52,19 +52,25 @@ export function askWords(t: TFunction, lang: string, item: AskItem, nodes: reado
     found: l && foundOf(t, lang, l),
     bad: true,
     body: happens && [happens, l?.busier ? t("ask.busier", { name: name(l.busier.part), before: pct(l.busier.before), after: pct(l.busier.after) }) : ""].filter(Boolean).join(" "),
-    card: { over: t("ask.card.off"), title: t("ask.card.without", { name: name(about.part) }), line: happens ?? "" },
+    card: l && l.copies > 1 ? { over: t("strict.cardCopy"), title: t("strict.cardCopyName", { name: name(about.part) }), line: happens ?? "" } : { over: t("ask.card.off"), title: t("ask.card.without", { name: name(about.part) }), line: happens ?? "" },
   };
 }
 
 /** The few words at the parts of the design, while its question is on the canvas. `gone`: the
  * part is away by now. */
-export function askTags(t: TFunction, lang: string, list: AskList | null, chosen: string | null, gone: boolean): FlowTag[] {
+export function askTags(t: TFunction, lang: string, list: AskList | null, chosen: string | null, gone: boolean, nodes: readonly Node[] = []): FlowTag[] {
   const item = list?.solved ? list.items.find((x) => x.key === chosen) : undefined;
   if (!item) return [];
   const about = item.about;
   if (about.about === "no_balancer") return about.servers.map((at) => ({ at, text: t("ask.frontMark"), tone: "info" }));
   if (about.about === "problem") return item.answer ? about.marks.map((m) => ({ at: m.part, text: pick(contentLang(lang), m.en, m.es, m.pt), tone: m.tone === "note" ? "info" : m.tone })) : [];
   if (!gone) return [];
-  const busier = about.loss?.busier;
-  return [{ at: about.part, text: t("ask.mark.off"), tone: "bad" }, ...(busier ? [{ at: busier.part, text: t("ask.mark.busier"), tone: "note" as const }] : [])];
+  const l = about.loss, copy = !!l && l.copies > 1, busier = l?.busier?.part;
+  // What does the same work and is still there, when the design survives thanks to it.
+  const kind = nodes.find((n) => n.id === about.part)?.kind, on = l?.survives && !copy ? nodes.filter((n) => n.kind === kind && n.id !== about.part) : [];
+  return [
+    { at: about.part, text: t(copy ? "strict.mark.copy" : "ask.mark.off"), tone: copy ? "note" : "bad" },
+    ...on.map((n) => ({ at: n.id, text: t("strict.mark.on"), tone: "good" as const })),
+    ...(busier && !on.some((n) => n.id === busier) ? [{ at: busier, text: t("ask.mark.busier"), tone: "note" as const }] : []),
+  ];
 }

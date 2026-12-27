@@ -47,7 +47,7 @@ fn evaluate(p: &ProblemDir, d: &Design, registry: &Registry) -> Option<f64> {
     (j.verdict == Verdict::Accepted).then_some(j.cost_month)
 }
 
-fn num(d: &Design, i: usize, key: &str, registry: &Registry) -> Option<f64> {
+pub(crate) fn num(d: &Design, i: usize, key: &str, registry: &Registry) -> Option<f64> {
     let n = &d.nodes[i];
     match n.props.get(key) {
         Some(PropValue::Number(v)) => Some(*v),
@@ -78,7 +78,7 @@ fn price_is_cited(registry: &Registry, kind: ka_core::ComponentKind, f: ka_core:
 }
 
 /// Candidate designs one move away, cheapest-looking first within each card.
-fn moves(d: &Design, registry: &Registry) -> Vec<Design> {
+pub(crate) fn moves(d: &Design, registry: &Registry) -> Vec<Design> {
     let mut out = Vec::new();
     for i in 0..d.nodes.len() {
         let spec = registry.kind(d.nodes[i].kind);

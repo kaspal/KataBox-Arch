@@ -15,7 +15,7 @@ import { localDay } from "@/lib/dates";
 import { describeError } from "@/lib/errors";
 import { contentLang, pick } from "@/lib/lang";
 import { queryKeys, refreshDaily, useProblemBrief } from "@/lib/queries";
-import { useAsk } from "@/solve/ask/askStore";
+import { lossKey, runStrict, useAsk } from "@/solve/ask/askStore";
 import { ProblemContext } from "@/solve/problem/context";
 import { usePulse, useRunHistory } from "@/solve/problem/runHistory";
 import { simKey, useRun } from "@/solve/run/runStore";
@@ -162,6 +162,24 @@ export function ProblemPage() {
     run.setLoss({ problem_id: id, part });
     run.start(toDesign(useEditor.getState()), { startS }).catch(report);
   };
+  const strict = () => {
+    useRun.getState().stop();
+    setPlaying(null);
+    runStrict(id)
+      .then((s) => {
+        if (!s) return;
+        // The first part that stops it, else the first of all, plays at once.
+        const first = s.losses.find((l) => !l.survives) ?? s.losses[0];
+        if (first) {
+          useAsk.getState().choose(lossKey(first.part));
+          playLoss(first.part, Math.max(0, s.at_s - 1));
+        }
+        void qc.invalidateQueries({ queryKey: queryKeys.brief(id) });
+        void qc.invalidateQueries({ queryKey: queryKeys.problems });
+        void qc.invalidateQueries({ queryKey: ["badges"] });
+      })
+      .catch(report);
+  };
   const close = () => {
     setOpen(false);
     setPlaying(null);
@@ -204,7 +222,7 @@ export function ProblemPage() {
         brief: brief.data,
         submitting,
         submit: () => void submit(),
-        results: open && last ? { result: last.result, playing, replay, playLoss, close } : null,
+        results: open && last ? { result: last.result, playing, replay, playLoss, close, strict } : null,
         reopen: last && !open && !edited ? () => setOpen(true) : null,
       }}
     >

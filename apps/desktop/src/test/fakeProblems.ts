@@ -20,6 +20,7 @@ export const FAKE_BRIEF: ProblemBrief = {
     pack: null,
     track: "core",
     challenge: null,
+    strict: null,
     pieces: ["cache", "sql"],
     twists: [],
   },

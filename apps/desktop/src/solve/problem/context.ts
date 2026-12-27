@@ -15,6 +15,8 @@ export type Results = {
   /** Play the calm day, without `part` when there is one (a question, ADR 0041). */
   playLoss: (part: string | null, startS: number) => void;
   close: () => void;
+  /** Strict mode takes the results' place (ADR 0041). */
+  strict: () => void;
 };
 
 export type ProblemMode = {

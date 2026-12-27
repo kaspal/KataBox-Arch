@@ -37,6 +37,8 @@ pub struct ProblemSummary {
     pub track: String,
     /// The "same SLO, half the cost" challenge, when the problem has one (M8.5).
     pub challenge: Option<ChallengeState>,
+    /// Strict mode, where a design is known that passes it (ADR 0041).
+    pub strict: Option<StrictState>,
     /// A6 (screen 10): the reference design's key pieces, up to three kinds, drawn as tiny
     /// shapes on the problem's row: data and messaging first, then compute; clients, DNS and
     /// load balancers are left out (every design has them).
@@ -107,6 +109,15 @@ pub struct ChallengeState {
     pub target_cost: f64,
     pub best_cost: Option<f64>,
     pub solved: bool,
+    pub attempts: i64,
+}
+
+/// Strict mode of a problem: whether a design of the user's ever survived everything. It never
+/// touches the score.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "specta", derive(specta::Type))]
+pub struct StrictState {
+    pub passed: bool,
     pub attempts: i64,
 }
 
@@ -367,6 +378,7 @@ impl App {
         status: Option<&ka_store::ProblemStatus>,
         best_cost: Option<f64>,
         challenge: Option<&ka_store::ChallengeResult>,
+        strict: Option<StrictState>,
     ) -> ProblemSummary {
         ProblemSummary {
             id: row.id.clone(),
@@ -392,6 +404,7 @@ impl App {
                 solved: challenge.is_some_and(|c| c.solved_at.is_some()),
                 attempts: challenge.map_or(0, |c| c.attempts),
             }),
+            strict,
             pieces: key_pieces(&row.reference),
             twists: def.twists.iter().map(|t| t.id.clone()).collect(),
         }
@@ -453,6 +466,7 @@ impl App {
         }
         let statuses = self.user.problem_statuses().await.map_err(store)?;
         let challenges = self.user.challenge_results().await.map_err(store)?;
+        let stricts = self.strict_states().await?;
         let mut out = Vec::new();
         for (pack, row) in &rows {
             let def: ProblemDef = serde_json::from_str(&row.def).map_err(bad_content)?;
@@ -463,7 +477,8 @@ impl App {
                 None
             };
             let challenge = challenges.iter().find(|c| c.problem_id == row.id);
-            let mut s = Self::summary(row, &def, status, best, challenge);
+            let strict = stricts.get(&row.id).cloned();
+            let mut s = Self::summary(row, &def, status, best, challenge, strict);
             s.pack = pack.clone();
             out.push(s);
         }
@@ -527,6 +542,7 @@ impl App {
                     .map_err(store)?
                     .iter()
                     .find(|c| c.problem_id == id),
+                self.strict_states().await?.remove(id),
             ),
             nfr: def.nfr.clone(),
             p99_ms: def.pass.p99_ms,
@@ -823,6 +839,7 @@ impl App {
             .iter()
             .any(|s| s.problem_id == judgement.problem_id && s.status == "solved");
         let solved = judgement.verdict == Verdict::Accepted;
+        self.remember_judged(design, &judgement);
         let verdict = serde_json::to_value(judgement.verdict)
             .ok()
             .and_then(|v| v.as_str().map(str::to_owned))

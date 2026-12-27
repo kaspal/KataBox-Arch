@@ -1208,6 +1208,57 @@
       "search": "You keep one copy of the search index. What happens when the machine dies?"
     }
   },
+  "strict": {
+    "ready": "Ready to prove it?",
+    "mode": "Strict mode",
+    "where": "{{name}}, strict mode",
+    "running": "Switching your parts off…",
+    "runningSub": "One at a time. This takes a few seconds.",
+    "stop_one": "{{count}} part can still stop it",
+    "stop_other": "{{count}} parts can still stop it",
+    "testFails": "It survives, but an ordinary test fails",
+    "wonTitle": "It survives everything",
+    "survived": "{{ok}} of {{total}} survived",
+    "same": "Your score stays the same, whatever happens here.",
+    "badge": "Strict badge earned",
+    "badgeSub": "It has its own place. Your score stays the same.",
+    "badgeHad": "You already have the strict badge.",
+    "list": "One at a time",
+    "rule": "Each part dies after {{at}} seconds. At most {{pct}} may fail.",
+    "ruleCopies": "A part with several copies loses one of them.",
+    "have_one": "You have one",
+    "have_other": "You have {{count}}",
+    "copy": "One of its {{count}} copies dies",
+    "failed": "{{pct}} fail",
+    "undone": "{{pct}} not done",
+    "lost_one": "{{n}} message lost",
+    "lost_other": "{{n}} messages lost",
+    "skip": {
+      "client": "Not part of your system: skipped",
+      "provider": "The provider runs several: skipped",
+      "own_copies": "It keeps copies of its own: skipped",
+      "not_on_the_path": "No request waits for it: skipped"
+    },
+    "fix": "What would fix it?",
+    "fixOne": "Look at the part that failed. What could take over for it?",
+    "fixMany": "Look at the parts that failed. What do they have in common?",
+    "fixTests": "Every part can die. But the design must also pass every ordinary test and cost {{budget}} a month at most. It costs {{cost}}.",
+    "cost": "What it cost",
+    "costBody": "{{cost}} a month, and still {{left}} under the budget.",
+    "back": "Back to the result",
+    "again": "Run it again",
+    "survives": "survives",
+    "dies": "does not survive",
+    "skipped": "skipped",
+    "passed": "strict mode passed",
+    "offered": "Strict mode",
+    "mark": {
+      "copy": "one copy less",
+      "on": "carries on"
+    },
+    "cardCopy": "One copy of it died",
+    "cardCopyName": "{{name}}, one copy less"
+  },
   "compare": {
     "open": "Compare with reference",
     "title": "Your design and the reference",
@@ -1892,7 +1943,8 @@
       "lessons": "Samples",
       "estimation": "Estimation",
       "interviews": "Interviews",
-      "twists": "What-if twists"
+      "twists": "What-if twists",
+      "strict": "Strict mode"
     },
     "tier": {
       "1": "First step",
@@ -1977,7 +2029,8 @@
       "ai_interviews": "AI interviews",
       "settings": "Settings",
       "learning": "Lessons and practice",
-      "review_answers": "Answers to a reviewer's questions"
+      "review_answers": "Answers to a reviewer's questions",
+      "strict": "Strict mode"
     },
     "backups": "Automatic backups",
     "backupsIntro": "When the app starts or closes and a backup is due, it writes the same file as Export to the folder you choose. Only files named katabox-arch-backup-…kbarch.json are ever deleted there, the oldest first beyond the number to keep.",

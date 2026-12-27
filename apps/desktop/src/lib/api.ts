@@ -30,6 +30,7 @@ import {
   type AskList,
   type LossReplay,
   type ReviewAnswer,
+  type Strict,
   type ProblemSummary,
   type ComponentKind,
   type GuidePage,
@@ -375,6 +376,8 @@ export const api = {
    * one by one first; null: nothing is asked here, or it was stopped. */
   reviewAsks: (design: Design, problemId: string, measure: boolean): Promise<AskList | null> => call(commands.reviewAsks(design, problemId, measure)),
   reviewAsksStop: (): Promise<unknown> => commands.reviewAsksStop(),
+  /** Strict mode: every part lost once, and the ordinary tests; null when it was stopped. */
+  strictRun: (design: Design, problemId: string): Promise<Strict | null> => call(commands.strictRun(design, problemId)),
   answerAsk: (design: Design, problemId: string, key: string, answer: ReviewAnswer | null): Promise<null> => call(commands.answerAsk(design, problemId, key, answer)),
   // L0 lesson recorder (debug builds only; release answers `dev_only`).
   lessonMeasure: (design: Design, run: StepRun, problem: string | null): Promise<StepMeasure> =>

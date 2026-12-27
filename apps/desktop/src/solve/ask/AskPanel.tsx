@@ -3,7 +3,7 @@
 // user's own word, never a score.
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Check, Lightbulb, Loader2, Lock, Power } from "lucide-react";
+import { Check, Lightbulb, Loader2, Lock, Power, ShieldCheck } from "lucide-react";
 import type { AskItem, ReviewAnswer } from "@/bindings";
 import { useReportError } from "@/app/dialogs";
 import { Button } from "@/components/ui/button";
@@ -28,7 +28,7 @@ const wordKey = (item: AskItem, a: ReviewAnswer) => (a === "add" && item.about.a
 
 export function AskPanel({ results }: { results: Results }) {
   const { t } = useTranslation();
-  const list = useAsk((s) => s.list);
+  const list = useAsk((s) => s.list), mode = useProblemMode();
   const [all, setAll] = useState(false);
   if (!list) return null;
   const shown = all ? list.items : list.items.slice(0, AT_ONCE), rest = list.items.length - shown.length;
@@ -52,6 +52,17 @@ export function AskPanel({ results }: { results: Results }) {
         <Button variant="link" className="px-2.5" onClick={() => setAll(true)} data-testid="ask-more">
           {t("ask.more", { count: rest })}
         </Button>
+      )}
+      {list.solved && list.measured && mode?.brief.summary.strict && (
+        <div className="flex items-center justify-between gap-3 px-2.5 pt-3 pb-1.5" data-testid="strict-offer">
+          <span className="flex items-center gap-2 text-muted-foreground">
+            {mode.brief.summary.strict.passed && <ShieldCheck aria-hidden className="size-4 text-green" />}
+            {t(mode.brief.summary.strict.passed ? "strict.badgeHad" : "strict.ready")}
+          </span>
+          <Button variant="secondary" size="lg" onClick={results.strict}>
+            {t("strict.mode")}
+          </Button>
+        </div>
       )}
       {!list.solved && <p className="px-2.5 pt-2 pb-2 text-[13px] text-muted-foreground">{t("ask.again")}</p>}
     </div>

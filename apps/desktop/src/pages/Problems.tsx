@@ -5,7 +5,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
-import { Check, CheckCircle2, ChevronDown, CircleDashed, CircleDollarSign, CircleDot, Ellipsis, GraduationCap, List, Loader2, Package, PencilLine, Play, Ruler, Search, Shuffle, Tags, X } from "lucide-react";
+import { Check, CheckCircle2, ChevronDown, CircleDashed, CircleDollarSign, CircleDot, Ellipsis, GraduationCap, List, Loader2, Package, PencilLine, Play, Ruler, Search, Shuffle, Tags, X, ShieldCheck } from "lucide-react";
 import type { Difficulty, ProblemSummary } from "@/bindings";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -155,6 +155,18 @@ export function ChallengeBadge({ p, compact }: { p: ProblemSummary; compact?: bo
       {label}
       {c.solved && <span className="sr-only">{t("challenge.solved")}</span>}
       {c.solved && <CheckCircle2 aria-hidden className="size-3" />}
+    </span>
+  );
+}
+
+/** Strict mode passed (ADR 0041): a shield, beside the coin and never part of the score. */
+export function StrictBadge({ p }: { p: ProblemSummary }) {
+  const { t } = useTranslation();
+  if (!p.strict?.passed) return null;
+  return (
+    <span className="inline-flex text-green" title={t("strict.passed")} data-testid="strict-badge">
+      <ShieldCheck aria-hidden className="size-4.5" />
+      <span className="sr-only">{t("strict.passed")}</span>
     </span>
   );
 }
@@ -470,6 +482,7 @@ function Row({ p, on, selected, estimated, onChoose, onOpen }: { p: ProblemSumma
               {estimated}
             </span>
           )}
+          <StrictBadge p={p} />
           <ChallengeBadge p={p} compact />
           <span className="flex flex-col items-end">
             <DifficultyBadge d={p.difficulty} />

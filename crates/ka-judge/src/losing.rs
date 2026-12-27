@@ -385,6 +385,67 @@ impl<'a> Losses<'a> {
     }
 }
 
+/// Strict mode: every part a design could lose, lost once, each in its own run, and the
+/// problem's ordinary tests.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[cfg_attr(feature = "specta", derive(specta::Type))]
+pub struct Strict {
+    /// Every card that was lost (or lost a copy), in the design's order.
+    pub losses: Vec<Loss>,
+    pub skipped: Vec<Skipped>,
+    pub may: MayFail,
+    /// When a part goes away, in seconds.
+    pub at_s: f64,
+    /// Every ordinary test, budget included.
+    pub tests_passed: bool,
+    pub cost_month: f64,
+    pub budget_usd: f64,
+    /// It survives everything and passes the tests.
+    pub passed: bool,
+}
+
+/// How a design did in the ordinary tests.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Ordinary {
+    pub passed: bool,
+    pub cost_month: f64,
+}
+
+impl Ordinary {
+    pub fn of(j: &crate::Judgement) -> Self {
+        Ordinary {
+            passed: j.verdict == crate::Verdict::Accepted,
+            cost_month: j.cost_month,
+        }
+    }
+}
+
+/// `known`: how this very design did in the ordinary tests, when it was just judged.
+/// `None`: the design can't run on this problem.
+pub fn strict(
+    def: &ProblemDef,
+    design: &Design,
+    registry: &Registry,
+    known: Option<Ordinary>,
+    stop: &(dyn Fn() -> bool + Sync),
+) -> Result<Option<Strict>, Stopped> {
+    let Some(l) = Losses::new(def, design, registry, stop)? else {
+        return Ok(None);
+    };
+    let losses = l.lose_each(&l.parts, stop)?;
+    let o = known.unwrap_or_else(|| Ordinary::of(&crate::judge(def, design, registry, 1.0)));
+    Ok(Some(Strict {
+        passed: o.passed && losses.iter().all(|x| x.survives),
+        may: l.may,
+        at_s: l.at_s,
+        skipped: l.skipped,
+        losses,
+        tests_passed: o.passed,
+        cost_month: o.cost_month,
+        budget_usd: def.nfr.budget_usd,
+    }))
+}
+
 /// The incident itself: the whole card, or one of its copies.
 pub fn loss_event(part: &str, copies: u32, at: f64) -> ChaosEvent {
     let target = Selector {

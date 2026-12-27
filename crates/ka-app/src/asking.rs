@@ -6,11 +6,13 @@
 use ka_core::asks::{AskFile, AskTone, AskWords};
 use ka_core::problem::ProblemDef;
 use ka_core::{Design, Registry};
-use ka_judge::losing::{Loss, Losses, calm_test, loss_at, no_balancer};
+pub use ka_judge::losing::Strict;
+use ka_judge::losing::{Loss, Losses, Ordinary, calm_test, loss_at, no_balancer, strict};
 use ka_store::ReviewAnswer;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
+use crate::problems::StrictState;
 use crate::{App, AppError, AppErrorCode, Result};
 
 /// The key of the question about a missing load balancer.
@@ -117,6 +119,13 @@ pub fn fingerprint(d: &Design) -> String {
         .collect()
 }
 
+/// A verdict of this session, by problem and design.
+pub(crate) struct Judged {
+    problem_id: String,
+    design: String,
+    ordinary: Ordinary,
+}
+
 fn text(w: &AskWords, solved: bool) -> AskText {
     AskText {
         ask: w.ask.clone(),
@@ -207,6 +216,83 @@ pub(crate) fn may_ask(id: &str) -> bool {
 }
 
 impl App {
+    /// Strict mode by problem, only where it is offered: a design is known that passes it.
+    pub(crate) async fn strict_states(
+        &self,
+    ) -> Result<std::collections::HashMap<String, StrictState>> {
+        let done = self.user.strict_results().await.map_err(AppError::from)?;
+        let mut offered: Vec<String> = match &self.content {
+            Some(c) => c
+                .docs("strict")
+                .await
+                .map_err(AppError::from)?
+                .into_iter()
+                .map(|d| d.id)
+                .collect(),
+            None => Vec::new(),
+        };
+        offered.extend(self.pack_doc_ids("strict").await?);
+        Ok(offered
+            .into_iter()
+            .map(|id| {
+                let r = done.iter().find(|r| r.problem_id == id);
+                let state = StrictState {
+                    passed: r.is_some_and(|r| r.passed_at.is_some()),
+                    attempts: r.map_or(0, |r| r.attempts),
+                };
+                (id, state)
+            })
+            .collect())
+    }
+
+    /// Strict mode: every part lost once, each in its own run, and the ordinary tests. It
+    /// opens once the problem is solved, and remembers only that it was passed and how often
+    /// it was tried. `None`: `stop` ended it, or the design can't run here.
+    pub async fn strict_run(
+        &self,
+        design: Design,
+        problem_id: &str,
+        stop: impl Fn() -> bool + Send + Sync + 'static,
+    ) -> Result<Option<Strict>> {
+        let def = self.problem_def(problem_id).await?;
+        let offered = self.strict_states().await?.contains_key(problem_id);
+        if !offered || !self.is_solved(problem_id).await? {
+            return Err(AppError::new(
+                AppErrorCode::ReviewLocked,
+                format!("strict mode of {problem_id}"),
+            ));
+        }
+        let print = fingerprint(&design);
+        let known = self
+            .last_judged
+            .lock()
+            .expect("not poisoned")
+            .as_ref()
+            .filter(|j| j.problem_id == problem_id && j.design == print)
+            .map(|j| j.ordinary);
+        let registry = self.registry().clone();
+        let done =
+            tokio::task::spawn_blocking(move || strict(&def, &design, &registry, known, &stop))
+                .await
+                .map_err(|e| AppError::new(AppErrorCode::Internal, e.to_string()))?;
+        let Ok(Some(s)) = done else {
+            return Ok(None);
+        };
+        self.user
+            .record_strict(problem_id, s.passed)
+            .await
+            .map_err(AppError::from)?;
+        Ok(Some(s))
+    }
+
+    pub(crate) fn remember_judged(&self, design: &Design, j: &ka_judge::Judgement) {
+        *self.last_judged.lock().expect("not poisoned") = Some(Judged {
+            problem_id: j.problem_id.clone(),
+            design: fingerprint(design),
+            ordinary: Ordinary::of(j),
+        });
+    }
+
     pub(crate) async fn is_solved(&self, id: &str) -> Result<bool> {
         Ok(self
             .user

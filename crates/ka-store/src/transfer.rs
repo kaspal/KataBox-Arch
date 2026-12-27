@@ -11,6 +11,7 @@ use sqlx::Row;
 use crate::Result;
 use crate::learning::{LEARNING, LearnMark, PUT_MARK, mark_row};
 use crate::review_answers::{ANSWERS, PUT_ANSWER, ReviewAnswerRec, answer_row};
+use crate::strict::{STRICT, StrictRec, strict_row};
 use crate::user::UserDb;
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -223,6 +224,9 @@ pub struct ExportData {
     /// Answers to a reviewer's questions (export v4).
     #[serde(default)]
     pub review_answers: Vec<ReviewAnswerRec>,
+    /// Strict mode passed, and its tries (export v4).
+    #[serde(default)]
+    pub strict: Vec<StrictRec>,
 }
 
 /// What a merge did, per section: added, updated (the file's record was newer or better) and
@@ -480,6 +484,9 @@ impl UserDb {
         {
             d.review_answers.push(answer_row(&r)?);
         }
+        for r in sqlx::query(STRICT).fetch_all(p).await? {
+            d.strict.push(strict_row(&r)?);
+        }
         Ok(d)
     }
 
@@ -557,6 +564,13 @@ impl UserDb {
             .bind(&s.question)
             .fetch_one(p)
             .await?
+                > 0) as u64;
+        }
+        for s in &d.strict {
+            n += (count("SELECT count(*) FROM strict_results WHERE problem_id = ?")
+                .bind(&s.problem_id)
+                .fetch_one(p)
+                .await?
                 > 0) as u64;
         }
         Ok(n)
@@ -1085,6 +1099,48 @@ impl UserDb {
             }
         }
 
+        // Strict mode: passed once stays passed, the earlier time and the larger count win.
+        let st = out.entry("strict").or_default();
+        for s in &d.strict {
+            let have = sqlx::query(
+                "SELECT problem_id, passed_at, attempts FROM strict_results WHERE problem_id = ?",
+            )
+            .bind(&s.problem_id)
+            .fetch_optional(&mut *tx)
+            .await?
+            .map(|r| strict_row(&r))
+            .transpose()?;
+            let next = match &have {
+                None => s.clone(),
+                Some(h) => StrictRec {
+                    problem_id: h.problem_id.clone(),
+                    passed_at: match (h.passed_at, s.passed_at) {
+                        (Some(a), Some(b)) => Some(a.min(b)),
+                        (a, b) => a.or(b),
+                    },
+                    attempts: h.attempts.max(s.attempts),
+                },
+            };
+            match &have {
+                Some(h) if *h == next => {
+                    st.unchanged += 1;
+                    continue;
+                }
+                Some(_) => st.updated += 1,
+                None => st.added += 1,
+            }
+            sqlx::query(
+                "INSERT INTO strict_results (problem_id, passed_at, attempts) VALUES (?, ?, ?)
+                 ON CONFLICT (problem_id) DO UPDATE SET passed_at = excluded.passed_at,
+                   attempts = excluded.attempts",
+            )
+            .bind(&next.problem_id)
+            .bind(next.passed_at)
+            .bind(next.attempts)
+            .execute(&mut *tx)
+            .await?;
+        }
+
         let st = out.entry("review_answers").or_default();
         for s in &d.review_answers {
             let one = || {
@@ -1319,6 +1375,37 @@ mod tests {
             2,
             "again: nothing new"
         );
+    }
+
+    #[tokio::test]
+    async fn a_strict_pass_travels_and_never_goes_back() {
+        let a = UserDb::open(&temp_dir("xfer-strict-a").join("user.db"))
+            .await
+            .unwrap();
+        let b = UserDb::open(&temp_dir("xfer-strict-b").join("user.db"))
+            .await
+            .unwrap();
+        a.record_strict("url", true).await.unwrap();
+        a.record_strict("chat", false).await.unwrap();
+        b.record_strict("url", false).await.unwrap();
+        b.record_strict("url", false).await.unwrap();
+        let d = a.export_all(|_| false).await.unwrap();
+        assert_eq!(b.import_conflicts(&d).await.unwrap(), 1);
+        let st = b.import_merge(&d).await.unwrap()["strict"];
+        assert_eq!((st.added, st.updated, st.unchanged), (1, 1, 0));
+        let url = b.strict_results().await.unwrap().remove(1);
+        assert!(url.passed_at.is_some());
+        assert_eq!(url.attempts, 2);
+        // The machine that never passed brings nothing back.
+        let d = ExportData {
+            strict: vec![StrictRec {
+                problem_id: "url".into(),
+                passed_at: None,
+                attempts: 1,
+            }],
+            ..Default::default()
+        };
+        assert_eq!(b.import_merge(&d).await.unwrap()["strict"].unchanged, 1);
     }
 
     #[tokio::test]

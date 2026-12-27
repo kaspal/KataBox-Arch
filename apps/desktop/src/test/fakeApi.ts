@@ -1,7 +1,7 @@
 // An in-memory backend with the same shape as `api`, for UI tests. The registry is the
 // fixture Rust exports (`src/test/fixtures/registry.json`), so tests see the real data.
 import { vi } from "vitest";
-import type { AskList, ReviewAnswer, FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, History, HistoryItem, AboutInfo, BackupStatus, ImportPreview, ImportResult, TransferCounts, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult, TradeOff, ProblemPreview, NumberCard , DesignDoc, ProblemDraft, VerifyReport, Assignment, AssignmentDraft, AssignmentView, ClassResults, HandInImport, DrillAction, DrillBriefing, DrillResultRow, DrillRun, StoryView, ResolveQueue, RequestSequence, SequenceSource, DailyKata, AppLink, QuietCheck, LearnKind, LearnMark } from "@/bindings";
+import type { AskList, Strict, ReviewAnswer, FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, History, HistoryItem, AboutInfo, BackupStatus, ImportPreview, ImportResult, TransferCounts, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult, TradeOff, ProblemPreview, NumberCard , DesignDoc, ProblemDraft, VerifyReport, Assignment, AssignmentDraft, AssignmentView, ClassResults, HandInImport, DrillAction, DrillBriefing, DrillResultRow, DrillRun, StoryView, ResolveQueue, RequestSequence, SequenceSource, DailyKata, AppLink, QuietCheck, LearnKind, LearnMark } from "@/bindings";
 import { emptyDraft } from "@/test/fakeAuthor";
 import { FAKE_BRIEF, FAKE_REFERENCE, fakeJudgement } from "@/test/fakeProblems";
 import { fakeFrames } from "@/test/fakeFrames";
@@ -78,6 +78,8 @@ export type FakeOptions = {
   pack?: "ok" | "refused" | null;
   /** ADR 0041: what a reviewer would ask (absent: nothing). */
   asks?: AskList;
+  /** ADR 0041: what strict mode finds. */
+  strict?: Strict;
   /** F1: the re-solve queue (absent: nothing solved yet). */
   resolve?: ResolveQueue;
   /** F3: today's kata (default FAKE_DAILY). */
@@ -506,13 +508,13 @@ export function createFakeApi(opts: FakeOptions = {}) {
     ]),
     // U3: Settings → Data and About.
     exportProgress: vi.fn(async (): Promise<TransferCounts | null> =>
-      opts.dialogCancelled ? null : { submissions: 2, problems: 1, drafts: 0, hints: 0, runs: 3, days: 1, reads: 4, estimates: 0, quiz: 0, reviews: 0, review_answers: 0, challenges: 0, ai_reviews: 0, ai_interviews: 0, learning: 0, settings: 2 },
+      opts.dialogCancelled ? null : { submissions: 2, problems: 1, drafts: 0, hints: 0, runs: 3, days: 1, reads: 4, estimates: 0, quiz: 0, reviews: 0, review_answers: 0, strict: 0, challenges: 0, ai_reviews: 0, ai_interviews: 0, learning: 0, settings: 2 },
     ),
     importPreview: vi.fn(async (): Promise<ImportPreview | null> => {
       if (opts.importError) throw err(opts.importError);
       return opts.dialogCancelled
         ? null
-        : { id: 3, counts: { submissions: 2, problems: 1, drafts: 0, hints: 0, runs: 0, days: 1, reads: 0, estimates: 0, quiz: 0, reviews: 0, review_answers: 0, challenges: 0, ai_reviews: 0, ai_interviews: 0, learning: 0, settings: 1 }, conflicts: 1, exported_at: Date.UTC(2026, 10, 28), app_version: "0.2.1" };
+        : { id: 3, counts: { submissions: 2, problems: 1, drafts: 0, hints: 0, runs: 0, days: 1, reads: 0, estimates: 0, quiz: 0, reviews: 0, review_answers: 0, strict: 0, challenges: 0, ai_reviews: 0, ai_interviews: 0, learning: 0, settings: 1 }, conflicts: 1, exported_at: Date.UTC(2026, 10, 28), app_version: "0.2.1" };
     }),
     importApply: vi.fn(async (): Promise<ImportResult> => ({ added: 3, updated: 1, unchanged: 1 })),
     importCancel: vi.fn(async () => null),
@@ -655,6 +657,7 @@ export function createFakeApi(opts: FakeOptions = {}) {
     // ADR 0041: nothing to ask unless a test says so.
     reviewAsks: vi.fn(async (_design: Design, _id: string, measure: boolean): Promise<AskList | null> => (opts.asks ? { ...opts.asks, measured: measure, items: opts.asks.items.filter((x) => measure || x.about.about !== "switched_off") } : null)),
     reviewAsksStop: vi.fn(async () => null),
+    strictRun: vi.fn(async (_design: Design, _id: string): Promise<Strict | null> => opts.strict ?? null),
     answerAsk: vi.fn(async (_design: Design, _id: string, _key: string, _answer: ReviewAnswer | null) => null),
     // L0 lesson recorder: measures scale with the design's size so tests can tell steps apart.
     lessonMeasure: vi.fn(async (design: Design, run: StepRun) => ({

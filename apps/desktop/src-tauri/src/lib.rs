@@ -1645,6 +1645,26 @@ async fn review_asks(
         .await
 }
 
+/// Strict mode (ADR 0041): every part of the design lost once, and the ordinary tests. `null`:
+/// stopped, or a newer round took its place.
+#[tauri::command]
+#[specta::specta]
+async fn strict_run(
+    state: State<'_, AppState>,
+    turn: State<'_, AskTurn>,
+    design: Design,
+    problem_id: String,
+) -> Res<Option<ka_app::asking::Strict>> {
+    let newest = turn.0.clone();
+    let mine = newest.fetch_add(1, Ordering::SeqCst) + 1;
+    state
+        .app()?
+        .strict_run(design, &problem_id, move || {
+            newest.load(Ordering::SeqCst) != mine
+        })
+        .await
+}
+
 /// Stop switching parts off (the results closed, or the design changed).
 #[tauri::command]
 #[specta::specta]
@@ -2097,6 +2117,7 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         quiet_stop,
         review_asks,
         review_asks_stop,
+        strict_run,
         answer_ask,
         author_list,
         author_get,

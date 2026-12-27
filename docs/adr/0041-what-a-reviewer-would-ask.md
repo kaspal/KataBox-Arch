@@ -78,6 +78,18 @@ counts as several. These spread by themselves and are never asked about: `lb`, `
   ordinary submission keep their questions while a challenge is still open, because no question says how to spend less.
 - A twist shows the measured questions only: the answers of its base problem quote the base problem's numbers.
 
+### Strict mode (`strict` in `ka-judge/src/losing.rs`, `StrictPanel.tsx`)
+
+- **The rule:** every part on the list above is lost once, each in its own run. A card that exists once dies; a card with several copies loses one. A second load balancer drawn as
+  its own card is a part of its own. Cards that are left out are shown, with the reason. The design must survive every loss (the same "survives" as the questions) and pass the
+  problem's ordinary tests, the budget included.
+- **Offered** once the problem is solved, and only where a design is known that passes: `content/problems/<id>/strict.kbarch`. `ka-pack strict --write` searches one, starting from the
+  reference and the half-cost proof: a second copy of each part that dies, then more copies where an ordinary test breaks, then the cost search's moves until it fits the budget.
+  `validate --run` checks every proof. `content.db` only says that one exists (a `docs` row of kind `strict`); the proof itself never leaves the repository, so the app cannot show it.
+- **The badge** is earned from progress like the others (I6): `user.db` keeps when a problem's strict mode was first passed and the tries (migration 0015), nothing about badges. A later design that dies
+  takes nothing away. It shows on the result, in the problem list and in Progress. The score, the submissions and the attempts never change.
+- Twists don't offer it: their limits differ and no proof exists for them.
+
 ## Consequences
 
 - One more run per part, in the background after Submit, four at a time. The result never waits for it.

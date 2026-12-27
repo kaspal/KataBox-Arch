@@ -71,6 +71,8 @@ pub struct TransferCounts {
     pub learning: u32,
     /// Answers to a reviewer's questions.
     pub review_answers: u32,
+    /// Problems whose strict mode was tried.
+    pub strict: u32,
     pub settings: u32,
 }
 
@@ -92,6 +94,7 @@ fn counts(d: &ExportData) -> TransferCounts {
         ai_interviews: n(d.ai_interviews.len()),
         learning: n(d.learning.len()),
         review_answers: n(d.review_answers.len()),
+        strict: n(d.strict.len()),
         settings: n(d.settings.len()),
     }
 }
@@ -191,7 +194,8 @@ fn validate(f: &ExportFile, registry: &ka_core::Registry) -> Result<()> {
         + d.ai_responses.len()
         + d.ai_interviews.len()
         + d.learning.len()
-        + d.review_answers.len();
+        + d.review_answers.len()
+        + d.strict.len();
     if rows > MAX_ROWS {
         return Err(invalid(format!("more than {MAX_ROWS} records")));
     }
@@ -337,6 +341,15 @@ fn validate(f: &ExportFile, registry: &ka_core::Registry) -> Result<()> {
             (1..=256).contains(&s.question.len()) && !s.question.chars().any(char::is_control);
         if !print || !question {
             return Err(invalid("answer: design or question"));
+        }
+    }
+    for s in &d.strict {
+        check_id("strict", &s.problem_id)?;
+        if let Some(at) = s.passed_at {
+            check_time("strict", at)?;
+        }
+        if !(1..=1_000_000).contains(&s.attempts) {
+            return Err(invalid("strict: attempts"));
         }
     }
     Ok(())

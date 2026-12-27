@@ -31,7 +31,7 @@ import { defaultProps, flavourName, kindName, kindSpec } from "@/solve/registry"
 import { isActive, onFrame, useRun } from "@/solve/run/runStore";
 import { useProblemMode } from "@/solve/problem/context";
 import { AskCard, AskNumbers } from "@/solve/ask/AskCard";
-import { useAsk, useChosenAsk } from "@/solve/ask/askStore";
+import { useChosenAsk, useShownAsks } from "@/solve/ask/askStore";
 import { askTags } from "@/solve/ask/askWords";
 import { ReplayCard } from "@/solve/problem/ReplayCard";
 import { WhatIf } from "@/solve/run/WhatIf";
@@ -151,7 +151,7 @@ function CanvasInner({ ways }: { ways: Ways }) {
   const status = useRun((s) => s.status), info = useRun((s) => s.info), live = status !== "idle" && info !== null;
   const rates = useTelemetry((s) => (reduced ? s.edgeRates : null));
   const running = isActive(status), problem = useProblemMode();
-  const asks = useAsk((s) => s.list), asked = useChosenAsk(), gone = useRun((s) => !!asks && !!s.frame && s.frame.tMs >= asks.at_s * 1000);
+  const asks = useShownAsks(), asked = useChosenAsk(), gone = useRun((s) => !!asks && !!s.frame && s.frame.tMs >= asks.at_s * 1000);
   const all = useLoads();
   // The people using the system are not a part that can be busy.
   const loads = useMemo(() => all && Object.fromEntries(Object.entries(all).filter(([id]) => doc.nodes.some((n) => n.id === id && n.kind !== "client"))), [all, doc.nodes]);
@@ -197,7 +197,7 @@ function CanvasInner({ ways }: { ways: Ways }) {
       const chosen = selection.includes(w.id), rate = live && rates ? rates[w.id] : undefined;
       return { ...w, ring: chosen ? "select" : undefined, labelShown: labels === "always" || (labels === "never" ? chosen : undefined), rateText: rate === undefined ? undefined : t("canvas.rate", { rate: compact.format(rate) }) };
     };
-    const tags: FlowTag[] = [...marked.map((id) => ({ at: id, text: t("ai.markedShort"), tone: "info" as const })), ...askTags(t, i18n.language, asks, asked?.key ?? null, gone)];
+    const tags: FlowTag[] = [...marked.map((id) => ({ at: id, text: t("ai.markedShort"), tone: "info" as const })), ...askTags(t, i18n.language, asks, asked?.key ?? null, gone, doc.nodes)];
     const chosen = (id: string) => (rings[id] === "select" ? ("select" as const) : undefined);
     return {
       parts: base.parts.map((p) => (rings[p.id] ? { ...p, ring: rings[p.id] } : p)),
@@ -206,7 +206,7 @@ function CanvasInner({ ways }: { ways: Ways }) {
       notes: base.notes!.map((n) => ({ ...n, ring: chosen(n.id) })),
       tags,
     };
-  }, [base, rings, selection, labels, live, rates, marked, asks, asked, gone, i18n.language, t]);
+  }, [base, rings, selection, labels, live, rates, marked, asks, asked, gone, doc.nodes, i18n.language, t]);
   const words = useMemo(() => flowWords(t, i18n.language), [t, i18n.language]);
 
   useEffect(() => onFrame((f) => flow?.push(f)), [flow]);

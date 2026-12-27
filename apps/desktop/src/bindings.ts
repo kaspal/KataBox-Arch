@@ -690,6 +690,18 @@ async reviewAsksStop() : Promise<void> {
     await TAURI_INVOKE("review_asks_stop");
 },
 /**
+ * Strict mode (ADR 0041): every part of the design lost once, and the ordinary tests. `null`:
+ * stopped, or a newer round took its place.
+ */
+async strictRun(design: Design, problemId: string) : Promise<Result<Strict | null, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("strict_run", { design, problemId }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * Remember an answer to one of those questions; `None` opens it again.
  */
 async answerAsk(design: Design, problemId: string, key: string, answer: ReviewAnswer | null) : Promise<Result<null, AppError>> {
@@ -2157,7 +2169,11 @@ export type BadgeGroup =
 /**
  * N4: "what if" twists solved.
  */
-"twists"
+"twists" | 
+/**
+ * 1.1: strict mode passed.
+ */
+"strict"
 /**
  * One system at five sizes.
  */
@@ -3131,6 +3147,27 @@ done_at: number | null;
  * The most right answers in its questions.
  */
 best: number | null; updated_at: number }
+/**
+ * Why a card is never switched off by the review.
+ */
+export type LeftOut = 
+/**
+ * The people and devices that use the system.
+ */
+"client" | 
+/**
+ * Somebody else runs it on many machines: the user can't add a second one.
+ */
+"provider" | 
+/**
+ * One card stands for a cluster that keeps its own copies, and the simulator has no honest
+ * picture of one of its machines dying.
+ */
+"own_copies" | 
+/**
+ * No request goes through it, so its loss shows in no number.
+ */
+"not_on_the_path"
 export type Lesson = { id: string; module: string; title: Words; line: Words; 
 /**
  * A product or a term everybody knows it by.
@@ -3257,6 +3294,18 @@ busier: Busier | null }
  */
 export type LossReplay = { problem_id: string; part: string | null }
 export type MappedService = { service: string; image: string | null; kind: ComponentKind; flavour: Flavour }
+/**
+ * What a design may lose and still "survive".
+ */
+export type MayFail = { 
+/**
+ * The share of the requests.
+ */
+share: number; 
+/**
+ * Lost messages, where the problem limits them.
+ */
+lost: number | null }
 /**
  * A design that was measured for a text, to open in the Sandbox. Built with the content.
  */
@@ -3737,6 +3786,10 @@ track: string;
  * The "same SLO, half the cost" challenge, when the problem has one (M8.5).
  */
 challenge: ChallengeState | null; 
+/**
+ * Strict mode, where a design is known that passes it (ADR 0041).
+ */
+strict: StrictState | null; 
 /**
  * A6 (screen 10): the reference design's key pieces, up to three kinds, drawn as tiny
  * shapes on the problem's row: data and messaging first, then compute; clients, DNS and
@@ -4371,6 +4424,10 @@ export type SkipReason =
  * The wiring table doesn't allow these two kinds to connect.
  */
 { type: "not_allowed"; wiring: WiringReason }
+/**
+ * A card the review does not switch off.
+ */
+export type Skipped = { part: string; why: LeftOut }
 export type SkippedEdge = { from: string; to: string; reason: SkipReason }
 /**
  * A vendor page a flavour's figures were (or should be) checked against.
@@ -4474,6 +4531,32 @@ title_pt: string | null; intro: string; intro_es: string;
  * ADR 0026: Brazilian Portuguese; None when the content has none (show English).
  */
 intro_pt: string | null; chapters: ChapterView[]; solved: number }
+/**
+ * Strict mode: every part a design could lose, lost once, each in its own run, and the
+ * problem's ordinary tests.
+ */
+export type Strict = { 
+/**
+ * Every card that was lost (or lost a copy), in the design's order.
+ */
+losses: Loss[]; skipped: Skipped[]; may: MayFail; 
+/**
+ * When a part goes away, in seconds.
+ */
+at_s: number; 
+/**
+ * Every ordinary test, budget included.
+ */
+tests_passed: boolean; cost_month: number; budget_usd: number; 
+/**
+ * It survives everything and passes the tests.
+ */
+passed: boolean }
+/**
+ * Strict mode of a problem: whether a design of the user's ever survived everything. It never
+ * touches the score.
+ */
+export type StrictState = { passed: boolean; attempts: number }
 /**
  * One student's row in the results table (cells in the assignment's problem order).
  */
@@ -4602,7 +4685,11 @@ learning: number;
 /**
  * Answers to a reviewer's questions.
  */
-review_answers: number; settings: number }
+review_answers: number; 
+/**
+ * Problems whose strict mode was tried.
+ */
+strict: number; settings: number }
 /**
  * What travels on a wire.
  */

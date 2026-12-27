@@ -196,6 +196,9 @@ pub struct App {
     data_dir: PathBuf,
     /// A9: the key store and the AI requests in flight.
     ai: ai::AiState,
+    /// The design submitted last in this session and how it did, so that strict mode need not
+    /// judge it again.
+    last_judged: Mutex<Option<asking::Judged>>,
 }
 
 /// How long a picked PDF path waits for its print (M7b.3).
@@ -239,6 +242,7 @@ impl App {
             next_pdf: std::sync::atomic::AtomicU32::new(1),
             pending_import: Mutex::new(None),
             ai: ai::AiState::default(),
+            last_judged: Mutex::new(None),
             data_dir: paths
                 .user_db
                 .parent()

@@ -38,11 +38,18 @@ async fn app(name: &str) -> App {
         &content,
         &ka_store::ContentData {
             problems: vec![demo_row(None)],
-            docs: vec![ka_store::DocRow {
-                kind: "asks".into(),
-                id: "demo".into(),
-                json: serde_json::to_string(&questions()).unwrap(),
-            }],
+            docs: vec![
+                ka_store::DocRow {
+                    kind: "asks".into(),
+                    id: "demo".into(),
+                    json: serde_json::to_string(&questions()).unwrap(),
+                },
+                ka_store::DocRow {
+                    kind: "strict".into(),
+                    id: "demo".into(),
+                    json: "{}".into(),
+                },
+            ],
             ..Default::default()
         },
     )
@@ -252,4 +259,60 @@ async fn it_stops_and_drills_are_never_asked_about() {
     let l = app.asks(empty, "demo", true, || false).await.unwrap();
     // No design to ask about: the problem's own questions stay.
     assert!(l.is_none_or(|l| keys(&l) == ["ask:same-code", "ask:deleted"]));
+}
+
+/// Strict mode opens with the solve, tries every part, and keeps nothing but the pass: the
+/// score, the submissions and the attempts stay as they were.
+#[tokio::test]
+async fn strict_mode_opens_once_solved_and_changes_no_score() {
+    let app = app("strict").await;
+    let e = app.strict_run(design(), "demo", || false).await;
+    assert_eq!(e.unwrap_err().code, AppErrorCode::ReviewLocked);
+    solve(&app).await;
+    let before = app.list_problems().await.unwrap().remove(0);
+    assert_eq!(before.strict, Some(StrictState::default()));
+    // The demo's only database dies.
+    let s = app
+        .strict_run(design(), "demo", || false)
+        .await
+        .unwrap()
+        .unwrap();
+    assert!(s.tests_passed && !s.passed);
+    assert!(s.losses.iter().any(|l| l.part == "db" && !l.survives));
+    let after = app.list_problems().await.unwrap().remove(0);
+    assert_eq!(
+        after.strict,
+        Some(StrictState {
+            passed: false,
+            attempts: 1
+        })
+    );
+    assert_eq!(
+        (after.best_score, after.best_cost, after.status),
+        (before.best_score, before.best_cost, before.status)
+    );
+    assert_eq!(app.user.submissions("demo").await.unwrap().len(), 1);
+    assert!(
+        app.badges()
+            .await
+            .unwrap()
+            .iter()
+            .any(|b| b.id == "strict-1" && !b.earned)
+    );
+    // Stopped halfway: not a try.
+    assert!(
+        app.strict_run(design(), "demo", || true)
+            .await
+            .unwrap()
+            .is_none()
+    );
+    app.user.record_strict("demo", true).await.unwrap();
+    assert!(
+        app.badges()
+            .await
+            .unwrap()
+            .iter()
+            .any(|b| b.id == "strict-1" && b.earned)
+    );
+    assert_eq!(app.user.strict_results().await.unwrap()[0].attempts, 2);
 }

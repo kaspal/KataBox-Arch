@@ -1,0 +1,247 @@
+{
+  "schema_version": 4,
+  "id": "ai-usage-quotas-strict",
+  "name": "Usage Quotas and Billing (reference)",
+  "problem_id": "ai-usage-quotas",
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "partner_server",
+      "label": "Customer apps",
+      "position": {
+        "x": 390,
+        "y": 0
+      },
+      "props": {
+        "timeout_ms": 30000
+      },
+      "group_id": null
+    },
+    {
+      "id": "gw",
+      "kind": "gateway",
+      "flavour": "litellm",
+      "label": "LLM gateway",
+      "position": {
+        "x": 390,
+        "y": 170
+      },
+      "props": {
+        "instances": 3
+      },
+      "group_id": null
+    },
+    {
+      "id": "limiter",
+      "kind": "ratelimit",
+      "flavour": "redis_token_bucket",
+      "label": "Quota limiter",
+      "position": {
+        "x": 650,
+        "y": 170
+      },
+      "props": {
+        "burst": 15000,
+        "limit_rps": 1000,
+        "unit": "tokens"
+      },
+      "group_id": null
+    },
+    {
+      "id": "api",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Completion service",
+      "position": {
+        "x": 390,
+        "y": 340
+      },
+      "props": {
+        "instances": 6
+      },
+      "group_id": null
+    },
+    {
+      "id": "model",
+      "kind": "infer",
+      "flavour": "claude_api",
+      "label": "Claude API",
+      "position": {
+        "x": 130,
+        "y": 510
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "usage",
+      "kind": "stream",
+      "flavour": "kafka",
+      "label": "Usage events",
+      "position": {
+        "x": 650,
+        "y": 510
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "meter",
+      "kind": "worker",
+      "flavour": "celery",
+      "label": "Usage loader",
+      "position": {
+        "x": 650,
+        "y": 680
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "wh",
+      "kind": "warehouse",
+      "flavour": "clickhouse",
+      "label": "Billing warehouse",
+      "position": {
+        "x": 650,
+        "y": 850
+      },
+      "props": {
+        "instances": 2
+      },
+      "group_id": null
+    },
+    {
+      "id": "limiter-2",
+      "kind": "ratelimit",
+      "flavour": "redis_token_bucket",
+      "label": "Quota limiter",
+      "position": {
+        "x": 690,
+        "y": 320
+      },
+      "props": {
+        "burst": 15000,
+        "limit_rps": 1000,
+        "unit": "tokens"
+      },
+      "group_id": null
+    },
+    {
+      "id": "limiter-2-2",
+      "kind": "ratelimit",
+      "flavour": "redis_token_bucket",
+      "label": "Quota limiter",
+      "position": {
+        "x": 730,
+        "y": 470
+      },
+      "props": {
+        "burst": 15000,
+        "limit_rps": 1000,
+        "unit": "tokens"
+      },
+      "group_id": null
+    },
+    {
+      "id": "usage-2",
+      "kind": "stream",
+      "flavour": "kafka",
+      "label": "Usage events",
+      "position": {
+        "x": 690,
+        "y": 660
+      },
+      "props": {},
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-client-gw-http",
+      "from": "client",
+      "to": "gw",
+      "protocol": "http"
+    },
+    {
+      "id": "e-gw-limiter-http",
+      "from": "gw",
+      "to": "limiter",
+      "protocol": "http"
+    },
+    {
+      "id": "e-limiter-api-http",
+      "from": "limiter",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api-model-http",
+      "from": "api",
+      "to": "model",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api-usage-publish",
+      "from": "api",
+      "to": "usage",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-usage-meter-consume",
+      "from": "usage",
+      "to": "meter",
+      "protocol": "consume"
+    },
+    {
+      "id": "e-meter-wh-query",
+      "from": "meter",
+      "to": "wh",
+      "protocol": "query"
+    },
+    {
+      "id": "e-gw-limiter-http-7-limiter-2",
+      "from": "gw",
+      "to": "limiter-2",
+      "protocol": "http"
+    },
+    {
+      "id": "e-limiter-api-http-8-limiter-2",
+      "from": "limiter-2",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e-gw-limiter-http-7-limiter-2-9-limiter-2-2",
+      "from": "gw",
+      "to": "limiter-2-2",
+      "protocol": "http"
+    },
+    {
+      "id": "e-limiter-api-http-8-limiter-2-10-limiter-2-2",
+      "from": "limiter-2-2",
+      "to": "api",
+      "protocol": "http"
+    },
+    {
+      "id": "e-api-usage-publish-11-usage-2",
+      "from": "api",
+      "to": "usage-2",
+      "protocol": "publish"
+    },
+    {
+      "id": "e-usage-meter-consume-12-usage-2",
+      "from": "usage-2",
+      "to": "meter",
+      "protocol": "consume"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8
+  }
+}

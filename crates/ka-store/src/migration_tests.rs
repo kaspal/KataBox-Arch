@@ -109,6 +109,9 @@ fn seeds(version: i64) -> Vec<String> {
                  ('url-shortener', '', 'ask:same-code', 'read', 1700000040000)"
                 .into(),
         ],
+        15 => vec![
+            "INSERT INTO strict_results VALUES ('url-shortener', 1700000041000, 4), ('pastebin', NULL, 1)".into(),
+        ],
         _ => vec![],
     }
 }

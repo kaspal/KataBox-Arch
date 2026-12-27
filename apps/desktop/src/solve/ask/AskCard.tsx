@@ -40,7 +40,7 @@ export function AskNumbers({ item, className }: { item: AskItem; className?: str
   return (
     <dl className={cn("hidden gap-2.5 @2xl:flex [@media(max-height:700px)]:hidden", className)} data-testid="ask-numbers">
       {box(t("metrics.slowest"), formatMs(i18n.language, p95))}
-      {box(t("ask.failed"), pct, item.about.about === "switched_off")}
+      {box(t("ask.failed"), pct, !!loss && !loss.survives)}
       {cost !== undefined && box(t("ask.cost"), usd.format(cost))}
     </dl>
   );

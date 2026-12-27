@@ -30,6 +30,16 @@ impl App {
                 .count() as u32,
             with_challenge.len() as u32,
         );
+        let strict = (
+            problems
+                .iter()
+                .filter(|p| p.pack.is_none() && p.strict.as_ref().is_some_and(|s| s.passed))
+                .count() as u32,
+            problems
+                .iter()
+                .filter(|p| p.pack.is_none() && p.strict.is_some())
+                .count() as u32,
+        );
         let outages = self.list_outages().await?;
         let replays = (
             outages.iter().filter(|o| o.solved).count() as u32,
@@ -73,6 +83,7 @@ impl App {
             twists,
             tracks,
             challenges,
+            strict,
             replays,
             lessons: (lessons.0, lessons.1),
             estimation: (done.min(drills), drills),

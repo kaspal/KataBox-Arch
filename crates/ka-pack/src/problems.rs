@@ -47,6 +47,8 @@ pub struct ProblemDir {
     pub challenge: Option<Design>,
     /// 1.1: what a reviewer would ask (`review.toml`), with the answers.
     pub asks: Option<ka_core::asks::AskFile>,
+    /// 1.1: the proof that strict mode can be passed (ADR 0041). Never shown to anyone.
+    pub strict: Option<Design>,
     /// N4: each twist's reference design (`twist-<id>.kbarch`), in `def.twists` order.
     pub twist_refs: Vec<(String, Design)>,
     /// Every file's text, for the unfinished-template check.
@@ -73,6 +75,7 @@ impl ProblemDir {
             naive: o.as_it_was.clone(),
             challenge: None,
             asks: None,
+            strict: None,
             twist_refs: Vec::new(),
             texts: Vec::new(),
         }
@@ -265,18 +268,22 @@ fn load_one(dir: &Path, rel: &str, registry: &Registry) -> Result<ProblemDir, Ve
     if !issues.is_empty() {
         return Err(issues);
     }
-    let challenge = match std::fs::read_to_string(dir.join("challenge.kbarch")) {
-        Ok(t) => Some(ka_app::kbarch::parse(t.as_bytes(), registry).map_err(|e| {
-            vec![issue(
-                format!("{rel}/challenge.kbarch"),
-                format!("{:?}: {}", e.code, e.message),
-            )]
-        })?),
-        Err(_) => None,
+    let proof = |file: &str| match std::fs::read_to_string(dir.join(file)) {
+        Ok(t) => ka_app::kbarch::parse(t.as_bytes(), registry)
+            .map(Some)
+            .map_err(|e| {
+                vec![issue(
+                    format!("{rel}/{file}"),
+                    format!("{:?}: {}", e.code, e.message),
+                )]
+            }),
+        Err(_) => Ok(None),
     };
+    let (challenge, strict) = (proof("challenge.kbarch")?, proof(crate::strict::FILE)?);
     Ok(ProblemDir {
         challenge,
         asks,
+        strict,
         twist_refs,
         dir: rel.into(),
         statement_en: text("statement.md"),
@@ -699,6 +706,15 @@ impl ProblemDir {
             id: id.to_owned(),
             json: serde_json::to_string(f).map_err(|e| e.to_string())?,
         }))
+    }
+
+    /// 1.1: strict mode is offered: a proof exists. Only that travels, not the proof.
+    pub fn strict_doc(&self, id: &str) -> Option<ka_store::DocRow> {
+        self.strict.as_ref().map(|_| ka_store::DocRow {
+            kind: "strict".into(),
+            id: id.to_owned(),
+            json: "{}".into(),
+        })
     }
 
     /// 1.0: the obvious first design as a `first` docs row, for the picture beside the list.

@@ -30,6 +30,7 @@ pub mod review;
 pub mod run;
 pub mod samples;
 pub mod scaffold;
+pub mod strict;
 
 use std::path::Path;
 
@@ -172,6 +173,7 @@ pub fn build_content(
         let mut docs = vec![p.points_doc(registry)?, p.first_doc(registry)?];
         docs.extend(p.twist_docs(registry)?);
         docs.extend(p.asks_doc(&p.def.id)?);
+        docs.extend(p.strict_doc(&p.def.id));
         Ok((p.row(registry)?, docs))
     })
     .into_iter()

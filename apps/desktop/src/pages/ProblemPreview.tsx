@@ -15,7 +15,7 @@ import { formatMs, percentileLabel } from "@/lib/format";
 import { pick } from "@/lib/lang";
 import { cn } from "@/lib/utils";
 import { useProblemBrief, useProblemLoads, useProblemPreview } from "@/lib/queries";
-import { ChallengeBadge, DifficultyBadge, useLocalized } from "@/pages/Problems";
+import { ChallengeBadge, DifficultyBadge, StrictBadge, useLocalized } from "@/pages/Problems";
 import { DesignFlow } from "@/solve/DesignFlow";
 import { kindName } from "@/solve/registry";
 
@@ -70,6 +70,7 @@ export function ProblemPreview({ p }: { p: ProblemSummary }) {
           <h2 className="text-2xl leading-tight font-[750]">{loc.title(p)}</h2>
           <span className="flex shrink-0 items-center gap-3 pt-1.5">
             <ChallengeBadge p={p} />
+            <StrictBadge p={p} />
             <DifficultyBadge d={p.difficulty} />
           </span>
         </header>

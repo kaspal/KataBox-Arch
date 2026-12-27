@@ -1208,6 +1208,57 @@
       "search": "Você guarda uma só cópia do índice de busca. O que acontece se a máquina cair?"
     }
   },
+  "strict": {
+    "ready": "Quer provar?",
+    "mode": "Modo estrito",
+    "where": "{{name}}, modo estrito",
+    "running": "Desligando suas peças…",
+    "runningSub": "Uma de cada vez. Leva alguns segundos.",
+    "stop_one": "{{count}} peça ainda pode parar tudo",
+    "stop_other": "{{count}} peças ainda podem parar tudo",
+    "testFails": "Sobrevive, mas um teste normal falha",
+    "wonTitle": "Sobrevive a tudo",
+    "survived": "Sobreviveu a {{ok}} de {{total}}",
+    "same": "Sua pontuação continua a mesma, aconteça o que acontecer aqui.",
+    "badge": "Insígnia estrita conquistada",
+    "badgeSub": "Ela tem um lugar próprio. Sua pontuação continua a mesma.",
+    "badgeHad": "Você já tem a insígnia estrita.",
+    "list": "Uma de cada vez",
+    "rule": "Cada peça cai depois de {{at}} segundos. No máximo {{pct}} pode falhar.",
+    "ruleCopies": "Uma peça com várias cópias perde uma delas.",
+    "have_one": "Você tem uma",
+    "have_other": "Você tem {{count}}",
+    "copy": "Uma das suas {{count}} cópias cai",
+    "failed": "{{pct}} falham",
+    "undone": "{{pct}} sem fazer",
+    "lost_one": "{{n}} mensagem perdida",
+    "lost_other": "{{n}} mensagens perdidas",
+    "skip": {
+      "client": "Não faz parte do seu sistema: ignorada",
+      "provider": "O provedor tem várias: ignorada",
+      "own_copies": "Guarda suas próprias cópias: ignorada",
+      "not_on_the_path": "Nenhuma requisição espera por ela: ignorada"
+    },
+    "fix": "O que resolveria?",
+    "fixOne": "Olhe a peça que falhou. O que poderia assumir no lugar dela?",
+    "fixMany": "Olhe as peças que falharam. O que elas têm em comum?",
+    "fixTests": "Qualquer peça pode cair. Mas o design também precisa passar em todos os testes normais e custar no máximo {{budget}} por mês. Ele custa {{cost}}.",
+    "cost": "Quanto custou",
+    "costBody": "{{cost}} por mês, e ainda sobram {{left}} do orçamento.",
+    "back": "Voltar ao resultado",
+    "again": "Testar de novo",
+    "survives": "sobrevive",
+    "dies": "não sobrevive",
+    "skipped": "ignorada",
+    "passed": "modo estrito superado",
+    "offered": "Modo estrito",
+    "mark": {
+      "copy": "uma cópia a menos",
+      "on": "continua"
+    },
+    "cardCopy": "Uma das cópias caiu",
+    "cardCopyName": "{{name}}, uma cópia a menos"
+  },
   "compare": {
     "open": "Comparar com a referência",
     "title": "Seu design e a referência",
@@ -1892,7 +1943,8 @@
       "lessons": "Exemplos",
       "estimation": "Estimativa",
       "interviews": "Entrevistas",
-      "twists": "Reviravoltas “e se…?”"
+      "twists": "Reviravoltas “e se…?”",
+      "strict": "Modo estrito"
     },
     "tier": {
       "1": "Primeiro passo",
@@ -1977,7 +2029,8 @@
       "ai_interviews": "Entrevistas com IA",
       "settings": "Configurações",
       "learning": "Lições e prática",
-      "review_answers": "Respostas às perguntas de um revisor"
+      "review_answers": "Respostas às perguntas de um revisor",
+      "strict": "Modo estrito"
     },
     "backups": "Backups automáticos",
     "backupsIntro": "Quando o app abre ou fecha e um backup está na hora, ele grava o mesmo arquivo de Exportar na pasta que você escolher. Lá só são apagados arquivos chamados katabox-arch-backup-…kbarch.json, os mais antigos primeiro, além do número a manter.",

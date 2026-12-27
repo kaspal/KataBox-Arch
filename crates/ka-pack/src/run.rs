@@ -114,6 +114,16 @@ pub fn check_problem(p: &ProblemDir, registry: &Registry) -> (Vec<Issue>, Judgem
             ));
         }
     }
+    // 1.1: the strict-mode proof survives the loss of each part and passes the ordinary tests.
+    if let Some(design) = &p.strict {
+        let what = crate::strict::fails(p, design, registry);
+        if !what.is_empty() {
+            issues.push(issue(
+                format!("{}/{}", p.dir, crate::strict::FILE),
+                format!("doesn't pass strict mode: {what}"),
+            ));
+        }
+    }
     // N4: every twist's reference passes every test of the twisted problem.
     for (tid, design) in &p.twist_refs {
         let Some(tw) = p.def.twists.iter().find(|t| &t.id == tid) else {

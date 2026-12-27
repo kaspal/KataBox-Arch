@@ -19,6 +19,8 @@ pub enum BadgeGroup {
     Interviews,
     /// N4: "what if" twists solved.
     Twists,
+    /// 1.1: strict mode passed.
+    Strict,
 }
 
 /// One badge: earned, or how far along.
@@ -42,6 +44,8 @@ pub struct Counts {
     /// (track, solved, total) per track.
     pub tracks: Vec<(String, u32, u32)>,
     pub challenges: (u32, u32),
+    /// 1.1: (problems whose strict mode was passed, problems that offer it).
+    pub strict: (u32, u32),
     pub replays: (u32, u32),
     pub lessons: (u32, u32),
     pub estimation: (u32, u32),
@@ -98,6 +102,7 @@ pub fn badges(c: &Counts) -> Vec<Badge> {
         c.challenges.0,
         tiers(1, c.challenges.1),
     );
+    push(BadgeGroup::Strict, None, c.strict.0, tiers(1, c.strict.1));
     push(
         BadgeGroup::Replays,
         None,
@@ -139,6 +144,7 @@ mod tests {
         let c = Counts {
             tracks: vec![("core".into(), 30, 59), ("ai".into(), 0, 10)],
             challenges: (0, 0),
+            strict: (2, 120),
             replays: (20, 20),
             lessons: (1, 37),
             estimation: (9, 246),
@@ -158,6 +164,7 @@ mod tests {
         // No challenges in the content: no challenge badges.
         assert!(b.iter().all(|x| x.group != BadgeGroup::Challenges));
         assert!(get("replays-3").earned);
+        assert!(get("strict-1").earned && !get("strict-2").earned);
         assert!(get("lessons-1").earned && !get("lessons-2").earned);
         assert!(!get("estimation-1").earned);
         assert!(get("interviews-2").earned && !get("interviews-3").earned);

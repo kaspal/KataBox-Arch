@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, screen, waitFor, within } from "@testing-library/react";
-import type { AskItem, AskList, Loss, ProblemBrief } from "@/bindings";
+import type { AskItem, AskList, Loss, ProblemBrief, Strict } from "@/bindings";
 import { useInterview } from "@/interview/interviewStore";
 import { useAiInterview } from "@/interview/aiInterview";
 import { useAsk } from "@/solve/ask/askStore";
@@ -48,6 +48,7 @@ const LOCKED: AskList = {
 async function submitted(asks: AskList | undefined, more: Parameters<typeof setFakeApi>[0] = {}) {
   setFakeApi({ asks, ...more });
   const brief: ProblemBrief = { ...structuredClone(FAKE_BRIEF), draft: { ...structuredClone(FAKE_REFERENCE), id: "mine" } };
+  if (more.strict) brief.summary.strict = { passed: false, attempts: 0 };
   vi.mocked(fake().api.problemBrief).mockResolvedValue(brief);
   const { user } = renderApp("/problems/url-shortener");
   await screen.findByTestId("brief");
@@ -192,6 +193,79 @@ describe("the Questions tab", () => {
   });
 });
 
+const STRICT: Strict = {
+  losses: [loss("ref-app", 0.002, { copies: 8, survives: true, outcome: "nothing" }), loss("ref-cache", 0.0315, { outcome: "hiccup" })],
+  skipped: [
+    { part: "browser", why: "client" },
+    { part: "dns", why: "provider" },
+  ],
+  may: { share: 0.02, lost: null },
+  at_s: 20,
+  tests_passed: true,
+  cost_month: 1203,
+  budget_usd: 2100,
+  passed: false,
+};
+
+describe("strict mode", () => {
+  const open = async (strict: Strict) => {
+    const r = await submitted(ASKS, { strict });
+    await r.user.click(await within(r.results).findByRole("tab", { name: /Questions/ }));
+    await r.user.click(await within(r.results).findByRole("button", { name: "Strict mode" }));
+    await screen.findByTestId("strict-verdict");
+    return r;
+  };
+
+  it("lists every loss, plays the first that stops it, and leaves the score alone", async () => {
+    const { user } = await open(STRICT);
+    const panel = screen.getByTestId("strict");
+    expect(screen.getByTestId("strict-heading")).toHaveTextContent("1 part can still stop it");
+    expect(panel).toHaveTextContent("1 of 2 survived");
+    expect(panel).toHaveTextContent("Your score stays the same, whatever happens here.");
+    expect(panel).toHaveTextContent("Each part dies after 20 seconds. At most 2% may fail. A part with several copies loses one of them.");
+    const rows = within(panel).getAllByTestId("strict-row");
+    expect(rows[0]).toHaveTextContent("One of its 8 copies dies0.2% fail");
+    expect(rows[1]).toHaveTextContent("You have one3.2% fail");
+    expect(rows[1]).toHaveTextContent("does not survive");
+    // The client is nobody's part; the rest says why it was skipped.
+    expect(within(panel).getAllByTestId("strict-skipped")).toHaveLength(1);
+    expect(panel).toHaveTextContent("The provider runs several: skipped");
+    await waitFor(() => expect(vi.mocked(fake().api.startRun).mock.calls.at(-1)![1].loss).toEqual({ problem_id: "url-shortener", part: "ref-cache" }));
+    await user.click(rows[0]!);
+    await waitFor(() => expect(vi.mocked(fake().api.startRun).mock.calls.at(-1)![1].loss).toEqual({ problem_id: "url-shortener", part: "ref-app" }));
+    expect(screen.getByTestId("ask-card")).toHaveTextContent("App Server, one copy less");
+    expect(unnamed(document.body)).toEqual([]);
+    // Back to the result, with its questions and the same score.
+    await user.keyboard("{Escape}");
+    const results = await screen.findByTestId("results");
+    expect(within(results).getByRole("tab", { name: "Questions (5 open)" })).toHaveAttribute("aria-selected", "true");
+    await user.click(within(results).getByRole("tab", { name: "Tests" }));
+    expect(within(results).getByTestId("score")).toHaveTextContent("95");
+  });
+
+  it("a design that survives everything earns the badge and sees what it cost", async () => {
+    await open({ ...STRICT, losses: [STRICT.losses[0]!], passed: true, cost_month: 1325 });
+    expect(screen.getByTestId("strict-heading")).toHaveTextContent("It survives everything");
+    expect(screen.getByTestId("strict-verdict")).toHaveTextContent("Strict badge earned");
+    expect(screen.getByTestId("strict-end")).toHaveTextContent("$1,325 a month, and still $775 under the budget.");
+    expect(fake().api.problemBrief).toHaveBeenCalledTimes(3); // opened, submitted, strict
+  });
+
+  it("surviving is not enough: the ordinary tests count too", async () => {
+    await open({ ...STRICT, losses: [STRICT.losses[0]!], tests_passed: false, cost_month: 2300 });
+    expect(screen.getByTestId("strict-heading")).toHaveTextContent("It survives, but an ordinary test fails");
+    expect(screen.getByTestId("strict-end")).toHaveTextContent("It costs $2,300.");
+  });
+
+  it("is not offered without a proof, nor before the solve", async () => {
+    const { user, results } = await submitted(ASKS);
+    await user.click(await within(results).findByRole("tab", { name: "Questions (5 open)" }));
+    expect(within(results).queryByTestId("strict-offer")).toBeNull();
+    act(() => useAsk.setState({ list: LOCKED }));
+    expect(within(results).queryByTestId("strict-offer")).toBeNull();
+  });
+});
+
 describe("where nothing is asked", () => {
   const silent = async (more: Parameters<typeof setFakeApi>[0] = {}) => {
     const { results } = await submitted(ASKS, more);
@@ -228,6 +302,14 @@ describe("the words on the canvas", () => {
       { at: "ref-app", text: "ask.mark.busier", tone: "note" },
     ]);
     expect(askTags(t, "en", ASKS, "ask:same-code", true)).toEqual([]);
+    // What takes over says so; a card that only lost a copy is not "off".
+    const nodes = [...FAKE_REFERENCE.nodes, { ...FAKE_REFERENCE.nodes[1]!, id: "cache-2" }];
+    const one = (l: Loss): AskList => ({ ...ASKS, items: [{ key: "off:ref-cache", about: { about: "switched_off", part: "ref-cache", loss: l }, answer: null }] });
+    expect(askTags(t, "en", one(loss("ref-cache", 0.01, { survives: true })), "off:ref-cache", true, nodes)).toEqual([
+      { at: "ref-cache", text: "ask.mark.off", tone: "bad" },
+      { at: "cache-2", text: "strict.mark.on", tone: "good" },
+    ]);
+    expect(askTags(t, "en", one(loss("ref-cache", 0.01, { survives: true, copies: 3 })), "off:ref-cache", true, nodes)).toEqual([{ at: "ref-cache", text: "strict.mark.copy", tone: "note" }]);
     const read = { ...ASKS, items: ASKS.items.map((x) => ({ ...x, answer: "read" as const })) };
     expect(askTags(t, "en", read, "ask:same-code", true)).toEqual([{ at: "ref-app", text: "tries another code", tone: "info" }]);
     expect(askTags(t, "en", LOCKED, "off:ref-cache", true)).toEqual([]);

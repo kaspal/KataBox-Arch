@@ -14,7 +14,8 @@ import { formatMs, percentileLabel } from "@/lib/format";
 import { contentLang, pickList } from "@/lib/lang";
 import { cn } from "@/lib/utils";
 import { AskPanel } from "@/solve/ask/AskPanel";
-import { useAsk, useAskAbout } from "@/solve/ask/askStore";
+import { closeStrict, useAsk, useAskAbout } from "@/solve/ask/askStore";
+import { StrictPanel } from "@/solve/ask/StrictPanel";
 import { CompareButton } from "@/solve/compare/CompareButton";
 import { webmType } from "@/solve/export/animation";
 import { openAnimation } from "@/solve/export/animationStore";
@@ -156,7 +157,7 @@ export function ResultsPanel({ results }: { results: Results }) {
   // The tests come first: the questions never open by themselves.
   const [tab, setTab] = useState<"tests" | "ask">("tests"), asking = tab === "ask" && asks !== null;
   useEffect(() => setTab("tests"), [result]);
-  const left = asks?.solved && asks.measured ? asks.items.filter((x) => x.answer === null).length : null;
+  const left = asks?.solved && asks.measured && asks.items.length ? asks.items.filter((x) => x.answer === null).length : null;
   const passed = j.tests.filter((x) => x.verdict === "accepted").length;
   // New results are what the reader came for: the keyboard and the screen reader start here.
   const top = useRef<HTMLDivElement>(null);
@@ -164,10 +165,11 @@ export function ResultsPanel({ results }: { results: Results }) {
   // Escape goes back to the design, unless a dialog or a menu took it.
   const close = results.close;
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && !e.defaultPrevented && close();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && !e.defaultPrevented && (useAsk.getState().strict ? closeStrict() : close());
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [close]);
+  const strict = useAsk((s) => s.strict !== null);
   // A failed test exports its window as a video (M7b.2); hidden tests only this way.
   const canExport = webmType() !== null;
   const exportReplay = (test: TestResult) =>
@@ -177,6 +179,7 @@ export function ResultsPanel({ results }: { results: Results }) {
       minStart: test.replay_at_s ?? 0,
       durationS: mode?.brief.tests.find((x) => x.id === test.id)?.duration_s ?? 60,
     });
+  if (strict) return <StrictPanel results={results} />;
   return (
     <aside ref={top} tabIndex={-1} aria-label={t("results.title")} className="kb-results -mx-2 flex h-full min-h-0 flex-col gap-3.5 overflow-y-auto px-2 pb-2 text-sm outline-none" data-testid="results">
       <section className="panel flex shrink-0 items-center gap-5 p-5">

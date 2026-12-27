@@ -27,6 +27,7 @@ const USAGE: &str = "usage:
   ka-pack challenge [--problems a,b] [--write] [--evals N]   search half-cost proofs (M8.5)
   ka-pack seeds [--problems a,b] [--verbose] [n=20]   reference and naive on n seeds per test (H8); --verbose prints failing seeds
   ka-pack losses [--problems a,b] [DESIGN.kbarch]   the reference (or a design) without each of its parts, on the calm test (ADR 0041)
+  ka-pack strict [--problems a,b] [--write]                  search strict-mode proofs (1.1)
   ka-pack coverage [--content DIR]   Brazilian Portuguese texts the briefs, twists, game days and story lack (ADR 0026)
   ka-pack lessons [--check-runs]   lessons, practice and blueprints: structure and links; every stored run measured again (ADR 0040)
   ka-pack story   story mode: every chapter's reference on 20 seeds, and each change breaks the previous design (N8)
@@ -162,6 +163,38 @@ fn main() -> ExitCode {
                     eprintln!("{}: {e}", p.def.id);
                 }
             }
+            ExitCode::SUCCESS
+        }
+        // 1.1: a proof that strict mode can be passed, searched from the designs we have.
+        "strict" => {
+            let write = args.rest.iter().any(|a| a == "--write" || a == "write");
+            let problems = match ka_pack::problems::load_problems_only(
+                &args.content,
+                &registry,
+                args.problems.as_deref(),
+            ) {
+                Ok(p) => p,
+                Err(issues) => return report(&issues),
+            };
+            let mut missing = 0;
+            for p in &problems {
+                let (found, log) = ka_pack::strict::search(p, &registry);
+                println!("{}: {log}", p.def.id);
+                match found {
+                    Some(d) if write => {
+                        if let Err(e) = ka_pack::strict::write(&args.content, p, d, &registry) {
+                            eprintln!("{}: {e}", p.def.id);
+                            return ExitCode::FAILURE;
+                        }
+                    }
+                    Some(_) => {}
+                    None => missing += 1,
+                }
+            }
+            println!(
+                "{} proven, {missing} without a proof",
+                problems.len() - missing
+            );
             ExitCode::SUCCESS
         }
         // 1.1: a design (each problem's reference, or a file) without each of its parts.
