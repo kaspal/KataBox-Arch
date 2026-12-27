@@ -45,6 +45,8 @@ pub struct ProblemDir {
     pub naive: Design,
     /// M8.5: the "same SLO, half the cost" proof, when the problem has a challenge.
     pub challenge: Option<Design>,
+    /// 1.1: what a reviewer would ask (`review.toml`), with the answers.
+    pub asks: Option<ka_core::asks::AskFile>,
     /// N4: each twist's reference design (`twist-<id>.kbarch`), in `def.twists` order.
     pub twist_refs: Vec<(String, Design)>,
     /// Every file's text, for the unfinished-template check.
@@ -70,6 +72,7 @@ impl ProblemDir {
             reference: o.fixed.clone(),
             naive: o.as_it_was.clone(),
             challenge: None,
+            asks: None,
             twist_refs: Vec::new(),
             texts: Vec::new(),
         }
@@ -181,7 +184,7 @@ fn load_one(dir: &Path, rel: &str, registry: &Registry) -> Result<ProblemDir, Ve
             )),
         }
     }
-    for f in PT_FILES {
+    for f in PT_FILES.iter().chain(&[ASKS_FILE]) {
         if let Ok(t) = std::fs::read_to_string(dir.join(f)) {
             texts.push((format!("{rel}/{f}"), t));
         }
@@ -221,6 +224,13 @@ fn load_one(dir: &Path, rel: &str, registry: &Registry) -> Result<ProblemDir, Ve
         }
         def.twists = file.twist;
     }
+    let asks = match text(ASKS_FILE) {
+        t if t.is_empty() => None,
+        t => Some(
+            toml::from_str(&t)
+                .map_err(|e| vec![issue(format!("{rel}/{ASKS_FILE}"), e.to_string())])?,
+        ),
+    };
     let hints = |f: &str| parse_hints(&text(f)).map_err(|m| issue(format!("{rel}/{f}"), m));
     let design = |f: &str| {
         ka_app::kbarch::parse(text(f).as_bytes(), registry)
@@ -266,6 +276,7 @@ fn load_one(dir: &Path, rel: &str, registry: &Registry) -> Result<ProblemDir, Ve
     };
     Ok(ProblemDir {
         challenge,
+        asks,
         twist_refs,
         dir: rel.into(),
         statement_en: text("statement.md"),
@@ -340,8 +351,69 @@ fn validate_twists(p: &ProblemDir) -> Vec<Issue> {
     issues
 }
 
-pub fn validate_problems(problems: &[ProblemDir], registry: &Registry) -> Vec<Issue> {
+/// 1.1: the questions a reviewer would ask, with their answers (ADR 0041).
+pub const ASKS_FILE: &str = "review.toml";
+
+/// 1.1: a problem's questions: complete, short, in three languages, pointing at parts the
+/// reference has; and no question asked by two problems.
+fn validate_asks(problems: &[ProblemDir]) -> Vec<Issue> {
     let mut issues = Vec::new();
+    let mut seen: std::collections::BTreeMap<String, &str> = Default::default();
+    let words = |s: &str| {
+        s.to_lowercase()
+            .split(|c: char| !c.is_alphanumeric())
+            .filter(|w| !w.is_empty())
+            .collect::<Vec<_>>()
+            .join(" ")
+    };
+    for p in problems {
+        let Some(f) = &p.asks else { continue };
+        let file = format!("{}/{ASKS_FILE}", p.dir);
+        issues.extend(f.issues().into_iter().map(|m| issue(&file, m)));
+        for q in &f.questions {
+            for l in &q.labels {
+                let there =
+                    p.reference.nodes.iter().any(|n| {
+                        l.kind.is_some_and(|k| n.kind == k) || l.id.as_ref() == Some(&n.id)
+                    });
+                if !there {
+                    let at = l
+                        .kind
+                        .map(|k| k.id().to_owned())
+                        .or_else(|| l.id.clone())
+                        .unwrap_or_default();
+                    issues.push(issue(
+                        &file,
+                        format!("`{}`: no {at:?} in the reference for a label", q.id),
+                    ));
+                }
+            }
+            for ask in [&q.en.ask, &q.es.ask, &q.pt.ask] {
+                if let Some(other) = seen.insert(words(ask), &p.dir)
+                    && other != p.dir
+                {
+                    issues.push(issue(
+                        &file,
+                        format!("`{}`: {other} asks the same: {ask:?}", q.id),
+                    ));
+                }
+            }
+        }
+    }
+    issues
+}
+
+/// The problems that have no `review.toml` yet.
+pub fn without_asks(problems: &[ProblemDir]) -> Vec<&str> {
+    problems
+        .iter()
+        .filter(|p| p.asks.is_none())
+        .map(|p| p.def.id.as_str())
+        .collect()
+}
+
+pub fn validate_problems(problems: &[ProblemDir], registry: &Registry) -> Vec<Issue> {
+    let mut issues = validate_asks(problems);
     for p in problems {
         issues.extend(validate_twists(p));
     }
@@ -615,6 +687,18 @@ impl ProblemDir {
             id: d.id.clone(),
             json: serde_json::to_string(&points).map_err(|e| e.to_string())?,
         })
+    }
+
+    /// 1.1: the questions and answers as an `asks` docs row under `id`.
+    pub fn asks_doc(&self, id: &str) -> Result<Option<ka_store::DocRow>, String> {
+        let Some(f) = &self.asks else {
+            return Ok(None);
+        };
+        Ok(Some(ka_store::DocRow {
+            kind: "asks".into(),
+            id: id.to_owned(),
+            json: serde_json::to_string(f).map_err(|e| e.to_string())?,
+        }))
     }
 
     /// 1.0: the obvious first design as a `first` docs row, for the picture beside the list.

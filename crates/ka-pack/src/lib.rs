@@ -19,6 +19,7 @@ pub mod growth;
 pub mod guide;
 pub mod kbpack;
 pub mod lessons;
+pub mod losses;
 pub mod migrate;
 pub mod outages;
 pub mod patterns;
@@ -170,6 +171,7 @@ pub fn build_content(
     for made in on_threads(&problems, |p| {
         let mut docs = vec![p.points_doc(registry)?, p.first_doc(registry)?];
         docs.extend(p.twist_docs(registry)?);
+        docs.extend(p.asks_doc(&p.def.id)?);
         Ok((p.row(registry)?, docs))
     })
     .into_iter()

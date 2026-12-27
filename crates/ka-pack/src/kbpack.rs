@@ -371,6 +371,7 @@ pub fn pack_content(
     registry: &Registry,
 ) -> Result<ka_store::ContentData, Vec<String>> {
     let mut problems = Vec::new();
+    let mut docs = Vec::new();
     for p in &pack.problems {
         let mut row = p
             .row(registry)
@@ -379,6 +380,7 @@ pub fn pack_content(
         let mut def = p.def.clone();
         def.id.clone_from(&full);
         row.def = serde_json::to_string(&def).map_err(|e| vec![e.to_string()])?;
+        docs.extend(p.asks_doc(&full).map_err(|e| vec![e])?);
         row.id = full;
         problems.push(row);
     }
@@ -389,6 +391,7 @@ pub fn pack_content(
             ("schema".into(), ka_store::CONTENT_SCHEMA.to_string()),
         ],
         problems,
+        docs,
         ..Default::default()
     })
 }

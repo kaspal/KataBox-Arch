@@ -6,6 +6,7 @@
 //! - [`wiring`]: which protocol may connect which kinds, as a data table the UI also gets.
 //! - [`validate`]: checks a design against the registry and the wiring table.
 
+pub mod asks;
 pub mod author;
 pub mod badges;
 pub mod classroom;
@@ -23,6 +24,7 @@ pub mod interview;
 pub mod kbarch;
 pub mod lesson;
 pub mod lessons;
+pub mod loss;
 pub mod mermaid;
 pub mod numbers;
 pub mod outage;

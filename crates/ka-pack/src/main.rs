@@ -26,6 +26,7 @@ const USAGE: &str = "usage:
   ka-pack migrate [--content DIR]   rewrite every .kbarch in the current format
   ka-pack challenge [--problems a,b] [--write] [--evals N]   search half-cost proofs (M8.5)
   ka-pack seeds [--problems a,b] [--verbose] [n=20]   reference and naive on n seeds per test (H8); --verbose prints failing seeds
+  ka-pack losses [--problems a,b] [DESIGN.kbarch]   the reference (or a design) without each of its parts, on the calm test (ADR 0041)
   ka-pack coverage [--content DIR]   Brazilian Portuguese texts the briefs, twists, game days and story lack (ADR 0026)
   ka-pack lessons [--check-runs]   lessons, practice and blueprints: structure and links; every stored run measured again (ADR 0040)
   ka-pack story   story mode: every chapter's reference on 20 seeds, and each change breaks the previous design (N8)
@@ -159,6 +160,37 @@ fn main() -> ExitCode {
                 );
                 if write && let Err(e) = ka_pack::challenge::write(&args.content, p, f, &registry) {
                     eprintln!("{}: {e}", p.def.id);
+                }
+            }
+            ExitCode::SUCCESS
+        }
+        // 1.1: a design (each problem's reference, or a file) without each of its parts.
+        "losses" => {
+            let problems = match ka_pack::problems::load_problems_only(
+                &args.content,
+                &registry,
+                args.problems.as_deref(),
+            ) {
+                Ok(p) => p,
+                Err(issues) => return report(&issues),
+            };
+            let file = args.rest.iter().find(|a| a.ends_with(".kbarch"));
+            let own = match file.map(|f| ka_pack::losses::read_design(f, &registry)) {
+                Some(Err(e)) => {
+                    eprintln!("{e}");
+                    return ExitCode::FAILURE;
+                }
+                Some(Ok(d)) => Some(d),
+                None => None,
+            };
+            for p in &problems {
+                let design = own.as_ref().unwrap_or(&p.reference);
+                match ka_pack::losses::report(p, design, &registry) {
+                    Ok(text) => print!("{text}"),
+                    Err(e) => {
+                        eprintln!("{}: {e}", p.def.id);
+                        return ExitCode::FAILURE;
+                    }
                 }
             }
             ExitCode::SUCCESS

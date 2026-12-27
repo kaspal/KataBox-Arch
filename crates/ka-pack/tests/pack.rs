@@ -223,6 +223,74 @@ fn a_valid_problem_loads_validates_and_builds() {
     assert_eq!(&db, row);
 }
 
+const ASKS: &str = r#"
+[[question]]
+id = "same-code"
+en = { ask = "Two people save at once. Who wins?", name = "At once", line = "Both press Save.", answer = "SECRET one. The second try fails." }
+es = { ask = "Dos personas guardan a la vez. ¿Quién gana?", name = "A la vez", line = "Las dos pulsan Guardar.", answer = "Uno. Dos." }
+pt = { ask = "Duas pessoas salvam ao mesmo tempo. Quem ganha?", name = "Juntas", line = "As duas salvam.", answer = "Um. Dois." }
+label = [{ kind = "sql", tone = "good", en = "refuses", es = "rechaza", pt = "recusa" }]
+[[question]]
+id = "deleted"
+en = { ask = "Someone deletes it. Who still sees it?", name = "Deleted", line = "It is gone.", answer = "One. Two." }
+es = { ask = "Alguien lo borra. ¿Quién lo ve todavía?", name = "Borrado", line = "Ya no está.", answer = "Uno. Dos." }
+pt = { ask = "Alguém apaga. Quem ainda vê?", name = "Apagado", line = "Sumiu.", answer = "Um. Dois." }
+label = [{ kind = "app", tone = "note", en = "asks", es = "pregunta", pt = "pergunta" }]
+"#;
+
+/// 1.1: a problem's questions load, are checked, and reach `content.db` as `asks` rows.
+#[test]
+fn a_problems_questions_are_checked_and_built() {
+    let root = temp("asks");
+    let dir = write_problem(&root, "demo", TOML);
+    let r = registry();
+    let check = || validate_problems(&load_problems(&root, &r).unwrap(), &r);
+    // None yet: no issue, and the list names it.
+    assert_eq!(check(), vec![]);
+    let p = load_problems(&root, &r).unwrap();
+    assert_eq!(ka_pack::problems::without_asks(&p), ["demo"]);
+    std::fs::write(dir.join("review.toml"), ASKS).unwrap();
+    assert_eq!(check(), vec![]);
+    let p = load_problems(&root, &r).unwrap();
+    assert!(ka_pack::problems::without_asks(&p).is_empty());
+    let doc = p[0].asks_doc("demo").unwrap().unwrap();
+    assert_eq!((doc.kind.as_str(), doc.id.as_str()), ("asks", "demo"));
+    let back: ka_core::asks::AskFile = serde_json::from_str(&doc.json).unwrap();
+    assert_eq!(Some(&back), p[0].asks.as_ref());
+    // A label at a part the reference lacks, and an unfinished text.
+    std::fs::write(dir.join("review.toml"), ASKS.replace("\"sql\"", "\"mqtt\"")).unwrap();
+    assert!(
+        check()[0].to_string().contains("no \"mqtt\""),
+        "{:?}",
+        check()
+    );
+    let todo = ASKS.replace("SECRET one.", &format!("{}.", ka_pack::TODO_MARKER));
+    std::fs::write(dir.join("review.toml"), todo).unwrap();
+    assert!(check().iter().any(|i| i.to_string().contains("unfinished")));
+    // Two problems never ask the same, whatever the capitals and commas.
+    std::fs::write(dir.join("review.toml"), ASKS).unwrap();
+    let other = write_problem(
+        &root,
+        "other",
+        &TOML
+            .replace("\"demo\"", "\"other\"")
+            .replace("number = 1", "number = 2"),
+    );
+    std::fs::write(
+        other.join("review.toml"),
+        ASKS.replace("Two people save at once.", "Two people SAVE, at once!"),
+    )
+    .unwrap();
+    assert!(
+        check()
+            .iter()
+            .any(|i| i.to_string().contains("asks the same"))
+    );
+    // Strict: an unknown field is refused.
+    std::fs::write(other.join("review.toml"), format!("extra = 1\n{ASKS}")).unwrap();
+    assert!(load_problems(&root, &r).is_err());
+}
+
 #[test]
 fn the_content_hash_changes_with_any_file() {
     let root = temp("hash");

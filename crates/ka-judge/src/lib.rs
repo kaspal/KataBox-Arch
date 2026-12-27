@@ -4,6 +4,7 @@
 //! same. The AI review (M4) explains a judgement; it never changes one.
 
 pub mod gameday;
+pub mod losing;
 use ka_core::problem::{ProblemDef, TestDef};
 use ka_core::rng::fnv64;
 use ka_core::scenario::PassCriteria;
