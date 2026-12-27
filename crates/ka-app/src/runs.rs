@@ -7,6 +7,7 @@ use ka_core::Design;
 use ka_sim::{RunResult, SimError, SimOptions, compile};
 use serde::{Deserialize, Serialize};
 
+use crate::asking::LossReplay;
 use crate::live::{Control, FrameSink, LiveCore, LiveRun};
 use crate::sandbox::{SandboxPreset, sandbox_scenario};
 use crate::{App, AppError, AppErrorCode, Result};
@@ -41,6 +42,8 @@ pub struct RunRequest {
     pub problem: Option<ProblemTest>,
     /// The traffic a lesson measured this design with (`caching/full`), instead of the preset.
     pub lesson: Option<String>,
+    /// 1.1: a problem's calm test without one part (ADR 0041), instead of the preset.
+    pub loss: Option<LossReplay>,
     pub speed: f64,
     pub chaos: Vec<ka_core::scenario::ChaosEvent>,
     pub start_s: f64,
@@ -117,6 +120,7 @@ impl App {
             preset,
             problem,
             lesson,
+            loss,
             speed,
             chaos,
             start_s,
@@ -145,6 +149,10 @@ impl App {
         }
         // The scenario, its seed, and the chaos the timeline may show.
         let (mut scenario, seed, mut shown, opts) = match (&problem, &lesson) {
+            _ if loss.is_some() => {
+                let l = loss.as_ref().expect("checked");
+                self.loss_run(design, l).await?
+            }
             (None, Some(run)) => {
                 let t = self.lesson_traffic(run).await?;
                 let shown = t.scenario.chaos.clone();
@@ -203,6 +211,53 @@ impl App {
         let run = LiveRun::start(core, sink, speed);
         *self.live_slot() = Some((info.run_id, run));
         Ok(info)
+    }
+
+    /// 1.1: the traffic, seed and options `ka_judge::losing` measures with, so the replay is that
+    /// run. Losing one copy has no marker on the timeline: it has no written form.
+    async fn loss_run(
+        &self,
+        design: &Design,
+        l: &LossReplay,
+    ) -> Result<(
+        ka_core::scenario::Scenario,
+        u64,
+        Vec<ka_core::scenario::ChaosEvent>,
+        SimOptions,
+    )> {
+        use ka_judge::losing;
+        let def = self.problem_def(&l.problem_id).await?;
+        if l.part.is_some() && !self.is_solved(&l.problem_id).await? {
+            return Err(AppError::new(
+                AppErrorCode::ReviewLocked,
+                format!("questions of {}", l.problem_id),
+            ));
+        }
+        let missing = |what: &str| AppError::new(AppErrorCode::NotFound, what.to_owned());
+        let test = losing::calm_test(&def).ok_or_else(|| missing("calm test"))?;
+        let (mut s, opts) = (def.scenario(test), losing::options(&def));
+        s.chaos.clear();
+        let mut shown = Vec::new();
+        if let Some(part) = &l.part {
+            let compiled = compile(design, &self.registry, &s, &opts).map_err(sim_error)?;
+            let i = design.nodes.iter().position(|n| &n.id == part);
+            let i = i.ok_or_else(|| missing(part))?;
+            let how = ka_core::loss::losing(
+                &self.registry,
+                &design.nodes[i],
+                compiled.nodes[i].spec.instances,
+            );
+            let copies = match how {
+                ka_core::loss::Losing::OneOf(n) => n,
+                _ => 1,
+            };
+            let event = losing::loss_event(part, copies, losing::loss_at(test));
+            if copies == 1 {
+                shown.push(event.clone());
+            }
+            s.chaos.push(event);
+        }
+        Ok((s, ka_judge::test_seed(&def.id, &test.id), shown, opts))
     }
 
     pub fn control_run(&self, run_id: u32, control: RunControl) -> Result<()> {
@@ -274,6 +329,7 @@ mod tests {
             preset,
             problem: None,
             lesson: None,
+            loss: None,
             speed,
             chaos: Vec::new(),
             start_s: 0.0,
@@ -391,6 +447,7 @@ mod tests {
                     preset: SandboxPreset::Normal,
                     problem: None,
                     lesson: None,
+                    loss: None,
                     speed: 1.0,
                     chaos: vec![kill.clone()],
                     start_s: 12.0,

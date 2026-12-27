@@ -4,6 +4,7 @@
 
 pub mod about;
 pub mod ai;
+pub mod asking;
 pub mod authoring;
 pub mod backup;
 pub mod badges;

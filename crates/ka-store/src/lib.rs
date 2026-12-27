@@ -18,6 +18,7 @@ mod migration_tests;
 pub mod packs;
 pub mod practice;
 pub mod progress;
+pub mod review_answers;
 pub mod transfer;
 pub mod user;
 
@@ -33,6 +34,7 @@ pub use learning::{LearnKind, LearnMark};
 pub use packs::PackRow;
 pub use practice::{EstimateStatus, ReviewCardRow};
 pub use progress::{NewSubmission, ProblemStatus, Submission, SubmissionSummary, day_number};
+pub use review_answers::{ReviewAnswer, ReviewAnswerRec};
 pub use transfer::{AiInterviewRec, AiResponseRec, AiThreadRec, AiTurnRec, ExportData, MergeStats};
 pub use user::{BACKUPS_KEPT, RECENT_KEPT, RecentFile, UserDb};
 

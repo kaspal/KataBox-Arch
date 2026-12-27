@@ -410,6 +410,8 @@ struct StartRun {
     problem: Option<ProblemTest>,
     /// The traffic a lesson measured this design with (`caching/full`), instead of the preset.
     lesson: Option<String>,
+    /// A problem's calm test without one part (ADR 0041), instead of the preset.
+    loss: Option<ka_app::asking::LossReplay>,
     speed: f64,
     /// Chaos the user injected (each at the moment it was injected).
     chaos: Vec<ka_core::scenario::ChaosEvent>,
@@ -449,6 +451,7 @@ async fn start_run(
             preset: request.preset,
             problem: request.problem,
             lesson: request.lesson,
+            loss: request.loss,
             speed: request.speed,
             chaos: request.chaos,
             start_s: request.start_s,
@@ -1616,6 +1619,55 @@ fn quiet_stop(turn: State<'_, QuietTurn>) {
     turn.0.fetch_add(1, Ordering::SeqCst);
 }
 
+/// The newest round of questions: an older one stops within a simulated second.
+#[derive(Default)]
+struct AskTurn(std::sync::Arc<std::sync::atomic::AtomicU64>);
+
+/// 1.1 (ADR 0041): what a reviewer would ask about `design` on a problem. With `measure`, its
+/// parts are switched off one by one first, which takes seconds. `None`: nothing is asked here,
+/// or a newer round (or `asks_stop`) took its place.
+#[tauri::command]
+#[specta::specta]
+async fn review_asks(
+    state: State<'_, AppState>,
+    turn: State<'_, AskTurn>,
+    design: Design,
+    problem_id: String,
+    measure: bool,
+) -> Res<Option<ka_app::asking::AskList>> {
+    let newest = turn.0.clone();
+    let mine = newest.fetch_add(1, Ordering::SeqCst) + 1;
+    state
+        .app()?
+        .asks(design, &problem_id, measure, move || {
+            newest.load(Ordering::SeqCst) != mine
+        })
+        .await
+}
+
+/// Stop switching parts off (the results closed, or the design changed).
+#[tauri::command]
+#[specta::specta]
+fn review_asks_stop(turn: State<'_, AskTurn>) {
+    turn.0.fetch_add(1, Ordering::SeqCst);
+}
+
+/// Remember an answer to one of those questions; `None` opens it again.
+#[tauri::command]
+#[specta::specta]
+async fn answer_ask(
+    state: State<'_, AppState>,
+    design: Design,
+    problem_id: String,
+    key: String,
+    answer: Option<ka_store::ReviewAnswer>,
+) -> Res<()> {
+    state
+        .app()?
+        .answer_ask(&design, &problem_id, &key, answer)
+        .await
+}
+
 /// N3: show the Save dialog and write a Markdown design document with its SVG pictures next
 /// to it. `None` when cancelled.
 #[tauri::command]
@@ -2043,6 +2095,9 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         design_doc,
         quiet_check,
         quiet_stop,
+        review_asks,
+        review_asks_stop,
+        answer_ask,
         author_list,
         author_get,
         author_new,
@@ -2276,6 +2331,7 @@ pub fn run_app() {
         }
         app.manage(CloseGuard::default());
         app.manage(QuietTurn::default());
+        app.manage(AskTurn::default());
         app.manage(LaunchLink(std::sync::Mutex::new(
             ka_app::links::link_in_args(std::env::args().skip(1)),
         )));

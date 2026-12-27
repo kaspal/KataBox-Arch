@@ -12,6 +12,8 @@ export type Results = {
   /** The test the canvas is replaying. */
   playing: string | null;
   replay: (test: TestResult) => void;
+  /** Play the calm day, without `part` when there is one (a question, ADR 0041). */
+  playLoss: (part: string | null, startS: number) => void;
   close: () => void;
 };
 

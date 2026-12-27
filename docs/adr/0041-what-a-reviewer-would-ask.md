@@ -65,6 +65,19 @@ counts as several. These spread by themselves and are never asked about: `lb`, `
 - The answers stay in Rust until the problem is solved.
 - The content build refuses a file that is incomplete, too long, points at a part the reference lacks, or repeats another problem's question.
 
+### The tab (`ka-app/src/asking.rs`, `solve/ask/`)
+
+- The results get "Tests" and "Questions". They always open on the tests. Three questions at once, the rest behind a button: two about the design, then one of the
+  problem's own, so the first three are never all of one sort.
+- A click plays that very run on the user's design. A question of the problem, or about a missing load balancer, plays the calm day.
+- **Answers** ("My hosting does this", "I accept the risk", …) live in `user.db` (migration 0014) under the problem and a fingerprint of what the simulator reads, so moving or
+  renaming a card keeps them and another design asks again. "Answer read" belongs to the problem. They travel with export and import (format 4) and can be taken back.
+- **Before the solve** Rust sends the questions alone: no measured number, no answer, no label. The replay of a loss is refused too (`review_locked`).
+- **Silent** in interviews, AI interviews, assigned work, and wherever Rust has nothing to ask: drills, outage replays, story chapters, growing systems and game days
+  have no Submit of their own or hide their own fault. A try at a cost challenge is judged in the brief and never opens the results, so nothing is asked there; the results of an
+  ordinary submission keep their questions while a challenge is still open, because no question says how to spend less.
+- A twist shows the measured questions only: the answers of its base problem quote the base problem's numbers.
+
 ## Consequences
 
 - One more run per part, in the background after Submit, four at a time. The result never waits for it.

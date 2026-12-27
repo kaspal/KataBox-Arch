@@ -2,7 +2,7 @@
 // per-second series, injected chaos and the controls. Rust owns the run
 // (ka-app/src/live.rs); this store only mirrors it.
 import { create } from "zustand";
-import type { ChaosEvent, Design, ProblemTest, RunInfo, SandboxPreset } from "@/bindings";
+import type { ChaosEvent, Design, LossReplay, ProblemTest, RunInfo, SandboxPreset } from "@/bindings";
 import { api } from "@/lib/api";
 import { decodeFrame, type Frame } from "@/solve/run/frames";
 
@@ -30,6 +30,9 @@ type RunState = {
   setDurationS: (s: number) => void;
   /** On a problem's page: the test runs use (set by the page; null in the Sandbox). */
   problemTest: ProblemTest | null;
+  /** ADR 0041: a question's replay, instead of the test: the calm day without one part. */
+  loss: LossReplay | null;
+  setLoss: (l: LossReplay | null) => void;
   speed: number;
   /** Chaos the user injected into this run, each at the moment it was injected. */
   injected: ChaosEvent[];
@@ -121,6 +124,8 @@ export const useRun = create<RunState>()((set, get) => {
     setDurationS: (durationS) => set({ durationS }),
     preset: startPreset(),
     problemTest: null,
+    loss: null,
+    setLoss: (loss) => set({ loss }),
     speed: 1,
     injected: [],
     startedKey: null,
@@ -130,8 +135,8 @@ export const useRun = create<RunState>()((set, get) => {
       const injected = opts.keepInjected ? get().injected : [];
       set({ status: "starting", startedKey: simKey(design), injected });
       try {
-        const { problemTest: problem, preset, speed, durationS } = get(), lesson = problem ? null : lessonTraffic(get().lesson, design.id);
-        const options = { preset, problem, lesson, speed, chaos: injected, startS: opts.startS ?? 0, durationS: problem || lesson ? null : durationS };
+        const { loss, preset, speed, durationS } = get(), problem = loss ? null : get().problemTest, lesson = problem || loss ? null : lessonTraffic(get().lesson, design.id);
+        const options = { preset, problem, lesson, loss, speed, chaos: injected, startS: opts.startS ?? 0, durationS: problem || lesson || loss ? null : durationS };
         const info = await api.startRun(design, options, (buf) => {
           if (mine !== token) return;
           let f: Frame;
@@ -175,11 +180,11 @@ export const useRun = create<RunState>()((set, get) => {
       send({ speed });
     },
     setPreset: (preset) => set({ preset }),
-    setProblemTest: (problemTest) => set({ problemTest }),
+    setProblemTest: (problemTest) => set({ problemTest, loss: null }),
     stop: () => {
       token++;
       const info = get().info;
-      set({ status: "idle", info: null, frame: null, series: [], injected: [], startedKey: null });
+      set({ status: "idle", info: null, frame: null, series: [], injected: [], startedKey: null, loss: null });
       if (info) void api.controlRun(info.run_id, "stop").catch(() => {});
     },
   };

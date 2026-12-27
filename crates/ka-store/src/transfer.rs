@@ -10,6 +10,7 @@ use sqlx::Row;
 
 use crate::Result;
 use crate::learning::{LEARNING, LearnMark, PUT_MARK, mark_row};
+use crate::review_answers::{ANSWERS, PUT_ANSWER, ReviewAnswerRec, answer_row};
 use crate::user::UserDb;
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -219,6 +220,9 @@ pub struct ExportData {
     /// Lessons, practice and growing systems (export v3).
     #[serde(default)]
     pub learning: Vec<LearnMark>,
+    /// Answers to a reviewer's questions (export v4).
+    #[serde(default)]
+    pub review_answers: Vec<ReviewAnswerRec>,
 }
 
 /// What a merge did, per section: added, updated (the file's record was newer or better) and
@@ -470,6 +474,12 @@ impl UserDb {
         {
             d.learning.push(mark_row(&r)?);
         }
+        for r in sqlx::query(&format!("{ANSWERS} ORDER BY problem_id, design, question"))
+            .fetch_all(p)
+            .await?
+        {
+            d.review_answers.push(answer_row(&r)?);
+        }
         Ok(d)
     }
 
@@ -536,6 +546,17 @@ impl UserDb {
                 .bind(&s.id)
                 .fetch_one(p)
                 .await?
+                > 0) as u64;
+        }
+        for s in &d.review_answers {
+            n += (count(
+                "SELECT count(*) FROM review_answers WHERE problem_id = ? AND design = ? AND question = ?",
+            )
+            .bind(&s.problem_id)
+            .bind(&s.design)
+            .bind(&s.question)
+            .fetch_one(p)
+            .await?
                 > 0) as u64;
         }
         Ok(n)
@@ -1064,6 +1085,32 @@ impl UserDb {
             }
         }
 
+        let st = out.entry("review_answers").or_default();
+        for s in &d.review_answers {
+            let one = || {
+                sqlx::query("SELECT problem_id, design, question, answer, updated_at FROM review_answers WHERE problem_id = ? AND design = ? AND question = ?")
+                    .bind(&s.problem_id)
+                    .bind(&s.design)
+                    .bind(&s.question)
+            };
+            let have = one().fetch_optional(&mut *tx).await?;
+            let before = have.as_ref().map(answer_row).transpose()?;
+            sqlx::query(PUT_ANSWER)
+                .bind(&s.problem_id)
+                .bind(&s.design)
+                .bind(&s.question)
+                .bind(s.answer.id())
+                .bind(s.updated_at)
+                .execute(&mut *tx)
+                .await?;
+            let after = answer_row(&one().fetch_one(&mut *tx).await?)?;
+            match before {
+                None => st.added += 1,
+                Some(b) if b == after => st.unchanged += 1,
+                Some(_) => st.updated += 1,
+            }
+        }
+
         tx.commit().await?;
         Ok(out)
     }
@@ -1272,6 +1319,33 @@ mod tests {
             2,
             "again: nothing new"
         );
+    }
+
+    #[tokio::test]
+    async fn answers_travel_and_the_newer_one_stays() {
+        use crate::ReviewAnswer::{Add, Hosting, Risk};
+        let a = UserDb::open(&temp_dir("xfer-ans-a").join("user.db"))
+            .await
+            .unwrap();
+        let b = UserDb::open(&temp_dir("xfer-ans-b").join("user.db"))
+            .await
+            .unwrap();
+        a.set_review_answer("url", "d1", "off:lb", Some(Risk))
+            .await
+            .unwrap();
+        a.set_review_answer("url", "d2", "off:lb", Some(Add))
+            .await
+            .unwrap();
+        let mut d = a.export_all(|_| false).await.unwrap();
+        b.set_review_answer("url", "d1", "off:lb", Some(Hosting))
+            .await
+            .unwrap();
+        d.review_answers[0].updated_at = 5; // long before b's own
+        assert_eq!(b.import_conflicts(&d).await.unwrap(), 1);
+        let st = b.import_merge(&d).await.unwrap()["review_answers"];
+        assert_eq!((st.added, st.updated, st.unchanged), (1, 0, 1));
+        let kept = b.review_answers("url", "d1").await.unwrap();
+        assert_eq!(kept[0].answer, Hosting);
     }
 
     #[tokio::test]

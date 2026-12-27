@@ -39,18 +39,23 @@ export function useQuietSetting() {
   return useSetting<boolean>("canvas.quiet", true, parseBool, { mirror: true });
 }
 
-/** Where the check would be a hint nobody may have: interviews, the cost challenge, a class. */
-export function useQuietAllowed(): boolean {
-  const problem = useProblemMode();
+/** Outside the places where nobody may help: interviews and what a class assigned. */
+export function useOnYourOwn(problemId: string | null): boolean {
   const interview = useInterview((s) => s.problemId), ai = useAiInterview((s) => s.problemId);
   const classes = useAssignments("student");
-  if (!problem) return true;
-  if (problem.id === interview || problem.id === ai) return false;
-  const c = problem.brief.summary.challenge;
-  if (c && problem.brief.summary.status === "solved" && !c.solved) return false;
+  if (!problemId) return true;
+  if (problemId === interview || problemId === ai) return false;
   // Until the list is here, stay silent: a check cannot be taken back.
   if (!classes.data) return false;
-  return !classes.data.some((v) => v.assignment.problems.includes(problem.id));
+  return !classes.data.some((v) => v.assignment.problems.includes(problemId));
+}
+
+/** Where the check would be a hint nobody may have: those places, and the cost challenge. */
+export function useQuietAllowed(): boolean {
+  const problem = useProblemMode();
+  const own = useOnYourOwn(problem?.id ?? null);
+  const c = problem?.brief.summary.challenge;
+  return own && !(c && problem.brief.summary.status === "solved" && !c.solved);
 }
 
 export function useQuietCheck(): void {

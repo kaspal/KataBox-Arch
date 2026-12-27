@@ -283,6 +283,18 @@ impl App {
         }
     }
 
+    /// 1.1: a document a pack brings for one of its problems (`<pack>--<problem>`).
+    pub(crate) async fn pack_doc(&self, kind: &str, id: &str) -> Result<Option<ka_store::DocRow>> {
+        let Some((pack, _)) = id.split_once("--") else {
+            return Ok(None);
+        };
+        let dbs = self.packs.dbs.read().await;
+        match dbs.get(pack) {
+            Some(db) => db.doc(kind, id).await.map_err(store),
+            None => Ok(None),
+        }
+    }
+
     /// Every installed pack's problems, by pack id.
     pub(crate) async fn pack_problems(&self) -> Result<Vec<(String, ka_store::ProblemRow)>> {
         let dbs = self.packs.dbs.read().await;

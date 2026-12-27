@@ -30,6 +30,9 @@ import { TipBar } from "@/solve/quiet/TipBar";
 import { defaultProps, flavourName, kindName, kindSpec } from "@/solve/registry";
 import { isActive, onFrame, useRun } from "@/solve/run/runStore";
 import { useProblemMode } from "@/solve/problem/context";
+import { AskCard, AskNumbers } from "@/solve/ask/AskCard";
+import { useAsk, useChosenAsk } from "@/solve/ask/askStore";
+import { askTags } from "@/solve/ask/askWords";
 import { ReplayCard } from "@/solve/problem/ReplayCard";
 import { WhatIf } from "@/solve/run/WhatIf";
 import { useTelemetry } from "@/solve/run/telemetry";
@@ -63,6 +66,8 @@ function useAltKey() {
   return alt;
 }
 
+/** The row with the zoom is this high when a question's numbers stand in it: names keep clear of them. */
+const NUMBERS_H = 56;
 const isFree = (parts: readonly { position: Point }[], q: Point) => parts.every((n) => Math.abs(n.position.x + CARD_W / 2 - q.x) >= CARD_W - 24 || Math.abs(n.position.y + CARD_H / 2 - q.y) >= CARD_H + 32);
 /** Beside the part `at`, where the next part of a design usually goes: right of it, else below. */
 export function nextTo(parts: readonly { position: Point }[], at: Point, inView: (p: Point) => boolean): Point | null {
@@ -146,6 +151,7 @@ function CanvasInner({ ways }: { ways: Ways }) {
   const status = useRun((s) => s.status), info = useRun((s) => s.info), live = status !== "idle" && info !== null;
   const rates = useTelemetry((s) => (reduced ? s.edgeRates : null));
   const running = isActive(status), problem = useProblemMode();
+  const asks = useAsk((s) => s.list), asked = useChosenAsk(), gone = useRun((s) => !!asks && !!s.frame && s.frame.tMs >= asks.at_s * 1000);
   const all = useLoads();
   // The people using the system are not a part that can be busy.
   const loads = useMemo(() => all && Object.fromEntries(Object.entries(all).filter(([id]) => doc.nodes.some((n) => n.id === id && n.kind !== "client"))), [all, doc.nodes]);
@@ -191,7 +197,7 @@ function CanvasInner({ ways }: { ways: Ways }) {
       const chosen = selection.includes(w.id), rate = live && rates ? rates[w.id] : undefined;
       return { ...w, ring: chosen ? "select" : undefined, labelShown: labels === "always" || (labels === "never" ? chosen : undefined), rateText: rate === undefined ? undefined : t("canvas.rate", { rate: compact.format(rate) }) };
     };
-    const tags: FlowTag[] = marked.map((id) => ({ at: id, text: t("ai.markedShort"), tone: "info" }));
+    const tags: FlowTag[] = [...marked.map((id) => ({ at: id, text: t("ai.markedShort"), tone: "info" as const })), ...askTags(t, i18n.language, asks, asked?.key ?? null, gone)];
     const chosen = (id: string) => (rings[id] === "select" ? ("select" as const) : undefined);
     return {
       parts: base.parts.map((p) => (rings[p.id] ? { ...p, ring: rings[p.id] } : p)),
@@ -200,7 +206,7 @@ function CanvasInner({ ways }: { ways: Ways }) {
       notes: base.notes!.map((n) => ({ ...n, ring: chosen(n.id) })),
       tags,
     };
-  }, [base, rings, selection, labels, live, rates, marked, i18n.language, t]);
+  }, [base, rings, selection, labels, live, rates, marked, asks, asked, gone, i18n.language, t]);
   const words = useMemo(() => flowWords(t, i18n.language), [t, i18n.language]);
 
   useEffect(() => onFrame((f) => flow?.push(f)), [flow]);
@@ -218,7 +224,7 @@ function CanvasInner({ ways }: { ways: Ways }) {
   // What floats over the canvas, measured: the design is framed clear of it, and again when it
   // gets higher or lower (a run starts, a replay says which test it is, a tip arrives).
   const above = useRef<HTMLDivElement>(null), zoomRow = useRef<HTMLDivElement>(null), tipRow = useRef<HTMLDivElement>(null);
-  const room = useCallback(() => roomFor(wrapper.current?.clientHeight ?? 0, above.current?.offsetHeight || 48, zoomRow.current?.offsetHeight || 44, tipRow.current?.offsetHeight ?? 0, isActive(useRun.getState().status)), []);
+  const room = useCallback(() => roomFor(wrapper.current?.clientHeight ?? 0, above.current?.offsetHeight || 48, zoomRow.current?.offsetHeight || 44, tipRow.current?.offsetHeight ?? 0, isActive(useRun.getState().status) && (zoomRow.current?.offsetHeight ?? 0) < NUMBERS_H), []);
   const pad = useCallback((): [number, number, number, number] => {
     const r = room();
     return [r.top, 40, r.bottom, 40];
@@ -231,7 +237,7 @@ function CanvasInner({ ways }: { ways: Ways }) {
       if (was && was !== now) hands.refit();
       was = now;
     });
-    for (const el of [above.current, tipRow.current]) if (el) ro.observe(el);
+    for (const el of [above.current, zoomRow.current, tipRow.current]) if (el) ro.observe(el);
     return () => ro.disconnect();
   }, [hands, room]);
 
@@ -484,13 +490,14 @@ function CanvasInner({ ways }: { ways: Ways }) {
       }} />}
 
       <div ref={above} className="pointer-events-none absolute inset-x-4 top-4 z-10 flex items-start justify-between gap-3">
-        {connect ? null : problem?.results ? <ReplayCard results={problem.results} /> : <WhatIf registry={registry} column={beside} />}
+        {connect ? null : problem?.results ? asked ? <AskCard item={asked} /> : <ReplayCard results={problem.results} /> : <WhatIf registry={registry} column={beside} />}
         {(connect || (!running && !problem?.results && !empty)) && <p className={cn("rounded-xl bg-card px-4 py-2.5 text-sm font-semibold shadow-card", !connect && "hidden @xl:block")} data-testid="canvas-hint">{hint}</p>}
         <ViewToggle view={view} />
       </div>
       <div className="pointer-events-none absolute inset-x-4 bottom-4 z-10 flex flex-col">
         <div ref={zoomRow} className="flex items-end justify-between gap-3">
           {empty ? <span /> : <ZoomControls zoom={zoom} hands={hands} />}
+          {asked && live && <AskNumbers item={asked} className={flat ? "@3xl:mr-44" : undefined} />}
           {!empty && !running && status !== "finished" && <Legend show={travelsIn(diagram, live)} className={cn("hidden rounded-xl bg-card px-3 py-2 shadow-card", flat ? "@3xl:mr-44 @3xl:flex" : "@xl:flex")} />}
         </div>
         <div ref={tipRow} className="[&>section]:mt-3">

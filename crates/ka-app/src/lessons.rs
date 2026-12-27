@@ -192,6 +192,7 @@ mod tests {
             preset: crate::SandboxPreset::Normal,
             problem: None,
             lesson: Some(lesson.into()),
+            loss: None,
             speed: 1.0,
             chaos: Vec::new(),
             start_s: 0.0,

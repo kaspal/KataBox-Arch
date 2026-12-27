@@ -1,6 +1,6 @@
 //! Settings → Data (U3, ADR 0015): export progress to one `.kbarch.json` file and import one
-//! back. Format `katabox-arch-export/v3` (v2 added AI history, v3 lessons; v1 and v2 files still
-//! import). Import is strict — a size cap, the exact format, no
+//! back. Format `katabox-arch-export/v4` (v2 added AI history, v3 lessons, v4 the answers to
+//! a reviewer's questions; older files still import). Import is strict — a size cap, the exact format, no
 //! unknown fields, every value checked, every design parsed like an opened file — and merges by
 //! key, the newer record winning, without ever losing progress. Only allow-listed settings
 //! travel; nothing in a file is ever run.
@@ -13,12 +13,14 @@ use serde::{Deserialize, Serialize};
 
 use crate::{App, AppError, AppErrorCode, Result};
 
-/// The format every export writes. v2 (0.7.0) added the AI history sections, v3 (1.0.0) lessons.
-pub const EXPORT_FORMAT: &str = "katabox-arch-export/v3";
-/// Formats Import reads: older files simply have no AI history or no lessons.
-pub const IMPORT_FORMATS: [&str; 3] = [
+/// The format every export writes. v2 (0.7.0) added the AI history sections, v3 (1.0.0) lessons,
+/// v4 (1.1.0) the answers to a reviewer's questions.
+pub const EXPORT_FORMAT: &str = "katabox-arch-export/v4";
+/// Formats Import reads: older files simply lack the newer sections.
+pub const IMPORT_FORMATS: [&str; 4] = [
     "katabox-arch-export/v1",
     "katabox-arch-export/v2",
+    "katabox-arch-export/v3",
     EXPORT_FORMAT,
 ];
 /// The prefix any version of the format starts with (a newer one is refused by name).
@@ -67,6 +69,8 @@ pub struct TransferCounts {
     pub ai_interviews: u32,
     /// Lessons, practice and growing systems.
     pub learning: u32,
+    /// Answers to a reviewer's questions.
+    pub review_answers: u32,
     pub settings: u32,
 }
 
@@ -87,6 +91,7 @@ fn counts(d: &ExportData) -> TransferCounts {
         ai_reviews: n(d.ai_responses.len()),
         ai_interviews: n(d.ai_interviews.len()),
         learning: n(d.learning.len()),
+        review_answers: n(d.review_answers.len()),
         settings: n(d.settings.len()),
     }
 }
@@ -122,7 +127,7 @@ fn check_id(what: &str, id: &str) -> Result<()> {
         && id.len() <= 128
         && id
             .bytes()
-            .all(|b| b.is_ascii_alphanumeric() || b"-_.:".contains(&b));
+            .all(|b| b.is_ascii_alphanumeric() || b"-_.:~".contains(&b));
     if ok {
         Ok(())
     } else {
@@ -185,7 +190,8 @@ fn validate(f: &ExportFile, registry: &ka_core::Registry) -> Result<()> {
         + d.challenges.len()
         + d.ai_responses.len()
         + d.ai_interviews.len()
-        + d.learning.len();
+        + d.learning.len()
+        + d.review_answers.len();
     if rows > MAX_ROWS {
         return Err(invalid(format!("more than {MAX_ROWS} records")));
     }
@@ -319,6 +325,18 @@ fn validate(f: &ExportFile, registry: &ka_core::Registry) -> Result<()> {
             || s.best.is_some_and(|b| !small.contains(&b))
         {
             return Err(invalid("lesson: step or answers"));
+        }
+    }
+    for s in &d.review_answers {
+        check_id("answer", &s.problem_id)?;
+        check_time("answer", s.updated_at)?;
+        let print = s.design.is_empty()
+            || s.design.len() == 64 && s.design.bytes().all(|b| b.is_ascii_hexdigit());
+        // A question can name a card, whose id is the file's own: any short text.
+        let question =
+            (1..=256).contains(&s.question.len()) && !s.question.chars().any(char::is_control);
+        if !print || !question {
+            return Err(invalid("answer: design or question"));
         }
     }
     Ok(())
@@ -666,11 +684,42 @@ mod tests {
         assert_eq!((r2.added, r2.updated), (0, 0));
     }
 
+    /// A twist's id has a `~`: before 1.1 an export with one could not be read back.
+    #[tokio::test]
+    async fn a_twist_and_the_answers_to_a_reviewer_travel_too() {
+        use ka_store::ReviewAnswer as A;
+        let (da, db) = (temp_dir("xfer-twist-a"), temp_dir("xfer-twist-b"));
+        let a = app(&da).await;
+        a.user
+            .set_review_answer("pastebin~viral", &"a".repeat(64), "off:lb", Some(A::Risk))
+            .await
+            .unwrap();
+        a.user
+            .set_review_answer("pastebin", "", "ask:expired", Some(A::Read))
+            .await
+            .unwrap();
+        let path = da.join("progress.kbarch.json");
+        assert_eq!(a.export_to(&path).await.unwrap().review_answers, 2);
+        let b = app(&db).await;
+        let p = b.import_preview_from(&path).await.unwrap();
+        assert_eq!(p.counts.review_answers, 2);
+        b.import_apply(p.id).await.unwrap();
+        let got = b
+            .user
+            .review_answers("pastebin~viral", &"a".repeat(64))
+            .await
+            .unwrap();
+        assert_eq!(
+            (got[0].question.as_str(), got[0].answer),
+            ("off:lb", A::Risk)
+        );
+    }
+
     #[tokio::test]
     async fn older_exports_still_import() {
         let dir = temp_dir("xfer-older");
         let a = app(&dir).await;
-        for format in &IMPORT_FORMATS[..2] {
+        for format in &IMPORT_FORMATS[..3] {
             let mut v = file_with(
                 json!({"reads": [{"kind": "guide", "id": "cache", "at": 1_790_000_000_000_i64}]}),
             );
@@ -709,7 +758,7 @@ mod tests {
             ),
             (
                 "newer",
-                json!({"format": "katabox-arch-export/v4", "exported_at": 1, "app_version": "9", "data": {}}),
+                json!({"format": "katabox-arch-export/v5", "exported_at": 1, "app_version": "9", "data": {}}),
                 AppErrorCode::ImportNewerFormat,
             ),
             (
@@ -723,6 +772,20 @@ mod tests {
                 "lesson kind",
                 file_with(
                     json!({"learning": [{"kind": "sum", "id": "caching", "step": 0, "reached": 0, "done_at": null, "best": null, "updated_at": 1}]}),
+                ),
+                AppErrorCode::ImportInvalid,
+            ),
+            (
+                "answer",
+                file_with(
+                    json!({"review_answers": [{"problem_id": "p", "design": "", "question": "ask:x", "answer": "maybe", "updated_at": 1}]}),
+                ),
+                AppErrorCode::ImportInvalid,
+            ),
+            (
+                "answer design",
+                file_with(
+                    json!({"review_answers": [{"problem_id": "p", "design": "x", "question": "off:lb", "answer": "risk", "updated_at": 1}]}),
                 ),
                 AppErrorCode::ImportInvalid,
             ),

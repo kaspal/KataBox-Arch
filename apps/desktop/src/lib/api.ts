@@ -27,6 +27,9 @@ import {
   type BreakingPoint,
   type ChaosEvent,
   type ProblemBrief,
+  type AskList,
+  type LossReplay,
+  type ReviewAnswer,
   type ProblemSummary,
   type ComponentKind,
   type GuidePage,
@@ -145,6 +148,8 @@ export type RunOptions = {
   problem: ProblemTest | null;
   /** The traffic a lesson measured this design with (`caching/full`), instead of the preset. */
   lesson?: string | null;
+  /** ADR 0041: the problem's calm test without one part, instead of the preset. */
+  loss?: LossReplay | null;
   speed: number;
   chaos: ChaosEvent[];
   startS: number;
@@ -189,6 +194,7 @@ export const api = {
         preset: opts.preset,
         problem: opts.problem,
         lesson: opts.lesson ?? null,
+        loss: opts.loss ?? null,
         speed: opts.speed,
         chaos: opts.chaos,
         start_s: opts.startS,
@@ -365,6 +371,11 @@ export const api = {
   // The quiet check while editing (ADR 0039): null when there is nothing to say, or it was stopped.
   quietCheck: (design: Design, problemId: string | null): Promise<QuietCheck | null> => call(commands.quietCheck(design, problemId)),
   quietStop: (): Promise<unknown> => commands.quietStop(),
+  /** ADR 0041: what a reviewer would ask about a design. With `measure` its parts are switched off
+   * one by one first; null: nothing is asked here, or it was stopped. */
+  reviewAsks: (design: Design, problemId: string, measure: boolean): Promise<AskList | null> => call(commands.reviewAsks(design, problemId, measure)),
+  reviewAsksStop: (): Promise<unknown> => commands.reviewAsksStop(),
+  answerAsk: (design: Design, problemId: string, key: string, answer: ReviewAnswer | null): Promise<null> => call(commands.answerAsk(design, problemId, key, answer)),
   // L0 lesson recorder (debug builds only; release answers `dev_only`).
   lessonMeasure: (design: Design, run: StepRun, problem: string | null): Promise<StepMeasure> =>
     call(commands.lessonMeasure(design, run, problem)),

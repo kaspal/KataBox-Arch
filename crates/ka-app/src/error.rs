@@ -60,6 +60,8 @@ pub enum AppErrorCode {
     /// M8.5: the "half the cost" challenge opens once the problem is solved (or the problem
     /// has none).
     ChallengeLocked,
+    /// 1.1: what a reviewer would ask is answered once the problem is solved.
+    ReviewLocked,
     /// N4: a problem's twists open once the problem is solved.
     TwistLocked,
     /// N8: a story chapter opens once the previous chapter is solved.

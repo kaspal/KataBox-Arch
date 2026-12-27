@@ -104,6 +104,11 @@ fn seeds(version: i64) -> Vec<String> {
                  ('blueprint', 'link-shortener', 2, 3, NULL, NULL, 1700000038000)"
                 .into(),
         ],
+        14 => vec![
+            "INSERT INTO review_answers VALUES ('url-shortener', 'ab12', 'off:lb', 'risk', 1700000039000),
+                 ('url-shortener', '', 'ask:same-code', 'read', 1700000040000)"
+                .into(),
+        ],
         _ => vec![],
     }
 }
@@ -276,7 +281,7 @@ async fn upgrade_from_0_6_0_keeps_everything_and_adds_empty_ai_tables() {
 }
 
 /// The lessons (1.0.0): a user.db as 0.7.0 leaves it (v12, every table seeded, AI history too)
-/// upgrades to v13 with every row kept, a backup taken first, and nothing marked as read.
+/// upgrades with every row kept, a backup taken first, and nothing marked as read.
 #[tokio::test]
 async fn upgrade_from_0_7_0_keeps_everything_and_starts_with_no_lessons() {
     const V_0_7_0: usize = 12;
@@ -285,9 +290,28 @@ async fn upgrade_from_0_7_0_keeps_everything_and_starts_with_no_lessons() {
     let path = dir.join("user.db");
     real_shaped_db(&path, V_0_7_0).await;
     let db = UserDb::open(&path).await.unwrap();
-    assert_eq!(db.schema_version().await.unwrap(), 13);
+    assert_eq!(db.schema_version().await.unwrap(), MIGRATIONS.len() as i64);
     assert!(db.backup_path().is_some_and(|b| b.exists()));
     assert!(db.learning().await.unwrap().is_empty());
     assert_eq!(db.ai_interviews().await.unwrap().len(), 1);
+    db.close().await;
+}
+
+/// 1.1: a user.db as 1.0 leaves it (v13) upgrades with every row kept and no question answered.
+#[tokio::test]
+async fn upgrade_from_1_0_keeps_everything_and_has_no_answers() {
+    const V_1_0: usize = 13;
+    assert_upgrade_keeps("upgrade-1.0", V_1_0).await;
+    let path = temp_dir("upgrade-1.0-answers").join("user.db");
+    real_shaped_db(&path, V_1_0).await;
+    let db = UserDb::open(&path).await.unwrap();
+    assert!(db.backup_path().is_some_and(|b| b.exists()));
+    assert_eq!(db.learning().await.unwrap().len(), 3);
+    assert!(
+        db.review_answers("url-shortener", "ab12")
+            .await
+            .unwrap()
+            .is_empty()
+    );
     db.close().await;
 }

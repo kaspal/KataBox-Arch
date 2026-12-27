@@ -671,6 +671,36 @@ async quietStop() : Promise<void> {
     await TAURI_INVOKE("quiet_stop");
 },
 /**
+ * 1.1 (ADR 0041): what a reviewer would ask about `design` on a problem. With `measure`, its
+ * parts are switched off one by one first, which takes seconds. `None`: nothing is asked here,
+ * or a newer round (or `asks_stop`) took its place.
+ */
+async reviewAsks(design: Design, problemId: string, measure: boolean) : Promise<Result<AskList | null, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("review_asks", { design, problemId, measure }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Stop switching parts off (the results closed, or the design changed).
+ */
+async reviewAsksStop() : Promise<void> {
+    await TAURI_INVOKE("review_asks_stop");
+},
+/**
+ * Remember an answer to one of those questions; `None` opens it again.
+ */
+async answerAsk(design: Design, problemId: string, key: string, answer: ReviewAnswer | null) : Promise<Result<null, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("answer_ask", { design, problemId, key, answer }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * N5: the editor's drafts, newest first.
  */
 async authorList() : Promise<Result<DraftSummary[], AppError>> {
@@ -1884,6 +1914,10 @@ export type AppErrorCode =
  */
 "challenge_locked" | 
 /**
+ * 1.1: what a reviewer would ask is answered once the problem is solved.
+ */
+"review_locked" | 
+/**
  * N4: a problem's twists open once the problem is solved.
  */
 "twist_locked" | 
@@ -2004,6 +2038,50 @@ export type AppLink =
  * A lesson (a sample), by id.
  */
 { kind: "lesson"; id: string }
+export type AskAbout = 
+/**
+ * The design has this part once and does not survive losing it. `loss`: what was
+ * measured, only once the problem is solved.
+ */
+{ about: "switched_off"; part: string; loss: Loss | null } | 
+/**
+ * Clients reach several servers, and nothing in the design chooses one.
+ */
+{ about: "no_balancer"; servers: string[]; copies: number } | 
+/**
+ * A question of the problem.
+ */
+{ about: "problem"; en: AskText; es: AskText; pt: AskText; marks: AskMark[] }
+export type AskItem = { 
+/**
+ * What an answer is remembered under.
+ */
+key: string; about: AskAbout; answer: ReviewAnswer | null }
+export type AskList = { 
+/**
+ * The problem is solved: numbers and answers are here.
+ */
+solved: boolean; 
+/**
+ * The parts were switched off already; otherwise those questions are still to come.
+ */
+measured: boolean; 
+/**
+ * When a part goes away in these runs, in seconds.
+ */
+at_s: number; items: AskItem[] }
+/**
+ * A few words at one of the design's parts, shown with the answer.
+ */
+export type AskMark = { part: string; tone: AskTone; en: string; es: string; pt: string }
+/**
+ * A problem's question in one language. `answer`: only once the problem is solved.
+ */
+export type AskText = { ask: string; name: string; line: string; answer: string | null }
+/**
+ * How a label looks: fine, trouble, or a plain remark.
+ */
+export type AskTone = "good" | "bad" | "note"
 export type Assignment = { format: string; version: number; 
 /**
  * Chosen by the app when the teacher saves it (`<slug>-<millis>`); a hand-in names it.
@@ -2138,6 +2216,14 @@ stale_rate: number;
  * Windows simulated.
  */
 runs: number }
+/**
+ * The part that has the most extra work when another one is gone.
+ */
+export type Busier = { part: string; 
+/**
+ * Busy share after the loss, with everything running and without the part, 0..=1.
+ */
+before: number; after: number }
 /**
  * Where a calibrated default comes from (ADR 0005).
  */
@@ -3129,6 +3215,47 @@ export type Links = { parts: ComponentKind[]; lessons: string[]; practice: strin
  */
 katabox: KataboxLink[] }
 export type LookAt = { text: string; nodes?: string[] }
+/**
+ * What a run without the part measured.
+ */
+export type Loss = { 
+/**
+ * The card that is gone, or loses a copy.
+ */
+part: string; 
+/**
+ * How many copies the card stood for; 1: it exists once and the whole card is gone.
+ */
+copies: number; 
+/**
+ * The share of the requests that failed over the whole test, 0..=1.
+ */
+failed: number; 
+/**
+ * The share whose work in the background was never done because of the loss, 0..=1.
+ */
+undone: number; p95_ms: number; 
+/**
+ * p95 of the same test with everything running.
+ */
+calm_p95_ms: number; 
+/**
+ * Messages lost.
+ */
+lost: number; 
+/**
+ * Within what the problem allows (`may_fail`).
+ */
+survives: boolean; outcome: Outcome; 
+/**
+ * The part the loss makes much busier, if any.
+ */
+busier: Busier | null }
+/**
+ * Which loss a replay plays: the problem's calm test, without a part (or without one of its
+ * copies), or just the calm test.
+ */
+export type LossReplay = { problem_id: string; part: string | null }
 export type MappedService = { service: string; image: string | null; kind: ComponentKind; flavour: Flavour }
 /**
  * A design that was measured for a text, to open in the Sandbox. Built with the content.
@@ -3321,6 +3448,30 @@ export type OutageStory = { summary: OutageSummary; story: string; story_es: str
  * One row of the Replays list.
  */
 export type OutageSummary = { id: string; number: number; difficulty: Difficulty; title: string; title_es: string; summary: string; summary_es: string; kinds: ComponentKind[]; solved: boolean }
+/**
+ * What the loss does, in one word each; the sentence is the UI's.
+ */
+export type Outcome = 
+/**
+ * Requests go on failing until the part is back.
+ */
+"stops" | 
+/**
+ * Requests fail for a moment, then the others carry on.
+ */
+"hiccup" | 
+/**
+ * Users see nothing, and work in the background isn't done.
+ */
+"work_stops" | 
+/**
+ * Messages are gone.
+ */
+"loses" | 
+/**
+ * Nothing worth a question.
+ */
+"nothing"
 export type Pace = "slow" | "fast"
 /**
  * What applying a previewed pack would do.
@@ -3775,6 +3926,27 @@ export type ResolveTwist = {
  * `<problem>~<twist>`: open it like a problem.
  */
 id: string; title: string; title_es: string; title_pt: string | null }
+export type ReviewAnswer = 
+/**
+ * The answer to a problem's own question was opened.
+ */
+"read" | 
+/**
+ * "Add a second one", or "Add a load balancer".
+ */
+"add" | 
+/**
+ * "My hosting does this."
+ */
+"hosting" | 
+/**
+ * "I accept the risk."
+ */
+"risk" | 
+/**
+ * "I forgot it."
+ */
+"forgot"
 export type ReviewOut = { summary: string; strengths?: string[]; issues?: Issue[]; rubric: Rubric; tradeoffs?: string[]; followups: string[] }
 export type Role = "primary" | "replica" | "any"
 /**
@@ -4221,7 +4393,11 @@ problem: ProblemTest | null;
 /**
  * The traffic a lesson measured this design with (`caching/full`), instead of the preset.
  */
-lesson: string | null; speed: number; 
+lesson: string | null; 
+/**
+ * A problem's calm test without one part (ADR 0041), instead of the preset.
+ */
+loss: LossReplay | null; speed: number; 
 /**
  * Chaos the user injected (each at the moment it was injected).
  */
@@ -4422,7 +4598,11 @@ export type TransferCounts = { submissions: number; problems: number; drafts: nu
 /**
  * Lessons, practice and growing systems.
  */
-learning: number; settings: number }
+learning: number; 
+/**
+ * Answers to a reviewer's questions.
+ */
+review_answers: number; settings: number }
 /**
  * What travels on a wire.
  */

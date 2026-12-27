@@ -1417,6 +1417,7 @@ error_rate = 0.001
                 test_id: test.into(),
             }),
             lesson: None,
+            loss: None,
             speed: 1.0,
             chaos: Vec::new(),
             start_s: 3.0,

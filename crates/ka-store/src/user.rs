@@ -80,6 +80,10 @@ pub(crate) const MIGRATIONS: &[Migration] = &[
         version: 13,
         sql: include_str!("../migrations/0013_learning.sql"),
     },
+    Migration {
+        version: 14,
+        sql: include_str!("../migrations/0014_review_answers.sql"),
+    },
 ];
 
 /// A recently opened or saved `.kbarch` file.

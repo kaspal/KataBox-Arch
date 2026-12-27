@@ -15,6 +15,7 @@ import { localDay } from "@/lib/dates";
 import { describeError } from "@/lib/errors";
 import { contentLang, pick } from "@/lib/lang";
 import { queryKeys, refreshDaily, useProblemBrief } from "@/lib/queries";
+import { useAsk } from "@/solve/ask/askStore";
 import { ProblemContext } from "@/solve/problem/context";
 import { usePulse, useRunHistory } from "@/solve/problem/runHistory";
 import { simKey, useRun } from "@/solve/run/runStore";
@@ -147,11 +148,19 @@ export function ProblemPage() {
 
   const replay = (test: TestResult) => {
     setPlaying(test.id);
+    useAsk.getState().choose(null);
     const run = useRun.getState();
     run.setProblemTest({ problem_id: id, test_id: test.id });
     useEditor.getState().setSelection(test.bottleneck ? [test.bottleneck.node] : []);
     if (test.bottleneck) usePulse.getState().pulse(test.bottleneck.node);
     run.start(toDesign(useEditor.getState()), { startS: test.replay_at_s ?? 0 }).catch(report);
+  };
+  const playLoss = (part: string | null, startS: number) => {
+    setPlaying(null);
+    useEditor.getState().setSelection([]);
+    const run = useRun.getState();
+    run.setLoss({ problem_id: id, part });
+    run.start(toDesign(useEditor.getState()), { startS }).catch(report);
   };
   const close = () => {
     setOpen(false);
@@ -162,6 +171,7 @@ export function ProblemPage() {
   const edited = useEditor((s) => last !== null && simKey(toDesign(s)) !== last.key);
   useEffect(() => {
     if (!edited) return;
+    useRun.getState().setLoss(null);
     setOpen(false);
     setPlaying(null);
   }, [edited]);
@@ -194,7 +204,7 @@ export function ProblemPage() {
         brief: brief.data,
         submitting,
         submit: () => void submit(),
-        results: open && last ? { result: last.result, playing, replay, close } : null,
+        results: open && last ? { result: last.result, playing, replay, playLoss, close } : null,
         reopen: last && !open && !edited ? () => setOpen(true) : null,
       }}
     >

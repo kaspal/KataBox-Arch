@@ -2,16 +2,19 @@
 // test (hidden ones too, by name and numbers), what to try next, the score, the run before, and
 // the AI review (A9.2: an opinion beside the score, never part of it). Picking a test replays it
 // on the canvas. Every verdict colour comes with an icon and words.
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Check, Film, Lightbulb, RotateCcw, X } from "lucide-react";
 import type { TestResult } from "@/bindings";
 import { ReviewPanel } from "@/ai/ReviewPanel";
 import { Markdown } from "@/components/Markdown";
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { formatMs, percentileLabel } from "@/lib/format";
 import { contentLang, pickList } from "@/lib/lang";
 import { cn } from "@/lib/utils";
+import { AskPanel } from "@/solve/ask/AskPanel";
+import { useAsk, useAskAbout } from "@/solve/ask/askStore";
 import { CompareButton } from "@/solve/compare/CompareButton";
 import { webmType } from "@/solve/export/animation";
 import { openAnimation } from "@/solve/export/animationStore";
@@ -149,6 +152,11 @@ export function ResultsPanel({ results }: { results: Results }) {
   const testName = useTestName(), mode = useProblemMode();
   const { result, playing, replay } = results, j = result.judgement;
   const history = useRunHistory((s) => (mode ? (s.byProblem[mode.id] ?? NO_RUNS) : NO_RUNS));
+  const mayAsk = useAskAbout(mode?.id ?? null, result.submission_id), asks = useAsk((s) => (mayAsk ? s.list : null));
+  // The tests come first: the questions never open by themselves.
+  const [tab, setTab] = useState<"tests" | "ask">("tests"), asking = tab === "ask" && asks !== null;
+  useEffect(() => setTab("tests"), [result]);
+  const left = asks?.solved && asks.measured ? asks.items.filter((x) => x.answer === null).length : null;
   const passed = j.tests.filter((x) => x.verdict === "accepted").length;
   // New results are what the reader came for: the keyboard and the screen reader start here.
   const top = useRef<HTMLDivElement>(null);
@@ -175,7 +183,7 @@ export function ResultsPanel({ results }: { results: Results }) {
         <Ring passed={passed} total={j.tests.length} />
         <div className="min-w-0 space-y-1.5">
           <VerdictChip v={j.verdict} className="text-lg" />
-          <p className="leading-snug text-muted-foreground">{result.first_solve ? t("results.firstSolve") : t("results.summary", { passed, total: j.tests.length, cost: usd.format(j.cost_month) })}</p>
+          <p className="leading-snug text-muted-foreground">{asking && asks.solved && j.verdict === "accepted" ? t("ask.final") : result.first_solve ? t("results.firstSolve") : t("results.summary", { passed, total: j.tests.length, cost: usd.format(j.cost_month) })}</p>
         </div>
       </section>
       {j.lint.length > 0 && (
@@ -185,41 +193,57 @@ export function ResultsPanel({ results }: { results: Results }) {
           ))}
         </ul>
       )}
-      {j.tests.length > 0 && (
-        <section className="panel shrink-0 p-2.5" aria-labelledby="results-tests">
-          <h2 id="results-tests" className="px-3 pt-2.5 pb-1.5 text-[15px]">
-            {t("results.tests")}
-          </h2>
-          <ul className="space-y-1">
-            {j.tests.map((x) => (
-              <TestRow key={x.id} test={x} playing={playing === x.id} onReplay={() => replay(x)} onExport={canExport ? () => exportReplay(x) : undefined} />
-            ))}
-          </ul>
-        </section>
+      {(j.tests.length > 0 || asks) && (
+        <Tabs value={asking ? "ask" : "tests"} onValueChange={(v) => setTab(v as "tests" | "ask")} className="panel shrink-0 gap-2 p-2.5">
+          {asks ? (
+            <TabsList className="w-full" aria-label={t("ask.tabs")}>
+              <TabsTrigger value="tests">{t("results.tests")}</TabsTrigger>
+              <TabsTrigger value="ask" data-testid="ask-tab">
+                {left === null ? t("ask.tab") : t("ask.tabOpen", { count: left })}
+              </TabsTrigger>
+            </TabsList>
+          ) : (
+            <h2 className="px-3 pt-2.5 text-[15px]">{t("results.tests")}</h2>
+          )}
+          <TabsContent value="tests">
+            <ul className="space-y-1">
+              {j.tests.map((x) => (
+                <TestRow key={x.id} test={x} playing={playing === x.id} onReplay={() => replay(x)} onExport={canExport ? () => exportReplay(x) : undefined} />
+              ))}
+            </ul>
+          </TabsContent>
+          <TabsContent value="ask">
+            <AskPanel results={results} />
+          </TabsContent>
+        </Tabs>
       )}
-      <ResultsExtras accepted={j.verdict === "accepted"} />
-      <section className="panel shrink-0 space-y-3 p-5" data-testid="score">
-        <div className="flex items-baseline justify-between">
-          <h2 className="text-[15px]">{t("results.score")}</h2>
-          <span className="font-mono text-2xl font-bold tabular-nums">{j.score.total}</span>
-        </div>
-        <ScoreBar label={t("results.correctness")} value={j.score.correctness} max={70} />
-        <ScoreBar label={t("results.cost", { cost: usd.format(j.cost_month), ref: usd.format(j.ref_cost) })} value={j.score.cost} max={20} />
-        <ScoreBar label={t("results.latency")} value={j.score.latency} max={10} />
-        <p className="text-xs text-muted-foreground" data-testid="cost-note">
-          {t("results.costNote", { test: j.tests[0] ? testName(j.tests[0]) : "" })}
-        </p>
-        <p className="text-xs text-muted-foreground">{t("results.best", { score: result.best_score })}</p>
-        {mode?.brief.summary.challenge && j.verdict === "accepted" && (
-          <p className="text-xs" data-testid="challenge-vs-target">
-            {t("challenge.vsTarget")}: {usd.format(j.cost_month)} / {usd.format(mode.brief.summary.challenge.target_cost)}
-          </p>
-        )}
-      </section>
-      {history.length === 2 && mode && <RunCompare problemId={mode.id} previous={history[0]!} current={history[1]!} />}
-      <div className="panel shrink-0 p-5">
-        <ReviewPanel problemId={mode?.id ?? null} submissionId={result.submission_id} sandbox={false} />
-      </div>
+      {!asking && (
+        <>
+          <ResultsExtras accepted={j.verdict === "accepted"} />
+          <section className="panel shrink-0 space-y-3 p-5" data-testid="score">
+            <div className="flex items-baseline justify-between">
+              <h2 className="text-[15px]">{t("results.score")}</h2>
+              <span className="font-mono text-2xl font-bold tabular-nums">{j.score.total}</span>
+            </div>
+            <ScoreBar label={t("results.correctness")} value={j.score.correctness} max={70} />
+            <ScoreBar label={t("results.cost", { cost: usd.format(j.cost_month), ref: usd.format(j.ref_cost) })} value={j.score.cost} max={20} />
+            <ScoreBar label={t("results.latency")} value={j.score.latency} max={10} />
+            <p className="text-xs text-muted-foreground" data-testid="cost-note">
+              {t("results.costNote", { test: j.tests[0] ? testName(j.tests[0]) : "" })}
+            </p>
+            <p className="text-xs text-muted-foreground">{t("results.best", { score: result.best_score })}</p>
+            {mode?.brief.summary.challenge && j.verdict === "accepted" && (
+              <p className="text-xs" data-testid="challenge-vs-target">
+                {t("challenge.vsTarget")}: {usd.format(j.cost_month)} / {usd.format(mode.brief.summary.challenge.target_cost)}
+              </p>
+            )}
+          </section>
+          {history.length === 2 && mode && <RunCompare problemId={mode.id} previous={history[0]!} current={history[1]!} />}
+          <div className="panel shrink-0 p-5">
+            <ReviewPanel problemId={mode?.id ?? null} submissionId={result.submission_id} sandbox={false} />
+          </div>
+        </>
+      )}
     </aside>
   );
 }
