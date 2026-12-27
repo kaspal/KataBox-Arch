@@ -58,6 +58,13 @@ ignore = [
     # on Linux only, F6): merged into zbus 6 and no longer published apart; no known
     # vulnerability. Windows builds don't compile them. Review: 2027-03-01 (the plugin on zbus 6).
     { id = "RUSTSEC-2026-0370", reason = "zvariant merged into zbus 6; Linux-only via single-instance; no vulnerability; review 2027-03-01" },
+    # zbus 5.19 (via keyring's Secret Service store and tauri-plugin-single-instance, both Linux
+    # only): a D-Bus message with an unknown header field stops the connection. It can only
+    # block the key store or the single-instance signal on a Linux desktop until a restart; no
+    # data is exposed. Windows builds don't compile it, and Linux is not released yet. The fix
+    # is zbus 6.9, a major version both parents have to take. Review: 2027-03-01, and before the
+    # first Linux release.
+    { id = "RUSTSEC-2026-0724", reason = "Linux-only zbus 5; the fix is a major version its parents must take; review 2027-03-01 and before a Linux release" },
     { id = "RUSTSEC-2026-0371", reason = "zbus_names merged into zbus 6; Linux-only via single-instance; no vulnerability; review 2027-03-01" },
     { id = "RUSTSEC-2026-0372", reason = "zvariant_derive merged into zbus 6; Linux-only via single-instance; no vulnerability; review 2027-03-01" },
 ]
