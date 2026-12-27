@@ -232,6 +232,9 @@ struct Req {
     released: bool,
     /// S4: the batch card a task copy was sent to.
     runner: u32,
+    /// 1.1: the copy of the caller's card that held this request is gone (`LoseCopy`): the
+    /// request fails when its call ends.
+    caller_lost: bool,
     /// M8: the call in progress is a login; network time to add to the next send (a
     /// connection pooler on the way); mesh retries of the current call so far.
     call_login: bool,
@@ -385,6 +388,15 @@ struct NodeRt {
     login_at: u64,
     /// P0 `schema_change`: the share of this service's publishes that are incompatible.
     bad_schema: f64,
+    /// 1.1 `LoseCopy`: copies that are gone.
+    copies_lost: u32,
+    /// The share of what arrives that still goes to the lost copy, until health checks notice
+    /// it (or, for a coordination service, until `gone_until`: a new leader is elected).
+    gone_share: f64,
+    gone_checks: u8,
+    gone_until: u64,
+    /// Caches: the salt that picks the keys the lost node held.
+    gone_salt: u64,
 }
 
 #[derive(Debug, Clone, Default)]
@@ -562,6 +574,11 @@ pub struct Engine {
     residency_violations: f64,
     /// M8: the cardinality chaos multiplier on time series written.
     series_x: f64,
+    /// 1.1 `LoseCopy`: services (card, request, call) that ran on a copy that is gone. Their
+    /// slots are already free.
+    gone_work: BTreeSet<(u32, u32, u32)>,
+    /// 1.1: background work still unfinished when the run ended (`undone`).
+    undone: f64,
 }
 
 /// S1: one connection type's state: connections per holder, push backlog per holder,
@@ -574,6 +591,8 @@ struct ConnRt {
     slots: Vec<f64>,
     pending: f64,
     min_share: Vec<f64>,
+    /// 1.1 `LoseCopy`: how many copies of each holder this type has seen lost.
+    lost_seen: Vec<u32>,
 }
 
 /// S6: opening one file of a table in object storage (a GET and its metadata; model).
@@ -757,6 +776,7 @@ impl Engine {
                         slots: vec![0.0; CONN_SLOTS],
                         pending: 0.0,
                         min_share: vec![f64::INFINITY; nsec],
+                        lost_seen: vec![0; p.holders.len()],
                     })
                 })
                 .collect(),
@@ -791,6 +811,8 @@ impl Engine {
             rng_s5: Rng::stream(seed, "s5"),
             residency_violations: 0.0,
             series_x: 1.0,
+            gone_work: BTreeSet::new(),
+            undone: 0.0,
             caches: c
                 .nodes
                 .iter()
@@ -957,6 +979,7 @@ impl Engine {
             if q.seg == 0 && !q.cdc_pending {
                 continue;
             }
+            self.undone += w;
             let lat = end.saturating_sub(start) as f64;
             let m = &mut self.types[ty];
             m.completion.add(lat, w);
@@ -964,6 +987,12 @@ impl Engine {
                 m.measured.add(lat, w);
             }
         }
+    }
+
+    /// 1.1: how much background work (messages, weighted like every count) was still
+    /// unfinished when the run ended. Not part of the result: only the review reads it.
+    pub fn undone(&self) -> f64 {
+        self.undone
     }
 
     /// Record forward hops for the packet layer (live runs). Tracing never changes the run.
@@ -1117,7 +1146,9 @@ impl Engine {
                 call,
             } => {
                 self.reqs[r as usize].pending -= 1;
-                if self.reqs[r as usize].call_gen != call
+                if !self.gone_work.is_empty() && self.gone_work.remove(&(node, r, call)) {
+                    self.work_gone(r, call);
+                } else if self.reqs[r as usize].call_gen != call
                     && self.reqs[r as usize].phase != Phase::Call
                 {
                     // The work for an abandoned call finished: it was done and billed, but
@@ -1319,6 +1350,7 @@ impl Engine {
             started: u64::MAX,
             released: false,
             runner: NONE,
+            caller_lost: false,
             call_login: false,
             extra_us: 0,
             call_tries: 0,
@@ -1650,7 +1682,7 @@ impl Engine {
         let from = self.reqs[r as usize].from;
         let unreachable = self.cut(from, node);
         if self.reqs[r as usize].phase == Phase::BrokerIn {
-            if unreachable {
+            if unreachable || self.goes_to_lost_copy(r, node) {
                 self.publish_failed(r, node);
             } else {
                 self.broker_accept(r, node);
@@ -1681,6 +1713,17 @@ impl Engine {
                 Phase::Consumer => self.lease_lost(r),
                 Phase::Call => self.call_failed(r),
                 _ => self.fail(r),
+            }
+            return;
+        }
+        // 1.1: routing hasn't noticed yet that this copy is gone. (A consumer that is gone
+        // asks for no messages, so a reserved arrival always goes to a copy that lives.)
+        if !reserved && self.goes_to_lost_copy(r, node) {
+            self.mark(r, from, node, false);
+            if self.reqs[r as usize].phase == Phase::Call {
+                self.call_failed(r);
+            } else {
+                self.fail(r);
             }
             return;
         }
@@ -1758,7 +1801,7 @@ impl Engine {
             let ct = &self.c.types[q.ty as usize];
             let keys = (ct.def.key_space as f64).min(ct.rate * n.spec.window_us as f64 / 1e6);
             let state_gb = keys * n.spec.state_kb / (1024.0 * 1024.0);
-            if state_gb > n.spec.memory_gb * n.spec.instances {
+            if state_gb > n.spec.memory_gb * self.copies(node) {
                 median *= 4.0;
             }
         }
@@ -1819,7 +1862,7 @@ impl Engine {
                 if q.call_write {
                     median =
                         n.spec.servers / n.spec.instances.max(1.0) * 1000.0 / n.spec.points_per_s;
-                    let series = ty.series * self.series_x / n.spec.instances.max(1.0);
+                    let series = ty.series * self.series_x / self.copies(node).max(1.0);
                     if series > n.spec.series_limit {
                         median *= 4.0;
                     }
@@ -2203,6 +2246,7 @@ impl Engine {
             q.caller = node;
             q.caller_lane = lane;
             q.caller_held = true;
+            q.caller_lost = false;
             q.step = 0;
         } else {
             self.release(node, lane);
@@ -2545,6 +2589,9 @@ impl Engine {
     /// Anything else fails the request, as before M8.
     fn call_failed(&mut self, r: u32) {
         self.end_call(r, false);
+        if self.caller_gone(r) {
+            return;
+        }
         // S8d stale-if-error: the origin failed, but the cache still holds an expired copy.
         if std::mem::take(&mut self.reqs[r as usize].stale_copy) && !self.reqs[r as usize].dead {
             let w = self.c.weight;
@@ -2596,8 +2643,11 @@ impl Engine {
             Some(cl) => self.c.clusters[cl as usize].members.clone(),
             None => vec![node],
         };
-        let size = |m: u32| self.c.nodes[m as usize].spec.instances;
-        let total: f64 = members.iter().map(|&m| size(m)).sum();
+        let size = |m: u32| self.copies(m);
+        let total: f64 = members
+            .iter()
+            .map(|&m| self.c.nodes[m as usize].spec.instances)
+            .sum();
         let reach: f64 = members
             .iter()
             .filter(|&&m| !self.nodes[m as usize].down && !self.cut(caller, m))
@@ -2845,7 +2895,7 @@ impl Engine {
         if write && self.c.nodes[node as usize].kind == ComponentKind::Tsdb {
             // M8: past twice its series limit a time-series database refuses new series.
             let n = &self.c.nodes[node as usize].spec;
-            let series = self.c.types[ty].def.series * self.series_x / n.instances.max(1.0);
+            let series = self.c.types[ty].def.series * self.series_x / self.copies(node).max(1.0);
             if series > 2.0 * n.series_limit {
                 self.call_failed(r);
                 return;
@@ -2964,6 +3014,9 @@ impl Engine {
             self.fill(fc, ty, key);
             self.reqs[r as usize].fill_cache = NONE;
             self.wake_coalesced(r, fc, true, false);
+        }
+        if self.caller_gone(r) {
+            return;
         }
         let caller = self.reqs[r as usize].caller;
         if caller != NONE && self.nodes[caller as usize].down {
@@ -4164,6 +4217,12 @@ impl Engine {
         let mut targets = Vec::new();
         let mut for_s = None;
         match &ev {
+            C::LoseCopy { target, .. } => {
+                targets = self.resolve(target);
+                for &n in &targets {
+                    self.lose_copy(i, n);
+                }
+            }
             C::Kill {
                 target, for_s: f, ..
             } => {
@@ -4466,7 +4525,7 @@ impl Engine {
                     }
                 }
             }
-            C::Flush { .. } | C::Traffic { .. } | C::Scale { .. } => {}
+            C::Flush { .. } | C::Traffic { .. } | C::Scale { .. } | C::LoseCopy { .. } => {}
         }
     }
 
@@ -4530,6 +4589,19 @@ impl Engine {
                     spread(&mut rt, n, tick, client.reconnect_jitter_s);
                 }
             }
+            // 1.1: so does one copy of a holder, with its share of them.
+            for (h, &node) in plan.holders.iter().enumerate() {
+                let gone = self.nodes[node as usize].copies_lost;
+                if gone > rt.lost_seen[h] {
+                    let before = self.copies(node) + f64::from(gone - rt.lost_seen[h]);
+                    let share = f64::from(gone - rt.lost_seen[h]) / before;
+                    rt.lost_seen[h] = gone;
+                    let n = rt.conns[h] * share;
+                    rt.conns[h] -= n;
+                    rt.backlog[h] *= 1.0 - share;
+                    spread(&mut rt, n, tick, client.reconnect_jitter_s);
+                }
+            }
             let mult = self.traffic_mult(ti, now);
             let ramp = if def.ramp_s > 0.0 {
                 (now as f64 / 1e6 / def.ramp_s).min(1.0)
@@ -4574,7 +4646,7 @@ impl Engine {
                     if self.nodes[node as usize].down {
                         return 0.0;
                     }
-                    let inst = n.instances;
+                    let inst = self.copies(node);
                     let cap = (n.conn_capacity * inst - rt.conns[h]).max(0.0);
                     cap.min(n.accept_per_s * inst * dt)
                 })
@@ -4612,7 +4684,7 @@ impl Engine {
             // Pushes.
             for (h, &node) in plan.holders.iter().enumerate() {
                 let n = &c.nodes[node as usize].spec;
-                let rate = n.msgs_per_s * n.instances;
+                let rate = n.msgs_per_s * self.copies(node);
                 let inflow = rt.conns[h] * def.push_rps * mult * dt;
                 if inflow <= 0.0 || !rate.is_finite() && rt.backlog[h] == 0.0 {
                     if inflow > 0.0 {
@@ -4952,7 +5024,11 @@ impl Engine {
         let w = self.c.weight;
         self.types[ty as usize].requests += w;
         self.jobs[j as usize].running.entry(t).or_default().push(r);
-        self.push_req(self.now, Ev::Arrive { r, node }, r);
+        // 1.1: with every cluster down, the scheduler asks again each second. (Asking at once
+        // would go on for ever at the same moment.)
+        let nobody = runners.iter().all(|&n| self.nodes[n as usize].down);
+        let at = self.now + if nobody { 1_000_000 } else { 0 };
+        self.push_req(at, Ev::Arrive { r, node }, r);
     }
 
     /// S4: a task copy finished. The first copy of a task wins; the others stop. Near the
@@ -5036,49 +5112,53 @@ impl Engine {
         for &node in nodes {
             // H3: only the card's spot executors can be taken back.
             let share = share.clamp(0.0, 1.0) * self.c.nodes[node as usize].spec.spot_share;
-            let servers = self.nodes[node as usize].lane_servers;
-            let take = (f64::from(servers) * share).round() as u32;
-            self.nodes[node as usize].lane_servers = servers - take.min(servers);
-            self.spot_taken.push((chaos, node, take.min(servers)));
-            let checkpoint = self.c.nodes[node as usize].spec.checkpoint;
-            // The tasks in service on this card, in job then task order.
-            let mut running: Vec<(u16, u32, u32)> = Vec::new();
-            for (j, job) in self.jobs.iter().enumerate() {
-                for (&t, copies) in &job.running {
-                    for &r in copies {
-                        let q = &self.reqs[r as usize];
-                        if !q.dead
-                            && q.phase == Phase::Entry
-                            && q.started != u64::MAX
-                            && q.runner == node
-                        {
-                            running.push((j as u16, t, r));
-                        }
+            self.take_executors(chaos, node, share);
+        }
+    }
+
+    /// `share` of a batch card's executors stop; the tasks they ran start again.
+    fn take_executors(&mut self, chaos: u16, node: u32, share: f64) {
+        let servers = self.nodes[node as usize].lane_servers;
+        let take = (f64::from(servers) * share).round() as u32;
+        self.nodes[node as usize].lane_servers = servers - take.min(servers);
+        self.spot_taken.push((chaos, node, take.min(servers)));
+        let checkpoint = self.c.nodes[node as usize].spec.checkpoint;
+        // The tasks in service on this card, in job then task order.
+        let mut running: Vec<(u16, u32, u32)> = Vec::new();
+        for (j, job) in self.jobs.iter().enumerate() {
+            for (&t, copies) in &job.running {
+                for &r in copies {
+                    let q = &self.reqs[r as usize];
+                    if !q.dead
+                        && q.phase == Phase::Entry
+                        && q.started != u64::MAX
+                        && q.runner == node
+                    {
+                        running.push((j as u16, t, r));
                     }
                 }
             }
-            let kill = (running.len() as f64 * share).round() as usize;
-            for &(j, t, r) in running.iter().take(kill) {
-                let q = &self.reqs[r as usize];
-                let progress = (self.now.saturating_sub(q.started) as f64
-                    / q.task_us.max(1) as f64)
-                    .clamp(0.0, 1.0);
-                let size = self.jobs[j as usize].sizes[t as usize];
-                let left = if checkpoint {
-                    size * (1.0 - (progress * 10.0).floor() / 10.0)
-                } else {
-                    size
-                };
-                let q = &mut self.reqs[r as usize];
-                q.dead = true;
-                q.released = true;
-                self.set_busy(node, 0, -1);
-                if let Some(copies) = self.jobs[j as usize].running.get_mut(&t) {
-                    copies.retain(|&x| x != r);
-                }
-                self.tasks_retried += 1.0;
-                self.launch_task(j, t, left);
+        }
+        let kill = (running.len() as f64 * share).round() as usize;
+        for &(j, t, r) in running.iter().take(kill) {
+            let q = &self.reqs[r as usize];
+            let progress = (self.now.saturating_sub(q.started) as f64 / q.task_us.max(1) as f64)
+                .clamp(0.0, 1.0);
+            let size = self.jobs[j as usize].sizes[t as usize];
+            let left = if checkpoint {
+                size * (1.0 - (progress * 10.0).floor() / 10.0)
+            } else {
+                size
+            };
+            let q = &mut self.reqs[r as usize];
+            q.dead = true;
+            q.released = true;
+            self.set_busy(node, 0, -1);
+            if let Some(copies) = self.jobs[j as usize].running.get_mut(&t) {
+                copies.retain(|&x| x != r);
             }
+            self.tasks_retried += 1.0;
+            self.launch_task(j, t, left);
         }
     }
 
@@ -5275,6 +5355,206 @@ impl Engine {
         }
     }
 
+    /// 1.1: how many copies of a card work now. Without a lost copy: what the card says, as
+    /// ever (an autoscaled or hand-scaled card keeps its own count, `NodeRt::instances`).
+    fn copies(&self, n: u32) -> f64 {
+        let rt = &self.nodes[n as usize];
+        if rt.copies_lost > 0 {
+            rt.instances
+        } else {
+            self.c.nodes[n as usize].spec.instances
+        }
+    }
+
+    /// 1.1 `LoseCopy` (ADR 0041): one of the card's copies stops for good. What it had goes
+    /// with it: its share of the queue, of the work in service, and of the requests waiting for
+    /// a call. Nobody draws a random number: which requests those are comes from hashing their
+    /// place in the run, so a run without this event is the same as before it existed. The
+    /// other copies go on with their own capacity. A card with one copy dies whole.
+    fn lose_copy(&mut self, chaos: u16, n: u32) {
+        if self.nodes[n as usize].down {
+            return;
+        }
+        let kind = self.c.nodes[n as usize].kind;
+        let cache = self.caches[n as usize].is_some() && kind == ComponentKind::Cache;
+        let copies = if cache {
+            let now = self.caches[n as usize].as_ref().map_or(0, |c| c.nodes);
+            f64::from(if now == 0 {
+                self.c.nodes[n as usize].spec.cache_nodes
+            } else {
+                now
+            })
+        } else {
+            self.nodes[n as usize].instances.round()
+        };
+        if copies < 2.0 {
+            self.kill(n);
+            return;
+        }
+        let share = 1.0 / copies;
+        let salt = 2 * u64::from(chaos) + 1;
+        if kind == ComponentKind::Batch {
+            // A machine of a cluster: its tasks start again on the others, like after a spot
+            // interruption, whatever capacity it was.
+            self.count_lost_copy(n);
+            self.take_executors(chaos, n, share);
+            return;
+        }
+        if kind == ComponentKind::Streamproc {
+            // The whole job restarts from its last checkpoint, not only the lost copy's part.
+            let replay = std::mem::take(&mut self.nodes[n as usize].since_ckpt);
+            if !self.c.dedup_sinks[n as usize] {
+                self.duplicates += replay;
+            }
+        }
+        let had = |r: u32, key: u64, seq: u64| {
+            if cache {
+                Self::key_frac(key, salt) < share
+            } else {
+                Self::key_frac(seq ^ (u64::from(r) << 40), salt) < share
+            }
+        };
+        // In service there: it fails when it would have been done, as after a `kill`.
+        let mut served: Vec<(u64, u32, u16, u32)> = self
+            .heap
+            .iter()
+            .filter_map(|Reverse(s)| match s.ev {
+                Ev::SvcDone {
+                    r,
+                    node,
+                    lane,
+                    call,
+                } if node == n && had(r, self.reqs[r as usize].key, s.seq) => {
+                    Some((s.seq, r, lane, call))
+                }
+                _ => None,
+            })
+            .collect();
+        served.sort_unstable();
+        for (_, r, lane, call) in served {
+            self.set_busy(n, lane, -1);
+            self.gone_work.insert((n, r, call));
+        }
+        // Waiting there for a call: it fails when the call ends.
+        for r in 0..self.reqs.len() as u32 {
+            let q = &self.reqs[r as usize];
+            if q.caller_held && q.caller == n && had(r, q.key, q.arrived) {
+                let lane = q.caller_lane;
+                self.reqs[r as usize].caller_held = false;
+                self.reqs[r as usize].caller_lost = true;
+                self.set_busy(n, lane, -1);
+            }
+        }
+        // Queued there: gone now.
+        let mut queued = Vec::new();
+        for lane in 0..self.nodes[n as usize].lanes.len() {
+            let all = std::mem::take(&mut self.nodes[n as usize].lanes[lane].queue);
+            for r in all {
+                let q = &self.reqs[r as usize];
+                if had(r, q.key, q.arrived) {
+                    queued.push(r);
+                } else {
+                    self.nodes[n as usize].lanes[lane].queue.push_back(r);
+                }
+            }
+        }
+        // What is left can do its share of the work.
+        let sample = self.c.sample;
+        let spec = &self.c.nodes[n as usize].spec;
+        let left = if cache {
+            spec.servers * (copies - 1.0) / copies
+        } else {
+            spec.servers / spec.instances * (copies - 1.0)
+        } / f64::from(spec.lanes)
+            * sample;
+        let election = self.now + spec.election_us;
+        if !cache {
+            self.count_lost_copy(n);
+        }
+        let rt = &mut self.nodes[n as usize];
+        let eff = left.round().max(1.0);
+        rt.lane_servers = eff as u32;
+        rt.stretch = eff / left;
+        rt.gone_checks = 0;
+        rt.gone_salt = salt;
+        if kind == ComponentKind::Coord {
+            // The worst case: the copy that is gone was the leader. No answers until the
+            // others have chosen a new one.
+            rt.gone_share = 1.0;
+            rt.gone_until = election;
+        } else {
+            rt.gone_share = share;
+            rt.gone_until = u64::MAX;
+        }
+        for r in queued {
+            self.reqs[r as usize].pending -= 1;
+            if self.reqs[r as usize].dead {
+                self.maybe_free(r);
+            } else if self.reqs[r as usize].phase == Phase::Call {
+                self.call_failed(r);
+            } else {
+                self.fail(r);
+            }
+        }
+        for lane in 0..self.nodes[n as usize].lanes.len() as u16 {
+            self.fill_free_servers(n, lane);
+        }
+    }
+
+    /// One copy less, from now (a card that scales is billed by its copies over time).
+    fn count_lost_copy(&mut self, n: u32) {
+        let now = self.now;
+        let rt = &mut self.nodes[n as usize];
+        rt.inst_integral += rt.instances * now.saturating_sub(rt.inst_since) as f64;
+        rt.inst_since = now;
+        rt.instances = (rt.instances - 1.0).max(1.0);
+        rt.copies_lost += 1;
+    }
+
+    /// 1.1: does this arrival still go to a copy that is gone?
+    fn goes_to_lost_copy(&self, r: u32, node: u32) -> bool {
+        let rt = &self.nodes[node as usize];
+        if rt.gone_share <= 0.0 || self.now >= rt.gone_until {
+            return false;
+        }
+        let q = &self.reqs[r as usize];
+        let at = if self.c.nodes[node as usize].kind == ComponentKind::Cache {
+            Self::key_frac(q.key, rt.gone_salt)
+        } else {
+            Self::key_frac(self.seq ^ (u64::from(r) << 40), rt.gone_salt)
+        };
+        at < rt.gone_share
+    }
+
+    /// 1.1: a service that ran on a copy that is gone would have ended now. Its slot is free
+    /// already. A message comes back when its lease runs out; anything else fails.
+    fn work_gone(&mut self, r: u32, call: u32) {
+        let q = &self.reqs[r as usize];
+        if q.dead || (q.call_gen != call && q.phase != Phase::Call) {
+            self.maybe_free(r);
+            return;
+        }
+        match q.phase {
+            Phase::Consumer => self.lease_lost(r),
+            Phase::Call => self.call_failed(r),
+            _ => self.fail(r),
+        }
+    }
+
+    /// 1.1: the copy that was waiting for this call is gone: like a caller that died.
+    fn caller_gone(&mut self, r: u32) -> bool {
+        let q = &mut self.reqs[r as usize];
+        if q.dead || !std::mem::take(&mut q.caller_lost) {
+            return false;
+        }
+        if q.seg >= 1 {
+            self.lease_lost(r);
+        } else {
+            self.fail(r);
+        }
+        true
+    }
+
     /// A card comes back. A cache comes back empty, unless it is a member of a replicated
     /// cache cluster with a live member: then it resyncs that member's copy (a Redis replica's
     /// full sync), and keys expire as they would have.
@@ -5428,6 +5708,29 @@ impl Engine {
                 }
             } else {
                 rt.checks = 0;
+            }
+        }
+        // 1.1: and a lost copy leaves rotation the same way.
+        for n in 0..self.nodes.len() {
+            let rt = &mut self.nodes[n];
+            if rt.gone_share <= 0.0 {
+                continue;
+            }
+            rt.gone_checks += 1;
+            if rt.gone_checks < HEALTH_CHECKS
+                || (rt.gone_until != u64::MAX && self.now < rt.gone_until)
+            {
+                continue;
+            }
+            rt.gone_share = 0.0;
+            if self.c.nodes[n].kind == ComponentKind::Cache {
+                // The clients spread the keys over the nodes that are left.
+                let salt = self.nodes[n].gone_salt;
+                let nodes = match self.caches[n].as_ref().map_or(0, |c| c.nodes) {
+                    0 => self.c.nodes[n].spec.cache_nodes,
+                    k => k,
+                };
+                self.rehash_cache(n as u32, nodes.saturating_sub(1), salt);
             }
         }
     }

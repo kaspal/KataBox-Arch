@@ -595,6 +595,11 @@ pub enum ChaosEvent {
         x: f64,
         at: f64,
     },
+    /// 1.1: one copy of the selected card stops for good, the others go on (ADR 0041). `kill`
+    /// takes the whole card with all its copies; this is only for the review's own checks, so
+    /// it has no written form: no problem, pack or file can name it.
+    #[serde(skip)]
+    LoseCopy { target: Selector, at: f64 },
 }
 
 fn one() -> f64 {
@@ -620,6 +625,7 @@ impl ChaosEvent {
             | ChaosEvent::CacheNodes { at, .. }
             | ChaosEvent::SchemaChange { at, .. }
             | ChaosEvent::Scale { at, .. }
+            | ChaosEvent::LoseCopy { at, .. }
             | ChaosEvent::Cardinality { at, .. } => *at,
         }
     }
@@ -643,6 +649,7 @@ impl ChaosEvent {
             | ChaosEvent::CacheNodes { at, .. }
             | ChaosEvent::SchemaChange { at, .. }
             | ChaosEvent::Scale { at, .. }
+            | ChaosEvent::LoseCopy { at, .. }
             | ChaosEvent::Cardinality { at, .. } => at,
         }
     }
@@ -666,7 +673,9 @@ impl ChaosEvent {
             | ChaosEvent::CacheNodes { for_s, .. }
             | ChaosEvent::SchemaChange { for_s, .. }
             | ChaosEvent::Cardinality { for_s, .. } => Some(for_s),
-            ChaosEvent::Flush { .. } | ChaosEvent::Scale { .. } => None,
+            ChaosEvent::Flush { .. } | ChaosEvent::Scale { .. } | ChaosEvent::LoseCopy { .. } => {
+                None
+            }
         }
     }
 }
