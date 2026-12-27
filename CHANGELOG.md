@@ -6,6 +6,20 @@ All notable changes to KataBox Arch are recorded in this file. The format follow
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-27
+
+Corrected lessons. Nothing else about the app changes: the simulator, the judge, the scores, your data and the `.kbarch`
+format are the same as in 1.0.0.
+
+### Changed
+- **The lessons, the practice and the growing systems** are taken from KataBox Mobile again (commit 77504b3), with what
+  readers stumbled over corrected: numbers that did not add up, names that differed between text and picture, failures
+  that no picture showed, and Spanish wording. All 905 stored runs repeat.
+- "Systems with AI", "Data at work" and "Around the world" now come before "Whole designs", which puts them together.
+
+### Fixed
+- The shelf for failed messages showed three boxes whatever the text said. It shows one, or as many as the lesson says.
+
 ## [1.0.0] - 2026-12-26
 
 A new look and 80 lessons. Every design in the app is now one living picture, in Iso and in 2D, and the app teaches
