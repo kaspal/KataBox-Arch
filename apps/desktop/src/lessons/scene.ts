@@ -39,7 +39,8 @@ function build(st: SceneState, full: number, lang: LessonLang, t: TFunction, roo
     empty: p.mood === "empty",
     dim: p.mood === "faint",
     fresh: p.mood === "new",
-    waiting: p.items ?? (p.mood === "empty" ? 0 : undefined),
+    // A shelf for what failed shows one box, unless the story says how many lie there.
+    waiting: p.items ?? (p.mood === "empty" ? 0 : p.kind === "dlq" ? 1 : undefined),
     people: p.people ?? undefined,
     // A part that nobody can open is only a box of the picture: dark, it is closed and not down.
     ...(p.no_card && p.mood === "down" ? { closed: true } : {}),

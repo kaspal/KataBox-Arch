@@ -57,6 +57,10 @@ describe("scenes", () => {
     expect(travelsIn(lesson("retry-storm").get("pause")!)).toEqual(["request", "failed"]);
     expect([...lesson("the-whole-year").values()].flatMap((x) => x.tags!).map((x) => x.text)).toContain("in trouble");
   });
+  it("puts one box on a shelf for what failed, unless the story says how many", () => {
+    const on = (id: string, state: string, part: string) => lesson(id).get(state)!.parts.find((p) => p.id === part)!.waiting;
+    expect([on("poison-message", "shelf", "shelf"), on("poison-message", "late", "shelf"), on("missing-dlq", "aside", "dlq")]).toEqual([1, 1, 4]);
+  });
   it("lets a dead part send nothing, and does not call a closed box dead", () => {
     const auto = lesson("safe-releases").get("auto")!, clock = lesson("late-events").get("clock")!;
     expect(auto.streams!.map((s) => s.wire)).not.toContain("new-watch");
