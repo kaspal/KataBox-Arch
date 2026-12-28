@@ -1,0 +1,34 @@
+[[question]]
+id = "give-it-back"
+en = { ask = "A fan's hold has run out, and someone else holds the seat. Now the first fan presses \"Give the seat back\". What happens?", name = "Giving back a seat", line = "The first fan's page is still open and looks as it did ten minutes ago.", answer = "If the button simply deletes the hold, the second fan loses the seat in the middle of paying, and a third can click it. Delete a hold only when the id of this fan is in it. Comparing and deleting must be one step, a small script inside Redis, or the seat can change hands between the two. The first fan then reads that the hold was already over." }
+es = { ask = "La reserva de una fan caducó y otra persona tiene el asiento. Ahora la primera pulsa \"Devolver el asiento\". ¿Qué pasa?", name = "Devolver un asiento", line = "La página de la primera sigue abierta y se ve igual que hace diez minutos.", answer = "Si el botón simplemente borra la reserva, la segunda persona pierde el asiento en pleno pago, y una tercera puede pulsarlo. Borra una reserva solo cuando dentro esté el id de esta fan. Comparar y borrar tiene que ser un solo paso, un pequeño script dentro de Redis, o el asiento puede cambiar de manos entre los dos. La primera lee entonces que su reserva ya había terminado." }
+pt = { ask = "A reserva de uma fã venceu, e outra pessoa está com o assento. Agora a primeira aperta \"Devolver o assento\". O que acontece?", name = "Devolver um assento", line = "A página da primeira continua aberta e igual à de dez minutos atrás.", answer = "Se o botão simplesmente apaga a reserva, a segunda pessoa perde o assento no meio do pagamento, e uma terceira pode clicar nele. Apague uma reserva só quando o id desta fã estiver nela. Comparar e apagar precisa ser um passo só, um pequeno script dentro do Redis, ou o assento pode mudar de mãos entre os dois. A primeira lê então que a reserva dela já tinha acabado." }
+[[question.label]]
+kind = "cache"
+tone = "good"
+en = "compares, then deletes"
+es = "compara y luego borra"
+pt = "compara e depois apaga"
+[[question.label]]
+kind = "app"
+tone = "note"
+en = "sends the fan's id along"
+es = "envía el id de la fan"
+pt = "envia o id da fã"
+[[question]]
+id = "ten-seconds-left"
+en = { ask = "A fan presses \"Pay\" with ten seconds left on the hold, and the bank texts them a code to type in. Is the seat still theirs?", name = "Ten seconds left", line = "The bank takes its time and has never heard of your hold.", answer = "Not for long: the hold runs out while they type, and another fan can take the seat. At the click on \"Pay\", check that the hold is still theirs and make it a few minutes longer, both in one step and only once. Some payments will come back even later, so let the orders table refuse a second order for the same seat. That fan gets the money back and an apology." }
+es = { ask = "Una fan pulsa \"Pagar\" con diez segundos de reserva, y el banco le envía un código que debe escribir. ¿El asiento sigue siendo suyo?", name = "Quedan diez segundos", line = "El banco se toma su tiempo y no sabe nada de tu reserva.", answer = "No por mucho tiempo: la reserva caduca mientras escribe, y otra persona puede tomar el asiento. Al pulsar \"Pagar\", comprueba que la reserva sigue siendo suya y alárgala unos minutos, las dos cosas en un paso y una sola vez. Algún pago volverá aún más tarde, así que la tabla de pedidos debe rechazar un segundo pedido del mismo asiento. A esa fan le toca una devolución y una disculpa." }
+pt = { ask = "Uma fã aperta \"Pagar\" com dez segundos de reserva, e o banco manda um código para ela digitar. O assento ainda é dela?", name = "Faltam dez segundos", line = "O banco leva o tempo dele e nunca ouviu falar da sua reserva.", answer = "Não por muito tempo: a reserva vence enquanto ela digita, e outra pessoa pode pegar o assento. No clique em \"Pagar\", confira se a reserva ainda é dela e aumente-a em alguns minutos, as duas coisas em um passo e uma única vez. Algum pagamento vai voltar ainda mais tarde, então a tabela de pedidos deve recusar um segundo pedido do mesmo assento. Essa fã recebe o dinheiro de volta e um pedido de desculpas." }
+[[question.label]]
+kind = "cache"
+tone = "good"
+en = "longer while they pay"
+es = "más larga al pagar"
+pt = "mais longa ao pagar"
+[[question.label]]
+kind = "sql"
+tone = "good"
+en = "one order for each seat"
+es = "un pedido por asiento"
+pt = "um pedido por assento"

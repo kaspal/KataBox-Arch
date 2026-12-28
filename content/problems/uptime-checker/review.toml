@@ -1,0 +1,34 @@
+[[question]]
+id = "all-at-once"
+en = { ask = "What do you tell your customers when all 60,000 sites go down in the same minute?", name = "The whole internet is down", line = "The sites belong to different people, in different countries.", answer = "Nothing yet, because the thing they share is you: most likely your own connection broke. In every minute, let the checkers also call a few big addresses that are hardly ever down. When those fail too, store the minute as \"not known\" and wake your own team instead of 60,000 customers. If a site really was down in that minute, its owner hears about it later than promised." }
+es = { ask = "¿Qué les dices a tus clientes cuando los 60.000 sitios se caen en el mismo minuto?", name = "Se cayó todo internet", line = "Los sitios son de gente distinta, en países distintos.", answer = "Todavía nada, porque lo que tienen en común eres tú: lo más probable es que fallara tu propia conexión. Haz que los workers llamen también cada minuto a unas pocas direcciones grandes que casi nunca caen. Si esas fallan también, guarda el minuto como \"no se sabe\" y despierta a tu equipo en vez de a 60.000 clientes. Si un sitio sí estaba caído en ese minuto, su dueño lo sabrá más tarde de lo prometido." }
+pt = { ask = "O que você diz aos seus clientes quando os 60.000 sites caem no mesmo minuto?", name = "A internet inteira caiu", line = "Os sites são de pessoas diferentes, em países diferentes.", answer = "Nada por enquanto, porque o que eles têm em comum é você: o mais provável é que a sua própria conexão tenha falhado. Faça os workers chamarem também, a cada minuto, alguns endereços grandes que quase nunca caem. Se esses também falharem, guarde o minuto como \"não se sabe\" e acorde a sua equipe em vez de 60.000 clientes. Se um site caiu mesmo nesse minuto, o dono fica sabendo mais tarde que o prometido." }
+[[question.label]]
+kind = "worker"
+tone = "note"
+en = "may be cut off itself"
+es = "quizá esté sin conexión"
+pt = "pode estar sem conexão"
+[[question.label]]
+kind = "tsdb"
+tone = "good"
+en = "can store \"not known\""
+es = "guarda \"no se sabe\""
+pt = "guarda \"não se sabe\""
+[[question]]
+id = "quick-and-broken"
+en = { ask = "A shop's home page answers in 80 ms with the words \"Cannot connect to the database\". What does your check record?", name = "Quick, and broken", line = "It is the best time this shop has had all week.", answer = "\"Up\", as long as the page arrives with the usual code for success, and many error pages do. Let the customer name a few words that must be on the page, such as \"Add to basket\", and record \"down\" when they are missing. Your workers then have to read the page until they find those words, within the same 2 seconds. A redesign of the shop will cause a false alarm." }
+es = { ask = "La portada de una tienda responde en 80 ms con las palabras \"No se puede conectar a la base de datos\". ¿Qué registra tu comprobación?", name = "Rápida, pero rota", line = "Es el mejor tiempo de esta tienda en toda la semana.", answer = "\"Funciona\", siempre que la página llegue con el código normal de éxito, y muchas páginas de error lo hacen. Deja que el cliente indique unas palabras que deben estar en la página, como \"Añadir a la cesta\", y registra \"caída\" cuando falten. Tus workers tienen entonces que leer la página hasta encontrar esas palabras, dentro de los mismos 2 segundos. Un rediseño de la tienda causará una falsa alarma." }
+pt = { ask = "A página inicial de uma loja responde em 80 ms com as palavras \"Não foi possível conectar ao banco de dados\". O que a sua verificação registra?", name = "Rápida, mas quebrada", line = "É o melhor tempo desta loja na semana inteira.", answer = "\"No ar\", desde que a página chegue com o código normal de sucesso, e muitas páginas de erro chegam assim. Deixe o cliente indicar algumas palavras que devem estar na página, como \"Adicionar ao carrinho\", e registre \"fora do ar\" quando faltarem. Os seus workers precisam então ler a página até encontrar essas palavras, dentro dos mesmos 2 segundos. Um novo visual da loja vai causar um alarme falso." }
+[[question.label]]
+kind = "worker"
+tone = "good"
+en = "looks for a few words"
+es = "busca unas palabras"
+pt = "procura algumas palavras"
+[[question.label]]
+kind = "tsdb"
+tone = "bad"
+en = "shows a perfect day"
+es = "muestra un día perfecto"
+pt = "mostra um dia perfeito"

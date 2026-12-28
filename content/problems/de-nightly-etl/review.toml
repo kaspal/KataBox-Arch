@@ -1,0 +1,34 @@
+[[question]]
+id = "before-midnight"
+en = { ask = "What does the nightly export know about an order that was paid, changed and cancelled before midnight?", name = "A busy day for one order", line = "The data team wants to count the orders that were paid and then given up.", answer = "Only that it was cancelled. The app wrote each change over the last one, so nobody can count how many paid orders were given up later or how long that took. To make this possible, let the app add a line to a history table with every change, in the same transaction, and export that table too. It is one more small write for each update, and it knows nothing about the days before you began." }
+es = { ask = "¿Qué sabe la exportación nocturna de un pedido que se pagó, se cambió y se canceló antes de medianoche?", name = "Un día agitado para un pedido", line = "El equipo de datos quiere contar los pedidos que se pagaron y luego se abandonaron.", answer = "Solo que se canceló. La app escribió cada cambio encima del anterior, así que nadie puede contar cuántos pedidos pagados se abandonaron después ni cuánto tardaron. Para que se pueda, que la app añada una línea a una tabla de historial con cada cambio, en la misma transacción, y exporta también esa tabla. Es una escritura pequeña más por actualización, y no sabe nada de los días anteriores." }
+pt = { ask = "O que a exportação noturna sabe sobre um pedido que foi pago, alterado e cancelado antes da meia-noite?", name = "Um dia agitado para um pedido", line = "A equipe de dados quer contar os pedidos que foram pagos e depois abandonados.", answer = "Só que ele foi cancelado. O app gravou cada mudança em cima da anterior, então ninguém consegue contar quantos pedidos pagos foram abandonados depois nem quanto tempo levou. Para tornar isso possível, faça o app incluir uma linha em uma tabela de histórico a cada mudança, na mesma transação, e exporte essa tabela também. É mais uma gravação pequena por atualização, e ela nada sabe dos dias anteriores." }
+[[question.label]]
+kind = "sql"
+tone = "bad"
+en = "keeps the last state only"
+es = "solo el último estado"
+pt = "só o último estado"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "notes every change"
+es = "apunta cada cambio"
+pt = "anota cada mudança"
+[[question]]
+id = "lost-laptop"
+en = { ask = "An analyst leaves a laptop with last night's order files on a train. What does the finder learn about your customers?", name = "A laptop on the train", line = "The analysts count orders. They have no reason to write to a customer.", answer = "Whatever the export copied: if it takes whole rows, that can be names, home addresses and what each person bought. Let the export name the columns it copies, and leave out those that no report uses. The customer's number is enough to count who comes back, and the town is enough for a map. A new report may wait a day for its column, but one that the developers add next year does not slip into the files unseen." }
+es = { ask = "Un analista olvida en un tren un portátil con los archivos de pedidos de anoche. ¿Qué descubre de tus clientes quien lo encuentra?", name = "Un portátil en el tren", line = "Los analistas cuentan pedidos. No tienen por qué escribir a un cliente.", answer = "Todo lo que copió la exportación: si toma filas enteras, pueden ser nombres, direcciones y lo que compró cada persona. Haz que la exportación nombre las columnas que copia, y deja fuera las que ningún informe usa. El número de cliente basta para contar quién vuelve, y la ciudad basta para un mapa. Un informe nuevo quizá espere un día su columna, pero la que se añada en la tienda el año que viene no se cuela en los archivos." }
+pt = { ask = "Um analista esquece no trem um notebook com os arquivos de pedidos da última noite. O que quem o encontra descobre dos seus clientes?", name = "Um notebook no trem", line = "Os analistas contam pedidos. Não têm motivo para escrever a um cliente.", answer = "Tudo o que a exportação copiou: se ela leva linhas inteiras, podem ser nomes, endereços e o que cada pessoa comprou. Faça a exportação nomear as colunas que copia, e deixe de fora as que nenhum relatório usa. O número do cliente basta para contar quem volta, e a cidade basta para um mapa. Um relatório novo talvez espere um dia pela sua coluna, mas a que for criada na loja no ano que vem não entra nos arquivos sem ninguém ver." }
+[[question.label]]
+kind = "worker"
+tone = "good"
+en = "copies chosen columns"
+es = "copia columnas elegidas"
+pt = "copia colunas escolhidas"
+[[question.label]]
+kind = "sql"
+tone = "note"
+en = "names and addresses stay"
+es = "los nombres se quedan aquí"
+pt = "os nomes ficam aqui"

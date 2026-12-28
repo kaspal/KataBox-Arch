@@ -1,0 +1,34 @@
+[[question]]
+id = "nine-receipts"
+en = { ask = "What does the claim page show after a customer scans nine taxi and pharmacy receipts into a single PDF?", name = "Nine receipts in one scan", line = "Everything after the upload counts in files.", answer = "Probably one amount, and eight receipts have quietly disappeared. Ask the model for a list with one entry for each paper it finds, with its page number, and save one row per entry. The model writes more text for such a file, and it can still take two receipts on one page for one. So show the customer the list, and let them say what is missing." }
+es = { ask = "¿Qué muestra la página del siniestro cuando un cliente escanea nueve recibos de taxi y farmacia en un solo PDF?", name = "Nueve recibos en un escaneo", line = "Después de la subida, todo se cuenta por archivos.", answer = "Seguramente un solo importe, y ocho recibos han desaparecido sin ruido. Pide al modelo una lista con una entrada por cada papel que encuentre, con su número de página, y guarda una fila por entrada. Con un archivo así el modelo escribe más texto, y aun así puede tomar dos recibos de una página por uno. Por eso, enseña la lista al cliente y deja que diga qué falta." }
+pt = { ask = "O que a página do sinistro mostra depois que um cliente escaneia nove recibos de táxi e farmácia em um único PDF?", name = "Nove recibos em um escaneamento", line = "Depois do envio, tudo é contado por arquivo.", answer = "Provavelmente um só valor, e oito recibos sumiram em silêncio. Peça ao modelo uma lista com uma entrada para cada papel que ele encontrar, com o número da página, e salve uma linha por entrada. Com um arquivo assim o modelo escreve mais texto, e ainda pode confundir dois recibos da mesma página com um só. Por isso, mostre a lista ao cliente e deixe que ele diga o que falta." }
+[[question.label]]
+kind = "infer"
+tone = "good"
+en = "lists every paper"
+es = "enumera cada papel"
+pt = "lista cada papel"
+[[question.label]]
+kind = "sql"
+tone = "note"
+en = "one row for each paper"
+es = "una fila por papel"
+pt = "uma linha por papel"
+[[question]]
+id = "third-or-fourth"
+en = { ask = "A receipt from a trip abroad says 03/04/2026. On which day did the customer see the doctor?", name = "A visit to the doctor", line = "The text was read perfectly, every digit of it.", answer = "On 3 April or on 4 March, and the model picks one without telling you. Have it return the date exactly as printed, together with the country on the receipt, which often decides. If the country is missing, leave the field open and ask the customer. That claim takes longer, but a wrong date can put the visit outside the days the policy covers." }
+es = { ask = "Un recibo de un viaje al extranjero dice 03/04/2026. ¿Qué día fue el cliente al médico?", name = "Una visita al médico", line = "El texto se leyó perfectamente, cifra por cifra.", answer = "El 3 de abril o el 4 de marzo, y el modelo elige uno sin avisarte. Haz que devuelva la fecha tal como está impresa, junto con el país del recibo, que muchas veces lo aclara. Si falta el país, deja el campo abierto y pregunta al cliente. Ese siniestro tarda más, pero una fecha equivocada puede dejar la visita fuera de los días que cubre la póliza." }
+pt = { ask = "Um recibo de uma viagem ao exterior diz 03/04/2026. Em que dia o cliente foi ao médico?", name = "Uma consulta médica", line = "O texto foi lido perfeitamente, algarismo por algarismo.", answer = "Em 3 de abril ou em 4 de março, e o modelo escolhe um sem avisar. Faça com que ele devolva a data exatamente como está impressa, junto com o país do recibo, que muitas vezes resolve. Se faltar o país, deixe o campo em aberto e pergunte ao cliente. Esse sinistro demora mais, mas uma data errada pode deixar a consulta fora dos dias que a apólice cobre." }
+[[question.label]]
+kind = "infer"
+tone = "bad"
+en = "picks one silently"
+es = "elige sin avisar"
+pt = "escolhe sem avisar"
+[[question.label]]
+kind = "sql"
+tone = "good"
+en = "may hold an open field"
+es = "admite un campo abierto"
+pt = "aceita um campo em aberto"

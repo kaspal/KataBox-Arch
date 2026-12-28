@@ -1,0 +1,57 @@
+[[question]]
+id = "names-and-no-picture"
+en = { ask = "In one customer's office, people join every call, see the names and never a picture. What is different there?", name = "Names, but no picture", line = "At the busiest hour 120 people can be cut off, and your target is still met.", answer = "Most likely the office firewall: it lets web pages and your signalling through, and blocks the video, which takes another way. Those offices need a relay server that carries the call over the port that web pages use, which few firewalls close. It adds some delay and carries every byte of the video, so use it only where the direct way fails. To find such offices, count the connected people for each company and not only in total." }
+es = { ask = "En la oficina de un cliente, la gente entra en cada llamada, ve los nombres y nunca una imagen. ¿Qué tiene esa oficina de distinto?", name = "Nombres, pero sin imagen", line = "En la hora de más uso puede haber 120 personas sin vídeo, y tu objetivo se cumple.", answer = "Lo más probable es su cortafuegos: deja pasar las páginas web y tu señalización, y bloquea el vídeo, que va por otro camino. Esas oficinas necesitan un servidor intermedio que lleve la llamada por el puerto de las páginas web, que pocos cortafuegos cierran. Añade algo de retraso y carga con cada byte del vídeo, así que úsalo solo donde falla el camino directo. Para encontrarlas, cuenta los conectados de cada empresa y no solo el total." }
+pt = { ask = "No escritório de um cliente, as pessoas entram em cada chamada, veem os nomes e nunca uma imagem. O que há de diferente lá?", name = "Nomes, mas sem imagem", line = "Na hora de maior uso, 120 pessoas podem ficar sem vídeo, e a sua meta é cumprida.", answer = "O mais provável é o firewall: ele deixa passar as páginas web e a sua sinalização, e bloqueia o vídeo, que vai por outro caminho. Esses escritórios precisam de um servidor intermediário que leve a chamada pela porta das páginas web, que poucos firewalls fecham. Ele soma algum atraso e carrega cada byte do vídeo, então use-o só onde o caminho direto falha. Para achá-los, conte os conectados de cada empresa e não só o total." }
+[[question.label]]
+kind = "client"
+tone = "bad"
+en = "stuck behind a firewall"
+es = "tras un cortafuegos"
+pt = "atrás de um firewall"
+[[question.label]]
+kind = "media"
+tone = "note"
+en = "never hears from them"
+es = "no sabe nada de ellos"
+pt = "nem sabe que eles existem"
+[[question]]
+id = "next-candidate"
+en = { ask = "The next candidate opens the link to the job interview ten minutes early. What do they hear?", name = "Ten minutes early", line = "The link is the right one, and the candidate is invited.", answer = "What the panel says about the candidate before them, if everyone today got the same link. Let everyone who arrives wait until somebody inside lets them in, and only then hand out a pass for the video. The media server has to check that pass itself, because clients reach it directly and could go round your signalling service. Make it good for one person and the time of their interview: someone whose line drops can return, and an earlier candidate cannot." }
+es = { ask = "La siguiente candidata abre el enlace de la entrevista de trabajo diez minutos antes. ¿Qué oye?", name = "Diez minutos antes", line = "El enlace es el correcto, y la candidata está invitada.", answer = "Lo que el equipo opina del candidato anterior, si hoy todos recibieron el mismo enlace. Haz que quien llega espere hasta que alguien de dentro le abra, y entrega solo entonces un pase para el vídeo. El servidor de medios tiene que revisar ese pase él mismo, porque los clientes llegan a él sin pasar por tu señalización. Que valga para una persona y el tiempo de su entrevista: quien pierde la conexión puede volver, y un candidato anterior no." }
+pt = { ask = "A próxima candidata abre o link da entrevista de emprego dez minutos antes. O que ela ouve?", name = "Dez minutos antes", line = "O link é o certo, e a candidata foi convidada.", answer = "O que a banca acha do candidato anterior, se hoje todos receberam o mesmo link. Faça quem chega esperar até que alguém lá dentro abra a porta, e só então entregue um passe para o vídeo. O servidor de mídia precisa conferir esse passe ele mesmo, porque os clientes chegam a ele diretamente e poderiam pular o seu serviço de sinalização. Que ele valha para uma pessoa e o tempo da entrevista dela: quem perde a conexão pode voltar, e um candidato anterior não." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "hands out the pass"
+es = "entrega el pase"
+pt = "entrega o passe"
+[[question.label]]
+kind = "media"
+tone = "good"
+en = "checks the pass itself"
+es = "revisa el pase él mismo"
+pt = "confere o passe ele mesmo"
+[[question]]
+id = "really-muted"
+en = { ask = "Somebody presses mute, and the message to your signalling service gets lost. Is their microphone off?", name = "Is this thing off?", line = "The mute message and the voice travel on two different roads.", answer = "It is, provided the app stops sending sound first and tells the service afterwards. The message then only draws the crossed-out microphone for the others, and the app can repeat it until it arrives. In the other order, the room hears everything while the message is on its way. A host who mutes somebody else needs the media server to stop passing on that voice, because the other person's app may not obey." }
+es = { ask = "Alguien pulsa silenciar, y el mensaje a tu servicio de señalización se pierde. ¿Está apagado su micrófono?", name = "¿Esto está apagado?", line = "El mensaje de silencio y la voz viajan por dos caminos distintos.", answer = "Lo está, siempre que la app deje primero de enviar sonido y avise después al servicio. El mensaje solo dibuja entonces el micrófono tachado para los demás, y la app puede repetirlo hasta que llegue. En el otro orden, la sala lo oye todo mientras el mensaje va de camino. Si un anfitrión silencia a otra persona, es el servidor de medios quien debe dejar de pasar esa voz, porque la otra app quizá no obedezca." }
+pt = { ask = "Alguém aperta o mudo, e a mensagem para o seu serviço de sinalização se perde. O microfone está desligado?", name = "Isto está desligado?", line = "A mensagem do mudo e a voz viajam por dois caminhos diferentes.", answer = "Está, desde que o app pare primeiro de enviar som e avise o serviço depois. A mensagem então só desenha o microfone riscado para os outros, e o app pode repeti-la até ela chegar. Na outra ordem, a sala ouve tudo enquanto a mensagem está a caminho. Se um anfitrião silencia outra pessoa, é o servidor de mídia que deve parar de repassar essa voz, porque o outro app pode não obedecer." }
+[[question.label]]
+kind = "client"
+tone = "good"
+en = "stops the sound first"
+es = "corta primero el sonido"
+pt = "corta primeiro o som"
+[[question.label]]
+kind = "app"
+tone = "note"
+en = "only tells the others"
+es = "solo avisa a los demás"
+pt = "só avisa os outros"
+[[question.label]]
+kind = "media"
+tone = "note"
+en = "mutes for the host"
+es = "silencia para el anfitrión"
+pt = "silencia para o anfitrião"

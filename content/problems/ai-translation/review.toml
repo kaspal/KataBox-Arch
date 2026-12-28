@@ -1,0 +1,34 @@
+[[question]]
+id = "follow-or-wristwatch"
+en = { ask = "\"Watch\" is the button to follow a listing, and also the title a seller gave to an old wristwatch. What does a Spanish buyer read in each place?", name = "One word, two places", line = "A dictionary has both meanings, and both are right.", answer = "The same word in both: \"Seguir\" or \"Reloj\", whichever came out the first time. The model gets five letters and has to guess, and the cache then repeats that guess on every page. Send along where the text stands, such as \"button on a listing\", and make the place part of the cache key. A few texts are then translated more than once, which is cheaper than a button nobody understands." }
+es = { ask = "\"Watch\" es el botón para seguir un anuncio, y también el título que un vendedor puso a un reloj. ¿Qué lee un comprador español en cada sitio?", name = "Una palabra, dos sitios", line = "El diccionario trae los dos sentidos, y los dos son correctos.", answer = "La misma palabra en los dos: \"Seguir\" o \"Reloj\", la que saliera la primera vez. El modelo recibe cinco letras y tiene que adivinar, y la caché repite después esa apuesta en todas las páginas. Envía también dónde está el texto, por ejemplo \"botón de un anuncio\", y haz que el lugar forme parte de la clave de la caché. Algunos textos se traducirán más de una vez, y sale más barato que un botón que nadie entiende." }
+pt = { ask = "\"Watch\" é o botão para seguir um anúncio, e também o título que um vendedor deu a um relógio. O que um comprador espanhol lê em cada lugar?", name = "Uma palavra, dois lugares", line = "O dicionário traz os dois sentidos, e os dois estão certos.", answer = "A mesma palavra nos dois: \"Seguir\" ou \"Reloj\", a que tiver saído na primeira vez. O modelo recebe cinco letras e precisa adivinhar, e o cache depois repete esse palpite em todas as páginas. Envie também onde o texto fica, por exemplo \"botão de um anúncio\", e faça do lugar uma parte da chave do cache. Alguns textos serão traduzidos mais de uma vez, e isso custa menos que um botão que ninguém entende." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "says where the text stands"
+es = "dice dónde está el texto"
+pt = "diz onde o texto fica"
+[[question.label]]
+kind = "cache"
+tone = "bad"
+en = "keeps one meaning only"
+es = "guarda un solo sentido"
+pt = "guarda um só sentido"
+[[question]]
+id = "only-one-clock"
+en = { ask = "What chance does a buyer in Finland have at an old clock that exists only once?", name = "There is only one", line = "The seller publishes it in Italian at nine in the morning.", answer = "Not much, if the Finnish page opens only when the description is translated: buyers who read Italian see the clock hours earlier. Open the listing in all twelve languages at once, with the translated title, the original description and a note that the rest is on its way. This costs nothing extra, because a title is translated anyway when a page needs it. The photos and the price need no translation, and for many buyers they are enough." }
+es = { ask = "¿Qué posibilidades tiene un comprador en Finlandia de llevarse un reloj antiguo del que solo existe uno?", name = "Solo hay uno", line = "El vendedor lo publica en italiano a las nueve de la mañana.", answer = "Pocas, si la página en finés no se abre hasta que la descripción esté traducida: quien lee italiano ve el reloj horas antes. Abre el anuncio en los doce idiomas a la vez, con el título traducido, la descripción original y una nota de que el resto está en camino. No cuesta nada más, porque un título se traduce de todos modos cuando una página lo necesita. Las fotos y el precio no necesitan traducción, y a muchos compradores les bastan." }
+pt = { ask = "Que chance tem um comprador na Finlândia de conseguir um relógio antigo do qual só existe um?", name = "Só existe um", line = "O vendedor o publica em italiano às nove da manhã.", answer = "Pouca, se a página em finlandês só abre quando a descrição está traduzida: quem lê italiano vê o relógio horas antes. Abra o anúncio nos doze idiomas ao mesmo tempo, com o título traduzido, a descrição original e um aviso de que o resto está a caminho. Isso não custa nada a mais, porque um título é traduzido de qualquer forma quando uma página precisa dele. As fotos e o preço não precisam de tradução, e para muitos compradores eles bastam." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "opens in every language"
+es = "abre en todos los idiomas"
+pt = "abre em todos os idiomas"
+[[question.label]]
+id = "batch"
+tone = "note"
+en = "ready hours later"
+es = "listo horas después"
+pt = "pronto horas depois"

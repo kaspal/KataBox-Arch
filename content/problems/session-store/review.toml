@@ -1,0 +1,51 @@
+[[question]]
+id = "back-to-the-form"
+en = { ask = "Somebody signs in, and the very next page sends them back to the sign-in form. How can that be, with every machine healthy?", name = "Back to the sign-in form", line = "The session was saved, and the browser sent the right cookie.", answer = "The page asked the second copy of the store a moment before the new session got there, because Redis confirms a sign-in first and copies it afterwards. When a copy does not know a session, let the app server ask the primary before it shows the form. That second read is only needed for sessions that are very new, expired or invented. If the primary dies in that same moment, the user does have to sign in again." }
+es = { ask = "Alguien inicia sesión, y la página siguiente lo devuelve al formulario de acceso. ¿Cómo puede ser, si todas las máquinas están sanas?", name = "De vuelta al formulario", line = "La sesión se guardó, y el navegador envió la cookie correcta.", answer = "La página preguntó a la segunda copia del almacén un momento antes de que llegara la sesión nueva, porque Redis primero confirma y después copia. Si una copia no conoce una sesión, que el servidor pregunte al primario antes de mostrar el formulario. Esa segunda lectura solo hace falta con sesiones muy nuevas, caducadas o inventadas. Si el primario muere justo entonces, sí hay que iniciar sesión otra vez." }
+pt = { ask = "Alguém faz login, e a página seguinte o manda de volta ao formulário de acesso. Como pode, se todas as máquinas estão saudáveis?", name = "De volta ao formulário", line = "A sessão foi salva, e o navegador enviou o cookie certo.", answer = "A página perguntou à segunda cópia do armazenamento um instante antes de a sessão nova chegar, porque o Redis primeiro confirma e depois copia. Se uma cópia não conhece uma sessão, faça o servidor perguntar ao primário antes de mostrar o formulário. Essa segunda leitura só é necessária com sessões muito novas, vencidas ou inventadas. Se o primário morrer bem nessa hora, é preciso fazer login de novo." }
+[[question.label]]
+id = "redis_r"
+tone = "bad"
+en = "a moment behind"
+es = "va un momento por detrás"
+pt = "está um instante atrás"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "asks the primary as well"
+es = "pregunta al primario"
+pt = "pergunta ao primário"
+[[question]]
+id = "copied-cookie"
+en = { ask = "What does your site ask of a thief who has copied the session cookie from a customer's laptop?", name = "The copied cookie", line = "The cookie holds nothing but the id of the session.", answer = "Nothing at all: whoever sends that id is the customer, and even a new password changes nothing for a session that is already open. Ask for the password again just before the steps that hurt, such as a new email address or a payment, and note in the session when that was last done. The thief is then left with the ordinary pages, and only until the session ends." }
+es = { ask = "¿Qué le pide tu sitio a un ladrón que copió la cookie de sesión del portátil de una clienta?", name = "La cookie copiada", line = "La cookie no contiene más que el id de la sesión.", answer = "Nada en absoluto: quien envía ese id es la clienta, y ni una contraseña nueva cambia algo para una sesión ya abierta. Pide la contraseña otra vez justo antes de los pasos que hacen daño, como cambiar el correo o pagar, y apunta en la sesión cuándo se hizo por última vez. Al ladrón le quedan entonces las páginas normales, y solo hasta que la sesión termine." }
+pt = { ask = "O que o seu site pede a um ladrão que copiou o cookie de sessão do notebook de uma cliente?", name = "O cookie copiado", line = "O cookie não contém nada além do id da sessão.", answer = "Absolutamente nada: quem envia esse id é a cliente, e nem uma senha nova muda algo para uma sessão já aberta. Peça a senha de novo logo antes dos passos que causam dano, como trocar o email ou pagar, e anote na sessão quando isso foi feito pela última vez. Ao ladrão restam então as páginas comuns, e só até a sessão terminar." }
+[[question.label]]
+kind = "cache"
+tone = "bad"
+en = "trusts whoever has the id"
+es = "se fía de quien trae el id"
+pt = "confia em quem traz o id"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "asks again when it counts"
+es = "vuelve a preguntar"
+pt = "pergunta de novo"
+[[question]]
+id = "clock-starts-again"
+en = { ask = "What changes for your session store if every page load starts the session's time again?", name = "The clock starts again", line = "Nobody would be thrown out in the middle of a long form any more.", answer = "Every page load becomes a write as well, 18,000 more a second, and only the primary takes writes. While a dead primary is being replaced, pages would then fail too, and not only sign-ins. The idea is still good, so move the end only when it was last moved more than an hour ago, and show the page even if that write fails. Set an outer limit too, such as 30 days, because a stolen session that is used every day would never end." }
+es = { ask = "¿Qué cambia para tu almacén de sesiones si cada página que se carga vuelve a poner a cero el tiempo de la sesión?", name = "El reloj vuelve a empezar", line = "Ya no se expulsaría a nadie en mitad de un formulario largo.", answer = "Cada página se convierte también en una escritura, 18.000 más por segundo, y solo el primario acepta escrituras. Mientras se reemplaza un primario muerto, fallarían también las páginas, y no solo los accesos. La idea es buena, así que mueve el final solo si se movió hace más de una hora, y muestra la página aunque esa escritura falle. Pon también un límite máximo, por ejemplo 30 días, porque una sesión robada que se usa a diario no terminaría nunca." }
+pt = { ask = "O que muda para o seu armazenamento de sessões se cada página carregada recomeça a contar o tempo da sessão?", name = "O relógio recomeça", line = "Ninguém mais seria expulso no meio de um formulário longo.", answer = "Cada página vira também uma gravação, 18.000 a mais por segundo, e só o primário aceita gravações. Enquanto um primário morto é substituído, as páginas também falhariam, e não só os logins. A ideia é boa, então mova o fim só se ele foi movido há mais de uma hora, e mostre a página mesmo que essa gravação falhe. Defina também um limite máximo, por exemplo 30 dias, porque uma sessão roubada usada todo dia nunca terminaria." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "renews once an hour"
+es = "renueva una vez por hora"
+pt = "renova uma vez por hora"
+[[question.label]]
+id = "redis"
+tone = "note"
+en = "takes every write"
+es = "recibe cada escritura"
+pt = "recebe cada gravação"

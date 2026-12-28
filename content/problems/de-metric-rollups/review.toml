@@ -1,0 +1,34 @@
+[[question]]
+id = "customer-number"
+en = { ask = "What does it cost you when a developer adds the customer's number as a label to one metric?", name = "One little label", line = "The company has 50,000 customers.", answer = "Up to 50,000 series where there was one, and your rollups write a row a minute for each: 72 million a day if all of them are active. A metric is for questions about the whole, so let the job keep only the labels on a short agreed list and add up the points that differ in any other. The number of a single customer belongs in the logs. Someone will miss a label one day, so tell the team when you drop one." }
+es = { ask = "¿Cuánto te cuesta que un desarrollador añada el número de cliente como etiqueta a una métrica?", name = "Una pequeña etiqueta", line = "La empresa tiene 50.000 clientes.", answer = "Hasta 50.000 series donde había una, y tus resúmenes escriben una fila por minuto para cada una: 72 millones al día si todas están activas. Una métrica responde preguntas sobre el conjunto, así que haz que el proceso conserve solo las etiquetas de una lista corta y sume los puntos que se distinguen en las demás. El número de un cliente va en los logs. Algún día alguien echará en falta una etiqueta, así que avisa al equipo cuando descartes una." }
+pt = { ask = "Quanto custa quando um desenvolvedor coloca o número do cliente como rótulo em uma métrica?", name = "Um pequeno rótulo", line = "A empresa tem 50.000 clientes.", answer = "Até 50.000 séries onde havia uma, e os seus resumos gravam uma linha por minuto para cada uma: 72 milhões por dia se todas estiverem ativas. Uma métrica responde perguntas sobre o conjunto, então faça o processo manter só os rótulos de uma lista curta e somar os pontos que diferem nos outros. O número de um cliente fica nos logs. Um dia alguém vai sentir falta de um rótulo, então avise a equipe quando descartar um." }
+[[question.label]]
+kind = "streamproc"
+tone = "good"
+en = "drops unknown labels"
+es = "descarta las desconocidas"
+pt = "descarta os desconhecidos"
+[[question.label]]
+kind = "tsdb"
+tone = "bad"
+en = "50,000 series, not one"
+es = "50.000 series, no una"
+pt = "50.000 séries, não uma"
+[[question]]
+id = "minus-eight-million"
+en = { ask = "A server restarts, and its request counter falls from 8,000,000 to 0. What does the chart of requests per second draw?", name = "After the restart", line = "The server was back within a minute, and no user noticed.", answer = "A deep hole below zero, if the job simply subtracts the last total from the new one. This counter can only go up, so when it falls, the job should read it as a restart and count from zero. It has to remember each server's last total for that, and all batches of one server must pass through the same partition, in order." }
+es = { ask = "Un servidor se reinicia, y su contador de peticiones cae de 8.000.000 a 0. ¿Qué dibuja el gráfico de peticiones por segundo?", name = "Tras el reinicio", line = "El servidor volvió en menos de un minuto, y ningún usuario lo notó.", answer = "Un hoyo profundo por debajo de cero, si el proceso simplemente resta el último total del nuevo. Este contador solo puede subir, así que cuando cae, el proceso debe entender un reinicio y contar desde cero. Para eso tiene que recordar el último total de cada servidor, y todos los lotes de un servidor deben pasar por la misma partición, en orden." }
+pt = { ask = "Um servidor reinicia, e o contador de requisições cai de 8.000.000 para 0. O que o gráfico de requisições por segundo desenha?", name = "Depois do reinício", line = "O servidor voltou em menos de um minuto, e nenhum usuário notou.", answer = "Um buraco fundo abaixo de zero, se o processo simplesmente subtrai o último total do novo. Esse contador só pode subir, então, quando ele cai, o processo deve entender um reinício e contar a partir do zero. Para isso precisa lembrar o último total de cada servidor, e todos os lotes de um servidor devem passar pela mesma partição, em ordem." }
+[[question.label]]
+kind = "streamproc"
+tone = "good"
+en = "recognises a restart"
+es = "reconoce un reinicio"
+pt = "reconhece um reinício"
+[[question.label]]
+kind = "stream"
+tone = "note"
+en = "one server, one partition"
+es = "un servidor, una partición"
+pt = "um servidor, uma partição"

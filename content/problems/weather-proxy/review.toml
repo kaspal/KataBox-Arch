@@ -1,0 +1,34 @@
+[[question]]
+id = "exact-position"
+en = { ask = "A colleague wants to ask for the forecast at the phone's exact position instead of the city. What is the catch?", name = "The forecast for this street", line = "The provider sells that too, at the same price for each call.", answer = "Hardly any two requests are the same any more, not even from two phones on one café table. So almost all 20,000 a second go to the provider, which accepts 200. Round the position to a square on a grid before you look anything up. If a copy lives for 10 minutes, the limit allows 120,000 squares in use, so choose their size with that number in mind, and expect some to hold both sun and snow." }
+es = { ask = "Un colega quiere pedir el pronóstico para la posición exacta del teléfono en vez de la ciudad. ¿Dónde está la trampa?", name = "El pronóstico de esta calle", line = "El proveedor también vende eso, al mismo precio por llamada.", answer = "Ya casi no hay dos peticiones iguales, ni siquiera de dos teléfonos en la misma mesa. Casi todas las 20.000 por segundo van al proveedor, que acepta 200. Redondea la posición a un cuadro de una cuadrícula antes de buscar nada. Si una copia vive 10 minutos, el límite permite 120.000 cuadros en uso, así que elige su tamaño pensando en ese número, aunque en alguno haya sol y nieve a la vez." }
+pt = { ask = "Um colega quer pedir a previsão para a posição exata do celular em vez da cidade. Qual é o problema?", name = "A previsão para esta rua", line = "O provedor também vende isso, pelo mesmo preço por chamada.", answer = "Quase não há mais dois pedidos iguais, nem de dois celulares na mesma mesa. Quase todos os 20.000 por segundo vão ao provedor, que aceita 200. Arredonde a posição para um quadrado de uma grade antes de procurar qualquer coisa. Se uma cópia vive 10 minutos, o limite permite 120.000 quadrados em uso, então escolha o tamanho deles pensando nesse número, mesmo que em algum haja sol e neve ao mesmo tempo." }
+[[question.label]]
+kind = "cache"
+tone = "bad"
+en = "never asked twice"
+es = "nadie pide lo mismo"
+pt = "ninguém pede o mesmo"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "rounds the position"
+es = "redondea la posición"
+pt = "arredonda a posição"
+[[question]]
+id = "never-shown"
+en = { ask = "How many of the forecasts you pay for does nobody ever see?", name = "Paid for, never shown", line = "The provider counts a call when it arrives, whatever becomes of the answer.", answer = "About three in ten, if your app servers stop waiting after 200 ms as the reference does: the provider goes on working and bills the call. Stopping early is right for the user, who gets the older copy. But let the call itself run on in the background for up to a second, and save its answer for the next visitor. Those calls keep connections open for longer, but they cost no extra money: you have paid for them already." }
+es = { ask = "¿Cuántos de los pronósticos que pagas no llega a ver nadie?", name = "Pagados y nunca vistos", line = "El proveedor cuenta la llamada cuando llega, pase lo que pase con la respuesta.", answer = "Unos tres de cada diez, si tus servidores dejan de esperar a los 200 ms como en la referencia: el proveedor sigue trabajando y cobra la llamada. Parar pronto le conviene al usuario, que recibe la copia anterior. Pero deja que la llamada siga en segundo plano hasta un segundo, y guarda la respuesta para el siguiente. Esas llamadas ocupan conexiones más tiempo, pero no cuestan más dinero: ya las has pagado." }
+pt = { ask = "Quantas das previsões que você paga ninguém chega a ver?", name = "Pagas e nunca vistas", line = "O provedor conta a chamada quando ela chega, seja qual for o destino da resposta.", answer = "Umas três em cada dez, se os seus servidores param de esperar aos 200 ms como na referência: o provedor continua trabalhando e cobra a chamada. Parar cedo é bom para o usuário, que recebe a cópia anterior. Mas deixe a chamada seguir em segundo plano por até um segundo, e guarde a resposta para o próximo. Essas chamadas ocupam conexões por mais tempo, mas não custam mais dinheiro: você já pagou por elas." }
+[[question.label]]
+kind = "app"
+tone = "bad"
+en = "hangs up, pays anyway"
+es = "cuelga y paga igual"
+pt = "desliga e paga igual"
+[[question.label]]
+kind = "cache"
+tone = "good"
+en = "keeps the late answer"
+es = "guarda la que llega tarde"
+pt = "guarda a que chega tarde"
