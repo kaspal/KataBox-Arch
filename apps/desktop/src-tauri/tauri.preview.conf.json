@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "KataBox Arch Preview",
-  "version": "1.0.0-preview.2",
+  "version": "1.1.0-preview.1",
   "identifier": "dev.katabox.arch.preview",
   "mainBinaryName": "katabox-arch-preview",
   "app": {
