@@ -1,0 +1,34 @@
+[[question]]
+id = "the-quiet-turbine"
+en = { ask = "What do the engineers on call hear from your system when the sensor on a bad bearing breaks before the bearing does?", name = "The quiet turbine", line = "Every alert here begins with a score, and every score with a point.", answer = "Silence, which looks just like good health. Let a small job compare the list of 30,000 sensors with the last point stored for each one, and raise a different kind of alert after 30 seconds without a point, which is three missed ones. When a whole turbine loses its connection, send one alert and not 20. Links drop often out there, so this kind should not wake anybody at once." }
+es = { ask = "¿Qué oye de tu sistema quien está de guardia cuando el sensor de un rodamiento dañado se rompe antes que el rodamiento?", name = "La turbina callada", line = "Aquí toda alerta empieza con una puntuación, y toda puntuación, con un punto.", answer = "Silencio, que se parece mucho a la buena salud. Que un pequeño trabajo compare la lista de 30.000 sensores con el último punto guardado de cada uno y lance otro tipo de alerta tras 30 segundos sin puntos, que son tres perdidos. Si una turbina entera pierde la conexión, envía una alerta y no 20. Allí la conexión se corta a menudo, así que este tipo no debería despertar a nadie enseguida." }
+pt = { ask = "O que o seu sistema diz a quem está de plantão quando o sensor de um rolamento com defeito quebra antes do rolamento?", name = "A turbina calada", line = "Aqui todo alerta começa com uma pontuação, e toda pontuação, com um ponto.", answer = "Silêncio, que se parece muito com boa saúde. Faça uma pequena tarefa comparar a lista de 30.000 sensores com o último ponto gravado de cada um e soltar outro tipo de alerta após 30 segundos sem pontos, que são três perdidos. Se uma turbina inteira perde a conexão, mande um alerta e não 20. Lá a conexão cai com frequência, então esse tipo não deveria acordar ninguém na hora." }
+[[question.label]]
+kind = "tsdb"
+tone = "good"
+en = "knows each last point"
+es = "sabe el último punto"
+pt = "sabe o último ponto"
+[[question.label]]
+kind = "infer"
+tone = "bad"
+en = "no point, no score"
+es = "sin punto no puntúa"
+pt = "sem ponto, não pontua"
+[[question]]
+id = "three-nights-on-call"
+en = { ask = "After three nights on call, an engineer switches the alerts off. What did your system do to them?", name = "Three nights on call", line = "Every alert arrived within a second, just as the target asks.", answer = "It woke them for nothing, again and again. You score about 260 million points a day, so even one false alarm in a million points makes 260 a day. Show every alert on the screen at once, but let the phone ring only for a very high score, or when the next point, ten seconds later, agrees. A real fault with a middling score then wakes somebody those ten seconds later, so choose the limit together with the engineers." }
+es = { ask = "Tras tres noches de guardia, una ingeniera apaga las alertas. ¿Qué le hizo tu sistema?", name = "Tres noches de guardia", line = "Cada alerta llegó en menos de un segundo, como pide el objetivo.", answer = "La despertó para nada, una y otra vez. Puntúas unos 260 millones de puntos al día, así que una sola falsa alarma por cada millón ya son 260 al día. Muestra toda alerta en la pantalla al momento, pero que el teléfono suene solo con una puntuación muy alta, o cuando el siguiente punto, diez segundos después, la confirme. Un fallo real con puntuación media despierta entonces a alguien diez segundos más tarde, así que elige el límite con quienes hacen guardia." }
+pt = { ask = "Depois de três noites de plantão, uma engenheira desliga os alertas. O que o seu sistema fez com ela?", name = "Três noites de plantão", line = "Cada alerta chegou em menos de um segundo, como pede a meta.", answer = "Ela foi acordada à toa, várias e várias vezes. Você pontua uns 260 milhões de pontos por dia, então um só alarme falso a cada milhão já dá 260 por dia. Mostre todo alerta na tela na hora, mas só faça o telefone tocar com uma pontuação muito alta, ou quando o próximo ponto, dez segundos depois, confirmar. Um defeito real com pontuação média acorda alguém esses dez segundos mais tarde, então escolha o limite com quem faz o plantão." }
+[[question.label]]
+kind = "infer"
+tone = "note"
+en = "now and then it is wrong"
+es = "a veces se equivoca"
+pt = "às vezes erra"
+[[question.label]]
+kind = "worker"
+tone = "good"
+en = "rings on a second point"
+es = "suena al segundo punto"
+pt = "toca no segundo ponto"

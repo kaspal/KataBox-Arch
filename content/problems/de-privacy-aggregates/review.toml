@@ -1,0 +1,34 @@
+[[question]]
+id = "the-missing-town"
+en = { ask = "You leave out a town's figure because it had one ride that hour. The sum of all 150 cities is still there. Is the ride hidden?", name = "The missing town", line = "The privacy team has cleared every figure that is left.", answer = "Not from anyone who can subtract: the sum minus the other 149 is that one ride. Join the town with a neighbour that has plenty of rides even at night, before anything leaves the EU, and build the sum from such groups. Keep the same groups every hour: if they changed with the numbers, the change itself would point at the lone ride. The price is that nobody in the US sees this town on its own." }
+es = { ask = "Quitas la cifra de un pueblo porque tuvo un solo viaje en esa hora. La suma de las 150 ciudades sigue ahí. ¿Está oculto el viaje?", name = "El pueblo que falta", line = "El equipo de privacidad aprobó todas las cifras que quedan.", answer = "No para quien sepa restar: la suma menos las otras 149 es ese viaje. Une el pueblo con un vecino que tenga muchos viajes incluso de noche, antes de que nada salga de la UE, y haz la suma con esos grupos. Usa los mismos grupos cada hora: si cambiaran con las cifras, el cambio mismo señalaría el viaje solitario. El precio es que en Estados Unidos nadie ve este pueblo por separado." }
+pt = { ask = "Você tira o número de uma cidadezinha porque ela teve uma só corrida naquela hora. A soma das 150 cidades continua lá. A corrida está oculta?", name = "A cidade que falta", line = "A equipe de privacidade aprovou todos os números que ficaram.", answer = "Não para quem sabe subtrair: a soma menos as outras 149 é aquela corrida. Junte a cidadezinha com uma vizinha que tenha muitas corridas mesmo de noite, antes de qualquer coisa sair da UE, e faça a soma com esses grupos. Use os mesmos grupos toda hora: se mudassem com os números, a própria mudança apontaria a corrida solitária. O preço é que ninguém nos EUA vê essa cidade sozinha." }
+[[question.label]]
+kind = "batch"
+tone = "good"
+en = "joins small towns"
+es = "une los pueblos pequeños"
+pt = "junta cidades pequenas"
+[[question.label]]
+kind = "warehouse"
+tone = "bad"
+en = "sum minus 149 = one ride"
+es = "suma menos 149 = 1 viaje"
+pt = "soma menos 149 = 1 corrida"
+[[question]]
+id = "ride-from-the-garage"
+en = { ask = "A scooter ends its ride in an underground garage and sends the events two hours later. In which hour does the ride show up?", name = "The ride from the garage", line = "The figures for that hour are already on the group's dashboard.", answer = "Maybe in none: the job counted that hour before the ride was there. Let each run count the last few hours once more, by the time of the ride, and replace a city's old line instead of adding a new one. Counting three hours is about three times the work, so the job needs more machines to stay inside its 300 seconds. Warn the analysts that this morning's figures may still move a little." }
+es = { ask = "Un patinete termina su viaje en un garaje subterráneo y envía los eventos dos horas después. ¿En qué hora aparece el viaje?", name = "El viaje del garaje", line = "Las cifras de esa hora ya están en el panel del grupo.", answer = "Quizá en ninguna: el trabajo contó esa hora antes de que llegara el viaje. Que cada pasada cuente de nuevo las últimas horas, según la hora del viaje, y reemplace la línea de cada ciudad en vez de añadir otra. Contar tres horas es cerca del triple de trabajo, así que hacen falta más máquinas para no pasar de los 300 segundos. Avisa a los analistas de que las cifras de esta mañana aún pueden moverse un poco." }
+pt = { ask = "Um patinete termina a corrida em uma garagem subterrânea e manda os eventos duas horas depois. Em que hora a corrida aparece?", name = "A corrida da garagem", line = "Os números daquela hora já estão no painel do grupo.", answer = "Talvez em nenhuma: a tarefa contou aquela hora antes de a corrida chegar. Faça cada rodada contar de novo as últimas horas, pela hora da corrida, e substituir a linha de cada cidade em vez de somar outra. Contar três horas é cerca do triplo do trabalho, então são precisas mais máquinas para caber nos 300 segundos. Avise os analistas que os números desta manhã ainda podem mudar um pouco." }
+[[question.label]]
+kind = "batch"
+tone = "good"
+en = "counts old hours again"
+es = "recuenta horas pasadas"
+pt = "reconta horas passadas"
+[[question.label]]
+kind = "warehouse"
+tone = "note"
+en = "replace, do not add"
+es = "reemplazar, no añadir"
+pt = "substituir, não somar"

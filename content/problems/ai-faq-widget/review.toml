@@ -1,0 +1,34 @@
+[[question]]
+id = "essays-from-the-shoe-shop"
+en = { ask = "What do you do about a student who has found out that a shoe shop's chat bubble also writes school essays?", name = "Essays from the shoe shop", line = "The bubble asks for no login, and all the sites share your one model account.", answer = "Look at the question before the model does. If nothing in the shop's FAQ is close to it in meaning, the app server sends a fixed sentence with a contact link and spends no tokens on an answer. A rule in the prompt alone can be talked away. Now and then a real customer with an unusual question gets the fixed sentence too, so show the shop those questions: they are what its FAQ is missing." }
+es = { ask = "¿Qué haces con un estudiante que ha descubierto que el chat de una zapatería también escribe trabajos escolares?", name = "Redacciones de la zapatería", line = "El chat no pide inicio de sesión, y todos los sitios comparten tu única cuenta del modelo.", answer = "Mirar la pregunta antes que el modelo. Si nada en las FAQ de la tienda se le parece en significado, el servidor envía una frase fija con un enlace de contacto y no gasta tokens en responder. Una regla solo en el prompt se puede esquivar hablando. A veces un cliente real con una pregunta rara también recibirá la frase fija, así que enseña esas preguntas a la tienda: es lo que falta en sus FAQ." }
+pt = { ask = "O que você faz com um estudante que descobriu que o chat de uma loja de sapatos também escreve redações da escola?", name = "Redações da loja de sapatos", line = "O chat não pede login, e todos os sites dividem a sua única conta do modelo.", answer = "Olhar a pergunta antes do modelo. Se nada no FAQ da loja tem um significado próximo, o servidor manda uma frase fixa com um link de contato e não gasta tokens com a resposta. Uma regra só no prompt pode ser contornada com conversa. Às vezes um cliente de verdade com uma pergunta incomum também recebe a frase fixa, então mostre essas perguntas à loja: é o que falta no FAQ dela." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "is this about the shop?"
+es = "¿habla de la tienda?"
+pt = "é sobre a loja?"
+[[question.label]]
+kind = "infer"
+tone = "bad"
+en = "writes essays, too"
+es = "también hace redacciones"
+pt = "também faz redações"
+[[question]]
+id = "guest-on-a-thousand-pages"
+en = { ask = "How many shops stop selling when a bug in your new widget script blocks the \"Pay\" button on the page around it?", name = "A guest on a thousand pages", line = "The script runs inside pages that you did not write and never see.", answer = "Up to 1,000, as fast as the new file spreads. Every site has a file of its own, so there is no need to change them all together: begin with your own site, go on to ten customers, and do the rest over a few days. Until then you look after two versions. Practise the way back as well, because browsers and the CDN may hold on to the bad file for a while." }
+es = { ask = "¿Cuántas tiendas dejan de vender cuando un error en tu nuevo script del widget bloquea el botón \"Pagar\" de la página?", name = "Invitado en mil páginas", line = "El script corre dentro de páginas que tú no escribiste y nunca ves.", answer = "Hasta 1.000, tan rápido como se reparta el archivo nuevo. Cada sitio tiene su propio archivo, así que no hace falta cambiarlos todos juntos: empieza por tu propio sitio, sigue con diez clientes y haz el resto en unos días. Mientras tanto cuidas dos versiones. Ensaya también la vuelta atrás, porque los navegadores y la CDN pueden conservar un rato el archivo malo." }
+pt = { ask = "Quantas lojas param de vender quando um erro no seu novo script do widget trava o botão \"Pagar\" da página?", name = "Visita em mil páginas", line = "O script roda dentro de páginas que você não escreveu e nunca vê.", answer = "Até 1.000, tão rápido quanto o arquivo novo se espalhar. Cada site tem o próprio arquivo, então não é preciso trocar todos juntos: comece pelo seu próprio site, siga com dez clientes e faça o resto em alguns dias. Enquanto isso, você cuida de duas versões. Treine também a volta, porque os navegadores e a CDN podem segurar o arquivo ruim por um tempo." }
+[[question.label]]
+kind = "object"
+tone = "good"
+en = "one file for each site"
+es = "un archivo por sitio"
+pt = "um arquivo por site"
+[[question.label]]
+kind = "cdn"
+tone = "note"
+en = "may hold the bad file"
+es = "puede guardar el malo"
+pt = "pode guardar o ruim"

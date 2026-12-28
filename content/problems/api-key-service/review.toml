@@ -1,0 +1,34 @@
+[[question]]
+id = "invented-keys"
+en = { ask = "Which part of your design gets into trouble when a stranger sends 20,000 invented keys a second, each one different?", name = "Keys that never existed", line = "Each of these calls gets a correct answer: this key is not valid.", answer = "The database: a key that does not exist is in no cache, so each one becomes a query, and 20,000 a second is all that one database can do here. End every new key with a short signature that only your servers can make. The app server checks it and turns invented keys away without asking anyone. Keys from before have no signature, so the gap closes only when they are replaced." }
+es = { ask = "¿Qué pieza de tu diseño lo pasa mal cuando un extraño envía 20.000 claves inventadas por segundo, todas distintas?", name = "Claves que nunca existieron", line = "Cada una de estas llamadas recibe una respuesta correcta: la clave no es válida.", answer = "La base de datos: una clave que no existe no está en ninguna caché, así que cada una es una consulta, y 20.000 por segundo es todo lo que aguanta aquí una base. Termina cada clave nueva con una firma corta que solo tus servidores saben hacer. El servidor la revisa y rechaza las inventadas sin preguntar a nadie. Las claves de antes no la tienen, y el hueco se cierra solo al cambiarlas." }
+pt = { ask = "Qual peça do seu design sofre quando um estranho manda 20.000 chaves inventadas por segundo, todas diferentes?", name = "Chaves que nunca existiram", line = "Cada uma dessas chamadas recebe uma resposta correta: a chave não é válida.", answer = "O banco de dados: uma chave que não existe não está em nenhum cache, então cada uma vira uma consulta, e 20.000 por segundo é tudo o que um banco aguenta aqui. Termine cada chave nova com uma assinatura curta que só os seus servidores sabem fazer. O servidor confere e recusa as inventadas sem perguntar a ninguém. As chaves de antes não têm assinatura, e a brecha só fecha quando forem trocadas." }
+[[question.label]]
+kind = "cache"
+tone = "bad"
+en = "never has these keys"
+es = "nunca tiene estas claves"
+pt = "nunca tem essas chaves"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "checks the signature"
+es = "revisa la firma"
+pt = "confere a assinatura"
+[[question]]
+id = "read-me-my-key"
+en = { ask = "A customer has lost their API key and asks support to read it out to them. Should support be able to?", name = "Read me my key", line = "It is the customer's own key, and they have proved who they are.", answer = "No, and neither should you: store only a hash of the key and show the key itself once, on the day it is made. Support sees its name, its first characters and when it was last used. Keys are long and random, so a fast hash is enough, even at 15,000 checks a second. Losing a key then means making a new one, but a stolen copy of your database holds no key that works." }
+es = { ask = "Un cliente perdió su clave de API y pide a soporte que se la lea. ¿Debería poder hacerlo soporte?", name = "Léeme mi clave", line = "Es su propia clave, y ya demostró quién es.", answer = "No, y tú tampoco: guarda solo un hash de la clave y muéstrala una única vez, el día que se crea. Soporte ve su nombre, sus primeros caracteres y cuándo se usó por última vez. Las claves son largas y al azar, así que basta un hash rápido, incluso con 15.000 comprobaciones por segundo. Perder una clave obliga a crear otra, pero una copia robada de tu base no contiene ninguna que funcione." }
+pt = { ask = "Um cliente perdeu a chave de API e pede ao suporte que a leia para ele. O suporte deveria conseguir?", name = "Leia a minha chave", line = "A chave é dele, e ele já provou quem é.", answer = "Não, e você também não: guarde só um hash da chave e mostre a chave uma única vez, no dia em que ela é criada. O suporte vê o nome, os primeiros caracteres e quando foi usada pela última vez. As chaves são longas e aleatórias, então basta um hash rápido, mesmo com 15.000 verificações por segundo. Perder uma chave obriga a criar outra, mas uma cópia roubada do seu banco não contém nenhuma que funcione." }
+[[question.label]]
+kind = "sql"
+tone = "good"
+en = "holds hashes only"
+es = "guarda solo hashes"
+pt = "guarda só hashes"
+[[question.label]]
+kind = "cache"
+tone = "note"
+en = "hashes here as well"
+es = "aquí también hashes"
+pt = "hashes aqui também"

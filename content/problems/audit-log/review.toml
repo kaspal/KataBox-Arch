@@ -1,0 +1,51 @@
+[[question]]
+id = "never-sent"
+en = { ask = "How long until you notice that a product gave someone admin rights and crashed before it could tell you?", name = "The event that never left", line = "Your service keeps everything it receives.", answer = "Perhaps for ever: somebody has the rights, and no line says who gave them. The repair belongs in the product: it saves the change and the event in one database transaction, and a small sender passes the event on until you confirm it. The same event may then reach you twice, so the index stores it under its own id. Every product team must do this, so offer them a library." }
+es = { ask = "¿Cuánto tardas en notar que un producto dio permisos de administrador a alguien y se cayó antes de avisarte?", name = "El evento que nunca salió", line = "Tu servicio guarda todo lo que recibe.", answer = "Quizá no lo notes nunca: alguien tiene los permisos y ninguna línea dice quién se los dio. El arreglo va en el producto: guarda el cambio y el evento en una sola transacción, y un pequeño proceso envía el evento hasta que lo confirmas. Así puede llegarte dos veces, y por eso el índice lo guarda con su propio id. Todos los equipos tienen que hacerlo, así que ofréceles una librería." }
+pt = { ask = "Quanto tempo até você perceber que um produto deu direitos de administrador a alguém e caiu antes de avisar?", name = "O evento que nunca saiu", line = "Seu serviço guarda tudo o que recebe.", answer = "Talvez nunca perceba: alguém tem os direitos, e nenhuma linha diz quem os deu. O conserto fica no produto: ele salva a mudança e o evento em uma só transação, e um pequeno processo envia o evento até você confirmar. Assim ele pode chegar duas vezes, e por isso o índice o guarda com o próprio id. Todas as equipes precisam fazer isso, então ofereça uma biblioteca." }
+[[question.label]]
+kind = "client"
+tone = "bad"
+en = "crashed before sending"
+es = "se cayó antes de enviar"
+pt = "caiu antes de enviar"
+[[question.label]]
+kind = "search"
+tone = "note"
+en = "same id, stored once"
+es = "mismo id, una sola vez"
+pt = "mesmo id, uma só vez"
+[[question]]
+id = "curious-manager"
+en = { ask = "A manager uses your search to follow one employee through every hour of the day. Where is that written down?", name = "The curious manager", line = "The manager has a login and every right to search.", answer = "In no place at all, as long as only the products report events. Record each search as an event too: who searched, when, and for which person. At 60 searches a second that is about 3% more events, which your design hardly feels. It does not hold the manager back, so somebody outside that team has to read these lines from time to time." }
+es = { ask = "Alguien de gerencia usa tu búsqueda para seguir a una persona de su equipo hora a hora. ¿Dónde queda escrito?", name = "Curiosidad en gerencia", line = "Tiene su cuenta y todo el derecho a buscar.", answer = "En ninguna parte, mientras solo los productos envíen eventos. Registra también cada búsqueda como un evento: quién buscó, a quién y cuándo. Con 60 búsquedas por segundo es cerca de un 3% más de eventos, y tu diseño casi no lo nota. Esto no frena a quien busca, así que alguien de fuera de ese equipo tiene que leer esas líneas de vez en cuando." }
+pt = { ask = "Alguém da gerência usa a sua busca para seguir uma pessoa da equipe hora a hora. Onde isso fica escrito?", name = "Curiosidade na gerência", line = "A conta é válida, e o direito de buscar também.", answer = "Em lugar nenhum, enquanto só os produtos mandarem eventos. Registre também cada busca como um evento: quem buscou, por quem e quando. Com 60 buscas por segundo, são cerca de 3% a mais de eventos, e o seu design quase não sente. Isso não impede quem busca, então alguém de fora daquela equipe precisa ler essas linhas de vez em quando." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "records every search"
+es = "registra cada búsqueda"
+pt = "registra cada busca"
+[[question.label]]
+kind = "search"
+tone = "note"
+en = "answers without asking why"
+es = "responde sin preguntar"
+pt = "responde sem perguntar"
+[[question]]
+id = "the-eraser"
+en = { ask = "What will the audit trail say tomorrow if the person who runs your search cluster does something forbidden today?", name = "The one with the eraser", line = "When an event is deleted, the next search simply finds one result less.", answer = "Whatever that person wants, because those who repair an index can also delete from it. Let a second worker copy every event from the stream into storage that refuses to delete anything before a set date, in an account this person cannot enter. If the two ever differ, believe the copy. It means storing everything twice, and a regular comparison, or no one will look until it is too late." }
+es = { ask = "¿Qué dirá mañana el registro de auditoría si quien administra tu clúster de búsqueda hace hoy algo prohibido?", name = "Quien tiene la goma de borrar", line = "Cuando se borra un evento, la siguiente búsqueda solo encuentra un resultado menos.", answer = "Lo que esa persona quiera, porque quien repara un índice también puede borrar en él. Que un segundo worker copie cada evento del stream a un almacén que no deja borrar nada antes de una fecha, en una cuenta donde esa persona no entra. Si los dos no coinciden, cree a la copia. Supone guardarlo todo dos veces y compararlo con regularidad, o nadie mirará hasta que sea tarde." }
+pt = { ask = "O que a trilha de auditoria vai dizer amanhã se quem administra o seu cluster de busca fizer hoje algo proibido?", name = "Quem tem a borracha", line = "Quando um evento é apagado, a próxima busca só acha um resultado a menos.", answer = "O que essa pessoa quiser, porque quem conserta um índice também pode apagar nele. Faça um segundo worker copiar cada evento do stream para um armazenamento que não deixa apagar nada antes de uma data, em uma conta onde essa pessoa não entra. Se os dois não baterem, acredite na cópia. Isso exige guardar tudo duas vezes e comparar sempre, ou ninguém vai olhar até ser tarde." }
+[[question.label]]
+kind = "search"
+tone = "bad"
+en = "its admin can delete"
+es = "su admin puede borrar"
+pt = "o admin pode apagar"
+[[question.label]]
+kind = "stream"
+tone = "good"
+en = "feeds a second copy"
+es = "alimenta otra copia"
+pt = "alimenta outra cópia"

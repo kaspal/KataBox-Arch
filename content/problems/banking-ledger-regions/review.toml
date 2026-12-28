@@ -1,0 +1,28 @@
+[[question]]
+id = "one-zero-too-many"
+en = { ask = "How do you correct a clerk's 5,000 that should have been 500, in a ledger from which nothing may ever disappear?", name = "One zero too many", line = "The wrong posting is confirmed and counts like any other.", answer = "With two more postings, and without touching the first: one takes the 5,000 back, the other posts the 500. Both name the posting they correct, so an auditor can follow the story years later. The customer may have spent the money in the meantime. Then the account goes below zero, and what to do about that is a question for a person at the bank, not for the ledger." }
+es = { ask = "¿Cómo corriges los 5.000 que una sucursal registró en vez de 500, en un libro mayor del que nada puede desaparecer?", name = "Un cero de más", line = "El apunte equivocado está confirmado y cuenta como cualquier otro.", answer = "Con dos apuntes más y sin tocar el primero: uno retira los 5.000 y el otro registra los 500. Los dos dicen qué apunte corrigen, y así un auditor puede seguir la historia años después. Mientras tanto, quizá el cliente ya gastó el dinero. Entonces la cuenta queda por debajo de cero, y qué hacer con eso lo decide una persona del banco, no el libro mayor." }
+pt = { ask = "Como você corrige os 5.000 que uma agência lançou em vez de 500, em um livro-razão do qual nada pode sumir?", name = "Um zero a mais", line = "O lançamento errado está confirmado e vale como qualquer outro.", answer = "Com mais dois lançamentos e sem mexer no primeiro: um retira os 5.000 e o outro lança os 500. Os dois dizem qual lançamento corrigem, e assim um auditor consegue seguir a história anos depois. Nesse meio-tempo, o cliente pode ter gastado o dinheiro. Aí a conta fica abaixo de zero, e o que fazer com isso quem decide é uma pessoa do banco, não o livro-razão." }
+[[question.label]]
+id = "db-a"
+tone = "good"
+en = "adds lines, edits none"
+es = "añade líneas, no edita"
+pt = "soma linhas, não edita"
+[[question]]
+id = "a-gift-for-a-friend"
+en = { ask = "An engineer with access to the database adds 1,000 to a friend's account. Which of your copies objects?", name = "A gift for a friend", line = "The change is saved as safely as every honest posting.", answer = "Not one: copies protect a posting from a fire, and they copy a theft just as well. Let every posting take from one account what it gives to another, so that all accounts together, the bank's own included, add up to zero. A nightly job that the engineer cannot change checks that sum. A careful thief takes the money from someone's account, and then only its owner can notice." }
+es = { ask = "Alguien del equipo técnico con acceso a la base suma 1.000 a la cuenta de un amigo. ¿Cuál de tus copias protesta?", name = "Un regalo para un amigo", line = "El cambio se guarda con la misma seguridad que un apunte honesto.", answer = "Ni una: las copias protegen un apunte de un incendio, y copian igual de bien un robo. Que cada apunte quite de una cuenta lo que da a otra, y así todas juntas, también las del propio banco, suman cero. Un trabajo nocturno que esa persona no puede cambiar revisa la suma. Si roba con cuidado, quita el dinero de la cuenta de alguien, y entonces solo su titular puede notarlo." }
+pt = { ask = "Alguém da equipe técnica com acesso ao banco de dados soma 1.000 à conta de um amigo. Qual das suas cópias reclama?", name = "Um presente para um amigo", line = "A mudança é salva com a mesma segurança de um lançamento honesto.", answer = "Nem uma: as cópias protegem um lançamento de um incêndio, e copiam um roubo tão bem quanto. Faça cada lançamento tirar de uma conta o que dá a outra, e assim todas juntas, também as do próprio banco, somam zero. Uma tarefa noturna que essa pessoa não pode mudar confere a soma. Quem rouba com cuidado tira o dinheiro da conta de alguém, e aí só o titular pode notar." }
+[[question.label]]
+id = "db-a"
+tone = "bad"
+en = "takes the false line"
+es = "acepta la línea falsa"
+pt = "aceita a linha falsa"
+[[question.label]]
+id = "db-b"
+tone = "note"
+en = "copies it faithfully"
+es = "la copia fielmente"
+pt = "copia fielmente"

@@ -1,0 +1,34 @@
+[[question]]
+id = "phones-from-next-year"
+en = { ask = "What can a few phones whose clock is a year ahead do to everybody else's numbers?", name = "Phones from next year", line = "An event counts in the window of the time that is written on it.", answer = "Spoil them for good: the processor takes the newest event time it has seen for the present, and never goes back. Once such events have come through every partition, it closes today's windows and drops honest events as late. Let the phone also send what its clock says at sending, so that the app server can compare it with its own clock and move the event by the difference. A time that still lies ahead becomes the time of arrival." }
+es = { ask = "¿Qué pueden hacer unos pocos teléfonos con el reloj un año adelantado a los números de los demás?", name = "Teléfonos del año que viene", line = "Un evento cuenta en la ventana de la hora que lleva escrita.", answer = "Estropearlos del todo: el procesador toma por presente la hora más nueva que ha visto, y nunca vuelve atrás. Cuando esos eventos han pasado por todas las particiones, cierra las ventanas de hoy y descarta por tardíos los eventos honestos. Que el teléfono envíe también qué hora marca su reloj al enviar, y que el servidor la compare con la suya y mueva el evento esa diferencia. Una hora que siga en el futuro pasa a ser la de llegada." }
+pt = { ask = "O que alguns poucos celulares com o relógio um ano adiantado podem fazer com os números dos outros?", name = "Celulares do ano que vem", line = "Um evento conta na janela da hora que está escrita nele.", answer = "Estragá-los de vez: o processador toma por presente a hora mais nova que já viu, e nunca volta atrás. Quando esses eventos passam por todas as partições, ele fecha as janelas de hoje e descarta eventos honestos como atrasados. Faça o celular mandar também a hora que o relógio dele marca no envio, e o servidor comparar com a própria hora e deslocar o evento pela diferença. Uma hora que ainda fique no futuro vira a hora de chegada." }
+[[question.label]]
+kind = "streamproc"
+tone = "bad"
+en = "thinks it is next year"
+es = "cree que ya es otro año"
+pt = "acha que já é outro ano"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "corrects the phone's clock"
+es = "corrige la hora"
+pt = "corrige a hora"
+[[question]]
+id = "a-zero-at-two"
+en = { ask = "At two o'clock the web purchases on the dashboard drop to zero. Is the shop broken, or only the counting?", name = "A zero at two o'clock", line = "A new version of the web app went out at five to two.", answer = "This dashboard cannot tell you, because the app itself reports what it sells: one that forgets to report looks like a shop without customers. Draw a second line beside it, counted where the orders are saved. If both fall, nobody can buy; if only the first one falls, the new version broke the counting. The two never match exactly, since some browsers are closed before they report." }
+es = { ask = "A las dos, las compras web del panel caen a cero. ¿Está rota la tienda o solo la cuenta?", name = "Un cero a las dos", line = "A las dos menos cinco salió una versión nueva de la app web.", answer = "Este panel no puede decírtelo, porque es la propia app la que informa de lo que vende: una que olvida informar parece una tienda sin clientes. Dibuja al lado una segunda línea, contada donde se guardan los pedidos. Si caen las dos, nadie puede comprar; si solo cae la primera, la versión nueva rompió la cuenta. Nunca coinciden del todo, porque algunos navegadores se cierran antes de informar." }
+pt = { ask = "Às duas horas, as compras pela web no painel caem a zero. A loja quebrou, ou só a contagem?", name = "Um zero às duas horas", line = "Cinco minutos antes das duas saiu uma versão nova do app web.", answer = "Este painel não sabe dizer, porque é o próprio app que informa o que vende: um que esquece de informar parece uma loja sem clientes. Desenhe ao lado uma segunda linha, contada onde os pedidos são salvos. Se as duas caem, ninguém consegue comprar; se só a primeira cai, a versão nova quebrou a contagem. As duas nunca batem exatamente, porque alguns navegadores são fechados antes de informar." }
+[[question.label]]
+kind = "client"
+tone = "bad"
+en = "may forget to report"
+es = "puede olvidar informar"
+pt = "pode esquecer de informar"
+[[question.label]]
+kind = "tsdb"
+tone = "note"
+en = "zero in both cases"
+es = "cero en los dos casos"
+pt = "zero nos dois casos"

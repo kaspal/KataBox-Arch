@@ -1,0 +1,28 @@
+[[question]]
+id = "support-sees-the-button"
+en = { ask = "A customer calls: \"The pay button is gone.\" Support opens the same page and sees the button. What is support missing?", name = "Same page, different button", line = "Both of them are describing exactly what is on their screen.", answer = "The customer's variants. They come from a hash of the user's id, so a support tool can ask your service with that id, list the experiments this customer is in, and open the page the same way. That holds for now, not for yesterday: the rules may have changed since the call. So show the customer's last logged exposures beside it, even if they are some minutes old." }
+es = { ask = "Un cliente llama: \"No está el botón de pagar\". Soporte abre la misma página y ve el botón. ¿Qué le falta a soporte?", name = "Misma página, otro botón", line = "Los dos describen exactamente lo que hay en su pantalla.", answer = "Las variantes del cliente. Salen de un hash del id del usuario, así que una herramienta de soporte puede preguntar a tu servicio con ese id, ver en qué experimentos está y abrir la página igual que él. Eso vale para ahora, no para ayer: las reglas pueden haber cambiado desde la llamada. Muestra al lado sus últimas exposiciones guardadas, aunque tengan unos minutos." }
+pt = { ask = "Um cliente liga: \"O botão de pagar sumiu\". O suporte abre a mesma página e vê o botão. O que falta ao suporte?", name = "Mesma página, outro botão", line = "Os dois descrevem exatamente o que está na própria tela.", answer = "As variantes do cliente. Elas saem de um hash do id do usuário, então uma ferramenta de suporte pode perguntar ao seu serviço com esse id, ver em quais experimentos ele está e abrir a página do mesmo jeito. Isso vale para agora, não para ontem: as regras podem ter mudado desde a ligação. Mostre ao lado as últimas exposições gravadas, mesmo com alguns minutos de atraso." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "same id, same variants"
+es = "mismo id, misma variante"
+pt = "mesmo id, mesma variante"
+[[question.label]]
+kind = "lakehouse"
+tone = "note"
+en = "what they really saw"
+es = "lo que vio de verdad"
+pt = "o que ele viu mesmo"
+[[question]]
+id = "the-first-good-day"
+en = { ask = "Is it a fair test if the team looks at the result every morning and stops on the first day the new button wins?", name = "The first good day", line = "The team built the new button, and would like it to win.", answer = "No, it gives luck 14 chances in two weeks. With two buttons that are equally good, one look at the end names a false winner in about 1 test of 20, and a look every morning in about 1 of 5. Set the last day before the start, and show the verdict only then. A true winner has to wait as well, and only clear harm to the shop is a reason to stop early." }
+es = { ask = "¿Es justa una prueba si el equipo mira el resultado cada mañana y la para el primer día que gana el botón nuevo?", name = "El primer día bueno", line = "El equipo hizo el botón nuevo y quiere que gane.", answer = "No, le da a la suerte 14 oportunidades en dos semanas. Con dos botones igual de buenos, mirar una vez al final da un ganador falso en cerca de 1 prueba de cada 20, y mirar cada mañana, en cerca de 1 de cada 5. Fija el último día antes de empezar y muestra el veredicto solo entonces. Un ganador real también tiene que esperar, y solo un daño claro a la tienda es motivo para parar antes." }
+pt = { ask = "Um teste é justo se a equipe olha o resultado toda manhã e encerra tudo no primeiro dia em que o botão novo vence?", name = "O primeiro dia bom", line = "A equipe fez o botão novo e quer que ele vença.", answer = "Não, isso dá à sorte 14 chances em duas semanas. Com dois botões igualmente bons, olhar uma vez no fim dá um falso vencedor em cerca de 1 teste a cada 20, e olhar toda manhã, em cerca de 1 a cada 5. Marque o último dia antes de começar e só mostre o veredito nele. Um vencedor de verdade também precisa esperar, e só um dano claro à loja é motivo para parar antes." }
+[[question.label]]
+kind = "lakehouse"
+tone = "bad"
+en = "read 14 times, not once"
+es = "leída 14 veces, no una"
+pt = "lida 14 vezes, não uma"
