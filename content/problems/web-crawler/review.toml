@@ -1,8 +1,8 @@
 [[question]]
 id = "endless-calendar"
-en = { ask = "When is your crawler done with a site whose calendar links to the next day, and that page to the day after?", name = "A site without an end", line = "Tomorrow's page has an address that nobody has ever seen.", answer = "It never is, and the list of seen URLs cannot help, because every address is new. Set a limit for the pages of one site and for the number of links you follow in a row, and stop earlier when new pages look almost like the last ones. You will miss a few useful pages. A crawler stuck in a calendar misses many more." }
-es = { ask = "¿Cuándo termina tu rastreador con una web cuyo calendario enlaza al día siguiente, y esa página al otro?", name = "Una web sin final", line = "La página de mañana tiene una dirección que nadie ha visto nunca.", answer = "No termina, y la lista de URL vistas no puede ayudar, porque cada dirección es nueva. Pon un límite a las páginas de un sitio y a los enlaces que sigues uno tras otro, y para antes si las páginas nuevas son casi iguales. Perderás alguna página útil. Un rastreador atascado en un calendario pierde muchas más." }
-pt = { ask = "Quando o seu rastreador termina com um site cujo calendário leva ao dia seguinte, e essa página ao outro?", name = "Um site sem fim", line = "A página de amanhã tem um endereço que ninguém nunca viu.", answer = "Não termina, e a lista de URLs vistas não pode ajudar, porque cada endereço é novo. Ponha um limite para as páginas de um site e para os links seguidos em sequência, e pare antes se as páginas novas são quase iguais. Você vai perder algumas páginas úteis. Um rastreador preso em um calendário perde muito mais." }
+en = { ask = "Every page of a site's calendar has a link to the next day. When is your crawler done with that site?", name = "A site without an end", line = "Tomorrow's page has an address that nobody has ever seen.", answer = "It never is, and the list of seen URLs cannot help, because every address is new. Set a limit for the pages of one site and for the number of links you follow in a row, and stop earlier when new pages look almost like the last ones. You will miss a few useful pages." }
+es = { ask = "Cada página del calendario de una web enlaza al día siguiente. ¿Cuándo termina tu rastreador con esa web?", name = "Una web sin final", line = "La página de mañana tiene una dirección que nadie ha visto nunca.", answer = "No termina, y la lista de URL vistas no puede ayudar, porque cada dirección es nueva. Pon un límite a las páginas de un sitio y a los enlaces que sigues uno tras otro, y para antes si las páginas nuevas son casi iguales. Perderás alguna página útil." }
+pt = { ask = "Cada página do calendário de um site leva ao dia seguinte. Quando o seu rastreador termina com esse site?", name = "Um site sem fim", line = "A página de amanhã tem um endereço que ninguém nunca viu.", answer = "Não termina, e a lista de URLs vistas não pode ajudar, porque cada endereço é novo. Ponha um limite para as páginas de um site e para os links seguidos em sequência, e pare antes se as páginas novas são quase iguais. Você vai perder algumas páginas úteis." }
 [[question.label]]
 kind = "cache"
 tone = "note"
@@ -12,23 +12,23 @@ pt = "esta nunca foi vista"
 [[question.label]]
 kind = "worker"
 tone = "bad"
-en = "busy for ever"
-es = "ocupado para siempre"
-pt = "ocupado para sempre"
+en = "stuck on one site"
+es = "atascado en un sitio"
+pt = "preso em um site"
 [[question]]
 id = "small-shop"
-en = { ask = "What do your crawlers do to a small shop when the queue holds ten thousand of its addresses?", name = "One small shop", line = "The limit of 1,000 fetches a second counts the whole web, not one site.", answer = "They take it down: 384 threads can all be at that shop at once, and none of your limits is broken. Keep one line per site, take one address from each in turn, and wait a moment between two visits. Read the site's robots.txt too. A big site then takes days to finish, and that is fine." }
-es = { ask = "¿Qué le hacen tus rastreadores a una tienda pequeña si la cola tiene diez mil de sus direcciones?", name = "Una tienda pequeña", line = "El límite de 1.000 visitas por segundo es para toda la web, no por sitio.", answer = "La tumban: los 384 hilos pueden estar a la vez en esa tienda, y no se rompe ninguno de tus límites. Ten una fila por sitio, toma una dirección de cada una por turno y espera un momento entre dos visitas. Lee también el robots.txt. Un sitio grande tarda entonces días en acabarse, y no pasa nada." }
-pt = { ask = "O que os seus rastreadores fazem com uma loja pequena quando a fila tem dez mil endereços dela?", name = "Uma loja pequena", line = "O limite de 1.000 buscas por segundo vale para a web toda, não por site.", answer = "Eles a derrubam: as 384 threads podem estar nessa loja ao mesmo tempo, e nenhum limite seu é quebrado. Tenha uma fila por site, pegue um endereço de cada uma por vez e espere um momento entre duas visitas. Leia também o robots.txt. Um site grande leva então dias para acabar, e tudo bem." }
+en = { ask = "What do your crawlers do to a small shop when the queue holds ten thousand of its addresses?", name = "One small shop", line = "The shop has sold candles for twelve years, from one small server.", answer = "They take it down: hundreds of threads can all be at that shop at once, and none of your limits is broken, because 1,000 fetches a second counts the whole web. Keep one queue per site, take one address from each in turn, and wait a moment between two visits. Read the site's robots.txt too. A big site then takes days to finish, and that is fine." }
+es = { ask = "¿Qué le hacen tus rastreadores a una tienda pequeña si la cola tiene diez mil de sus direcciones?", name = "Una tienda pequeña", line = "La tienda vende velas desde hace doce años, con un solo servidor pequeño.", answer = "La tumban: cientos de hilos pueden estar a la vez en esa tienda sin romper ningún límite tuyo, porque las 1.000 visitas por segundo son para toda la web. Ten una cola por sitio, toma una dirección de cada una por turno y espera un momento entre dos visitas. Lee también el robots.txt. Un sitio grande tarda entonces días en acabarse, y no pasa nada." }
+pt = { ask = "O que os seus rastreadores fazem com uma loja pequena quando a fila tem dez mil endereços dela?", name = "Uma loja pequena", line = "A loja vende velas há doze anos, com um só servidor pequeno.", answer = "Eles a derrubam: centenas de threads podem estar nessa loja ao mesmo tempo sem quebrar nenhum limite seu, porque as 1.000 buscas por segundo valem para a web toda. Tenha uma fila por site, pegue um endereço de cada uma por vez e espere um momento entre duas visitas. Leia também o robots.txt. Um site grande leva então dias para acabar, e tudo bem." }
 [[question.label]]
 kind = "worker"
 tone = "bad"
-en = "384 at one shop"
-es = "384 en una tienda"
-pt = "384 em uma loja"
+en = "all at one shop"
+es = "todos en una tienda"
+pt = "todas em uma loja"
 [[question.label]]
 kind = "queue"
 tone = "note"
-en = "one line per site"
-es = "una fila por sitio"
+en = "one queue per site"
+es = "una cola por sitio"
 pt = "uma fila por site"

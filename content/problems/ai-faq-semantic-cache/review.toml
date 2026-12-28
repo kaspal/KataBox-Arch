@@ -16,19 +16,19 @@ en = "some topics skip it"
 es = "hay temas sin caché"
 pt = "há temas sem cache"
 [[question]]
-id = "someone-elses-order"
-en = { ask = "What goes wrong when the bot's answer to \"Where is my order?\" is used again for the next customer?", name = "An answer meant for one person", line = "The next customer asks the very same words, and means another order.", answer = "Everyone who asks in similar words is told about the first one's order, name and address included. An answer that used somebody's own data must never go into a shared cache. Decide that before you save it: if your app server looked anything up for this one customer, it does not store the answer." }
-es = { ask = "¿Qué sale mal si la respuesta del bot a \"¿Dónde está mi pedido?\" se reutiliza con el siguiente cliente?", name = "Una respuesta para una persona", line = "El siguiente cliente usa las mismas palabras y habla de otro pedido.", answer = "A todo el que pregunta con palabras parecidas se le cuenta el pedido del primero, con nombre y dirección. Una respuesta que usó datos de alguien nunca debe entrar en una caché compartida. Decídelo antes de guardarla: si tu servidor buscó algo para ese cliente concreto, no la guarda." }
-pt = { ask = "O que dá errado se a resposta do bot a \"Onde está o meu pedido?\" é usada de novo com o próximo cliente?", name = "Uma resposta para uma só pessoa", line = "O próximo cliente usa as mesmas palavras e fala de outro pedido.", answer = "Todos que perguntam com palavras parecidas ouvem sobre o pedido do primeiro, com nome e endereço. Uma resposta que usou dados de alguém nunca deve entrar em um cache compartilhado. Decida isso antes de guardar: se o seu servidor buscou algo para aquele cliente, ele não guarda a resposta." }
+id = "hello-marta"
+en = { ask = "Marta signs her question with her name. What does the next customer read who asks the same thing?", name = "Hello, Marta", line = "The bot is polite, and polite people use your name.", answer = "\"Hello Marta\", because the model greeted her and every word was kept. With an email address or an order number in the question it gets worse. Tell the model to write as if for a help page, to nobody in particular, and don't store an answer that repeats a name or a number from the question. You pay for such a question again next time." }
+es = { ask = "Marta firma su pregunta con su nombre. ¿Qué lee el siguiente cliente que pregunta lo mismo?", name = "Hola, Marta", line = "El bot es educado, y la gente educada te llama por tu nombre.", answer = "\"Hola, Marta\", porque el modelo la saludó y se guardó cada palabra. Con un correo o un número de pedido en la pregunta es peor. Pide al modelo que escriba como para una página de ayuda, a nadie en concreto, y no guardes una respuesta que repita un nombre o un número de la pregunta. Esa pregunta la pagarás otra vez la próxima vez." }
+pt = { ask = "Marta assina a pergunta com o nome dela. O que lê o próximo cliente que pergunta a mesma coisa?", name = "Olá, Marta", line = "O bot é educado, e gente educada chama você pelo nome.", answer = "\"Olá, Marta\", porque o modelo a cumprimentou e cada palavra foi guardada. Com um e-mail ou um número de pedido na pergunta é pior. Peça ao modelo que escreva como para uma página de ajuda, para ninguém em especial, e não guarde uma resposta que repita um nome ou um número da pergunta. Essa pergunta será paga de novo na próxima vez." }
 [[question.label]]
 kind = "cache"
 tone = "bad"
-en = "shares it with all"
-es = "la comparte con todos"
-pt = "divide com todos"
+en = "greets all as Marta"
+es = "saluda a todos: Marta"
+pt = "chama todos de Marta"
 [[question.label]]
 kind = "app"
 tone = "good"
-en = "keeps private ones out"
-es = "deja fuera lo privado"
-pt = "deixa fora o que é privado"
+en = "checks before storing"
+es = "revisa antes de guardar"
+pt = "confere antes de guardar"
