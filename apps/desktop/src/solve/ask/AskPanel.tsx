@@ -132,7 +132,7 @@ function AskRow({ item, results }: { item: AskItem; results: Results }) {
         </span>
       </button>
       {open && (
-        <div className="space-y-3 px-3.5 pb-3.5 leading-relaxed" data-testid="ask-body">
+        <div className="space-y-3 px-3.5 pt-1 pb-3.5 leading-relaxed" data-testid="ask-body">
           {own && !answered ? (
             <>
               <p className="text-muted-foreground">{t("ask.moment")}</p>
