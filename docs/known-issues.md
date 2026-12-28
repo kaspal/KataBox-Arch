@@ -44,6 +44,10 @@ it matters.
   contract), the answer was not measured, and **Open in the Sandbox** stays away.
 - **`katabox-arch://lesson/<id>` links open samples,** as they always did. Lessons have no link of their own yet.
 
+- **Questions about a design** look at the loss of whole parts and of one copy, not of a zone or a Region. A loss that stops only a
+  small kind of request can stay below the 2% that makes a question. Parts that copy themselves (NoSQL, search, brokers) and hosted services are not switched off.
+- **One problem has no strict mode:** `ai-multimodal-search`, where four GPU servers and two copies of the index cost more than the budget.
+
 ## Languages and sharing
 - **Brazilian Portuguese** covers the app, every problem's statement, hints and editorial, the twists, the game days, the
   story, the samples and their checks, the concept cards, the decision guides and the glossary. Guide prose, outage

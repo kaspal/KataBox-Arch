@@ -40,6 +40,7 @@ cargo run -p katabox-arch-desktop --features bindings --bin export-bindings  # r
 pnpm notices                     # third-party notices into src-tauri/resources (release builds refuse the placeholder)
 node scripts/sync-stage.mjs <commit>   # vendor katabox-stage at a commit; pnpm stage:check verifies packages/stage
 pnpm lessons:check               # content/lessons and vendor/katabox-mobile were not edited here, and hold only what Arch has a place for
+cargo run --release -p ka-pack -- losses --problems <id>   # what the Questions tab measures; `strict` looks for a strict.kbarch
 cargo run --release -p ka-pack -- lessons --check-runs   # every number the lessons quote, measured again (905 runs)
 ```
 
@@ -55,7 +56,7 @@ cargo run --release -p ka-pack -- lessons --check-runs   # every number the less
 - Pictures are canvases or `data:` images, never `blob:` (the CSP allows no more). Small pictures take turns moving (`flow/moving.ts`); reduced motion shows stills.
 - Every component kind has its own glyph (`solve/glyphs.ts`, a test checks coverage) and, from M3, a Guide entry.
 - The simulation is deterministic: no wall-clock time and no OS randomness in `ka-sim` or `ka-judge` (seeded PRNG from `ka-core` only).
-- **A reviewer's questions** (ADR 0041) never change a score or a verdict, and never leave Rust with a number, an answer or a label before the problem is solved. A problem's own questions are `content/problems/<id>/review.toml`, written one by one (`docs/problem-authoring.md`).
+- **A reviewer's questions** (ADR 0041) never change a score or a verdict, and never leave Rust with a number, an answer or a label before the problem is solved. A problem's own questions are `content/problems/<id>/review.toml`, written one by one (`docs/problem-authoring.md`). The build refuses a problem without them. An answer that quotes a number must be right for the reference design, so check it again when the reference changes.
 - AI review never changes a score. The judge stays deterministic; the AI explains and challenges.
 - No network at runtime except the AI review requests the user starts, sent to the provider they configured. No telemetry, ever.
 - Every user-facing string goes through i18n (English and Spanish), including registry names (`registry.kind.<id>`, `registry.flavour.<id>`, `registry.prop.<key>`, `units.<unit>`): add keys to both `apps/desktop/src/i18n/locales/{en,es}.json` (keys are typed; tests check parity and that every registry id has a name). Show errors by their stable codes (`errors.<code>`). Colours always come with an icon or a label, and the tokens must keep the WCAG contrast test passing; text never sits on the desk surface.

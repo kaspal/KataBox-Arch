@@ -6,7 +6,7 @@
 
 [Leer en español](README.es.md)
 
-> **Status:** version 1.0.1, Windows only. Download the installer from the [releases page](https://github.com/kaspal/KataBox-Arch/releases), or [build it from source](#build-from-source). Linux is planned. KataBox Arch is the sister project of [KataBox](https://github.com/kaspal/katabox), offline coding practice.
+> **Status:** version 1.1.0, Windows only. Download the installer from the [releases page](https://github.com/kaspal/KataBox-Arch/releases), or [build it from source](#build-from-source). Linux is planned. KataBox Arch is the sister project of [KataBox](https://github.com/kaspal/katabox), offline coding practice.
 
 ## Features
 
@@ -16,9 +16,11 @@
 - **Story mode, from 100 users to 100 million:** one link shortener over 8 chapters, each starting from your design of the one before, with a lesson before it and a game day after it.
 - **12 game days:** live incident drills. Something fails at a moment you don't know; watch the alerts, follow the runbook and mitigate while the clock runs. Scored on time to act and recover, failed requests and cost, with a timeline and exact replays.
 - **20 outage replays:** watch a real kind of incident (a retry storm, a cache stampede, split brain, a bad config push) unfold step by step, then fix it and submit the fix. Each links to real public postmortems (39 in all).
-- **10 "Find the flaw" drills:** designs that look fine and pass a normal day, each with one flaw a test exposes.
+- **13 "Find the flaw" drills:** designs that look fine and pass a normal day, each with one flaw a test exposes. Three begin with **Which one?**: pick the part that can't be lost.
 - **The simulator:** deterministic, with requests drawn as they travel and each part showing its load. Ask **What if** while it runs: a part dies, slows down or is emptied, or the traffic triples. It models failover, replication lag and stale reads, client retries and timeouts, circuit breakers, load shedding and autoscaling. **Find breaking point** finds how much traffic a design holds, and costs come from cited list prices.
 - **The judge:** hidden tests for spikes, dead nodes and hot keys; a score out of 100 for correctness, cost and latency headroom; press any test in the results to watch it on your design, a failed one from just before it broke, hidden ones included; once solved, **Compare with reference**; and a cost vs latency chart of every run you submit, against the reference and naive designs.
+- **What would a reviewer ask?** After Submit the app switches the parts of your design off, one at a time, and asks about those that hurt; a click plays that very run. 357 more questions, written one by one, ask what each problem hides and no test shows. They never change a score.
+- **Strict mode:** in 169 problems, once solved, every part is lost once and the design still has to pass within the budget.
 - **"Same SLO, half the cost":** 75 problems have a cost challenge that unlocks once you solve them: pass every test again on half the reference's budget (or 20–45% less, where half can't be done).
 - **80 lessons in 13 modules**, from one request to a system in three regions: a living picture that changes with every step, a question before the answer, a cheat sheet and a short quiz. Every number on them was measured by the simulator, and most open in the Sandbox with their design and traffic.
 - **Practice that plays:** 20 times **Fix the incident**, 20 times **Find the weak point**, 15 times **Finish the design** (every answer shows what it does, wrong ones too), and a quick check for each module.

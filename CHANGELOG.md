@@ -6,6 +6,34 @@ All notable changes to KataBox Arch are recorded in this file. The format follow
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-27
+
+What would a reviewer ask? After Submit, the app asks about your design what an experienced colleague would. The scores,
+the verdicts, your runs and the `.kbarch` format are the same as in 1.0.1.
+
+### Added
+- **The Questions tab** in the results (ADR 0041). The app switches the parts of your design off, one at a time, in runs
+  of its own, and asks about those that hurt: "You have one database. What happens when it dies?" A click plays exactly
+  that run on your design. You can add a second one, or say that your hosting does it, that you accept the risk, or that
+  you forgot. The answers are remembered for that design, and never change a score.
+- **357 questions about the 170 problems:** what each one teaches or hides and no test shows. Written one by one and
+  checked by a second reader, in English, Spanish and Brazilian Portuguese. Before you solve a problem you see the
+  questions, but not the answers.
+- **Strict mode** for 169 solved problems: every part is lost once, and the design still has to pass every test within
+  the budget. A badge counts the problems that did.
+- **Three new "Find the flaw" drills that begin with "Which one?":** pick the one part that can't be lost, see it
+  switched off, and repair it. There are 13 drills now.
+- `ka-pack losses` and `ka-pack strict` for problem authors, and the files `review.toml` and `strict.kbarch`
+  (docs/problem-authoring.md).
+
+### Changed
+- `user.db` gains two tables, for the answers and for strict mode (migrations 0014 and 0015). Exports and backups are now
+  `katabox-arch-export/v4`; older files can still be imported.
+
+### Fixed
+- An export that holds a solved twist can be imported again.
+- Two outage replays, "Poison message" and "Unbounded queue", quoted waiting times that the simulator does not give.
+
 ## [1.0.1] - 2026-12-27
 
 Corrected lessons. Nothing else about the app changes: the simulator, the judge, the scores, your data and the `.kbarch`

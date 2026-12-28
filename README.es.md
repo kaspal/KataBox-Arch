@@ -6,7 +6,7 @@
 
 [English](README.md)
 
-> **Estado:** versión 1.0.1, solo para Windows. Descarga el instalador desde la [página de versiones](https://github.com/kaspal/KataBox-Arch/releases) o [compílala desde el código](#compilar-desde-el-código). Linux está previsto. KataBox Arch es el proyecto hermano de [KataBox](https://github.com/kaspal/katabox), práctica de programación sin conexión.
+> **Estado:** versión 1.1.0, solo para Windows. Descarga el instalador desde la [página de versiones](https://github.com/kaspal/KataBox-Arch/releases) o [compílala desde el código](#compilar-desde-el-código). Linux está previsto. KataBox Arch es el proyecto hermano de [KataBox](https://github.com/kaspal/katabox), práctica de programación sin conexión.
 
 ## Funciones
 
@@ -16,9 +16,11 @@
 - **Modo historia, de 100 usuarios a 100 millones:** un acortador de enlaces a lo largo de 8 capítulos, cada uno desde tu diseño del anterior, con una lección antes y un día de juego después.
 - **12 días de juego:** simulacros de incidentes en vivo. Algo falla en un momento que no conoces; vigila las alertas, sigue el runbook y mitiga mientras corre el reloj. Se puntúa el tiempo hasta actuar y recuperarse, las peticiones fallidas y el coste, con una línea de tiempo y repeticiones exactas.
 - **20 repeticiones de caídas:** observa paso a paso cómo se desarrolla un tipo de incidente real (una tormenta de reintentos, una estampida de caché, un split brain, un cambio de configuración erróneo), luego arréglalo y envía tu solución. Cada una enlaza a informes públicos de incidentes reales (39 en total).
-- **10 ejercicios «Encuentra el fallo»:** diseños que parecen correctos y aguantan un día normal, pero tienen un fallo que una prueba deja al descubierto.
+- **13 ejercicios «Encuentra el fallo»:** diseños que parecen correctos y aguantan un día normal, pero tienen un fallo que una prueba deja al descubierto. Tres empiezan con **¿Cuál?**: elige la pieza que no se puede perder.
 - **El simulador:** determinista, con las peticiones dibujadas mientras viajan y la carga a la vista en cada pieza. Pregunta **¿Y si…?** mientras se ejecuta: una pieza se cae, va lenta o se vacía, o el tráfico se triplica. Modela la conmutación por error, el retraso de replicación y las lecturas obsoletas, los reintentos y timeouts de los clientes, los circuit breakers, el descarte de carga y el autoescalado. **Buscar el punto de ruptura** averigua cuánto tráfico aguanta un diseño, y los costes salen de precios de lista citados.
 - **El juez:** pruebas ocultas con picos, nodos caídos y claves calientes; una puntuación sobre 100 por corrección, coste y margen de latencia; pulsa cualquier prueba en los resultados para verla en tu diseño, y una fallida se ve desde justo antes de romperse, también las ocultas; una vez resuelto, **Comparar con la referencia**; y un gráfico de coste frente a latencia de cada ejecución que envías, junto a los diseños de referencia e ingenuo.
+- **¿Qué preguntaría un revisor?** Al enviar, la app apaga las piezas de tu diseño, una a una, y pregunta por las que duelen; con un clic ves justo esa ejecución. Otras 357 preguntas, escritas una a una, tratan lo que cada problema esconde y ninguna prueba muestra. Nunca cambian la puntuación.
+- **Modo estricto:** en 169 problemas ya resueltos, cada pieza se pierde una vez y el diseño tiene que seguir cumpliendo dentro del presupuesto.
 - **«El mismo SLO por la mitad de coste»:** 75 problemas tienen un reto de coste que se abre al resolverlos: vuelve a pasar todas las pruebas con la mitad del presupuesto de la referencia (o entre un 20 y un 45 % menos, donde la mitad no es posible).
 - **80 lecciones en 13 módulos**, desde una sola petición hasta un sistema en tres regiones: un dibujo vivo que cambia con cada paso, una pregunta antes de la respuesta, un resumen y unas pocas preguntas al final. El simulador midió todos sus números, y casi todas se abren en el Sandbox con su diseño y su tráfico.
 - **Práctica que se ve:** 20 veces **Arregla el incidente**, 20 veces **Encuentra el punto débil**, 15 veces **Completa el diseño** (cada respuesta muestra lo que hace, también las malas) y un repaso rápido de cada módulo.
