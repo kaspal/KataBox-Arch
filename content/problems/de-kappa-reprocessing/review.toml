@@ -1,0 +1,34 @@
+[[question]]
+id = "month-of-vouchers"
+en = { ask = "What would the next replay do if the Flink job also sent customers a voucher for every late delivery?", name = "A voucher for the wait", line = "A colleague says: \"The job knows who waited too long. It is one more line of code.\"", answer = "Send vouchers for a whole month of late deliveries again, most of them to people who already had one. Let the job write rows and nothing else. A small program of its own looks for late deliveries among the last day's rows, notes each order it has paid for, and sends the voucher. Customers who got none because of the bug go on a list, and a person checks it after the replay." }
+es = { ask = "¿Qué haría el próximo reproceso si el job de Flink enviara además un vale a los clientes por cada entrega tardía?", name = "Un vale por la espera", line = "Alguien del equipo dice: \"El job ya sabe quién esperó demasiado. Es una línea de código más\".", answer = "Enviar otra vez los vales de todo un mes de entregas tardías, casi todos a gente que ya tenía el suyo. Que el job escriba filas y nada más. Un programa pequeño aparte busca entregas tardías en las filas del último día, anota cada pedido ya compensado y envía el vale. Los clientes que se quedaron sin vale por el error pasan a una lista que una persona revisa tras el reproceso." }
+pt = { ask = "O que o próximo reprocessamento faria se o job do Flink também enviasse aos clientes um vale por cada entrega atrasada?", name = "Um vale pela espera", line = "Alguém da equipe diz: \"O job já sabe quem esperou demais. É só mais uma linha de código\".", answer = "Enviar de novo os vales de um mês inteiro de entregas atrasadas, quase todos para quem já tinha recebido. Deixe o job escrever linhas e nada mais. Um programa pequeno à parte procura entregas atrasadas nas linhas do último dia, anota cada pedido já compensado e envia o vale. Os clientes que ficaram sem vale por causa do bug vão para uma lista que uma pessoa confere depois do reprocessamento." }
+[[question.label]]
+kind = "streamproc"
+tone = "note"
+en = "writes rows, nothing else"
+es = "escribe filas y nada más"
+pt = "só escreve linhas"
+[[question.label]]
+kind = "sql"
+tone = "good"
+en = "shows who got it late"
+es = "muestra quién esperó"
+pt = "mostra quem esperou"
+[[question]]
+id = "three-days-to-fix"
+en = { ask = "The bug is a month old, and writing and testing the fix will take three days. What do you change before you open the code?", name = "Three days to fix a month", line = "Nobody needs the corrected rows before next week.", answer = "How long the topic keeps its events. It holds 30 days, so while you work for three, the first three days of the bug are deleted, and then no fixed code can read them again. Keeping 40 days leaves time for the fix and for the replay, which takes days too, and needs a third more disk. Go back to 30 when the new rows have been checked." }
+es = { ask = "El error tiene un mes, y escribir y probar el arreglo llevará tres días. ¿Qué cambias antes de abrir el código?", name = "Tres días para arreglar un mes", line = "Nadie necesita las filas corregidas antes de la semana que viene.", answer = "Cuánto tiempo guarda el topic sus eventos. Guarda 30 días, así que mientras trabajas tres se borran los tres primeros días del error, y ningún código arreglado podrá leerlos ya. Guardar 40 días da tiempo para el arreglo y para el reproceso, que también tarda días, y pide un tercio más de disco. Vuelve a 30 cuando las filas nuevas estén revisadas." }
+pt = { ask = "O bug tem um mês, e escrever e testar a correção vai levar três dias. O que você muda antes de abrir o código?", name = "Três dias para corrigir um mês", line = "Ninguém precisa das linhas corrigidas antes da semana que vem.", answer = "Por quanto tempo o tópico guarda os eventos. Ele guarda 30 dias, então, enquanto você trabalha três, os três primeiros dias do bug são apagados, e nenhum código corrigido poderá mais lê-los. Guardar 40 dias dá tempo para a correção e para o reprocessamento, que também leva dias, e pede um terço a mais de disco. Volte para 30 quando as linhas novas estiverem conferidas." }
+[[question.label]]
+id = "kafka-live"
+tone = "good"
+en = "keeps 40 days for now"
+es = "guarda 40 días por ahora"
+pt = "guarda 40 dias por ora"
+[[question.label]]
+id = "replay"
+tone = "note"
+en = "reads only what is left"
+es = "lee solo lo que queda"
+pt = "só lê o que sobrou"

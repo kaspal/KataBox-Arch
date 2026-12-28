@@ -1,0 +1,34 @@
+[[question]]
+id = "heater-at-three"
+en = { ask = "At eight you tap \"heater on\", but the internet at home is down until three in the morning. What should the heater do at three?", name = "The heater at three in the morning", line = "The platform has promised that no command will be lost.", answer = "Stay off: the wish is seven hours old, and a heater that starts by itself while people sleep is dangerous. Let a command expire, after a minute for a heater, and show \"not confirmed\" on the phone: a command that ends with a message is not lost, and the person can decide again. Measure that minute on your servers, because a cheap device may have a wrong clock. A new heating plan can wait for days, so set the limit per kind of command." }
+es = { ask = "A las ocho pulsas \"encender calefactor\", pero en casa no hay internet hasta las tres de la madrugada. ¿Qué debe hacer el calefactor a las tres?", name = "El calefactor de las tres", line = "La plataforma ha prometido que ninguna orden se perderá.", answer = "Seguir apagado: la orden tiene siete horas, y un calefactor que arranca solo mientras la gente duerme es peligroso. Haz que caduque, al minuto en un calefactor, y muestra \"sin confirmar\" en el teléfono: una orden que acaba con un aviso no se ha perdido, y la persona decide de nuevo. Mide ese minuto en tus servidores, porque un aparato barato puede tener mal el reloj. Un nuevo plan de calefacción puede esperar días: pon el límite por tipo de orden." }
+pt = { ask = "Às oito você toca em \"ligar aquecedor\", mas a casa fica sem internet até as três da manhã. O que o aquecedor deve fazer às três?", name = "O aquecedor às três da manhã", line = "A plataforma prometeu que nenhum comando se perde.", answer = "Continuar desligado: o comando tem sete horas, e um aquecedor que liga sozinho enquanto todos dormem é perigoso. Faça-o vencer, depois de um minuto para um aquecedor, e mostre \"não confirmado\" no celular: um comando que termina com um aviso não se perdeu, e a pessoa decide de novo. Meça esse minuto nos seus servidores, pois o relógio de um aparelho barato pode estar errado. Um plano de aquecimento pode esperar dias: defina o limite por tipo de comando." }
+[[question.label]]
+kind = "worker"
+tone = "good"
+en = "drops an expired command"
+es = "descarta la orden caducada"
+pt = "descarta comando vencido"
+[[question.label]]
+id = "devices"
+tone = "note"
+en = "back online at three"
+es = "vuelve a las tres"
+pt = "volta às três"
+[[question]]
+id = "thermostat-left-behind"
+en = { ask = "Who can turn up the heating next January in the flat you sold with its smart thermostats still on the wall?", name = "The thermostat you left behind", line = "The buyer changed the locks on the first day.", answer = "You can, from far away, until something removes your account from those devices. Let a long press on the thermostat's own button do that: it clears every earlier account and the commands still waiting, and then the buyer sets it up. Whoever stands in the room wins this way, even a guest, so send the old account a message each time. The buyer still has to know about the button, so show it in the app's first step." }
+es = { ask = "¿Quién puede subir la calefacción el próximo enero en el apartamento que vendiste con sus termostatos inteligentes en la pared?", name = "El termostato que dejaste", line = "Quien lo compró cambió la cerradura el primer día.", answer = "Tú, desde lejos, hasta que algo quite tu cuenta de esos aparatos. Que lo haga una pulsación larga en el botón del propio termostato: borra todas las cuentas anteriores y las órdenes pendientes, y luego quien compró lo configura. Así gana quien está en la habitación, aunque sea un invitado, así que avisa cada vez a la cuenta antigua. Quien compra tiene que conocer el botón: muéstralo en el primer paso de la app." }
+pt = { ask = "Quem pode aumentar o aquecimento no próximo inverno no apartamento que você vendeu com os termostatos inteligentes na parede?", name = "O termostato que ficou para trás", line = "Quem comprou trocou a fechadura no primeiro dia.", answer = "Você, de longe, até que algo tire a sua conta desses aparelhos. Deixe isso para um toque longo no botão do próprio termostato: ele apaga todas as contas anteriores e os comandos pendentes, e então quem comprou o configura. Assim ganha quem está no cômodo, mesmo que seja uma visita, então avise a conta antiga a cada vez. Quem compra precisa conhecer o botão: mostre-o no primeiro passo do app." }
+[[question.label]]
+kind = "sql"
+tone = "bad"
+en = "still lists the seller"
+es = "aún figura quien vendió"
+pt = "ainda lista quem vendeu"
+[[question.label]]
+id = "devices"
+tone = "good"
+en = "its button clears the list"
+es = "su botón borra la lista"
+pt = "o botão limpa a lista"

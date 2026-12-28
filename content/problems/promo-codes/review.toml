@@ -1,0 +1,34 @@
+[[question]]
+id = "five-new-customers"
+en = { ask = "The welcome code says \"one use per customer\". How can one shopper use it five times without breaking any rule in your database?", name = "One use, five times", line = "The five orders came on five different days, and each one was checked.", answer = "With five email addresses: each one opens a new account, and to your database an account is a customer. Let the shop send a fingerprint of the bank card with each redeem, and have the database allow each pair of code and card only once, so that two orders at the same moment cannot both pass. People with several cards still get through, and a couple who share one card will complain, so let the support desk allow a second use." }
+es = { ask = "El código de bienvenida dice \"un uso por cliente\". ¿Cómo puede alguien usarlo cinco veces sin romper ninguna regla de tu base de datos?", name = "Un uso, cinco veces", line = "Los cinco pedidos llegaron en cinco días distintos, y todos se revisaron.", answer = "Con cinco direcciones de correo: cada una abre una cuenta nueva, y para tu base de datos una cuenta es un cliente. Que la tienda envíe con cada canje una huella de la tarjeta bancaria, y que la base de datos acepte cada par de código y tarjeta una sola vez, para que no pasen dos pedidos en el mismo instante. Quien tenga varias tarjetas seguirá pasando, y una pareja que comparte tarjeta se quejará, así que deja que soporte autorice un segundo uso." }
+pt = { ask = "O cupom de boas-vindas diz \"um uso por cliente\". Como alguém pode usá-lo cinco vezes sem quebrar nenhuma regra do seu banco de dados?", name = "Um uso, cinco vezes", line = "Os cinco pedidos chegaram em cinco dias diferentes, e todos foram verificados.", answer = "Com cinco endereços de e-mail: cada um abre uma conta nova, e para o seu banco de dados uma conta é um cliente. Faça a loja enviar em cada resgate uma impressão digital do cartão, e o banco de dados aceitar cada par de cupom e cartão uma só vez, para que dois pedidos no mesmo instante não passem. Quem tem vários cartões continua passando, e um casal que divide um cartão vai reclamar, então deixe o suporte liberar um segundo uso." }
+[[question.label]]
+kind = "sql"
+tone = "good"
+en = "one use per code and card"
+es = "un uso por tarjeta"
+pt = "um uso por cartão"
+[[question.label]]
+kind = "client"
+tone = "bad"
+en = "five accounts, one person"
+es = "una persona, cinco cuentas"
+pt = "uma pessoa, cinco contas"
+[[question]]
+id = "it-does-not-work"
+en = { ask = "A shopper calls: \"The code from your email does not work.\" What does the support desk need to see?", name = "\"It does not work\"", line = "When the support desk types in the same code, it works.", answer = "What the shopper typed, letter for letter, and the reason your service gave for its no. Keep both for every refused check: often it is a zero for the letter O, or a space that was copied along with the code. Show the reason to the shopper too, and many will not have to call. Programs that guess codes will fill the same list, so slow down anyone who gets many codes wrong in a row." }
+es = { ask = "Llama un cliente: \"El código de su correo no funciona\". ¿Qué necesita ver el equipo de soporte?", name = "\"No funciona\"", line = "Cuando el equipo de soporte escribe el mismo código, funciona.", answer = "Lo que el cliente escribió, letra por letra, y el motivo por el que tu servicio dijo que no. Guarda las dos cosas en cada consulta rechazada: a menudo es un cero en lugar de la letra O, o un espacio copiado junto con el código. Muestra el motivo también al cliente, y muchos no tendrán que llamar. Los programas que adivinan códigos llenarán la misma lista, así que frena a quien falle muchas veces seguidas." }
+pt = { ask = "Um cliente liga: \"O cupom do e-mail de vocês não funciona\". O que a equipe de suporte precisa ver?", name = "\"Não funciona\"", line = "Quando a equipe de suporte digita o mesmo cupom, ele funciona.", answer = "O que o cliente digitou, letra por letra, e o motivo pelo qual o seu serviço disse não. Guarde as duas coisas em cada consulta recusada: muitas vezes é um zero no lugar da letra O, ou um espaço copiado junto com o cupom. Mostre o motivo também ao cliente, e muitos não vão precisar ligar. Programas que adivinham cupons vão encher a mesma lista, então freie quem errar muitas vezes seguidas." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "writes down why"
+es = "anota el motivo"
+pt = "anota o motivo"
+[[question.label]]
+kind = "client"
+tone = "note"
+en = "typed 0 for O"
+es = "escribió 0 por O"
+pt = "digitou 0 em vez de O"

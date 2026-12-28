@@ -1,0 +1,34 @@
+[[question]]
+id = "corrected-trip"
+en = { ask = "A driver's earnings for one trip are corrected from 40 to 25 dollars. What do your two tables do with the new event?", name = "The corrected trip", line = "The trip service sends the whole trip again, with the new amount in it.", answer = "They ignore it: they have met this trip id before, so it looks like a repeat, and the driver keeps 15 dollars too much. Put a version in the event, 2 for the correction, and let both tables take only a version higher than the one they have. The ledger then replaces its row and still has one per trip. The balance adds the difference, minus 15, so it has to keep the last version and amount of each trip." }
+es = { ask = "Las ganancias de un viaje se corrigen de 40 a 25 dólares. ¿Qué hacen tus dos tablas con el evento nuevo?", name = "El viaje corregido", line = "El servicio de viajes envía otra vez el viaje entero, con la nueva cantidad.", answer = "Lo ignoran: ya conocen ese id de viaje, así que parece una repetición, y a quien conduce le quedan 15 dólares de más. Pon una versión en el evento, 2 para la corrección, y que las dos tablas acepten solo una versión mayor que la que tienen. El libro sustituye entonces su fila y sigue con una por viaje. El saldo suma la diferencia, menos 15, así que debe guardar la última versión y cantidad de cada viaje." }
+pt = { ask = "Os ganhos de uma corrida são corrigidos de 40 para 25 dólares. O que as suas duas tabelas fazem com o novo evento?", name = "A corrida corrigida", line = "O serviço de corridas envia de novo a corrida inteira, com o novo valor.", answer = "Elas o ignoram: já conhecem esse id de corrida, então parece uma repetição, e quem dirige fica com 15 dólares a mais. Ponha uma versão no evento, 2 para a correção, e faça as duas tabelas aceitarem só uma versão maior que a que têm. O livro-razão então troca a linha e continua com uma por corrida. O saldo soma a diferença, menos 15, então precisa guardar a última versão e o valor de cada corrida." }
+[[question.label]]
+kind = "sql"
+tone = "bad"
+en = "takes it for a repeat"
+es = "lo toma por repetido"
+pt = "acha que é repetição"
+[[question.label]]
+kind = "lakehouse"
+tone = "good"
+en = "version 2 replaces the row"
+es = "la 2 sustituye la fila"
+pt = "a versão 2 troca a linha"
+[[question]]
+id = "eleven-dollars-short"
+en = { ask = "Where can your support desk look when a driver writes that their balance is 11 dollars too low?", name = "Eleven dollars short", line = "The driver remembers trips. The balance is one number.", answer = "In the list of trips already added to the balance, which you need anyway so that no trip counts twice. Save the amount and the time beside each trip id, and support and driver can both see which trip is missing or came in lower than expected. At the peak of 200 trips a second that would be 17 million rows a day, so clear out those paid long ago. Questions about last year go to the ledger, which is slower to search." }
+es = { ask = "¿Dónde puede mirar tu equipo de soporte cuando alguien que conduce escribe que a su saldo le faltan 11 dólares?", name = "Faltan once dólares", line = "Quien conduce recuerda viajes. El saldo es un solo número.", answer = "En la lista de viajes ya sumados al saldo, que necesitas de todos modos para no contar ninguno dos veces. Guarda el importe y la hora junto a cada id de viaje, y tanto soporte como quien conduce verán qué viaje falta o salió más bajo. Con el pico de 200 viajes por segundo serían 17 millones de filas al día, así que borra los pagados hace tiempo. Las preguntas del año pasado van al libro, donde buscar es más lento." }
+pt = { ask = "Onde a sua equipe de suporte pode olhar quando alguém que dirige escreve que faltam 11 dólares no saldo?", name = "Faltam onze dólares", line = "Quem dirige se lembra de corridas. O saldo é um número só.", answer = "Na lista de corridas já somadas ao saldo, que você precisa ter de qualquer jeito para não contar nenhuma duas vezes. Guarde o valor e a hora junto de cada id de corrida, e tanto o suporte quanto quem dirige veem qual corrida falta ou saiu mais baixa. No pico de 200 corridas por segundo seriam 17 milhões de linhas por dia, então apague as pagas há muito tempo. Perguntas do ano passado vão para o livro-razão, onde a busca é mais lenta." }
+[[question.label]]
+kind = "sql"
+tone = "good"
+en = "one line for each trip"
+es = "una línea por viaje"
+pt = "uma linha por corrida"
+[[question.label]]
+kind = "lakehouse"
+tone = "note"
+en = "has the old trips too"
+es = "también tiene los viejos"
+pt = "também tem as antigas"

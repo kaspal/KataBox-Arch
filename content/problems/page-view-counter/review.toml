@@ -1,0 +1,34 @@
+[[question]]
+id = "three-addresses"
+en = { ask = "How many pages does the site owner see when one article is opened as /rain, /rain/ and /rain?from=mail on the same day?", name = "One article, three addresses", line = "Every reader gets the same text, down to the last word.", answer = "Three, if you count by the address in each report, and the best article of the week can look like three weak ones. Let the Collector tidy the address before it publishes the view: drop the slash at the end, and the parts that only say where the reader came from. It cannot guess them all, because in /shop?item=7 the last part is the page itself. Let each site owner say which parts matter." }
+es = { ask = "¿Cuántas páginas ve el dueño del sitio si un mismo artículo se abre como /lluvia, /lluvia/ y /lluvia?from=mail el mismo día?", name = "Un artículo, tres direcciones", line = "Todos los lectores reciben el mismo texto, hasta la última palabra.", answer = "Tres, si cuentas por la dirección que trae cada aviso, y el mejor artículo de la semana puede parecer tres flojos. Que la Collector ordene la dirección antes de publicar la visita: sin la barra del final y sin las partes que solo dicen de dónde vino el lector. No puede adivinarlas todas, porque en /tienda?item=7 la última parte es la propia página. Deja que cada dueño diga qué partes importan." }
+pt = { ask = "Quantas páginas o dono do site vê se um mesmo artigo é aberto como /chuva, /chuva/ e /chuva?from=mail no mesmo dia?", name = "Um artigo, três endereços", line = "Todos os leitores recebem o mesmo texto, até a última palavra.", answer = "Três, se você conta pelo endereço que vem em cada relatório, e o melhor artigo da semana pode parecer três fracos. Faça o Collector arrumar o endereço antes de publicar a visualização: sem a barra no final e sem as partes que só dizem de onde o leitor veio. Ele não consegue adivinhar todas, porque em /loja?item=7 a última parte é a própria página. Deixe cada dono dizer quais partes importam." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "tidies the address"
+es = "ordena la dirección"
+pt = "arruma o endereço"
+[[question.label]]
+kind = "sql"
+tone = "bad"
+en = "three rows for one page"
+es = "tres filas por página"
+pt = "três linhas por página"
+[[question]]
+id = "owners-visits"
+en = { ask = "A new site has 23 views a day, and its owner is delighted. Why might only three of them matter?", name = "Twenty-three views a day", line = "Every one of the 23 views was real, and none came from a robot.", answer = "Because the other 20 are the owner's own: people look at a new site again and again, and you count every look. Offer the owner a link that opens the site and leaves a mark in that browser, and let the page's script send no report where it finds the mark. The owner has to do this on the laptop and on the phone, and again after clearing the browser. Going by network address looks easier, but it changes at home, and a whole office shares one." }
+es = { ask = "Un sitio nuevo tiene 23 visitas al día y su dueña está encantada. ¿Por qué quizá solo importen tres?", name = "Veintitrés visitas al día", line = "Las 23 visitas fueron reales, y ninguna la hizo un robot.", answer = "Porque las otras 20 son de la propia dueña: quien estrena un sitio lo mira una y otra vez, y tú cuentas cada mirada. Ofrécele un enlace que abra el sitio y deje una marca en ese navegador, y que el script de la página no envíe ningún aviso donde encuentre la marca. Tiene que hacerlo en el portátil y en el teléfono, y otra vez si borra los datos del navegador. Usar la dirección de red parece más fácil, pero en casa cambia y una oficina entera comparte una." }
+pt = { ask = "Um site novo tem 23 visualizações por dia, e a dona está encantada. Por que talvez só três importem?", name = "Vinte e três visualizações por dia", line = "As 23 visualizações foram reais, e nenhuma veio de um robô.", answer = "Porque as outras 20 são da própria dona: quem estreia um site olha para ele toda hora, e você conta cada olhada. Ofereça a ela um link que abre o site e deixa uma marca naquele navegador, e faça o script da página não enviar relatório onde encontrar a marca. Ela precisa fazer isso no notebook e no celular, e de novo se limpar o navegador. Usar o endereço de rede parece mais fácil, mas em casa ele muda, e um escritório inteiro divide um só." }
+[[question.label]]
+kind = "client"
+tone = "good"
+en = "skips the owner's visits"
+es = "omite a la dueña"
+pt = "pula as visitas da dona"
+[[question.label]]
+kind = "sql"
+tone = "note"
+en = "adds whatever arrives"
+es = "suma todo lo que llega"
+pt = "soma tudo o que chega"

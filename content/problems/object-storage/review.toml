@@ -1,0 +1,34 @@
+[[question]]
+id = "three-old-servers"
+en = { ask = "Acme deletes its bucket \"acme-logs\" but forgets three old servers that still write to it. Where are their logs a month later?", name = "Three forgotten servers", line = "The servers report no error: every write is answered with \"200 OK\".", answer = "In the bucket of a stranger, who took the free name, let everyone write to the new bucket, and now reads Acme's logs. Do not give out a used name again: keep it in the key index after the bucket is deleted, so that only its old owner can create it once more. That costs one small row per deleted bucket. Honest customers pay a little too, because many good names stay taken for ever." }
+es = { ask = "Acme borra su bucket \"acme-logs\", pero olvida tres servidores viejos que aún escriben en él. ¿Dónde están sus logs un mes después?", name = "Tres servidores olvidados", line = "Los servidores no avisan de ningún error: cada escritura recibe un \"200 OK\".", answer = "En el bucket de un extraño, que tomó el nombre libre, dejó que todos escribieran en el bucket nuevo y ahora lee los logs de Acme. No vuelvas a entregar un nombre usado: déjalo en el índice de claves tras borrar el bucket, para que solo su antiguo dueño pueda crearlo de nuevo. Cuesta una fila pequeña por bucket borrado. Los clientes honrados también pagan algo, porque muchos buenos nombres quedan ocupados para siempre." }
+pt = { ask = "A Acme apaga o bucket \"acme-logs\", mas esquece três servidores antigos que ainda escrevem nele. Onde estão os logs deles um mês depois?", name = "Três servidores esquecidos", line = "Os servidores não avisam de nenhum erro: cada escrita recebe um \"200 OK\".", answer = "No bucket de um estranho, que pegou o nome livre, deixou todos escreverem no bucket novo e agora lê os logs da Acme. Não entregue de novo um nome usado: deixe-o no índice de chaves depois de apagar o bucket, para que só o antigo dono possa criá-lo outra vez. Isso custa uma linha pequena por bucket apagado. Os clientes honestos também pagam um pouco, porque muitos nomes bons ficam ocupados para sempre." }
+[[question.label]]
+kind = "nosql"
+tone = "good"
+en = "keeps the name taken"
+es = "mantiene ocupado el nombre"
+pt = "mantém o nome ocupado"
+[[question.label]]
+kind = "client"
+tone = "bad"
+en = "still writes to the name"
+es = "aún escribe a ese nombre"
+pt = "ainda escreve nesse nome"
+[[question]]
+id = "a-few-wrong-bytes"
+en = { ask = "What does your service say when a customer asks for a two-year-old backup in which a failing disk has changed a few bytes?", name = "A few wrong bytes", line = "The disk reported no error, and the size of the object is still right.", answer = "\"All fine\", and it sends the wrong bytes, unless something checks them on the way out. Save a checksum for each block when the object is written, and compare it before the block leaves. Some storage products do this for you, so find out if yours does. Read the old objects through from time to time as well: a backup may lie untouched for years, and repairing it takes a second copy on another data node." }
+es = { ask = "¿Qué dice tu servicio cuando un cliente pide una copia de seguridad de hace dos años en la que un disco defectuoso cambió unos bytes?", name = "Unos bytes equivocados", line = "El disco no avisó de ningún error, y el tamaño del objeto sigue siendo correcto.", answer = "\"Todo bien\", y envía los bytes equivocados, salvo que algo los revise a la salida. Guarda una suma de control por bloque al escribir el objeto y compárala antes de que salga el bloque. Algunos productos de almacenamiento ya lo hacen: averigua si el tuyo también. Lee además los objetos viejos de vez en cuando: una copia puede pasar años sin que la abran, y repararla exige una segunda en otro nodo de datos." }
+pt = { ask = "O que o seu serviço diz quando um cliente pede um backup de dois anos atrás em que um disco com defeito mudou alguns bytes?", name = "Alguns bytes errados", line = "O disco não avisou de nenhum erro, e o tamanho do objeto continua certo.", answer = "\"Tudo certo\", e envia os bytes errados, a menos que algo os confira na saída. Guarde uma soma de verificação por bloco ao escrever o objeto e compare antes de o bloco sair. Alguns produtos de armazenamento já fazem isso: descubra se o seu também faz. Leia ainda os objetos antigos de vez em quando: um backup pode passar anos sem ser aberto, e para consertá-lo é preciso uma segunda cópia em outro nó de dados." }
+[[question.label]]
+kind = "object"
+tone = "bad"
+en = "changed without an error"
+es = "cambió sin dar error"
+pt = "mudou sem dar erro"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "compares before it sends"
+es = "compara antes de enviar"
+pt = "compara antes de enviar"

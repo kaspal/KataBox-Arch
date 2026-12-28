@@ -1,0 +1,34 @@
+[[question]]
+id = "sold-out-umbrellas"
+en = { ask = "What does Friday night's model learn about umbrellas if they sold out on Monday and it rained all week?", name = "Four days without an umbrella", line = "The sales data arrived on time every night, and every number in it is right.", answer = "That few people want them in the rain: the data shows zero sold on four wet days. The planner orders fewer, the shelf is empty even sooner, and the next data seems to prove the model right. Ask customers for their stock too, and leave out the days when a product could not be bought instead of counting a zero. How many umbrellas those days would have sold stays a guess." }
+es = { ask = "¿Qué aprende sobre los paraguas el modelo del viernes por la noche si se agotaron el lunes y llovió toda la semana?", name = "Cuatro días sin paraguas", line = "Los datos de ventas llegaron a tiempo cada noche, y todos sus números son correctos.", answer = "Que poca gente los quiere cuando llueve: los datos muestran cero ventas en cuatro días de lluvia. Quien planifica pide menos, el estante se vacía aún antes y los datos siguientes parecen dar la razón al modelo. Pide también las existencias a los clientes y deja fuera los días en que un producto no se podía comprar, en vez de contar un cero. Cuántos paraguas se habrían vendido esos días seguirá siendo una estimación." }
+pt = { ask = "O que o modelo de sexta à noite aprende sobre guarda-chuvas se eles acabaram na segunda e choveu a semana toda?", name = "Quatro dias sem guarda-chuva", line = "Os dados de vendas chegaram na hora todas as noites, e todos os números estão certos.", answer = "Que pouca gente os quer quando chove: os dados mostram zero vendas em quatro dias de chuva. Quem planeja pede menos, a prateleira esvazia ainda mais cedo, e os dados seguintes parecem dar razão ao modelo. Peça também o estoque aos clientes e deixe de fora os dias em que o produto não podia ser comprado, em vez de contar um zero. Quantos guarda-chuvas teriam sido vendidos nesses dias continua sendo um palpite." }
+[[question.label]]
+kind = "object"
+tone = "bad"
+en = "zero, but why?"
+es = "cero, ¿pero por qué?"
+pt = "zero, mas por quê?"
+[[question.label]]
+kind = "batch"
+tone = "good"
+en = "skips sold-out days"
+es = "omite los días sin stock"
+pt = "pula os dias sem estoque"
+[[question]]
+id = "two-rivals"
+en = { ask = "Why not save GPU time and train one model on the sales of two customers who are rivals?", name = "Two rivals, one model", line = "Rivals often sell the same goods, and more data usually makes a better forecast.", answer = "Because each would be shown a little of the other's business: when a new drink suddenly sells well at one, the forecast for that drink goes up at the other too. Keep one model per customer, and share only what belongs to neither of them, such as the weather and public holidays. You pay for 60 runs a night, and a new customer with three weeks of sales starts with a weak forecast. Tell them so." }
+es = { ask = "¿Por qué no ahorrar tiempo de GPU y entrenar un solo modelo con las ventas de dos clientes que son rivales?", name = "Dos rivales, un modelo", line = "Los rivales suelen vender lo mismo, y con más datos el pronóstico suele mejorar.", answer = "Porque cada uno vería un poco del negocio del otro: si una bebida nueva empieza a venderse muy bien en uno, su pronóstico sube también en el otro. Mantén un modelo por cliente y comparte solo lo que no es de ninguno, como el tiempo que hace y los festivos. Pagas 60 entrenamientos por noche, y un cliente nuevo con tres semanas de ventas empieza con un pronóstico flojo. Díselo." }
+pt = { ask = "Por que não economizar tempo de GPU e treinar um só modelo com as vendas de dois clientes que são rivais?", name = "Dois rivais, um modelo", line = "Rivais costumam vender as mesmas coisas, e mais dados costumam melhorar a previsão.", answer = "Porque cada um veria um pouco do negócio do outro: se uma bebida nova começa a vender muito bem em um, a previsão dela sobe também no outro. Mantenha um modelo por cliente e compartilhe só o que não é de nenhum deles, como o clima e os feriados. Você paga 60 treinos por noite, e um cliente novo com três semanas de vendas começa com uma previsão fraca. Avise-o disso." }
+[[question.label]]
+kind = "batch"
+tone = "good"
+en = "one model per customer"
+es = "un modelo por cliente"
+pt = "um modelo por cliente"
+[[question.label]]
+kind = "object"
+tone = "note"
+en = "each customer kept apart"
+es = "cada cliente por separado"
+pt = "cada cliente separado"
