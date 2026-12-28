@@ -1,0 +1,28 @@
+[[question]]
+id = "ten-keys"
+en = { ask = "How many lookups a second does a customer get who creates ten API keys?", name = "Ten keys", line = "One key for each program is a good habit, and many customers have it.", answer = "5,000, almost three times what the provider allows your whole account. The plan belongs to the customer, so in each Region let the limiter look up whose key it is and count all ten together. Then one program that runs wild uses up what the other nine need. Offer the customer a lower limit for each key, inside the shared one." }
+es = { ask = "¿Cuántas consultas por segundo consigue un cliente que crea diez claves de API?", name = "Diez claves", line = "Una clave para cada programa es una buena costumbre, y muchos clientes la tienen.", answer = "5.000, casi el triple de lo que el proveedor permite a toda tu cuenta. El plan es del cliente, así que en cada región haz que el limitador mire de quién es la clave y cuente las diez juntas. Entonces un programa descontrolado gasta lo que necesitan los otros nueve. Ofrece al cliente un límite más bajo por clave, dentro del común." }
+pt = { ask = "Quantas consultas por segundo consegue um cliente que cria dez chaves de API?", name = "Dez chaves", line = "Uma chave para cada programa é um bom hábito, e muitos clientes fazem isso.", answer = "5.000, quase o triplo do que o provedor permite para a sua conta inteira. O plano é do cliente, então em cada região faça o limitador ver de quem é a chave e contar as dez juntas. Aí um programa descontrolado gasta o que os outros nove precisam. Ofereça ao cliente um limite menor por chave, dentro do limite comum." }
+[[question.label]]
+kind = "ratelimit"
+tone = "good"
+en = "counts for the customer"
+es = "cuenta por cliente"
+pt = "conta por cliente"
+[[question]]
+id = "all-at-once"
+en = { ask = "You have sold 500 lookups a second to each of 22 customers. How many of them can use that at the same moment?", name = "What everybody paid for", line = "Not one of them has to break a rule for this.", answer = "Three, and only while the others are silent: the plans add up to 11,000 a second, and the provider gives you 1,700. Keep a small part free for each customer, say 50, which makes 1,100, and let whoever needs more share the other 600. Each Region's limiter then also keeps one shared count, for its half of the 600. The plan has to say \"up to 500\", and sales will not like that." }
+es = { ask = "Has vendido 500 consultas por segundo a cada uno de 22 clientes. ¿Cuántos pueden usarlas en el mismo momento?", name = "Lo que todos han pagado", line = "Para esto, ninguno tiene que saltarse una regla.", answer = "Tres, y solo mientras los demás callan: los planes suman 11.000 por segundo, y el proveedor te da 1.700. Reserva una parte pequeña para cada cliente, por ejemplo 50, que hacen 1.100, y que quien necesite más comparta los otros 600. El limitador de cada región lleva entonces también una cuenta común, para su mitad de los 600. El plan tiene que decir \"hasta 500\", y a ventas no le va a gustar." }
+pt = { ask = "Você vendeu 500 consultas por segundo a cada um de 22 clientes. Quantos podem usar isso no mesmo momento?", name = "O que todos pagaram", line = "Para isso, nenhum deles precisa quebrar uma regra.", answer = "Três, e só enquanto os outros ficam quietos: os planos somam 11.000 por segundo, e o provedor dá 1.700. Reserve uma parte pequena para cada cliente, por exemplo 50, que somam 1.100, e deixe quem precisa de mais dividir os outros 600. O limitador de cada região passa a manter também uma conta comum, para a sua metade dos 600. O plano precisa dizer \"até 500\", e vendas não vai gostar." }
+[[question.label]]
+kind = "ratelimit"
+tone = "bad"
+en = "looks at one key alone"
+es = "mira cada clave por sí"
+pt = "olha uma chave por vez"
+[[question.label]]
+kind = "app"
+tone = "note"
+en = "sends on what gets through"
+es = "reenvía lo que pasa"
+pt = "repassa o que passar"

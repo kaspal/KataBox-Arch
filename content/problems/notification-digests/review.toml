@@ -1,0 +1,28 @@
+[[question]]
+id = "since-march"
+en = { ask = "Do you build tomorrow's digest for somebody who has not looked at a single one since March?", name = "Unread since March", line = "They asked for it themselves, and they have never complained.", answer = "Not without asking them first. After two months without a click, ask once whether they still want it, and pause the digest if no answer comes. Go by clicks and not by \"opened\": some mail apps load every picture unasked, and others load none. A few people who read without clicking lose their digest, so they need a switch in the chat app to get it back." }
+es = { ask = "¿Preparas el resumen de mañana para alguien que no ha mirado ni uno solo desde marzo?", name = "Sin leer desde marzo", line = "Lo pidió por su cuenta y nunca se ha quejado.", answer = "No sin preguntarle antes. Tras dos meses sin un clic, pregunta una vez si todavía lo quiere y pausa el resumen si no hay respuesta. Guíate por los clics y no por los \"abiertos\": algunas apps de correo cargan todas las imágenes sin que nadie lo pida, y otras ninguna. Quien lee sin hacer clic perderá su resumen, así que pon en el chat un botón para recuperarlo." }
+pt = { ask = "Você monta o resumo de amanhã para alguém que não olhou nem um desde março?", name = "Sem ler desde março", line = "A própria pessoa pediu, e nunca reclamou.", answer = "Não sem perguntar antes. Depois de dois meses sem um clique, pergunte uma vez se a pessoa ainda quer isso e pause o resumo se não vier resposta. Use os cliques, e não os \"abertos\": alguns apps de e-mail carregam todas as imagens sem ninguém pedir, e outros nenhuma. Quem lê sem clicar vai perder o resumo, então ponha no chat um botão para tê-lo de volta." }
+[[question.label]]
+kind = "sql"
+tone = "good"
+en = "knows the last click"
+es = "sabe el último clic"
+pt = "sabe o último clique"
+[[question.label]]
+kind = "batch"
+tone = "note"
+en = "fewer digests to build"
+es = "menos resúmenes que hacer"
+pt = "menos resumos a montar"
+[[question]]
+id = "one-line-for-ana"
+en = { ask = "The incident channel had 900 messages overnight. Another one had a single line: \"Ana, call the bank at 8.\" Will she see it?", name = "One line for Ana", line = "The digest holds everything that happened, grouped by channel.", answer = "Only if it comes before the 900, because Ana reads with a coffee in one hand. Put the lines that mention her at the top, whatever channel they come from. Below that, show six lines of each channel and then \"894 more\", with a link. Something important that does not mention her can end up behind that link, and that is the price of an email people finish." }
+es = { ask = "El canal de incidentes tuvo 900 mensajes esta noche. Otro tuvo una sola línea: \"Ana, llama al banco a las 8\". ¿La verá?", name = "Una línea para Ana", line = "El resumen contiene todo lo que pasó, agrupado por canal.", answer = "Solo si va antes de los 900, porque Ana lee con un café en la mano. Pon arriba las líneas que la mencionan, vengan del canal que vengan. Debajo, muestra seis líneas de cada canal y luego \"894 más\", con un enlace. Algo importante que no la mencione puede quedar detrás de ese enlace, y ese es el precio de un correo que la gente lee hasta el final." }
+pt = { ask = "O canal de incidentes teve 900 mensagens esta noite. Outro teve uma só linha: \"Ana, ligue para o banco às 8\". Ela vai ver?", name = "Uma linha para a Ana", line = "O resumo traz tudo o que aconteceu, agrupado por canal.", answer = "Só se vier antes das 900, porque a Ana lê com um café na mão. Ponha no topo as linhas que a mencionam, venham do canal que vierem. Abaixo, mostre seis linhas de cada canal e depois \"mais 894\", com um link. Algo importante que não a mencione pode ficar atrás desse link, e esse é o preço de um e-mail que as pessoas leem até o fim." }
+[[question.label]]
+kind = "batch"
+tone = "good"
+en = "puts her lines on top"
+es = "pone lo suyo arriba"
+pt = "põe as linhas dela no topo"

@@ -1,0 +1,34 @@
+[[question]]
+id = "todays-orders"
+en = { ask = "Why does each new manager ask at nine in the morning what has gone wrong with today's orders?", name = "Today's orders at nine", line = "The tile beside it shows yesterday's sales. Both numbers are correct.", answer = "They are comparing a few hours with a whole day. Put today's orders next to those of the same weekday last week, counted up to the same time of day. That time is the warehouse's last load and not the clock on the wall, or today looks weak again just before every load. Holidays will still look like a disaster, so leave room for a note." }
+es = { ask = "¿Por qué cada nuevo jefe pregunta a las nueve de la mañana qué ha pasado con los pedidos de hoy?", name = "Los pedidos de hoy a las nueve", line = "El gráfico de al lado muestra las ventas de ayer. Los dos números son correctos.", answer = "Está comparando unas horas con un día entero. Pon los pedidos de hoy junto a los del mismo día de la semana pasada, contados hasta la misma hora. Esa hora es la de la última carga del almacén de datos y no la del reloj, o hoy volverá a parecer flojo justo antes de cada carga. Los festivos seguirán pareciendo un desastre, así que deja sitio para una nota." }
+pt = { ask = "Por que todo gerente novo pergunta às nove da manhã o que deu errado com os pedidos de hoje?", name = "Os pedidos de hoje às nove", line = "O gráfico ao lado mostra as vendas de ontem. Os dois números estão certos.", answer = "Ele está comparando algumas horas com um dia inteiro. Ponha os pedidos de hoje ao lado dos do mesmo dia da semana passada, contados até a mesma hora. Essa hora é a da última carga do data warehouse, e não a do relógio, ou hoje vai parecer fraco de novo logo antes de cada carga. Feriados ainda vão parecer um desastre, então deixe espaço para uma nota." }
+[[question.label]]
+kind = "warehouse"
+tone = "good"
+en = "counts to the same hour"
+es = "cuenta hasta igual hora"
+pt = "conta até a mesma hora"
+[[question.label]]
+kind = "client"
+tone = "note"
+en = "shows the last load"
+es = "muestra la última carga"
+pt = "mostra a última carga"
+[[question]]
+id = "ten-to-nine"
+en = { ask = "At ten to nine the office is still empty. What could your design do with these ten minutes?", name = "Before the office fills up", line = "The first people at their desks are the ones who wait the longest.", answer = "It could load the 400 tiles before anybody asks. About 160 of them need a real scan, 80 GB in all, and even a single cluster gets through that in about a minute and a half. Start at five to nine and not at ten to: a tile may be ten minutes old, so the early ones would run out just as the crowd arrives. On a holiday, all this is done for nobody." }
+es = { ask = "A las nueve menos diez la oficina aún está vacía. ¿Qué podría hacer tu diseño con esos diez minutos?", name = "Antes de que se llene la oficina", line = "Los primeros en sentarse a su mesa son los que más esperan.", answer = "Podría cargar los 400 gráficos antes de que nadie pregunte. Unos 160 necesitan una lectura de verdad, 80 GB en total, y hasta un solo clúster lo hace en cerca de minuto y medio. Empieza a menos cinco y no a menos diez: un gráfico puede tener diez minutos, y los primeros caducarían justo cuando llega la gente. En un día festivo, todo esto se hace para nadie." }
+pt = { ask = "Às dez para as nove o escritório ainda está vazio. O que o seu design poderia fazer com esses dez minutos?", name = "Antes de o escritório encher", line = "Os primeiros a se sentar à mesa são os que mais esperam.", answer = "Poderia carregar os 400 gráficos antes que alguém pergunte. Uns 160 precisam de uma leitura de verdade, 80 GB no total, e até um único cluster faz isso em cerca de um minuto e meio. Comece às cinco para as nove, e não às dez para: um gráfico pode ter dez minutos, e os primeiros venceriam bem quando todos chegam. Em um feriado, tudo isso é feito para ninguém." }
+[[question.label]]
+kind = "cache"
+tone = "good"
+en = "full before nine"
+es = "llena antes de las nueve"
+pt = "cheio antes das nove"
+[[question.label]]
+kind = "warehouse"
+tone = "note"
+en = "80 GB while it is quiet"
+es = "80 GB con calma"
+pt = "80 GB com calma"

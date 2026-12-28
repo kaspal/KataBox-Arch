@@ -1,0 +1,34 @@
+[[question]]
+id = "left-in-may"
+en = { ask = "The catalog names the owner of a table, and that person left the company in May. What can the analyst do now?", name = "The owner left in May", line = "The name is still in the source, so every crawl brings it back.", answer = "Ask around in the chat, which is the very thing your catalog should end. Let a team own each table, with one person as its contact, and keep both where no crawl overwrites them. Compare the contacts with the staff list every night, and ask the team for a new one when somebody is gone. When a team is closed, its tables need a new home before the last day." }
+es = { ask = "El catálogo indica quién es responsable de una tabla, y esa persona dejó la empresa en mayo. ¿Qué puede hacer el analista?", name = "Se fue en mayo", line = "El nombre sigue en el origen, así que cada rastreo lo trae de vuelta.", answer = "Preguntar por el chat, justo lo que tu catálogo debía evitar. Haz que cada tabla sea de un equipo, con una persona de contacto, y guarda ambos donde ningún rastreo los sobrescriba. Compara los contactos con la lista de personal cada noche y pide otro al equipo cuando alguien ya no esté. Si se cierra un equipo, sus tablas necesitan otro dueño antes del último día." }
+pt = { ask = "O catálogo mostra quem é responsável por uma tabela, e essa pessoa saiu da empresa em maio. O que o analista pode fazer?", name = "Saiu em maio", line = "O nome continua na origem, então cada rastreamento o traz de volta.", answer = "Perguntar no chat, justamente o que o seu catálogo devia evitar. Faça cada tabela pertencer a uma equipe, com uma pessoa de contato, e guarde os dois onde nenhum rastreamento os sobrescreva. Compare os contatos com a lista de funcionários toda noite e peça outro à equipe quando alguém não estiver mais lá. Se uma equipe for encerrada, as tabelas dela precisam de outro dono antes do último dia." }
+[[question.label]]
+kind = "search"
+tone = "good"
+en = "a team and its contact"
+es = "un equipo y su contacto"
+pt = "uma equipe e seu contato"
+[[question.label]]
+kind = "connector"
+tone = "bad"
+en = "brings the old name back"
+es = "trae el nombre viejo"
+pt = "traz o nome antigo"
+[[question]]
+id = "the-real-orders"
+en = { ask = "Which table should be at the top when a search for \"orders\" finds 140 of them?", name = "The real orders table", line = "The word is in the name of every one of them.", answer = "The one that most colleagues work with. Words cannot show that, so let the crawlers also ask each warehouse who has queried which table in the last month. Count people and not queries: a forgotten nightly job asks more often than a whole department. A new and better table then starts near the bottom, so let the team that owns it mark it as the one to use." }
+es = { ask = "¿Qué tabla debería salir primera cuando una búsqueda de \"pedidos\" encuentra 140?", name = "La verdadera tabla de pedidos", line = "La palabra está en el nombre de todas ellas.", answer = "La que usan más colegas. Las palabras no lo dicen, así que haz que los rastreadores pregunten también a cada almacén quién ha consultado qué tabla en el último mes. Cuenta personas y no consultas: una tarea nocturna olvidada pregunta más que un departamento entero. Una tabla nueva y mejor empieza entonces casi al final, así que deja que su equipo la marque como la recomendada." }
+pt = { ask = "Que tabela deveria aparecer primeiro quando uma busca por \"pedidos\" encontra 140?", name = "A verdadeira tabela de pedidos", line = "A palavra está no nome de todas elas.", answer = "A que mais colegas usam. As palavras não mostram isso, então faça os rastreadores perguntarem também a cada data warehouse quem consultou qual tabela no último mês. Conte pessoas, e não consultas: uma tarefa noturna esquecida pergunta mais do que um departamento inteiro. Uma tabela nova e melhor começa então perto do fim, então deixe a equipe dona marcá-la como a recomendada." }
+[[question.label]]
+kind = "search"
+tone = "good"
+en = "the most used comes first"
+es = "primero la más usada"
+pt = "primeiro a mais usada"
+[[question.label]]
+kind = "connector"
+tone = "note"
+en = "also reads who uses it"
+es = "lee también quién la usa"
+pt = "lê também quem a usa"

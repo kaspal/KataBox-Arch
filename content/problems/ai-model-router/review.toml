@@ -1,0 +1,34 @@
+[[question]]
+id = "and-now"
+en = { ask = "After three long answers about a crash, the user types \"And now?\". Is that an easy question?", name = "\"And now?\"", line = "It is the shortest question of the day, and the help window shows all that came before it.", answer = "It is as hard as the conversation it belongs to. A router that reads only the new message sees two short words and picks the small model, which then has to carry on with a hard case. Let it label the whole conversation, and once one has gone to the large model, leave it there. A \"thank you\" at the end then costs large-model tokens too." }
+es = { ask = "Tras tres respuestas largas sobre un fallo, el usuario escribe \"¿Y ahora?\". ¿Es una pregunta fácil?", name = "\"¿Y ahora?\"", line = "Es la pregunta más corta del día, y la ventana de ayuda muestra todo lo anterior.", answer = "Es tan difícil como la conversación a la que pertenece. Un router que solo lee el mensaje nuevo ve dos palabras cortas y elige el modelo pequeño, que tiene que seguir con un caso difícil. Haz que etiquete la conversación entera y, si una ya pasó al modelo grande, déjala allí. Entonces un \"gracias\" al final también gasta tokens del modelo grande." }
+pt = { ask = "Depois de três respostas longas sobre uma falha, o usuário digita \"E agora?\". Essa pergunta é fácil?", name = "\"E agora?\"", line = "É a pergunta mais curta do dia, e a janela de ajuda mostra tudo o que veio antes.", answer = "É tão difícil quanto a conversa a que pertence. Um roteador que lê só a mensagem nova vê duas palavras curtas e escolhe o modelo pequeno, que precisa continuar um caso difícil. Faça com que ele classifique a conversa inteira e, se uma já foi para o modelo grande, deixe-a lá. Aí um \"obrigado\" no final também gasta tokens do modelo grande." }
+[[question.label]]
+kind = "gateway"
+tone = "bad"
+en = "sees only two words"
+es = "solo ve dos palabras"
+pt = "vê só duas palavras"
+[[question.label]]
+kind = "micro"
+tone = "good"
+en = "keeps the conversation"
+es = "conserva la conversación"
+pt = "fica com a conversa"
+[[question]]
+id = "finance-is-happy"
+en = { ask = "When finance celebrates the lower bill for the models, which number from another department could spoil the party?", name = "Finance is happy", line = "In your statistics, an answer that did not help looks just like one that did.", answer = "The number of people who write to human support right after an easy answer. The large model would cost less than half a cent more for such a question, and a ticket costs a person's time. Let 5% of the users keep the large model for everything, and compare how often each group writes to support. That is about $4,300 a month here, and a small difference takes weeks to show." }
+es = { ask = "¿Qué número de otro departamento podría aguar la fiesta cuando finanzas celebra que la factura de los modelos ha bajado?", name = "Finanzas está contenta", line = "En tus estadísticas, una respuesta que no ayudó se ve igual que una que sí ayudó.", answer = "Cuánta gente escribe al soporte humano justo después de una respuesta fácil. El modelo grande costaría menos de medio centavo más por pregunta, y cada consulta a soporte ocupa a una persona. Deja que el 5% de los usuarios siga con el modelo grande para todo y compara cuánto escribe cada grupo a soporte. Aquí son unos $4.300 al mes, y una diferencia pequeña tarda semanas en verse." }
+pt = { ask = "Que número de outro departamento poderia estragar a festa quando o financeiro comemora a conta menor dos modelos?", name = "O financeiro está feliz", line = "Nas suas estatísticas, uma resposta que não ajudou parece igual a uma que ajudou.", answer = "Quantas pessoas escrevem para o suporte humano logo depois de uma resposta fácil. O modelo grande custaria menos de meio centavo a mais por pergunta, e cada chamado ocupa uma pessoa. Deixe 5% dos usuários com o modelo grande para tudo e compare quanto cada grupo escreve para o suporte. Aqui são uns $4.300 por mês, e uma diferença pequena leva semanas para aparecer." }
+[[question.label]]
+id = "small"
+tone = "note"
+en = "cheap, but does it help?"
+es = "barato, pero ¿ayuda?"
+pt = "barato, mas ajuda?"
+[[question.label]]
+id = "large"
+tone = "good"
+en = "serves 5% to compare"
+es = "atiende al 5% y compara"
+pt = "atende 5% para comparar"

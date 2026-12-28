@@ -1,0 +1,34 @@
+[[question]]
+id = "gliding"
+en = { ask = "On the map the scooter jumps, and marketing wants it to glide. Do the couriers' phones have to send four times as much?", name = "A scooter that glides", line = "Today each phone reports about every four seconds.", answer = "The customer's phone can do it alone. When a position arrives, it moves the scooter there over the next four seconds instead of all at once. The picture is then a few seconds older, and nobody notices that while waiting for dinner. Four times the reports would mean 38,400 writes a second instead of 9,600, and empty batteries before the evening is over." }
+es = { ask = "En el mapa la moto avanza a saltos, y marketing quiere que se deslice. ¿Tienen que enviar cuatro veces más los teléfonos de los repartidores?", name = "Una moto que se desliza", line = "Hoy cada teléfono informa más o menos cada cuatro segundos.", answer = "El teléfono del cliente puede hacerlo solo. Cuando llega una posición, lleva la moto hasta allí a lo largo de los cuatro segundos siguientes, y no de golpe. La imagen es entonces unos segundos más vieja, y nadie lo nota mientras espera la cena. Cuatro veces más envíos serían 38.400 escrituras por segundo en vez de 9.600, y baterías vacías antes de acabar la noche." }
+pt = { ask = "No mapa a moto anda aos pulos, e o marketing quer que ela deslize. Os celulares dos entregadores precisam enviar quatro vezes mais?", name = "Uma moto que desliza", line = "Hoje cada celular informa mais ou menos a cada quatro segundos.", answer = "O celular do cliente resolve isso sozinho. Quando chega uma posição, ele leva a moto até lá ao longo dos quatro segundos seguintes, e não de uma vez. A imagem fica alguns segundos mais velha, e ninguém percebe enquanto espera o jantar. Quatro vezes mais envios seriam 38.400 gravações por segundo em vez de 9.600, e baterias vazias antes do fim da noite." }
+[[question.label]]
+kind = "client"
+tone = "good"
+en = "draws the way between"
+es = "dibuja el camino"
+pt = "desenha o caminho"
+[[question.label]]
+kind = "app"
+tone = "note"
+en = "same number of writes"
+es = "las mismas escrituras"
+pt = "as mesmas gravações"
+[[question]]
+id = "the-way-home"
+en = { ask = "How long can a customer watch the courier ride on when dinner is on the table and the tracking screen is still open?", name = "The way home", line = "The courier's next stop may be their own front door.", answer = "As long as positions come in and the connection stays open. When the order is delivered, delete its position, refuse new ones for this order and close the connection. Refusing matters, because a position that was already on its way would put the scooter back on the map. Couriers forget to press \"delivered\", so let the tracking also end by itself an hour after the expected arrival." }
+es = { ask = "¿Cuánto tiempo puede ver un cliente por dónde va el repartidor si la cena ya está en la mesa y la pantalla sigue abierta?", name = "El camino a casa", line = "La próxima parada del repartidor puede ser su propia casa.", answer = "Mientras lleguen posiciones y la conexión siga abierta. Cuando el pedido esté entregado, borra su posición, rechaza las nuevas de ese pedido y cierra la conexión. Rechazarlas importa, porque una que ya venía de camino volvería a poner la moto en el mapa. A veces se olvida pulsar \"entregado\", así que haz que el seguimiento termine solo una hora después de la llegada prevista." }
+pt = { ask = "Por quanto tempo um cliente pode ver por onde o entregador anda se o jantar já está na mesa e a tela continua aberta?", name = "O caminho de casa", line = "A próxima parada do entregador pode ser a própria casa.", answer = "Enquanto chegarem posições e a conexão continuar aberta. Quando o pedido for entregue, apague a posição dele, recuse as novas desse pedido e feche a conexão. Recusar é importante, porque uma que já estava a caminho colocaria a moto de volta no mapa. Às vezes o entregador esquece de tocar em \"entregue\", então faça o rastreamento acabar sozinho uma hora depois da chegada prevista." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "refuses late positions"
+es = "rechaza las tardías"
+pt = "recusa as atrasadas"
+[[question.label]]
+kind = "ws"
+tone = "good"
+en = "closes the connection"
+es = "cierra la conexión"
+pt = "fecha a conexão"

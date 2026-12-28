@@ -1,0 +1,34 @@
+[[question]]
+id = "on-the-sofa"
+en = { ask = "Why might a fan who watches the match on TV turn your app off, although every goal arrives within a second?", name = "The fan on the sofa", line = "One goal comes into this living room twice.", answer = "Because the phone announces the goal while the TV still shows the attack. A TV picture can run half a minute behind the stadium. Let the fan set a delay, and let the app hold every update back for that long. The match page has to wait as well, or a look at the line-up gives the goal away." }
+es = { ask = "¿Por qué un aficionado que ve el partido por la tele apagaría tu app, si cada gol le llega en menos de un segundo?", name = "El aficionado del sofá", line = "Un mismo gol entra dos veces en este salón.", answer = "Porque el teléfono anuncia el gol mientras la tele aún muestra el ataque. La imagen de la tele puede ir medio minuto por detrás del estadio. Deja que el aficionado ponga un retraso y que la app retenga cada aviso ese tiempo. La página del partido también tiene que esperar, o una mirada a la alineación le revela el gol." }
+pt = { ask = "Por que um torcedor que vê o jogo pela TV desligaria o seu app, se cada gol chega em menos de um segundo?", name = "O torcedor no sofá", line = "O mesmo gol entra duas vezes nesta sala.", answer = "Porque o celular anuncia o gol enquanto a TV ainda mostra o ataque. A imagem da TV pode estar meio minuto atrás do estádio. Deixe o torcedor definir um atraso e faça o app segurar cada aviso por esse tempo. A página da partida também precisa esperar, ou uma olhada na escalação entrega o gol." }
+[[question.label]]
+kind = "client"
+tone = "good"
+en = "holds updates back"
+es = "retiene los avisos"
+pt = "segura os avisos"
+[[question.label]]
+kind = "app"
+tone = "note"
+en = "the page knows it, too"
+es = "la página también lo sabe"
+pt = "a página também já sabe"
+[[question]]
+id = "taken-back"
+en = { ask = "The referee looks at the video and takes the goal back. Is it enough to push the old score again?", name = "No goal after all", line = "Some fans have already shouted \"2-1\" through the whole house.", answer = "No: the number would be right, but fans would think the app is broken, because a score does not go down by itself. Push the score together with the reason, \"goal taken back\", and the id of that goal, so the app can cross it out in the list. Whoever was offline just then sees it on the match page. Old versions of the app do not know the new message, and must still read the score in it." }
+es = { ask = "El árbitro mira el video y anula el gol. ¿Basta con volver a enviar el marcador anterior?", name = "Al final no hubo gol", line = "Algunos ya han gritado \"2-1\" por toda la casa.", answer = "No: el número sería correcto, pero la gente pensaría que la app falla, porque un marcador no baja solo. Envía el marcador junto con el motivo, \"gol anulado\", y el id de ese gol, para que la app lo tache en la lista. Quien estaba sin conexión lo ve en la página del partido. Las versiones viejas de la app no conocen el mensaje nuevo, y aun así deben poder leer el marcador." }
+pt = { ask = "O árbitro olha o vídeo e anula o gol. Basta enviar de novo o placar anterior?", name = "No fim, não foi gol", line = "Alguns torcedores já gritaram \"2 a 1\" pela casa toda.", answer = "Não: o número estaria certo, mas os torcedores achariam que o app quebrou, porque um placar não desce sozinho. Envie o placar junto com o motivo, \"gol anulado\", e o id desse gol, para o app riscá-lo na lista. Quem estava sem conexão vê isso na página da partida. As versões antigas do app não conhecem a mensagem nova, e mesmo assim precisam conseguir ler o placar." }
+[[question.label]]
+kind = "ws"
+tone = "note"
+en = "score and reason together"
+es = "marcador y motivo juntos"
+pt = "placar e motivo juntos"
+[[question.label]]
+kind = "client"
+tone = "good"
+en = "crosses out the goal"
+es = "tacha el gol"
+pt = "risca o gol"

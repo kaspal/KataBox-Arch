@@ -1,0 +1,51 @@
+[[question]]
+id = "half-a-word"
+en = { ask = "What does the transcript say when the five seconds end in the middle of the word \"November\"?", name = "In the middle of November", line = "The speaker does not know where one piece of audio stops and the next begins.", answer = "Often two wrong words, because each half goes to the model without the other. Let the app send six seconds every five, so that each piece repeats the last second of the one before. A word cut in one piece is then whole in the other, and your service drops what came twice. For that, the model must also return the time of each word, and it has a fifth more audio to read." }
+es = { ask = "¿Qué dice la transcripción cuando los cinco segundos terminan en mitad de la palabra \"noviembre\"?", name = "En mitad de noviembre", line = "Quien habla no sabe dónde acaba un trozo de audio y empieza el siguiente.", answer = "Muchas veces, dos palabras equivocadas, porque cada mitad llega al modelo sin la otra. Haz que la app envíe seis segundos cada cinco: así cada trozo repite el último segundo del anterior. Una palabra cortada en uno está entera en el otro, y tu servicio quita lo repetido. Para eso, el modelo también debe devolver el momento de cada palabra, y lee una quinta parte más de audio." }
+pt = { ask = "O que a transcrição diz quando os cinco segundos acabam no meio da palavra \"novembro\"?", name = "No meio de novembro", line = "Quem fala não sabe onde um pedaço de áudio acaba e o próximo começa.", answer = "Muitas vezes, duas palavras erradas, porque cada metade chega ao modelo sem a outra. Faça o app enviar seis segundos a cada cinco: assim cada pedaço repete o último segundo do anterior. Uma palavra cortada em um está inteira no outro, e o seu serviço tira o que veio repetido. Para isso, o modelo também precisa devolver o momento de cada palavra, e lê um quinto a mais de áudio." }
+[[question.label]]
+kind = "client"
+tone = "good"
+en = "repeats the last second"
+es = "repite el último segundo"
+pt = "repete o último segundo"
+[[question.label]]
+kind = "app"
+tone = "note"
+en = "drops what came twice"
+es = "quita lo repetido"
+pt = "tira o que veio repetido"
+[[question]]
+id = "everybody-is-reading"
+en = { ask = "For two minutes everybody on the call silently reads a document. What is in the transcript afterwards?", name = "Everybody is reading", line = "A fan is humming, and the app goes on sending its five seconds.", answer = "Perhaps sentences that nobody said. A speech model has learned to write words, and some models turn silence or the noise of a fan into a polite \"Thank you for watching\". Let the app listen for a voice first and send nothing when there is none, which saves calls as well. When it is in doubt it should send: a soft voice that goes missing is worse than one odd line." }
+es = { ask = "Durante dos minutos, todos en la llamada leen un documento en silencio. ¿Qué hay después en la transcripción?", name = "Todos están leyendo", line = "Se oye un ventilador, y la app sigue enviando sus cinco segundos.", answer = "Quizá frases que nadie dijo. Un modelo de voz ha aprendido a escribir palabras, y algunos convierten el silencio o el ruido de un ventilador en un amable \"Gracias por ver el video\". Haz que la app busque primero una voz y no envíe nada si no la hay, lo que también ahorra llamadas. En caso de duda debe enviar: perder una voz baja es peor que una línea rara." }
+pt = { ask = "Por dois minutos, todos na chamada leem um documento em silêncio. O que há depois na transcrição?", name = "Todo mundo está lendo", line = "Um ventilador faz barulho, e o app continua enviando seus cinco segundos.", answer = "Talvez frases que ninguém disse. Um modelo de voz aprendeu a escrever palavras, e alguns transformam o silêncio ou o barulho de um ventilador em um gentil \"Obrigado por assistir\". Faça o app procurar primeiro uma voz e não enviar nada quando não houver, o que também poupa chamadas. Na dúvida, ele deve enviar: perder uma voz baixa é pior do que uma linha estranha." }
+[[question.label]]
+kind = "infer"
+tone = "bad"
+en = "writes words anyway"
+es = "escribe algo igualmente"
+pt = "escreve algo mesmo assim"
+[[question.label]]
+kind = "client"
+tone = "good"
+en = "sends only voices"
+es = "solo envía voces"
+pt = "envia só vozes"
+[[question]]
+id = "the-two-who-stayed"
+en = { ask = "The meeting is over. Two people stay on the call and talk about a colleague. Who can read that tomorrow?", name = "The two who stayed", line = "An hour ago, both of them saw the note that this meeting is transcribed.", answer = "Everybody who gets the transcript, and that may include the colleague. After an hour, hardly anyone remembers that every word is written down. When most people have left, let the app pause the transcript and ask the people still there whether to go on. Now and then that loses a useful last minute, which is easier to repair than this." }
+es = { ask = "La reunión terminó. Dos personas siguen en la llamada y hablan de un colega. ¿Quién podrá leerlo mañana?", name = "Los dos que se quedaron", line = "Hace una hora, los dos vieron el aviso de que esta reunión se transcribe.", answer = "Todos los que reciben la transcripción, y quizá también ese colega. Pasada una hora, casi nadie recuerda que se escribe cada palabra. Cuando la mayoría se haya ido, haz que la app pause la transcripción y pregunte a los que quedan si quieren seguir. Alguna vez se perderá un último minuto útil, y eso es más fácil de arreglar que esto." }
+pt = { ask = "A reunião acabou. Duas pessoas continuam na chamada e falam de um colega. Quem vai poder ler isso amanhã?", name = "Os dois que ficaram", line = "Há uma hora, os dois viram o aviso de que esta reunião é transcrita.", answer = "Todos os que recebem a transcrição, e talvez também esse colega. Depois de uma hora, quase ninguém lembra que cada palavra é escrita. Quando a maioria tiver saído, faça o app pausar a transcrição e perguntar a quem ficou se quer continuar. De vez em quando se perde um último minuto útil, e isso é mais fácil de consertar do que esta conversa." }
+[[question.label]]
+kind = "client"
+tone = "good"
+en = "asks: shall I go on?"
+es = "pregunta si sigue"
+pt = "pergunta se continua"
+[[question.label]]
+kind = "app"
+tone = "bad"
+en = "keeps every word"
+es = "guarda cada palabra"
+pt = "guarda cada palavra"

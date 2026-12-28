@@ -1,0 +1,51 @@
+[[question]]
+id = "wrong-since-january"
+en = { ask = "A customer has been in the wrong sales region since January, and today a clerk corrects it. Where do January's orders belong now?", name = "Wrong since January", line = "In the database, a correction and a move look exactly the same.", answer = "In the right region, but your pipeline leaves them in the wrong one, because the new version starts today. Only a person knows the difference: let the form ask whether the customer moved or was entered wrongly, and since when, and save that with the change. After a mistake, the merge opens today's version as always and also corrects the region in the older ones back to January. Last month's revenue then moves, so tell the analysts why." }
+es = { ask = "Un cliente está en la región de ventas equivocada desde enero, y hoy alguien lo corrige. ¿Dónde van ahora los pedidos de enero?", name = "Mal desde enero", line = "En la base de datos, una corrección y una mudanza se ven exactamente igual.", answer = "En la región correcta, pero tu pipeline los deja en la otra, porque la versión nueva empieza hoy. Solo una persona sabe la diferencia: haz que el formulario pregunte si se mudó o si el dato estaba mal, y desde cuándo, y guárdalo con el cambio. Si era un error, se abre la versión de hoy como siempre y además se corrige la región en las anteriores, hasta enero. Los ingresos del mes pasado se moverán, así que explica a los analistas por qué." }
+pt = { ask = "Um cliente está na região de vendas errada desde janeiro, e hoje alguém corrige. Onde ficam agora os pedidos de janeiro?", name = "Errado desde janeiro", line = "No banco de dados, uma correção e uma mudança de endereço parecem exatamente iguais.", answer = "Na região certa, mas o seu pipeline os deixa na outra, porque a versão nova começa hoje. Só uma pessoa sabe a diferença: faça o formulário perguntar se o cliente mudou ou se o dado estava errado, e desde quando, e salve isso com a alteração. Se era um erro, a versão de hoje abre como sempre e a região também é corrigida nas anteriores, até janeiro. A receita do mês passado vai mudar, então explique o motivo aos analistas." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "asks: moved or mistake?"
+es = "¿mudanza o error?"
+pt = "mudança ou erro?"
+[[question.label]]
+kind = "warehouse"
+tone = "note"
+en = "older versions corrected"
+es = "corrige las anteriores"
+pt = "corrige as anteriores"
+[[question]]
+id = "last-seen"
+en = { ask = "A developer adds the column \"last seen\" to the customers table. What does your history look like a week later?", name = "Last seen", line = "The app needs the column, and adding it took a minute.", answer = "Full of versions in which nothing changed but the time of a visit. If each of the 5 million customers came once a day, that alone would be about 58 changes a second, almost three times today's peak. Name the columns that deserve a version, such as address, plan and region, and let the merge job skip the rest. A column you leave out has no past when somebody asks for it later." }
+es = { ask = "Un desarrollador añade la columna \"última visita\" a la tabla de clientes. ¿Cómo se ve tu historial una semana después?", name = "Última visita", line = "La app necesita la columna, y añadirla llevó un minuto.", answer = "Lleno de versiones en las que solo cambió la hora de una visita. Si cada uno de los 5 millones de clientes entrara una vez al día, serían unos 58 cambios por segundo, casi el triple del pico de hoy. Nombra las columnas que merecen una versión, como dirección, plan y región, y haz que el proceso ignore el resto. Una columna que dejes fuera no tendrá pasado cuando alguien lo pida." }
+pt = { ask = "Um desenvolvedor adiciona a coluna \"última visita\" à tabela de clientes. Como fica o seu histórico uma semana depois?", name = "Última visita", line = "O app precisa da coluna, e adicioná-la levou um minuto.", answer = "Cheio de versões em que só mudou a hora de uma visita. Se cada um dos 5 milhões de clientes entrasse uma vez por dia, seriam uns 58 registros alterados por segundo, quase o triplo do pico de hoje. Diga quais colunas merecem uma versão, como endereço, plano e região, e faça o processo ignorar o resto. Uma coluna deixada de fora não terá passado quando alguém pedir." }
+[[question.label]]
+kind = "sql"
+tone = "bad"
+en = "every visit is a change"
+es = "cada visita es un cambio"
+pt = "cada visita é uma mudança"
+[[question.label]]
+kind = "streamproc"
+tone = "good"
+en = "skips the other columns"
+es = "ignora otras columnas"
+pt = "ignora outras colunas"
+[[question]]
+id = "ten-seconds-old"
+en = { ask = "Under which region does your warehouse count the order of a customer who signed up ten seconds earlier?", name = "A customer for ten seconds", line = "A change has up to 30 seconds to reach the dimension.", answer = "Perhaps under none: if the order gets there first, it finds no customer, and a plain join drops it without an error. Count such orders under \"unknown\" and match them again a few minutes later. Go by the time the order was placed and not by its arrival, so that it finds the version valid at that moment. The total is right at once, and the regions follow." }
+es = { ask = "¿En qué región cuenta tu almacén de datos el pedido de un cliente que se registró diez segundos antes?", name = "Cliente desde hace diez segundos", line = "Un cambio tiene hasta 30 segundos para llegar a la dimensión.", answer = "Quizá en ninguna: si el pedido llega primero, no encuentra cliente, y un join normal lo descarta sin dar error. Cuenta esos pedidos como \"desconocido\" y vuelve a cruzarlos unos minutos después. Usa la hora en que se hizo el pedido y no la de llegada, para que encuentre la versión válida en ese momento. El total es correcto enseguida, y las regiones lo son poco después." }
+pt = { ask = "Em que região o seu data warehouse conta o pedido de um cliente que se cadastrou dez segundos antes?", name = "Cliente há dez segundos", line = "Uma alteração tem até 30 segundos para chegar à dimensão.", answer = "Talvez em nenhuma: se o pedido chega primeiro, não encontra cliente, e um join comum o descarta sem dar erro. Conte esses pedidos como \"desconhecido\" e cruze-os de novo alguns minutos depois. Use a hora em que o pedido foi feito, e não a da chegada, para que ele encontre a versão válida naquele momento. O total fica certo na hora, e as regiões logo depois." }
+[[question.label]]
+kind = "warehouse"
+tone = "good"
+en = "keeps it as \"unknown\""
+es = "lo guarda sin región"
+pt = "guarda sem região"
+[[question.label]]
+kind = "stream"
+tone = "note"
+en = "customer is on the way"
+es = "el cliente va en camino"
+pt = "o cliente está a caminho"
