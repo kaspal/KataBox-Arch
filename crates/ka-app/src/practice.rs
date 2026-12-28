@@ -2,12 +2,13 @@
 //! estimation drills, Find-the-flaw drills and learning paths.
 
 use ka_core::estimate::{Drill, DrillSet, EstimateCheck};
-use ka_core::flaw::{FlawDoc, FlawSummary, flaw_problem_id};
+use ka_core::flaw::{FlawDoc, FlawSummary, Said, flaw_problem_id};
 use ka_core::numbers::NumberFigure;
 use ka_core::paths::{PathDef, PathItem, PathItemKind, PathView, parse_item};
 use ka_core::quiz::{QuizItem, QuizQuestion, QuizResult, question_id, split_question_id};
 use ka_core::review::{Card, Day, Outcome};
 use ka_store::{EstimateStatus, LearnKind};
+use serde::Serialize;
 
 use crate::{App, AppError, AppErrorCode, Result};
 
@@ -34,6 +35,56 @@ pub struct DrillLink {
 
 pub(crate) fn bad_content(e: impl std::fmt::Display) -> AppError {
     AppError::new(AppErrorCode::Internal, format!("content.db: {e}"))
+}
+
+/// 1.1: a drill's "Which one?" before anything is picked.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[cfg_attr(feature = "specta", derive(specta::Type))]
+pub struct FlawWhich {
+    pub title: Said,
+    pub headline: Said,
+    pub story: Said,
+    pub tip: Said,
+    pub design: ka_core::Design,
+    pub parts: Vec<FlawPick>,
+    /// With everything running: the share that fails, and the busiest part, 0..=1.
+    pub calm_failed: f64,
+    pub busiest: f64,
+    pub cost: f64,
+    /// When a part is switched off, in seconds.
+    pub at_s: f64,
+}
+
+/// A row of the list: a card, twins, or a zone.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[cfg_attr(feature = "specta", derive(specta::Type))]
+pub struct FlawPick {
+    pub ids: Vec<String>,
+    pub name: Said,
+}
+
+/// What happened without the part.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[cfg_attr(feature = "specta", derive(specta::Type))]
+pub struct FlawOff {
+    /// The share of the requests that failed, 0..=1.
+    pub failed: f64,
+    pub seen: Said,
+    pub say: Said,
+    /// It is the one; then `mend` is there too.
+    pub found: bool,
+    pub mend: Option<FlawMend>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[cfg_attr(feature = "specta", derive(specta::Type))]
+pub struct FlawMend {
+    pub label: Said,
+    pub seen: Said,
+    pub design: ka_core::Design,
+    /// The same part switched off again, in the repaired design.
+    pub failed: f64,
+    pub cost: f64,
 }
 
 impl App {
@@ -200,6 +251,12 @@ impl App {
         let statement = |story: &str, symptom: &str, h1: &str, h2: &str| {
             format!("## {h1}\n\n{story}\n\n## {h2}\n\n{symptom}\n")
         };
+        // The drills made before 1.1 have no Portuguese texts.
+        let statement_pt = if d.story_pt.is_empty() {
+            String::new()
+        } else {
+            statement(&d.story_pt, &d.symptom_pt, "O sistema", "O que falha")
+        };
         Ok(ka_store::ProblemRow {
             id: flaw_problem_id(&d.id),
             number: i64::from(d.number),
@@ -207,7 +264,7 @@ impl App {
             difficulty: "medium".into(),
             title_en: d.title.clone(),
             title_es: d.title_es.clone(),
-            title_pt: Default::default(),
+            title_pt: d.title_pt.clone(),
             teaches_en: String::new(),
             teaches_es: String::new(),
             teaches_pt: Default::default(),
@@ -216,13 +273,13 @@ impl App {
             def: serde_json::to_string(&problem).map_err(bad_content)?,
             statement_en: statement(&d.story, &d.symptom, "The system", "What goes wrong"),
             statement_es: statement(&d.story_es, &d.symptom_es, "El sistema", "Qué falla"),
-            statement_pt: Default::default(),
+            statement_pt,
             hints_en: doc.hints_en.clone(),
             hints_es: doc.hints_es.clone(),
-            hints_pt: Default::default(),
+            hints_pt: doc.hints_pt.clone(),
             editorial_en: d.explanation.clone(),
             editorial_es: d.explanation_es.clone(),
-            editorial_pt: Default::default(),
+            editorial_pt: d.explanation_pt.clone(),
             reference: doc.fixed.clone(),
             ref_cost: doc.ref_cost,
             ref_p95_ms: doc.ref_p95_ms,
@@ -653,6 +710,91 @@ impl App {
         Ok(d)
     }
 
+    /// 1.1: a drill's "Which one?" (ADR 0041): its story, the design, and what can be picked.
+    /// Which part it is stays here until it is picked.
+    pub async fn flaw_which(&self, id: &str) -> Result<FlawWhich> {
+        let mut doc = self.flaw_doc(id).await?;
+        let design = self.flaw_broken(id).await?;
+        let (Some(w), Some(m)) = (doc.def.which.take(), doc.which) else {
+            return Err(AppError::new(
+                AppErrorCode::NotFound,
+                format!("flaw {id} has no parts to pick"),
+            ));
+        };
+        let d = doc.def;
+        Ok(FlawWhich {
+            title: Said {
+                en: d.title,
+                es: d.title_es,
+                pt: d.title_pt,
+            },
+            headline: w.headline,
+            story: Said {
+                en: d.story,
+                es: d.story_es,
+                pt: d.story_pt,
+            },
+            tip: w.tip,
+            design,
+            parts: w
+                .parts
+                .into_iter()
+                .map(|p| FlawPick {
+                    ids: p.ids,
+                    name: p.name,
+                })
+                .collect(),
+            calm_failed: m.calm_failed,
+            busiest: m.busiest,
+            cost: m.cost,
+            at_s: m.at_s,
+        })
+    }
+
+    /// One of the parts switched off. The measuring was done when the content was built.
+    pub async fn flaw_switch_off(&self, id: &str, part: &str) -> Result<FlawOff> {
+        let doc = self.flaw_doc(id).await?;
+        let missing = || AppError::new(AppErrorCode::NotFound, format!("{part} in flaw {id}"));
+        let (w, m) = doc.def.which.zip(doc.which).ok_or_else(missing)?;
+        let at = w
+            .parts
+            .iter()
+            .position(|p| p.ids.iter().any(|i| i == part))
+            .ok_or_else(missing)?;
+        let p = &w.parts[at];
+        let found = p.ids.contains(&w.answer);
+        let mend = if found {
+            let mut design = crate::kbarch::parse(doc.fixed.as_bytes(), &self.registry)
+                .map_err(|e| bad_content(e.message))?;
+            design.problem_id = Some(flaw_problem_id(id));
+            Some(FlawMend {
+                label: w.mend.clone(),
+                seen: w.mended.clone(),
+                design,
+                failed: m.mended_failed,
+                cost: m.mended_cost,
+            })
+        } else {
+            None
+        };
+        Ok(FlawOff {
+            failed: *m.failed.get(at).ok_or_else(missing)?,
+            seen: p.seen.clone(),
+            say: p.say.clone(),
+            found,
+            mend,
+        })
+    }
+
+    /// Is this the problem of a drill that starts with "Which one?"? Switching parts off is the
+    /// drill itself, so its replays are open from the start.
+    pub(crate) async fn is_which(&self, problem_id: &str) -> bool {
+        match problem_id.strip_prefix("flaw--") {
+            Some(id) => self.flaw_doc(id).await.is_ok_and(|d| d.def.which.is_some()),
+            None => false,
+        }
+    }
+
     /// The Find-the-flaw drills in order, each marked solved or not.
     pub async fn list_flaws(&self) -> Result<Vec<FlawSummary>> {
         let rows = self.content()?.docs("flaw").await.map_err(AppError::from)?;
@@ -670,7 +812,9 @@ impl App {
                     number: doc.def.number,
                     title: doc.def.title,
                     title_es: doc.def.title_es,
+                    title_pt: crate::problems::pt(&doc.def.title_pt),
                     kinds: doc.def.kinds,
+                    which: doc.def.which.is_some(),
                 })
             })
             .collect::<Result<Vec<_>>>()?;
@@ -964,10 +1108,12 @@ error_rate = 0.01
             def,
             hints_en: vec!["a".into(), "b".into(), "c".into()],
             hints_es: vec!["a".into(), "b".into(), "c".into()],
+            hints_pt: Vec::new(),
             broken: kbarch.clone(),
             fixed: kbarch,
             ref_cost: 70.0,
             ref_p95_ms: 6.0,
+            which: None,
         };
         let app = app_with(
             &temp_dir("flaw"),
@@ -1177,5 +1323,97 @@ error_rate = 0.01
             ["hello"]
         );
         assert!(h.runs.is_empty() && h.interviews.is_empty());
+    }
+
+    /// 1.1: "Which one?" says what can be picked and never which one it is; only the right pick
+    /// brings the repair. Its replays are open from the start, zones too, and nothing else is.
+    #[tokio::test]
+    async fn which_one_keeps_its_answer_until_it_is_picked() {
+        use ka_core::flaw::{FlawDef, WhichMeasured};
+        struct Drop;
+        impl crate::live::FrameSink for Drop {
+            fn send(&mut self, _: Vec<u8>) -> bool {
+                true
+            }
+        }
+        let root =
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content/flaws/two-zones");
+        let read = |f: &str| std::fs::read_to_string(root.join(f)).unwrap();
+        let def: FlawDef = toml::from_str(&read("flaw.toml")).unwrap();
+        let which = def.which.clone().unwrap();
+        let answer = which.part(&which.answer).unwrap().clone();
+        let doc = FlawDoc {
+            hints_en: vec!["a".into(), "b".into(), "c".into()],
+            hints_es: vec!["a".into(), "b".into(), "c".into()],
+            hints_pt: vec!["a".into(), "b".into(), "c".into()],
+            broken: read("broken.kbarch"),
+            fixed: read("fixed.kbarch"),
+            ref_cost: 850.0,
+            ref_p95_ms: 30.0,
+            which: Some(WhichMeasured {
+                at_s: 20.0,
+                failed: (0..which.parts.len()).map(|i| i as f64 / 100.0).collect(),
+                calm_failed: 0.0,
+                busiest: 0.1,
+                cost: 850.0,
+                mended_failed: 0.07,
+                mended_cost: 850.0,
+            }),
+            def,
+        };
+        let app = app_with(
+            &temp_dir("which"),
+            vec![ka_store::DocRow {
+                kind: "flaw".into(),
+                id: "two-zones".into(),
+                json: serde_json::to_string(&doc).unwrap(),
+            }],
+        )
+        .await;
+        assert!(app.list_flaws().await.unwrap()[0].which);
+        let first = app.flaw_which("two-zones").await.unwrap();
+        let sent = serde_json::to_string(&first).unwrap();
+        for secret in ["answer", &answer.say.en, &answer.seen.es, "mend"] {
+            assert!(!sent.contains(secret), "{secret} in {sent}");
+        }
+        assert_eq!(first.parts.len(), which.parts.len());
+
+        for (i, p) in which.parts.iter().enumerate() {
+            for id in &p.ids {
+                let off = app.flaw_switch_off("two-zones", id).await.unwrap();
+                assert_eq!(off.found, *id == which.answer);
+                assert_eq!(off.mend.is_some(), off.found);
+                assert_eq!(off.failed, i as f64 / 100.0);
+            }
+        }
+        let gone = app.flaw_switch_off("two-zones", "nobody").await;
+        assert_eq!(gone.unwrap_err().code, AppErrorCode::NotFound);
+
+        // Its replays are open before it is solved.
+        for part in [None, Some("zone-a"), Some("db"), Some("app-1")] {
+            let r = crate::runs::RunRequest {
+                preset: crate::sandbox::SandboxPreset::Normal,
+                problem: None,
+                lesson: None,
+                loss: Some(crate::asking::LossReplay {
+                    problem_id: "flaw--two-zones".into(),
+                    part: part.map(str::to_owned),
+                }),
+                speed: 1.0,
+                chaos: vec![],
+                start_s: 0.0,
+                duration_s: None,
+            };
+            app.start_run(&first.design, r, Drop)
+                .await
+                .unwrap_or_else(|e| panic!("{part:?}: {e:?}"));
+        }
+        // The brief speaks Portuguese, and keeps the explanation for later.
+        let brief = app.problem_brief("flaw--two-zones").await.unwrap();
+        assert!(
+            !serde_json::to_string(&brief)
+                .unwrap()
+                .contains(&doc.def.explanation_pt)
+        );
     }
 }

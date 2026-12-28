@@ -231,11 +231,14 @@ impl<'a> Losses<'a> {
         }))
     }
 
-    /// The test's traffic without `part`: what a replay plays.
-    pub fn scenario_without(&self, part: &str, copies: u32) -> Scenario {
-        let mut s = self.scenario.clone();
-        s.chaos.push(loss_event(part, copies, self.at_s));
-        s
+    /// When a part goes away, in seconds.
+    pub fn at_s(&self) -> f64 {
+        self.at_s
+    }
+
+    /// What the calm run measured.
+    pub fn calm(&self) -> &RunResult {
+        &self.calm
     }
 
     /// One run without `part` (or without one of its copies).
@@ -245,7 +248,23 @@ impl<'a> Losses<'a> {
         copies: u32,
         stop: &(dyn Fn() -> bool + Sync),
     ) -> Result<Loss, Stopped> {
-        let s = self.scenario_without(part, copies);
+        self.lose_by(part, copies, loss_event(part, copies, self.at_s), stop)
+    }
+
+    /// One run without a whole zone and every card in it (a drill's "Which one?").
+    pub fn lose_zone(&self, zone: &str, stop: &(dyn Fn() -> bool + Sync)) -> Result<Loss, Stopped> {
+        self.lose_by(zone, 1, zone_event(zone, self.at_s), stop)
+    }
+
+    fn lose_by(
+        &self,
+        part: &str,
+        copies: u32,
+        event: ChaosEvent,
+        stop: &(dyn Fn() -> bool + Sync),
+    ) -> Result<Loss, Stopped> {
+        let mut s = self.scenario.clone();
+        s.chaos.push(event);
         let measured = run(self.design, self.registry, &s, self.seed, &self.opts, stop)?;
         let (r, undone) = measured.expect("the calm run compiled the same design");
         let share = |v: f64| {
@@ -460,6 +479,15 @@ pub fn loss_event(part: &str, copies: u32, at: f64) -> ChaosEvent {
             at,
             for_s: None,
         }
+    }
+}
+
+/// A whole zone goes dark, with every card in it.
+pub fn zone_event(zone: &str, at: f64) -> ChaosEvent {
+    ChaosEvent::Partition {
+        zone: zone.to_owned(),
+        at,
+        for_s: None,
     }
 }
 

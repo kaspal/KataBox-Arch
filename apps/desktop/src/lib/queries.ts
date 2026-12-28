@@ -31,6 +31,7 @@ export const queryKeys = {
   sample: (id: string) => ["sample", id] as const,
   estimateStatuses: ["estimate-statuses"] as const,
   flaws: ["flaws"] as const,
+  flawWhich: (id: string) => ["flawWhich", id] as const,
   outages: ["outages"] as const,
   outageStory: (id: string) => ["outage-story", id] as const,
   paths: ["paths"] as const,
@@ -163,6 +164,10 @@ export function usePaths() {
   return useQuery({ queryKey: queryKeys.paths, queryFn: api.learningPaths });
 }
 
+/** A drill's "Which one?": its story, its design and what can be picked. */
+export function useFlawWhich(id: string) {
+  return useQuery({ queryKey: queryKeys.flawWhich(id), queryFn: () => api.flawWhich(id) });
+}
 export function useFlaws() {
   return useQuery({ queryKey: queryKeys.flaws, queryFn: api.listFlaws });
 }

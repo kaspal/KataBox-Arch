@@ -32,7 +32,7 @@ const USAGE: &str = "usage:
 
 The key comes from ANTHROPIC_API_KEY / OPENAI_API_KEY, or the keychain entry Settings › AI stored
 (a release build reads the installed app's entry; a debug build, the development app's).
-This sends real requests to the provider, one or two per case (15 cases).";
+This sends real requests to the provider, one or two per case (18 cases).";
 
 struct Args {
     kind: ProviderKind,

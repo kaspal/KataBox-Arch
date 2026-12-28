@@ -1470,12 +1470,35 @@
   },
   "flaws": {
     "title": "Find the flaw",
-    "intro": "Each design looks fine and passes a normal day, but has one flaw a test exposes. Run it, find the flaw, fix it, and submit until every test passes. Once fixed, the explanation and the reference fix appear in the brief.",
+    "intro": "Each design looks fine and passes a normal day, but has one flaw a test exposes. Run it, find the flaw, fix it, and submit until every test passes. Once fixed, the explanation and the reference fix appear in the brief. In some you first find the one part the design can't lose: pick a part, and it is switched off.",
     "progress": "{{solved}} of {{total}} fixed",
     "fixed": "Fixed",
     "open": "To fix",
     "drill": "Find the flaw",
-    "task": "Find the flaw and fix it so every test passes."
+    "task": "Find the flaw and fix it so every test passes.",
+    "which": {
+      "title": "Which one?",
+      "pick": "Pick a part here or in the picture. We switch it off.",
+      "again": "Start again",
+      "design": "The design",
+      "exercise": "The exercise",
+      "normal": "A normal day",
+      "calm": "Nothing fails, and no part is more than {{p}} busy.",
+      "off": "Switched off after {{s}} seconds",
+      "failed": "Failed",
+      "cost": "Cost",
+      "fail": "{{p}} fail",
+      "tip": "Tip",
+      "not": "Not this one",
+      "found": "Found it",
+      "fixed": "Fixed",
+      "now": "Now {{p}} fail instead of {{was}}, for {{cost}} a month more.",
+      "nowSame": "Now {{p}} fail instead of {{was}}, for the same money.",
+      "undo": "Take it back",
+      "self": "Repair it yourself",
+      "editor": "Open the editor",
+      "open": "To find"
+    }
   },
   "replays": {
     "title": "Outage replays",

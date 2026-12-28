@@ -137,6 +137,7 @@ export function ProblemPage() {
         qc.invalidateQueries({ queryKey: queryKeys.progress }),
         qc.invalidateQueries({ queryKey: queryKeys.resolveQueue }),
         qc.invalidateQueries({ queryKey: queryKeys.submissions(id) }),
+        qc.invalidateQueries({ queryKey: queryKeys.flaws }),
         qc.invalidateQueries({ queryKey: queryKeys.tradeOff(id) }),
       ]);
     } catch (e) {

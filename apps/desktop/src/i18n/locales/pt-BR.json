@@ -1470,12 +1470,35 @@
   },
   "flaws": {
     "title": "Encontre a falha",
-    "intro": "Cada design parece bom e passa num dia normal, mas tem uma falha que um teste expõe. Execute, encontre a falha, corrija e envie até que todos os testes passem. Depois de corrigido, a explicação e a correção de referência aparecem no enunciado.",
+    "intro": "Cada design parece bom e passa num dia normal, mas tem uma falha que um teste expõe. Execute, encontre a falha, corrija e envie até que todos os testes passem. Depois de corrigido, a explicação e a correção de referência aparecem no enunciado. Em alguns, primeiro você procura a única peça que o design não pode perder: escolhe uma e ela é desligada.",
     "progress": "{{solved}} de {{total}} corrigidos",
     "fixed": "Corrigido",
     "open": "A corrigir",
     "drill": "Encontre a falha",
-    "task": "Encontre a falha e corrija para que todos os testes passem."
+    "task": "Encontre a falha e corrija para que todos os testes passem.",
+    "which": {
+      "title": "Qual delas?",
+      "pick": "Escolha uma peça aqui ou na imagem. Nós a desligamos.",
+      "again": "Começar de novo",
+      "design": "O design",
+      "exercise": "O exercício",
+      "normal": "Um dia normal",
+      "calm": "Nada falha, e nenhuma peça fica mais de {{p}} ocupada.",
+      "off": "Desligada após {{s}} segundos",
+      "failed": "Falham",
+      "cost": "Custo",
+      "fail": "{{p}} falham",
+      "tip": "Dica",
+      "not": "Não é esta",
+      "found": "Você achou",
+      "fixed": "Consertado",
+      "now": "Agora {{p}} falham em vez de {{was}}, por {{cost}} a mais por mês.",
+      "nowSame": "Agora {{p}} falham em vez de {{was}}, pelo mesmo dinheiro.",
+      "undo": "Desfazer",
+      "self": "Conserte você",
+      "editor": "Abrir o editor",
+      "open": "Para encontrar"
+    }
   },
   "replays": {
     "title": "Replays de incidentes",

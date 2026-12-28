@@ -1,0 +1,87 @@
+id = "one-front-door"
+number = 11
+title = "One front door"
+title_es = "Una sola puerta de entrada"
+title_pt = "Uma única porta de entrada"
+story = "Last year its only database died. Now there are two of them, and two servers. The team says nothing can take the site down any more. One part still can."
+story_es = "El año pasado murió su única base de datos. Ahora hay dos, y dos servidores. El equipo dice que ya nada puede tumbar la web. Una pieza todavía puede."
+story_pt = "No ano passado, o único banco de dados morreu. Agora há dois, e dois servidores. A equipe diz que nada mais derruba o site. Uma peça ainda derruba."
+symptom = "One part died and nobody could book, although every server and both databases were fine."
+symptom_es = "Murió una pieza y nadie pudo reservar, aunque todos los servidores y las dos bases de datos estaban bien."
+symptom_pt = "Uma peça morreu e ninguém conseguiu reservar, embora todos os servidores e os dois bancos de dados estivessem bem."
+target_test = "front-door-dies"
+explanation = "Every guest comes in through the load balancer. It exists once, so the two servers and the two databases behind it do not help when it dies: nobody can reach them. A second load balancer beside it takes the guests when the first one stops answering. Only the requests on their way at that moment fail."
+explanation_es = "Todos los huéspedes entran por el balanceador de carga. Solo hay uno, así que los dos servidores y las dos bases de datos de detrás no ayudan cuando muere: nadie puede llegar a ellos. Un segundo balanceador a su lado recibe a los huéspedes cuando el primero deja de responder. Solo fallan las peticiones que estaban en camino en ese momento."
+explanation_pt = "Todos os hóspedes entram pelo balanceador de carga. Ele é um só, então os dois servidores e os dois bancos de dados atrás dele não ajudam quando ele morre: ninguém chega até eles. Um segundo balanceador ao lado recebe os hóspedes quando o primeiro para de responder. Só falham as requisições que estavam a caminho naquele momento."
+kinds = ["lb"]
+
+[which]
+answer = "lb"
+headline = { en = "A booking site learned its lesson", es = "Una web de reservas aprendió la lección", pt = "Um site de reservas aprendeu a lição" }
+tip = { en = "Follow one request from the left. Where is there only one way?", es = "Sigue una petición desde la izquierda. ¿Dónde hay un solo camino?", pt = "Siga uma requisição a partir da esquerda. Onde há um só caminho?" }
+mend = { en = "Add a second one", es = "Añadir un segundo", pt = "Adicionar um segundo" }
+mended = { en = "Guests come in through the second one.", es = "Los huéspedes entran por el segundo.", pt = "Os hóspedes entram pelo segundo." }
+
+[[which.parts]]
+ids = ["lb"]
+name = { en = "Load balancer", es = "Balanceador de carga", pt = "Balanceador de carga" }
+seen = { en = "Two healthy servers, two healthy databases, and no way in.", es = "Dos servidores sanos, dos bases de datos sanas y ninguna entrada.", pt = "Dois servidores saudáveis, dois bancos de dados saudáveis e nenhuma entrada." }
+say = { en = "Everyone comes in through this one part. The copies behind it do not help when nobody can reach them.", es = "Todo el mundo entra por esta única pieza. Las copias de detrás no ayudan si nadie puede llegar a ellas.", pt = "Todo mundo entra por esta única peça. As cópias atrás dela não ajudam se ninguém consegue chegar até elas." }
+
+[[which.parts]]
+ids = ["app-1", "app-2"]
+name = { en = "Server 1 or 2", es = "Servidor 1 o 2", pt = "Servidor 1 ou 2" }
+seen = { en = "The site keeps going.", es = "La web sigue funcionando.", pt = "O site continua no ar." }
+say = { en = "The load balancer notices and sends everyone to the other server. Keep looking.", es = "El balanceador se da cuenta y manda a todos al otro servidor. Sigue buscando.", pt = "O balanceador percebe e manda todos para o outro servidor. Continue procurando." }
+
+[[which.parts]]
+ids = ["db"]
+name = { en = "Primary database", es = "Base de datos principal", pt = "Banco de dados primário" }
+seen = { en = "New bookings fail for a moment, then the site goes on.", es = "Las reservas nuevas fallan un momento y luego la web sigue.", pt = "As reservas novas falham por um momento e depois o site continua." }
+say = { en = "For a moment, new bookings fail. Then the replica takes over. Keep looking.", es = "Durante un momento fallan las reservas nuevas. Luego la réplica toma el relevo. Sigue buscando.", pt = "Por um momento, as reservas novas falham. Depois a réplica assume. Continue procurando." }
+
+[[which.parts]]
+ids = ["db-replica"]
+name = { en = "Replica", es = "Réplica", pt = "Réplica" }
+seen = { en = "The site keeps going.", es = "La web sigue funcionando.", pt = "O site continua no ar." }
+say = { en = "The primary does the work alone. Keep looking.", es = "La principal hace el trabajo sola. Sigue buscando.", pt = "O primário faz o trabalho sozinho. Continue procurando." }
+
+[scenario.nfr]
+peak_rps = 2000
+p95_ms = 50
+availability = 0.99
+budget_usd = 2000
+
+[[scenario.request_types]]
+id = "browse"
+name = "Browse rooms"
+name_es = "Ver habitaciones"
+name_pt = "Ver quartos"
+share = 0.9
+route = ["edge", "compute", "datastore"]
+
+[[scenario.request_types]]
+id = "book"
+name = "Book a room"
+name_es = "Reservar"
+name_pt = "Reservar um quarto"
+share = 0.1
+route = ["edge", "compute", "datastore:write"]
+
+[[scenario.tests]]
+id = "normal"
+name = "Normal day"
+name_es = "Un día normal"
+name_pt = "Um dia normal"
+
+[[scenario.tests]]
+id = "front-door-dies"
+name = "The load balancer dies"
+name_es = "Se cae el balanceador de carga"
+name_pt = "O balanceador de carga cai"
+chaos = [{ kill = { kind = "lb", at = 20 } }]
+pass = { error_rate = 0.1, availability = 0.9 }
+
+[scenario.pass]
+p95_ms = 50
+error_rate = 0.001

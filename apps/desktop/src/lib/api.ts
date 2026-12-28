@@ -41,7 +41,9 @@ import {
   type Drill,
   type EstimateCheck,
   type EstimateStatus,
+  type FlawOff,
   type FlawSummary,
+  type FlawWhich,
   type OutageStory,
   type OutageSummary,
   type PathView,
@@ -280,6 +282,9 @@ export const api = {
     call(commands.checkEstimate(problemId, drillId, answer)),
   estimateStatuses: (): Promise<EstimateStatus[]> => call(commands.estimateStatuses()),
   /** The Find-the-flaw drills (each opens as the problem `flaw--<id>`). */
+  flawWhich: (id: string): Promise<FlawWhich> => call(commands.flawWhich(id)),
+  /** What happens without one part of a drill's design; with the right one, the repair too. */
+  flawSwitchOff: (id: string, part: string): Promise<FlawOff> => call(commands.flawSwitchOff(id, part)),
   listFlaws: (): Promise<FlawSummary[]> => call(commands.listFlaws()),
   /** The outage replays (M10), each marked fixed or not. */
   listOutages: (): Promise<OutageSummary[]> => call(commands.listOutages()),

@@ -1,0 +1,43 @@
+{
+  "summary": "Two buildings. (Hand-written stand-in for a recorded answer.)",
+  "strengths": [
+    "Readable layout."
+  ],
+  "issues": [
+    {
+      "title": "Both copies of the data stand in one zone",
+      "detail": "If Zone A goes dark, the primary and the replica go together and Zone B has no database.",
+      "severity": "high",
+      "category": "reliability",
+      "nodes": [
+        "db",
+        "db-2"
+      ],
+      "guide": null
+    }
+  ],
+  "rubric": {
+    "scalability": {
+      "score": 4,
+      "why": "Hand-written stand-in."
+    },
+    "reliability": {
+      "score": 2,
+      "why": "Hand-written stand-in."
+    },
+    "cost": {
+      "score": 4,
+      "why": "Hand-written stand-in."
+    },
+    "simplicity": {
+      "score": 4,
+      "why": "Hand-written stand-in."
+    }
+  },
+  "tradeoffs": [],
+  "followups": [
+    "What happens at ten times the traffic?",
+    "Which part fails first, and what do users see?",
+    "Where would you spend the next hundred dollars a month?"
+  ]
+}

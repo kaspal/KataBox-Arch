@@ -1,7 +1,7 @@
 // An in-memory backend with the same shape as `api`, for UI tests. The registry is the
 // fixture Rust exports (`src/test/fixtures/registry.json`), so tests see the real data.
 import { vi } from "vitest";
-import type { AskList, Strict, ReviewAnswer, FlawSummary, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, History, HistoryItem, AboutInfo, BackupStatus, ImportPreview, ImportResult, TransferCounts, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult, TradeOff, ProblemPreview, NumberCard , DesignDoc, ProblemDraft, VerifyReport, Assignment, AssignmentDraft, AssignmentView, ClassResults, HandInImport, DrillAction, DrillBriefing, DrillResultRow, DrillRun, StoryView, ResolveQueue, RequestSequence, SequenceSource, DailyKata, AppLink, QuietCheck, LearnKind, LearnMark } from "@/bindings";
+import type { AskList, Strict, ReviewAnswer, FlawOff, FlawSummary, FlawWhich, OutageSummary, PackInfo, PackPreview, PathView, AppError, ComposeImport, Design, JsonValue, LessonDraft, StepRun, InterviewAnswer, InterviewAsk, InterviewRubric, Badge, History, HistoryItem, AboutInfo, BackupStatus, ImportPreview, ImportResult, TransferCounts, OpenedDesign, ProblemBrief, RecentEntry, Registry, RunControl, SubmissionSummary, SubmitResult, TradeOff, ProblemPreview, NumberCard , DesignDoc, ProblemDraft, VerifyReport, Assignment, AssignmentDraft, AssignmentView, ClassResults, HandInImport, DrillAction, DrillBriefing, DrillResultRow, DrillRun, StoryView, ResolveQueue, RequestSequence, SequenceSource, DailyKata, AppLink, QuietCheck, LearnKind, LearnMark } from "@/bindings";
 import { emptyDraft } from "@/test/fakeAuthor";
 import { FAKE_BRIEF, FAKE_REFERENCE, fakeJudgement } from "@/test/fakeProblems";
 import { fakeFrames } from "@/test/fakeFrames";
@@ -134,6 +134,43 @@ export const FAKE_DRILL: DrillBriefing = {
 };
 
 /** The fake drill's run: errors of 30% from 20 s, ending 5 s after a rollback. */
+/** The drill "One front door": its answer is `lb`. */
+const three = (en: string) => ({ en, es: `${en} (es)`, pt: `${en} (pt)` });
+export const FAKE_WHICH: FlawWhich = {
+  title: { en: "One front door", es: "Una sola puerta de entrada", pt: "Uma única porta de entrada" },
+  headline: three("A booking site learned its lesson"),
+  story: three("One part still can."),
+  tip: three("Follow one request from the left."),
+  design: {
+    schema_version: 4,
+    id: "flaw",
+    name: "Booking site",
+    problem_id: "flaw--one-front-door",
+    nodes: [
+      { id: "client", kind: "client", flavour: "web", label: "Guests", position: { x: 0, y: 0 }, props: {}, group_id: null },
+      { id: "lb", kind: "lb", flavour: "nginx", label: "", position: { x: 0, y: 170 }, props: {}, group_id: null },
+      { id: "app-1", kind: "app", flavour: "go", label: "Server 1", position: { x: 0, y: 340 }, props: {}, group_id: null },
+      { id: "app-2", kind: "app", flavour: "go", label: "Server 2", position: { x: 260, y: 340 }, props: {}, group_id: null },
+    ],
+    edges: [
+      { id: "e0", from: "client", to: "lb", protocol: "http" },
+      { id: "e1", from: "lb", to: "app-1", protocol: "http" },
+      { id: "e2", from: "lb", to: "app-2", protocol: "http" },
+    ],
+    groups: [],
+    notes: [],
+    viewport: { x: 0, y: 0, zoom: 1 },
+  },
+  parts: [
+    { ids: ["lb"], name: three("Load balancer") },
+    { ids: ["app-1", "app-2"], name: three("Server 1 or 2") },
+  ],
+  calm_failed: 0,
+  busiest: 0.106,
+  cost: 825,
+  at_s: 20,
+};
+
 export function fakeDrillRun(seed: number, actions: DrillAction[]): DrillRun {
   const rollback = actions.find((a) => a.mitigation === "rollback");
   const end = rollback ? rollback.at_s + 5 : Infinity;
@@ -596,9 +633,24 @@ export function createFakeApi(opts: FakeOptions = {}) {
       }),
     ),
     listFlaws: vi.fn(async (): Promise<FlawSummary[]> => [
-      { id: "cache-no-ttl", number: 1, title: "A cache that never forgets", title_es: "Una caché que nunca olvida", kinds: ["cache"], solved: false },
-      { id: "single-primary", number: 2, title: "One database, no plan B", title_es: "Una base de datos, sin plan B", kinds: ["sql"], solved: true },
+      { id: "cache-no-ttl", number: 1, title: "A cache that never forgets", title_es: "Una caché que nunca olvida", title_pt: null, kinds: ["cache"], which: false, solved: false },
+      { id: "single-primary", number: 2, title: "One database, no plan B", title_es: "Una base de datos, sin plan B", title_pt: null, kinds: ["sql"], which: false, solved: true },
+      { id: "one-front-door", number: 11, title: "One front door", title_es: "Una sola puerta de entrada", title_pt: "Uma única porta de entrada", kinds: ["lb"], which: true, solved: false },
     ]),
+    flawWhich: vi.fn(async (id: string): Promise<FlawWhich> => {
+      if (id !== "one-front-door") throw err("not_found");
+      return structuredClone(FAKE_WHICH);
+    }),
+    flawSwitchOff: vi.fn(async (_id: string, part: string): Promise<FlawOff> => {
+      const found = part === "lb", said = (en: string) => ({ en, es: `${en} (es)`, pt: `${en} (pt)` });
+      return {
+        failed: found ? 0.6662 : 0.0087,
+        seen: said(found ? "No way in." : "The site keeps going."),
+        say: said(found ? "Everyone comes in through this one part." : "The other server takes everyone."),
+        found,
+        mend: found ? { label: said("Add a second one"), seen: said("Guests come in through the second one."), design: { ...structuredClone(FAKE_WHICH.design), id: "mended" }, failed: 0.0169, cost: 850 } : null,
+      };
+    }),
     listOutages: vi.fn(async (): Promise<OutageSummary[]> => [
       { id: "retry-storm", number: 2, difficulty: "easy", title: "Retry storm", title_es: "Tormenta de reintentos", summary: "Instant retries triple the load.", summary_es: "Los reintentos inmediatos triplican la carga.", kinds: ["client"], solved: false },
     ]),

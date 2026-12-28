@@ -1470,12 +1470,35 @@
   },
   "flaws": {
     "title": "Encuentra el fallo",
-    "intro": "Cada diseño parece correcto y aguanta un día normal, pero tiene un fallo que una prueba deja al descubierto. Ejecútalo, encuentra el fallo, corrígelo y envíalo hasta que pase todas las pruebas. Una vez corregido, la explicación y la solución de referencia aparecen en el resumen.",
+    "intro": "Cada diseño parece correcto y aguanta un día normal, pero tiene un fallo que una prueba deja al descubierto. Ejecútalo, encuentra el fallo, corrígelo y envíalo hasta que pase todas las pruebas. Una vez corregido, la explicación y la solución de referencia aparecen en el resumen. En algunos primero buscas la única pieza que el diseño no puede perder: eliges una y se apaga.",
     "progress": "{{solved}} de {{total}} corregidos",
     "fixed": "Corregido",
     "open": "Por corregir",
     "drill": "Encuentra el fallo",
-    "task": "Encuentra el fallo y corrígelo para que pase todas las pruebas."
+    "task": "Encuentra el fallo y corrígelo para que pase todas las pruebas.",
+    "which": {
+      "title": "¿Cuál es?",
+      "pick": "Elige una pieza aquí o en el dibujo. La apagamos.",
+      "again": "Empezar de nuevo",
+      "design": "El diseño",
+      "exercise": "El ejercicio",
+      "normal": "Un día normal",
+      "calm": "Nada falla, y ninguna pieza está ocupada más del {{p}}.",
+      "off": "Apagada a los {{s}} segundos",
+      "failed": "Fallan",
+      "cost": "Coste",
+      "fail": "falla el {{p}}",
+      "tip": "Pista",
+      "not": "Esta no es",
+      "found": "La encontraste",
+      "fixed": "Arreglado",
+      "now": "Ahora falla el {{p}} en lugar del {{was}}, por {{cost}} más al mes.",
+      "nowSame": "Ahora falla el {{p}} en lugar del {{was}}, por el mismo dinero.",
+      "undo": "Deshacer",
+      "self": "Arréglalo tú",
+      "editor": "Abrir el editor",
+      "open": "Por encontrar"
+    }
   },
   "replays": {
     "title": "Repeticiones de caídas",

@@ -72,11 +72,12 @@ export function frameStep(flow: Flow, focus: readonly string[] | null | undefine
 }
 
 /** A step's design with the traffic of its run, its other parts faded. */
-export function StepPicture({ design, step, label, view, pad, className, children }: { design: Design; step: StoryStep; label: string; view: ViewName; pad: readonly [number, number, number, number]; className?: string; children?: ReactNode }) {
+export function StepPicture({ design, step, label, view, pad, className, onReady, children }: { design: Design; step: Pick<StoryStep, "focus">; label: string; view: ViewName; pad: readonly [number, number, number, number]; className?: string; onReady?: (flow: Flow | null) => void; children?: ReactNode }) {
   const [flow, setFlow] = useState<Flow | null>(null), reduced = useReducedMotion();
   const status = useRun((s) => s.status), info = useRun((s) => s.info), live = status !== "idle" && info !== null;
   const byId = useTelemetry((s) => s.byId), rates = useTelemetry((s) => (reduced ? s.edgeRates : null));
   useEffect(() => onFrame((f) => flow?.push(f)), [flow]);
+  useEffect(() => onReady?.(flow), [flow, onReady]);
   useEffect(() => {
     if (flow) frameStep(flow, step.focus, view);
   }, [flow, design, step, view]);

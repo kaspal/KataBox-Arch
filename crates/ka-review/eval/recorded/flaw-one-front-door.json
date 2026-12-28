@@ -1,0 +1,42 @@
+{
+  "summary": "One front door. (Hand-written stand-in for a recorded answer.)",
+  "strengths": [
+    "Readable layout."
+  ],
+  "issues": [
+    {
+      "title": "The load balancer is the only way in",
+      "detail": "Servers and databases have a second copy, but if the one load balancer fails nobody reaches them.",
+      "severity": "high",
+      "category": "reliability",
+      "nodes": [
+        "lb"
+      ],
+      "guide": null
+    }
+  ],
+  "rubric": {
+    "scalability": {
+      "score": 4,
+      "why": "Hand-written stand-in."
+    },
+    "reliability": {
+      "score": 2,
+      "why": "Hand-written stand-in."
+    },
+    "cost": {
+      "score": 4,
+      "why": "Hand-written stand-in."
+    },
+    "simplicity": {
+      "score": 4,
+      "why": "Hand-written stand-in."
+    }
+  },
+  "tradeoffs": [],
+  "followups": [
+    "What happens at ten times the traffic?",
+    "Which part fails first, and what do users see?",
+    "Where would you spend the next hundred dollars a month?"
+  ]
+}

@@ -90,6 +90,14 @@ counts as several. These spread by themselves and are never asked about: `lb`, `
   takes nothing away. It shows on the result, in the problem list and in Progress. The score, the submissions and the attempts never change.
 - Twists don't offer it: their limits differ and no proof exists for them.
 
+### "Which one?" (`ka-core/src/flaw.rs`, `practice/FlawPage.tsx`)
+
+- Three drills (one front door, a bored database, two zones) start with a question: which one part can this design not lose? The list and the picture are the same choice. A pick is
+  switched off in a real run of the drill's calm day, and every number on the page is measured when the content is built (`ka-pack flaws`).
+- `flaw.toml` gets an optional `[which]` table; a drill without it works as before. The build refuses one whose answer survives, whose other parts don't, or whose repair doesn't hold.
+- The answer stays in Rust until it is picked. The button hands in the repaired design to the ordinary judge, so the drill counts as fixed exactly like a repair in the editor.
+- The new drills have Brazilian Portuguese texts. The ten older ones keep the languages they had.
+
 ## Consequences
 
 - One more run per part, in the background after Submit, four at a time. The result never waits for it.

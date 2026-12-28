@@ -1,0 +1,107 @@
+id = "two-zones"
+number = 13
+title = "Two buildings"
+title_es = "Dos edificios"
+title_pt = "Dois prédios"
+story = "A ticket shop runs in two zones, two buildings far enough apart that one fire cannot reach both. Each has a server, and the database has a replica. Any single part may die. The team says a whole zone may go dark too. That is not true yet."
+story_es = "Una tienda de entradas funciona en dos zonas, dos edificios lo bastante separados para que un incendio no alcance a los dos. Cada una tiene un servidor, y la base de datos tiene una réplica. Puede morir cualquier pieza suelta. El equipo dice que también puede apagarse una zona entera. Eso todavía no es verdad."
+story_pt = "Uma loja de ingressos roda em duas zonas, dois prédios distantes o bastante para um incêndio não alcançar os dois. Cada uma tem um servidor, e o banco de dados tem uma réplica. Qualquer peça sozinha pode morrer. A equipe diz que uma zona inteira também pode apagar. Isso ainda não é verdade."
+symptom = "The power failed in one zone. The other zone was fine, but no ticket could be sold."
+symptom_es = "Se fue la luz en una zona. La otra estaba bien, pero no se pudo vender ni una entrada."
+symptom_pt = "Faltou luz em uma zona. A outra estava bem, mas nenhum ingresso pôde ser vendido."
+target_test = "zone-a-dark"
+explanation = "Both copies of the data stood in Zone A. The replica covers the death of one database, but one power cut takes both, and the server in Zone B has nobody left to ask. With the replica in Zone B, each zone holds everything that is needed. When Zone A goes dark, the replica takes over there. Two copies in one building are one copy when the building is gone."
+explanation_es = "Las dos copias de los datos estaban en la zona A. La réplica cubre la muerte de una base de datos, pero un corte de luz se lleva las dos, y al servidor de la zona B no le queda nadie a quien preguntar. Con la réplica en la zona B, cada zona tiene todo lo necesario. Cuando se apaga la zona A, la réplica toma el relevo. Dos copias en un edificio son una sola cuando el edificio desaparece."
+explanation_pt = "As duas cópias dos dados ficavam na zona A. A réplica cobre a morte de um banco de dados, mas uma queda de luz leva os dois, e o servidor da zona B fica sem ninguém a quem perguntar. Com a réplica na zona B, cada zona tem tudo o que é preciso. Quando a zona A apaga, a réplica assume. Duas cópias em um prédio são uma só quando o prédio some."
+kinds = ["sql"]
+
+[which]
+answer = "zone-a"
+headline = { en = "A ticket shop in two zones", es = "Una tienda de entradas en dos zonas", pt = "Uma loja de ingressos em duas zonas" }
+tip = { en = "A zone takes everything in it along. What is left in the other one?", es = "Una zona se lleva todo lo que tiene dentro. ¿Qué queda en la otra?", pt = "Uma zona leva tudo o que está dentro dela. O que sobra na outra?" }
+mend = { en = "Move the replica to Zone B", es = "Mover la réplica a la zona B", pt = "Mover a réplica para a zona B" }
+mended = { en = "The replica in Zone B takes over.", es = "La réplica de la zona B toma el relevo.", pt = "A réplica da zona B assume." }
+
+[[which.parts]]
+ids = ["zone-a"]
+name = { en = "Zone A, all of it", es = "Zona A, entera", pt = "Zona A, inteira" }
+seen = { en = "A healthy server in Zone B, and no data to sell from.", es = "Un servidor sano en la zona B y ningún dato con el que vender.", pt = "Um servidor saudável na zona B e nenhum dado para vender." }
+say = { en = "Both copies of the data stand in this zone. One power cut takes them together.", es = "Las dos copias de los datos están en esta zona. Un corte de luz se las lleva juntas.", pt = "As duas cópias dos dados ficam nesta zona. Uma queda de luz leva as duas juntas." }
+
+[[which.parts]]
+ids = ["zone-b"]
+name = { en = "Zone B, all of it", es = "Zona B, entera", pt = "Zona B, inteira" }
+seen = { en = "Tickets are still on sale.", es = "Las entradas siguen a la venta.", pt = "Os ingressos continuam à venda." }
+say = { en = "Zone A has a server and the data. It carries on alone. Keep looking.", es = "La zona A tiene un servidor y los datos. Sigue sola. Sigue buscando.", pt = "A zona A tem um servidor e os dados. Ela segue sozinha. Continue procurando." }
+
+[[which.parts]]
+ids = ["app-1", "app-2"]
+name = { en = "Server 1 or 2", es = "Servidor 1 o 2", pt = "Servidor 1 ou 2" }
+seen = { en = "Tickets are still on sale.", es = "Las entradas siguen a la venta.", pt = "Os ingressos continuam à venda." }
+say = { en = "The load balancer sends everyone to the other server. Keep looking.", es = "El balanceador manda a todos al otro servidor. Sigue buscando.", pt = "O balanceador manda todos para o outro servidor. Continue procurando." }
+
+[[which.parts]]
+ids = ["db"]
+name = { en = "Primary database", es = "Base de datos principal", pt = "Banco de dados primário" }
+seen = { en = "Sales fail for a moment, then they go on.", es = "Las ventas fallan un momento y luego siguen.", pt = "As vendas falham por um momento e depois continuam." }
+say = { en = "The replica takes over after a moment. Keep looking.", es = "La réplica toma el relevo tras un momento. Sigue buscando.", pt = "A réplica assume depois de um momento. Continue procurando." }
+
+[[which.parts]]
+ids = ["db-2"]
+name = { en = "Replica", es = "Réplica", pt = "Réplica" }
+seen = { en = "Tickets are still on sale.", es = "Las entradas siguen a la venta.", pt = "Os ingressos continuam à venda." }
+say = { en = "The primary does the work alone. Keep looking.", es = "La principal hace el trabajo sola. Sigue buscando.", pt = "O primário faz o trabalho sozinho. Continue procurando." }
+
+[[which.parts]]
+ids = ["lb"]
+name = { en = "Load balancer, one copy", es = "Balanceador de carga, una copia", pt = "Balanceador de carga, uma cópia" }
+seen = { en = "Tickets are still on sale.", es = "Las entradas siguen a la venta.", pt = "Os ingressos continuam à venda." }
+say = { en = "The second copy takes everyone. Keep looking.", es = "La segunda copia atiende a todos. Sigue buscando.", pt = "A segunda cópia atende todos. Continue procurando." }
+
+[scenario.nfr]
+peak_rps = 1500
+p95_ms = 60
+availability = 0.99
+budget_usd = 2000
+
+[[scenario.request_types]]
+id = "look"
+name = "Look at an event"
+name_es = "Ver un evento"
+name_pt = "Ver um evento"
+share = 0.9
+route = ["edge", "compute", "datastore"]
+
+[[scenario.request_types]]
+id = "buy"
+name = "Buy a ticket"
+name_es = "Comprar una entrada"
+name_pt = "Comprar um ingresso"
+share = 0.1
+route = ["edge", "compute", "datastore:write"]
+
+[[scenario.tests]]
+id = "normal"
+name = "Normal day"
+name_es = "Un día normal"
+name_pt = "Um dia normal"
+
+[[scenario.tests]]
+id = "zone-a-dark"
+name = "Zone A goes dark"
+name_es = "Se apaga la zona A"
+name_pt = "A zona A apaga"
+chaos = [{ partition = { zone = "zone-a", at = 20 } }]
+pass = { error_rate = 0.1, availability = 0.9 }
+
+[[scenario.tests]]
+id = "zone-b-dark"
+name = "Zone B goes dark"
+name_es = "Se apaga la zona B"
+name_pt = "A zona B apaga"
+chaos = [{ partition = { zone = "zone-b", at = 20 } }]
+pass = { error_rate = 0.1, availability = 0.9 }
+
+[scenario.pass]
+p95_ms = 60
+error_rate = 0.001

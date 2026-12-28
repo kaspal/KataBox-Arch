@@ -31,6 +31,7 @@ const USAGE: &str = "usage:
   ka-pack coverage [--content DIR]   Brazilian Portuguese texts the briefs, twists, game days and story lack (ADR 0026)
   ka-pack lessons [--check-runs]   lessons, practice and blueprints: structure and links; every stored run measured again (ADR 0040)
   ka-pack story   story mode: every chapter's reference on 20 seeds, and each change breaks the previous design (N8)
+  ka-pack flaws [--problems a,b]   find-the-flaw drills: the flaw shows, the fix holds, and only the part to find stops the design
   ka-pack gameday [--problems a,b]   game-day drills: broken without action, fixed by the solution on 20 seeds (N7)
   ka-pack gameday --problems <id> try <mitigation>@<s after onset> …   one drill on seed 0, second by second
   ka-pack sample-seeds [--problems sample-a,sample-b] [n=20]   every sample callout with a target, on n seeds: same side of the target
@@ -779,6 +780,28 @@ fn main() -> ExitCode {
             } else {
                 report(&issues)
             }
+        }
+        "flaws" => {
+            // Find the flaw: the drills (all, or --problems a,b), judged and measured.
+            let mut flaws = match ka_pack::flaws::load_flaws(&args.content, &registry) {
+                Ok(f) => f,
+                Err(issues) => return report(&issues),
+            };
+            let mut issues = ka_pack::flaws::validate_flaws(&flaws, &registry);
+            flaws.retain(|f| args.problems.as_ref().is_none_or(|p| p.contains(&f.def.id)));
+            for f in &flaws {
+                println!("{}", f.def.id);
+                let (found, warnings, details) = ka_pack::flaws::check_flaw(f, &registry);
+                for l in warnings.iter().chain(&details) {
+                    println!("{l}");
+                }
+                issues.extend(found);
+            }
+            if issues.is_empty() {
+                println!("{} drill(s) valid, judged", flaws.len());
+                return ExitCode::SUCCESS;
+            }
+            report(&issues)
         }
         "gameday" => {
             // N7: check game-day drills (all, or --problems a,b), or try one with actions:

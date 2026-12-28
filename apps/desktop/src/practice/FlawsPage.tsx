@@ -1,11 +1,12 @@
-// /flaws: Find the flaw (M5.3). Ten working-looking designs, each with one flaw and a test
-// it fails. A drill opens on the Solve layout as the problem `flaw--<id>`: run it, find the
-// flaw, fix it, and Submit until every test passes.
+// /flaws: Find the flaw (M5.3). Working-looking designs, each with one flaw and a test it fails.
+// A drill opens on the Solve layout as the problem `flaw--<id>`: run it, find the flaw, fix it,
+// and Submit until every test passes. Since 1.1 some start with "Which one?" (`/flaws/<id>`).
 import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import { Bug, CheckCircle2, Circle } from "lucide-react";
 import { EmptyState, Page } from "@/components/Page";
 import { Skeleton } from "@/components/ui/skeleton";
+import { contentLang, pick } from "@/lib/lang";
 import { describeError } from "@/lib/errors";
 import { useFlaws } from "@/lib/queries";
 import { ProblemPicture } from "@/learn/pictures";
@@ -14,7 +15,7 @@ import { kindName } from "@/solve/registry";
 export function FlawsPage() {
   const { t, i18n } = useTranslation();
   const flaws = useFlaws();
-  const es = i18n.language.startsWith("es");
+  const lang = contentLang(i18n.language);
   if (flaws.error) {
     return (
       <Page title={t("flaws.title")}>
@@ -44,18 +45,18 @@ export function FlawsPage() {
         {flaws.data.map((f) => (
           <li key={f.id} data-live>
             <Link
-              to="/problems/$id"
-              params={{ id: `flaw--${f.id}` }}
+              {...(f.which ? { to: "/flaws/$id", params: { id: f.id } } : { to: "/problems/$id", params: { id: `flaw--${f.id}` } })}
               className="panel flex h-full flex-col overflow-hidden hover:bg-control"
               data-testid="flaw-row"
             >
               <ProblemPicture id={`flaw--${f.id}`} className="h-40 shrink-0" />
               <span className="flex flex-1 flex-col gap-1 px-5 pt-3.5 pb-4">
                 <span className="flex items-baseline justify-between gap-3">
-                  <span className="font-bold">{es ? f.title_es : f.title}</span>
+                  <span className="font-bold">{pick(lang, f.title, f.title_es, f.title_pt)}</span>
                   <span className="font-mono text-sm text-muted-foreground">#{f.number}</span>
                 </span>
-                <span className="text-[13px] text-muted-foreground">{f.kinds.map((k) => kindName(t, k)).join(", ")}</span>
+                <span className="text-[13px] text-muted-foreground">{/* The kinds of a "Which one?" are its answer. */}
+                  {f.which && !f.solved ? t("flaws.which.title") : f.kinds.map((k) => kindName(t, k)).join(", ")}</span>
               {f.solved ? (
                 <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm font-semibold text-green">
                   <CheckCircle2 aria-hidden className="size-4" />
@@ -64,7 +65,7 @@ export function FlawsPage() {
               ) : (
                 <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm font-semibold text-muted-foreground">
                   <Circle aria-hidden className="size-4" />
-                  {t("flaws.open")}
+                  {t(f.which ? "flaws.which.open" : "flaws.open")}
                 </span>
               )}
               </span>

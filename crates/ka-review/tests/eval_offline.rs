@@ -109,7 +109,7 @@ fn recorded_answers_parse_validate_and_score() {
         }
     }
     let s = summarise(&results);
-    assert_eq!((s.flaws, s.found), (10, 8));
+    assert_eq!((s.flaws, s.found), (13, 11));
     assert_eq!(
         (s.references, s.references_alarmed, s.false_alarms),
         (5, 1, 1)
@@ -140,7 +140,7 @@ fn recorded_answers_parse_validate_and_score() {
         },
         &results,
     );
-    assert!(md.contains("**8 of 10 flaws found** (80%)"), "{md}");
+    assert!(md.contains("**11 of 13 flaws found** (85%)"), "{md}");
     assert!(md.contains("False alarms: **1** high-severity, on 1 of 5 reference designs"));
     assert!(md.contains(
         "| ref-news-feed | reference | false alarm: A single database holds every post |"

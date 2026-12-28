@@ -227,7 +227,8 @@ impl App {
     )> {
         use ka_judge::losing;
         let def = self.problem_def(&l.problem_id).await?;
-        if l.part.is_some() && !self.is_solved(&l.problem_id).await? {
+        let drill = self.is_which(&l.problem_id).await;
+        if l.part.is_some() && !drill && !self.is_solved(&l.problem_id).await? {
             return Err(AppError::new(
                 AppErrorCode::ReviewLocked,
                 format!("questions of {}", l.problem_id),
@@ -238,7 +239,14 @@ impl App {
         let (mut s, opts) = (def.scenario(test), losing::options(&def));
         s.chaos.clear();
         let mut shown = Vec::new();
-        if let Some(part) = &l.part {
+        if let Some(zone) = l.part.as_ref().filter(|p| {
+            // Only a drill switches off whole zones.
+            drill && design.groups.iter().any(|g| &g.id == *p)
+        }) {
+            let event = losing::zone_event(zone, losing::loss_at(test));
+            shown.push(event.clone());
+            s.chaos.push(event);
+        } else if let Some(part) = &l.part {
             let compiled = compile(design, &self.registry, &s, &opts).map_err(sim_error)?;
             let i = design.nodes.iter().position(|n| &n.id == part);
             let i = i.ok_or_else(|| missing(part))?;

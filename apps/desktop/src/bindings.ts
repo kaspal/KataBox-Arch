@@ -1171,6 +1171,25 @@ async listFlaws() : Promise<Result<FlawSummary[], AppError>> {
 }
 },
 /**
+ * 1.1: what a drill's "Which one?" shows first, and what happens without a part.
+ */
+async flawWhich(id: string) : Promise<Result<FlawWhich, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("flaw_which", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async flawSwitchOff(id: string, part: string) : Promise<Result<FlawOff, AppError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("flaw_switch_off", { id, part }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * The outage replays (M10), each marked fixed or not.
  */
 async listOutages() : Promise<Result<OutageSummary[], AppError>> {
@@ -2893,10 +2912,47 @@ sim: SimDefaults | null;
  */
 hidden_props?: string[] }
 export type FlavoursCompared = { flavours: Flavour[]; rows: CompareRow[] }
+export type FlawMend = { label: Said; seen: Said; design: Design; 
+/**
+ * The same part switched off again, in the repaired design.
+ */
+failed: number; cost: number }
+/**
+ * What happened without the part.
+ */
+export type FlawOff = { 
+/**
+ * The share of the requests that failed, 0..=1.
+ */
+failed: number; seen: Said; say: Said; 
+/**
+ * It is the one; then `mend` is there too.
+ */
+found: boolean; mend: FlawMend | null }
+/**
+ * A row of the list: a card, twins, or a zone.
+ */
+export type FlawPick = { ids: string[]; name: Said }
 /**
  * One row of the Find-the-flaw list.
  */
-export type FlawSummary = { id: string; number: number; title: string; title_es: string; kinds: ComponentKind[]; solved: boolean }
+export type FlawSummary = { id: string; number: number; title: string; title_es: string; title_pt: string | null; kinds: ComponentKind[]; 
+/**
+ * It starts with "Which one?" (`/flaws/<id>`), not in the editor.
+ */
+which: boolean; solved: boolean }
+/**
+ * 1.1: a drill's "Which one?" before anything is picked.
+ */
+export type FlawWhich = { title: Said; headline: Said; story: Said; tip: Said; design: Design; parts: FlawPick[]; 
+/**
+ * With everything running: the share that fails, and the busiest part, 0..=1.
+ */
+calm_failed: number; busiest: number; cost: number; 
+/**
+ * When a part is switched off, in seconds.
+ */
+at_s: number }
 export type FollowupOut = { answer: string; nodes?: string[]; guide?: GuideRef | null }
 export type GlossaryTerm = { id: string; term: string; term_es: string; term_pt?: string | null; definition: string; definition_es: string; definition_pt?: string | null; 
 /**
@@ -4132,6 +4188,10 @@ residency_violations: number; cost_month: number; per_type: TypeResult[]; nodes:
  * One entry per simulated second.
  */
 series: SecondResult[] }
+/**
+ * A text in the three languages of the app.
+ */
+export type Said = { en: string; es: string; pt: string }
 /**
  * One sample for the player: its steps and every snapshot they name.
  */

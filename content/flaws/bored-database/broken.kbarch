@@ -1,0 +1,157 @@
+{
+  "schema_version": 4,
+  "id": "flaw-bored-database-broken",
+  "name": "Shop",
+  "problem_id": null,
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "client",
+      "flavour": "web",
+      "label": "Shoppers",
+      "position": {
+        "x": 130,
+        "y": 0
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "lb",
+      "kind": "lb",
+      "flavour": "nginx",
+      "label": "",
+      "position": {
+        "x": 130,
+        "y": 170
+      },
+      "props": {
+        "instances": 2
+      },
+      "group_id": null
+    },
+    {
+      "id": "app-1",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Server 1",
+      "position": {
+        "x": 0,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "app-2",
+      "kind": "app",
+      "flavour": "go",
+      "label": "Server 2",
+      "position": {
+        "x": 260,
+        "y": 340
+      },
+      "props": {},
+      "group_id": null
+    },
+    {
+      "id": "cache",
+      "kind": "cache",
+      "flavour": "redis",
+      "label": "Product cache",
+      "position": {
+        "x": -130,
+        "y": 510
+      },
+      "props": {
+        "ttl_s": 60
+      },
+      "group_id": null
+    },
+    {
+      "id": "db",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Products",
+      "position": {
+        "x": 130,
+        "y": 510
+      },
+      "props": {
+        "concurrency": 16
+      },
+      "group_id": null
+    },
+    {
+      "id": "db-2",
+      "kind": "sql",
+      "flavour": "postgresql",
+      "label": "Replica",
+      "position": {
+        "x": 390,
+        "y": 510
+      },
+      "props": {
+        "concurrency": 16
+      },
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "client",
+      "to": "lb",
+      "protocol": "http"
+    },
+    {
+      "id": "e1",
+      "from": "lb",
+      "to": "app-1",
+      "protocol": "http"
+    },
+    {
+      "id": "e2",
+      "from": "lb",
+      "to": "app-2",
+      "protocol": "http"
+    },
+    {
+      "id": "e3",
+      "from": "app-1",
+      "to": "cache",
+      "protocol": "query"
+    },
+    {
+      "id": "e4",
+      "from": "app-2",
+      "to": "cache",
+      "protocol": "query"
+    },
+    {
+      "id": "e5",
+      "from": "app-1",
+      "to": "db",
+      "protocol": "query"
+    },
+    {
+      "id": "e6",
+      "from": "app-2",
+      "to": "db",
+      "protocol": "query"
+    },
+    {
+      "id": "e7",
+      "from": "db",
+      "to": "db-2",
+      "protocol": "replicate"
+    }
+  ],
+  "groups": [],
+  "notes": [],
+  "viewport": {
+    "x": 80,
+    "y": 80,
+    "zoom": 1
+  }
+}

@@ -225,6 +225,71 @@
       "no_high": []
     },
     {
+      "id": "flaw-one-front-door",
+      "kind": "flaw",
+      "design": "content/flaws/one-front-door/broken.kbarch",
+      "brief": {
+        "title": "One front door",
+        "text": "Last year its only database died. Now there are two of them, and two servers. The team says nothing can take the site down any more. One part still can."
+      },
+      "must_raise": [
+        {
+          "nodes": [
+            "lb"
+          ],
+          "categories": [
+            "reliability"
+          ],
+          "why": "The load balancer is the only way in, in front of doubled servers and databases."
+        }
+      ],
+      "no_high": []
+    },
+    {
+      "id": "flaw-bored-database",
+      "kind": "flaw",
+      "design": "content/flaws/bored-database/broken.kbarch",
+      "brief": {
+        "title": "The bored database",
+        "text": "Product pages load fast, and the database has almost nothing to do. So the team moved it to a small machine, with a replica beside it. There are two servers and two copies of the load balancer. One part can still ruin the day."
+      },
+      "must_raise": [
+        {
+          "nodes": [
+            "cache",
+            "db"
+          ],
+          "categories": [
+            "reliability"
+          ],
+          "why": "The small databases were sized for the load the cache lets through; without the cache they are overloaded."
+        }
+      ],
+      "no_high": []
+    },
+    {
+      "id": "flaw-two-zones",
+      "kind": "flaw",
+      "design": "content/flaws/two-zones/broken.kbarch",
+      "brief": {
+        "title": "Two buildings",
+        "text": "A ticket shop runs in two zones, two buildings far enough apart that one fire cannot reach both. Each has a server, and the database has a replica. Any single part may die. The team says a whole zone may go dark too. That is not true yet."
+      },
+      "must_raise": [
+        {
+          "nodes": [
+            "db",
+            "db-2"
+          ],
+          "categories": [
+            "reliability"
+          ],
+          "why": "The primary and its replica stand in the same zone, so losing Zone A loses all the data."
+        }
+      ],
+      "no_high": []
+    },
+    {
       "id": "ref-url-shortener",
       "kind": "reference",
       "design": "content/problems/url-shortener/reference.kbarch",

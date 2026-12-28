@@ -1,0 +1,96 @@
+id = "bored-database"
+number = 12
+title = "The bored database"
+title_es = "La base de datos aburrida"
+title_pt = "O banco de dados entediado"
+story = "Product pages load fast, and the database has almost nothing to do. So the team moved it to a small machine, with a replica beside it. There are two servers and two copies of the load balancer. One part can still ruin the day."
+story_es = "Las páginas de producto cargan rápido y la base de datos no tiene casi nada que hacer. Por eso el equipo la pasó a una máquina pequeña, con una réplica al lado. Hay dos servidores y dos copias del balanceador. Una pieza todavía puede arruinar el día."
+story_pt = "As páginas de produto carregam rápido, e o banco de dados quase não tem o que fazer. Por isso a equipe o passou para uma máquina pequena, com uma réplica ao lado. Há dois servidores e duas cópias do balanceador. Uma peça ainda pode estragar o dia."
+symptom = "One part died, and from then on about half of the pages never came. The database had been almost idle all day."
+symptom_es = "Murió una pieza y desde entonces casi la mitad de las páginas no llegaba. La base de datos había estado casi sin trabajo todo el día."
+symptom_pt = "Uma peça morreu e, desde então, quase metade das páginas não chegava. O banco de dados tinha passado o dia quase sem trabalho."
+target_test = "cache-dies"
+explanation = "The cache answered almost every page, so the database looked idle and was made small. When the cache dies, every page goes to the database, many times what it is used to. It cannot keep up, requests wait until they time out, and about half of the pages never come. More read copies carry the pages until the cache is back. Splitting the cache over several nodes would help too: then only a part of the pages is lost with each."
+explanation_es = "La caché respondía casi todas las páginas, así que la base de datos parecía ociosa y se hizo pequeña. Cuando la caché muere, todas las páginas van a la base de datos, muchas más de las que suele recibir. No da abasto, las peticiones esperan hasta agotar el tiempo y casi la mitad de las páginas no llega. Más copias de lectura sostienen las páginas hasta que vuelve la caché. Repartir la caché entre varios nodos también ayudaría: con cada uno se pierde solo una parte de las páginas."
+explanation_pt = "O cache respondia quase todas as páginas, então o banco de dados parecia ocioso e ficou pequeno. Quando o cache morre, todas as páginas vão para o banco de dados, muito mais do que ele costuma receber. Ele não dá conta, as requisições esperam até estourar o tempo, e quase metade das páginas não chega. Mais cópias de leitura sustentam as páginas até o cache voltar. Dividir o cache em vários nós também ajudaria: com cada um se perde só uma parte das páginas."
+kinds = ["cache", "sql"]
+
+[which]
+answer = "cache"
+headline = { en = "A shop that became too fast", es = "Una tienda que se hizo demasiado rápida", pt = "Uma loja que ficou rápida demais" }
+tip = { en = "Look for the part that keeps the others idle. Who does its work when it is gone?", es = "Busca la pieza que mantiene ociosas a las demás. ¿Quién hace su trabajo cuando no está?", pt = "Procure a peça que mantém as outras ociosas. Quem faz o trabalho dela quando ela some?" }
+mend = { en = "Add two read copies", es = "Añadir dos copias de lectura", pt = "Adicionar duas cópias de leitura" }
+mended = { en = "Four databases share the pages, and nobody waits too long.", es = "Cuatro bases de datos se reparten las páginas y nadie espera demasiado.", pt = "Quatro bancos de dados dividem as páginas, e ninguém espera demais." }
+
+[[which.parts]]
+ids = ["lb"]
+name = { en = "Load balancer, one copy", es = "Balanceador de carga, una copia", pt = "Balanceador de carga, uma cópia" }
+seen = { en = "The shop keeps going.", es = "La tienda sigue funcionando.", pt = "A loja continua no ar." }
+say = { en = "The second copy takes everyone. Keep looking.", es = "La segunda copia atiende a todos. Sigue buscando.", pt = "A segunda cópia atende todos. Continue procurando." }
+
+[[which.parts]]
+ids = ["app-1", "app-2"]
+name = { en = "Server 1 or 2", es = "Servidor 1 o 2", pt = "Servidor 1 ou 2" }
+seen = { en = "The shop keeps going.", es = "La tienda sigue funcionando.", pt = "A loja continua no ar." }
+say = { en = "The other server has room for everyone. Keep looking.", es = "El otro servidor tiene sitio para todos. Sigue buscando.", pt = "O outro servidor tem espaço para todos. Continue procurando." }
+
+[[which.parts]]
+ids = ["cache"]
+name = { en = "Product cache", es = "Caché de productos", pt = "Cache de produtos" }
+seen = { en = "Every page now asks the small databases, and they cannot keep up.", es = "Ahora cada página pregunta a las bases de datos pequeñas, y no dan abasto.", pt = "Agora cada página pergunta aos bancos de dados pequenos, e eles não dão conta." }
+say = { en = "It was only there to make things fast, but the shop now lives on it. The databases were made for the little that it lets through.", es = "Solo estaba para ir más rápido, pero ahora la tienda vive de ella. Las bases de datos se hicieron para lo poco que deja pasar.", pt = "Ele só estava ali para acelerar, mas agora a loja vive dele. Os bancos de dados foram feitos para o pouco que ele deixa passar." }
+
+[[which.parts]]
+ids = ["db"]
+name = { en = "Primary database", es = "Base de datos principal", pt = "Banco de dados primário" }
+seen = { en = "Price changes fail for a moment. The pages still load.", es = "Los cambios de precio fallan un momento. Las páginas siguen cargando.", pt = "As mudanças de preço falham por um momento. As páginas continuam carregando." }
+say = { en = "The replica takes over, and the cache covers the wait. Keep looking.", es = "La réplica toma el relevo y la caché cubre la espera. Sigue buscando.", pt = "A réplica assume, e o cache cobre a espera. Continue procurando." }
+
+[[which.parts]]
+ids = ["db-2"]
+name = { en = "Replica", es = "Réplica", pt = "Réplica" }
+seen = { en = "The shop keeps going.", es = "La tienda sigue funcionando.", pt = "A loja continua no ar." }
+say = { en = "The primary carries the few requests that are left. Keep looking.", es = "La principal lleva las pocas peticiones que quedan. Sigue buscando.", pt = "O primário atende as poucas requisições que sobram. Continue procurando." }
+
+[scenario.nfr]
+peak_rps = 9000
+p95_ms = 60
+availability = 0.99
+budget_usd = 3000
+
+[[scenario.request_types]]
+id = "view"
+name = "Product page"
+name_es = "Página de producto"
+name_pt = "Página de produto"
+share = 0.99
+route = ["edge", "compute", "cache?", "datastore"]
+key_space = 20000
+key_skew = { zipf = 1.0 }
+
+[[scenario.request_types]]
+id = "price"
+name = "Price change"
+name_es = "Cambio de precio"
+name_pt = "Mudança de preço"
+share = 0.01
+route = ["edge", "compute", "datastore:write"]
+key_space = 20000
+
+[[scenario.tests]]
+id = "normal"
+name = "Normal day"
+name_es = "Un día normal"
+name_pt = "Um dia normal"
+
+[[scenario.tests]]
+id = "cache-dies"
+name = "The cache dies"
+name_es = "Se cae la caché"
+name_pt = "O cache cai"
+chaos = [{ kill = { kind = "cache", at = 20 } }]
+pass = { p95_ms = 200, error_rate = 0.05, availability = 0.95 }
+
+[scenario.pass]
+p95_ms = 60
+error_rate = 0.001

@@ -641,6 +641,23 @@ async fn list_flaws(state: State<'_, AppState>) -> Res<Vec<ka_core::flaw::FlawSu
     state.app()?.list_flaws().await
 }
 
+/// 1.1: what a drill's "Which one?" shows first, and what happens without a part.
+#[tauri::command]
+#[specta::specta]
+async fn flaw_which(state: State<'_, AppState>, id: String) -> Res<ka_app::practice::FlawWhich> {
+    state.app()?.flaw_which(&id).await
+}
+
+#[tauri::command]
+#[specta::specta]
+async fn flaw_switch_off(
+    state: State<'_, AppState>,
+    id: String,
+    part: String,
+) -> Res<ka_app::practice::FlawOff> {
+    state.app()?.flaw_switch_off(&id, &part).await
+}
+
 /// The outage replays (M10), each marked fixed or not.
 #[tauri::command]
 #[specta::specta]
@@ -2163,6 +2180,8 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         check_estimate,
         estimate_statuses,
         list_flaws,
+        flaw_which,
+        flaw_switch_off,
         list_outages,
         outage_story,
         learning_paths,
