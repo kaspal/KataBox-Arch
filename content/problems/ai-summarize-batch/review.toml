@@ -1,0 +1,34 @@
+[[question]]
+id = "polite-sorry"
+en = { ask = "What does the search page show next to a scanned contract when the model answers \"Sorry, I cannot read this document\"?", name = "Sorry, I cannot read this", line = "The call succeeded, nothing was lost, and the night's report is all green.", answer = "Exactly that sentence, because to your worker an apology is a text like any other. Ask the model for two fields, the summary and whether the text was readable, and save only the real summaries. The other documents go on a list for a person, since trying again brings the same answer. A model sometimes calls noise readable, so read a few summaries yourself every week." }
+es = { ask = "¿Qué muestra la página de búsqueda junto a un contrato escaneado si el modelo responde \"Lo siento, no puedo leer este documento\"?", name = "Lo siento, no puedo leerlo", line = "La llamada salió bien, no se perdió nada y el informe de la noche está todo en verde.", answer = "Justo esa frase, porque para tu worker una disculpa es un texto como cualquier otro. Pide al modelo dos campos, el resumen y si el texto se podía leer, y guarda solo los resúmenes de verdad. Los demás documentos van a una lista para una persona, ya que reintentar trae la misma respuesta. A veces el modelo da por legible un texto sin sentido, así que lee tú algunos resúmenes cada semana." }
+pt = { ask = "O que a página de busca mostra ao lado de um contrato escaneado quando o modelo responde \"Desculpe, não consigo ler este documento\"?", name = "Desculpe, não consigo ler", line = "A chamada deu certo, nada se perdeu, e o relatório da noite está todo verde.", answer = "Exatamente essa frase, porque para o seu worker um pedido de desculpas é um texto como outro qualquer. Peça ao modelo dois campos, o resumo e se o texto era legível, e salve só os resumos de verdade. Os outros documentos vão para uma lista que uma pessoa olha, já que tentar de novo traz a mesma resposta. Às vezes o modelo acha legível um texto sem sentido, então leia você mesmo alguns resumos por semana." }
+[[question.label]]
+kind = "worker"
+tone = "bad"
+en = "saves the apology"
+es = "guarda la disculpa"
+pt = "salva a desculpa"
+[[question.label]]
+kind = "infer"
+tone = "note"
+en = "an apology is no error"
+es = "disculparse no es un error"
+pt = "desculpa não é erro"
+[[question]]
+id = "polish-contract"
+en = { ask = "In which language is the summary of a Polish contract that a colleague in Madrid finds with your search?", name = "A Polish contract in Madrid", line = "Your instructions to the model are in English and say nothing about languages.", answer = "Perhaps Polish, perhaps English, and the next contract may get the other one: what you leave open, the model decides for each document. Name one language for all summaries, the one most of your colleagues read, and show the document's own language beside it. Every summary of a foreign text is then a translation as well, with one more chance of a mistake. For anything that matters, the reader still has to open the contract." }
+es = { ask = "¿En qué idioma está el resumen de un contrato polaco que una colega de Madrid encuentra con tu búsqueda?", name = "Un contrato polaco en Madrid", line = "Tus instrucciones al modelo están en inglés y no dicen nada de idiomas.", answer = "Quizá en polaco, quizá en inglés, y el próximo contrato puede salir en el otro: lo que dejas abierto lo decide el modelo en cada documento. Fija un solo idioma para todos los resúmenes, el que lee la mayoría de tus colegas, y muestra al lado el idioma del documento. Así, el resumen de un texto extranjero es también una traducción, con una ocasión más de equivocarse. Para lo importante, hay que abrir el contrato." }
+pt = { ask = "Em que idioma está o resumo de um contrato polonês que uma colega de Madri encontra com a sua busca?", name = "Um contrato polonês em Madri", line = "Suas instruções ao modelo estão em inglês e não dizem nada sobre idiomas.", answer = "Talvez em polonês, talvez em inglês, e o próximo contrato pode sair no outro: o que você deixa em aberto, o modelo decide em cada documento. Defina um só idioma para todos os resumos, o que a maioria dos colegas lê, e mostre ao lado o idioma do documento. O resumo de um texto estrangeiro passa a ser também uma tradução, com mais uma chance de erro. Para o que importa, ainda é preciso abrir o contrato." }
+[[question.label]]
+kind = "infer"
+tone = "bad"
+en = "picks a language itself"
+es = "elige él mismo el idioma"
+pt = "escolhe o idioma sozinho"
+[[question.label]]
+kind = "worker"
+tone = "good"
+en = "names the language"
+es = "dice en qué idioma"
+pt = "diz em que idioma"

@@ -1,0 +1,51 @@
+[[question]]
+id = "thief-is-back"
+en = { ask = "The owner of a stolen account sets a new password, and every device is logged out. The next day the thief is in again. How?", name = "The thief comes back", line = "The thief does not know the new password, and none of the old sessions works any more.", answer = "With a reset link of their own: while they were in, they added their email address to the account, and your service sends a link to any address it finds there. When an address is added, tell the old ones at once, with a button that removes it, and send no reset links to the new one for a week. An owner who really has a new address and forgets the password in that week has to ask support." }
+es = { ask = "La dueña de una cuenta robada pone una contraseña nueva, y se cierran todas las sesiones. Al día siguiente el ladrón ha vuelto a entrar. ¿Cómo?", name = "El ladrón vuelve", line = "El ladrón no conoce la contraseña nueva, y ninguna sesión vieja funciona ya.", answer = "Con un enlace propio: mientras estaba dentro añadió su correo a la cuenta, y tu servicio envía un enlace a cualquier correo que encuentre en ella. Cuando se añada un correo, avisa enseguida a los anteriores, con un botón para quitarlo, y no mandes enlaces al nuevo durante una semana. Una dueña que de verdad cambió de correo y olvida la contraseña esa semana tendrá que acudir a soporte." }
+pt = { ask = "A dona de uma conta roubada cria uma senha nova, e todas as sessões são encerradas. No dia seguinte o ladrão entrou de novo. Como?", name = "O ladrão volta", line = "O ladrão não sabe a senha nova, e nenhuma sessão antiga funciona mais.", answer = "Com um link só dele: enquanto estava dentro, ele pôs o próprio e-mail na conta, e o seu serviço manda um link para qualquer e-mail que encontra nela. Quando um e-mail for adicionado, avise logo os anteriores, com um botão para removê-lo, e não mande links ao novo por uma semana. Uma dona que trocou mesmo de e-mail e esquece a senha nessa semana vai ter que falar com o suporte." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "a week without reset links"
+es = "una semana sin enlaces"
+pt = "uma semana sem links"
+[[question.label]]
+kind = "sql"
+tone = "note"
+en = "ended every old session"
+es = "cerró todas las sesiones"
+pt = "encerrou todas as sessões"
+[[question]]
+id = "new-owner"
+en = { ask = "Who gets the reset link for an account that slept for five years, if its email address belongs to somebody else by now?", name = "The address has a new owner", line = "When a company gives up its domain, anyone can buy it, with every address in it.", answer = "The new owner of the address, and the account goes with it: your link only tests who can read this mailbox today, five years after the sign-up. After a long silence, ask for one more proof before the new password counts, such as a code sent to the phone on file. Some honest people have changed their phone too and will need support, so ask this only of accounts that nobody has used for a year or more." }
+es = { ask = "¿Quién recibe el enlace de una cuenta que durmió cinco años, si su correo pertenece ahora a otra persona?", name = "El correo tiene otro dueño", line = "Cuando una empresa deja su dominio, cualquiera puede comprarlo, con todas sus direcciones.", answer = "El nuevo dueño del correo, y con él se va la cuenta: tu enlace solo comprueba quién puede leer ese buzón hoy, cinco años después del registro. Tras un silencio largo, pide una prueba más antes de aceptar la contraseña nueva, como un código al teléfono registrado. Hay gente honesta que también cambió de teléfono y necesitará ayuda de soporte, así que pídelo solo en cuentas que nadie usa desde hace un año o más." }
+pt = { ask = "Quem recebe o link de uma conta que dormiu cinco anos, se o e-mail dela agora pertence a outra pessoa?", name = "O e-mail tem outro dono", line = "Quando uma empresa larga o domínio, qualquer um pode comprá-lo, com todos os endereços.", answer = "O novo dono do e-mail, e a conta vai junto: o seu link só confere quem consegue ler essa caixa hoje, cinco anos depois do cadastro. Depois de um longo silêncio, peça mais uma prova antes de aceitar a senha nova, como um código para o telefone cadastrado. Gente honesta que também trocou de telefone vai precisar do suporte, então peça isso só em contas que ninguém usa há um ano ou mais." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "asks for one more proof"
+es = "pide una prueba más"
+pt = "pede mais uma prova"
+[[question.label]]
+kind = "worker"
+tone = "note"
+en = "writes to the old address"
+es = "escribe al correo antiguo"
+pt = "escreve ao e-mail antigo"
+[[question]]
+id = "three-links"
+en = { ask = "The email is slow, so the user presses the button three times. Then three emails arrive at once. Which link should work?", name = "Three links at once", line = "People open whichever email they see first.", answer = "All three, until one of them has set a password, and then none of them. If only the newest works, people open an older one, find it dead and ask again, which makes a slow day slower. So redeeming one link has to mark every open token of that account as used, in the same transaction. More open links are a little more risk, so let each one end by itself, but not before a late email can arrive." }
+es = { ask = "El correo tarda, y alguien pulsa el botón tres veces. Luego llegan tres correos a la vez. ¿Qué enlace debería funcionar?", name = "Tres enlaces a la vez", line = "La gente abre el primer correo que ve.", answer = "Los tres, hasta que uno haya puesto una contraseña, y después ninguno. Si solo vale el último, la gente abre uno anterior, ve que no sirve y pide otro, y un día lento se vuelve más lento. Por eso, canjear un enlace tiene que marcar como usados todos los tokens abiertos de esa cuenta, en la misma transacción. Más enlaces abiertos son algo más de riesgo: haz que caduquen solos, pero no antes de que llegue un correo con retraso." }
+pt = { ask = "O e-mail demora, e alguém aperta o botão três vezes. Depois chegam três e-mails de uma vez. Qual link deveria funcionar?", name = "Três links de uma vez", line = "As pessoas abrem o primeiro e-mail que veem.", answer = "Os três, até um deles criar uma senha, e depois nenhum. Se só o último vale, as pessoas abrem um anterior, veem que não serve e pedem outro, e um dia lento fica mais lento. Por isso, usar um link precisa marcar como usados todos os tokens abertos daquela conta, na mesma transação. Mais links abertos são um pouco mais de risco: faça cada um vencer sozinho, mas não antes que um e-mail atrasado possa chegar." }
+[[question.label]]
+kind = "sql"
+tone = "good"
+en = "one use closes all three"
+es = "un uso cierra los tres"
+pt = "um uso fecha os três"
+[[question.label]]
+kind = "queue"
+tone = "note"
+en = "may hold all three"
+es = "puede tener los tres"
+pt = "pode ter os três"

@@ -1,0 +1,28 @@
+[[question]]
+id = "four-hundred-cases"
+en = { ask = "One big seller lists 400 phone cases, and forty small sellers list one each. How many of the forty are on the first page?", name = "Four hundred phone cases", line = "All 440 listings are honest, in stock and a good match.", answer = "Very few: they all match about equally well, so the big seller takes about ten of every eleven places. Let the search engine group the results by seller, show the best two of each, and put the rest behind a link to that seller. Grouping makes each search a little slower, and \"how many results\" becomes harder to say. Somebody who searches for the big seller by name should still see everything." }
+es = { ask = "Un vendedor grande publica 400 fundas de móvil, y cuarenta pequeños, una cada uno. ¿Cuántos de los cuarenta salen en la primera página?", name = "Cuatrocientas fundas", line = "Los 440 anuncios son honestos, tienen stock y encajan bien.", answer = "Muy pocos: todos encajan más o menos igual, así que el grande ocupa unos diez de cada once puestos. Haz que el buscador agrupe los resultados por vendedor, muestra los dos mejores de cada uno y deja el resto detrás de un enlace a ese vendedor. Agrupar hace cada búsqueda un poco más lenta, y cuesta más decir cuántos resultados hay. Quien busque al vendedor grande por su nombre debe seguir viéndolo todo." }
+pt = { ask = "Um vendedor grande anuncia 400 capinhas de celular, e quarenta pequenos, uma cada. Quantos dos quarenta aparecem na primeira página?", name = "Quatrocentas capinhas", line = "Os 440 anúncios são honestos, têm estoque e combinam bem com a busca.", answer = "Muito poucos: todos combinam mais ou menos igual, então o grande ocupa uns dez de cada onze lugares. Faça o buscador agrupar os resultados por vendedor, mostre os dois melhores de cada um e deixe o resto atrás de um link para esse vendedor. Agrupar deixa cada busca um pouco mais lenta, e fica mais difícil dizer quantos resultados existem. Quem busca o vendedor grande pelo nome ainda deve ver tudo." }
+[[question.label]]
+kind = "search"
+tone = "good"
+en = "two for each seller"
+es = "dos por vendedor"
+pt = "dois por vendedor"
+[[question]]
+id = "fifty-brands"
+en = { ask = "Which searches find a cheap phone case whose seller has typed the names of fifty famous brands into the description?", name = "Fifty famous brands", line = "The search engine reads every word that a seller writes, and sellers know it.", answer = "All fifty, so a buyer who wants a famous watch scrolls past phone cases. Let a word in the title count for much more than one in the description, and keep titles short, so that fifty names do not fit. A brand that stands only in the description then still helps, but far down the page. Some honest listings with a poor title will sink too, so tell sellers how the order is made." }
+es = { ask = "¿Qué búsquedas encuentran una funda barata si el vendedor ha escrito cincuenta marcas famosas en la descripción?", name = "Cincuenta marcas famosas", line = "El buscador lee cada palabra que escribe un vendedor, y los vendedores lo saben.", answer = "Las cincuenta, así que quien quiere un reloj famoso tiene que pasar entre fundas. Haz que una palabra del título cuente mucho más que una de la descripción, y limita el largo del título para que no quepan cincuenta nombres. Una marca que solo está en la descripción seguirá ayudando, pero muy abajo. También bajarán anuncios honestos con un mal título, así que explica a los vendedores cómo se ordena." }
+pt = { ask = "Quais buscas encontram uma capinha barata se o vendedor escreveu cinquenta marcas famosas na descrição?", name = "Cinquenta marcas famosas", line = "O buscador lê cada palavra que um vendedor escreve, e os vendedores sabem disso.", answer = "As cinquenta, então quem quer um relógio famoso precisa passar por capinhas. Faça uma palavra do título valer muito mais que uma da descrição, e limite o tamanho do título, para que cinquenta nomes não caibam. Uma marca que só está na descrição ainda ajuda, mas bem lá embaixo. Anúncios honestos com um título ruim também vão descer, então explique aos vendedores como a ordem é feita." }
+[[question.label]]
+kind = "search"
+tone = "bad"
+en = "believes every word"
+es = "se cree cada palabra"
+pt = "acredita em cada palavra"
+[[question.label]]
+kind = "client"
+tone = "note"
+en = "sellers know the trick"
+es = "el vendedor sabe el truco"
+pt = "vendedor conhece o truque"

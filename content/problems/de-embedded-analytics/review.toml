@@ -1,0 +1,34 @@
+[[question]]
+id = "shop-sold"
+en = { ask = "A merchant sells the shop. What does the new owner see on the dashboard, and what does the old owner still see?", name = "The shop changes hands", line = "On the old owner's laptop, the dashboard is still open.", answer = "Without a rule, both see everything, because a tile only asks which shop it is for and not who is looking. Tie each person to a shop with a first and a last day, and let the App Server check that for every tile, so that the open page goes blank at its next reload. That is one small lookup for each tile. The old sales figures are a question for the two owners: ask them at the handover, and do not guess." }
+es = { ask = "Un comerciante vende su tienda. ¿Qué ve el nuevo dueño en el panel, y qué sigue viendo el anterior?", name = "La tienda cambia de manos", line = "En el portátil del dueño anterior, el panel sigue abierto.", answer = "Sin una regla, los dos lo ven todo, porque un gráfico solo pregunta de qué tienda es y no quién lo mira. Une cada persona a una tienda con un primer y un último día, y haz que el servidor lo compruebe en cada gráfico, para que la página abierta quede vacía al recargar. Es una pequeña consulta más por gráfico. Las ventas pasadas son cosa de los dos dueños: pregúntales en el traspaso, y no adivines." }
+pt = { ask = "Um lojista vende a loja. O que o novo dono vê no painel, e o que o antigo continua vendo?", name = "A loja muda de mãos", line = "No notebook do antigo dono, o painel ainda está aberto.", answer = "Sem uma regra, os dois veem tudo, porque um gráfico só pergunta de qual loja ele é, e não quem está olhando. Ligue cada pessoa a uma loja com um primeiro e um último dia, e faça o servidor conferir isso em cada gráfico, para que a página aberta fique vazia ao recarregar. É uma pequena consulta a mais por gráfico. As vendas passadas são assunto dos dois donos: pergunte a eles na passagem, e não adivinhe." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "checks who is looking"
+es = "mira quién pregunta"
+pt = "vê quem está olhando"
+[[question.label]]
+kind = "warehouse"
+tone = "note"
+en = "knows shops, not people"
+es = "sabe de tiendas, no gente"
+pt = "conhece lojas, não pessoas"
+[[question]]
+id = "one-mug"
+en = { ask = "What does \"sales up 200%\" tell a merchant who sold one mug last week and three this week?", name = "From one mug to three", line = "For the chain with hundreds of stores, the same tile works very well.", answer = "Next to nothing: two more buyers look like a triumph, and if one mug is sold next week, the tile reports a fall of 67%. Most of your merchants are small, so this is the usual case, not the odd one. Below some number of orders, say 30, show the plain numbers, \"3, last week 1\", and keep percentages for the shops above it. A shop close to the limit will see its tile switch now and then, so explain that next to it." }
+es = { ask = "¿Qué le dice \"ventas: +200%\" a alguien que vendió una taza la semana pasada y tres esta semana?", name = "De una taza a tres", line = "Para la cadena con cientos de tiendas, el mismo gráfico funciona muy bien.", answer = "Casi nada: dos compradores más parecen un triunfo, y si la próxima semana se vende una taza, el panel anuncia una caída del 67%. La mayoría de tus comerciantes son pequeños, así que esto es lo normal, no lo raro. Por debajo de cierto número de pedidos, digamos 30, muestra los números tal cual, \"3, antes 1\", y deja los porcentajes para el resto. Una tienda cerca del límite verá cambiar su gráfico a veces: explícalo al lado." }
+pt = { ask = "O que \"vendas: +200%\" diz a quem vendeu uma caneca na semana passada e três nesta?", name = "De uma caneca a três", line = "Para a rede com centenas de lojas, o mesmo gráfico funciona muito bem.", answer = "Quase nada: dois compradores a mais parecem um triunfo, e se na próxima semana sair uma caneca, o painel anuncia uma queda de 67%. A maioria dos seus lojistas é pequena, então esse é o caso normal, não a exceção. Abaixo de certo número de pedidos, digamos 30, mostre os números puros, \"3, antes 1\", e deixe as porcentagens para as outras lojas. Uma loja perto do limite verá o gráfico mudar às vezes: explique isso ao lado." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "plain numbers below 30"
+es = "bajo 30, números tal cual"
+pt = "abaixo de 30, sem %"
+[[question.label]]
+kind = "warehouse"
+tone = "note"
+en = "both counts are right"
+es = "las dos cuentas están bien"
+pt = "as duas contas conferem"

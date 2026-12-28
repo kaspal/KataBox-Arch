@@ -1,0 +1,28 @@
+[[question]]
+id = "two-names"
+en = { ask = "A cook types \"eggplant\". Half of your recipes for it say \"aubergine\". What does the cook notice?", name = "One vegetable, two names", line = "The page is full of recipes, and all of them fit.", answer = "That all is well, and your numbers say the same: a missing recipe is not an error. Keep a list of words that mean the same, and let the search look for all of them when one is typed. Use the list when somebody searches and not when the index is built, so a new pair works without a new index. Keep the pairs strict: if \"cream\" also finds \"yoghurt\", the results get longer and worse." }
+es = { ask = "Alguien busca \"palta\". La mitad de tus recetas con palta dice \"aguacate\". ¿Qué nota esa persona?", name = "Una fruta, dos nombres", line = "La página está llena de recetas, y todas encajan.", answer = "Que todo está bien, y tus números dicen lo mismo: una receta que falta no es un error. Ten una lista de palabras que significan lo mismo, y haz que la búsqueda mire todas cuando se escribe una. Usa la lista al buscar y no al construir el índice, así un par nuevo funciona sin rehacerlo. Sé estricto con los pares: si \"crema\" también encuentra \"yogur\", los resultados son más y peores." }
+pt = { ask = "Alguém busca \"aipim\". Metade das suas receitas com aipim diz \"mandioca\". O que essa pessoa percebe?", name = "Uma raiz, dois nomes", line = "A página está cheia de receitas, e todas combinam.", answer = "Que está tudo bem, e os seus números dizem o mesmo: uma receita que falta não é um erro. Tenha uma lista de palavras que significam o mesmo, e faça a busca olhar todas quando uma é digitada. Use a lista na hora da busca e não ao construir o índice, assim um par novo funciona sem refazê-lo. Seja rígido com os pares: se \"creme\" também acha \"iogurte\", os resultados ficam mais longos e piores." }
+[[question.label]]
+kind = "search"
+tone = "good"
+en = "knows both names"
+es = "conoce los dos nombres"
+pt = "conhece os dois nomes"
+[[question]]
+id = "without-nuts"
+en = { ask = "Which recipe comes first for somebody who types \"cake without nuts\" into your search box?", name = "A cake without nuts", line = "This person may be cooking for a child with an allergy.", answer = "Quite possibly a nut cake: the search looks for recipes that contain the words \"cake\" and \"nuts\", and \"without\" is just one more word to it. Offer a separate choice, \"leave out nuts\", that checks the list of ingredients. Somebody has to teach it that almonds and marzipan belong there too, and it will still miss some. So write \"no nuts found in the ingredients\", and never \"safe\"." }
+es = { ask = "¿Qué receta sale primero para quien escribe \"tarta sin nueces\" en tu buscador?", name = "Una tarta sin nueces", line = "Quizá esta persona cocina para un niño con alergia.", answer = "Muy posiblemente una tarta de nueces: la búsqueda mira qué recetas contienen \"tarta\" y \"nueces\", y \"sin\" es para ella una palabra más. Ofrece una opción aparte, \"sin frutos secos\", que revise la lista de ingredientes. Alguien tiene que enseñarle que las almendras y el mazapán también cuentan, y aun así se le escaparán algunos. Por eso escribe \"no vemos frutos secos en los ingredientes\", y nunca \"es segura\"." }
+pt = { ask = "Qual receita aparece primeiro para quem digita \"bolo sem nozes\" na sua busca?", name = "Um bolo sem nozes", line = "Talvez essa pessoa cozinhe para uma criança com alergia.", answer = "Bem possivelmente um bolo de nozes: a busca procura receitas que contêm \"bolo\" e \"nozes\", e \"sem\" é só mais uma palavra para ela. Ofereça uma opção separada, \"sem nozes e castanhas\", que confere a lista de ingredientes. Alguém precisa ensinar a ela que amêndoas e marzipã também contam, e mesmo assim alguns vão escapar. Por isso escreva \"não vimos castanhas nos ingredientes\", e nunca \"é seguro\"." }
+[[question.label]]
+kind = "search"
+tone = "bad"
+en = "looks for the word nuts"
+es = "busca la palabra nueces"
+pt = "procura a palavra nozes"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "checks the ingredients"
+es = "revisa los ingredientes"
+pt = "confere os ingredientes"

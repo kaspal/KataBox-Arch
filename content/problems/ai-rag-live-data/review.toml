@@ -1,0 +1,34 @@
+[[question]]
+id = "under-500"
+en = { ask = "A shopper wants a grey sofa for less than 500 dollars. How does your vector index find the ones that cost less?", name = "Less than 500 dollars", line = "In the text that gets embedded, the price is a few characters among many.", answer = "It does not: it finds texts that sound like the question, and a sofa for 520 sounds as close as one for 480. Save price and stock as plain fields next to each vector, turn \"less than 500\" into a filter in the app, and search only among the products that pass. Every change of price must then update the field too. The app will sometimes read the number wrong, so show the shopper which filter is on." }
+es = { ask = "Alguien quiere un sofá gris por menos de 500 dólares. ¿Cómo encuentra tu índice vectorial los que cuestan menos?", name = "Menos de 500 dólares", line = "En el texto que se convierte en vector, el precio son unos pocos caracteres entre muchos.", answer = "No los encuentra: busca textos que suenan como la pregunta, y un sofá de 520 suena tan cerca como uno de 480. Guarda precio y stock como campos normales junto a cada vector, convierte \"menos de 500\" en un filtro en la app y busca solo entre los productos que lo cumplen. Cada cambio de precio debe actualizar también el campo. A veces la app leerá mal el número, así que muestra qué filtro está puesto." }
+pt = { ask = "Alguém quer um sofá cinza por menos de 500 dólares. Como o seu índice vetorial encontra os que custam menos?", name = "Menos de 500 dólares", line = "No texto que vira vetor, o preço são poucos caracteres entre muitos.", answer = "Ele não encontra: procura textos que soam como a pergunta, e um sofá de 520 soa tão perto quanto um de 480. Salve preço e estoque como campos comuns ao lado de cada vetor, transforme \"menos de 500\" em um filtro no app e busque só entre os produtos que passam. Cada mudança de preço precisa atualizar também o campo. Às vezes o app vai ler o número errado, então mostre qual filtro está ligado." }
+[[question.label]]
+kind = "vector"
+tone = "bad"
+en = "cannot compare prices"
+es = "no compara precios"
+pt = "não compara preços"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "turns words into a filter"
+es = "convierte texto en filtro"
+pt = "transforma texto em filtro"
+[[question]]
+id = "how-many-sofas"
+en = { ask = "When a shopper asks how many sofas are in stock, what number does the assistant give?", name = "Counting sofas", line = "Every product that the model reads is in the catalogue, with the right stock.", answer = "Twenty at the most: the search hands it the 20 nearest products out of 2 million, so even its \"cheapest sofa\" is only the cheapest of those. Let the app send questions that count or compare to the catalogue, which knows every product. That only works for what the catalogue keeps in a field of its own, such as the stock. For anything else, the assistant should say \"of the ones I found\"." }
+es = { ask = "Cuando alguien pregunta cuántos sofás hay en stock, ¿qué número da el asistente?", name = "Contar sofás", line = "Cada producto que lee el modelo está en el catálogo, con el stock correcto.", answer = "Veinte como mucho: la búsqueda le da los 20 productos más cercanos de 2 millones, así que hasta su \"sofá más barato\" es solo el más barato de esos. Haz que la app envíe las preguntas de contar o comparar al catálogo, que conoce todos los productos. Solo sirve para lo que el catálogo guarda en un campo propio, como el stock. Para lo demás, el asistente debe decir \"de los que encontré\"." }
+pt = { ask = "Quando alguém pergunta quantos sofás há em estoque, que número o assistente dá?", name = "Contar sofás", line = "Cada produto que o modelo lê está no catálogo, com o estoque certo.", answer = "Vinte, no máximo: a busca entrega a ele os 20 produtos mais próximos entre 2 milhões, então até o \"sofá mais barato\" dele é só o mais barato desses. Faça o app mandar as perguntas de contar ou comparar para o catálogo, que conhece todos os produtos. Isso só vale para o que o catálogo guarda em um campo próprio, como o estoque. Para o resto, o assistente deve dizer \"dos que encontrei\"." }
+[[question.label]]
+id = "chat"
+tone = "bad"
+en = "sees only twenty"
+es = "solo ve veinte"
+pt = "só vê vinte"
+[[question.label]]
+kind = "sql"
+tone = "good"
+en = "can count them all"
+es = "puede contarlos todos"
+pt = "consegue contar todos"

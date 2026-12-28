@@ -1,0 +1,28 @@
+[[question]]
+id = "tiny-check"
+en = { ask = "A colleague adds a check that runs a tiny query every 30 seconds, to see if the warehouse is up. What does the check cost?", name = "A tiny query every 30 seconds", line = "The query reads a few rows, different ones each time, and is done in a third of a second.", answer = "About $3,900 a month: a warehouse that sleeps after 60 quiet seconds never gets them now, and the bill goes from $583 to about $4,520. Let the check ask the provider for the warehouse's state, which wakes nothing, and count errors in the managers' own queries. A fault between two waves then shows only when the next wave comes. If that is too late, run one real query a few minutes before the first call of the day." }
+es = { ask = "Un colega añade un control que lanza una consulta mínima cada 30 segundos para ver si el almacén responde. ¿Cuánto cuesta?", name = "Una consulta mínima cada 30 segundos", line = "La consulta lee unas pocas filas, distintas cada vez, y termina en un tercio de segundo.", answer = "Unos $3.900 al mes: un almacén que se duerme tras 60 segundos de calma ya nunca los tiene, y la factura pasa de $583 a unos $4.520. Haz que el control pregunte al proveedor por el estado del almacén, que no despierta nada, y cuenta los errores en las consultas de los gerentes. Un fallo entre dos oleadas solo se verá en la siguiente. Si es tarde, lanza una consulta real unos minutos antes de la primera reunión del día." }
+pt = { ask = "Um colega cria uma checagem que roda uma consulta mínima a cada 30 segundos para ver se o warehouse responde. Quanto ela custa?", name = "Uma consulta mínima a cada 30 s", line = "A consulta lê poucas linhas, diferentes a cada vez, e termina em um terço de segundo.", answer = "Uns $3.900 por mês: um warehouse que dorme após 60 segundos de calma agora nunca os tem, e a conta vai de $583 para uns $4.520. Faça a checagem perguntar ao provedor o estado do warehouse, o que não acorda nada, e conte os erros nas consultas dos gerentes. Uma falha entre duas ondas só aparece na onda seguinte. Se for tarde demais, rode uma consulta real alguns minutos antes da primeira reunião do dia." }
+[[question.label]]
+kind = "warehouse"
+tone = "bad"
+en = "never gets to sleep"
+es = "ya no duerme nunca"
+pt = "nunca mais dorme"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "counts real errors"
+es = "cuenta errores reales"
+pt = "conta erros reais"
+[[question]]
+id = "gone-home"
+en = { ask = "On Friday evening somebody in finance starts a query with a mistake in it, shuts the laptop and goes home. When does it stop?", name = "Gone home on Friday", line = "Nobody is waiting for the answer any more.", answer = "On Sunday evening: unless you change it, Snowflake lets a query run for two days. All three instances stay awake for it, at $6 an hour together, so that is $288, about half of what this design costs in a month. Set a time limit on the warehouse. The tiles need about half a second, so one minute is plenty, and a finance report that honestly needs longer gets a small warehouse of its own with its own limit." }
+es = { ask = "El viernes por la tarde, alguien de finanzas lanza una consulta con un error, cierra el portátil y se va a casa. ¿Cuándo para?", name = "A casa el viernes", line = "Ya nadie espera la respuesta.", answer = "El domingo por la tarde: si no lo cambias, Snowflake deja correr una consulta dos días. Las tres instancias siguen despiertas, a $6 por hora entre todas, así que son $288, cerca de la mitad de lo que cuesta este diseño en un mes. Pon un límite de tiempo en el almacén. Los gráficos necesitan medio segundo, así que un minuto sobra, y un informe de finanzas que de verdad tarde más tendrá un almacén pequeño propio, con su propio límite." }
+pt = { ask = "Na sexta à noite, alguém de finanças roda uma consulta com um erro, fecha o notebook e vai para casa. Quando ela para?", name = "Para casa na sexta", line = "Ninguém mais espera a resposta.", answer = "No domingo à noite: se você não mudar isso, o Snowflake deixa uma consulta rodar por dois dias. As três instâncias ficam acordadas, a $6 por hora no total, então são $288, cerca da metade do que este design custa em um mês. Ponha um limite de tempo no warehouse. Os gráficos precisam de meio segundo, então um minuto sobra, e um relatório de finanças que demora mais de verdade ganha um warehouse pequeno só dele, com o próprio limite." }
+[[question.label]]
+kind = "warehouse"
+tone = "good"
+en = "stops it after one minute"
+es = "la para al minuto"
+pt = "para depois de um minuto"

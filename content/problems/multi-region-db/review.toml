@@ -1,0 +1,34 @@
+[[question]]
+id = "five-small-writes"
+en = { ask = "A new version saves each order with five small writes, one after the other, instead of one. What does a shopper in Asia notice?", name = "Five small writes", line = "On the developer's own machine, all five are done in the blink of an eye.", answer = "A wait of about a second and a half: every write goes to the primary in America and waits for a second Region, about 290 ms from Asia, and now that happens five times. Send all five in one call that saves them together or not at all, for example a function in the database, and it is one trip again. The price is that some of your logic then lives in the database, where it is harder to test and to change." }
+es = { ask = "Una versión nueva guarda cada pedido con cinco escrituras pequeñas, una tras otra, en vez de una. ¿Qué nota quien compra en Asia?", name = "Cinco escrituras pequeñas", line = "En la máquina de quien la programó, las cinco terminan en un abrir y cerrar de ojos.", answer = "Una espera de cerca de un segundo y medio: cada escritura va a la primaria, en América, y espera a una segunda región, unos 290 ms desde Asia, y ahora eso pasa cinco veces. Envía las cinco en una sola llamada que las guarde todas o ninguna, por ejemplo una función en la base de datos, y vuelve a ser un solo viaje. El precio es que parte de tu lógica vive entonces en la base de datos, donde cuesta más probarla y cambiarla." }
+pt = { ask = "Uma versão nova salva cada pedido com cinco gravações pequenas, uma após a outra, em vez de uma. O que nota quem compra na Ásia?", name = "Cinco gravações pequenas", line = "Na máquina de quem programou, as cinco terminam num piscar de olhos.", answer = "Uma espera de cerca de um segundo e meio: cada gravação vai até a primária, na América, e espera uma segunda região, uns 290 ms a partir da Ásia, e agora isso acontece cinco vezes. Envie as cinco em uma só chamada que salva todas ou nenhuma, por exemplo uma função no banco de dados, e volta a ser uma viagem só. O preço é que parte da sua lógica passa a viver no banco, onde é mais difícil testar e mudar." }
+[[question.label]]
+id = "app_ap"
+tone = "bad"
+en = "five trips to America"
+es = "cinco viajes a América"
+pt = "cinco viagens à América"
+[[question.label]]
+id = "db_us"
+tone = "good"
+en = "can save all in one go"
+es = "puede guardar todo junto"
+pt = "pode salvar tudo junto"
+[[question]]
+id = "back-after-an-hour"
+en = { ask = "The Region with your old primary is back after an hour, and its shoppers go there again at once. What do they see?", name = "Back after an hour in the dark", line = "Every machine there has started again and answers its health check.", answer = "Their orders as they were an hour ago: the database there has missed everything since, and it still thinks that it is the primary. It cannot confirm a new order, because no other Region follows it any more, but it does answer lookups. Let shoppers return only when it has become a replica of the new primary and has caught up. Until then they use a Region further away, which is slower but right." }
+es = { ask = "La región de tu antigua primaria vuelve tras una hora, y sus compradores regresan a ella enseguida. ¿Qué ven?", name = "De vuelta tras una hora a oscuras", line = "Todas las máquinas de allí han arrancado y responden a su control de salud.", answer = "Sus pedidos como estaban hace una hora: la base de datos de allí se ha perdido todo lo posterior y aún cree que es la primaria. No puede confirmar un pedido nuevo, porque ninguna otra región la sigue ya, pero sí responde consultas. Deja volver a los compradores solo cuando sea réplica de la nueva primaria y se haya puesto al día. Hasta entonces usan una región más lejana, más lenta pero correcta." }
+pt = { ask = "A região da sua antiga primária volta depois de uma hora, e os compradores dela logo retornam para lá. O que eles veem?", name = "De volta após uma hora no escuro", line = "Todas as máquinas de lá ligaram de novo e respondem ao teste de saúde.", answer = "Os pedidos deles como estavam uma hora atrás: o banco de dados de lá perdeu tudo o que veio depois e ainda acha que é a primária. Ele não consegue confirmar um pedido novo, porque nenhuma outra região o segue mais, mas responde às consultas. Deixe os compradores voltarem só quando ele for réplica da nova primária e estiver em dia. Até lá, eles usam uma região mais distante, mais lenta, mas certa." }
+[[question.label]]
+id = "db_us"
+tone = "bad"
+en = "still thinks it leads"
+es = "cree que aún manda"
+pt = "acha que ainda manda"
+[[question.label]]
+kind = "dns"
+tone = "good"
+en = "sends nobody there yet"
+es = "aún no envía a nadie allí"
+pt = "ainda não manda ninguém"
