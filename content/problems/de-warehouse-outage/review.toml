@@ -1,0 +1,34 @@
+[[question]]
+id = "hole-in-the-chart"
+en = { ask = "The warehouse is back, and the sales chart has a hole at ten past eight. How does the analyst know that people went on buying?", name = "A hole at ten past eight", line = "The newest sales are already in, so the chart looks finished.", answer = "The dashboard has to say it, because the chart cannot. Each partition catches up at its own pace, so for a while new sales stand beside a gap. Note how far each one is loaded, and print the time of the one furthest behind: \"complete until 20:09\" (a partition with nothing left to load counts as up to date). That covers only what has reached your stream: a phone that was offline can still send an older sale." }
+es = { ask = "El almacén ha vuelto, y el gráfico de ventas tiene un hueco a las ocho y diez. ¿Cómo sabe el analista que la gente siguió comprando?", name = "Un hueco a las ocho y diez", line = "Las ventas más nuevas ya están, así que el gráfico parece completo.", answer = "Se lo tiene que decir el panel, porque el gráfico no puede. Cada partición se pone al día a su ritmo, y durante un rato hay ventas nuevas junto a un hueco. Apunta hasta dónde está cargada cada una y muestra la hora de la más atrasada: \"completo hasta las 20:09\" (una partición sin nada pendiente cuenta como al día). Eso solo cubre lo que ya llegó a tu stream: un teléfono sin conexión aún puede enviar una venta anterior." }
+pt = { ask = "O warehouse voltou, e o gráfico de vendas tem um buraco às oito e dez. Como o analista sabe que as pessoas continuaram comprando?", name = "Um buraco às oito e dez", line = "As vendas mais novas já estão lá, então o gráfico parece completo.", answer = "O painel precisa dizer, porque o gráfico não consegue. Cada partição se recupera no próprio ritmo, e por um tempo há vendas novas ao lado de um buraco. Anote até onde cada uma foi carregada e mostre a hora da mais atrasada: \"completo até 20:09\" (uma partição sem nada pendente conta como em dia). Isso só cobre o que já chegou ao seu stream: um celular que estava sem conexão ainda pode mandar uma venda mais antiga." }
+[[question.label]]
+kind = "connector"
+tone = "good"
+en = "notes how far it got"
+es = "apunta hasta dónde llegó"
+pt = "anota até onde chegou"
+[[question.label]]
+kind = "stream"
+tone = "note"
+en = "partitions differ in pace"
+es = "cada partición a su ritmo"
+pt = "cada partição no seu ritmo"
+[[question]]
+id = "their-promise"
+en = { ask = "Your warehouse provider promises to be there 99.9% of each month. What can you promise the analysts?", name = "What 99.9% leaves open", line = "In a month of 30 days, the missing 0.1% is 43 minutes.", answer = "That no batch is lost, and that even a bad evening has an end. The provider may be away for 43 minutes in one go and still keep its word. At the peak you then need about 31 minutes more to catch up, so promise \"10 seconds on a normal day, and back to normal an hour and a quarter after an outage begins\". Anything better needs a second warehouse, and that is a question of money." }
+es = { ask = "El proveedor de tu almacén promete estar disponible el 99,9% de cada mes. ¿Qué puedes prometer tú a los analistas?", name = "Lo que el 99,9% deja abierto", line = "En un mes de 30 días, el 0,1% que falta son 43 minutos.", answer = "Que no se pierde ningún lote y que hasta una mala noche tiene fin. El proveedor puede faltar 43 minutos seguidos y cumplir su palabra. En hora punta necesitas entonces unos 31 minutos más para ponerte al día, así que promete \"10 segundos en un día normal, y todo normal una hora y cuarto después de empezar una caída\". Algo mejor exige un segundo almacén, y eso es cuestión de dinero." }
+pt = { ask = "O provedor do seu warehouse promete estar no ar 99,9% de cada mês. O que você pode prometer aos analistas?", name = "O que os 99,9% deixam em aberto", line = "Em um mês de 30 dias, o 0,1% que falta são 43 minutos.", answer = "Que nenhum lote se perde e que até uma noite ruim tem fim. O provedor pode sumir por 43 minutos seguidos e ainda cumprir a palavra. No pico você precisa então de uns 31 minutos a mais para se recuperar, então prometa \"10 segundos em um dia normal, e tudo normal uma hora e quinze depois do início de uma queda\". Algo melhor pede um segundo warehouse, e aí a questão é dinheiro." }
+[[question.label]]
+kind = "warehouse"
+tone = "note"
+en = "may be away 43 minutes"
+es = "puede faltar 43 minutos"
+pt = "pode sumir por 43 minutos"
+[[question.label]]
+kind = "stream"
+tone = "good"
+en = "keeps every batch"
+es = "guarda todos los lotes"
+pt = "guarda todos os lotes"

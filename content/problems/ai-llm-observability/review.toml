@@ -1,0 +1,34 @@
+[[question]]
+id = "price-cut"
+en = { ask = "What do you do with three days of wrong costs when the model got cheaper on the 15th and your price list heard of it on the 18th?", name = "A price three days late", line = "Every trace already carries its cost, and finance has seen the numbers.", answer = "Work out those three days again, and only those: each trace still has its model and its tokens, and they were right all along. Give every price in the list the day from which it holds, so that each message gets the price of its own day and not simply today's. Do it before finance sends the bills: after that, you owe the teams a line that explains the difference." }
+es = { ask = "¿Qué haces con tres días de costes equivocados si el modelo bajó de precio el día 15 y tu lista de precios se enteró el 18?", name = "Un precio con tres días de retraso", line = "Cada traza ya lleva su coste, y finanzas ha visto los números.", answer = "Calcula otra vez esos tres días, y solo esos: cada traza conserva el modelo y los tokens, y esos datos siempre estuvieron bien. Pon a cada precio de la lista el día desde el que vale, para que cada mensaje reciba el precio de su día y no simplemente el de hoy. Hazlo antes de que finanzas envíe las facturas: después les debes a los equipos una línea que explique la diferencia." }
+pt = { ask = "O que você faz com três dias de custos errados se o modelo ficou mais barato no dia 15 e a sua lista de preços só soube no dia 18?", name = "Um preço com três dias de atraso", line = "Cada trace já leva o seu custo, e o financeiro viu os números.", answer = "Calcule de novo esses três dias, e só eles: cada trace ainda tem o modelo e os tokens, e esses dados sempre estiveram certos. Dê a cada preço da lista o dia a partir do qual ele vale, para cada mensagem receber o preço do seu dia e não simplesmente o de hoje. Faça isso antes de o financeiro mandar as contas: depois, você deve às equipes uma linha que explique a diferença." }
+[[question.label]]
+kind = "warehouse"
+tone = "good"
+en = "its tokens are still right"
+es = "sus tokens siguen bien"
+pt = "os tokens estão certos"
+[[question.label]]
+kind = "app"
+tone = "bad"
+en = "used the old price"
+es = "usó el precio viejo"
+pt = "usou o preço antigo"
+[[question]]
+id = "stop-button"
+en = { ask = "A writer reads two lines, presses Stop and asks something else. Which team is billed for those two lines?", name = "Half an answer", line = "The provider charges for what the model wrote, even if nobody wanted the rest.", answer = "Perhaps no team, although you pay for them: code that publishes the trace after a complete answer never gets that far. Publish it in a step that runs however the answer ends: finished, stopped or failed. The provider may send the token count only at the very end, so after a stop count the text yourself and mark the trace as an estimate. Compare the traces with the provider's bill every month to see how far off you are." }
+es = { ask = "Alguien lee dos líneas, pulsa Parar y pregunta otra cosa. ¿A qué equipo se le cobran esas dos líneas?", name = "Media respuesta", line = "El proveedor cobra lo que el modelo escribió, aunque nadie quisiera el resto.", answer = "Quizá a ninguno, aunque tú las pagas: el código que publica la traza tras una respuesta completa no llega hasta ahí. Publícala en un paso que se ejecute siempre, acabe como acabe la respuesta. El proveedor puede dar el número de tokens solo al final, así que tras una parada cuenta tú el texto y marca la traza como estimada. Compara cada mes las trazas con la factura del proveedor para ver cuánto te desvías." }
+pt = { ask = "Alguém lê duas linhas, aperta Parar e pergunta outra coisa. De qual equipe são cobradas essas duas linhas?", name = "Meia resposta", line = "O provedor cobra o que o modelo escreveu, mesmo que ninguém quisesse o resto.", answer = "Talvez de nenhuma, embora você pague por elas: o código que publica o trace depois de uma resposta completa não chega até lá. Publique-o em um passo que rode sempre, termine a resposta como terminar. O provedor pode informar os tokens só no final, então depois de uma parada conte você o texto e marque o trace como estimado. Compare todo mês os traces com a conta do provedor para ver o tamanho do erro." }
+[[question.label]]
+kind = "app"
+tone = "bad"
+en = "Stop skips the trace"
+es = "Parar se salta la traza"
+pt = "Parar pula o trace"
+[[question.label]]
+kind = "infer"
+tone = "note"
+en = "bills what it wrote"
+es = "cobra lo que escribió"
+pt = "cobra o que escreveu"

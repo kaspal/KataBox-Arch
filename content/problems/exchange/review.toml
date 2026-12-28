@@ -1,0 +1,34 @@
+[[question]]
+id = "cancel-first"
+en = { ask = "A broker sends an order and, a moment later, its cancellation. Can the cancellation reach the order book first?", name = "Cancelled before it existed", line = "The book would be asked to remove an order it has never seen.", answer = "It can: a stream keeps order only inside one partition, and the two may land in different ones. Use the symbol as the key, and let a broker cancel only after the gateway has confirmed the order. The tests do not check this, and it is expensive: the busiest symbol gets about 1,600 orders a second, and one partition matches about 330. Its matcher would have to take orders in batches and keep the book in its own memory, as real exchanges do." }
+es = { ask = "Un bróker envía una orden y, un momento después, su cancelación. ¿Puede llegar antes la cancelación al libro de órdenes?", name = "Cancelada antes de existir", line = "El libro tendría que quitar una orden que nunca ha visto.", answer = "Sí puede: un stream solo mantiene el orden dentro de una partición, y las dos pueden caer en particiones distintas. Usa el símbolo como clave, y que el bróker cancele solo cuando el gateway haya confirmado la orden. Las pruebas no lo miran, y sale caro: el símbolo más activo recibe unas 1.600 órdenes por segundo, y una partición empareja unas 330. Su matcher tendría que tomar órdenes en lotes y llevar el libro en su memoria, como las bolsas reales." }
+pt = { ask = "Uma corretora envia uma ordem e, um instante depois, o cancelamento dela. O cancelamento pode chegar antes ao livro de ofertas?", name = "Cancelada antes de existir", line = "O livro teria que tirar uma ordem que nunca viu.", answer = "Pode: um stream só mantém a ordem dentro de uma partição, e os dois podem cair em partições diferentes. Use o símbolo como chave, e deixe a corretora cancelar só depois que o gateway confirmar a ordem. Os testes não olham isso, e sai caro: o símbolo mais ativo recebe umas 1.600 ordens por segundo, e uma partição casa umas 330. O matcher dele teria que pegar ordens em lotes e manter o livro na própria memória, como as bolsas reais." }
+[[question.label]]
+kind = "stream"
+tone = "good"
+en = "one symbol, one partition"
+es = "un símbolo, una partición"
+pt = "um símbolo, uma partição"
+[[question.label]]
+kind = "cache"
+tone = "note"
+en = "one trip for every order"
+es = "un viaje por cada orden"
+pt = "uma viagem por ordem"
+[[question]]
+id = "cut-the-line"
+en = { ask = "A broker's trading program has gone wild, and you cut its connection. What can it still buy and sell?", name = "After the line is cut", line = "No new order comes in, and the broker's name goes on appearing in trades.", answer = "Everything that already waits in the books, because an order stays there without its sender. Keep a list of each broker's open orders, and when the line is cut, send a cancellation for every one of them. A few will still trade in the milliseconds before that. If you do this for every lost connection, an honest broker with a short network fault loses its place in the queue, so let brokers choose." }
+es = { ask = "El programa de un bróker se ha vuelto loco y le cortas la conexión. ¿Qué puede seguir comprando y vendiendo?", name = "Con la línea cortada", line = "No entra ninguna orden nueva, y el nombre del bróker sigue saliendo en las operaciones.", answer = "Todo lo que ya espera en los libros, porque una orden sigue ahí sin quien la envió. Lleva una lista de las órdenes abiertas de cada bróker y, al cortar la línea, envía una cancelación por cada una. Unas pocas aún se ejecutarán en los milisegundos anteriores. Si lo haces con toda conexión perdida, un bróker honesto con un fallo de red breve pierde su puesto en la cola, así que deja que cada uno elija." }
+pt = { ask = "O programa de uma corretora enlouqueceu, e você corta a conexão dela. O que ela ainda pode comprar e vender?", name = "Com a linha cortada", line = "Nenhuma ordem nova entra, e o nome da corretora continua aparecendo nos negócios.", answer = "Tudo o que já espera nos livros, porque uma ordem fica lá mesmo sem quem a enviou. Mantenha uma lista das ordens abertas de cada corretora e, ao cortar a linha, envie um cancelamento para cada uma. Algumas ainda serão executadas nos milissegundos antes disso. Se você fizer isso em toda conexão perdida, uma corretora honesta com uma falha curta de rede perde o lugar na fila, então deixe cada uma escolher." }
+[[question.label]]
+kind = "cache"
+tone = "bad"
+en = "its orders are still here"
+es = "sus órdenes siguen aquí"
+pt = "as ordens ainda estão aqui"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "cancels what is open"
+es = "cancela las abiertas"
+pt = "cancela o que está aberto"

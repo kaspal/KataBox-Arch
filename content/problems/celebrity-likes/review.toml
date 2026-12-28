@@ -1,0 +1,34 @@
+[[question]]
+id = "last-digits"
+en = { ask = "The celebrity's photo shows 1,204,339 likes. Who needs the last three digits?", name = "1,204,339", line = "While you read the number, thousands of people press the heart.", answer = "The celebrity's manager, perhaps, and tomorrow is early enough. Show \"1.2 million\" on big posts, and each app server can remember the count for a second: about 10,500 reads a second of one counter shrink to a handful. The price is a number that stands still for about half a minute, even at 3,500 likes a second. The user's own heart must still turn red at once, and the phone can do that alone." }
+es = { ask = "La foto de la celebridad marca 1.204.339 \"me gusta\". ¿Quién necesita las tres últimas cifras?", name = "1.204.339", line = "Mientras lees el número, miles de personas pulsan el corazón.", answer = "Quizá su representante, y con saberlo mañana le basta. Muestra \"1,2 millones\" en las publicaciones grandes, y cada servidor puede recordar la cuenta un segundo: unas 10.500 lecturas por segundo de un solo contador se quedan en un puñado. El precio es un número que no se mueve en medio minuto, incluso con 3.500 \"me gusta\" por segundo. El corazón propio sí debe ponerse rojo al instante, y eso lo hace el teléfono solo." }
+pt = { ask = "A foto da celebridade mostra 1.204.339 curtidas. Quem precisa dos três últimos dígitos?", name = "1.204.339", line = "Enquanto você lê o número, milhares de pessoas tocam no coração.", answer = "Talvez o empresário da celebridade, e saber amanhã já basta. Mostre \"1,2 milhão\" nos posts grandes, e cada servidor pode lembrar a contagem por um segundo: umas 10.500 leituras por segundo de um só contador viram um punhado. O preço é um número que fica parado por cerca de meio minuto, mesmo com 3.500 curtidas por segundo. Já o coração do próprio usuário precisa ficar vermelho na hora, e isso o celular faz sozinho." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "remembers it for a second"
+es = "lo recuerda un segundo"
+pt = "lembra por um segundo"
+[[question.label]]
+kind = "cache"
+tone = "note"
+en = "10,500 reads of one key"
+es = "10.500 lecturas, una clave"
+pt = "10.500 leituras, uma chave"
+[[question]]
+id = "twenty-taps"
+en = { ask = "A bored fan taps the same heart twenty times: on, off, on, off. How far should the count move?", name = "Twenty taps on one heart", line = "Your log of likes keeps every tap, and other teams count them as well.", answer = "Not at all, because after twenty taps the heart is off again. Let the phone wait until the finger rests, then send \"on\" or \"off\" instead of \"one more\", with the person as the key of the stream. The worker saves this state for person and photo and, in the same step, moves the count only if the state changed. That is one more write and one small record per like, but spread over all the fans." }
+es = { ask = "Un fan aburrido toca el mismo corazón veinte veces: sí, no, sí, no. ¿Cuánto debería moverse la cuenta?", name = "Veinte toques a un corazón", line = "Tu registro guarda cada toque, y otros equipos también los cuentan.", answer = "Nada, porque tras veinte toques el corazón vuelve a estar apagado. Que el teléfono espere a que el dedo pare y envíe entonces \"sí\" o \"no\" en vez de \"uno más\", con la persona como clave del stream. El worker guarda ese estado por persona y foto y, en el mismo paso, mueve la cuenta solo si el estado cambió. Es una escritura más y un pequeño registro por cada \"me gusta\", pero repartidos entre todos los fans." }
+pt = { ask = "Um fã entediado toca vinte vezes no mesmo coração: sim, não, sim, não. Quanto a contagem deveria mudar?", name = "Vinte toques em um coração", line = "Seu registro guarda cada toque, e outras equipes também os contam.", answer = "Nem um pouco, porque depois de vinte toques o coração está apagado de novo. Faça o celular esperar o dedo parar e só então enviar \"sim\" ou \"não\" em vez de \"mais um\", com a pessoa como chave do stream. O worker salva esse estado por pessoa e foto e, no mesmo passo, muda a contagem só se o estado mudou. É uma escrita a mais e um pequeno registro por curtida, mas espalhados por todos os fãs." }
+[[question.label]]
+kind = "stream"
+tone = "note"
+en = "one fan, one partition"
+es = "un fan, una partición"
+pt = "um fã, uma partição"
+[[question.label]]
+kind = "worker"
+tone = "good"
+en = "counts only a change"
+es = "cuenta solo un cambio"
+pt = "conta só uma mudança"

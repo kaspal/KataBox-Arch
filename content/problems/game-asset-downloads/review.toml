@@ -1,0 +1,34 @@
+[[question]]
+id = "one-small-sound"
+en = { ask = "How many of a 40 GB file's 5,000 chunks get a new name when a patch puts one small sound at the front?", name = "One sound at the front", line = "The sound is 200 KB long, and a chunk is 8 MB.", answer = "Every one of them. The rest of the file moves back by 200 KB, so each 8 MB piece now holds other bytes, and players download 40 GB for one sound. Let the content decide where to cut, for example wherever the bytes show a certain pattern: then the cuts move with the data, and only the chunks around the sound are new. The price is chunks of uneven size and more work to build a patch." }
+es = { ask = "¿Cuántos de los 5.000 trozos de un archivo de 40 GB cambian de nombre si un parche pone un sonido pequeño al principio?", name = "Un sonido al principio", line = "El sonido ocupa 200 KB, y un trozo son 8 MB.", answer = "Los 5.000. El resto del archivo se desplaza 200 KB, así que cada pieza de 8 MB contiene ahora otros bytes, y los jugadores bajan 40 GB por un sonido. Deja que el contenido decida dónde cortar, por ejemplo donde los bytes muestren cierto patrón: los cortes se mueven con los datos, y solo son nuevos los trozos junto al sonido. El precio son trozos desiguales y más trabajo al crear el parche." }
+pt = { ask = "Quantos dos 5.000 pedaços de um arquivo de 40 GB mudam de nome quando um patch põe um som pequeno no começo?", name = "Um som no começo", line = "O som tem 200 KB, e um pedaço tem 8 MB.", answer = "Os 5.000. O resto do arquivo anda 200 KB para a frente, então cada pedaço de 8 MB contém agora outros bytes, e os jogadores baixam 40 GB por causa de um som. Deixe o conteúdo decidir onde cortar, por exemplo onde os bytes mostram certo padrão: os cortes andam junto com os dados, e só são novos os pedaços perto do som. O preço são pedaços desiguais e mais trabalho para montar o patch." }
+[[question.label]]
+kind = "object"
+tone = "bad"
+en = "5,000 new chunks"
+es = "5.000 trozos nuevos"
+pt = "5.000 pedaços novos"
+[[question.label]]
+kind = "cdn"
+tone = "note"
+en = "has none of them yet"
+es = "aún no tiene ninguno"
+pt = "ainda não tem nenhum"
+[[question]]
+id = "friday-at-six"
+en = { ask = "The new chapter opens on Friday at six. Do all players have to download its 30 GB from that minute on?", name = "Friday at six", line = "The files have been ready since Monday.", answer = "Only the opening has to happen at six. Let the launchers fetch the chunks from Monday on, but encrypted, and let the Update API give out the key on Friday. At six the rush is then one tiny answer for each player and not 30 GB. If you find a mistake on Thursday, everyone has to fetch the repaired chunks, and some players need the disk space for something else until then." }
+es = { ask = "El capítulo nuevo se abre el viernes a las seis. ¿Tienen que descargar todos sus 30 GB a partir de ese minuto?", name = "El viernes a las seis", line = "Los archivos están listos desde el lunes.", answer = "A las seis solo tiene que ocurrir la apertura. Deja que los launchers bajen los trozos desde el lunes, pero cifrados, y que la Update API entregue la clave el viernes. A las seis, la avalancha es una respuesta diminuta por jugador y no 30 GB. Si encuentras un fallo el jueves, todos tendrán que bajar los trozos corregidos, y a algunos les hará falta ese espacio en disco hasta entonces." }
+pt = { ask = "O capítulo novo abre na sexta às seis. Todos os jogadores precisam baixar os 30 GB dele a partir desse minuto?", name = "Sexta-feira às seis", line = "Os arquivos estão prontos desde segunda.", answer = "Às seis só a abertura precisa acontecer. Deixe os launchers baixarem os pedaços desde segunda, mas criptografados, e faça a Update API entregar a chave na sexta. Às seis, a correria é uma resposta minúscula por jogador, e não 30 GB. Se você achar um erro na quinta, todos terão que baixar os pedaços corrigidos, e alguns jogadores vão precisar desse espaço em disco até lá." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "gives out the key at six"
+es = "da la clave a las seis"
+pt = "entrega a chave às seis"
+[[question.label]]
+kind = "cdn"
+tone = "note"
+en = "sends chunks from Monday"
+es = "reparte desde el lunes"
+pt = "entrega desde segunda"

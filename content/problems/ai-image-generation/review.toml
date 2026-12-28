@@ -1,0 +1,34 @@
+[[question]]
+id = "number-in-line"
+en = { ask = "Would you tell a free user \"you are number 4,000\", tell them a time, or say nothing?", name = "Number 4,000 in line", line = "Free users accept a wait of minutes. They plan their evening around what you say.", answer = "A time, and a careful one. In a rush with 4 paid images a second going first, about 9 free ones a second get done, so 4,000 take 7 to 8 minutes. Divide the line by the free images finished in the last minute, and do it again and again, because more paid work slows the line down. Show \"5 to 10 minutes\", and stop taking free prompts when the wait gets longer than you would dare to show." }
+es = { ask = "¿Le dirías a un usuario gratuito \"eres el número 4.000\", le darías un tiempo o no dirías nada?", name = "El número 4.000 de la fila", line = "Los usuarios gratuitos aceptan esperar minutos. Organizan su noche según lo que les digas.", answer = "Un tiempo, y con cuidado. En una avalancha, con 4 imágenes de pago por segundo por delante, salen unas 9 gratuitas por segundo, así que 4.000 tardan de 7 a 8 minutos. Divide la fila entre las gratuitas terminadas en el último minuto y repítelo a menudo, porque más trabajo de pago frena la fila. Muestra \"de 5 a 10 minutos\" y no aceptes más gratuitas si la espera es mayor de la que te atreves a mostrar." }
+pt = { ask = "Você diria a um usuário gratuito \"você é o número 4.000\", daria um tempo ou não diria nada?", name = "O número 4.000 da fila", line = "Usuários gratuitos aceitam esperar minutos. Eles organizam a noite pelo que você diz.", answer = "Um tempo, e com cuidado. Em um pico, com 4 imagens pagas por segundo na frente, saem umas 9 gratuitas por segundo, então 4.000 levam de 7 a 8 minutos. Divida a fila pelas gratuitas prontas no último minuto e refaça a conta sempre, porque mais trabalho pago freia a fila. Mostre \"de 5 a 10 minutos\" e pare de aceitar gratuitas quando a espera passar do que você teria coragem de mostrar." }
+[[question.label]]
+kind = "queue"
+tone = "note"
+en = "paid jobs go first"
+es = "los de pago van antes"
+pt = "os pagos vão antes"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "shows minutes, not places"
+es = "da minutos, no puestos"
+pt = "dá minutos, não posições"
+[[question]]
+id = "six-hundred"
+en = { ask = "One paying customer sends 600 prompts from a script. What do the other paying customers see on their progress bars?", name = "Six hundred at once", line = "They all pay for the same plan, and the plan promises speed.", answer = "A bar that stands still: 600 images fill both GPUs for about 47 seconds, and whoever pays and comes later waits behind them. Let each customer have a few jobs in the fast lane, say 4, counted in one place for all app servers, and mark the rest of a big order as bulk work, like the free images. The big order then takes longer, much longer on a busy evening, so say that where you sell the plan." }
+es = { ask = "Un cliente de pago envía 600 prompts con un script. ¿Qué ven los demás clientes de pago en su barra de progreso?", name = "Seiscientas de golpe", line = "Todos pagan el mismo plan, y el plan promete rapidez.", answer = "Una barra que no avanza: 600 imágenes ocupan las dos GPU unos 47 segundos, y quien paga y llega después espera detrás. Deja a cada cliente unos pocos trabajos en el carril rápido, por ejemplo 4, contados en un solo sitio para todos los servidores, y marca el resto de un pedido grande como trabajo masivo, igual que las imágenes gratuitas. El pedido grande tardará más, y mucho más en una noche movida, así que dilo donde vendes el plan." }
+pt = { ask = "Um cliente pago manda 600 prompts com um script. O que os outros clientes pagos veem na barra de progresso?", name = "Seiscentas de uma vez", line = "Todos pagam o mesmo plano, e o plano promete rapidez.", answer = "Uma barra parada: 600 imagens ocupam as duas GPUs por uns 47 segundos, e quem paga e chega depois espera atrás delas. Deixe cada cliente ter poucos trabalhos na faixa rápida, digamos 4, contados em um só lugar para todos os servidores, e marque o resto de um pedido grande como trabalho em massa, igual às imagens gratuitas. O pedido grande vai demorar mais, e bem mais em uma noite cheia, então diga isso onde você vende o plano." }
+[[question.label]]
+kind = "queue"
+tone = "bad"
+en = "600 from one customer"
+es = "600 de un solo cliente"
+pt = "600 de um só cliente"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "4 fast, the rest as bulk"
+es = "4 rápidos, el resto no"
+pt = "4 rápidos, o resto não"

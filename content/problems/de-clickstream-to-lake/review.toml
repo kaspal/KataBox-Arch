@@ -1,0 +1,34 @@
+[[question]]
+id = "office-wall"
+en = { ask = "What does it cost you when a customer hangs your chart on an office wall, and it refreshes every five seconds, day and night?", name = "A screen on the office wall", line = "At three in the morning the office is dark, and the screen is on.", answer = "17,280 scans a day, about 1.5 TB read, for a chart of a whole hour that hardly moves in five seconds. Refresh once a minute, and the same screen costs a twelfth of that. Stop altogether while the browser tab is hidden. On a launch day somebody will want to see it move, so offer a faster setting that switches itself off after an hour." }
+es = { ask = "¿Cuánto te cuesta que un cliente cuelgue tu gráfico en la pared de la oficina y se actualice cada cinco segundos, día y noche?", name = "Una pantalla en la oficina", line = "A las tres de la mañana la oficina está a oscuras y la pantalla, encendida.", answer = "17.280 lecturas de la tabla al día, cerca de 1,5 TB, para un gráfico de una hora entera que apenas se mueve en cinco segundos. Actualiza una vez por minuto, y la misma pantalla cuesta doce veces menos. Para del todo mientras la pestaña esté oculta. En un día de lanzamiento alguien querrá verlo moverse, así que ofrece un modo rápido que se apague solo al cabo de una hora." }
+pt = { ask = "Quanto custa quando um cliente pendura o seu gráfico na parede do escritório e ele se atualiza a cada cinco segundos, dia e noite?", name = "Uma tela no escritório", line = "Às três da manhã o escritório está escuro, e a tela, ligada.", answer = "17.280 leituras da tabela por dia, cerca de 1,5 TB, para um gráfico de uma hora inteira que quase não se mexe em cinco segundos. Atualize uma vez por minuto, e a mesma tela custa doze vezes menos. Pare de vez enquanto a aba estiver escondida. Em um dia de lançamento alguém vai querer ver o gráfico se mexer, então ofereça um modo rápido que se desligue sozinho depois de uma hora." }
+[[question.label]]
+kind = "warehouse"
+tone = "bad"
+en = "17,280 scans a day"
+es = "17.280 lecturas al día"
+pt = "17.280 leituras por dia"
+[[question.label]]
+kind = "client"
+tone = "good"
+en = "asks once a minute"
+es = "pregunta cada minuto"
+pt = "pergunta a cada minuto"
+[[question]]
+id = "buyers-email"
+en = { ask = "The address of a customer's thank-you page contains the buyer's e-mail. Where has that e-mail got to by now?", name = "An e-mail in the page address", line = "To say what was clicked, a click names the page it happened on.", answer = "Into your table, where it stays for a year, and everyone who may query the clicks can read it. Let the app servers shorten each page address before they publish it: drop what follows the question mark, except for the fields the customer has put on a list, and drop anything with an @ (or its code, %40) in it. Some customer will miss a campaign until its field is on the list. What is stored already needs a one-time clean-up of the whole year." }
+es = { ask = "La dirección de la página de gracias de un cliente contiene el correo del comprador. ¿Hasta dónde ha llegado ya ese correo?", name = "Un correo en la dirección", line = "Para decir en qué se hizo clic, cada clic nombra su página.", answer = "Hasta tu tabla, donde se queda un año, y lo puede leer cualquiera que consulte los clics. Que los servidores acorten cada dirección antes de publicarla: fuera lo que va tras el signo de interrogación, salvo los campos que el cliente ponga en una lista, y fuera todo lo que lleve una @ (o su código, %40). Algún cliente echará en falta una campaña hasta que su campo esté en la lista. Lo ya guardado exige limpiar una vez el año entero." }
+pt = { ask = "O endereço da página de obrigado de um cliente contém o e-mail do comprador. Até onde esse e-mail já chegou?", name = "Um e-mail no endereço da página", line = "Para dizer onde foi o clique, cada clique cita a página dele.", answer = "Até a sua tabela, onde fica por um ano, e qualquer um que consulte os cliques pode ler. Faça os servidores encurtarem cada endereço antes de publicar: fora o que vem depois do ponto de interrogação, menos os campos que o cliente puser em uma lista, e fora tudo o que tiver um @ (ou o código dele, %40). Algum cliente vai sentir falta de uma campanha até o campo dela entrar na lista. O que já está salvo exige uma limpeza do ano inteiro." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "shortens the address first"
+es = "antes acorta la dirección"
+pt = "antes encurta o endereço"
+[[question.label]]
+kind = "lakehouse"
+tone = "bad"
+en = "keeps it for a year"
+es = "lo guarda un año"
+pt = "guarda por um ano"
