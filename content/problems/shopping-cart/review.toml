@@ -1,0 +1,34 @@
+[[question]]
+id = "two-carts"
+en = { ask = "A shopper puts two shirts in the cart on the phone, logs in, and finds an old cart with the same two shirts. How many are there now?", name = "Two carts, one shopper", line = "The shop has seen two carts, and both are real.", answer = "Two is the best guess, because many people fill a second cart when they cannot see the first. Keep the larger number of each item, not the sum: that also stays right when the phone sends the request twice. Tell the shopper that two carts were joined. A shirt removed from one cart can come back from the other, but taking it out again is easier than noticing that something is missing." }
+es = { ask = "Alguien mete dos camisas en el carrito del teléfono, inicia sesión y encuentra un carrito antiguo con las mismas dos. ¿Cuántas hay ahora?", name = "Dos carritos, un cliente", line = "La tienda ha visto dos carritos, y los dos son reales.", answer = "Dos es lo más probable, porque mucha gente llena un segundo carrito cuando no ve el primero. Quédate con la cantidad mayor de cada artículo, no con la suma: así también sale bien si el teléfono envía la petición dos veces. Di al cliente que se han unido dos carritos. Una camisa quitada de uno puede volver desde el otro, pero quitarla otra vez es más fácil que notar que falta algo." }
+pt = { ask = "Alguém põe duas camisas no carrinho do celular, faz login e acha um carrinho antigo com as mesmas duas. Quantas são agora?", name = "Dois carrinhos, um cliente", line = "A loja viu dois carrinhos, e os dois são de verdade.", answer = "Duas é o melhor palpite, porque muita gente enche um segundo carrinho quando não vê o primeiro. Fique com a quantidade maior de cada item, não com a soma: isso também dá certo quando o celular manda a requisição duas vezes. Avise o cliente que dois carrinhos foram unidos. Uma camisa tirada de um pode voltar pelo outro, mas tirá-la de novo é mais fácil do que notar que falta algo." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "takes the larger number"
+es = "toma la cantidad mayor"
+pt = "fica com a maior"
+[[question.label]]
+kind = "cache"
+tone = "note"
+en = "must show the joined cart"
+es = "debe mostrar el unido"
+pt = "deve mostrar o unido"
+[[question]]
+id = "too-many-at-the-door"
+en = { ask = "The sale is bigger than you planned, and every page gets slow. Which shoppers do you turn away first?", name = "Too many at the door", line = "One request in ten is a checkout, and the whole sale is for that one.", answer = "Those who have not come in yet: people with a full cart should get to the end. Mark every visitor inside with a cookie, and let the load balancer show a plain waiting page to anyone without it, while you let in a few more each minute. Some of those outside will go to another shop. Try the switch before the sale and write down who may use it, because on the day there is no time to discuss it." }
+es = { ask = "La oferta es más grande de lo previsto y todas las páginas van lentas. ¿A qué clientes dejas fuera primero?", name = "Demasiados en la puerta", line = "Una de cada diez peticiones es una compra, y toda la oferta existe para esa.", answer = "A los que aún no han entrado: quien tiene el carrito lleno debe poder terminar. Marca con una cookie a cada visitante que está dentro, y que el balanceador muestre una página de espera sencilla a quien no la tenga, mientras dejas pasar a unos cuantos más cada minuto. Algunos se irán a otra tienda. Prueba ese interruptor antes de la oferta y anota quién puede usarlo, porque ese día no habrá tiempo para discutirlo." }
+pt = { ask = "A promoção é maior do que você planejou, e todas as páginas ficam lentas. Quais clientes você barra primeiro?", name = "Gente demais na porta", line = "Uma em cada dez requisições é uma compra, e a promoção inteira existe para ela.", answer = "Os que ainda não entraram: quem está com o carrinho cheio deve conseguir terminar. Marque com um cookie cada visitante que está dentro, e deixe o balanceador mostrar uma página de espera simples a quem não o tem, enquanto você libera mais alguns a cada minuto. Alguns vão para outra loja. Teste essa chave antes da promoção e anote quem pode usá-la, porque no dia não vai dar tempo de discutir." }
+[[question.label]]
+kind = "lb"
+tone = "good"
+en = "newcomers wait here"
+es = "los nuevos esperan aquí"
+pt = "os novos esperam aqui"
+[[question.label]]
+kind = "sql"
+tone = "note"
+en = "room for the checkouts"
+es = "sitio para las compras"
+pt = "espaço para as compras"

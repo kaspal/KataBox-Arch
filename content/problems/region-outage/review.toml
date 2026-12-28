@@ -1,0 +1,28 @@
+[[question]]
+id = "the-order-to-switch"
+en = { ask = "One region has gone silent, and no update gets through. Your boss says: \"Make another database the primary!\" What do you check first?", name = "The order to switch", line = "Nobody can reach that region to have a look, not even you.", answer = "Whether the old primary has really stopped. If its region is only cut off, the app servers beside it can still write to it, and a second primary would take other changes to the same accounts. You cannot look, so make it certain: a primary refuses updates by itself after 10 seconds without the other regions, and you switch after 30 at the earliest. Until then only reads work, 9 requests in 10." }
+es = { ask = "Una región ha dejado de responder y no pasa ningún cambio. Tu jefe dice: \"¡Que otra base de datos sea la primaria!\". ¿Qué compruebas primero?", name = "La orden de cambiar", line = "Nadie puede llegar a esa región para mirar, ni siquiera tú.", answer = "Si la primaria antigua se ha parado de verdad. Si su región solo está aislada, los servidores que tiene al lado aún pueden escribir en ella, y una segunda primaria aceptaría otros cambios en las mismas cuentas. No puedes mirar, así que asegúralo: una primaria rechaza cambios por sí sola tras 10 segundos sin las otras regiones, y tú no cambias antes de 30. Hasta entonces solo hay lecturas, 9 de cada 10 peticiones." }
+pt = { ask = "Uma região parou de responder, e nenhuma alteração passa. Seu chefe diz: \"Faça outro banco virar o primário!\" O que você confere primeiro?", name = "A ordem de trocar", line = "Ninguém consegue chegar a essa região para olhar, nem você.", answer = "Se o primário antigo parou de verdade. Se a região dele está só isolada, os servidores ao lado dele ainda conseguem gravar nele, e um segundo primário aceitaria outras alterações nas mesmas contas. Você não pode olhar, então garanta: um primário recusa alterações sozinho depois de 10 segundos sem as outras regiões, e você não troca antes de 30. Até lá só há leituras, 9 em cada 10 requisições." }
+[[question.label]]
+id = "db_us"
+tone = "bad"
+en = "may still take updates"
+es = "quizá aún acepte cambios"
+pt = "talvez ainda aceite"
+[[question.label]]
+id = "db_eu"
+tone = "note"
+en = "waits 30 seconds"
+es = "espera 30 segundos"
+pt = "espera 30 segundos"
+[[question]]
+id = "locked-instructions"
+en = { ask = "The app is down. You open the page with the rescue steps, and it wants you to log in with your app account. What now?", name = "The locked instructions", line = "The page was easy to open on the day it was written.", answer = "You are locked out, because the service that checks this login is the one that is down. Your repair tools may ask it too. Keep the plan and one emergency login in a place that needs none of your own systems. That login opens a lot, so raise an alarm whenever somebody uses it." }
+es = { ask = "La app está caída. Abres la página con los pasos de rescate y te pide entrar con tu cuenta de la app. ¿Y ahora qué?", name = "Las instrucciones bajo llave", line = "La página se abría sin problemas el día en que se escribió.", answer = "Te quedas fuera, porque el servicio que comprueba ese acceso es justo el que está caído. Quizá tus herramientas de reparación también le pregunten a él. Guarda el plan y un acceso de emergencia en un lugar que no necesite ninguno de tus sistemas. Ese acceso abre muchas puertas, así que haz saltar una alarma cada vez que alguien lo use." }
+pt = { ask = "O app está fora do ar. Você abre a página com os passos de resgate, e ela pede login com a sua conta do app. E agora?", name = "As instruções trancadas", line = "A página abria sem problema no dia em que foi escrita.", answer = "Você fica do lado de fora, porque o serviço que confere esse login é justamente o que caiu. Suas ferramentas de conserto talvez perguntem a ele também. Guarde o plano e um login de emergência num lugar que não precise de nenhum sistema seu. Esse login abre muita coisa, então dispare um alarme sempre que alguém o usar." }
+[[question.label]]
+kind = "app"
+tone = "bad"
+en = "checks your login too"
+es = "comprueba también el tuyo"
+pt = "confere o seu login também"

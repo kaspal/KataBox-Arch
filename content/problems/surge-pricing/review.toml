@@ -1,0 +1,51 @@
+[[question]]
+id = "the-metro-stops"
+en = { ask = "Who may say no to your formula when it asks for five times the price because an accident has stopped the metro?", name = "The night the metro stopped", line = "To the formula, an accident and a concert look the same.", answer = "One person on duty, with a switch that has been tried before. Choose a highest multiplier now, on a calm day, and let that person lower it for some areas. Have the app servers apply the limit to every price they show, so it works within seconds. It has its cost: a lower price brings fewer drivers, so riders wait longer unless you pay the drivers the difference." }
+es = { ask = "¿Quién puede decir que no a tu fórmula cuando pide cinco veces el precio porque un accidente ha parado el metro?", name = "La noche en que paró el metro", line = "Para la fórmula, un accidente y un concierto son iguales.", answer = "Una persona de guardia, con un interruptor que ya se ha probado. Elige ahora, en un día tranquilo, un multiplicador máximo y deja que esa persona lo baje en algunas zonas. Que los servidores apliquen el límite a cada precio que muestran, para que funcione en segundos. Tiene su coste: un precio menor atrae a menos conductores, así que se espera más, a no ser que tú les pagues la diferencia." }
+pt = { ask = "Quem pode dizer não à sua fórmula quando ela pede cinco vezes o preço porque um acidente parou o metrô?", name = "A noite em que o metrô parou", line = "Para a fórmula, um acidente e um show são iguais.", answer = "Uma pessoa de plantão, com uma chave que já foi testada. Escolha agora, num dia calmo, um multiplicador máximo e deixe essa pessoa baixá-lo em algumas áreas. Faça os servidores aplicarem o limite a cada preço que mostram, para que funcione em segundos. Isso tem um custo: um preço menor atrai menos motoristas, então a espera cresce, a menos que você pague a diferença a eles." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "applies the limit"
+es = "aplica el límite"
+pt = "aplica o limite"
+[[question.label]]
+kind = "streamproc"
+tone = "note"
+en = "knows only the numbers"
+es = "solo conoce los números"
+pt = "só conhece os números"
+[[question]]
+id = "looking-for-the-keys"
+en = { ask = "A rider sees 12 dollars, looks for the keys, and books a minute later. The area's price is 19 by now. What do you charge?", name = "One minute to find the keys", line = "A price may be ten seconds old here. People need longer than that.", answer = "The 12 dollars, because that is what the rider agreed to. Send every price with an end time, say two minutes, and sign it together with the trip and the rider, so that any app server can check it at booking without having stored it. Later than that, show the new price and ask again. When prices climb, you pay for those two minutes, so do not make them twenty." }
+es = { ask = "Un pasajero ve 12 dólares, busca las llaves y reserva un minuto después. La zona ya está en 19. ¿Cuánto le cobras?", name = "Un minuto para buscar las llaves", line = "Aquí un precio puede tener diez segundos. La gente necesita más tiempo.", answer = "Los 12 dólares, porque eso es lo que aceptó. Envía cada precio con un plazo, por ejemplo de dos minutos, y fírmalo junto con el viaje y el pasajero, para que cualquier servidor pueda comprobarlo al reservar sin haberlo guardado. Pasado ese tiempo, muestra el precio nuevo y pregunta otra vez. Cuando los precios suben, esos dos minutos los pagas tú, así que no los conviertas en veinte." }
+pt = { ask = "Um passageiro vê 12 dólares, procura as chaves e reserva um minuto depois. A área já está em 19. Quanto você cobra?", name = "Um minuto para achar as chaves", line = "Aqui um preço pode ter dez segundos. As pessoas precisam de mais tempo.", answer = "Os 12 dólares, porque foi isso que ele aceitou. Envie cada preço com um prazo, por exemplo de dois minutos, e assine-o junto com a viagem e o passageiro, para que qualquer servidor possa conferir na reserva sem ter guardado nada. Passado esse tempo, mostre o preço novo e pergunte de novo. Quando os preços sobem, quem paga esses dois minutos é você, então não faça deles vinte." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "signs the price it shows"
+es = "firma el precio que da"
+pt = "assina o preço que mostra"
+[[question.label]]
+kind = "cache"
+tone = "note"
+en = "already has the new price"
+es = "ya tiene el precio nuevo"
+pt = "já tem o preço novo"
+[[question]]
+id = "offline-together"
+en = { ask = "Thirty drivers at the airport go offline together, wait for the price to jump, and come back. What does your count see?", name = "Offline at the airport", line = "Nobody breaks a rule, and every phone tells the truth.", answer = "An airport without cars, so it raises the price just as it was built to. Count a driver who goes offline there as still free for another ten minutes, and the trick brings nothing to those who only wait. The price is then a little too low whenever someone has really gone home. Do not punish anybody for it, because going offline is also how they take a break." }
+es = { ask = "Treinta conductores del aeropuerto se desconectan a la vez, esperan a que suba el precio y vuelven. ¿Qué ve tu recuento?", name = "Desconectados en el aeropuerto", line = "Nadie rompe ninguna regla, y todos los teléfonos dicen la verdad.", answer = "Un aeropuerto sin coches, así que sube el precio, justo como se diseñó. Cuenta como libre durante diez minutos más a quien se desconecta allí, y el truco no da nada a los que solo esperan. El precio quedará algo bajo cuando alguien se haya ido de verdad a casa. No castigues a nadie por ello, porque desconectarse es también su forma de descansar." }
+pt = { ask = "Trinta motoristas do aeroporto ficam offline juntos, esperam o preço saltar e voltam. O que a sua contagem vê?", name = "Offline no aeroporto", line = "Ninguém quebra nenhuma regra, e todos os celulares dizem a verdade.", answer = "Um aeroporto sem carros, então ela sobe o preço, do jeito que foi feita para fazer. Conte como livre por mais dez minutos quem fica offline ali, e o truque não rende nada para quem só está esperando. O preço fica um pouco baixo quando alguém foi mesmo para casa. Não puna ninguém por isso, porque ficar offline também é o jeito deles de descansar." }
+[[question.label]]
+kind = "streamproc"
+tone = "good"
+en = "counts them a while longer"
+es = "los cuenta un rato más"
+pt = "conta por mais um tempo"
+[[question.label]]
+kind = "client"
+tone = "note"
+en = "going offline is a choice"
+es = "desconectarse es decisión"
+pt = "sair é uma escolha"

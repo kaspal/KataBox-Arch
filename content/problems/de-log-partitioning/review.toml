@@ -1,0 +1,34 @@
+[[question]]
+id = "renamed-in-june"
+en = { ask = "In June, a new version of your apps began to log \"customer\" instead of \"user\". What does a year-long search for one customer find?", name = "Renamed in June", line = "The search ends without an error, and it does find rows.", answer = "Only what happened since June, and it looks complete. For the table, \"customer\" is a new column that is empty in all older rows. Rename the old column instead of adding one: Iceberg leaves the files as they are and finds the old values under the new name. Accept both names while loading, because some servers update late, and expect saved searches for \"user\" to fail." }
+es = { ask = "En junio, una versión nueva de tus apps empezó a escribir \"customer\" en vez de \"user\" en los logs. ¿Qué encuentra una búsqueda de todo el año?", name = "El nombre cambió en junio", line = "La búsqueda termina sin error, y sí encuentra filas.", answer = "Solo lo ocurrido desde junio, y parece completo. Para la tabla, \"customer\" es una columna nueva, vacía en todas las filas anteriores. Cambia el nombre de la columna vieja en lugar de añadir otra: Iceberg deja los archivos como están y encuentra los valores antiguos con el nombre nuevo. Acepta los dos nombres al cargar, porque algunos servidores se actualizan tarde, y cuenta con que fallen las búsquedas guardadas con \"user\"." }
+pt = { ask = "Em junho, uma versão nova dos seus apps passou a gravar \"customer\" em vez de \"user\" nos logs. O que uma busca no ano inteiro encontra?", name = "O nome mudou em junho", line = "A busca termina sem erro, e encontra linhas.", answer = "Só o que aconteceu desde junho, e parece completo. Para a tabela, \"customer\" é uma coluna nova, vazia em todas as linhas mais antigas. Renomeie a coluna velha em vez de criar outra: o Iceberg deixa os arquivos como estão e acha os valores antigos com o nome novo. Aceite os dois nomes na carga, porque alguns servidores atualizam tarde, e conte com a falha das buscas salvas com \"user\"." }
+[[question.label]]
+kind = "lakehouse"
+tone = "good"
+en = "one column, a new name"
+es = "una columna, otro nombre"
+pt = "uma coluna, outro nome"
+[[question.label]]
+kind = "warehouse"
+tone = "bad"
+en = "reports no error"
+es = "no avisa de nada"
+pt = "não avisa nada"
+[[question]]
+id = "number-without-a-day"
+en = { ask = "How much must you read to find one failed request by its number, if the customer has forgotten the day?", name = "A number without a day", line = "You are looking for one line in a year of logs.", answer = "The whole year: 36.5 GB, more than half a minute and over 20 cents for one line. Build the date into the request number when you create it, by the same clock the table uses. The search page can then work out the day and read about 0.1 GB. Numbers from before the change still need the long way, so try the last few days first." }
+es = { ask = "¿Cuánto tienes que leer para encontrar por su número una petición que falló, si el cliente ha olvidado el día?", name = "Un número sin fecha", line = "Buscas una sola línea en un año de logs.", answer = "El año entero: 36,5 GB, más de medio minuto y más de 20 centavos de dólar por una línea. Mete la fecha en el número de la petición al crearlo, con el mismo reloj que usa la tabla. Así la página de búsqueda deduce el día y lee unos 0,1 GB. Los números anteriores al cambio siguen necesitando el camino largo, así que prueba primero con los últimos días." }
+pt = { ask = "Quanto você precisa ler para achar pelo número uma requisição que falhou, se o cliente esqueceu o dia?", name = "Um número sem data", line = "Você procura uma única linha em um ano de logs.", answer = "O ano inteiro: 36,5 GB, mais de meio minuto e mais de 20 centavos de dólar por uma linha. Ponha a data dentro do número da requisição ao criá-lo, pelo mesmo relógio que a tabela usa. Assim a página de busca descobre o dia e lê cerca de 0,1 GB. Os números de antes da mudança ainda precisam do caminho longo, então tente primeiro os últimos dias." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "finds the day in the id"
+es = "saca el día del número"
+pt = "tira o dia do número"
+[[question.label]]
+kind = "lakehouse"
+tone = "note"
+en = "one day is 0.1 GB"
+es = "un día son 0,1 GB"
+pt = "um dia são 0,1 GB"

@@ -1,0 +1,34 @@
+[[question]]
+id = "pale-yellow"
+en = { ask = "A café orders its code in pale yellow on white. The image is drawn in 30 ms, without an error. What did your tests miss?", name = "Pale yellow on white", line = "Every number on your dashboard is green, and a guest is holding up a phone.", answer = "That hardly any phone can read it. For your service the work is done when the image is saved, but the café needs a code that scans. Let the app server read each new code back, as a phone would, and refuse it when that fails; only about 10 new codes a second arrive at the peak. A phone in a dark room has it harder than your reader, so ask for more contrast than the reader needs." }
+es = { ask = "Un café pide su código en amarillo pálido sobre blanco. La imagen se dibuja en 30 ms, sin ningún error. ¿Qué no vieron tus pruebas?", name = "Amarillo pálido sobre blanco", line = "Todos los números de tu panel están en verde, y un cliente levanta el teléfono.", answer = "Que casi ningún teléfono puede leerlo. Para tu servicio, el trabajo acaba cuando se guarda la imagen, pero el café necesita un código que se escanee. Haz que el servidor lea cada código nuevo, como lo haría un teléfono, y lo rechace si no puede; en la hora pico solo llegan unos 10 por segundo. Un teléfono en un sitio oscuro lo tiene más difícil que tu lector, así que pide más contraste del que este necesita." }
+pt = { ask = "Um café pede o código em amarelo-claro sobre branco. A imagem é desenhada em 30 ms, sem nenhum erro. O que seus testes não viram?", name = "Amarelo-claro sobre branco", line = "Todos os números do seu painel estão verdes, e um cliente levanta o celular.", answer = "Que quase nenhum celular consegue ler. Para o seu serviço, o trabalho termina quando a imagem é salva, mas o café precisa de um código que escaneie. Faça o servidor ler cada código novo, como um celular leria, e recusar quando não der certo; no pico chegam só uns 10 por segundo. Um celular num lugar escuro tem mais dificuldade que o seu leitor, então exija mais contraste do que ele precisa." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "reads the new code back"
+es = "lee el código nuevo"
+pt = "lê o código novo"
+[[question.label]]
+kind = "object"
+tone = "note"
+en = "only codes that scan"
+es = "solo códigos legibles"
+pt = "só códigos legíveis"
+[[question]]
+id = "wrong-link"
+en = { ask = "Can a festival still correct a mistyped link after the email with its code has reached a million inboxes?", name = "A typo in a million inboxes", line = "The black and white squares are the link itself, letter by letter.", answer = "Yes, for codes that hold an address of yours instead of the festival's. The phone then asks you where to go, you correct one entry, and the image in the emails can stay as it is. The price is a long promise: every scan now needs your service, for as long as the code is in use. So offer both kinds and explain the difference, because a plain code works without you but can never be corrected." }
+es = { ask = "¿Puede un festival corregir todavía un enlace mal escrito cuando el correo con su código ya ha llegado a un millón de buzones?", name = "Una errata en un millón de buzones", line = "Los cuadros blancos y negros son el propio enlace, letra por letra.", answer = "Sí, en los códigos que llevan una dirección tuya en lugar de la del festival. El teléfono te pregunta entonces adónde ir, corriges una entrada y la imagen de los correos se queda como está. El precio es una promesa larga: cada escaneo necesita tu servicio mientras el código se use. Ofrece los dos tipos y explica la diferencia, porque un código simple funciona sin ti, pero no se puede corregir nunca." }
+pt = { ask = "Um festival ainda consegue corrigir um link digitado errado depois que o e-mail com o código chegou a um milhão de caixas de entrada?", name = "Um erro em um milhão de e-mails", line = "Os quadrados pretos e brancos são o próprio link, letra por letra.", answer = "Sim, nos códigos que levam um endereço seu em vez do endereço do festival. O celular então pergunta a você aonde ir, você corrige um registro, e a imagem nos e-mails fica como está. O preço é uma promessa longa: cada leitura precisa do seu serviço enquanto o código estiver em uso. Ofereça os dois tipos e explique a diferença, porque um código simples funciona sem você, mas nunca pode ser corrigido." }
+[[question.label]]
+kind = "object"
+tone = "good"
+en = "the link to correct"
+es = "el enlace que corriges"
+pt = "o link que você corrige"
+[[question.label]]
+kind = "cdn"
+tone = "note"
+en = "the image stays the same"
+es = "la imagen no cambia"
+pt = "a imagem não muda"

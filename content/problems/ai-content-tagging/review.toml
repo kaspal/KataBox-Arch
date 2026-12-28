@@ -1,0 +1,34 @@
+[[question]]
+id = "deleted-before-tagged"
+en = { ask = "Somebody uploads the wrong photo and deletes it at once. What can a search still show the next day?", name = "Deleted at once", line = "The app said \"Deleted\", and the file is really gone.", answer = "A photo that no longer exists: if its tags were written after the deletion, nobody ever takes them away. Let the upload create an entry for the photo in the tag store. That second write costs some $400 a month more at the peak rate. The worker then adds tags only while the entry is there, as one step in the store, and deleting removes the entry first and then the file." }
+es = { ask = "Alguien sube una foto equivocada y la borra enseguida. ¿Qué puede mostrar todavía una búsqueda al día siguiente?", name = "Borrada enseguida", line = "La app dijo \"Borrada\", y el archivo ya no está de verdad.", answer = "Una foto que ya no existe: si sus etiquetas se escribieron después del borrado, nadie las quita nunca. Haz que la subida cree una entrada para la foto en el almacén de etiquetas. Esa segunda escritura cuesta unos 400 dólares más al mes al ritmo de la hora pico. El worker añade etiquetas solo mientras la entrada exista, en un único paso del almacén, y al borrar se quita primero la entrada y luego el archivo." }
+pt = { ask = "Alguém envia a foto errada e a apaga na mesma hora. O que uma busca ainda pode mostrar no dia seguinte?", name = "Apagada na mesma hora", line = "O app disse \"Apagada\", e o arquivo sumiu mesmo.", answer = "Uma foto que não existe mais: se as etiquetas foram gravadas depois da exclusão, ninguém nunca as tira de lá. Faça o envio criar um registro da foto no banco de etiquetas. Essa segunda gravação custa uns 400 dólares a mais por mês no ritmo do pico. O worker põe etiquetas só enquanto o registro existir, num único passo do banco, e a exclusão tira primeiro o registro e depois o arquivo." }
+[[question.label]]
+kind = "worker"
+tone = "bad"
+en = "tags what is already gone"
+es = "etiqueta lo ya borrado"
+pt = "etiqueta o já apagado"
+[[question.label]]
+kind = "nosql"
+tone = "good"
+en = "no entry, no tags"
+es = "sin entrada, sin etiquetas"
+pt = "sem registro, sem etiqueta"
+[[question]]
+id = "the-wrong-party"
+en = { ask = "How good must a classifier be so that the app never puts a photo from a funeral on the cover of an album called \"Party\"?", name = "The wrong party", line = "Flowers, dark suits, a long table and the whole family: the picture fits both words.", answer = "No classifier is that good, so change what the app does with a guess. In a search, a wrong tag is one photo too many. On a cover, it can hurt. Use every tag for the search, but let the app make albums by itself only from a short list of harmless tags, such as \"beach\"." }
+es = { ask = "¿Qué tan bueno debe ser un clasificador para que la app nunca ponga una foto de un funeral en la portada de un álbum llamado \"Fiesta\"?", name = "La fiesta equivocada", line = "Flores, trajes oscuros, una mesa larga y toda la familia: la imagen encaja con las dos palabras.", answer = "Ningún clasificador es tan bueno, así que cambia lo que hace la app cuando adivina. En una búsqueda, una etiqueta equivocada es una foto de más. En una portada, puede doler. Usa todas las etiquetas para buscar, pero deja que la app cree álbumes por su cuenta solo con una lista corta de etiquetas inofensivas, como \"playa\"." }
+pt = { ask = "Quão bom precisa ser um classificador para o app nunca pôr a foto de um velório na capa de um álbum chamado \"Festa\"?", name = "A festa errada", line = "Flores, ternos escuros, uma mesa comprida e a família inteira: a imagem combina com as duas palavras.", answer = "Nenhum classificador é tão bom assim, então mude o que o app faz com um palpite. Numa busca, uma etiqueta errada é uma foto a mais. Numa capa, ela pode machucar. Use todas as etiquetas na busca, mas deixe o app criar álbuns sozinho só com uma lista curta de etiquetas inofensivas, como \"praia\"." }
+[[question.label]]
+kind = "infer"
+tone = "bad"
+en = "sees flowers and suits"
+es = "ve flores y trajes"
+pt = "vê flores e ternos"
+[[question.label]]
+kind = "nosql"
+tone = "note"
+en = "all tags serve the search"
+es = "todas sirven para buscar"
+pt = "todas servem para a busca"

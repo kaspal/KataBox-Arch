@@ -1,0 +1,34 @@
+[[question]]
+id = "four-tries"
+en = { ask = "Your API fails for ten minutes, and a customer's program tries every call four times. What will the invoice say?", name = "Ten bad minutes", line = "Nothing was lost, nothing came late, and nothing was counted twice.", answer = "Four calls for each one the customer wanted, because every try is a call, and none of them worked. Put the result of the call into its usage event, and let the processor add up only the calls that you answered properly. Tell customers the rule: a failure on your side is free, and a call with their own mistake in it may still count. Show the free calls on the usage page too, or their count will not match yours." }
+es = { ask = "Tu API falla durante diez minutos, y el programa de un cliente intenta cada llamada cuatro veces. ¿Qué dirá la factura?", name = "Diez minutos malos", line = "No se perdió nada, nada llegó tarde y nada se contó dos veces.", answer = "Cuatro llamadas por cada una que el cliente quería, porque cada intento es una llamada, y ninguna funcionó. Pon el resultado de la llamada en su evento de uso, y que el procesador sume solo las que respondiste bien. Explica la regla a los clientes: un fallo tuyo es gratis, y una llamada con un error de ellos puede contar. Muestra también las gratuitas en la página de uso, o su cuenta no coincidirá con la tuya." }
+pt = { ask = "Sua API falha por dez minutos, e o programa de um cliente tenta cada chamada quatro vezes. O que a fatura vai dizer?", name = "Dez minutos ruins", line = "Nada se perdeu, nada chegou tarde e nada foi contado duas vezes.", answer = "Quatro chamadas para cada uma que o cliente queria, porque cada tentativa é uma chamada, e nenhuma funcionou. Ponha o resultado da chamada no evento de uso, e deixe o processador somar só as que você respondeu direito. Explique a regra aos clientes: uma falha sua é de graça, e uma chamada com um erro deles ainda pode contar. Mostre também as gratuitas na página de uso, ou a conta deles não vai bater com a sua." }
+[[question.label]]
+kind = "app"
+tone = "note"
+en = "adds the result"
+es = "añade el resultado"
+pt = "acrescenta o resultado"
+[[question.label]]
+kind = "streamproc"
+tone = "good"
+en = "skips your failures"
+es = "salta tus fallos"
+pt = "pula as suas falhas"
+[[question]]
+id = "half-past-six"
+en = { ask = "Can you add up your hourly totals to show a customer in India what they used on each of their own days?", name = "A day in India", line = "Twenty-four totals make a day, and you have every one of them.", answer = "Not exactly: midnight in India is 18:30 in UTC, the middle of one of your hours, and a finished total cannot be cut in two. For the invoice, count all days in UTC and print that beside the numbers, so that nobody has to guess. If customers need their own days on the usage page, count in quarter hours there: four times the rows, but they fit every time zone in use today." }
+es = { ask = "¿Puedes sumar tus totales por hora para mostrar a un cliente de la India lo que usó en cada uno de sus propios días?", name = "Un día en la India", line = "Veinticuatro totales hacen un día, y los tienes todos.", answer = "No con exactitud: la medianoche de la India son las 18:30 en UTC, en mitad de una de tus horas, y un total ya cerrado no se puede partir en dos. Para la factura, cuenta todos los días en UTC y escríbelo junto a los números, para que nadie tenga que adivinar. Si los clientes necesitan sus propios días en la página de uso, cuenta allí por cuartos de hora: son cuatro veces más filas, pero encajan con todas las zonas horarias actuales." }
+pt = { ask = "Dá para somar seus totais por hora e mostrar a um cliente na Índia o que ele usou em cada um dos dias dele?", name = "Um dia na Índia", line = "Vinte e quatro totais fazem um dia, e você tem todos eles.", answer = "Não com exatidão: a meia-noite na Índia é 18:30 em UTC, no meio de uma das suas horas, e um total já fechado não pode ser partido em dois. Na fatura, conte todos os dias em UTC e escreva isso ao lado dos números, para ninguém precisar adivinhar. Se os clientes precisam dos próprios dias na página de uso, conte ali por quartos de hora: são quatro vezes mais linhas, mas combinam com todos os fusos usados hoje." }
+[[question.label]]
+kind = "streamproc"
+tone = "note"
+en = "its hours follow UTC"
+es = "sus horas siguen UTC"
+pt = "as horas dele seguem UTC"
+[[question.label]]
+kind = "sql"
+tone = "bad"
+en = "an hour cannot be split"
+es = "una hora no se parte"
+pt = "uma hora não se divide"

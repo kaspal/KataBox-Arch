@@ -1,0 +1,40 @@
+[[question]]
+id = "since-march"
+en = { ask = "Does a standby that has not served one quote since March still work, and how would you find out?", name = "Unused since March", line = "The main instance has had nine new versions in that time.", answer = "You only know once you have used it, so do that before you need it. Once a month, in a quiet hour, tell the registry to send everyone to the standby and watch the quotes. An old password or a missing price rule then shows up while the main instance is there to go back to. Quotes take about 150 ms during that hour, so warn the checkout team first." }
+es = { ask = "¿Funciona todavía una copia de reserva que no ha dado ni un precio desde marzo, y cómo lo averiguarías?", name = "Sin usar desde marzo", line = "En ese tiempo, la instancia principal ha tenido nueve versiones nuevas.", answer = "Solo lo sabes cuando la usas, así que hazlo antes de necesitarla. Una vez al mes, en una hora tranquila, di al registro que envíe a todos a la reserva y observa los precios que da. Una contraseña vieja o una regla que falta aparece así mientras la principal sigue ahí para volver a ella. Cada precio tarda unos 150 ms durante esa hora, así que avisa antes al equipo de pagos." }
+pt = { ask = "Uma cópia de reserva que não deu nenhum preço desde março ainda funciona, e como você descobriria?", name = "Sem uso desde março", line = "Nesse tempo, a instância principal teve nove versões novas.", answer = "Você só sabe quando a usa, então faça isso antes de precisar dela. Uma vez por mês, numa hora calma, mande o registro enviar todos para ela e observe os preços que saem. Uma senha antiga ou uma regra que falta aparece assim enquanto a principal ainda está ali para você voltar. Cada preço leva uns 150 ms nessa hora, então avise antes a equipe do checkout." }
+[[question.label]]
+id = "pricing_standby"
+tone = "bad"
+en = "nobody has asked it lately"
+es = "hace meses que nadie llama"
+pt = "há meses ninguém chama"
+[[question.label]]
+id = "registry"
+tone = "good"
+en = "sends everyone for an hour"
+es = "envía a todos una hora"
+pt = "manda todos por uma hora"
+[[question]]
+id = "database-in-the-check"
+en = { ask = "A colleague wants Pricing's health check to test the Price DB too. What does the registry do when that database stops for a minute?", name = "The database in the health check", line = "An instance that cannot save a quote is no use to anybody, says your colleague.", answer = "It finds no healthy instance at all, because main and standby need the same database. Moving callers helps only when the other instance can do better, so let the check ask about the instance itself: is it running, and does it work out the right price for one test product? An instance that loses only its own way to the database then still looks healthy, so watch its errors too. When the database itself stops, call a person." }
+es = { ask = "Un colega quiere que el control de salud de Pricing pruebe también la Price DB. ¿Qué hace el registro si esa base se para un minuto?", name = "La base de datos en el control", line = "Una instancia que no puede guardar un precio no le sirve a nadie, dice tu colega.", answer = "No encuentra ninguna instancia sana, porque la principal y la reserva necesitan la misma base de datos. Mover a los clientes solo ayuda si la otra instancia puede hacerlo mejor, así que haz que el control pregunte por la propia instancia: ¿está en marcha y calcula bien el precio de un producto de prueba? Si una sola pierde su conexión con la base, seguirá pareciendo sana, así que vigila también sus errores. Si se para la base, avisa a una persona." }
+pt = { ask = "Um colega quer que a checagem de saúde do Pricing teste também a Price DB. O que o registro faz se esse banco parar por um minuto?", name = "O banco dentro da checagem", line = "Uma instância que não consegue salvar um preço não serve para ninguém, diz o seu colega.", answer = "Não acha nenhuma instância saudável, porque a principal e a reserva precisam do mesmo banco. Mudar os clientes de lugar só ajuda se a outra instância puder fazer melhor, então faça a checagem perguntar pela própria instância: ela está rodando e calcula certo o preço de um produto de teste? Se só uma perder a conexão com o banco, ela ainda vai parecer saudável, então vigie também os erros dela. Se o banco parar, chame uma pessoa." }
+[[question.label]]
+id = "pricing_main"
+tone = "good"
+en = "checks only its own work"
+es = "revisa solo lo suyo"
+pt = "confere só o que é seu"
+[[question.label]]
+id = "pricing_standby"
+tone = "bad"
+en = "would look dead as well"
+es = "parecería muerta también"
+pt = "pareceria morta também"
+[[question.label]]
+kind = "sql"
+tone = "note"
+en = "both instances need it"
+es = "la necesitan las dos"
+pt = "as duas precisam dele"
