@@ -112,6 +112,20 @@ The **Brief** tab holds everything the problem tells you:
 
 **Back to the design** closes the Results; the **Results** button brings them back until you change the design. The first time you pass every test, they say "Solved! The editorial is now in the Brief tab."
 
+### What would a reviewer ask?
+
+After Submit, the results have two tabs. **Tests** is what it always was. **Questions** shows what a reviewer would ask about your design. A question never changes your score, your badges or your attempts.
+
+- **About your design.** The app switches your parts off, one at a time and for a while, in a run of its own in the background. When requests fail, work stays undone or messages get lost, there is a question: "You have one database. What happens when it dies?" Press it and the canvas plays exactly that run on your design, with the measured numbers.
+- **Your answer.** **Add a second one** selects the part so you can change it. **My hosting does this**, **I accept the risk** and **I forgot** are answers too; the app remembers them for this design, and you can take them back.
+- **About the problem.** Two or three questions that no test asks: two orders for the last seat, a deleted post, a night with two half past twos. Think first, then press **Show the answer**. Numbers in an answer come from the brief and the reference design.
+- **Before you solve it** you see the questions, but not the answers, the numbers or the marks on the canvas.
+- There are no questions in interviews, assigned work, drills, replays and the story.
+
+### Strict mode
+
+Once a problem is solved, the results can offer **Strict mode**. Every part is lost once, each in its own run: a single one dies, and a part with several copies loses one of them. Your design has to survive every loss, pass the ordinary tests and stay within the budget. The list shows how each part did, and which parts were skipped and why. If it survives everything, you earn the **Strict mode** badge. Your score stays the same either way. Problems where no such design is known within the budget don't offer it.
+
 ### After you solve it
 
 The Brief gains a **Compare** section:
@@ -411,7 +425,11 @@ The page counts the drills you have done, and so do Home and Progress. The same 
 
 ### Find the flaw
 
-Ten designs that look fine and pass a normal day, but each has one flaw a test exposes. Open one, run it, find the flaw, fix it and submit until every test passes. Once you fix it, the explanation and the reference fix appear in the brief.
+Thirteen designs that look fine and pass a normal day, but each has one flaw a test exposes. In ten of them you open the editor, run the design, find the flaw, fix it and submit until every test passes.
+
+Three of them begin with **Which one?**: one part of the design can't be lost. Pick it in the picture or in the list, and the app switches it off and shows how much fails. When you have found it, repair it with the button or yourself in the editor. **Start again** forgets your picks.
+
+Once you fix a drill, the explanation and the reference fix appear in the brief.
 
 ### Learning paths
 
@@ -475,6 +493,7 @@ Badges are worked out on this computer from your progress each time you open the
 | **Samples** | 1 sample played to the end | half of them | all of them |
 | **Estimation** | 10 drills done | half of them | all of them |
 | **Interviews** | 1 problem interviewed | 5 problems | 20 problems |
+| **Strict mode** | 1 problem passed | half of them | all of them |
 
 Problems from packs don't count toward badges.
 

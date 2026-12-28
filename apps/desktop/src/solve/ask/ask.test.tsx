@@ -139,6 +139,8 @@ describe("the Questions tab", () => {
     await user.click(within(body).getByRole("button", { name: "Show the answer" }));
     expect(results).toHaveTextContent("Let the database refuse it. The app tries another code.");
     expect(results).toHaveTextContent("Answer read");
+    // No number in this answer, so nothing to say about where numbers come from.
+    expect(within(results).queryByTestId("ask-numbers-from")).toBeNull();
     expect(fake().api.answerAsk).toHaveBeenLastCalledWith(expect.anything(), "url-shortener", "ask:same-code", "read");
     expect(vi.mocked(fake().api.startRun).mock.calls.at(-1)![1].loss).toEqual({ problem_id: "url-shortener", part: null });
   });

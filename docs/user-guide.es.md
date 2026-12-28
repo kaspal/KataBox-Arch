@@ -113,6 +113,20 @@ La pestaña **Enunciado** reúne todo lo que te dice el problema:
 
 **Volver al diseño** cierra los Resultados; el botón **Resultados** los vuelve a mostrar hasta que cambies el diseño. La primera vez que superas todas las pruebas, dicen «¡Resuelto! La solución comentada ya está en la pestaña Enunciado.».
 
+### ¿Qué preguntaría un revisor?
+
+Después de enviar, los resultados tienen dos pestañas. **Pruebas** es lo de siempre. **Preguntas** muestra lo que preguntaría un revisor sobre tu diseño. Una pregunta nunca cambia tu puntuación, tus insignias ni tus intentos.
+
+- **Sobre tu diseño.** La app apaga tus piezas, una por una y durante un rato, en una ejecución aparte en segundo plano. Si fallan peticiones, queda trabajo sin hacer o se pierden mensajes, hay una pregunta: «Tienes una sola base de datos. ¿Qué pasa si se cae?» Púlsala y el lienzo reproduce justo esa ejecución con tu diseño y los números medidos.
+- **Tu respuesta.** **Añadir otra** selecciona la pieza para que la cambies. **Lo hace mi hosting**, **Acepto el riesgo** y **Se me olvidó** también son respuestas; la app las recuerda para este diseño y puedes retirarlas.
+- **Sobre el problema.** Dos o tres preguntas que ninguna prueba hace: dos pedidos para el último asiento, una publicación borrada, una noche con dos veces las dos y media. Piensa primero y luego pulsa **Ver la respuesta**. Los números de una respuesta salen del enunciado y del diseño de referencia.
+- **Antes de resolverlo** ves las preguntas, pero no las respuestas, los números ni las marcas en el lienzo.
+- No hay preguntas en las entrevistas, los trabajos asignados, los ejercicios, las repeticiones ni la historia.
+
+### Modo estricto
+
+Con el problema resuelto, los resultados pueden ofrecer el **Modo estricto**. Cada pieza se pierde una vez, cada una en su propia ejecución: si hay una sola, se cae; si tiene varias copias, pierde una. Tu diseño tiene que sobrevivir a todas las pérdidas, pasar las pruebas normales y respetar el presupuesto. La lista muestra cómo le fue a cada pieza, y cuáles se omitieron y por qué. Si sobrevive a todo, consigues la insignia **Modo estricto**. Tu puntuación no cambia en ningún caso. Los problemas para los que no se conoce un diseño así dentro del presupuesto no lo ofrecen.
+
 ### Después de resolverlo
 
 El Enunciado gana una sección **Comparar**:
@@ -413,7 +427,11 @@ La página cuenta los ejercicios que has hecho, igual que Inicio y Progreso. Los
 
 ### Encuentra el fallo
 
-Diez diseños que parecen correctos y aguantan un día normal, pero cada uno tiene un fallo que una prueba deja al descubierto. Abre uno, ejecútalo, encuentra el fallo, corrígelo y envíalo hasta que pase todas las pruebas. Una vez corregido, la explicación y la solución de referencia aparecen en el enunciado.
+Trece diseños que parecen correctos y aguantan un día normal, pero cada uno tiene un fallo que una prueba deja al descubierto. En diez de ellos abres el editor, ejecutas el diseño, encuentras el fallo, lo corriges y lo envías hasta que pase todas las pruebas.
+
+Tres empiezan con **¿Cuál es?**: hay una pieza del diseño que no se puede perder. Elígela en el dibujo o en la lista, y la app la apaga y muestra cuánto falla. Cuando la encuentres, repárala con el botón o tú mismo en el editor. **Empezar de nuevo** olvida lo que elegiste.
+
+Una vez corregido un ejercicio, la explicación y la solución de referencia aparecen en el enunciado.
 
 ### Itinerarios
 
@@ -476,6 +494,7 @@ Las insignias se calculan en este ordenador a partir de tu progreso cada vez que
 | **Ejemplos** | 1 ejemplo reproducido hasta el final | la mitad | todos |
 | **Estimación** | 10 ejercicios hechos | la mitad | todos |
 | **Entrevistas** | 1 problema entrevistado | 5 problemas | 20 problemas |
+| **Modo estricto** | 1 problema superado | la mitad | todos |
 
 Los problemas de los paquetes no cuentan para las insignias.
 

@@ -1,0 +1,28 @@
+[[question]]
+id = "the-interns-question"
+en = { ask = "An intern asks what the director earns. The answer is in a file the intern may not open. Does your service tell?", name = "The intern's question", line = "The intern works for the right business and has a valid login.", answer = "Your service tells, as long as it only keeps the tenants apart: the model repeats whatever the search hands it. Store with every passage who may read the original file, and filter by the person who asks, inside the search itself. Asking the model to keep a secret is not a lock." }
+es = { ask = "Una becaria pregunta cuánto gana la directora. La respuesta está en un archivo que la becaria no puede abrir. ¿Tu servicio lo cuenta?", name = "La pregunta de la becaria", line = "La becaria trabaja en la empresa correcta y ha iniciado sesión bien.", answer = "Tu servicio lo cuenta mientras solo separe a unas empresas de otras: el modelo repite lo que le entrega la búsqueda. Guarda con cada pasaje quién puede leer el archivo original y filtra por la persona que pregunta, dentro de la propia búsqueda. Pedirle al modelo que guarde un secreto no es una cerradura." }
+pt = { ask = "Uma estagiária pergunta quanto a diretora ganha. A resposta está em um arquivo que a estagiária não pode abrir. O seu serviço conta?", name = "A pergunta da estagiária", line = "A estagiária trabalha na empresa certa e entrou com um login válido.", answer = "O seu serviço conta enquanto só separar uma empresa da outra: o modelo repete o que a busca entrega. Guarde com cada trecho quem pode ler o arquivo original e filtre pela pessoa que pergunta, dentro da própria busca. Pedir ao modelo que guarde um segredo não é uma fechadura." }
+[[question.label]]
+kind = "vector"
+tone = "good"
+en = "filters by person"
+es = "filtra por persona"
+pt = "filtra por pessoa"
+[[question.label]]
+id = "chat"
+tone = "bad"
+en = "repeats what it reads"
+es = "repite lo que lee"
+pt = "repete o que lê"
+[[question]]
+id = "contract-over"
+en = { ask = "What is left of a tenant's documents after you have deleted the documents?", name = "What stays behind", line = "On its way in, a document turned into many small things.", answer = "Its passages and vectors in the index, and the questions people asked in your logs. A vector looks like harmless numbers, but much of the text can be worked out from it. Put the tenant's name on every piece when you store it, so that one command finds them all. Backups go last, so tell the tenant how long they live." }
+es = { ask = "¿Qué queda de los documentos de un cliente después de borrar los documentos?", name = "Lo que se queda", line = "Al entrar, un documento se convirtió en muchas cosas pequeñas.", answer = "Sus pasajes y vectores en el índice, y en tus registros las preguntas que hizo la gente. Un vector parece solo números, pero de él se puede sacar buena parte del texto. Pon el nombre del cliente a cada trozo al guardarlo, para encontrarlos todos con una orden. Las copias de seguridad se van las últimas, así que dile cuánto viven." }
+pt = { ask = "O que sobra dos documentos de um cliente depois que você apaga os documentos?", name = "O que fica para trás", line = "Ao entrar, um documento virou muitas coisas pequenas.", answer = "Os trechos e vetores no índice, e nos seus registros as perguntas que as pessoas fizeram. Um vetor parece só números, mas dá para tirar dele boa parte do texto. Ponha o nome do cliente em cada pedaço ao guardar, para achar todos com um comando. As cópias de segurança somem por último, então diga quanto tempo elas vivem." }
+[[question.label]]
+kind = "vector"
+tone = "bad"
+en = "still holds its passages"
+es = "aún tiene sus pasajes"
+pt = "ainda tem os trechos"

@@ -1,0 +1,22 @@
+[[question]]
+id = "wrongly-refused"
+en = { ask = "How many good posts are refused here every day if the classifier is wrong about one in a thousand?", name = "One in a thousand", line = "The error rate of the design counts lost requests, and wrong labels are not among them.", answer = "At the peak rate about 130,000, so even a very good classifier needs a way back. Tell people which rule it was, and let them ask for a second look by a person. That person's time is the scarce part. Send them only the posts the classifier was unsure about and the ones people object to." }
+es = { ask = "¿Cuántos mensajes buenos se rechazan aquí al día si el clasificador se equivoca con uno de cada mil?", name = "Uno de cada mil", line = "La tasa de error del diseño cuenta peticiones perdidas, y las etiquetas equivocadas no lo son.", answer = "Al ritmo del pico, unos 130.000, así que hasta un clasificador muy bueno necesita un camino de vuelta. Di a la gente qué regla fue y deja que pida que lo mire una persona. El tiempo de esa persona es lo escaso. Envíale solo los casos en los que el clasificador dudó y los que la gente reclama." }
+pt = { ask = "Quantos posts bons são recusados aqui por dia se o classificador erra com um em cada mil?", name = "Um em cada mil", line = "A taxa de erro do design conta requisições perdidas, e rótulos errados não entram nela.", answer = "No ritmo do pico, cerca de 130 mil, então até um classificador muito bom precisa de um caminho de volta. Diga às pessoas qual foi a regra e deixe que peçam que alguém olhe. O tempo dessa pessoa é o que falta. Mande para ela só os casos em que o classificador teve dúvida e os que as pessoas contestam." }
+[[question.label]]
+kind = "infer"
+tone = "note"
+en = "sometimes wrong"
+es = "a veces se equivoca"
+pt = "às vezes erra"
+[[question]]
+id = "edited-later"
+en = { ask = "Someone publishes a harmless post and changes the text an hour later. Does the check see the new text?", name = "The second version", line = "The check stands on the way in, and the post is already inside.", answer = "Only if changing a post takes the same way as writing one. Check the new text before it replaces the old one, and keep the old text on the page until then. Save with each post which version of the text was checked, so that a text the classifier has not seen can never be shown." }
+es = { ask = "Alguien publica algo inofensivo y una hora después cambia el texto. ¿La revisión ve el texto nuevo?", name = "La segunda versión", line = "La revisión está en la entrada, y el mensaje ya está dentro.", answer = "Solo si cambiar un mensaje sigue el mismo camino que escribirlo. Revisa el texto nuevo antes de que reemplace al viejo, y deja el viejo en la página hasta entonces. Guarda con cada mensaje qué versión del texto se revisó, para que nunca se muestre una que el clasificador no ha visto." }
+pt = { ask = "Alguém publica algo inofensivo e uma hora depois muda o texto. A verificação vê o texto novo?", name = "A segunda versão", line = "A verificação fica na entrada, e o post já está dentro.", answer = "Só se mudar um post seguir o mesmo caminho que escrever um. Verifique o texto novo antes que ele substitua o antigo, e deixe o antigo na página até lá. Guarde com cada post qual versão do texto foi verificada, para que nunca apareça uma que o classificador não viu." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "sends edits through too"
+es = "revisa también cambios"
+pt = "verifica edições também"

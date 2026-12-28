@@ -1,0 +1,34 @@
+[[question]]
+id = "same-code"
+en = { ask = "Two people create a link in the same second, and both get the same short code. What happens?", name = "The same code, twice", line = "If the second one replaced the first, people would land on the wrong page.", answer = "Let the database refuse it. The code is a unique key: the second save fails, and the app server tries another code. It need not be the same second: with random 7-character codes and 10 million links, a new code hits one that is already taken about every 10 minutes here." }
+es = { ask = "Dos personas crean un enlace en el mismo segundo y las dos reciben el mismo código corto. ¿Qué pasa?", name = "El mismo código, dos veces", line = "Si el segundo reemplazara al primero, la gente acabaría en la página equivocada.", answer = "Que la base de datos lo rechace. El código es una clave única: el segundo guardado falla y el servidor prueba otro código. No hace falta que sea el mismo segundo: con códigos al azar de 7 caracteres y 10 millones de enlaces, aquí un código nuevo choca con uno ya usado más o menos cada 10 minutos." }
+pt = { ask = "Duas pessoas criam um link no mesmo segundo, e as duas recebem o mesmo código curto. O que acontece?", name = "O mesmo código, duas vezes", line = "Se o segundo substituísse o primeiro, as pessoas cairiam na página errada.", answer = "Deixe o banco de dados recusar. O código é uma chave única: o segundo salvamento falha, e o servidor tenta outro código. Nem precisa ser no mesmo segundo: com códigos aleatórios de 7 caracteres e 10 milhões de links, aqui um código novo bate com um já usado mais ou menos a cada 10 minutos." }
+[[question.label]]
+kind = "app"
+tone = "note"
+en = "tries another code"
+es = "prueba otro código"
+pt = "tenta outro código"
+[[question.label]]
+kind = "sql"
+tone = "good"
+en = "refuses the copy"
+es = "rechaza la copia"
+pt = "recusa a cópia"
+[[question]]
+id = "permanent-redirect"
+en = { ask = "Should you send visitors on with a permanent redirect or a temporary one, if customers can change where a link leads?", name = "Permanent or temporary", line = "A browser takes the word \"permanent\" at its word.", answer = "Temporary. After a permanent redirect the browser may keep the old address for months and never ask you again, and nothing on your side can reach it. The price is that every click comes back to your servers, and that also lets you count clicks. If you keep a copy of the link anywhere yourself, delete it when the link changes." }
+es = { ask = "Si los clientes pueden cambiar el destino de un enlace, ¿usas una redirección permanente o una temporal?", name = "Permanente o temporal", line = "Un navegador se toma la palabra \"permanente\" al pie de la letra.", answer = "Temporal. Tras una redirección permanente, el navegador puede guardar la dirección antigua durante meses y no volver a preguntarte, y desde tu lado no hay forma de llegar a él. El precio es que cada clic vuelve a tus servidores, y eso también te deja contar clics. Si tú guardas una copia del enlace en algún sitio, bórrala cuando cambie." }
+pt = { ask = "Se os clientes podem mudar o destino de um link, você usa um redirecionamento permanente ou um temporário?", name = "Permanente ou temporário", line = "Um navegador leva a palavra \"permanente\" ao pé da letra.", answer = "Temporário. Depois de um redirecionamento permanente, o navegador pode guardar o endereço antigo por meses e nunca mais perguntar, e do seu lado não há como alcançá-lo. O preço é que cada clique volta aos seus servidores, e isso também permite contar cliques. Se você guarda uma cópia do link em algum lugar, apague-a quando ele mudar." }
+[[question.label]]
+kind = "client"
+tone = "bad"
+en = "may never ask again"
+es = "quizá no vuelva a pedir"
+pt = "talvez não pergunte mais"
+[[question.label]]
+kind = "cache"
+tone = "note"
+en = "delete on every change"
+es = "borrar en cada cambio"
+pt = "apagar a cada mudança"

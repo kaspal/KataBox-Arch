@@ -1,0 +1,28 @@
+[[question]]
+id = "old-page-new-files"
+en = { ask = "A visitor opened the page before the deploy, and now it asks for a script that no longer exists. What do they see?", name = "The page from before the deploy", line = "The old page is still open, and it only knows the old names.", answer = "A page that stops working in the middle, because the deploy took its files away. Let the name of a file change with its content, and leave the old files in place for a few days. Then old pages find old files and new pages find new ones. Only the page itself needs a short time in the CDN." }
+es = { ask = "Alguien abrió la página antes del despliegue, y ahora pide un script que ya no existe. ¿Qué ve?", name = "La página de antes del despliegue", line = "La página vieja sigue abierta y solo conoce los nombres viejos.", answer = "Una página que deja de funcionar a medias, porque el despliegue se llevó sus archivos. Haz que el nombre de un archivo cambie con su contenido, y deja los viejos unos días más. Así, las páginas viejas encuentran archivos viejos y las nuevas, los nuevos. Solo la propia página necesita poco tiempo en la CDN." }
+pt = { ask = "Alguém abriu a página antes do deploy, e agora ela pede um script que não existe mais. O que a pessoa vê?", name = "A página de antes do deploy", line = "A página antiga continua aberta e só conhece os nomes antigos.", answer = "Uma página que para de funcionar no meio, porque o deploy levou os arquivos dela. Faça o nome de um arquivo mudar com o conteúdo, e deixe os antigos lá por alguns dias. Assim, páginas antigas acham arquivos antigos e páginas novas acham os novos. Só a própria página precisa de pouco tempo na CDN." }
+[[question.label]]
+kind = "object"
+tone = "good"
+en = "keeps old files too"
+es = "guarda también lo viejo"
+pt = "guarda os antigos também"
+[[question.label]]
+kind = "cdn"
+tone = "note"
+en = "the page: a short time"
+es = "la página: poco tiempo"
+pt = "a página: pouco tempo"
+[[question]]
+id = "borrowed-image"
+en = { ask = "A big forum shows your 1 MB picture straight from your site, and ten million people look. What does that cost you?", name = "A picture on another site", line = "Your CDN answers everyone who knows the address, very fast.", answer = "About $860, for people who never saw your site: the CDN bills every byte it sends. The browser says which page asked for the picture, so let the CDN refuse other sites' pages. A program can lie about that, but a forum's readers will not. An alarm on the daily bill tells you the same day, and not at the end of the month." }
+es = { ask = "Un gran foro muestra tu imagen de 1 MB directamente desde tu web, y la ven diez millones de personas. ¿Cuánto te cuesta?", name = "Tu imagen en otra web", line = "Tu CDN responde a todo el que conoce la dirección, y muy rápido.", answer = "Unos 860 $, por gente que nunca vio tu web: la CDN cobra cada byte que envía. El navegador dice qué página pidió la imagen, así que haz que la CDN rechace las de otros sitios. Un programa puede mentir en eso, pero los lectores de un foro no. Una alarma en el gasto diario te avisa el mismo día y no a fin de mes." }
+pt = { ask = "Um grande fórum mostra a sua imagem de 1 MB direto do seu site, e dez milhões de pessoas a veem. Quanto isso custa?", name = "Sua imagem em outro site", line = "Sua CDN responde a todos que conhecem o endereço, e muito rápido.", answer = "Cerca de US$ 860, por gente que nunca viu o seu site: a CDN cobra cada byte que envia. O navegador diz qual página pediu a imagem, então faça a CDN recusar as de outros sites. Um programa pode mentir sobre isso, mas os leitores de um fórum não. Um alarme no gasto diário avisa no mesmo dia, e não no fim do mês." }
+[[question.label]]
+kind = "cdn"
+tone = "bad"
+en = "bills every byte"
+es = "cobra cada byte"
+pt = "cobra cada byte"

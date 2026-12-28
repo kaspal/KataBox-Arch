@@ -1,0 +1,34 @@
+[[question]]
+id = "tenth-message"
+en = { ask = "How much does the model have to read when a customer sends the tenth message of one conversation?", name = "A long conversation", line = "The model remembers nothing between two messages.", answer = "The whole conversation. Nine earlier answers of 300 tokens are 2,700 more to read, on top of the usual 800. This one message then costs about twice as much and takes over three times as much of your key's limit. Send the last few messages in full and a short summary of the rest, and accept that the bot forgets a detail now and then." }
+es = { ask = "¿Cuánto tiene que leer el modelo cuando un cliente envía el décimo mensaje de una conversación?", name = "Una conversación larga", line = "El modelo no recuerda nada entre dos mensajes.", answer = "Toda la conversación. Nueve respuestas anteriores de 300 tokens son 2.700 más que leer, además de los 800 de siempre. Ese mensaje cuesta entonces cerca del doble y gasta más del triple del límite de tu clave. Envía enteros los últimos mensajes y un resumen corto del resto, y acepta que el bot olvide algún detalle." }
+pt = { ask = "Quanto o modelo precisa ler quando um cliente envia a décima mensagem de uma conversa?", name = "Uma conversa longa", line = "O modelo não lembra de nada entre duas mensagens.", answer = "A conversa inteira. Nove respostas anteriores de 300 tokens são 2.700 a mais para ler, além dos 800 de sempre. Essa mensagem custa então cerca do dobro e gasta mais do triplo do limite da sua chave. Envie inteiras as últimas mensagens e um resumo curto do resto, e aceite que o bot esqueça um detalhe de vez em quando." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "sends a short summary"
+es = "envía un resumen corto"
+pt = "envia um resumo curto"
+[[question.label]]
+kind = "infer"
+tone = "note"
+en = "reads it all again"
+es = "lo relee todo"
+pt = "relê tudo"
+[[question]]
+id = "promised-refund"
+en = { ask = "The bot promises a customer a refund that your shop does not give. Where should it have got the rule?", name = "A promise you never made", line = "The model writes what sounds right, and a generous shop sounds right.", answer = "From your own system, at the moment of the question. Let the app server look up the order and the refund rule and hand both to the model, and show the amount from your data, not from its text. Keep the conversation too, because the customer may come back with a screenshot. In 2024 a tribunal in Canada made an airline pay for what its bot had said." }
+es = { ask = "El bot promete a un cliente un reembolso que tu tienda no da. ¿De dónde debería haber sacado la regla?", name = "Una promesa que no hiciste", line = "El modelo escribe lo que suena bien, y una tienda generosa suena bien.", answer = "De tu propio sistema, en el momento de la pregunta. Que el servidor busque el pedido y la regla de reembolso y dé las dos cosas al modelo, y muestra la cantidad de tus datos, no de su texto. Guarda también la conversación, porque el cliente puede volver con una captura. En 2024 un tribunal de Canadá obligó a una aerolínea a pagar por lo que dijo su bot." }
+pt = { ask = "O bot promete a um cliente um reembolso que a sua loja não dá. De onde ele deveria ter tirado a regra?", name = "Uma promessa que você não fez", line = "O modelo escreve o que soa bem, e uma loja generosa soa bem.", answer = "Do seu próprio sistema, na hora da pergunta. Faça o servidor buscar o pedido e a regra de reembolso e dar os dois ao modelo, e mostre o valor dos seus dados, não do texto dele. Guarde também a conversa, porque o cliente pode voltar com uma captura de tela. Em 2024 um tribunal do Canadá fez uma companhia aérea pagar pelo que o bot dela disse." }
+[[question.label]]
+kind = "infer"
+tone = "bad"
+en = "may promise anything"
+es = "puede prometer de todo"
+pt = "pode prometer tudo"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "looks up the real rule"
+es = "busca la regla real"
+pt = "busca a regra real"

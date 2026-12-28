@@ -1,0 +1,34 @@
+[[question]]
+id = "one-country"
+en = { ask = "You may show a film in one country only. A viewer there copies the segment's address to a friend abroad. Does it play?", name = "A film for one country", line = "The CDN has a copy close to the friend, too.", answer = "As things stand, it does: the CDN serves whoever has the address. It can see roughly where a request comes from, so tell it which countries may have this film. Have your API sign each address with an end time as well, so a copied one soon stops working. A VPN still fools the country check, so ask the film's owner how much checking the contract wants." }
+es = { ask = "Solo puedes mostrar una película en un país. Alguien de allí pasa la dirección del segmento a un amigo en el extranjero. ¿Se ve?", name = "Una película para un país", line = "La CDN también tiene una copia cerca del amigo.", answer = "Tal como está, sí: la CDN sirve a quien tenga la dirección. Puede ver más o menos de dónde viene cada petición, así que dile qué países pueden ver esta película. Que tu API firme además cada dirección con una hora de fin, y una copiada dejará pronto de servir. Una VPN aún engaña al control, así que pregunta cuánto control exige el contrato." }
+pt = { ask = "Você só pode mostrar um filme em um país. Alguém de lá passa o endereço do segmento a um amigo no exterior. Ele toca?", name = "Um filme para um só país", line = "A CDN também tem uma cópia perto do amigo.", answer = "Do jeito que está, sim: a CDN atende quem tiver o endereço. Ela vê mais ou menos de onde vem cada pedido, então diga a ela quais países podem ver este filme. Faça a sua API também assinar cada endereço com uma hora de fim, e um copiado logo deixa de valer. Uma VPN ainda engana o controle, então pergunte quanto controle o contrato exige." }
+[[question.label]]
+kind = "cdn"
+tone = "note"
+en = "checks country and end"
+es = "mira país y hora de fin"
+pt = "vê país e hora de fim"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "signs each address"
+es = "firma cada dirección"
+pt = "assina cada endereço"
+[[question]]
+id = "never-watched"
+en = { ask = "Most uploads are watched by almost nobody. Is it right to make every size of them at once?", name = "Videos without viewers", line = "At the peak rate, 40 uploads a second are 3.5 million videos a day.", answer = "For a film studio, yes. For a site where anyone uploads, make one good size at once and the others when somebody first asks for them. That first viewer waits a little longer or watches the one size you have. Move videos nobody has opened for months to cheaper, slower storage as well." }
+es = { ask = "La mayoría de los vídeos subidos no los ve casi nadie. ¿Está bien hacer enseguida todos sus tamaños?", name = "Vídeos sin público", line = "Al ritmo del pico, 40 subidas por segundo son 3,5 millones de vídeos al día.", answer = "Para un estudio de cine, sí. En un sitio donde sube cualquiera, haz enseguida un solo tamaño bueno y los demás cuando alguien los pida por primera vez. Esa primera persona espera un poco más o ve el tamaño que hay. Pasa también a un almacén más barato y lento los vídeos que nadie abre en meses." }
+pt = { ask = "Quase ninguém assiste à maioria dos vídeos enviados. É certo fazer todos os tamanhos deles na hora?", name = "Vídeos sem público", line = "No ritmo do pico, 40 envios por segundo são 3,5 milhões de vídeos por dia.", answer = "Para um estúdio de cinema, sim. Em um site onde qualquer um envia, faça na hora um só tamanho bom, e os outros quando alguém pedir pela primeira vez. Essa primeira pessoa espera um pouco mais ou vê o tamanho que existe. Passe também para um armazenamento mais barato e lento os vídeos que ninguém abre há meses." }
+[[question.label]]
+kind = "worker"
+tone = "bad"
+en = "makes sizes for nobody"
+es = "tamaños para nadie"
+pt = "tamanhos para ninguém"
+[[question.label]]
+kind = "object"
+tone = "note"
+en = "keeps them all"
+es = "los guarda todos"
+pt = "guarda todos"

@@ -1,0 +1,34 @@
+[[question]]
+id = "stop-stop"
+en = { ask = "What has to end when the cook says \"stop, stop\" in the middle of a long answer?", name = "Interrupted", line = "The sound comes from the phone. The work goes on behind it.", answer = "Everything, and the phone first: it stops the sound at once, without asking anybody. Then it tells the server over the open session, so the models do not go on with words nobody will hear. Save only the part that was really spoken. Otherwise the assistant thinks that the cook has heard the rest." }
+es = { ask = "¿Qué tiene que acabar cuando quien cocina dice \"para, para\" en mitad de una respuesta larga?", name = "Interrumpido", line = "El sonido sale del teléfono. El trabajo sigue detrás.", answer = "Todo, y el teléfono primero: corta el sonido enseguida, sin preguntar a nadie. Luego avisa al servidor por la sesión abierta, para que los modelos no sigan con palabras que nadie oirá. Guarda solo la parte que de verdad se dijo. Si no, el asistente cree que la persona ya ha oído el resto." }
+pt = { ask = "O que precisa acabar quando quem cozinha diz \"para, para\" no meio de uma resposta longa?", name = "Interrompido", line = "O som sai do celular. O trabalho continua por trás.", answer = "Tudo, e o celular primeiro: ele corta o som na hora, sem perguntar a ninguém. Depois avisa o servidor pela sessão aberta, para que os modelos não sigam com palavras que ninguém vai ouvir. Guarde só a parte que foi mesmo falada. Senão o assistente acha que a pessoa já ouviu o resto." }
+[[question.label]]
+kind = "client"
+tone = "good"
+en = "goes quiet first"
+es = "se calla primero"
+pt = "se cala primeiro"
+[[question.label]]
+id = "tts"
+tone = "bad"
+en = "still talking"
+es = "sigue hablando"
+pt = "continua falando"
+[[question]]
+id = "fifteen-or-fifty"
+en = { ask = "The pan is hissing. The cook says \"fifteen minutes\", and the model writes down \"fifty\". Who finds out, and when?", name = "Fifteen, or fifty?", line = "Every stage after this one works with the wrong word and does its job well.", answer = "The cook, when it smells burnt. No part reported an error, so the answer itself has to give the mistake away: \"Fifty minutes, starting now\" can be put right in a second, and \"Done\" cannot. Say every number back out loud, and ask again when the first model was not sure." }
+es = { ask = "La sartén chisporrotea. Alguien dice \"sesenta minutos\" y el modelo escribe \"setenta\". ¿Quién se entera, y cuándo?", name = "¿Sesenta, o setenta?", line = "Cada etapa siguiente trabaja con la palabra equivocada y hace bien su parte.", answer = "Quien cocina, cuando huele a quemado. Ninguna pieza avisó de un error, así que la propia respuesta tiene que delatarlo: \"Setenta minutos, empiezo ya\" se corrige en un segundo, y \"Hecho\", no. Repite en voz alta cada número y cada hora, y vuelve a preguntar si el primer modelo no estaba seguro." }
+pt = { ask = "A panela está chiando. Alguém diz \"sessenta minutos\", e o modelo escreve \"setenta\". Quem descobre, e quando?", name = "Sessenta, ou setenta?", line = "Cada etapa seguinte trabalha com a palavra errada e faz bem a sua parte.", answer = "Quem cozinha, quando sentir cheiro de queimado. Nenhuma peça avisou de um erro, então a própria resposta precisa entregar o engano: \"Setenta minutos, começando agora\" se corrige em um segundo, e \"Feito\", não. Repita em voz alta cada número e cada horário, e pergunte de novo se o primeiro modelo não tinha certeza." }
+[[question.label]]
+id = "stt"
+tone = "bad"
+en = "heard fifty"
+es = "entendió setenta"
+pt = "entendeu setenta"
+[[question.label]]
+id = "llm"
+tone = "good"
+en = "says the number back"
+es = "repite el número"
+pt = "repete o número"

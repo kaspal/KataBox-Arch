@@ -141,9 +141,15 @@ function AskRow({ item, results }: { item: AskItem; results: Results }) {
               </Button>
             </>
           ) : (
-            <p className="text-muted-foreground" role={own ? "status" : undefined}>
-              {words.body}
-            </p>
+            <div className="space-y-1.5 text-muted-foreground" role={own ? "status" : undefined}>
+              <p>{words.body}</p>
+              {/* The answers of a problem were written once, not measured on this design. */}
+              {own && /\d/.test(words.body ?? "") && (
+                <p className="text-[13px] leading-snug" data-testid="ask-numbers-from">
+                  {t("ask.numbers")}
+                </p>
+              )}
+            </div>
           )}
           {!own && (
             <div className="flex flex-wrap gap-2">

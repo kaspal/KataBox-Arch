@@ -1132,6 +1132,7 @@
     "about": "About this problem",
     "read": "Answer read",
     "moment": "Take a moment. What would you do?",
+    "numbers": "The numbers come from the brief and our reference design.",
     "show": "Show the answer",
     "named": "What happens when “{{name}}” dies?",
     "off": "We switched it off: {{pct}} fail",

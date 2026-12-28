@@ -1,0 +1,34 @@
+[[question]]
+id = "open-or-close"
+en = { ask = "\"How do I open an account?\" and \"How do I close an account?\" look almost the same to a machine. How do you notice a mix-up?", name = "Open, close", line = "Only one word is different, and it turns the meaning round.", answer = "Not from errors or response times: a cache that compares meanings gives the wrong answer quickly and politely. Try the setting on real pairs of questions before you trust it, and let readers say \"this did not help\". The stricter it is, the fewer model calls you save. For closing accounts and for money, skip the cache." }
+es = { ask = "\"¿Cómo abro una cuenta?\" y \"¿Cómo cierro una cuenta?\" son casi iguales para una máquina. ¿Cómo notas una confusión?", name = "Abrir, cerrar", line = "Solo cambia una palabra, y le da la vuelta al significado.", answer = "No por los errores ni por los tiempos: una caché que compara significados da la respuesta equivocada, rápida y amable. Prueba el ajuste con pares de preguntas reales antes de fiarte, y deja que el lector diga \"esto no me ayudó\". Cuanto más estricto, menos llamadas ahorras. Para cerrar cuentas y para dinero, sáltate la caché." }
+pt = { ask = "\"Como abro uma conta?\" e \"Como fecho uma conta?\" são quase iguais para uma máquina. Como você nota uma confusão?", name = "Abrir, fechar", line = "Só uma palavra muda, e ela inverte o sentido.", answer = "Não pelos erros nem pelos tempos: um cache que compara significados dá a resposta errada, rápida e educada. Teste o ajuste com pares de perguntas reais antes de confiar, e deixe o leitor dizer \"isto não ajudou\". Quanto mais rígido, menos chamadas você economiza. Para fechar contas e para dinheiro, pule o cache." }
+[[question.label]]
+kind = "cache"
+tone = "bad"
+en = "open = close?"
+es = "¿abrir = cerrar?"
+pt = "abrir = fechar?"
+[[question.label]]
+kind = "app"
+tone = "note"
+en = "some topics skip it"
+es = "hay temas sin caché"
+pt = "há temas sem cache"
+[[question]]
+id = "someone-elses-order"
+en = { ask = "What goes wrong when the bot's answer to \"Where is my order?\" is used again for the next customer?", name = "An answer meant for one person", line = "The next customer asks the very same words, and means another order.", answer = "Everyone who asks in similar words is told about the first one's order, name and address included. An answer that used somebody's own data must never go into a shared cache. Decide that before you save it: if your app server looked anything up for this one customer, it does not store the answer." }
+es = { ask = "¿Qué sale mal si la respuesta del bot a \"¿Dónde está mi pedido?\" se reutiliza con el siguiente cliente?", name = "Una respuesta para una persona", line = "El siguiente cliente usa las mismas palabras y habla de otro pedido.", answer = "A todo el que pregunta con palabras parecidas se le cuenta el pedido del primero, con nombre y dirección. Una respuesta que usó datos de alguien nunca debe entrar en una caché compartida. Decídelo antes de guardarla: si tu servidor buscó algo para ese cliente concreto, no la guarda." }
+pt = { ask = "O que dá errado se a resposta do bot a \"Onde está o meu pedido?\" é usada de novo com o próximo cliente?", name = "Uma resposta para uma só pessoa", line = "O próximo cliente usa as mesmas palavras e fala de outro pedido.", answer = "Todos que perguntam com palavras parecidas ouvem sobre o pedido do primeiro, com nome e endereço. Uma resposta que usou dados de alguém nunca deve entrar em um cache compartilhado. Decida isso antes de guardar: se o seu servidor buscou algo para aquele cliente, ele não guarda a resposta." }
+[[question.label]]
+kind = "cache"
+tone = "bad"
+en = "shares it with all"
+es = "la comparte con todos"
+pt = "divide com todos"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "keeps private ones out"
+es = "deja fuera lo privado"
+pt = "deixa fora o que é privado"

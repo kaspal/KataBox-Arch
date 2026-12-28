@@ -1,0 +1,28 @@
+[[question]]
+id = "leaked-key"
+en = { ask = "A team's key turns up in a public code repository. How much can a stranger spend with it before the morning?", name = "A key in the wrong hands", line = "The gateway asks for a valid key, and this one is valid.", answer = "As much as the team could: 55,000 tokens a minute are 33 million in ten hours, about $100. The limit has turned a disaster into a small bill, but the team is locked out while the stranger uses its share. Make it possible to switch off one key without the others, and tell a team when its key is busy at an odd hour." }
+es = { ask = "La clave de un equipo aparece en un repositorio público de código. ¿Cuánto puede gastar un extraño con ella antes de la mañana?", name = "Una clave en malas manos", line = "La pasarela pide una clave válida, y esta lo es.", answer = "Lo mismo que el equipo: 55.000 tokens por minuto son 33 millones en diez horas, unos 100 $. El límite ha convertido un desastre en una factura pequeña, pero el equipo se queda fuera mientras el extraño gasta su parte. Haz que cada clave se pueda apagar por separado y avisa al equipo si se usa a una hora rara." }
+pt = { ask = "A chave de uma equipe aparece em um repositório público de código. Quanto um estranho consegue gastar com ela até de manhã?", name = "Uma chave em mãos erradas", line = "O gateway pede uma chave válida, e esta é.", answer = "O mesmo que a equipe: 55.000 tokens por minuto são 33 milhões em dez horas, cerca de US$ 100. O limite transformou um desastre em uma conta pequena, mas a equipe fica de fora enquanto o estranho usa a parte dela. Faça cada chave poder ser desligada separadamente, e avise a equipe se ela for usada em hora estranha." }
+[[question.label]]
+kind = "ratelimit"
+tone = "good"
+en = "about $100, no more"
+es = "unos 100 $, no más"
+pt = "uns US$ 100, não mais"
+[[question.label]]
+kind = "gateway"
+tone = "note"
+en = "a valid key gets in"
+es = "la clave válida entra"
+pt = "chave válida entra"
+[[question]]
+id = "who-pays"
+en = { ask = "Finance wants to know what each of the ten teams spent. A colleague suggests keeping every prompt. Do you need that?", name = "One bill for ten teams", line = "The provider sends one bill for one account, without any team's name on it.", answer = "A line of numbers is enough: for each call the team, the model and the tokens in and out. Multiply by the price, and the ten sums add up to the bill. Prompts hold customers' names and secrets, so a store of them needs guards, a reason and an end date. If a team wants its own prompts back, let it keep them on its side." }
+es = { ask = "Finanzas quiere saber cuánto gastó cada uno de los diez equipos. Un colega propone guardar todos los prompts. ¿Hace falta?", name = "Una factura para diez", line = "El proveedor manda una factura para una cuenta, sin nombres de equipos.", answer = "Basta una línea de números: por cada llamada, el equipo, el modelo y los tokens de entrada y salida. Multiplica por el precio, y las diez sumas dan la factura. Los prompts llevan nombres de clientes y secretos, así que guardarlos exige vigilancia, un motivo y una fecha de fin. Si un equipo quiere los suyos, que los guarde en su lado." }
+pt = { ask = "O financeiro quer saber quanto cada uma das dez equipes gastou. Um colega sugere guardar todos os prompts. É preciso?", name = "Uma conta para dez equipes", line = "O provedor manda uma conta só, sem o nome de nenhuma equipe.", answer = "Basta uma linha de números: para cada chamada, a equipe, o modelo e os tokens de entrada e saída. Multiplique pelo preço, e as dez somas dão a conta. Os prompts têm nomes de clientes e segredos, então guardá-los exige proteção, um motivo e uma data de fim. Se uma equipe quer os dela, que guarde do lado dela." }
+[[question.label]]
+kind = "gateway"
+tone = "good"
+en = "notes team and tokens"
+es = "apunta equipo y tokens"
+pt = "anota equipe e tokens"

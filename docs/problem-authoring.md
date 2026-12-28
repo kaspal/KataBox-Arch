@@ -98,6 +98,36 @@ A request type has:
 - **Partitions:** a stream hands out one message per partition at a time, so `partitions` caps how much is consumed at
   once; size it with the consumers.
 
+## A reviewer's questions (`review.toml`)
+What this problem teaches or hides and the tests do not show (ADR 0041). Every problem of the app has two to six; the build refuses a problem without.
+
+```toml
+[[question]]
+id = "same-code"
+en = { ask = "…?", name = "The same code, twice", line = "…", answer = "…" }
+es = { … }
+pt = { … }
+
+[[question.label]]
+kind = "sql"          # or id = "db-1": a card of the reference
+tone = "good"         # good, bad or note
+en = "refuses the copy"
+es = "…"
+pt = "…"
+```
+
+- **Limits:** ask 150 characters and ends with `?`, name 36, line 130, answer 460 characters in two to four sentences, label 26, one to three labels.
+- `ask`, `name` and `line` are visible **before** the problem is solved: they never name a part or a setting that the brief leaves open, nor what a hidden test does.
+- The answer comes first in the answer, then one main fix, then its price. It agrees with the editorial. Every number is from the brief, the reference, the simulator or a
+  calculation you can repeat.
+- One question belongs to one problem. If it also fits another, it is too general. No two problems share a question; write them one by one, never from a template.
+- No text from other sites or books. English, Spanish (tú) and Brazilian Portuguese (você) are each written new.
+- Somebody who did not write a question reads it before it ships: is it clear, is it true, does it give a hidden test away?
+
+## Strict mode (`strict.kbarch`)
+A design that survives the loss of every part and still passes every ordinary test within the budget. `ka-pack strict --problems <id> --write` searches one, and
+`validate --run` checks it. Without the file the problem doesn't offer strict mode; the file itself never ships in the app.
+
 ## Estimation drills
 `content/estimation/<problem-id>.toml` holds 2–3 `[[drill]]` entries per problem: `id`, `kind` (qps, storage,
 bandwidth, servers, capacity), `prompt`/`prompt_es` with `{input}` placeholders, `inputs`, a `formula` over the inputs
@@ -110,6 +140,11 @@ inputs in the problem's numbers so the drill teaches something the design needs.
 problem's NFRs, request types and tests), three-tier hints, `broken.kbarch` and `fixed.kbarch`. `validate --run`
 proves the drill: the broken design passes Normal (unless the flaw is about Normal) and fails the target test; the
 fixed design passes every test.
+
+An optional `[which]` table makes a drill begin with "Which one?" (ADR 0041): `answer` (the part that can't be lost), `headline`, `tip`, the
+repair's button and what it changes, and one `[[which.parts]]` for each row of the list (`ids`, `name`, `seen`, `say`), all in English, Spanish and
+Brazilian Portuguese. `ka-pack flaws --problems <id>` switches every part off and prints what fails; the answer must stop the design, every
+other part must not, and the repair must hold.
 
 ## Samples
 A sample is a played walk-through (called a lesson before 1.0; the 80 lessons come from KataBox Mobile, ADR 0040):

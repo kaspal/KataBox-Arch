@@ -1132,6 +1132,7 @@
     "about": "Sobre este problema",
     "read": "Resposta lida",
     "moment": "Pare um momento. O que você faria?",
+    "numbers": "Os números vêm do enunciado e do nosso design de referência.",
     "show": "Ver a resposta",
     "named": "O que acontece se “{{name}}” cair?",
     "off": "Desligamos esta peça: {{pct}} falham",

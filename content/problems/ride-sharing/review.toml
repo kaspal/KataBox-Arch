@@ -1,0 +1,28 @@
+[[question]]
+id = "across-the-river"
+en = { ask = "The nearest free car is 200 metres away, on the other side of a river. Does your design send it?", name = "Near on the map", line = "The store compares positions. It has never heard of bridges.", answer = "It does, and the rider waits 15 minutes for a car they can see. Use the store for what it does fast, finding the ten nearest cars, and then ask a route service how long each one needs to drive. Offer the ride to the quickest. That is one more call in every match, so set a short time limit and fall back to plain distance." }
+es = { ask = "El coche libre más cercano está a 200 metros, al otro lado de un río. ¿Tu diseño lo envía?", name = "Cerca en el mapa", line = "El almacén compara posiciones. De puentes no sabe nada.", answer = "Lo envía, y el pasajero espera 15 minutos a un coche que puede ver. Usa el almacén para lo que hace rápido, encontrar los diez coches más cercanos, y pregunta luego a un servicio de rutas cuánto tarda cada uno. Ofrece el viaje al más rápido. Es una llamada más en cada búsqueda, así que ponle un límite de tiempo corto y, si falla, usa la distancia." }
+pt = { ask = "O carro livre mais próximo está a 200 metros, do outro lado de um rio. O seu design o envia?", name = "Perto no mapa", line = "O armazenamento compara posições. De pontes ele não sabe nada.", answer = "Envia, e o passageiro espera 15 minutos por um carro que consegue ver. Use o armazenamento para o que ele faz rápido, achar os dez carros mais próximos, e depois pergunte a um serviço de rotas quanto cada um demora. Ofereça a corrida ao mais rápido. É uma chamada a mais em cada busca, então ponha um limite de tempo curto e, se falhar, use a distância." }
+[[question.label]]
+kind = "cache"
+tone = "bad"
+en = "knows no rivers"
+es = "no sabe de ríos"
+pt = "não sabe de rios"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "asks for the drive time"
+es = "pregunta cuánto tarda"
+pt = "pergunta quanto demora"
+[[question]]
+id = "where-they-live"
+en = { ask = "Disk is cheap. Is that a good reason to keep a year of every driver's positions?", name = "Where the drivers live", line = "One driver's car stands in the same street every night.", answer = "It is a poor one: a year of positions shows where each driver sleeps, and one leak tells everybody. Finding a car needs only the last position, and each new one replaces it. If you want the route of a trip for the bill, keep it with the trip and delete it after a fixed time. And it is not so little: 1.3 billion rows a day at this pace." }
+es = { ask = "El disco es barato. ¿Es una buena razón para guardar un año de posiciones de cada conductor?", name = "Dónde viven los conductores", line = "El coche de un conductor pasa todas las noches en la misma calle.", answer = "Es una mala razón: un año de posiciones muestra dónde duerme cada conductor, y basta una filtración para que lo sepan todos. Para encontrar un coche basta la última posición, y cada nueva reemplaza a la anterior. Si quieres el recorrido de un viaje para la factura, guárdalo con el viaje y bórralo tras un plazo fijo. Y no es tan poco: 1.300 millones de filas al día a este ritmo." }
+pt = { ask = "Disco é barato. Isso é um bom motivo para guardar um ano de posições de cada motorista?", name = "Onde os motoristas moram", line = "O carro de um motorista passa todas as noites na mesma rua.", answer = "É um mau motivo: um ano de posições mostra onde cada motorista dorme, e basta um vazamento para todos saberem. Para achar um carro basta a última posição, e cada nova substitui a anterior. Se você quer o trajeto de uma corrida para a conta, guarde-o com a corrida e apague-o após um prazo fixo. E não é tão pouco: 1,3 bilhão de linhas por dia neste ritmo." }
+[[question.label]]
+kind = "nosql"
+tone = "note"
+en = "only the last position"
+es = "solo la última posición"
+pt = "só a última posição"

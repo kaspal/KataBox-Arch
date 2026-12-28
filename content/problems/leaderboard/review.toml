@@ -1,0 +1,22 @@
+[[question]]
+id = "a-draw"
+en = { ask = "Two players have exactly the same score. Who stands higher?", name = "A draw at the top", line = "The store has to put one of them first, and nobody told it how.", answer = "The alphabet decides: a sorted set in Redis orders equal scores by the players' names. Most games want the one who got there first. Add a small fraction to the score that shrinks as the season goes on, so an earlier 900 beats a later 900. Check that score and fraction fit into the 15 or so digits the store keeps exactly." }
+es = { ask = "Dos jugadores tienen exactamente la misma puntuación. ¿Quién va por delante?", name = "Empate en lo más alto", line = "El almacén tiene que poner a uno primero, y nadie le ha dicho cómo.", answer = "Decide el alfabeto: un conjunto ordenado de Redis coloca las puntuaciones iguales por el nombre del jugador. Casi todos los juegos prefieren a quien llegó antes. Suma a la puntuación una pequeña fracción que se hace menor según avanza la temporada, y un 900 temprano gana a uno tardío. Comprueba que las dos caben en las unas 15 cifras que se guardan exactas." }
+pt = { ask = "Dois jogadores têm exatamente a mesma pontuação. Quem fica na frente?", name = "Empate no topo", line = "O armazenamento precisa pôr um deles primeiro, e ninguém disse como.", answer = "Quem decide é o alfabeto: um conjunto ordenado do Redis põe pontuações iguais na ordem do nome do jogador. Quase todo jogo prefere quem chegou antes. Some à pontuação uma pequena fração que diminui ao longo da temporada, e um 900 mais cedo vence um mais tarde. Confira se as duas cabem nos cerca de 15 dígitos que ficam exatos." }
+[[question.label]]
+kind = "cache"
+tone = "note"
+en = "equal: sorts by name"
+es = "igual: por nombre"
+pt = "igual: por nome"
+[[question]]
+id = "caught-cheating"
+en = { ask = "Could you work the whole board out again if the matches of one cheater had to be taken out?", name = "Taking a score back", line = "The board knows where everyone stands, and nothing about how they got there.", answer = "Not from the board alone: it holds one number per player and no matches. Write every match result to a database as well, one line that is never changed. Then you can add up the season again without the cheater, and also if both copies in memory are ever lost. It costs one small write per match, and nobody has to wait for it." }
+es = { ask = "¿Podrías volver a calcular toda la tabla si hubiera que quitar las partidas de un tramposo?", name = "Retirar una puntuación", line = "La tabla sabe dónde está cada uno, y nada de cómo llegó hasta ahí.", answer = "Solo con la tabla, no: guarda un número por jugador y ninguna partida. Escribe también cada resultado en una base de datos, una línea que nunca se cambia. Así puedes volver a sumar la temporada sin el tramposo, y también si un día se pierden las dos copias en memoria. Cuesta una escritura pequeña por partida, y nadie tiene que esperarla." }
+pt = { ask = "Você conseguiria recalcular a tabela toda se fosse preciso tirar as partidas de um trapaceiro?", name = "Tirar uma pontuação", line = "A tabela sabe onde cada um está, e nada sobre como chegou lá.", answer = "Só com a tabela, não: ela guarda um número por jogador e nenhuma partida. Escreva também cada resultado em um banco de dados, uma linha que nunca muda. Aí você soma a temporada de novo sem o trapaceiro, e também se um dia as duas cópias na memória se perderem. Custa uma escrita pequena por partida, e ninguém precisa esperar por ela." }
+[[question.label]]
+kind = "cache"
+tone = "bad"
+en = "only the final score"
+es = "solo el resultado final"
+pt = "só o resultado final"

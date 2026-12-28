@@ -1,0 +1,34 @@
+[[question]]
+id = "clocks-go-back"
+en = { ask = "In much of Europe the clocks go back an hour in autumn, and 2:30 comes twice that night. How often does the 2:30 report run?", name = "Half past two, twice", line = "In spring the same night has no half past two at all.", answer = "Twice, if the scheduler only looks at the wall clock, and in spring not at all. Save each time together with its time zone, and note for each job the last calendar day it ran for. Start the job once 2:30 has come or been skipped, unless that day is already noted. For a job that must run every hour, count hours instead and leave the wall clock out of it." }
+es = { ask = "En gran parte de Europa el reloj se atrasa una hora en otoño, y esa noche las 2:30 llegan dos veces. ¿Cuántas veces sale el informe de las 2:30?", name = "Las dos y media, dos veces", line = "En primavera, esa misma noche no tiene ninguna dos y media.", answer = "Dos, si el planificador solo mira el reloj de pared, y en primavera ninguna. Guarda cada hora junto con su zona horaria y apunta para cada trabajo el último día que hizo. Lánzalo cuando las 2:30 hayan llegado o se hayan saltado, salvo que ese día ya esté apuntado. Para un trabajo de cada hora, cuenta horas y olvida el reloj de pared." }
+pt = { ask = "Em boa parte da Europa o relógio atrasa uma hora no outono, e as 2h30 chegam duas vezes. Quantas vezes sai o relatório das 2h30?", name = "Duas e meia, duas vezes", line = "Na primavera, a mesma noite não tem nenhuma duas e meia.", answer = "Duas, se o agendador só olha o relógio da parede, e na primavera nenhuma. Guarde cada horário junto com o fuso dele, e anote para cada tarefa o último dia que ela cobriu. Inicie-a quando as 2h30 tiverem chegado ou sido puladas, a não ser que esse dia já esteja anotado. Para uma tarefa de hora em hora, conte horas e esqueça o relógio da parede." }
+[[question.label]]
+kind = "scheduler"
+tone = "bad"
+en = "fires twice tonight"
+es = "dispara dos veces hoy"
+pt = "dispara duas vezes hoje"
+[[question.label]]
+kind = "sql"
+tone = "good"
+en = "done for this day"
+es = "hecho para este día"
+pt = "feito para este dia"
+[[question]]
+id = "still-running"
+en = { ask = "What should happen when a job that runs every five minutes needs twelve today?", name = "The next one is already due", line = "Nothing here knows that the last one is still at work.", answer = "If nobody decides, the next ones start beside it, and soon three copies do the same work and get in each other's way. Let a job take a lock with an end time before it starts, and decide per job what a second one does. A clean-up can be skipped, and a payment run has to wait its turn." }
+es = { ask = "¿Qué debería pasar cuando un trabajo que se repite cada cinco minutos necesita hoy doce?", name = "El siguiente ya toca", line = "Aquí nadie sabe que el anterior sigue trabajando.", answer = "Si nadie lo decide, los siguientes empiezan a su lado, y pronto hay tres copias haciendo lo mismo y estorbándose. Que cada trabajo tome un cerrojo con hora de fin antes de empezar, y decide por trabajo qué hace el segundo. Una limpieza se puede saltar, y una tanda de pagos tiene que esperar su turno." }
+pt = { ask = "O que deveria acontecer quando uma tarefa que roda a cada cinco minutos precisa hoje de doze?", name = "A próxima já está na hora", line = "Ninguém aqui sabe que a anterior ainda está trabalhando.", answer = "Se ninguém decide, as próximas começam ao lado, e logo há três cópias fazendo o mesmo e se atrapalhando. Faça a tarefa pegar uma trava com hora de fim antes de começar, e decida por tarefa o que a segunda faz. Uma limpeza pode ser pulada, e uma rodada de pagamentos precisa esperar a vez." }
+[[question.label]]
+kind = "scheduler"
+tone = "note"
+en = "fires on time"
+es = "dispara a su hora"
+pt = "dispara na hora"
+[[question.label]]
+kind = "worker"
+tone = "bad"
+en = "three at once"
+es = "tres a la vez"
+pt = "três ao mesmo tempo"

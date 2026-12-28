@@ -113,6 +113,20 @@ A aba **Enunciado** reúne tudo o que o problema diz:
 
 **Voltar ao design** fecha os Resultados; o botão **Resultados** os traz de volta até você mudar o design. Na primeira vez que você passa em todos os testes, eles dizem "Resolvido! A solução comentada agora está na aba Enunciado.".
 
+### O que um revisor perguntaria?
+
+Depois de enviar, os resultados têm duas abas. **Testes** é o de sempre. **Perguntas** mostra o que um revisor perguntaria sobre o seu design. Uma pergunta nunca muda a sua pontuação, as suas conquistas nem as suas tentativas.
+
+- **Sobre o seu design.** O app desliga suas peças, uma de cada vez e por um tempo, em uma execução à parte em segundo plano. Se requisições falham, trabalho fica sem fazer ou mensagens se perdem, há uma pergunta: "Você tem um só banco de dados. O que acontece se ele cair?" Clique nela e a tela mostra exatamente essa execução com o seu design e os números medidos.
+- **Sua resposta.** **Adicionar outra** seleciona a peça para você mudar. **Minha hospedagem faz isso**, **Aceito o risco** e **Esqueci** também são respostas; o app as guarda para este design, e você pode voltar atrás.
+- **Sobre o problema.** Duas ou três perguntas que nenhum teste faz: dois pedidos para o último lugar, uma publicação apagada, uma noite com duas vezes duas e meia. Pense primeiro e depois clique em **Ver a resposta**. Os números de uma resposta vêm do enunciado e do design de referência.
+- **Antes de resolver** você vê as perguntas, mas não as respostas, os números nem as marcas na tela.
+- Não há perguntas em entrevistas, trabalhos atribuídos, exercícios, replays e na história.
+
+### Modo estrito
+
+Com o problema resolvido, os resultados podem oferecer o **Modo estrito**. Cada peça é perdida uma vez, cada uma na sua própria execução: se há uma só, ela cai; se tem várias cópias, perde uma. O seu design precisa sobreviver a todas as perdas, passar nos testes normais e respeitar o orçamento. A lista mostra como cada peça se saiu, e quais foram ignoradas e por quê. Se ele sobrevive a tudo, você ganha a conquista **Modo estrito**. Sua pontuação não muda em nenhum caso. Os problemas para os quais não se conhece um design assim dentro do orçamento não o oferecem.
+
 ### Depois de resolver
 
 O Enunciado ganha uma seção **Comparar**:
@@ -412,7 +426,11 @@ A página conta os exercícios que você fez, assim como o Início e o Progresso
 
 ### Encontre a falha
 
-Dez designs que parecem bons e passam em um dia normal, mas cada um tem uma falha que um teste expõe. Abra um, execute, encontre a falha, corrija e envie até que todos os testes passem. Depois de corrigido, a explicação e a correção de referência aparecem no enunciado.
+Treze designs que parecem bons e passam em um dia normal, mas cada um tem uma falha que um teste expõe. Em dez deles você abre o editor, executa o design, encontra a falha, corrige e envia até que todos os testes passem.
+
+Três começam com **Qual delas?**: há uma peça do design que não pode ser perdida. Escolha-a na imagem ou na lista, e o app a desliga e mostra quanto falha. Quando a encontrar, conserte com o botão ou você mesmo no editor. **Começar de novo** esquece as suas escolhas.
+
+Depois de corrigido um exercício, a explicação e a correção de referência aparecem no enunciado.
 
 ### Trilhas de aprendizado
 
@@ -475,6 +493,7 @@ As conquistas são calculadas neste computador a partir do seu progresso, toda v
 | **Exemplos** | 1 exemplo reproduzido até o fim | metade deles | todos |
 | **Estimativa** | 10 exercícios feitos | metade deles | todos |
 | **Entrevistas** | 1 problema entrevistado | 5 problemas | 20 problemas |
+| **Modo estrito** | 1 problema superado | metade deles | todos |
 
 Problemas de pacotes não contam para as conquistas.
 

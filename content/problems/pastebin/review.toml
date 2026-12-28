@@ -1,0 +1,28 @@
+[[question]]
+id = "pasted-password"
+en = { ask = "Someone pastes a password by mistake and deletes the paste at once. Who can still read it?", name = "A paste that should be gone", line = "The paste is gone from the store. A copy may not be.", answer = "Whoever has the link, while the cache still holds the paste: up to 5 minutes with the usual setting. Deleting has to remove both, the file first and then the copy. And tell the user the truth: what others have read cannot be taken back, so the password needs changing." }
+es = { ask = "Alguien pega una contraseña por error y borra el texto enseguida. ¿Quién puede leerla todavía?", name = "Un texto que ya no debería estar", line = "El texto ya no está en el almacén. Quizá quede una copia.", answer = "Quien tenga el enlace, mientras la caché guarde el texto: hasta 5 minutos con el ajuste habitual. Borrar tiene que quitar los dos, primero el archivo y luego la copia. Y di la verdad al usuario: lo que otros ya han leído no se puede retirar, así que toca cambiar la contraseña." }
+pt = { ask = "Alguém cola uma senha por engano e apaga o texto na hora. Quem ainda consegue ler?", name = "Um texto que devia ter sumido", line = "O texto sumiu do armazenamento. Uma cópia talvez não.", answer = "Quem tiver o link, enquanto o cache guardar o texto: até 5 minutos com o ajuste comum. Apagar precisa remover os dois, primeiro o arquivo e depois a cópia. E diga a verdade ao usuário: o que outros já leram não volta atrás, então é preciso trocar a senha." }
+[[question.label]]
+kind = "object"
+tone = "note"
+en = "file deleted"
+es = "archivo borrado"
+pt = "arquivo apagado"
+[[question.label]]
+kind = "cache"
+tone = "bad"
+en = "still has a copy"
+es = "aún tiene una copia"
+pt = "ainda tem uma cópia"
+[[question]]
+id = "next-number"
+en = { ask = "Your links end in 1001, 1002 and 1003. How many pastes can a stranger read without being sent a single link?", name = "Counting through the pastes", line = "People treat a link they never shared as if it were private.", answer = "Every paste you hold, with a loop of ten lines. Make the end of the link long and random, so that guessing finds nothing, and slow down callers who ask for many links that do not exist. A link is still only as secret as the people who have it, so a paste that must stay private needs a login." }
+es = { ask = "Tus enlaces acaban en 1001, 1002 y 1003. ¿Cuántos textos puede leer un extraño sin que nadie le envíe un enlace?", name = "Contar de uno en uno", line = "La gente trata un enlace que no ha compartido como si fuera privado.", answer = "Todos los que tienes, con un bucle de diez líneas. Haz que el final del enlace sea largo y al azar, para que adivinar no sirva, y frena a quien pide muchos enlaces que no existen. Aun así, un enlace es tan secreto como la gente que lo tiene, así que un texto que debe ser privado necesita inicio de sesión." }
+pt = { ask = "Seus links terminam em 1001, 1002 e 1003. Quantos textos um estranho consegue ler sem receber nenhum link?", name = "Contar de um em um", line = "As pessoas tratam um link que não compartilharam como se fosse privado.", answer = "Todos os que você tem, com um laço de dez linhas. Faça o final do link ser longo e aleatório, para que adivinhar não ache nada, e freie quem pede muitos links que não existem. Mesmo assim, um link é tão secreto quanto as pessoas que o têm, então um texto que deve ficar privado precisa de login." }
+[[question.label]]
+kind = "app"
+tone = "bad"
+en = "gives out the next number"
+es = "reparte el número que toca"
+pt = "dá o próximo número"

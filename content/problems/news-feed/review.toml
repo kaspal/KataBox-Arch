@@ -1,0 +1,34 @@
+[[question]]
+id = "deleted-post"
+en = { ask = "How many copies of a post do you have to find when its author deletes it a minute later?", name = "Taking a post back", line = "The post was sent out to every follower the moment it was published.", answer = "As many as you made: about ten for most authors, and hundreds for a well-known one. That is as much work as sending it out. Put only the post's number into the feeds and look the text up when a feed is shown, and a deleted post is gone at the next look. The price is one more read each time somebody opens a feed." }
+es = { ask = "¿Cuántas copias de una publicación tienes que encontrar si su autora la borra un minuto después?", name = "Retirar una publicación", line = "La publicación salió hacia todos los seguidores en cuanto se publicó.", answer = "Tantas como hiciste: unas diez en la mayoría de autores, y cientos en uno conocido. Es tanto trabajo como enviarla. Pon en los feeds solo el número de la publicación y busca el texto al mostrar el feed, y lo borrado desaparece en la siguiente visita. El precio es una lectura más cada vez que alguien abre su feed." }
+pt = { ask = "Quantas cópias de uma publicação você precisa achar se a autora a apaga um minuto depois?", name = "Retirar uma publicação", line = "A publicação saiu para todos os seguidores assim que foi postada.", answer = "Tantas quantas você fez: umas dez para a maioria dos autores, e centenas para um conhecido. Dá tanto trabalho quanto enviá-la. Ponha nos feeds só o número da publicação e busque o texto ao mostrar o feed, e o que foi apagado some na próxima visita. O preço é uma leitura a mais cada vez que alguém abre o feed." }
+[[question.label]]
+kind = "cache"
+tone = "bad"
+en = "copies stay behind"
+es = "quedan las copias"
+pt = "ficam as cópias"
+[[question.label]]
+kind = "worker"
+tone = "note"
+en = "copied it everywhere"
+es = "la copió a todos"
+pt = "copiou para todos"
+[[question]]
+id = "ten-million-followers"
+en = { ask = "How long does a post by a singer with ten million followers take to reach the last of them?", name = "The very large account", line = "The workers write it into one feed after the other.", answer = "More than 10 minutes, because the fan-out workers here manage at most 16,000 feeds a second, and everybody else's posts wait behind it. More workers only make the wait shorter. For the few very large accounts, do not copy at all: fetch their posts when a follower opens the feed, and mix them in then." }
+es = { ask = "¿Cuánto tarda en llegar al último seguidor la publicación de una cantante con diez millones de seguidores?", name = "La cuenta enorme", line = "Los workers la escriben en un feed detrás de otro.", answer = "Más de 10 minutos, porque los workers de reparto hacen aquí como mucho 16.000 feeds por segundo, y las publicaciones de los demás esperan detrás. Con más workers la espera solo se acorta. Para las pocas cuentas enormes, no copies nada: busca sus publicaciones cuando un seguidor abre su feed y mézclalas en ese momento." }
+pt = { ask = "Quanto tempo leva para a publicação de uma cantora com dez milhões de seguidores chegar ao último deles?", name = "A conta enorme", line = "Os workers a escrevem em um feed depois do outro.", answer = "Mais de 10 minutos, porque os workers de distribuição fazem aqui no máximo 16.000 feeds por segundo, e as publicações de todos os outros esperam atrás. Com mais workers a espera só fica menor. Para as poucas contas enormes, não copie nada: busque as publicações delas quando um seguidor abre o feed, e misture-as nessa hora." }
+[[question.label]]
+kind = "worker"
+tone = "bad"
+en = "10 minutes of copying"
+es = "10 minutos copiando"
+pt = "10 minutos copiando"
+[[question.label]]
+kind = "stream"
+tone = "note"
+en = "the others wait here"
+es = "los demás esperan aquí"
+pt = "os outros esperam aqui"

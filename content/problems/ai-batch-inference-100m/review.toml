@@ -1,0 +1,34 @@
+[[question]]
+id = "one-bad-item"
+en = { ask = "What does one item with a broken description, which crashes the scoring, do to the other 999,999 in its shard?", name = "One bad item in a million", line = "The task starts again and meets the same item again.", answer = "It keeps them all waiting: the task crashes at the same place every time, and trying again only burns the night. Catch the error for the one item, write it to a list of its own, and go on. Stop the whole job only when that list grows long, because then the model is broken and not the item." }
+es = { ask = "¿Qué les hace un artículo con la descripción rota, que tumba el cálculo, a los otros 999.999 de su bloque?", name = "Uno malo entre un millón", line = "La tarea empieza otra vez y se encuentra de nuevo el mismo artículo.", answer = "Los hace esperar a todos: la tarea falla siempre en el mismo sitio, y repetir solo quema la noche. Atrapa el error de ese artículo, escríbelo en una lista aparte y sigue. Para todo el trabajo solo si esa lista crece mucho, porque entonces lo que está roto es el modelo y no el artículo." }
+pt = { ask = "O que um item com a descrição quebrada, que derruba o cálculo, faz com os outros 999.999 do bloco?", name = "Um ruim em um milhão", line = "A tarefa começa outra vez e encontra de novo o mesmo item.", answer = "Faz todos esperarem: a tarefa falha sempre no mesmo lugar, e repetir só queima a noite. Capture o erro desse item, escreva-o em uma lista à parte e siga. Pare o trabalho todo só se essa lista crescer muito, porque aí o que está quebrado é o modelo e não o item." }
+[[question.label]]
+kind = "batch"
+tone = "bad"
+en = "same crash, every time"
+es = "el mismo fallo siempre"
+pt = "a mesma falha sempre"
+[[question.label]]
+kind = "object"
+tone = "note"
+en = "a list of bad items"
+es = "lista de los malos"
+pt = "lista dos ruins"
+[[question]]
+id = "over-the-old-files"
+en = { ask = "A colleague wants the job to write the new scores straight over yesterday's files. What speaks against it?", name = "Writing over yesterday", line = "Shoppers search at three in the morning, too.", answer = "For half the night, new scores would compete with old ones, and a list sorted by both makes no sense. And if the job fails, yesterday's scores are gone. Write each night into a folder of its own, check that all 100 shards are there, and then move one small pointer to it. That needs room for two nights, which is cheap here." }
+es = { ask = "Un colega quiere que el trabajo escriba las puntuaciones nuevas encima de los archivos de ayer. ¿Qué hay en contra?", name = "Escribir encima de ayer", line = "También hay gente buscando a las tres de la mañana.", answer = "Durante media noche competirían puntuaciones nuevas con viejas, y una lista ordenada por las dos no tiene sentido. Y si el trabajo falla, las de ayer ya no están. Escribe cada noche en su propia carpeta, comprueba que están los 100 bloques y mueve luego un pequeño puntero. Hace falta sitio para dos noches, y aquí es barato." }
+pt = { ask = "Um colega quer que o trabalho escreva as notas novas por cima dos arquivos de ontem. O que há contra isso?", name = "Escrever por cima de ontem", line = "Também há gente buscando às três da manhã.", answer = "Durante metade da noite, notas novas competiriam com antigas, e uma lista ordenada pelas duas não faz sentido. E se o trabalho falha, as de ontem já se foram. Escreva cada noite em uma pasta própria, confira se os 100 blocos estão lá e depois mova um pequeno ponteiro. É preciso espaço para duas noites, e aqui isso é barato." }
+[[question.label]]
+kind = "object"
+tone = "good"
+en = "one folder per night"
+es = "una carpeta por noche"
+pt = "uma pasta por noite"
+[[question.label]]
+kind = "batch"
+tone = "note"
+en = "switches at the end"
+es = "cambia al final"
+pt = "troca no fim"
