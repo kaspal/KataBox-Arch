@@ -1,0 +1,28 @@
+[[question]]
+id = "one-user-out"
+en = { ask = "How much of the table do you have to write again when one user wants their events deleted?", name = "One user in thirty days", line = "They opened the app every day, and it is only a few rows each time.", answer = "The whole table, for one person: a file in the lake is never changed, only replaced, so every file with one of their rows is written again, now or later. After compaction a normal day is about one big file, and this user is in all 30. Collect the requests and handle them together once a night: a thousand users cost about as much as one. The user waits a day, and the events are really gone only when the old files are removed too." }
+es = { ask = "¿Qué parte de la tabla tienes que escribir de nuevo cuando un usuario quiere que borres sus eventos?", name = "Un usuario en treinta días", line = "Abrió la app todos los días, y son solo unas pocas filas cada vez.", answer = "La tabla entera, por una persona: un archivo del lago nunca se cambia, solo se reemplaza, así que cada archivo con una fila suya se escribe de nuevo, ahora o más tarde. Tras la compactación, un día normal es más o menos un archivo grande, y este usuario está en los 30. Junta las peticiones y hazlas una vez por noche: mil usuarios cuestan casi lo mismo que uno. El usuario espera un día, y sus eventos solo desaparecen del todo al borrar los archivos viejos." }
+pt = { ask = "Que parte da tabela você precisa gravar de novo quando um usuário quer que você apague os eventos dele?", name = "Um usuário em trinta dias", line = "Ele abriu o app todos os dias, e são só umas poucas linhas por vez.", answer = "A tabela inteira, por uma pessoa: um arquivo do lago nunca é mudado, só substituído, então cada arquivo com uma linha dela é gravado de novo, agora ou mais tarde. Depois da compactação, um dia normal é mais ou menos um arquivo grande, e este usuário está em todos os 30. Junte os pedidos e faça-os uma vez por noite: mil usuários custam quase o mesmo que um. O usuário espera um dia, e os eventos só somem de verdade quando os arquivos antigos também saem." }
+[[question.label]]
+kind = "lakehouse"
+tone = "bad"
+en = "one row, one whole file"
+es = "una fila, todo un archivo"
+pt = "uma linha, arquivo inteiro"
+[[question]]
+id = "a-minute-apart"
+en = { ask = "Two analysts run the same query over today, one minute apart, and get two numbers. Which one goes into the report?", name = "The same query, a minute later", line = "No row is wrong, none is missing and none is there twice.", answer = "Either, if the report says which moment it shows: new events land every few seconds, so \"today\" keeps growing. Each write gives the table a new version number: put it under every result, and a colleague can ask the same version again and get the same figure. This works only while the old files are kept, so decide for how many days a figure must be repeatable. Until then you store both the small files and the merged ones." }
+es = { ask = "Dos analistas lanzan la misma consulta sobre hoy, con un minuto de diferencia, y obtienen dos números. ¿Cuál va al informe?", name = "La misma consulta, un minuto después", line = "Ninguna fila está mal, no falta ninguna y ninguna está dos veces.", answer = "Cualquiera, si el informe dice qué momento muestra: cada pocos segundos llegan eventos, así que \"hoy\" sigue creciendo. Cada escritura da a la tabla un número de versión nuevo: ponlo bajo cada resultado, y un colega podrá consultar esa versión y obtener la misma cifra. Solo funciona mientras se guarden los archivos viejos, así que decide cuántos días debe poder repetirse una cifra. Hasta entonces guardas los archivos pequeños y los unidos." }
+pt = { ask = "Dois analistas rodam a mesma consulta sobre hoje, com um minuto de diferença, e obtêm dois números. Qual vai para o relatório?", name = "A mesma consulta, um minuto depois", line = "Nenhuma linha está errada, nenhuma falta e nenhuma aparece duas vezes.", answer = "Qualquer um, se o relatório disser que momento ele mostra: a cada poucos segundos chegam eventos, então \"hoje\" continua crescendo. Cada gravação dá à tabela um novo número de versão: ponha-o embaixo de cada resultado, e um colega pode consultar essa versão e obter o mesmo valor. Só funciona enquanto os arquivos antigos existem, então decida por quantos dias um valor deve poder ser repetido. Até lá você guarda os arquivos pequenos e os unidos." }
+[[question.label]]
+kind = "lakehouse"
+tone = "good"
+en = "every write has a version"
+es = "versión en cada escritura"
+pt = "cada gravação tem versão"
+[[question.label]]
+kind = "warehouse"
+tone = "note"
+en = "can ask an old version"
+es = "puede leer una anterior"
+pt = "pode ler uma anterior"

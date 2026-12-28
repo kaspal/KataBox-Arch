@@ -1,0 +1,34 @@
+[[question]]
+id = "the-losers"
+en = { ask = "How many of the bidders know what this person likes once the auction is over and one of them has won?", name = "After the auction", line = "To name a price, a bidder wants to know who is looking at the page.", answer = "Every one you asked: the losers read the same request as the winner, and you cannot make them forget it. A company could bid almost nothing and simply collect, 20,000 times a second. Send a broad group such as \"likes cycling\" instead of the profile, with an id that changes every day, so that no long history grows on the other side. Bidders who know less will pay less for some slots." }
+es = { ask = "¿Cuántos de los postores saben lo que le gusta a esta persona cuando la subasta termina y uno de ellos ha ganado?", name = "Después de la subasta", line = "Para dar un precio, un postor quiere saber quién está mirando la página.", answer = "Todos a los que preguntaste: los que pierden leen la misma petición que el ganador, y no puedes hacer que la olviden. Una empresa podría ofrecer casi nada y dedicarse a recopilar, 20.000 veces por segundo. Envía un grupo amplio, como \"le gusta el ciclismo\", en vez del perfil, con un id que cambie cada día, para que al otro lado no crezca un largo historial. Quien sabe menos pagará menos por algunos espacios." }
+pt = { ask = "Quantos dos compradores sabem do que esta pessoa gosta quando o leilão termina e um deles venceu?", name = "Depois do leilão", line = "Para dar um preço, um comprador quer saber quem está olhando a página.", answer = "Todos a quem você perguntou: os que perdem leem o mesmo pedido que o vencedor, e você não consegue fazê-los esquecer. Uma empresa poderia oferecer quase nada e só coletar, 20.000 vezes por segundo. Envie um grupo amplo, como \"gosta de ciclismo\", em vez do perfil, com um id que muda todo dia, para que não cresça um longo histórico do outro lado. Quem sabe menos vai pagar menos por alguns espaços." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "sends only a broad group"
+es = "envía solo un grupo"
+pt = "envia só um grupo"
+[[question.label]]
+kind = "cache"
+tone = "note"
+en = "the profile stays here"
+es = "el perfil no sale de aquí"
+pt = "o perfil fica aqui"
+[[question]]
+id = "front-page"
+en = { ask = "\"This slot is on the site of a big newspaper\", says a bid request. How do you find out whether that is true?", name = "The big newspaper", line = "A slot on a famous site brings a better price than one on an unknown site.", answer = "Ask the newspaper, not the request. Many publishers keep a public list on their own site of the companies that may sell their slots. A company on the list can still lie to you, but a stranger no longer can. Fetch these lists once a day, keep them in the app servers' memory, and answer \"no bid\" when the seller is not on the list of the site it names." }
+es = { ask = "\"Este espacio está en el sitio de un gran periódico\", dice una petición de puja. ¿Cómo averiguas si es verdad?", name = "El gran periódico", line = "Un espacio en un sitio famoso consigue mejor precio que uno en un sitio desconocido.", answer = "Pregunta al periódico, no a la petición. Muchos medios tienen en su propio sitio una lista pública de las empresas que pueden vender sus espacios. Una empresa de la lista aún puede mentirte, pero un desconocido ya no. Descarga esas listas una vez al día, tenlas en la memoria de los servidores y responde \"sin puja\" si el vendedor no está en la lista del sitio que nombra." }
+pt = { ask = "\"Este espaço fica no site de um grande jornal\", diz um pedido de lance. Como você descobre se é verdade?", name = "O grande jornal", line = "Um espaço em um site famoso consegue um preço melhor que um em um site desconhecido.", answer = "Pergunte ao jornal, não ao pedido. Muitos veículos mantêm no próprio site uma lista pública das empresas que podem vender os seus espaços. Uma empresa da lista ainda pode mentir para você, mas um estranho não pode mais. Baixe essas listas uma vez por dia, guarde-as na memória dos servidores e responda \"sem lance\" quando o vendedor não está na lista do site que ele cita." }
+[[question.label]]
+kind = "client"
+tone = "bad"
+en = "can name any site"
+es = "puede nombrar cualquiera"
+pt = "pode citar qualquer site"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "knows the allowed sellers"
+es = "sabe quién puede vender"
+pt = "sabe quem pode vender"

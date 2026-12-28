@@ -1,0 +1,34 @@
+[[question]]
+id = "private-library"
+en = { ask = "A stranger changes one line in a team's public project, and your bot reviews it there. Which of the team's files may it read for that?", name = "A stranger's pull request", line = "The more code the bot reads around a change, the better its review.", answer = "What the stranger can read too: the files of that public repository. Your bot can open every repository of the team, and a review may quote whatever it has read: then lines from a private library stand on a page that the whole internet can see. The bot will know less that way, and now and then ask what the team could have told it. For each review, let the worker fetch files with a key that opens the repository of that pull request and no other." }
+es = { ask = "Un desconocido cambia una línea en un proyecto público de un equipo, y tu bot la revisa allí. ¿Qué archivos del equipo puede leer para eso?", name = "El pull request de un desconocido", line = "Cuanto más código lee el bot alrededor de un cambio, mejor es su revisión.", answer = "Lo que puede leer el desconocido: los archivos de ese repositorio público. Tu bot puede abrir todos los repositorios del equipo, y una revisión puede citar todo lo que ha leído: entonces hay líneas de una biblioteca privada en una página que ve todo internet. Así el bot sabrá menos, y a veces preguntará algo que el equipo ya sabe. Para cada revisión, que el worker pida los archivos con una clave que abra el repositorio de ese pull request y ningún otro." }
+pt = { ask = "Um estranho muda uma linha em um projeto público de uma equipe, e o seu bot a revisa ali. Quais arquivos da equipe ele pode ler para isso?", name = "O pull request de um estranho", line = "Quanto mais código o bot lê em volta de uma mudança, melhor é a revisão.", answer = "O que o estranho pode ler: os arquivos desse repositório público. O seu bot consegue abrir todos os repositórios da equipe, e uma revisão pode citar tudo o que ele leu: aí linhas de uma biblioteca privada ficam em uma página que a internet inteira vê. Assim o bot vai saber menos, e às vezes vai perguntar algo que a equipe já sabe. Para cada revisão, faça o worker buscar os arquivos com uma chave que abre o repositório daquele pull request e nenhum outro." }
+[[question.label]]
+kind = "worker"
+tone = "good"
+en = "a key for one repository"
+es = "clave de un repositorio"
+pt = "chave de um repositório"
+[[question.label]]
+kind = "infer"
+tone = "note"
+en = "quotes what it was given"
+es = "cita lo que recibe"
+pt = "cita o que recebe"
+[[question]]
+id = "always-something"
+en = { ask = "Is it a good sign that your bot finds something to say about every single pull request?", name = "Always something to say", line = "None of its remarks was wrong, and nobody has complained.", answer = "Rather a bad one: many changes are fine, but a model that is asked for a review writes one, even if it is only about the name of a variable. After ten such remarks people skip the eleventh, and that one is about a real bug. Allow the answer \"nothing to report\", even if the model then keeps a real doubt to itself now and then. In that case post only a small \"checked\" mark, so that silence does not look like a broken bot." }
+es = { ask = "¿Es buena señal que tu bot encuentre algo que decir en todos los pull requests, sin excepción?", name = "Siempre hay algo que decir", line = "Ninguno de sus comentarios era falso, y nadie se ha quejado.", answer = "Más bien mala: muchos cambios están bien, pero un modelo al que le piden una revisión la escribe, aunque solo hable del nombre de una variable. Tras diez comentarios así, la gente se salta el undécimo, y ese trata de un error de verdad. Permite la respuesta \"nada que señalar\", aunque el modelo se calle alguna vez una duda real. En ese caso publica solo una pequeña marca de \"revisado\", para que el silencio no parezca un bot roto." }
+pt = { ask = "É um bom sinal que o seu bot ache algo para dizer em todos os pull requests, sem exceção?", name = "Sempre algo a dizer", line = "Nenhum dos comentários dele estava errado, e ninguém reclamou.", answer = "É mais um mau sinal: muitas mudanças estão boas, mas um modelo a quem se pede uma revisão escreve uma, nem que seja sobre o nome de uma variável. Depois de dez comentários assim, as pessoas pulam o décimo primeiro, e esse é sobre um erro de verdade. Permita a resposta \"nada a apontar\", mesmo que o modelo às vezes cale uma dúvida real. Nesse caso publique só uma pequena marca de \"revisado\", para o silêncio não parecer um bot quebrado." }
+[[question.label]]
+kind = "infer"
+tone = "good"
+en = "may say \"all fine\""
+es = "puede decir \"todo bien\""
+pt = "pode dizer \"tudo certo\""
+[[question.label]]
+kind = "worker"
+tone = "note"
+en = "posts a small mark"
+es = "publica una marca"
+pt = "publica uma marca"

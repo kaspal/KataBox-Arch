@@ -1,0 +1,34 @@
+[[question]]
+id = "old-jam"
+en = { ask = "How old can the jam be behind a road that a driver sees in red on the map?", name = "The jam from before", line = "New tiles are drawn every ten minutes, so ten sounds like the answer.", answer = "Over 22 minutes: a tile shows the roads as they were when its render began. Drawing takes two and a half, the next tiles are ready ten later, and a copy that the CDN fetched just before that lives for ten more. Put the number of the render into each tile's address and tell the apps the newest number: they ask for the new tiles at once, and the last ten minutes are gone. The price is a rush of misses to the bucket after each render." }
+es = { ask = "¿Qué antigüedad puede tener el atasco de una calle que un conductor ve en rojo en el mapa?", name = "El atasco de antes", line = "Las teselas se dibujan cada diez minutos, así que diez parece la respuesta.", answer = "Más de 22 minutos: una tesela muestra las calles tal como estaban al empezar su render. Dibujar tarda dos y medio, las siguientes están listas diez después, y una copia que la CDN tomó justo antes vive otros diez. Pon el número del render en la dirección de cada tesela y di a las apps cuál es el último: pedirán enseguida las nuevas, y los últimos diez minutos desaparecen. El precio es una oleada de fallos de caché hacia el bucket tras cada render." }
+pt = { ask = "Quão antigo pode ser o engarrafamento de uma rua que um motorista vê em vermelho no mapa?", name = "O engarrafamento de antes", line = "Os tiles são desenhados a cada dez minutos, então dez parece a resposta.", answer = "Mais de 22 minutos: um tile mostra as ruas como estavam quando o seu render começou. Desenhar leva dois e meio, os próximos ficam prontos dez depois, e uma cópia que a CDN buscou logo antes disso vive mais dez. Ponha o número do render no endereço de cada tile e diga aos apps qual é o mais novo: eles pedem logo os tiles novos, e os últimos dez minutos somem. O preço é uma onda de buscas ao bucket depois de cada render." }
+[[question.label]]
+kind = "cdn"
+tone = "bad"
+en = "up to ten minutes more"
+es = "hasta diez minutos más"
+pt = "até dez minutos a mais"
+[[question.label]]
+kind = "batch"
+tone = "note"
+en = "2.5 minutes to draw"
+es = "dibujar: 2,5 minutos"
+pt = "desenhar: 2,5 minutos"
+[[question]]
+id = "handcart"
+en = { ask = "Somebody pulls a handcart with a hundred phones down an empty street. What colour does your map give the street?", name = "A hundred phones in a handcart", line = "Each phone reports its real place and its real speed.", answer = "Red, because a hundred phones at walking pace look like a hundred cars in a jam. Before you draw, count a group of phones that stays within a few steps for minutes as one vehicle, and do not colour a road by one vehicle alone. In a real jam the phones are spread along the road, so it stays red, but quiet roads will more often have no colour." }
+es = { ask = "Alguien tira de un carrito con cien teléfonos por una calle vacía. ¿De qué color pinta tu mapa la calle?", name = "Cien teléfonos en un carrito", line = "Cada teléfono informa de su lugar real y su velocidad real.", answer = "Rojo, porque cien teléfonos a paso de peatón parecen cien coches en un atasco. Antes de dibujar, cuenta como un solo vehículo un grupo de teléfonos que cabe durante minutos en unos pocos pasos, y no colorees una calle por un único vehículo. En un atasco real los teléfonos se reparten por la calle, así que sigue en rojo, pero las calles tranquilas se quedan más veces sin color." }
+pt = { ask = "Alguém puxa um carrinho com cem celulares por uma rua vazia. De que cor o seu mapa pinta a rua?", name = "Cem celulares em um carrinho", line = "Cada celular informa o seu lugar real e a sua velocidade real.", answer = "Vermelho, porque cem celulares a passo de pedestre parecem cem carros em um engarrafamento. Antes de desenhar, conte como um só veículo um grupo de celulares que cabe por minutos em uns poucos passos, e não pinte uma rua por causa de um único veículo. Em um engarrafamento real eles se espalham pela rua, e ela continua vermelha, mas ruas calmas ficam mais vezes sem cor." }
+[[question.label]]
+kind = "client"
+tone = "bad"
+en = "a hundred true readings"
+es = "cien lecturas verdaderas"
+pt = "cem leituras verdadeiras"
+[[question.label]]
+kind = "batch"
+tone = "good"
+en = "counts the cart as one"
+es = "cuenta uno por carrito"
+pt = "conta o carrinho como um"

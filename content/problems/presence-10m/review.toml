@@ -1,0 +1,34 @@
+[[question]]
+id = "a-month-of-dots"
+en = { ask = "What can somebody learn about you by watching your green dot for a month, without ever writing to you?", name = "A month of green dots", line = "The dot tells no more than one moment, and a month has 43,000 minutes.", answer = "When you sleep, when you are on holiday, and perhaps whom you talk to at night, if a second dot always lights up with yours. Let people choose who may see their dot, though a friend they allow can still watch. Ask for that choice in two places: when a friend list is opened, and before a change is sent out. That is one more lookup for each friend." }
+es = { ask = "¿Qué puede saber de ti alguien que mira tu punto verde durante un mes, sin escribirte nunca?", name = "Un mes de puntos verdes", line = "El punto solo cuenta un momento, y un mes tiene 43.000 minutos.", answer = "Cuándo duermes, cuándo estás de vacaciones y quizá con quién hablas de noche, si otro punto se enciende siempre con el tuyo. Deja que cada uno elija quién ve su punto, aunque un amigo con permiso aún podrá mirar. Consulta esa elección en dos sitios: al abrir una lista de amigos y antes de enviar un cambio. Es una consulta más por cada amigo." }
+pt = { ask = "O que alguém consegue saber sobre você olhando a sua bolinha verde por um mês, sem nunca escrever para você?", name = "Um mês de bolinhas verdes", line = "A bolinha só conta um momento, e um mês tem 43.000 minutos.", answer = "Quando você dorme, quando está de férias e talvez com quem fala à noite, se outra bolinha sempre acende junto com a sua. Deixe cada um escolher quem vê a sua bolinha, embora um amigo com permissão ainda possa olhar. Consulte essa escolha em dois lugares: ao abrir uma lista de amigos e antes de enviar uma mudança. É uma consulta a mais por amigo." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "asks who may see the dot"
+es = "mira quién puede verlo"
+pt = "vê quem pode olhar"
+[[question.label]]
+kind = "worker"
+tone = "good"
+en = "leaves out the others"
+es = "deja fuera al resto"
+pt = "deixa os outros de fora"
+[[question]]
+id = "empty-battery"
+en = { ask = "A phone's battery dies in the middle of a chat. When does the green dot go out?", name = "The last one percent", line = "When people close the app, their phone says goodbye first.", answer = "When somebody notices the silence, because an idle connection and a dead one look the same. Let every phone send a tiny sign of life every 30 seconds; when two are missing, the gateway hangs up and reports the phone as gone. The dot is then wrong for about a minute, and the price is 333,000 signs a second, more than six times the status changes you push. If two minutes are good enough, one sign a minute halves that." }
+es = { ask = "A un teléfono se le acaba la batería en medio de un chat. ¿Cuándo se apaga el punto verde?", name = "El último uno por ciento", line = "Cuando alguien cierra la app, su teléfono se despide antes.", answer = "Cuando alguien nota el silencio, porque una conexión inactiva y una muerta parecen iguales. Que cada teléfono envíe una pequeña señal de vida cada 30 segundos; cuando faltan dos, la pasarela cuelga y avisa de que el teléfono se fue. El punto miente entonces durante un minuto más o menos, y el precio son 333.000 señales por segundo, más de seis veces los cambios de estado que envías. Si te bastan dos minutos, una señal por minuto lo deja en la mitad." }
+pt = { ask = "A bateria de um celular acaba no meio de uma conversa. Quando a bolinha verde se apaga?", name = "O último um por cento", line = "Quando alguém fecha o app, o celular se despede antes.", answer = "Quando alguém percebe o silêncio, porque uma conexão parada e uma morta parecem iguais. Faça cada celular mandar um pequeno sinal de vida a cada 30 segundos; quando faltam dois, o gateway desliga e avisa que o celular saiu. A bolinha fica errada então por cerca de um minuto, e o preço são 333.000 sinais por segundo, mais de seis vezes as mudanças de status que você envia. Se dois minutos bastam, um sinal por minuto corta isso pela metade." }
+[[question.label]]
+kind = "ws"
+tone = "good"
+en = "hangs up after silence"
+es = "cuelga tras el silencio"
+pt = "desliga após o silêncio"
+[[question.label]]
+kind = "client"
+tone = "bad"
+en = "gone without a goodbye"
+es = "se va sin despedirse"
+pt = "sai sem se despedir"

@@ -1,0 +1,34 @@
+[[question]]
+id = "already-read"
+en = { ask = "Halfway through, an answer turns into advice that could hurt somebody. When does your app have to notice?", name = "Halfway through the answer", line = "The app sends each word on as soon as the model has written it.", answer = "Before those words leave, because nobody can unread them. Let the app server hold back about ten tokens, have a small model check them together with the text before them, and only then send them on. In the reference design, writing ten tokens takes about 0.17 s at the evening peak. The first words of a long question then come after about 0.8 s, which leaves the check 0.2 s if you want to stay under 1 s." }
+es = { ask = "A mitad de camino, una respuesta se convierte en un consejo que podría hacer daño a alguien. ¿Cuándo tiene que notarlo tu app?", name = "A mitad de la respuesta", line = "La app envía cada palabra en cuanto el modelo la ha escrito.", answer = "Antes de que salgan esas palabras, porque nadie puede olvidar lo que ya leyó. Que el servidor retenga unos diez tokens, los haga revisar por un modelo pequeño junto con el texto anterior y solo entonces los envíe. En el diseño de referencia, escribir diez tokens tarda unos 0,17 s en el pico de la noche. Con una pregunta larga, las primeras palabras llegan tras unos 0,8 s, y a la revisión le quedan 0,2 s para no pasar de 1 s." }
+pt = { ask = "No meio do caminho, uma resposta vira um conselho que pode machucar alguém. Quando o seu app precisa perceber isso?", name = "No meio da resposta", line = "O app envia cada palavra assim que o modelo a escreve.", answer = "Antes que essas palavras saiam, porque ninguém consegue esquecer o que já leu. Faça o servidor segurar uns dez tokens, mandar um modelo pequeno verificá-los junto com o texto anterior e só então enviar. No design de referência, escrever dez tokens leva cerca de 0,17 s no pico da noite. Com uma pergunta longa, as primeiras palavras chegam após cerca de 0,8 s, e sobram 0,2 s para a verificação se você não quer passar de 1 s." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "holds back 10 tokens"
+es = "retiene 10 tokens"
+pt = "segura 10 tokens"
+[[question.label]]
+kind = "client"
+tone = "bad"
+en = "shown means read"
+es = "lo mostrado ya se leyó"
+pt = "o que apareceu já foi lido"
+[[question]]
+id = "good-question"
+en = { ask = "A colleague lets the app open every answer with \"Good question!\", at once. The first words now come in no time. Is the app faster?", name = "\"Good question!\"", line = "On the dashboard it is the best evening since the launch.", answer = "Only the number is. The first word that helps still comes after 0.4 to 0.6 seconds, because the model has to read the question first. Start the clock when the user presses \"Send\" and stop it at the first word the model wrote for this question, even if your chart then looks worse. To show that something is happening, a small moving dot is enough, and it does not pretend to be an answer." }
+es = { ask = "Un colega hace que la app abra cada respuesta con \"¡Buena pregunta!\", al instante. Las primeras palabras llegan enseguida. ¿Es más rápida la app?", name = "\"¡Buena pregunta!\"", line = "En el panel es la mejor noche desde el lanzamiento.", answer = "Solo lo es el número. La primera palabra útil sigue llegando tras 0,4 a 0,6 segundos, porque el modelo tiene que leer antes la pregunta. Pon el reloj en marcha cuando el usuario pulsa \"Enviar\" y páralo en la primera palabra que el modelo escribió para esa pregunta, aunque tu gráfico se vea peor. Para mostrar que algo ocurre basta un puntito en movimiento, que no finge ser una respuesta." }
+pt = { ask = "Um colega faz o app abrir cada resposta com \"Boa pergunta!\", na hora. As primeiras palavras agora chegam num instante. O app ficou mais rápido?", name = "\"Boa pergunta!\"", line = "No painel, é a melhor noite desde o lançamento.", answer = "Só o número ficou. A primeira palavra útil ainda chega depois de 0,4 a 0,6 segundo, porque o modelo precisa ler a pergunta antes. Ligue o relógio quando o usuário toca em \"Enviar\" e pare na primeira palavra que o modelo escreveu para essa pergunta, mesmo que o seu gráfico pareça pior. Para mostrar que algo acontece basta um pontinho em movimento, que não finge ser uma resposta." }
+[[question.label]]
+kind = "client"
+tone = "good"
+en = "the clock belongs here"
+es = "aquí va el reloj"
+pt = "o relógio fica aqui"
+[[question.label]]
+kind = "infer"
+tone = "note"
+en = "still reads the question"
+es = "aún lee la pregunta"
+pt = "ainda lê a pergunta"

@@ -1,0 +1,34 @@
+[[question]]
+id = "tiny-package"
+en = { ask = "What should your registry do when an author deletes a tiny package that thousands of others are built on?", name = "Eleven lines at the bottom", line = "The author wrote it, and the author may press \"Delete\".", answer = "Hide the package and go on serving it: a search no longer shows it, but every build that asks for it by name still gets its versions and its tarball. Otherwise thousands of builds would fail, and their owners did nothing wrong. Delete for real only what nobody depends on, or what does harm, and let a person decide about the harm. Tell authors this rule before their first publish." }
+es = { ask = "¿Qué debe hacer tu registro cuando alguien borra un paquete diminuto que publicó y en el que se apoyan miles de otros?", name = "Once líneas en la base", line = "Lo escribió esa persona, y esa persona puede pulsar \"Borrar\".", answer = "Esconderlo y seguir sirviéndolo: una búsqueda ya no lo muestra, pero toda compilación que lo pide por su nombre aún recibe sus versiones y su tarball. Si no, miles de compilaciones fallarían, y sus dueños no hicieron nada malo. Borra de verdad solo lo que nadie necesita o lo que hace daño, y que del daño decida una persona. Cuenta esta regla a los autores antes de que publiquen por primera vez." }
+pt = { ask = "O que o seu registro deve fazer quando alguém apaga um pacote minúsculo que publicou e do qual milhares de outros dependem?", name = "Onze linhas na base", line = "Foi essa pessoa que escreveu, e ela pode apertar \"Apagar\".", answer = "Esconder o pacote e continuar a servi-lo: uma busca não o mostra mais, mas todo build que o pede pelo nome ainda recebe as versões e o tarball. Senão milhares de builds falhariam, e os donos deles não fizeram nada de errado. Apague de verdade só o que ninguém usa ou o que faz mal, e deixe uma pessoa decidir sobre o mal. Conte essa regra aos autores antes da primeira publicação." }
+[[question.label]]
+kind = "object"
+tone = "good"
+en = "keeps the tarball"
+es = "conserva el tarball"
+pt = "guarda o tarball"
+[[question.label]]
+kind = "sql"
+tone = "note"
+en = "marked as hidden"
+es = "marcado como oculto"
+pt = "marcado como oculto"
+[[question]]
+id = "thief-publishes"
+en = { ask = "A thief has the password of a famous author and publishes a new version of their package. How fast is your registry now?", name = "A thief publishes", line = "The login is right, the package is real, and only the code is bad.", answer = "As fast as for any good release: within seconds the bad version is the newest one. Your most popular package is looked up over 100 times a second, so ten minutes make some 76,000 lookups. Ask for a second yes on the author's phone before a version goes out. A build server that publishes at night has no phone: give it a key of its own, good for one package only." }
+es = { ask = "Alguien roba la contraseña de una autora famosa y publica una versión nueva de su paquete. ¿Qué rapidez tiene ahora tu registro?", name = "Publica quien no debe", line = "El inicio de sesión es correcto, el paquete es real y solo el código es malo.", answer = "La misma que con una versión buena: en segundos, la mala es la más nueva. Tu paquete más popular se consulta más de 100 veces por segundo, así que diez minutos son unas 76.000 consultas. Pide un segundo sí en el teléfono de la autora antes de que salga una versión. Un servidor que publica de noche no tiene teléfono: dale una clave propia, válida para un solo paquete." }
+pt = { ask = "Alguém rouba a senha de uma autora famosa e publica uma versão nova do pacote dela. Qual é a rapidez do seu registro agora?", name = "Quem publica não é a autora", line = "O login está certo, o pacote é real, e só o código é ruim.", answer = "A mesma de uma versão boa: em segundos, a ruim é a mais nova. O seu pacote mais popular é consultado mais de 100 vezes por segundo, então dez minutos são umas 76.000 consultas. Peça um segundo sim no celular da autora antes de uma versão sair. Um servidor que publica à noite não tem celular: dê a ele uma chave própria, válida para um só pacote." }
+[[question.label]]
+id = "pub"
+tone = "good"
+en = "waits for a second yes"
+es = "espera un segundo sí"
+pt = "espera um segundo sim"
+[[question.label]]
+kind = "cache"
+tone = "note"
+en = "new to all in seconds"
+es = "nuevo en segundos"
+pt = "novo em segundos"

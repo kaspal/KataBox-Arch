@@ -1,0 +1,34 @@
+[[question]]
+id = "same-therapist"
+en = { ask = "A therapist's patients follow the therapist, who follows them back. Which people does your app suggest to each of them?", name = "People you may know", line = "Every follow in this story was made by choice.", answer = "The other patients, and now they can guess what they have in common. Give members a switch, \"do not suggest people through me\", and leave out everyone who has set it when the graph walks from the first step to the second. Turn it on from the start for members who hide the list of people they follow. You lose some good suggestions, and members who never look at the settings stay exposed." }
+es = { ask = "Los pacientes de una terapeuta la siguen, y ella los sigue a ellos. ¿A qué personas sugiere tu app a cada uno?", name = "Personas que quizá conozcas", line = "Cada seguimiento de esta historia se hizo por voluntad propia.", answer = "A los demás pacientes, y ahora pueden adivinar qué tienen en común. Ofrece un ajuste, \"no sugerir personas a través de mí\", y deja fuera a quien lo tenga cuando el grafo pase del primer paso al segundo. Actívalo desde el principio para quien esconde la lista de personas que sigue. Pierdes algunas sugerencias buenas, y quien nunca mira los ajustes sigue expuesto." }
+pt = { ask = "Os pacientes de uma terapeuta a seguem, e ela os segue de volta. Quais pessoas o seu app sugere a cada um deles?", name = "Pessoas que talvez você conheça", line = "Cada seguir desta história foi feito por escolha própria.", answer = "Os outros pacientes, e agora eles podem adivinhar o que têm em comum. Ofereça um ajuste, \"não sugerir pessoas por meio de mim\", e deixe de fora quem o ligou quando o grafo vai do primeiro passo para o segundo. Ligue-o desde o início para quem esconde a lista de pessoas que segue. Você perde algumas boas sugestões, e quem nunca olha os ajustes continua exposto." }
+[[question.label]]
+kind = "graph"
+tone = "bad"
+en = "walks through anybody"
+es = "pasa por cualquiera"
+pt = "passa por qualquer um"
+[[question.label]]
+kind = "app"
+tone = "note"
+en = "leaves out who said no"
+es = "excluye a quien dijo no"
+pt = "exclui quem disse não"
+[[question]]
+id = "six-missing"
+en = { ask = "A profile says \"1,204 followers\", but the list shows 1,198. Where are the other six?", name = "1,204 or 1,198?", line = "The number and the list are both made from the same follows.", answer = "Perhaps they closed their accounts: the list leaves them out, and nobody lowered the number. When an account is closed, go through the 60 or so people it follows, remove each follow and lower the count in the same step, then write the new profile to the cache. Do this in the background, a few accounts at a time. Until it is done, the number stays a little too high, and that hurts nobody." }
+es = { ask = "Un perfil dice \"1.204 seguidores\", pero la lista muestra 1.198. ¿Dónde están los otros seis?", name = "¿1.204 o 1.198?", line = "El número y la lista salen de los mismos seguimientos.", answer = "Quizá cerraron su cuenta: la lista los deja fuera, y nadie bajó el número. Cuando se cierre una cuenta, recorre las 60 personas, más o menos, a las que sigue, quita cada seguimiento y baja el contador en el mismo paso, y luego escribe el perfil nuevo en la caché. Hazlo en segundo plano, unas pocas cuentas a la vez. Hasta que acabe, el número queda un poco alto, y eso no hace daño a nadie." }
+pt = { ask = "Um perfil diz \"1.204 seguidores\", mas a lista mostra 1.198. Onde estão os outros seis?", name = "1.204 ou 1.198?", line = "O número e a lista vêm dos mesmos registros de quem segue quem.", answer = "Talvez tenham encerrado a conta: a lista os deixa de fora, e ninguém baixou o número. Quando uma conta é encerrada, percorra as cerca de 60 pessoas que ela segue, remova cada ligação e baixe o contador no mesmo passo, e depois grave o perfil novo no cache. Faça isso em segundo plano, poucas contas por vez. Até terminar, o número fica um pouco alto, e isso não faz mal a ninguém." }
+[[question.label]]
+kind = "graph"
+tone = "good"
+en = "follow and count together"
+es = "seguimiento y contador"
+pt = "ligação e contador juntos"
+[[question.label]]
+kind = "cache"
+tone = "note"
+en = "gets the new count"
+es = "recibe el número nuevo"
+pt = "recebe o número novo"

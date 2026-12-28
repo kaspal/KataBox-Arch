@@ -1,0 +1,34 @@
+[[question]]
+id = "two-times-eighty"
+en = { ask = "An account holds 100, and two transfers of 80 arrive together. Which of your two databases may say yes?", name = "Two times 80 out of 100", line = "Ask for the balance twice in that moment, and you hear \"100\" twice.", answer = "Only the ledger's. The balances follow a moment later, so both transfers would see 100 there, and 160 would leave the account. Keep the amount that is free to spend in the ledger's database, and lower it in the same commit that writes the transfer, only if enough is left. Transfers from one account then wait for each other: at about 5 ms a commit, a very busy account gets no more than 200 a second." }
+es = { ask = "Una cuenta tiene 100 y llegan a la vez dos transferencias de 80. ¿Cuál de tus dos bases de datos puede decir que sí?", name = "Dos veces 80 de 100", line = "Pregunta dos veces por el saldo en ese momento y oirás dos veces \"100\".", answer = "Solo la del libro mayor. Los saldos llegan un momento después, así que allí las dos verían 100, y de la cuenta saldrían 160. Guarda el importe disponible en la base de datos del libro mayor, y réstalo en el mismo commit que escribe la transferencia, solo si alcanza. Las transferencias de una misma cuenta se esperan entonces unas a otras: a unos 5 ms por commit, una cuenta muy activa no pasa de 200 por segundo." }
+pt = { ask = "Uma conta tem 100, e duas transferências de 80 chegam juntas. Qual dos seus dois bancos de dados pode dizer sim?", name = "Duas vezes 80 de 100", line = "Pergunte duas vezes pelo saldo nesse momento, e você ouve \"100\" duas vezes.", answer = "Só o do livro-razão. Os saldos vêm um momento depois, então ali as duas veriam 100, e sairiam 160 da conta. Guarde o valor disponível no banco de dados do livro-razão, e diminua-o no mesmo commit que grava a transferência, só se houver o bastante. As transferências de uma mesma conta passam a esperar umas pelas outras: a uns 5 ms por commit, uma conta muito ativa não passa de 200 por segundo." }
+[[question.label]]
+kind = "sql"
+tone = "good"
+en = "yes only if 80 is left"
+es = "sí solo si quedan 80"
+pt = "sim só se restam 80"
+[[question.label]]
+kind = "nosql"
+tone = "bad"
+en = "a moment behind"
+es = "va un momento por detrás"
+pt = "está um momento atrás"
+[[question]]
+id = "one-wrong-digit"
+en = { ask = "How do you get the money back when a customer types one digit of a phone number wrong and sends 500 to a stranger?", name = "One wrong digit", line = "For the ledger this is a perfect transfer: committed, copied and counted.", answer = "Perhaps never: the stranger did nothing wrong and may have spent it already. So stop the mistake before it happens: when the customer has typed the number, show whose account it is, in a short form such as \"Maria G.\", and ask for a yes. That screen also tells a curious person who is behind a number, so limit how many numbers one customer can look up in a day." }
+es = { ask = "¿Cómo recuperas el dinero si un cliente se equivoca en una cifra del teléfono y envía 500 a un desconocido?", name = "Una cifra equivocada", line = "Para el libro mayor es una transferencia perfecta: confirmada, copiada y contada.", answer = "Quizá nunca: el desconocido no hizo nada malo y puede que ya lo haya gastado. Así que frena el error antes de que ocurra: cuando el cliente haya escrito el número, muestra de quién es la cuenta, en forma corta, como \"María G.\", y pide un sí. Esa pantalla también dice a un curioso quién está detrás de un número, así que limita cuántos números puede consultar un cliente al día." }
+pt = { ask = "Como você recupera o dinheiro quando um cliente erra um dígito do telefone e manda 500 para um desconhecido?", name = "Um dígito errado", line = "Para o livro-razão é uma transferência perfeita: confirmada, copiada e contada.", answer = "Talvez nunca: o desconhecido não fez nada de errado e pode já ter gastado. Então pare o erro antes que ele aconteça: quando o cliente tiver digitado o número, mostre de quem é a conta, em forma curta, como \"Maria G.\", e peça um sim. Essa tela também conta a um curioso quem está por trás de um número, então limite quantos números um cliente pode consultar por dia." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "shows the name first"
+es = "muestra antes el nombre"
+pt = "mostra antes o nome"
+[[question.label]]
+kind = "client"
+tone = "note"
+en = "one digit is enough"
+es = "basta una cifra"
+pt = "basta um dígito"
