@@ -1,0 +1,34 @@
+[[question]]
+id = "number-1000001"
+en = { ask = "What should your service hand to the model for somebody who signed up ten seconds ago?", name = "User number 1,000,001", line = "The model expects a row of numbers for each user, whoever it is.", answer = "A row that says \"new user\", and not just zeros. \"0 purchases\" and \"0 days since the last visit\" also fit an old customer who came today and bought nothing, and the model would judge the two alike. Add a field that says whether there is any history, and train the model with new users whose rows look the same. Its guess is still weak for them, so let the model servers use a simple rule until a few events have come in." }
+es = { ask = "¿Qué debería entregar tu servicio al modelo para alguien que se registró hace diez segundos?", name = "La persona 1.000.001", line = "El modelo espera una fila de números por cada persona, sea quien sea.", answer = "Una fila que diga \"persona nueva\", y no solo ceros. Un cliente de años que vino hoy y no compró nada también tiene \"0 compras\" y \"0 días desde la última visita\", y el modelo juzgaría igual a los dos. Añade un campo que diga si hay historial, y entrena el modelo con personas nuevas cuyas filas sean iguales. Con ellas aún acierta poco, así que usa una regla sencilla en los servidores del modelo hasta que lleguen unos eventos." }
+pt = { ask = "O que o seu serviço deveria entregar ao modelo para alguém que se cadastrou há dez segundos?", name = "A pessoa 1.000.001", line = "O modelo espera uma linha de números por pessoa, seja quem for.", answer = "Uma linha que diga \"pessoa nova\", e não só zeros. Um cliente de anos que veio hoje e não comprou nada também tem \"0 compras\" e \"0 dias desde a última visita\", e o modelo julgaria os dois do mesmo jeito. Acrescente um campo que diga se há histórico, e treine o modelo com pessoas novas cujas linhas sejam iguais. Com elas ele ainda acerta pouco, então use uma regra simples nos servidores do modelo até chegarem alguns eventos." }
+[[question.label]]
+kind = "nosql"
+tone = "note"
+en = "has no row yet"
+es = "aún no tiene fila"
+pt = "ainda não tem linha"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "says: new user"
+es = "dice: persona nueva"
+pt = "diz: pessoa nova"
+[[question]]
+id = "five-this-week"
+en = { ask = "What does \"purchases this week\" say today about a user who bought five things and then stayed away for a month?", name = "Five purchases this week", line = "All five events were processed within moments.", answer = "Still five, because the stream job changes a row when an event arrives, and for this user none has. Save things that stay true instead: how many purchases on which day, and the time of the last visit. The app server then works out the finished number whenever a prediction asks for it. Training has to use the same rule, or the model learns one meaning and is asked with another." }
+es = { ask = "¿Qué dice hoy el dato \"compras de esta semana\" sobre alguien que compró cinco cosas y luego no volvió en un mes?", name = "Cinco compras esta semana", line = "Los cinco eventos se procesaron en unos instantes.", answer = "Sigue diciendo cinco, porque el trabajo de streaming cambia una fila cuando llega un evento, y de esta persona no ha llegado ninguno. Guarda cosas que no caducan: cuántas compras hubo en qué día y la hora de la última visita. El servidor calcula entonces el número final cada vez que lo pide una predicción. El entrenamiento debe usar la misma regla, o el modelo aprende un significado y recibe otro." }
+pt = { ask = "O que o dado \"compras desta semana\" diz hoje sobre alguém que comprou cinco coisas e depois sumiu por um mês?", name = "Cinco compras nesta semana", line = "Os cinco eventos foram processados em instantes.", answer = "Continua dizendo cinco, porque a tarefa de streaming muda uma linha quando chega um evento, e desta pessoa não chegou nenhum. Guarde coisas que não vencem: quantas compras houve em qual dia e a hora da última visita. O servidor então calcula o número final cada vez que uma previsão pede. O treino precisa usar a mesma regra, ou o modelo aprende um significado e recebe outro." }
+[[question.label]]
+kind = "streamproc"
+tone = "bad"
+en = "no event, no change"
+es = "sin evento, no cambia"
+pt = "sem evento, não muda"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "works it out when asked"
+es = "lo calcula al pedirlo"
+pt = "calcula na hora do pedido"

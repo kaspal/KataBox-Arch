@@ -1,0 +1,34 @@
+[[question]]
+id = "twice-the-partitions"
+en = { ask = "You double the partitions of the log while events keep coming in. What can go wrong for one single account?", name = "Twice as many partitions", line = "Inside each partition, the log still keeps perfect order.", answer = "Two of its events can be applied in the wrong order: the account's id and the number of partitions decide where an event goes, so doubling moves about half of the accounts. A new event may then overtake an older one that still waits in the old partition. Stop taking events, let the consumers empty the log, then double and go on. The account services have to wait and send again, so choose a quiet hour." }
+es = { ask = "Duplicas las particiones del log mientras siguen llegando eventos. ¿Qué puede salir mal para una sola cuenta?", name = "El doble de particiones", line = "Dentro de cada partición, el log sigue guardando un orden perfecto.", answer = "Dos de sus eventos pueden aplicarse en el orden equivocado: el id de la cuenta y el número de particiones deciden adónde va un evento, así que duplicar mueve cerca de la mitad de las cuentas. Uno nuevo puede adelantar a otro que aún espera en la partición vieja. Deja de aceptar eventos, espera a que se vacíe el log, duplica y sigue. Los servicios tendrán que esperar y reenviar, así que elige una hora tranquila." }
+pt = { ask = "Você dobra as partições do log enquanto os eventos continuam chegando. O que pode dar errado para uma única conta?", name = "O dobro de partições", line = "Dentro de cada partição, o log continua mantendo a ordem perfeita.", answer = "Dois eventos dela podem ser aplicados na ordem errada: o id da conta e o número de partições decidem para onde vai um evento, então dobrar muda de lugar cerca de metade das contas. Um evento novo pode passar na frente de outro que ainda espera na partição antiga. Pare de aceitar eventos, espere o log esvaziar, dobre e siga. Os serviços terão de esperar e reenviar, então escolha uma hora calma." }
+[[question.label]]
+kind = "stream"
+tone = "bad"
+en = "half the accounts move"
+es = "la mitad cambia de sitio"
+pt = "metade das contas muda"
+[[question.label]]
+kind = "worker"
+tone = "good"
+en = "empties the log first"
+es = "antes vacía el log"
+pt = "antes esvazia o log"
+[[question]]
+id = "without-an-amount"
+en = { ask = "The ledger refuses an event because its amount is missing. May your consumer skip it and take the next one?", name = "An event without an amount", line = "Behind it, in the same partition, wait the events of thousands of accounts.", answer = "For the other accounts yes, for this one no, because its next events build on the missing one. Put the bad event in a table in the ledger database and mark the account as stopped: its later events go into the same table, and all the others are applied as usual. Once the event is repaired, apply the waiting ones in order and remove the mark. Until then this customer sees an old balance, so wake somebody." }
+es = { ask = "El libro de cuentas rechaza un evento porque le falta el importe. ¿Puede tu consumidor saltárselo y tomar el siguiente?", name = "Un evento sin importe", line = "Detrás, en la misma partición, esperan los eventos de miles de cuentas.", answer = "Para las otras cuentas sí, para esta no, porque sus próximos eventos se apoyan en el que falta. Pon el evento malo en una tabla de la base de datos y marca la cuenta como parada: todo lo que llegue después para ella va a la misma tabla, y el resto se aplica como siempre. Una vez reparado, aplica en orden los que esperan y quita la marca. Hasta entonces este cliente ve un saldo viejo, así que avisa a alguien." }
+pt = { ask = "O livro de contas recusa um evento porque falta o valor. O seu consumidor pode pular esse evento e pegar o próximo?", name = "Um evento sem valor", line = "Atrás dele, na mesma partição, esperam os eventos de milhares de contas.", answer = "Para as outras contas sim, para esta não, porque os próximos eventos dela se apoiam no que falta. Ponha o evento ruim em uma tabela do banco de dados e marque a conta como parada: tudo o que chegar depois para ela vai para a mesma tabela, e o resto é aplicado como sempre. Com o evento consertado, aplique em ordem os que esperam e tire a marca. Até lá este cliente vê um saldo antigo, então avise alguém." }
+[[question.label]]
+kind = "sql"
+tone = "good"
+en = "knows the stopped account"
+es = "sabe qué cuenta paró"
+pt = "sabe qual conta parou"
+[[question.label]]
+kind = "worker"
+tone = "note"
+en = "goes on with the others"
+es = "sigue con las demás"
+pt = "segue com as outras"

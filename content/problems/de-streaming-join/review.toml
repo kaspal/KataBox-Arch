@@ -1,0 +1,28 @@
+[[question]]
+id = "thirty-and-fifty"
+en = { ask = "An order costs $80. The customer pays $30 with a gift card and $50 with a bank card. When does your join call the order paid?", name = "Thirty and fifty", line = "Both payments carry the right order id, and both arrive in time.", answer = "Too early, after the first payment: a join by order id finds a pair and never looks at the amount. Keep the sum of the payments next to the order, count each payment id once, and pass the order on when the sum reaches the total. If the second payment never comes, the order goes to manual review with $50 still open. A person then has to decide what happens to the gift card." }
+es = { ask = "Un pedido cuesta 80 $. El cliente paga 30 con una tarjeta de regalo y 50 con su tarjeta del banco. ¿Cuándo lo da tu join por pagado?", name = "Treinta y cincuenta", line = "Los dos pagos llevan el id correcto del pedido y llegan a tiempo.", answer = "Demasiado pronto, tras el primer pago: un join por id de pedido encuentra una pareja y no mira el importe. Guarda la suma de los pagos junto al pedido, cuenta cada id de pago una sola vez y deja pasar el pedido cuando la suma llegue al total. Si el segundo pago no llega nunca, el pedido va a revisión manual con 50 $ pendientes. Una persona decide entonces qué pasa con la tarjeta de regalo." }
+pt = { ask = "Um pedido custa US$ 80. O cliente paga 30 com um vale-presente e 50 com o cartão do banco. Quando o seu join o considera pago?", name = "Trinta e cinquenta", line = "Os dois pagamentos têm o id certo do pedido e chegam a tempo.", answer = "Cedo demais, depois do primeiro pagamento: um join por id de pedido acha um par e não olha o valor. Guarde a soma dos pagamentos junto do pedido, conte cada id de pagamento uma só vez e deixe o pedido seguir quando a soma chegar ao total. Se o segundo pagamento nunca vier, o pedido vai para a revisão manual com US$ 50 em aberto. Uma pessoa decide então o que acontece com o vale-presente." }
+[[question.label]]
+kind = "streamproc"
+tone = "bad"
+en = "30 of 80 passes as paid"
+es = "30 de 80 pasa por pagado"
+pt = "30 de 80 passa por pago"
+[[question]]
+id = "says-who"
+en = { ask = "How does your pipeline know that the message \"order 4711 is paid\" really comes from the payment provider?", name = "A message that says \"paid\"", line = "The providers send their messages over the internet, to an address of yours.", answer = "By a signature, and it has to be checked before the message enters the stream. Without that, anybody who finds the address can report their own order as paid, and the warehouse packs it. The provider signs each message with a secret key that you share, and the app server refuses a message whose signature is wrong. You then look after one key per provider, and must be able to change it without a break." }
+es = { ask = "¿Cómo sabe tu sistema que el mensaje \"el pedido 4711 está pagado\" viene de verdad del proveedor de pagos?", name = "Un mensaje que dice \"pagado\"", line = "Los proveedores envían sus mensajes por internet a una dirección tuya.", answer = "Por una firma, que hay que comprobar antes de que el mensaje entre en el stream. Sin ella, cualquiera que encuentre la dirección puede dar por pagado su propio pedido, y el almacén lo prepara. El proveedor firma cada mensaje con una clave secreta que solo comparte contigo, y el servidor rechaza los que llevan mala firma. A cambio cuidas una clave por proveedor, y debes poder cambiarla sin cortes." }
+pt = { ask = "Como o seu sistema sabe que a mensagem \"o pedido 4711 está pago\" vem mesmo do provedor de pagamentos?", name = "Uma mensagem que diz \"pago\"", line = "Os provedores enviam as mensagens pela internet para um endereço seu.", answer = "Por uma assinatura, que precisa ser conferida antes de a mensagem entrar no stream. Sem ela, quem achar o endereço pode dar o próprio pedido como pago, e o armazém o prepara. O provedor assina cada mensagem com uma chave secreta que vocês dois têm, e o servidor recusa as que têm assinatura errada. Em troca você cuida de uma chave por provedor, e precisa poder trocá-la sem parar nada." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "checks the signature"
+es = "comprueba la firma"
+pt = "confere a assinatura"
+[[question.label]]
+kind = "streamproc"
+tone = "note"
+en = "believes what it reads"
+es = "se cree lo que lee"
+pt = "acredita no que lê"

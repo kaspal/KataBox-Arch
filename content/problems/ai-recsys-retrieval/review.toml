@@ -1,0 +1,34 @@
+[[question]]
+id = "never-shown"
+en = { ask = "How does an item that the strip has never shown get in, if the classifier learns from the shoppers' clicks?", name = "The item nobody was shown", line = "In the click table, an item nobody saw looks the same as an item nobody liked.", answer = "It hardly ever does: without clicks the model ranks it low, and so it gets no clicks. Keep one place in the strip for an item picked by chance from the 50 candidates, and mark that place in the click data. Let the app server pick for each view, after it has the finished list, or everybody would see the same pick for minutes. The price is one place that sells a little less." }
+es = { ask = "¿Cómo entra en la tira un artículo que nunca se mostró, si el clasificador aprende de los clics de la gente?", name = "El artículo que nadie vio", line = "En la tabla de clics, un artículo que nadie vio es igual que uno que no gustó a nadie.", answer = "Casi nunca entra: sin clics el modelo lo pone abajo, y así tampoco recibe clics. Reserva un hueco de la tira para un artículo elegido al azar entre los 50 candidatos y marca ese hueco en los datos de clics. Que el servidor elija en cada visita, cuando ya tiene la lista hecha, o todos verían el mismo durante minutos. El precio es un hueco que vende algo menos." }
+pt = { ask = "Como entra na faixa um item que nunca foi mostrado, se o classificador aprende com os cliques das pessoas?", name = "O item que ninguém viu", line = "Na tabela de cliques, um item que ninguém viu é igual a um de que ninguém gostou.", answer = "Quase nunca entra: sem cliques o modelo o põe embaixo, e assim ele também não recebe cliques. Reserve um lugar da faixa para um item sorteado entre os 50 candidatos e marque esse lugar nos dados de cliques. Faça o servidor sortear a cada visita, quando já tem a lista pronta, ou todos veriam o mesmo por minutos. O preço é um lugar que vende um pouco menos." }
+[[question.label]]
+kind = "infer"
+tone = "bad"
+en = "learns from its own picks"
+es = "aprende de lo que elige"
+pt = "aprende com o que escolhe"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "one place by chance"
+es = "un hueco al azar"
+pt = "um lugar por sorteio"
+[[question]]
+id = "eight-colours"
+en = { ask = "What fills the strip under a blue T-shirt that your shop also sells in seven other colours?", name = "One shirt in eight colours", line = "The search was asked for the nearest items, and it does find them.", answer = "The same T-shirt, seven times over: nothing in the catalogue is closer to it. Save one product number with all its colours, and let the app server keep only one item of each number before the re-ranking. Some lists then get too short, so ask the search for 100 neighbours instead of 50. That makes each search about 1.4 times as slow here, and a sale may need another shard." }
+es = { ask = "¿Qué llena la tira debajo de una camiseta azul que tu tienda también vende en otros siete colores?", name = "Una camiseta en ocho colores", line = "A la búsqueda se le pidieron los artículos más cercanos, y los encuentra.", answer = "La misma camiseta, siete veces: nada en el catálogo está más cerca. Guarda un mismo número de producto en todos sus colores, y que el servidor deje solo un artículo por número antes de reordenar. Algunas listas quedarán cortas, así que pide a la búsqueda 100 vecinos en vez de 50. Aquí eso hace cada búsqueda unas 1,4 veces más lenta, y unas rebajas pueden necesitar otro shard." }
+pt = { ask = "O que enche a faixa embaixo de uma camiseta azul que a sua loja também vende em outras sete cores?", name = "Uma camiseta em oito cores", line = "Pediram à busca os itens mais próximos, e ela os encontra.", answer = "A mesma camiseta, sete vezes: nada no catálogo está mais perto dela. Guarde um mesmo número de produto em todas as cores, e faça o servidor deixar só um item por número antes de reordenar. Algumas listas vão ficar curtas, então peça à busca 100 vizinhos em vez de 50. Aqui isso deixa cada busca cerca de 1,4 vez mais lenta, e uma liquidação pode precisar de outro shard." }
+[[question.label]]
+kind = "vector"
+tone = "bad"
+en = "finds the other colours"
+es = "halla los otros colores"
+pt = "acha as outras cores"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "keeps one per product"
+es = "deja uno por producto"
+pt = "deixa um por produto"

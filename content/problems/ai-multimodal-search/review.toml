@@ -1,0 +1,34 @@
+[[question]]
+id = "cat-in-the-armchair"
+en = { ask = "A shopper uploads a photo of a green armchair with a cat asleep on it. What does your service search for?", name = "A cat in the armchair", line = "The shopper did not type a single word about what they meant.", answer = "For everything in the photo at once: the chair, the cat and the lamp behind them, mixed into one vector. Let the shopper draw a frame around the thing they mean, and send only that part. It costs one more tap, so suggest a frame that most people can simply accept. A smaller piece of photo is also less work for both models." }
+es = { ask = "Alguien sube la foto de un sillón verde con un gato dormido encima. ¿Qué busca tu servicio?", name = "Un gato en el sillón", line = "Esa persona no ha escrito ni una palabra sobre lo que quería.", answer = "Todo lo que hay en la foto a la vez: el sillón, el gato y la lámpara de detrás, mezclados en un solo vector. Deja que la persona marque con un recuadro lo que le interesa y envía solo esa parte. Cuesta un toque más, así que propón un recuadro que casi todos puedan aceptar. Un trozo de foto más pequeño también da menos trabajo a los dos modelos." }
+pt = { ask = "Alguém envia a foto de uma poltrona verde com um gato dormindo em cima. O que o seu serviço procura?", name = "Um gato na poltrona", line = "Essa pessoa não escreveu uma palavra sobre o que queria.", answer = "Tudo o que há na foto ao mesmo tempo: a poltrona, o gato e a luminária atrás deles, misturados em um só vetor. Deixe a pessoa marcar com um quadro o que interessa e envie só essa parte. Custa um toque a mais, então sugira um quadro que quase todos possam aceitar. Um pedaço menor da foto também dá menos trabalho aos dois modelos." }
+[[question.label]]
+id = "encoder"
+tone = "bad"
+en = "mixes chair and cat"
+es = "mezcla sillón y gato"
+pt = "mistura poltrona e gato"
+[[question.label]]
+kind = "client"
+tone = "good"
+en = "a frame around the chair"
+es = "un recuadro en el sillón"
+pt = "um quadro na poltrona"
+[[question]]
+id = "nobody-sells-it"
+en = { ask = "How many results does a shopper get who looks for a spare part that nobody on your marketplace sells?", name = "A part that nobody sells", line = "It belongs to a radio from 1962, and the shopper describes it very well.", answer = "One hundred, the same as everybody: the search returns the nearest listings, however far away they are. The re-ranker's score can show that none of them fits. Below a limit, say so and offer to write when such a part is listed. Try the limit on real searches first, one for words and one for photos, because a strict limit also hides good finds." }
+es = { ask = "¿Cuántos resultados recibe alguien que busca un repuesto que nadie vende en tu mercado?", name = "Un repuesto que nadie vende", line = "Es para una radio de 1962, y la persona lo describe muy bien.", answer = "Cien, como todo el mundo: la búsqueda devuelve los anuncios más cercanos, por lejos que estén. La puntuación del modelo que reordena puede mostrar que ninguno sirve. Por debajo de un límite, dilo y ofrece avisar cuando alguien lo ponga a la venta. Prueba antes el límite con búsquedas reales, uno para palabras y otro para fotos, porque un límite estricto también esconde buenos hallazgos." }
+pt = { ask = "Quantos resultados recebe alguém que procura uma peça que ninguém vende no seu mercado?", name = "Uma peça que ninguém vende", line = "É para um rádio de 1962, e a pessoa a descreve muito bem.", answer = "Cem, como todo mundo: a busca devolve os anúncios mais próximos, por mais longe que estejam. A nota do modelo que reordena pode mostrar que nenhum serve. Abaixo de um limite, diga isso e ofereça avisar quando alguém anunciar a peça. Teste antes o limite com buscas reais, um para palavras e outro para fotos, porque um limite rígido também esconde bons achados." }
+[[question.label]]
+id = "index"
+tone = "bad"
+en = "always finds 100"
+es = "siempre encuentra 100"
+pt = "sempre acha 100"
+[[question.label]]
+id = "ranker"
+tone = "good"
+en = "its score shows a bad fit"
+es = "la nota dice si encaja"
+pt = "a nota mostra se combina"

@@ -1,0 +1,28 @@
+[[question]]
+id = "everybodys-shortcut"
+en = { ask = "The main road is jammed, and your app sends every driver through the same small street. What do the last of them find there?", name = "Everybody's shortcut", line = "For each driver alone, it was the fastest way.", answer = "The next jam, and your app has made it. Even if only one route in a thousand leads into that street, up to 72 more cars a minute turn into it, far more than it can take, and the traffic feed only notices when they are already slow. Count the drivers you have just sent into each road, in one place for all your servers, and add them to its travel time. Some drivers then get a way that is a little slower than the best one." }
+es = { ask = "La avenida está atascada, y tu app manda a todos por la misma calle pequeña. ¿Qué encuentran allí los últimos?", name = "El atajo de todos", line = "Para cada persona por separado, era el camino más rápido.", answer = "El siguiente atasco, y lo ha creado tu app. Aunque solo una de cada mil rutas pase por esa calle, entran hasta 72 coches más por minuto, muchos más de los que caben, y los datos de tráfico solo lo notan cuando ya van lentos. Cuenta a cuántos acabas de enviar por cada calle, en un solo sitio para todos tus servidores, y súmalo a su tiempo de viaje. Algunos recibirán un camino un poco más lento que el mejor." }
+pt = { ask = "A avenida está parada, e o seu app manda todos pela mesma rua pequena. O que os últimos encontram lá?", name = "O atalho de todo mundo", line = "Para cada pessoa sozinha, era o caminho mais rápido.", answer = "O próximo engarrafamento, e foi o seu app que o criou. Mesmo que só uma em cada mil rotas passe por essa rua, entram até 72 carros a mais por minuto, muito mais do que cabe nela, e os dados de trânsito só percebem quando eles já estão lentos. Conte quantos você acabou de mandar para cada rua, em um só lugar para todos os seus servidores, e some isso ao tempo de viagem dela. Alguns vão receber um caminho um pouco mais lento que o melhor." }
+[[question.label]]
+kind = "app"
+tone = "bad"
+en = "same way for everybody"
+es = "a todos, el mismo camino"
+pt = "o mesmo caminho a todos"
+[[question.label]]
+kind = "graph"
+tone = "note"
+en = "knows roads, not crowds"
+es = "ve calles, no multitudes"
+pt = "conhece ruas, não filas"
+[[question]]
+id = "five-in-the-next-city"
+en = { ask = "Which traffic belongs in the arrival time of a four-hour drive that starts at two and passes a big city at five?", name = "Five o'clock in the next city", line = "At two, the live feed shows that city's ring road almost empty.", answer = "The traffic of five o'clock, which nobody can see yet at two. Use the live feed for the roads the driver reaches soon, and for the later ones the typical speed at the hour when the driver gets there, in that city's local time. You already keep typical speeds for a day without the feed. They know nothing about a crash at four, so work out the time again on the way." }
+es = { ask = "¿Qué tráfico cuenta para la hora de llegada de un viaje de cuatro horas que empieza a las dos y pasa por una gran ciudad a las cinco?", name = "Las cinco en la otra ciudad", line = "A las dos, los datos en vivo muestran casi vacía la circunvalación de esa ciudad.", answer = "El de las cinco, que a las dos nadie puede ver todavía. Usa los datos en vivo para las calles que vienen pronto, y para las de más tarde la velocidad típica de la hora en que se llega a ellas, en la hora local de esa ciudad. Ya guardas velocidades típicas para un día sin datos en vivo. No saben nada de un choque a las cuatro, así que vuelve a calcular durante el viaje." }
+pt = { ask = "Que trânsito conta para a hora de chegada de uma viagem de quatro horas que começa às duas e passa por uma cidade grande às cinco?", name = "Cinco horas na outra cidade", line = "Às duas, os dados ao vivo mostram o anel viário dessa cidade quase vazio.", answer = "O das cinco, que às duas ninguém consegue ver ainda. Use os dados ao vivo para as ruas que vêm logo, e para as de mais tarde a velocidade típica da hora em que se chega a elas, no horário local dessa cidade. Você já guarda velocidades típicas para um dia sem dados ao vivo. Elas não sabem nada de uma batida às quatro, então calcule de novo durante a viagem." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "asks when you get there"
+es = "mira a qué hora llegas"
+pt = "vê a que horas você chega"

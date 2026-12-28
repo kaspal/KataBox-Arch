@@ -1,0 +1,51 @@
+[[question]]
+id = "far-ahead"
+en = { ask = "Your app shows one act far ahead while the vote is still open. What does that do to the votes that are still to come?", name = "Far ahead, and still open", line = "The totals are correct, and any viewer may open them.", answer = "It changes them: some fans of the leader stop bothering, and fans of the second act call their friends. Hold the totals back until the vote has closed. Do that in the Voting API and not only in the app, because a script can read whatever the API sends. The viewers lose a bit of excitement, so the producers of the show have to agree." }
+es = { ask = "Tu app muestra a un artista muy por delante mientras la votación sigue abierta. ¿Qué les hace eso a los votos que faltan?", name = "Muy por delante, y sin cerrar", line = "Los totales son correctos, y cualquiera puede abrirlos.", answer = "Los cambia: parte de los fans del primero ya no se molesta en votar, y los del segundo llaman a sus amigos. No enseñes los totales hasta que se cierre la votación. Hazlo en la API de votos y no solo en la app, porque un script puede leer todo lo que envía la API. El público pierde un poco de emoción, así que tienen que estar de acuerdo quienes producen el programa." }
+pt = { ask = "Seu app mostra um artista muito na frente enquanto a votação ainda está aberta. O que isso faz com os votos que faltam?", name = "Muito na frente, e ainda aberta", line = "Os totais estão certos, e qualquer pessoa pode abri-los.", answer = "Muda esses votos: parte dos fãs do primeiro nem se dá mais ao trabalho, e os do segundo chamam os amigos. Não mostre os totais até a votação fechar. Faça isso na API de votos e não só no app, porque um script consegue ler tudo o que a API envia. O público perde um pouco da emoção, então quem produz o programa precisa concordar." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "no totals before the end"
+es = "sin totales hasta el final"
+pt = "sem totais até o fim"
+[[question.label]]
+kind = "client"
+tone = "note"
+en = "votes by what it sees"
+es = "vota según lo que ve"
+pt = "vota conforme o que vê"
+[[question]]
+id = "reading-out-the-result"
+en = { ask = "What has to be finished, after the vote has closed, before the host may read out who goes home?", name = "Reading out the result", line = "Many viewers voted in the last few seconds.", answer = "The recording of every vote that came in before the end. After a big rush, votes can sit in the queue for almost 20 seconds more, and they count: the Voting API notes when each one reached it, and only that time decides. Tell the host when the queue is empty and no worker still holds a vote. The show needs about half a minute of talk for this, so plan it in." }
+es = { ask = "¿Qué tiene que estar terminado, una vez cerrada la votación, antes de que se lea quién se va a casa?", name = "Leer el resultado", line = "Mucha gente votó en los últimos segundos.", answer = "El registro de cada voto que llegó antes del cierre. Tras una avalancha, los votos pueden pasar casi 20 segundos más en la cola, y cuentan: la API apunta cuándo le llegó cada uno, y solo decide esa hora. Avisa al programa cuando la cola esté vacía y ningún worker tenga un voto a medias. Hace falta más o menos medio minuto de charla, así que prevé ese tiempo." }
+pt = { ask = "O que precisa estar pronto, depois de fechada a votação, antes de alguém ler quem vai para casa?", name = "A leitura do resultado", line = "Muita gente votou nos últimos segundos.", answer = "O registro de cada voto que chegou antes do fim. Depois de uma avalanche, os votos podem ficar quase 20 segundos a mais na fila, e eles contam: a API anota quando cada um chegou a ela, e só essa hora decide. Avise o programa quando a fila estiver vazia e nenhum worker ainda tiver um voto na mão. É preciso cerca de meio minuto de conversa, então planeje esse tempo." }
+[[question.label]]
+kind = "queue"
+tone = "bad"
+en = "votes still inside"
+es = "aún quedan votos dentro"
+pt = "ainda há votos dentro"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "notes the arrival time"
+es = "apunta la hora de llegada"
+pt = "anota a hora de chegada"
+[[question]]
+id = "the-neighbours-vote"
+en = { ask = "Could somebody on your team look up which act their neighbour voted for?", name = "The neighbour's vote", line = "To refuse a second vote, you have to remember who has voted.", answer = "They could, as long as one record holds both the viewer and the act. Save only that this viewer has voted, and in the same transaction add one to a counter of the act. Spread that act over many counters, because a single one would be too busy. The price is real: if some accounts turn out to be fake next week, you cannot take their votes out any more." }
+es = { ask = "¿Podría alguien de tu equipo mirar a qué artista votó la persona que vive al lado?", name = "El voto de al lado", line = "Para rechazar un segundo voto, tienes que recordar quién ha votado.", answer = "Podría, mientras un mismo registro guarde a la persona y al artista. Guarda solo que esa persona ya votó, y en la misma transacción suma uno a un contador del artista. Reparte a cada artista en muchos contadores, porque uno solo tendría demasiado trabajo. El precio es real: si la semana que viene se descubre que unas cuentas eran falsas, ya no puedes quitar sus votos." }
+pt = { ask = "Alguém da sua equipe conseguiria ver em qual artista a pessoa que mora ao lado votou?", name = "O voto de quem mora ao lado", line = "Para recusar um segundo voto, você precisa lembrar quem já votou.", answer = "Conseguiria, enquanto um mesmo registro guardar a pessoa e o artista. Guarde só que essa pessoa já votou, e na mesma transação some um a um contador do artista. Divida cada artista em muitos contadores, porque um só teria trabalho demais. O preço é real: se na semana que vem se descobre que algumas contas eram falsas, você não consegue mais tirar os votos delas." }
+[[question.label]]
+kind = "nosql"
+tone = "bad"
+en = "knows who chose whom"
+es = "sabe quién votó a quién"
+pt = "sabe quem votou em quem"
+[[question.label]]
+kind = "worker"
+tone = "good"
+en = "saves only: has voted"
+es = "anota solo que ya votó"
+pt = "anota que votou, só isso"

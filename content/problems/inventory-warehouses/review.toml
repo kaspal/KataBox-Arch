@@ -1,0 +1,34 @@
+[[question]]
+id = "three-parcels"
+en = { ask = "A customer orders trousers, a shirt and a belt, and each comes from the nearest warehouse that has it. How many parcels is that?", name = "Trousers, a shirt and a belt", line = "Each of the three choices was the best one, and the customer pays for one delivery.", answer = "Up to three, and you pay for sending each of them. First look for one warehouse that has all three: that means reading 15 stock records, three in each of the 5 warehouses. Then reserve the three in one transaction, so that a refusal or a crash leaves nothing half done. The single parcel may come from further away and take longer, so let a customer in a hurry choose." }
+es = { ask = "Alguien pide un pantalón, una camisa y un cinturón, y cada cosa sale del almacén más cercano que la tiene. ¿Cuántos paquetes son?", name = "Pantalón, camisa y cinturón", line = "Cada una de las tres elecciones fue la mejor, y el cliente paga un solo envío.", answer = "Hasta tres, y tú pagas el envío de cada uno. Busca primero un almacén que tenga las tres cosas: son 15 registros de stock que leer, tres en cada uno de los 5 almacenes. Luego reserva las tres en una sola transacción, para que un rechazo o una caída no deje nada a medias. El paquete único puede venir de más lejos y tardar más, así que deja elegir a quien tenga prisa." }
+pt = { ask = "Alguém pede uma calça, uma camisa e um cinto, e cada coisa sai do armazém mais próximo que a tem. Quantos pacotes são?", name = "Calça, camisa e cinto", line = "Cada uma das três escolhas foi a melhor, e o cliente paga uma só entrega.", answer = "Até três, e você paga o envio de cada um. Procure primeiro um armazém que tenha as três coisas: são 15 registros de estoque para ler, três em cada um dos 5 armazéns. Depois reserve as três em uma só transação, para que uma recusa ou uma queda não deixe nada pela metade. O pacote único pode vir de mais longe e demorar mais, então deixe quem tem pressa escolher." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "looks for all three first"
+es = "busca primero las tres"
+pt = "procura as três primeiro"
+[[question.label]]
+kind = "nosql"
+tone = "note"
+en = "15 records to read"
+es = "15 registros que leer"
+pt = "15 registros para ler"
+[[question]]
+id = "only-counting"
+en = { ask = "What does a competitor know after a month if their program opens one of your product pages every minute?", name = "The visitor who only counts", line = "The program never orders anything, and it sees only what every shopper sees.", answer = "How many you sell, hour by hour, and when new stock arrives, because each page gives the exact count away. Show a number only when it is small enough to help a shopper, such as \"only 3 left\", and otherwise just \"in stock\". Do this in the app server, because a number that the page only hides can still be read from the answer. The last few sales stay visible, and that is a fair price." }
+es = { ask = "¿Qué sabe un competidor al cabo de un mes si su programa abre una de tus páginas de producto cada minuto?", name = "La visita que solo cuenta", line = "Nunca compra nada, y solo ve lo que ve cualquier cliente.", answer = "Cuántas unidades vendes, hora a hora, y cuándo llega stock nuevo, porque cada página regala la cuenta exacta. Muestra un número solo cuando es tan pequeño que ayuda al cliente, como \"solo quedan 3\", y si no, di \"disponible\". Hazlo en el servidor, porque un número que la página solo esconde se puede leer en la respuesta. Las últimas ventas siguen a la vista, y es un precio justo." }
+pt = { ask = "O que um concorrente sabe depois de um mês se o programa dele abre uma das suas páginas de produto a cada minuto?", name = "A visita que só conta", line = "Ele nunca compra nada, e só vê o que qualquer cliente vê.", answer = "Quantas unidades você vende, hora a hora, e quando chega estoque novo, porque cada página entrega a conta exata. Mostre um número só quando ele é tão pequeno que ajuda o cliente, como \"só restam 3\", e senão diga \"disponível\". Faça isso no servidor, porque um número que a página apenas esconde pode ser lido na resposta. As últimas vendas continuam à vista, e é um preço justo." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "says only: in stock"
+es = "solo dice: disponible"
+pt = "só diz: disponível"
+[[question.label]]
+kind = "nosql"
+tone = "note"
+en = "keeps the exact count"
+es = "guarda la cuenta exacta"
+pt = "guarda a conta exata"
