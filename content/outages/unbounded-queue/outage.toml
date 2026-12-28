@@ -34,7 +34,7 @@ caption = "From 20 s to 50 s, 500 orders a second arrive. The queue accepts ever
 caption_es = "De los 20 s a los 50 s llegan 500 pedidos por segundo. La cola los acepta todos, y los workers, todavía a 160 por segundo, se retrasan más cada segundo. La avalancha termina, pero el atasco no: los pedidos tardan más de un minuto en procesarse, y sigue sin haber errores que avisen a nadie."
 focus = ["queue", "workers"]
 run = { test = "incident", start_s = 15 }
-callout = { metric = "p95_ms", after = 66400, target = 5000 }
+callout = { metric = "p95_ms", after = 79297.1837, target = 5000 }
 
 [[step]]
 snapshot = "fixed.kbarch"
@@ -44,7 +44,7 @@ caption = "The queue now holds at most 3,000 orders, and the workers sit in an a
 caption_es = "Ahora la cola guarda como máximo 3000 pedidos, y los workers están en un grupo con autoescalado (de 2 a 6 instancias, con el objetivo de estar ocupados al 50 %). El grupo crece en segundos; mientras tanto, la cola llena rechaza al momento alrededor del 4 % de los pedidos en vez de hacerlos esperar a todos. Pocos segundos después de la avalancha, los pedidos vuelven a llegar a tiempo."
 focus = ["queue", "workers"]
 run = { test = "incident", start_s = 15 }
-callout = { metric = "p95_ms", before = 66400, after = 7820, target = 5000 }
+callout = { metric = "p95_ms", before = 79297.1837, after = 7820, target = 5000 }
 
 [scenario.nfr]
 peak_rps = 100

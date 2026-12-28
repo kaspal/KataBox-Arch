@@ -29,11 +29,11 @@ callout = { metric = "p95_ms", after = 275, target = 5000 }
 snapshot = "as_it_was.kbarch"
 title = "The retries pile up"
 title_es = "Los reintentos se acumulan"
-caption = "From the start, 8 malformed messages a second arrive, and each one fails, waits and comes back, every 32 s once the backoff tops out. The tries add up until, after about five and a half minutes, the workers are busy all the time, mostly with messages that will never succeed. The queue grows, and good orders take over 20 s by the end. Counting the orders still waiting when the run ends, the p95 is over a minute."
-caption_es = "Desde el principio llegan 8 mensajes mal formados por segundo, y cada uno falla, espera y vuelve, cada 32 s cuando la espera llega a su máximo. Los intentos se suman hasta que, a los cinco minutos y medio más o menos, los workers están ocupados todo el tiempo, sobre todo con mensajes que nunca saldrán bien. La cola crece, y al final los pedidos buenos tardan más de 20 s. Contando los pedidos que aún esperan cuando termina la ejecución, el p95 pasa del minuto."
+caption = "From the start, 8 malformed messages a second arrive, and each one fails, waits and comes back, every 32 s once the backoff tops out. The tries add up until, after about five and a half minutes, the workers are busy all the time, mostly with messages that will never succeed. The queue grows, and good orders take over 20 s by the end. Counting the orders still waiting when the run ends, the p95 is over five minutes."
+caption_es = "Desde el principio llegan 8 mensajes mal formados por segundo, y cada uno falla, espera y vuelve, cada 32 s cuando la espera llega a su máximo. Los intentos se suman hasta que, a los cinco minutos y medio más o menos, los workers están ocupados todo el tiempo, sobre todo con mensajes que nunca saldrán bien. La cola crece, y al final los pedidos buenos tardan más de 20 s. Contando los pedidos que aún esperan cuando termina la ejecución, el p95 pasa de los cinco minutos."
 focus = ["queue", "workers"]
 run = { test = "incident", start_s = 330 }
-callout = { metric = "p95_ms", after = 66400, target = 5000 }
+callout = { metric = "p95_ms", after = 317153.7031, target = 5000 }
 
 [[step]]
 snapshot = "as_it_was.kbarch"
@@ -53,7 +53,7 @@ caption = "The queue now retries a message 3 times, and a Dead-letter Queue is w
 caption_es = "Ahora la cola reintenta un mensaje 3 veces, y tiene conectada una cola de mensajes fallidos. Un mensaje mal formado cuesta cuatro intentos en vez de veintiuno y luego se aparta en la cola de mensajes fallidos, guardado para que alguien lo revise. Los workers siguen ocupados unos dos tercios del tiempo, y los pedidos buenos van tan rápido como en una tarde normal."
 focus = ["queue", "dlq", "workers"]
 run = { test = "incident", start_s = 330 }
-callout = { metric = "p95_ms", before = 66400, after = 275, target = 5000 }
+callout = { metric = "p95_ms", before = 317153.7031, after = 275, target = 5000 }
 
 [scenario.nfr]
 peak_rps = 80
