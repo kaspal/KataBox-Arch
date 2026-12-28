@@ -1,0 +1,34 @@
+[[question]]
+id = "raise-undone"
+en = { ask = "At noon an advertiser raises today's budget. A second later the old amount is back. What went wrong?", name = "The raise that went away", line = "The advertiser's page said \"saved\", and that was true.", answer = "Two writers shared one number. The part that adds up the spend worked out what was left from the old budget and wrote its result over the raise. Store two numbers instead: the budget, which only the advertiser changes, and the spend, which only the stream processor changes. The ad server reads both in one trip and subtracts, so each check carries a little more data." }
+es = { ask = "A mediodía un anunciante sube el presupuesto de hoy. Un segundo después vuelve la cantidad vieja. ¿Qué ha fallado?", name = "La subida que desapareció", line = "La página del anunciante decía \"guardado\", y era verdad.", answer = "Dos escribían el mismo número. La pieza que suma el gasto calculó lo que quedaba con el presupuesto viejo y escribió su resultado encima de la subida. Guarda dos números: el presupuesto, que solo cambia el anunciante, y el gasto, que solo cambia el Stream Processor. El servidor de anuncios lee los dos en un viaje y resta, así que cada consulta lleva algún dato más." }
+pt = { ask = "Ao meio-dia um anunciante aumenta o orçamento de hoje. Um segundo depois o valor antigo está de volta. O que deu errado?", name = "O aumento que sumiu", line = "A página do anunciante dizia \"salvo\", e era verdade.", answer = "Dois escreviam o mesmo número. A peça que soma o gasto calculou o que restava com o orçamento antigo e gravou o resultado por cima do aumento. Guarde dois números: o orçamento, que só o anunciante muda, e o gasto, que só o Stream Processor muda. O servidor de anúncios lê os dois em uma viagem e subtrai, então cada consulta leva um pouco mais de dados." }
+[[question.label]]
+kind = "cache"
+tone = "good"
+en = "budget and spend, apart"
+es = "presupuesto y gasto aparte"
+pt = "orçamento e gasto à parte"
+[[question.label]]
+kind = "streamproc"
+tone = "note"
+en = "writes only the spend"
+es = "escribe solo el gasto"
+pt = "escreve só o gasto"
+[[question]]
+id = "around-midnight"
+en = { ask = "Which day's budget pays for an ad that is won and shown ten seconds before midnight and reported by the phone ten seconds after?", name = "Twenty seconds around midnight", line = "When the report arrives, the new day's money is already being spent.", answer = "Yesterday's, because the advertiser agreed to an amount per day. Use the time at which your ad server heard that it had won, not the phone's clock, which can be hours wrong. Put the date into the name of the counter, and let late reports still reach yesterday's. And ask whose midnight it is: every campaign needs the advertiser's time zone." }
+es = { ask = "¿El presupuesto de qué día paga un anuncio ganado y mostrado diez segundos antes de medianoche, si el móvil avisa diez segundos después?", name = "Veinte segundos de medianoche", line = "Cuando llega el aviso, ya se está gastando el dinero del día nuevo.", answer = "El de ayer, porque el anunciante aceptó una cantidad por día. Usa la hora en que tu servidor de anuncios supo que había ganado, no el reloj del móvil, que puede ir horas mal. Pon la fecha en el nombre del contador, y deja que los avisos tardíos lleguen aún al de ayer. Y pregunta de quién es la medianoche: cada campaña necesita la zona horaria del anunciante." }
+pt = { ask = "O orçamento de qual dia paga um anúncio ganho e exibido dez segundos antes da meia-noite, se o celular avisa dez segundos depois?", name = "Vinte segundos da meia-noite", line = "Quando o aviso chega, o dinheiro do novo dia já está sendo gasto.", answer = "O de ontem, porque o anunciante aceitou um valor por dia. Use a hora em que o seu servidor de anúncios soube que tinha ganhado, não o relógio do celular, que pode estar horas errado. Ponha a data no nome do contador, e deixe os avisos atrasados chegarem ainda ao de ontem. E pergunte de quem é a meia-noite: cada campanha precisa do fuso horário do anunciante." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "notes when it won"
+es = "apunta cuándo ganó"
+pt = "anota quando ganhou"
+[[question.label]]
+kind = "cache"
+tone = "note"
+en = "one counter for each day"
+es = "un contador por día"
+pt = "um contador por dia"

@@ -1,0 +1,34 @@
+[[question]]
+id = "jumping-price"
+en = { ask = "A shopper reloads a page, and the price goes from $20 to $25, back to $20, and to $25 again. Where do you look first?", name = "A price that jumps", line = "Since this morning the cluster has a ninth node. No part reports an error.", answer = "At the list of nodes that each catalog server holds. One server never heard of the ninth node, so it finds an older copy of the product somewhere else, and every reload may land on another server. Keep one numbered list in one place, and have all servers check it every few seconds. They can still differ for a moment, so the checkout takes its price from the database." }
+es = { ask = "Alguien recarga una página, y el precio pasa de 20 a 25 dólares, vuelve a 20 y otra vez a 25. ¿Dónde miras primero?", name = "Un precio que salta", line = "Desde esta mañana el clúster tiene un noveno nodo. Ninguna pieza avisa de un error.", answer = "En la lista de nodos que tiene cada servidor del catálogo. Uno no se enteró del noveno nodo, así que encuentra en otro sitio una copia más vieja del producto, y cada recarga puede caer en otro servidor. Ten una sola lista numerada en un solo lugar, y que todos la miren cada pocos segundos. Aún pueden diferir un momento, así que el pago toma el precio de la base de datos." }
+pt = { ask = "Alguém recarrega uma página, e o preço vai de 20 para 25 dólares, volta a 20 e de novo a 25. Onde você olha primeiro?", name = "Um preço que pula", line = "Desde hoje de manhã o cluster tem um nono nó. Nenhuma peça avisa de um erro.", answer = "Na lista de nós que cada servidor do catálogo tem. Um deles não soube do nono nó, então encontra em outro lugar uma cópia mais velha do produto, e cada recarga pode cair em outro servidor. Tenha uma só lista numerada em um só lugar, e faça todos olharem para ela a cada poucos segundos. Ainda podem diferir por um momento, então o pagamento pega o preço do banco de dados." }
+[[question.label]]
+kind = "app"
+tone = "bad"
+en = "one has an old node list"
+es = "uno con la lista vieja"
+pt = "um com a lista antiga"
+[[question.label]]
+kind = "cache"
+tone = "note"
+en = "two copies, two ages"
+es = "dos copias, dos edades"
+pt = "duas cópias, duas idades"
+[[question]]
+id = "bigger-machine"
+en = { ask = "How much of its memory does a ninth cache machine use if it has twice as much as each of the other eight?", name = "A machine twice the size", line = "The other eight are nearly full, so everybody expects a lot from the new one.", answer = "Less than half, because a rule that treats all nodes alike hands it a ninth of the keys, like any other. Give it twice as many places on the hash ring, and it takes a fifth. But on the day it fails, a fifth of the catalog is asked of the database at once, not a ninth. If the database has no room for that, buy two machines of the usual size." }
+es = { ask = "¿Cuánta de su memoria usa una novena máquina de caché que tiene el doble que cada una de las otras ocho?", name = "Una máquina el doble de grande", line = "Las otras ocho están casi llenas, y todos esperan mucho de la nueva.", answer = "Menos de la mitad, porque una regla que trata igual a todos los nodos le da un noveno de las claves, como a cualquiera. Dale el doble de sitios en el anillo de hash, y se lleva un quinto. Pero el día que falle, se le pide de golpe a la base de datos un quinto del catálogo, no un noveno. Si no tiene hueco para eso, compra dos máquinas del tamaño de siempre." }
+pt = { ask = "Quanto da própria memória usa uma nona máquina de cache que tem o dobro de cada uma das outras oito?", name = "Uma máquina com o dobro do tamanho", line = "As outras oito estão quase cheias, e todos esperam muito da nova.", answer = "Menos da metade, porque uma regra que trata todos os nós igual dá a ela um nono das chaves, como a qualquer outra. Dê a ela o dobro de lugares no anel de hash, e ela fica com um quinto. Mas no dia em que falhar, um quinto do catálogo é pedido de uma vez ao banco de dados, não um nono. Se ele não tem folga para isso, compre duas máquinas do tamanho de sempre." }
+[[question.label]]
+kind = "cache"
+tone = "note"
+en = "one share for each node"
+es = "una parte por nodo"
+pt = "uma parte por nó"
+[[question.label]]
+kind = "sql"
+tone = "bad"
+en = "asked for a fifth at once"
+es = "un quinto, todo de golpe"
+pt = "um quinto, de uma vez"

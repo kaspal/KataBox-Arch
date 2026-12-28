@@ -1,0 +1,51 @@
+[[question]]
+id = "almost-empty"
+en = { ask = "A team has drawn on one board for a year and erased nearly all of it. Why does it still take so long to open?", name = "An almost empty board", line = "All that is left on it is eleven sticky notes.", answer = "Because opening it replays every stroke the team ever drew, the erased ones too, if strokes are all you save. At your peak pace, that is nearly 600 more for each hour of drawing. Now and then, save a finished copy of the board with the number of the last stroke in it, and open that copy plus the strokes after it. It takes some extra space, and each copy should stop a minute back, so that a stroke still being saved is not left out." }
+es = { ask = "Un equipo dibuja un año en la misma pizarra y borra casi todo. ¿Por qué sigue tardando tanto en abrirse?", name = "Una pizarra casi vacía", line = "Lo único que queda en ella son once notas adhesivas.", answer = "Porque al abrirla se repiten todos los trazos que hizo el equipo, también los borrados, si solo guardas trazos. Al ritmo de tu pico, son casi 600 más por cada hora de dibujo. De vez en cuando, guarda una copia terminada de la pizarra con el número de su último trazo, y abre esa copia más los trazos posteriores. Ocupa algo más, y cada copia debe parar un minuto atrás, para no dejar fuera un trazo que aún se está guardando." }
+pt = { ask = "Uma equipe desenha por um ano no mesmo quadro e apaga quase tudo. Por que ele ainda demora tanto para abrir?", name = "Um quadro quase vazio", line = "Só restam nele onze notas adesivas.", answer = "Porque ao abrir se repetem todos os traços que a equipe fez, até os apagados, se você só salva traços. No ritmo do seu pico, são quase 600 a mais por hora de desenho. De vez em quando, salve uma cópia pronta do quadro com o número do último traço dela, e abra essa cópia mais os traços seguintes. Ocupa um pouco mais, e cada cópia deve parar um minuto atrás, para não deixar de fora um traço que ainda está sendo salvo." }
+[[question.label]]
+kind = "sql"
+tone = "bad"
+en = "keeps erased strokes too"
+es = "guarda hasta lo borrado"
+pt = "guarda até o apagado"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "starts from the last copy"
+es = "parte de la última copia"
+pt = "parte da última cópia"
+[[question]]
+id = "missing-stroke"
+en = { ask = "A colleague opens the board while you draw. One of your strokes is missing on their screen until they reload. Where did it go?", name = "One stroke short", line = "The stroke is saved, and everybody else on the board can see it.", answer = "It fell between two steps. Their browser loaded the board and only then joined the live updates, and your stroke was saved and sent out in between. Turn it round: join first and hold back what arrives, load the board, then draw the held strokes on top. Some strokes now come twice, so the browser has to know each one by its id and draw it once." }
+es = { ask = "Alguien abre la pizarra mientras dibujas. En su pantalla falta uno de tus trazos hasta que recarga. ¿Dónde se quedó?", name = "Falta un trazo", line = "El trazo está guardado, y todos los demás de la pizarra lo ven.", answer = "Cayó entre dos pasos. Su navegador cargó la pizarra y solo después se unió a los cambios en vivo, y tu trazo se guardó y se envió justo en medio. Dale la vuelta: primero únete y retén lo que llegue, luego carga la pizarra y dibuja encima lo retenido. Ahora algunos trazos llegan dos veces, así que el navegador debe conocer cada uno por su id y dibujarlo una vez." }
+pt = { ask = "Alguém abre o quadro enquanto você desenha. Na tela dessa pessoa falta um dos seus traços até ela recarregar. Onde ele ficou?", name = "Falta um traço", line = "O traço está salvo, e todos os outros no quadro o veem.", answer = "Caiu entre dois passos. O navegador dela carregou o quadro e só depois entrou nas atualizações ao vivo, e o seu traço foi salvo e enviado bem no meio. Inverta: entre primeiro e segure o que chegar, depois carregue o quadro e desenhe por cima o que ficou guardado. Agora alguns traços chegam duas vezes, então o navegador precisa conhecer cada um pelo id e desenhá-lo uma vez." }
+[[question.label]]
+kind = "client"
+tone = "good"
+en = "joins first, then loads"
+es = "se une y luego carga"
+pt = "entra e depois carrega"
+[[question.label]]
+kind = "ws"
+tone = "note"
+en = "sends only what is new"
+es = "solo envía lo nuevo"
+pt = "só envia o que é novo"
+[[question]]
+id = "whose-undo"
+en = { ask = "You draw an arrow, a colleague draws a circle, and you press undo. What should disappear?", name = "One step back", line = "The circle was the last thing that anybody drew on this board.", answer = "Your arrow, because people expect undo to take back what they did themselves. Let each browser keep a list of its own person's steps, and send the undo as a new change, so it is saved and everybody sees it. If the colleague has already deleted the arrow, nothing happens. The list is gone after a reload, and most people can live with that." }
+es = { ask = "Dibujas una flecha, alguien de tu equipo dibuja un círculo y tú pulsas deshacer. ¿Qué debería desaparecer?", name = "Un paso atrás", line = "El círculo es lo último que alguien dibujó en esta pizarra.", answer = "Tu flecha, porque la gente espera que deshacer quite lo que hizo ella misma. Que cada navegador lleve una lista de los pasos de su propia persona y envíe el deshacer como un cambio nuevo, para que se guarde y lo vean todos. Si alguien ya borró la flecha, no pasa nada. La lista se pierde al recargar, y casi todo el mundo puede vivir con eso." }
+pt = { ask = "Você desenha uma seta, alguém da equipe desenha um círculo e você clica em desfazer. O que deveria sumir?", name = "Um passo para trás", line = "O círculo é a última coisa que alguém desenhou neste quadro.", answer = "A sua seta, porque as pessoas esperam que desfazer tire o que elas mesmas fizeram. Faça cada navegador guardar uma lista dos passos da própria pessoa e enviar o desfazer como uma mudança nova, para que seja salvo e todos vejam. Se alguém já apagou a seta, nada acontece. A lista se perde ao recarregar, e quase todo mundo consegue viver com isso." }
+[[question.label]]
+kind = "client"
+tone = "good"
+en = "remembers your own steps"
+es = "recuerda tus pasos"
+pt = "lembra os seus passos"
+[[question.label]]
+kind = "app"
+tone = "note"
+en = "undo is a change like any"
+es = "deshacer: otro cambio más"
+pt = "desfazer: mais uma mudança"

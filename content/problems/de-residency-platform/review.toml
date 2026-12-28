@@ -1,0 +1,45 @@
+[[question]]
+id = "runner-abroad"
+en = { ask = "Where may you store the events of a user from Berlin who goes running in New York on holiday?", name = "A Berliner in New York", line = "To the network, this phone looks like any other phone in New York.", answer = "Only in the EU, because the contract is about EU users and not about where their phones are. Your design gets this right by storing every raw event in the EU, wherever it was sent from. The day you want US events in a US Region, choose by a mark on the user's account, never by the network address. When the mark is missing, the event goes to the EU." }
+es = { ask = "¿Dónde puedes guardar los eventos de una usuaria de Berlín que sale a correr por Nueva York en vacaciones?", name = "De Berlín a Nueva York", line = "Para la red, este teléfono es como cualquier otro de Nueva York.", answer = "Solo en la UE, porque el contrato habla de usuarios de la UE y no de dónde está su teléfono. Tu diseño acierta porque guarda en la UE todos los eventos en bruto, vengan de donde vengan. El día que quieras los de Estados Unidos en una región de allí, elige por una marca en la cuenta, nunca por la dirección de red. Si falta la marca, el evento va a la UE." }
+pt = { ask = "Onde você pode guardar os eventos de uma usuária de Berlim que sai para correr em Nova York nas férias?", name = "De Berlim a Nova York", line = "Para a rede, este celular é igual a qualquer outro em Nova York.", answer = "Só na UE, porque o contrato fala de usuários da UE e não de onde está o celular deles. O seu design acerta porque guarda na UE todos os eventos brutos, venham de onde vierem. No dia em que você quiser os dos EUA em uma região de lá, escolha por uma marca na conta, nunca pelo endereço de rede. Se a marca faltar, o evento vai para a UE." }
+[[question.label]]
+kind = "dns"
+tone = "bad"
+en = "cannot tell who it is"
+es = "no sabe quién es"
+pt = "não sabe quem é"
+[[question.label]]
+kind = "client"
+tone = "note"
+en = "sends the account's mark"
+es = "envía la marca de cuenta"
+pt = "envia a marca da conta"
+[[question]]
+id = "hikers-no"
+en = { ask = "On Tuesday a hiker withdraws consent on the website. On Wednesday the phone sends Monday's events. Do you keep them?", name = "A no from the valley", line = "The phone had no signal since Monday, when the answer was still yes.", answer = "No: your processor reads today's record, finds a no and drops them, which is the careful choice. The other way round is the trap: taps made under a no slip in once the user says yes. Keep earlier answers with their times, and store an event only if it was a yes at the tap and is a yes now. A phone's clock can be wrong, so when in doubt, leave the event out." }
+es = { ask = "El martes una excursionista retira su consentimiento en la web. El miércoles el móvil envía los eventos del lunes. ¿Los guardas?", name = "Un no desde el valle", line = "El móvil no tenía señal desde el lunes, cuando la respuesta aún era sí.", answer = "No: tu procesador lee el registro de hoy, ve un no y los descarta, y es lo prudente. La trampa está al revés: los toques hechos con un no se cuelan cuando la persona dice que sí. Conserva las respuestas anteriores con su hora, y guarda un evento solo si era un sí al tocar y es un sí ahora. El reloj de un móvil puede ir mal, así que, en la duda, déjalo fuera." }
+pt = { ask = "Na terça uma trilheira retira o consentimento no site. Na quarta o celular envia os eventos de segunda. Você os guarda?", name = "Um não vindo do vale", line = "O celular estava sem sinal desde segunda, quando a resposta ainda era sim.", answer = "Não: o seu processador lê o registro de hoje, vê um não e os descarta, e é o mais prudente. A armadilha é o contrário: toques feitos sob um não entram quando a pessoa diz sim. Guarde as respostas anteriores com a hora, e grave um evento só se era um sim na hora do toque e é um sim agora. O relógio de um celular pode estar errado, então, na dúvida, deixe o evento de fora." }
+[[question.label]]
+kind = "nosql"
+tone = "note"
+en = "keeps old answers, too"
+es = "guarda también lo anterior"
+pt = "guarda também o anterior"
+[[question.label]]
+kind = "streamproc"
+tone = "good"
+en = "yes then and yes now"
+es = "sí entonces y sí ahora"
+pt = "sim antes e sim agora"
+[[question]]
+id = "broken-event"
+en = { ask = "An EU user's event has a broken field, and the collector writes all of it into its error log. Where can that log be read?", name = "One line in the error log", line = "Every stream, table and lake has a Region. The log was set up on another day.", answer = "Wherever your log tool keeps it, and that is the US if one tool there collects from every Region. The event has then left the EU, and no check of your streams and tables will show it. Write only the event's id and the kind of error into the log, and put the broken event itself into a store in the same EU Region. Finding a bug then takes one more step, and somebody with access in the EU." }
+es = { ask = "Un evento de la UE trae un campo roto, y el colector lo escribe entero en su registro de errores. ¿Dónde se puede leer?", name = "Una línea en el registro de errores", line = "Cada stream, tabla y lago tiene su región. El registro se montó otro día.", answer = "Donde lo guarde tu herramienta de registros, y eso es Estados Unidos si una sola recoge allí los de todas las regiones. Entonces el evento ha salido de la UE, y ninguna revisión de tus streams y tablas lo mostrará. Escribe en el registro solo el id del evento y el tipo de error, y guarda el evento roto en un almacén de la misma región de la UE. Buscar un fallo pide entonces un paso más y alguien con acceso allí." }
+pt = { ask = "Um evento da UE vem com um campo quebrado, e o coletor o grava inteiro no log de erros. Onde esse log pode ser lido?", name = "Uma linha no log de erros", line = "Cada stream, tabela e lago tem a sua região. O log foi montado em outro dia.", answer = "Onde a sua ferramenta de logs o guarda, e isso é nos EUA se uma só recolhe lá os de todas as regiões. O evento então já saiu da UE, e nenhuma verificação dos seus streams e tabelas vai mostrar isso. Grave no log só o id do evento e o tipo de erro, e ponha o evento quebrado em um armazenamento na mesma região da UE. Achar um bug pede então mais um passo, e alguém com acesso lá." }
+[[question.label]]
+kind = "app"
+tone = "bad"
+en = "logs the whole event"
+es = "registra el evento entero"
+pt = "loga o evento inteiro"

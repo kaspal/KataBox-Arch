@@ -1,0 +1,51 @@
+[[question]]
+id = "wrong-price"
+en = { ask = "What can you still stop when a customer sees a wrong price in the campaign two minutes after pressing send?", name = "The wrong price is on its way", line = "At the peak rate, 60,000 emails have left by then.", answer = "All that the provider has not taken yet, as long as the senders ask before each call whether the campaign has been stopped. Let a sender remember the answer for one second, so that hundreds of emails a second do not mean as many lookups. That lets one more second of wrong emails out. For those already gone, only a second email with the right price helps." }
+es = { ask = "¿Qué puedes parar todavía si un cliente ve un precio equivocado en la campaña dos minutos después de pulsar enviar?", name = "El precio equivocado ya va de camino", line = "Al ritmo del pico, para entonces han salido 60.000 correos.", answer = "Todo lo que el proveedor aún no ha aceptado, siempre que se pregunte antes de cada llamada si la campaña está parada. Deja que cada worker recuerde la respuesta un segundo, para que cientos de correos por segundo no sean otras tantas consultas. A cambio, sale un segundo más de correos equivocados. Para los que ya salieron solo ayuda un segundo correo con el precio bueno." }
+pt = { ask = "O que você ainda consegue parar se um cliente vê um preço errado na campanha dois minutos depois de clicar em enviar?", name = "O preço errado está a caminho", line = "No ritmo do pico, 60.000 e-mails já saíram até lá.", answer = "Tudo o que o provedor ainda não aceitou, desde que se pergunte antes de cada chamada se a campanha foi parada. Deixe cada worker lembrar a resposta por um segundo, para que centenas de e-mails por segundo não virem outras tantas consultas. Em troca, sai mais um segundo de e-mails errados. Para os que já saíram, só ajuda um segundo e-mail com o preço certo." }
+[[question.label]]
+kind = "worker"
+tone = "good"
+en = "asks: still wanted?"
+es = "pregunta: ¿aún se envía?"
+pt = "pergunta: ainda envia?"
+[[question.label]]
+kind = "queue"
+tone = "note"
+en = "what waits can be stopped"
+es = "lo que espera, se para"
+pt = "o que espera pode parar"
+[[question]]
+id = "ends-at-six"
+en = { ask = "At five, a customer presses send: three million emails about an offer that ends at six. What does your page tell them?", name = "An offer that ends at six", line = "Nobody minds a late campaign, except when it has a closing time.", answer = "That it does not fit. Even with all of the 800 calls a second your provider accepts, three million emails take 62 minutes, and at your planned 500 they take 100. Work this out before the button works, add the campaigns that are already waiting, and show when the last email will leave. The customer can then start earlier or write to fewer people." }
+es = { ask = "A las cinco un cliente pulsa enviar: tres millones de correos sobre una oferta que acaba a las seis. ¿Qué le dice tu página?", name = "Una oferta que acaba a las seis", line = "A nadie le molesta una campaña tardía, salvo si tiene hora de cierre.", answer = "Que no cabe. Incluso con las 800 llamadas por segundo que acepta tu proveedor, tres millones de correos tardan 62 minutos, y con las 500 previstas, 100. Calcúlalo antes de activar el botón, suma las campañas que ya esperan y enseña a qué hora saldrá el último correo. Así el cliente puede empezar antes o escribir a menos gente." }
+pt = { ask = "Às cinco, um cliente clica em enviar: três milhões de e-mails sobre uma oferta que acaba às seis. O que a sua página diz?", name = "Uma oferta que acaba às seis", line = "Ninguém se importa com uma campanha atrasada, a não ser que ela tenha hora para acabar.", answer = "Que não cabe. Mesmo com todas as 800 chamadas por segundo que o provedor aceita, três milhões de e-mails levam 62 minutos, e com as 500 previstas, 100. Calcule isso antes de liberar o botão, some as campanhas que já esperam e mostre a que horas sai o último e-mail. Assim o cliente pode começar antes ou escrever para menos gente." }
+[[question.label]]
+kind = "scheduler"
+tone = "good"
+en = "works out the last minute"
+es = "calcula la hora final"
+pt = "calcula a hora final"
+[[question.label]]
+kind = "queue"
+tone = "note"
+en = "others are waiting too"
+es = "también esperan otras"
+pt = "outras também esperam"
+[[question]]
+id = "bought-list"
+en = { ask = "Why do your other customers' emails land in the spam folder a day after one customer wrote to a list of bought addresses?", name = "A list somebody sold", line = "The others changed nothing, and the provider accepted every email.", answer = "Because all of them go out under your name. A bought list is full of dead addresses and angry readers, and the mailbox companies hold that against the sender they see, which is you. Count bounces and complaints for each customer, and pause one whose numbers climb. Start new customers with small campaigns, so a bad list shows early, even if honest ones find that slow." }
+es = { ask = "¿Por qué los correos de otros clientes caen en spam un día después de que uno escribiera a una lista de direcciones compradas?", name = "Una lista que alguien vendió", line = "Los demás no cambiaron nada, y el proveedor aceptó todos los correos.", answer = "Porque todos salen con tu nombre. Una lista comprada está llena de direcciones muertas y lectores enfadados, y las empresas de correo se lo apuntan al remitente que ven, que eres tú. Cuenta rebotes y quejas de cada cliente, y pausa al que suba demasiado. Empieza con campañas pequeñas para los clientes nuevos, y una mala lista se verá pronto, aunque a los honestos les parezca lento." }
+pt = { ask = "Por que os e-mails de outros clientes caem no spam um dia depois de um deles escrever para uma lista de endereços comprados?", name = "Uma lista que alguém vendeu", line = "Os outros não mudaram nada, e o provedor aceitou todos os e-mails.", answer = "Porque todos saem com o seu nome. Uma lista comprada está cheia de endereços mortos e leitores irritados, e as empresas de e-mail cobram isso do remetente que veem, que é você. Conte devoluções e reclamações de cada cliente, e pause quem subir demais. Comece com campanhas pequenas para clientes novos, e uma lista ruim aparece cedo, mesmo que os honestos achem isso lento." }
+[[question.label]]
+kind = "scheduler"
+tone = "good"
+en = "pauses one customer"
+es = "pausa a un cliente"
+pt = "pausa um cliente"
+[[question.label]]
+kind = "worker"
+tone = "note"
+en = "sends under one name"
+es = "envía con un solo nombre"
+pt = "envia com um só nome"

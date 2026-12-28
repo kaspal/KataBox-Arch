@@ -1,0 +1,28 @@
+[[question]]
+id = "last-months-slide"
+en = { ask = "A customer showed last month's chart to their boss. Your backfill is going to change that chart. What do you owe them?", name = "The chart on last month's slide", line = "The new numbers are the right ones. The old ones are on a slide.", answer = "A message before the chart moves, not an apology after it. Say which charts will change, for which days and why, and mark the corrected days on the dashboard. Keep the old rows for a few weeks in a table of their own, so that support can explain any difference. That is a little more storage, and some customers will hear from you about a bug they had never noticed." }
+es = { ask = "Un cliente enseñó a su jefa el gráfico del mes pasado. Tu relleno va a cambiar ese gráfico. ¿Qué le debes?", name = "El gráfico del mes pasado", line = "Los números nuevos son los buenos. Los viejos están en una diapositiva.", answer = "Un aviso antes de que cambie el gráfico, no una disculpa después. Di qué gráficos cambiarán, en qué días y por qué, y marca en el panel los días corregidos. Guarda las filas viejas unas semanas en una tabla aparte, para que soporte pueda explicar cualquier diferencia. Es algo más de almacenamiento, y habrá clientes que sepan por ti de un error que nunca habían notado." }
+pt = { ask = "Um cliente mostrou à chefe o gráfico do mês passado. O seu backfill vai mudar esse gráfico. O que você deve a ele?", name = "O gráfico do mês passado", line = "Os números novos são os certos. Os antigos estão em um slide.", answer = "Um aviso antes de o gráfico mudar, não um pedido de desculpas depois. Diga quais gráficos vão mudar, em quais dias e por quê, e marque no dashboard os dias corrigidos. Guarde as linhas antigas por algumas semanas em uma tabela à parte, para o suporte poder explicar qualquer diferença. É um pouco mais de armazenamento, e alguns clientes vão saber por você de um bug que nunca tinham notado." }
+[[question.label]]
+kind = "warehouse"
+tone = "good"
+en = "keeps the old rows a while"
+es = "guarda un tiempo lo viejo"
+pt = "guarda o antigo um tempo"
+[[question]]
+id = "last-broken-event"
+en = { ask = "Your fix for the dropped field went live at 2 p.m. Which is the last event that the backfill has to load?", name = "The last broken event", line = "Several servers got the fix that afternoon, and events kept coming in.", answer = "There is no clean last one. The servers changed one after another and old batches were still waiting, so broken and good events are mixed for a while. Load on until well after the last server changed, and let a fixed event replace the stored one with the same id, never sit beside it. Next time, write the program's version into every row, and you can ask for just the broken ones." }
+es = { ask = "Tu arreglo del campo perdido entró en marcha a las 14:00. ¿Cuál es el último evento que tiene que cargar el relleno?", name = "El último evento roto", line = "Varios servidores recibieron el arreglo esa tarde, y seguían llegando eventos.", answer = "No hay un último claro. Los servidores cambiaron uno tras otro y aún esperaban lotes viejos, así que durante un rato se mezclan eventos rotos y buenos. Sigue cargando hasta bastante después del último cambio, y que un evento corregido reemplace al guardado con el mismo id, nunca se ponga al lado. La próxima vez, escribe en cada fila la versión del programa y podrás pedir solo los rotos." }
+pt = { ask = "A sua correção do campo perdido entrou no ar às 14h. Qual é o último evento que o backfill precisa carregar?", name = "O último evento quebrado", line = "Vários servidores receberam a correção naquela tarde, e os eventos não paravam.", answer = "Não há um último bem claro. Os servidores mudaram um depois do outro e ainda havia lotes antigos esperando, então por um tempo eventos quebrados e bons se misturam. Continue carregando até bem depois da última mudança, e faça um evento corrigido substituir o guardado com o mesmo id, nunca ficar ao lado. Da próxima vez, grave em cada linha a versão do programa, e você poderá pedir só os quebrados." }
+[[question.label]]
+kind = "stream"
+tone = "note"
+en = "old batches still waiting"
+es = "aún esperan lotes viejos"
+pt = "lotes antigos esperando"
+[[question.label]]
+kind = "warehouse"
+tone = "good"
+en = "same id: replaces the row"
+es = "mismo id: cambia la fila"
+pt = "mesmo id: troca a linha"
