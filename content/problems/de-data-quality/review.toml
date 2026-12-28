@@ -1,0 +1,34 @@
+[[question]]
+id = "best-day"
+en = { ask = "The morning after the best sales day of the year, your checks hold back every report. What is wrong with the orders?", name = "The morning after the big sale", line = "The load went well, and not one order is missing or doubled.", answer = "Only that there are so many of them. A check against the day before takes every jump for a mistake, and in a shop with quiet Sundays it also rings on Tuesday morning. Compare with the same weekday in the last five weeks, and take the middle of those values, so that one odd day does not spoil the next month. A planned sale still needs a person who knows about it and lets the reports go." }
+es = { ask = "La mañana después del mejor día de ventas del año, tus controles retienen todos los informes. ¿Qué les pasa a los pedidos?", name = "La mañana después de las rebajas", line = "La carga fue bien, y no falta ni sobra un solo pedido.", answer = "Solo que son muchísimos. Un control contra el día anterior toma cada salto por un error, y en una tienda con domingos tranquilos también salta el martes por la mañana. Compara con el mismo día de las últimas cinco semanas y toma el valor central, para que un día raro no estropee el mes siguiente. Una promoción planeada sigue necesitando a alguien que la conozca y deje salir los informes." }
+pt = { ask = "Na manhã depois do melhor dia de vendas do ano, as suas verificações seguram todos os relatórios. O que há de errado com os pedidos?", name = "A manhã depois da promoção", line = "A carga correu bem, e não falta nem sobra nenhum pedido.", answer = "Só que são muitos. Uma verificação contra o dia anterior toma cada salto por um erro, e em uma loja com domingos calmos ela também dispara na terça de manhã. Compare com o mesmo dia da semana nas últimas cinco semanas e use o valor do meio, para um dia estranho não estragar o mês seguinte. Uma promoção planejada ainda precisa de alguém que saiba dela e libere os relatórios." }
+[[question.label]]
+kind = "batch"
+tone = "bad"
+en = "compares with one day only"
+es = "compara con un solo día"
+pt = "compara com um só dia"
+[[question.label]]
+kind = "lakehouse"
+tone = "note"
+en = "holds the earlier Mondays"
+es = "tiene los últimos lunes"
+pt = "tem as últimas segundas"
+[[question]]
+id = "in-two-loads"
+en = { ask = "Which of your checks notices an order that is in Monday's load and again in Tuesday's?", name = "One order in two loads", line = "The check for duplicate order ids ran on both nights, and it passed.", answer = "None, because each night looks at a single day, and in each day the order is there once. The finance reports count it on both days. Let this one check read the last three loads: 36 GB instead of 12 adds about 3 seconds to a job of 33. A copy with more days in between still gets through, so search the whole table once a week, at an hour when no report is waiting." }
+es = { ask = "¿Cuál de tus controles nota un pedido que está en la carga del lunes y otra vez en la del martes?", name = "Un pedido en dos cargas", line = "El control de ids de pedido duplicados corrió las dos noches, y pasó.", answer = "Ninguno, porque cada noche mira un solo día, y en cada día el pedido está una vez. Los informes de finanzas lo cuentan los dos días. Que este control lea las tres últimas cargas: 36 GB en vez de 12 suman unos 3 segundos a un trabajo de 33. Una copia con más días de por medio aún se cuela, así que revisa la tabla entera una vez por semana, a una hora en que no espere ningún informe." }
+pt = { ask = "Qual das suas verificações percebe um pedido que está na carga de segunda e de novo na de terça?", name = "Um pedido em duas cargas", line = "A verificação de ids de pedido duplicados rodou nas duas noites, e passou.", answer = "Nenhuma, porque cada noite olha um só dia, e em cada dia o pedido está uma vez. Os relatórios de finanças contam o pedido nos dois dias. Faça essa verificação ler as três últimas cargas: 36 GB em vez de 12 somam uns 3 segundos a um job de 33. Uma cópia com mais dias de distância ainda passa, então procure na tabela inteira uma vez por semana, em uma hora sem relatório esperando." }
+[[question.label]]
+kind = "batch"
+tone = "bad"
+en = "sees one day at a time"
+es = "ve un día cada vez"
+pt = "vê um dia de cada vez"
+[[question.label]]
+kind = "lakehouse"
+tone = "note"
+en = "holds both copies"
+es = "tiene las dos copias"
+pt = "tem as duas cópias"

@@ -1,0 +1,34 @@
+[[question]]
+id = "too-good"
+en = { ask = "In the test, your new model spots 98 of 100 customers who cancel. In real life it spots hardly any in time. What was in the snapshot?", name = "Too good in the test", line = "Every event in it is real and has the right date.", answer = "The end of the story: a customer who opens the page for cancelling is easy to spot, and it is too late to keep them. Choose a day, build the features only from events before it, and look at the 30 days after it to see who cancelled. The newest 30 of your 90 days then serve only for that answer, which leaves 60 to learn from." }
+es = { ask = "En la prueba, tu modelo nuevo detecta a 98 de 100 clientes que se dan de baja. En la vida real, a casi ninguno a tiempo. ¿Qué había en la instantánea?", name = "Demasiado bueno en la prueba", line = "Todos sus eventos son reales y tienen la fecha correcta.", answer = "El final de la historia: quien abre la página para darse de baja es fácil de detectar, y ya es tarde para retenerlo. Elige un día, crea las variables solo con eventos anteriores y mira los 30 días siguientes para ver quién se dio de baja. Los 30 días más nuevos de tus 90 sirven entonces solo para esa respuesta, y quedan 60 para aprender." }
+pt = { ask = "No teste, o seu novo modelo acha 98 de 100 clientes que cancelam. Na vida real, quase nenhum a tempo. O que havia no snapshot?", name = "Bom demais no teste", line = "Todos os eventos nele são reais e têm a data certa.", answer = "O fim da história: quem abre a página de cancelamento é fácil de achar, e já é tarde para segurar esse cliente. Escolha um dia, crie as variáveis só com eventos anteriores a ele e olhe os 30 dias seguintes para ver quem cancelou. Os 30 dias mais novos dos seus 90 servem então só para essa resposta, e sobram 60 para aprender." }
+[[question.label]]
+kind = "batch"
+tone = "good"
+en = "stops at the chosen day"
+es = "para en el día elegido"
+pt = "para no dia escolhido"
+[[question.label]]
+kind = "lakehouse"
+tone = "note"
+en = "also knows the ending"
+es = "también sabe el final"
+pt = "também sabe o final"
+[[question]]
+id = "march-again"
+en = { ask = "In May you train on March's snapshot again, to show why a customer was called back then. The new model gives another score. Why?", name = "March's model, once more", line = "The snapshot is the very same one, down to the last byte.", answer = "Because the data is only half of the recipe. The training code has changed since March, and so may its settings, its libraries and the random numbers it starts with. Save all four next to the snapshot, and above all save the finished model itself: then you can ask March's model directly. Even with everything saved, a second run may end a little differently, so never promise an exact copy." }
+es = { ask = "En mayo entrenas otra vez con la instantánea de marzo, para explicar por qué se llamó a un cliente. El modelo nuevo da otra puntuación. ¿Por qué?", name = "El modelo de marzo, otra vez", line = "La instantánea es exactamente la misma, hasta el último byte.", answer = "Porque los datos son solo la mitad de la receta. El código de entrenamiento ha cambiado desde marzo, y quizá también los ajustes, las librerías y los números al azar del comienzo. Guarda las cuatro cosas junto a la instantánea y, sobre todo, el modelo terminado: así puedes preguntarle al de marzo. Aun con todo guardado, otro entrenamiento puede acabar algo distinto, así que no prometas una copia exacta." }
+pt = { ask = "Em maio você treina de novo com o snapshot de março, para explicar por que um cliente recebeu uma ligação. O novo modelo dá outra nota. Por quê?", name = "O modelo de março, outra vez", line = "O snapshot é exatamente o mesmo, até o último byte.", answer = "Porque os dados são só metade da receita. O código de treino mudou desde março, e talvez também as configurações, as bibliotecas e os números aleatórios do começo. Guarde as quatro coisas junto do snapshot e, acima de tudo, o modelo pronto: assim você pergunta direto ao de março. Mesmo com tudo guardado, outro treino pode terminar um pouco diferente, então não prometa uma cópia exata." }
+[[question.label]]
+kind = "object"
+tone = "good"
+en = "keeps the model as well"
+es = "guarda también el modelo"
+pt = "guarda também o modelo"
+[[question.label]]
+kind = "batch"
+tone = "note"
+en = "its code changes too"
+es = "su código también cambia"
+pt = "o código dele também muda"

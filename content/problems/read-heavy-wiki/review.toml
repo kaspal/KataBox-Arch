@@ -1,0 +1,34 @@
+[[question]]
+id = "ten-minutes-of-writing"
+en = { ask = "An editor spends ten minutes on a famous article while others change it every second. What does pressing \"Save\" do?", name = "Ten minutes of writing", line = "The box on the screen holds the article as it was ten minutes ago.", answer = "It wipes out some 600 edits, because an old article with one new paragraph replaces the current one. Send along the version the editor started from, and let the database refuse a save that is not based on the newest one. The app server then merges what changed in other paragraphs and tries again. Only for changes in the same paragraph does it have to ask the editor, and on such a day that will happen often." }
+es = { ask = "Una editora dedica diez minutos a un artículo famoso mientras otros lo cambian cada segundo. ¿Qué hace al pulsar \"Guardar\"?", name = "Diez minutos escribiendo", line = "El cuadro de la pantalla contiene el artículo de hace diez minutos.", answer = "Borra unas 600 ediciones, porque un artículo viejo con un párrafo nuevo sustituye al actual. Envía también la versión de la que partió la editora, y que la base de datos rechace lo que no parta de la última. El servidor une entonces los cambios de otros párrafos y lo intenta otra vez. Solo si alguien cambió el mismo párrafo tiene que preguntarle a ella, y en un día así pasará a menudo." }
+pt = { ask = "Uma editora passa dez minutos em um artigo famoso enquanto outros o mudam a cada segundo. O que o botão \"Salvar\" faz?", name = "Dez minutos escrevendo", line = "A caixa na tela guarda o artigo como ele era há dez minutos.", answer = "Apaga umas 600 edições, porque um artigo velho com um parágrafo novo substitui o atual. Envie também a versão de que a editora partiu, e deixe o banco de dados recusar o que não parte da mais nova. O servidor então une as mudanças de outros parágrafos e tenta de novo. Só quando alguém mudou o mesmo parágrafo ele precisa perguntar a ela, e em um dia desses isso vai acontecer muito." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "merges the paragraphs"
+es = "une los párrafos"
+pt = "une os parágrafos"
+[[question.label]]
+kind = "sql"
+tone = "good"
+en = "refuses an old version"
+es = "rechaza una versión vieja"
+pt = "recusa uma versão antiga"
+[[question]]
+id = "typo-is-back"
+en = { ask = "Somebody without a login corrects a typo, reloads the page and sees the typo again. What will they do now?", name = "The typo that came back", line = "The edit is saved, and no reader sees a text that is more than 5 seconds too old.", answer = "Correct it once more, or decide that your wiki is broken. A copy that is a few seconds old is fine for all readers except the one who made the change. After a save, send the editor to an address that contains the new version's number. No copy of that address exists yet, so the page has to come from your servers: one more read for each edit, at only 8 edits a second." }
+es = { ask = "Alguien sin cuenta corrige una errata, recarga la página y vuelve a ver la errata. ¿Qué hará ahora?", name = "La errata que volvió", line = "La edición está guardada, y nadie ve un texto con más de 5 segundos de retraso.", answer = "Corregirla otra vez, o pensar que tu wiki no funciona. Una copia de hace unos segundos les vale a todos los lectores menos a quien hizo el cambio. Después de guardar, lleva a esa persona a una dirección que contenga el número de la versión nueva. De esa dirección aún no hay copia, así que la página tiene que salir de tus servidores: una lectura más por edición, con solo 8 ediciones por segundo." }
+pt = { ask = "Alguém sem conta corrige um erro de digitação, recarrega a página e vê o erro de novo. O que essa pessoa vai fazer agora?", name = "O erro que voltou", line = "A edição está salva, e ninguém vê um texto com mais de 5 segundos de atraso.", answer = "Corrigir outra vez, ou achar que a sua wiki está quebrada. Uma cópia de alguns segundos atrás serve para todos os leitores, menos para quem fez a mudança. Depois de salvar, leve essa pessoa a um endereço que contenha o número da versão nova. Ainda não existe cópia desse endereço, então a página tem que vir dos seus servidores: uma leitura a mais por edição, com só 8 edições por segundo." }
+[[question.label]]
+kind = "cdn"
+tone = "bad"
+en = "still has the old page"
+es = "aún tiene la página vieja"
+pt = "ainda tem a página velha"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "sends them to the new one"
+es = "lleva a la versión nueva"
+pt = "leva à versão nova"

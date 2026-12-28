@@ -1,0 +1,34 @@
+[[question]]
+id = "five-and-five"
+en = { ask = "When does a game for ten start if two matchers hold five players each and nobody else wants to play right now?", name = "Five here, five there", line = "Ten people are looking at the same words: \"Finding a match\".", answer = "It does not start, although ten players are ready: each matcher waits for five more and knows nothing of the other. So a matcher should not keep players to itself. Put everybody who waits into one shared list per Region and kind of game, and let a matcher claim ten of them in one transaction. When two matchers want the same player, one of them loses and has to choose again." }
+es = { ask = "¿Cuándo empieza una partida de diez si dos emparejadores tienen cinco jugadores cada uno y ahora nadie más quiere jugar?", name = "Cinco aquí, cinco allí", line = "Diez personas miran las mismas palabras: \"Buscando partida\".", answer = "No empieza, aunque hay diez jugadores listos: cada emparejador espera a cinco más y no sabe nada del otro. Por eso ninguno debe quedarse jugadores para sí. Pon a todos los que esperan en una lista común por Región y tipo de partida, y que un emparejador reserve a diez en una sola transacción. Si dos quieren al mismo jugador, uno pierde y tiene que elegir otra vez." }
+pt = { ask = "Quando começa uma partida de dez se dois matchers seguram cinco jogadores cada um e ninguém mais quer jogar agora?", name = "Cinco aqui, cinco ali", line = "Dez pessoas olham para as mesmas palavras: \"Procurando partida\".", answer = "Não começa, embora haja dez jogadores prontos: cada matcher espera mais cinco e não sabe nada do outro. Por isso nenhum deve guardar jogadores só para si. Ponha todos os que esperam em uma lista comum por Região e tipo de partida, e deixe um matcher reservar dez deles em uma só transação. Se dois querem o mesmo jogador, um perde e precisa escolher de novo." }
+[[question.label]]
+kind = "worker"
+tone = "bad"
+en = "each has half a game"
+es = "cada uno, media partida"
+pt = "cada um com meia partida"
+[[question.label]]
+kind = "nosql"
+tone = "good"
+en = "one list of who waits"
+es = "una lista de quien espera"
+pt = "uma lista de quem espera"
+[[question]]
+id = "friends-at-four"
+en = { ask = "At four in the morning, two friends press \"Find a match\" in the same second, again and again. What are they after?", name = "Two friends at four o'clock", line = "Few others are awake, so the two meet in nearly every game.", answer = "Cheap wins: one of them loses on purpose, and the other climbs the ranking. Your matcher sees two waiting players and does its job. Save who has played whom, and let the matcher keep the same two apart for a few hours. Honest players would wait longer in a quiet night, so when there is really nobody else, let the two play, but without points for the ranking." }
+es = { ask = "A las cuatro de la mañana, dos amigos pulsan \"Buscar partida\" en el mismo segundo, una y otra vez. ¿Qué buscan?", name = "Dos amigos a las cuatro", line = "Hay poca gente despierta, así que los dos coinciden en casi todas las partidas.", answer = "Victorias baratas: uno pierde a propósito y el otro sube en la clasificación. Tu emparejador ve a dos jugadores que esperan y hace su trabajo. Guarda quién ha jugado con quién, y que el emparejador separe a esos dos durante unas horas. En una noche tranquila la gente honrada esperaría más, así que, si de verdad no hay nadie más, déjalos jugar, pero sin puntos para la clasificación." }
+pt = { ask = "Às quatro da manhã, dois amigos apertam \"Procurar partida\" no mesmo segundo, várias vezes seguidas. O que eles querem?", name = "Dois amigos às quatro", line = "Pouca gente está acordada, então os dois se encontram em quase toda partida.", answer = "Vitórias baratas: um perde de propósito, e o outro sobe no ranking. O seu matcher vê dois jogadores esperando e faz o trabalho dele. Guarde quem já jogou com quem, e faça o matcher separar esses dois por algumas horas. Em uma noite calma, os jogadores honestos esperariam mais, então, quando não houver mesmo mais ninguém, deixe os dois jogarem, mas sem pontos para o ranking." }
+[[question.label]]
+kind = "worker"
+tone = "bad"
+en = "pairs them every time"
+es = "los junta cada vez"
+pt = "junta os dois toda vez"
+[[question.label]]
+kind = "nosql"
+tone = "good"
+en = "knows who met whom"
+es = "sabe quién jugó con quién"
+pt = "sabe quem jogou com quem"

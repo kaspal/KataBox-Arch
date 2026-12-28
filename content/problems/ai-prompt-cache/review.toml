@@ -1,0 +1,40 @@
+[[question]]
+id = "time-on-top"
+en = { ask = "A colleague adds the current time to the top of the instructions, just in case it helps the model. What does this line cost?", name = "One more line in the prompt", line = "The translations are as good as before, and no part reports an error.", answer = "About $65,000 a month. The time makes every prompt a new one, so no stored translation is ever found again, and you pay for each view. A translation does not depend on the time: take the line out, and let the instructions hold only what is the same for everybody. A test that builds the same prompt twice, a minute apart, and compares the two would have caught it." }
+es = { ask = "Un colega añade la hora actual al principio de las instrucciones, por si ayuda al modelo. ¿Cuánto cuesta esa línea?", name = "Una línea más en el prompt", line = "Las traducciones son tan buenas como antes, y ninguna pieza da error.", answer = "Unos 65.000 dólares al mes. Con la hora, cada prompt es nuevo, así que ya no se encuentra ninguna traducción guardada y pagas por cada visita. Una traducción no depende de la hora: quita la línea y deja en las instrucciones solo lo que es igual para todos. Lo habría descubierto una prueba que arma el mismo prompt dos veces, con un minuto entre medias, y compara los dos." }
+pt = { ask = "Um colega põe a hora atual no começo das instruções, para o caso de ajudar o modelo. Quanto custa essa linha?", name = "Uma linha a mais no prompt", line = "As traduções continuam boas como antes, e nenhuma peça mostra erro.", answer = "Uns 65.000 dólares por mês. Com a hora, cada prompt é novo, então nenhuma tradução guardada é encontrada de novo e você paga por cada visita. Uma tradução não depende da hora: tire a linha e deixe nas instruções só o que é igual para todos. Um teste que monta o mesmo prompt duas vezes, com um minuto de intervalo, e compara os dois teria descoberto isso." }
+[[question.label]]
+kind = "cache"
+tone = "bad"
+en = "never sees a repeat"
+es = "nunca ve uno repetido"
+pt = "nunca vê um repetido"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "leaves the time out"
+es = "deja fuera la hora"
+pt = "deixa a hora de fora"
+[[question]]
+id = "pets-welcome"
+en = { ask = "How many guests will read \"pets welcome\" when the host wrote \"no pets\" and the model got it wrong?", name = "Pets welcome", line = "The host cannot read the translation, and the guest cannot read the original.", answer = "Every guest who opens the listing in that language for up to an hour, because a stored mistake is repeated like any good translation. After that the model may make it again, and hardly anyone notices, because few people read both languages. So keep the rules that matter out of the model's hands: the host ticks boxes for pets, smoking and children, and guests see a sentence that a person translated once. The rest of the text can still be wrong." }
+es = { ask = "¿Cuántos huéspedes leerán \"mascotas bienvenidas\" si el anfitrión escribió \"no se admiten mascotas\" y el modelo se equivocó?", name = "Mascotas bienvenidas", line = "El anfitrión no sabe leer la traducción, y el huésped no sabe leer el original.", answer = "Todos los que abran el anuncio en ese idioma durante una hora como máximo, porque un error guardado se repite igual que una buena traducción. Después el modelo puede repetirlo, y casi nadie lo nota, porque pocos leen los dos idiomas. No dejes al modelo las reglas importantes: el anfitrión marca casillas para mascotas, tabaco y niños, y el huésped ve una frase que una persona tradujo una vez. El resto del texto aún puede tener errores." }
+pt = { ask = "Quantos hóspedes vão ler \"animais são bem-vindos\" se o anfitrião escreveu \"não aceitamos animais\" e o modelo errou?", name = "Animais são bem-vindos", line = "O anfitrião não sabe ler a tradução, e o hóspede não sabe ler o original.", answer = "Todos os que abrirem o anúncio nesse idioma por até uma hora, porque um erro guardado se repete como qualquer boa tradução. Depois o modelo pode errar de novo, e quase ninguém percebe, porque poucos leem os dois idiomas. Não deixe com o modelo as regras importantes: o anfitrião marca opções para animais, cigarro e crianças, e o hóspede vê uma frase que uma pessoa traduziu uma vez. O resto do texto ainda pode ter erros." }
+[[question.label]]
+kind = "cache"
+tone = "bad"
+en = "repeats the mistake"
+es = "repite el error"
+pt = "repete o erro"
+[[question.label]]
+kind = "infer"
+tone = "note"
+en = "may make it again"
+es = "puede volver a cometerlo"
+pt = "pode errar de novo"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "shows the ticked rules"
+es = "muestra reglas marcadas"
+pt = "mostra as regras marcadas"

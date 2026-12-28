@@ -1,0 +1,51 @@
+[[question]]
+id = "proof-without-a-name"
+en = { ask = "A year later, a former user wants proof that their data was deleted. What can you show, if you kept nothing about them?", name = "Proof without a name", line = "The usual way to look somebody up is by e-mail address.", answer = "A receipt. Give the user a random request number at the click, and keep only that number with the time at which each store was done. A hash of the e-mail address would be a poor replacement: with a list of addresses, anyone can hash them all and see who was a user here. The price is that a person who has lost the number can prove nothing, so say so on the page." }
+es = { ask = "Un año después, un antiguo usuario quiere una prueba de que borraste sus datos. ¿Qué le enseñas, si no guardaste nada suyo?", name = "Una prueba sin nombre", line = "Lo normal es buscar a una persona por su correo.", answer = "Un recibo. Al hacer clic, dale al usuario un número de solicitud al azar, y guarda solo ese número con la hora en que terminó cada almacén. Un hash del correo sería un mal sustituto: con una lista de correos, cualquiera puede calcular todos los hashes y ver quién fue usuario aquí. El precio es que quien pierda el número no podrá demostrar nada, así que dilo en la página." }
+pt = { ask = "Um ano depois, um ex-usuário quer uma prova de que os dados dele foram apagados. O que você mostra, se não guardou nada dele?", name = "Uma prova sem nome", line = "O normal é procurar uma pessoa pelo e-mail.", answer = "Um recibo. No clique, dê ao usuário um número de pedido aleatório, e guarde só esse número com a hora em que cada armazenamento terminou. Um hash do e-mail seria um mau substituto: com uma lista de e-mails, qualquer um calcula todos os hashes e vê quem foi usuário aqui. O preço é que quem perder o número não consegue provar nada, então avise isso na página." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "hands out a number"
+es = "entrega un número"
+pt = "entrega um número"
+[[question.label]]
+kind = "worker"
+tone = "good"
+en = "notes when each is done"
+es = "apunta la hora de cada uno"
+pt = "anota quando cada um acaba"
+[[question]]
+id = "open-laptop"
+en = { ask = "A user leaves the laptop open, and an angry ex-partner presses \"Delete my data\". What can you bring back in the evening?", name = "Somebody else's click", line = "The click came from the right account, on the right computer.", answer = "Little or nothing, if the deletion began at the click. You promised 24 hours, so use some of them: write the request down, send a message to the user's phone, and put it in the queue two hours later, unless the user has stopped it. That leaves 22 hours for the work, and a user who really wants to go waits a little longer." }
+es = { ask = "Alguien deja el portátil abierto, y su expareja, con rabia, pulsa \"Borrar mis datos\". ¿Qué puedes recuperar por la noche?", name = "El clic de otra persona", line = "El clic vino de la cuenta correcta, en el ordenador correcto.", answer = "Poco o nada, si el borrado empezó con el clic. Prometiste 24 horas, así que usa algunas: apunta la solicitud, envía un mensaje al teléfono del usuario y ponla en la cola dos horas después, salvo que él la haya parado. Quedan 22 horas para el trabajo, y quien de verdad quiere irse espera un poco más." }
+pt = { ask = "Alguém deixa o notebook aberto, e o ex, com raiva, aperta \"Apagar meus dados\". O que você consegue recuperar à noite?", name = "O clique de outra pessoa", line = "O clique veio da conta certa, no computador certo.", answer = "Pouco ou nada, se a exclusão começou no clique. Você prometeu 24 horas, então use algumas: anote o pedido, mande uma mensagem para o celular do usuário e ponha o pedido na fila duas horas depois, a não ser que ele o tenha cancelado. Sobram 22 horas para o trabalho, e quem quer mesmo ir embora espera um pouco mais." }
+[[question.label]]
+kind = "nosql"
+tone = "good"
+en = "holds it for two hours"
+es = "lo guarda dos horas"
+pt = "guarda por duas horas"
+[[question.label]]
+kind = "queue"
+tone = "note"
+en = "gets it two hours later"
+es = "llega dos horas después"
+pt = "recebe duas horas depois"
+[[question]]
+id = "profile-goes-first"
+en = { ask = "A colleague wants to delete the profile first, so that users see at once that their account is gone. Would you do it?", name = "The profile goes first", line = "The profile also holds the ids under which the lake and the warehouse know the user.", answer = "No: if the warehouse fails after that, the next try finds no profile, and nothing tells it which rows belong to the user. What leads you to the rest has to go last. Your colleague can still have the wish: mark the profile as closed at the click, so that the app shows nothing and lets nobody log in, and delete it when the lake and the warehouse are done." }
+es = { ask = "Un colega quiere borrar primero el perfil, para que el usuario vea enseguida que su cuenta ya no está. ¿Lo harías?", name = "El perfil va primero", line = "El perfil guarda también los ids con los que el lago y el almacén de datos conocen al usuario.", answer = "No: si después falla el almacén de datos, el siguiente intento no encuentra el perfil, y nada le dice qué filas son del usuario. Lo que te lleva al resto se borra al final. Tu colega puede tener lo que quiere: marca el perfil como cerrado con el clic, para que la app no muestre nada ni deje entrar a nadie, y bórralo cuando el lago y el almacén de datos hayan terminado." }
+pt = { ask = "Um colega quer apagar o perfil primeiro, para o usuário ver na hora que a conta sumiu. Você faria isso?", name = "O perfil vai primeiro", line = "O perfil também guarda os ids com que o data lake e o data warehouse conhecem o usuário.", answer = "Não: se o data warehouse falhar depois disso, a próxima tentativa não acha o perfil, e nada diz a ela quais linhas são do usuário. O que leva ao resto precisa sair por último. O seu colega ainda pode ter o que quer: marque o perfil como fechado no clique, para o app não mostrar nada nem deixar ninguém entrar, e apague-o quando o data lake e o data warehouse terminarem." }
+[[question.label]]
+kind = "nosql"
+tone = "good"
+en = "closed now, deleted last"
+es = "se borra en último lugar"
+pt = "fechado já, apagado no fim"
+[[question.label]]
+kind = "worker"
+tone = "note"
+en = "needs the ids to go on"
+es = "necesita los ids"
+pt = "precisa dos ids"

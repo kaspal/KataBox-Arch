@@ -1,0 +1,28 @@
+[[question]]
+id = "points-inward"
+en = { ask = "What does the card show when someone posts a link to an address that exists only inside your own network?", name = "A link that points inward", line = "From their own computer, this person could never open that page.", answer = "Perhaps the title of your admin page, because your servers may go where a stranger may not. Look up the address behind the name, refuse it if it is a private one, and connect to exactly the address you checked: a second lookup may give a different one. Do the same after every redirect. Links to your company's own internal pages then get no card." }
+es = { ask = "¿Qué muestra la tarjeta cuando alguien publica un enlace a una dirección que solo existe dentro de tu propia red?", name = "Un enlace que apunta hacia dentro", line = "Desde su propio ordenador, esta persona nunca podría abrir esa página.", answer = "Quizá el título de tu página de administración, porque tus servidores entran donde un extraño no puede. Busca la dirección que hay detrás del nombre, recházala si es privada y conéctate justo a la que comprobaste: una segunda búsqueda puede dar otra. Haz lo mismo tras cada redirección. Los enlaces a páginas internas de tu empresa se quedan entonces sin tarjeta." }
+pt = { ask = "O que o card mostra quando alguém posta um link para um endereço que só existe dentro da sua própria rede?", name = "Um link que aponta para dentro", line = "Do próprio computador, essa pessoa nunca conseguiria abrir a página.", answer = "Talvez o título da sua página de administração, porque os seus servidores entram onde um estranho não pode. Descubra o endereço por trás do nome, recuse se for privado e conecte exatamente ao que você conferiu: uma segunda consulta pode dar outro. Faça o mesmo depois de cada redirecionamento. Os links para páginas internas da sua empresa ficam então sem card." }
+[[question.label]]
+kind = "app"
+tone = "bad"
+en = "can open internal pages"
+es = "puede abrir lo interno"
+pt = "consegue abrir o interno"
+[[question]]
+id = "picture-looks-back"
+en = { ask = "What does the owner of a linked site learn about your users if the picture in the card comes straight from that site?", name = "The picture that looks back", line = "The title and the text come to the chat through your servers.", answer = "When each of them saw the message, and from which internet address. A person can post a link to their own page only to learn who in the team is awake. Fetch the picture once, make it small and send it out from your own servers, so that the site sees nobody but you. A picture is far bigger than the 2 KB of a preview, so this needs storage and traffic that you did not pay for before." }
+es = { ask = "¿Qué aprende de tus usuarios el dueño de un sitio enlazado si la imagen de la tarjeta viene directamente de allí?", name = "La imagen que te mira", line = "El título y el texto llegan al chat a través de tus servidores.", answer = "Cuándo vio el mensaje cada uno, y desde qué dirección de internet. Alguien puede publicar un enlace a su propia página solo para saber quién del equipo está despierto. Descarga la imagen una vez, hazla pequeña y sírvela desde tus servidores, para que el sitio solo te vea a ti. Una imagen ocupa mucho más que los 2 KB de una vista previa, así que pagarás almacenamiento y tráfico que antes no pagabas." }
+pt = { ask = "O que o dono de um site fica sabendo sobre os seus usuários se a imagem do card vem direto de lá?", name = "A imagem que olha de volta", line = "O título e o texto chegam ao chat pelos seus servidores.", answer = "Quando cada um viu a mensagem, e de qual endereço de internet. Alguém pode postar um link para a própria página só para saber quem da equipe está acordado. Baixe a imagem uma vez, deixe-a pequena e entregue pelos seus servidores, para que o site veja só você. Uma imagem é bem maior que os 2 KB de uma prévia, então você vai pagar armazenamento e tráfego que antes não pagava." }
+[[question.label]]
+kind = "client"
+tone = "bad"
+en = "asks the stranger's site"
+es = "pide al sitio ajeno"
+pt = "pede ao site do estranho"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "gets the picture once"
+es = "trae la imagen una vez"
+pt = "busca a imagem uma vez"

@@ -1,0 +1,34 @@
+[[question]]
+id = "three-thousand-words"
+en = { ask = "When can somebody in the claims department read the last word of the 3,000-word report they asked for?", name = "A report of 3,000 words", line = "A typical answer has 250 tokens and is there in a few seconds.", answer = "Never, at this speed. The report is about 4,000 tokens and takes almost a minute, but the chat window stops waiting after 30 seconds, and a new try begins again at the first word. Let the 30 seconds count only the silence since the last word, and never repeat an answer that has already begun. Long answers can then finish, so set a maximum length, or a model that repeats itself keeps its slot." }
+es = { ask = "Alguien de siniestros pide un informe de 3.000 palabras. ¿Cuándo podrá leer el final?", name = "Un informe de 3.000 palabras", line = "Una respuesta típica tiene 250 tokens y está lista en unos segundos.", answer = "Nunca, a esta velocidad. El informe son unos 4.000 tokens y tarda casi un minuto, pero la ventana del chat deja de esperar a los 30 segundos, y otro intento empieza de cero. Haz que los 30 segundos cuenten solo el silencio desde la última palabra, y no repitas una respuesta ya empezada. Así las largas pueden terminar, pero pon una longitud máxima, o un modelo que se repite no suelta su sitio." }
+pt = { ask = "Alguém do setor de sinistros pede um relatório de 3.000 palavras. Quando vai conseguir ler o final?", name = "Um relatório de 3.000 palavras", line = "Uma resposta típica tem 250 tokens e fica pronta em alguns segundos.", answer = "Nunca, nessa velocidade. O relatório tem uns 4.000 tokens e leva quase um minuto, mas a janela do chat para de esperar aos 30 segundos, e outra tentativa começa do zero. Faça os 30 segundos contarem só o silêncio desde a última palavra, e não repita uma resposta já iniciada. Assim as longas podem terminar, mas defina um tamanho máximo, ou um modelo que se repete não larga a vaga." }
+[[question.label]]
+kind = "client"
+tone = "bad"
+en = "stops waiting after 30 s"
+es = "deja de esperar a los 30 s"
+pt = "para de esperar aos 30 s"
+[[question.label]]
+kind = "infer"
+tone = "note"
+en = "starts again at word one"
+es = "empieza otra vez de cero"
+pt = "recomeça do início"
+[[question]]
+id = "three-in-the-morning"
+en = { ask = "What do your GPUs do at three in the morning, when the insurance company's offices are dark?", name = "The night shift", line = "The rent is for the whole month, nights and Sundays included.", answer = "They wait, at the full price. If the staff work ten hours on five days, the GPUs have little to do for 118 of the week's 168 hours. Give them work that only has to be ready by morning, such as a short summary of each new claim. That work has to save its progress and stop when the offices open, or the first people at their desks will wait behind it." }
+es = { ask = "¿Qué hacen tus GPU a las tres de la mañana, con las oficinas de la aseguradora a oscuras?", name = "El turno de noche", line = "El alquiler es por el mes entero, noches y domingos incluidos.", answer = "Esperar, a precio completo. Si el personal trabaja diez horas al día cinco días, las GPU tienen poco que hacer durante 118 de las 168 horas de la semana. Dales trabajo que solo tenga que estar listo por la mañana, como un resumen corto de cada siniestro nuevo. Ese trabajo debe guardar lo que lleva hecho y parar cuando abren las oficinas, o los primeros en llegar esperarán detrás de él." }
+pt = { ask = "O que as suas GPUs fazem às três da manhã, com os escritórios da seguradora no escuro?", name = "O turno da noite", line = "O aluguel é pelo mês inteiro, com noites e domingos.", answer = "Esperam, pelo preço cheio. Se a equipe trabalha dez horas por dia em cinco dias, as GPUs têm pouco a fazer em 118 das 168 horas da semana. Dê a elas um trabalho que só precise estar pronto de manhã, como um resumo curto de cada sinistro novo. Esse trabalho precisa salvar o que já fez e parar quando os escritórios abrem, ou os primeiros a chegar vão esperar atrás dele." }
+[[question.label]]
+kind = "infer"
+tone = "note"
+en = "same rent day and night"
+es = "cuesta igual de noche"
+pt = "custa igual à noite"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "sends the night work"
+es = "envía el trabajo nocturno"
+pt = "envia o trabalho noturno"

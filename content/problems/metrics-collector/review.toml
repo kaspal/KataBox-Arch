@@ -1,0 +1,34 @@
+[[question]]
+id = "ten-p95s"
+en = { ask = "Nine servers report a p95 of 50 ms. The tenth, which gets nine of every ten requests, reports 2 s. Is your p95 the average, 245 ms?", name = "The average of ten p95s", line = "The dashboard offers \"average\" for every line it can draw.", answer = "Far from it: the tenth server does nearly all the work, so the p95 of all requests is close to 2 s. Percentiles cannot be averaged. Let the agents send counts instead: how many requests took up to 50 ms, up to 100 ms, and so on; these can be added over all servers, and the sum gives you the p95. Ten such steps are ten series instead of one, so choose them with care." }
+es = { ask = "Nueve servidores dan un p95 de 50 ms. El décimo, que recibe nueve de cada diez peticiones, da 2 s. ¿Es tu p95 la media, 245 ms?", name = "La media de diez p95", line = "El panel ofrece \"media\" para cualquier línea que sabe dibujar.", answer = "Ni de lejos: el décimo hace casi todo el trabajo, así que el p95 de todas las peticiones ronda los 2 s. Los percentiles no se pueden promediar. Que los agentes envíen recuentos: cuántas peticiones tardaron hasta 50 ms, hasta 100 ms y así; estos sí se suman entre servidores, y de la suma sale el p95. Diez tramos así son diez series en vez de una, así que elígelos bien." }
+pt = { ask = "Nove servidores informam um p95 de 50 ms. O décimo, que recebe nove de cada dez requisições, informa 2 s. O seu p95 é a média, 245 ms?", name = "A média de dez p95", line = "O painel oferece \"média\" para qualquer linha que sabe desenhar.", answer = "Nem de longe: o décimo faz quase todo o trabalho, então o p95 de todas as requisições fica perto de 2 s. Percentis não podem virar média. Faça os agentes enviarem contagens: quantas requisições levaram até 50 ms, até 100 ms e assim por diante; essas podem ser somadas entre servidores, e da soma sai o p95. Dez faixas assim são dez séries em vez de uma, então escolha bem." }
+[[question.label]]
+kind = "client"
+tone = "good"
+en = "sends counts, not a p95"
+es = "envía recuentos, no un p95"
+pt = "envia contagens, não p95"
+[[question.label]]
+kind = "tsdb"
+tone = "note"
+en = "ten series instead of one"
+es = "diez series en vez de una"
+pt = "dez séries em vez de uma"
+[[question]]
+id = "unseen-second"
+en = { ask = "The CPU jumps to 100% for a second, and no chart shows it. An engineer asks for a push every second. Do you agree?", name = "The second nobody saw", line = "The agents push every 5 seconds, and every number they send is right.", answer = "With the complaint, not with the cure: it means five times the pushes, 9,500 a second, day and night. Let the agent look at the CPU every second but push every 5 as before, and send the highest value it saw next to the latest one. That is one more series per server, and the jump is on the chart. You will not know in which of the five seconds it came, and hardly anyone needs to." }
+es = { ask = "La CPU salta al 100% durante un segundo y ningún gráfico lo muestra. Un ingeniero pide un envío cada segundo. ¿Estás de acuerdo?", name = "El segundo que nadie vio", line = "Los agentes envían cada 5 segundos, y cada número que mandan es correcto.", answer = "Con la queja sí, con el remedio no: serían cinco veces más envíos, 9.500 por segundo, día y noche. Que el agente mire la CPU cada segundo pero envíe cada 5, como antes, y que mande el valor más alto junto al último. Es una serie más por servidor, y el salto sale en el gráfico. No sabrás en cuál de los cinco segundos fue, y casi nadie lo necesita." }
+pt = { ask = "A CPU salta para 100% por um segundo, e nenhum gráfico mostra. Um engenheiro pede um envio a cada segundo. Você concorda?", name = "O segundo que ninguém viu", line = "Os agentes enviam a cada 5 segundos, e cada número que mandam está certo.", answer = "Com a queixa, sim; com o remédio, não: seriam cinco vezes mais envios, 9.500 por segundo, dia e noite. Deixe o agente olhar a CPU a cada segundo, mas enviar a cada 5, como antes, e mandar o valor mais alto junto com o último. É uma série a mais por servidor, e o salto aparece no gráfico. Você não vai saber em qual dos cinco segundos foi, e quase ninguém precisa." }
+[[question.label]]
+kind = "client"
+tone = "good"
+en = "remembers the highest"
+es = "recuerda el más alto"
+pt = "guarda o mais alto"
+[[question.label]]
+kind = "app"
+tone = "note"
+en = "no more pushes than before"
+es = "ni un envío más que antes"
+pt = "nem um envio a mais"
