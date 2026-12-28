@@ -1,0 +1,51 @@
+[[question]]
+id = "always-fits"
+en = { ask = "The new version suggests \"Thanks\" under nearly every email, and people tap suggestions more often than before. Is it better?", name = "The reply that always fits", line = "Each answer has three well-formed replies, and it comes as fast as ever.", answer = "Not by that number alone. \"Thanks\" fits almost any email and saves one word, while the email that asks for a date still waits for a real answer. Count the typing you save as well as the taps, and look separately at emails that contain a question. That takes days, so health checks can stop a broken version in seconds, but a dull one needs people who compare." }
+es = { ask = "La versión nueva sugiere \"Gracias\" en casi todos los correos, y la gente toca las sugerencias más que antes. ¿Es mejor?", name = "La respuesta que siempre encaja", line = "Cada vez salen tres respuestas bien formadas, y tan rápido como siempre.", answer = "Ese número solo no lo demuestra. \"Gracias\" encaja en casi cualquier correo y ahorra una palabra, mientras el correo que pide una fecha sigue sin respuesta de verdad. Cuenta también cuánto ahorras de escribir, no solo los toques, y mira aparte los correos con una pregunta. Eso lleva días: los controles de salud paran en segundos una versión rota, pero una sosa necesita personas que comparen." }
+pt = { ask = "A versão nova sugere \"Obrigado\" em quase todo e-mail, e as pessoas tocam nas sugestões mais do que antes. Ela é melhor?", name = "A resposta que sempre serve", line = "Cada vez saem três respostas bem formadas, e tão rápido como sempre.", answer = "Só esse número não prova isso. \"Obrigado\" serve para quase qualquer e-mail e poupa uma palavra, enquanto o e-mail que pede uma data continua sem resposta de verdade. Conte também quanta digitação você poupa, não só os toques, e olhe à parte os e-mails com uma pergunta. Isso leva dias: as checagens de saúde param em segundos uma versão quebrada, mas uma sem graça precisa de pessoas que comparem." }
+[[question.label]]
+kind = "client"
+tone = "note"
+en = "taps are easy to win"
+es = "un toque se gana fácil"
+pt = "um toque se ganha fácil"
+[[question.label]]
+kind = "infer"
+tone = "bad"
+en = "dull, but well formed"
+es = "sosa, pero bien formada"
+pt = "sem graça, mas bem formada"
+[[question]]
+id = "finnish"
+en = { ask = "The new version answers emails in Finnish with replies in English. How many Finnish users see that before somebody stops it?", name = "Replies in the wrong language", line = "Say one email in a thousand is in Finnish. Three replies in English are still three replies.", answer = "Probably all of them. A first stage with 10% of the traffic for one minute sees 360 emails, most likely none in Finnish, and later stages stay quiet because the format is right. Before each release, run a fixed set of emails in every language you offer, and check that each reply is in the language of its email. The set only finds what somebody thought of, so give users a way to report a bad reply." }
+es = { ask = "La versión nueva responde en inglés a los correos en finés. ¿Cuántos usuarios fineses lo ven antes de que alguien la pare?", name = "Respuestas en otro idioma", line = "Digamos que un correo de cada mil está en finés. Tres respuestas en inglés siguen siendo tres respuestas.", answer = "Probablemente todos. Una primera etapa con el 10% del tráfico durante un minuto ve 360 correos, probablemente ninguno en finés, y las siguientes callan porque el formato es correcto. Antes de cada versión, pasa un conjunto fijo de correos en cada idioma que ofreces y comprueba que la respuesta va en el idioma del correo. Solo encuentra lo que alguien pensó, así que deja que los usuarios avisen de una mala respuesta." }
+pt = { ask = "A versão nova responde em inglês aos e-mails em finlandês. Quantos usuários finlandeses veem isso antes de alguém parar a versão?", name = "Respostas no idioma errado", line = "Digamos que um e-mail em cada mil está em finlandês. Três respostas em inglês ainda são três respostas.", answer = "Provavelmente todos. Uma primeira etapa com 10% do tráfego por um minuto vê 360 e-mails, provavelmente nenhum em finlandês, e as seguintes ficam quietas porque o formato está certo. Antes de cada versão, rode um conjunto fixo de e-mails em cada idioma que você oferece e confira se a resposta está no idioma do e-mail. Ele só acha o que alguém imaginou, então deixe os usuários avisarem de uma resposta ruim." }
+[[question.label]]
+kind = "micro"
+tone = "good"
+en = "tested in every language"
+es = "probado en cada idioma"
+pt = "testado em cada idioma"
+[[question.label]]
+kind = "infer"
+tone = "bad"
+en = "wrong, but well formed"
+es = "mal, pero bien formada"
+pt = "errada, mas bem formada"
+[[question]]
+id = "strangers-number"
+en = { ask = "Where did \"Call me on 555-0142\" come from, if your model suggests it under an email that contains no phone number?", name = "A stranger's phone number", line = "The user who opened the email has never seen this number either.", answer = "Perhaps from another user's mailbox: a model trained on real emails can learn pieces of them by heart. Or it made the number up, which is no better in a reply that your user sends. Let the service drop any suggestion with a phone number, address or link that is not in the thread. The model still knows what it has learned, so take such details out of the emails before the next training." }
+es = { ask = "¿De dónde salió \"Llámame al 555-0142\", si tu modelo lo sugiere en un correo que no contiene ningún teléfono?", name = "El teléfono de un extraño", line = "El usuario que abrió el correo tampoco ha visto nunca ese número.", answer = "Quizá del buzón de otro usuario: un modelo entrenado con correos reales puede aprenderse trozos de memoria. O se lo inventó, y eso no es mejor en una respuesta que envía tu usuario. Haz que el servicio descarte toda sugerencia con un teléfono, una dirección o un enlace que no esté en el hilo. El modelo sigue sabiendo lo que aprendió, así que quita esos datos de los correos antes del próximo entrenamiento." }
+pt = { ask = "De onde saiu \"Me ligue no 555-0142\", se o seu modelo sugere isso em um e-mail que não contém nenhum telefone?", name = "O telefone de um estranho", line = "O usuário que abriu o e-mail também nunca viu esse número.", answer = "Talvez da caixa de outro usuário: um modelo treinado com e-mails reais pode decorar pedaços deles. Ou ele inventou, o que não é melhor em uma resposta que o seu usuário envia. Faça o serviço descartar toda sugestão com um telefone, um endereço ou um link que não esteja na conversa. O modelo continua sabendo o que aprendeu, então tire esses dados dos e-mails antes do próximo treino." }
+[[question.label]]
+kind = "infer"
+tone = "bad"
+en = "may know it by heart"
+es = "quizá lo sabe de memoria"
+pt = "talvez saiba de cor"
+[[question.label]]
+kind = "micro"
+tone = "good"
+en = "drops unknown numbers"
+es = "descarta números ajenos"
+pt = "descarta números de fora"

@@ -1,0 +1,34 @@
+[[question]]
+id = "two-statuses"
+en = { ask = "The payments team logs status = 200. Later the shipping team logs status = \"ok\". What does your index do with the second line?", name = "One word in two teams' logs", line = "Both teams write clean lines, and neither knows what the other one logs.", answer = "It may refuse it. Many indexes decide from the first value that \"status\" is a number, and \"ok\" is not one, so shipping's errors are missing just when somebody needs them. Put the service's name in front of its own fields, and agree on a short list of shared ones with fixed types. The Indexer must also read the reply for every line, because a batch can succeed while some of its lines are refused." }
+es = { ask = "El equipo de pagos escribe status = 200. Más tarde, el de envíos escribe status = \"ok\". ¿Qué hace tu índice con la segunda línea?", name = "Una palabra en dos registros", line = "Los dos equipos escriben líneas limpias, y ninguno sabe qué escribe el otro.", answer = "Quizá la rechace. Muchos índices deciden con el primer valor que \"status\" es un número, y \"ok\" no lo es, así que los errores de envíos faltan justo cuando alguien los necesita. Pon el nombre del servicio delante de sus campos y acuerda una lista corta de campos comunes con tipo fijo. El Indexer también debe leer la respuesta de cada línea, porque un lote puede salir bien aunque se rechacen algunas de sus líneas." }
+pt = { ask = "A equipe de pagamentos grava status = 200. Depois, a de entregas grava status = \"ok\". O que o seu índice faz com a segunda linha?", name = "Uma palavra em dois registros", line = "As duas equipes gravam linhas limpas, e nenhuma sabe o que a outra grava.", answer = "Talvez a recuse. Muitos índices decidem pelo primeiro valor que \"status\" é um número, e \"ok\" não é, então os erros de entregas faltam bem quando alguém precisa deles. Ponha o nome do serviço antes dos campos dele e combine uma lista curta de campos comuns com tipo fixo. O Indexer também precisa ler a resposta de cada linha, porque um lote pode dar certo mesmo com algumas das suas linhas recusadas." }
+[[question.label]]
+kind = "search"
+tone = "bad"
+en = "\"ok\" is not a number"
+es = "\"ok\" no es un número"
+pt = "\"ok\" não é um número"
+[[question.label]]
+kind = "worker"
+tone = "good"
+en = "counts refused lines"
+es = "cuenta las rechazadas"
+pt = "conta as recusadas"
+[[question]]
+id = "failed-before-pay"
+en = { ask = "How can your search show that a payment failed two seconds before the customer pressed \"Pay\"?", name = "Failed before it began", line = "Each line carries the time that its own server wrote on it.", answer = "Two servers wrote the two lines, and the clock of one of them is wrong. Sorted by time, an effect can stand above its cause, and engineers look for the fault in the wrong place. Let the first service give the request an id, pass it on with every call, and have each service log it together with the name of its caller: a search for the id then shows one payment and who called whom. A team that forgets to pass it on leaves a gap in the story." }
+es = { ask = "¿Cómo puede mostrar tu búsqueda que un pago falló dos segundos antes de que el cliente pulsara \"Pagar\"?", name = "Falló antes de empezar", line = "Cada línea lleva la hora que le puso su propio servidor.", answer = "Dos servidores escribieron las dos líneas, y el reloj de uno está mal. Por orden de hora, un efecto puede salir antes que su causa, y los ingenieros buscan el fallo donde no está. Que el primer servicio dé un id a la petición, lo pase en cada llamada y cada servicio lo registre con el nombre de quien lo llamó: al buscar el id ves un solo pago y quién llamó a quién. Un equipo que olvida pasarlo deja un hueco en la historia." }
+pt = { ask = "Como a sua busca pode mostrar que um pagamento falhou dois segundos antes de o cliente apertar \"Pagar\"?", name = "Falhou antes de começar", line = "Cada linha traz a hora que o próprio servidor dela escreveu.", answer = "Dois servidores gravaram as duas linhas, e o relógio de um deles está errado. Em ordem de hora, um efeito pode aparecer antes da causa, e os engenheiros procuram a falha no lugar errado. Faça o primeiro serviço dar um id à requisição, passá-lo em cada chamada e cada serviço registrá-lo com o nome de quem o chamou: ao buscar o id, você vê um só pagamento e quem chamou quem. Uma equipe que esquece de passá-lo deixa um buraco na história." }
+[[question.label]]
+kind = "client"
+tone = "note"
+en = "each server has its clock"
+es = "cada servidor, su reloj"
+pt = "cada servidor, seu relógio"
+[[question.label]]
+kind = "search"
+tone = "good"
+en = "finds one request by id"
+es = "busca por id de petición"
+pt = "busca pelo id"

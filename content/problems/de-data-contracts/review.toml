@@ -1,0 +1,34 @@
+[[question]]
+id = "without-tax"
+en = { ask = "From Monday on, the Orders team writes \"total\" without tax. Name and type stay the same. When does Billing find out?", name = "The same field, a smaller number", line = "No event is refused, and every invoice is written on time.", answer = "Perhaps only when the accountants close the month. A number is still a number, so a check of names and types lets it through, and every invoice since Monday is too low. Make it a rule of the contract that a new meaning gets a new name, such as \"total_without_tax\", and write next to each field what it means. A test order with a known total, run in both teams' builds, catches a team that forgets the rule." }
+es = { ask = "Desde el lunes, el equipo de Pedidos escribe \"total\" sin impuestos. El nombre y el tipo no cambian. ¿Cuándo se entera Facturación?", name = "El mismo campo, menos dinero", line = "No se rechaza ningún evento, y todas las facturas se escriben a tiempo.", answer = "Quizá solo cuando contabilidad cierre el mes. Un número sigue siendo un número, así que un control de nombres y tipos lo deja pasar, y todas las facturas desde el lunes salen bajas. Pon como regla del contrato que un significado nuevo lleva un nombre nuevo, como \"total_sin_impuestos\", y escribe junto a cada campo qué significa. Un pedido de prueba con total conocido, en los builds de ambos equipos, descubre a quien olvida la regla." }
+pt = { ask = "Desde segunda, o time de Pedidos grava \"total\" sem impostos. O nome e o tipo não mudam. Quando o time de Faturamento descobre?", name = "O mesmo campo, menos dinheiro", line = "Nenhum evento é recusado, e todas as faturas são gravadas no prazo.", answer = "Talvez só quando a contabilidade fechar o mês. Um número continua sendo um número, então uma checagem de nomes e tipos o deixa passar, e todas as faturas desde segunda saem baixas. Ponha como regra do contrato que um significado novo ganha um nome novo, como \"total_sem_impostos\", e escreva ao lado de cada campo o que ele significa. Um pedido de teste com total conhecido, nos builds dos dois times, pega quem esquece a regra." }
+[[question.label]]
+kind = "app"
+tone = "bad"
+en = "changes what a word means"
+es = "cambia lo que significa"
+pt = "muda o que ele significa"
+[[question.label]]
+kind = "queue"
+tone = "note"
+en = "sees a number, says yes"
+es = "ve un número y dice que sí"
+pt = "vê um número e diz sim"
+[[question]]
+id = "field-other"
+en = { ask = "After three refused releases, the Orders team adds a free-text field called \"other\". Nothing is refused any more. Good news?", name = "A field called \"other\"", line = "A change to the contract takes a week of meetings, and the team ships several times a day.", answer = "Only for the Orders team. What Billing needs to know now sits in a field that no rule checks, and one day an invoice will depend on it. People go around a rule that is slower than their work, so make it quick: a new field that Billing may ignore passes in minutes, and only renaming or removing one needs Billing's yes. Once that works, take \"other\" out, and accept that Billing gets fields it never asked for." }
+es = { ask = "Tras tres versiones rechazadas, el equipo de Pedidos añade un campo de texto libre, \"otros\". Ya no se rechaza nada. ¿Buena noticia?", name = "Un campo llamado \"otros\"", line = "Cambiar el contrato lleva una semana de reuniones, y el equipo publica varias veces al día.", answer = "Solo para el equipo de Pedidos. Lo que Facturación necesita saber está ahora en un campo que ninguna regla revisa, y un día una factura dependerá de él. La gente rodea una regla más lenta que su trabajo, así que hazla rápida: un campo nuevo que Facturación puede ignorar pasa en minutos, y solo renombrar o quitar uno necesita su sí. Cuando eso funcione, elimina \"otros\" y acepta que Facturación reciba campos que nunca pidió." }
+pt = { ask = "Depois de três versões recusadas, o time de Pedidos cria um campo de texto livre, \"outros\". Nada mais é recusado. Boa notícia?", name = "Um campo chamado \"outros\"", line = "Mudar o contrato leva uma semana de reuniões, e o time publica várias vezes por dia.", answer = "Só para o time de Pedidos. O que o Faturamento precisa saber agora está em um campo que nenhuma regra confere, e um dia uma fatura vai depender dele. As pessoas contornam uma regra mais lenta que o trabalho delas, então deixe-a rápida: um campo novo que o Faturamento pode ignorar passa em minutos, e só renomear ou tirar um precisa do sim do Faturamento. Quando isso funcionar, elimine \"outros\" e aceite que o Faturamento receba campos que nunca pediu." }
+[[question.label]]
+kind = "app"
+tone = "note"
+en = "wants to ship today"
+es = "quiere publicar hoy"
+pt = "quer publicar hoje"
+[[question.label]]
+kind = "worker"
+tone = "bad"
+en = "has to guess from a text"
+es = "adivina leyendo un texto"
+pt = "adivinha a partir do texto"

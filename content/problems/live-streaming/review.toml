@@ -1,0 +1,34 @@
+[[question]]
+id = "left-or-right"
+en = { ask = "A streamer asks the chat \"left door or right?\" and gets no answer for a quarter of a minute. Why is everybody so slow?", name = "Left door or right?", line = "Thousands are watching, and every chat message arrives within 300 ms.", answer = "They have not heard the question yet. A segment must be finished before anybody can fetch it, and the player keeps a few in reserve so that the picture does not stop: with segments of 4 s and three in reserve, viewers are 12 s behind or more. Shorter segments bring them closer, but mean more requests to pay for and more pauses on a bad line. A cheap first step is to show streamers this delay, so that they wait for the answers." }
+es = { ask = "Alguien pregunta en su directo \"¿puerta izquierda o derecha?\" y pasa un cuarto de minuto sin respuestas. ¿Por qué tarda tanto el chat?", name = "¿Izquierda o derecha?", line = "Hay miles de personas mirando, y cada mensaje del chat llega en menos de 300 ms.", answer = "Todavía no han oído la pregunta. Un segmento debe estar terminado antes de que alguien lo pida, y el reproductor guarda algunos de reserva para que la imagen no se pare: con segmentos de 4 s y tres de reserva, van 12 s por detrás o más. Los segmentos más cortos los acercan, pero traen más peticiones que pagar y más pausas con mala conexión. Un primer paso barato es mostrar ese retraso a quien emite, para que espere las respuestas." }
+pt = { ask = "Alguém pergunta na própria live \"porta esquerda ou direita?\" e passa quinze segundos sem resposta. Por que o chat demora tanto?", name = "Esquerda ou direita?", line = "Milhares de pessoas estão assistindo, e cada mensagem do chat chega em menos de 300 ms.", answer = "Elas ainda não ouviram a pergunta. Um segmento precisa estar pronto antes que alguém o busque, e o player guarda alguns de reserva para a imagem não parar: com segmentos de 4 s e três de reserva, elas estão 12 s atrás ou mais. Segmentos mais curtos as aproximam, mas trazem mais requisições para pagar e mais pausas em conexão ruim. Um primeiro passo barato é mostrar esse atraso a quem transmite, para que espere as respostas." }
+[[question.label]]
+kind = "client"
+tone = "note"
+en = "shows a moment long gone"
+es = "muestra algo ya pasado"
+pt = "mostra algo já passado"
+[[question.label]]
+kind = "ws"
+tone = "note"
+en = "fast, but asked too late"
+es = "rápido, pero oye tarde"
+pt = "rápido, mas ouve tarde"
+[[question]]
+id = "blink-too-early"
+en = { ask = "Why can thousands of viewers miss a segment because one player asked for it a blink too early?", name = "Asked a blink too early", line = "Half a second later the segment is in storage, complete and correct.", answer = "The edge can remember the answer \"not found\" just as it remembers a segment, and repeats it to everybody who asks in the next seconds. Allow it to keep a \"not found\" for a second at most, whatever time you set for segments. And put a segment on the players' list only once its upload is complete, so that few of them ask early. A few more requests reach the storage, which is cheaper than a hole in the picture." }
+es = { ask = "¿Por qué pueden perderse un segmento miles de espectadores porque un reproductor lo pidió un pelo antes de tiempo?", name = "Un pelo antes de tiempo", line = "Medio segundo después, el segmento está en el almacén, completo y correcto.", answer = "El borde puede recordar la respuesta \"no existe\" igual que recuerda un segmento, y se la repite a todos los que preguntan en los segundos siguientes. Deja que guarde un \"no existe\" un segundo como mucho, pongas el tiempo que pongas para los segmentos. Y mete un segmento en la lista de los reproductores solo cuando esté subido del todo, para que pocos pregunten antes. Llegan algunas peticiones más al almacén, y sale más barato que un hueco en la imagen." }
+pt = { ask = "Por que milhares de espectadores podem ficar sem um segmento porque um player o pediu um instante cedo demais?", name = "Um instante cedo demais", line = "Meio segundo depois, o segmento está no armazenamento, completo e correto.", answer = "A borda pode lembrar a resposta \"não existe\" como lembra um segmento, e a repete a todos que perguntam nos segundos seguintes. Deixe que ela guarde um \"não existe\" por um segundo no máximo, seja qual for o tempo dos segmentos. E ponha um segmento na lista dos players só quando o envio terminar, para que poucos perguntem antes. Chegam alguns pedidos a mais ao armazenamento, o que sai mais barato que um buraco na imagem." }
+[[question.label]]
+kind = "cdn"
+tone = "bad"
+en = "remembers \"not found\" too"
+es = "también recuerda el \"no\""
+pt = "também lembra o \"não\""
+[[question.label]]
+kind = "object"
+tone = "note"
+en = "has it a moment later"
+es = "lo tiene un instante luego"
+pt = "tem um instante depois"

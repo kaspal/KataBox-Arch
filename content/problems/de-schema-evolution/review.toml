@@ -1,0 +1,34 @@
+[[question]]
+id = "with-a-neighbour"
+en = { ask = "What does the customer's app show when the order service starts to send a fifth state, \"left with a neighbour\"?", name = "Left with a neighbour", line = "The field has the same name as always, and it still holds a short text.", answer = "That depends on what your updater does with a word it has never met, and often nobody has decided it. If it retries, everybody behind it waits, and if it skips the event, the rider stays \"3 minutes away\". Let it save the unknown state beside the last known one and raise an alert, and let the app go on showing the known one, with its time. That is true but old, so new states should still be announced before they are sent." }
+es = { ask = "¿Qué muestra la app del cliente cuando el servicio de pedidos empieza a enviar un quinto estado, \"entregado a un vecino\"?", name = "Entregado a un vecino", line = "El campo se llama como siempre y sigue llevando un texto corto.", answer = "Depende de lo que haga tu actualizador con una palabra que no conoce, y muchas veces nadie lo ha decidido. Si reintenta, todos los de detrás esperan, y si se salta el evento, el repartidor sigue \"a 3 minutos\". Que guarde el estado desconocido junto al último conocido y lance una alerta, y que la app siga mostrando el conocido, con su hora. Es cierto pero viejo, así que los estados nuevos deben anunciarse antes de enviarlos." }
+pt = { ask = "O que o app do cliente mostra quando o serviço de pedidos começa a enviar um quinto estado, \"entregue a um vizinho\"?", name = "Entregue a um vizinho", line = "O campo tem o nome de sempre e continua levando um texto curto.", answer = "Depende do que o seu atualizador fizer com uma palavra que não conhece, e muitas vezes ninguém decidiu isso. Se ele tenta de novo, todos atrás esperam, e se pula o evento, o entregador continua \"a 3 minutos\". Faça-o salvar o estado desconhecido ao lado do último conhecido e gerar um alerta, e deixe o app mostrar o conhecido, com a hora. É verdade, mas é antigo, então estados novos devem ser anunciados antes de serem enviados." }
+[[question.label]]
+kind = "stream"
+tone = "note"
+en = "a new word passes"
+es = "una palabra nueva pasa"
+pt = "uma palavra nova passa"
+[[question.label]]
+kind = "worker"
+tone = "good"
+en = "saves it, raises an alert"
+es = "lo guarda y avisa"
+pt = "salva e avisa"
+[[question]]
+id = "last-weeks-events"
+en = { ask = "Which version of the schema does your updater need to fill a new tracking table from last week's events?", name = "A week of versions", line = "The order service was released several times a day, and some releases added a field.", answer = "One that can read every version written in that week, not only the last. So each event has to say which version wrote it, and a schema change must be checked against all versions the stream still holds. Two small steps can each be fine and together make the oldest events unreadable: a field comes with a default, and later the default goes. The longer you keep events, the longer old decisions bind you." }
+es = { ask = "¿Qué versión del esquema necesita tu actualizador para llenar una nueva tabla de seguimiento con los eventos de la semana pasada?", name = "Una semana de versiones", line = "El servicio de pedidos publicó varias veces al día, y algunas versiones añadieron un campo.", answer = "Una que lea todas las versiones escritas esa semana, no solo la última. Así que cada evento debe decir qué versión lo escribió, y un cambio de esquema se comprueba contra todas las versiones que aún guarda el stream. Dos pasos pequeños pueden ser correctos y juntos volver ilegibles los eventos más viejos: un campo llega con un valor por defecto, y luego ese valor se quita. Cuanto más guardas los eventos, más te atan las decisiones viejas." }
+pt = { ask = "De qual versão do esquema o seu atualizador precisa para encher uma nova tabela de rastreamento com os eventos da semana passada?", name = "Uma semana de versões", line = "O serviço de pedidos publicou várias vezes por dia, e algumas versões criaram um campo.", answer = "De uma que leia todas as versões gravadas naquela semana, não só a última. Então cada evento precisa dizer qual versão o gravou, e uma mudança de esquema é conferida contra todas as versões que o stream ainda guarda. Dois passos pequenos podem estar certos e juntos tornar ilegíveis os eventos mais antigos: um campo chega com um valor padrão, e depois esse padrão sai. Quanto mais tempo você guarda os eventos, mais as decisões antigas prendem você." }
+[[question.label]]
+kind = "stream"
+tone = "note"
+en = "old versions live here"
+es = "aquí viven las viejas"
+pt = "aqui vivem as antigas"
+[[question.label]]
+kind = "worker"
+tone = "good"
+en = "reads every one of them"
+es = "las lee todas"
+pt = "lê todas elas"

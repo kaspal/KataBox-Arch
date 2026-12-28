@@ -1,0 +1,28 @@
+[[question]]
+id = "two-seats"
+en = { ask = "How many rows should the ledger get when a customer adds a seat and, in the same second, another one?", name = "Two seats in one second", line = "Customer, product, price and time look the same in both events.", answer = "Two, because both clicks were real. If you build the event's id from its content, say customer, product and second, the pair looks like one event sent twice, and the ledger drops a seat that was sold. Only the service that added the seat can tell the difference. It has to make the id once for each seat, save it with the seat and use the same one for every retry, and every team that sends events must do so." }
+es = { ask = "¿Cuántas filas debería recibir el libro cuando un cliente añade un puesto y, en el mismo segundo, otro más?", name = "Dos puestos en un segundo", line = "Cliente, producto, precio y hora se ven iguales en los dos eventos.", answer = "Dos, porque los dos clics fueron reales. Si formas el id del evento con su contenido, por ejemplo cliente, producto y segundo, la pareja parece un evento enviado dos veces, y el libro descarta un puesto vendido. Solo el servicio que añadió el puesto conoce la diferencia. Debe crear el id una vez por puesto, guardarlo con él y usar el mismo en cada reintento, y todo equipo que envíe eventos tiene que hacerlo así." }
+pt = { ask = "Quantas linhas o livro-razão deveria receber quando um cliente adiciona um assento e, no mesmo segundo, mais um?", name = "Dois assentos em um segundo", line = "Cliente, produto, preço e hora parecem iguais nos dois eventos.", answer = "Duas, porque os dois cliques foram reais. Se você monta o id do evento com o conteúdo dele, por exemplo cliente, produto e segundo, o par parece um evento enviado duas vezes, e o livro-razão descarta um assento vendido. Só o serviço que adicionou o assento sabe a diferença. Ele precisa criar o id uma vez por assento, salvá-lo com ele e usar o mesmo em cada nova tentativa, e toda equipe que envia eventos tem que fazer assim." }
+[[question.label]]
+kind = "client"
+tone = "good"
+en = "one id for each seat"
+es = "un id para cada puesto"
+pt = "um id para cada assento"
+[[question.label]]
+kind = "warehouse"
+tone = "bad"
+en = "equal ids: one row stays"
+es = "ids iguales: queda una"
+pt = "ids iguais: fica uma"
+[[question]]
+id = "march-gigabyte"
+en = { ask = "March's invoices went out on April 1. On April 3, an event from March 30 reaches the ledger. Which invoice does it belong on?", name = "A gigabyte from March", line = "Somebody's server was down over the weekend and sent its events late.", answer = "On April's, as a line that says \"used in March\". The customer may already have paid the March invoice, and leaving the event out would give the gigabyte away. So do not pick rows by month alone: write down which rows each invoice took, and let the next one also take the older rows that were left out. Agree with finance how old an event may be, because a bill for last year's use will only make people angry." }
+es = { ask = "Las facturas de marzo salieron el 1 de abril. El 3 de abril llega al libro un evento del 30 de marzo. ¿En qué factura va?", name = "Un gigabyte de marzo", line = "Un servidor estuvo caído el fin de semana y envió tarde sus eventos.", answer = "En la de abril, en una línea que diga \"usado en marzo\". Quizá el cliente ya pagó la factura de marzo, y dejar fuera el evento sería regalar el gigabyte. Por eso no elijas las filas solo por mes: apunta qué filas tomó cada factura, y que la siguiente tome también las anteriores que quedaron fuera. Acuerda con finanzas qué antigüedad se admite, porque cobrar ahora un uso del año pasado solo enfada a la gente." }
+pt = { ask = "As faturas de março saíram em 1º de abril. Em 3 de abril chega ao livro-razão um evento de 30 de março. Em qual fatura ele entra?", name = "Um gigabyte de março", line = "Um servidor ficou fora do ar no fim de semana e enviou os eventos com atraso.", answer = "Na de abril, em uma linha que diga \"usado em março\". Talvez o cliente já tenha pago a fatura de março, e deixar o evento de fora seria dar o gigabyte de presente. Por isso, não escolha as linhas só por mês: anote quais linhas cada fatura pegou, e deixe a próxima pegar também as mais antigas que ficaram de fora. Combine com o financeiro qual idade é aceitável, porque cobrar agora um uso do ano passado só irrita as pessoas." }
+[[question.label]]
+kind = "warehouse"
+tone = "note"
+en = "knows what was billed"
+es = "sabe qué se facturó"
+pt = "sabe o que foi faturado"

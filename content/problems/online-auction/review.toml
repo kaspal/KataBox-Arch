@@ -1,0 +1,34 @@
+[[question]]
+id = "ten-more"
+en = { ask = "Mia sees $100 and taps the button \"10 more\". By then somebody else has bid $900. How much has she offered?", name = "Ten more than what?", line = "Her page was a few seconds old, as pages at the end of an auction often are.", answer = "She agreed to $110, but a server that adds 10 to the newest price makes it $910. Send the amount that stood on the button, and let the database compare exactly that. Her $110 is then too low, and the page shows her the new price and asks again. In the last seconds that extra tap can cost her the item, and still it beats a winner who refuses to pay." }
+es = { ask = "Mia ve 100 $ y toca el botón \"10 más\". Para entonces, otra persona ha ofrecido 900 $. ¿Cuánto ha ofrecido Mia?", name = "¿Diez más que qué?", line = "Su página tenía unos segundos, como suele pasar al final de una subasta.", answer = "Ella aceptó 110 $, pero un servidor que suma 10 al precio más nuevo lo convierte en 910 $. Envía la cantidad que ponía en el botón, y que la base de datos compare justo esa. Sus 110 $ son entonces muy poco, y la página le muestra el precio nuevo y vuelve a preguntar. En los últimos segundos, ese toque de más puede costarle el artículo, y aun así es mejor que un ganador que no quiere pagar." }
+pt = { ask = "Mia vê US$ 100 e toca no botão \"mais 10\". A essa altura, outra pessoa já deu um lance de US$ 900. Quanto a Mia ofereceu?", name = "Dez a mais que quanto?", line = "A página dela tinha alguns segundos, como é comum no fim de um leilão.", answer = "Ela aceitou US$ 110, mas um servidor que soma 10 ao preço mais novo transforma isso em US$ 910. Envie o valor que estava no botão, e deixe o banco de dados comparar exatamente esse. Os US$ 110 dela então são pouco, e a página mostra o preço novo e pergunta de novo. Nos últimos segundos, esse toque a mais pode custar o item, e mesmo assim é melhor que um vencedor que se recusa a pagar." }
+[[question.label]]
+kind = "client"
+tone = "good"
+en = "sends 110, not \"10 more\""
+es = "envía 110, no \"10 más\""
+pt = "envia 110, não \"mais 10\""
+[[question.label]]
+kind = "sql"
+tone = "note"
+en = "compares what she saw"
+es = "compara lo que ella vio"
+pt = "compara o que ela viu"
+[[question]]
+id = "eight-sharp"
+en = { ask = "When exactly does an auction that ends at eight come to its end, if your servers' clocks are up to a second apart?", name = "Eight o'clock sharp", line = "On a popular item, most of the bids come in the last few seconds.", answer = "At eight on one clock: the database's. If every server looks at its own, one of them still takes bids that another already refuses. Check the time in the same step that checks whether the bid is higher, and name the winner a moment later, when the bids in progress are through. A bid sent in time can still arrive too late, so say on the page that the arrival counts." }
+es = { ask = "¿Cuándo acaba exactamente una subasta que termina a las ocho, si los relojes de tus servidores difieren hasta un segundo?", name = "Las ocho en punto", line = "En un artículo popular, casi todas las pujas llegan en los últimos segundos.", answer = "A las ocho de un solo reloj: el de la base de datos. Si cada servidor mira el suyo, uno acepta todavía pujas que otro ya rechaza. Comprueba la hora en el mismo paso que mira si la puja es más alta, y anuncia al ganador un momento después, cuando hayan pasado las pujas en curso. Una puja enviada a tiempo aún puede llegar tarde, así que di en la página que cuenta la llegada." }
+pt = { ask = "Quando exatamente acaba um leilão que termina às oito, se os relógios dos seus servidores diferem em até um segundo?", name = "Oito horas em ponto", line = "Em um item popular, quase todos os lances chegam nos últimos segundos.", answer = "Às oito de um só relógio: o do banco de dados. Se cada servidor olha o próprio, um ainda aceita lances que outro já recusa. Confira a hora no mesmo passo que vê se o lance é maior, e anuncie o vencedor um momento depois, quando os lances em andamento tiverem passado. Um lance enviado a tempo ainda pode chegar tarde, então diga na página que o que conta é a chegada." }
+[[question.label]]
+kind = "app"
+tone = "bad"
+en = "each has its own eight"
+es = "cada uno tiene sus ocho"
+pt = "cada um tem as suas oito"
+[[question.label]]
+kind = "sql"
+tone = "good"
+en = "one clock for every bid"
+es = "un reloj para cada puja"
+pt = "um relógio para cada lance"

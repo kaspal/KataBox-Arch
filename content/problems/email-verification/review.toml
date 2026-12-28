@@ -1,0 +1,34 @@
+[[question]]
+id = "one-wrong-letter"
+en = { ask = "Ben mistypes the email address at sign-up. The link reaches a stranger, who clicks on it. Whose account is it now?", name = "One wrong letter", line = "The link was opened in exactly the mailbox it was sent to.", answer = "It belongs to two people: Ben has the password, and the stranger has the mailbox that can reset it. So ask for the sign-up password after the click, and verify the account only then. Until that moment, send no \"lost password\" link to this address, or the stranger gets in that way. That is one more field for everybody, and Ben still waits for an email that never comes, so show the address on the page and let Ben correct it there." }
+es = { ask = "Leo escribe mal su correo al registrarse. El enlace le llega a un extraño, que lo pulsa. ¿De quién es ahora la cuenta?", name = "Una letra equivocada", line = "El enlace se abrió justo en el buzón al que se envió.", answer = "De dos personas: Leo tiene la contraseña, y el extraño, el buzón con el que se puede cambiar. Así que pide después del clic la contraseña del registro, y verifica la cuenta solo entonces. Hasta ese momento no envíes a esa dirección un enlace de \"contraseña olvidada\", o el extraño entrará por ahí. Es un campo más para todos, y Leo sigue esperando un correo que no llega, así que muestra la dirección en la página y deja que la corrija ahí." }
+pt = { ask = "Léo digita errado o próprio e-mail no cadastro. O link chega a um estranho, que clica nele. De quem é a conta agora?", name = "Uma letra errada", line = "O link foi aberto justamente na caixa de e-mail para a qual foi enviado.", answer = "De duas pessoas: Léo tem a senha, e o estranho tem a caixa de e-mail que permite trocá-la. Então peça depois do clique a senha do cadastro, e só aí verifique a conta. Até esse momento, não envie a esse endereço um link de \"esqueci a senha\", ou o estranho entra por ali. É um campo a mais para todos, e Léo continua esperando um e-mail que não chega, então mostre o endereço na página e deixe que ele o corrija ali." }
+[[question.label]]
+kind = "client"
+tone = "bad"
+en = "a stranger clicks too"
+es = "un extraño también pulsa"
+pt = "um estranho também clica"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "asks for the password"
+es = "pide la contraseña"
+pt = "pede a senha"
+[[question]]
+id = "boss-address"
+en = { ask = "What does your sign-up page tell a person who types in the address of their boss?", name = "The boss's address", line = "Each email address can have only one account.", answer = "That the boss uses your app, as soon as the page says \"this address already has an account\". Show the same page for every address: \"we have sent you an email\". A new address gets the link, and a known one gets a note that the account exists, with a way to log in. People who forgot that they had an account must open their mailbox to find out, and the \"lost password\" page has to keep the secret too." }
+es = { ask = "¿Qué le cuenta tu página de registro a una persona que escribe la dirección de su jefe?", name = "La dirección del jefe", line = "Cada dirección de correo solo puede tener una cuenta.", answer = "Que el jefe usa tu app, en cuanto la página dice \"esta dirección ya tiene una cuenta\". Muestra la misma página para todas las direcciones: \"te hemos enviado un correo\". Una dirección nueva recibe el enlace, y una conocida, un aviso de que la cuenta ya existe y cómo entrar. Quien olvidó que tenía cuenta debe abrir su buzón para saberlo, y la página de \"contraseña olvidada\" también tiene que guardar el secreto." }
+pt = { ask = "O que a sua página de cadastro conta a uma pessoa que digita o endereço do chefe?", name = "O endereço do chefe", line = "Cada endereço de e-mail só pode ter uma conta.", answer = "Que o chefe usa o seu app, assim que a página diz \"este endereço já tem uma conta\". Mostre a mesma página para todo endereço: \"enviamos um e-mail para você\". Um endereço novo recebe o link, e um conhecido recebe um aviso de que a conta já existe e de como entrar. Quem esqueceu que tinha conta precisa abrir a caixa de entrada para saber, e a página de \"esqueci a senha\" também tem que guardar o segredo." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "same words for everyone"
+es = "a todos les dice lo mismo"
+pt = "diz o mesmo a todos"
+[[question.label]]
+kind = "worker"
+tone = "note"
+en = "tells only the owner"
+es = "avisa solo al dueño"
+pt = "avisa só o dono"
