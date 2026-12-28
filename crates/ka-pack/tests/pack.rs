@@ -179,6 +179,14 @@ fn a_valid_problem_loads_validates_and_builds() {
     assert_eq!(problems.len(), 1);
     assert_eq!(problems[0].hints_en.len(), 3);
     assert_eq!(validate_problems(&problems, &r), vec![]);
+    // 1.1: the app's content needs a reviewer's questions for every problem.
+    let missing = build_content(&root, &r).err().unwrap();
+    assert_eq!(missing.len(), 1);
+    assert!(
+        missing[0].to_string().contains("demo/review.toml"),
+        "{missing:?}"
+    );
+    std::fs::write(root.join("problems/demo/review.toml"), ASKS).unwrap();
     let data = build_content(&root, &r).unwrap();
     assert_eq!(data.problems.len(), 1);
     let row = &data.problems[0];

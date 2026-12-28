@@ -419,6 +419,19 @@ pub fn without_asks(problems: &[ProblemDir]) -> Vec<&str> {
         .collect()
 }
 
+/// Since 1.1 every problem of the app has a reviewer's questions (ADR 0041). Packs may leave them out.
+pub fn all_asked(problems: &[ProblemDir]) -> Vec<Issue> {
+    without_asks(problems)
+        .into_iter()
+        .map(|id| {
+            issue(
+                format!("problems/{id}/review.toml"),
+                "missing: a problem needs its own questions (docs/problem-authoring.md)",
+            )
+        })
+        .collect()
+}
+
 pub fn validate_problems(problems: &[ProblemDir], registry: &Registry) -> Vec<Issue> {
     let mut issues = validate_asks(problems);
     for p in problems {

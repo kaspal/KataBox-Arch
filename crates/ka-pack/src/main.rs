@@ -1067,7 +1067,8 @@ fn main() -> ExitCode {
                     return ExitCode::FAILURE;
                 }
             }
-            let issues = validate_problems(&problems, &registry);
+            let mut issues = validate_problems(&problems, &registry);
+            issues.extend(ka_pack::problems::all_asked(&problems));
             if !issues.is_empty() {
                 return report(&issues);
             }

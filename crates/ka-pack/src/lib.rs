@@ -147,6 +147,7 @@ pub fn build_content(
     let practice = practice::load_practice(root, registry)?;
     let lessons = lessons::load_lessons(root)?;
     let mut issues = validate_problems(&problems, registry);
+    issues.extend(problems::all_asked(&problems));
     issues.extend(practice::validate_practice(&practice, &problems, registry));
     issues.extend(validate_samples(&samples, &problems, registry));
     issues.extend(validate_guide(&guide, &problems, registry));
