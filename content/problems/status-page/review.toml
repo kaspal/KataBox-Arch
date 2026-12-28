@@ -1,0 +1,34 @@
+[[question]]
+id = "no-cause-yet"
+en = { ask = "What do you write on the page ten minutes into an outage, when nobody knows the cause yet?", name = "Nothing to explain yet", line = "Support has already had the same question two hundred times.", answer = "What customers cannot do right now, since when, and at what time the next note will come. Leave out guesses about the cause, because a wrong one has to be taken back in front of everybody. Write again at the promised time, even if nothing is new. One person has to do only this, and that person cannot help with the repair." }
+es = { ask = "¿Qué escribes en la página a los diez minutos de una caída, cuando nadie sabe todavía la causa?", name = "Aún nada que explicar", line = "Soporte ya ha recibido la misma pregunta doscientas veces.", answer = "Qué no pueden hacer ahora los clientes, desde cuándo, y a qué hora llegará la próxima nota. Deja fuera las sospechas sobre la causa, porque una equivocada hay que retirarla delante de todos. Vuelve a escribir a la hora prometida, aunque no haya nada nuevo. Alguien tiene que dedicarse solo a esto, y esa persona no puede ayudar en la reparación." }
+pt = { ask = "O que você escreve na página dez minutos depois do começo de uma queda, quando ninguém sabe a causa ainda?", name = "Ainda nada a explicar", line = "O suporte já recebeu a mesma pergunta duzentas vezes.", answer = "O que os clientes não conseguem fazer agora, desde quando, e a que horas sai a próxima nota. Deixe de fora os palpites sobre a causa, porque um palpite errado precisa ser retirado na frente de todos. Escreva de novo na hora prometida, mesmo sem novidade. Alguém precisa cuidar só disso, e essa pessoa não pode ajudar no conserto." }
+[[question.label]]
+kind = "cdn"
+tone = "note"
+en = "a new note within 30 s"
+es = "nota nueva en 30 s"
+pt = "nota nova em 30 s"
+[[question.label]]
+kind = "client"
+tone = "note"
+en = "wants a time, not a guess"
+es = "quiere una hora, no dudas"
+pt = "quer uma hora, não palpite"
+[[question]]
+id = "solved-twice"
+en = { ask = "The repair is in, and the errors stop. When do you change the note on the page to \"solved\"?", name = "Back to normal?", line = "Customers keep asking whether they can start working again.", answer = "After half an hour or so of green reports, and not at the first one. Until then write \"The repair is in place, and we are watching it\", so that customers know they can try again. If the fault returns after \"solved\", nobody trusts the next note, and Support gets the calls. The page then shows the trouble for longer than it lasted, so add the time when it really ended." }
+es = { ask = "La reparación está puesta, y los errores paran. ¿Cuándo cambias la nota de la página a \"resuelto\"?", name = "¿Todo normal otra vez?", line = "Los clientes no paran de preguntar si ya pueden volver a trabajar.", answer = "Tras una media hora de informes en verde, y no con el primero. Hasta entonces escribe \"La reparación está puesta y la estamos vigilando\", para que los clientes sepan que pueden probar otra vez. Si el fallo vuelve después de \"resuelto\", nadie se fía de la nota siguiente, y Soporte recibe las llamadas. Así la página muestra el problema más tiempo del que duró, de modo que añade la hora en que acabó de verdad." }
+pt = { ask = "O conserto está no ar, e os erros param. Quando você muda a nota da página para \"resolvido\"?", name = "Tudo normal de novo?", line = "Os clientes não param de perguntar se já podem voltar a trabalhar.", answer = "Depois de uma meia hora de relatórios verdes, e não no primeiro. Até lá escreva \"O conserto está no ar e estamos acompanhando\", para os clientes saberem que podem tentar de novo. Se a falha voltar depois do \"resolvido\", ninguém confia na próxima nota, e o suporte recebe as ligações. Assim a página mostra o problema por mais tempo do que ele durou, então inclua a hora em que acabou de verdade." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "keeps \"watching\" a while"
+es = "sigue \"vigilando\" un rato"
+pt = "segue \"acompanhando\""
+[[question.label]]
+kind = "object"
+tone = "note"
+en = "also the real end time"
+es = "también la hora real"
+pt = "também a hora real"

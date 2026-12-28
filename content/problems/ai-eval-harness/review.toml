@@ -1,0 +1,34 @@
+[[question]]
+id = "new-grader"
+en = { ask = "Your assistant scores 86 tonight after 82 last night, and nobody has changed it. Where do the four points come from?", name = "Four points for free", line = "The prompts, the tools and the 200,000 cases are the same as last night.", answer = "Perhaps from the grading: if another model marks the answers, its new version may simply be kinder. Write the grader's version next to every score, and compare only scores from the same one. Keep the answers and not only the scores: when the grader changes, the new one can then mark last night's answers too. That extra round shows how many of the four points are its own." }
+es = { ask = "Tu asistente saca 86 esta noche y ayer sacó 82, y nadie lo ha cambiado. ¿De dónde salen los cuatro puntos?", name = "Cuatro puntos gratis", line = "Los prompts, las herramientas y los 200.000 casos son los mismos que anoche.", answer = "Quizá de la corrección: si otro modelo corrige las respuestas, puede que su versión nueva sea simplemente más amable. Guarda la versión del corrector junto a cada nota y compara solo notas del mismo. Conserva las respuestas y no solo las notas: cuando cambie el corrector, el nuevo podrá corregir también las de la noche anterior. Esa ronda de más enseña cuántos de los cuatro puntos son suyos." }
+pt = { ask = "Seu assistente tira 86 hoje à noite e ontem tirou 82, e ninguém mexeu nele. De onde vêm os quatro pontos?", name = "Quatro pontos de graça", line = "Os prompts, as ferramentas e os 200.000 casos são os mesmos de ontem.", answer = "Talvez da correção: se outro modelo corrige as respostas, a versão nova dele pode ser simplesmente mais boazinha. Grave a versão do corretor ao lado de cada nota e compare só notas do mesmo. Guarde as respostas, não só as notas: quando o corretor mudar, o novo pode corrigir também as da noite anterior. Essa rodada a mais mostra quantos dos quatro pontos são dele." }
+[[question.label]]
+kind = "warehouse"
+tone = "note"
+en = "score and grader version"
+es = "nota y versión corrector"
+pt = "nota e versão do corretor"
+[[question.label]]
+kind = "worker"
+tone = "good"
+en = "grades old answers again"
+es = "corrige otra vez lo viejo"
+pt = "corrige de novo as antigas"
+[[question]]
+id = "two-cases-fewer"
+en = { ask = "Do you stop the merge of a pull request that passes 34 of 40 smoke cases when the main branch passed 36?", name = "Two cases fewer", line = "The rule in your CI is short: no worse than the main branch.", answer = "Not for that alone: a model can pass a case now and fail it a minute later, so luck can move the result by two. Run the cases that changed ten times with each prompt, and stop the merge if the new one fails clearly more often. For five cases that is 100 short calls. A small loss still slips through, and only the 200,000 cases of the night can show it." }
+es = { ask = "¿Frenas la fusión de un pull request que pasa 34 de 40 casos de humo cuando la rama principal pasó 36?", name = "Dos casos menos", line = "La regla de tu CI es corta: no peor que la rama principal.", answer = "Solo por eso, no: un modelo puede acertar un caso ahora y fallarlo un minuto después, y el azar basta para mover el resultado en dos. Repite diez veces con cada prompt los casos que cambiaron, y frena la fusión si el nuevo falla claramente más. Para cinco casos son 100 llamadas cortas. Una pérdida pequeña se escapa igual, y solo los 200.000 casos de la noche pueden mostrarla." }
+pt = { ask = "Você barra o merge de um pull request que passa em 34 de 40 casos de fumaça quando a branch principal passou em 36?", name = "Dois casos a menos", line = "A regra da sua CI é curta: não pior que a branch principal.", answer = "Só por isso, não: um modelo pode acertar um caso agora e errá-lo um minuto depois, e o acaso basta para mudar o resultado em dois. Repita dez vezes com cada prompt os casos que mudaram, e barre o merge se o novo falhar claramente mais. Para cinco casos são 100 chamadas curtas. Uma perda pequena ainda escapa, e só os 200.000 casos da noite conseguem mostrá-la." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "repeats what changed"
+es = "repite lo que cambió"
+pt = "repete o que mudou"
+[[question.label]]
+kind = "infer"
+tone = "note"
+en = "may answer differently"
+es = "puede responder distinto"
+pt = "pode responder diferente"

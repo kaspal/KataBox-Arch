@@ -1,0 +1,40 @@
+[[question]]
+id = "never-billed"
+en = { ask = "How would you notice that one call in fifty never reaches an invoice, while no part of your design reports an error?", name = "The calls nobody paid for", line = "The customer who got that call for free is not going to write to you.", answer = "From the provider's count: every day, compare the tokens it charged you for with the tokens in your usage records. If every hour were as busy as the peak, 2% of the tokens would cost you almost $2,000 a month. The total shows that something is missing, and not whose calls. So let the app server note each call's id and customer before it asks the model, and look for ids without a record." }
+es = { ask = "¿Cómo te enterarías de que una llamada de cada cincuenta no llega a ninguna factura, si nada en tu diseño da un error?", name = "Las llamadas que nadie pagó", line = "El cliente que recibió gratis esa llamada no te va a escribir.", answer = "Por la cuenta del proveedor: compara cada día los tokens que te cobró con los de tus registros de uso. Si todas las horas fueran como la hora punta, ese 2% te costaría casi $2.000 al mes. El total dice que falta algo, pero no de quién. Por eso, haz que el servidor anote el id y el cliente de cada llamada antes de preguntar al modelo, y busca los ids sin registro." }
+pt = { ask = "Como você perceberia que uma chamada em cada cinquenta não chega a nenhuma fatura, se nada no seu design dá erro?", name = "As chamadas que ninguém pagou", line = "O cliente que recebeu essa chamada de graça não vai escrever para você.", answer = "Pela conta do provedor: compare todo dia os tokens que ele cobrou com os dos seus registros de uso. Se toda hora fosse como a de pico, esses 2% custariam a você quase US$ 2.000 por mês. O total mostra que falta algo, mas não de quem. Por isso, faça o servidor anotar o id e o cliente de cada chamada antes de perguntar ao modelo, e procure os ids sem registro." }
+[[question.label]]
+kind = "infer"
+tone = "note"
+en = "keeps its own count"
+es = "lleva su propia cuenta"
+pt = "tem a sua própria conta"
+[[question.label]]
+kind = "warehouse"
+tone = "bad"
+en = "one in fifty is missing"
+es = "falta una de cincuenta"
+pt = "falta uma em cinquenta"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "notes each call first"
+es = "anota antes la llamada"
+pt = "anota antes a chamada"
+[[question]]
+id = "all-weekend"
+en = { ask = "A customer's agent repeats one task all weekend and stays inside its plan. When does the customer hear about it?", name = "A loop within the plan", line = "No call is refused, and nobody on your side gets an alarm.", answer = "At the end of the month, on the invoice: 48 hours at 60,000 tokens a minute are up to 173 million tokens, about $590 at the provider's prices alone. Add up the usage records during the month, so that you know each customer's sum so far; it runs some seconds behind, which does no harm here. Let the customer choose one sum that sends a warning and a higher one that stops the key." }
+es = { ask = "El agente de un cliente repite una tarea todo el fin de semana sin salirse de su plan. ¿Cuándo se entera el cliente?", name = "Un bucle dentro del plan", line = "Ninguna llamada se rechaza, y a nadie de tu equipo le salta una alarma.", answer = "A fin de mes, en la factura: 48 horas a 60.000 tokens por minuto son hasta 173 millones de tokens, unos $590 solo a los precios del proveedor. Suma los registros de uso durante el mes, para saber cuánto lleva cada cliente; la suma va unos segundos por detrás, y aquí eso no hace daño. Deja que el cliente elija un importe que envía un aviso y otro mayor que detiene la clave." }
+pt = { ask = "O agente de um cliente repete uma tarefa o fim de semana todo sem sair do plano. Quando o cliente fica sabendo?", name = "Um loop dentro do plano", line = "Nenhuma chamada é recusada, e ninguém do seu time recebe um alarme.", answer = "No fim do mês, na fatura: 48 horas a 60.000 tokens por minuto são até 173 milhões de tokens, uns US$ 590 só pelos preços do provedor. Some os registros de uso durante o mês, para saber quanto cada cliente já gastou; a soma fica alguns segundos atrasada, e aqui isso não faz mal. Deixe o cliente escolher um valor que envia um aviso e outro maior que para a chave." }
+[[question.label]]
+kind = "ratelimit"
+tone = "note"
+en = "sees only the pace"
+es = "solo ve el ritmo"
+pt = "só vê o ritmo"
+[[question.label]]
+kind = "warehouse"
+tone = "good"
+en = "knows the sum so far"
+es = "sabe cuánto lleva"
+pt = "sabe quanto já gastou"

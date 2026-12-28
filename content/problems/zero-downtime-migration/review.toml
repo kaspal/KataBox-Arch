@@ -1,0 +1,34 @@
+[[question]]
+id = "filled-or-right"
+en = { ask = "How do you know that the regions are right once all 600 chunks are done and no order is without one?", name = "Every field is filled", line = "The feature launches in the morning and will trust this column.", answer = "You do not know it yet, because the job can only say that it wrote something. Pick 500 orders at random, find their region a second way, such as by hand from the address, and compare. If one order in a hundred is wrong, the sample shows at least one with a chance of over 99%. It will hardly find a mistake that hits only a few islands, so look at such places separately." }
+es = { ask = "¿Cómo sabes que las regiones son correctas cuando los 600 trozos están listos y ningún pedido se quedó sin la suya?", name = "Todos los campos llenos", line = "La función nueva sale por la mañana y se fiará de esta columna.", answer = "Todavía no lo sabes, porque el trabajo solo puede decir que escribió algo. Toma 500 pedidos al azar, busca su región por otro camino, por ejemplo a mano desde la dirección, y compara. Si uno de cada cien está mal, la muestra enseña al menos uno con una probabilidad de más del 99%. Difícilmente verá un error que afecta solo a unas islas, así que mira esos lugares aparte." }
+pt = { ask = "Como você sabe que as regiões estão certas quando os 600 blocos terminaram e nenhum pedido ficou sem a sua?", name = "Todos os campos preenchidos", line = "O recurso novo sai de manhã e vai confiar nesta coluna.", answer = "Você ainda não sabe, porque o job só consegue dizer que gravou alguma coisa. Pegue 500 pedidos ao acaso, descubra a região por outro caminho, por exemplo à mão pelo endereço, e compare. Se um em cada cem estiver errado, a amostra mostra pelo menos um com chance de mais de 99%. Ela dificilmente acha um erro que só atinge algumas ilhas, então olhe esses lugares à parte." }
+[[question.label]]
+kind = "batch"
+tone = "bad"
+en = "knows only that it wrote"
+es = "solo sabe que escribió"
+pt = "só sabe que gravou"
+[[question.label]]
+kind = "sql"
+tone = "note"
+en = "500 orders to compare"
+es = "500 pedidos a comparar"
+pt = "500 pedidos a comparar"
+[[question]]
+id = "last-months-app"
+en = { ask = "With the column complete, you make it required. An hour later you must bring back last month's app. What breaks?", name = "Last month's app", line = "Making it required was the last step of the plan, and it went through without an error.", answer = "Every new order: the old app knows nothing of regions and sends none, and the database now refuses an order without one. Make the column required last, when you are sure that you will not return to a version that leaves it out, for example two weeks after the launch. Until then the new feature has to live with a missing region, and a daily count tells you whether there are any." }
+es = { ask = "Con la columna completa, la haces obligatoria. Una hora después tienes que volver a la app del mes pasado. ¿Qué se rompe?", name = "La app del mes pasado", line = "Hacerla obligatoria era el último paso del plan, y salió sin un solo error.", answer = "Todos los pedidos nuevos: la app vieja no sabe de regiones y no envía ninguna, y la base de datos ahora rechaza un pedido sin ella. Haz obligatoria la columna al final, cuando tengas claro que no vas a volver a una versión que la omite, por ejemplo dos semanas después del lanzamiento. Hasta entonces la función nueva tiene que aceptar que falte una región, y un recuento diario te dice si falta alguna." }
+pt = { ask = "Com a coluna completa, você a torna obrigatória. Uma hora depois, precisa voltar ao app do mês passado. O que quebra?", name = "O app do mês passado", line = "Torná-la obrigatória era o último passo do plano, e deu certo sem nenhum erro.", answer = "Todo pedido novo: o app antigo não sabe de regiões e não envia nenhuma, e o banco agora recusa um pedido sem ela. Torne a coluna obrigatória por último, quando tiver certeza de que não vai voltar a uma versão que a deixa de fora, por exemplo duas semanas depois do lançamento. Até lá, o recurso novo precisa aceitar que falte uma região, e uma contagem diária diz se falta alguma." }
+[[question.label]]
+kind = "sql"
+tone = "bad"
+en = "refuses the order"
+es = "rechaza el pedido"
+pt = "recusa o pedido"
+[[question.label]]
+kind = "app"
+tone = "note"
+en = "the old one sends none"
+es = "la vieja no la envía"
+pt = "o antigo não a envia"

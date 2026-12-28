@@ -1,0 +1,34 @@
+[[question]]
+id = "lost-after-ok"
+en = { ask = "Acme's server said \"200 OK\" to three hours of events, and then its disk died. Can you help?", name = "Three hours of thank-yous", line = "For your system, these events are finished.", answer = "Only if you kept the events after they were delivered. Keep them for a week or so, and let customers ask for a stretch of time again. Every event keeps its old id, so that Acme can skip the ones it still has. Send them slowly beside the new ones, because three hours of Acme's peak are about 6.5 million events, and plan for the cost of storing them." }
+es = { ask = "El servidor de Acme respondió \"200 OK\" a tres horas de eventos, y luego se le murió el disco. ¿Puedes ayudar?", name = "Tres horas de \"recibido\"", line = "Para tu sistema, esos eventos están terminados.", answer = "Solo si guardaste los eventos después de entregarlos. Guárdalos una semana, más o menos, y deja que los clientes pidan de nuevo un tramo de tiempo. Cada evento conserva su id, para que Acme se salte los que aún tiene. Envíalos despacio junto a los nuevos, porque tres horas del pico de Acme son unos 6,5 millones de eventos, y cuenta con pagar el almacén que los guarda." }
+pt = { ask = "O servidor da Acme respondeu \"200 OK\" a três horas de eventos, e depois o disco dele morreu. Você consegue ajudar?", name = "Três horas de \"recebido\"", line = "Para o seu sistema, esses eventos estão encerrados.", answer = "Só se você guardou os eventos depois da entrega. Guarde-os por mais ou menos uma semana e deixe os clientes pedirem de novo um intervalo de tempo. Cada evento mantém o seu id, para a Acme pular os que ainda tem. Envie-os devagar ao lado dos novos, porque três horas do pico da Acme são uns 6,5 milhões de eventos, e conte com o custo de guardá-los." }
+[[question.label]]
+kind = "queue"
+tone = "bad"
+en = "forgets what was accepted"
+es = "olvida lo ya aceptado"
+pt = "esquece o que foi aceito"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "also saves every event"
+es = "guarda también cada uno"
+pt = "também guarda cada evento"
+[[question]]
+id = "three-weeks"
+en = { ask = "How long do you go on sending events to a small customer whose server has not answered for three weeks?", name = "Three weeks without an answer", line = "The customer has not complained. Perhaps nobody there has noticed.", answer = "Five days or so are enough, but do not stop in silence. With 8 retries, each event for a dead server costs a Sender about 9 seconds of waiting. Write to a person at the customer on the first day, because a message to the endpoint would not arrive either. When you switch the endpoint off, tell them how to switch it on again, and from which moment on events are missing." }
+es = { ask = "¿Hasta cuándo sigues enviando eventos a un cliente pequeño cuyo servidor lleva tres semanas sin responder?", name = "Tres semanas sin respuesta", line = "El cliente no se ha quejado. Quizá allí nadie lo ha notado.", answer = "Bastan unos cinco días, pero no pares en silencio. Con 8 reintentos, cada evento para un servidor caído le cuesta a un Sender unos 9 segundos de espera. Escribe el primer día a una persona del cliente, porque un mensaje al endpoint tampoco llegaría. Cuando desactives el endpoint, explica cómo volver a activarlo y desde qué momento faltan eventos." }
+pt = { ask = "Até quando você continua enviando eventos a um cliente pequeno cujo servidor não responde há três semanas?", name = "Três semanas sem resposta", line = "O cliente não reclamou. Talvez ninguém lá tenha percebido.", answer = "Uns cinco dias bastam, mas não pare em silêncio. Com 8 novas tentativas, cada evento para um servidor fora do ar custa a um Sender uns 9 segundos de espera. Escreva no primeiro dia para uma pessoa do cliente, porque uma mensagem ao endpoint também não chegaria. Quando desligar o endpoint, explique como ligá-lo de novo e a partir de que momento faltam eventos." }
+[[question.label]]
+kind = "worker"
+tone = "bad"
+en = "waits 9 s for nothing"
+es = "espera 9 s para nada"
+pt = "espera 9 s à toa"
+[[question.label]]
+kind = "dlq"
+tone = "note"
+en = "fills up with one name"
+es = "se llena de un cliente"
+pt = "enche com um só cliente"

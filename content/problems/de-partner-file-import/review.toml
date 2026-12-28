@@ -1,0 +1,34 @@
+[[question]]
+id = "half-an-export"
+en = { ask = "A partner's own export broke off after 4,000 of 10,000 orders. The file loads without one error. What gives it away?", name = "The first 4,000 orders", line = "Every line in the file is correct.", answer = "Nothing in the file, so 6,000 orders do not ship until somebody calls. Ask partners to send the number of orders along with the file, counted in their own system and not in the file. If the two numbers differ, load nothing and tell the partner at once. Hundreds of partners have to change their export for this, so begin with the ones that send orders." }
+es = { ask = "La exportación de un socio se cortó tras 4.000 de 10.000 pedidos. El fichero se carga sin un solo error. ¿Qué lo delata?", name = "Los primeros 4.000 pedidos", line = "Todas las líneas del fichero son correctas.", answer = "Nada en el fichero, así que 6.000 pedidos no salen hasta que alguien llama. Pide a los socios que envíen con el fichero el número de pedidos, contado en su propio sistema y no en el fichero. Si los dos números no coinciden, no cargues nada y avisa enseguida al socio. Cientos de socios tienen que cambiar su exportación para esto, así que empieza por los que envían pedidos." }
+pt = { ask = "A exportação de um parceiro parou depois de 4.000 de 10.000 pedidos. O arquivo carrega sem nenhum erro. O que denuncia isso?", name = "Os primeiros 4.000 pedidos", line = "Todas as linhas do arquivo estão corretas.", answer = "Nada no arquivo, então 6.000 pedidos não saem até alguém ligar. Peça aos parceiros que enviem com o arquivo o número de pedidos, contado no sistema deles e não no arquivo. Se os dois números forem diferentes, não carregue nada e avise logo o parceiro. Centenas de parceiros precisam mudar a exportação para isso, então comece pelos que mandam pedidos." }
+[[question.label]]
+kind = "client"
+tone = "good"
+en = "sends the number too"
+es = "envía también el número"
+pt = "envia também o número"
+[[question.label]]
+kind = "worker"
+tone = "note"
+en = "counts before it loads"
+es = "cuenta antes de cargar"
+pt = "conta antes de carregar"
+[[question]]
+id = "last-years-prices"
+en = { ask = "A partner sent you last year's price list by mistake, and you have loaded it. Can you take back this one file?", name = "Last year's prices", line = "The old prices have taken the place of today's.", answer = "Yes, because the list you loaded before it is still in object storage: load that one again. It does not remove products that are no longer sold and came back with the wrong list, so write a file number into every row and delete those that still carry the wrong one. Then tell the partner which hours were affected. A file of orders is harder, because what has already shipped does not come back." }
+es = { ask = "Un socio te envió por error la lista de precios del año pasado, y ya la cargaste. ¿Puedes deshacer solo este fichero?", name = "Los precios del año pasado", line = "Los precios viejos han ocupado el lugar de los de hoy.", answer = "Sí, porque la lista que cargaste antes sigue en el almacén de objetos: cárgala otra vez. Eso no quita los productos que ya no se venden y volvieron con la lista equivocada, así que escribe el número del fichero en cada fila y borra las que aún lleven el equivocado. Luego dile al socio qué horas se vieron afectadas. Con un fichero de pedidos es más difícil, porque lo que ya salió no vuelve." }
+pt = { ask = "Um parceiro mandou por engano a lista de preços do ano passado, e você já a carregou. Dá para desfazer só este arquivo?", name = "Os preços do ano passado", line = "Os preços velhos tomaram o lugar dos de hoje.", answer = "Dá, porque a lista que você carregou antes ainda está no armazenamento de objetos: carregue-a de novo. Isso não tira os produtos que não se vendem mais e voltaram com a lista errada, então grave o número do arquivo em cada linha e apague as que ainda tiverem o errado. Depois diga ao parceiro quais horas foram afetadas. Com um arquivo de pedidos é mais difícil, porque o que já foi enviado não volta." }
+[[question.label]]
+kind = "object"
+tone = "good"
+en = "still has the last list"
+es = "aún tiene la anterior"
+pt = "ainda tem a anterior"
+[[question.label]]
+kind = "sql"
+tone = "note"
+en = "each row knows its file"
+es = "cada fila sabe su fichero"
+pt = "cada linha sabe o arquivo"

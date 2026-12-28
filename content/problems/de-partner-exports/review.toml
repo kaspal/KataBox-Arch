@@ -1,0 +1,34 @@
+[[question]]
+id = "sold-nothing"
+en = { ask = "What should a small brand that sold nothing yesterday find in its folder at 06:00?", name = "A day without a sale", line = "The brand's own system comes at 06:00, whatever is there.", answer = "A file with yesterday's date, the column names and no rows. If the folder is empty, the brand cannot tell a quiet day from a failed export, and has to call you. Take the list of files from the 600 partners and not from yesterday's sales, because a brand that sold nothing does not appear there. After that, a missing file always means trouble, and you can count to 600 before 06:00." }
+es = { ask = "¿Qué debería encontrar en su carpeta a las 06:00 una marca pequeña que ayer no vendió nada?", name = "Un día sin ventas", line = "El sistema de la marca pasa a las 06:00, haya lo que haya.", answer = "Un fichero con la fecha de ayer, los nombres de las columnas y ninguna fila. Si la carpeta está vacía, la marca no distingue un día flojo de una exportación fallida, y tiene que llamarte. Saca la lista de ficheros de los 600 socios y no de las ventas de ayer, porque ahí no aparece quien no vendió nada. Así, si falta un fichero, siempre es un problema, y puedes contar hasta 600 antes de las 06:00." }
+pt = { ask = "O que uma marca pequena que não vendeu nada ontem deveria encontrar na sua pasta às 06:00?", name = "Um dia sem vendas", line = "O sistema da marca passa às 06:00, seja o que for que esteja lá.", answer = "Um arquivo com a data de ontem, os nomes das colunas e nenhuma linha. Se a pasta estiver vazia, a marca não distingue um dia fraco de uma exportação que falhou, e precisa ligar para você. Tire a lista de arquivos dos 600 parceiros e não das vendas de ontem, porque quem não vendeu nada não aparece ali. Assim, um arquivo que falta é sempre um problema, e você pode contar até 600 antes das 06:00." }
+[[question.label]]
+kind = "batch"
+tone = "good"
+en = "one task for each partner"
+es = "una tarea por cada socio"
+pt = "uma tarefa por parceiro"
+[[question.label]]
+kind = "object"
+tone = "note"
+en = "600 files, or trouble"
+es = "600 ficheros o problema"
+pt = "600 arquivos ou problema"
+[[question]]
+id = "rivals-sales"
+en = { ask = "One wrong line in the partner list, and a noodle brand's folder gets its rival's sales. Can you catch that before 06:00?", name = "Noodles in the wrong folder", line = "The job ended on time, and all 600 files are there.", answer = "There is time for it, because the export is done long before 06:00. Write the files to a place that partners cannot open, check that every product in a file belongs to the brand it is for, and only then copy it to the brand's folder. Ask the product catalogue who owns a product, and not the list that the export used, or both make the same mistake. Once a rival has read a file, nothing brings it back." }
+es = { ask = "Una línea mal en la lista de socios, y la carpeta de una marca de fideos recibe las ventas de su rival. ¿Puedes verlo antes de las 06:00?", name = "Fideos en la carpeta equivocada", line = "El trabajo terminó a tiempo, y los 600 ficheros están ahí.", answer = "Hay tiempo, porque la exportación acaba mucho antes de las 06:00. Escribe los ficheros donde los socios no puedan abrirlos, comprueba que cada producto de un fichero sea de la marca que lo recibe, y solo entonces cópialo a su carpeta. Pregunta de quién es un producto al catálogo, y no a la lista que usó la exportación, o los dos se equivocan igual. Lo que un rival ya leyó no se puede recuperar." }
+pt = { ask = "Uma linha errada na lista de parceiros, e a pasta de uma marca de massas recebe as vendas da rival. Dá para ver isso antes das 06:00?", name = "Massas na pasta errada", line = "O job terminou no prazo, e os 600 arquivos estão lá.", answer = "Dá tempo, porque a exportação acaba bem antes das 06:00. Grave os arquivos onde os parceiros não possam abri-los, confira se cada produto de um arquivo é da marca que vai recebê-lo, e só então copie para a pasta dela. Pergunte ao catálogo de quem é um produto, e não à lista que a exportação usou, ou os dois erram igual. O que um rival já leu não tem volta." }
+[[question.label]]
+kind = "batch"
+tone = "good"
+en = "checks, then hands over"
+es = "revisa y luego entrega"
+pt = "confere e depois entrega"
+[[question.label]]
+kind = "object"
+tone = "note"
+en = "closed until checked"
+es = "cerrado hasta revisar"
+pt = "fechado até conferir"

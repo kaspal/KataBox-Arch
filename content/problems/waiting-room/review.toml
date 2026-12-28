@@ -1,0 +1,34 @@
+[[question]]
+id = "no-chance"
+en = { ask = "With 50,000 bundles and a million people in line, when does number 900,000 learn that nothing is left for them?", name = "Fifty thousand bundles", line = "The page says \"you are in line\", and that is true.", answer = "Only at the front, after about three minutes, even if the database finishes 5,000 checkouts a second. Compare each new place with the stock, and tell people far behind at once that a bundle is unlikely. When the last bundle is paid for, stop admitting and tell everyone who is still there. Some will leave too soon, because a refused payment can still set a bundle free." }
+es = { ask = "Con 50.000 packs y un millón de personas en la fila, ¿cuándo sabe la número 900.000 que no queda nada para ella?", name = "Cincuenta mil packs", line = "La página dice \"estás en la fila\", y es verdad.", answer = "Solo al llegar delante, tras unos tres minutos, aunque la base de datos termine 5.000 compras por segundo. Compara cada puesto nuevo con el stock, y di enseguida a quienes están muy atrás que es poco probable. Cuando se pague el último pack, deja de admitir y avisa a todos los que sigan ahí. Algunos se irán demasiado pronto, porque un pago rechazado todavía puede liberar un pack." }
+pt = { ask = "Com 50.000 pacotes e um milhão de pessoas na fila, quando a número 900.000 fica sabendo que não sobrou nada para ela?", name = "Cinquenta mil pacotes", line = "A página diz \"você está na fila\", e é verdade.", answer = "Só ao chegar à frente, depois de uns três minutos, mesmo que o banco termine 5.000 compras por segundo. Compare cada lugar novo com o estoque e diga logo a quem está muito atrás que é pouco provável. Quando o último pacote for pago, pare de admitir e avise todos que ainda estão lá. Alguns vão embora cedo demais, porque um pagamento recusado ainda pode liberar um pacote." }
+[[question.label]]
+kind = "queue"
+tone = "bad"
+en = "hope without a chance"
+es = "esperan para nada"
+pt = "esperam à toa"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "compares place and stock"
+es = "compara puesto y stock"
+pt = "compara lugar e estoque"
+[[question]]
+id = "another-card"
+en = { ask = "A buyer reaches the front, and the bank refuses the card. They get up to fetch another one. What do you hold for them?", name = "One moment, my other card", line = "Thousands of people behind them would take the bundle at once.", answer = "The bundle, for five minutes, and not the database transaction. Only 100 transactions run at once, so a hundred buyers looking for a card would stop the whole sale. Save a reservation with an end time and close the transaction; the second card gets a new one, which first checks that the reservation still holds. When the time runs out, the bundle goes to the next person in line." }
+es = { ask = "Alguien llega al principio de la fila, y el banco rechaza su tarjeta. Se levanta a buscar otra. ¿Qué le guardas?", name = "Un momento, mi otra tarjeta", line = "Detrás hay miles de personas que se llevarían el pack enseguida.", answer = "El pack, durante cinco minutos, y no la transacción de la base de datos. Solo caben 100 a la vez, así que cien compradores buscando una tarjeta pararían toda la venta. Guarda una reserva con hora de fin y cierra la transacción; la segunda tarjeta abre otra, que primero mira si la reserva sigue en pie. Si se acaba el tiempo, el pack pasa a la siguiente persona de la fila." }
+pt = { ask = "Alguém chega à frente da fila, e o banco recusa o cartão. A pessoa levanta para buscar outro. O que você segura para ela?", name = "Um momento, meu outro cartão", line = "Atrás dela há milhares de pessoas que levariam o pacote na hora.", answer = "O pacote, por cinco minutos, e não a transação do banco de dados. Só cabem 100 ao mesmo tempo, então cem compradores procurando um cartão parariam a venda toda. Grave uma reserva com hora de fim e feche a transação; o segundo cartão abre outra, que primeiro confere se a reserva ainda vale. Se o tempo acabar, o pacote vai para a próxima pessoa da fila." }
+[[question.label]]
+kind = "sql"
+tone = "bad"
+en = "100 open, and all stops"
+es = "100 abiertas: se para"
+pt = "100 abertas: tudo para"
+[[question.label]]
+kind = "worker"
+tone = "good"
+en = "goes on to the next one"
+es = "pasa al siguiente"
+pt = "passa para o próximo"

@@ -1,0 +1,34 @@
+[[question]]
+id = "library-offline"
+en = { ask = "A town library's site is down for an hour, and your crawler comes by just then. Are its pages in your results tomorrow?", name = "The library was closed", line = "The crawler reports what it found: nothing.", answer = "They should be, because one hour without an answer does not mean that the site is gone. Keep the last good version in the index, note the failed visit, and try again after an hour, a day and a few days. Remove a page only when every visit for a week or so has failed. Until then some people click on a page that is really dead, and that harms them less than a library nobody can find." }
+es = { ask = "La web de una biblioteca municipal cae una hora, y justo entonces pasa tu crawler. ¿Siguen mañana sus páginas en tus resultados?", name = "La biblioteca estaba cerrada", line = "El crawler informa de lo que encontró: nada.", answer = "Deberían seguir, porque una hora sin respuesta no significa que el sitio ya no exista. Conserva en el índice la última versión buena, anota la visita fallida y prueba otra vez tras una hora, un día y unos días. Quita una página solo si fallan todas las visitas durante una semana, más o menos. Hasta entonces alguien hará clic en una página muerta, y eso hace menos daño que una biblioteca imposible de encontrar." }
+pt = { ask = "O site de uma biblioteca municipal cai por uma hora, e o seu crawler passa bem nessa hora. As páginas dela ainda aparecem amanhã?", name = "A biblioteca estava fechada", line = "O crawler informa o que encontrou: nada.", answer = "Deveriam aparecer, porque uma hora sem resposta não quer dizer que o site acabou. Mantenha no índice a última versão boa, anote a visita que falhou e tente de novo depois de uma hora, um dia e alguns dias. Só tire uma página se todas as visitas de mais ou menos uma semana falharem. Até lá alguém vai clicar em uma página morta, e isso faz menos mal do que uma biblioteca que ninguém encontra." }
+[[question.label]]
+kind = "search"
+tone = "note"
+en = "keeps the last version"
+es = "guarda la última versión"
+pt = "guarda a última versão"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "counts failed visits"
+es = "cuenta visitas fallidas"
+pt = "conta visitas que falharam"
+[[question]]
+id = "cafe-with-accent"
+en = { ask = "Since today's release, every search with an accent, like \"café\", finds nothing, and very quickly. Which alarm rings?", name = "Café, no results", line = "For some searches, an empty page is the right answer.", answer = "Probably none: there is no error, and an empty page even makes the p95 look better. Measure the share of searches that find nothing, for each language on its own, and ring when it jumps above the same hour of last week. In the total, a small language would disappear. The alarm comes some minutes late, so also try a few searches with known results before each release goes out." }
+es = { ask = "Desde la versión de hoy, toda búsqueda con acento, como \"café\", no encuentra nada, y muy rápido. ¿Qué alarma suena?", name = "Café, sin resultados", line = "Para algunas búsquedas, una página vacía es la respuesta correcta.", answer = "Probablemente ninguna: no hay errores, y una página vacía hasta mejora el p95. Mide qué parte de las búsquedas no encuentra nada, cada idioma por separado, y avisa cuando suba de golpe frente a la misma hora de la semana pasada. En el total, un idioma pequeño no se notaría. La alarma llega unos minutos tarde, así que prueba también unas búsquedas de resultado conocido antes de cada versión." }
+pt = { ask = "Desde a versão de hoje, toda busca com acento, como \"café\", não encontra nada, e bem rápido. Qual alarme toca?", name = "Café, sem resultados", line = "Para algumas buscas, uma página vazia é a resposta certa.", answer = "Provavelmente nenhum: não há erro, e uma página vazia até melhora o p95. Meça que parte das buscas não encontra nada, cada idioma em separado, e avise quando ela subir de repente em relação à mesma hora da semana passada. No total, um idioma pequeno sumiria. O alarme chega alguns minutos tarde, então teste também algumas buscas de resultado conhecido antes de cada versão." }
+[[question.label]]
+kind = "search"
+tone = "bad"
+en = "finds nothing, very fast"
+es = "nada, y muy rápido"
+pt = "nada, e bem rápido"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "counts the empty pages"
+es = "cuenta páginas vacías"
+pt = "conta as páginas vazias"
