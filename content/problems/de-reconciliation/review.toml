@@ -1,0 +1,34 @@
+[[question]]
+id = "missing-until-tomorrow"
+en = { ask = "Every night some payments are missing from the processor's file, and the next night they are in it. Where were they?", name = "Missing until tomorrow", line = "Nearly all of them were made late in the evening.", answer = "In the processor's next day, because its day ends earlier than yours. Keep such payments open, match them again with the next file, and show finance only what is still missing after that. Otherwise the list is full of false alarms every morning, and the one real loss is overlooked. The price is that a payment that is truly lost is noticed a day later." }
+es = { ask = "Cada noche faltan algunos pagos en el archivo del procesador, y a la noche siguiente aparecen. ¿Dónde estaban?", name = "Faltan hasta mañana", line = "Casi todos se hicieron a última hora del día.", answer = "En el día siguiente del procesador, porque su día acaba antes que el tuyo. Deja abiertos esos pagos, compáralos otra vez con el próximo archivo y enseña a finanzas solo lo que siga faltando. Si no, la lista se llena cada mañana de falsas alarmas, y la única pérdida real pasa inadvertida. El precio es que un pago perdido de verdad se nota un día más tarde." }
+pt = { ask = "Toda noite faltam alguns pagamentos no arquivo do processador, e na noite seguinte eles aparecem. Onde estavam?", name = "Faltam até amanhã", line = "Quase todos foram feitos no fim da noite.", answer = "No dia seguinte do processador, porque o dia dele acaba antes do seu. Deixe esses pagamentos abertos, compare-os de novo com o próximo arquivo e mostre ao financeiro só o que ainda faltar. Senão a lista se enche de alarmes falsos toda manhã, e a única perda real passa despercebida. O preço é que um pagamento perdido de verdade é notado um dia mais tarde." }
+[[question.label]]
+kind = "batch"
+tone = "good"
+en = "tries again tomorrow"
+es = "lo intenta mañana otra vez"
+pt = "tenta amanhã de novo"
+[[question.label]]
+kind = "warehouse"
+tone = "note"
+en = "open for one more night"
+es = "abierto otra noche"
+pt = "aberto mais uma noite"
+[[question]]
+id = "three-cents"
+en = { ask = "Does a small bakery get its money this morning if its total is three cents off?", name = "Three cents", line = "It is half past five, and nobody in finance has looked at the list yet.", answer = "It should: hold back the one payment that does not match, and pay out all the others before six. Agree with finance on a tiny difference that may pass without a person. Then add up all these cents every night, sorted by cause. One cent on each of a million payments is $10,000, and probably a fee that the two sides round differently." }
+es = { ask = "¿Recibe su dinero esta mañana una pequeña panadería si su total no cuadra por tres centavos?", name = "Tres centavos", line = "Son las cinco y media, y nadie de finanzas ha mirado todavía la lista.", answer = "Debería: retén solo el pago que no cuadra y paga todos los demás antes de las seis. Acuerda con finanzas una diferencia mínima que pueda pasar sin que la mire nadie. Y suma cada noche todos esos centavos, ordenados por causa. Un centavo en cada pago de un millón son 10.000 $, y seguramente una comisión que cada parte redondea a su manera." }
+pt = { ask = "Uma pequena padaria recebe o dinheiro dela esta manhã se o total está com três centavos de diferença?", name = "Três centavos", line = "São cinco e meia, e ninguém do financeiro olhou a lista ainda.", answer = "Deveria: segure só o pagamento que não bate e pague todos os outros antes das seis. Combine com o financeiro uma diferença mínima que possa passar sem ninguém olhar. E some toda noite todos esses centavos, separados por causa. Um centavo em cada pagamento de um milhão são US$ 10.000, e provavelmente uma taxa que cada lado arredonda do seu jeito." }
+[[question.label]]
+kind = "batch"
+tone = "good"
+en = "holds back one payment"
+es = "retiene un solo pago"
+pt = "segura um só pagamento"
+[[question.label]]
+kind = "warehouse"
+tone = "note"
+en = "adds up the cents"
+es = "suma los centavos"
+pt = "soma os centavos"

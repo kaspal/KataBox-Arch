@@ -1,0 +1,34 @@
+[[question]]
+id = "taken-in-the-kitchen"
+en = { ask = "What does a stranger learn from the original file of a profile photo, besides the face?", name = "More than a face", line = "Somebody took the picture with a phone, at home in the kitchen.", answer = "Often where and when it was taken, because a phone can write both into the file. For this photo that is a home address. Let the resizers turn the picture upright and write only the picture into the small copies, without those notes. Keep the originals where the public cannot reach them, or delete them after resizing if you can live without them when the app wants a new size." }
+es = { ask = "¿Qué descubre un extraño en el archivo original de una foto de perfil, además de la cara?", name = "Más que una cara", line = "Alguien hizo la foto con el teléfono, en la cocina de su casa.", answer = "Muchas veces, dónde y cuándo se hizo, porque un teléfono puede escribir las dos cosas en el archivo. En esta foto, eso es la dirección de una casa. Haz que los workers enderecen la imagen y escriban en las copias pequeñas solo la imagen, sin esas notas. Guarda los originales donde el público no llegue, o bórralos después si no los echarás de menos cuando la app pida otro tamaño." }
+pt = { ask = "O que um estranho descobre no arquivo original de uma foto de perfil, além do rosto?", name = "Mais do que um rosto", line = "Alguém tirou a foto com o celular, na cozinha de casa.", answer = "Muitas vezes, onde e quando ela foi tirada, porque um celular pode escrever as duas coisas no arquivo. Nesta foto, isso é o endereço de uma casa. Faça os workers endireitarem a imagem e escreverem nas cópias pequenas só a imagem, sem essas notas. Guarde os originais onde o público não chegue, ou apague-os depois se não fizerem falta quando o app pedir outro tamanho." }
+[[question.label]]
+kind = "object"
+tone = "bad"
+en = "originals tell the place"
+es = "el original dice dónde"
+pt = "o original diz onde"
+[[question.label]]
+kind = "worker"
+tone = "good"
+en = "copies only the picture"
+es = "copia solo la imagen"
+pt = "copia só a imagem"
+[[question]]
+id = "tiny-upload"
+en = { ask = "How can one upload of far less than 1 MB crash all your resizers, one after the other?", name = "The smallest upload of the day", line = "It passed the limit on file size without any trouble.", answer = "It is a picture in one colour, 30,000 pixels wide and high: tiny as a file, and 3.6 GB in memory once it is opened. Read the width and height at the start of the file, and refuse a picture that is too large before you open it. A file can lie about them, so set a memory limit for each job too. And put a job aside after a few crashes, or it goes on to the next resizer." }
+es = { ask = "¿Cómo puede una sola subida de mucho menos de 1 MB tumbar todos tus workers de imagen, uno tras otro?", name = "La subida más pequeña del día", line = "Pasó el límite de tamaño de archivo sin ningún problema.", answer = "Es una imagen de un solo color, de 30.000 píxeles de ancho y de alto: diminuta como archivo y 3,6 GB en memoria al abrirla. Lee el ancho y el alto al principio del archivo y rechaza lo que sea demasiado grande antes de abrirlo. Un archivo puede mentir en eso, así que pon también un límite de memoria a cada trabajo. Y aparta un trabajo tras unas pocas caídas, o pasará al siguiente worker." }
+pt = { ask = "Como um só envio de bem menos de 1 MB consegue derrubar todos os seus workers de imagem, um depois do outro?", name = "O menor envio do dia", line = "Ele passou pelo limite de tamanho de arquivo sem nenhum problema.", answer = "É uma imagem de uma cor só, com 30.000 pixels de largura e de altura: minúscula como arquivo e 3,6 GB na memória ao ser aberta. Leia a largura e a altura no começo do arquivo e recuse o que for grande demais antes de abrir. Um arquivo pode mentir sobre isso, então ponha também um limite de memória em cada tarefa. E separe uma tarefa depois de algumas quedas, ou ela vai para o próximo worker." }
+[[question.label]]
+kind = "worker"
+tone = "bad"
+en = "3.6 GB for one photo"
+es = "3,6 GB para una foto"
+pt = "3,6 GB para uma foto"
+[[question.label]]
+kind = "queue"
+tone = "note"
+en = "brings the job back"
+es = "trae el trabajo de vuelta"
+pt = "traz a tarefa de volta"

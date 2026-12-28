@@ -1,0 +1,34 @@
+[[question]]
+id = "red-for-nothing"
+en = { ask = "How many good builds turn red if twenty of your tests each fail at random, once in a hundred runs?", name = "Red for no reason", line = "Each of these tests, taken alone, is right 99 times out of 100.", answer = "About 18 in 100, or 55 an hour on a normal afternoon. Worse is what people learn from it: red means \"press again\", and one day the red is real. Run a failed test once more by itself, and if it then passes, let the build through but put the test on a list with an owner and a date. A true fault that shows only now and then can slip past this way, so the list has to get shorter." }
+es = { ask = "¿Cuántas compilaciones buenas salen en rojo si veinte de tus pruebas fallan al azar, cada una en 1 de cada 100 ejecuciones?", name = "En rojo sin motivo", line = "Cada una de esas pruebas, por sí sola, acierta 99 de cada 100 veces.", answer = "Unas 18 de cada 100, o 55 por hora en una tarde normal. Peor es lo que la gente aprende: rojo significa \"dale otra vez\", y un día el rojo es de verdad. Repite una vez, sola, la prueba que falló, y si entonces pasa, deja seguir la compilación, pero apunta la prueba en una lista con responsable y fecha. Así se puede colar un fallo real que solo sale a veces, por eso la lista tiene que menguar." }
+pt = { ask = "Quantos builds bons ficam vermelhos se vinte dos seus testes falham ao acaso, cada um em 1 de cada 100 execuções?", name = "Vermelho sem motivo", line = "Cada um desses testes, sozinho, acerta 99 de cada 100 vezes.", answer = "Uns 18 em cada 100, ou 55 por hora em uma tarde normal. Pior é o que as pessoas aprendem: vermelho quer dizer \"aperte de novo\", e um dia o vermelho é de verdade. Repita uma vez, sozinho, o teste que falhou, e se ele passar, deixe o build seguir, mas ponha o teste em uma lista com responsável e data. Um erro real que só aparece às vezes pode escapar assim, por isso a lista precisa diminuir." }
+[[question.label]]
+kind = "worker"
+tone = "note"
+en = "repeats the failed test"
+es = "repite la prueba fallida"
+pt = "repete o teste que falhou"
+[[question.label]]
+kind = "queue"
+tone = "bad"
+en = "fills with second tries"
+es = "se llena de repeticiones"
+pt = "enche de repetições"
+[[question]]
+id = "green-plus-green"
+en = { ask = "Two pull requests are green. Both get merged, and main is red. Which of the two builds was wrong?", name = "Green plus green", line = "The two changes do not touch a single line in common.", answer = "Neither: each was built without the other, and one now calls a function that the other has renamed. Let merges stand in line, and build each change on top of those ahead of it before it reaches main. With 2.5 merges a minute and builds of 5 minutes, about a dozen must be built side by side. When one of them fails, those behind it have to be built again." }
+es = { ask = "Dos pull requests están en verde. Se fusionan los dos, y main queda en rojo. ¿Cuál de las dos compilaciones se equivocó?", name = "Verde más verde", line = "Los dos cambios no tocan ni una sola línea en común.", answer = "Ninguna: cada una se hizo sin el otro cambio, y ahora uno llama a una función a la que el otro cambió el nombre. Pon las fusiones en fila y compila cada cambio encima de los que tiene delante, antes de que llegue a main. Con 2,5 fusiones por minuto y compilaciones de 5 minutos, hay que hacer una docena a la vez. Si una falla, las de detrás se compilan de nuevo." }
+pt = { ask = "Dois pull requests estão verdes. Os dois entram, e a main fica vermelha. Qual dos dois builds errou?", name = "Verde mais verde", line = "As duas mudanças não têm nem uma linha em comum.", answer = "Nenhum: cada um foi feito sem a outra mudança, e agora uma chama uma função que a outra renomeou. Ponha os merges em fila e faça o build de cada mudança por cima das que estão na frente, antes de ela chegar à main. Com 2,5 merges por minuto e builds de 5 minutos, é preciso fazer uma dúzia ao mesmo tempo. Quando um falha, os de trás precisam ser refeitos." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "puts merges in line"
+es = "pone en fila las fusiones"
+pt = "põe os merges em fila"
+[[question.label]]
+kind = "worker"
+tone = "note"
+en = "a dozen side by side"
+es = "una docena a la vez"
+pt = "uma dúzia ao mesmo tempo"

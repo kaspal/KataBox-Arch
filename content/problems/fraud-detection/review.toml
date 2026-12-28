@@ -1,0 +1,51 @@
+[[question]]
+id = "asked-in-march"
+en = { ask = "A bank asks in March why you gave one payment such a bad score in January. Can you still tell?", name = "Asked in March", line = "The same card has been used many times since then.", answer = "Not with this design: each new event has written over the features that the model saw in January. For every score, send a line to the stream with those features, the model's version and who decided, the model or the rules, and keep it in cheap storage. Then you can work the score out again and explain it. The lines show how people spend, so few may read them, and they need an end date." }
+es = { ask = "Un banco pregunta en marzo por qué diste tan mala nota a un pago de enero. ¿Todavía puedes decirlo?", name = "Preguntado en marzo", line = "La misma tarjeta se ha usado muchas veces desde entonces.", answer = "Con este diseño, no: cada evento nuevo ha escrito encima de los datos que el modelo vio en enero. Por cada nota, envía al stream una línea con esos datos, la versión del modelo y si decidió él o las reglas, y guárdala en un almacén barato. Así puedes volver a calcular la nota y explicarla. Las líneas muestran en qué gasta la gente: que las lean pocos y que tengan fecha de borrado." }
+pt = { ask = "Um banco pergunta em março por que você deu uma nota tão ruim a um pagamento de janeiro. Você ainda sabe dizer?", name = "Perguntado em março", line = "O mesmo cartão foi usado muitas vezes desde então.", answer = "Com este design, não: cada evento novo escreveu por cima dos dados que o modelo viu em janeiro. Para cada nota, envie ao stream uma linha com esses dados, a versão do modelo e se quem decidiu foi ele ou as regras, e guarde-a em um lugar barato. Assim você calcula a nota de novo e a explica. As linhas mostram como as pessoas gastam: poucos devem ler, e elas precisam de data para sumir." }
+[[question.label]]
+kind = "cache"
+tone = "bad"
+en = "only the latest features"
+es = "solo los datos de ahora"
+pt = "só os dados de agora"
+[[question.label]]
+kind = "stream"
+tone = "good"
+en = "one line for each score"
+es = "una línea por nota"
+pt = "uma linha por nota"
+[[question]]
+id = "never-heard-again"
+en = { ask = "How would you ever learn that a payment refused because of your score was an honest one?", name = "Refused and forgotten", line = "Next year's model will be trained on this year's payments.", answer = "Mostly you will not: a payment that never went through cannot turn out to be fine. A model trained on such data learns to agree with the old one, mistakes included. Let a small random share of the suspicious payments pass, up to a low amount, and see which ones are reported as fraud. This costs real money, so agree on the sum with your partners first." }
+es = { ask = "¿Cómo llegarías a saber que un pago rechazado por tu nota era legítimo?", name = "Rechazado y olvidado", line = "El modelo del año que viene se entrenará con los pagos de este.", answer = "Casi nunca lo sabrás: un pago que no se hizo no puede acabar bien. Un modelo entrenado con esos datos aprende a dar la razón al anterior, errores incluidos. Deja pasar al azar una pequeña parte de los pagos sospechosos, hasta un importe bajo, y mira cuáles se denuncian como fraude. Esto cuesta dinero de verdad, así que acuerda antes la suma con tus socios." }
+pt = { ask = "Como você descobriria que um pagamento recusado por causa da sua nota era legítimo?", name = "Recusado e esquecido", line = "O modelo do ano que vem será treinado com os pagamentos deste ano.", answer = "Quase nunca vai descobrir: um pagamento que não aconteceu não tem como terminar bem. Um modelo treinado com esses dados aprende a concordar com o anterior, erros incluídos. Deixe passar ao acaso uma pequena parte dos pagamentos suspeitos, até um valor baixo, e veja quais são denunciados como fraude. Isso custa dinheiro de verdade, então combine antes a soma com os parceiros." }
+[[question.label]]
+kind = "infer"
+tone = "bad"
+en = "learns its own mistakes"
+es = "aprende sus errores"
+pt = "aprende os próprios erros"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "lets a few pass"
+es = "deja pasar unos pocos"
+pt = "deixa passar alguns"
+[[question]]
+id = "one-in-eleven"
+en = { ask = "A model stops 99 of 100 frauds and 1 of 100 honest payments. If 1 payment in 1,000 is fraud, how many of its stops are right?", name = "Ninety-nine out of a hundred", line = "The team reads \"99%\" and wants to refuse every payment the model stops.", answer = "About 1 in 11: of 1,000 payments one is a fraud, and with it the model stops about ten honest people. It is a good model, but there are so many honest payments that one percent of them is a crowd. Use a bad score as a reason to ask, not to refuse, and let the bank have the buyer confirm in its app. Some buyers will give up at that step, so ask only above a score you have tested." }
+es = { ask = "Un modelo bloquea 99 de cada 100 fraudes y 1 de cada 100 pagos legítimos. Si 1 de cada 1.000 pagos es fraude, ¿cuántas veces acierta al bloquear?", name = "Noventa y nueve de cada cien", line = "El equipo lee \"99%\" y quiere rechazar todo pago que el modelo bloquee.", answer = "Más o menos 1 de cada 11: en 1.000 pagos hay un fraude, y con él el modelo bloquea a unas diez personas honradas. Es un buen modelo, pero hay tantos pagos legítimos que el uno por ciento es una multitud. Que una mala nota sirva para preguntar, no para rechazar: que el banco pida confirmar en su app. Habrá quien abandone ahí, así que pregunta solo a partir de una nota que hayas probado." }
+pt = { ask = "Um modelo barra 99 de 100 fraudes e 1 de 100 pagamentos legítimos. Se 1 em cada 1.000 é fraude, quantas vezes ele acerta ao barrar?", name = "Noventa e nove em cada cem", line = "A equipe lê \"99%\" e quer recusar todo pagamento que o modelo barrar.", answer = "Mais ou menos 1 em 11: em 1.000 pagamentos há uma fraude, e com ela o modelo barra umas dez pessoas honestas. É um bom modelo, mas os pagamentos legítimos são tantos que um por cento deles é uma multidão. Use a nota ruim para perguntar, não para recusar: o banco pede a confirmação no app dele. Algumas pessoas vão desistir aí, então pergunte só a partir de uma nota que você testou." }
+[[question.label]]
+kind = "infer"
+tone = "note"
+en = "right about 1 time in 11"
+es = "acierta 1 de cada 11"
+pt = "acerta 1 em cada 11"
+[[question.label]]
+kind = "client"
+tone = "good"
+en = "asks the buyer first"
+es = "pregunta a quien compra"
+pt = "pergunta a quem compra"

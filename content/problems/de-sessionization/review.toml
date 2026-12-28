@@ -1,0 +1,34 @@
+[[question]]
+id = "ten-quiet-minutes"
+en = { ask = "How long is the session in your table when somebody reads one product page for ten minutes and then leaves?", name = "Ten quiet minutes", line = "The product team wants to drop the pages where people do not stay.", answer = "Zero seconds: the table knows the first click and the last, and here they are the same one. The team would drop the page that this person liked. Let the page send one more message when it is hidden or closed, with the seconds it was on the screen. This can nearly double the messages, and some never arrive, so call the old column \"first to last click\" and not \"time on site\"." }
+es = { ask = "¿Cuánto dura en tu tabla la sesión de alguien que lee una página de producto durante diez minutos y se va?", name = "Diez minutos en silencio", line = "El equipo de producto quiere quitar las páginas donde la gente no se queda.", answer = "Cero segundos: la tabla conoce el primer clic y el último, y aquí son el mismo. El equipo quitaría justo la página que gustó. Haz que la página envíe un mensaje más al ocultarse o cerrarse, con los segundos que estuvo en pantalla. Esto puede casi duplicar los mensajes, y algunos no llegan nunca, así que llama a la columna vieja \"del primer al último clic\" y no \"tiempo en el sitio\"." }
+pt = { ask = "Quanto dura na sua tabela a sessão de alguém que lê uma página de produto por dez minutos e vai embora?", name = "Dez minutos em silêncio", line = "O time de produto quer tirar as páginas em que as pessoas não ficam.", answer = "Zero segundos: a tabela conhece o primeiro clique e o último, e aqui os dois são o mesmo. O time tiraria justo a página que agradou. Faça a página enviar mais uma mensagem ao ser escondida ou fechada, com os segundos que ficou na tela. Isso pode quase dobrar as mensagens, e algumas nunca chegam, então chame a coluna antiga de \"do primeiro ao último clique\" e não de \"tempo no site\"." }
+[[question.label]]
+kind = "client"
+tone = "good"
+en = "says when it is hidden"
+es = "avisa cuando se oculta"
+pt = "avisa quando é escondida"
+[[question.label]]
+kind = "nosql"
+tone = "bad"
+en = "0 seconds for a fan"
+es = "0 segundos de interés"
+pt = "0 segundos de interesse"
+[[question]]
+id = "never-sleeps"
+en = { ask = "What kind of customer has a session that has been open in your table for three days?", name = "A customer who never sleeps", line = "A session ends after 30 minutes without a click.", answer = "Most likely a program that reads your prices. With a click every ten seconds there is never a pause, so the session now holds about 26,000 clicks in the processor's state and pulls the average up for all. End every session after a fixed time, such as four hours, mark it as cut, and start a new one. A shopper with a very long day is then counted twice, which is a small mistake." }
+es = { ask = "¿Qué clase de cliente tiene en tu tabla una sesión que lleva tres días abierta?", name = "Un cliente que nunca duerme", line = "Una sesión acaba tras 30 minutos sin un clic.", answer = "Lo más probable es que sea un programa que lee tus precios. Con un clic cada diez segundos nunca hay una pausa, así que la sesión ya guarda unos 26.000 clics en el estado del procesador y sube la media de todos. Termina cada sesión tras un tiempo fijo, por ejemplo cuatro horas, márcala como cortada y empieza otra. Quien pase un día muy largo comprando contará dos veces, y es un error pequeño." }
+pt = { ask = "Que tipo de cliente tem na sua tabela uma sessão aberta há três dias?", name = "Um cliente que nunca dorme", line = "Uma sessão termina depois de 30 minutos sem um clique.", answer = "O mais provável é um programa que lê os seus preços. Com um clique a cada dez segundos nunca há uma pausa, então a sessão já guarda uns 26.000 cliques no estado do processador e puxa a média de todos para cima. Encerre cada sessão depois de um tempo fixo, como quatro horas, marque-a como cortada e comece outra. Quem passar um dia muito longo comprando conta duas vezes, e é um erro pequeno." }
+[[question.label]]
+kind = "streamproc"
+tone = "bad"
+en = "a session without an end"
+es = "una sesión sin fin"
+pt = "uma sessão sem fim"
+[[question.label]]
+kind = "nosql"
+tone = "note"
+en = "marked: cut at 4 hours"
+es = "marca: cortada a las 4 h"
+pt = "marca: cortada em 4 h"

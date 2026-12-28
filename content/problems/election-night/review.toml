@@ -1,0 +1,34 @@
+[[question]]
+id = "lead-at-nine"
+en = { ask = "At nine, one candidate leads with 60%. At midnight the other one has won. What was wrong with your page?", name = "The lead at nine o'clock", line = "Every vote on it had been counted correctly.", answer = "It let people read a count as a forecast. The places that finish first can vote quite differently from those that finish last, so an early lead says little. Next to every percentage, show how much has been counted and which counties are still missing. Call a state won only when the votes still missing cannot change it, even if a TV network calls it earlier." }
+es = { ask = "A las nueve, una candidatura gana con el 60%. A medianoche ha ganado la otra. ¿Qué tenía de malo tu página?", name = "La ventaja de las nueve", line = "Todos los votos que mostraba estaban bien contados.", answer = "Dejaba leer un recuento como si fuera un pronóstico. Los lugares que acaban primero pueden votar muy distinto de los que acaban al final, así que una ventaja temprana dice poco. Junto a cada porcentaje, muestra cuánto se ha contado y qué condados faltan. Da un estado por ganado solo cuando los votos que faltan ya no pueden cambiarlo, aunque una cadena de televisión lo diga antes." }
+pt = { ask = "Às nove, uma candidatura lidera com 60%. À meia-noite, a outra ganhou. O que havia de errado com a sua página?", name = "A liderança das nove", line = "Todos os votos que ela mostrava foram contados corretamente.", answer = "Ela deixava ler uma contagem como se fosse uma previsão. Os lugares que terminam primeiro podem votar bem diferente dos que terminam por último, então uma liderança cedo diz pouco. Ao lado de cada porcentagem, mostre quanto já foi contado e quais condados faltam. Só dê um estado como ganho quando os votos que faltam não puderem mudar isso, mesmo que uma TV anuncie antes." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "shows what is missing"
+es = "muestra lo que falta"
+pt = "mostra o que falta"
+[[question.label]]
+kind = "client"
+tone = "note"
+en = "sees a winner too soon"
+es = "ve ganar antes de tiempo"
+pt = "vê vitória cedo demais"
+[[question]]
+id = "sum-of-the-states"
+en = { ask = "A TV network adds up your state pages and gets 3,000 votes more than your national page shows. Which page is wrong?", name = "A sum that does not fit", line = "Every page keeps to the five seconds that you promised.", answer = "None of them: each page was built at a second of its own, and new counts came in between. To somebody at home it looks like cheating. Print on each page the time of its counts, so that the difference explains itself. For the networks, build one page that holds the nation and all the states from a single read of the database, and its sums always fit." }
+es = { ask = "Una cadena de televisión suma tus páginas de estados y le salen 3.000 votos más que en la página nacional. ¿Qué página está mal?", name = "Una suma que no cuadra", line = "Todas las páginas cumplen los cinco segundos que prometiste.", answer = "Ninguna: cada página se hizo en su propio segundo, y entre una y otra llegaron votos nuevos. A quien lo ve desde casa le parece trampa. Escribe en cada página la hora de su recuento, para que la diferencia se explique sola. Para las cadenas, haz una sola página con el país y todos los estados, sacada de una única lectura de la base de datos, y sus sumas siempre cuadrarán." }
+pt = { ask = "Uma TV soma as suas páginas dos estados e encontra 3.000 votos a mais do que na página nacional. Qual página está errada?", name = "Uma soma que não bate", line = "Todas as páginas cumprem os cinco segundos que você prometeu.", answer = "Nenhuma: cada página foi feita no seu próprio segundo, e entre uma e outra chegaram votos novos. Para quem vê de casa, parece fraude. Escreva em cada página a hora da contagem dela, para que a diferença se explique sozinha. Para as TVs, faça uma só página com o país e todos os estados, tirada de uma única leitura do banco de dados, e as somas dela sempre batem." }
+[[question.label]]
+kind = "cdn"
+tone = "note"
+en = "copies of several ages"
+es = "copias de varias edades"
+pt = "cópias de várias idades"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "one read for all states"
+es = "una lectura para todos"
+pt = "uma leitura para todos"

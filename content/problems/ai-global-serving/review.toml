@@ -1,0 +1,34 @@
+[[question]]
+id = "proof-for-paris"
+en = { ask = "A customer in Paris wants proof that none of their conversations has ever left the EU. What can you show?", name = "Proof for Paris", line = "Your last test counted 0 violations, and it ran for one minute.", answer = "A list written while it happened, not a drawing of the design. With each message, save the Region of the database and of the GPU that answered it, and leave the words out. The customer then gets one line for every message. Such a list knows only the places that write to it, so name the others yourself: backups, error logs and the screens of your support team." }
+es = { ask = "Un cliente de París quiere una prueba de que ninguna de sus conversaciones ha salido de la UE. ¿Qué puedes enseñarle?", name = "Una prueba para París", line = "Tu último test contó 0 infracciones, y duró un minuto.", answer = "Una lista escrita mientras ocurría, no un dibujo del diseño. Con cada mensaje, guarda la región de la base de datos y la de la GPU que respondió, y deja fuera las palabras. Así el cliente recibe una línea por mensaje. Esa lista solo conoce los sitios que escriben en ella, así que nombra tú los demás: copias de seguridad, registros de errores y las pantallas de tu equipo de soporte." }
+pt = { ask = "Um cliente de Paris quer uma prova de que nenhuma conversa dele jamais saiu da UE. O que você pode mostrar?", name = "Uma prova para Paris", line = "O seu último teste contou 0 violações, e durou um minuto.", answer = "Uma lista escrita enquanto tudo acontecia, não um desenho da arquitetura. Com cada mensagem, salve a região do banco de dados e a da GPU que respondeu, e deixe as palavras de fora. O cliente recebe então uma linha por mensagem. Essa lista só conhece os lugares que escrevem nela, então diga você os outros: cópias de segurança, registros de erros e as telas da sua equipe de suporte." }
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "notes both Regions"
+es = "apunta las dos regiones"
+pt = "anota as duas regiões"
+[[question.label]]
+kind = "infer"
+tone = "note"
+en = "counts as a place too"
+es = "también cuenta como sitio"
+pt = "também conta como lugar"
+[[question]]
+id = "screen-in-california"
+en = { ask = "An engineer in California opens an EU customer's conversation to look for a bug. Has it left the EU?", name = "A screen in California", line = "No database has moved, and the tests here would count no violation.", answer = "The text has left: it is on a screen in California now, whatever Region the disk is in. Let engineers search by ids, times and token counts, without the words. When somebody must read the text, a colleague in the EU does it, for a limited time and with a note of who and why. A bug found during the European night may then have to wait until morning." }
+es = { ask = "Alguien de tu equipo abre en California la conversación de un cliente de la UE para buscar un fallo. ¿Ha salido de la UE?", name = "Una pantalla en California", line = "Ninguna base de datos se ha movido, y las pruebas de aquí no contarían ninguna infracción.", answer = "El texto, sí: ahora está en una pantalla de California, esté donde esté el disco. Que el equipo busque por identificadores, horas y número de tokens, sin las palabras. Si alguien tiene que leer el texto, que lo haga un colega en la UE, por tiempo limitado y dejando apuntado quién y por qué. Un fallo que aparece durante la noche europea quizá espere hasta la mañana." }
+pt = { ask = "Alguém da sua equipe abre na Califórnia a conversa de um cliente da UE para procurar um erro. Ela saiu da UE?", name = "Uma tela na Califórnia", line = "Nenhum banco de dados mudou de lugar, e os testes daqui não contariam nenhuma violação.", answer = "O texto, sim: agora ele está em uma tela na Califórnia, seja qual for a região do disco. Deixe a equipe procurar por identificadores, horários e número de tokens, sem as palavras. Se alguém precisa ler o texto, que seja um colega na UE, por tempo limitado e com registro de quem e por quê. Um erro que aparece na madrugada europeia talvez espere até de manhã." }
+[[question.label]]
+kind = "sql"
+tone = "note"
+en = "the disk has not moved"
+es = "el disco no se ha movido"
+pt = "o disco não se moveu"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "notes who read what"
+es = "apunta quién leyó qué"
+pt = "anota quem leu o quê"
