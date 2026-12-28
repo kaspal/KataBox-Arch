@@ -1,0 +1,34 @@
+[[question]]
+id = "buyer-comes-second"
+en = { ask = "A copied ticket gets one person in. What if the copy comes at seven, and the fan who bought the ticket arrives at half past?", name = "The buyer comes second", line = "At the gate, a copy and the original look exactly the same.", answer = "The fan who paid sees a red light, and your system did all it was asked to do. It cannot tell the two apart, but the staff can, with some help: show them when and at which gate the ticket was used, and the buyer's name. To make screenshots useless, let the app show a barcode that changes every minute. Fans with a printed ticket then need another way in." }
+es = { ask = "Una entrada copiada deja pasar a una persona. ¿Y si la copia llega a las siete, y el fan que pagó, a las siete y media?", name = "Quien pagó llega segundo", line = "En la puerta, una copia y el original son idénticos.", answer = "El fan que pagó ve una luz roja, y tu sistema hizo todo lo que se le pidió. No puede distinguirlos, pero el personal sí, con algo de ayuda: muéstrale cuándo y en qué puerta se usó la entrada, y el nombre de quien la compró. Para que una captura no sirva, haz que la app muestre un código que cambia cada minuto. Quien la trae en papel necesitará entonces otra forma de entrar." }
+pt = { ask = "Um ingresso copiado deixa entrar uma pessoa. E se a cópia chega às sete, e o fã que pagou, às sete e meia?", name = "Quem pagou chega depois", line = "No portão, uma cópia e o original são idênticos.", answer = "O fã que pagou vê uma luz vermelha, e o seu sistema fez tudo o que foi pedido. Ele não consegue distinguir os dois, mas a equipe consegue, com alguma ajuda: mostre quando e em qual portão o ingresso foi usado, e o nome de quem comprou. Para um print não servir, faça o app mostrar um código que muda a cada minuto. Quem traz o ingresso em papel vai precisar de outra entrada." }
+[[question.label]]
+kind = "client"
+tone = "note"
+en = "shows when and where"
+es = "muestra cuándo y dónde"
+pt = "mostra quando e onde"
+[[question.label]]
+kind = "sql"
+tone = "good"
+en = "keeps gate, time, buyer"
+es = "puerta, hora y comprador"
+pt = "portão, hora e comprador"
+[[question]]
+id = "jacket-in-the-car"
+en = { ask = "A fan goes back to the car for a jacket and is now at the gate again. What does the scanner say?", name = "The jacket in the car", line = "The ticket was used an hour ago, by this very fan.", answer = "\"Already used\", the same as to a cheat. If fans may go out, the rule has to be one person inside per ticket, not one entry per ticket. Scan the ticket at the exit too, and check each change in one step: in only if it is outside, out only if it is inside. Whoever leaves without a scan cannot come back, so somebody has to stand at every exit." }
+es = { ask = "Un fan vuelve al coche a por una chaqueta y está otra vez en la puerta. ¿Qué dice el escáner?", name = "La chaqueta en el coche", line = "La entrada se usó hace una hora, y la usó este mismo fan.", answer = "\"Ya usada\", igual que a un tramposo. Si se puede salir, la regla tiene que ser una persona dentro por entrada, y no un solo acceso. Escanea la entrada también a la salida, y comprueba cada cambio en un solo paso: entra solo si está fuera, sale solo si está dentro. Quien se va sin escanear no puede volver, así que hace falta alguien en cada salida." }
+pt = { ask = "Um fã volta ao carro para pegar um casaco e está de novo no portão. O que o leitor diz?", name = "O casaco no carro", line = "O ingresso foi usado há uma hora, por este mesmo fã.", answer = "\"Já usado\", igual a um trapaceiro. Se é permitido sair, a regra precisa ser uma pessoa dentro por ingresso, e não uma só entrada. Leia o ingresso também na saída, e confira cada mudança em um só passo: entra só se está fora, sai só se está dentro. Quem vai embora sem passar pelo leitor não consegue voltar, então alguém precisa ficar em cada saída." }
+[[question.label]]
+kind = "sql"
+tone = "good"
+en = "inside or outside?"
+es = "¿dentro o fuera?"
+pt = "dentro ou fora?"
+[[question.label]]
+kind = "client"
+tone = "note"
+en = "scans at the exit too"
+es = "escanea también al salir"
+pt = "lê também na saída"

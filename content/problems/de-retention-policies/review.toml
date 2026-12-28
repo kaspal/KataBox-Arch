@@ -1,0 +1,34 @@
+[[question]]
+id = "nine-days"
+en = { ask = "Somebody types 9 instead of 90 into the retention setting. What is left of the events in the morning?", name = "A zero too few", line = "All 200 delete tasks finish without an error.", answer = "A run that deletes everything older than the setting leaves nine days, and about 6.5 of the 7.2 TB are gone. A normal night removes one day per table, so let the run count the days first, and wait for a person when there are more than seven. As a second net, let Iceberg keep its old snapshots for a few days: until they expire, you can go back to last night's table. Deleted events then stay on disk that much longer." }
+es = { ask = "Alguien escribe 9 en vez de 90 en el ajuste de retención. ¿Qué queda de los eventos por la mañana?", name = "Un cero de menos", line = "Las 200 tareas de borrado terminan sin errores.", answer = "Un proceso que borra todo lo anterior a ese límite deja nueve días, y desaparecen unos 6,5 de los 7,2 TB. Una noche normal quita un día por tabla, así que haz que el proceso cuente antes los días y espere a una persona si son más de siete. Como segunda red, que Iceberg guarde sus snapshots viejos unos días: hasta que caduquen, puedes volver a la tabla de anoche. Lo borrado sigue entonces ese tiempo en disco." }
+pt = { ask = "Alguém digita 9 em vez de 90 na configuração de retenção. O que sobra dos eventos de manhã?", name = "Um zero a menos", line = "As 200 tarefas de exclusão terminam sem erro.", answer = "Um processo que apaga tudo o que passa desse limite deixa nove dias, e somem cerca de 6,5 dos 7,2 TB. Uma noite normal tira um dia por tabela, então faça o processo contar os dias antes e esperar por uma pessoa se forem mais de sete. Como segunda rede, deixe o Iceberg guardar os snapshots antigos por alguns dias: até eles vencerem, você pode voltar à tabela de ontem à noite. O que foi apagado fica esse tempo a mais em disco." }
+[[question.label]]
+kind = "worker"
+tone = "good"
+en = "over 7 days: asks first"
+es = "más de 7 días: pregunta"
+pt = "mais de 7 dias: pergunta"
+[[question.label]]
+kind = "lakehouse"
+tone = "note"
+en = "last night's table, too"
+es = "y la tabla de anoche"
+pt = "e a tabela de ontem"
+[[question]]
+id = "three-nights-off"
+en = { ask = "Which days does the retention run delete tonight, after it was switched off for three nights?", name = "Three nights without a run", line = "The run ends well, and the charts look the same as ever.", answer = "Only one, if its order says \"the day that has just turned 91\". The three days it missed then stay for good, and no chart of 90 days will ever show them. Say \"everything older than 90 days\" instead: the next run makes up for the missed ones, and running it twice does no harm. Also look up the oldest day of each table every morning, because a run that never starts reports nothing." }
+es = { ask = "¿Qué días elimina esta noche el proceso de retención, después de estar apagado tres noches?", name = "Tres noches sin borrar", line = "El proceso acaba bien, y los gráficos se ven como siempre.", answer = "Solo uno, si su orden dice \"el día que acaba de cumplir 91\". Los tres que se saltó se quedan para siempre, y ningún gráfico de 90 días los mostrará. Di mejor \"todo lo que tenga más de 90 días\": la siguiente noche recupera las perdidas, y repetirlo no hace daño. Mira además cada mañana el día más antiguo de cada tabla, porque un proceso que no arranca no avisa de nada." }
+pt = { ask = "Quais dias o processo de retenção apaga hoje à noite, depois de ficar desligado por três noites?", name = "Três noites sem apagar", line = "O processo termina bem, e os gráficos parecem os de sempre.", answer = "Só um, se a ordem diz \"o dia que acabou de fazer 91\". Os três que ela pulou ficam para sempre, e nenhum gráfico de 90 dias vai mostrá-los. Diga melhor \"tudo o que tem mais de 90 dias\": a noite seguinte recupera as perdidas, e repetir não faz mal. Olhe também toda manhã o dia mais antigo de cada tabela, porque um processo que nem começa não avisa nada." }
+[[question.label]]
+kind = "scheduler"
+tone = "bad"
+en = "asks for one day only"
+es = "pide un solo día"
+pt = "pede um dia só"
+[[question.label]]
+kind = "lakehouse"
+tone = "note"
+en = "days 92 to 94 are left"
+es = "quedan los días 92 a 94"
+pt = "sobram os dias 92 a 94"

@@ -1,0 +1,34 @@
+[[question]]
+id = "open-since-nine"
+en = { ask = "At noon you take away a freelancer's access to a document. Their tab has been open since nine. What do they see at five past twelve?", name = "A tab open since nine", line = "Their name is gone from the list of people who may open the document.", answer = "Probably every word the others type, because many systems check the access only when a tab connects. Send the change to all sync servers, the same way as an edit, and let the server that holds this tab close it. Such a message can get lost, so also check the access of open tabs again every few minutes. What the freelancer has already read or copied, you cannot take back." }
+es = { ask = "A mediodía le quitas a un freelance el acceso a un documento. Tiene la pestaña abierta desde las nueve. ¿Qué ve a las doce y cinco?", name = "Una pestaña abierta desde las nueve", line = "Su nombre ya no está en la lista de quienes pueden abrir el documento.", answer = "Seguramente cada palabra que escriben los demás, porque muchos sistemas comprueban el acceso solo al conectarse la pestaña. Envía el cambio a todos los servidores de sincronización, igual que una edición, y que cierre la pestaña el que la tiene conectada. Ese mensaje puede perderse, así que vuelve a comprobar cada pocos minutos el acceso de las pestañas abiertas. Lo que esa persona ya leyó o copió no lo puedes recuperar." }
+pt = { ask = "Ao meio-dia você tira de um freelancer o acesso a um documento. A aba dele está aberta desde as nove. O que ele vê ao meio-dia e cinco?", name = "Uma aba aberta desde as nove", line = "O nome dele já não está na lista de quem pode abrir o documento.", answer = "Provavelmente cada palavra que os outros digitam, porque muitos sistemas só conferem o acesso quando a aba se conecta. Envie a mudança a todos os servidores de sincronização, do mesmo jeito que uma edição, e faça o servidor que mantém essa aba fechá-la. Essa mensagem pode se perder, então confira de novo, a cada poucos minutos, o acesso das abas abertas. O que essa pessoa já leu ou copiou, você não consegue tirar dela." }
+[[question.label]]
+kind = "app"
+tone = "bad"
+en = "access checked only once"
+es = "acceso visto una sola vez"
+pt = "acesso visto uma vez só"
+[[question.label]]
+kind = "pubsub"
+tone = "good"
+en = "tells every sync server"
+es = "avisa a cada servidor"
+pt = "avisa cada servidor"
+[[question]]
+id = "on-the-plane"
+en = { ask = "Maya spends a flight rewriting a paragraph, offline. Tom, in the office, deletes that paragraph. What is there after she lands?", name = "A paragraph rewritten in the air", line = "Both did what they wanted, and neither could see the other.", answer = "That depends on your merge rule, and no rule knows what the two of them meant. Many rules let the deletion win, and an hour of Maya's work is gone without a word. Let it win, but keep her text and ask her whether to put it back. It is one more screen to build, and it appears only when somebody typed into a part that was deleted meanwhile." }
+es = { ask = "Maya reescribe un párrafo durante un vuelo, sin conexión. Tom, en la oficina, borra ese párrafo. ¿Qué queda cuando ella aterriza?", name = "Un párrafo reescrito en el aire", line = "Cada uno hizo lo que quería, y ninguno podía ver al otro.", answer = "Depende de tu regla para combinar cambios, y ninguna sabe qué querían los dos. Con muchas gana el borrado, y una hora de trabajo de Maya desaparece sin aviso. Deja que gane, pero conserva su texto y pregúntale si quiere recuperarlo. Es una pantalla más que construir, y solo sale cuando alguien escribió en una parte que otro borró mientras tanto." }
+pt = { ask = "Maya passa um voo reescrevendo um parágrafo, sem conexão. Tom, no escritório, apaga esse parágrafo. O que há quando ela pousa?", name = "Um parágrafo reescrito no ar", line = "Cada um fez o que queria, e nenhum podia ver o outro.", answer = "Depende da sua regra para juntar edições, e nenhuma sabe o que os dois queriam. Em muitas a exclusão vence, e uma hora de trabalho da Maya some sem aviso. Deixe que ela vença, mas guarde o texto da Maya e pergunte se ela quer recuperá-lo. É mais uma tela para construir, e ela só aparece quando alguém escreveu em uma parte apagada nesse meio-tempo." }
+[[question.label]]
+kind = "client"
+tone = "note"
+en = "an hour of edits at once"
+es = "una hora de cambios"
+pt = "uma hora de edições"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "keeps the dropped text"
+es = "conserva lo descartado"
+pt = "guarda o que caiu"

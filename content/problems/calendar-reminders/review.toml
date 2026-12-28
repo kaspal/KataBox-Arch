@@ -1,0 +1,34 @@
+[[question]]
+id = "four-minutes-still"
+en = { ask = "What do you do with the reminders that came due while your clock stood still for four minutes?", name = "Four minutes without a clock", line = "Some of them say \"in 10 minutes\", others say \"now\".", answer = "Look at when the meeting starts, not at when the reminder was due. If it is still ahead, send the reminder with the minutes counted again: \"in 6 minutes\" is a good reminder. If it has begun, drop it. For this the clock has to save how far it has got, and after a crash it may send the last second twice." }
+es = { ask = "¿Qué haces con los recordatorios que tocaban mientras tu reloj estuvo parado cuatro minutos?", name = "Cuatro minutos sin reloj", line = "Unos dicen \"en 10 minutos\" y otros dicen \"ahora\".", answer = "Mira cuándo empieza la reunión, no cuándo tocaba el aviso. Si aún no ha empezado, envíalo con los minutos contados de nuevo: \"en 6 minutos\" es un buen recordatorio. Si ya empezó, descártalo. Para eso el reloj tiene que guardar hasta dónde llegó, y tras una caída puede que envíe dos veces el último segundo." }
+pt = { ask = "O que você faz com os lembretes que deviam sair enquanto o seu relógio ficou parado por quatro minutos?", name = "Quatro minutos sem relógio", line = "Alguns dizem \"em 10 minutos\", outros dizem \"agora\".", answer = "Olhe para quando a reunião começa, não para quando o lembrete devia sair. Se ela ainda não começou, envie com os minutos contados de novo: \"em 6 minutos\" é um bom lembrete. Se já começou, descarte. Para isso o relógio precisa salvar até onde chegou, e depois de uma queda ele pode enviar o último segundo duas vezes." }
+[[question.label]]
+kind = "scheduler"
+tone = "note"
+en = "saves how far it got"
+es = "guarda hasta dónde llegó"
+pt = "salva até onde chegou"
+[[question.label]]
+kind = "worker"
+tone = "good"
+en = "counts the minutes again"
+es = "recuenta los minutos"
+pt = "reconta os minutos"
+[[question]]
+id = "ring-by-itself"
+en = { ask = "A colleague says: \"The phone knows the calendar. Let it ring by itself, and switch the senders off.\" Do you agree?", name = "A phone that rings by itself", line = "On a metro platform without a signal, a phone gets no push.", answer = "With the first half: an alarm set on the phone rings without a signal too, and needs nothing from you on the hour. But the phone knows only what it heard when it was last awake and online, so a call added on the laptop a minute ago is missing. Keep the push as well, and let the phone show each meeting and time once. A meeting that was moved may still ring at its old time." }
+es = { ask = "Un colega dice: \"El teléfono conoce el calendario. Que suene solo, y apaga los servidores de envío\". ¿Estás de acuerdo?", name = "Un teléfono que suena solo", line = "En un andén del metro sin cobertura, al teléfono no le llega ningún push.", answer = "Con la primera mitad: una alarma puesta en el teléfono suena también sin cobertura, y a la hora en punto no te pide nada. Pero solo sabe lo que oyó la última vez que tuvo conexión, y le falta la llamada que añadiste hace un minuto en el portátil. Mantén también el push, y que el teléfono muestre una sola vez cada reunión y hora. Una reunión movida aún puede sonar a su hora antigua." }
+pt = { ask = "Um colega diz: \"O celular conhece o calendário. Deixe ele tocar sozinho e desligue os servidores de envio.\" Você concorda?", name = "Um celular que toca sozinho", line = "Em uma plataforma do metrô sem sinal, nenhum push chega ao celular.", answer = "Com a primeira metade: um alarme posto no celular toca também sem sinal, e na hora cheia não pede nada a você. Mas ele só sabe o que ouviu na última vez em que teve conexão, e falta a chamada criada há um minuto no notebook. Mantenha também o push, e faça o celular mostrar uma só vez cada reunião e horário. Uma reunião remarcada ainda pode tocar no horário antigo." }
+[[question.label]]
+kind = "worker"
+tone = "note"
+en = "still sends the push"
+es = "sigue enviando el push"
+pt = "continua enviando o push"
+[[question.label]]
+kind = "scheduler"
+tone = "good"
+en = "knows the latest changes"
+es = "sabe los últimos cambios"
+pt = "sabe as últimas mudanças"

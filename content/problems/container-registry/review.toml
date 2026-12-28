@@ -1,0 +1,34 @@
+[[question]]
+id = "yesterdays-image"
+en = { ask = "The new image crashes on every node. Which image did the tag api:prod point to yesterday?", name = "Back to yesterday's image", line = "The whole team remembers that it worked. Nobody remembers its digest.", answer = "A table with one row per tag cannot say: the deploy wrote over it. Add a line whenever a tag moves, with the time, the old digest, the new one and who did it. Going back is then one more move, to the digest in the last line. Tell the clean-up to spare images that a tag has left in the last few weeks, or you will know the name of an image that is gone." }
+es = { ask = "La imagen nueva falla en todos los nodos. ¿A qué imagen apuntaba ayer la etiqueta api:prod?", name = "Volver a la imagen de ayer", line = "Todo el equipo recuerda que funcionaba. Nadie recuerda su digest.", answer = "Una tabla con una fila por etiqueta no lo sabe: el despliegue escribió encima. Añade una línea cada vez que una etiqueta se mueve, con la hora, el digest viejo, el nuevo y quién lo hizo. Volver atrás es entonces un movimiento más, al digest de la última línea. Que la limpieza respete las imágenes que perdieron su etiqueta hace pocas semanas, o sabrás el nombre de algo que ya no está." }
+pt = { ask = "A imagem nova quebra em todos os nós. Para qual imagem a tag api:prod apontava ontem?", name = "De volta à imagem de ontem", line = "A equipe toda lembra que ela funcionava. Ninguém lembra o digest.", answer = "Uma tabela com uma linha por tag não sabe dizer: o deploy escreveu por cima. Acrescente um registro sempre que uma tag muda, com a hora, o digest antigo, o novo e quem fez. Voltar atrás é então só mais uma mudança, para o digest do último registro. Faça a limpeza poupar imagens que perderam a tag há poucas semanas, ou você saberá o nome de algo que não existe mais." }
+[[question.label]]
+kind = "sql"
+tone = "good"
+en = "a line for every move"
+es = "una línea por movimiento"
+pt = "um registro por mudança"
+[[question.label]]
+kind = "object"
+tone = "note"
+en = "must still have the old"
+es = "aún debe tener la vieja"
+pt = "ainda precisa ter a antiga"
+[[question]]
+id = "cleaned-too-soon"
+en = { ask = "What can go wrong for a CI job that pushes an image while your nightly clean-up deletes the layers no image uses?", name = "A clean-up during a push", line = "Before it uploads a layer, a CI job asks whether you already have it.", answer = "It hears \"yes, I have it\" and skips the upload, the clean-up deletes that layer, and the new image points to a hole. Save when each layer was last asked for, and delete it only when no image uses it and nobody has asked for it for a whole day. A push that asks for a layer at the very moment you delete it has to wait. You pay for one more day of storage." }
+es = { ask = "¿Qué puede salirle mal a un trabajo de CI que sube una imagen mientras tu limpieza nocturna borra las capas que ninguna imagen usa?", name = "Limpiar durante una subida", line = "Antes de subir una capa, el trabajo de CI pregunta si ya la tienes.", answer = "Oye \"sí, la tengo\" y no la sube, la limpieza borra esa capa y la imagen nueva apunta a un hueco. Guarda cuándo se preguntó por última vez por cada capa, y bórrala solo si ninguna imagen la usa y nadie ha preguntado por ella en un día entero. Una subida que pregunta por una capa justo mientras la borras tiene que esperar. Pagas un día más de almacenamiento." }
+pt = { ask = "O que pode dar errado para um job de CI que envia uma imagem enquanto a sua limpeza noturna apaga as camadas que nenhuma imagem usa?", name = "Limpeza durante um envio", line = "Antes de enviar uma camada, o job de CI pergunta se você já a tem.", answer = "Ele ouve \"sim, tenho\" e não a envia, a limpeza apaga essa camada, e a imagem nova aponta para um buraco. Salve quando alguém perguntou por cada camada pela última vez, e só a apague se nenhuma imagem a usa e ninguém perguntou por ela durante um dia inteiro. Um envio que pergunta por uma camada bem na hora em que você a apaga precisa esperar. Você paga um dia a mais de armazenamento." }
+[[question.label]]
+kind = "object"
+tone = "bad"
+en = "the layer is gone"
+es = "la capa ya no está"
+pt = "a camada sumiu"
+[[question.label]]
+kind = "sql"
+tone = "good"
+en = "when it was last asked for"
+es = "hora de la última consulta"
+pt = "hora da última consulta"

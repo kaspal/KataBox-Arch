@@ -1,0 +1,34 @@
+[[question]]
+id = "always-ticked"
+en = { ask = "What does your queue look like in three months if ticking the \"urgent\" box costs a researcher nothing?", name = "The box that is always ticked", line = "Everyone who ticks it has a good reason.", answer = "Like one long line again, because most jobs in it are urgent and the order means little. Priority works only while it is scarce. Let a team have a fixed number of urgent GPU hours a week, and treat its jobs as bulk work once they are spent. In a release week some team will need more, so decide beforehand who can say yes to that." }
+es = { ask = "¿Cómo estará tu cola dentro de tres meses si marcar la casilla \"urgente\" no le cuesta nada a un investigador?", name = "La casilla siempre marcada", line = "Todo el que la marca tiene un buen motivo.", answer = "Otra vez como una sola fila larga, porque casi todo es urgente y el orden ya dice poco. La prioridad solo sirve mientras es escasa. Asigna a cada equipo unas horas de GPU urgentes por semana y, cuando las gaste, trata sus trabajos como los demás. En semana de lanzamiento algún equipo necesitará más, así que decide antes quién puede autorizarlo." }
+pt = { ask = "Como vai estar a sua fila daqui a três meses se marcar a caixa \"urgente\" não custa nada a um pesquisador?", name = "A caixa sempre marcada", line = "Todo mundo que marca tem um bom motivo.", answer = "De novo como uma fila só, bem longa, porque quase tudo é urgente e a ordem já diz pouco. Prioridade só funciona enquanto é escassa. Dê a cada equipe um número fixo de horas urgentes de GPU por semana e, quando elas acabarem, trate as tarefas dela como as comuns. Em semana de lançamento alguma equipe vai precisar de mais, então decida antes quem pode autorizar." }
+[[question.label]]
+kind = "queue"
+tone = "bad"
+en = "all urgent: no order"
+es = "todo urgente: sin orden"
+pt = "tudo urgente: sem ordem"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "counts urgent GPU hours"
+es = "cuenta horas urgentes"
+pt = "conta as horas urgentes"
+[[question]]
+id = "broken-gpu"
+en = { ask = "One GPU is broken, and any job on it stops with an error after five seconds. How many jobs does it get?", name = "The quickest GPU of all", line = "A healthy GPU needs about 15 minutes for an urgent job.", answer = "Far more than its share. It is always free again first: with enough jobs waiting, it spoils 180 while a healthy GPU finishes one. After two failures in a row, let the GPU run a small test job that is known to work, and take it out of service if that fails too. Do not judge it by the failures alone: a researcher's broken code fails on every GPU, and you would switch off the whole cluster." }
+es = { ask = "Una GPU está averiada, y todo trabajo que recibe acaba en error a los cinco segundos. ¿Cuántos trabajos le tocan?", name = "La GPU más rápida de todas", line = "Una GPU sana tarda unos 15 minutos en un trabajo urgente.", answer = "Muchos más de los que le corresponden. Siempre es la primera en quedar libre: si hay bastantes trabajos en espera, estropea 180 mientras una sana termina uno. Tras dos fallos seguidos, haz que ejecute una prueba pequeña que sabes que funciona, y retírala si también falla. No la juzgues solo por los fallos: un código con errores falla en todas las GPU, y apagarías el clúster entero." }
+pt = { ask = "Uma GPU está com defeito, e toda tarefa nela para com erro depois de cinco segundos. Quantas tarefas ela recebe?", name = "A GPU mais rápida de todas", line = "Uma GPU saudável leva uns 15 minutos em uma tarefa urgente.", answer = "Muito mais do que a parte dela. Ela é sempre a primeira a ficar livre: se há tarefas suficientes esperando, estraga 180 enquanto uma saudável termina uma. Depois de duas falhas seguidas, faça a GPU rodar um teste pequeno que você sabe que funciona, e tire-a de serviço se ele também falhar. Não a julgue só pelas falhas: um código com erro falha em qualquer GPU, e você desligaria o cluster inteiro." }
+[[question.label]]
+kind = "worker"
+tone = "bad"
+en = "fails fast, takes more"
+es = "falla rápido y pide más"
+pt = "falha rápido e pede mais"
+[[question.label]]
+kind = "queue"
+tone = "note"
+en = "keeps feeding it"
+es = "le sigue dando trabajo"
+pt = "continua mandando tarefas"

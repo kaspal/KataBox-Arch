@@ -1,0 +1,51 @@
+[[question]]
+id = "four-rows"
+en = { ask = "How many orders does the dashboard show after one order was placed, paid, packed and shipped?", name = "The life of one order", line = "Every change reaches the warehouse, just as you promised.", answer = "Four, if it counts rows, because the pipeline delivers changes and not orders. Build a view that shows only the newest change of each order, and let the analysts use nothing else. Find the newest by its place in the database's log: two changes can carry the same time. The view reads a lot, so on a big table save its result every few minutes." }
+es = { ask = "¿Cuántos pedidos muestra el panel después de que un pedido se hizo, se pagó, se empaquetó y se envió?", name = "La vida de un pedido", line = "Cada cambio llega al almacén de datos, tal como prometiste.", answer = "Cuatro, si cuenta filas, porque lo que llega son cambios y no pedidos. Crea una vista que muestre solo el cambio más reciente de cada pedido, y que los analistas no usen otra cosa. Búscalo por su posición en el registro de la base de datos: dos cambios pueden llevar la misma hora. La vista lee mucho, así que en una tabla grande guarda su resultado cada pocos minutos." }
+pt = { ask = "Quantos pedidos o painel mostra depois que um pedido foi feito, pago, embalado e enviado?", name = "A vida de um pedido", line = "Cada mudança chega ao data warehouse, como você prometeu.", answer = "Quatro, se ele conta linhas, porque o que chega são mudanças e não pedidos. Crie uma view que mostre só a mudança mais nova de cada pedido, e que os analistas não usem outra coisa. Ache a mais nova pela posição no log do banco de dados: duas mudanças podem ter a mesma hora. A view lê muito, então em uma tabela grande salve o resultado dela a cada poucos minutos." }
+[[question.label]]
+kind = "warehouse"
+tone = "bad"
+en = "one row per change"
+es = "una fila por cambio"
+pt = "uma linha por mudança"
+[[question.label]]
+kind = "sql"
+tone = "note"
+en = "its log has the order"
+es = "su registro da el orden"
+pt = "o log dele dá a ordem"
+[[question]]
+id = "one-update"
+en = { ask = "What do the analysts see on the day a developer fills a new column for all 1,000,000 orders with a single UPDATE?", name = "One command, a million orders", line = "The developer tried it on a copy of the shop's database, and it went well.", answer = "Sales that are hours old. The command puts a million changes into the stream, and a pipeline that moves about 70 a second, with 12 new ones coming in, needs almost five hours to catch up. Fill the column in small portions instead: at 40 orders a second it takes about seven hours, and the new orders still arrive on time. The developer has to start in the morning, not five minutes before going home." }
+es = { ask = "¿Qué ven los analistas el día en que un desarrollador rellena una columna nueva en 1.000.000 de pedidos con un solo UPDATE?", name = "Una orden, un millón de pedidos", line = "El desarrollador lo probó en una copia de la base de datos de la tienda, y fue bien.", answer = "Ventas de hace horas. La orden mete un millón de cambios en el stream, y un pipeline que mueve unos 70 por segundo, con 12 nuevos entrando, tarda casi cinco horas en ponerse al día. Rellena la columna en porciones pequeñas: a 40 pedidos por segundo son unas siete horas, y los pedidos nuevos siguen llegando a tiempo. Eso se empieza por la mañana, no cinco minutos antes de irse a casa." }
+pt = { ask = "O que os analistas veem no dia em que um desenvolvedor preenche uma coluna nova em 1.000.000 de pedidos com um só UPDATE?", name = "Um comando, um milhão de pedidos", line = "O desenvolvedor testou em uma cópia do banco de dados da loja, e deu certo.", answer = "Vendas de horas atrás. O comando põe um milhão de mudanças no stream, e um pipeline que move cerca de 70 por segundo, com 12 novas entrando, leva quase cinco horas para ficar em dia. Preencha a coluna em porções pequenas: a 40 pedidos por segundo são umas sete horas, e os pedidos novos continuam chegando a tempo. Isso se começa de manhã, não cinco minutos antes de ir para casa." }
+[[question.label]]
+kind = "stream"
+tone = "bad"
+en = "a million in line"
+es = "un millón en la fila"
+pt = "um milhão na fila"
+[[question.label]]
+kind = "sql"
+tone = "good"
+en = "in small portions"
+es = "en porciones pequeñas"
+pt = "em porções pequenas"
+[[question]]
+id = "broken-on-friday"
+en = { ask = "Can the repair wait until Monday if the stream breaks on Friday evening and nobody reads the dashboards at the weekend?", name = "Broken on a Friday evening", line = "The shop is open all weekend.", answer = "It cannot, because the shop is in danger too. PostgreSQL keeps its log until the changes have been taken from it, and without a limit it goes on until the disk is full and no order can be saved. Set a limit for that log, and an alarm well below it. Once the limit is reached you lose changes and must copy the whole table to the warehouse again, but the shop keeps selling." }
+es = { ask = "¿Puede esperar el arreglo hasta el lunes si el stream se rompe el viernes y nadie mira los paneles el fin de semana?", name = "Roto un viernes por la tarde", line = "La tienda está abierta todo el fin de semana.", answer = "No puede, porque la tienda también corre peligro. PostgreSQL guarda su registro hasta que alguien recoge los cambios y, sin un límite, sigue hasta llenar el disco, y entonces no se puede guardar ningún pedido. Pon un límite a ese registro y una alarma bastante antes. Si se alcanza, pierdes cambios y tienes que copiar otra vez la tabla entera al almacén de datos, pero la tienda sigue vendiendo." }
+pt = { ask = "O conserto pode esperar até segunda se o stream quebra na sexta à noite e ninguém olha os painéis no fim de semana?", name = "Quebrado em uma sexta à noite", line = "A loja fica aberta o fim de semana inteiro.", answer = "Não pode, porque a loja também corre perigo. O PostgreSQL guarda o log até alguém buscar as mudanças e, sem um limite, continua até encher o disco, e aí nenhum pedido pode ser salvo. Ponha um limite nesse log e um alarme bem antes dele. Se o limite é atingido, você perde mudanças e precisa copiar a tabela inteira para o data warehouse de novo, mas a loja continua vendendo." }
+[[question.label]]
+kind = "sql"
+tone = "bad"
+en = "the disk fills up"
+es = "el disco se llena"
+pt = "o disco enche"
+[[question.label]]
+kind = "stream"
+tone = "note"
+en = "takes nothing for now"
+es = "ahora no recoge nada"
+pt = "agora não busca nada"

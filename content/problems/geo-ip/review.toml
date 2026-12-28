@@ -1,0 +1,34 @@
+[[question]]
+id = "missing-country"
+en = { ask = "What still protects you when this week's file has lost every address of one country and you load it everywhere at once?", name = "A country goes missing", line = "All servers are healthy, and every answer is fast.", answer = "Not the second Region: it has the same hole. A copy helps when a machine is lost, and does nothing when the data is wrong. Before loading, compare the file with last week's: the number of ranges per country, and some addresses whose place you know. Then load one Region first and keep the old file ready, even if the two Regions disagree for a few hours." }
+es = { ask = "¿Qué te protege aún si el archivo de esta semana ha perdido todas las direcciones de un país y lo cargas en todas partes a la vez?", name = "Falta un país", line = "Todos los servidores están sanos y cada respuesta es rápida.", answer = "La segunda región no: tiene el mismo hueco. Una copia ayuda si se pierde una máquina, pero no si los datos están mal. Antes de cargar el archivo, compáralo con el de la semana pasada: cuántos rangos hay por país y algunas direcciones cuyo lugar conoces. Carga después una sola región y ten a mano el archivo viejo, aunque las dos no coincidan durante unas horas." }
+pt = { ask = "O que ainda protege você se o arquivo desta semana perdeu todos os endereços de um país e você o carrega em todo lugar de uma vez?", name = "Falta um país", line = "Todos os servidores estão saudáveis, e cada resposta é rápida.", answer = "A segunda região não: ela tem o mesmo buraco. Uma cópia ajuda quando se perde uma máquina, mas não quando os dados estão errados. Antes de carregar, compare o arquivo com o da semana passada: quantas faixas há por país e alguns endereços cujo lugar você conhece. Depois carregue uma região primeiro e deixe o antigo à mão, mesmo que as duas discordem por algumas horas." }
+[[question.label]]
+id = "cache-us"
+tone = "good"
+en = "gets the new file first"
+es = "recibe antes el nuevo"
+pt = "recebe o novo primeiro"
+[[question.label]]
+id = "cache-eu"
+tone = "note"
+en = "last week's, a bit longer"
+es = "la vieja, un poco más"
+pt = "a antiga, mais um pouco"
+[[question]]
+id = "which-city"
+en = { ask = "Which city do you put in the answer when the table knows the country of an address and nothing else?", name = "Somewhere in this country", line = "A fraud check compares your city with the one on the bank card.", answer = "Leave it empty, and say that only the country is known. The capital would look like a real answer: honest buyers from all over the country would seem to sit in one city, and the fraud check would turn some of them away. Every caller now has to deal with an empty city, so show that case in the first example of your documentation." }
+es = { ask = "¿Qué ciudad pones en la respuesta cuando la tabla solo sabe el país de una dirección?", name = "En algún lugar de este país", line = "Un control de fraude compara tu ciudad con la de la tarjeta bancaria.", answer = "Déjala vacía y di que solo se conoce el país. La capital parecería una respuesta de verdad: compradores honrados de todo el país parecerían estar en una sola ciudad, y el control de fraude rechazaría a algunos. Ahora quien te llama tiene que contar con una ciudad vacía, así que muestra ese caso en el primer ejemplo de tu documentación." }
+pt = { ask = "Que cidade você põe na resposta quando a tabela só sabe o país de um endereço?", name = "Em algum lugar deste país", line = "Uma checagem de fraude compara a sua cidade com a do cartão do banco.", answer = "Deixe vazia e diga que só o país é conhecido. A capital pareceria uma resposta de verdade: compradores honestos do país todo pareceriam estar em uma cidade só, e a checagem de fraude recusaria alguns deles. Agora quem chama você precisa lidar com uma cidade vazia, então mostre esse caso no primeiro exemplo da sua documentação." }
+[[question.label]]
+kind = "cache"
+tone = "note"
+en = "knows only the country"
+es = "solo sabe el país"
+pt = "só sabe o país"
+[[question.label]]
+kind = "app"
+tone = "good"
+en = "says what it knows"
+es = "dice hasta dónde sabe"
+pt = "diz até onde sabe"
